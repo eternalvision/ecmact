@@ -32,6 +32,26 @@ describe('brand geometry', () => {
   });
 });
 
+describe('the starter', () => {
+  const template = '../../../create-ecmact/template/base';
+
+  it('draws its mark from the same path data as the site, so the two cannot drift apart', () => {
+    const logo = read(`${template}/src/components/logo.ts`)
+      .toString()
+      .replace(/'\s*\+\s*'/g, '');
+    [brand.block, brand.glyph, brand.wordFill, brand.wordStroke].forEach((path) =>
+      expect(logo).toContain(path.trim()),
+    );
+    expect(logo).toContain(`translate(${brand.wordOffset} 0)`);
+    expect(logo).toContain(`'0 0 ${brand.lockupWidth} ${brand.height}'`);
+    expect(logo).toContain(`'stroke-width': '${brand.strokeWidth}'`);
+  });
+
+  it('ships the mark as its favicon, rendered by npm run brand:images', () => {
+    expect(pngSize(`${template}/public/favicon.png`)).toEqual([256, 256]);
+  });
+});
+
 describe('public brand images', () => {
   it('keeps every address that README files, npm and the site already use', () => {
     expect(pngSize('../../public/ecmact-logo.png')).toEqual([1068, 256]);

@@ -13,7 +13,7 @@ export const Counter = () => {
       {
         type: 'button',
         class:
-          'cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 font-semibold text-[var(--text)] transition hover:border-[var(--primary)] hover:bg-[var(--surface-hover)] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--primary-bright)]',
+          'cursor-pointer rounded-[4px] bg-[var(--primary)] px-[1.1rem] py-[0.65rem] font-medium leading-tight text-[var(--on-primary)] hover:bg-[var(--primary-hover)] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus)]',
         onclick: () => count.value++,
       },
       () => `count is ${count.value}`,
