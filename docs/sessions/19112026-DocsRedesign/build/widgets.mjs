@@ -5,7 +5,7 @@ import pw from 'playwright';
 import { CONTROLS, SWITCHES, contrast, focusStops, gather } from './measure.mjs';
 
 /*
- * Measures and captures the five widgets of the gallery in a browser. Run from the repository root with a dev
+ * Measures and captures the eight widgets of the gallery in a browser. Run from the repository root with a dev
  * server of the site running (it serves the widget bundle from source at `/embed/ecmact-widgets.js`):
  *
  *   BASE=http://localhost:5173/ecmact OUT=./out ENGINES=chromium,firefox,webkit node docs/sessions/19112026-DocsRedesign/build/widgets.mjs
@@ -13,7 +13,7 @@ import { CONTROLS, SWITCHES, contrast, focusStops, gather } from './measure.mjs'
  * Environment: BASE (address of the site, with its base path), OUT (folder for captures and report.json),
  * ENGINES, ONLY (tags of widgets), REDUCED=1 (prefers-reduced-motion: reduce), SHOTS=1 (a capture of every
  * state), SHEETS=1 (instead of measuring: one sheet of each widget beside its card of `concepts-v2.html`, and
- * one sheet of the five side by side), BLOCK=1 (requests to other origins are refused), MOCK (path of the
+ * one sheet of the eight side by side), BLOCK=1 (requests to other origins are refused), MOCK (path of the
  * mock, default `../concepts-v2.html` beside this script).
  *
  * The widget is put on a page of the site that loads the bundle and has no stylesheet of its own (the host
@@ -27,40 +27,92 @@ const engines = (process.env.ENGINES ?? 'chromium').split(',');
 const only = process.env.ONLY ? process.env.ONLY.split(',') : null;
 const here = path.dirname(fileURLToPath(import.meta.url));
 const MOCK = process.env.MOCK ?? path.resolve(here, '../concepts-v2.html');
-export const tags = ['print-quote', 'moon-dial', 'proof-clock', 'row-counter', 'feed-lamp'];
+export const tags = [
+  'print-quote',
+  'moon-dial',
+  'proof-clock',
+  'row-counter',
+  'feed-lamp',
+  'morse-key',
+  'fret-map',
+  'clue-box',
+];
 
-/** Runs `fn` on the widget in the page, with a helper that finds elements inside its shadow root. */
-const ev = (page, fn, arg) =>
-  page.evaluate(
-    `(async () => { const host = document.querySelector('.stage[data-m]').firstElementChild; const all = (sel) => [...host.shadowRoot.querySelectorAll(sel)]; return (${fn.toString()})(host, all, ${JSON.stringify(arg ?? null)}); })()`,
-  );
+/**
+ * Installs the two helpers that the steps use in the page, before any script of the page runs: `__host()` finds the
+ * widget in its stage (or in the element that `selector` names) and `__all(host, selector)` finds elements in its
+ * shadow root.
+ *
+ * @param {import('playwright').Page} page - The page.
+ */
+export const install = (page) =>
+  page.addInitScript(() => {
+    window.__host = (sel = '.stage[data-m]') => document.querySelector(sel).firstElementChild;
+    window.__all = (host, sel) => [...host.shadowRoot.querySelectorAll(sel)];
+  });
+/** Runs `fn` in the page with `arg`; `fn` is a real function that finds the widget through the helpers of `install`. */
+const ev = (page, fn, arg) => page.evaluate(fn, arg ?? null);
 const click =
   (selector, index = 0) =>
   (page) =>
     ev(
       page,
-      (_h, all, a) => {
-        all(a.selector)[a.index].click();
+      (a) => {
+        window.__all(window.__host(), a.selector)[a.index].click();
       },
       { selector, index },
     );
 const setAttribute = (name, value) => (page) =>
   ev(
     page,
-    (h, _all, a) => {
-      h.setAttribute(a.name, a.value);
+    (a) => {
+      window.__host().setAttribute(a.name, a.value);
     },
     { name, value },
   );
 const key = (selector, name) => (page) =>
   ev(
     page,
-    (_h, all, a) => {
-      all(a.selector)[0].dispatchEvent(
-        new KeyboardEvent('keydown', { key: a.name, bubbles: true, cancelable: true }),
-      );
+    (a) => {
+      window
+        .__all(window.__host(), a.selector)[0]
+        .dispatchEvent(
+          new KeyboardEvent('keydown', { key: a.name, bubbles: true, cancelable: true }),
+        );
     },
     { selector, name },
+  );
+/** Presses the key of `morse-key` with the pointer for a time, and lets go (`release` false leaves it held). */
+const hold =
+  (ms, release = true) =>
+  async (page) => {
+    await ev(page, () => {
+      window
+        .__all(window.__host(), '.key')[0]
+        .dispatchEvent(new window.PointerEvent('pointerdown', { bubbles: true, button: 0 }));
+    });
+    await page.waitForTimeout(ms);
+    if (release)
+      await ev(page, () => {
+        window
+          .__all(window.__host(), '.key')[0]
+          .dispatchEvent(new window.PointerEvent('pointerup', { bubbles: true, button: 0 }));
+      });
+  };
+/** Types a word into `clue-box`, a key at a time from the first cell, as the keyboard does. */
+const typeWord = (word) => (page) =>
+  ev(
+    page,
+    (letters) => {
+      const host = window.__host();
+      window.__all(host, '.cells input')[0].focus();
+      for (const char of letters) {
+        host.shadowRoot.activeElement.dispatchEvent(
+          new KeyboardEvent('keydown', { key: char, bubbles: true, cancelable: true }),
+        );
+      }
+    },
+    word,
   );
 const sequence =
   (...steps) =>
@@ -99,8 +151,8 @@ export const widgets = {
       {
         name: 'warm',
         go: (page) =>
-          ev(page, (_h, all) => {
-            const range = all('input[type=range]')[0];
+          ev(page, () => {
+            const range = window.__all(window.__host(), 'input[type=range]')[0];
             range.value = '30';
             range.dispatchEvent(new Event('input', { bubbles: true }));
           }),
@@ -108,8 +160,8 @@ export const widgets = {
       {
         name: 'cold',
         go: (page) =>
-          ev(page, (_h, all) => {
-            const range = all('input[type=range]')[0];
+          ev(page, () => {
+            const range = window.__all(window.__host(), 'input[type=range]')[0];
             range.value = '16';
             range.dispatchEvent(new Event('input', { bubbles: true }));
           }),
@@ -137,6 +189,72 @@ export const widgets = {
       { name: 'no-repeat', go: setAttribute('repeat', '0') },
     ],
   },
+  'morse-key': {
+    html: '<morse-key></morse-key>',
+    states: [
+      { name: 'default' },
+      { name: 'held-long', go: hold(400, false) },
+      { name: 'held-short', go: hold(60, false) },
+      {
+        name: 'word',
+        go: sequence(
+          hold(60),
+          (page) => page.waitForTimeout(450),
+          hold(300),
+          hold(60),
+          hold(300),
+          hold(60),
+          (page) => page.waitForTimeout(450),
+          hold(300),
+          hold(300),
+        ),
+      },
+      {
+        name: 'unknown',
+        go: sequence(...Array.from({ length: 8 }, () => hold(60))),
+      },
+    ],
+  },
+  'fret-map': {
+    html: '<fret-map></fret-map>',
+    states: [
+      { name: 'default' },
+      { name: 'key-d', go: click('.keys button', 2) },
+      {
+        name: 'blues',
+        go: (page) =>
+          ev(page, () => {
+            const list = window.__all(window.__host(), 'select')[0];
+            list.value = 'blues';
+            list.dispatchEvent(new Event('change', { bubbles: true }));
+          }),
+      },
+      { name: 'preset', go: setAttribute('preset', 'e-blues') },
+      {
+        name: 'sharp-key-drop-d',
+        go: sequence(setAttribute('key', 'F#'), setAttribute('tuning', 'drop-d')),
+      },
+      { name: 'major', go: sequence(setAttribute('scale', 'major'), setAttribute('key', 'Bb')) },
+    ],
+  },
+  'clue-box': {
+    html: '<clue-box></clue-box>',
+    states: [
+      { name: 'default' },
+      { name: 'typed', go: typeWord('pea') },
+      { name: 'wrong', go: sequence(typeWord('peat'), click('.acts button', 0)) },
+      { name: 'solved', go: typeWord('pear') },
+      { name: 'revealed', go: click('.reveal') },
+      {
+        name: 'eight',
+        go: sequence(
+          setAttribute('answer', 'abcdefgh'),
+          typeWord('abcdexgh'),
+          click('.acts button', 0),
+        ),
+      },
+    ],
+  },
   'feed-lamp': {
     html: '<feed-lamp feeds="ok=data/kiln.json, slow=data/kiln.json#lag=3000, missing=data/none.json, malformed=data/broken.txt"></feed-lamp>',
     states: [
@@ -152,8 +270,9 @@ export const widgets = {
 /** Opens the bare page, puts the widget in a stage and waits for it. */
 const open = async (ctx, tag) => {
   const page = await ctx.newPage();
+  await install(page);
   await page.goto(`${BASE}/hosts/cafe.html`);
-  await page.waitForTimeout(300);
+  await page.waitForFunction((t) => window.customElements.get(t), tag);
   const html = widgets[tag].html.replace('CLOCK', `<proof-clock to="${'${to}'}"></proof-clock>`);
   await page.evaluate(
     ([markup, hours]) => {
@@ -166,6 +285,7 @@ const open = async (ctx, tag) => {
     },
     [html, 7],
   );
+  await page.waitForFunction(() => window.__host()?.shadowRoot?.childElementCount > 0);
   await page.waitForTimeout(400);
   return page;
 };
@@ -285,8 +405,8 @@ const sheets = async () => {
     `<style>body{margin:0;padding:16px;background:#888;font:13px system-ui;color:#fff}.row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}figure{margin:0;width:300px}img{display:block;width:100%;height:auto}figcaption{padding:4px 0}</style><div class="row">${tags.map((tag) => `<figure><img src="${data(built[tag])}"><figcaption>${tag}</figcaption></figure>`).join('')}</div>`,
   );
   await out.waitForTimeout(100);
-  await out.screenshot({ path: path.join(OUT, 'widgets-five.png'), fullPage: true });
-  // the five beside the twelve examples, on one sheet, at the same scale
+  await out.screenshot({ path: path.join(OUT, 'widgets-eight.png'), fullPage: true });
+  // the eight beside the twelve examples, on one sheet, at the same scale
   const examplesPage = await ctx.newPage();
   await examplesPage.goto(`${BASE}/examples`);
   await examplesPage.waitForSelector('.stage');
@@ -300,7 +420,7 @@ const sheets = async () => {
     shots.push([title, await stages.nth(n).screenshot({ animations: 'disabled' })]);
   }
   await out.setContent(
-    `<style>body{margin:0;padding:16px;background:#888;font:13px system-ui;color:#fff}h2{margin:8px 0;font-size:15px}.row{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}figure{margin:0;width:300px}img{display:block;width:100%;height:auto}figcaption{padding:4px 0}</style><h2>The twelve examples</h2><div class="row">${shots.map(([title, buf]) => `<figure><img src="${data(buf)}"><figcaption>${title}</figcaption></figure>`).join('')}</div><h2>The five widgets</h2><div class="row">${tags.map((tag) => `<figure><img src="${data(built[tag])}"><figcaption>${tag}</figcaption></figure>`).join('')}</div>`,
+    `<style>body{margin:0;padding:16px;background:#888;font:13px system-ui;color:#fff}h2{margin:8px 0;font-size:15px}.row{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}figure{margin:0;width:300px}img{display:block;width:100%;height:auto}figcaption{padding:4px 0}</style><h2>The twelve examples</h2><div class="row">${shots.map(([title, buf]) => `<figure><img src="${data(buf)}"><figcaption>${title}</figcaption></figure>`).join('')}</div><h2>The eight widgets</h2><div class="row">${tags.map((tag) => `<figure><img src="${data(built[tag])}"><figcaption>${tag}</figcaption></figure>`).join('')}</div>`,
   );
   await out.waitForTimeout(200);
   await out.screenshot({ path: path.join(OUT, 'widgets-and-examples.png'), fullPage: true });

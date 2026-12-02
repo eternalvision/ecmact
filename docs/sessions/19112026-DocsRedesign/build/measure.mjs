@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { PNG } from 'pngjs';
 import pw from 'playwright';
-import { states } from './states.mjs';
+import { install, states } from './states.mjs';
 
 /*
  * Measures the examples of the site in a browser: overflow, target size, text contrast, focus and the
@@ -625,6 +625,7 @@ export const run = async () => {
             : [{ name: 'default', go: async () => {} }, ...(states[id] ?? [])];
           for (const st of stateList) {
             const pg = await ctx.newPage();
+            await install(pg);
             if (st.init) await pg.addInitScript(st.init);
             await pg.goto(BASE + (st.url ?? '/examples'));
             await pg.waitForSelector('.stage');

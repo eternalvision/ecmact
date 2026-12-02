@@ -111,3 +111,41 @@ export const readNumber = (value: string | null | undefined, fallback: number, m
   const parsed = value === null || value === undefined || value.trim() === '' ? NaN : Number(value);
   return Number.isFinite(parsed) && parsed >= min ? parsed : fallback;
 };
+
+/** How long a repeated message stays cleared before it is written again, so that a screen reader sees a new text. */
+const announceGapMs = 60;
+
+/**
+ * Makes the writer of a live region. A screen reader speaks a live region when its text changes, so a message that
+ * equals the one already there would stay silent: it is cleared first and written again after a short gap.
+ *
+ * @param target - The signal that the region shows.
+ * @returns `say` writes a message (a different one at once, the same one again after the gap) and `stop` drops a
+ * message that is still waiting.
+ */
+export const announcer = (target: { value: string }) => {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  /**
+   * Drops the message that is waiting.
+   */
+  const stop = () => {
+    clearTimeout(timer);
+  };
+  /**
+   * Writes a message to the region.
+   *
+   * @param text - The message; an empty text clears the region.
+   */
+  const say = (text: string) => {
+    stop();
+    if (text === '' || target.value !== text) {
+      target.value = text;
+      return;
+    }
+    target.value = '';
+    timer = setTimeout(() => {
+      target.value = text;
+    }, announceGapMs);
+  };
+  return { say, stop };
+};

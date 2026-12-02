@@ -1,9 +1,25 @@
-const deepAll = `(host, sel) => { const out = []; const walk = (r) => { out.push(...r.querySelectorAll(sel)); for (const e of r.querySelectorAll('*')) if (e.shadowRoot) walk(e.shadowRoot); }; walk(host.shadowRoot ?? host); return out; }`;
-/** run fn(host, deepAll, arg) in the page */
-const ev = (page, sel, fn, arg) =>
-  page.evaluate(
-    `(async () => { const host = document.querySelector('${sel}').firstElementChild; const all = ${deepAll}; return (${fn.toString()})(host, all, ${JSON.stringify(arg ?? null)}); })()`,
-  );
+/**
+ * Installs the two helpers that the steps use in the page, before any script of the page runs: `__host(selector)` finds
+ * the example in its stage and `__all(host, selector)` finds elements in it, through every shadow root.
+ *
+ * @param {import('playwright').Page} page - The page.
+ */
+export const install = (page) =>
+  page.addInitScript(() => {
+    window.__host = (sel) => document.querySelector(sel).firstElementChild;
+    window.__all = (host, sel) => {
+      const out = [];
+      const walk = (root) => {
+        out.push(...root.querySelectorAll(sel));
+        for (const element of root.querySelectorAll('*'))
+          if (element.shadowRoot) walk(element.shadowRoot);
+      };
+      walk(host.shadowRoot ?? host);
+      return out;
+    };
+  });
+/** Runs `fn` in the page with `{ sel, arg }`; `fn` is a real function, never built from a string. */
+const ev = (page, sel, fn, arg) => page.evaluate(fn, { sel, arg: arg ?? null });
 const seq =
   (...steps) =>
   async (page, s) => {
@@ -22,7 +38,9 @@ const clickAria = (label) => async (page, s) =>
   ev(
     page,
     s,
-    (h, all, l) => {
+    ({ sel, arg: l }) => {
+      const h = window.__host(sel);
+      const all = window.__all;
       all(h, 'button')
         .find((b) => b.getAttribute('aria-label') === l)
         ?.click();
@@ -33,7 +51,9 @@ const clickText = (text) => async (page, s) =>
   ev(
     page,
     s,
-    (h, all, t) => {
+    ({ sel, arg: t }) => {
+      const h = window.__host(sel);
+      const all = window.__all;
       all(h, 'button,a')
         .find((b) => b.textContent.trim() === t)
         ?.click();
@@ -44,7 +64,9 @@ const setField = (selector, value) => async (page, s) =>
   ev(
     page,
     s,
-    (h, all, a) => {
+    ({ sel, arg: a }) => {
+      const h = window.__host(sel);
+      const all = window.__all;
       const i = all(h, a.selector)[0];
       i.value = a.value;
       i.dispatchEvent(new Event('input', { bubbles: true }));
@@ -64,7 +86,9 @@ for (let n = 1; n <= 5; n++)
     name: `gel${n}`,
     go: async (page, s) => {
       for (let k = 0; k < n; k++)
-        await ev(page, s, (h, all) => {
+        await ev(page, s, ({ sel }) => {
+          const h = window.__host(sel);
+          const all = window.__all;
           all(h, '.head button').forEach((b) => b.click());
         });
       await page.waitForTimeout(300);
@@ -96,7 +120,8 @@ export const states = {
       go: seq(
         async (p) => p.waitForTimeout(900),
         clickText('Close the desk'),
-        async (p, s) => ev(p, s, (h, all) => all(h, '.card button')[0]?.click()),
+        async (p, s) =>
+          ev(p, s, ({ sel }) => window.__all(window.__host(sel), '.card button')[0]?.click()),
       ),
       wait: 1500,
     },
@@ -105,7 +130,7 @@ export const states = {
       go: async (p, s) => {
         await p.waitForTimeout(900);
         for (let i = 0; i < 7; i++) {
-          await ev(p, s, (h, all) => all(h, '.card button')[0]?.click());
+          await ev(p, s, ({ sel }) => window.__all(window.__host(sel), '.card button')[0]?.click());
           await p.waitForTimeout(400);
         }
       },
@@ -122,7 +147,9 @@ export const states = {
     {
       name: 'refused',
       go: async (page, s) => {
-        await ev(page, s, (h, all) => {
+        await ev(page, s, ({ sel }) => {
+          const h = window.__host(sel);
+          const all = window.__all;
           const f = all(h, 'form')[0];
           const inp = all(h, 'input')[0];
           inp.value = 'zz';
@@ -135,7 +162,8 @@ export const states = {
     {
       name: 'nofilter',
       go: async (page, s) =>
-        ev(page, s, (h) => {
+        ev(page, s, ({ sel }) => {
+          const h = window.__host(sel);
           const strip = (t) => {
             const i = t.indexOf('@supports');
             if (i < 0) return t;
@@ -174,7 +202,9 @@ export const states = {
     {
       name: 'cleared',
       go: async (page, s) => {
-        await ev(page, s, (h, all) => {
+        await ev(page, s, ({ sel }) => {
+          const h = window.__host(sel);
+          const all = window.__all;
           const f = all(h, 'form')[0];
           const inp = all(h, 'input')[0];
           inp.value = 'ab123456';
@@ -197,7 +227,8 @@ export const states = {
       name: 'night',
       url: '/examples/atlas',
       go: seq(
-        async (p, s) => ev(p, s, (h, all) => all(h, '.controls button')[0].click()),
+        async (p, s) =>
+          ev(p, s, ({ sel }) => window.__all(window.__host(sel), '.controls button')[0].click()),
         clickText('The Lighthouse'),
       ),
       wait: 900,
@@ -207,7 +238,13 @@ export const states = {
   typecase,
   seedpacket: ['Green', 'Rust', 'Indigo'].map((n) => ({
     name: n,
-    go: async (page, s) => ev(page, s, (h, all, x) => all(h, `[data-ink="${x}"]`)[0].click(), n),
+    go: async (page, s) =>
+      ev(
+        page,
+        s,
+        ({ sel, arg: x }) => window.__all(window.__host(sel), `[data-ink="${x}"]`)[0].click(),
+        n,
+      ),
   })),
   switchboard: ['Clear', 'Slow', 'Crackly', 'Dead'].flatMap((n) => [
     { name: n + '-start', go: clickAria(`${n} line`), wait: 120 },
