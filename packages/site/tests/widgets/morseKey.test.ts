@@ -189,6 +189,61 @@ describe('morse-key', () => {
     expect(marks(root)).toEqual(['-']);
   });
 
+  it('does not start a press from a key repeat that arrives when nothing is held', async () => {
+    const { root } = await mountWidget('morse-key');
+    const repeat = keyboard(key(root), 'keydown', { repeat: true });
+    expect(repeat.defaultPrevented).toBe(true);
+    expect(root.querySelector('.tape i.live')).toBeNull();
+    keyboard(key(root), 'keyup');
+    expect(marks(root)).toEqual([]);
+  });
+
+  it('keeps a Space press when a mouse pointer leaves, and a pointer press when Space is released', async () => {
+    const { root } = await mountWidget('morse-key');
+    keyboard(key(root), 'keydown');
+    await vi.advanceTimersByTimeAsync(3 * unit);
+    pointer(key(root), 'pointerleave', { pointerId: 1 });
+    pointer(key(root), 'pointerup', { pointerId: 1 });
+    pointer(key(root), 'pointercancel', { pointerId: 1 });
+    expect(root.querySelector('.tape i.live')).not.toBeNull();
+    keyboard(key(root), 'keyup');
+    expect(marks(root)).toEqual(['-']);
+    pointer(key(root), 'pointerdown', { pointerId: 1 });
+    await vi.advanceTimersByTimeAsync(unit);
+    keyboard(key(root), 'keyup');
+    expect(root.querySelector('.tape i.live')).not.toBeNull();
+    pointer(key(root), 'pointerup', { pointerId: 1 });
+    expect(marks(root)).toEqual(['-', '.']);
+  });
+
+  it('ends a pointer press only by the pointer that started it', async () => {
+    const { root } = await mountWidget('morse-key');
+    pointer(key(root), 'pointerdown', { pointerId: 1 });
+    await vi.advanceTimersByTimeAsync(3 * unit);
+    pointer(key(root), 'pointerup', { pointerId: 2 });
+    expect(root.querySelector('.tape i.live')).not.toBeNull();
+    pointer(key(root), 'pointerup', { pointerId: 1 });
+    expect(marks(root)).toEqual(['-']);
+  });
+
+  it('announces the same letter again when it comes twice in a row', async () => {
+    const { root } = await mountWidget('morse-key');
+    const region = root.querySelector('[role="status"]') as HTMLElement;
+    const seen: string[] = [];
+    const observer = new MutationObserver(() => seen.push(region.textContent ?? ''));
+    observer.observe(region, { childList: true, characterData: true, subtree: true });
+    await tap(root, unit);
+    await vi.advanceTimersByTimeAsync(3 * unit);
+    expect(status(root)).toBe('Letter E');
+    await tap(root, unit);
+    await vi.advanceTimersByTimeAsync(3 * unit);
+    expect(status(root)).toBe('');
+    await vi.advanceTimersByTimeAsync(60);
+    expect(status(root)).toBe('Letter E');
+    observer.disconnect();
+    expect(seen).toEqual(['Letter E', '', 'Letter E']);
+  });
+
   it('ignores a second press while the key is already held', async () => {
     const { root } = await mountWidget('morse-key');
     pointer(key(root), 'pointerdown');

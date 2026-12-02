@@ -140,6 +140,35 @@ describe('fret-map', () => {
     ]);
   });
 
+  it('keeps the focus on the chip that was pressed when the key was outside the chips', async () => {
+    const { root } = await mountWidget('fret-map', { key: 'f#' });
+    expect(chips(root).map((chip) => chip.textContent)).toEqual(['A', 'C', 'D', 'E', 'G', 'F#']);
+    const first = chips(root)[0]!;
+    first.focus();
+    first.click();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(chips(root).map((chip) => chip.textContent)).toEqual(['A', 'C', 'D', 'E', 'G']);
+    expect(chips(root)[0]).toBe(first);
+    expect(root.activeElement).toBe(first);
+    expect(pressed(root)).toEqual(['A']);
+  });
+
+  it('says nothing when the chip or the scale that is already chosen is chosen again', async () => {
+    const changes: unknown[] = [];
+    const { root } = await mountWidget(
+      'fret-map',
+      {},
+      { change: (event) => changes.push(event.detail) },
+    );
+    chips(root)[0]!.click();
+    select(root).value = 'pentatonic';
+    select(root).dispatchEvent(new Event('change', { bubbles: true }));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(changes).toEqual([]);
+    chips(root)[1]!.click();
+    expect(changes).toHaveLength(1);
+  });
+
   it('moves the marks when another scale is chosen, and says so', async () => {
     const changes: unknown[] = [];
     const { root } = await mountWidget(

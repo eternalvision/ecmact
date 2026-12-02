@@ -1,4 +1,4 @@
-import { computed, defineWidget, effect, signal, tags, untracked } from 'ecmact';
+import { computed, defineWidget, each, effect, signal, tags, untracked } from 'ecmact';
 import { widgetCss } from '@site/widgets/kit';
 
 const { b, button, div, i, label, option, select, span } = tags;
@@ -209,12 +209,13 @@ export const defineFretMap = () =>
       const tuning = computed(() => parseTuning(props.tuning));
       const notes = computed(() => scaleNotes(current.value.key, current.value.scale));
       /**
-       * Chooses a key and a scale, and says so.
+       * Chooses a key and a scale, and says so; the key and the scale that are already in use say nothing.
        *
        * @param key - The key.
        * @param scale - The scale.
        */
       const choose = (key: number, scale: ScaleId) => {
+        if (key === current.peek().key && scale === current.peek().scale) return;
         chosen.value = { key, scale, from: snapshot() };
         emit('change', {
           key: noteNames[key],
@@ -236,6 +237,13 @@ export const defineFretMap = () =>
       const chips = computed(() =>
         chipKeys.includes(current.value.key) ? chipKeys : [...chipKeys, current.value.key],
       );
+      /**
+       * Names a chip by its key, so that a chip keeps its button (and the focus) while the list of chips changes.
+       *
+       * @param key - The key.
+       * @returns The name.
+       */
+      const byKey = (key: number) => key;
       /**
        * Makes the chip of a key.
        *
@@ -312,7 +320,7 @@ export const defineFretMap = () =>
         div({ class: 'head' }, b(title), span(subtitle)),
         div(
           { class: 'keys' },
-          () => chips.value.map(chip),
+          each(chips, chip, { by: byKey }),
           label(
             { class: 'scale' },
             select(

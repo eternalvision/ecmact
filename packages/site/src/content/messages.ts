@@ -353,7 +353,8 @@ const en: Messages = {
       'fret-map.tuning': '`standard`, `drop-d` or `dadgad`. An unknown value counts as `standard`.',
       'fret-map.preset':
         'A key and a scale together: `a-minor-pentatonic`, `e-blues`, `c-major` or `d-minor`. It wins over `key` and `scale`; an unknown name is ignored. A change of any attribute takes back what the visitor chose.',
-      'clue-box.clue': 'The text of the clue. The count of letters is added after it.',
+      'clue-box.clue':
+        'The text of the clue. The count of letters is added after it. A change starts again.',
       'clue-box.answer':
         'The answer: its letters only, in any script, up to eight; spaces, digits and marks are dropped. A value with no letter counts as `PEAR`. A change starts again.',
     },
@@ -754,7 +755,7 @@ const ru: Messages = {
         '`standard`, `drop-d` или `dadgad`. Неизвестное значение считается `standard`.',
       'fret-map.preset':
         'Тональность и лад вместе: `a-minor-pentatonic`, `e-blues`, `c-major` или `d-minor`. Он сильнее `key` и `scale`; неизвестное имя игнорируется. Смена любого атрибута отменяет выбор посетителя.',
-      'clue-box.clue': 'Текст подсказки. После него добавляется число букв.',
+      'clue-box.clue': 'Текст подсказки. После него добавляется число букв. Смена начинает заново.',
       'clue-box.answer':
         'Ответ: только его буквы, любого письма, до восьми; пробелы, цифры и знаки отбрасываются. Значение без букв считается `PEAR`. Смена начинает заново.',
     },

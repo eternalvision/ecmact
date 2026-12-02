@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import { money, moveIndex, plain, readNumber, widgetCss } from '@site/widgets/kit';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { announcer, money, moveIndex, plain, readNumber, widgetCss } from '@site/widgets/kit';
 
 afterEach(() => {
   document.documentElement.lang = '';
@@ -82,5 +82,52 @@ describe('readNumber', () => {
   it('rejects a number below the minimum', () => {
     expect(readNumber('-5', 12)).toBe(12);
     expect(readNumber('-5', 12, -10)).toBe(-5);
+  });
+});
+
+describe('announcer', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('writes a different message at once and clears with an empty text', () => {
+    const target = { value: '' };
+    const { say } = announcer(target);
+    say('one');
+    expect(target.value).toBe('one');
+    say('two');
+    expect(target.value).toBe('two');
+    say('');
+    expect(target.value).toBe('');
+    say('');
+    expect(target.value).toBe('');
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('clears a message that repeats and writes it again after a gap', async () => {
+    const target = { value: '' };
+    const { say } = announcer(target);
+    say('same');
+    say('same');
+    expect(target.value).toBe('');
+    await vi.advanceTimersByTimeAsync(60);
+    expect(target.value).toBe('same');
+  });
+
+  it('drops a waiting message when another one comes or when it is stopped', async () => {
+    const target = { value: 'same' };
+    const { say, stop } = announcer(target);
+    say('same');
+    say('other');
+    await vi.advanceTimersByTimeAsync(100);
+    expect(target.value).toBe('other');
+    say('other');
+    stop();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(target.value).toBe('');
   });
 });

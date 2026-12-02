@@ -1,5 +1,5 @@
 import { batch, computed, defineWidget, effect, signal, tags, untracked } from 'ecmact';
-import { widgetCss } from '@site/widgets/kit';
+import { announcer, widgetCss } from '@site/widgets/kit';
 
 const { button, div, input, p, span } = tags;
 
@@ -86,7 +86,7 @@ export const parseAnswer = (value: string | null | undefined) => {
  * letter that is typed as right (yellow) or wrong (rose, with a text for a screen reader); it never shows the right
  * letter of a wrong one. Reveal fills the answer in and locks the cells; that is not a solution.
  * Attributes: `clue` (the text of the clue), `answer` (its letters; at most eight, anything else is dropped; `PEAR`
- * when none is left). A change of either starts again.
+ * when none is left). A change of either starts again. A message that repeats, such as the same result of Check twice, is announced again.
  * Event: `solved` with `{ answer }`, when the typed word becomes the answer; again only if it stops being right and
  * becomes right again.
  * Custom properties: `--w-bg`, `--w-fg`, `--w-accent`, `--w-on-accent`, `--w-cell`, `--w-wrong`, `--w-font`.
@@ -103,18 +103,31 @@ export const defineClueBox = () =>
       const note = signal('');
       const solved = signal(false);
       const shown = signal(false);
+      const speech = announcer(note);
+      /**
+       * Names what the cells are set against: a change of the answer or of the clue starts again.
+       *
+       * @returns The text.
+       */
+      const snapshot = () => `${props.clue}|${answer.value}`;
       effect(() => {
-        const letters = answer.value.length;
+        snapshot();
         untracked(() => {
+          const letters = answer.peek().length;
           batch(() => {
             typed.value = Array.from({ length: letters }, () => '');
             marks.value = Array.from({ length: letters }, (): Mark => '');
-            note.value = '';
             solved.value = false;
             shown.value = false;
           });
+          speech.say('');
         });
       });
+      effect(() =>
+        untracked(() => () => {
+          speech.stop();
+        }),
+      );
       /**
        * Lists the letters of the answer, one for each cell.
        *
@@ -144,12 +157,12 @@ export const defineClueBox = () =>
         const was = solved.peek();
         batch(() => {
           typed.value = next;
-          note.value = right ? 'Solved.' : '';
           solved.value = right;
           marks.value = right
             ? next.map((): Mark => 'good')
             : marks.peek().map((old, place): Mark => (was || place === index ? '' : old));
         });
+        speech.say(right ? 'Solved.' : '');
         if (right && !was) emit('solved', { answer: answer.peek() });
       };
       /**
@@ -161,6 +174,7 @@ export const defineClueBox = () =>
       const keys = (index: number) => (event: KeyboardEvent) => {
         const cell = event.currentTarget as HTMLInputElement;
         const { key } = event;
+        if (event.isComposing || key === 'Process') return;
         if (event.ctrlKey || event.metaKey || event.altKey) return;
         const moves: Record<string, number> = {
           ArrowLeft: index - 1,
@@ -188,25 +202,49 @@ export const defineClueBox = () =>
         }
       };
       /**
-       * Takes a letter that came in as text, as a phone keyboard or a paste sends it: the last letter of what is in the
-       * cell. The cell shows only what is kept.
+       * Takes the last letter of a text that came into a cell, and shows in the cell only what is kept. An empty text
+       * clears the cell.
        *
        * @param index - The cell.
-       * @returns The handler.
+       * @param cell - Its input.
+       * @param text - What came in.
        */
-      const typedIn = (index: number) => (event: Event) => {
-        const cell = event.currentTarget as HTMLInputElement;
-        const letter = [...cell.value].reverse().find((char) => isLetter(char));
-        if (!shown.peek() && (letter !== undefined || cell.value === '')) {
+      const take = (index: number, cell: HTMLInputElement, text: string) => {
+        const letter = [...text].reverse().find((char) => isLetter(char));
+        if (!shown.peek() && (letter !== undefined || text === '')) {
           put(index, letter === undefined ? '' : letter.toLocaleUpperCase());
           if (letter !== undefined) go(cell, index + 1);
         }
         cell.value = typed.peek()[index] as string;
       };
+      /**
+       * Takes a letter that came in as text, as a phone keyboard or a paste sends it. Text that an input method is
+       * still composing is left alone until the composition ends.
+       *
+       * @param index - The cell.
+       * @returns The handler.
+       */
+      const typedIn = (index: number) => (event: Event) => {
+        if ((event as InputEvent).isComposing) return;
+        const cell = event.currentTarget as HTMLInputElement;
+        take(index, cell, cell.value);
+      };
+      /**
+       * Takes the letter that an input method has composed, when the composition ends; a cancelled one changes nothing.
+       *
+       * @param index - The cell.
+       * @returns The handler.
+       */
+      const composed = (index: number) => (event: Event) => {
+        const cell = event.currentTarget as HTMLInputElement;
+        const { data } = event as CompositionEvent;
+        if (data === '') cell.value = typed.peek()[index] as string;
+        else take(index, cell, data);
+      };
       /** Marks each typed letter as right or wrong, and says which are wrong and not what they should be. */
       const check = () => {
         if (solved.peek()) {
-          note.value = 'Solved.';
+          speech.say('Solved.');
           return;
         }
         const want = wanted();
@@ -216,22 +254,26 @@ export const defineClueBox = () =>
         });
         const wrong = next.flatMap((mark, place) => (mark === 'wrong' ? [place + 1] : []));
         const filled = typed.peek().filter((letter) => letter !== '').length;
-        batch(() => {
-          marks.value = next;
-          if (filled === 0) note.value = 'Type a letter first.';
-          else if (wrong.length === 1) note.value = `Letter ${wrong[0]} is wrong.`;
-          else if (wrong.length > 1) note.value = `Letters ${wrong.join(', ')} are wrong.`;
-          else note.value = `${filled} of ${want.length} letters filled, none wrong so far.`;
-        });
+        marks.value = next;
+        if (filled === 0) speech.say('Type a letter first.');
+        else if (wrong.length === 1) speech.say(`Letter ${wrong[0]} is wrong.`);
+        else if (wrong.length > 1) speech.say(`Letters ${wrong.join(', ')} are wrong.`);
+        else speech.say(`${filled} of ${want.length} letters filled, none wrong so far.`);
       };
-      /** Fills the answer in and locks the cells. */
-      const showAnswer = () => {
+      /**
+       * Fills the answer in and locks the cells. The buttons go away, so the focus moves to the first cell.
+       *
+       * @param event - The press of the Reveal button.
+       */
+      const showAnswer = (event: Event) => {
+        const root = (event.currentTarget as HTMLElement).getRootNode() as ShadowRoot;
         batch(() => {
           typed.value = wanted();
           marks.value = wanted().map((): Mark => 'good');
-          note.value = 'The answer is shown.';
           shown.value = true;
         });
+        speech.say('The answer is shown.');
+        root.querySelector<HTMLInputElement>('.cells input')?.focus();
       };
       /**
        * Makes the cell of a letter.
@@ -259,6 +301,7 @@ export const defineClueBox = () =>
           style: { '--i': index },
           onkeydown: keys(index),
           oninput: typedIn(index),
+          oncompositionend: composed(index),
         });
       const count = computed(() => answer.value.length);
       const kicker = computed(

@@ -1,5 +1,5 @@
 import { batch, computed, defineWidget, each, effect, signal, tags, untracked } from 'ecmact';
-import { readNumber, widgetCss } from '@site/widgets/kit';
+import { announcer, readNumber, widgetCss } from '@site/widgets/kit';
 
 const { b, button, div, i, span } = tags;
 
@@ -131,8 +131,9 @@ interface Mark {
 /**
  * Registers `<morse-key>`: one wide telegraph key. Hold it with the pointer or the Space key: a short press is a dot,
  * a long one a dash, and a pause turns the marks into a letter. A pattern that is no letter shows as `?`. The press
- * ends when the pointer leaves the key, when the pointer is cancelled and when the key loses the focus; a key repeat
- * while the key is held is ignored.
+ * ends when the pointer that started it is released, leaves the key or is cancelled, when the Space key that started
+ * it is released, and when the key loses the focus; another pointer, or the other kind of input, does not end it. A
+ * key repeat is ignored. A letter said twice in a row is announced twice.
  * Attribute: `wpm` (the speed in words a minute, from 1 to 40; `12` when missing or malformed).
  * Event: `letter` with `{ pattern, letter, message }`, when a letter is done (`letter` is `?` for an unknown pattern).
  * Custom properties: `--w-bg`, `--w-fg`, `--w-key`, `--w-on-key`, `--w-accent`, `--w-font`.
@@ -155,6 +156,9 @@ export const defineMorseKey = () =>
       const spoken = signal('');
       const held = signal(false);
       const long = signal(false);
+      const speech = announcer(spoken);
+      /** What started the press that is running: the Space key, or the id of a pointer. */
+      let source: 'key' | number | undefined;
       let counter = 0;
       let pressedAt = 0;
       let holdTimer: ReturnType<typeof setTimeout> | undefined;
@@ -163,6 +167,7 @@ export const defineMorseKey = () =>
         untracked(() => () => {
           clearTimeout(holdTimer);
           clearTimeout(gapTimer);
+          speech.stop();
         }),
       );
       /** Turns the marks of the letter into the letter, and says so. */
@@ -173,15 +178,22 @@ export const defineMorseKey = () =>
         batch(() => {
           pattern.value = '';
           message.value = next;
-          spoken.value = letter
-            ? `Letter ${letter}`
-            : `Unknown pattern: ${[...marks].map((mark) => (mark === '.' ? 'dot' : 'dash')).join(' ')}`;
         });
+        speech.say(
+          letter
+            ? `Letter ${letter}`
+            : `Unknown pattern: ${[...marks].map((mark) => (mark === '.' ? 'dot' : 'dash')).join(' ')}`,
+        );
         emit('letter', { pattern: marks, letter: letter || '?', message: next });
       };
-      /** Starts a press, unless the key is already held. */
-      const begin = () => {
+      /**
+       * Starts a press, unless the key is already held.
+       *
+       * @param from - What starts it: the Space key or the id of a pointer.
+       */
+      const begin = (from: 'key' | number) => {
         if (held.peek()) return;
+        source = from;
         clearTimeout(gapTimer);
         pressedAt = Date.now();
         batch(() => {
@@ -195,9 +207,14 @@ export const defineMorseKey = () =>
           2 * unitMs(speed()),
         );
       };
-      /** Ends the press that is running: a dot or a dash, and the pause that may end the letter. */
-      const end = () => {
-        if (!held.peek()) return;
+      /**
+       * Ends the press that is running: a dot or a dash, and the pause that may end the letter.
+       *
+       * @param from - What ends it; a press is ended only by what started it. With none (the key lost the focus) any
+       * press ends.
+       */
+      const end = (from?: 'key' | number) => {
+        if (!held.peek() || (from !== undefined && from !== source)) return;
         clearTimeout(holdTimer);
         const dash = Date.now() - pressedAt >= 2 * unitMs(speed());
         counter += 1;
@@ -218,7 +235,19 @@ export const defineMorseKey = () =>
        * @param event - The pointer press.
        */
       const press = (event: PointerEvent) => {
-        if (event.button === 0) begin();
+        if (event.button === 0) begin(event.pointerId);
+      };
+      /**
+       * Ends the press that this pointer started.
+       *
+       * @param event - The release, the leave or the cancel of a pointer.
+       */
+      const lift = (event: PointerEvent) => {
+        end(event.pointerId);
+      };
+      /** Ends the press whatever started it: the key lost the focus. */
+      const blur = () => {
+        end();
       };
       /**
        * Starts a press from the Space key, once; the repeats of a held key are swallowed.
@@ -228,7 +257,7 @@ export const defineMorseKey = () =>
       const down = (event: KeyboardEvent) => {
         if (event.key !== ' ') return;
         event.preventDefault();
-        if (!event.repeat) begin();
+        if (!event.repeat) begin('key');
       };
       /**
        * Ends the press that the Space key started.
@@ -238,7 +267,7 @@ export const defineMorseKey = () =>
       const up = (event: KeyboardEvent) => {
         if (event.key !== ' ') return;
         event.preventDefault();
-        end();
+        end('key');
       };
       /**
        * Stops the menu that a long touch opens, which would end the press.
@@ -288,10 +317,10 @@ export const defineMorseKey = () =>
             class: keyClass,
             'aria-describedby': 'hint',
             onpointerdown: press,
-            onpointerup: end,
-            onpointerleave: end,
-            onpointercancel: end,
-            onblur: end,
+            onpointerup: lift,
+            onpointerleave: lift,
+            onpointercancel: lift,
+            onblur: blur,
             onkeydown: down,
             onkeyup: up,
             oncontextmenu: noMenu,
