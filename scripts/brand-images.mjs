@@ -5,7 +5,7 @@ import { brand } from '../packages/site/src/lib/brand.ts';
 
 /**
  * Renders the brand images from the geometry in `packages/site/src/lib/brand.ts`: the lockup, the mark, the social
- * card and the favicon. Run it with `npm run brand:images` after the geometry changes.
+ * card and the favicons (the site's and the starter's). Run it with `npm run brand:images` after the geometry changes.
  */
 const root = fileURLToPath(new URL('..', import.meta.url));
 const ink = '#141414';
@@ -62,6 +62,7 @@ for (const dir of ['public', 'packages/site/public'])
   await render(lockup(gray), width, height, `${dir}/ecmact-logo.png`);
 await render(mark(ink, paper), 256, 256, 'public/ecmact-mark.png');
 await render(mark(ink, paper), 256, 256, 'packages/site/public/favicon.png');
+await render(mark(ink, paper), 256, 256, 'packages/create-ecmact/template/base/public/favicon.png');
 await render(
   `<div style="width:1024px;height:1024px;display:grid;place-items:center;background:${ink}"><div style="width:800px">${lockup(paper)}</div></div>`.replace(
     '<svg ',

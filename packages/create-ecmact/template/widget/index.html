@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f4f8ff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b1726" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <title>{{name}}</title>
     <style>
@@ -16,9 +16,32 @@
         font-family: var(--font);
         color: var(--text);
       }
+      main > h1,
+      main > p {
+        text-align: center;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(1.8rem, 6vw, 2.6rem);
+        letter-spacing: -0.05em;
+      }
+      pre,
+      code {
+        font-family: var(--mono);
+        font-size: 0.85rem;
+      }
+      pre {
+        margin: 0;
+        padding: 0.8rem 1rem;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        text-align: left;
+        overflow-x: auto;
+        max-width: 100%;
+      }
       .themed {
-        --widget-accent: #d6336c;
-        --widget-radius: 4px;
+        --widget-accent: #8a3b12;
+        --widget-radius: 2px;
       }
     </style>
   </head>

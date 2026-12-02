@@ -44,7 +44,6 @@ describe('scaffold', () => {
       'package.json',
       'public/favicon.png',
       'src/app.ts',
-      'src/assets/ecmact-logo.png',
       'src/components/counter.test.ts',
       'src/components/counter.ts',
       'src/components/logo.ts',
@@ -98,7 +97,7 @@ describe('scaffold', () => {
     expect(pkg.name).toBe('my-app');
     expect(await read('vite.config.ts')).toContain('tailwindcss()');
     expect(await read('src/setup.ts')).toContain("from './tailwind.css?inline'");
-    expect(await read('src/components/counter.ts')).toContain('rounded-xl');
+    expect(await read('src/components/counter.ts')).toContain('bg-[var(--primary)]');
   });
 
   it('writes the same files with and without tailwind apart from the additions', async () => {
@@ -150,12 +149,9 @@ describe('scaffold the widget template', () => {
     expect(files).toContain('src/widget.test.ts');
     expect(files).toContain('vite.widget.config.ts');
     expect(files).toContain('index.html');
-    [
-      'src/app.ts',
-      'src/setup.ts',
-      'src/components/counter.ts',
-      'src/assets/ecmact-logo.png',
-    ].forEach((file) => expect(files).not.toContain(file));
+    ['src/app.ts', 'src/setup.ts', 'src/components/counter.ts'].forEach((file) =>
+      expect(files).not.toContain(file),
+    );
     expect(files).not.toContain('_remove');
   });
 

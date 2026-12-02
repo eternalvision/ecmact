@@ -6,15 +6,15 @@ const css = `
   :host {
     display: block;
     max-width: 20rem;
-    font-family: var(--widget-font, system-ui, sans-serif);
-    color: var(--widget-text, #0d2342);
+    font-family: var(--widget-font, Geist, ui-sans-serif, system-ui, sans-serif);
+    color: var(--widget-text, #141414);
   }
   .card {
     display: grid;
     gap: 0.9rem;
     padding: 1.25rem;
-    border: 1px solid var(--widget-border, #cddff7);
-    border-radius: var(--widget-radius, 16px);
+    border: 1px solid var(--widget-border, #d7d7d7);
+    border-radius: var(--widget-radius, 6px);
     background: var(--widget-bg, #ffffff);
   }
   h3 {
@@ -30,8 +30,8 @@ const css = `
   .step {
     width: 2.2rem;
     height: 2.2rem;
-    border: 1px solid var(--widget-border, #cddff7);
-    border-radius: 10px;
+    border: 1px solid var(--widget-border, #d7d7d7);
+    border-radius: 4px;
     background: transparent;
     color: inherit;
     font: inherit;
@@ -45,8 +45,8 @@ const css = `
   .add {
     padding: 0.7rem 1rem;
     border: 0;
-    border-radius: 12px;
-    background: var(--widget-accent, #1665e0);
+    border-radius: 4px;
+    background: var(--widget-accent, #141414);
     color: #ffffff;
     font: inherit;
     font-weight: 600;
@@ -54,7 +54,7 @@ const css = `
   }
   .add:focus-visible,
   .step:focus-visible {
-    outline: 2px solid var(--widget-accent, #1665e0);
+    outline: 2px solid var(--widget-accent, #141414);
     outline-offset: 2px;
   }
 `;

@@ -2,25 +2,24 @@ import { em, signal, tags } from 'ecmact';
 
 const counterCss = `
   button {
-    padding: 0.7rem 1.4rem;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--surface);
-    color: var(--text);
+    padding: 0.65rem 1.1rem;
+    border: 0;
+    border-radius: 4px;
+    background: var(--primary);
+    color: var(--on-primary);
     font: inherit;
-    font-weight: 600;
+    font-weight: 500;
+    line-height: 1.2;
     cursor: pointer;
-    transition: border-color 0.2s, background 0.2s, transform 0.05s;
   }
   button:hover {
-    border-color: var(--primary);
-    background: var(--surface-hover);
+    background: var(--primary-hover);
   }
   button:active {
     transform: translateY(1px);
   }
   button:focus-visible {
-    outline: 2px solid var(--primary-bright);
+    outline: 2px solid var(--focus);
     outline-offset: 3px;
   }
 `;

@@ -1,1 +1,12 @@
 @import 'tailwindcss';
+
+@theme {
+  --font-sans: var(--font);
+  --font-mono: var(--mono);
+}
+
+@layer base {
+  :host {
+    line-height: inherit;
+  }
+}
