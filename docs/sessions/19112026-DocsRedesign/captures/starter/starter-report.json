@@ -1,0 +1,602 @@
+[
+  {
+    "name": "plain",
+    "width": 360,
+    "scheme": "light",
+    "file": "plain-360-light.png",
+    "foreignRequests": [],
+    "overflowX": false,
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "h1FontFamily": "Geist, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "h1LineHeight": "32.928px",
+    "buttonFontFamily": "Geist, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "buttonFontSize": "16px",
+    "buttonLineHeight": "19.2px",
+    "tabStops": [
+      {
+        "path": "em-app > em-counter > button",
+        "label": "count is 0",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "Documentation",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "Examples",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "Widgets",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "GitHub",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "3px"
+      }
+    ]
+  },
+  {
+    "name": "plain",
+    "width": 360,
+    "scheme": "dark",
+    "file": "plain-360-dark.png",
+    "foreignRequests": [],
+    "overflowX": false,
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "h1FontFamily": "Geist, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "h1LineHeight": "32.928px",
+    "buttonFontFamily": "Geist, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "buttonFontSize": "16px",
+    "buttonLineHeight": "19.2px",
+    "tabStops": [
+      {
+        "path": "em-app > em-counter > button",
+        "label": "count is 0",
+        "outline": "2px solid rgb(255, 255, 255)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "Documentation",
+        "outline": "2px solid rgb(255, 255, 255)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "Examples",
+        "outline": "2px solid rgb(255, 255, 255)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "Widgets",
+        "outline": "2px solid rgb(255, 255, 255)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "GitHub",
+        "outline": "2px solid rgb(255, 255, 255)",
+        "offset": "3px"
+      }
+    ]
+  },
+  {
+    "name": "plain",
+    "width": 1280,
+    "scheme": "light",
+    "file": "plain-1280-light.png",
+    "foreignRequests": [],
+    "overflowX": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "h1FontFamily": "Geist, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "h1LineHeight": "56.448px",
+    "buttonFontFamily": "Geist, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "buttonFontSize": "16px",
+    "buttonLineHeight": "19.2px",
+    "tabStops": [
+      {
+        "path": "em-app > em-counter > button",
+        "label": "count is 0",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "Documentation",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "Examples",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "Widgets",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "GitHub",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "3px"
+      }
+    ]
+  },
+  {
+    "name": "plain",
+    "width": 1280,
+    "scheme": "dark",
+    "file": "plain-1280-dark.png",
+    "foreignRequests": [],
+    "overflowX": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "h1FontFamily": "Geist, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "h1LineHeight": "56.448px",
+    "buttonFontFamily": "Geist, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "buttonFontSize": "16px",
+    "buttonLineHeight": "19.2px",
+    "tabStops": [
+      {
+        "path": "em-app > em-counter > button",
+        "label": "count is 0",
+        "outline": "2px solid rgb(255, 255, 255)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "Documentation",
+        "outline": "2px solid rgb(255, 255, 255)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "Examples",
+        "outline": "2px solid rgb(255, 255, 255)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "Widgets",
+        "outline": "2px solid rgb(255, 255, 255)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "GitHub",
+        "outline": "2px solid rgb(255, 255, 255)",
+        "offset": "3px"
+      }
+    ]
+  },
+  {
+    "name": "tailwind",
+    "width": 360,
+    "scheme": "light",
+    "file": "tailwind-360-light.png",
+    "foreignRequests": [],
+    "overflowX": false,
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "h1FontFamily": "Geist, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "h1LineHeight": "32.928px",
+    "buttonFontFamily": "Geist, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "buttonFontSize": "16px",
+    "buttonLineHeight": "19.2px",
+    "tabStops": [
+      {
+        "path": "em-app > em-counter > button",
+        "label": "count is 0",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "Documentation",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "Examples",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "Widgets",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "GitHub",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "3px"
+      }
+    ]
+  },
+  {
+    "name": "tailwind",
+    "width": 360,
+    "scheme": "dark",
+    "file": "tailwind-360-dark.png",
+    "foreignRequests": [],
+    "overflowX": false,
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "h1FontFamily": "Geist, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "h1LineHeight": "32.928px",
+    "buttonFontFamily": "Geist, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "buttonFontSize": "16px",
+    "buttonLineHeight": "19.2px",
+    "tabStops": [
+      {
+        "path": "em-app > em-counter > button",
+        "label": "count is 0",
+        "outline": "2px solid rgb(255, 255, 255)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "Documentation",
+        "outline": "2px solid rgb(255, 255, 255)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "Examples",
+        "outline": "2px solid rgb(255, 255, 255)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "Widgets",
+        "outline": "2px solid rgb(255, 255, 255)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "GitHub",
+        "outline": "2px solid rgb(255, 255, 255)",
+        "offset": "3px"
+      }
+    ]
+  },
+  {
+    "name": "tailwind",
+    "width": 1280,
+    "scheme": "light",
+    "file": "tailwind-1280-light.png",
+    "foreignRequests": [],
+    "overflowX": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "h1FontFamily": "Geist, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "h1LineHeight": "56.448px",
+    "buttonFontFamily": "Geist, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "buttonFontSize": "16px",
+    "buttonLineHeight": "19.2px",
+    "tabStops": [
+      {
+        "path": "em-app > em-counter > button",
+        "label": "count is 0",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "Documentation",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "Examples",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "Widgets",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "GitHub",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "3px"
+      }
+    ]
+  },
+  {
+    "name": "tailwind",
+    "width": 1280,
+    "scheme": "dark",
+    "file": "tailwind-1280-dark.png",
+    "foreignRequests": [],
+    "overflowX": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "h1FontFamily": "Geist, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "h1LineHeight": "56.448px",
+    "buttonFontFamily": "Geist, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "buttonFontSize": "16px",
+    "buttonLineHeight": "19.2px",
+    "tabStops": [
+      {
+        "path": "em-app > em-counter > button",
+        "label": "count is 0",
+        "outline": "2px solid rgb(255, 255, 255)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "Documentation",
+        "outline": "2px solid rgb(255, 255, 255)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "Examples",
+        "outline": "2px solid rgb(255, 255, 255)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "Widgets",
+        "outline": "2px solid rgb(255, 255, 255)",
+        "offset": "3px"
+      },
+      {
+        "path": "em-app > a",
+        "label": "GitHub",
+        "outline": "2px solid rgb(255, 255, 255)",
+        "offset": "3px"
+      }
+    ]
+  },
+  {
+    "name": "widget",
+    "width": 360,
+    "scheme": "light",
+    "file": "widget-360-light.png",
+    "foreignRequests": [],
+    "overflowX": false,
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "h1FontFamily": "Geist, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "h1LineHeight": "44.64px",
+    "buttonFontFamily": "Geist, ui-sans-serif, system-ui, sans-serif",
+    "buttonFontSize": "16px",
+    "buttonLineHeight": "24.8px",
+    "tabStops": [
+      {
+        "path": "price-widget > button",
+        "label": "-",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "2px"
+      },
+      {
+        "path": "price-widget > button",
+        "label": "+",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "2px"
+      },
+      {
+        "path": "price-widget > button",
+        "label": "Add to cart",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "2px"
+      },
+      {
+        "path": "price-widget > button",
+        "label": "-",
+        "outline": "2px solid rgb(138, 59, 18)",
+        "offset": "2px"
+      },
+      {
+        "path": "price-widget > button",
+        "label": "+",
+        "outline": "2px solid rgb(138, 59, 18)",
+        "offset": "2px"
+      },
+      {
+        "path": "price-widget > button",
+        "label": "Add to cart",
+        "outline": "2px solid rgb(138, 59, 18)",
+        "offset": "2px"
+      },
+      {
+        "path": "pre",
+        "label": "<script src=\"price-widget.js\"></script>\n",
+        "outline": "1px auto rgb(0, 95, 204)",
+        "offset": "0px"
+      }
+    ]
+  },
+  {
+    "name": "widget",
+    "width": 360,
+    "scheme": "dark",
+    "file": "widget-360-dark.png",
+    "foreignRequests": [],
+    "overflowX": false,
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "h1FontFamily": "Geist, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "h1LineHeight": "44.64px",
+    "buttonFontFamily": "Geist, ui-sans-serif, system-ui, sans-serif",
+    "buttonFontSize": "16px",
+    "buttonLineHeight": "24.8px",
+    "tabStops": [
+      {
+        "path": "price-widget > button",
+        "label": "-",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "2px"
+      },
+      {
+        "path": "price-widget > button",
+        "label": "+",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "2px"
+      },
+      {
+        "path": "price-widget > button",
+        "label": "Add to cart",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "2px"
+      },
+      {
+        "path": "price-widget > button",
+        "label": "-",
+        "outline": "2px solid rgb(138, 59, 18)",
+        "offset": "2px"
+      },
+      {
+        "path": "price-widget > button",
+        "label": "+",
+        "outline": "2px solid rgb(138, 59, 18)",
+        "offset": "2px"
+      },
+      {
+        "path": "price-widget > button",
+        "label": "Add to cart",
+        "outline": "2px solid rgb(138, 59, 18)",
+        "offset": "2px"
+      },
+      {
+        "path": "pre",
+        "label": "<script src=\"price-widget.js\"></script>\n",
+        "outline": "1px auto rgb(153, 200, 255)",
+        "offset": "0px"
+      }
+    ]
+  },
+  {
+    "name": "widget",
+    "width": 1280,
+    "scheme": "light",
+    "file": "widget-1280-light.png",
+    "foreignRequests": [],
+    "overflowX": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "h1FontFamily": "Geist, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "h1LineHeight": "64.48px",
+    "buttonFontFamily": "Geist, ui-sans-serif, system-ui, sans-serif",
+    "buttonFontSize": "16px",
+    "buttonLineHeight": "24.8px",
+    "tabStops": [
+      {
+        "path": "price-widget > button",
+        "label": "-",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "2px"
+      },
+      {
+        "path": "price-widget > button",
+        "label": "+",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "2px"
+      },
+      {
+        "path": "price-widget > button",
+        "label": "Add to cart",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "2px"
+      },
+      {
+        "path": "price-widget > button",
+        "label": "-",
+        "outline": "2px solid rgb(138, 59, 18)",
+        "offset": "2px"
+      },
+      {
+        "path": "price-widget > button",
+        "label": "+",
+        "outline": "2px solid rgb(138, 59, 18)",
+        "offset": "2px"
+      },
+      {
+        "path": "price-widget > button",
+        "label": "Add to cart",
+        "outline": "2px solid rgb(138, 59, 18)",
+        "offset": "2px"
+      }
+    ]
+  },
+  {
+    "name": "widget",
+    "width": 1280,
+    "scheme": "dark",
+    "file": "widget-1280-dark.png",
+    "foreignRequests": [],
+    "overflowX": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "h1FontFamily": "Geist, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "h1LineHeight": "64.48px",
+    "buttonFontFamily": "Geist, ui-sans-serif, system-ui, sans-serif",
+    "buttonFontSize": "16px",
+    "buttonLineHeight": "24.8px",
+    "tabStops": [
+      {
+        "path": "price-widget > button",
+        "label": "-",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "2px"
+      },
+      {
+        "path": "price-widget > button",
+        "label": "+",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "2px"
+      },
+      {
+        "path": "price-widget > button",
+        "label": "Add to cart",
+        "outline": "2px solid rgb(20, 20, 20)",
+        "offset": "2px"
+      },
+      {
+        "path": "price-widget > button",
+        "label": "-",
+        "outline": "2px solid rgb(138, 59, 18)",
+        "offset": "2px"
+      },
+      {
+        "path": "price-widget > button",
+        "label": "+",
+        "outline": "2px solid rgb(138, 59, 18)",
+        "offset": "2px"
+      },
+      {
+        "path": "price-widget > button",
+        "label": "Add to cart",
+        "outline": "2px solid rgb(138, 59, 18)",
+        "offset": "2px"
+      }
+    ]
+  }
+]

@@ -34,6 +34,6 @@ For an embeddable custom element instead of an app: `npm create ecmact@latest my
 | `-f, --force`    | Write into a directory that is not empty.                     |
 | `-h, --help`     | Show the options.                                             |
 
-The generated project is a small welcome page in the black and white of the documentation site: the ECMact mark drawn inline, a hint about `src/app.ts`, a counter and a few links, in the light or the dark color scheme of the system. It loads no font and no image, with a test and with Prettier and ESLint configured in detail (`npm run check` runs everything). Requires Node 20.19 or newer.
+The generated project is a small welcome page in the black and white of the documentation site: the ECMact mark drawn inline, a hint about `src/app.ts`, a counter and a few links, in the light or the dark color scheme of the system. The page requests no web font and no image other than its favicon. The project comes with a test and with Prettier and ESLint configured in detail (`npm run check` runs everything). Requires Node 20.19 or newer.
 
 Documentation: https://github.com/eternalvision/ecmact#readme

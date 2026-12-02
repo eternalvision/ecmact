@@ -43,12 +43,17 @@ describe('the starter', () => {
       expect(logo).toContain(path.trim()),
     );
     expect(logo).toContain(`translate(${brand.wordOffset} 0)`);
+    expect(logo).toContain(`d: \`\${brand.block} \${brand.glyph}\`, 'fill-rule': 'evenodd'`);
+    expect(logo).toMatch(
+      /word\.append\(\s*svg\('path', \{ d: brand\.wordFill \}\),\s*svg\('path', \{\s*d: brand\.wordStroke,\s*fill: 'none',\s*stroke: 'currentColor',/,
+    );
     expect(logo).toContain(`'0 0 ${brand.lockupWidth} ${brand.height}'`);
     expect(logo).toContain(`'stroke-width': '${brand.strokeWidth}'`);
   });
 
   it('ships the mark as its favicon, rendered by npm run brand:images', () => {
     expect(pngSize(`${template}/public/favicon.png`)).toEqual([256, 256]);
+    expect(read(`${template}/public/favicon.png`)).toEqual(read('../../public/favicon.png'));
   });
 });
 
