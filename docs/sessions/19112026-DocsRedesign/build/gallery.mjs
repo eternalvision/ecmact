@@ -24,10 +24,10 @@ const former = {
   'countdown-timer': 'proof-clock',
 };
 const hosts = {
-  cafe: ['proof-clock', 'row-counter', 'moon-dial'],
-  terminal: ['feed-lamp', 'moon-dial'],
-  zine: ['print-quote', 'proof-clock'],
-  kids: ['row-counter', 'feed-lamp', 'print-quote'],
+  cafe: ['proof-clock', 'row-counter', 'clue-box', 'moon-dial'],
+  terminal: ['feed-lamp', 'morse-key', 'fret-map', 'moon-dial'],
+  zine: ['print-quote', 'proof-clock', 'clue-box', 'morse-key'],
+  kids: ['row-counter', 'fret-map', 'feed-lamp', 'print-quote'],
 };
 let bad = 0;
 const check = (name, ok, extra = '') => {
@@ -185,13 +185,12 @@ for (const eng of engines) {
       // feed-lamp: End and the arrows move the tabs, and the feed follows
       const kids = frameOf('kids');
       await focusIn(kids, 'feed-lamp', '[role=tab][aria-selected="true"]');
-      const before = await read(kids, 'feed-lamp', '.state');
       await page.keyboard.press('End');
       await kids.waitForFunction(
-        (previous) =>
-          document.querySelector('feed-lamp').shadowRoot.querySelector('.state').textContent !==
-          previous,
-        before,
+        () =>
+          document.querySelector('feed-lamp').shadowRoot.querySelector('.state').textContent ===
+          'Not a feed',
+        null,
         { timeout: 5000 },
       );
       const last = await read(kids, 'feed-lamp', '.state');
@@ -217,6 +216,33 @@ for (const eng of engines) {
         temp0 === '24 °C' && temp1 === '25 °C',
         `${temp0} -> ${temp1}`,
       );
+      // clue-box: real keys fill the cells, the right word solves it, and the status says so
+      await focusIn(cafe, 'clue-box', '.cells input');
+      await page.keyboard.type('doxgh');
+      const wrongWord = await read(cafe, 'clue-box', '.by');
+      check(
+        `${eng} clue-box takes typed letters, and a word that is not the answer is not solved`,
+        wrongWord === 'Set by the host page through two attributes.',
+        wrongWord,
+      );
+      await focusIn(cafe, 'clue-box', '.cells input');
+      await page.keyboard.type('dough');
+      const solvedWord = await read(cafe, 'clue-box', '.by');
+      check(`${eng} clue-box is solved by the right word`, solvedWord === 'Solved.', solvedWord);
+      // morse-key: Space held is a dash, a pause turns it into a letter
+      const terminal = frameOf('terminal');
+      await focusIn(terminal, 'morse-key', '.key');
+      await page.keyboard.down('Space');
+      await page.waitForTimeout(350);
+      await page.keyboard.up('Space');
+      await page.waitForTimeout(500);
+      const letter = await read(terminal, 'morse-key', '.out');
+      check(`${eng} morse-key sends T for a long Space`, letter === 'T', letter);
+      // fret-map: a key chip pressed by the keyboard moves the marks
+      await focusIn(terminal, 'fret-map', '.keys button:nth-child(3)');
+      await page.keyboard.press('Enter');
+      const title = await read(terminal, 'fret-map', '.head b');
+      check(`${eng} fret-map moves to D by its chip`, title === 'D blues', title);
     }
     check(
       `${eng} ${width} no request to another origin`,

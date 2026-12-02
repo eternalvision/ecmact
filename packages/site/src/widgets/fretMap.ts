@@ -6,7 +6,7 @@ const { b, button, div, i, label, option, select, span } = tags;
 const css = `
   :host {
     display: block;
-    max-width: 26rem;
+    max-width: 21.25rem;
     font-family: var(--w-font, Futura, 'Century Gothic', 'Avenir Next', Avenir, 'URW Gothic', sans-serif);
   }
   .card {
@@ -35,10 +35,13 @@ const css = `
   }
   .scale { position: relative; display: inline-flex; align-items: center; }
   .scale select {
-    box-sizing: border-box; height: 34px; padding: 0 30px 0 14px; border: 0; border-radius: 12px; background: var(--tint); color: var(--w-accent, #3b2bff);
+    box-sizing: border-box; height: 34px; padding: 0 30px 0 12px; border: 2px solid var(--w-accent, #3b2bff); border-radius: 12px; background: var(--tint); color: var(--w-accent, #3b2bff);
     font: inherit; font-size: 15px; font-weight: 700; appearance: none; -webkit-appearance: none; cursor: pointer;
   }
-  .scale::after { content: '▾'; position: absolute; inset-inline-end: 11px; color: var(--w-accent, #3b2bff); pointer-events: none; }
+  .scale::after {
+    content: ''; position: absolute; inset-inline-end: 13px; top: calc(50% - 6px); width: 6px; height: 6px; pointer-events: none;
+    border: solid var(--w-accent, #3b2bff); border-width: 0 2px 2px 0; transform: rotate(45deg);
+  }
   .board {
     display: grid; grid-template-columns: 16px repeat(9, minmax(0, 1fr)); padding: 6px 4px 6px 6px; border-radius: 12px; background: var(--plain);
   }

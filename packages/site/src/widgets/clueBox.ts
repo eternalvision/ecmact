@@ -6,11 +6,12 @@ const { button, div, input, p, span } = tags;
 const css = `
   :host {
     display: block;
-    max-width: 22rem;
+    max-width: 21.25rem;
     font-family: var(--w-font, Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif);
   }
   .box {
     --muted: color-mix(in srgb, var(--w-fg, #fafafa) 62%, var(--w-bg, #18181b));
+    --ring: color-mix(in srgb, var(--w-fg, #fafafa) 45%, var(--w-bg, #18181b));
     box-sizing: border-box;
     padding: 20px 20px 22px;
     border-radius: 10px;
@@ -25,8 +26,9 @@ const css = `
     box-sizing: border-box; width: 100%; aspect-ratio: 1; min-width: 0; padding: 0; border: 0; border-radius: 8px;
     background: var(--w-cell, #2a2a2e); color: var(--w-fg, #fafafa); font: inherit; font-size: 32px; font-weight: 700; text-align: center;
     font-size: min(32px, calc(100cqw / var(--n) * 0.5)); caret-color: var(--w-accent, #facc15);
+    box-shadow: inset 0 0 0 2px var(--ring);
   }
-  .cells input.good { background: var(--w-accent, #facc15); color: var(--w-on-accent, #1c1500); }
+  .cells input.good { background: var(--w-accent, #facc15); color: var(--w-on-accent, #1c1500); box-shadow: none; }
   .cells input.wrong { color: var(--w-wrong, #fb7185); box-shadow: inset 0 0 0 3px var(--w-wrong, #fb7185); }
   .acts { display: flex; align-items: center; gap: 18px; margin-top: 20px; }
   .acts button {
@@ -36,11 +38,10 @@ const css = `
   .acts button.reveal {
     padding: 0; background: none; color: var(--w-fg, #fafafa); font-weight: 400; font-style: italic; text-decoration: underline; text-underline-offset: 4px;
   }
-  .acts button:disabled { opacity: 0.55; cursor: default; }
   .by { margin: 16px 0 0; font-size: 14px; font-style: italic; color: var(--muted); }
   input:focus-visible, button:focus-visible { outline: 3px solid var(--w-accent, #facc15); outline-offset: 3px; }
   @media (prefers-reduced-motion: no-preference) {
-    .cells input.good { animation: flip 0.5s ease-out both; animation-delay: calc(var(--i) * 80ms); }
+    .cells input.good { animation: flip 0.3s ease-out both; animation-delay: calc(var(--i) * 40ms); }
     @keyframes flip { from { transform: rotateX(90deg); } }
     .cells input.wrong { animation: shake 0.32s ease-in-out; }
     @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
@@ -49,8 +50,8 @@ const css = `
 
 /** The answer when the attribute holds no letter. */
 const defaultAnswer = 'PEAR';
-/** The most letters of an answer. */
-const mostLetters = 12;
+/** The most letters of an answer: more would leave cells under 24 px at 360 px. */
+const mostLetters = 8;
 /** What the line under the buttons says until something has happened. */
 const idle = 'Set by the host page through two attributes.';
 
@@ -69,7 +70,7 @@ const isLetter = (char: string) => /^\p{L}$/u.test(char);
  * Reads the answer: its letters in capitals, whatever the script, with spaces, digits and marks left out.
  *
  * @param value - The attribute value.
- * @returns At most twelve letters; `PEAR` when the value has none.
+ * @returns At most eight letters; `PEAR` when the value has none.
  */
 export const parseAnswer = (value: string | null | undefined) => {
   const found = [...(value ?? '')].filter((char) => isLetter(char)).join('');
@@ -84,7 +85,7 @@ export const parseAnswer = (value: string | null | undefined) => {
  * goes back. Anything that is no letter is ignored. The right word solves it as soon as it is typed. Check marks each
  * letter that is typed as right (yellow) or wrong (rose, with a text for a screen reader); it never shows the right
  * letter of a wrong one. Reveal fills the answer in and locks the cells; that is not a solution.
- * Attributes: `clue` (the text of the clue), `answer` (its letters; at most twelve, anything else is dropped; `PEAR`
+ * Attributes: `clue` (the text of the clue), `answer` (its letters; at most eight, anything else is dropped; `PEAR`
  * when none is left). A change of either starts again.
  * Event: `solved` with `{ answer }`, when the typed word becomes the answer; again only if it stops being right and
  * becomes right again.
@@ -283,14 +284,13 @@ export const defineClueBox = () =>
             },
             Array.from({ length: count.value }, cell),
           ),
-        div(
-          { class: 'acts' },
-          button({ type: 'button', disabled: shown, onclick: check }, 'Check'),
-          button(
-            { type: 'button', class: 'reveal', disabled: shown, onclick: showAnswer },
-            'Reveal',
+        () =>
+          !shown.value &&
+          div(
+            { class: 'acts' },
+            button({ type: 'button', onclick: check }, 'Check'),
+            button({ type: 'button', class: 'reveal', onclick: showAnswer }, 'Reveal'),
           ),
-        ),
         p({ class: 'by', role: 'status' }, () => note.value || idle),
       );
     },

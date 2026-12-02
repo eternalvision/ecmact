@@ -47,8 +47,8 @@ describe('parseAnswer', () => {
     expect(parseAnswer('груша')).toBe('ГРУША');
   });
 
-  it('holds at most twelve letters', () => {
-    expect(parseAnswer('abcdefghijklmnop')).toBe('ABCDEFGHIJKL');
+  it('holds at most eight letters', () => {
+    expect(parseAnswer('abcdefghijklmnop')).toBe('ABCDEFGH');
   });
 
   it('gives PEAR for a value with no letter in it', () => {
@@ -282,7 +282,7 @@ describe('clue-box', () => {
     expect(letters(root)).toBe('P|E|A|R');
     expect(cells(root).every((cell) => cell.readOnly)).toBe(true);
     expect(status(root)).toBe('The answer is shown.');
-    expect(buttons(root).every((item) => item.disabled)).toBe(true);
+    expect(buttons(root)).toEqual([]);
     cells(root)[0]!.focus();
     press(cells(root)[0]!, 'x');
     press(cells(root)[0]!, 'Backspace');

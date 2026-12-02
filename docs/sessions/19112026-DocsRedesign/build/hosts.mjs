@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import pw from 'playwright';
 import { CONTROLS, SWITCHES, contrast, focusStops, gather } from './measure.mjs';
-import { widgets } from './widgets.mjs';
+import { install, widgets } from './widgets.mjs';
 
 /*
  * Measures the widgets inside the four host pages, under each host's stylesheet and custom-property values
@@ -20,10 +20,10 @@ const OUT = process.env.OUT ?? './out';
 const engines = (process.env.ENGINES ?? 'chromium').split(',');
 const only = process.env.ONLY ? process.env.ONLY.split(',') : null;
 const hosts = {
-  cafe: ['proof-clock', 'row-counter', 'moon-dial'],
-  terminal: ['feed-lamp', 'moon-dial'],
-  zine: ['print-quote', 'proof-clock'],
-  kids: ['row-counter', 'feed-lamp', 'print-quote'],
+  cafe: ['proof-clock', 'row-counter', 'clue-box', 'moon-dial'],
+  terminal: ['feed-lamp', 'morse-key', 'fret-map', 'moon-dial'],
+  zine: ['print-quote', 'proof-clock', 'clue-box', 'morse-key'],
+  kids: ['row-counter', 'fret-map', 'feed-lamp', 'print-quote'],
 };
 
 fs.mkdirSync(OUT, { recursive: true });
@@ -46,7 +46,12 @@ for (const eng of engines) {
       for (const tag of tags)
         for (const st of widgets[tag].states) {
           const page = await ctx.newPage();
+          await install(page);
           await page.goto(`${BASE}/hosts/${host}.html`);
+          await page.waitForFunction(
+            (t) => document.querySelector(t)?.shadowRoot?.childElementCount > 0,
+            tag,
+          );
           await page.waitForTimeout(500);
           const page$ = await page.evaluate((t) => {
             const element = document.querySelector(t);

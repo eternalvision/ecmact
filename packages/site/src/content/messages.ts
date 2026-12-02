@@ -355,7 +355,7 @@ const en: Messages = {
         'A key and a scale together: `a-minor-pentatonic`, `e-blues`, `c-major` or `d-minor`. It wins over `key` and `scale`; an unknown name is ignored. A change of any attribute takes back what the visitor chose.',
       'clue-box.clue': 'The text of the clue. The count of letters is added after it.',
       'clue-box.answer':
-        'The answer: its letters only, in any script, up to twelve; spaces, digits and marks are dropped. A value with no letter counts as `PEAR`. A change starts again.',
+        'The answer: its letters only, in any script, up to eight; spaces, digits and marks are dropped. A value with no letter counts as `PEAR`. A change starts again.',
     },
     events: {
       'print-quote.quote':
@@ -756,7 +756,7 @@ const ru: Messages = {
         'Тональность и лад вместе: `a-minor-pentatonic`, `e-blues`, `c-major` или `d-minor`. Он сильнее `key` и `scale`; неизвестное имя игнорируется. Смена любого атрибута отменяет выбор посетителя.',
       'clue-box.clue': 'Текст подсказки. После него добавляется число букв.',
       'clue-box.answer':
-        'Ответ: только его буквы, любого письма, до двенадцати; пробелы, цифры и знаки отбрасываются. Значение без букв считается `PEAR`. Смена начинает заново.',
+        'Ответ: только его буквы, любого письма, до восьми; пробелы, цифры и знаки отбрасываются. Значение без букв считается `PEAR`. Смена начинает заново.',
     },
     events: {
       'print-quote.quote':

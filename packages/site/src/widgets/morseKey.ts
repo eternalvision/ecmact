@@ -6,7 +6,7 @@ const { b, button, div, i, span } = tags;
 const css = `
   :host {
     display: block;
-    max-width: 22rem;
+    max-width: 21.25rem;
     font-family: var(--w-font, ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace);
   }
   .grape {
