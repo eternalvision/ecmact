@@ -18,7 +18,12 @@ const letters = (root: ShadowRoot) =>
   cells(root)
     .map((cell) => cell.value)
     .join('|');
-const status = (root: ShadowRoot) => root.querySelector('.by')?.textContent;
+const status = (root: ShadowRoot) => root.querySelector('[role="status"]')?.textContent;
+/** The text of the line that is not a live region, when it shows; empty when it is hidden. */
+const idleLine = (root: ShadowRoot) => {
+  const line = root.querySelector('.idle') as HTMLElement;
+  return line.hidden ? '' : line.textContent;
+};
 const buttons = (root: ShadowRoot) => [...root.querySelectorAll<HTMLButtonElement>('.acts button')];
 const check = (root: ShadowRoot) => buttons(root)[0]!;
 const reveal = (root: ShadowRoot) => buttons(root)[1]!;
@@ -76,7 +81,8 @@ describe('clue-box', () => {
     expect(root.querySelector('.cells')?.getAttribute('role')).toBe('group');
     expect(letters(root)).toBe('|||');
     expect(buttons(root).map((item) => item.textContent)).toEqual(['Check', 'Reveal']);
-    expect(status(root)).toBe('Set by the host page through two attributes.');
+    expect(status(root)).toBe('');
+    expect(idleLine(root)).toBe('Set by the host page through two attributes.');
   });
 
   it('says "letter" for an answer of one', async () => {
@@ -145,7 +151,7 @@ describe('clue-box', () => {
     const cell = cells(root)[0]!;
     cell.focus();
     expect(press(cell, 's', { isComposing: true }).defaultPrevented).toBe(false);
-    expect(press(cell, 'Process').defaultPrevented).toBe(false);
+    expect(press(cell, 's', { keyCode: 229 }).defaultPrevented).toBe(false);
     cell.value = 's';
     cell.dispatchEvent(
       composing(new InputEvent('input', { bubbles: true }), { isComposing: true }),
@@ -161,6 +167,36 @@ describe('clue-box', () => {
     expect(letters(root)).toBe('さ||');
     expect(focused(root)).toBe(1);
     expect(cell.value).toBe('さ');
+  });
+
+  it('takes a composing letter at once when the answer needs no input method', async () => {
+    const { root } = await mountWidget('clue-box');
+    const cell = cells(root)[0]!;
+    cell.focus();
+    expect(press(cell, 's', { isComposing: true }).defaultPrevented).toBe(true);
+    expect(letters(root)).toBe('S|||');
+    expect(focused(root)).toBe(1);
+    const next = cells(root)[1]!;
+    next.value = 'e';
+    next.dispatchEvent(
+      composing(new InputEvent('input', { bubbles: true }), { isComposing: true }),
+    );
+    expect(letters(root)).toBe('S|E||');
+    expect(focused(root)).toBe(2);
+    expect(press(cells(root)[2]!, 'a', { keyCode: 229 }).defaultPrevented).toBe(true);
+    expect(letters(root)).toBe('S|E|A|');
+  });
+
+  it('does not move the focus when the composition ends because the visitor went to another cell', async () => {
+    const { root } = await mountWidget('clue-box', { answer: 'さくら' });
+    const cell = cells(root)[0]!;
+    cells(root)[2]!.focus();
+    cell.value = 'さ';
+    cell.dispatchEvent(
+      composing(new CompositionEvent('compositionend', { bubbles: true }), { data: 'さ' }),
+    );
+    expect(letters(root)).toBe('さ||');
+    expect(focused(root)).toBe(2);
   });
 
   it('puts back what was in the cell when a composition is cancelled, and drops a composed non-letter', async () => {
@@ -254,7 +290,8 @@ describe('clue-box', () => {
     cells(root)[3]!.focus();
     press(cells(root)[3]!, 'Backspace');
     expect(marks(root)).toBe('----');
-    expect(status(root)).toBe('Set by the host page through two attributes.');
+    expect(status(root)).toBe('');
+    expect(idleLine(root)).toBe('Set by the host page through two attributes.');
     press(cells(root)[3]!, 'r');
     expect(solved).toHaveLength(2);
   });
@@ -355,12 +392,13 @@ describe('clue-box', () => {
     expect(root.querySelector('.clue')?.textContent).toBe('Dried, in a roll (3)');
     expect(letters(root)).toBe('||');
     expect(marks(root)).toBe('---');
-    expect(status(root)).toBe('Set by the host page through two attributes.');
+    expect(status(root)).toBe('');
+    expect(idleLine(root)).toBe('Set by the host page through two attributes.');
   });
 
   it('announces a repeated result of Check again, by clearing the line first', async () => {
     const { root } = await mountWidget('clue-box');
-    const region = root.querySelector('.by') as HTMLElement;
+    const region = root.querySelector('[role="status"]') as HTMLElement;
     type(root, 'x');
     check(root).click();
     expect(status(root)).toBe('Letter 1 is wrong.');
@@ -369,11 +407,12 @@ describe('clue-box', () => {
     observer.observe(region, { childList: true, characterData: true, subtree: true });
     check(root).click();
     await vi.advanceTimersByTimeAsync(0);
-    expect(status(root)).toBe('Set by the host page through two attributes.');
+    expect(status(root)).toBe('');
     await vi.advanceTimersByTimeAsync(60);
+    expect(idleLine(root)).toBe('');
     expect(status(root)).toBe('Letter 1 is wrong.');
     observer.disconnect();
-    expect(seen).toEqual(['Set by the host page through two attributes.', 'Letter 1 is wrong.']);
+    expect(seen).toEqual(['', 'Letter 1 is wrong.']);
   });
 
   it('moves the focus to the first cell when Reveal takes the buttons away', async () => {

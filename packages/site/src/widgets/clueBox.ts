@@ -38,7 +38,8 @@ const css = `
   .acts button.reveal {
     padding: 0; background: none; color: var(--w-fg, #fafafa); font-weight: 400; font-style: italic; text-decoration: underline; text-underline-offset: 4px;
   }
-  .by { margin: 16px 0 0; font-size: 14px; font-style: italic; color: var(--muted); }
+  .line { margin: 16px 0 0; }
+  .by { margin: 0; font-size: 14px; font-style: italic; color: var(--muted); }
   input:focus-visible, button:focus-visible { outline: 3px solid var(--w-accent, #facc15); outline-offset: 3px; }
   @media (prefers-reduced-motion: no-preference) {
     .cells input.good { animation: flip 0.3s ease-out both; animation-delay: calc(var(--i) * 40ms); }
@@ -52,6 +53,8 @@ const css = `
 const defaultAnswer = 'PEAR';
 /** The most letters of an answer: more would leave cells under 24 px at 360 px. */
 const mostLetters = 8;
+/** The scripts whose letters are typed through an input method. */
+const imeScripts = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
 /** What the line under the buttons says until something has happened. */
 const idle = 'Set by the host page through two attributes.';
 
@@ -135,6 +138,13 @@ export const defineClueBox = () =>
        */
       const wanted = () => [...answer.peek()];
       /**
+       * Tells whether the answer is typed through an input method, which composes a letter over several events: only
+       * Han, Hiragana, Katakana and Hangul are. Keyboards that compose Latin letters keep moving cell to cell.
+       *
+       * @returns True when the keys and the input wait for the end of the composition.
+       */
+      const needsIme = () => imeScripts.test(answer.peek());
+      /**
        * Moves the focus to a cell of the same row.
        *
        * @param from - A cell.
@@ -174,7 +184,7 @@ export const defineClueBox = () =>
       const keys = (index: number) => (event: KeyboardEvent) => {
         const cell = event.currentTarget as HTMLInputElement;
         const { key } = event;
-        if (event.isComposing || key === 'Process') return;
+        if ((event.isComposing || event.keyCode === 229) && needsIme()) return;
         if (event.ctrlKey || event.metaKey || event.altKey) return;
         const moves: Record<string, number> = {
           ArrowLeft: index - 1,
@@ -208,12 +218,13 @@ export const defineClueBox = () =>
        * @param index - The cell.
        * @param cell - Its input.
        * @param text - What came in.
+       * @param focus - Whether the focus moves on to the next cell; false when the visitor already left this cell.
        */
-      const take = (index: number, cell: HTMLInputElement, text: string) => {
+      const take = (index: number, cell: HTMLInputElement, text: string, focus = true) => {
         const letter = [...text].reverse().find((char) => isLetter(char));
         if (!shown.peek() && (letter !== undefined || text === '')) {
           put(index, letter === undefined ? '' : letter.toLocaleUpperCase());
-          if (letter !== undefined) go(cell, index + 1);
+          if (letter !== undefined && focus) go(cell, index + 1);
         }
         cell.value = typed.peek()[index] as string;
       };
@@ -225,7 +236,7 @@ export const defineClueBox = () =>
        * @returns The handler.
        */
       const typedIn = (index: number) => (event: Event) => {
-        if ((event as InputEvent).isComposing) return;
+        if ((event as InputEvent).isComposing && needsIme()) return;
         const cell = event.currentTarget as HTMLInputElement;
         take(index, cell, cell.value);
       };
@@ -239,7 +250,7 @@ export const defineClueBox = () =>
         const cell = event.currentTarget as HTMLInputElement;
         const { data } = event as CompositionEvent;
         if (data === '') cell.value = typed.peek()[index] as string;
-        else take(index, cell, data);
+        else take(index, cell, data, (cell.getRootNode() as ShadowRoot).activeElement === cell);
       };
       /** Marks each typed letter as right or wrong, and says which are wrong and not what they should be. */
       const check = () => {
@@ -334,7 +345,11 @@ export const defineClueBox = () =>
             button({ type: 'button', onclick: check }, 'Check'),
             button({ type: 'button', class: 'reveal', onclick: showAnswer }, 'Reveal'),
           ),
-        p({ class: 'by', role: 'status' }, () => note.value || idle),
+        div(
+          { class: 'line' },
+          p({ class: 'by', role: 'status' }, () => note.value),
+          p({ class: 'by idle', hidden: computed(() => note.value !== '') }, idle),
+        ),
       );
     },
     {

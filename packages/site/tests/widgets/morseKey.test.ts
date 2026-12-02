@@ -345,4 +345,17 @@ describe('morse-key', () => {
     await vi.advanceTimersByTimeAsync(0);
     expect(vi.getTimerCount()).toBe(0);
   });
+
+  it('leaves no timer when it is removed while a repeated announcement waits', async () => {
+    const { element, root } = await mountWidget('morse-key');
+    await tap(root, unit);
+    await vi.advanceTimersByTimeAsync(3 * unit);
+    await tap(root, unit);
+    await vi.advanceTimersByTimeAsync(3 * unit);
+    expect(status(root)).toBe('');
+    expect(vi.getTimerCount()).toBeGreaterThan(0);
+    element.remove();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(vi.getTimerCount()).toBe(0);
+  });
 });
