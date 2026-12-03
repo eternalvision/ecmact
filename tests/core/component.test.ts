@@ -253,7 +253,7 @@ describe('Component: lifecycle', () => {
     expect(onError).not.toHaveBeenCalled();
   });
 
-  it('falls back to onError after remove() when no ancestor has a handler, and forgets the handler of the old place', () => {
+  it('falls back to onError after remove() when no ancestor has a handler, and takes the handler of the new place after it is put back', () => {
     const onError = vi.fn();
     configure({ onError });
     const error = vi.fn();

@@ -81,6 +81,28 @@ describe('captureScope', () => {
   });
 });
 
+describe('guard with a scope', () => {
+  it('uses the scope and not the live handler, also when the scope holds none', () => {
+    const onError = vi.fn();
+    configure({ onError });
+    const outer = document.createElement('div');
+    const leaf = document.createElement('span');
+    outer.append(leaf);
+    const live = vi.fn();
+    catchErrors(outer, live);
+    guard(
+      leaf,
+      'cleanup',
+      () => {
+        throw new Error('x');
+      },
+      { handler: undefined },
+    );
+    expect(onError).toHaveBeenCalledTimes(1);
+    expect(live).not.toHaveBeenCalled();
+  });
+});
+
 describe('guard', () => {
   it('returns the result of the function', () => {
     expect(guard(document.createElement('div'), 'mounted', () => 5)).toBe(5);
