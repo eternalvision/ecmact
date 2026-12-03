@@ -1,6 +1,6 @@
 import { getConfig } from '@em/core/config';
 import { build, type AnyProps } from '@em/core/element';
-import { guard } from '@em/core/errors';
+import { captureScope, guard, type Scope } from '@em/core/errors';
 import { notifyAttached } from '@em/core/context';
 import { fieldChangeEvent } from '@em/forms/bindControl';
 import {
@@ -36,6 +36,7 @@ export class Component extends Base {
   #mounted: ComponentProps['mounted'];
   #unmounted: ComponentProps['unmounted'];
   #cleanup: (() => void) | undefined;
+  #scope: Scope | undefined;
   #internals: ElementInternals | undefined;
   #disabledControl: Element | undefined;
   readonly #sheets: SheetState = {
@@ -85,6 +86,7 @@ export class Component extends Base {
     resume(this);
     notifyAttached();
     if (this.#internals) this.#syncField();
+    this.#scope = captureScope(this);
     const [cleanup, dispose] = owned(() => guard(this, 'mounted', () => this.#mounted?.(this)));
     /**
      * Runs the cleanup that `mounted` returned, then stops what it created.
@@ -100,14 +102,17 @@ export class Component extends Base {
 
   /**
    * Called by the browser when the element is removed from a document. Runs the cleanup returned by `mounted`,
-   * stops the effects and resources that `mounted` created, and then runs `unmounted`. If the component is not
-   * put back at once, as it is when it is only moved, it stops following signals.
+   * stops the effects and resources that `mounted` created, and then runs `unmounted`. Their errors go to the
+   * `error` handler that was in place while the component was connected, as it has left the tree by now. If
+   * the component is not put back at once, as it is when it is only moved, it stops following signals.
    */
   disconnectedCallback() {
     const cleanup = this.#cleanup;
+    const scope = this.#scope;
     this.#cleanup = undefined;
-    if (cleanup) guard(this, 'cleanup', cleanup);
-    guard(this, 'unmounted', () => this.#unmounted?.(this));
+    this.#scope = undefined;
+    if (cleanup) guard(this, 'cleanup', cleanup, scope);
+    guard(this, 'unmounted', () => this.#unmounted?.(this), scope);
     queueMicrotask(() => {
       if (!this.isConnected) pause(this);
     });
