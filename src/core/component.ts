@@ -58,8 +58,8 @@ export class Component extends Base {
     this.#mounted = mounted as ComponentProps['mounted'];
     this.#unmounted = unmounted as ComponentProps['unmounted'];
     if (shadow) {
-      // A field delegates the focus to its control: Firefox does not move the focus to the anchor of
-      // `setValidity` unless the host delegates it, and logs that the control is not focusable.
+      // Firefox logs that the field is not focusable unless the host delegates the focus; the anchor of
+      // setValidity still decides where reportValidity puts it.
       const root = this.attachShadow({ mode: 'open', delegatesFocus: Boolean(field) });
       this.#root = root;
       if (isReactive(css)) bind(this, () => this.#adopt(root, read(css)));

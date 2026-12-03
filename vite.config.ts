@@ -1,6 +1,45 @@
 import { defineConfig } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
+import type { Page } from 'playwright';
 import dts from 'vite-plugin-dts';
+
+/** The text of a message of the browser console, with its type. */
+interface ConsoleEntry {
+  /** The type of the message: `error`, `warning`, `log` and so on. */
+  type: string;
+  /** The text of the message. */
+  text: string;
+}
+
+/** The console messages of each page, collected since the last `takeConsole`. */
+const consoleBuffers = new WeakMap<object, ConsoleEntry[]>();
+
+/**
+ * The commands a browser test can call to read what the browser wrote to its console, for example the message
+ * Firefox logs when the invalid field of a form is not focusable.
+ */
+const commands = {
+  /**
+   * Starts to collect the console messages of the page of the test, once per page.
+   *
+   * @param ctx - The context of the command.
+   */
+  watchConsole: (ctx: { page: Page }) => {
+    if (consoleBuffers.has(ctx.page)) return;
+    const buffer: ConsoleEntry[] = [];
+    consoleBuffers.set(ctx.page, buffer);
+    ctx.page.on('console', (message) =>
+      buffer.push({ type: message.type(), text: message.text() }),
+    );
+  },
+  /**
+   * Returns the console messages collected since the last call and clears the buffer.
+   *
+   * @param ctx - The context of the command.
+   * @returns The messages.
+   */
+  takeConsole: (ctx: { page: Page }) => consoleBuffers.get(ctx.page)?.splice(0) ?? [],
+};
 
 export default defineConfig({
   publicDir: false,
@@ -29,6 +68,7 @@ export default defineConfig({
             enabled: true,
             provider: playwright(),
             headless: true,
+            commands,
             instances: [
               { browser: 'chromium', name: 'chromium', provide: { engine: 'chromium' } },
               { browser: 'firefox', name: 'firefox', provide: { engine: 'firefox' } },

@@ -130,7 +130,7 @@ mount(
     ),
     callout(
       'warning',
-      'In 3.0.1, `form.reportValidity()` in Firefox logs that the control of an invalid field of a component is not focusable, and focus may not move to it. Chromium and WebKit focus the inner input. It is fixed on main for 3.0.2 (not released) (#61). In 3.0.1 call `.focus()` on the field yourself.',
+      'In 3.0.1, `form.reportValidity()` in Firefox logs "The invalid form control ... is not focusable" for an invalid field of a component with a shadow root. In Firefox 159 the focus still moved to the inner input. It is fixed on main for 3.0.2 (not released) (#61). From 3.0.2 a field with a shadow root delegates focus: `field.focus()` and a click on its non-focusable content focus the first focusable element inside, and a `tabindex` on the field is not a tab stop of its own (#61). In 3.0.1 `field.focus()` does nothing.',
     ),
     callout(
       'note',
