@@ -1,7 +1,9 @@
-import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
+import { afterEach, describe, expect, expectTypeOf, it, vi, beforeEach } from 'vitest';
 import { configure, em, type Component } from '@em';
 import { init } from '@em/core/component';
 import { resetConfig } from '@em/core/config';
+import { resetScopedRegistry } from '@em/core/registry';
+import { resetWarnings } from '@em/utils/warn';
 import { createFactory, elementName } from '@em/core/em';
 
 afterEach(() => {
@@ -96,8 +98,15 @@ describe('createFactory', () => {
 });
 
 describe('createFactory with a name that another copy of the library holds', () => {
+  beforeEach(() => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+  });
+
   afterEach(() => {
     vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+    resetScopedRegistry();
+    resetWarnings();
   });
 
   it('defines the name in a scoped registry and creates the element with it', () => {
@@ -119,7 +128,22 @@ describe('createFactory with a name that another copy of the library holds', () 
     expect(create).toHaveBeenCalledWith('other-copy', { customElementRegistry: registry });
     expect(element).toBe(fake);
     expect(fake[init]).toHaveBeenCalledWith({}, ['child']);
-    create.mockRestore();
+    expect(console.warn).toHaveBeenCalledWith(
+      'ecmact: "other-copy" is already defined by another class, a scoped registry is used for this copy',
+    );
+  });
+
+  it('throws the error that names the tag where the registry cannot be constructed', () => {
+    customElements.define('illegal-name', class extends HTMLElement {});
+    vi.stubGlobal(
+      'CustomElementRegistry',
+      vi.fn(function () {
+        throw new TypeError('Illegal constructor');
+      }),
+    );
+    expect(() => createFactory('IllegalName')).toThrow(
+      'ecmact: the element name "illegal-name" is already defined by another copy of ecmact or by other code on this page',
+    );
   });
 
   it('throws the error that names the tag where there are no scoped registries', () => {

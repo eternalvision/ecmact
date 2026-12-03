@@ -1,6 +1,6 @@
 import { notifyAttached } from '@em/core/context';
 import { applyStyleSheets } from '@em/render/applyStyleSheets';
-import { takenName } from '@em/core/registry';
+import { isOwn, markOwn, takenName } from '@em/core/registry';
 import { pause } from '@em/render/bindings';
 import { toNodes } from '@em/render/children';
 import { owned, signal, type Signal } from '@em/signals/signals';
@@ -57,9 +57,6 @@ export interface WidgetOptions<A extends WidgetAttributes = WidgetAttributes> {
   shadow?: boolean;
 }
 
-/** The widget classes of this copy of the library, to tell its own names from the ones of another copy. */
-const widgets = new WeakSet<CustomElementConstructor>();
-
 /**
  * Turns the name of a prop into the name of its attribute.
  *
@@ -110,7 +107,7 @@ export const defineWidget = <A extends WidgetAttributes = Record<never, never>>(
 ): CustomElementConstructor => {
   const holder = customElements.get(name);
   if (holder) {
-    throw widgets.has(holder) ? new Error(`ecmact: "${name}" is already defined`) : takenName(name);
+    throw isOwn(holder) ? new Error(`ecmact: "${name}" is already defined`) : takenName(name);
   }
   if (css !== undefined && !shadow) warn('css is ignored when shadow is false');
 
@@ -202,6 +199,6 @@ export const defineWidget = <A extends WidgetAttributes = Record<never, never>>(
   };
 
   customElements.define(name, widget);
-  widgets.add(widget);
+  markOwn(widget);
   return widget;
 };

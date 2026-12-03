@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
-import { createContext, effect, signal, styled, tags } from '@em';
+import { createContext, effect, em, signal, styled, tags } from '@em';
 import { resetWarnings } from '@em/utils/warn';
 import { defineWidget } from '@em/widget/widget';
 import { tick } from '@tests/helpers';
@@ -70,6 +70,13 @@ describe('defineWidget', () => {
     const name = nextName();
     defineWidget(name, () => null);
     expect(() => defineWidget(name, () => null)).toThrow(`"${name}" is already defined`);
+  });
+
+  it('keeps the plain message for a name that this copy took through em', () => {
+    em.WidgetSameCard({}, 'x');
+    expect(() => defineWidget('widget-same-card', () => null)).toThrow(
+      new Error('ecmact: "widget-same-card" is already defined'),
+    );
   });
 
   it('names the cause when the name belongs to another copy of the library or to other code', () => {

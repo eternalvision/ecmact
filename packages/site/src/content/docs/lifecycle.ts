@@ -173,6 +173,10 @@ mount(
         '`a styled rule was ignored, the browser cannot parse it: ...`',
         'The CSS of a styled component is not valid for the browser.',
       ],
+      [
+        '`"x" is already defined by another class, a scoped registry is used for this copy`',
+        'A component name is already held in the page registry by another copy of the library or by other code, so this copy defines it in a scoped registry.',
+      ],
     ),
     p(
       '`undefined`, `null` and `false` never warn: they are the normal way to switch a prop off (`disabled: isBusy && true`, `onclick: enabled ? handler : undefined`). Turn the warnings off with `configure({ warnings: false })`, for example in production builds.',

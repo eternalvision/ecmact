@@ -1,9 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { em, signal, tags } from '@em';
+import { resetScopedRegistry } from '@em/core/registry';
 import { mount } from '@em/utils/mount';
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  resetScopedRegistry();
   document.body.replaceChildren();
 });
 
@@ -71,11 +73,24 @@ describe('a component name that another copy of the library already owns', () =>
 });
 
 describe('a component name that another copy owns, in a browser without scoped registries', () => {
-  it('throws an error that names the tag and the cause', () => {
+  it('throws an error that names the tag and the cause where the registry class is missing', () => {
     defineInFirstCopy('copy-plain');
     vi.stubGlobal('CustomElementRegistry', undefined);
     expect(() => em.CopyPlain({}, 'x')).toThrow(
       'ecmact: the element name "copy-plain" is already defined by another copy of ecmact or by other code on this page',
+    );
+  });
+
+  it('throws the same error where the registry class has a constructor that throws', () => {
+    defineInFirstCopy('copy-illegal');
+    vi.stubGlobal(
+      'CustomElementRegistry',
+      vi.fn(function () {
+        throw new TypeError('Illegal constructor');
+      }),
+    );
+    expect(() => em.CopyIllegal({}, 'x')).toThrow(
+      'ecmact: the element name "copy-illegal" is already defined by another copy of ecmact or by other code on this page',
     );
   });
 });

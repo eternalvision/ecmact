@@ -1,8 +1,9 @@
 import { Component, init } from '@em/core/component';
 import { getConfig } from '@em/core/config';
 import { isIgnoredKey, splitArgs } from '@em/core/element';
-import { scopedRegistry } from '@em/core/registry';
+import { markOwn, scopedRegistry } from '@em/core/registry';
 import type { ComponentProps, Factory } from '@em/types';
+import { warn } from '@em/utils/warn';
 
 /** An object whose properties are component factories, created on first access. */
 type ComponentRegistry = Record<string, Factory<ComponentProps, Component>>;
@@ -55,9 +56,15 @@ export const createFactory = (name: string): Factory<ComponentProps, Component> 
     const own = class extends Component {};
     customElements.define(tagName, own);
     defined.set(tagName, own);
+    markOwn(own);
   } else if (holder !== defined.get(tagName)) {
     registry = scopedRegistry(tagName);
-    if (!registry.get(tagName)) registry.define(tagName, class extends Component {});
+    if (!registry.get(tagName)) {
+      warn(
+        `"${tagName}" is already defined by another class, a scoped registry is used for this copy`,
+      );
+      registry.define(tagName, class extends Component {});
+    }
   }
 
   return (...args: unknown[]) => {
