@@ -254,7 +254,7 @@ mount('#app', card);
       '**The prefix.** `configure({ prefix: "my" })` makes `em.Card` a `<my-card>`. With `configure({ prefix: "" })` every name must have two words, and a name of one word throws.',
       '**Props.** Attributes, `class`, `style`, listeners and `ref` apply to the custom element itself.',
       '**Component props.** `css`, `shadow`, `mounted` and `unmounted` are described in [Styling](/docs/styling) and [Lifecycle](/docs/lifecycle). `field`, `name` and `disabled` are described in [Forms](/docs/forms).',
-      '**One copy per page.** In 3.0.1, two separate copies of ECMact on one page that define a component with the same name make the second copy throw a `TypeError`. The coming patch 3.0.2 fixes it (#50).',
+      '**One copy per page.** In 3.0.1, two separate copies of ECMact on one page that define a component with the same name make the second copy throw a `TypeError`. It is planned for 3.0.2 (not released) to let both copies render where the browser has scoped custom element registries and to throw a clear error naming the tag elsewhere (#50).',
     ),
     h2('Lists'),
     p(

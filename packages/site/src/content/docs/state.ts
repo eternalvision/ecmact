@@ -77,7 +77,7 @@ mount(
       ['`persist`', 'Present when the store is persisted, see below.'],
     ),
     p(
-      "To read a value that is not one field, make a signal with `select`; to react to a change outside the markup, use `watch`. This cart is a complete file for `src/cart.ts`. Run it and the console prints `0 -> 1`, then `12 [ 'Book' ]`.",
+      "To read a value that is not one field, make a signal with `select`; to react to a change outside the markup, use `watch`. This cart is a complete file for `src/cart.ts`; it is not an entry point, so import it from `src/main.ts` with `import './cart';` to run it. Then the console prints `0 -> 1`, then `12 [ 'Book' ]`.",
     ),
     code(
       'ts',
@@ -110,14 +110,14 @@ stop();
     ),
     h2('Persistence and DevTools'),
     p(
-      'To keep the cart after a reload, pass the options as the third argument. `persist` keeps the state in a storage and reads it back when the store is created. `devtools` shows the store in the Redux DevTools browser extension, with every change named after the action that made it. This complete file for `src/cart-persisted.ts` keeps only `items` in `sessionStorage`: after `cart.add(\'book\')` the key `cart` there holds `{"state":{"items":["book"]},"version":0}`, and a reload of the tab brings `items` back, while `open` starts from its initial value again.',
+      'To keep the cart after a reload, pass the options as the third argument. `persist` keeps the state in a storage and reads it back when the store is created. `devtools` shows the store in the Redux DevTools browser extension, with every change named after the action that made it. This complete file for `src/cart-persisted.ts` exports the cart; import it from `src/main.ts` (`import { cart } from \'./cart-persisted\';`) and call `cart.add(\'book\')` from a button or from `src/main.ts` once. It keeps only `items` in `sessionStorage`: after `cart.add(\'book\')` the key `cart` there holds `{"state":{"items":["book"]},"version":0}`, and a reload of the tab brings `items` back, while `open` starts from its initial value again.',
     ),
     code(
       'ts',
       `
 import { createJSONStorage, createStore } from 'ecmact';
 
-const cart = createStore(
+export const cart = createStore(
   { items: [] as string[], open: false },
   (set) => ({
     add: (item: string) => set((state) => ({ items: [...state.items, item] })),
@@ -133,7 +133,6 @@ const cart = createStore(
   },
 );
 
-cart.add('book');
 `,
       'src/cart-persisted.ts',
     ),

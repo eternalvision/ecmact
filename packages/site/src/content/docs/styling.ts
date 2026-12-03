@@ -61,6 +61,7 @@ mount(
     code(
       'ts',
       `
+import './styles.css';
 import { mount, signal, tags } from 'ecmact';
 
 const { li, ul } = tags;
@@ -155,6 +156,7 @@ configure({ styles: [reset] });
     code(
       'ts',
       `
+import './styles.css';
 import { em, mount, tags } from 'ecmact';
 
 const badge = em.Badge(
@@ -177,7 +179,7 @@ mount('#app', badge);
     ),
     ul(
       '**Light DOM.** Create components with `shadow: false`, or call `configure({ shadow: false })`, and load Tailwind in the page as usual.',
-      '**Shared stylesheet.** Build Tailwind to a CSS file and pass it as a shared stylesheet. Utilities, theme values and variants then work inside every shadow root.',
+      '**Shared stylesheet.** Build Tailwind to a CSS file (the excerpt below calls it `src/tailwind.out.css`) and pass it as a shared stylesheet. Utilities, theme values and variants then work inside every shadow root.',
     ),
     code(
       'ts',
@@ -195,7 +197,7 @@ const actions = em.Actions(
 
 mount('#app', actions);
 `,
-      'src/main.ts',
+      'src/main.ts, excerpt',
     ),
     callout(
       'note',

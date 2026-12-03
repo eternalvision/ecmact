@@ -61,7 +61,7 @@ export const page: DocPage = {
       ['Fields of a store are fixed at creation', '[State management](/docs/state)'],
     ),
     p(
-      'Known issues of the released 3.0.1. A fix for each is planned in 3.0.2, which is not released yet:',
+      'Known issues of the released 3.0.1. A fix for #50, #61, #63 and #64 is planned in 3.0.2, which is not released yet. #74 is open and has no fix version yet:',
     ),
     ul(
       '[#50](https://github.com/eternalvision/ecmact/issues/50): two copies of the library on one page that define a component with the same name. The second copy throws a `TypeError` when it creates the component. This matters for widgets embedded by independent hosts.',

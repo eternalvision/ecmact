@@ -1,6 +1,6 @@
 import { docs, groups } from '@site/content/docs/index';
 import type { DocPage } from '@site/content/types';
-import { findDemo } from '@site/demos/index';
+import { demos, findDemo } from '@site/demos/index';
 import { widgets } from '@site/content/widgets';
 import { anchorIds } from '@site/lib/anchors';
 
@@ -42,16 +42,15 @@ const idsOf = (slug: string) => {
 };
 
 /**
- * Checks the fragment of a link: a section of a guide, an example or a widget has to exist.
+ * Checks the fragment of a link: a section of a guide, a current example id or a current widget tag has to exist.
  *
  * @param path - The path of the link.
  * @param fragment - The part after the hash.
  * @returns Whether the fragment points at something.
  */
 const fragmentExists = (path: string, fragment: string) => {
-  if (path === '/examples') return findDemo(fragment) !== undefined;
-  if (path === '/widgets')
-    return widgets.some((widget) => widget.tag === fragment || widget.former === fragment);
+  if (path === '/examples') return demos.some((demo) => demo.id === fragment);
+  if (path === '/widgets') return widgets.some((widget) => widget.tag === fragment);
   if (path.startsWith('/docs/')) return idsOf(path.slice('/docs/'.length)).includes(fragment);
   return false;
 };

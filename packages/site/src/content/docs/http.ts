@@ -17,7 +17,7 @@ export const page: DocPage = {
       'Try it: plug into `Clear`, and the line answers `200` after a moment. `Slow` never answers: press it again to pull the plug, and the call ends with `ERR_CANCELED`, with nothing retried. `Crackly` fails twice with noise and is answered on the third attempt. `Dead` answers `503` every time, and after two retries the call is refused with an `HttpError`. The client is `createHttp({ fetch, retry: { retries: 2, delay: 300 } })` with a made-up `fetch`, so the example needs no network, and a response interceptor writes the strip under the lines. Its full source is in the [gallery](/examples#switchboard).',
     ),
     p(
-      '`createHttp` makes a client used like axios: the same method shortcuts, config, interceptors and errors, on top of `fetch`. It has no dependencies and runs wherever `fetch` does: browsers, Node 18 and newer, workers. This complete file for `src/users.ts` loads a list of users, then the same list as a bare array, then creates a user.',
+      "`createHttp` makes a client used like axios: the same method shortcuts, config, interceptors and errors, on top of `fetch`. It has no dependencies and runs wherever `fetch` does: browsers, Node 18 and newer, workers. This complete file for `src/users.ts` loads a list of users, then the same list as a bare array, then creates a user. The complete files of this guide are not entry points: to run one, import it from `src/main.ts`, for example `import './users';`.",
     ),
     code(
       'ts',
@@ -35,6 +35,7 @@ const response = await api.get<User[]>('/users', { params: { page: 1 } });
 console.log(response.status, response.data);
 
 const users = await api.get<User[]>('/users').data;
+console.log(users);
 await api.post('/users', { name: 'Ada' });
 `,
       'src/users.ts',
@@ -60,7 +61,7 @@ await api.post('/users', { name: 'Ada' });
     ),
     h2('Config'),
     p(
-      'Set what every request shares when you create the client, and change it for one request in the call. This complete file for `src/api.ts` exports a client with a base URL, a timeout and a header; the call at the end waits up to 30 seconds and sends without that header.',
+      'Set what every request shares when you create the client, and change it for one request in the call. This complete file for `src/api.ts` exports a client with a base URL, a timeout and a header, and a function whose request waits up to 30 seconds and is sent without that header.',
     ),
     code(
       'ts',
@@ -73,7 +74,8 @@ export const api = createHttp({
   headers: { 'X-App': 'shop' },
 });
 
-await api.get('/report', { timeout: 30000, headers: { 'X-App': null } });
+export const loadReport = () =>
+  api.get('/report', { timeout: 30000, headers: { 'X-App': null } });
 `,
       'src/api.ts',
     ),
@@ -144,7 +146,7 @@ import { createHttp, isCancel, isHttpError } from 'ecmact';
 
 const api = createHttp({ baseURL: 'https://api.example.com' });
 
-const loadUser = async (id: number) => {
+export const loadUser = async (id: number) => {
   try {
     return await api.get<{ name: string }>(\`/users/\${id}\`).data;
   } catch (error) {

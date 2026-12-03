@@ -132,7 +132,7 @@ mount(
     ),
     callout(
       'warning',
-      'In 3.0.1 an `error` handler on an ancestor does not receive the errors of the `cleanup` and `unmounted` phases once the component has been removed from the document with `remove()`: they go to `configure({ onError })` or are rethrown. A handler on the component itself works. The coming patch 3.0.2 fixes this (#64).',
+      'In 3.0.1 an `error` handler on an ancestor does not receive the errors of the `cleanup` and `unmounted` phases once the component has been removed from the document with `remove()`: they go to `configure({ onError })` or are rethrown. A handler on the component itself works. It is planned to be fixed in 3.0.2 (not released) (#64).',
     ),
     callout(
       'note',
