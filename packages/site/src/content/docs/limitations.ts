@@ -25,7 +25,7 @@ export const page: DocPage = {
     ),
     h2('When it is not the right tool'),
     ul(
-      '**No server-side rendering or hydration.** If the server has to deliver ready content for search engines or first paint, use something else. Importing the library is safe without a DOM; creating elements needs one.',
+      '**No server-side rendering or hydration.** If the server has to deliver ready content for search engines or first paint, use something else. Importing the library is safe without a DOM (Node, SSR bundlers, tooling): no browser globals are touched at import time. Creating elements requires `document`, and components and widgets require `customElements`, so call `tags.*`, `em.*` and `mount` only in the browser, or in a DOM environment such as happy-dom or jsdom. There is no server-side serialization.',
       '**A small router.** Nested routes and guards exist, but there is no route-level data loading, transitions or scroll restoration.',
       '**No virtualization.** Every item of a list is a real node. For long lists, paginate or render only the rows in view.',
       '**Shadow DOM needs care with forms.** `field: true` connects a control inside a component to the form around it. Labels with `for` and `id` and the stylesheets of the page still do not cross the boundary. Plain elements and `shadow: false` have no such problem.',
@@ -59,6 +59,10 @@ export const page: DocPage = {
       ['Which errors reach the error handler', '[Lifecycle](/docs/lifecycle)'],
       ['Isolation and growth of styled rules', '[Styled components](/docs/styled)'],
       ['Fields of a store are fixed at creation', '[State management](/docs/state)'],
+      [
+        'Labels and page styles do not cross a shadow boundary',
+        '[Forms](/docs/forms#fields-inside-a-component)',
+      ],
     ),
     p(
       'Known issues of the released 3.0.1. A fix for #50, #61, #63 and #64 is planned in 3.0.2, which is not released yet. #74 is open and has no fix version yet:',

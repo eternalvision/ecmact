@@ -55,9 +55,13 @@ await api.post('/users', { name: 'Ada' });
         '`resource(url, config?)`',
         'A GET as a resource with `data`, `error` and `loading`. See [Data fetching](/docs/data).',
       ],
+      [
+        '`defaults`, `interceptors`',
+        'The defaults of the client, to change in place, and its interceptors. See [Config](/docs/http#config) and [Interceptors](/docs/http#interceptors).',
+      ],
     ),
     p(
-      '`http` is a ready-made client with the library defaults, for scripts and tests. Create your own with `createHttp` for an app.',
+      '`http` is a ready-made client with the library defaults, for scripts and tests. Create your own with `createHttp` for an app. `toFormData(object)` turns a plain object into `FormData`, the way `postForm` does: nested objects use `key[name]`, arrays use `key[]`, `null` and `undefined` are left out, a `Date` is written as an ISO string, and a `FormData` is returned as it is.',
     ),
     h2('Config'),
     p(

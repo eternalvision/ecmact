@@ -252,6 +252,7 @@ mount('#app', card);
     ul(
       '**Names.** The words of a camelCase name are joined with hyphens: `em.UserCard` is `<user-card>`. A name of one word gets a prefix, because a custom element name must contain a hyphen: `em.Card` is `<em-card>`.',
       '**The prefix.** `configure({ prefix: "my" })` makes `em.Card` a `<my-card>`. With `configure({ prefix: "" })` every name must have two words, and a name of one word throws.',
+      '**Valid names.** A name must match `/^[A-Za-z][A-Za-z0-9_-]*$/`, otherwise a `TypeError` is thrown. `em.then` and symbol properties return `undefined`, so `await em` and `String(em)` are safe. The same holds for `tags`.',
       '**Props.** Attributes, `class`, `style`, listeners and `ref` apply to the custom element itself.',
       '**Component props.** `css`, `shadow`, `mounted` and `unmounted` are described in [Styling](/docs/styling) and [Lifecycle](/docs/lifecycle). `field`, `name` and `disabled` are described in [Forms](/docs/forms).',
       '**One copy per page.** In 3.0.1, two separate copies of ECMact on one page that define a component with the same name make the second copy throw a `TypeError`. It is planned for 3.0.2 (not released) to let both copies render where the browser has scoped custom element registries and to throw a clear error naming the tag elsewhere (#50).',
@@ -304,9 +305,23 @@ mount(
       'note',
       'An item that is a new object under the same key gets its row rendered again, in place. Focus inside the row is restored by position, but other state of the old row, such as a scroll position, is lost. To update a row without replacing it, keep the item the same and let the row read signals.',
     ),
-    p('The library does not virtualize. For long lists, paginate or render only the rows in view.'),
+    ul(
+      'A keyed list keeps the node of every item that is still there and only moves it, so reordering, removing or appending does not create the other rows again.',
+      'A row that reads signals updates only the text or attribute that changed, without the list being involved.',
+    ),
     p(
-      'Measured in Chromium 156 on an Apple M5 with `npm run bench`: a keyed list of 1000 rows, each a `tr` with two `td`, is created in about 14 ms, and 10 000 rows in about 100 ms, including the next frame. Swapping two rows of 10 000 takes about 21 ms. The numbers come from one machine: use them to compare options, not as a promise.',
+      'The library does not virtualize: every item is a real node. For long lists, paginate or render only the rows in view.',
+    ),
+    p(
+      'Measured in Chromium 156 on an Apple M5 with `npm run bench`. Every row is a `tr` with two `td`, kept by key with `each`; median of 7 runs, in milliseconds, including the time until the next frame:',
+    ),
+    table(
+      ['rows', 'create', 'update 1 in 10', 'swap two', 'remove one', 'append 10%', 'clear'],
+      ['1000', '13.8', '4.7', '6.5', '8.6', '12.2', '3.3'],
+      ['10000', '100.5', '33.9', '20.6', '17.3', '60.4', '33.0'],
+    ),
+    p(
+      'The numbers come from one machine and will differ on yours: use them to compare options, not as a promise. `BENCH_HTML=bench.html npm run bench` writes a page that runs the same benchmark in any browser, without Playwright.',
     ),
     h2('Mounting'),
     p(

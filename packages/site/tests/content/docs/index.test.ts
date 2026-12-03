@@ -1,6 +1,10 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { DocPage } from '@site/content/types';
 import { validatePage } from '@tests/content/validate';
+import { inventory } from '@tests/inventory';
+import { anchorIds } from '@site/lib/anchors';
 import { docs, docsFor, findDoc, groups, neighbours } from '@site/content/docs/index';
 
 describe('docs', () => {
@@ -89,5 +93,63 @@ describe('the link check of the guides (validatePage)', () => {
       '/widgets#row-counter',
     );
     expect(validatePage(page, 'limitations')).toEqual([]);
+  });
+});
+
+describe('the README', () => {
+  const readme = readFileSync(resolve(process.cwd(), '../../README.md'), 'utf8');
+  const base = 'https://eternalvision.github.io/ecmact';
+
+  /** The anchors GitHub makes from the headings, and the ones that `<a id>` adds. */
+  const anchors = new Set([
+    ...[...readme.matchAll(/^#{1,6} (.+)$/gm)].map((match) =>
+      (match[1] as string)
+        .toLowerCase()
+        .replace(/[^a-z0-9 -]/g, '')
+        .replace(/ /g, '-'),
+    ),
+    ...[...readme.matchAll(/<a id="([^"]+)"><\/a>/g)].map((match) => match[1] as string),
+  ]);
+
+  it('keeps every anchor it had before the rewrite', () => {
+    expect(inventory.readmeAnchors.filter((anchor) => !anchors.has(anchor))).toEqual([]);
+  });
+
+  it('puts the install command and a complete example before the comparison and the limits', () => {
+    const at = (text: string) => readme.indexOf(text);
+    expect(at('npm create ecmact@latest')).toBeGreaterThan(0);
+    expect(at('npm create ecmact@latest')).toBeLessThan(at('## Compared with other libraries'));
+    expect(at('## First elements')).toBeLessThan(at('## Compared with other libraries'));
+    expect(at('## First elements')).toBeLessThan(at('## Limitations'));
+  });
+
+  it('links only to pages and sections of the site that exist', () => {
+    const known = new Set(['/', '/examples', '/widgets', ...Object.keys(inventory.deployed)]);
+    const problems: string[] = [];
+    for (const link of readme.matchAll(
+      /\]\(https:\/\/eternalvision\.github\.io\/ecmact([^)#]*)(?:#([^)]*))?\)/g,
+    )) {
+      const path = (link[1] as string) || '/';
+      const fragment = link[2];
+      const slug = path.match(/^\/docs\/([^/]+)$/)?.[1];
+      if (slug === undefined) {
+        if (!known.has(path)) problems.push(path);
+        continue;
+      }
+      const page = docs.find((doc) => doc.slug === slug);
+      if (!page) problems.push(path);
+      else if (fragment !== undefined) {
+        const headings = page.blocks.flatMap((block) =>
+          block.type === 'h2' || block.type === 'h3' ? [block] : [],
+        );
+        const ids = [
+          ...anchorIds(headings.map((heading) => heading.text)),
+          ...headings.flatMap((heading) => heading.aliases ?? []),
+        ];
+        if (!ids.includes(fragment)) problems.push(`${path}#${fragment}`);
+      }
+    }
+    expect(problems).toEqual([]);
+    expect(readme.split(`](${base}`).length).toBeGreaterThan(20);
   });
 });
