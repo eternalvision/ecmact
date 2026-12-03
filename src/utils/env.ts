@@ -26,6 +26,14 @@ export const pageLocation = (): Location | undefined => globalThis.location;
 export const pageHTMLElement = (): typeof HTMLElement | undefined => globalThis.HTMLElement;
 
 /**
+ * Returns the `CustomElementRegistry` class of the page, which makes the scoped registries.
+ *
+ * @returns The class, or `undefined` where the browser has no scoped registries (or there is no DOM).
+ */
+export const pageCustomElementRegistry = (): typeof CustomElementRegistry | undefined =>
+  globalThis.CustomElementRegistry;
+
+/**
  * Leaves the page for a URL, as a link to another origin does.
  *
  * @param href - The URL.

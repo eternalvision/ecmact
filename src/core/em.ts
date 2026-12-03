@@ -1,10 +1,14 @@
 import { Component, init } from '@em/core/component';
 import { getConfig } from '@em/core/config';
 import { isIgnoredKey, splitArgs } from '@em/core/element';
+import { scopedRegistry } from '@em/core/registry';
 import type { ComponentProps, Factory } from '@em/types';
 
 /** An object whose properties are component factories, created on first access. */
 type ComponentRegistry = Record<string, Factory<ComponentProps, Component>>;
+
+/** The classes this copy of the library defined in the page registry, by element name. */
+const defined = new Map<string, CustomElementConstructor>();
 
 const namePattern = /^[A-Za-z][A-Za-z0-9_-]*$/;
 
@@ -33,21 +37,34 @@ export const elementName = (name: string) => {
 };
 
 /**
- * Registers the custom element for a component name, once, and returns a function that creates it.
+ * Registers the custom element for a component name, once, and returns a function that creates it. If the
+ * page registry holds the name for a class that is not this copy's, as it does when another copy of the
+ * library defined the same component name, the element is defined in a scoped registry of this copy instead.
  *
  * @param name - The component name.
  * @returns The factory that creates components.
  * @throws {TypeError} If the name cannot be turned into a custom element name.
+ * @throws {Error} If another copy holds the name and the browser has no scoped custom element registries.
  */
 export const createFactory = (name: string): Factory<ComponentProps, Component> => {
   const tagName = elementName(name);
 
-  if (!customElements.get(tagName)) {
-    customElements.define(tagName, class extends Component {});
+  const holder = customElements.get(tagName);
+  let registry: CustomElementRegistry | undefined;
+  if (!holder) {
+    const own = class extends Component {};
+    customElements.define(tagName, own);
+    defined.set(tagName, own);
+  } else if (holder !== defined.get(tagName)) {
+    registry = scopedRegistry(tagName);
+    if (!registry.get(tagName)) registry.define(tagName, class extends Component {});
   }
 
   return (...args: unknown[]) => {
-    const element = document.createElement(tagName) as Component;
+    const element = document.createElement(
+      tagName,
+      registry && { customElementRegistry: registry },
+    ) as Component;
     element[init](...splitArgs(args));
     return element;
   };

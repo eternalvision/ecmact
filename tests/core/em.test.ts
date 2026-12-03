@@ -1,5 +1,6 @@
-import { afterEach, describe, expect, expectTypeOf, it } from 'vitest';
+import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
 import { configure, em, type Component } from '@em';
+import { init } from '@em/core/component';
 import { resetConfig } from '@em/core/config';
 import { createFactory, elementName } from '@em/core/em';
 
@@ -91,5 +92,41 @@ describe('createFactory', () => {
     const factory = createFactory('Direct');
     expect(customElements.get('em-direct')).toBeDefined();
     expect(factory('x').shadowRoot!.textContent).toBe('x');
+  });
+});
+
+describe('createFactory with a name that another copy of the library holds', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('defines the name in a scoped registry and creates the element with it', () => {
+    customElements.define('other-copy', class extends HTMLElement {});
+    const defineScoped = vi.fn();
+    const registry = { get: () => undefined, define: defineScoped };
+    vi.stubGlobal(
+      'CustomElementRegistry',
+      vi.fn(function () {
+        return registry;
+      }),
+    );
+    const fake = { [init]: vi.fn() };
+    const create = vi
+      .spyOn(document, 'createElement')
+      .mockImplementation((() => fake) as unknown as typeof document.createElement);
+    const element = createFactory('OtherCopy')('child');
+    expect(defineScoped).toHaveBeenCalledWith('other-copy', expect.any(Function));
+    expect(create).toHaveBeenCalledWith('other-copy', { customElementRegistry: registry });
+    expect(element).toBe(fake);
+    expect(fake[init]).toHaveBeenCalledWith({}, ['child']);
+    create.mockRestore();
+  });
+
+  it('throws the error that names the tag where there are no scoped registries', () => {
+    customElements.define('taken-name', class extends HTMLElement {});
+    vi.stubGlobal('CustomElementRegistry', undefined);
+    expect(() => createFactory('TakenName')).toThrow(
+      'ecmact: the element name "taken-name" is already defined by another copy of ecmact or by other code on this page',
+    );
   });
 });

@@ -71,6 +71,14 @@ describe('defineWidget', () => {
     defineWidget(name, () => null);
     expect(() => defineWidget(name, () => null)).toThrow(`"${name}" is already defined`);
   });
+
+  it('names the cause when the name belongs to another copy of the library or to other code', () => {
+    const name = nextName();
+    customElements.define(name, class extends HTMLElement {});
+    expect(() => defineWidget(name, () => null)).toThrow(
+      `ecmact: the element name "${name}" is already defined by another copy of ecmact or by other code on this page`,
+    );
+  });
 });
 
 describe('attributes', () => {

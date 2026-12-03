@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { leavePage, pageDocument, pageHTMLElement, pageLocation } from '@em/utils/env';
+import {
+  leavePage,
+  pageCustomElementRegistry,
+  pageDocument,
+  pageHTMLElement,
+  pageLocation,
+} from '@em/utils/env';
 
 describe('env', () => {
   it('returns the document of the page', () => {
@@ -24,5 +30,11 @@ describe('leavePage', () => {
     } finally {
       history.replaceState(null, '', before);
     }
+  });
+});
+
+describe('pageCustomElementRegistry', () => {
+  it('returns the CustomElementRegistry class of the page', () => {
+    expect(pageCustomElementRegistry()).toBe(globalThis.CustomElementRegistry);
   });
 });
