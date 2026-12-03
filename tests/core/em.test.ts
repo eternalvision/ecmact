@@ -1,6 +1,9 @@
-import { afterEach, describe, expect, expectTypeOf, it } from 'vitest';
+import { afterEach, describe, expect, expectTypeOf, it, vi, beforeEach } from 'vitest';
 import { configure, em, type Component } from '@em';
+import { init } from '@em/core/component';
 import { resetConfig } from '@em/core/config';
+import { resetScopedRegistry } from '@em/core/registry';
+import { resetWarnings } from '@em/utils/warn';
 import { createFactory, elementName } from '@em/core/em';
 
 afterEach(() => {
@@ -91,5 +94,63 @@ describe('createFactory', () => {
     const factory = createFactory('Direct');
     expect(customElements.get('em-direct')).toBeDefined();
     expect(factory('x').shadowRoot!.textContent).toBe('x');
+  });
+});
+
+describe('createFactory with a name that another copy of the library holds', () => {
+  beforeEach(() => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+    resetScopedRegistry();
+    resetWarnings();
+  });
+
+  it('defines the name in a scoped registry and creates the element with it', () => {
+    customElements.define('other-copy', class extends HTMLElement {});
+    const defineScoped = vi.fn();
+    const registry = { get: () => undefined, define: defineScoped };
+    vi.stubGlobal(
+      'CustomElementRegistry',
+      vi.fn(function () {
+        return registry;
+      }),
+    );
+    const fake = { [init]: vi.fn() };
+    const create = vi
+      .spyOn(document, 'createElement')
+      .mockImplementation((() => fake) as unknown as typeof document.createElement);
+    const element = createFactory('OtherCopy')('child');
+    expect(defineScoped).toHaveBeenCalledWith('other-copy', expect.any(Function));
+    expect(create).toHaveBeenCalledWith('other-copy', { customElementRegistry: registry });
+    expect(element).toBe(fake);
+    expect(fake[init]).toHaveBeenCalledWith({}, ['child']);
+    expect(console.warn).toHaveBeenCalledWith(
+      'ecmact: "other-copy" is already defined by another class, a scoped registry is used for this copy',
+    );
+  });
+
+  it('throws the error that names the tag where the registry cannot be constructed', () => {
+    customElements.define('illegal-name', class extends HTMLElement {});
+    vi.stubGlobal(
+      'CustomElementRegistry',
+      vi.fn(function () {
+        throw new TypeError('Illegal constructor');
+      }),
+    );
+    expect(() => createFactory('IllegalName')).toThrow(
+      'ecmact: the element name "illegal-name" is already defined by another copy of ecmact or by other code on this page',
+    );
+  });
+
+  it('throws the error that names the tag where there are no scoped registries', () => {
+    customElements.define('taken-name', class extends HTMLElement {});
+    vi.stubGlobal('CustomElementRegistry', undefined);
+    expect(() => createFactory('TakenName')).toThrow(
+      'ecmact: the element name "taken-name" is already defined by another copy of ecmact or by other code on this page',
+    );
   });
 });

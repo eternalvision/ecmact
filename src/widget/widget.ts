@@ -1,5 +1,6 @@
 import { notifyAttached } from '@em/core/context';
 import { applyStyleSheets } from '@em/render/applyStyleSheets';
+import { isOwn, markOwn, takenName } from '@em/core/registry';
 import { pause } from '@em/render/bindings';
 import { toNodes } from '@em/render/children';
 import { owned, signal, type Signal } from '@em/signals/signals';
@@ -96,14 +97,18 @@ const convert = (raw: string | null, fallback: string | number | boolean) => {
  * @param render - Builds the widget from its context and returns what to show.
  * @param options - The attributes to follow, the stylesheet and whether to use a Shadow DOM.
  * @returns The element class that was registered.
- * @throws {Error} If the name is already registered.
+ * @throws {Error} If the name is already registered. A widget lives in the page registry, because the HTML parser
+ * creates it, so a name that another copy of the library holds cannot be defined again: the error says so.
  */
 export const defineWidget = <A extends WidgetAttributes = Record<never, never>>(
   name: string,
   render: (context: WidgetContext<A>) => Child,
   { attributes = {} as A, css, shadow = true }: WidgetOptions<A> = {},
 ): CustomElementConstructor => {
-  if (customElements.get(name)) throw new Error(`ecmact: "${name}" is already defined`);
+  const holder = customElements.get(name);
+  if (holder) {
+    throw isOwn(holder) ? new Error(`ecmact: "${name}" is already defined`) : takenName(name);
+  }
   if (css !== undefined && !shadow) warn('css is ignored when shadow is false');
 
   const keys = Object.keys(attributes);
@@ -194,5 +199,6 @@ export const defineWidget = <A extends WidgetAttributes = Record<never, never>>(
   };
 
   customElements.define(name, widget);
+  markOwn(widget);
   return widget;
 };
