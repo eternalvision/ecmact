@@ -91,7 +91,7 @@ mount(
       'Signals read **before** the first `await` are dependencies. Read them early, as `id.value` above. To read one without following it, use `peek()`: the [departures board](/examples#departures) reads the state of the sea like that, so switching it does not reload the board.',
       'A new request clears `error` and keeps the old `data` until the answer arrives.',
       'A resource created inside the `mounted` hook of a component, or inside the `render` of a widget, is disposed when the element leaves the document. Anywhere else it lives until you call `dispose()`.',
-      'Known bug in 3.0.1 (#63, planned to be fixed in 3.0.2, not released): the previous request is aborted while the resource is following its signals. A signal that an `abort` listener reads becomes a dependency, and a write to it can run the fetcher again and again. Until then read signals in such a listener with `peek()`, as the departures board does.',
+      'Known bug in 3.0.1 (#63, fixed on main for 3.0.2, not released): the previous request is aborted while the resource is following its signals. A signal that an `abort` listener reads becomes a dependency, and a write to it can run the fetcher again and again. In 3.0.1 read signals in such a listener with `peek()`, as the departures board does.',
     ),
     callout(
       'tip',
