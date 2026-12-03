@@ -65,11 +65,11 @@ export const page: DocPage = {
       ],
     ),
     p(
-      'Known issues of the released 3.0.1. A fix for #50 and #61 is planned in 3.0.2, which is not released yet. #63 and #64 are fixed on main for 3.0.2, also not released. #74 is open and has no fix version yet:',
+      'Known issues of the released 3.0.1. A fix for #50 is planned in 3.0.2, which is not released yet. #61, #63 and #64 are fixed on main for 3.0.2, also not released. #74 is open and has no fix version yet:',
     ),
     ul(
       '[#50](https://github.com/eternalvision/ecmact/issues/50): two copies of the library on one page that define a component with the same name. The second copy throws a `TypeError` when it creates the component. This matters for widgets embedded by independent hosts.',
-      '[#61](https://github.com/eternalvision/ecmact/issues/61): in Firefox, `reportValidity()` on a form with an invalid `field: true` component does not move focus to the field. Chromium and WebKit do.',
+      '[#61](https://github.com/eternalvision/ecmact/issues/61): in Firefox, `reportValidity()` on a form with an invalid `field: true` component with a shadow root logs that the control is not focusable. In Firefox 159 the focus still moved to the inner input. From 3.0.2 such a field delegates focus (see [Forms](/docs/forms#fields-inside-a-component)).',
       '[#63](https://github.com/eternalvision/ecmact/issues/63): `resource` aborts the previous request inside the tracked run, so an abort listener that reads and writes a signal can make the resource loop. In 3.0.1, read with `peek()` inside such a listener.',
       '[#64](https://github.com/eternalvision/ecmact/issues/64): an error in `cleanup` or `unmounted` after `remove()` does not reach an `error` handler on an ancestor. It goes to `onError`, or it is thrown. In 3.0.1 put the `error` handler on the element itself; a move to another parent sends both phases to the handler of the new place.',
       '[#74](https://github.com/eternalvision/ecmact/issues/74): the pause between retries of `createHttp` ignores the abort signal. After an abort, one more attempt starts when the pause ends and is refused at once.',

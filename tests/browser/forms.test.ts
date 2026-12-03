@@ -1,6 +1,16 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { commands } from 'vitest/browser';
 import { em, signal, tags } from '@em';
 import { mount } from '@em/utils/mount';
+
+declare module 'vitest/browser' {
+  interface BrowserCommands {
+    /** Starts to collect the console messages of the page (defined in `vite.config.ts`). */
+    watchConsole: () => Promise<void>;
+    /** Returns the console messages collected since the last call and clears them. */
+    takeConsole: () => Promise<{ type: string; text: string }[]>;
+  }
+}
 
 /** Puts a form with the given children into the document, as an application would. */
 const makeForm = (...children: Parameters<typeof tags.form>) => {
@@ -19,8 +29,17 @@ const type = (control: HTMLInputElement, value: string) => {
   control.dispatchEvent(new Event('input', { bubbles: true }));
 };
 
-afterEach(() => {
+/** Waits for the given time, so that the browser can write what it has to say to its console. */
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+beforeEach(async () => {
+  await commands.watchConsole();
+  await commands.takeConsole();
+});
+
+afterEach(async () => {
   document.body.replaceChildren();
+  await commands.takeConsole();
 });
 
 describe('form-associated field in a real form', () => {
@@ -223,5 +242,50 @@ describe('form-associated field in a real form', () => {
     expect(form.checkValidity()).toBe(true);
     expect(field.matches(':invalid')).toBe(false);
     expect(onInvalid).toHaveBeenCalledTimes(1);
+  });
+
+  it('moves the focus to the inner control of the first invalid field on form.reportValidity()', () => {
+    const first = em.Field({ field: true, name: 'a' }, tags.input({ value: 'ok', required: true }));
+    const second = em.Field({ field: true, name: 'b' }, tags.input({ required: true }));
+    const form = makeForm(first, second);
+    expect(form.reportValidity()).toBe(false);
+    expect(document.activeElement).toBe(second);
+    expect(second.shadowRoot!.activeElement).toBe(controlOf(second));
+  });
+
+  it('delegates the focus of the field to the first focusable element', () => {
+    const field = em.Field({ field: true, name: 'email' }, tags.input());
+    makeForm(field);
+    field.focus();
+    expect(document.activeElement).toBe(field);
+    expect(field.shadowRoot!.activeElement).toBe(controlOf(field));
+  });
+
+  it('does not delegate the focus of a component that is not a field', () => {
+    const panel = em.Panel(tags.input());
+    mount(document.body, panel);
+    panel.focus();
+    expect(panel.shadowRoot!.activeElement).toBe(null);
+  });
+
+  it('reportValidity focuses the control, not an earlier button', () => {
+    const button = tags.button({ type: 'button' }, 'Help');
+    const field = em.Field({ field: true, name: 'email' }, button, tags.input({ required: true }));
+    const form = makeForm(field);
+    field.focus();
+    expect(field.shadowRoot!.activeElement).toBe(button);
+    (document.activeElement as HTMLElement).blur();
+    expect(form.reportValidity()).toBe(false);
+    expect(document.activeElement).toBe(field);
+    expect(field.shadowRoot!.activeElement).toBe(controlOf(field));
+  });
+
+  it('does not make the browser log that the invalid field is not focusable', async () => {
+    const field = em.Field({ field: true, name: 'email' }, tags.input({ required: true }));
+    const form = makeForm(field);
+    form.reportValidity();
+    await wait(100);
+    const messages = await commands.takeConsole();
+    expect(messages.filter(({ text }) => text.includes('is not focusable'))).toEqual([]);
   });
 });
