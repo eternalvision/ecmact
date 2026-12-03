@@ -1,4 +1,4 @@
-import { callout, code, h2, p, ul } from '@site/content/builders';
+import { callout, code, h2, p, table, ul } from '@site/content/builders';
 import type { DocPage } from '@site/content/types';
 
 /** Inline styles, classes, scoped stylesheets, shared stylesheets and Tailwind CSS. */
@@ -201,7 +201,7 @@ mount('#app', actions);
     ),
     callout(
       'note',
-      'Tailwind 4 registers custom properties with `@property`, which browsers only honor in the document. ECMact copies the `@property` rules of a shared stylesheet into the document once, so `border`, `shadow-*`, `ring-*` and transforms work.',
+      'Tailwind 4 registers custom properties with `@property`, which browsers only honor in the document. ECMact copies the `@property` rules of a shared stylesheet into the document once, in a `<style data-ecmact="properties">` element in `document.head`, so `border`, `shadow-*`, `ring-*` and transforms work.',
     ),
     h2('Light DOM'),
     p(
@@ -225,6 +225,60 @@ mount('#app', plain, isolated);
     ),
     p(
       'The first notice takes the CSS of the page, and the second one keeps a shadow root and its own teal text.',
+    ),
+    h2('Global configuration'),
+    p(
+      '`configure(options)` sets application-wide defaults. Options are merged between calls, so a call changes only the options it names. This excerpt sets three of them: put it where the app starts, before the first component is created.',
+    ),
+    code(
+      'ts',
+      `
+import { configure } from 'ecmact';
+import reset from './reset.css?inline';
+
+configure({
+  prefix: 'my',
+  styles: [reset],
+  onError: (error, info) => console.error(info.phase, error),
+});
+`,
+      'src/setup.ts, excerpt',
+    ),
+    table(
+      ['Option', 'Type', 'Default', 'Description'],
+      [
+        '`shadow`',
+        '`boolean`',
+        '`true`',
+        'Whether components render into a shadow root. The `shadow` prop of a component wins.',
+      ],
+      [
+        '`prefix`',
+        '`string`',
+        "`'em'`",
+        'The prefix of the element of a component whose name is one word, see [Elements and components](/docs/components#components).',
+      ],
+      [
+        '`styles`',
+        '`(string | CSSStyleSheet)[]`',
+        '`[]`',
+        'Shared stylesheets adopted by every shadow root of a component or a widget, see [Shared stylesheets](/docs/styling#shared-stylesheets).',
+      ],
+      [
+        '`warnings`',
+        '`boolean`',
+        '`true`',
+        'Development warnings in the console, see [Lifecycle and errors](/docs/lifecycle#warnings).',
+      ],
+      [
+        '`onError`',
+        '`(error, info) => void`',
+        '-',
+        'The error handler used where no `error` prop applies, see [Lifecycle and errors](/docs/lifecycle#handling-errors).',
+      ],
+    ),
+    p(
+      'Configuration is read when an element is created. `shadow`, `prefix` and `styles` do not update what already exists, so call `configure` first; `onError` and `warnings` are read each time an error or a warning happens. There is no configuration file: ECMact has no build step of its own, so a file would have nothing to read it.',
     ),
     h2('Next step'),
     p(

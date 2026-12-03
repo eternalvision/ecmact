@@ -98,6 +98,7 @@ mount(
       'Reading `.value` inside an effect, a computed value or a reactive function subscribes it. Reading inside `untracked`, or through `.peek()`, does not.',
       'An effect runs once immediately. Dependencies are collected anew on every run, so conditional reads work.',
       'Writing the same value (by `Object.is`) does nothing and notifies nobody.',
+      'Updates are synchronous: outside a `batch`, effects and reactive children and props have run, and the DOM is up to date, when the write to a signal returns.',
       'An effect that throws surfaces the error from the write that triggered it. Every other effect still runs, and the first error is rethrown at the end.',
       'An effect that keeps triggering itself is stopped with an error (`effect did not settle`) after 10 000 runs in one flush.',
       'An effect created inside the `mounted` hook of a component, or inside the `render` of a widget, is stopped for you when the element leaves the document.',

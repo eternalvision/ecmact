@@ -130,6 +130,10 @@ mount(
       ['`cleanup`', 'The function that `mounted` returned.'],
       ['`unmounted`', 'The `unmounted` hook.'],
     ),
+    ul(
+      'A handled error does not stop later steps: `unmounted` still runs after a failing cleanup.',
+      'If the handler throws, that error propagates.',
+    ),
     callout(
       'warning',
       'In 3.0.1 an `error` handler on an ancestor does not receive the errors of the `cleanup` and `unmounted` phases once the component has been removed from the document with `remove()`: they go to `configure({ onError })` or are rethrown. A handler on the component itself works. It is planned to be fixed in 3.0.2 (not released) (#64).',
@@ -140,7 +144,38 @@ mount(
     ),
     h2('Warnings'),
     p(
-      'The library warns in the console, once per message, about things that are almost certainly mistakes: `css` without a shadow root, children next to `html`, a duplicate key in `each`, an object passed as an attribute or a style, a handler that is not a function. Turn them off with `configure({ warnings: false })`.',
+      'The library warns in the console with `console.warn` about usage that is almost certainly a mistake. Each distinct message is logged once, and every message starts with `ecmact: `. These are all of them; `x` stands for the name or the value in question.',
+    ),
+    table(
+      ['Message', 'Cause'],
+      [
+        '`attribute "x" was ignored, object values cannot be set`',
+        'An attribute is an object or another value that cannot be set (the type of the value stands in place of `object`).',
+      ],
+      [
+        '`style "x" was ignored, object values cannot be set`',
+        'A style value is not a string or a number.',
+      ],
+      [
+        '`handler "onclick" is not a function and was ignored`',
+        'An `on*` prop is neither a function nor an object with a `handler` function.',
+      ],
+      ['`children are ignored when html is set`', 'An element got both `html` and children.'],
+      [
+        '`css is ignored when shadow is false`',
+        '`css` was passed to a light DOM component or widget.',
+      ],
+      [
+        '`duplicate key "x" in each`',
+        'Two items of a list have the same key. The second one is still rendered.',
+      ],
+      [
+        '`a styled rule was ignored, the browser cannot parse it: ...`',
+        'The CSS of a styled component is not valid for the browser.',
+      ],
+    ),
+    p(
+      '`undefined`, `null` and `false` never warn: they are the normal way to switch a prop off (`disabled: isBusy && true`, `onclick: enabled ? handler : undefined`). Turn the warnings off with `configure({ warnings: false })`, for example in production builds.',
     ),
     h2('Next step'),
     p(

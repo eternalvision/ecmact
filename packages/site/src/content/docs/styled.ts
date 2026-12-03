@@ -171,7 +171,7 @@ mount(
       'A provider inside another replaces the theme for its own subtree.',
       'The `theme` prop of one element overrides the theme from the provider.',
       'Without a provider and without the prop, `props.theme` is an empty object.',
-      '`useTheme(element)` reads the theme signal that applies to an element that is already in the document, for code that is not a styled component. It returns `undefined` when there is no provider above.',
+      '`useTheme(element)` reads the theme signal that applies to an element that is already in the document, for code that is not a styled component. It returns `undefined` when there is no provider above. `themeContext` is the [context](/docs/context) that carries the theme.',
       'For a theme that is only colors and sizes, CSS custom properties need less code.',
     ),
     h2('What is different from styled-components'),
