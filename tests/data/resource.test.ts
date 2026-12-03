@@ -138,6 +138,25 @@ describe('resource', () => {
     expect(user.data).toBe(2);
   });
 
+  it('does not track the abort listeners of the previous request', async () => {
+    const source = signal('a');
+    const aborted = signal(0);
+    let runs = 0;
+    const user = resource(({ signal: abort }) => {
+      void source.value;
+      runs++;
+      // the guard stops the loop of the broken code instead of hanging
+      if (runs < 20) abort.addEventListener('abort', () => aborted.value++);
+      return new Promise<string>(() => {});
+    });
+    expect(runs).toBe(1);
+    source.value = 'b';
+    await flush();
+    expect(runs).toBe(2);
+    expect(aborted.value).toBe(1);
+    user.dispose();
+  });
+
   it('refetch does not subscribe the caller to the fetcher signals', async () => {
     const id = signal(1);
     const user = resource(async () => id.value);

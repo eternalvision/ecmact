@@ -67,7 +67,8 @@ export const resource = <T>(
    * Starts a request: aborts the previous one, marks the resource as loading and clears the error.
    */
   const load = () => {
-    controller?.abort();
+    // the abort listeners of the previous request must not become dependencies of this run
+    untracked(() => controller?.abort());
     const own = new AbortController();
     controller = own;
     const run = ++current;
