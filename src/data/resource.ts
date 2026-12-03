@@ -100,7 +100,7 @@ export const resource = <T>(
    */
   const dispose = () => {
     stop();
-    controller?.abort();
+    untracked(() => controller?.abort());
     current++;
     loading.value = false;
   };
