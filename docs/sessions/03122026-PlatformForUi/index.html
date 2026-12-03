@@ -1,0 +1,3834 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The platform for ecmact-ui - survey and proposal</title>
+    <style>
+      :root {
+        --bg: #fbfbfa;
+        --panel: #ffffff;
+        --fg: #1b1c1e;
+        --muted: #5d636b;
+        --line: #dcdfe3;
+        --accent: #1f5fbf;
+        --soft: #f1f3f5;
+        --ok-bg: #e2f3e6;
+        --ok-fg: #14602b;
+        --new-bg: #e3edfb;
+        --new-fg: #174c9c;
+        --lim-bg: #fbebd7;
+        --lim-fg: #8a4b06;
+        --tc-bg: #ece8f8;
+        --tc-fg: #4b3398;
+        --no-bg: #f8e1e1;
+        --no-fg: #96211f;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141516;
+          --panel: #1b1d1f;
+          --fg: #e7e8ea;
+          --muted: #a0a6ae;
+          --line: #33373c;
+          --accent: #8ab4f8;
+          --soft: #212427;
+          --ok-bg: #173a22;
+          --ok-fg: #9fdcae;
+          --new-bg: #172f52;
+          --new-fg: #a9c7f7;
+          --lim-bg: #47300f;
+          --lim-fg: #f2c98f;
+          --tc-bg: #2d2551;
+          --tc-fg: #c7b8f5;
+          --no-bg: #4a1c1c;
+          --no-fg: #f3b0ae;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          16px/1.55 system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 24px 16px 80px;
+      }
+      h1 {
+        font-size: 1.7rem;
+        line-height: 1.2;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 1.3rem;
+        margin: 48px 0 12px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+      }
+      h3 {
+        font-size: 1.08rem;
+        margin: 28px 0 8px;
+      }
+      h4 {
+        font-size: 1rem;
+        margin: 0 0 6px;
+      }
+      p,
+      ul,
+      ol {
+        margin: 0 0 12px;
+      }
+      ul,
+      ol {
+        padding-left: 22px;
+      }
+      li {
+        margin-bottom: 4px;
+      }
+      a {
+        color: var(--accent);
+      }
+      code {
+        font:
+          0.88em/1.4 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          Consolas,
+          monospace;
+        background: var(--soft);
+        padding: 1px 4px;
+        border-radius: 4px;
+        overflow-wrap: anywhere;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .meta b {
+        color: var(--fg);
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        margin: 16px 0 0;
+        font-size: 0.92rem;
+      }
+      .note {
+        background: var(--soft);
+        border-left: 3px solid var(--accent);
+        padding: 10px 12px;
+        border-radius: 0 6px 6px 0;
+        margin: 0 0 14px;
+      }
+      .scroll {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        margin: 0 0 14px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 0.9rem;
+      }
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: var(--soft);
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      tr.group td {
+        background: var(--soft);
+        font-weight: 600;
+      }
+      td.nowrap {
+        white-space: nowrap;
+      }
+      .survey {
+        min-width: 860px;
+      }
+      .chip {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .ok {
+        background: var(--ok-bg);
+        color: var(--ok-fg);
+      }
+      .new {
+        background: var(--new-bg);
+        color: var(--new-fg);
+      }
+      .lim {
+        background: var(--lim-bg);
+        color: var(--lim-fg);
+      }
+      .tc {
+        background: var(--tc-bg);
+        color: var(--tc-fg);
+      }
+      .no {
+        background: var(--no-bg);
+        color: var(--no-fg);
+      }
+      .small {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .opt {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 14px 14px 6px;
+        margin: 0 0 14px;
+      }
+      .opt .id {
+        font:
+          600 0.85rem ui-monospace,
+          Menlo,
+          monospace;
+        color: var(--muted);
+        margin-right: 6px;
+      }
+      .opt dl {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: 4px 12px;
+        margin: 8px 0;
+        font-size: 0.92rem;
+      }
+      .opt dt {
+        color: var(--muted);
+      }
+      .opt dd {
+        margin: 0;
+      }
+      @media (max-width: 560px) {
+        .opt dl {
+          grid-template-columns: 1fr;
+        }
+        .opt dt {
+          margin-top: 6px;
+          font-weight: 600;
+        }
+      }
+      figure {
+        margin: 0 0 16px;
+      }
+      figcaption {
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .dia {
+        min-width: 640px;
+        padding: 8px;
+      }
+      svg text {
+        fill: var(--fg);
+        font:
+          12px system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+      }
+      svg .mut {
+        fill: var(--muted);
+      }
+      svg .box {
+        fill: var(--panel);
+        stroke: var(--line);
+        stroke-width: 1.2;
+      }
+      svg .q {
+        fill: var(--soft);
+        stroke: var(--accent);
+        stroke-width: 1.2;
+      }
+      svg .good {
+        fill: var(--ok-bg);
+        stroke: var(--ok-fg);
+        stroke-width: 1;
+      }
+      svg .bad {
+        fill: var(--no-bg);
+        stroke: var(--no-fg);
+        stroke-width: 1;
+      }
+      svg .wait {
+        fill: var(--lim-bg);
+        stroke: var(--lim-fg);
+        stroke-width: 1;
+      }
+      svg .arr {
+        stroke: var(--muted);
+        stroke-width: 1.3;
+        fill: none;
+      }
+      svg .head {
+        fill: var(--muted);
+      }
+      svg .grid {
+        stroke: var(--line);
+        stroke-width: 1;
+      }
+      svg .bar {
+        stroke: var(--new-fg);
+        stroke-width: 5;
+        stroke-linecap: round;
+      }
+      svg .dot {
+        fill: var(--ok-fg);
+      }
+      svg .today {
+        stroke: var(--no-fg);
+        stroke-width: 1.4;
+        stroke-dasharray: 4 3;
+      }
+      .q-card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 14px;
+        margin: 0 0 14px;
+      }
+      .q-card ol {
+        margin-bottom: 8px;
+      }
+      .rec {
+        font-weight: 600;
+      }
+      .chip.neu {
+        background: var(--soft);
+        color: var(--muted);
+        border: 1px solid var(--line);
+      }
+      .ui {
+        min-width: 1000px;
+        table-layout: fixed;
+      }
+      .ui th {
+        white-space: normal;
+      }
+      .ui td:first-child {
+        font:
+          600 0.85rem ui-monospace,
+          Menlo,
+          monospace;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .wide {
+        min-width: 820px;
+        padding: 8px;
+      }
+      td .chip {
+        margin-bottom: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>
+          The platform for ecmact-ui: what changed since 2026-11-19, and which platform features the
+          component collection and the core should use
+        </h1>
+        <p class="meta">
+          <b>State:</b> draft for comments (not approved) · version 0.1 · 2026-12-03 · research and
+          proposal, input for the specification of ecmact-ui and of the 3.1 minor (F1) · written by
+          Fable 5.2 (<code>claude-fable-5-2</code>)
+        </p>
+        <p class="meta">
+          <b>Scope:</b> the library <code>ecmact</code> 3.0.1 (<code>src/</code>) and the planned
+          component collection ecmact-ui (D67). It continues
+          <a href="../19112026-JsTsFeatures/index.html">the survey of 2026-11-19</a> and does not
+          repeat it. Nothing in the repository was changed besides this file; no build, test or
+          measurement of the repository was run. Feature probes ran in the three pinned Playwright
+          engines from a directory outside the repository.
+        </p>
+        <nav>
+          <a href="#summary">1 Summary</a>
+          <a href="#rules">2 Rules applied</a>
+          <a href="#delta">3 Delta</a>
+          <a href="#ui">4 Platform for ecmact-ui</a>
+          <a href="#shadow">5 Shadow boundary</a>
+          <a href="#core">6 Core items</a>
+          <a href="#perf">7 Performance</a>
+          <a href="#roadmap">8 Roadmap</a>
+          <a href="#decide">9 To decide</a>
+          <a href="#unverified">10 Not verified</a>
+          <a href="#sources">11 Sources and method</a>
+        </nav>
+      </header>
+
+      <h2 id="summary">1 Summary and recommendation</h2>
+      <p>
+        In the two weeks since the last survey almost nothing changed for the core, and the
+        recommendations of that survey stand. For a component collection the picture is better than
+        it was a year ago: most of what such a collection used to write in script is now in the
+        three engines. The open points are not about features but about rules: which support rule
+        the collection follows, where its components render, and how a fallback is tested.
+      </p>
+      <ul>
+        <li>
+          <b>Widely available today, usable without a check under D38:</b>
+          <code>&lt;dialog&gt;</code>, form-associated custom elements, <code>inert</code>,
+          <code>:has()</code>, container size queries, cascade layers, CSS nesting,
+          <code>color-mix()</code>, <code>:user-valid</code>, and two that the dataset now lists as
+          widely available and did not yet on 2026-11-19: <code>light-dark()</code> (since
+          2026-11-13) and <code>:state()</code> (since 2026-11-17).
+        </li>
+        <li>
+          <b>Popover is the base of every overlay and is only newly available</b> (2025-01-27;
+          widely available 2027-07-27, derived). It has no cheap fallback: the fallback is the
+          script overlay that popover replaces. Under D38 as written the overlay components would
+          wait or carry that script. This is question <a href="#q9">Q9</a>.
+        </li>
+        <li>
+          <b>Anchor positioning works in all three current engines</b> (Chrome 125, Firefox 147,
+          Safari 26 for the core properties) but the dataset still lists it as limited, and its
+          details changed in every engine during 2026. It needs a fallback (<a href="#q12">Q12</a>).
+        </li>
+        <li>
+          <b>Safari 27.3 beta (2026-11-16) adds</b> <code>popover="hint"</code>,
+          <code>&lt;dialog closedby&gt;</code> with close watchers, <code>Temporal</code>,
+          <code>using</code> and <code>import defer</code>. When it is released, those become
+          Baseline newly available. Its release notes do not list <code>moveBefore()</code>, the
+          Scheduler API or the Sanitizer API.
+        </li>
+        <li>
+          <b>Id references and anchor names do not cross a shadow root</b>, in any of the three
+          engines (measured, <a href="#shadow">section 5</a>), and reference target, which would fix
+          this, is in Chrome only. A trigger and its surface, a label and its control, must live in
+          one tree. This decides more about ecmact-ui than any single feature (<a href="#q11">Q11</a
+          >).
+        </li>
+        <li>
+          <b>The core has three small gaps for a collection</b>: <code>command</code>,
+          <code>commandfor</code> and <code>closedby</code> are not typed (N1); a component cannot
+          reach its <code>ElementInternals</code> for custom states, ARIA defaults or the value of a
+          control that has no native control inside (N2); and the <code>TrustedHTML</code> type that
+          item A1 relied on does not exist in TypeScript 6.0.3 (N3).
+        </li>
+        <li>
+          <b>The WebKit build of the pinned Playwright is ahead of Safari 27.2</b>: it already has
+          <code>popover="hint"</code>, <code>closedby</code>, <code>Temporal</code> and
+          <code>Symbol.dispose</code>. A green WebKit run does not prove that something works in the
+          released Safari, and no engine of the set can be relied on to take a fallback path (<a
+            href="#q16"
+            >Q16</a
+          >).
+        </li>
+        <li>
+          <b>Not to adopt now:</b> interest invokers and <code>focusgroup</code> (Chrome only),
+          reference target (Chrome only), customizable <code>&lt;select&gt;</code> as a requirement
+          (no Firefox), <code>scheduler.yield()</code> and the Sanitizer API (no Safari), TypeScript
+          7 (7.1 is still a beta), TC39 Signals (stage 1).
+        </li>
+      </ul>
+
+      <h3>Recommended order</h3>
+      <ol>
+        <li>
+          Decide the rules for ecmact-ui: the support rule (<a href="#q9">Q9</a>), the rule for CSS
+          (<a href="#q10">Q10</a>), where components render (<a href="#q11">Q11</a>), and how
+          fallbacks are tested (<a href="#q16">Q16</a>). Clarify one sentence of D38 (<a href="#q15"
+            >Q15</a
+          >).
+        </li>
+        <li>Finish the patch 3.0.2 as planned (D67), with #50 by D39.</li>
+        <li>
+          A small 3.1 with the prerequisites of the collection: typed attributes (<a href="#N1"
+            >N1</a
+          >), <code>TrustedHTML</code> with the correction (<a href="#N3">N3</a>), and the
+          <code>lib</code> pin of the last survey (B6), which D38 made actionable (<a href="#q13"
+            >Q13</a
+          >).
+        </li>
+        <li>
+          The specification of ecmact-ui (F1), with sections 4 and 5 of this document as input.
+          Components that need only widely available features first (Dialog, Accordion, the form
+          controls), the popover family after Q9 and Q12.
+        </li>
+        <li>
+          Core performance items when the collection shows the need: shared stylesheets (B2) and
+          <code>moveBefore()</code> (B3), each after a new benchmark case (<a href="#perf"
+            >section 7</a
+          >).
+        </li>
+      </ol>
+      <p class="note">
+        These are recommendations. None of them is decided. Each item the owner picks still needs
+        its specification and plan (F1, F2). Nothing recommended here needs a breaking change of the
+        3.x API or a runtime dependency of the library.
+      </p>
+
+      <figure>
+        <div class="scroll">
+          <div class="dia wide">
+            <svg viewBox="0 0 1000 486" role="img" aria-labelledby="flow-title">
+              <title id="flow-title">The adoption rule of D38, extended for ecmact-ui</title>
+              <defs>
+                <marker
+                  id="ah"
+                  viewBox="0 0 10 10"
+                  refX="9"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto"
+                >
+                  <path class="head" d="M0 0 10 5 0 10z" />
+                </marker>
+              </defs>
+              <rect class="box" x="20" y="20" width="200" height="56" rx="8" />
+              <text x="120" y="44" text-anchor="middle">A platform feature the core</text>
+              <text x="120" y="59" text-anchor="middle">or a component wants</text>
+              <rect class="q" x="290" y="20" width="260" height="56" rx="8" />
+              <text x="420" y="44" text-anchor="middle">Baseline widely available</text>
+              <text x="420" y="59" text-anchor="middle">on the day of the release?</text>
+              <rect class="good" x="620" y="20" width="360" height="56" rx="8" />
+              <text x="800" y="44" text-anchor="middle">Use it directly</text>
+              <text x="800" y="59" text-anchor="middle">core (D38) and ecmact-ui</text>
+              <path class="arr" d="M550 48H613" marker-end="url(#ah)" />
+              <text class="mut" x="572" y="42">yes</text>
+              <path class="arr" d="M420 76V109" marker-end="url(#ah)" />
+              <text class="mut" x="428" y="98">no</text>
+              <rect class="q" x="290" y="116" width="260" height="56" rx="8" />
+              <text x="420" y="133" text-anchor="middle">Presentation-only CSS? Without it:</text>
+              <text x="420" y="148" text-anchor="middle">no animation, default size or look,</text>
+              <text x="420" y="163" text-anchor="middle">everything still usable</text>
+              <rect class="good" x="620" y="116" width="360" height="56" rx="8" />
+              <text x="800" y="133" text-anchor="middle">ecmact-ui: use it as an enhancement;</text>
+              <text x="800" y="148" text-anchor="middle">
+                an at-rule or a feature that is not Baseline
+              </text>
+              <text x="800" y="163" text-anchor="middle">goes inside @supports (Q10)</text>
+              <path class="arr" d="M550 144H613" marker-end="url(#ah)" />
+              <text class="mut" x="572" y="138">yes</text>
+              <path class="arr" d="M420 172V205" marker-end="url(#ah)" />
+              <text class="mut" x="428" y="194">no</text>
+              <rect class="q" x="290" y="212" width="260" height="56" rx="8" />
+              <text x="420" y="236" text-anchor="middle">A cheap fallback that gives</text>
+              <text x="420" y="251" text-anchor="middle">the same documented result?</text>
+              <rect class="good" x="620" y="212" width="360" height="56" rx="8" />
+              <text x="800" y="236" text-anchor="middle">
+                Native path and fallback behind one feature check,
+              </text>
+              <text x="800" y="251" text-anchor="middle">both paths tested (D38, D40, Q16)</text>
+              <path class="arr" d="M550 240H613" marker-end="url(#ah)" />
+              <text class="mut" x="572" y="234">yes</text>
+              <path class="arr" d="M420 268V301" marker-end="url(#ah)" />
+              <text class="mut" x="428" y="290">no</text>
+              <rect class="q" x="290" y="308" width="260" height="56" rx="8" />
+              <text x="420" y="325" text-anchor="middle">Baseline newly available and on the</text>
+              <text x="420" y="340" text-anchor="middle">owner's exception list?</text>
+              <text x="420" y="355" text-anchor="middle">(ecmact-ui only, Q9)</text>
+              <rect class="wait" x="620" y="308" width="360" height="56" rx="8" />
+              <text x="800" y="332" text-anchor="middle">
+                Require it. The minimum browsers are written
+              </text>
+              <text x="800" y="347" text-anchor="middle">in the component's metadata</text>
+              <path class="arr" d="M550 336H613" marker-end="url(#ah)" />
+              <text class="mut" x="572" y="330">yes</text>
+              <path class="arr" d="M420 364V397" marker-end="url(#ah)" />
+              <text class="mut" x="428" y="386">no</text>
+              <path class="arr" d="M220 48H283" marker-end="url(#ah)" />
+              <rect class="wait" x="290" y="404" width="260" height="56" rx="8" />
+              <text x="420" y="428" text-anchor="middle">Wait: watch list with a trigger</text>
+              <text x="420" y="443" text-anchor="middle">(section 8)</text>
+            </svg>
+          </div>
+        </div>
+        <figcaption>
+          The rule of D38 with the two additions this document proposes for ecmact-ui: an
+          enhancement branch for CSS (Q10) and an exception list for required newly available
+          features (Q9). Both additions are proposals, not decisions.
+        </figcaption>
+      </figure>
+
+      <h2 id="rules">2 Rules applied and three caveats</h2>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Text</th>
+              <th>Effect on the verdicts</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="nowrap">D38</td>
+              <td>
+                Unguarded calls use only Baseline widely available features; newer features sit
+                behind feature detection with a fallback and ship in a minor (3.1), so the minimum
+                browser does not rise within 3.x.
+              </td>
+              <td>
+                Applied to the core as written. For ecmact-ui it is applied too, and every place
+                where it bites is marked and collected in Q9 and Q10.
+              </td>
+            </tr>
+            <tr>
+              <td class="nowrap">D39, D40</td>
+              <td>
+                #50 gets a scoped registry where available and a clear error otherwise. Native-only
+                paths are tested in one new file of the closed
+                <code>tests/browser/</code> list.
+              </td>
+              <td>Not reopened. The new file does not exist yet (six files on 2026-12-03).</td>
+            </tr>
+            <tr>
+              <td class="nowrap">D67</td>
+              <td>
+                Order: documentation redesign, patch 3.0.2 (#50, #61, #63, #64), ecmact-ui with its
+                own specification, then the <code>em-spotify-widget</code> migration.
+              </td>
+              <td>
+                The 3.1 minor that D38 names has no place in this order yet (<a href="#q13">Q13</a
+                >).
+              </td>
+            </tr>
+            <tr>
+              <td class="nowrap"><code>AGENTS.md</code></td>
+              <td>
+                The 3.x API is stable; no runtime dependencies in the library; tests pass in
+                Chromium, Firefox and WebKit; a measured number comes from
+                <code>npm run size</code> or <code>npm run bench</code>.
+              </td>
+              <td>
+                Additions to the API are minor-version material. No number is given in this
+                document.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Verdicts, in the short form the tables use:
+        <span class="chip new">core: 3.x minor</span> implement in the core in a minor of 3.x;
+        <span class="chip ok">ecmact-ui: directly</span> use it in ecmact-ui without a check;
+        <span class="chip lim">ecmact-ui: fallback</span> use it in ecmact-ui behind a feature check
+        with a fallback; <span class="chip lim">ecmact-ui: enhancement</span> the same, where the
+        fallback is doing nothing: the component works, only an animation, an automatic size or a
+        refinement is missing; <span class="chip new">update code</span> change existing code of the
+        core; <span class="chip neu">leave</span> as it is; <span class="chip tc">wait</span> always
+        with the trigger to look again.
+      </p>
+      <h3>Caveats found while checking</h3>
+      <ol>
+        <li>
+          <b>A Baseline date belongs to the feature, not to each part of it.</b>
+          <code>showPopover({ source })</code> is counted inside "Popover" (newly available
+          2025-01-27) but arrived in Chrome 137, Firefox 144 and Safari 26. The ARIA element
+          references are counted inside "ARIA attribute reflection" (widely available since
+          2026-04-24) but arrived in Chrome 135 and Firefox 136. A component that uses a part has to
+          check the compat key of the part.
+        </li>
+        <li>
+          <b>The test engines are not the released browsers.</b> Playwright 1.65.1 pins Chromium
+          159.0.8154.6, Firefox 159.0 and a WebKit build labelled 27.2. Chrome 158 and Firefox 161
+          are the current releases, and the WebKit build has features that Safari 27.2 does not have
+          according to MDN compat data and the Apple release notes. Section 4 therefore gives the
+          dataset status and the probe result separately.
+        </li>
+        <li>
+          <b>D38 speaks of calls; CSS is not called.</b> An unknown declaration is ignored and the
+          rest of the rule applies, but an unknown at-rule drops its whole block. D38 does not say
+          which of the two a collection may rely on (<a href="#q10">Q10</a>).
+        </li>
+      </ol>
+
+      <h2 id="delta">3 Delta since 2026-11-19</h2>
+      <p>
+        Method: the dataset <code>web-features</code> 3.46.0 that the last survey used was compared,
+        feature by feature, with the build <code>3.48.0-dev-20261203125814</code>
+        published on 2026-12-03 (1,250 features; latest releases in it: Chrome 158 of 2026-11-17,
+        Firefox 161 of 2026-11-24, Safari 27.2 of 2026-10-26). Twenty-six entries differ; the ones
+        that matter here are in the first table. Every feature of the last survey that is not in
+        that table has the same status and the same dates as on 2026-11-19.
+      </p>
+      <h3>What moved</h3>
+      <div class="scroll">
+        <table class="survey">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>2026-11-19</th>
+              <th>2026-12-03</th>
+              <th>Source</th>
+              <th>Consequence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>:state()</code> (A6)</td>
+              <td>newly available; widely 2026-11-17 (derived)</td>
+              <td><span class="chip ok">changed</span> widely available since 2026-11-17</td>
+              <td>
+                <a
+                  href="https://github.com/web-platform-dx/web-features/blob/main/features/state.yml"
+                  >wf</a
+                >
+              </td>
+              <td>
+                May be used without a check under D38, if the floor of 3.x moves with the dataset
+                (<a href="#q15">Q15</a>): the date is four days after the tag
+                <code>v3.0.0</code> (2026-11-13).
+              </td>
+            </tr>
+            <tr>
+              <td><code>light-dark()</code>, <code>text-wrap: balance</code></td>
+              <td>newly available</td>
+              <td><span class="chip ok">changed</span> widely available since 2026-11-13, both</td>
+              <td>
+                <a
+                  href="https://github.com/web-platform-dx/web-features/blob/main/features/light-dark.yml"
+                  >wf</a
+                >
+                ·
+                <a
+                  href="https://github.com/web-platform-dx/web-features/blob/main/features/text-wrap-balance.yml"
+                  >wf</a
+                >
+              </td>
+              <td>Theme tokens of the collection (U26).</td>
+            </tr>
+            <tr>
+              <td>
+                <code>popover="hint"</code>, <code>&lt;dialog closedby&gt;</code>,
+                <code>CloseWatcher</code>
+              </td>
+              <td>limited, "no Safari"</td>
+              <td>
+                <span class="chip new">changed</span> in Safari 27.3 beta of 2026-11-16; still
+                limited in the dataset
+              </td>
+              <td>
+                <a
+                  href="https://developer.apple.com/documentation/safari-release-notes/safari-27_3-release-notes"
+                  >Apple</a
+                >
+                · BCD 8.1.11
+              </td>
+              <td>Baseline newly available on the day Safari 27.3 is released (no date).</td>
+            </tr>
+            <tr>
+              <td>
+                <code>Temporal</code>, <code>using</code> and <code>Symbol.dispose</code> (A7)
+              </td>
+              <td>limited, "no Safari"</td>
+              <td>
+                <span class="chip new">changed</span> in Safari 27.3 beta; still limited in the
+                dataset
+              </td>
+              <td>
+                <a
+                  href="https://developer.apple.com/documentation/safari-release-notes/safari-27_3-release-notes"
+                  >Apple</a
+                >
+              </td>
+              <td>
+                The trigger of A7 ("Baseline newly available") fires with the release of 27.3. The
+                verdict stays: wait.
+              </td>
+            </tr>
+            <tr>
+              <td><code>import defer</code></td>
+              <td>stage 3, no engine</td>
+              <td>
+                <span class="chip new">changed</span> Safari 27.3 beta is the first engine without a
+                flag; still stage 3
+              </td>
+              <td>
+                Apple ·
+                <a href="https://github.com/tc39/proposals/blob/main/README.md">TC39</a>
+              </td>
+              <td>None: the library is one bundled module.</td>
+            </tr>
+            <tr>
+              <td>Import text</td>
+              <td>stage 3</td>
+              <td>
+                <span class="chip new">changed</span> stage 4 at the TC39 meeting of 2026-12-01
+              </td>
+              <td>
+                <a href="https://github.com/tc39/proposals/commits/main">tc39/proposals</a>
+                (commit of 2026-12-02)
+              </td>
+              <td>None.</td>
+            </tr>
+            <tr>
+              <td>typescript-eslint and TypeScript 7 (B7)</td>
+              <td>peer range <code>typescript &lt;6.1.0</code>, no support for 7</td>
+              <td>
+                <span class="chip new">changed</span> 8.73.0 (2026-11-16) adds
+                <code>projectService.EXPERIMENTAL_backend</code> for the TypeScript 7.1 parser; the
+                peer range of <code>typescript</code> is still <code>&lt;6.1.0</code> in 8.74.0
+              </td>
+              <td>
+                <a
+                  href="https://github.com/typescript-eslint/typescript-eslint/releases/tag/v8.73.0"
+                  >release notes</a
+                >
+                · npm
+              </td>
+              <td>
+                The verdict stays: wait. The trigger is now: 7.1 final, the backend no longer
+                experimental, and the declaration build.
+              </td>
+            </tr>
+            <tr>
+              <td>Anchor positioning</td>
+              <td>"not Baseline", no detail</td>
+              <td>
+                <span class="chip neu">refined</span> limited in the dataset; the last missing key,
+                <code>position-visibility: anchor-valid</code>, is in Firefox 162, which is a beta
+                dated 2026-12-08 in BCD
+              </td>
+              <td>
+                <a
+                  href="https://github.com/web-platform-dx/web-features/blob/main/features/anchor-positioning.yml"
+                  >wf</a
+                >
+                · BCD 8.1.11
+              </td>
+              <td>The dataset may list it as newly available soon (a projection). U08.</td>
+            </tr>
+            <tr>
+              <td>Reference target; customizable <code>&lt;select&gt;</code></td>
+              <td>"no Firefox, no Safari"; "no Firefox"</td>
+              <td>
+                <span class="chip neu">refined</span> reference target is behind a flag in Firefox
+                144 and Safari 26; customizable select is behind two preferences in Firefox 149
+              </td>
+              <td>BCD 8.1.11</td>
+              <td>Still wait.</td>
+            </tr>
+            <tr>
+              <td>A1: the <code>TrustedHTML</code> type</td>
+              <td>"<code>lib.dom.d.ts</code> of TypeScript 6.0.3 declares the type"</td>
+              <td>
+                <span class="chip no">corrected</span> it does not: the name appears only in two
+                documentation comments of <code>node_modules/typescript/lib/lib.dom.d.ts</code>
+              </td>
+              <td>the installed file</td>
+              <td>A1 needs its own type (<a href="#N3">N3</a>).</td>
+            </tr>
+            <tr>
+              <td>A7: "WebKit 27.2 would run only the guard"</td>
+              <td>the test engine has no <code>Symbol.dispose</code></td>
+              <td>
+                <span class="chip no">corrected</span> the pinned WebKit build has it (<code
+                  >typeof Symbol.dispose === 'symbol'</code
+                >)
+              </td>
+              <td>probe of 2026-12-03</td>
+              <td>Caveat 2 of section 2; <a href="#q16">Q16</a>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Item by item</h3>
+      <div class="scroll">
+        <table class="survey">
+          <thead>
+            <tr>
+              <th>Item of 2026-11-19</th>
+              <th>Platform status on 2026-12-03</th>
+              <th>Changed?</th>
+              <th>Verdict now</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>A1 <code>html</code> accepts <code>TrustedHTML</code></td>
+              <td>
+                Trusted Types: newly available 2026-02-24
+                <a
+                  href="https://github.com/web-platform-dx/web-features/blob/main/features/trusted-types.yml"
+                  >wf</a
+                >
+              </td>
+              <td>platform unchanged; the type is corrected</td>
+              <td>
+                implement in core (3.1), <a href="#N3">N3</a>. Not done in
+                <code>src/core/element.ts:64</code>
+              </td>
+            </tr>
+            <tr>
+              <td>A2 typed <code>command</code>, <code>commandfor</code>, <code>closedby</code></td>
+              <td>
+                Invoker commands: newly available 2025-12-12
+                <a
+                  href="https://github.com/web-platform-dx/web-features/blob/main/features/invoker-commands.yml"
+                  >wf</a
+                >. <code>closedby</code>: limited (Chrome 134, Firefox 141, no Safari), in Safari
+                27.3 beta
+              </td>
+              <td>changed for <code>closedby</code></td>
+              <td>
+                implement in core (3.1), now a prerequisite of the collection, <a href="#N1">N1</a>
+              </td>
+            </tr>
+            <tr>
+              <td>A3 <code>css</code> accepts a <code>CSSStyleSheet</code></td>
+              <td>
+                widely available since 2025-09-27
+                <a
+                  href="https://github.com/web-platform-dx/web-features/blob/main/features/constructed-stylesheets.yml"
+                  >wf</a
+                >; CSS import attributes: limited (Chrome 123, Firefox 147, no Safari)
+              </td>
+              <td>unchanged</td>
+              <td>as before: do with B2</td>
+            </tr>
+            <tr>
+              <td>A4 Declarative Shadow DOM placeholder</td>
+              <td>
+                widely available since 2026-08-20
+                <a
+                  href="https://github.com/web-platform-dx/web-features/blob/main/features/declarative-shadow-dom.yml"
+                  >wf</a
+                >
+              </td>
+              <td>unchanged</td>
+              <td>as before; still not run in an engine</td>
+            </tr>
+            <tr>
+              <td>A5 router: opt-in view transition</td>
+              <td>
+                newly available 2025-10-14
+                <a
+                  href="https://github.com/web-platform-dx/web-features/blob/main/features/view-transitions.yml"
+                  >wf</a
+                >; element-scoped: limited (Chrome 147, no Firefox, no Safari)
+              </td>
+              <td>unchanged</td>
+              <td>as before</td>
+            </tr>
+            <tr>
+              <td>A6 custom states</td>
+              <td>
+                widely available since 2026-11-17
+                <a
+                  href="https://github.com/web-platform-dx/web-features/blob/main/features/state.yml"
+                  >wf</a
+                >
+              </td>
+              <td>changed: widely available</td>
+              <td>
+                leave until the collection needs it; <a href="#N2">N2</a>, <a href="#q14">Q14</a>
+              </td>
+            </tr>
+            <tr>
+              <td>A7 <code>Symbol.dispose</code></td>
+              <td>
+                limited (Chrome 134, Firefox 141, no Safari)
+                <a
+                  href="https://github.com/web-platform-dx/web-features/blob/main/features/explicit-resource-management.yml"
+                  >wf</a
+                >; in Safari 27.3 beta
+              </td>
+              <td>changed: Safari is coming</td>
+              <td>wait; look again when Safari 27.3 is released</td>
+            </tr>
+            <tr>
+              <td>B1 scoped registry per copy (#50)</td>
+              <td>
+                newly available 2026-10-27
+                <a
+                  href="https://github.com/web-platform-dx/web-features/blob/main/features/scoped-custom-element-registries.yml"
+                  >wf</a
+                >
+              </td>
+              <td>unchanged; decided as D39</td>
+              <td>in the patch 3.0.2 by the handoff; #50 is open</td>
+            </tr>
+            <tr>
+              <td>B2 one parsed sheet per <code>css</code> text</td>
+              <td>widely available since 2025-09-27</td>
+              <td>unchanged</td>
+              <td>
+                update existing code after a benchmark case; weight depends on
+                <a href="#q11">Q11</a>
+              </td>
+            </tr>
+            <tr>
+              <td>B3 <code>moveBefore()</code></td>
+              <td>
+                limited (Chrome 133, Firefox 144, no Safari)
+                <a
+                  href="https://github.com/web-platform-dx/web-features/blob/main/features/move-before.yml"
+                  >wf</a
+                >; not in the Safari 27.3 beta notes; not in the pinned WebKit build
+              </td>
+              <td>unchanged</td>
+              <td>implement in core (3.x minor) behind the current path</td>
+            </tr>
+            <tr>
+              <td>B4 <code>AbortSignal.any()</code></td>
+              <td>
+                widely available since 2026-09-19
+                <a
+                  href="https://github.com/web-platform-dx/web-features/blob/main/features/abortsignal-any.yml"
+                  >wf</a
+                >
+              </td>
+              <td>unchanged</td>
+              <td>depends on <a href="#q15">Q15</a>: it raises the real minimum to Safari 17.4</td>
+            </tr>
+            <tr>
+              <td>B5 one-line built-ins</td>
+              <td>
+                all still newly available; Set methods: newly available 2024-06-11, widely
+                2026-12-11 (derived), eight days from now
+              </td>
+              <td>unchanged</td>
+              <td>wait</td>
+            </tr>
+            <tr>
+              <td>B6 pin <code>target</code> and <code>lib</code></td>
+              <td><code>tsconfig.json</code> still sets neither (read on 2026-12-03)</td>
+              <td>unchanged; D38 made it actionable</td>
+              <td>update existing code, with 3.1</td>
+            </tr>
+            <tr>
+              <td>B7 TypeScript 7</td>
+              <td>
+                <code>latest</code> 7.0.2 (2026-07-08), <code>beta</code> 7.1.0-beta (2026-10-20),
+                nightly 7.1.0-dev.20261202.1; no release candidate of 7.1; the newest post of the
+                TypeScript blog is the 7.1 beta
+              </td>
+              <td>changed only on the linter side (table above)</td>
+              <td>wait</td>
+            </tr>
+            <tr>
+              <td>
+                C1, C2 remove the <code>&lt;style&gt;</code> and
+                <code>attachInternals</code> fallbacks
+              </td>
+              <td>both features widely available since 2025-09-27</td>
+              <td>unchanged</td>
+              <td>4.0 candidates</td>
+            </tr>
+            <tr>
+              <td>C3 <code>connectedMoveCallback</code></td>
+              <td>part of <code>moveBefore()</code>: no Safari</td>
+              <td>unchanged</td>
+              <td>wait for Safari</td>
+            </tr>
+            <tr>
+              <td>C4 <code>css</code> in light DOM through <code>@scope</code></td>
+              <td>
+                newly available 2026-03-24
+                <a
+                  href="https://github.com/web-platform-dx/web-features/blob/main/features/scope.yml"
+                  >wf</a
+                >
+              </td>
+              <td>unchanged</td>
+              <td>
+                wait until widely available (2028-09-24, derived); more relevant if
+                <a href="#q11">Q11</a> picks light DOM
+              </td>
+            </tr>
+            <tr>
+              <td>C5 router on the Navigation API</td>
+              <td>
+                newly available 2026-01-13
+                <a
+                  href="https://github.com/web-platform-dx/web-features/blob/main/features/navigation.yml"
+                  >wf</a
+                >; precommit handlers in Safari 27.3 beta
+              </td>
+              <td>unchanged</td>
+              <td>not yet</td>
+            </tr>
+            <tr>
+              <td>C6 ESM-only package</td>
+              <td>not a browser feature; not looked up again</td>
+              <td>unchanged</td>
+              <td>4.0 candidate</td>
+            </tr>
+            <tr>
+              <td>C7 sanitize <code>html</code> by default</td>
+              <td>
+                limited (Chrome 146, Firefox 148, no Safari)
+                <a
+                  href="https://github.com/web-platform-dx/web-features/blob/main/features/sanitizer.yml"
+                  >wf</a
+                >; not in the Safari 27.3 beta notes
+              </td>
+              <td>unchanged</td>
+              <td>no</td>
+            </tr>
+            <tr>
+              <td>C8 Signals like the TC39 proposal</td>
+              <td>
+                stage 1; the proposal repository has no commit since 2025-08-11 (<a
+                  href="https://github.com/tc39/proposal-signals"
+                  >proposal</a
+                >)
+              </td>
+              <td>unchanged</td>
+              <td>no</td>
+            </tr>
+            <tr>
+              <td>C9 server rendering with hydration</td>
+              <td>widely available since 2026-08-20</td>
+              <td>unchanged</td>
+              <td>not in this round</td>
+            </tr>
+            <tr>
+              <td>Decorators</td>
+              <td>
+                stage 2.7 in <code>tc39/proposals</code> and in the proposal's README; last notes
+                2026-05
+              </td>
+              <td>unchanged</td>
+              <td>no</td>
+            </tr>
+            <tr>
+              <td><code>scheduler.yield()</code>, Observable, <code>Error.isError()</code></td>
+              <td>
+                limited (Chrome 129, Firefox 142, no Safari); Observable: limited (Chrome 135, no
+                Firefox, no Safari);
+                <code>Error.isError()</code>: limited (Chrome 134, Firefox 138, no Safari)
+              </td>
+              <td>unchanged</td>
+              <td>wait</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>The questions of the last survey</h3>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Question</th>
+              <th>State in <code>docs/decisions.md</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Q1 support rule, Q2 raising the minimum</td>
+              <td>
+                Decided: D38. One sentence of it is read in two ways (<a href="#q15">Q15</a>).
+              </td>
+            </tr>
+            <tr>
+              <td>Q3 collision of two copies</td>
+              <td>Decided: D39 (#50).</td>
+            </tr>
+            <tr>
+              <td>Q5 where native-only paths are tested</td>
+              <td>Decided: D40.</td>
+            </tr>
+            <tr>
+              <td>Q6 when</td>
+              <td>
+                Partly: D38 names a minor 3.1, D67 gives the order of the other work and does not
+                place 3.1 (<a href="#q13">Q13</a>).
+              </td>
+            </tr>
+            <tr>
+              <td>Q4 are non-Baseline attributes typed, Q7 the 4.0 candidates, Q8 TypeScript 7</td>
+              <td>
+                No decision found. Q4 returns as part of <a href="#q13">Q13</a>; for Q7 and Q8 the
+                recommendations of the last survey stand (record the candidates, stay on 6.0.x).
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Toolchain on 2026-12-03</h3>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Package</th>
+              <th>Installed</th>
+              <th>Latest on npm</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>typescript</code></td>
+              <td>6.0.3</td>
+              <td>7.0.2 (<code>latest</code>), 7.1.0-beta (<code>beta</code>)</td>
+              <td>Unchanged since 2026-11-19. Stay on 6.0.x.</td>
+            </tr>
+            <tr>
+              <td><code>typescript-eslint</code></td>
+              <td>8.74.0</td>
+              <td>8.74.0 (2026-11-23)</td>
+              <td>
+                Peer <code>typescript &gt;=4.8.4 &lt;6.1.0</code>. Since 8.73.0 an optional peer
+                <code>@typescript/native</code> for 7.1 betas; issue
+                <a href="https://github.com/typescript-eslint/typescript-eslint/issues/13294"
+                  >#13294</a
+                >
+                about that peer is open.
+              </td>
+            </tr>
+            <tr>
+              <td><code>vite-plugin-dts</code>, <code>unplugin-dts</code></td>
+              <td>5.1.2, 1.1.2</td>
+              <td>5.1.2, 1.1.2 (2026-10-03)</td>
+              <td>Unchanged. No statement about TypeScript 7 found.</td>
+            </tr>
+            <tr>
+              <td>
+                <code>playwright</code>, <code>vitest</code>, <code>vite</code>,
+                <code>happy-dom</code>
+              </td>
+              <td>1.65.1, 5.1.1, 8.3.8, 21.0.4</td>
+              <td>1.65.2, 5.1.2, 8.4.1, 21.0.4</td>
+              <td>Routine updates, outside this survey.</td>
+            </tr>
+            <tr>
+              <td>DOM typings of TypeScript 6.0.3</td>
+              <td colspan="2">
+                Declared: <code>moveBefore()</code>, <code>customElementRegistry</code>,
+                <code>closedBy</code>, <code>CommandEvent</code>, <code>commandForElement</code>,
+                <code>startViewTransition()</code>, <code>Navigation</code>,
+                <code>CustomStateSet</code>, <code>Scheduler</code>, the anchor positioning
+                properties, <code>fieldSizing</code>. Not declared: <code>TrustedHTML</code>,
+                <code>setHTML()</code>, <code>referenceTarget</code>,
+                <code>interestForElement</code>, <code>focusgroup</code>, <code>CloseWatcher</code>,
+                <code>interpolateSize</code>.
+              </td>
+              <td>
+                Matters for sources that are copied into a user's strict TypeScript project: an
+                undeclared API needs a local type.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="ui">4 The platform for ecmact-ui</h2>
+      <p>
+        One row per feature a component collection would build on or replace script with. "Status"
+        is the Baseline state of the <code>web-features</code> build of 2026-12-03 with the first
+        version of each engine; "wf" links to the feature file; details per part come from MDN
+        browser-compat-data 8.1.11 (BCD). A date marked "derived" is the newly available date plus
+        30 months. The line "Test engines" is the result of a probe on 2026-12-03 in Chromium
+        159.0.8154.6, Firefox 159.0 and the WebKit build of Playwright 1.65.1: it shows what the
+        test suite would see, not what users have (caveat 2). The verdicts apply D38; where the
+        answer depends on a question of section 9, the question is named.
+      </p>
+
+      <div class="scroll">
+        <table class="survey ui">
+          <colgroup>
+            <col style="width: 48px" />
+            <col style="width: 19%" />
+            <col style="width: 24%" />
+            <col style="width: 21%" />
+            <col style="width: 20%" />
+            <col style="width: 16%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Id</th>
+              <th>Feature</th>
+              <th>Status on 2026-12-03</th>
+              <th>Replaces or enables</th>
+              <th>Cost and risk</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group">
+              <td colspan="6">Overlays and invokers</td>
+            </tr>
+            <tr id="U01">
+              <td>U01</td>
+              <td>
+                <b
+                  >Popover: <code>popover="auto|manual"</code>, <code>popovertarget</code>,
+                  <code>showPopover()</code></b
+                ><br /><span class="small"
+                  >An element shown in the top layer, above everything, with light dismiss, Esc and
+                  focus return.</span
+                >
+              </td>
+              <td>
+                <span class="chip new">newly</span> 2025-01-27; widely 2027-07-27
+                <span class="small">(derived)</span><br /><span class="small"
+                  >Chrome 116, Firefox 125, Safari 17 (iOS 18.3) ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/popover.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small"
+                  >The Baseline date is iOS 18.3: iOS 17 to 18.2 did not dismiss on an outside tap
+                  (BCD). <code>showPopover({ source })</code> is newer than the feature date: Chrome
+                  137, Firefox 144, Safari 26 (BCD).</span
+                ><br /><span class="small">Test engines: all three</span>
+              </td>
+              <td>
+                The portal, the z-index stack, outside-click and Esc handling and focus return of a
+                popover, dropdown menu, tooltip and toast layer. ECMact types
+                <code>popover</code> and <code>popovertarget</code> already
+                (<code>src/types/attributes.ts:70</code>, <code>:214</code>, <code>:230</code>).
+              </td>
+              <td>
+                No cheap fallback: without it the component is the classic script overlay. Id
+                references do not cross a shadow root (section 5).
+              </td>
+              <td>
+                <span class="chip ok">ecmact-ui: directly</span><br />as a named exception to D38
+                (Q9); under D38 as written it needs a fallback until the derived date
+              </td>
+            </tr>
+            <tr id="U02">
+              <td>U02</td>
+              <td>
+                <b><code>popover="hint"</code></b
+                ><br /><span class="small"
+                  >A popover that does not close open <code>auto</code> popovers; made for
+                  tooltips.</span
+                >
+              </td>
+              <td>
+                <span class="chip lim">limited</span><br /><span class="small"
+                  >Chrome 151, Firefox 153, no Safari ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/popover-hint.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small"
+                  >Safari 27.3 beta adds it (Apple notes of 2026-11-16). Interop 2026 focus
+                  area.</span
+                ><br /><span class="small"
+                  >Test engines: all three (the WebKit build is ahead of Safari 27.2)</span
+                >
+              </td>
+              <td>A tooltip that can open over an open menu.</td>
+              <td>
+                Fallback: <code>popover="manual"</code> with the same hover and focus timers the
+                trigger needs anyway. Typed in ECMact already.
+              </td>
+              <td><span class="chip lim">ecmact-ui: fallback</span></td>
+            </tr>
+            <tr id="U03">
+              <td>U03</td>
+              <td>
+                <b
+                  ><code>&lt;dialog&gt;</code>, <code>showModal()</code>, <code>::backdrop</code>,
+                  <code>requestClose()</code></b
+                ><br /><span class="small"
+                  >A modal or non-modal dialog; a modal one makes the rest of the page inert and
+                  closes on Esc.</span
+                >
+              </td>
+              <td>
+                <span class="chip ok">widely</span> since 2024-09-14 (newly 2022-03-14)<br /><span
+                  class="small"
+                  >Chrome 37, Firefox 98, Safari 15.4 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/dialog.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small"
+                  ><code>requestClose()</code>: newly available 2025-05-27 (Chrome 134, Firefox 139,
+                  Safari 18.4). <code>:open</code>: newly available 2026-05-11.</span
+                ><br /><span class="small">Test engines: all three</span>
+              </td>
+              <td>
+                Focus trap, inert background, Esc, backdrop element of Dialog, Alert dialog, Sheet
+                and Drawer.
+              </td>
+              <td>
+                None for the element. <code>requestClose()</code> and <code>:open</code> need a
+                guard or <code>[open]</code>.
+              </td>
+              <td><span class="chip ok">ecmact-ui: directly</span></td>
+            </tr>
+            <tr id="U04">
+              <td>U04</td>
+              <td>
+                <b><code>&lt;dialog closedby&gt;</code></b
+                ><br /><span class="small"
+                  >Says which user actions close a dialog: <code>any</code> (also a click outside),
+                  <code>closerequest</code>, <code>none</code>.</span
+                >
+              </td>
+              <td>
+                <span class="chip lim">limited</span><br /><span class="small"
+                  >Chrome 134, Firefox 141, no Safari ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/dialog-closedby.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small"
+                  >Safari 27.3 beta adds it together with close watchers (Apple notes). Interop 2026
+                  focus area.</span
+                ><br /><span class="small">Test engines: all three (WebKit build ahead)</span>
+              </td>
+              <td>The backdrop click handler for light dismiss.</td>
+              <td>
+                Fallback: a <code>click</code> listener that compares the target with the dialog,
+                behind <code>'closedBy' in HTMLDialogElement.prototype</code>. Not typed in ECMact
+                (<code>attributes.ts:393</code>): core item N1.
+              </td>
+              <td><span class="chip lim">ecmact-ui: fallback</span></td>
+            </tr>
+            <tr id="U05">
+              <td>U05</td>
+              <td>
+                <b><code>CloseWatcher</code></b
+                ><br /><span class="small"
+                  >One API for "close requests": Esc, the Android back gesture.</span
+                >
+              </td>
+              <td>
+                <span class="chip lim">limited</span><br /><span class="small"
+                  >Chrome 126, Firefox 149, no Safari ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/closewatcher.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small">Safari 27.3 beta adds it (Apple notes).</span><br /><span
+                  class="small"
+                  >Test engines: all three (WebKit build ahead)</span
+                >
+              </td>
+              <td>Esc handling of an overlay that is neither a dialog nor a popover.</td>
+              <td>Dialog and popover already use it inside the browser.</td>
+              <td><span class="chip neu">leave</span></td>
+            </tr>
+            <tr id="U06">
+              <td>U06</td>
+              <td>
+                <b
+                  >Invoker commands: <code>command</code>, <code>commandfor</code>,
+                  <code>CommandEvent</code>, custom <code>--commands</code></b
+                ><br /><span class="small"
+                  >A button opens, closes or toggles a dialog or popover, or sends a custom command,
+                  without a script.</span
+                >
+              </td>
+              <td>
+                <span class="chip new">newly</span> 2025-12-12; widely 2028-06-12
+                <span class="small">(derived)</span><br /><span class="small"
+                  >Chrome 135, Firefox 144, Safari 26.2 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/invoker-commands.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small"
+                  >Safari 26.2 of December 2025 is the newest minimum of the three.</span
+                ><br /><span class="small">Test engines: all three</span>
+              </td>
+              <td>
+                The <code>onclick</code> that calls <code>showModal()</code>,
+                <code>close()</code> or <code>togglePopover()</code>.
+              </td>
+              <td>
+                Every ECMact element is created by a script, so a one-line handler does the same on
+                the widely available <code>dialog</code>; <code>popovertarget</code> covers
+                popovers. Not typed for <code>button</code>; <code>oncommand</code> type-checks but
+                as a plain <code>Event</code> (<code>lib.dom.d.ts:16670</code> of TypeScript 6.0.3).
+              </td>
+              <td>
+                <span class="chip new">core: 3.x minor</span> types only (N1)<br /><span
+                  class="chip neu"
+                  >leave</span
+                >
+                in ecmact-ui until widely available
+              </td>
+            </tr>
+            <tr id="U07">
+              <td>U07</td>
+              <td>
+                <b>Interest invokers: <code>interestfor</code></b
+                ><br /><span class="small"
+                  >Shows a popover when the user "shows interest": hover, keyboard focus, long
+                  press.</span
+                >
+              </td>
+              <td>
+                <span class="chip lim">limited</span><br /><span class="small"
+                  >Chrome 149, no Firefox, no Safari ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/interest-invokers.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small"
+                  >BCD lists the attribute as not on a standards track and experimental.</span
+                ><br /><span class="small">Test engines: Chromium only</span>
+              </td>
+              <td>Hover and focus timers of Tooltip and Hover card.</td>
+              <td>One engine. The timers stay the implementation.</td>
+              <td>
+                <span class="chip tc">wait</span><br />look again when a second engine ships it
+              </td>
+            </tr>
+            <tr class="group">
+              <td colspan="6">Positioning</td>
+            </tr>
+            <tr id="U08">
+              <td>U08</td>
+              <td>
+                <b
+                  >CSS anchor positioning: <code>anchor-name</code>, <code>position-area</code>,
+                  <code>anchor()</code>, <code>@position-try</code></b
+                ><br /><span class="small"
+                  >Places an element next to another one and flips it when it would overflow, in
+                  CSS.</span
+                >
+              </td>
+              <td>
+                <span class="chip lim">limited</span><br /><span class="small"
+                  >Chrome 157, no Firefox, Safari 27 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/anchor-positioning.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small"
+                  >The core properties are in all three: Chrome 125 to 129, Firefox 147, Safari 26
+                  (BCD). The dataset keeps the feature limited because it includes
+                  <code>position-visibility: anchor-valid</code> (Chrome 157, Safari 27, Firefox 162
+                  beta). The initial value of <code>position-anchor</code> changed in Chrome 144 and
+                  151, Firefox 151 and Safari 27 (BCD notes). Interop 2026 focus area.</span
+                ><br /><span class="small"
+                  >Test engines: all three; <code>anchor-valid</code> not in Firefox 159</span
+                >
+              </td>
+              <td>
+                The measuring, flipping and scroll and resize listeners of a positioning library,
+                for Popover, Dropdown menu, Tooltip, Select, Combobox.
+              </td>
+              <td>
+                Without it a popover sits in the middle of the viewport. Anchor names are
+                tree-scoped (section 5). The feature is still moving. The fallback is question Q12.
+              </td>
+              <td><span class="chip lim">ecmact-ui: fallback</span></td>
+            </tr>
+            <tr class="group">
+              <td colspan="6">Forms and controls</td>
+            </tr>
+            <tr id="U09">
+              <td>U09</td>
+              <td>
+                <b
+                  >Customizable <code>&lt;select&gt;</code>: <code>appearance: base-select</code>,
+                  <code>::picker(select)</code>, <code>&lt;selectedcontent&gt;</code></b
+                ><br /><span class="small"
+                  >The native select with a fully styleable button and picker and rich option
+                  content.</span
+                >
+              </td>
+              <td>
+                <span class="chip lim">limited</span><br /><span class="small"
+                  >Chrome 135, no Firefox, Safari 27 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/customizable-select.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small"
+                  >Firefox 149 has it behind two preferences (BCD). Not in Interop 2026.</span
+                ><br /><span class="small">Test engines: Chromium, WebKit</span>
+              </td>
+              <td>
+                The custom listbox of a Select with its keyboard, typeahead and accessibility. It
+                stays a native <code>select</code>, so <code>bind</code> and <code>field</code> of
+                ECMact work unchanged.
+              </td>
+              <td>
+                CSS-only enhancement inside <code>@supports (appearance: base-select)</code>;
+                elsewhere the user gets the system picker.
+              </td>
+              <td>
+                <span class="chip lim">ecmact-ui: fallback</span><br />the fallback is the native
+                picker
+              </td>
+            </tr>
+            <tr id="U10">
+              <td>U10</td>
+              <td>
+                <b><code>focusgroup</code></b
+                ><br /><span class="small"
+                  >Arrow-key navigation and one tab stop for a group of controls, as an
+                  attribute.</span
+                >
+              </td>
+              <td>
+                <span class="chip lim">limited</span><br /><span class="small"
+                  >Chrome 150, no Firefox, no Safari ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/focusgroup.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small">BCD: not on a standards track, experimental.</span
+                ><br /><span class="small">Test engines: Chromium only</span>
+              </td>
+              <td>
+                The roving tabindex and key handlers of Tabs, Toolbar, Menu, Radio group, Toggle
+                group.
+              </td>
+              <td>One engine. The script helper is the implementation.</td>
+              <td>
+                <span class="chip tc">wait</span><br />look again when a second engine ships it
+              </td>
+            </tr>
+            <tr id="U11">
+              <td>U11</td>
+              <td>
+                <b><code>field-sizing: content</code></b
+                ><br /><span class="small"
+                  >A textarea, input or select sizes itself to its content.</span
+                >
+              </td>
+              <td>
+                <span class="chip new">newly</span> 2026-06-16; widely 2028-12-16
+                <span class="small">(derived)</span><br /><span class="small"
+                  >Chrome 123, Firefox 152, Safari 26.2 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/field-sizing.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small">Test engines: all three</span>
+              </td>
+              <td>The autosize script of a Textarea.</td>
+              <td>Without it the field keeps its fixed size.</td>
+              <td><span class="chip lim">ecmact-ui: enhancement</span></td>
+            </tr>
+            <tr id="U12">
+              <td>U12</td>
+              <td>
+                <b><code>:user-valid</code>, <code>:user-invalid</code></b
+                ><br /><span class="small"
+                  >Validity pseudo-classes that apply only after the user has interacted.</span
+                >
+              </td>
+              <td>
+                <span class="chip ok">widely</span> since 2026-05-02 (newly 2023-11-02)<br /><span
+                  class="small"
+                  >Chrome 119, Firefox 88, Safari 16.5 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/user-pseudos.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small">Test engines: all three</span>
+              </td>
+              <td>The "touched" state that form libraries track for error styling.</td>
+              <td>None.</td>
+              <td><span class="chip ok">ecmact-ui: directly</span></td>
+            </tr>
+            <tr id="U13">
+              <td>U13</td>
+              <td>
+                <b>Form-associated custom elements, <code>ElementInternals</code></b
+                ><br /><span class="small"
+                  >A custom element takes part in form submission, validation, reset and
+                  disabling.</span
+                >
+              </td>
+              <td>
+                <span class="chip ok">widely</span> since 2025-09-27 (newly 2023-03-27)<br /><span
+                  class="small"
+                  >Chrome 77, Firefox 98, Safari 16.4 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/form-associated-custom-elements.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small">Test engines: all three</span>
+              </td>
+              <td>
+                Used by ECMact: <code>field: true</code> hands the value and validity of the first
+                <code>input</code>, <code>select</code> or <code>textarea</code> to the form
+                (<code>src/core/component.ts:71</code>, <code>:168</code>).
+              </td>
+              <td>
+                A control without a native control inside has no way to set a value: the internals
+                object is private (core item N2).
+              </td>
+              <td><span class="chip ok">ecmact-ui: directly</span> through <code>field</code></td>
+            </tr>
+            <tr id="U14">
+              <td>U14</td>
+              <td>
+                <b>ARIA through <code>ElementInternals</code> and ARIA reflection</b><br /><span
+                  class="small"
+                  >Default role and ARIA state of a custom element without attributes on the host;
+                  ARIA relations as element references.</span
+                >
+              </td>
+              <td>
+                <span class="chip ok">widely</span> since 2026-04-24 (newly 2023-10-24)<br /><span
+                  class="small"
+                  >Chrome 103, Firefox 119, Safari 16.4 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/aria-attribute-reflection.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small"
+                  >The element references (<code>ariaActiveDescendantElement</code>,
+                  <code>ariaControlsElements</code>) are newer than the feature date: Chrome 135,
+                  Firefox 136 (BCD).</span
+                ><br /><span class="small">Test engines: all three</span>
+              </td>
+              <td>
+                A Switch host that is a <code>switch</code> without <code>role</code> in the markup.
+              </td>
+              <td>
+                Only for custom element hosts, and not reachable in ECMact today (N2).
+                <code>role</code> and <code>aria-*</code> attributes do the same and are typed.
+              </td>
+              <td><span class="chip neu">leave</span><br />question Q14</td>
+            </tr>
+            <tr id="U15">
+              <td>U15</td>
+              <td>
+                <b>Custom states: <code>:state()</code></b
+                ><br /><span class="small"
+                  >A custom element exposes a named state that CSS can match.</span
+                >
+              </td>
+              <td>
+                <span class="chip ok">widely</span> since 2026-11-17 (newly 2024-05-17)<br /><span
+                  class="small"
+                  >Chrome 125, Firefox 126, Safari 17.4 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/state.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small"
+                  >The dataset of the last survey still listed it as newly available.</span
+                ><br /><span class="small">Test engines: all three</span>
+              </td>
+              <td>
+                <code>em-accordion:state(open)</code> instead of a class or attribute on the host.
+              </td>
+              <td>
+                Only for custom element hosts; not reachable in ECMact today (N2). The collection
+                can style on <code>[aria-expanded]</code>, <code>[data-state]</code>,
+                <code>:popover-open</code>, <code>[open]</code>, <code>:checked</code>.
+              </td>
+              <td><span class="chip neu">leave</span><br />question Q14</td>
+            </tr>
+            <tr id="U16">
+              <td>U16</td>
+              <td>
+                <b>Reference target (cross-root ARIA)</b><br /><span class="small"
+                  >A shadow root names the inner element that id references to the host really
+                  mean.</span
+                >
+              </td>
+              <td>
+                <span class="chip lim">limited</span><br /><span class="small"
+                  >Chrome 152, no Firefox, no Safari ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/referencetarget.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small"
+                  >Firefox 144 and Safari 26 have it behind a flag (BCD). Not in Interop 2026.</span
+                ><br /><span class="small">Test engines: Chromium only</span>
+              </td>
+              <td>
+                Would lift the limit the ECMact guide documents: "Labels and page styles do not
+                cross a shadow boundary"
+                (<code>packages/site/src/content/docs/limitations.ts:63</code>).
+              </td>
+              <td>
+                Until then a label, a trigger and an ARIA relation work only inside one root. This
+                drives question Q11.
+              </td>
+              <td>
+                <span class="chip tc">wait</span><br />look again when a second engine ships it
+                without a flag
+              </td>
+            </tr>
+            <tr id="U17">
+              <td>U17</td>
+              <td>
+                <b><code>&lt;details name&gt;</code>, <code>::details-content</code></b
+                ><br /><span class="small"
+                  >Details elements with one name close each other; the content box can be styled
+                  and animated.</span
+                >
+              </td>
+              <td>
+                <span class="chip new">newly</span> 2024-09-03; widely 2027-03-03
+                <span class="small">(derived)</span><br /><span class="small"
+                  >Chrome 120, Firefox 130, Safari 17.2 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/details-name.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small"
+                  ><code>::details-content</code>: newly available 2025-09-16.</span
+                ><br /><span class="small">Test engines: all three</span>
+              </td>
+              <td>
+                The state and the script of an Accordion. <code>name</code> is typed
+                (<code>attributes.ts:391</code>).
+              </td>
+              <td>
+                Without <code>name</code> several items stay open: a functional difference.
+                Fallback: a <code>toggle</code> listener of a few lines behind
+                <code>'name' in HTMLDetailsElement.prototype</code>.
+              </td>
+              <td><span class="chip lim">ecmact-ui: fallback</span></td>
+            </tr>
+            <tr id="U18">
+              <td>U18</td>
+              <td>
+                <b><code>hidden="until-found"</code>, <code>beforematch</code></b
+                ><br /><span class="small"
+                  >Hidden content that find-in-page and fragment links can reveal.</span
+                >
+              </td>
+              <td>
+                <span class="chip lim">limited</span><br /><span class="small"
+                  >Chrome 102, Firefox 148, no Safari ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/hidden-until-found.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small"
+                  >Safari 26.2 is partial: it does not scroll to the match (BCD).</span
+                ><br /><span class="small">Test engines: all three</span>
+              </td>
+              <td>
+                Find-in-page inside a closed Accordion or Tabs panel. Typed
+                (<code>attributes.ts:38</code>).
+              </td>
+              <td>Without it the content is simply hidden.</td>
+              <td><span class="chip lim">ecmact-ui: enhancement</span></td>
+            </tr>
+            <tr id="U19">
+              <td>U19</td>
+              <td>
+                <b><code>inert</code></b
+                ><br /><span class="small"
+                  >Makes a subtree unreachable for focus, clicks and assistive technology.</span
+                >
+              </td>
+              <td>
+                <span class="chip ok">widely</span> since 2025-10-11 (newly 2023-04-11)<br /><span
+                  class="small"
+                  >Chrome 102, Firefox 112, Safari 15.5 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/inert.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small">Test engines: all three</span>
+              </td>
+              <td>
+                Focus bookkeeping of a non-modal Drawer, a loading region, an off-screen carousel
+                slide. Typed (<code>attributes.ts:40</code>).
+              </td>
+              <td>None.</td>
+              <td><span class="chip ok">ecmact-ui: directly</span></td>
+            </tr>
+            <tr id="U20">
+              <td>U20</td>
+              <td>
+                <b><code>interpolate-size</code>, <code>calc-size()</code></b
+                ><br /><span class="small">Lets <code>height: auto</code> animate.</span>
+              </td>
+              <td>
+                <span class="chip lim">limited</span><br /><span class="small"
+                  >Chrome 129, no Firefox, no Safari ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/interpolate-size.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small">BCD: Safari "preview" only.</span><br /><span
+                  class="small"
+                  >Test engines: Chromium, WebKit (WebKit build ahead)</span
+                >
+              </td>
+              <td>
+                Measuring the content height in a script to animate Accordion and Collapsible.
+              </td>
+              <td>Without it the panel opens without animation.</td>
+              <td><span class="chip lim">ecmact-ui: enhancement</span></td>
+            </tr>
+            <tr class="group">
+              <td colspan="6">Styling and theming</td>
+            </tr>
+            <tr id="U21">
+              <td>U21</td>
+              <td>
+                <b>Cascade layers: <code>@layer</code></b
+                ><br /><span class="small"
+                  >Named layers that order the cascade whatever the specificity is.</span
+                >
+              </td>
+              <td>
+                <span class="chip ok">widely</span> since 2024-09-14 (newly 2022-03-14)<br /><span
+                  class="small"
+                  >Chrome 99, Firefox 97, Safari 15.4 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/cascade-layers.yml"
+                    >wf</a
+                  ></span
+                >
+              </td>
+              <td>
+                For sources that are copied into a project: the defaults of a component in a layer,
+                so every unlayered rule of the user wins without a specificity fight.
+              </td>
+              <td>
+                Not verified that an at-rule inside a <code>styled</code> template passes through
+                (it relies on native nesting; <code>tests/styled</code> has no such case).
+              </td>
+              <td><span class="chip ok">ecmact-ui: directly</span></td>
+            </tr>
+            <tr id="U22">
+              <td>U22</td>
+              <td><b>CSS nesting</b><br /><span class="small">Rules inside rules.</span></td>
+              <td>
+                <span class="chip ok">widely</span> since 2026-06-11 (newly 2023-12-11)<br /><span
+                  class="small"
+                  >Chrome 120, Firefox 117, Safari 17.2 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/nesting.yml"
+                    >wf</a
+                  ></span
+                >
+              </td>
+              <td>Used by ECMact styled components already.</td>
+              <td>None.</td>
+              <td><span class="chip ok">ecmact-ui: directly</span></td>
+            </tr>
+            <tr id="U23">
+              <td>U23</td>
+              <td>
+                <b><code>@scope</code></b
+                ><br /><span class="small"
+                  >Styles that apply inside a subtree, with an optional lower boundary.</span
+                >
+              </td>
+              <td>
+                <span class="chip new">newly</span> 2026-03-24; widely 2028-09-24
+                <span class="small">(derived)</span><br /><span class="small"
+                  >Chrome 143, Firefox 146, Safari 26.4 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/scope.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small">Test engines: all three</span>
+              </td>
+              <td>
+                Scoped styles for light DOM components without generated class names (and item C4 of
+                the last survey).
+              </td>
+              <td>
+                An unknown at-rule drops its whole block, so this is structure, not enhancement.
+                ECMact <code>styled</code> already scopes by a generated class.
+              </td>
+              <td><span class="chip tc">wait</span><br />until widely available</td>
+            </tr>
+            <tr id="U24">
+              <td>U24</td>
+              <td>
+                <b>Container queries: size; style and name-only</b><br /><span class="small"
+                  >A component adapts to the size, or to a custom property, of its container instead
+                  of the viewport.</span
+                >
+              </td>
+              <td>
+                <span class="chip ok">widely</span> since 2025-08-14 (newly 2023-02-14)<br /><span
+                  class="small"
+                  >Chrome 105, Firefox 110, Safari 16 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/container-queries.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small"
+                  >Style queries: newly available 2026-05-19 (Firefox 151), widely 2028-11-19
+                  (derived). Name-only queries: newly available 2026-05-07.</span
+                ><br /><span class="small">Test engines: all three (size)</span>
+              </td>
+              <td>Responsive Card, Sidebar, Table and Toolbar inside a widget of any width.</td>
+              <td>Size queries: none. Style queries carry structure, so they wait.</td>
+              <td>
+                <span class="chip ok">ecmact-ui: directly</span> size<br /><span class="chip tc"
+                  >wait</span
+                >
+                style queries
+              </td>
+            </tr>
+            <tr id="U25">
+              <td>U25</td>
+              <td>
+                <b><code>:has()</code></b
+                ><br /><span class="small"
+                  >Selects an element by what it contains or what follows it.</span
+                >
+              </td>
+              <td>
+                <span class="chip ok">widely</span> since 2026-06-19 (newly 2023-12-19)<br /><span
+                  class="small"
+                  >Chrome 105, Firefox 121, Safari 15.4 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/has.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small">Test engines: all three</span>
+              </td>
+              <td>
+                Parent-state classes: a field with an invalid input, a card with a checked box, a
+                group with focus.
+              </td>
+              <td>
+                Does not see into a shadow root. Broad <code>:has()</code> rules can cost style
+                recalculation (section 7).
+              </td>
+              <td><span class="chip ok">ecmact-ui: directly</span></td>
+            </tr>
+            <tr id="U26">
+              <td>U26</td>
+              <td>
+                <b><code>light-dark()</code>, <code>color-scheme</code></b
+                ><br /><span class="small"
+                  >One declaration holds the light and the dark value.</span
+                >
+              </td>
+              <td>
+                <span class="chip ok">widely</span> since 2026-11-13 (newly 2024-05-13)<br /><span
+                  class="small"
+                  >Chrome 123, Firefox 120, Safari 17.5 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/light-dark.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small"
+                  >The dataset of the last survey still listed it as newly available.</span
+                ><br /><span class="small">Test engines: all three</span>
+              </td>
+              <td>Duplicated dark-theme selectors and the theme class on the root.</td>
+              <td>None.</td>
+              <td><span class="chip ok">ecmact-ui: directly</span></td>
+            </tr>
+            <tr id="U27">
+              <td>U27</td>
+              <td>
+                <b><code>color-mix()</code>; relative colors; <code>contrast-color()</code></b
+                ><br /><span class="small"
+                  >Derives hover, active, border and disabled shades from one token.</span
+                >
+              </td>
+              <td>
+                <span class="chip ok">widely</span> since 2025-11-09 (newly 2023-05-09)<br /><span
+                  class="small"
+                  >Chrome 111, Firefox 113, Safari 16.2 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/color-mix.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small"
+                  >Relative colors: newly available 2024-09-16, widely 2027-03-16 (derived).
+                  <code>contrast-color()</code>: newly available 2026-04-10.</span
+                ><br /><span class="small">Test engines: all three</span>
+              </td>
+              <td>Precomputed shade scales in the tokens.</td>
+              <td>
+                <code>color-mix()</code>: none. A relative color the browser does not know drops the
+                declaration, so a plain value goes before it.
+              </td>
+              <td>
+                <span class="chip ok">ecmact-ui: directly</span> <code>color-mix()</code><br /><span
+                  class="chip lim"
+                  >ecmact-ui: fallback</span
+                >
+                relative colors
+              </td>
+            </tr>
+            <tr id="U28">
+              <td>U28</td>
+              <td>
+                <b>Registered custom properties: <code>@property</code></b
+                ><br /><span class="small"
+                  >A typed custom property that can be animated and has an initial value.</span
+                >
+              </td>
+              <td>
+                <span class="chip new">newly</span> 2024-07-09; widely 2027-01-09
+                <span class="small">(derived)</span><br /><span class="small"
+                  >Chrome 85, Firefox 128, Safari 16.4 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/registered-custom-properties.yml"
+                    >wf</a
+                  ></span
+                >
+              </td>
+              <td>Animated tokens (a gradient angle, a progress value).</td>
+              <td>
+                Browsers honour <code>@property</code> only in the document. ECMact hoists it from
+                <code>configure({ styles })</code> but not from the <code>css</code> of a component
+                (<code>src/render/applyStyleSheets.ts:137-146</code>).
+              </td>
+              <td><span class="chip lim">ecmact-ui: enhancement</span></td>
+            </tr>
+            <tr id="U29">
+              <td>U29</td>
+              <td>
+                <b>Constructable stylesheets, <code>adoptedStyleSheets</code></b
+                ><br /><span class="small">A parsed stylesheet object that many roots share.</span>
+              </td>
+              <td>
+                <span class="chip ok">widely</span> since 2025-09-27 (newly 2023-03-27)<br /><span
+                  class="small"
+                  >Chrome 73, Firefox 101, Safari 16.4 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/constructed-stylesheets.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small">Test engines: all three</span>
+              </td>
+              <td>
+                Used by ECMact. Every instance of a shadow component parses its own
+                <code>css</code> today (item B2 of the last survey).
+              </td>
+              <td>
+                B2 matters as soon as a list holds many instances of one collection component in
+                shadow roots.
+              </td>
+              <td>
+                <span class="chip new">update code</span><br />B2, if Q11 picks shadow roots;
+                benchmark first
+              </td>
+            </tr>
+            <tr id="U30">
+              <td>U30</td>
+              <td>
+                <b>Shadow parts: <code>::part()</code>, <code>exportparts</code></b
+                ><br /><span class="small"
+                  >Named inner elements of a shadow tree that outside CSS may style.</span
+                >
+              </td>
+              <td>
+                <span class="chip ok">widely</span> since 2023-01-28 (newly 2020-07-28)<br /><span
+                  class="small"
+                  >Chrome 73, Firefox 72, Safari 13.1 (iOS 13.4) ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/shadow-parts.yml"
+                    >wf</a
+                  ></span
+                >
+              </td>
+              <td>
+                The styling surface of a shadow component. Typed (<code>attributes.ts:48</code>,
+                <code>:74</code>).
+              </td>
+              <td>Only relevant if Q11 picks shadow roots.</td>
+              <td><span class="chip ok">ecmact-ui: directly</span></td>
+            </tr>
+            <tr class="group">
+              <td colspan="6">Motion</td>
+            </tr>
+            <tr id="U31">
+              <td>U31</td>
+              <td>
+                <b><code>@starting-style</code>, <code>transition-behavior: allow-discrete</code></b
+                ><br /><span class="small"
+                  >Entry and exit transitions for elements that appear from
+                  <code>display: none</code> or enter the top layer.</span
+                >
+              </td>
+              <td>
+                <span class="chip new">newly</span> 2024-08-06; widely 2027-02-06
+                <span class="small">(derived)</span><br /><span class="small"
+                  >Chrome 117, Firefox 129, Safari 17.5 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/starting-style.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small"
+                  >Animating <code>display</code> itself is limited: Chrome 117, Safari 18, no
+                  Firefox (dataset <code>display-animation</code>). The
+                  <code>overlay</code> property that keeps an element in the top layer while it
+                  leaves is Chrome 117 only.</span
+                ><br /><span class="small"
+                  >Test engines: all three; <code>overlay</code> Chromium only</span
+                >
+              </td>
+              <td>
+                The class toggling and <code>animationend</code> listeners of Dialog, Popover,
+                Toast, Tooltip.
+              </td>
+              <td>
+                Without it the element appears and disappears at once. Exit animations are complete
+                only in Chromium.
+              </td>
+              <td><span class="chip lim">ecmact-ui: enhancement</span></td>
+            </tr>
+            <tr id="U32">
+              <td>U32</td>
+              <td>
+                <b>View transitions, same document; element-scoped</b><br /><span class="small"
+                  >An animated change between two DOM states from snapshots.</span
+                >
+              </td>
+              <td>
+                <span class="chip new">newly</span> 2025-10-14; widely 2028-04-14
+                <span class="small">(derived)</span><br /><span class="small"
+                  >Chrome 111, Firefox 144, Safari 18 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/view-transitions.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small">Element-scoped transitions: Chrome 147 only.</span
+                ><br /><span class="small"
+                  >Test engines: all three; element-scoped Chromium only</span
+                >
+              </td>
+              <td>
+                Item A5 of the last survey (router option). For a component: tab indicator, list
+                reorder.
+              </td>
+              <td>
+                <code>document.startViewTransition()</code> snapshots the whole document, so a
+                component inside a widget would animate the host page.
+              </td>
+              <td>
+                <span class="chip neu">leave</span> in ecmact-ui<br /><span class="chip tc"
+                  >wait</span
+                >
+                element-scoped: a second engine
+              </td>
+            </tr>
+            <tr id="U33">
+              <td>U33</td>
+              <td>
+                <b>Scroll-driven animations</b><br /><span class="small"
+                  >An animation whose progress follows a scroll position or the visibility of an
+                  element.</span
+                >
+              </td>
+              <td>
+                <span class="chip new">newly</span> 2026-10-27; widely 2029-04-27
+                <span class="small">(derived)</span><br /><span class="small"
+                  >Chrome 115, Firefox 159, Safari 26 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/scroll-driven-animations.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small">Interop 2026 focus area.</span><br /><span class="small"
+                  >Test engines: all three</span
+                >
+              </td>
+              <td>Scroll listeners for a progress bar, a header shadow, carousel indicators.</td>
+              <td>Decoration only: without it nothing moves.</td>
+              <td><span class="chip lim">ecmact-ui: enhancement</span></td>
+            </tr>
+            <tr id="U34">
+              <td>U34</td>
+              <td>
+                <b><code>linear()</code> easing; <code>prefers-reduced-motion</code></b
+                ><br /><span class="small"
+                  >A spring-like easing curve in CSS; the user setting for less motion.</span
+                >
+              </td>
+              <td>
+                <span class="chip ok">widely</span> since 2026-06-11 (newly 2023-12-11)<br /><span
+                  class="small"
+                  >Chrome 113, Firefox 112, Safari 17.2 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/linear-easing.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small"
+                  ><code>prefers-reduced-motion</code>: widely available since 2022-07-15.</span
+                >
+              </td>
+              <td>A script animation library for springs.</td>
+              <td>None.</td>
+              <td><span class="chip ok">ecmact-ui: directly</span></td>
+            </tr>
+            <tr class="group">
+              <td colspan="6">Lists, scheduling, DOM and navigation</td>
+            </tr>
+            <tr id="U35">
+              <td>U35</td>
+              <td>
+                <b><code>moveBefore()</code></b
+                ><br /><span class="small"
+                  >Moves a node without removing it: focus, animations, iframes and open popovers
+                  survive.</span
+                >
+              </td>
+              <td>
+                <span class="chip lim">limited</span><br /><span class="small"
+                  >Chrome 133, Firefox 144, no Safari ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/move-before.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small">Not in the Safari 27.3 beta notes.</span><br /><span
+                  class="small"
+                  >Test engines: Chromium, Firefox</span
+                >
+              </td>
+              <td>
+                Item B3 of the last survey: keyed rows that only move. For the collection: Sortable
+                list, reordered Tabs.
+              </td>
+              <td>Unchanged: the current path stays as fallback.</td>
+              <td><span class="chip new">core: 3.x minor</span><br />B3, unchanged</td>
+            </tr>
+            <tr id="U36">
+              <td>U36</td>
+              <td>
+                <b><code>scheduler.yield()</code></b
+                ><br /><span class="small"
+                  >Gives the main thread back and continues as a prioritized task.</span
+                >
+              </td>
+              <td>
+                <span class="chip lim">limited</span><br /><span class="small"
+                  >Chrome 129, Firefox 142, no Safari ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/scheduler.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small">Not in the Safari 27.3 beta notes.</span><br /><span
+                  class="small"
+                  >Test engines: Chromium, Firefox</span
+                >
+              </td>
+              <td>Rendering thousands of options or rows in chunks.</td>
+              <td>
+                ECMact flushes effects synchronously by design.
+                <code>content-visibility</code> (U37) covers long lists without a script.
+              </td>
+              <td><span class="chip tc">wait</span><br />Safari</td>
+            </tr>
+            <tr id="U37">
+              <td>U37</td>
+              <td>
+                <b><code>content-visibility: auto</code></b
+                ><br /><span class="small"
+                  >The browser skips layout and paint of off-screen content.</span
+                >
+              </td>
+              <td>
+                <span class="chip new">newly</span> 2025-09-15; widely 2028-03-15
+                <span class="small">(derived)</span><br /><span class="small"
+                  >Chrome 108, Firefox 130, Safari 26 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/content-visibility.yml"
+                    >wf</a
+                  ></span
+                >
+              </td>
+              <td>A virtualization script for a long Table, Listbox or Command list.</td>
+              <td>Without it everything is rendered as today.</td>
+              <td>
+                <span class="chip lim">ecmact-ui: enhancement</span><br />measure first (section 7)
+              </td>
+            </tr>
+            <tr id="U38">
+              <td>U38</td>
+              <td>
+                <b>Navigation API</b><br /><span class="small"
+                  >One event for every navigation of a document.</span
+                >
+              </td>
+              <td>
+                <span class="chip new">newly</span> 2026-01-13; widely 2028-07-13
+                <span class="small">(derived)</span><br /><span class="small"
+                  >Chrome 102, Firefox 147, Safari 26.2 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/navigation.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small"
+                  >Precommit handlers: Chrome 146, Firefox 148, Safari 27.3 beta. Interop 2026 focus
+                  area.</span
+                ><br /><span class="small">Test engines: all three</span>
+              </td>
+              <td>Item C5 of the last survey (router). Nothing for components.</td>
+              <td>Unchanged.</td>
+              <td><span class="chip neu">leave</span></td>
+            </tr>
+            <tr id="U39">
+              <td>U39</td>
+              <td>
+                <b>Declarative Shadow DOM</b><br /><span class="small"
+                  >A shadow root written in HTML.</span
+                >
+              </td>
+              <td>
+                <span class="chip ok">widely</span> since 2026-08-20 (newly 2024-02-20)<br /><span
+                  class="small"
+                  >Chrome 111, Firefox 123, Safari 16.4 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/declarative-shadow-dom.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small">Test engines: all three</span>
+              </td>
+              <td>
+                Item A4 of the last survey (placeholder of a widget). Nothing for components without
+                server rendering.
+              </td>
+              <td>Unchanged.</td>
+              <td><span class="chip neu">leave</span></td>
+            </tr>
+            <tr id="U40">
+              <td>U40</td>
+              <td>
+                <b>Scoped custom element registries</b><br /><span class="small"
+                  >A registry of custom element definitions that belongs to one tree instead of the
+                  page.</span
+                >
+              </td>
+              <td>
+                <span class="chip new">newly</span> 2026-10-27; widely 2029-04-27
+                <span class="small">(derived)</span><br /><span class="small"
+                  >Chrome 146, Firefox 159, Safari 26 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/scoped-custom-element-registries.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small">Interop 2026 focus area.</span><br /><span class="small"
+                  >Test engines: all three</span
+                >
+              </td>
+              <td>
+                D39 and issue #50. With the collection the collision gets likelier: two widgets on
+                one page that both bundle a collection component made with <code>em</code> define
+                the same tag.
+              </td>
+              <td>Decided already (D39).</td>
+              <td><span class="chip new">core: 3.x minor</span><br />D39, #50</td>
+            </tr>
+            <tr class="group">
+              <td colspan="6">Security</td>
+            </tr>
+            <tr id="U41">
+              <td>U41</td>
+              <td>
+                <b>Trusted Types</b><br /><span class="small"
+                  >A page policy that only lets typed objects into HTML sinks.</span
+                >
+              </td>
+              <td>
+                <span class="chip new">newly</span> 2026-02-24; widely 2028-08-24
+                <span class="small">(derived)</span><br /><span class="small"
+                  >Chrome 83, Firefox 148, Safari 26 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/trusted-types.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small">Test engines: all three</span>
+              </td>
+              <td>
+                Item A1 of the last survey. A collection component that never uses the
+                <code>html</code> prop works on a strict host by construction.
+              </td>
+              <td>
+                Correction for A1: TypeScript 6.0.3 declares no <code>TrustedHTML</code> type (core
+                item N3).
+              </td>
+              <td><span class="chip new">core: 3.x minor</span><br />A1, with the correction</td>
+            </tr>
+            <tr id="U42">
+              <td>U42</td>
+              <td>
+                <b>Sanitizer API, <code>setHTML()</code></b
+                ><br /><span class="small">Parses HTML and removes what could run script.</span>
+              </td>
+              <td>
+                <span class="chip lim">limited</span><br /><span class="small"
+                  >Chrome 146, Firefox 148, no Safari ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/sanitizer.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small">Not in the Safari 27.3 beta notes.</span><br /><span
+                  class="small"
+                  >Test engines: Chromium, Firefox</span
+                >
+              </td>
+              <td>Item C7 of the last survey.</td>
+              <td>Unchanged: no fallback without a dependency.</td>
+              <td><span class="chip tc">wait</span><br />Safari</td>
+            </tr>
+            <tr class="group">
+              <td colspan="6">Also found</td>
+            </tr>
+            <tr id="U43">
+              <td>U43</td>
+              <td>
+                <b><code>ariaNotify()</code></b
+                ><br /><span class="small"
+                  >Tells assistive technology a message without a live region in the DOM.</span
+                >
+              </td>
+              <td>
+                <span class="chip new">newly</span> 2026-09-14; widely 2029-03-14
+                <span class="small">(derived)</span><br /><span class="small"
+                  >Chrome 141, Firefox 150, Safari 27 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/arianotify.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small"
+                  >Test engines: Chromium, Firefox (not in the pinned WebKit build)</span
+                >
+              </td>
+              <td>The hidden live region of a Toast.</td>
+              <td>An <code>aria-live</code> region works everywhere and is a few lines.</td>
+              <td><span class="chip neu">leave</span></td>
+            </tr>
+            <tr id="U44">
+              <td>U44</td>
+              <td>
+                <b>Custom highlights: <code>CSS.highlights</code>, <code>::highlight()</code></b
+                ><br /><span class="small"
+                  >Styles text ranges without wrapping them in elements.</span
+                >
+              </td>
+              <td>
+                <span class="chip new">newly</span> 2026-03-24; widely 2028-09-24
+                <span class="small">(derived)</span><br /><span class="small"
+                  >Chrome 105, Firefox 149, Safari 17.2 ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/highlight.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small">Interop 2026 focus area.</span><br /><span class="small"
+                  >Test engines: all three</span
+                >
+              </td>
+              <td>
+                Highlighting the typed text in Combobox and Command results without rebuilding the
+                option nodes.
+              </td>
+              <td><code>&lt;mark&gt;</code> elements do the same with more DOM work.</td>
+              <td><span class="chip neu">leave</span><br />unless a search component needs it</td>
+            </tr>
+            <tr id="U45">
+              <td>U45</td>
+              <td>
+                <b><code>Temporal</code></b
+                ><br /><span class="small"
+                  >Dates, times, calendars and time zones without the pitfalls of
+                  <code>Date</code>.</span
+                >
+              </td>
+              <td>
+                <span class="chip lim">limited</span><br /><span class="small"
+                  >Chrome 144, Firefox 139, no Safari ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/temporal.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small">Safari 27.3 beta adds it (Apple notes).</span><br /><span
+                  class="small"
+                  >Test engines: all three (WebKit build ahead)</span
+                >
+              </td>
+              <td>
+                The date arithmetic of Calendar and Date picker, which otherwise needs a library or
+                careful <code>Date</code> code.
+              </td>
+              <td>No fallback without a dependency.</td>
+              <td><span class="chip tc">wait</span><br />Safari 27.3 is released</td>
+            </tr>
+            <tr id="U46">
+              <td>U46</td>
+              <td>
+                <b
+                  >CSS carousel: <code>::scroll-button()</code>, <code>::scroll-marker</code>;
+                  scroll snap</b
+                ><br /><span class="small"
+                  >Scroll buttons and markers generated by CSS on top of scroll snap.</span
+                >
+              </td>
+              <td>
+                <span class="chip lim">limited</span><br /><span class="small"
+                  >Chrome 135, no Firefox, no Safari ·
+                  <a
+                    href="https://github.com/web-platform-dx/web-features/blob/main/features/scroll-markers.yml"
+                    >wf</a
+                  ></span
+                ><br /><span class="small"
+                  >Scroll snap: widely available since 2022-07-15. <code>scrollend</code>: newly
+                  available 2025-12-12.</span
+                ><br /><span class="small">Test engines: Chromium only</span>
+              </td>
+              <td>The buttons, dots and scroll listeners of a Carousel.</td>
+              <td>One engine. Scroll snap with script buttons is the implementation.</td>
+              <td>
+                <span class="chip ok">ecmact-ui: directly</span> scroll snap<br /><span
+                  class="chip tc"
+                  >wait</span
+                >
+                the pseudo-elements
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <figure>
+        <div class="scroll">
+          <div class="dia wide">
+            <svg viewBox="0 0 1000 458" role="img" aria-labelledby="tl-title">
+              <title id="tl-title">
+                Baseline dates of the features a component collection would use
+              </title>
+              <line class="grid" x1="230.0" y1="28" x2="230.0" y2="448" />
+              <text class="mut" x="233.0" y="20">2022</text>
+              <line class="grid" x1="319.9" y1="28" x2="319.9" y2="448" />
+              <text class="mut" x="322.9" y="20">2023</text>
+              <line class="grid" x1="409.9" y1="28" x2="409.9" y2="448" />
+              <text class="mut" x="412.9" y="20">2024</text>
+              <line class="grid" x1="500.1" y1="28" x2="500.1" y2="448" />
+              <text class="mut" x="503.1" y="20">2025</text>
+              <line class="grid" x1="590.0" y1="28" x2="590.0" y2="448" />
+              <text class="mut" x="593.0" y="20">2026</text>
+              <line class="grid" x1="679.9" y1="28" x2="679.9" y2="448" />
+              <text class="mut" x="682.9" y="20">2027</text>
+              <line class="grid" x1="769.9" y1="28" x2="769.9" y2="448" />
+              <text class="mut" x="772.9" y="20">2028</text>
+              <line class="grid" x1="860.1" y1="28" x2="860.1" y2="448" />
+              <text class="mut" x="863.1" y="20">2029</text>
+              <line class="grid" x1="950.0" y1="28" x2="950.0" y2="448" />
+              <text class="mut" x="953.0" y="20">2030</text>
+              <text x="8" y="48">&lt;dialog&gt;</text>
+              <line class="bar" x1="247.7" y1="44" x2="473.2" y2="44" />
+              <circle class="dot" cx="473.2" cy="44" r="5" />
+              <text x="8" y="68">Cascade layers</text>
+              <line class="bar" x1="247.7" y1="64" x2="473.2" y2="64" />
+              <circle class="dot" cx="473.2" cy="64" r="5" />
+              <text x="8" y="88">Container size queries</text>
+              <line class="bar" x1="330.8" y1="84" x2="555.5" y2="84" />
+              <circle class="dot" cx="555.5" cy="84" r="5" />
+              <text x="8" y="108">Form-associated elements</text>
+              <line class="bar" x1="340.9" y1="104" x2="566.3" y2="104" />
+              <circle class="dot" cx="566.3" cy="104" r="5" />
+              <text x="8" y="128">inert</text>
+              <line class="bar" x1="344.6" y1="124" x2="569.8" y2="124" />
+              <circle class="dot" cx="569.8" cy="124" r="5" />
+              <text x="8" y="148">color-mix()</text>
+              <line class="bar" x1="351.5" y1="144" x2="576.9" y2="144" />
+              <circle class="dot" cx="576.9" cy="144" r="5" />
+              <text x="8" y="168">:has()</text>
+              <line class="bar" x1="406.7" y1="164" x2="631.6" y2="164" />
+              <circle class="dot" cx="631.6" cy="164" r="5" />
+              <text x="8" y="188">light-dark()</text>
+              <line class="bar" x1="442.6" y1="184" x2="667.9" y2="184" />
+              <circle class="dot" cx="667.9" cy="184" r="5" />
+              <text x="8" y="208">:state()</text>
+              <line class="bar" x1="443.6" y1="204" x2="668.9" y2="204" />
+              <circle class="dot" cx="668.9" cy="204" r="5" />
+              <text x="8" y="228">@starting-style</text>
+              <line class="bar" x1="463.6" y1="224" x2="688.8" y2="224" />
+              <circle
+                cx="688.8"
+                cy="224"
+                r="5"
+                fill="var(--panel)"
+                stroke="var(--ok-fg)"
+                stroke-width="2"
+              />
+              <text x="8" y="248">&lt;details name&gt;</text>
+              <line class="bar" x1="470.5" y1="244" x2="695.0" y2="244" />
+              <circle
+                cx="695.0"
+                cy="244"
+                r="5"
+                fill="var(--panel)"
+                stroke="var(--ok-fg)"
+                stroke-width="2"
+              />
+              <text x="8" y="268">Relative colors</text>
+              <line class="bar" x1="473.7" y1="264" x2="698.2" y2="264" />
+              <circle
+                cx="698.2"
+                cy="264"
+                r="5"
+                fill="var(--panel)"
+                stroke="var(--ok-fg)"
+                stroke-width="2"
+              />
+              <text x="8" y="288">Popover</text>
+              <line class="bar" x1="506.5" y1="284" x2="730.9" y2="284" />
+              <circle
+                cx="730.9"
+                cy="284"
+                r="5"
+                fill="var(--panel)"
+                stroke="var(--ok-fg)"
+                stroke-width="2"
+              />
+              <text x="8" y="308">View transitions</text>
+              <line class="bar" x1="570.5" y1="304" x2="795.5" y2="304" />
+              <circle
+                cx="795.5"
+                cy="304"
+                r="5"
+                fill="var(--panel)"
+                stroke="var(--ok-fg)"
+                stroke-width="2"
+              />
+              <text x="8" y="328">Invoker commands</text>
+              <line class="bar" x1="585.1" y1="324" x2="810.0" y2="324" />
+              <circle
+                cx="810.0"
+                cy="324"
+                r="5"
+                fill="var(--panel)"
+                stroke="var(--ok-fg)"
+                stroke-width="2"
+              />
+              <text x="8" y="348">@scope</text>
+              <line class="bar" x1="610.2" y1="344" x2="835.7" y2="344" />
+              <circle
+                cx="835.7"
+                cy="344"
+                r="5"
+                fill="var(--panel)"
+                stroke="var(--ok-fg)"
+                stroke-width="2"
+              />
+              <text x="8" y="368">Container style queries</text>
+              <line class="bar" x1="624.0" y1="364" x2="849.5" y2="364" />
+              <circle
+                cx="849.5"
+                cy="364"
+                r="5"
+                fill="var(--panel)"
+                stroke="var(--ok-fg)"
+                stroke-width="2"
+              />
+              <text x="8" y="388">field-sizing</text>
+              <line class="bar" x1="630.9" y1="384" x2="856.1" y2="384" />
+              <circle
+                cx="856.1"
+                cy="384"
+                r="5"
+                fill="var(--panel)"
+                stroke="var(--ok-fg)"
+                stroke-width="2"
+              />
+              <text x="8" y="408">Scroll-driven animations</text>
+              <line class="bar" x1="663.7" y1="404" x2="888.6" y2="404" />
+              <circle
+                cx="888.6"
+                cy="404"
+                r="5"
+                fill="var(--panel)"
+                stroke="var(--ok-fg)"
+                stroke-width="2"
+              />
+              <text x="8" y="428">Scoped registries</text>
+              <line class="bar" x1="663.7" y1="424" x2="888.6" y2="424" />
+              <circle
+                cx="888.6"
+                cy="424"
+                r="5"
+                fill="var(--panel)"
+                stroke="var(--ok-fg)"
+                stroke-width="2"
+              />
+              <line class="today" x1="672.8" y1="24" x2="672.8" y2="452" />
+            </svg>
+          </div>
+        </div>
+        <figcaption>
+          From "newly available" (start of a bar) to "widely available" (dot) for the Baseline
+          features of the table above. A filled dot is a date from the dataset, a hollow dot is
+          derived (newly available plus 30 months). The dashed line is 2026-12-03. Features that are
+          not Baseline (anchor positioning, <code>closedby</code>, <code>popover="hint"</code>,
+          customizable select, <code>moveBefore()</code>) have no bar.
+        </figcaption>
+      </figure>
+
+      <h3>What a component would be made of</h3>
+      <p>
+        A sample composition to show how the rows combine. The list of components of ecmact-ui is
+        not decided; it belongs to its specification.
+      </p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Component (sample)</th>
+              <th>Platform base</th>
+              <th>Script that remains</th>
+              <th>Ready under D38 as written?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Dialog, Alert dialog, Sheet</td>
+              <td>
+                <code>&lt;dialog&gt;</code> U03; <code>closedby</code> U04; entry transition U31
+              </td>
+              <td>
+                open and close handlers; the backdrop click where <code>closedby</code> is missing
+              </td>
+              <td><span class="chip ok">yes</span></td>
+            </tr>
+            <tr>
+              <td>Accordion, Collapsible</td>
+              <td>
+                <code>&lt;details name&gt;</code> U17; <code>interpolate-size</code> U20;
+                <code>until-found</code> U18
+              </td>
+              <td>the exclusive-open fallback of a few lines</td>
+              <td><span class="chip ok">yes</span></td>
+            </tr>
+            <tr>
+              <td>Input, Textarea, Checkbox, Radio, Switch, Slider</td>
+              <td>
+                native controls inside; <code>field</code> U13; <code>:user-invalid</code> U12;
+                <code>field-sizing</code> U11
+              </td>
+              <td>none beyond <code>bind</code></td>
+              <td><span class="chip ok">yes</span></td>
+            </tr>
+            <tr>
+              <td>Tabs, Toolbar, Toggle group</td>
+              <td>ARIA attributes; <code>focusgroup</code> U10 is Chrome only</td>
+              <td>roving tabindex and arrow keys</td>
+              <td><span class="chip ok">yes</span>, with the script</td>
+            </tr>
+            <tr>
+              <td>Popover, Dropdown menu, Tooltip, Hover card</td>
+              <td>popover U01, hint U02; anchor positioning U08; transitions U31</td>
+              <td>menu keyboard navigation; hover timers; the positioning fallback</td>
+              <td><span class="chip lim">Q9, Q12</span></td>
+            </tr>
+            <tr>
+              <td>Select</td>
+              <td>
+                native <code>&lt;select&gt;</code>, restyled where <code>base-select</code> exists
+                U09
+              </td>
+              <td>none</td>
+              <td><span class="chip ok">yes</span>, as an enhancement</td>
+            </tr>
+            <tr>
+              <td>Combobox, Command</td>
+              <td>popover U01; anchor positioning U08; <code>content-visibility</code> U37</td>
+              <td>filtering, the active option, ARIA relations inside one tree</td>
+              <td><span class="chip lim">Q9, Q11, Q12</span></td>
+            </tr>
+            <tr>
+              <td>Toast</td>
+              <td>
+                popover <code>manual</code> U01; an <code>aria-live</code> region; transitions U31
+              </td>
+              <td>the queue and the timers</td>
+              <td><span class="chip lim">Q9</span></td>
+            </tr>
+            <tr>
+              <td>Carousel</td>
+              <td>scroll snap U46; <code>inert</code> on hidden slides U19</td>
+              <td>buttons and indicators</td>
+              <td><span class="chip ok">yes</span></td>
+            </tr>
+            <tr>
+              <td>Calendar, Date picker</td>
+              <td><code>Temporal</code> U45 after Safari 27.3; <code>Intl.DateTimeFormat</code></td>
+              <td>the grid and its keyboard navigation; date arithmetic until then</td>
+              <td><span class="chip tc">later</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="shadow">5 The shadow boundary, measured</h2>
+      <p>
+        ECMact components made with <code>em</code> render into a shadow root by default
+        (<code>src/core/config.ts</code>, <code>shadow: true</code>). The platform features of
+        section 4 connect two elements: a trigger and a surface, a label and a control, an anchor
+        and a positioned element. Whether such a connection survives a shadow root was probed on
+        2026-12-03 in the three pinned engines; they agree on every line.
+      </p>
+      <figure>
+        <div class="scroll">
+          <div class="dia wide">
+            <svg viewBox="0 0 1000 300" role="img" aria-labelledby="sh-title">
+              <title id="sh-title">
+                What crosses a shadow boundary, measured in the three pinned engines
+              </title>
+              <defs>
+                <marker
+                  id="ah2"
+                  viewBox="0 0 10 10"
+                  refX="9"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto"
+                >
+                  <path class="head" d="M0 0 10 5 0 10z" />
+                </marker>
+              </defs>
+              <rect class="box" x="20" y="20" width="300" height="260" rx="8" />
+              <text x="36" y="44" font-weight="600">Document tree (light DOM)</text>
+              <rect class="box" x="680" y="20" width="300" height="260" rx="8" />
+              <text x="696" y="44" font-weight="600">Shadow root of a component</text>
+              <text class="mut" x="36" y="82">button</text>
+              <text class="mut" x="696" y="82">dialog, popover, input</text>
+              <path class="arr" d="M150 78H673" marker-end="url(#ah2)" />
+              <rect class="bad" x="350" y="56" width="300" height="44" rx="8" />
+              <text x="500" y="75" text-anchor="middle">
+                id reference: commandfor, popovertarget,
+              </text>
+              <text x="500" y="90" text-anchor="middle">for, aria-* id lists</text>
+              <text class="mut" x="36" y="140">button</text>
+              <text class="mut" x="696" y="140">dialog</text>
+              <path class="arr" d="M150 136H673" marker-end="url(#ah2)" />
+              <rect class="bad" x="350" y="114" width="300" height="44" rx="8" />
+              <text x="500" y="133" text-anchor="middle">element reference:</text>
+              <text x="500" y="148" text-anchor="middle">commandForElement = element inside</text>
+              <text class="mut" x="36" y="198">popover</text>
+              <text class="mut" x="696" y="198">button</text>
+              <path class="arr" d="M690 194H157" marker-end="url(#ah2)" />
+              <rect class="good" x="350" y="172" width="300" height="44" rx="8" />
+              <text x="500" y="191" text-anchor="middle">element reference:</text>
+              <text x="500" y="206" text-anchor="middle">commandForElement = element outside</text>
+              <text class="mut" x="36" y="256">anchor</text>
+              <text class="mut" x="696" y="256">positioned element</text>
+              <path class="arr" d="M150 252H673" marker-end="url(#ah2)" />
+              <rect class="bad" x="350" y="230" width="300" height="44" rx="8" />
+              <text x="500" y="249" text-anchor="middle">anchor-name outside,</text>
+              <text x="500" y="264" text-anchor="middle">position-anchor inside</text>
+            </svg>
+          </div>
+        </div>
+        <figcaption>
+          Red: does not work in any of the three engines. Green: works in all three. The arrow
+          points from the element that holds the reference to the element it refers to.
+        </figcaption>
+      </figure>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Case</th>
+              <th>Result in Chromium 159, Firefox 159, WebKit build</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <code>button commandfor="id"</code> in the document, <code>dialog</code> inside a
+                shadow root
+              </td>
+              <td><span class="chip no">does not open</span></td>
+            </tr>
+            <tr>
+              <td>The same with <code>button.commandForElement = dialog</code></td>
+              <td>
+                <span class="chip no">does not open</span> the getter returns <code>null</code>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <code>button</code> inside a shadow root, <code>commandForElement</code> = a popover
+                in the document
+              </td>
+              <td><span class="chip ok">opens</span></td>
+            </tr>
+            <tr>
+              <td>
+                <code>button popovertarget</code> and the popover inside one shadow root, the
+                popover placed with <code>position-area: block-end</code> and no anchor name
+              </td>
+              <td><span class="chip ok">opens, placed under the button</span> (implicit anchor)</td>
+            </tr>
+            <tr>
+              <td>
+                <code>anchor-name</code> on an element of the document,
+                <code>position-anchor</code> inside a shadow root
+              </td>
+              <td><span class="chip no">not anchored</span></td>
+            </tr>
+            <tr>
+              <td>
+                <code>:host { anchor-name: --h }</code> in the shadow stylesheet,
+                <code>position-anchor: --h</code> inside
+              </td>
+              <td><span class="chip ok">anchored to the host</span></td>
+            </tr>
+            <tr>
+              <td>
+                <code>attachInternals()</code>: <code>states.add('on')</code> and
+                <code>role = 'switch'</code>
+              </td>
+              <td>
+                <span class="chip ok"><code>:state(on)</code> matches</span> the role is set without
+                a <code>role</code> attribute
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>What follows for the collection, whatever Q11 decides:</p>
+      <ul>
+        <li>
+          A trigger and its surface are built by one component into one tree, and the surface is
+          opened by <code>popovertarget</code> or by a handler. A component that wraps only the
+          surface and expects the user to point a button at it by id works only when both are in the
+          same tree.
+        </li>
+        <li>
+          A label, a description and an error message reach a control only in the same tree.
+          <code>field: true</code> solves the form side for a shadow component and forwards a click
+          on a label (<code>src/core/component.ts:190-195</code>), but
+          <code>aria-labelledby</code> and <code>aria-describedby</code> from outside cannot point
+          inside. Reference target would solve it and is in Chrome 152 only.
+        </li>
+        <li>
+          <code>:has()</code> does not see into a shadow root; custom properties and inherited
+          properties do pass, which is why tokens work in both models (platform behaviour, not
+          probed here).
+        </li>
+        <li>
+          Two widgets on one page that both bundle a collection component made with
+          <code>em</code> define the same custom element name: issue #50, answered by D39. A
+          component that is a plain function returning <code>tags</code> elements registers nothing
+          and cannot collide.
+        </li>
+      </ul>
+
+      <h2 id="core">6 Core items</h2>
+      <p>
+        What the core would need for the collection, beyond the items of the last survey. Line
+        numbers refer to the working tree of 2026-12-03 (branch
+        <code>feature/61-firefox-report-validity</code>).
+      </p>
+
+      <div class="opt" id="N1">
+        <h4>
+          <span class="id">N1</span>Typed attributes: <code>command</code>, <code>commandfor</code>,
+          <code>closedby</code>
+          <span class="chip new">implement in core (3.x minor)</span>
+        </h4>
+        <p>
+          Item A2 of the last survey, now with a consumer.
+          <code>tags.button({ commandfor, command })</code> and
+          <code>tags.dialog({ closedby })</code> are compile errors although they work at run time:
+          every prop that is not reserved becomes an attribute
+          (<code>src/render/props.ts:177-183</code>). For sources that are copied into a strict
+          project, an untyped attribute means a cast in every copy.
+        </p>
+        <dl>
+          <dt>Where</dt>
+          <dd>
+            <code>src/types/attributes.ts:218-232</code> (<code>button</code>),
+            <code>:393</code> (<code>dialog</code>)
+          </dd>
+          <dt>Platform</dt>
+          <dd>
+            Invoker commands: Baseline newly available 2025-12-12. <code>closedby</code>: in the
+            HTML Standard, limited (Chrome 134, Firefox 141, Safari 27.3 beta).
+            <code>interestfor</code> and <code>focusgroup</code>: Chrome only, and BCD lists the
+            attributes as not on a standards track.
+          </dd>
+          <dt>Trade-offs</dt>
+          <dd>
+            Types only, no run-time bytes. Which attributes are typed is question
+            <a href="#q13">Q13</a>. <code>oncommand</code> already type-checks, with the event as
+            <code>Event</code>: TypeScript 6.0.3 maps <code>command</code> to
+            <code>Event</code> (<code>lib.dom.d.ts:16670</code>), so reading
+            <code>event.command</code> needs a narrowing in user code.
+          </dd>
+          <dt>Tests</dt>
+          <dd>Type tests in <code>tests/types/</code>; no engine difference.</dd>
+        </dl>
+      </div>
+
+      <div class="opt" id="N2">
+        <h4>
+          <span class="id">N2</span>A component cannot reach its <code>ElementInternals</code>
+          <span class="chip neu">leave</span>
+        </h4>
+        <p>
+          The internals object is private and exists only with
+          <code>field: true</code> (<code>src/core/component.ts:40</code>, <code>:71-72</code>). The
+          form value and the validity come from the first <code>input</code>, <code>select</code> or
+          <code>textarea</code> inside (<code>:168</code>, <code>:174-180</code>). So a component
+          cannot add a custom state, set a default role or ARIA state without attributes, or hand
+          the form a value that no native control holds.
+        </p>
+        <dl>
+          <dt>Platform</dt>
+          <dd>
+            All three parts are widely available: form association since 2025-09-27, ARIA reflection
+            since 2026-04-24, <code>:state()</code> since 2026-11-17.
+          </dd>
+          <dt>Today</dt>
+          <dd>
+            A collection control keeps a native control inside (a checkbox for a switch, a range
+            input for a slider, a hidden input for a composed value) and styles its state through
+            attributes and native pseudo-classes. That is also the accessible way to build them.
+          </dd>
+          <dt>Trade-offs</dt>
+          <dd>
+            Opening the internals is a new public API of 3.x: additive, but permanent. No component
+            is known yet that cannot be built without it. Whether a hidden input can carry a custom
+            validity through <code>field</code> was not verified.
+          </dd>
+          <dt>Decision</dt>
+          <dd><a href="#q14">Q14</a>.</dd>
+        </dl>
+      </div>
+
+      <div class="opt" id="N3">
+        <h4>
+          <span class="id">N3</span><code>TrustedHTML</code>: the type does not exist in TypeScript
+          6.0.3 <span class="chip new">implement in core (3.x minor)</span>
+        </h4>
+        <p>
+          Item A1 stands: <code>src/core/element.ts:64</code> still turns every value that is not a
+          string into an empty string. The proposed prop type <code>string | TrustedHTML</code> does
+          not compile as written, because <code>lib.dom.d.ts</code> of the installed TypeScript has
+          no such interface.
+        </p>
+        <dl>
+          <dt>Options</dt>
+          <dd>
+            A small structural interface inside ECMact (an object with <code>toString()</code>
+            and a brand), exported with the types; or the package
+            <code>@types/trusted-types</code>, which the published declarations would then
+            reference, so every consumer needs it. The first keeps "no dependencies" true for types
+            as well; it is an implementation choice inside A1, named here because it changes what A1
+            costs.
+          </dd>
+          <dt>Run time</dt>
+          <dd>
+            Unchanged from A1: pass an object through to <code>innerHTML</code> when the page has
+            Trusted Types; a guard on <code>globalThis.TrustedHTML</code>.
+          </dd>
+        </dl>
+      </div>
+
+      <div class="opt" id="N4">
+        <h4>
+          <span class="id">N4</span>One module for feature checks, in the collection
+          <span class="chip ok">use in ecmact-ui directly</span>
+        </h4>
+        <p>
+          The core reads <code>document</code>, <code>location</code> and
+          <code>HTMLElement</code> through <code>src/utils/env.ts</code> so tests can replace them.
+          The collection needs the same for feature checks (<code
+            >CSS.supports('anchor-name', '--a')</code
+          >, <code>'closedBy' in HTMLDialogElement.prototype</code>): one module that every
+          component asks, and that a test switches off. Without it a fallback is only reached in an
+          engine that lacks the feature, and the pinned engines lack almost nothing (section 4). A
+          fallback that lives in CSS behind <code>@supports</code> cannot be switched off by a test
+          at all; the component has to select it with an attribute that the module sets.
+        </p>
+        <dl>
+          <dt>Decision</dt>
+          <dd><a href="#q16">Q16</a>.</dd>
+        </dl>
+      </div>
+
+      <div class="opt" id="N5">
+        <h4>
+          <span class="id">N5</span>Shared stylesheets (B2) and <code>moveBefore()</code> (B3) get a
+          second reason <span class="chip new">update existing code</span>
+        </h4>
+        <p>
+          Both items are unchanged in substance. The collection changes their weight: a table of a
+          thousand rows with a collection button in each is a thousand parses of the same
+          <code>css</code> if the button is a shadow component
+          (<code>src/render/applyStyleSheets.ts:98-99</code>), and a sortable list is exactly the
+          case where <code>moveBefore()</code> keeps focus and running transitions
+          (<code>src/render/children.ts:84</code>). Both wait for a benchmark case (section 7), and
+          B2 matters only if <a href="#q11">Q11</a> keeps shadow roots.
+        </p>
+      </div>
+
+      <div class="opt" id="N6">
+        <h4>
+          <span class="id">N6</span>Found, outside the task
+          <span class="chip neu">not done</span>
+        </h4>
+        <ul>
+          <li>
+            The README and the guide still say "Any evergreen browser" (<code>README.md:114</code>,
+            <code>packages/site/src/content/docs/getting-started.ts:151</code>,
+            <code>limitations.ts:79</code>). D38 is a more exact rule and is not in the
+            documentation yet.
+          </li>
+          <li>
+            <code>@property</code> in the <code>css</code> of a component is not hoisted to the
+            document; only the shared <code>styles</code> of <code>configure()</code> are
+            (<code>src/render/applyStyleSheets.ts:137-146</code>, <code>:157</code>). Whether the
+            guides say so was not checked.
+          </li>
+          <li>
+            The last survey's statements about what the WebKit test engine lacks should be read with
+            caveat 2: they were taken from the dataset, not from the build.
+          </li>
+        </ul>
+      </div>
+
+      <h2 id="perf">7 Performance: where to measure, and how</h2>
+      <p>
+        No number is given here. The project has two tools, and by <code>AGENTS.md</code> a
+        documented number comes from one of them and says where it was measured.
+      </p>
+      <ul>
+        <li>
+          <code>npm run size</code> (<code>scripts/size.mjs</code>) builds four scripts with Vite as
+          an IIFE, with ECMact inside, and prints minified, gzip and brotli sizes: a counter widget,
+          the starter widget, the eight gallery widgets, the whole library (<code>:36-41</code>).
+        </li>
+        <li>
+          <code>npm run bench</code> (<code>scripts/benchmark.mjs</code>) builds the library and
+          measures one case in Chromium through Playwright: a keyed list of <code>tr</code> with two
+          <code>td</code>, six steps (create, update one in ten, swap two, remove one, append 10%,
+          clear), 1,000 and 10,000 rows, the median of <code>ROUNDS</code> (7) runs, each time
+          including the next frame. <code>BENCH_HTML=path</code> writes a page that runs the same in
+          any browser.
+        </li>
+      </ul>
+      <div class="scroll">
+        <table class="survey">
+          <thead>
+            <tr>
+              <th>Question</th>
+              <th>Expected direction</th>
+              <th>How to measure</th>
+              <th>Needs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>What does a collection component cost a page?</td>
+              <td>to be measured</td>
+              <td>
+                <code>npm run size</code> with one entry per component (the component and what it
+                pulls from ECMact) next to "a counter widget" as the base line
+              </td>
+              <td>new entries in <code>size.mjs</code>, or the same script in the collection</td>
+            </tr>
+            <tr>
+              <td>What does a fallback cost (U04, U08, U17)?</td>
+              <td>a fallback adds bytes; loaded on demand it adds none to the first script</td>
+              <td>
+                the same entry built twice, with and without the fallback module; for a fallback
+                behind a dynamic import, check that it is a separate chunk
+              </td>
+              <td>the size script must report chunks, today it reads one file</td>
+            </tr>
+            <tr>
+              <td>Popover and anchor positioning instead of a script overlay</td>
+              <td>less code, no scroll and resize listeners</td>
+              <td>
+                size as above. Interaction latency has no tool in the project: by hand in the
+                performance panel on a page written with <code>BENCH_HTML</code>
+              </td>
+              <td>no script today; say so next to any claim</td>
+            </tr>
+            <tr>
+              <td>B2: one parsed sheet for many instances</td>
+              <td>fewer parses and sheets on create</td>
+              <td>
+                a new benchmark case: 1,000 and 10,000 <code>em</code> components with the same
+                static <code>css</code>, steps create and clear, before and after
+              </td>
+              <td>a component case in <code>benchmark.mjs</code> (named in the last survey too)</td>
+            </tr>
+            <tr>
+              <td>B3: <code>moveBefore()</code> for moved rows</td>
+              <td>to be measured; the gain is kept state, speed is unknown</td>
+              <td>
+                a reorder step (reverse or shuffle) next to "swap two", in Chromium with and without
+                the native path. That focus survives is a test, not a benchmark
+              </td>
+              <td>a new step; Chromium and Firefox only have the native path</td>
+            </tr>
+            <tr>
+              <td>U37: <code>content-visibility: auto</code> on long lists</td>
+              <td>cheaper first frame, to be measured</td>
+              <td>
+                the existing case with the declaration on the rows: "create" and "append" include
+                the next frame, so skipped rendering shows there
+              </td>
+              <td>a variant of the case; rows need <code>contain-intrinsic-size</code></td>
+            </tr>
+            <tr>
+              <td>U25: broad <code>:has()</code> rules in component styles</td>
+              <td>can add style recalculation on large trees</td>
+              <td>the "update one in ten" step with and without such a rule on the page</td>
+              <td>a variant of the case</td>
+            </tr>
+            <tr>
+              <td>U33: scroll-driven animation instead of a scroll listener</td>
+              <td>less script per scroll frame</td>
+              <td>by hand in the performance panel; the benchmark does not scroll</td>
+              <td>no script today</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">
+        The benchmark runs in Chromium only. A result for Firefox or WebKit comes from opening the
+        <code>BENCH_HTML</code> page there, and the engine has to be named with the number.
+      </p>
+
+      <h2 id="roadmap">8 Prioritized proposal</h2>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Step</th>
+              <th>Items</th>
+              <th>Why in this place</th>
+              <th>Needs first</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="nowrap">0 Decide</td>
+              <td>Q9 to Q16</td>
+              <td>The rules decide the shape of every component</td>
+              <td>The owner</td>
+            </tr>
+            <tr>
+              <td class="nowrap">1 Patch 3.0.2</td>
+              <td>#50 (D39), #61, #63, #64</td>
+              <td>
+                Already planned (D67). #50 is also what lets two widgets ship the same collection
+                component
+              </td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td class="nowrap">2 Minor 3.1, small</td>
+              <td>
+                <a href="#N1">N1</a> typed attributes, <a href="#N3">N3</a>
+                <code>TrustedHTML</code> (A1), B6 <code>lib</code> pin
+              </td>
+              <td>
+                Types and one guard; removes casts from the collection's sources before they are
+                written
+              </td>
+              <td>Q13, Q15; the owner's request for the tag</td>
+            </tr>
+            <tr>
+              <td class="nowrap">3 ecmact-ui F1</td>
+              <td>
+                Specification: support rule, render model, fallbacks, the feature-check module (<a
+                  href="#N4"
+                  >N4</a
+                >), minimum browsers per component
+              </td>
+              <td>May run in parallel with step 2: it writes no code</td>
+              <td>Q9, Q10, Q11, Q12, Q16</td>
+            </tr>
+            <tr>
+              <td class="nowrap">4 First components</td>
+              <td>
+                Those that need only widely available features: Dialog, Accordion, form controls,
+                Tabs
+              </td>
+              <td>They prove the model without any exception to D38</td>
+              <td>step 3 approved</td>
+            </tr>
+            <tr>
+              <td class="nowrap">5 Popover family</td>
+              <td>Popover, Dropdown menu, Tooltip, Select, Combobox, Toast</td>
+              <td>They depend on U01 and U08</td>
+              <td>Q9, Q12</td>
+            </tr>
+            <tr>
+              <td class="nowrap">6 Core performance</td>
+              <td>Benchmark cases, then B2 and B3 (<a href="#N5">N5</a>)</td>
+              <td>The collection supplies the realistic cases</td>
+              <td>Q11 for B2</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Wait: the watch list with triggers</h3>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Reason</th>
+              <th>Look again when</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <code>popover="hint"</code>, <code>closedby</code>, <code>Temporal</code>,
+                <code>using</code>
+              </td>
+              <td>In Safari only as the 27.3 beta</td>
+              <td>
+                Safari 27.3 is released: they become Baseline newly available. The fallbacks of U02
+                and U04 can go when they are widely available
+              </td>
+            </tr>
+            <tr>
+              <td>Anchor positioning without a fallback</td>
+              <td>Limited in the dataset; changed in every engine during 2026</td>
+              <td>The dataset lists it as widely available</td>
+            </tr>
+            <tr>
+              <td>Customizable <code>&lt;select&gt;</code> as the only Select</td>
+              <td>Firefox has it behind preferences</td>
+              <td>Firefox ships it</td>
+            </tr>
+            <tr>
+              <td>Reference target</td>
+              <td>Chrome 152 only; flags elsewhere</td>
+              <td>
+                A second engine ships it without a flag: then shadow components can be labelled from
+                outside
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <code>focusgroup</code>, interest invokers, element-scoped view transitions, the CSS
+                carousel pseudo-elements
+              </td>
+              <td>Chrome only</td>
+              <td>A second engine ships them</td>
+            </tr>
+            <tr>
+              <td>
+                <code>moveBefore()</code> without a fallback, <code>scheduler.yield()</code>,
+                Sanitizer API
+              </td>
+              <td>No Safari</td>
+              <td>Safari ships them</td>
+            </tr>
+            <tr>
+              <td>
+                Popover, <code>@starting-style</code>, <code>&lt;details name&gt;</code>, relative
+                colors, invoker commands, <code>@scope</code> without a check
+              </td>
+              <td>Newly available</td>
+              <td>
+                Widely available, all derived: <code>@starting-style</code> 2027-02-06,
+                <code>&lt;details name&gt;</code> 2027-03-03, relative colors 2027-03-16, popover
+                2027-07-27, invoker commands 2028-06-12, <code>@scope</code> 2028-09-24
+              </td>
+            </tr>
+            <tr>
+              <td>TypeScript 7</td>
+              <td>7.1 is a beta; the linter backend is experimental</td>
+              <td>
+                7.1 is final, typescript-eslint supports it without the experimental flag, and the
+                declaration build is confirmed
+              </td>
+            </tr>
+            <tr>
+              <td>TC39 Signals, decorators</td>
+              <td>Stage 1; stage 2.7</td>
+              <td>Signals reach stage 2.7; decorators: not planned</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="decide">9 To decide</h2>
+      <p>
+        The numbers continue the questions Q1 to Q8 of the survey of 2026-11-19. Every
+        recommendation is a recommendation; the owner decides.
+      </p>
+
+      <div class="q-card" id="q9">
+        <h3>Q9 Which support rule does ecmact-ui follow?</h3>
+        <p>
+          Its sources are copied into the user's project, so the user owns the result; and its
+          overlays stand on popover, which is newly available and has no cheap fallback.
+        </p>
+        <ol type="A">
+          <li>
+            D38 unchanged. Popover components wait until popover is widely available (2027-07-27,
+            derived) or carry a script overlay as fallback.
+          </li>
+          <li>
+            D38 plus a short list of required newly available features, each entered by an owner
+            decision; the first entry is popover. A component that needs one states its minimum
+            browsers in its metadata. Everything else follows D38.
+          </li>
+          <li>
+            Baseline newly available as the general floor of the collection. Simpler to state, but
+            it would also admit features that are a year old or less, such as invoker commands
+            (Safari 26.2).
+          </li>
+        </ol>
+        <p class="rec">
+          Recommendation: B. It keeps one rule for both projects, makes every exception a visible
+          decision, and avoids writing the script that the platform replaces. Popover has been in
+          all three engines since Firefox 125; its Baseline date is that of the iOS 18.3 fix. Cost:
+          a popover component does not work in Safari before 17 and has a known defect on iOS 17 to
+          18.2.
+        </p>
+      </div>
+
+      <div class="q-card" id="q10">
+        <h3>Q10 How does the rule apply to CSS?</h3>
+        <ol type="A">
+          <li>
+            Two classes. Presentation-only CSS whose absence leaves the component usable (a
+            transition, an automatic size, a derived shade with a plain value before it) may be used
+            as soon as it is Baseline newly available, and inside <code>@supports</code>
+            when it is not Baseline. CSS that carries structure (an at-rule such as
+            <code>@scope</code> or a style query, a layout that breaks without it) counts as a call
+            and follows D38.
+          </li>
+          <li>
+            Every CSS feature that is not widely available sits inside <code>@supports</code> with a
+            written fallback.
+          </li>
+          <li>No rule for CSS; case by case.</li>
+        </ol>
+        <p class="rec">
+          Recommendation: A. It is what the cascade does anyway, and it names the one trap: an
+          unknown at-rule drops its whole block.
+        </p>
+      </div>
+
+      <div class="q-card" id="q11">
+        <h3>Q11 Where do the components of ecmact-ui render?</h3>
+        <p>
+          This is a question for the specification of ecmact-ui; the platform facts of section 5 are
+          the input.
+        </p>
+        <ol type="A">
+          <li>
+            Light DOM: a component is a function that returns <code>tags</code> elements, styled
+            with <code>styled</code> or classes. Labels, id references, ARIA relations, anchor names
+            and forms work natively in all three engines; the user's CSS reaches everything; nothing
+            is registered, so nothing collides. No style isolation beyond the generated class names.
+          </li>
+          <li>
+            Shadow DOM: a component is an <code>em</code> component. Isolated styles, which is the
+            promise of ECMact for widgets. Every connection of section 5 has to stay inside one
+            root; outside labelling waits for reference target; styling goes through
+            <code>::part()</code> and tokens; B2 and #50 become important.
+          </li>
+          <li>
+            Light DOM by default, a shadow root only for a leaf that nothing outside refers to and
+            that needs isolation.
+          </li>
+        </ol>
+        <p class="rec">
+          Recommendation: C, decided in the specification of ecmact-ui. An application that wants
+          isolation still gets it from the widget or the <code>em</code> component it puts the
+          collection components into: <code>styled</code> injects into whichever root an element is
+          in (<code>src/styled/styled.ts:239</code>).
+        </p>
+      </div>
+
+      <div class="q-card" id="q12">
+        <h3>Q12 What is the fallback for anchor positioning?</h3>
+        <ol type="A">
+          <li>
+            A small script positioner (place below or above, flip on the block axis), in its own
+            module, loaded only when <code>CSS.supports('anchor-name', '--a')</code> is false.
+          </li>
+          <li>
+            No script: where the feature is missing, the surface opens at a fixed place (centred, or
+            as a sheet at the bottom).
+          </li>
+          <li>No fallback: the components require anchor positioning (Safari 26, Firefox 147).</li>
+        </ol>
+        <p class="rec">
+          Recommendation: A, with its size measured (section 7). A menu that opens in the middle of
+          the screen is a visible defect on every Safari before 26. C becomes possible when the
+          dataset lists the feature as widely available.
+        </p>
+      </div>
+
+      <div class="q-card" id="q13">
+        <h3>
+          Q13 Does a small 3.1 come before the code of ecmact-ui, and which attributes does it type?
+        </h3>
+        <ol type="A">
+          <li>
+            Yes: 3.1 with N1, N3 and B6 after the patch 3.0.2 and before the first component is
+            written. It types what the HTML Standard has (<code>command</code>,
+            <code>commandfor</code>, <code>closedby</code>), whatever its Baseline state, and not
+            what only one engine ships (<code>interestfor</code>, <code>focusgroup</code>).
+          </li>
+          <li>
+            Yes, but only Baseline attributes (<code>command</code>, <code>commandfor</code>).
+          </li>
+          <li>No 3.1 first; the collection casts where a type is missing.</li>
+        </ol>
+        <p class="rec">
+          Recommendation: A. It answers the open Q4 of the last survey the way the code already does
+          (<code>popover: 'hint'</code> is typed and is not Baseline), it costs no run-time bytes,
+          and it keeps casts out of sources that users will read and edit. A tag is the owner's
+          explicit request in any case.
+        </p>
+      </div>
+
+      <div class="q-card" id="q14">
+        <h3>Q14 Does the core open <code>ElementInternals</code> to components (N2)?</h3>
+        <ol type="A">
+          <li>
+            Not now. The collection keeps native controls inside and styles state through attributes
+            and native pseudo-classes. Look again when the specification of ecmact-ui names a
+            component that cannot be built this way.
+          </li>
+          <li>
+            A <code>states</code> prop in 3.1 that mirrors boolean signals into custom states (item
+            A6).
+          </li>
+          <li>Expose the internals object on the component.</li>
+        </ol>
+        <p class="rec">
+          Recommendation: A. A public API is permanent in 3.x, and no component needs it yet.
+        </p>
+      </div>
+
+      <div class="q-card" id="q15">
+        <h3>Q15 D38: is the floor of 3.x fixed, or does it move with the dataset?</h3>
+        <p>
+          D38 says unguarded calls use "only Baseline widely available features" and also "the
+          minimum browser does not rise within 3.x". <code>:state()</code> became widely available
+          four days after 3.0.0; <code>AbortSignal.any()</code> (B4) is widely available but would
+          raise the real minimum of the HTTP client to Safari 17.4.
+        </p>
+        <ol type="A">
+          <li>
+            Fixed: what 3.0.0 runs on keeps working for all of 3.x. A feature that became widely
+            available later, or that 3.0.0 did not need, still gets a guard and a fallback in 3.x.
+          </li>
+          <li>
+            Moving: each minor may use, without a check, what is widely available on its release
+            day, and names the new minimum in its release notes.
+          </li>
+        </ol>
+        <p class="rec">
+          Recommendation: A. It is what the second half of the sentence promises, and guards for
+          these features are one line. B4 and B5 then stay out of 3.x, and B6 pins
+          <code>lib</code> to what 3.0.0 needs.
+        </p>
+      </div>
+
+      <div class="q-card" id="q16">
+        <h3>Q16 How are the fallbacks of ecmact-ui tested?</h3>
+        <ol type="A">
+          <li>
+            Every feature check goes through one module of the collection (N4). A test switches a
+            check off and runs the fallback in all three engines; the native path runs where the
+            engine has the feature. No test relies on an engine lacking something.
+          </li>
+          <li>
+            As the core does today: the fallback runs where an engine lacks the feature, and under
+            happy-dom with stubs.
+          </li>
+          <li>
+            A, plus a run in real older browsers through an outside service or a second, older
+            Playwright.
+          </li>
+        </ol>
+        <p class="rec">
+          Recommendation: A. The pinned engines lack almost none of the features in question, and
+          the WebKit build is ahead of the Safari that users have, so B would leave most fallbacks
+          unrun. C is a new service or a second set of browsers and can be decided later if a defect
+          in a released browser shows the need.
+        </p>
+      </div>
+
+      <h2 id="unverified">10 Not verified</h2>
+      <ul>
+        <li>
+          Nothing was built, tested or measured in the repository, and its gate (lint, type check,
+          tests) was not run; only Prettier was run, on this file. Every effect on size or speed is
+          "to be measured" (section 7).
+        </li>
+        <li>
+          The probe checks that an API or a CSS value exists (<code>in</code>,
+          <code>CSS.supports()</code>) and the behaviours of section 5, headless on macOS, in the
+          three pinned engines only. It did not run in Safari, Chrome or Firefox releases, on iOS or
+          on Android. Statements about released browsers come from the dataset, BCD and the Apple
+          notes.
+        </li>
+        <li>
+          The release date of Safari 27.3 (a beta without a date). The dates of Firefox 162 and
+          Chrome 159 (2026-12-08) are from BCD, where both are marked beta; the vendor calendars
+          were not read. That the dataset will list anchor positioning as newly available after
+          Firefox 162 is a projection.
+        </li>
+        <li>
+          Every "derived" date is the newly available date plus 30 months, not a dataset value.
+        </li>
+        <li>
+          That a browser without <code>popover="hint"</code> treats the value as
+          <code>manual</code>: from the HTML Standard as remembered, not re-read and not run (all
+          three pinned engines know the value).
+        </li>
+        <li>
+          Whether a hidden input inside a <code>field</code> component can carry a custom validity
+          to the form (N2).
+        </li>
+        <li>
+          Whether at-rules (<code>@layer</code>, <code>@container</code>,
+          <code>@starting-style</code>, <code>@supports</code>) inside a
+          <code>styled</code> template reach the stylesheet unchanged: the template is wrapped in a
+          class rule and relies on native nesting; no test in <code>tests/styled</code> names these
+          at-rules.
+        </li>
+        <li>Screen reader behaviour of popover, dialog and the customizable select: not tested.</li>
+        <li>
+          The share of users below each minimum (Safari before 17, 26 or 26.2, Firefox before 147,
+          Firefox ESR): no data was collected and none is claimed.
+        </li>
+        <li>
+          Whether <code>unplugin-dts</code> works with TypeScript 7.x. The typescript-eslint backend
+          for 7.1: only the title of the release note and the peer ranges were read.
+        </li>
+        <li>
+          The Firefox 162 developer notes on MDN were seen only as a search result summary
+          (cross-document view transitions). The standards status of <code>interestfor</code> and
+          <code>focusgroup</code> is the BCD flag, not a reading of the specifications.
+        </li>
+        <li>
+          The stage changes of the TC39 meeting of 2026-12-01 and 2026-12-02 are from the commit
+          messages of <code>tc39/proposals</code>; the meeting notes were not read.
+        </li>
+        <li>
+          Whether a modal <code>&lt;dialog&gt;</code> locks page scrolling in each engine; how a
+          strict <code>style-src</code> policy treats constructable stylesheets (open since the last
+          survey).
+        </li>
+        <li>
+          The <code>find-docs</code> skill (context7) was not used: its server needs a sign-in that
+          this session could not perform. The facts come from the primary sources below.
+        </li>
+      </ul>
+
+      <h2 id="sources">11 Sources and method</h2>
+      <p>All read on 2026-12-03.</p>
+      <ul>
+        <li>
+          Repository, read only: <code>AGENTS.md</code>, <code>README.md</code>,
+          <code>docs/handoff.md</code>, <code>docs/decisions.md</code> (D38 to D40, D65 to D67), the
+          survey of 2026-11-19, <code>package.json</code>, <code>tsconfig.json</code>,
+          <code>src/core</code>, <code>src/render</code>, <code>src/types</code>,
+          <code>src/forms/formControl.ts</code>, parts of <code>src/styled</code> and
+          <code>src/widget</code>, <code>scripts/size.mjs</code>,
+          <code>scripts/benchmark.mjs</code>, the installed versions under
+          <code>node_modules/</code>, the open issues of the tracker, the git tags.
+        </li>
+        <li>
+          Baseline: the
+          <a href="https://www.npmjs.com/package/web-features">web-features</a> dataset,
+          <code>data.json</code> of 3.46.0, 3.48.0 (2026-11-26) and 3.48.0-dev-20261203125814,
+          compared by script; the
+          <a href="https://github.com/web-platform-dx/web-features/tree/main/features"
+            >feature files</a
+          >
+          are linked per row. The same data is shown at
+          <a href="https://webstatus.dev/">webstatus.dev</a>.
+        </li>
+        <li>
+          Per-part support and upcoming releases:
+          <a href="https://github.com/mdn/browser-compat-data">MDN browser-compat-data</a> 8.1.11
+          (2026-11-26), <code>data.json</code>.
+        </li>
+        <li>
+          Safari:
+          <a
+            href="https://developer.apple.com/documentation/safari-release-notes/safari-27_3-release-notes"
+            >Safari 27.3 Beta Release Notes</a
+          >
+          (released 2026-11-16, build 20626.1.17).
+        </li>
+        <li>
+          Interop:
+          <a href="https://web.dev/blog/interop-2026">Interop 2026 focus areas</a> (web.dev).
+        </li>
+        <li>
+          TC39:
+          <a href="https://github.com/tc39/proposals/blob/main/README.md">active proposals</a>,
+          <a href="https://github.com/tc39/proposals/blob/main/finished-proposals.md"
+            >finished proposals</a
+          >, <a href="https://github.com/tc39/proposals/blob/main/stage-1-proposals.md">stage 1</a>,
+          the <a href="https://github.com/tc39/proposals/commits/main">commit log</a>,
+          <a href="https://github.com/tc39/proposal-signals">Signals</a>,
+          <a href="https://github.com/tc39/proposal-decorators">decorators</a>.
+        </li>
+        <li>
+          TypeScript and tools: the
+          <a href="https://www.npmjs.com/package/typescript?activeTab=versions">npm registry</a>
+          for <code>typescript</code>, <code>typescript-eslint</code>,
+          <code>@typescript-eslint/typescript-estree</code>, <code>unplugin-dts</code>,
+          <code>vite-plugin-dts</code>, <code>vite</code>, <code>vitest</code>,
+          <code>playwright</code>, <code>happy-dom</code>; the feed of the
+          <a href="https://devblogs.microsoft.com/typescript/">TypeScript blog</a>;
+          <a href="https://github.com/typescript-eslint/typescript-eslint/releases/tag/v8.73.0"
+            >typescript-eslint 8.73.0</a
+          >
+          and its issues
+          <a href="https://github.com/typescript-eslint/typescript-eslint/issues/13294">#13294</a>
+          and
+          <a href="https://github.com/typescript-eslint/typescript-eslint/issues/10940">#10940</a>.
+        </li>
+        <li>
+          Probe: one script, run on 2026-12-03 from a temporary directory outside the repository
+          with the Playwright 1.65.1 of <code>node_modules</code> (Chromium 159.0.8154.6, Firefox
+          159.0, WebKit build 27.2), on Node 22.23.4. It made 77 checks: the existence of APIs and
+          CSS values, and the behaviours of section 5. Two parse-based checks (style and
+          scroll-state container queries) were not used, because an unknown query still parses. The
+          script and the downloaded data were deleted afterwards.
+        </li>
+      </ul>
+    </main>
+  </body>
+</html>
