@@ -136,7 +136,7 @@ mount(
     ),
     callout(
       'warning',
-      'An error in `cleanup` or `unmounted` goes to the nearest `error` handler that was in place while the component was in the document, also after `remove()`. When a component is moved to another parent, `cleanup` and `unmounted` use the handler of the old place and `mounted` uses the one of the new place. In the released 3.0.1 an `error` handler on an ancestor does not receive these two phases after `remove()`: they go to `configure({ onError })` or are rethrown, so put the handler on the component itself. In 3.0.1 a move to another parent sends both phases to the handler of the new place. This is fixed on main for 3.0.2 and is not released yet (#64).',
+      'An error in `cleanup` or `unmounted` goes to the nearest `error` handler that was in place while the component was in the document, also after `remove()`. When a component is moved to another parent, `cleanup` and `unmounted` use the handler of the old place and `mounted` uses the one of the new place. In 3.0.1 and earlier an `error` handler on an ancestor does not receive these two phases after `remove()`: they go to `configure({ onError })` or are rethrown, so put the handler on the component itself. In 3.0.1 a move to another parent sends both phases to the handler of the new place. This is fixed in 3.0.2 (#64).',
     ),
     callout(
       'note',
