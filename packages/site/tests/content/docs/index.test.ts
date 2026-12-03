@@ -97,18 +97,19 @@ describe('the link check of the guides (validatePage)', () => {
 });
 
 describe('the README', () => {
-  const readme = readFileSync(resolve(process.cwd(), '../../README.md'), 'utf8');
+  const readme = readFileSync(resolve(import.meta.dirname, '../../../../../README.md'), 'utf8');
+  const prose = readme.replace(/^```[\s\S]*?^```/gm, '');
   const base = 'https://eternalvision.github.io/ecmact';
 
   /** The anchors GitHub makes from the headings, and the ones that `<a id>` adds. */
   const anchors = new Set([
-    ...[...readme.matchAll(/^#{1,6} (.+)$/gm)].map((match) =>
+    ...[...prose.matchAll(/^#{1,6} (.+)$/gm)].map((match) =>
       (match[1] as string)
         .toLowerCase()
         .replace(/[^a-z0-9 -]/g, '')
         .replace(/ /g, '-'),
     ),
-    ...[...readme.matchAll(/<a id="([^"]+)"><\/a>/g)].map((match) => match[1] as string),
+    ...[...prose.matchAll(/<a id="([^"]+)"><\/a>/g)].map((match) => match[1] as string),
   ]);
 
   it('keeps every anchor it had before the rewrite', () => {

@@ -201,7 +201,7 @@ mount('#app', actions);
     ),
     callout(
       'note',
-      'Tailwind 4 registers custom properties with `@property`, which browsers only honor in the document. ECMact copies the `@property` rules of a shared stylesheet into the document once, so `border`, `shadow-*`, `ring-*` and transforms work.',
+      'Tailwind 4 registers custom properties with `@property`, which browsers only honor in the document. ECMact copies the `@property` rules of a shared stylesheet into the document once, in a `<style data-ecmact="properties">` element in `document.head`, so `border`, `shadow-*`, `ring-*` and transforms work.',
     ),
     h2('Light DOM'),
     p(

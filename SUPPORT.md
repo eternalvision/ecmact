@@ -1,6 +1,6 @@
 # Getting help
 
-- Start with the [quick start and API reference](README.md#quick-start).
+- Start with the [quick start](README.md#quick-start) and the [documentation](https://eternalvision.github.io/ecmact/docs).
 - Read the [documentation and live examples](https://eternalvision.github.io/ecmact/), and try the [app starter](https://eternalvision.github.io/ecmact/starter/), [widget demo](https://eternalvision.github.io/ecmact/widget/) and [embedding example](https://eternalvision.github.io/ecmact/widget/embed.html).
 - For reproducible defects, use the bug report template in [Issues](https://github.com/eternalvision/ecmact/issues/new/choose).
 - For ideas, use the feature request template and explain the problem you want to solve.

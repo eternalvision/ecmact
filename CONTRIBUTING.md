@@ -11,7 +11,7 @@ ECMact focuses on reactive interfaces and embeddable widgets built with native W
 
 ## Development
 
-Use a POSIX shell (macOS, Linux or WSL; the scripts do not run in cmd.exe) and Node.js 22.22.2 or newer; CI checks Node.js 22 and 24. Install from the repository root with `npm ci`, then install the browser engines once with `npm run browsers:install`. On Linux, if an engine cannot start because of missing system libraries, run `npx playwright install-deps`. This is an npm workspace: the root package is `ecmact`, and `packages/create-ecmact` contains the scaffolder and templates.
+Use a POSIX shell (macOS, Linux or WSL; the scripts do not run in cmd.exe) and Node.js 22 from 22.22.2 or Node.js 24 from 24.15 (the range that `eslint-plugin-jsdoc` accepts); CI checks Node.js 22 and 24. Node.js 26 is not supported for the local test run: six tests of `create-ecmact` fail on it for a reason outside the code. Install from the repository root with `npm ci`, then install the browser engines once with `npm run browsers:install`. On Linux, if an engine cannot start because of missing system libraries, run `npx playwright install-deps`. This is an npm workspace: the root package is `ecmact`, and `packages/create-ecmact` contains the scaffolder and templates.
 
 Before submitting a change, run the applicable checks (the scripts are listed below):
 

@@ -252,7 +252,7 @@ mount('#app', card);
     ul(
       '**Names.** The words of a camelCase name are joined with hyphens: `em.UserCard` is `<user-card>`. A name of one word gets a prefix, because a custom element name must contain a hyphen: `em.Card` is `<em-card>`.',
       '**The prefix.** `configure({ prefix: "my" })` makes `em.Card` a `<my-card>`. With `configure({ prefix: "" })` every name must have two words, and a name of one word throws.',
-      '**Valid names.** A name must match `/^[A-Za-z][A-Za-z0-9_-]*$/`, otherwise a `TypeError` is thrown. `em.then` and symbol properties return `undefined`, so `await em` and `String(em)` are safe. The same holds for `tags`.',
+      '**Valid names.** A name must match `/^[A-Za-z][A-Za-z0-9_-]*$/`, otherwise a `TypeError` is thrown. `em.then` and symbol properties return `undefined`, so `await em` and `String(em)` are safe. `tags.then` and symbol properties of `tags` return `undefined` too; a bad tag name fails when the element is created, with `InvalidCharacterError` from the browser.',
       '**Props.** Attributes, `class`, `style`, listeners and `ref` apply to the custom element itself.',
       '**Component props.** `css`, `shadow`, `mounted` and `unmounted` are described in [Styling](/docs/styling) and [Lifecycle](/docs/lifecycle). `field`, `name` and `disabled` are described in [Forms](/docs/forms).',
       '**One copy per page.** In 3.0.1, two separate copies of ECMact on one page that define a component with the same name make the second copy throw a `TypeError`. It is planned for 3.0.2 (not released) to let both copies render where the browser has scoped custom element registries and to throw a clear error naming the tag elsewhere (#50).',

@@ -150,7 +150,7 @@ mount(
     ul(
       'Any evergreen browser. Components and widgets use Custom Elements v1 and Shadow DOM, and styled components use native CSS nesting. No polyfills are included.',
       'In CI the library tests run in Chromium, Firefox and WebKit through Playwright, headless. The engine versions are those that come with the pinned Playwright version. Only those versions are tested: older versions, including the CSS nesting minimums of the Styled components section, are not checked by these tests.',
-      'The published code is not transpiled below the default build target of Vite (Baseline widely available), so it uses modern syntax such as class fields and private `#fields`. Constructable stylesheets are used for `css`, shared styles and styled components when the browser has them, with a `<style>` element as the fallback.',
+      'The published code is unminified ES and CommonJS and is not transpiled below the default build target of Vite (Baseline widely available), so it uses modern syntax such as class fields and private `#fields`. Constructable stylesheets are used for `css`, shared styles and styled components when the browser has them, with a `<style>` element as the fallback.',
       'In CI, Chromium and Firefox run on `ubuntu-latest` and WebKit on `macos-latest`. The WebKit of Playwright is built from recent WebKit sources, often ahead of the Safari that users have, and is not the Safari application. The tests do not run on other browsers or on mobile devices.',
       'Node.js 20.19 or newer for the scaffolder (the `engines` field of `create-ecmact`).',
       'TypeScript is optional, but the types are the best documentation: props, attributes and events are typed per tag.',
