@@ -9,7 +9,7 @@ export const page: DocPage = {
   group: 'Core',
   blocks: [
     p(
-      'Context hands a value to the elements below a provider. Any element can provide, through the `provide` prop, and anything below it can read the value with `use`. It works through a bubbling DOM event, so it needs no registration and crosses the Shadow DOM boundary.',
+      'You will offer one value, an accent color, to a whole subtree without passing it through props, and see every reader below follow it. In the example below the paragraph shows the color and the button changes it. Context hands a value to the elements below a provider. Any element can provide, through the `provide` prop, and anything below it can read the value with `use`. It works through a bubbling DOM event, so it needs no registration and crosses the Shadow DOM boundary.',
     ),
     code(
       'ts',
@@ -31,6 +31,7 @@ mount(
   ),
 );
 `,
+      'src/main.ts',
     ),
     h2('Creating and providing'),
     ul(
@@ -59,9 +60,10 @@ const panel = em.Panel(
 
 mount('#app', section({ provide: Locale.provide('cs') }, panel), p(() => Locale.use()));
 `,
+      'src/main.ts',
     ),
     p(
-      'The first paragraph shows `cs`. The last one has no provider above it and shows the fallback, `en`.',
+      'The first paragraph shows `cs`, and the console gets `mounted with cs`. The last one has no provider above it and shows the fallback, `en`.',
     ),
     callout(
       'note',
@@ -69,7 +71,11 @@ mount('#app', section({ provide: Locale.provide('cs') }, panel), p(() => Locale.
     ),
     h2('Reactive values'),
     p(
-      'The provided value itself is fixed. To make a context reactive, provide a **signal**, as the first example does: readers follow the signal. [Themes](/docs/styled) work that way.',
+      'The provided value itself is fixed. To make a context reactive, provide a **signal**, as the first example does: readers follow the signal. [Themes](/docs/styled#themes) work that way.',
+    ),
+    h2('Next step'),
+    p(
+      'Open the [lighting plot](/examples#gels), where nested zones of a stage each put a gel in front of their lamps, or read how [themes](/docs/styled#themes) are built on context.',
     ),
   ],
 };

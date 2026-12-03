@@ -6,9 +6,12 @@ export const page: DocPage = {
   slug: 'components',
   title: 'Elements and components',
   summary:
-    'The tags and em factories, props, children, reactive values, events, refs, lists and mount.',
+    'Put elements on a page with tags, make them follow signals, wrap them in em components, render lists and mount.',
   group: 'Core',
   blocks: [
+    p(
+      'You will put elements on a page, make parts of them follow a signal and wrap a piece in a component with its own styles. Every example below is a whole `src/main.ts` for a project made as in [Getting started](/docs/getting-started), where `index.html` has `<div id="app"></div>`: replace the file with the example, save, and the page shows the result.',
+    ),
     p(
       'There are two factories. `tags` creates plain DOM elements: `tags.button(...)` returns an `HTMLButtonElement`, with no wrapper around it. `em` creates components: custom elements with a shadow root, their own stylesheet and lifecycle hooks. Use `tags` for everything, and `em` where you need style isolation or hooks.',
     ),
@@ -28,6 +31,7 @@ const card = article(
 
 mount('#app', card);
 `,
+      'src/main.ts',
     ),
     p(
       'The first argument is the props if it is a plain object. Everything else is children, in order. Both are optional: `p()`, `p("text")` and `p({ class: "lead" }, "text")` all work.',
@@ -45,7 +49,7 @@ mount('#app', card);
       ],
     ),
     p(
-      'A reactive child may return text, a node, a list or nothing. That is how conditional rendering works: return the element or `null`.',
+      'A reactive child may return text, a node, a list or nothing. That is how conditional rendering works: return the element or `null`. In the example below the button shows and hides the paragraph, and the signal `unread` is written into the last paragraph as it is.',
     ),
     code(
       'ts',
@@ -67,6 +71,7 @@ mount(
   ),
 );
 `,
+      'src/main.ts',
     ),
     h2('Props'),
     table(
@@ -99,12 +104,12 @@ mount(
     ),
     h3('Attributes'),
     p(
-      'Strings and numbers are set as they are and `true` sets an empty attribute. `false`, `null` and `undefined` remove the attribute. Names are the HTML ones: `class`, not `className`. `value`, `checked`, `selected` and `indeterminate` are also written as DOM properties.',
+      'Strings and numbers are set as they are and `true` sets an empty attribute. `false`, `null` and `undefined` remove the attribute, and any other value is skipped with a warning. Names are the HTML ones: `class`, not `className`. `value`, `checked`, `selected` and `indeterminate` are also written as DOM properties.',
     ),
     code(
       'ts',
       `
-import { tags } from 'ecmact';
+import { mount, tags } from 'ecmact';
 
 const { input } = tags;
 
@@ -115,11 +120,14 @@ const email = input({
   'aria-label': 'Email',
   'data-testid': 'email',
 });
+
+mount('#app', email);
 `,
+      'src/main.ts',
     ),
     h3('Reactive props'),
     p(
-      'Any attribute, `html`, `class`, `style` and each value inside `style` take a plain value, a signal, or a function that reads signals. The element follows the signals and updates only that attribute or style. `on<event>` handlers and `ref` are functions too, but they are never treated as reactive.',
+      'Any attribute, `html`, `class`, `style` and each value inside `style` take a plain value, a signal, or a function that reads signals. The element follows the signals and updates only that attribute or style. `on<event>` handlers and `ref` are functions too, but they are never treated as reactive. In the example below the button disables itself after three clicks, and its title and opacity follow the count.',
     ),
     code(
       'ts',
@@ -143,18 +151,19 @@ mount(
   ),
 );
 `,
+      'src/main.ts',
     ),
     p(
       'Props are applied once, when the element is created. To change something later, write to a signal that the prop reads, or change the DOM element directly: it is an ordinary element.',
     ),
     h2('Events'),
     p(
-      'A prop that starts with `on` is a listener on the element. The handler is typed with the right event. To listen in the capture phase, passively or once, pass an object with a `handler` and the options. A string is never evaluated.',
+      'A prop that starts with `on` is a listener on the element. The handler is typed with the right event. To listen in the capture phase, passively or once, pass an object with a `handler` and the options. A string is never evaluated. An error thrown by a handler goes to the `error` handler, see [Lifecycle](/docs/lifecycle). Open the console of the browser to see the example below log.',
     ),
     code(
       'ts',
       `
-import { tags } from 'ecmact';
+import { mount, tags } from 'ecmact';
 
 const { div, input } = tags;
 
@@ -165,11 +174,17 @@ const search = input({
   },
 });
 
-const area = div({
-  onwheel: { handler: (event) => console.log(event.deltaY), passive: true },
-  onclick: { handler: () => console.log('first click only'), once: true },
-});
+const area = div(
+  {
+    onwheel: { handler: (event) => console.log(event.deltaY), passive: true },
+    onclick: { handler: () => console.log('first click only'), once: true },
+  },
+  'Click or scroll here',
+);
+
+mount('#app', search, area);
 `,
+      'src/main.ts',
     ),
     h2('Refs'),
     p(
@@ -192,11 +207,22 @@ mount(
   ),
 );
 `,
+      'src/main.ts',
     ),
     h2('Custom tags'),
     p(
-      'A name with a hyphen creates that custom element and accepts any attribute: `tags["x-widget"]({ mode: "compact" })`.',
+      'A name with a hyphen creates an element of that name, typed as `HTMLElement`, and accepts any attribute. Use it for a custom element that is defined elsewhere, such as a [widget](/docs/widgets): ECMact does not define it for you.',
     ),
+    code(
+      'ts',
+      `
+import { mount, tags } from 'ecmact';
+
+mount('#app', tags['x-widget']({ mode: 'compact' }, 'Hello'));
+`,
+      'src/main.ts',
+    ),
+    p('The page now holds `<x-widget mode="compact">Hello</x-widget>`.'),
     h2('Components'),
     p(
       '`em.Name(props, ...children)` registers a custom element the first time the name is used and returns an instance. The children go into an open shadow root, and the `css` prop is a stylesheet that applies only to them.',
@@ -221,18 +247,23 @@ const card = em.UserCard(
 
 mount('#app', card);
 `,
+      'src/main.ts',
     ),
     ul(
       '**Names.** The words of a camelCase name are joined with hyphens: `em.UserCard` is `<user-card>`. A name of one word gets a prefix, because a custom element name must contain a hyphen: `em.Card` is `<em-card>`.',
       '**The prefix.** `configure({ prefix: "my" })` makes `em.Card` a `<my-card>`. With `configure({ prefix: "" })` every name must have two words, and a name of one word throws.',
       '**Props.** Attributes, `class`, `style`, listeners and `ref` apply to the custom element itself.',
       '**Component props.** `css`, `shadow`, `mounted` and `unmounted` are described in [Styling](/docs/styling) and [Lifecycle](/docs/lifecycle). `field`, `name` and `disabled` are described in [Forms](/docs/forms).',
+      '**One copy per page.** In 3.0.1, two separate copies of ECMact on one page that define a component with the same name make the second copy throw a `TypeError`. It is planned for 3.0.2 (not released) to let both copies render where the browser has scoped custom element registries and to throw a clear error naming the tag elsewhere (#50).',
     ),
     h2('Lists'),
     p(
       '`each(items, render, options)` renders one node per item and keeps the list in step with the data. Put it among the children of any element: the nodes are placed right there, with no wrapper.',
     ),
-    demo('todo'),
+    p(
+      "The example below is a band's running order, a keyed list in a store. Move a song with the arrows, mark it as played, remove it or add a new one. The bar at the bottom adds up the minutes and shows how far the set runs over the curfew: press `-5` a few times to bring the curfew closer. The smallest form of the same list is next.",
+    ),
+    demo('setlist'),
     code(
       'ts',
       `
@@ -260,13 +291,14 @@ mount(
   ),
 );
 `,
+      'src/main.ts',
     ),
     ul(
       '`items` is an array, a signal of an array, or a function that returns one. Put a new array into the signal: an array that is changed in place is not noticed.',
-      '`render` receives the item and its position and returns a node.',
-      '`by` gives an item its key. Without it a string or a number is its own key and anything else is keyed by its position, so give `by` for objects.',
+      '`render` receives the item and the position it had when it was rendered, and returns a node.',
+      '`by` gives an item its key. Without it a string or a number is its own key and anything else is keyed by its position, so give `by` for objects. A key used twice logs a warning, and the second item is rendered anew each time.',
       '`empty` is shown while there are no items.',
-      'When the list changes, an item that is still there keeps its node. Nodes are added, moved and removed with as few DOM operations as possible.',
+      'When the list changes, an item that is still there keeps its node. Nodes are added, moved and removed with as few DOM operations as possible. A row that only moves keeps its focus from 3.0.1 (#34); in 3.0.0 the focus is lost.',
     ),
     callout(
       'note',
@@ -278,11 +310,26 @@ mount(
     ),
     h2('Mounting'),
     p(
-      '`mount(target, ...children)` appends children to an element, given as a selector or as the element. It takes anything a child can be and returns the container.',
+      '`mount(target, ...children)` appends children to an element, given as a selector or as the element. It takes anything a child can be and returns the container. It appends: what is already in the container stays. It throws if the selector matches nothing.',
+    ),
+    code(
+      'ts',
+      `
+import { mount, tags } from 'ecmact';
+
+const root = mount('#app', tags.h1('Hello'));
+
+mount(root, tags.p('Appended after the heading'));
+`,
+      'src/main.ts',
     ),
     callout(
       'warning',
       'Use `mount` for the top of the tree, not `parent.append(...)`. Two things are resolved when elements enter the document: [context](/docs/context) lookups made in reactive functions, and the styles of [styled components](/docs/styled). The library does that when elements arrive through `mount`, an `em` component, `each`, a reactive region or a [widget](/docs/widgets). A plain `append` does not trigger it.',
+    ),
+    h2('Next step'),
+    p(
+      'Make the values change in [Signals](/docs/signals), then style the result in [Styling](/docs/styling). To see a keyed list inside a larger example, open the [setlist](/examples#setlist).',
     ),
   ],
 };

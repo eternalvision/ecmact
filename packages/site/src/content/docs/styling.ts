@@ -6,9 +6,12 @@ export const page: DocPage = {
   slug: 'styling',
   title: 'Styling',
   summary:
-    'The style and class props, the css of a component, shared stylesheets and Tailwind CSS.',
+    'Style elements from signals with the style and class props, give a component its own stylesheet and use Tailwind CSS inside shadow roots.',
   group: 'Core',
   blocks: [
+    p(
+      'You will style an element from signals with the `style` and `class` props, give a component a stylesheet of its own and make Tailwind utilities work inside shadow roots. The examples are whole files of a project made as in [Getting started](/docs/getting-started): replace `src/main.ts` with the example, add the CSS where an example says so, save, and the page shows the result.',
+    ),
     p(
       'An element made with `tags` is an ordinary element of the page, so the CSS of the page styles it. On top of that there are the `style` and `class` props, a scoped stylesheet for every `em` component, and [styled components](/docs/styled).',
     ),
@@ -39,6 +42,10 @@ mount(
   }),
 );
 `,
+      'src/main.ts',
+    ),
+    p(
+      'Drag the slider: the teal box changes its width, and its height stays half of the width. Only those two properties are written again.',
     ),
     p(
       'Each value may be a signal or a function, and then only that property is rewritten. The whole object may be a signal or a function too.',
@@ -54,6 +61,7 @@ mount(
     code(
       'ts',
       `
+import './styles.css';
 import { mount, signal, tags } from 'ecmact';
 
 const { li, ul } = tags;
@@ -74,6 +82,23 @@ mount(
   ),
 );
 `,
+      'src/main.ts',
+    ),
+    p(
+      'Add the rules to the end of `src/styles.css`. The page is not inside a shadow root, so its CSS applies. The second row turns crimson. Click the third row: it and the fourth row are crossed out together, because both read the same signal.',
+    ),
+    code(
+      'css',
+      `
+.urgent {
+  color: crimson;
+}
+
+.todo.done {
+  text-decoration: line-through;
+}
+`,
+      'src/styles.css, excerpt',
     ),
     h2('The css of a component'),
     p(
@@ -105,13 +130,14 @@ const toolbar = em.Toolbar(
 
 mount('#app', toolbar);
 `,
+      'src/main.ts',
     ),
     p(
-      'The stylesheet is a constructable stylesheet where the browser has them and a `<style>` element otherwise.',
+      'The two buttons get the padding, the colour and the rounded corners from the `css` of the toolbar, and a `button` rule in the CSS of the page does not change them. The stylesheet is a constructable stylesheet where the browser has them and a `<style>` element otherwise.',
     ),
     h2('Shared stylesheets'),
     p(
-      'Styles that every component needs, such as a reset, go into `configure({ styles })`. Strings are turned into one sheet that the shadow roots of all components and [widgets](/docs/widgets) share. Sheets can also be `CSSStyleSheet` objects. Call `configure` before the first component is created.',
+      'Styles that every component needs, such as a reset, go into `configure({ styles })`. Strings are turned into one sheet that the shadow roots of all components and [widgets](/docs/widgets) share. Sheets can also be `CSSStyleSheet` objects. Call `configure` before the first component is created. A new `styles` list replaces the one set before. The starter does this in `src/setup.ts`, with `src/reset.css`.',
     ),
     code(
       'ts',
@@ -121,23 +147,44 @@ import reset from './reset.css?inline';
 
 configure({ styles: [reset] });
 `,
+      'src/setup.ts, excerpt',
     ),
     h2('Custom properties cross the boundary'),
     p(
       'CSS custom properties inherit into a shadow root. That makes them the theming mechanism: a component reads `var(--accent, #1665e0)` and the page sets `--accent` on any ancestor. This is how [widgets](/docs/widgets) are themed from outside.',
     ),
+    code(
+      'ts',
+      `
+import './styles.css';
+import { em, mount, tags } from 'ecmact';
+
+const badge = em.Badge(
+  {
+    css: 'span { padding: 4px 10px; border-radius: 999px; background: var(--accent, #1665e0); color: white; }',
+  },
+  tags.span('New'),
+);
+
+mount('#app', badge);
+`,
+      'src/main.ts',
+    ),
+    p(
+      'The badge is blue. Add `#app { --accent: tomato; }` to `src/styles.css` and it turns tomato, although its own stylesheet never mentions that colour.',
+    ),
     h2('Tailwind CSS'),
     p(
-      'Elements made with `tags` in the page take Tailwind utilities as any other markup does. Inside a shadow root the utilities do nothing, because the CSS of the page does not reach there. There are two ways to use them in components:',
+      'Elements made with `tags` in the page take Tailwind utilities as any other markup does. Inside a shadow root the utilities do nothing, because the CSS of the page does not reach there. There are two ways to use them in components. A project made with `npm create ecmact@latest my-app -- --tailwind` already has the second one: its `src/setup.ts` shares `src/tailwind.css`, which `@tailwindcss/vite` builds, with every shadow root.',
     ),
     ul(
       '**Light DOM.** Create components with `shadow: false`, or call `configure({ shadow: false })`, and load Tailwind in the page as usual.',
-      '**Shared stylesheet.** Build Tailwind to a CSS file and pass it as a shared stylesheet. Utilities, theme values and variants then work inside every shadow root.',
+      '**Shared stylesheet.** Build Tailwind to a CSS file (the excerpt below calls it `src/tailwind.out.css`) and pass it as a shared stylesheet. Utilities, theme values and variants then work inside every shadow root.',
     ),
     code(
       'ts',
       `
-import { configure, em, tags } from 'ecmact';
+import { configure, em, mount, tags } from 'ecmact';
 import tailwind from './tailwind.out.css?inline';
 
 const { button } = tags;
@@ -147,7 +194,10 @@ configure({ styles: [tailwind] });
 const actions = em.Actions(
   button({ class: 'rounded-lg bg-red-500 px-4 py-2 text-white md:px-8' }, 'Delete'),
 );
+
+mount('#app', actions);
 `,
+      'src/main.ts, excerpt',
     ),
     callout(
       'note',
@@ -160,7 +210,7 @@ const actions = em.Actions(
     code(
       'ts',
       `
-import { configure, em, tags } from 'ecmact';
+import { configure, em, mount, tags } from 'ecmact';
 
 const { p } = tags;
 
@@ -168,7 +218,17 @@ configure({ shadow: false });
 
 const plain = em.Notice(p('Styled by the page'));
 const isolated = em.Notice({ shadow: true, css: 'p { color: teal; }' }, p('Styled by itself'));
+
+mount('#app', plain, isolated);
 `,
+      'src/main.ts',
+    ),
+    p(
+      'The first notice takes the CSS of the page, and the second one keeps a shadow root and its own teal text.',
+    ),
+    h2('Next step'),
+    p(
+      'Write CSS in tagged templates, with themes and animations, in [Styled components](/docs/styled), or theme a custom element from outside through custom properties in [Widgets](/docs/widgets).',
     ),
   ],
 };

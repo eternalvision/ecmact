@@ -6,13 +6,16 @@ export const page: DocPage = {
   slug: 'styled',
   title: 'Styled components',
   summary:
-    'CSS in tagged templates with props, signals, themes and animations, tied to a generated class.',
+    'Write CSS in a tagged template and get an element with a generated class, with props, signals, themes and animations.',
   group: 'Core',
   blocks: [
     p(
-      '`styled` turns CSS written in a tagged template into a function that creates an element with those styles, in the style of styled-components. The result is the element itself: `Button(...)` below returns a `<button>` with a generated class. The React library of the same name is not involved.',
+      'You will write the CSS of a button as a tagged template, put it on the page and see a real `<button>` with a generated class, in the style of styled-components. `styled` turns the template into a function, and the result of calling it is the element itself: `Button(...)` returns a `<button>`. The React library of the same name is not involved. The poster below is the finished result of this page: choose an ink and a stock, and every styled element restyles from one theme signal; each choice pulls a proof that plays a `keyframes` animation.',
     ),
-    demo('styled'),
+    demo('typecase'),
+    p(
+      'To try the smallest version, add `<div id="app"></div>` to your page and put this file into your entry module.',
+    ),
     code(
       'ts',
       `
@@ -36,6 +39,7 @@ mount(
   Button('Cancel'),
 );
 `,
+      'src/main.ts',
     ),
     p(
       'A styled element takes the same props and children as the element from `tags`. Put the tree into the page with `mount`: the styles are attached when the element enters the document, see [Mounting](/docs/components).',
@@ -59,6 +63,9 @@ mount(
       'A styled element is isolated from the CSS of the page only inside a component or a widget. In the page itself it is an ordinary element with a class: the selectors of the page can match it, and inherited styles reach it. Every distinct style text adds a rule, and a rule is never removed. For a value that changes continuously, such as a position that follows the pointer, use the `style` prop instead of a template function.',
     ),
     h2('Attributes, extending and as'),
+    p(
+      'This file shows the four ways to change a component without writing it again: default props, extending, another tag and extra CSS for one element. The table below it says how each one behaves.',
+    ),
     code(
       'ts',
       `
@@ -86,6 +93,7 @@ mount(
   Button({ css: 'margin-left: 8px; &:focus-visible { outline: 2px solid; }' }, 'More'),
 );
 `,
+      'src/main.ts',
     ),
     table(
       ['Feature', 'Behavior'],
@@ -108,12 +116,12 @@ mount(
     ),
     h2('Animations'),
     p(
-      '`keyframes` writes the frames of an animation. The `@keyframes` rule is placed next to the styles of every element that uses it, so it also works inside a shadow root.',
+      '`keyframes` writes the frames of an animation, and you put it into a template like any other value. The `@keyframes` rule is placed next to the styles of every element that uses it, so it also works inside a shadow root. This file mounts a spinning ring.',
     ),
     code(
       'ts',
       `
-import { keyframes, styled } from 'ecmact';
+import { keyframes, mount, styled } from 'ecmact';
 
 const spin = keyframes\`
   from { rotate: 0deg; }
@@ -128,11 +136,14 @@ const Spinner = styled.div\`
   border-radius: 50%;
   animation: \${spin} 1s linear infinite;
 \`;
+
+mount('#app', Spinner());
 `,
+      'src/main.ts',
     ),
     h2('Themes'),
     p(
-      '`ThemeProvider` offers a theme to every styled element below it and the template reads it as `props.theme`. The theme is an object, or a signal of one: change the signal and every element below restyles. The provider is a `div` with `display: contents`, so it does not affect the layout.',
+      '`ThemeProvider` offers a theme to every styled element below it and the template reads it as `props.theme`. The theme is an object, or a signal of one: change the signal and every element below restyles. The provider is a `div` with `display: contents`, so it does not affect the layout. In this file the button starts blue, and a click turns it pink. The poster at the top of the page works the same way, with an ink and a stock in the theme.',
     ),
     code(
       'ts',
@@ -154,18 +165,23 @@ mount(
   ),
 );
 `,
+      'src/main.ts',
     ),
     ul(
       'A provider inside another replaces the theme for its own subtree.',
       'The `theme` prop of one element overrides the theme from the provider.',
       'Without a provider and without the prop, `props.theme` is an empty object.',
-      '`useTheme(element)` reads the theme signal that applies to an element, for code that is not a styled component. It returns `undefined` when there is no provider above.',
+      '`useTheme(element)` reads the theme signal that applies to an element that is already in the document, for code that is not a styled component. It returns `undefined` when there is no provider above.',
       'For a theme that is only colors and sizes, CSS custom properties need less code.',
     ),
     h2('What is different from styled-components'),
     callout(
       'note',
       'No selectors of other components (`${Link}:hover &`): a class name is generated from the style text and is not known in advance. No `createGlobalStyle`: write global styles in the CSS of the page, or use [shared stylesheets](/docs/styling) for components. No `withConfig` and `shouldForwardProp`: `$`-prefixed props cover the same need. Props win over `.attrs` defaults.',
+    ),
+    h2('Next step'),
+    p(
+      'Read [Styling](/docs/styling) for the `style` and `class` props and for stylesheets shared by components, or open the [wood-type poster](/examples#typecase) in the gallery to see the whole example with its source.',
     ),
   ],
 };

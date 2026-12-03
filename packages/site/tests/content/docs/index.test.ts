@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import type { DocPage } from '@site/content/types';
+import { validatePage } from '@tests/content/validate';
 import { docs, docsFor, findDoc, groups, neighbours } from '@site/content/docs/index';
 
 describe('docs', () => {
@@ -51,5 +53,41 @@ describe('docsFor', () => {
   it('finds and links the pages of a language', () => {
     expect(findDoc('routing', 'ru')?.title).toBe('Роутинг');
     expect(neighbours('routing', 'ru').next?.title).toBe('Управление состоянием');
+  });
+});
+
+const pageWith = (...links: string[]): DocPage => ({
+  slug: 'limitations',
+  title: 'Limits',
+  summary: 'A page for the link check.',
+  group: 'Start',
+  blocks: [{ type: 'p', text: links.map((link) => `[link](${link})`).join(' ') }],
+});
+
+describe('the link check of the guides (validatePage)', () => {
+  it('reports a fragment that points at nothing, and the id of an old demo', () => {
+    const page = pageWith(
+      '/docs/limitations#nope',
+      '/examples#nope',
+      '/widgets#nope',
+      '/examples#counter',
+    );
+    expect(validatePage(page, 'limitations')).toEqual([
+      'broken link /docs/limitations#nope',
+      'broken link /examples#nope',
+      'broken link /widgets#nope',
+      'broken link /examples#counter',
+    ]);
+  });
+
+  it('accepts a heading id, an alias, a current demo id and a current widget tag', () => {
+    const page = pageWith(
+      '/docs/limitations#limits-described-on-other-pages-and-known-issues',
+      '/docs/limitations#limits-described-on-other-pages',
+      '/docs/limitations#design-limits',
+      '/examples#exposure',
+      '/widgets#row-counter',
+    );
+    expect(validatePage(page, 'limitations')).toEqual([]);
   });
 });

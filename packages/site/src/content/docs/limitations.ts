@@ -8,6 +8,9 @@ export const page: DocPage = {
   summary: 'Where ECMact fits best, and an honest list of what it does not do.',
   group: 'Reference',
   blocks: [
+    p(
+      'Open this page before you commit to ECMact, or when something does not work the way you expected. It answers three questions: is your project the kind ECMact fits, which limits are part of the design, and which defects are known. Each limit says what to do instead.',
+    ),
     h2('Where it fits'),
     p(
       'ECMact fits best where an interface has to live inside something else: a page you do not control, an existing application, a browser extension. Elements are real DOM elements, components and widgets are custom elements with an isolated Shadow DOM, there are no runtime dependencies, and nothing needs a framework on the host page.',
@@ -31,11 +34,15 @@ export const page: DocPage = {
     ul(
       '**Props are applied once.** There is no re-render and no way to pass new props to an element. What has to change reads a signal, or you change the DOM element yourself.',
       '**Listeners are fixed.** An `on<event>` prop is attached when the element is created and is never reactive.',
-      '**Configuration is read when an element is created.** `configure` does not update what already exists. Call it first.',
+      '**Configuration is read when an element is created.** `shadow`, `prefix` and `styles` do not change what already exists, so call `configure` first. `onError` and `warnings` are read each time an error or a warning happens.',
       '**The Shadow DOM choice is final.** `shadow` is read when a component is created and cannot be changed afterwards.',
       '**Hooks belong to components.** Plain elements have no `mounted` and `unmounted`.',
+      '**A widget name is defined once.** `defineWidget` throws if the name is already registered, and the attributes it follows are fixed by that call. Define each widget once, at the top of its script.',
     ),
-    h2('Limits described on other pages'),
+    h2('Limits described on other pages, and known issues', [
+      'limits-described-on-other-pages',
+      'section-4',
+    ]),
     table(
       ['Limit', 'Where'],
       [
@@ -53,9 +60,23 @@ export const page: DocPage = {
       ['Isolation and growth of styled rules', '[Styled components](/docs/styled)'],
       ['Fields of a store are fixed at creation', '[State management](/docs/state)'],
     ),
+    p(
+      'Known issues of the released 3.0.1. A fix for #50, #61, #63 and #64 is planned in 3.0.2, which is not released yet. #74 is open and has no fix version yet:',
+    ),
+    ul(
+      '[#50](https://github.com/eternalvision/ecmact/issues/50): two copies of the library on one page that define a component with the same name. The second copy throws a `TypeError` when it creates the component. This matters for widgets embedded by independent hosts.',
+      '[#61](https://github.com/eternalvision/ecmact/issues/61): in Firefox, `reportValidity()` on a form with an invalid `field: true` component does not move focus to the field. Chromium and WebKit do.',
+      '[#63](https://github.com/eternalvision/ecmact/issues/63): `resource` aborts the previous request inside the tracked run, so an abort listener that reads and writes a signal can make the resource loop. Until the fix, read with `peek()` inside such a listener.',
+      '[#64](https://github.com/eternalvision/ecmact/issues/64): an error in `cleanup` or `unmounted` after `remove()` does not reach an `error` handler on an ancestor. It goes to `onError`, or it is thrown. Put the `error` handler on the element itself.',
+      '[#74](https://github.com/eternalvision/ecmact/issues/74): the pause between retries of `createHttp` ignores the abort signal. After an abort, one more attempt starts when the pause ends and is refused at once.',
+    ),
     callout(
       'note',
       'ECMact is young. Browser support is any evergreen browser with Custom Elements v1 and Shadow DOM; constructable stylesheets are used when available. No polyfills are included. In CI the tests run in Chromium, Firefox and WebKit through Playwright, with the engine versions of the pinned Playwright version. Older versions, including the CSS nesting minimums of the Styled components section, are not checked by these tests.',
+    ),
+    h2('Next step'),
+    p(
+      'If ECMact fits, start with [Getting started](/docs/getting-started). If you are still choosing, read the [comparison](/docs/comparison) with other libraries.',
     ),
   ],
 };
