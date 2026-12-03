@@ -6,11 +6,11 @@ export const page: DocPage = {
   slug: 'comparison',
   title: 'Compared with other libraries',
   summary:
-    'How ECMact differs from Lit, Solid and VanJS, with the size of the same widget in each.',
+    'Choose between ECMact, VanJS, Lit and Solid for an embedded interface: the same widget written four times, what each build weighs and when each library fits.',
   group: 'Start',
   blocks: [
     p(
-      'ECMact is built for one job first: an interface that lives inside a page you do not control. This page compares it with three libraries that people consider for the same job, and says where each of them is the better choice.',
+      'You want to decide which library to build an interface with when it lives inside a page you do not control, and ECMact is built for exactly that job first. This page puts the same small widget in ECMact, VanJS, Lit and Solid, with what each build weighs, and says where each library is the better choice. Look at the four listings and the size table, then read the section about the library you are weighing against ECMact.',
     ),
     h2('The same widget in four libraries'),
     p(
@@ -19,13 +19,16 @@ export const page: DocPage = {
     table(
       ['Library', 'Minified, kB', 'gzip, kB', 'brotli, kB'],
       ['`vanjs-core` 1.6.2', '2.7', '1.3', '1.2'],
-      ['`ecmact` 3.0.0', '9.8', '4.2', '3.7'],
+      ['`ecmact` 3.0.1', '10.2', '4.3', '3.8'],
       ['`solid-js` 1.9.19 with `solid-element` 1.9.2', '14.2', '5.3', '4.8'],
       ['`lit` 3.3.3', '14.8', '5.7', '5.2'],
     ),
     callout(
       'note',
-      'Measured in November 2026 with Vite 8. The numbers are for this small widget, not for the libraries as a whole, and they change with what a widget uses. `npm run size` in the repository measures ECMact again.',
+      'The rows of the other libraries were measured in November 2026 with Vite 8. The `ecmact` row was measured again on 3 December 2026 with `npm run size` in the repository, at version 3.0.1, with Vite 8.3.8: the script builds the widget below. The numbers are for this small widget, not for the libraries as a whole, and they change with what a widget uses.',
+    ),
+    p(
+      'To try the ECMact version, save it as `src/main.ts` of a Vite project that has `ecmact` installed, and put `<hello-counter label="Clicks"></hello-counter>` into `index.html`. The button counts its clicks, and `setAttribute("label", "Taps")` on the element changes its text.',
     ),
     code(
       'ts',
@@ -41,7 +44,7 @@ defineWidget(
   { attributes: { label: 'Clicks' }, css: 'button { font: inherit; }' },
 );
 `,
-      'ECMact',
+      'src/main.ts, ECMact',
     ),
     code(
       'ts',
@@ -71,7 +74,7 @@ customElements.define(
   },
 );
 `,
-      'VanJS',
+      'src/main.js, VanJS',
     ),
     code(
       'ts',
@@ -99,7 +102,7 @@ class HelloCounter extends LitElement {
 
 customElements.define('hello-counter', HelloCounter);
 `,
-      'Lit',
+      'src/main.js, Lit',
     ),
     code(
       'ts',
@@ -119,11 +122,11 @@ customElement('hello-counter', { label: 'Clicks' }, (props) => {
   );
 });
 `,
-      'Solid',
+      'src/main.jsx, Solid',
     ),
     h2('Compared with VanJS'),
     p(
-      'VanJS is the smallest of the four: five functions and about 1 kB. It has the same idea as `tags`: plain functions that return DOM elements, and state that keeps them up to date. It has no layer for custom elements, so the class, the shadow root, the observed attributes and the stylesheet of the example are written by hand in every widget. Reactive lists and a store come from an extension, VanX.',
+      'VanJS is the smallest of the four: 1.3 kB gzip for this widget in the table. It has the same idea as `tags`: plain functions that return DOM elements, and state that keeps them up to date. It has no layer for custom elements, so the class, the shadow root, the observed attributes and the stylesheet of the example are written by hand in every widget. Reactive lists and a store come from an extension, VanX.',
     ),
     p(
       'Pick VanJS when size matters most and the widget is small. For about 3 kB more, ECMact brings typed attributes with defaults, a stylesheet for the shadow root, events, cleanup when the widget is removed, keyed lists, two-way binding for form controls, a store, an HTTP client and a router.',
@@ -150,6 +153,10 @@ customElement('hello-counter', { label: 'Clicks' }, (props) => {
     ),
     p(
       'It is not the right tool when the server has to render the page, or for a large application. See [Limitations](/docs/limitations).',
+    ),
+    h2('Next step'),
+    p(
+      'If ECMact fits, create the widget with `--template widget` as in [Getting started](/docs/getting-started#create-a-project) and read the contract of a widget in [Widgets](/docs/widgets). If you are not sure yet, read [Limitations](/docs/limitations) first.',
     ),
   ],
 };

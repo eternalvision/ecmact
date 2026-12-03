@@ -6,9 +6,12 @@ export const page: DocPage = {
   slug: 'forms',
   title: 'Forms',
   summary:
-    'Two-way binding with bind, live control values, and fields that reach the form across a Shadow DOM.',
+    'Bind form controls to signals, set their live values, and make fields inside components take part in a native form.',
   group: 'Core',
   blocks: [
+    p(
+      'You will tie inputs to signals, so that typing updates your data and your data updates the inputs, and then make custom fields inside a Shadow DOM take part in a native `<form>`: its submission, validation and reset. In the customs declaration below, a form of such fields refuses a wrong passport number with a stamp, clears a correct one and lists what `FormData` holds; the arrival date and the goods drop out of the form when you tick "In transit" or "Nothing to declare". The first two sections work with plain elements, the last one with components.',
+    ),
     h2('Two-way binding'),
     p(
       '`bind` ties an `input`, a `select` or a `textarea` to a signal both ways: the control shows the signal, and what the user enters is written to it. No `oninput` handler is needed.',
@@ -34,6 +37,7 @@ mount(
   p(() => \`\${name.value}, \${age.value}, \${plan.value}, \${agree.value ? 'agreed' : 'not agreed'}\`),
 );
 `,
+      'src/main.ts',
     ),
     table(
       ['Control', 'Signal'],
@@ -74,6 +78,7 @@ mount(
   button({ onclick: () => (query.value = '') }, 'Clear'),
 );
 `,
+      'src/main.ts',
     ),
     ul(
       'A plain value is written once, when the element is created. A signal or a function is written again whenever it changes.',
@@ -83,7 +88,7 @@ mount(
     p(
       'A control inside a Shadow DOM does not take part in the submission or validation of the `<form>` around it. Set `field: true` on the component and it becomes a form-associated custom element: the form sees its `name` and the value and validity of the first `input`, `select` or `textarea` inside it.',
     ),
-    demo('form'),
+    demo('customs'),
     code(
       'ts',
       `
@@ -114,17 +119,26 @@ mount(
   ),
 );
 `,
+      'src/main.ts',
     ),
     ul(
       '`name` and `disabled` are props of the component: they are set on the custom element, where forms look for them. `required`, `pattern`, `minlength` and the other constraints are evaluated on the control inside, and the form reports them as for a native one.',
       'A checkbox or a radio contributes its value only while checked. A multiple `select` contributes every selected option.',
       '`form.reset()` puts the control back to its default, and a disabled `<fieldset>` disables it.',
       'A control with `bind` tells the field when the signal changed it, so the form always has the current value.',
-      'A disabled inner control is omitted from submission and validation. The `disabled` prop updates the field automatically. After setting `control.disabled` directly, dispatch a bubbling `change` event on the control to sync the form.',
+      'From 3.0.1 (#31) a disabled inner control is omitted from submission and validation; in 3.0.0 it is still sent. The `disabled` prop updates the field automatically. After setting `control.disabled` directly, dispatch a bubbling `change` event on the control to sync the form.',
+    ),
+    callout(
+      'warning',
+      'In 3.0.1, `form.reportValidity()` in Firefox does not move focus to an invalid field of a component and logs that the control is not focusable. Chromium and WebKit focus the inner input. The coming patch 3.0.2 fixes this (#61).',
     ),
     callout(
       'note',
-      '`field` needs `ElementInternals`. Labels with `for` and `id` do not cross the shadow boundary: put the component inside the `<label>`, where a click on the label is forwarded to the control, or use `aria-label`. A component with `shadow: false` and plain elements need none of this: their controls are in the form already.',
+      '`field` needs `ElementInternals`. A `<label for>` cannot name the control inside a shadow root. Put the component inside the `<label>`, or give the component itself the `id` that `for` names: a click on the label is forwarded to the control. Or use `aria-label`. A component with `shadow: false` and plain elements need none of this: their controls are in the form already.',
+    ),
+    h2('Next step'),
+    p(
+      'Open the [customs declaration](/examples#customs) and leave a field wrong, or send the collected values with the [HTTP client](/docs/http).',
     ),
   ],
 };

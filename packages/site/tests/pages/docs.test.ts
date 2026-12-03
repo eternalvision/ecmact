@@ -165,7 +165,9 @@ describe.each(locales)('the addresses of the pages in %s', (locale) => {
     const headings = [...page.querySelectorAll('article > h2, article > h3')];
     expect(ids.length).toBeGreaterThanOrEqual(expected.ids.length);
     expected.ids.forEach((id, index) => {
-      expect(page.querySelector(`#${id}`)?.closest('h2, h3'), `${slug}#${id}`).toBe(headings[index]);
+      expect(page.querySelector(`#${id}`)?.closest('h2, h3'), `${slug}#${id}`).toBe(
+        headings[index],
+      );
     });
     expect(
       [...page.querySelectorAll('.toc a')].map((link) => link.getAttribute('href')?.slice(1)),
