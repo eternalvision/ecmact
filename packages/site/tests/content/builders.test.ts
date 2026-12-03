@@ -5,6 +5,8 @@ describe('builders', () => {
   it('build the blocks of a page', () => {
     expect(h2('a')).toEqual({ type: 'h2', text: 'a' });
     expect(h3('b')).toEqual({ type: 'h3', text: 'b' });
+    expect(h2('a', ['old'])).toEqual({ type: 'h2', text: 'a', aliases: ['old'] });
+    expect(h3('b', ['old'])).toEqual({ type: 'h3', text: 'b', aliases: ['old'] });
     expect(p('c')).toEqual({ type: 'p', text: 'c' });
     expect(ul('x', 'y')).toEqual({ type: 'ul', items: ['x', 'y'] });
     expect(ol('x')).toEqual({ type: 'ol', items: ['x'] });

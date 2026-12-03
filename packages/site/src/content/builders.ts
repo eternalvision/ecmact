@@ -5,17 +5,27 @@ import type { Language } from '@site/lib/highlight';
  * Writes a second-level heading.
  *
  * @param text - The heading.
+ * @param aliases - Other ids the heading answers to: the ids that older links use.
  * @returns The block.
  */
-export const h2 = (text: string): Block => ({ type: 'h2', text });
+export const h2 = (text: string, aliases?: string[]): Block => ({
+  type: 'h2',
+  text,
+  ...(aliases === undefined ? {} : { aliases }),
+});
 
 /**
  * Writes a third-level heading.
  *
  * @param text - The heading.
+ * @param aliases - Other ids the heading answers to: the ids that older links use.
  * @returns The block.
  */
-export const h3 = (text: string): Block => ({ type: 'h3', text });
+export const h3 = (text: string, aliases?: string[]): Block => ({
+  type: 'h3',
+  text,
+  ...(aliases === undefined ? {} : { aliases }),
+});
 
 /**
  * Writes a paragraph.
