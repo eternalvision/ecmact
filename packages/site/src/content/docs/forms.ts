@@ -130,7 +130,7 @@ mount(
     ),
     callout(
       'warning',
-      'In 3.0.1, `form.reportValidity()` in Firefox does not move focus to an invalid field of a component and logs that the control is not focusable. Chromium and WebKit focus the inner input. It is planned to be fixed in 3.0.2 (not released) (#61).',
+      'In 3.0.1, `form.reportValidity()` in Firefox logs that the control of an invalid field of a component is not focusable, and focus may not move to it. Chromium and WebKit focus the inner input. It is fixed on main for 3.0.2 (not released) (#61). In 3.0.1 call `.focus()` on the field yourself.',
     ),
     callout(
       'note',

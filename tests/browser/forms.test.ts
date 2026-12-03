@@ -224,4 +224,28 @@ describe('form-associated field in a real form', () => {
     expect(field.matches(':invalid')).toBe(false);
     expect(onInvalid).toHaveBeenCalledTimes(1);
   });
+
+  it('moves the focus to the inner control of the first invalid field on form.reportValidity()', () => {
+    const first = em.Field({ field: true, name: 'a' }, tags.input({ value: 'ok', required: true }));
+    const second = em.Field({ field: true, name: 'b' }, tags.input({ required: true }));
+    const form = makeForm(first, second);
+    expect(form.reportValidity()).toBe(false);
+    expect(document.activeElement).toBe(second);
+    expect(second.shadowRoot!.activeElement).toBe(controlOf(second));
+  });
+
+  it('hands the focus of the field to its control', () => {
+    const field = em.Field({ field: true, name: 'email' }, tags.input());
+    makeForm(field);
+    field.focus();
+    expect(document.activeElement).toBe(field);
+    expect(field.shadowRoot!.activeElement).toBe(controlOf(field));
+  });
+
+  it('does not delegate the focus of a component that is not a field', () => {
+    const panel = em.Panel(tags.input());
+    mount(document.body, panel);
+    panel.focus();
+    expect(panel.shadowRoot!.activeElement).toBe(null);
+  });
 });
