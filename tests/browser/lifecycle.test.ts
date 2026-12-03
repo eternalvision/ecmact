@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
-import { effect, em, signal, tags } from '@em';
+import { configure, effect, em, signal, tags } from '@em';
+import { resetConfig } from '@em/core/config';
 import { defineWidget } from '@em/widget/widget';
 import { tick } from '@tests/helpers';
 
@@ -72,6 +73,36 @@ describe('component: moved and removed in a real engine', () => {
     outside.value = 1;
     expect(run).not.toHaveBeenCalled();
     expect(card.shadowRoot!.textContent).toBe('0');
+  });
+});
+
+describe('component: error handlers around a move in a real engine', () => {
+  it('sends the cleanup to the handler of the old place and mounted to the one of the new place', async () => {
+    const onError = vi.fn();
+    configure({ onError });
+    onTestFinished(() => resetConfig());
+    const oldHandler = vi.fn();
+    const newHandler = vi.fn();
+    const oldPlace = tags.section({ error: oldHandler });
+    const newPlace = tags.section({ error: newHandler });
+    document.body.append(oldPlace, newPlace);
+    let runs = 0;
+    const card = em.Card({
+      mounted: () => {
+        if (++runs > 1) throw new Error('mounted');
+        return () => {
+          throw new Error('cleanup');
+        };
+      },
+    });
+    oldPlace.append(card);
+    // a move without removing it first: the browser disconnects it after it is already in the new place
+    newPlace.append(card);
+    await tick();
+    expect(card.parentElement).toBe(newPlace);
+    expect(oldHandler.mock.calls.map(([, info]) => info.phase)).toEqual(['cleanup']);
+    expect(newHandler.mock.calls.map(([, info]) => info.phase)).toEqual(['mounted']);
+    expect(onError).not.toHaveBeenCalled();
   });
 });
 

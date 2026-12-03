@@ -218,6 +218,60 @@ describe('Component: lifecycle', () => {
     expect(error.mock.calls[0][1].element).toBe(card);
   });
 
+  it('sends the error of a cleanup after remove() to the handler of an ancestor', () => {
+    const onError = vi.fn();
+    configure({ onError });
+    const error = vi.fn();
+    const section = tags.section({ error });
+    const card = em.Card({
+      mounted: () => () => {
+        throw new Error('cleanup');
+      },
+    });
+    section.append(card);
+    document.body.append(section);
+    card.remove();
+    expect(error).toHaveBeenCalledTimes(1);
+    expect(error.mock.calls[0][1]).toEqual({ element: card, phase: 'cleanup', event: undefined });
+    expect(onError).not.toHaveBeenCalled();
+  });
+
+  it('sends the error of unmounted after remove() to the handler of an ancestor', () => {
+    const onError = vi.fn();
+    configure({ onError });
+    const error = vi.fn();
+    const section = tags.section({ error });
+    const card = em.Card({
+      unmounted: () => {
+        throw new Error('unmounted');
+      },
+    });
+    section.append(card);
+    document.body.append(section);
+    card.remove();
+    expect(error.mock.calls.map(([, info]) => info.phase)).toEqual(['unmounted']);
+    expect(onError).not.toHaveBeenCalled();
+  });
+
+  it('falls back to onError after remove() when no ancestor has a handler, and forgets the handler of the old place', () => {
+    const onError = vi.fn();
+    configure({ onError });
+    const error = vi.fn();
+    const section = tags.section({ error });
+    const card = em.Card({
+      unmounted: () => {
+        throw new Error('unmounted');
+      },
+    });
+    section.append(card);
+    document.body.append(section);
+    card.remove();
+    document.body.append(card);
+    card.remove();
+    expect(error).toHaveBeenCalledTimes(1);
+    expect(onError).toHaveBeenCalledTimes(1);
+  });
+
   it('reports an error of mounted and keeps no cleanup', () => {
     const onError = vi.fn();
     configure({ onError });

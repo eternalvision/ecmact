@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { configure } from '@em';
 import { resetConfig } from '@em/core/config';
-import { catchErrors, guard, report } from '@em/core/errors';
+import { captureScope, catchErrors, guard, report } from '@em/core/errors';
 
 afterEach(() => {
   resetConfig();
@@ -44,6 +44,40 @@ describe('report', () => {
     const element = document.createElement('div');
     report('x', element, 'unmounted');
     expect(onError).toHaveBeenCalledWith('x', { element, phase: 'unmounted', event: undefined });
+  });
+});
+
+describe('captureScope', () => {
+  it('keeps the nearest handler for a report made after the element has left the tree', () => {
+    const outer = document.createElement('div');
+    const leaf = document.createElement('span');
+    outer.append(leaf);
+    const handler = vi.fn();
+    catchErrors(outer, handler);
+    const scope = captureScope(leaf);
+    leaf.remove();
+    report('a', leaf, 'cleanup', undefined, scope);
+    expect(handler).toHaveBeenCalledWith('a', {
+      element: leaf,
+      phase: 'cleanup',
+      event: undefined,
+    });
+  });
+
+  it('falls back to the configured handler when it kept none', () => {
+    const onError = vi.fn();
+    configure({ onError });
+    const scope = captureScope(document.createElement('span'));
+    expect(scope.handler).toBeUndefined();
+    guard(
+      document.createElement('span'),
+      'unmounted',
+      () => {
+        throw new Error('x');
+      },
+      scope,
+    );
+    expect(onError).toHaveBeenCalledTimes(1);
   });
 });
 
