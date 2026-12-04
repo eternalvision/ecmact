@@ -22,6 +22,8 @@ npm run lint && npm run format:check && npm run typecheck && npm test
 
 When a file under `packages/create-ecmact/template` changes, also `npm run build:all && npm run test:template`.
 
+When a file under `src/types` changes, also `npm run build && npm run test:consumer` (it needs the network and is outside the gate).
+
 ## Boundaries (never cross)
 
 - The API of 3.x is stable: nothing documented is removed or changes its behaviour within 3.x. A breaking change needs the owner's decision and a new major version.

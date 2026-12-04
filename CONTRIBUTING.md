@@ -20,6 +20,7 @@ Before submitting a change, run the applicable checks (the scripts are listed be
 - `npm test` for tests and coverage across the workspace. It runs the structure check, the happy-dom run, then the library tests in Chromium, Firefox and WebKit, then the other packages. It needs the engines from `npm run browsers:install`.
 - `npm run build:all` for the library and scaffolder builds.
 - `npm run test:template` after building when changing the scaffolder or templates.
+- `npm run build && npm run test:consumer` when a file under `src/types` changes: it compiles the packed declarations as a consumer does, on the oldest and the newest supported TypeScript, and it is outside `npm test` because it needs the network.
 
 ### The `lib` pin
 
@@ -27,28 +28,29 @@ Before submitting a change, run the applicable checks (the scripts are listed be
 
 ### Scripts
 
-| Script                     | Description                                                                                                                                        |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run build`            | Vite library build: ES, CJS and `.d.ts` into `dist/`                                                                                               |
-| `npm run build:all`        | The library and every package in `packages/`                                                                                                       |
-| `npm test`                 | Structure check, happy-dom, the three engines, then every package (needs the engines)                                                              |
-| `npm run test:ci`          | `npm test` without the engines                                                                                                                     |
-| `npm run test:dom`         | The library tests in happy-dom, with V8 coverage                                                                                                   |
-| `npm run test:chromium`    | The library tests in headless Chromium, coverage in `coverage/chromium`                                                                            |
-| `npm run test:firefox`     | The library tests in headless Firefox                                                                                                              |
-| `npm run test:webkit`      | The library tests in headless WebKit                                                                                                               |
-| `npm run test:browsers`    | The three engines one after another, fails if any fails                                                                                            |
-| `npm run browsers:install` | Downloads Chromium, Firefox and WebKit for Playwright                                                                                              |
-| `npm run test:structure`   | Checks that `tests/` mirrors `src/`, the browser-only list and the known failures                                                                  |
-| `npm run test:template`    | Generates every variant of the starter and checks it                                                                                               |
-| `npm run size`             | Measures the size of widget scripts with the library inside                                                                                        |
-| `npm run bench`            | Measures keyed lists in Chromium (needs the Chromium engine from `npm run browsers:install`, or `BENCH_HTML=<file>` writes a page for any browser) |
-| `npm run brand:images`     | Renders the brand images from the geometry in `packages/site/src/lib/brand.ts`                                                                     |
-| `npm run typecheck`        | `tsc` for the library, `tsc -p tsconfig.node.json` for the scripts and the configuration files, and every package                                  |
-| `npm run lint`             | ESLint (flat config, typescript-eslint, prettier)                                                                                                  |
-| `npm run lint:fix`         | ESLint with autofix                                                                                                                                |
-| `npm run format`           | Prettier write                                                                                                                                     |
-| `npm run format:check`     | Prettier check                                                                                                                                     |
+| Script                     | Description                                                                                                                                         |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run build`            | Vite library build: ES, CJS and `.d.ts` into `dist/`                                                                                                |
+| `npm run build:all`        | The library and every package in `packages/`                                                                                                        |
+| `npm test`                 | Structure check, happy-dom, the three engines, then every package (needs the engines)                                                               |
+| `npm run test:ci`          | `npm test` without the engines                                                                                                                      |
+| `npm run test:dom`         | The library tests in happy-dom, with V8 coverage                                                                                                    |
+| `npm run test:chromium`    | The library tests in headless Chromium, coverage in `coverage/chromium`                                                                             |
+| `npm run test:firefox`     | The library tests in headless Firefox                                                                                                               |
+| `npm run test:webkit`      | The library tests in headless WebKit                                                                                                                |
+| `npm run test:browsers`    | The three engines one after another, fails if any fails                                                                                             |
+| `npm run browsers:install` | Downloads Chromium, Firefox and WebKit for Playwright                                                                                               |
+| `npm run test:structure`   | Checks that `tests/` mirrors `src/`, the browser-only list and the known failures                                                                   |
+| `npm run test:template`    | Generates every variant of the starter and checks it                                                                                                |
+| `npm run test:consumer`    | Packs the library and compiles fixtures against the declarations with TypeScript 5.4.5, 6.0.3 and 7.0.2 (needs the network, not part of `npm test`) |
+| `npm run size`             | Measures the size of widget scripts with the library inside                                                                                         |
+| `npm run bench`            | Measures keyed lists in Chromium (needs the Chromium engine from `npm run browsers:install`, or `BENCH_HTML=<file>` writes a page for any browser)  |
+| `npm run brand:images`     | Renders the brand images from the geometry in `packages/site/src/lib/brand.ts`                                                                      |
+| `npm run typecheck`        | `tsc` for the library, `tsc -p tsconfig.node.json` for the scripts and the configuration files, and every package                                   |
+| `npm run lint`             | ESLint (flat config, typescript-eslint, prettier)                                                                                                   |
+| `npm run lint:fix`         | ESLint with autofix                                                                                                                                 |
+| `npm run format`           | Prettier write                                                                                                                                      |
+| `npm run format:check`     | Prettier check                                                                                                                                      |
 
 ## Repository layout
 
@@ -239,7 +241,7 @@ git push origin v<version>
 
 For `create-ecmact`, bump `packages/create-ecmact/package.json` and push the tag `create-ecmact-v<version>`. The scaffolder pins the `ecmact` dependency of generated projects to the version of the root package at the time it is built, so release `ecmact` first.
 
-Each package needs a trusted publisher on npmjs.com (repository `eternalvision/ecmact`, and the workflow name from the table) before its first release. Both workflows run format, lint, typecheck and `test:ci` before publishing. The CI workflow runs the full check (format, lint, typecheck, tests with coverage, build, template check, production audit) on Node.js 22 and 24 for every push to `main` and on pull requests, and the library tests in Chromium, Firefox and WebKit in jobs of their own.
+Each package needs a trusted publisher on npmjs.com (repository `eternalvision/ecmact`, and the workflow name from the table) before its first release. Both workflows run format, lint, typecheck and `test:ci` before publishing. The CI workflow runs the full check (format, lint, typecheck, tests with coverage, build, template check, production audit) on Node.js 22 and 24, and the consumer check (`npm run test:consumer`) on Node.js 22 only for every push to `main` and on pull requests, and the library tests in Chromium, Firefox and WebKit in jobs of their own.
 
 ## Working together
 

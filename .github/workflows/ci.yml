@@ -32,6 +32,8 @@ jobs:
       - run: npm run test:ci
       - run: npm run build:all
       - run: npm run test:template
+      - run: npm run test:consumer
+        if: matrix.node == 22
       - run: npm audit --omit=dev
 
   browsers:
