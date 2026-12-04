@@ -31,12 +31,17 @@ const libs: { name: string; lib: string[] | undefined }[] = [
   { name: 'lib ES2015+DOM', lib: ['ES2015', 'DOM'] },
 ];
 
-/** A compiler of the check: its version and the folder of the temporary project that has it. */
+/** The version of the typings of Trusted Types that the fixtures marked `// needs: @types/trusted-types` use. Installed into the temporary project only, never into the repository. */
+const trustedTypesVersion = '2.0.7';
+
+/** A compiler of the check: its version and the folders of the temporary projects that have it. */
 interface Compiler {
   /** The exact version of `typescript`. */
   version: string;
   /** The temporary project with the packed library and this compiler installed. */
   project: string;
+  /** The same project with `@types/trusted-types` installed too, for the fixtures that need it. */
+  projectWith: string;
 }
 
 /** The failure of a step that the script names for the reader, printed without a stack trace. */
@@ -101,16 +106,24 @@ const pack = (destination: string): string => {
 };
 
 /**
- * Creates a temporary project and installs the packed library and one compiler into it. No install
- * script runs (C06), and no package is written into the lockfile of the repository.
+ * Creates a temporary project and installs the packed library and one compiler into it, with the
+ * packages that are asked for.
  *
  * @param work - The folder that holds the projects.
  * @param tarball - The packed library.
  * @param version - The exact version of TypeScript.
- * @returns The compiler with its project.
+ * @param extra - Further packages to install, with their versions.
+ * @param name - The name of the project folder.
+ * @returns The folder of the project.
  */
-const install = (work: string, tarball: string, version: string): Compiler => {
-  const project = join(work, `typescript-${version}`);
+const installProject = (
+  work: string,
+  tarball: string,
+  version: string,
+  extra: string[],
+  name: string,
+): string => {
+  const project = join(work, name);
   mkdirSync(project);
   writeFileSync(
     join(project, 'package.json'),
@@ -127,11 +140,33 @@ const install = (work: string, tarball: string, version: string): Compiler => {
       '--fetch-retries=1',
       tarball,
       `typescript@${version}`,
+      ...extra,
     ],
     project,
   );
-  return { version, project };
+  return project;
 };
+
+/**
+ * Creates the two temporary projects of one compiler: one without Trusted Types typings and one with
+ * `@types/trusted-types`. No install script runs (C06), and nothing is written into the lockfile.
+ *
+ * @param work - The folder that holds the projects.
+ * @param tarball - The packed library.
+ * @param version - The exact version of TypeScript.
+ * @returns The compiler with its projects.
+ */
+const install = (work: string, tarball: string, version: string): Compiler => ({
+  version,
+  project: installProject(work, tarball, version, [], `typescript-${version}`),
+  projectWith: installProject(
+    work,
+    tarball,
+    version,
+    [`@types/trusted-types@${trustedTypesVersion}`],
+    `typescript-${version}-trusted-types`,
+  ),
+});
 
 /**
  * Lists the fixtures of `consumer/fixtures`.
@@ -155,6 +190,16 @@ const fixtureTypes = (source: string): string[] => {
 };
 
 /**
+ * Tells whether a fixture needs the project that has `@types/trusted-types`, by its line
+ * `// needs: @types/trusted-types`.
+ *
+ * @param source - The text of the fixture.
+ * @returns Whether the fixture needs the package.
+ */
+const needsTrustedTypes = (source: string): boolean =>
+  /^\/\/ needs: @types\/trusted-types$/m.test(source);
+
+/**
  * Compiles one fixture with one compiler and one `lib`.
  *
  * @param compiler - The compiler and its project.
@@ -164,11 +209,12 @@ const fixtureTypes = (source: string): string[] => {
  */
 const compile = (compiler: Compiler, fixture: string, lib: string[] | undefined): string => {
   const source = readFileSync(join(repository, 'consumer/fixtures', fixture), 'utf8');
-  const folder = join(compiler.project, 'fixtures');
+  const project = needsTrustedTypes(source) ? compiler.projectWith : compiler.project;
+  const folder = join(project, 'fixtures');
   mkdirSync(folder, { recursive: true });
   writeFileSync(join(folder, fixture), source);
   const config = join(
-    compiler.project,
+    project,
     `tsconfig.${lib === undefined ? 'default' : 'narrow'}.${fixture}.json`,
   );
   writeFileSync(
@@ -188,15 +234,11 @@ const compile = (compiler: Compiler, fixture: string, lib: string[] | undefined)
     }),
   );
   try {
-    execFileSync(
-      join(compiler.project, 'node_modules/.bin/tsc'),
-      ['-p', config, '--pretty', 'false'],
-      {
-        cwd: compiler.project,
-        encoding: 'utf8',
-        stdio: ['ignore', 'pipe', 'pipe'],
-      },
-    );
+    execFileSync(join(project, 'node_modules/.bin/tsc'), ['-p', config, '--pretty', 'false'], {
+      cwd: project,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
     return '';
   } catch (error) {
     const output = error as { stdout?: string; stderr?: string };
@@ -329,7 +371,7 @@ const selfTest = (work: string, floorCompiler: Compiler): boolean => {
   const copy = join(work, 'self-test');
   cpSync(floorCompiler.project, copy, { recursive: true });
   const dist = join(copy, 'node_modules/ecmact/dist');
-  const probe = { version: floorCompiler.version, project: copy };
+  const probe = { version: floorCompiler.version, project: copy, projectWith: copy };
 
   appendFileSync(join(dist, 'index.d.ts'), '\nexport type SelfTestProbe = CommandEvent;\n');
   const messages = compile(probe, 'legacy-3-0.ts', undefined);
