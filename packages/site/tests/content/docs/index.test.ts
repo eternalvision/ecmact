@@ -101,12 +101,15 @@ describe('the browser support wording', () => {
 
   it('states the floor of 3.x and not "any evergreen browser", in the README and in both languages of the guides', () => {
     const texts = [readme, JSON.stringify(docsFor('en')), JSON.stringify(docsFor('ru'))];
-    for (const text of texts) expect(text).not.toMatch(/evergreen|современный браузер/i);
-    expect(readme).toContain('Baseline widely available features at the release of 3.0.0');
-    expect(JSON.stringify(findDoc('getting-started', 'en'))).toContain(
-      'Baseline widely available features at the release of 3.0.0',
+    for (const text of texts) expect(text).not.toMatch(/evergreen|современн\S* браузер/i);
+    const guides = (['en', 'ru'] as const).flatMap((locale) =>
+      ['getting-started', 'limitations'].map((slug) => JSON.stringify(findDoc(slug, locale))),
     );
-    expect(JSON.stringify(findDoc('limitations', 'ru'))).toContain('Baseline widely available');
+    for (const text of [readme, ...guides]) {
+      expect(text).toContain('Baseline widely available');
+      expect(text).toContain('Trusted Types');
+      expect(text).toContain('/docs/limitations#invoker-attributes-and-closedby');
+    }
   });
 });
 
