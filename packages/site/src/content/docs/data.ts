@@ -46,7 +46,7 @@ mount(
       'src/main.ts',
     ),
     p(
-      'The second argument is the config of the request, such as `params` and `headers`, plus `initial`. The resource sets `url` and `signal` itself. A `retry` in that config works as in the [HTTP client](/docs/http#cancelling-timeouts-and-retries), including its pause, which an abort of the `signal` ends at once (3.1.1 and later; see #74).',
+      'The second argument is the config of the request, such as `params` and `headers`, plus `initial`. The resource sets `url` and `signal` itself. A `retry` in that config works as in the [HTTP client](/docs/http#cancelling-timeouts-and-retries), including its pause, which an abort of the `signal` ends at once (#74, fixed on main for 3.1.1, not released yet).',
     ),
     h2('From any async function'),
     p(

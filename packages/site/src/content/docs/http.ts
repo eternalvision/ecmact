@@ -227,7 +227,7 @@ await api.post('/orders', { product: 'book' }, {
       'Cancelling uses `AbortSignal` only. A signal that is already aborted ends the call at once with `ERR_CANCELED`.',
       'The default retry policy retries network failures, timeouts and 5xx statuses of idempotent methods (`get`, `head`, `options`, `put`, `delete`), never a cancellation, and waits `300 * 2 ** attempt` ms, with `attempt` counted from 0. `delay` can also be a number or a function of the attempt and the error. Axios has nothing like it built in.',
       'A retry repeats only the send. Request interceptors run once, before the first attempt, and response interceptors once, with the final result. `timeout` counts for each attempt.',
-      'The pause between two attempts listens to the `signal`. If the signal aborts during the pause, the timer is cleared at once and the call rejects with `ERR_CANCELED`; no further attempt starts. A signal that is already aborted starts no pause. In 3.1.0 and earlier the pause ignored the `signal` (#74, fixed in 3.1.1).',
+      'The pause between two attempts listens to the `signal`. If the signal aborts during the pause, the timer is cleared at once and the call rejects with `ERR_CANCELED`; no further attempt starts. A signal that is already aborted starts no pause. In 3.1.0 and earlier the pause ignored the `signal` (#74, fixed on main for 3.1.1, not released yet).',
     ),
     callout(
       'note',
