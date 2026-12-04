@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { signal, tags } from '@em';
+import { em, signal, tags } from '@em';
 import { bind } from '@em/render/bindings';
 import { appendChildren, fill, toNodes } from '@em/render/children';
 
@@ -121,6 +121,33 @@ describe('reactive children', () => {
     expect(label.textContent).toBe('0');
     show.value = true;
     expect(label.textContent).toBe('1');
+  });
+
+  it('runs the lifecycle of the children it inserts and removes untracked', () => {
+    const show = signal(false);
+    const dep = signal(0);
+    const render = vi.fn();
+    const mounted = vi.fn(() => {
+      void dep.value;
+      return () => void dep.value;
+    });
+    const unmounted = vi.fn(() => void dep.value);
+    const parent = document.createElement('div');
+    document.body.append(parent);
+    appendChildren(parent, () => {
+      render();
+      return show.value ? em.Card({ mounted, unmounted }) : null;
+    });
+    show.value = true;
+    expect(mounted).toHaveBeenCalledTimes(1);
+    dep.value = 1;
+    expect(render).toHaveBeenCalledTimes(2);
+    expect(mounted).toHaveBeenCalledTimes(1);
+    show.value = false;
+    expect(unmounted).toHaveBeenCalledTimes(1);
+    dep.value = 2;
+    expect(render).toHaveBeenCalledTimes(3);
+    parent.remove();
   });
 
   it('nests regions', () => {
