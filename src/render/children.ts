@@ -1,5 +1,6 @@
 import { notifyAttached } from '@em/core/context';
 import { bind, isReactive, pause, read, resume } from '@em/render/bindings';
+import { untracked } from '@em/signals/signals';
 import type { Child, Getter } from '@em/types';
 
 /**
@@ -111,7 +112,7 @@ const region = (source: Getter<Child>) => {
       end = document.createComment('');
       text.after(end);
     }
-    fill(text, end, plain ? [] : toNodes(value));
+    untracked(() => fill(text, end as Comment, plain ? [] : toNodes(value)));
   });
   return Array.from(holder.childNodes);
 };
