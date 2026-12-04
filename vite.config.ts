@@ -87,6 +87,9 @@ export default defineConfig({
     },
   },
   build: {
+    // The list Vite 8.3.8 resolves its default `baseline-widely-available` to, written out so that a new Vite
+    // cannot move the syntax floor of 3.x by itself.
+    target: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
     sourcemap: true,
     minify: false,
     rolldownOptions: { output: { comments: { jsdoc: false } } },

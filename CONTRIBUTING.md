@@ -21,6 +21,10 @@ Before submitting a change, run the applicable checks (the scripts are listed be
 - `npm run build:all` for the library and scaffolder builds.
 - `npm run test:template` after building when changing the scaffolder or templates.
 
+### The `lib` pin
+
+`tsconfig.json` pins `lib` to `ES2022` and `DOM`, so the type check refuses a built-in newer than ES2022 and the floor of 3.x cannot move by accident; a newer built-in may be used in `src` only behind a feature check with a fallback and a local type at the place of use, never by lifting the pin. The pin covers the language built-ins only, not the DOM: `DOM` types follow the installed TypeScript, and `tsconfig.node.json` (scripts and configuration files, with the Node types) lifts the pin on purpose.
+
 ### Scripts
 
 | Script                     | Description                                                                                                                                        |
@@ -40,7 +44,7 @@ Before submitting a change, run the applicable checks (the scripts are listed be
 | `npm run size`             | Measures the size of widget scripts with the library inside                                                                                        |
 | `npm run bench`            | Measures keyed lists in Chromium (needs the Chromium engine from `npm run browsers:install`, or `BENCH_HTML=<file>` writes a page for any browser) |
 | `npm run brand:images`     | Renders the brand images from the geometry in `packages/site/src/lib/brand.ts`                                                                     |
-| `npm run typecheck`        | `tsc` for the library and every package                                                                                                            |
+| `npm run typecheck`        | `tsc` for the library, `tsc -p tsconfig.node.json` for the scripts and the configuration files, and every package                                  |
 | `npm run lint`             | ESLint (flat config, typescript-eslint, prettier)                                                                                                  |
 | `npm run lint:fix`         | ESLint with autofix                                                                                                                                |
 | `npm run format`           | Prettier write                                                                                                                                     |
