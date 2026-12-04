@@ -148,7 +148,7 @@ export const Note = (markup: string) =>
     ),
     ul(
       '**The global name stays.** The empty `TrustedHTML` interface is part of the declarations for all of 3.x, so the name resolves in every project that imports ECMact. In a project with no Trusted Types typings `const x: TrustedHTML = 5` compiles.',
-      '**A clash.** A project that declares its own global `type TrustedHTML = ...` (a type alias, not an interface) gets "Duplicate identifier" with `skipLibCheck: false`.',
+      '**A clash.** A project that declares its own global `type TrustedHTML = ...` (a type alias, not an interface) gets "Duplicate identifier" (TS2300) in a `.ts` file whatever `skipLibCheck` is, and in a `.d.ts` file only with `skipLibCheck: false`.',
     ),
     p(
       'What `html` does at run time on a page that enforces Trusted Types is on the page [Security model](/docs/security#trusted-types).',

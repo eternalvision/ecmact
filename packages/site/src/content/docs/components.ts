@@ -86,7 +86,7 @@ mount(
       ],
       [
         '`html`',
-        'Markup for the content of the element: a string, or a `TrustedHTML` value. See the [security model](/docs/security).',
+        'Trusted markup for the content: a string, or a `TrustedHTML` value. See the [security model](/docs/security).',
       ],
       ['`ref`', 'A function called once with the element, right after it is built.'],
       [
@@ -370,7 +370,7 @@ mount(
       'src/main.ts',
     ),
     ul(
-      '**Keywords.** `show-modal`, `close` and `request-close` act on a dialog, `show-popover`, `hide-popover` and `toggle-popover` on an element with `popover="auto"`. `request-close` fires a `cancel` event first. Keywords are matched without regard to case.',
+      '**Keywords.** `show-modal`, `close` and `request-close` act on a dialog, `show-popover`, `hide-popover` and `toggle-popover` on a popover element (any `popover` value). `request-close` fires a `cancel` event first. Keywords are matched without regard to case.',
       '**A custom command.** A value that starts with `--` does nothing except fire a `command` event at the target. The event has `command` and `source` (the button), can be cancelled and does not bubble. Listen with the `oncommand` prop. The browsers differ in whether the event is `composed`, so do not depend on it.',
       '**A built-in command.** The `command` event fires before the action, and `preventDefault()` in a listener on the target stops it.',
       '**Nothing happens, and nothing throws,** when the value is unknown or empty, when the target is missing or when the button is disabled.',

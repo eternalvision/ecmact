@@ -74,11 +74,13 @@ import { tags } from 'ecmact';
 const { div } = tags;
 
 // A policy of the page. Its createHTML is where untrusted markup is sanitized.
-const policy = window.trustedTypes!.createPolicy('app-html', {
+// The policy is undefined in a browser without Trusted Types.
+const policy = window.trustedTypes?.createPolicy('app-html', {
   createHTML: (markup) => DOMPurify.sanitize(markup),
 });
 
-export const Article = (markup: string) => div({ html: policy.createHTML(markup) });
+export const Article = (markup: string) =>
+  div({ html: policy ? policy.createHTML(markup) : DOMPurify.sanitize(markup) });
 
 // DOMPurify can also return the TrustedHTML itself.
 export const Note = (markup: string) =>
@@ -86,7 +88,7 @@ export const Note = (markup: string) =>
 `,
     ),
     p(
-      'In TypeScript the example needs the global of `@types/trusted-types`: add `"types": ["trusted-types"]` to `compilerOptions`, or `/// <reference types="trusted-types" />` to one file. Without it `html` takes only strings. The details are in [TypeScript](/docs/typescript#trusted-types-and-html).',
+      'In TypeScript the example needs the global of `@types/trusted-types`: add `"types": ["trusted-types"]` to `compilerOptions`, or `/// <reference types="trusted-types" />` to one file. Without it `html` takes only strings. The string fallback is reached only where the browser has no Trusted Types: on a page that enforces them a string throws. The details are in [TypeScript](/docs/typescript#trusted-types-and-html).',
     ),
     ul(
       '**A non-empty string.** It is assigned to `innerHTML` as before. On an enforcing page the browser throws a `TypeError`, and ECMact does not catch, convert or hide it.',

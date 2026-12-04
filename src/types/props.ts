@@ -108,7 +108,7 @@ export interface EventHandlerOptions<E extends Event = Event> {
 interface CommandEvent extends Event {
   /** The command of the button: a keyword of the HTML Standard or a custom one that starts with `--`. */
   readonly command: string;
-  /** The button that sent the command, or `null` when it is not reachable from the target (for example, across a shadow root). */
+  /** The button that sent the command. Across a shadow boundary the browser retargets it to the shadow host; it is `null` only for an event that a script created, such as `new CommandEvent(...)`. */
   readonly source: Element | null;
 }
 
