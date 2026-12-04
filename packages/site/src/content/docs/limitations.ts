@@ -65,7 +65,7 @@ export const page: DocPage = {
       ],
     ),
     p(
-      'Fixed in 3.0.2: #50, #61, #63 and #64. #74 is fixed on main for 3.1.1, which is not released yet. The notes keep the behaviour of the earlier versions for readers who have not updated.',
+      'Fixed in 3.0.2: #50, #61, #63 and #64. #74 and #108 are fixed on main for 3.1.1, which is not released yet. The notes keep the behaviour of the earlier versions for readers who have not updated.',
     ),
     ul(
       '[#50](https://github.com/eternalvision/ecmact/issues/50): two copies of the library on one page that define a component with the same name. In 3.0.1 and earlier the second copy throws a `TypeError` when it creates the component. This matters for widgets embedded by independent hosts. From 3.0.2 a component of the second copy renders in a scoped custom element registry where the browser has one, and the copy throws an error that names the tag and the cause where it has none. `defineWidget` always throws that error for a name another copy holds, because the HTML parser creates a widget from the page registry. In 3.0.1 or earlier give each copy its own `prefix` with `configure`, for names of one word (see [Elements and components](/docs/components)). It needs 3.0.2 in each copy. In the second copy, markup from `innerHTML` or the `html` prop, `tags["two-card"]` and `document.createElement` still give the element of the first copy, which renders empty; `customElements.get(name)` returns the class of the first copy. The `prefix` advice does not help for a name of two words, such as the internal `router-outlet`.',
@@ -73,6 +73,7 @@ export const page: DocPage = {
       '[#63](https://github.com/eternalvision/ecmact/issues/63): in 3.0.1 and earlier `resource` aborts the previous request inside the tracked run, so an abort listener that reads and writes a signal can make the resource loop. In 3.0.1 or earlier, read with `peek()` inside such a listener.',
       '[#64](https://github.com/eternalvision/ecmact/issues/64): in 3.0.1 and earlier an error in `cleanup` or `unmounted` after `remove()` does not reach an `error` handler on an ancestor. It goes to `onError`, or it is thrown. In 3.0.1 or earlier put the `error` handler on the element itself; a move to another parent sends both phases to the handler of the new place.',
       '[#74](https://github.com/eternalvision/ecmact/issues/74): in 3.1.0 and earlier the pause between retries of `createHttp` ignores the abort signal. After an abort, one more attempt starts when the pause ends and is refused at once. On main, for 3.1.1 (not released yet), an abort ends the pause at once with `ERR_CANCELED`.',
+      "[#108](https://github.com/eternalvision/ecmact/issues/108): in 3.1.0 and earlier `tags.iframe({ srcdoc })` throws a `TypeError` for every string, `''` included, on a page that enforces Trusted Types, and drops a `TrustedHTML` value with a warning. On main, for 3.1.1 (not released yet), `srcdoc` takes a `TrustedHTML` value and `''` is written as `trustedTypes.emptyHTML`; a non-empty string still throws there.",
     ),
     callout(
       'note',
