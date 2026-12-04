@@ -223,7 +223,7 @@ describe('srcdoc on a page that does not enforce', () => {
 });
 
 describe('srcdoc on a page that enforces Trusted Types', () => {
-  it('renders a TrustedHTML, plain and from a function (AC-srcdoc-1)', async () => {
+  it('renders a TrustedHTML, plain and from a function', async () => {
     const { doc } = await enforcingFrame();
     const plain = onEnforcingPage(doc, () => tags.iframe({ srcdoc: markup('<b>x</b>') }));
     expect(plain.ownerDocument).toBe(doc);
@@ -234,7 +234,7 @@ describe('srcdoc on a page that enforces Trusted Types', () => {
     expect(fromFunction.getAttribute('srcdoc')).toBe('<i>y</i>');
   });
 
-  it('follows a signal between TrustedHTML values, "" and null, in an element moved into the page (AC-srcdoc-1)', async () => {
+  it('follows a signal between TrustedHTML values, "" and null, in an element moved into the page', async () => {
     const { doc } = await enforcingFrame();
     const srcdoc = signal<string | null>(markup('<i>a</i>'));
     const frame = tags.iframe({ srcdoc });
@@ -249,14 +249,14 @@ describe('srcdoc on a page that enforces Trusted Types', () => {
     expect(frame.hasAttribute('srcdoc')).toBe(false);
   });
 
-  it('throws TypeError for a non-empty string (AC-srcdoc-2)', async () => {
+  it('throws TypeError for a non-empty string', async () => {
     const { doc } = await enforcingFrame();
     expect(thrownName(() => onEnforcingPage(doc, () => tags.iframe({ srcdoc: '<b>x</b>' })))).toBe(
       'TypeError',
     );
   });
 
-  it('does not throw for "", null, false and undefined (AC-srcdoc-3)', async () => {
+  it('does not throw for "", null, false and undefined', async () => {
     const { doc } = await enforcingFrame();
     const empty = onEnforcingPage(doc, () => tags.iframe({ srcdoc: '' }));
     expect(empty.ownerDocument).toBe(doc);

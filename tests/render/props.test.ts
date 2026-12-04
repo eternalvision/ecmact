@@ -312,7 +312,7 @@ describe('applyProps: srcdoc with Trusted Types', () => {
    *
    * @param props - The props.
    * @param tag - The tag.
-   * @returns What `setAttribute` received for `srcdoc`, in order.
+   * @returns What `setAttribute` received for `srcdoc`, in order, and the iframe.
    */
   const received = (props: Record<string, unknown>, tag = 'iframe') => {
     const element = document.createElement(tag);
@@ -360,6 +360,15 @@ describe('applyProps: srcdoc with Trusted Types', () => {
     for (const srcdoc of [false, null, undefined]) {
       expect(received({ srcdoc }).element.hasAttribute('srcdoc')).toBe(false);
     }
+  });
+
+  it('writes no attribute and warns for a lookalike object', () => {
+    const { values, element } = received({ srcdoc: { toString: () => '<b>x</b>' } });
+    expect(values).toEqual([]);
+    expect(element.hasAttribute('srcdoc')).toBe(false);
+    expect(spy).toHaveBeenCalledWith(
+      'ecmact: attribute "srcdoc" was ignored, object values cannot be set',
+    );
   });
 
   it('writes a non-empty string as a string', () => {
