@@ -61,6 +61,40 @@ export const UserLink = (value: string, label: string) => a({ href: safeHref(val
       'tip',
       'Found something that violates these boundaries? Report it privately through the [security policy](https://github.com/eternalvision/ecmact/security/policy).',
     ),
+    h2('Trusted Types'),
+    p(
+      "A page can tell the browser to refuse strings where markup is parsed, with the header `Content-Security-Policy: require-trusted-types-for 'script'`. On such a page `innerHTML` takes only a `TrustedHTML` object, which a policy of the page makes. In 3.1 `html` accepts that object and hands it to `innerHTML` as it is, on an element and on the shadow root of a component, once or inside a signal or a function. ECMact creates no policy and still does not sanitize: the policy, and the sanitizing in it, are yours.",
+    ),
+    code(
+      'ts',
+      `
+import DOMPurify from 'dompurify';
+import { tags } from 'ecmact';
+
+const { div } = tags;
+
+// A policy of the page. Its createHTML is where untrusted markup is sanitized.
+const policy = window.trustedTypes!.createPolicy('app-html', {
+  createHTML: (markup) => DOMPurify.sanitize(markup),
+});
+
+export const Article = (markup: string) => div({ html: policy.createHTML(markup) });
+
+// DOMPurify can also return the TrustedHTML itself.
+export const Note = (markup: string) =>
+  div({ html: DOMPurify.sanitize(markup, { RETURN_TRUSTED_TYPE: true }) });
+`,
+    ),
+    p(
+      'In TypeScript the example needs the global of `@types/trusted-types`: add `"types": ["trusted-types"]` to `compilerOptions`, or `/// <reference types="trusted-types" />` to one file. Without it `html` takes only strings. The details are in [TypeScript](/docs/typescript#trusted-types-and-html).',
+    ),
+    ul(
+      '**A non-empty string.** It is assigned to `innerHTML` as before. On an enforcing page the browser throws a `TypeError`, and ECMact does not catch, convert or hide it.',
+      "**An empty value.** `null`, `undefined`, `''` and a function or a signal that returns one of them clear the element. So does a value that is neither a string nor a `TrustedHTML`, such as a number. Where the browser has Trusted Types the element is cleared with `trustedTypes.emptyHTML`, so this no longer throws on an enforcing page; in 3.0.2 `html: null` threw there (measured in Chromium, Firefox and WebKit). On a page that does not enforce, the result is the same empty element as in 3.0.",
+      '**No Trusted Types in the browser.** A value that is not a string renders nothing, as in 3.0. An object `trustedTypes` that has no `isHTML` function, such as a polyfill that provides only `createPolicy`, or an element that clobbers the name, is treated the same way.',
+      '**A default policy of the host page.** A non-empty string goes through it as before. Clearing no longer calls it, because the element is cleared with `trustedTypes.emptyHTML`, not with a string.',
+      '**Other sinks.** Only `html` is covered. `tags.iframe({ srcdoc })` also throws a `TypeError` on an enforcing page (measured with 3.0.2 in Chromium, Firefox and WebKit), and 3.1 does not change that.',
+    ),
     h2('Next step'),
     p(
       'Check the features you use against the matching pages: [Elements and components](/docs/components) for `html`, [Routing](/docs/routing) for guards and navigation, [Widgets](/docs/widgets) and [State management](/docs/state) for persistence.',

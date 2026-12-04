@@ -11,6 +11,7 @@ Reports are reviewed by the maintainer. Response and fix times depend on severit
 ## Security boundaries
 
 - `content` is text. `html` accepts raw HTML and does not sanitize it: sanitize untrusted markup before passing it in.
+- On a page that enforces Trusted Types, `html` also accepts a `TrustedHTML` value from the page's own policy. ECMact creates no policy and still sanitizes nothing: the policy, and the sanitizing in it, are the application's.
 - URL-bearing attributes are not URL validators. Validate untrusted links and resource URLs in the application.
 - Do not let untrusted input select arbitrary element tags.
 - Shadow DOM isolates markup and styling; it is not a security sandbox for untrusted scripts.
