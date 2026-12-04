@@ -1,7 +1,11 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { em, signal, tags } from '@em';
 import { bind } from '@em/render/bindings';
 import { appendChildren, fill, toNodes } from '@em/render/children';
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
 
 const html = (element: Element) => element.innerHTML.replaceAll('<!---->', '');
 
@@ -147,7 +151,6 @@ describe('reactive children', () => {
     expect(unmounted).toHaveBeenCalledTimes(1);
     dep.value = 2;
     expect(render).toHaveBeenCalledTimes(3);
-    parent.remove();
   });
 
   it('nests regions', () => {
