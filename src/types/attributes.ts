@@ -1,4 +1,4 @@
-import type { ClassValue } from '@em/types/props';
+import type { ClassValue, TrustedMarkup } from '@em/types/props';
 
 /** A value that can be an attribute or be left out: text, a number, a boolean (`true` sets an empty attribute), or `null` and `undefined` for none. */
 export type Primitive = string | number | boolean | null | undefined;
@@ -331,7 +331,8 @@ export interface AttributeMap {
   /** The attributes of `<iframe>`, an inline frame. */
   iframe: {
     src?: string;
-    srcdoc?: string;
+    /** The markup of the frame: a string, or a `TrustedHTML` value when the project has typings for it. */
+    srcdoc?: string | TrustedMarkup;
     name?: string;
     width?: Size;
     height?: Size;

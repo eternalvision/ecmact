@@ -22,6 +22,13 @@ export const switching = div({ html: () => (markup.value ? sanitized : null) });
 export const text = div({ html: '<b>x</b>' });
 export const off = div({ html: null });
 
+export const frame = tags.iframe({ srcdoc: policy.createHTML('<b>x</b>') });
+export const frameFromClass = tags.iframe({ srcdoc: sanitized });
+export const frameReactive = tags.iframe({ srcdoc: () => policy.createHTML('<b>x</b>') });
+export const frameFromSignal = tags.iframe({ srcdoc: markup });
+export const frameText = tags.iframe({ srcdoc: '<b>x</b>' });
+export const frameOff = tags.iframe({ srcdoc: null });
+
 export const Card = em.Card({ html: sanitized });
 export const wrapper: Props['html'] = policy.createHTML('<b>x</b>');
 
@@ -31,3 +38,7 @@ div({ html: 1 });
 div({ html: { toString: () => '<b>x</b>' } });
 // @ts-expect-error an array is not markup
 div({ html: ['<b>x</b>'] });
+// @ts-expect-error a number is not markup
+tags.iframe({ srcdoc: 1 });
+// @ts-expect-error a plain object is not markup
+tags.iframe({ srcdoc: { toString: () => '<b>x</b>' } });

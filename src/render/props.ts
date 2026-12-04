@@ -7,6 +7,7 @@ import { applyStyle, setStyle } from '@em/render/applyStyle';
 import { bind, isReactive, read } from '@em/render/bindings';
 import type { Signal } from '@em/signals/signals';
 import type { EventHandlerOptions, Styles } from '@em/types';
+import { pageTrustedTypes } from '@em/utils/env';
 import { warn } from '@em/utils/warn';
 
 /** The props that are not attributes. */
@@ -54,13 +55,23 @@ const isOff = (value: unknown) => value === undefined || value === null || value
 
 /**
  * Sets or removes an attribute. Strings and numbers are set, `true` sets an empty attribute, `false`, `null`
- * and `undefined` remove it, and anything else is skipped with a warning.
+ * and `undefined` remove it, and anything else is skipped with a warning. The `srcdoc` of an `iframe` also takes
+ * a `TrustedHTML`, which is passed as the object, and `''` is written as `trustedTypes.emptyHTML` where there is one,
+ * so that no string reaches the sink of a page that enforces Trusted Types.
  *
  * @param element - The element.
  * @param key - The attribute name.
  * @param value - The value.
  */
 const setAttribute = (element: HTMLElement, key: string, value: unknown) => {
+  if (key === 'srcdoc' && element.localName === 'iframe') {
+    const trusted = pageTrustedTypes();
+    if (trusted?.isHTML(value) || (value === '' && trusted?.emptyHTML !== undefined)) {
+      // `srcdoc` is a Trusted Types sink: a `TrustedHTML` goes in as the object, and `''` as `emptyHTML`
+      element.setAttribute(key, (trusted.isHTML(value) ? value : trusted.emptyHTML) as string);
+      return;
+    }
+  }
   let text: string | null = null;
   if (typeof value === 'string' || typeof value === 'number') text = String(value);
   else if (value === true) text = '';

@@ -15,9 +15,9 @@ declare global {
   interface TrustedHTML {}
 }
 
-/** The markup type `html` accepts besides a string: the project's `TrustedHTML` when it has members, otherwise nothing. */
+/** The markup type `html` and the `srcdoc` of an `iframe` accept besides a string: the project's `TrustedHTML` when it has members, otherwise nothing. */
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- `{}` tests whether the global `TrustedHTML` has members
-type TrustedMarkup = {} extends TrustedHTML ? never : TrustedHTML;
+export type TrustedMarkup = {} extends TrustedHTML ? never : TrustedHTML;
 
 /** A tag name: any HTML tag (with autocompletion) or a custom element name. */
 export type TagName = keyof HTMLElementTagNameMap | (string & {});

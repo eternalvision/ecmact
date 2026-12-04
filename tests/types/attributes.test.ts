@@ -36,6 +36,15 @@ describe('AttributeMap', () => {
     expect(true).toBe(true);
   });
 
+  it('types the srcdoc of an iframe as a string here: the repository has no Trusted Types typings', () => {
+    expectTypeOf<AttributeMap['iframe']['srcdoc']>().toEqualTypeOf<string | undefined>();
+    tags.iframe({ srcdoc: '<b>x</b>' });
+    tags.iframe({ srcdoc: null });
+    // @ts-expect-error a number is not markup
+    tags.iframe({ srcdoc: 1 });
+    expect(true).toBe(true);
+  });
+
   it('allows any attribute for custom tags only', () => {
     tags['x-widget']({ foo: 'bar', onfoo: () => {} });
     // @ts-expect-error unknown attribute on a standard tag

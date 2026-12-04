@@ -12,3 +12,8 @@ export const text = div({ html: '<b>x</b>' });
 
 // @ts-expect-error the global TrustedHTML is not loaded, so html takes only strings
 div({ html: sanitized });
+
+export const frameText = tags.iframe({ srcdoc: '<b>x</b>' });
+
+// @ts-expect-error the global TrustedHTML is not loaded, so srcdoc takes only strings
+tags.iframe({ srcdoc: sanitized });
