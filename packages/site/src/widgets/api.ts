@@ -117,8 +117,10 @@ const worthAnother = (failure: FeedError) =>
  * address makes the widget wait that many milliseconds before it asks, so that a static file can show a slow
  * answer; the fragment is never sent. A network failure, a timeout and a 5xx status are tried again as many times
  * as `retries` says, with a pause between the attempts that a cancel ends at once; a 404, any other 4xx status and a
- * body that is not a feed are not. The library retry of `createHttp` is not used because the widget reports each attempt through
- * `onAttempt` before the pause and retries by `FeedError` kind, which the library options do not offer.
+ * body that is not a feed are not. The widget keeps its own loop: it reports
+ * an attempt only while the signal is not aborted (`throwIfAborted` before `onAttempt`), it rejects with
+ * `signal.reason`, and a `retryOn` predicate should not carry side effects. Moving it to the library retry is a
+ * separate change.
  *
  * @param src - The address, relative to the page.
  * @param options - Retries, timeout, cancellation and a report of the attempts.
