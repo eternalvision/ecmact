@@ -2,6 +2,7 @@ import { bind, isReactive, read } from '@em/render/bindings';
 import { appendChildren } from '@em/render/children';
 import { applyProperties, applyProps } from '@em/render/props';
 import type { Child } from '@em/types';
+import { pageTrustedTypes } from '@em/utils/env';
 import { warn } from '@em/utils/warn';
 
 /** The props of an element, before they are told apart. */
@@ -56,12 +57,19 @@ export const build = (
   } else {
     if (children.length > 0) warn('children are ignored when html is set');
     /**
-     * Replaces the content with parsed HTML.
+     * Replaces the content with parsed HTML. A non-empty string and a `TrustedHTML` go to `innerHTML` as they
+     * are; anything else clears the content with `trustedTypes.emptyHTML`, or with `''` where there is none,
+     * so that no string reaches the sink of a page that enforces Trusted Types. A refusal of the browser is not caught.
      *
      * @param value - The markup, or nothing.
      */
     const write = (value: unknown) => {
-      root.innerHTML = typeof value === 'string' ? value : '';
+      const trusted = pageTrustedTypes();
+      root.innerHTML = (
+        (typeof value === 'string' && value !== '') || trusted?.isHTML(value)
+          ? value
+          : (trusted?.emptyHTML ?? '')
+      ) as string;
     };
     if (isReactive(html)) bind(element, () => write(read(html)));
     else write(html);

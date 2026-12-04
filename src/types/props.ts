@@ -4,6 +4,20 @@ import type { Provision } from '@em/core/context';
 import type { ReadonlySignal, Signal } from '@em/signals/signals';
 import type { AttributeMap, GlobalAttributes } from '@em/types/attributes';
 
+declare global {
+  /**
+   * The Trusted Types markup type of the page. No `lib.dom.d.ts` declares it, so the package declares it empty:
+   * a project that loads `@types/trusted-types` (or a DOM typing that has it) merges its members into this
+   * interface, and only then does `html` accept it.
+   */
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- an empty global to be merged with the project's own `TrustedHTML` (shape C)
+  interface TrustedHTML {}
+}
+
+/** The markup type `html` accepts besides a string: the project's `TrustedHTML` when it has members, otherwise nothing. */
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- `{}` tests whether the global `TrustedHTML` has members
+type TrustedMarkup = {} extends TrustedHTML ? never : TrustedHTML;
+
 /** A tag name: any HTML tag (with autocompletion) or a custom element name. */
 export type TagName = keyof HTMLElementTagNameMap | (string & {});
 
@@ -145,7 +159,7 @@ export type Child =
  */
 interface ElementProps<E> {
   /** Raw HTML for the element. Use it only for trusted markup; children are ignored when it is set. */
-  html?: Reactive<string>;
+  html?: Reactive<string | TrustedMarkup>;
   /** Inline styles, camelCase keys: an object whose values may be reactive, or a signal or a function that returns such an object. */
   style?: { [P in keyof Styles]: Reactive<Styles[P]> } | Getter<Optional<Styles>>;
   /**

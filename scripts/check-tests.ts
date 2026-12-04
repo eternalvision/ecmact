@@ -19,6 +19,7 @@ const browserOnly = [
   'lifecycle.test.ts',
   'nesting.test.ts',
   'parse-warning.test.ts',
+  'trusted-html.test.ts',
 ];
 
 /**

@@ -8,6 +8,7 @@ import {
   type Component,
   type ComponentProps,
   type Props,
+  type Reactive,
 } from '@em';
 
 describe('Props', () => {
@@ -161,6 +162,39 @@ describe('ComponentProps', () => {
     em.Card({ href: '/' });
     // @ts-expect-error misspelled hook
     em.Card({ mountd: () => {} });
+    expect(true).toBe(true);
+  });
+});
+
+describe('Props: html', () => {
+  it('takes a string, nothing, and a signal or a function of them, on elements and components', () => {
+    tags.div({ html: '<b>x</b>' });
+    tags.div({ html: null });
+    tags.div({ html: false });
+    tags.div({ html: () => '<b>x</b>' });
+    tags.div({ html: signal<string | null>('<b>x</b>') });
+    em.Card({ html: '<b>x</b>' });
+    em.Card({ html: () => null });
+    expectTypeOf<Props['html']>().not.toBeNever();
+    expect(true).toBe(true);
+  });
+
+  it('rejects a number, a plain object and an array when the project has no Trusted Types typings (AC-02)', () => {
+    // @ts-expect-error a number is not markup
+    tags.div({ html: 1 });
+    // @ts-expect-error a plain object is not markup
+    tags.div({ html: { toString: () => '<b>x</b>' } });
+    // @ts-expect-error an array is not markup
+    tags.div({ html: ['<b>x</b>'] });
+    // @ts-expect-error a function of a number is not markup
+    tags.div({ html: () => 1 });
+    // @ts-expect-error a number is not markup on a component
+    em.Card({ html: 1 });
+    expect(true).toBe(true);
+  });
+
+  it('accepts only strings here: the repository has no Trusted Types typings (PL5)', () => {
+    expectTypeOf<Props['html']>().toEqualTypeOf<Reactive<string> | undefined>();
     expect(true).toBe(true);
   });
 });

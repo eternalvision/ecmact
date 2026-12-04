@@ -4,6 +4,19 @@
  * removed. Internal: not exported from the package.
  */
 
+/** The part of `trustedTypes` that the library uses. Declared here because no TypeScript library has the type. */
+export interface PageTrustedTypes {
+  /**
+   * Tells whether a value is a `TrustedHTML` of any realm of the page.
+   *
+   * @param value - The value to test.
+   * @returns `true` for a `TrustedHTML`.
+   */
+  isHTML(value: unknown): boolean;
+  /** The empty `TrustedHTML`, which clears an element on a page that enforces Trusted Types. */
+  emptyHTML?: unknown;
+}
+
 /**
  * Returns the document of the page.
  *
@@ -32,6 +45,14 @@ export const pageHTMLElement = (): typeof HTMLElement | undefined => globalThis.
  */
 export const pageCustomElementRegistry = (): typeof CustomElementRegistry | undefined =>
   globalThis.CustomElementRegistry;
+
+/**
+ * Returns the Trusted Types accessor of the page.
+ *
+ * @returns `trustedTypes`, or `undefined` where the browser has none (or there is no DOM).
+ */
+export const pageTrustedTypes = (): PageTrustedTypes | undefined =>
+  (globalThis as { trustedTypes?: PageTrustedTypes }).trustedTypes;
 
 /**
  * Leaves the page for a URL, as a link to another origin does.
