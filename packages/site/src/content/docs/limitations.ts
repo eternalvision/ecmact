@@ -77,7 +77,7 @@ export const page: DocPage = {
     ),
     callout(
       'note',
-      'ECMact is young. Browser support is any evergreen browser with Custom Elements v1 and Shadow DOM; constructable stylesheets are used when available. No polyfills are included. In CI the tests run in Chromium, Firefox and WebKit through Playwright, with the engine versions of the pinned Playwright version. Older versions, including the CSS nesting minimums of the Styled components section, are not checked by these tests.',
+      'ECMact is young. Browser support: the floor of 3.x is the set of Baseline widely available features at the release of 3.0.0. Calls made by the library itself use only that floor. Newer features, such as scoped custom element registries and Trusted Types, are used only where the browser has them, so the minimum browser does not rise within 3.x. Components and widgets need Custom Elements v1 and Shadow DOM; constructable stylesheets are used when available. The table of [Invoker attributes and `closedby`](/docs/limitations#invoker-attributes-and-closedby) gives the minimums of attributes that you write yourself; ECMact adds no check and no fallback for them. No polyfills are included. In CI the tests run in Chromium, Firefox and WebKit through Playwright, with the engine versions of the pinned Playwright version. Older versions, including the CSS nesting minimums of the Styled components section, are not checked by these tests.',
     ),
     h2('Invoker attributes and `closedby`'),
     p(

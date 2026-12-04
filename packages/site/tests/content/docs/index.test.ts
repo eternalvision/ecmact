@@ -96,6 +96,23 @@ describe('the link check of the guides (validatePage)', () => {
   });
 });
 
+describe('the browser support wording', () => {
+  const readme = readFileSync(resolve(import.meta.dirname, '../../../../../README.md'), 'utf8');
+
+  it('states the floor of 3.x and not "any evergreen browser", in the README and in both languages of the guides', () => {
+    const texts = [readme, JSON.stringify(docsFor('en')), JSON.stringify(docsFor('ru'))];
+    for (const text of texts) expect(text).not.toMatch(/evergreen|современн\S* браузер/i);
+    const guides = (['en', 'ru'] as const).flatMap((locale) =>
+      ['getting-started', 'limitations'].map((slug) => JSON.stringify(findDoc(slug, locale))),
+    );
+    for (const text of [readme, ...guides]) {
+      expect(text).toContain('Baseline widely available');
+      expect(text).toContain('Trusted Types');
+      expect(text).toContain('/docs/limitations#invoker-attributes-and-closedby');
+    }
+  });
+});
+
 describe('the README', () => {
   const readme = readFileSync(resolve(import.meta.dirname, '../../../../../README.md'), 'utf8');
   const prose = readme.replace(/^```[\s\S]*?^```/gm, '');

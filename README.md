@@ -111,7 +111,7 @@ Version 3.0 is the baseline. Within 3.x nothing that the documentation describes
 
 ## Browser support
 
-Any evergreen browser. Components and widgets use Custom Elements v1 and Shadow DOM, and styled components use native CSS nesting. No polyfills are included. The library tests run in Chromium, Firefox and WebKit through Playwright, headless, in CI. Details are in [Requirements](https://eternalvision.github.io/ecmact/docs/getting-started#requirements).
+The floor of 3.x is the set of Baseline widely available features at the release of 3.0.0. Calls made by the library itself use only that floor. Newer features, such as scoped custom element registries and Trusted Types, are used only where the browser has them, so the minimum browser does not rise within 3.x. Components and widgets use Custom Elements v1 and Shadow DOM, and styled components use native CSS nesting (Chrome 120, Safari 17.2, Firefox 117 and newer). The table of [Invoker attributes and `closedby`](https://eternalvision.github.io/ecmact/docs/limitations#invoker-attributes-and-closedby) gives the minimums of attributes that you write yourself; ECMact adds no check and no fallback for them. No polyfills are included. The library tests run in Chromium, Firefox and WebKit through Playwright, headless, in CI. Details are in [Requirements](https://eternalvision.github.io/ecmact/docs/getting-started#requirements).
 
 ## Limitations
 
