@@ -115,7 +115,7 @@ defineWidget(
     ),
     h2('Trusted Types and `html`'),
     p(
-      '`html` takes a string or a `TrustedHTML` value, plain, in a signal or in a function, on elements and on components. So does the `srcdoc` of an `iframe` (on main for 3.1.1, which is not released yet; in 3.1.0 it takes only strings). No `lib.dom.d.ts` has a type `TrustedHTML` (checked on TypeScript 5.0.4, 5.4.5, 5.9.3, 6.0.3, 7.0.2 and 7.1.0-beta). The only typings that exist are the package `@types/trusted-types`, so the declarations of ECMact add an empty global `interface TrustedHTML {}`, and `html` accepts that type only when your project gives it members. The package does.',
+      '`html` takes a string or a `TrustedHTML` value, plain, in a signal or in a function, on elements and on components. So does the `srcdoc` of an `iframe` (from 3.1.1; in 3.1.0 it takes only strings). No `lib.dom.d.ts` has a type `TrustedHTML` (checked on TypeScript 5.0.4, 5.4.5, 5.9.3, 6.0.3, 7.0.2 and 7.1.0-beta). The only typings that exist are the package `@types/trusted-types`, so the declarations of ECMact add an empty global `interface TrustedHTML {}`, and `html` accepts that type only when your project gives it members. The package does.',
     ),
     p(
       'To pass a `TrustedHTML` value, load the global of `@types/trusted-types`: add `"types": ["trusted-types"]` to `compilerOptions`, or put `/// <reference types="trusted-types" />` in one file of the project. TypeScript 5.x loads every installed `@types` package by itself (checked on 5.4.5 and 5.9.3), TypeScript 6 does not (checked on 6.0.3), so there the line is needed. On any version a `types` list that does not name the package leaves the global out.',
