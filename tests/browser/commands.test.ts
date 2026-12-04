@@ -2,6 +2,12 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { signal, tags } from '@em';
 import { mount } from '@em/utils/mount';
 
+/** The `command` event as the tests read it. */
+interface CommandEvent extends Event {
+  readonly command: string;
+  readonly source: Element | null;
+}
+
 afterEach(() => {
   document.body.replaceChildren();
 });
@@ -172,5 +178,22 @@ describe('the two traps', () => {
     host.attachShadow({ mode: 'open' }).append(button);
     button.click();
     expect(dialog.open).toBe(false);
+  });
+
+  it('retargets the source to the shadow host when the target is in the document, and gives null for a script event', () => {
+    const target = tags.div();
+    const host = tags.div();
+    mount(document.body, host, target);
+    const button = tags.button({ command: '--probe' });
+    host.attachShadow({ mode: 'open' }).append(button);
+    (button as unknown as { commandForElement: Element }).commandForElement = target;
+    const seen: (Element | null)[] = [];
+    target.addEventListener('command', (event) => seen.push((event as CommandEvent).source));
+    button.click();
+    expect(seen).toEqual([host]);
+    const Own = (
+      globalThis as unknown as { CommandEvent: new (type: string, init: object) => CommandEvent }
+    ).CommandEvent;
+    expect(new Own('command', { command: '--own' }).source).toBeNull();
   });
 });

@@ -241,8 +241,10 @@ const compile = (compiler: Compiler, fixture: string, lib: string[] | undefined)
     });
     return '';
   } catch (error) {
-    const output = error as { stdout?: string; stderr?: string };
-    return `${output.stdout ?? ''}${output.stderr ?? ''}`.trim();
+    const output = error as { stdout?: string; stderr?: string; status?: number; code?: string };
+    const text = `${output.stdout ?? ''}${output.stderr ?? ''}`.trim();
+    // A compiler that did not start (ENOENT) or died silently must not read as a pass.
+    return text === '' ? `tsc exited with ${output.status ?? output.code ?? 'no status'}` : text;
   }
 };
 
@@ -359,34 +361,47 @@ const report = (ok: boolean, text: string): boolean => {
 };
 
 /**
- * The self-test (US4 AC-02) on a copy of the declarations: the global `CommandEvent` fails on the
- * floor compiler, and a library name outside the list fails on the list. A check that cannot fail is
- * no check.
+ * The self-test (US4 AC-02) on a copy of the declarations. Every compiler must report a compile error
+ * for a known-broken declaration, so a compiler that does not run cannot pass. On the floor compiler
+ * the global `CommandEvent` also fails, and a library name outside the list fails on the list. A check
+ * that cannot fail is no check.
  *
  * @param work - The folder that holds the copies.
- * @param floorCompiler - The compiler of the floor, with its project.
- * @returns Whether both probes failed as they must.
+ * @param compilers - Every compiler of the check, the floor first.
+ * @returns Whether every probe failed as it must.
  */
-const selfTest = (work: string, floorCompiler: Compiler): boolean => {
-  const copy = join(work, 'self-test');
-  cpSync(floorCompiler.project, copy, { recursive: true });
-  const dist = join(copy, 'node_modules/ecmact/dist');
-  const probe = { version: floorCompiler.version, project: copy, projectWith: copy };
+const selfTest = (work: string, compilers: Compiler[]): boolean => {
+  let ok = true;
+  for (const [index, compiler] of compilers.entries()) {
+    const copy = join(work, `self-test-${index}`);
+    cpSync(compiler.project, copy, { recursive: true });
+    const dist = join(copy, 'node_modules/ecmact/dist');
+    const probe = { version: compiler.version, project: copy, projectWith: copy };
 
-  appendFileSync(join(dist, 'index.d.ts'), '\nexport type SelfTestProbe = CommandEvent;\n');
-  const messages = compile(probe, 'legacy-3-0.ts', undefined);
-  const commandEvent = messages.includes("Cannot find name 'CommandEvent'");
+    appendFileSync(join(dist, 'index.d.ts'), '\nexport type SelfTestBroken = SelfTestMissing;\n');
+    const broken = compile(probe, 'legacy-3-0.ts', undefined);
+    ok =
+      report(
+        broken.includes("Cannot find name 'SelfTestMissing'"),
+        `self-test: a broken declaration fails on ${compiler.version}`,
+      ) && ok;
 
-  appendFileSync(join(dist, 'index.d.ts'), '\nexport type SelfTestMap = Map<string, string>;\n');
-  const { extra } = compareNames(dist);
-  const outside = extra.includes('Map');
-
-  return (
-    report(
-      commandEvent,
-      `self-test: CommandEvent in a copy of the declarations fails on ${floorCompiler.version}`,
-    ) && report(outside, 'self-test: a library name outside the list fails on the list')
-  );
+    if (index > 0) continue;
+    appendFileSync(join(dist, 'index.d.ts'), '\nexport type SelfTestProbe = CommandEvent;\n');
+    const commandEvent = compile(probe, 'legacy-3-0.ts', undefined).includes(
+      "Cannot find name 'CommandEvent'",
+    );
+    appendFileSync(join(dist, 'index.d.ts'), '\nexport type SelfTestMap = Map<string, string>;\n');
+    const outside = compareNames(dist).extra.includes('Map');
+    ok =
+      report(
+        commandEvent,
+        `self-test: CommandEvent in a copy of the declarations fails on ${compiler.version}`,
+      ) &&
+      report(outside, 'self-test: a library name outside the list fails on the list') &&
+      ok;
+  }
+  return ok;
 };
 
 /**
@@ -422,9 +437,8 @@ const main = (): boolean => {
       }
     }
 
-    const floorCompiler = compilers[0];
-    if (floorCompiler === undefined) throw new CheckError('no compiler was installed');
-    ok = selfTest(work, floorCompiler) && ok;
+    if (compilers[0] === undefined) throw new CheckError('no compiler was installed');
+    ok = selfTest(work, compilers) && ok;
 
     console.log(
       `\n${ok ? 'the declarations compile for every consumer' : 'the consumer check failed'} (${((Date.now() - started) / 1000).toFixed(1)} s)`,
