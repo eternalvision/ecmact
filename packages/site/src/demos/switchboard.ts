@@ -174,7 +174,7 @@ const exchange: Record<string, Ring> = {
 /**
  * Makes the exchange: a function with the shape of `fetch` that answers the four lines. It is passed to
  * `createHttp`, so the example needs no network and every call ends the same way on every run. Like the real
- * `fetch` it stops when its signal aborts.
+ * `fetch` it stops when its signal aborts during the call.
  *
  * @param trail - Where it writes what happened on each attempt, by line.
  * @returns The `fetch` of the exchange.
@@ -188,7 +188,6 @@ const makeExchange =
       const history = trail[path] as string[];
       const { after, status } = (exchange[path] as Ring)(history.length + 1);
       const cut = () => reject(new DOMException('The plug was pulled', 'AbortError'));
-      if (signal.aborted) return cut();
       const timer = setTimeout(() => {
         history.push(status === null ? 'failed' : String(status));
         if (status === null) return reject(new TypeError('Failed to fetch'));
