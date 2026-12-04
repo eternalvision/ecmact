@@ -96,6 +96,20 @@ describe('the link check of the guides (validatePage)', () => {
   });
 });
 
+describe('the browser support wording', () => {
+  const readme = readFileSync(resolve(import.meta.dirname, '../../../../../README.md'), 'utf8');
+
+  it('states the floor of 3.x and not "any evergreen browser", in the README and in both languages of the guides', () => {
+    const texts = [readme, JSON.stringify(docsFor('en')), JSON.stringify(docsFor('ru'))];
+    for (const text of texts) expect(text).not.toMatch(/evergreen|современный браузер/i);
+    expect(readme).toContain('Baseline widely available features at the release of 3.0.0');
+    expect(JSON.stringify(findDoc('getting-started', 'en'))).toContain(
+      'Baseline widely available features at the release of 3.0.0',
+    );
+    expect(JSON.stringify(findDoc('limitations', 'ru'))).toContain('Baseline widely available');
+  });
+});
+
 describe('the README', () => {
   const readme = readFileSync(resolve(import.meta.dirname, '../../../../../README.md'), 'utf8');
   const prose = readme.replace(/^```[\s\S]*?^```/gm, '');
