@@ -19,7 +19,7 @@
   ],
   "scripts": {
     "build": "vite build",
-    "typecheck": "tsc && npm run typecheck --workspaces --if-present",
+    "typecheck": "tsc && tsc -p tsconfig.node.json && npm run typecheck --workspaces --if-present",
     "test": "npm run test:structure && npm run test:dom && npm run test:browsers && npm run test --workspaces --if-present",
     "test:ci": "npm run test:structure && npm run test:dom && npm run test --workspaces --if-present",
     "test:dom": "vitest run --project dom --coverage",

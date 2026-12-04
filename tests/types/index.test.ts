@@ -32,4 +32,14 @@ describe('types', () => {
     expectTypeOf<SheetState>().toHaveProperty('ownSheet');
     expect(true).toBe(true);
   });
+
+  it('pins the lib of the type check to ES2022 and keeps the Node types out', () => {
+    // never called: the lines only have to fail to compile, or the pin is gone
+    expectTypeOf(() => {
+      // @ts-expect-error toSorted is ES2023
+      [3, 1].toSorted();
+      // @ts-expect-error DisposableStack is ESNext
+      return new DisposableStack();
+    }).toBeFunction();
+  });
 });
