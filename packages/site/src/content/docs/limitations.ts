@@ -78,6 +78,34 @@ export const page: DocPage = {
       'note',
       'ECMact is young. Browser support is any evergreen browser with Custom Elements v1 and Shadow DOM; constructable stylesheets are used when available. No polyfills are included. In CI the tests run in Chromium, Firefox and WebKit through Playwright, with the engine versions of the pinned Playwright version. Older versions, including the CSS nesting minimums of the Styled components section, are not checked by these tests.',
     ),
+    h2('Invoker attributes and `closedby`'),
+    p(
+      '`command`, `commandfor` and `closedby` are written as plain attributes: ECMact adds no check, no warning and no fallback for them. A browser that does not know an attribute ignores it, so a button with `commandfor` does nothing there. See [Elements and components](/docs/components#invoker-commands) for the checks and the fallback.',
+    ),
+    table(
+      ['Feature', 'Chrome', 'Firefox', 'Safari', 'Source'],
+      [
+        '`command`, `commandfor`',
+        '135',
+        '144',
+        '26.2',
+        'Compat data; Baseline newly available since 2025-12-12 (web-features)',
+      ],
+      ['The `request-close` command', '139', '144', '26.2', 'Compat data'],
+      [
+        '`closedby`',
+        '134',
+        '141',
+        '27.3',
+        'Compat data; web-features lists no Safari for it, so it is not Baseline',
+      ],
+    ),
+    ul(
+      '**Sources.** The version numbers come from `mdn/browser-compat-data` 8.1.12 and `web-platform-dx/web-features` (both branch `main`), read on 2026-12-03. The MDN reference pages were not read.',
+      '**Safari and `closedby`.** The compat data names Safari 27.3 for `closedby`, and web-features lists no Safari for it. Whether Safari 27.3 is released is not verified. The WebKit build of Playwright has features that a released Safari may lack, so a green WebKit run says nothing about Safari.',
+      '**What was measured.** On 2026-12-03 the attributes were probed in the engines of Playwright 1.65.1, headless on macOS: Chromium 159.0.8154.6, Firefox 159.0 and WebKit 27.2. All three run the six commands, a custom command, `oncommand` and `closedby` through `tags`. The `composed` flag of the `command` event is `true` in Chromium and `false` in Firefox and WebKit, so ECMact does not promise it.',
+      '**Not verified.** Released browsers, iOS and Android: the probe ran only in the three engines above.',
+    ),
     h2('Next step'),
     p(
       'If ECMact fits, start with [Getting started](/docs/getting-started). If you are still choosing, read the [comparison](/docs/comparison) with other libraries.',

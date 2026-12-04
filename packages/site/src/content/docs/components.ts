@@ -84,7 +84,10 @@ mount(
         '`style`',
         'Inline styles with camelCase keys. A number is a length in pixels. See [Styling](/docs/styling).',
       ],
-      ['`html`', 'Trusted markup for the content of the element.'],
+      [
+        '`html`',
+        'Markup for the content of the element: a string, or a `TrustedHTML` value. See the [security model](/docs/security).',
+      ],
       ['`ref`', 'A function called once with the element, right after it is built.'],
       [
         '`bind`',
@@ -100,7 +103,7 @@ mount(
     ),
     callout(
       'note',
-      'An element with `html` ignores its children, with a warning. `html` uses `innerHTML` and does not sanitize, see the [security model](/docs/security).',
+      'An element with `html` ignores its children, with a warning. `html` uses `innerHTML` and does not sanitize, see the [security model](/docs/security). On a page that enforces Trusted Types it takes a `TrustedHTML` value, see [Trusted Types](/docs/security#trusted-types).',
     ),
     h3('Attributes'),
     p(
@@ -341,6 +344,95 @@ mount(root, tags.p('Appended after the heading'));
     callout(
       'warning',
       'Use `mount` for the top of the tree, not `parent.append(...)`. Two things are resolved when elements enter the document: [context](/docs/context) lookups made in reactive functions, and the styles of [styled components](/docs/styled). The library does that when elements arrive through `mount`, an `em` component, `each`, a reactive region or a [widget](/docs/widgets). A plain `append` does not trigger it.',
+    ),
+    h2('Invoker commands'),
+    p(
+      'A button can open and close a dialog, and show and hide a popover, without a click handler: `command` names the action and `commandfor` is the id of the target. The browser does the work. ECMact only writes the attributes, as for any other, and adds no code for them, no feature check and no fallback; the props are typed, see [TypeScript](/docs/typescript). `closedby` on a `dialog` says what closes it: `any` (a close request or a click outside), `closerequest` (a close request only, such as Esc) or `none`. The example opens a modal dialog and closes it with a button.',
+    ),
+    code(
+      'ts',
+      `
+import { mount, tags } from 'ecmact';
+
+const { button, dialog, h2, p } = tags;
+
+mount(
+  '#app',
+  button({ command: 'show-modal', commandfor: 'settings' }, 'Open settings'),
+  dialog(
+    { id: 'settings', closedby: 'closerequest' },
+    h2('Settings'),
+    p('Esc closes this dialog.'),
+    button({ command: 'close', commandfor: 'settings' }, 'Close'),
+  ),
+);
+`,
+      'src/main.ts',
+    ),
+    ul(
+      '**Keywords.** `show-modal`, `close` and `request-close` act on a dialog, `show-popover`, `hide-popover` and `toggle-popover` on an element with `popover="auto"`. `request-close` fires a `cancel` event first. Keywords are matched without regard to case.',
+      '**A custom command.** A value that starts with `--` does nothing except fire a `command` event at the target. The event has `command` and `source` (the button), can be cancelled and does not bubble. Listen with the `oncommand` prop. The browsers differ in whether the event is `composed`, so do not depend on it.',
+      '**A built-in command.** The `command` event fires before the action, and `preventDefault()` in a listener on the target stops it.',
+      '**Nothing happens, and nothing throws,** when the value is unknown or empty, when the target is missing or when the button is disabled.',
+      '**Reactive.** `command` and `commandfor` take a signal or a function. After it changes, the next click runs the new command on the new target; `null` removes the attribute and the click does nothing.',
+    ),
+    code(
+      'ts',
+      `
+import { mount, tags } from 'ecmact';
+
+const { button, div } = tags;
+
+mount(
+  '#app',
+  button({ command: '--refresh', commandfor: 'panel' }, 'Refresh'),
+  div({
+    id: 'panel',
+    oncommand: (event) => console.log(event.command, event.source?.localName),
+  }),
+);
+`,
+      'src/main.ts',
+    ),
+    ul(
+      "**Trap, a button in a form.** A button in a form with no `type` neither submits the form nor runs the command. Write `type: 'button'` and the command runs.",
+      '**Trap, shadow roots.** `commandfor` finds its target in the same tree as the button. Inside one shadow root it works; from a button in a shadow root to an element of the document it does nothing.',
+    ),
+    code(
+      'ts',
+      `
+import { tags } from 'ecmact';
+
+const { button, dialog, form } = tags;
+
+export const page = form(
+  button({ type: 'button', command: 'show-modal', commandfor: 'help' }, 'Help'),
+  dialog({ id: 'help' }, 'Help text'),
+);
+`,
+    ),
+    p(
+      "A browser that does not have the feature ignores the attributes, and the button does nothing: [Limitations](/docs/limitations#invoker-attributes-and-closedby) lists the versions. Check for it where the button matters and give a click handler as the fallback; `'closedBy' in HTMLDialogElement.prototype` is the check for `closedby`, and its fallback is your own click handler on the dialog.",
+    ),
+    code(
+      'ts',
+      `
+import { mount, tags } from 'ecmact';
+
+const { button, dialog } = tags;
+
+const settings = dialog({ id: 'settings' }, 'Settings');
+
+const opener = button(
+  'command' in HTMLButtonElement.prototype
+    ? { command: 'show-modal', commandfor: 'settings' }
+    : { onclick: () => settings.showModal() },
+  'Open settings',
+);
+
+mount('#app', opener, settings);
+`,
+      'src/main.ts',
     ),
     h2('Next step'),
     p(
