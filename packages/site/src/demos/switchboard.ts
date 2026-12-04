@@ -188,7 +188,6 @@ const makeExchange =
       const history = trail[path] as string[];
       const { after, status } = (exchange[path] as Ring)(history.length + 1);
       const cut = () => reject(new DOMException('The plug was pulled', 'AbortError'));
-      if (signal.aborted) return cut();
       const timer = setTimeout(() => {
         history.push(status === null ? 'failed' : String(status));
         if (status === null) return reject(new TypeError('Failed to fetch'));

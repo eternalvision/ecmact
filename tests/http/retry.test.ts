@@ -108,4 +108,63 @@ describe('withRetry', () => {
     expect(await second).toBe('ok');
     vi.useRealTimers();
   });
+
+  it('ends a pause at once when the signal aborts, and makes no further attempt (AC-01)', async () => {
+    vi.useFakeTimers();
+    try {
+      const controller = new AbortController();
+      const attempt = flaky([failure('ERR_NETWORK')]);
+      const pending = withRetry(
+        { signal: controller.signal, retry: { retries: 2, delay: 1000 } },
+        attempt,
+      );
+      const settled = expect(pending).rejects.toMatchObject({ code: 'ERR_CANCELED' });
+      await vi.advanceTimersByTimeAsync(10);
+      expect(vi.getTimerCount()).toBe(1);
+      controller.abort();
+      await settled;
+      expect(vi.getTimerCount()).toBe(0);
+      await vi.advanceTimersByTimeAsync(5000);
+      expect(attempt).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('starts no pause and no attempt for a signal that is already aborted (AC-02)', async () => {
+    vi.useFakeTimers();
+    try {
+      const controller = new AbortController();
+      controller.abort();
+      const attempt = flaky([failure('ERR_NETWORK')]);
+      await expect(
+        withRetry({ signal: controller.signal, retry: { retries: 2, delay: 1000 } }, attempt),
+      ).rejects.toMatchObject({ code: 'ERR_CANCELED' });
+      expect(vi.getTimerCount()).toBe(0);
+      expect(attempt).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('keeps the pause and takes its listener off when the signal does not abort (AC-03)', async () => {
+    vi.useFakeTimers();
+    try {
+      const controller = new AbortController();
+      const remove = vi.spyOn(controller.signal, 'removeEventListener');
+      const attempt = flaky([failure('ERR_NETWORK')]);
+      const pending = withRetry(
+        { signal: controller.signal, retry: { retries: 1, delay: 50 } },
+        attempt,
+      );
+      await vi.advanceTimersByTimeAsync(49);
+      expect(attempt).toHaveBeenCalledTimes(1);
+      await vi.advanceTimersByTimeAsync(1);
+      expect(await pending).toBe('ok');
+      expect(remove).toHaveBeenCalledWith('abort', expect.any(Function));
+      expect(vi.getTimerCount()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
