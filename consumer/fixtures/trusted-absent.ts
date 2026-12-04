@@ -15,3 +15,9 @@ div({ html: 1 });
 div({ html: { toString: () => '<b>x</b>' } });
 // @ts-expect-error an array is not markup
 div({ html: ['<b>x</b>'] });
+
+export const frame = tags.iframe({ srcdoc: '<b>x</b>' });
+export const frameReactive = tags.iframe({ srcdoc: () => '<b>x</b>' });
+export const frameOff = tags.iframe({ srcdoc: null });
+// @ts-expect-error a number is not markup
+tags.iframe({ srcdoc: 1 });

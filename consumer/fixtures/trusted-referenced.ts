@@ -10,3 +10,4 @@ const { div } = tags;
 
 export const text = div({ html: '<b>x</b>' });
 export const fromClass = div({ html: sanitized });
+export const frameFromClass = tags.iframe({ srcdoc: sanitized });

@@ -1,7 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createContext, signal } from '@em';
 import { applyProperties, applyProps } from '@em/render/props';
+import * as env from '@em/utils/env';
 import { resetWarnings } from '@em/utils/warn';
+
+vi.mock('@em/utils/env', { spy: true });
 
 let spy: ReturnType<typeof vi.spyOn>;
 
@@ -11,6 +14,7 @@ beforeEach(() => {
 
 afterEach(() => {
   spy.mockRestore();
+  vi.mocked(env.pageTrustedTypes).mockRestore();
   resetWarnings();
 });
 
@@ -273,5 +277,114 @@ describe('applyProperties', () => {
     input.value = 'kept';
     applyProperties(input, {});
     expect(input.value).toBe('kept');
+  });
+});
+
+/** A stand-in for a `TrustedHTML`: only the accessor below recognises it. */
+class FakeTrustedHTML {
+  /** The markup it stands for. */
+  readonly markup: string;
+
+  /**
+   * Makes the stand-in.
+   *
+   * @param markup - The markup.
+   */
+  constructor(markup: string) {
+    this.markup = markup;
+  }
+
+  /**
+   * Gives the markup, as a real `TrustedHTML` does.
+   *
+   * @returns The markup.
+   */
+  toString() {
+    return this.markup;
+  }
+}
+
+describe('applyProps: srcdoc with Trusted Types', () => {
+  const empty = new FakeTrustedHTML('');
+
+  /**
+   * Makes an iframe whose `setAttribute` is a spy, so that the test sees the value that reaches the sink.
+   *
+   * @param props - The props.
+   * @param tag - The tag.
+   * @returns What `setAttribute` received for `srcdoc`, in order.
+   */
+  const received = (props: Record<string, unknown>, tag = 'iframe') => {
+    const element = document.createElement(tag);
+    const values: unknown[] = [];
+    const original = element.setAttribute.bind(element);
+    element.setAttribute = (key: string, value: unknown) => {
+      if (key === 'srcdoc') values.push(value);
+      original(key, value as string);
+    };
+    applyProps(element, props);
+    return { values, element };
+  };
+
+  beforeEach(() => {
+    vi.mocked(env.pageTrustedTypes).mockReturnValue({
+      isHTML: (value) => value instanceof FakeTrustedHTML,
+      emptyHTML: empty,
+    });
+  });
+
+  it('hands a TrustedHTML to the attribute as the object', () => {
+    const value = new FakeTrustedHTML('<b>x</b>');
+    expect(received({ srcdoc: value }).values[0]).toBe(value);
+  });
+
+  it('follows a signal and a function that change between TrustedHTML, a string and nothing', () => {
+    const first = new FakeTrustedHTML('<i>a</i>');
+    const second = new FakeTrustedHTML('<b>b</b>');
+    const srcdoc = signal<FakeTrustedHTML | string | null>(first);
+    const fromSignal = received({ srcdoc });
+    expect(fromSignal.values[0]).toBe(first);
+    srcdoc.value = second;
+    expect(fromSignal.values[1]).toBe(second);
+    srcdoc.value = null;
+    expect(fromSignal.element.hasAttribute('srcdoc')).toBe(false);
+    expect(received({ srcdoc: () => second }).values[0]).toBe(second);
+  });
+
+  it('writes emptyHTML for an empty string, as the object', () => {
+    expect(received({ srcdoc: '' }).values[0]).toBe(empty);
+    expect(received({ srcdoc: () => '' }).values[0]).toBe(empty);
+  });
+
+  it('removes the attribute for false, null and undefined', () => {
+    for (const srcdoc of [false, null, undefined]) {
+      expect(received({ srcdoc }).element.hasAttribute('srcdoc')).toBe(false);
+    }
+  });
+
+  it('writes a non-empty string as a string', () => {
+    expect(received({ srcdoc: '<b>x</b>' }).values).toEqual(['<b>x</b>']);
+  });
+
+  it('writes the empty string as a string where the accessor has no emptyHTML', () => {
+    vi.mocked(env.pageTrustedTypes).mockReturnValue({ isHTML: () => false });
+    expect(received({ srcdoc: '' }).values).toEqual(['']);
+  });
+
+  it('writes strings as before where there are no Trusted Types', () => {
+    vi.mocked(env.pageTrustedTypes).mockReturnValue(undefined);
+    expect(received({ srcdoc: '' }).values).toEqual(['']);
+    expect(received({ srcdoc: '<b>x</b>' }).values).toEqual(['<b>x</b>']);
+    expect(
+      received({ srcdoc: new FakeTrustedHTML('<b>x</b>') }).element.hasAttribute('srcdoc'),
+    ).toBe(false);
+  });
+
+  it('leaves the srcdoc of another tag as it was', () => {
+    const value = new FakeTrustedHTML('<b>x</b>');
+    const other = received({ srcdoc: value }, 'x-frame');
+    expect(other.values).toEqual([]);
+    expect(other.element.hasAttribute('srcdoc')).toBe(false);
+    expect(received({ srcdoc: '' }, 'x-frame').values).toEqual(['']);
   });
 });
