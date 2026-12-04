@@ -94,7 +94,7 @@ describe('switchboard example', () => {
     jack('Crackly').click();
     await vi.advanceTimersByTimeAsync(250);
     jack('Crackly').click();
-    await vi.advanceTimersByTimeAsync(2000);
+    await vi.advanceTimersByTimeAsync(0);
     expect(lamp('Crackly')).toBe('line cut');
     expect(lines()).toEqual(['GET /line/3 ... ERR_CANCELED, nothing retried.']);
   });
