@@ -277,3 +277,26 @@ describe('build: html without Trusted Types', () => {
     expect(template.content.childNodes).toHaveLength(0);
   });
 });
+
+describe('build: html where trustedTypes has no isHTML (the tinyfill, a clobbered name)', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('behaves as 3.0: an empty element, nothing throws, for an element, a shadow root and a template', () => {
+    for (const stub of [{ createPolicy: () => ({}) }, document.createElement('a')]) {
+      vi.stubGlobal('trustedTypes', stub);
+      for (const value of [null, '', 7]) {
+        expect(createElement('div', [{ html: value }]).childNodes).toHaveLength(0);
+        const host = document.createElement('div');
+        const root = host.attachShadow({ mode: 'open' });
+        root.innerHTML = '<i>old</i>';
+        expect(() => build(host, root, { html: value }, [])).not.toThrow();
+        expect(root.childNodes).toHaveLength(0);
+        const template = createElement('template', [{ html: value }]) as HTMLTemplateElement;
+        expect(template.content.childNodes).toHaveLength(0);
+      }
+      expect(createElement('div', [{ html: '<b>x</b>' }]).innerHTML).toBe('<b>x</b>');
+    }
+  });
+});

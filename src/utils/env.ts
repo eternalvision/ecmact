@@ -49,10 +49,14 @@ export const pageCustomElementRegistry = (): typeof CustomElementRegistry | unde
 /**
  * Returns the Trusted Types accessor of the page.
  *
- * @returns `trustedTypes`, or `undefined` where the browser has none (or there is no DOM).
+ * @returns `trustedTypes`, or `undefined` where the browser has none, where there is no DOM, or where the
+ * name holds something without a callable `isHTML` (the W3C tinyfill, which has only `createPolicy`, or an
+ * element that clobbers the name): there Trusted Types are missing, as in 3.0.
  */
-export const pageTrustedTypes = (): PageTrustedTypes | undefined =>
-  (globalThis as { trustedTypes?: PageTrustedTypes }).trustedTypes;
+export const pageTrustedTypes = (): PageTrustedTypes | undefined => {
+  const trusted = (globalThis as { trustedTypes?: PageTrustedTypes }).trustedTypes;
+  return typeof trusted?.isHTML === 'function' ? trusted : undefined;
+};
 
 /**
  * Leaves the page for a URL, as a link to another origin does.

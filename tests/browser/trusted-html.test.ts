@@ -128,10 +128,27 @@ describe('html with a real policy on a page that does not enforce', () => {
   });
 });
 
+describe('html where trustedTypes has no isHTML, on a page that does not enforce', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('behaves as 3.0: null, "" and a number give an empty element, a shadow root and a template', () => {
+    vi.stubGlobal('trustedTypes', { createPolicy: () => ({}) });
+    for (const value of [null, '', 7 as unknown as string]) {
+      expect(tags.div({ html: value }).childNodes).toHaveLength(0);
+      expect(em.Card({ html: value }).shadowRoot!.childNodes).toHaveLength(0);
+      expect(tags.template({ html: value }).content.childNodes).toHaveLength(0);
+    }
+    expect(tags.div({ html: '<b>x</b>' }).innerHTML).toBe('<b>x</b>');
+  });
+});
+
 describe('html on a page that enforces Trusted Types', () => {
   it('renders a TrustedHTML in an element (AC-03)', async () => {
     const { doc } = await enforcingFrame();
     const element = onEnforcingPage(doc, () => tags.div({ html: markup('<b>x</b>') }));
+    expect(element.ownerDocument).toBe(doc);
     expect(element.innerHTML).toBe('<b>x</b>');
   });
 
@@ -146,6 +163,7 @@ describe('html on a page that enforces Trusted Types', () => {
     const { doc } = await enforcingFrame();
     for (const value of [null, '']) {
       const element = onEnforcingPage(doc, () => tags.div({ html: value }));
+      expect(element.ownerDocument).toBe(doc);
       expect(element.childNodes).toHaveLength(0);
     }
   });
@@ -154,6 +172,7 @@ describe('html on a page that enforces Trusted Types', () => {
     const { doc } = await enforcingFrame();
     for (const value of [{ toString: () => '<b>x</b>' }, 7]) {
       const element = onEnforcingPage(doc, () => tags.div({ html: value as unknown as string }));
+      expect(element.ownerDocument).toBe(doc);
       expect(element.childNodes).toHaveLength(0);
     }
   });

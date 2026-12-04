@@ -57,6 +57,15 @@ describe('pageTrustedTypes', () => {
     expect(pageTrustedTypes()).toBeUndefined();
   });
 
+  it('returns undefined for an object without a callable isHTML: the tinyfill and a clobbered name', () => {
+    vi.stubGlobal('trustedTypes', { createPolicy: () => ({}) });
+    expect(pageTrustedTypes()).toBeUndefined();
+    vi.stubGlobal('trustedTypes', document.createElement('a'));
+    expect(pageTrustedTypes()).toBeUndefined();
+    vi.stubGlobal('trustedTypes', { isHTML: true });
+    expect(pageTrustedTypes()).toBeUndefined();
+  });
+
   it('returns what the engine has, and nothing where it has nothing', () => {
     vi.unstubAllGlobals();
     const real = (globalThis as { trustedTypes?: PageTrustedTypes }).trustedTypes;
