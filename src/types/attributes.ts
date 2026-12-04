@@ -19,6 +19,16 @@ type Referrer =
 type CrossOrigin = 'anonymous' | 'use-credentials' | '';
 /** The browsing context to open a link in: one of the keywords, or the name of a frame. */
 type Target = '_self' | '_blank' | '_parent' | '_top' | (string & {});
+/** The action of a `command` on a button: one of the keywords of the HTML Standard, or a custom command that starts with two hyphens. */
+type Command =
+  | 'show-modal'
+  | 'close'
+  | 'request-close'
+  | 'show-popover'
+  | 'hide-popover'
+  | 'toggle-popover'
+  | `--${string}`;
+
 /** The values of the `preload` attribute of media elements. */
 type Preload = 'none' | 'metadata' | 'auto' | '';
 
@@ -229,6 +239,10 @@ export interface AttributeMap {
     formenctype?: string;
     popovertarget?: string;
     popovertargetaction?: 'show' | 'hide' | 'toggle';
+    /** The action the button runs on the element named by `commandfor`; a custom command starts with `--` and arrives as the `command` event. */
+    command?: Command;
+    /** The id of the element the button's `command` is sent to, looked up in the tree of the button. */
+    commandfor?: string;
   };
   /** The attributes of `<form>`, a form. */
   form: {
@@ -390,7 +404,11 @@ export interface AttributeMap {
   /** The attributes of `<details>`, a disclosure widget. */
   details: { open?: boolean; name?: string };
   /** The attributes of `<dialog>`, a dialog box. */
-  dialog: { open?: boolean };
+  dialog: {
+    open?: boolean;
+    /** What closes the dialog besides its own buttons: `any` (a click outside or the close key), `closerequest` (the close key) or `none`. */
+    closedby?: 'any' | 'closerequest' | 'none';
+  };
   /** The attributes of `<blockquote>`, a block quotation. */
   blockquote: { cite?: string };
   /** The attributes of `<q>`, an inline quotation. */
