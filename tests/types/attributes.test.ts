@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
-import { tags } from '@em';
+import { signal, styled, tags, type Props } from '@em';
 import type { AttributeMap, GlobalAttributes } from '@em/types';
 
 describe('AttributeMap', () => {
@@ -49,6 +49,67 @@ describe('GlobalAttributes', () => {
     tags.div({ id: 'x', class: 'y', hidden: true, popover: 'auto', autofocus: true });
     tags.div({ 'data-id': 1, 'aria-label': 'z', enterkeyhint: 'go' });
     expectTypeOf<GlobalAttributes['dir']>().toEqualTypeOf<'ltr' | 'rtl' | 'auto' | undefined>();
+    expect(true).toBe(true);
+  });
+});
+
+describe('command, commandfor and closedby', () => {
+  const keywords = [
+    'show-modal',
+    'close',
+    'request-close',
+    'show-popover',
+    'hide-popover',
+    'toggle-popover',
+  ] as const;
+
+  it('accepts the six keywords and custom commands on a button, as a value, a signal and a function', () => {
+    for (const command of keywords) tags.button({ command, commandfor: 'dialog' });
+    tags.button({ command: '--anything', commandfor: 'x' });
+    tags.button({ command: signal('show-modal' as const), commandfor: signal('a') });
+    tags.button({ command: () => '--custom' as const, commandfor: () => 'b' });
+    tags.button({ command: null, commandfor: false });
+    expect(true).toBe(true);
+  });
+
+  it('accepts the three keywords of closedby on a dialog', () => {
+    tags.dialog({ closedby: 'any' });
+    tags.dialog({ closedby: 'closerequest' });
+    tags.dialog({ closedby: signal('none' as const) });
+    tags.dialog({ closedby: null });
+    expect(true).toBe(true);
+  });
+
+  it('is accepted by styled.button and Props<button>', () => {
+    const Opener = styled.button`
+      color: red;
+    `;
+    Opener({ command: 'show-modal', commandfor: 'd' });
+    const props: Props<'button'> = { command: '--x', commandfor: 'd' };
+    const dialog: Props<'dialog'> = { closedby: 'any' };
+    expect([props, dialog]).toHaveLength(2);
+  });
+
+  it('rejects wrong values and other tags', () => {
+    // @ts-expect-error a typo in the keyword
+    tags.button({ command: 'show-modl' });
+    const text = 'show-modal' as string;
+    // @ts-expect-error a plain string is not a command
+    tags.button({ command: text });
+    // @ts-expect-error commandfor is an id, not a number
+    tags.button({ commandfor: 5 });
+    // @ts-expect-error commandfor is an id, not an element
+    tags.button({ commandfor: document.body });
+    // @ts-expect-error command is a button attribute
+    tags.input({ command: 'close' });
+    // @ts-expect-error commandfor is a button attribute
+    tags.div({ commandfor: 'x' });
+    // @ts-expect-error unknown keyword
+    tags.dialog({ closedby: 'outside' });
+    // @ts-expect-error a boolean is not a keyword
+    tags.dialog({ closedby: true });
+    // @ts-expect-error closedby is a dialog attribute
+    tags.div({ closedby: 'any' });
     expect(true).toBe(true);
   });
 });

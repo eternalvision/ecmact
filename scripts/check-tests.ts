@@ -12,6 +12,7 @@ const browserDir = 'browser';
 /** The closed list of browser-only test files (B07): a new name needs a decision of the owner. */
 const browserOnly = [
   'adopted-sheets.test.ts',
+  'commands.test.ts',
   'copies.test.ts',
   'focus.test.ts',
   'forms.test.ts',

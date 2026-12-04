@@ -89,15 +89,28 @@ export interface EventHandlerOptions<E extends Event = Event> {
   once?: boolean;
 }
 
-/** An `on<event>` handler prop for every DOM event, typed with the right event. */
+/** The `command` event, which a button sends to the element named by its `commandfor`. Typed here because the DOM typings of TypeScript before 6.0 do not know it. */
+interface CommandEvent extends Event {
+  /** The command of the button: a keyword of the HTML Standard or a custom one that starts with `--`. */
+  readonly command: string;
+  /** The button that sent the command, or `null` when it is not reachable from the target (for example, across a shadow root). */
+  readonly source: Element | null;
+}
+
+/**
+ * A handler prop of one event: a function, a function with listener options, or nothing.
+ *
+ * @template E - The event type.
+ */
+type EventHandler<E extends Event> =
+  ((event: E) => void) | EventHandlerOptions<E> | false | null | undefined;
+
+/** An `on<event>` handler prop for every DOM event, typed with the right event, and `oncommand` typed the same on every TypeScript version. */
 type EventHandlers = {
-  [E in keyof HTMLElementEventMap as `on${E}`]?:
-    | ((event: HTMLElementEventMap[E]) => void)
-    | EventHandlerOptions<HTMLElementEventMap[E]>
-    | false
-    | null
-    | undefined;
-};
+  [E in Exclude<keyof HTMLElementEventMap, 'command'> as `on${E}`]?: EventHandler<
+    HTMLElementEventMap[E]
+  >;
+} & { oncommand?: EventHandler<CommandEvent> };
 
 /**
  * The attributes of a tag: the table entry for known tags, any for custom tags, none beyond the global ones for other standard tags.

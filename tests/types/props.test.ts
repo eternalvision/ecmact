@@ -23,6 +23,32 @@ describe('Props', () => {
     expect(true).toBe(true);
   });
 
+  it('types oncommand with its own event on every tag and on components', () => {
+    tags.button({
+      oncommand: (event) => {
+        expectTypeOf(event.command).toEqualTypeOf<string>();
+        expectTypeOf(event.source).toEqualTypeOf<Element | null>();
+        expectTypeOf(event).toExtend<Event>();
+      },
+    });
+    tags.dialog({ oncommand: (event) => event.command });
+    tags.div({ oncommand: { handler: (event) => event.source, once: true } });
+    tags['x-widget']({ oncommand: (event) => event.command });
+    em.Card({ oncommand: (event) => expectTypeOf(event.command).toEqualTypeOf<string>() });
+    tags.div({ oncommand: false });
+    tags.div({ oncommand: null });
+    expectTypeOf<ComponentProps>().toHaveProperty('oncommand');
+    expect(true).toBe(true);
+  });
+
+  it('keeps a handler typed with Event compiling, and rejects what is not a handler', () => {
+    tags.div({ oncommand: (event: Event) => event.type });
+    tags.div({ oncommand: { handler: (event: Event) => event.type } });
+    // @ts-expect-error a string is not a handler
+    tags.div({ oncommand: 'x' });
+    expect(true).toBe(true);
+  });
+
   it('rejects unknown events on standard tags', () => {
     // @ts-expect-error misspelled event
     tags.div({ onclik: () => {} });
