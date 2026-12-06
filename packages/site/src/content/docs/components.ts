@@ -51,9 +51,11 @@ mount('#app', card);
       ],
     ),
     p(
-      'A reactive child may return text, a node, a list or nothing. For a condition, return the element or `null`.',
+      'A reactive child may return text, a node, a list or nothing. For conditional rendering, return the element or `null`.',
     ),
-    p('A button that shows and hides a paragraph, and a signal written into the last paragraph:'),
+    p(
+      'A button that shows and hides a paragraph, and the signal `unread` written into the last paragraph:',
+    ),
     code(
       'ts',
       `
@@ -87,7 +89,7 @@ mount(
       ],
       [
         '`style`',
-        'Inline styles with camelCase keys. A number is a length in pixels. See [Styling](/docs/styling).',
+        'Inline styles with camelCase keys. A number is a length in pixels, except for properties that take plain numbers, such as `opacity`, and for custom properties. See [Styling](/docs/styling).',
       ],
       [
         '`html`',
@@ -211,7 +213,7 @@ mount('#app', search, area);
       'src/main.ts',
     ),
     p(
-      'The console shows the field value after each key press, `submit` on Enter and `deltaY` on a scroll. Only the first click on the area logs `first click only`.',
+      'The console shows the field value on each change of the text, `submit` on Enter and the `deltaY` of each wheel turn over the area. Only the first click on the area logs `first click only`.',
     ),
     h2('Refs'),
     p(
@@ -287,7 +289,7 @@ mount('#app', card);
       '**Props.** Attributes, `class`, `style`, listeners and `ref` apply to the custom element itself.',
       '**Component props.** `css`, `shadow`, `mounted` and `unmounted` are described in [Styling](/docs/styling) and [Lifecycle](/docs/lifecycle). `field`, `name` and `disabled` are described in [Forms](/docs/forms).',
       '**One copy per page.** In 3.0.1 and earlier, a second copy of ECMact on the same page that defines a component with the same name throws a `TypeError` (#50). It is fixed in 3.0.2, and the fix needs 3.0.2 in each copy: with the first copy at 3.0.2 and the second at 3.0.1, the second still throws the `TypeError`.',
-      '**Scoped registries.** Chromium 159, Firefox 159 and WebKit 27.2 of the Playwright used by the tests of ECMact have scoped custom element registries. There the second copy defines the name in a registry of its own, and both copies render. A browser without them throws an error that names the tag and the cause.',
+      '**Scoped registries.** Chromium 159, Firefox 159 and WebKit 27.2 of the Playwright used by the tests of ECMact have scoped custom element registries. There the second copy defines the name in a registry of its own, and both copies render. In a browser without them, the second copy throws an error that names the tag and the cause.',
       '**A prefix per copy.** In 3.0.1 or earlier, give each copy its own `prefix` with `configure`. It applies to names of one word, such as `em.Card`. A name of two words ignores the prefix, so rename it. The internal `router-outlet` cannot be renamed, so the prefix does not help for it.',
       '**What stays limited in the second copy.** Markup from `innerHTML` or the `html` prop, `tags["two-card"]` and `document.createElement` resolve through the page registry. They give the element of the first copy, also inside a shadow root of the second copy, and such an element is not filled and renders empty. `customElements.get(name)` returns the class of the first copy, and CSS selectors and `querySelector` match the elements of both copies.',
     ),
@@ -303,7 +305,7 @@ mount('#app', card);
       'Press **↓** on **Opening drone**. The song moves below **Harbour lights**.',
       "Press `-5` four times. The bar reads `SET 26' · CURFEW 25' · OVER BY 1'`.",
     ),
-    p('The same list in its smallest form:'),
+    p('A keyed list in its smallest form:'),
     code(
       'ts',
       `
@@ -376,7 +378,7 @@ mount(root, tags.p('Appended after the heading'));
     ),
     callout(
       'warning',
-      'Use `mount` for the top of the tree, not `parent.append(...)`. Two things are resolved when elements enter the document: [context](/docs/context) lookups made in reactive functions, and the styles of [styled components](/docs/styled). The library does that when elements arrive through `mount`, an `em` component, `each`, a reactive region or a [widget](/docs/widgets). A plain `append` does not trigger it.',
+      'Use `mount` for the top of the tree, not `parent.append(...)`. Two things are resolved when elements enter the document: [context](/docs/context) lookups made in reactive functions, and the styles of [styled components](/docs/styled). The library does that when elements arrive through `mount`, an `em` component, `each`, a reactive region or a [widget](/docs/widgets). A plain `append` triggers it only when the appended tree holds an `em` component or a widget.',
     ),
     h2('Invoker commands'),
     p(
@@ -414,7 +416,7 @@ mount(
       '**Keywords.** `show-modal`, `close` and `request-close` act on a dialog. `show-popover`, `hide-popover` and `toggle-popover` act on a popover element (any `popover` value). `request-close` fires a `cancel` event first. Keywords are matched without regard to case.',
       '**A custom command.** A value that starts with `--` only fires a `command` event at the target. The event has `command` and `source` (the button), can be cancelled and does not bubble. Listen with the `oncommand` prop. The browsers differ in whether the event is `composed`, so do not depend on it.',
       '**A built-in command.** The `command` event fires before the action, and `preventDefault()` in a listener on the target stops it.',
-      '**No effect.** Nothing happens, and nothing throws, when the value is unknown or empty, when the target is missing or when the button is disabled.',
+      '**When nothing happens.** The click does nothing and throws nothing when the value is unknown or empty, when the target is missing or when the button is disabled.',
       '**Reactive.** `command` and `commandfor` take a signal or a function. After a change, the next click runs the new command on the new target. `null` removes the attribute, and the click does nothing.',
     ),
     p('A custom command and a listener on the target:'),
@@ -445,15 +447,18 @@ mount(
     code(
       'ts',
       `
-import { tags } from 'ecmact';
+import { mount, tags } from 'ecmact';
 
 const { button, dialog, form } = tags;
 
-export const page = form(
+const page = form(
   button({ type: 'button', command: 'show-modal', commandfor: 'help' }, 'Help'),
   dialog({ id: 'help' }, 'Help text'),
 );
+
+mount('#app', page);
 `,
+      'src/main.ts',
     ),
     p(
       'A browser without the feature ignores the attributes, and the button does nothing: [Limitations](/docs/limitations#invoker-attributes-and-closedby) lists the versions.',
@@ -484,7 +489,7 @@ mount('#app', opener, settings);
     ),
     h2('Next step'),
     p(
-      'Make the values change in [Signals](/docs/signals), then style the result in [Styling](/docs/styling). The [setlist](/examples#setlist) shows a keyed list in a larger example.',
+      'Make the values change in [Signals](/docs/signals). The [setlist](/examples#setlist) shows a keyed list in a larger example.',
     ),
   ],
 };
