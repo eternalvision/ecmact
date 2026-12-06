@@ -1,7 +1,7 @@
 import { callout, code, h2, p, table, ul } from '@site/content/builders';
 import type { DocPage } from '@site/content/types';
 
-/** Lifecycle hooks, how long elements follow signals, error handling and development warnings. */
+/** Lifecycle hooks, how long elements stay subscribed to signals, error handling and development warnings. */
 export const page: DocPage = {
   slug: 'lifecycle',
   title: 'Lifecycle and errors',
@@ -10,19 +10,20 @@ export const page: DocPage = {
   group: 'Core',
   blocks: [
     p(
-      'You will make a component start a timer when it joins the page and stop it when it leaves, and send the errors of its listeners and hooks to one place. In the example below a clock ticks every second, is removed after five seconds, stops ticking and logs a line. A component made with `em` has two hooks for this. They are props, so they are declared next to the rest of the component, and each one receives the component itself. Plain elements made with `tags` have no hooks.',
+      'A component made with `em` has two hooks, `mounted` and `unmounted`. They are props, so they sit next to the rest of the component, and each receives the component itself. Plain elements made with `tags` have no hooks.',
     ),
     table(
       ['Hook', 'When it runs'],
       [
         '`mounted(host)`',
-        'Every time the component is connected to a document. May return a cleanup function.',
+        'Every time the component is connected to a document. It may return a cleanup function.',
       ],
       [
         '`unmounted(host)`',
-        'Every time it is disconnected, after the cleanup that `mounted` returned.',
+        'Every time the component is disconnected, after the cleanup that `mounted` returned.',
       ],
     ),
+    p('A clock that starts a timer on mount, stops it on unmount and logs a line:'),
     code(
       'ts',
       `
@@ -49,10 +50,14 @@ setTimeout(() => clock.remove(), 5000);
 `,
       'src/main.ts',
     ),
+    p(
+      'The clock ticks every second. After five seconds it is removed: the timer stops, and the console shows `the clock left the page`.',
+    ),
     h2('Effects and resources clean up themselves'),
     p(
-      'An `effect` or a [resource](/docs/data) created inside `mounted` is stopped when the component is disconnected. You do not return anything for them. Return a cleanup only for what the library does not know about: timers, observers, listeners on `window`. In this file the tab title follows the counter while the component is on the page, and nothing is left to clean up.',
+      'An `effect` or a [resource](/docs/data) created inside `mounted` stops when the component is disconnected, so `mounted` returns nothing for them. A cleanup function is needed only for what the library does not know about: timers, observers and listeners on `window`.',
     ),
+    p('A component whose effect writes the tab title from a counter:'),
     code(
       'ts',
       `
@@ -77,21 +82,34 @@ mount('#app', inbox);
 `,
       'src/main.ts',
     ),
+    p('The tab title reads `0 unread` and goes up with each click on **New message**.'),
     p('The `render` function of a [widget](/docs/widgets) works the same way.'),
     h2('Leaving and coming back'),
     ul(
-      'A component that leaves the document stops following signals, together with everything inside it. When it comes back, its reactive children and props run once to catch up, and `mounted` runs again.',
-      'A component that is moved is disconnected and connected at once. The cleanup, `unmounted` and `mounted` run, and it keeps following signals in between.',
-      'The nodes that a reactive child or `each` takes out of the page stop following signals too.',
+      'A component that leaves the document is unsubscribed from its signals, together with everything inside it.',
+      'When it comes back, its reactive children and props run once to catch up, and `mounted` runs again.',
+      'A component that is moved is disconnected and connected at once. The cleanup, `unmounted` and `mounted` run, and the component stays subscribed in between.',
+      'The nodes that a reactive child or `each` takes out of the page are unsubscribed too.',
     ),
     callout(
       'warning',
-      'A plain element that you take out of the document by hand, with `element.remove()` for example, keeps following its signals: it still updates, and the signals keep it in memory. To take a part of the page out, return it from a reactive child, such as `() => (open.value ? panel : null)`, or put it inside a component.',
+      'A plain element taken out of the document by hand, for example with `element.remove()`, stays subscribed to its signals: it still updates, and the signals keep it in memory. To take a part of the page out, return it from a reactive child, such as `() => (open.value ? panel : null)`, or put it inside a component.',
     ),
     h2('Handling errors'),
     p(
-      'The goal is that a failing listener or hook does not break the page and does not disappear. An error thrown by an event listener or by a hook goes to the nearest `error` prop: the one on the element itself or on an element above it, across shadow roots. `error` works on any element. If there is none, the error goes to `configure({ onError })`. With no handler at all the error is rethrown, exactly as if there were no error handling.',
+      'A failing listener or hook does not break the page and does not disappear. An error thrown by an event listener or a hook goes to the nearest `error` prop. The lookup starts at the element itself and goes up through the elements above it, across shadow roots. `error` works on any element. Without one, the error goes to `configure({ onError })`. With no handler at all, the error is rethrown, as if there were no error handling.',
     ),
+    p(
+      'The handler receives the error and `{ element, phase, event }`: the element with the listener or the component with the hook, the phase and, for the `event` phase, the event name. The phase says where the error comes from:',
+    ),
+    table(
+      ['Phase', 'Source'],
+      ['`event`', 'A listener passed as an `on<event>` prop.'],
+      ['`mounted`', 'The `mounted` hook.'],
+      ['`cleanup`', 'The function that `mounted` returned.'],
+      ['`unmounted`', 'The `unmounted` hook.'],
+    ),
+    p('A global handler, a handler on a section and a button that throws:'),
     code(
       'ts',
       `
@@ -121,30 +139,23 @@ mount(
       'src/main.ts',
     ),
     p(
-      'Click "Break" and the section handler logs `event click` and the error, while `onError` stays silent, because a handler closer to the element wins. The handler receives the error and `{ element, phase, event }`: the element with the listener or the component with the hook, the phase, and the event name for the `event` phase.',
-    ),
-    table(
-      ['Phase', 'Source'],
-      ['`event`', 'A listener passed as an `on<event>` prop.'],
-      ['`mounted`', 'The `mounted` hook.'],
-      ['`cleanup`', 'The function that `mounted` returned.'],
-      ['`unmounted`', 'The `unmounted` hook.'],
+      'A click on **Break** makes the section handler log `event click` and the error. The global `onError` stays silent, because the handler closest to the element wins.',
     ),
     ul(
       'A handled error does not stop later steps: `unmounted` still runs after a failing cleanup.',
       'If the handler throws, that error propagates.',
-    ),
-    callout(
-      'warning',
-      'An error in `cleanup` or `unmounted` goes to the nearest `error` handler that was in place while the component was in the document, also after `remove()`. When a component is moved to another parent, `cleanup` and `unmounted` use the handler of the old place and `mounted` uses the one of the new place. In 3.0.1 and earlier an `error` handler on an ancestor does not receive these two phases after `remove()`: they go to `configure({ onError })` or are rethrown, so put the handler on the component itself. In 3.0.1 a move to another parent sends both phases to the handler of the new place. This is fixed in 3.0.2 (#64).',
+      'An error in `cleanup` or `unmounted` goes to the nearest `error` handler that was in place while the component was in the document, also after `remove()`.',
+      'When a component is moved to another parent, `cleanup` and `unmounted` use the handler of the old place, and `mounted` uses the handler of the new place.',
+      'In 3.0.1 and earlier, an `error` handler on an ancestor does not receive these two phases after `remove()`. They go to `configure({ onError })` or are rethrown, so put the handler on the component itself.',
+      'In 3.0.1, a move to another parent sends both phases to the handler of the new place. Both problems are fixed in 3.0.2 (#64).',
     ),
     callout(
       'note',
-      'Only these synchronous errors are caught. A rejected promise of an `async` handler is not seen: handle it inside the handler. An error in a reactive child or prop, or in `ref`, is not passed to the handler either: it is thrown where the element is created, or from the write to the signal that made the function run again.',
+      'Only these synchronous errors are caught. A rejected promise of an `async` handler is not seen, so handle it inside the handler. An error in a reactive child or prop, or in `ref`, is not passed to the handler either. It is thrown where the element is created, or from the write to the signal that made the function run again.',
     ),
     h2('Warnings'),
     p(
-      'The library warns in the console with `console.warn` about usage that is almost certainly a mistake. Each distinct message is logged once, and every message starts with `ecmact: `. These are all of them; `x` stands for the name or the value in question.',
+      'ECMact writes a warning with `console.warn` for usage that is almost certainly a mistake. Each distinct message is logged once, and every message starts with `ecmact: `. The table lists all of them; `x` stands for the name or the value in question.',
     ),
     table(
       ['Message', 'Cause'],
@@ -179,11 +190,12 @@ mount(
       ],
     ),
     p(
-      '`undefined`, `null` and `false` never warn: they are the normal way to switch a prop off (`disabled: isBusy && true`, `onclick: enabled ? handler : undefined`). Turn the warnings off with `configure({ warnings: false })`, for example in production builds.',
+      '`undefined`, `null` and `false` never warn: they switch a prop off (`disabled: isBusy && true`, `onclick: enabled ? handler : undefined`).',
     ),
+    p('`configure({ warnings: false })` turns the warnings off, for example in production builds.'),
     h2('Next step'),
     p(
-      'Open the [darkroom trays](/examples#darkroom) example, where every hook leaves a line in a log, or read [Data](/docs/data) for resources that stop with their component and [Widgets](/docs/widgets) for the same automatic cleanup in the `render` of a custom element.',
+      'Open the [darkroom trays](/examples#darkroom) example, where every hook leaves a line in a log.',
     ),
   ],
 };

@@ -9,7 +9,10 @@ export const page: DocPage = {
   group: 'Core',
   blocks: [
     p(
-      'You will offer one value, an accent color, to a whole subtree without passing it through props, and see every reader below follow it. In the example below the paragraph shows the color and the button changes it. Context hands a value to the elements below a provider. Any element can provide, through the `provide` prop, and anything below it can read the value with `use`. It works through a bubbling DOM event, so it needs no registration and crosses the Shadow DOM boundary.',
+      'A context hands a value to the elements below a provider: any element provides it through the `provide` prop, and any element below reads it with `use`. The lookup is a bubbling DOM event, so it needs no registration and crosses the Shadow DOM boundary.',
+    ),
+    p(
+      'An accent color for a subtree, where the paragraph reads the color and the button changes it:',
     ),
     code(
       'ts',
@@ -33,16 +36,23 @@ mount(
 `,
       'src/main.ts',
     ),
+    p('The paragraph text is blue. When the button is pressed, it turns pink.'),
     h2('Creating and providing'),
     ul(
-      '`createContext<T>(name)` makes a context. The name is for debugging: two contexts with the same name are still different contexts.',
-      '`createContext(name, fallback)` makes one with a fallback value. `use` then never returns `undefined`.',
+      '`createContext<T>(name)` makes a context. The name is for debugging: two contexts with the same name are different contexts.',
+      '`createContext(name, fallback)` makes a context with a fallback value. `use` then never returns `undefined`.',
       '`Context.provide(value)` pairs the context with a value. Pass the result, or a list of them, to the `provide` prop of any element.',
-      'The nearest provider wins, so a nested one overrides an outer one for its subtree. An element does not receive what it provides itself.',
+      'The nearest provider wins, so a nested one overrides an outer one for its subtree.',
+      'An element does not receive what it provides itself.',
     ),
     h2('Reading'),
+    ul(
+      'Inside a reactive child or prop, call `use()` without arguments. The lookup starts from the element that the function belongs to.',
+      'Anywhere else, pass the node to start from.',
+      'Outside a reactive function, `use()` without a node throws a `TypeError`.',
+    ),
     p(
-      'Inside a reactive function, a child or a prop, call `use()` without arguments: the lookup starts from the element that the function belongs to. Anywhere else, pass the node to start from. Without a node and outside a reactive function, `use()` throws.',
+      'A panel that reads the locale in a hook and in its text, and a paragraph with no provider above it:',
     ),
     code(
       'ts',
@@ -63,19 +73,19 @@ mount('#app', section({ provide: Locale.provide('cs') }, panel), p(() => Locale.
       'src/main.ts',
     ),
     p(
-      'The first paragraph shows `cs`, and the console gets `mounted with cs`. The last one has no provider above it and shows the fallback, `en`.',
+      'The first paragraph reads `Locale: cs`, and the console shows `mounted with cs`. The last paragraph has no provider above it and shows the fallback, `en`.',
     ),
     callout(
       'note',
-      'A reactive function usually runs for the first time before its element is in the tree, so `use()` finds no provider yet and returns the fallback or `undefined`. The function runs again when the element enters the document. That needs the tree to be put into the page with `mount`, see [Mounting](/docs/components).',
+      'A reactive function usually runs for the first time before its element is in the tree. Then `use()` finds no provider and returns the fallback or `undefined`. The function runs again once the library puts the element into the document, as `mount` does. A plain `append` may not, see [Mounting](/docs/components#mounting).',
     ),
     h2('Reactive values'),
     p(
-      'The provided value itself is fixed. To make a context reactive, provide a **signal**, as the first example does: readers follow the signal. [Themes](/docs/styled#themes) work that way.',
+      'The provided value itself is fixed. To make a context reactive, provide a **signal**, as the first example does. The functions that read the signal run again when it changes.',
     ),
     h2('Next step'),
     p(
-      'Open the [lighting plot](/examples#gels), where nested zones of a stage each put a gel in front of their lamps, or read how [themes](/docs/styled#themes) are built on context.',
+      'Open the [lighting plot](/examples#gels), where nested zones of a stage each put a gel in front of their lamps, or read [Themes](/docs/styled#themes), which are built on context.',
     ),
   ],
 };

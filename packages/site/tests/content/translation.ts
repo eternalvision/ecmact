@@ -136,8 +136,13 @@ export const factProblems = (original: string, translated: string): string[] => 
 export const rewritten = new Set<string>([
   'comparison',
   'components',
+  'context',
+  'forms',
   'getting-started',
+  'lifecycle',
   'signals',
+  'styled',
+  'styling',
 ]);
 
 /**

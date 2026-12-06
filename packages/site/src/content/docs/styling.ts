@@ -1,4 +1,4 @@
-import { callout, code, h2, p, table, ul } from '@site/content/builders';
+import { code, h2, ol, p, table, ul } from '@site/content/builders';
 import type { DocPage } from '@site/content/types';
 
 /** Inline styles, classes, scoped stylesheets, shared stylesheets and Tailwind CSS. */
@@ -10,15 +10,19 @@ export const page: DocPage = {
   group: 'Core',
   blocks: [
     p(
-      'You will style an element from signals with the `style` and `class` props, give a component a stylesheet of its own and make Tailwind utilities work inside shadow roots. The examples are whole files of a project made as in [Getting started](/docs/getting-started): replace `src/main.ts` with the example, add the CSS where an example says so, save, and the page shows the result.',
+      'The examples titled `src/main.ts` are whole files for a project made as in [Getting started](/docs/getting-started). Replace the file with the example, add the CSS where an example says so, and save: the page shows the result.',
     ),
     p(
-      'An element made with `tags` is an ordinary element of the page, so the CSS of the page styles it. On top of that there are the `style` and `class` props, a scoped stylesheet for every `em` component, and [styled components](/docs/styled).',
+      'An element made with `tags` is an ordinary element of the page, so the CSS of the page styles it.',
     ),
     h2('The style prop'),
     p(
-      '`style` takes an object with camelCase keys. A number is a length in pixels, so `{ width: 240 }` is `240px`. Properties that take plain numbers, such as `opacity`, `zIndex`, `flex`, `flexGrow`, `lineHeight`, `fontWeight`, `order` and `aspectRatio`, keep the number as it is. `false`, `null` and `undefined` remove a property.',
+      '`style` takes an object with camelCase keys. A number is a length in pixels, so `{ width: 240 }` is `240px`. Properties that take plain numbers, such as `opacity`, `zIndex`, `flex`, `flexGrow`, `lineHeight`, `fontWeight`, `order` and `aspectRatio`, keep the number as it is. `false`, `null` and `undefined` remove a property. A custom property such as `"--gap"` works as a key too, and a number there stays a plain number.',
     ),
+    p(
+      'Each value may be a signal or a function, and then only that property is rewritten. The whole object may be a signal or a function too.',
+    ),
+    p('A slider that sets the width of a box, with the height at half of it:'),
     code(
       'ts',
       `
@@ -45,18 +49,14 @@ mount(
       'src/main.ts',
     ),
     p(
-      'Drag the slider: the teal box changes its width, and its height stays half of the width. Only those two properties are written again.',
-    ),
-    p(
-      'Each value may be a signal or a function, and then only that property is rewritten. The whole object may be a signal or a function too.',
-    ),
-    callout(
-      'note',
-      'A custom property such as `"--gap"` works as a key too, and a number stays a plain number there.',
+      'When the slider moves, the teal box changes its width, and its height stays half of the width. Only those two properties are written again.',
     ),
     h2('The class prop'),
     p(
       '`class` takes text, a list, or an object whose keys are class names and whose values switch them on. Empty items of a list are left out. Signals and functions may stand anywhere in it.',
+    ),
+    p(
+      'Four rows whose classes are given as text, as a list, as an object of switches and by a function:',
     ),
     code(
       'ts',
@@ -84,9 +84,7 @@ mount(
 `,
       'src/main.ts',
     ),
-    p(
-      'Add the rules to the end of `src/styles.css`. The page is not inside a shadow root, so its CSS applies. The second row turns crimson. Click the third row: it and the fourth row are crossed out together, because both read the same signal.',
-    ),
+    p('Add the rules to the end of `src/styles.css`:'),
     code(
       'css',
       `
@@ -100,10 +98,18 @@ mount(
 `,
       'src/styles.css, excerpt',
     ),
+    ol(
+      'Save both files. The second row is crimson, because its list gives it the class `urgent`.',
+      'Click the third row. It and the fourth row are crossed out together, because both read the signal `done`.',
+    ),
     h2('The css of a component'),
     p(
-      'A component made with `em` keeps its children in a shadow root. The CSS of the page does not reach inside, and the styles of the component do not leak out. The `css` prop is the stylesheet of that shadow root: its selectors match the children directly, and `:host` is the component itself. It may be a signal or a function.',
+      'A component made with `em` keeps its children in a shadow root: the CSS of the page does not reach inside, and the styles of the component do not leak out. The `css` prop is the stylesheet of that shadow root. Its selectors match the children directly, and `:host` is the component itself. The prop may be a signal or a function.',
     ),
+    p(
+      'The stylesheet is a constructable stylesheet where the browser has them and a `<style>` element otherwise.',
+    ),
+    p('A toolbar with two buttons and a stylesheet of its own:'),
     code(
       'ts',
       `
@@ -133,12 +139,16 @@ mount('#app', toolbar);
       'src/main.ts',
     ),
     p(
-      'The two buttons get the padding, the colour and the rounded corners from the `css` of the toolbar, and a `button` rule in the CSS of the page does not change them. The stylesheet is a constructable stylesheet where the browser has them and a `<style>` element otherwise.',
+      'The two buttons get their padding, color and rounded corners from the `css` of the toolbar. A `button` rule in the CSS of the page does not change them.',
     ),
     h2('Shared stylesheets'),
-    p(
-      'Styles that every component needs, such as a reset, go into `configure({ styles })`. Strings are turned into one sheet that the shadow roots of all components and [widgets](/docs/widgets) share. Sheets can also be `CSSStyleSheet` objects. Call `configure` before the first component is created. A new `styles` list replaces the one set before. The starter does this in `src/setup.ts`, with `src/reset.css`.',
+    p('Styles that every component needs, such as a reset, go into `configure({ styles })`.'),
+    ul(
+      'Each string becomes a stylesheet of its own, and the shadow roots of all components and [widgets](/docs/widgets) share it.',
+      'A `CSSStyleSheet` object is shared as it is.',
+      'A new `styles` list replaces the one set before.',
     ),
+    p('The starter does this in `src/setup.ts`, with `src/reset.css`:'),
     code(
       'ts',
       `
@@ -151,8 +161,9 @@ configure({ styles: [reset] });
     ),
     h2('Custom properties cross the boundary'),
     p(
-      'CSS custom properties inherit into a shadow root. That makes them the theming mechanism: a component reads `var(--accent, #1665e0)` and the page sets `--accent` on any ancestor. This is how [widgets](/docs/widgets) are themed from outside.',
+      'CSS custom properties inherit into a shadow root, so they theme a component from outside. The component reads `var(--accent, #1665e0)`, and the page sets `--accent` on any ancestor. [Widgets](/docs/widgets) are themed this way.',
     ),
+    p('A badge whose background comes from `--accent`:'),
     code(
       'ts',
       `
@@ -170,16 +181,20 @@ mount('#app', badge);
 `,
       'src/main.ts',
     ),
-    p(
-      'The badge is blue. Add `#app { --accent: tomato; }` to `src/styles.css` and it turns tomato, although its own stylesheet never mentions that colour.',
+    ol(
+      'Save the file. The badge is blue, the fallback in `var(--accent, #1665e0)`.',
+      'Add `#app { --accent: tomato; }` to `src/styles.css`. The badge turns tomato, although its own stylesheet never mentions that color.',
     ),
     h2('Tailwind CSS'),
     p(
-      'Elements made with `tags` in the page take Tailwind utilities as any other markup does. Inside a shadow root the utilities do nothing, because the CSS of the page does not reach there. There are two ways to use them in components. A project made with `npm create ecmact@latest my-app -- --tailwind` already has the second one: its `src/setup.ts` shares `src/tailwind.css`, which `@tailwindcss/vite` builds, with every shadow root.',
+      'Elements made with `tags` in the page take Tailwind utilities as any other markup does. Inside a shadow root the utilities do nothing, because the CSS of the page does not reach there. Components get them in one of two ways:',
     ),
     ul(
       '**Light DOM.** Create components with `shadow: false`, or call `configure({ shadow: false })`, and load Tailwind in the page as usual.',
-      '**Shared stylesheet.** Build Tailwind to a CSS file (the excerpt below calls it `src/tailwind.out.css`) and pass it as a shared stylesheet. Utilities, theme values and variants then work inside every shadow root.',
+      '**Shared stylesheet.** Build Tailwind to a CSS file and pass it as a shared stylesheet. Utilities, theme values and variants then work inside every shadow root.',
+    ),
+    p(
+      'A component whose button takes Tailwind utilities from a shared stylesheet built to `src/tailwind.out.css`:',
     ),
     code(
       'ts',
@@ -199,14 +214,21 @@ mount('#app', actions);
 `,
       'src/main.ts, excerpt',
     ),
-    callout(
-      'note',
-      'Tailwind 4 registers custom properties with `@property`, which browsers only honor in the document. ECMact copies the `@property` rules of a shared stylesheet into the document once, in a `<style data-ecmact="properties">` element in `document.head`, so `border`, `shadow-*`, `ring-*` and transforms work.',
+    p(
+      'Tailwind 4 registers custom properties with `@property`, which browsers honor only in the document. ECMact copies the `@property` rules of a shared stylesheet into the document once, in a `<style data-ecmact="properties">` element in `document.head`. That makes `border`, `shadow-*`, `ring-*` and transforms work.',
+    ),
+    p(
+      'A project made with `npm create ecmact@latest my-app -- --tailwind` already uses the second way: its `src/setup.ts` shares `src/tailwind.css`, which `@tailwindcss/vite` builds, with every shadow root.',
     ),
     h2('Light DOM'),
-    p(
-      '`shadow: false` renders the children into the component itself. The CSS of the page applies, and labels and ids work across components. The hooks still run. The `css` prop is ignored without a shadow root, with a warning. The choice is made when the component is created and cannot be changed afterwards.',
+    p('`shadow: false` renders the children into the component itself.'),
+    ul(
+      'The CSS of the page applies, and labels and ids work across components.',
+      'The hooks still run.',
+      'The `css` prop is ignored without a shadow root, with a warning.',
+      'The choice is made when the component is created and cannot be changed afterwards.',
     ),
+    p('Two notices, with `shadow: false` as the default and `shadow: true` on the second:'),
     code(
       'ts',
       `
@@ -224,12 +246,13 @@ mount('#app', plain, isolated);
       'src/main.ts',
     ),
     p(
-      'The first notice takes the CSS of the page, and the second one keeps a shadow root and its own teal text.',
+      'The first notice takes the CSS of the page, and the second keeps its shadow root and its own teal text.',
     ),
     h2('Global configuration'),
     p(
-      '`configure(options)` sets application-wide defaults. Options are merged between calls, so a call changes only the options it names. This excerpt sets three of them: put it where the app starts, before the first component is created.',
+      '`configure(options)` sets application-wide defaults. Options are merged between calls, so a call changes only the options it names.',
     ),
+    p('An excerpt that sets three options, placed where the app starts:'),
     code(
       'ts',
       `
@@ -256,7 +279,7 @@ configure({
         '`prefix`',
         '`string`',
         "`'em'`",
-        'The prefix of the element of a component whose name is one word, see [Elements and components](/docs/components#components).',
+        'The prefix of the element of a component with a one-word name, see [Elements and components](/docs/components#components).',
       ],
       [
         '`styles`',
@@ -278,11 +301,11 @@ configure({
       ],
     ),
     p(
-      'Configuration is read when an element is created. `shadow`, `prefix` and `styles` do not update what already exists, so call `configure` first; `onError` and `warnings` are read each time an error or a warning happens. There is no configuration file: ECMact has no build step of its own, so a file would have nothing to read it.',
+      'Configuration is read when an element is created. `shadow`, `prefix` and `styles` do not update what already exists, so call `configure` before the first component is created. `onError` and `warnings` are read each time an error or a warning happens. There is no configuration file: ECMact has no build step of its own that could read one.',
     ),
     h2('Next step'),
     p(
-      'Write CSS in tagged templates, with themes and animations, in [Styled components](/docs/styled), or theme a custom element from outside through custom properties in [Widgets](/docs/widgets).',
+      'Continue with [Styled components](/docs/styled) to write CSS in tagged templates, with themes and animations.',
     ),
   ],
 };
