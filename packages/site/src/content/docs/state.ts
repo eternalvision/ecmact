@@ -14,9 +14,9 @@ export const page: DocPage = {
     ),
     demo('fieldbook'),
     ol(
-      'Press `+` next to a bird, or type a name into the `another bird` field and press `write it down`. The tally marks grow, and the line at the bottom ends with `Written in pencil: reload the page and it stays.`',
+      'Press `+` next to a bird, or type a name into the `another bird` field and press **write it down**. The tally marks grow, and the line at the bottom ends with `Written in pencil: reload the page and it stays.`',
       'Reload the page. The counts are still there, and the line at the bottom still says `Written in pencil`.',
-      'Press `tear out the page`. The first page is back with Wren 7, Curlew 2 and Heron 1, the storage is cleared, and the line at the bottom reads `10 seen so far. Add a sighting, then reload the page.`',
+      'Press **tear out the page**. The first page is back with Wren 7, Curlew 2 and Heron 1, the storage is cleared, and the line at the bottom reads `10 seen so far. Add a sighting, then reload the page.`',
     ),
     p(
       '`createStore(initial, actions, options)` makes a store from its initial values and the actions that change them. Both become properties of the store: `counter.count` reads a value and `counter.inc()` calls an action. Types are inferred from the two arguments.',
@@ -48,7 +48,7 @@ mount(
       'src/main.ts',
     ),
     p(
-      'The first button counts, `Reset` goes back to 0, `Double` doubles the count, and the paragraph says whether it is even or odd.',
+      'The first button counts, **Reset** goes back to 0, **Double** doubles the count, and the paragraph says whether it is even or odd.',
     ),
     ul(
       'A reactive function, an effect or a computed value that reads a field is subscribed to that field only. A change of `step` does not run a function that read `count` again.',
@@ -87,9 +87,7 @@ mount(
         'Present when the store is persisted. See [Persistence and DevTools](/docs/state#persistence-and-devtools).',
       ],
     ),
-    p(
-      '`select` makes a signal of a value that is not one field. `watch` reacts to a change outside the markup.',
-    ),
+    p('`watch` reacts to a change outside the markup.'),
     p(
       "A cart store with a total and a list of titles made by `select`, and a watcher of the item count. This complete file is not an entry point: import it from `src/main.ts` with `import './cart';` to run it:",
     ),
@@ -175,7 +173,7 @@ export const cart = createStore(
       ],
       [
         '`skipHydration`',
-        'Set to `true` to skip reading the storage on creation. `store.persist.rehydrate()` reads it later.',
+        'Skips reading the storage on creation when `true`. `store.persist.rehydrate()` reads it later.',
       ],
       [
         '`onRehydrateStorage`',

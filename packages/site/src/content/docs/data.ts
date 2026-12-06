@@ -10,14 +10,15 @@ export const page: DocPage = {
   group: 'Application',
   blocks: [
     p(
-      'A resource runs a request and exposes `data`, `error` and `loading` as plain properties. A reactive function that reads them updates the markup as the request goes on. When a signal that the request depends on changes, the request runs again. The one in flight is aborted, so a slow answer never overwrites a fresh one.',
+      'A resource runs a request and exposes `data`, `error` and `loading` as plain properties. A reactive function that reads them updates the markup as the request goes on. When a signal that the request depends on changes, the request runs again. The one in flight is aborted.',
     ),
     p(
-      'The [Ferry departures](/examples#departures) board is a resource that reads the chosen harbour. A slow answer for a harbour that is no longer chosen is dropped:',
+      'The ferry departures board is a resource that reads the chosen harbour. A slow answer for a harbour that is no longer chosen is dropped:',
     ),
     ol(
+      'Open the [Ferry departures](/examples#departures) board.',
       'Press **Rough sea**. The board stays as it is, and the next request takes 1.5 seconds instead of 300 ms.',
-      'Press **Saltmarsh**, then **Lighthouse** at once. The board shows `Loading the board...` and then the two Lighthouse sailings only. The line at the bottom reads `requests aborted: 1`.',
+      'Press **Saltmarsh**, then **Lighthouse** right away. The board shows `Loading the board...` and then the two Lighthouse sailings only. The line at the bottom reads `requests aborted: 1`.',
     ),
     p(
       'The complete files of this page go into `src/main.ts` of an app with `<div id="app"></div>`.',
@@ -117,7 +118,7 @@ mount(
     ),
     h2('Next step'),
     p(
-      'The [HTTP client](/docs/http) covers the interceptors, errors and retries behind `api.resource`. [State management](/docs/state) keeps what was loaded in a store that survives a reload.',
+      'The [HTTP client](/docs/http) covers the interceptors, errors and retries behind `api.resource`. To keep what was loaded across a reload, put it in a store: [State management](/docs/state).',
     ),
   ],
 };

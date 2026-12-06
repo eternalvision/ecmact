@@ -12,7 +12,7 @@ export const page: DocPage = {
       '`createRouter` maps URLs to views through the History API. The location is a signal, so reactive functions and effects can read it. The router is tree-shakeable: it is in the bundle only when imported.',
     ),
     p(
-      'A complete file titled `src/main.ts` goes into the entry module of an app whose page has `<div id="app"></div>`.',
+      'The examples titled `src/main.ts` are whole files: each goes into the entry module, and the page needs `<div id="app"></div>`.',
     ),
     p(
       'A small app with a home route, a route with a parameter, a wildcard route and a view for unknown addresses:',
@@ -58,7 +58,7 @@ mount(
       'A promise is how code splitting works. While it is pending, the outlet keeps what it shows, and a result that arrives after the route changed is dropped.',
     ),
     p(
-      'A route whose view is loaded on demand. `src/settings.ts` exports `settingsView`, and a bundler loads that file as a separate chunk on the first visit to `/settings`:',
+      'A route whose view is loaded on demand from `src/settings.ts`, which exports `settingsView`:',
     ),
     code(
       'ts',
@@ -76,6 +76,7 @@ const router = createRouter({
 `,
       'src/router.ts, excerpt',
     ),
+    p('A bundler loads `src/settings.ts` as a separate chunk on the first visit to `/settings`.'),
     h2('The outlet, links and navigation'),
     ul(
       '`router.outlet(props?)` returns a `<router-outlet>` component that shows the view of the current route. It renders into the light DOM, so the CSS of the page styles the views.',

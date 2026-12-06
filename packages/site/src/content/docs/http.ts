@@ -118,7 +118,7 @@ export const loadReport = () =>
       ],
       [
         '`timeout`, `signal`',
-        'Abort after a time in milliseconds (default `0`, no timeout), or when an `AbortSignal` aborts.',
+        'A limit in milliseconds (default `0`, no timeout), and an `AbortSignal` that cancels the request.',
       ],
       ['`responseType`', '`json` (default), `text`, `blob`, `arraybuffer`, `formdata`, `stream`.'],
       [
@@ -136,7 +136,7 @@ export const loadReport = () =>
       ],
       [
         '`fetch`, `maxRedirects`, `allowAbsoluteUrls`',
-        'The `fetch` to use instead of the global one, handy in tests. `0` turns redirects off. `false` also prefixes an absolute URL with `baseURL`.',
+        'The `fetch` to use instead of the global one, handy in tests. `0` returns a redirect response as it is. `false` also prefixes an absolute URL with `baseURL`.',
       ],
       ['`redact`', 'Names of config keys and headers that `error.toJSON()` masks.'],
     ),
@@ -149,7 +149,10 @@ export const loadReport = () =>
     ),
     table(
       ['Code', 'Meaning'],
-      ['`ERR_BAD_REQUEST`', 'A status below 500 that `validateStatus` rejected: 4xx by default.'],
+      [
+        '`ERR_BAD_REQUEST`',
+        'A status below 500 that `validateStatus` rejected, such as a 4xx, or a redirect when `maxRedirects` is `0`.',
+      ],
       ['`ERR_BAD_RESPONSE`', 'A status of 500 or more that `validateStatus` rejected.'],
       ['`ERR_NETWORK`', 'No answer: network down, host unreachable, CORS.'],
       [
@@ -190,7 +193,7 @@ export const loadUser = async (id: number) => {
     ul(
       'Request interceptors run in reverse order of adding. Response interceptors run in the order of adding.',
       'Both take a second argument that handles errors. An interceptor recovers by returning a value, or rethrows.',
-      'A third argument, `{ runWhen }`, skips a request interceptor for the requests where it returns `false`.',
+      'A third argument, `{ runWhen }`, skips a request interceptor for the requests where `runWhen` returns `false`.',
       '`use` returns an id for `eject(id)`. `clear()` removes all interceptors.',
     ),
     p(
@@ -270,7 +273,7 @@ await api.post('/orders', { product: 'book' }, {
     ),
     h2('Next step'),
     p(
-      'The [library card catalogue](/examples#catalog) is a search that borrows books and meets a closing desk and a rate limit. It uses a request interceptor, response interceptors and a signal that cancels the older search.',
+      'The [library card catalogue](/examples#catalog) is a search that borrows books and meets a closing desk and a rate limit. It uses a request interceptor, a response interceptor and a signal that cancels the older search.',
     ),
   ],
 };
