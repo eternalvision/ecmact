@@ -1,4 +1,4 @@
-import { code, h2, p, table, ul } from '@site/content/builders';
+import { code, h2, ol, p, table, ul } from '@site/content/builders';
 import type { DocPage } from '@site/content/types';
 
 /** How ECMact differs from Lit, Solid and VanJS, and what the same widget weighs in each. */
@@ -6,15 +6,12 @@ export const page: DocPage = {
   slug: 'comparison',
   title: 'Compared with other libraries',
   summary:
-    'ECMact, VanJS, Lit and Solid compared on one widget: what each build weighs and when each library fits.',
+    "How ECMact, VanJS, Lit and Solid compare for an interface embedded in someone else's page: one widget, its build size, when each fits.",
   group: 'Start',
   blocks: [
-    p(
-      'ECMact is built first for an interface that lives inside a page its author does not control, so the comparison takes that case. Where another library fits better, the section about it says so.',
-    ),
     h2('The same widget in four libraries'),
     p(
-      'The widget is a custom element, `<hello-counter label="Clicks">`, with a Shadow DOM, one style rule and a button that counts its clicks. The text of the button updates with the `label` attribute. Each version is built with Vite into one minified script with the library inside. A check in a browser shows all four behaving the same and keeping the styles of the page out.',
+      'The widget is a custom element, `<hello-counter label="Clicks">`, with a Shadow DOM, one style rule and a button that counts its clicks. The button text updates with the `label` attribute. Each version is built with Vite into one minified script with the library inside. A check in a browser shows all four behaving the same and keeping the page styles out.',
     ),
     table(
       ['Library', 'Minified, kB', 'gzip, kB', 'brotli, kB'],
@@ -24,7 +21,7 @@ export const page: DocPage = {
       ['`lit` 3.3.3', '14.8', '5.7', '5.2'],
     ),
     p(
-      'The rows of the other libraries were measured in November 2026 with Vite 8. The `ecmact` row was measured again on 3 December 2026 with `npm run size` in the repository, at version 3.0.1 and with Vite 8.3.8; the script builds the ECMact widget of this page. The numbers are for this small widget, not for the libraries as a whole, and they change with what a widget uses.',
+      'The rows of the other libraries were measured in November 2026 with Vite 8. The `ecmact` row was measured again on 3 December 2026 with `npm run size` in the repository, at version 3.0.1 and with Vite 8.3.8. The script builds the ECMact widget of this page. The numbers are for this small widget, not for the libraries as a whole, and they change with what a widget uses.',
     ),
     p('The widget in ECMact, VanJS, Lit and Solid:'),
     code(
@@ -121,8 +118,10 @@ customElement('hello-counter', { label: 'Clicks' }, (props) => {
 `,
       'src/main.jsx, Solid',
     ),
-    p(
-      'To run the ECMact version, save it as `src/main.ts` of a Vite project with `ecmact` installed and put `<hello-counter label="Clicks"></hello-counter>` into `index.html`. The button counts its clicks, and `setAttribute("label", "Taps")` on the element changes its text.',
+    ol(
+      'Save the listing as `src/main.ts` of a Vite project with `ecmact` installed.',
+      'Put `<hello-counter label="Clicks"></hello-counter>` into `index.html`. The button shows `Clicks: 0`.',
+      'Call `setAttribute("label", "Taps")` on the element. The button text starts with `Taps`.',
     ),
     h2('Compared with VanJS'),
     p(
@@ -133,7 +132,7 @@ customElement('hello-counter', { label: 'Clicks' }, (props) => {
     ul(
       'Typed attributes with defaults.',
       'A stylesheet for the shadow root.',
-      'Events.',
+      'Events sent from the widget with `emit`.',
       'Cleanup when the widget is removed.',
       'Keyed lists.',
       'Two-way binding for form controls.',
@@ -141,11 +140,10 @@ customElement('hello-counter', { label: 'Clicks' }, (props) => {
     ),
     h2('Compared with Lit'),
     p(
-      'Lit is the closest in purpose. It is a library for web components: a Lit component is a custom element with a Shadow DOM, written as a class with reactive properties and a `render` method that returns an `html` template. Server-side rendering is available as a labs package.',
+      'Lit is the closest in purpose: a library for web components. A Lit component is a custom element with a Shadow DOM, written as a class with reactive properties and a `render` method that returns an `html` template. Server-side rendering is available as a labs package.',
     ),
-    p(
-      'Pick Lit for a set of components that many teams share, such as a design system. ECMact differs in three ways:',
-    ),
+    p('Pick Lit for a set of components that many teams share, such as a design system.'),
+    p('ECMact differs in three ways:'),
     ul(
       'Markup is function calls with props typed per tag, not a template string.',
       'A plain element needs no component around it.',
@@ -155,8 +153,9 @@ customElement('hello-counter', { label: 'Clicks' }, (props) => {
     p(
       'Solid is a library of reactive primitives with a compiler for JSX. With SolidStart it also covers server-side rendering and full-stack applications. Custom elements come from a separate package, `solid-element`.',
     ),
+    p('Pick Solid for an application with server rendering.'),
     p(
-      'Pick Solid for an application, and whenever the server has to render the page. ECMact needs no compiler: the code as written is the code that runs. A widget builds as one library entry in Vite, and its attributes, styles and events are one call.',
+      'ECMact needs no compiler: the code as written is the code that runs. A widget builds as one library entry in Vite, and its attributes, styles and events are one call.',
     ),
     h2('When to pick ECMact'),
     ul(
@@ -169,7 +168,7 @@ customElement('hello-counter', { label: 'Clicks' }, (props) => {
     ),
     h2('Next step'),
     p(
-      'If ECMact fits, create the widget with `--template widget` as in [Getting started](/docs/getting-started#create-a-project), then read the contract of a widget in [Widgets](/docs/widgets). If the choice is still open, read [Limitations](/docs/limitations) first.',
+      'If ECMact fits, create the widget with `--template widget` as in [Getting started](/docs/getting-started#create-a-project), then read the widget contract in [Widgets](/docs/widgets). If the choice is still open, read [Limitations](/docs/limitations) first.',
     ),
   ],
 };
