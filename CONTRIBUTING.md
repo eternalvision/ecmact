@@ -216,6 +216,123 @@ For documentation-only changes, check formatting, links and the accuracy of the 
 - Include browser reproduction steps for DOM, focus, form and Shadow DOM issues; DOM emulators do not cover every browser behavior.
 - Do not include generated build output, credentials or unrelated formatting changes.
 
+## Writing the documentation
+
+The guides of the site (`packages/site/src/content/docs/`, English and `ru/`) follow these rules. The research behind them, with the approved samples and the inventory, is in `docs/sessions/06122026-DocsVoice/index.html`; the decision is D84.
+
+### Both languages
+
+Every slot of a page has one job. A fact is written in the slot whose job it is and nowhere else on the page.
+
+| Id  | Slot                                   | Its one job                                                                                                                                                                                                                                          |
+| --- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P01 | Title                                  | Names the subject, as a noun phrase, as in the sidebar.                                                                                                                                                                                              |
+| P02 | `summary`                              | The only lead of the page: one sentence, at most 25 words, saying what the page gives. Never "you will", never "this page".                                                                                                                          |
+| P03 | Opening (blocks before the first `h2`) | What the reader needs before the first section, or what the demo models. It never restates the summary. With a demo: one or two sentences, the demo, then the steps as a numbered list (an action and what is seen).                                 |
+| P04 | Section opening                        | What the thing does, or the task of the section. One or two sentences, subject first.                                                                                                                                                                |
+| P05 | Sentence before a code block           | What the code is, or what to do with it, ending with a colon. Nothing about the result.                                                                                                                                                              |
+| P06 | Title of a code block                  | The file, and "excerpt" when the block is a part of it.                                                                                                                                                                                              |
+| P07 | Sentence after a code block            | What the reader observes, or the one line that is not obvious, in the present tense. It does not retell the code. Left out when there is nothing to observe.                                                                                         |
+| P08 | Table                                  | Reference facts that are looked up (see T01 to T05).                                                                                                                                                                                                 |
+| P09 | List of rules (`ul`)                   | Behavior that holds always, one fact per item, full sentences, the condition before the consequence.                                                                                                                                                 |
+| P10 | Callout                                | Only what breaks code, loses data or opens a hole when missed. At most two on a page, never two in a row; a tip or a note becomes a sentence or an item of the rules.                                                                                |
+| P11 | Next step (the last section)           | Where to go from here, and why there, in one to three sentences. A page linked here is not also linked with "see ..." above.                                                                                                                         |
+| P12 | Any fact                               | One home on the page and one home page in the docs; other places link to it. Exceptions: a prerequisite at the step that needs it, and a warning at the place where the mistake is made.                                                             |
+| P13 | Kind of text                           | One kind per section: steps, or a task, or facts, or reasons. A paragraph that starts as an instruction does not end as an explanation.                                                                                                              |
+| P14 | Words for reactivity                   | One verb per relation: a function reads a signal; it runs again when the signal changes; the text, attribute or style updates; an effect is subscribed. "Follow" is used for none of them. RU: читает; запускается заново; обновляется; подписан на. |
+
+Reference tables:
+
+| Id  | Rule                                                                                                                                                                                                                                                                   |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| T01 | The first column is the signature in code, with the parameter names of the type declarations and `?` for an optional one. It is not translated (an empty string in the Russian array).                                                                                 |
+| T02 | The description of a function starts with a verb in the third person, present tense, without a subject and without the name: "Creates a writable signal." / "Создаёт сигнал ...".                                                                                      |
+| T03 | The description of a property, an option or a type is a noun phrase: "The current value." / "Текущее значение."                                                                                                                                                        |
+| T04 | After the first sentence, in this order and only when it applies: what is returned, the default, what is thrown, a limit. One sentence each. No "you".                                                                                                                 |
+| T05 | The same action has the same verb in every table (Creates, Registers, Returns, Runs, Reads, Checks whether / Создаёт, Регистрирует, Возвращает, Запускает, Читает, Проверяет). A cell has at most four sentences; what is longer moves into the rules under the table. |
+
+### English
+
+- E01 Voice: the library is the subject of a description ("A signal holds a value"). The reader is addressed only to act, in the imperative. "You" is written where the reader's own code or choice is meant. No "we", no "let's".
+- E02 Tense: present for behavior and results. "Will" only for what happens later. Never "you will".
+- E03 Sentences: one idea each, 25 words or fewer, split above 30. The condition comes first.
+- E04 Nouns: a compound where English has one ("the heading text", "the button label", "an effect function").
+- E05 Active voice when the actor is known and matters; passive is fine when the actor is the library and obvious.
+- E06 An example is introduced by one sentence with a colon and followed by the observation. No "Try it:", no "Open the console", no "as you can see".
+- E07 No judgement of the text or the task ("an honest list", "the best"), and none of: simply, just, easy, obviously, note that, in order to, please, currently, new.
+- E08 Terms come from the glossary; one name per thing.
+- E09 Headings keep their text, because the text is the address (D43, D75). A heading is reworded only with its old id as an alias. Sentence case, no full stop.
+- E10 American spelling. A hyphen, not a dash. Code, file names and values in backticks; interface labels in bold. No contractions.
+
+### Russian
+
+- R01 The Russian text is written, not translated: take what a block says and write it as you would explain it to a colleague. Sentences may be split, joined and reordered. The facts, the code spans and the links of the block do not change (a test checks the code spans and the link targets).
+- R02 Address: a step is an imperative of "вы" ("Нажмите", "Сохраните файл"). A description has no person: the subject is the library, and what is possible is "можно" + infinitive. The pronoun "вы" only where the reader is set against the library, always lowercase. No "ты", no "мы".
+- R03 No future tense about the reader ("Вы свяжете", "Вы увидите"). Present for behavior. The perfective future is right only for the result of a step just given ("Нажмите `+`. Счётчики покажут `x2`").
+- R04 "Ваш" is dropped or becomes "свой".
+- R05 Verbs, not verbal nouns ("проверяет типы", not "выполняет проверку типов"). A verbal noun stays when it is the term ("подписка", "сборка").
+- R06 At most one "который" in a sentence, and none where a shorter form exists: a participle, a preposition, "где", "когда", a noun, two sentences.
+- R07 Russian word order: what is known first, what is new last. "The page shows ..." is "На странице ...", "Each row gives ..." is "В каждой строке ...".
+- R08 No idiom is carried over: write what happens ("устаревший ответ отбрасывается", "в бандл попадает только импортированное").
+- R09 One idea per sentence, 22 words or fewer, split above 28. A hyphen at most once in a sentence; " - это " only in a definition.
+- R10 The summary of a how-to page is "Как + infinitive" or a statement about the subject; an imperative summary is kept for the tutorial. A heading is a short noun phrase, without "ваш" and without an imperative; its Latin letters and digits stay, because they are its id.
+- R11 Terms from the glossary only. Names of APIs, files, commands and the labels inside a running example stay in English, in backticks or bold. An English word in Russian letters only when developers say it ("проп", "хук", "стор", "бандл"), not when a plain word exists ("фрагмент", not "сниппет").
+- R12 "ё" is written. A hyphen, not a dash. A page of the docs is "страница", a part of a page is "раздел".
+
+Banned in Russian before they appear: "данный", "осуществляет", "производит", "является" as a link verb, "в случае если", "для того чтобы", "при помощи", "в настоящее время", "пожалуйста", "Вы" with a capital letter.
+
+### Glossary
+
+| English                                                             | Russian                                   | Note                                                                                         |
+| ------------------------------------------------------------------- | ----------------------------------------- | -------------------------------------------------------------------------------------------- |
+| signal                                                              | сигнал                                    |                                                                                              |
+| computed value                                                      | вычисляемое значение                      | Not also "derived value" in running text; the heading "Equality for derived values" stays.   |
+| effect                                                              | эффект                                    | It "runs": "запускается", noun "запуск". "Выполняется" is for a request.                     |
+| reader (of a signal), to subscribe                                  | подписчик, подписываться                  | "Читатель" only for a person.                                                                |
+| reactive function                                                   | реактивная функция                        |                                                                                              |
+| prop, props                                                         | проп, пропсы                              |                                                                                              |
+| child, children                                                     | дочерний элемент, дочерние элементы       |                                                                                              |
+| element, node                                                       | элемент, узел                             |                                                                                              |
+| component                                                           | компонент                                 |                                                                                              |
+| custom element                                                      | кастомный элемент                         |                                                                                              |
+| custom property (CSS)                                               | пользовательское свойство                 |                                                                                              |
+| Shadow DOM, shadow root, Light DOM                                  | not translated                            |                                                                                              |
+| listener                                                            | слушатель                                 | The function given to `subscribe` or `addEventListener`.                                     |
+| handler                                                             | обработчик                                | The function in an `on<event>` prop or in `error`.                                           |
+| hook                                                                | хук                                       |                                                                                              |
+| lifecycle                                                           | жизненный цикл                            |                                                                                              |
+| to mount, to unmount                                                | монтировать, размонтировать               |                                                                                              |
+| to render, to render again                                          | рендерить, рендерится заново              | Not "отрисовка".                                                                             |
+| cleanup                                                             | очистка, функция очистки                  |                                                                                              |
+| to mutate                                                           | изменять (объект)                         |                                                                                              |
+| lazy, memoized                                                      | ленивый, мемоизированный                  | Explained at first use: the value is computed when read and kept until a dependency changes. |
+| store                                                               | стор                                      | "Хранилище" is only `localStorage` and the like.                                             |
+| action, selector                                                    | действие, селектор                        |                                                                                              |
+| router, routing, route                                              | роутер, роутинг, маршрут                  | The title "Роутинг" is pinned by a test.                                                     |
+| guard                                                               | гард                                      | Not "охранник".                                                                              |
+| view (of a route)                                                   | представление                             | Not "вид".                                                                                   |
+| outlet                                                              | outlet                                    | The name of the API.                                                                         |
+| code splitting, chunk                                               | разделение кода, чанк                     |                                                                                              |
+| HTTP client, interceptor, retry, timeout                            | HTTP-клиент, интерцептор, повтор, таймаут |                                                                                              |
+| resource                                                            | ресурс                                    |                                                                                              |
+| widget, to embed, host page                                         | виджет, встраивать, страница-хост         |                                                                                              |
+| scaffolder                                                          | генератор                                 |                                                                                              |
+| starter                                                             | стартер                                   | The header link "Стартер" is pinned by a test.                                               |
+| template (of the scaffolder)                                        | шаблон                                    |                                                                                              |
+| tagged template                                                     | теговый шаблон                            |                                                                                              |
+| bundle, bundler, entry module                                       | бандл, сборщик, точка входа               |                                                                                              |
+| tree-shaking                                                        | tree-shaking                              | Followed by what it means: "в бандл попадает только импортированное".                        |
+| runtime dependency                                                  | runtime-зависимость                       |                                                                                              |
+| dev server, headless                                                | dev-сервер, headless-режим                |                                                                                              |
+| snippet                                                             | фрагмент (кода)                           | Not "сниппет".                                                                               |
+| polyfill, fallback                                                  | полифил, запасной вариант                 |                                                                                              |
+| scoped stylesheet                                                   | изолированная таблица стилей              |                                                                                              |
+| type guard                                                          | type guard                                |                                                                                              |
+| type declarations, inferred types                                   | объявления типов, выводимые типы          |                                                                                              |
+| invoker commands                                                    | команды инвокеров                         |                                                                                              |
+| page (of the docs), section (of a page)                             | страница, раздел                          |                                                                                              |
+| Baseline widely available, Trusted Types, constructable stylesheets | not translated                            |                                                                                              |
+
 ## Pull requests
 
 Target `main`. Describe the problem, the resulting behavior and the checks performed. Include screenshots for visible changes and link related issues. Keep each pull request focused on one change.

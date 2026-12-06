@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { callout, code, demo, h2, h3, ol, p, table, ul } from '@site/content/builders';
 import { localize, texts, withAddressesOf } from '@site/content/localize';
 import type { DocPage } from '@site/content/types';
+import { facts } from '@tests/content/translation';
 
 const page: DocPage = {
   slug: 'x',
@@ -117,5 +118,20 @@ describe('withAddressesOf', () => {
       { type: 'h3', text: 'Same', aliases: ['section-2'] },
       { type: 'h2', text: 'Other' },
     ]);
+  });
+});
+
+describe('facts (the guard of the Russian pages)', () => {
+  it('lists the code spans and the link targets of a string, sorted', () => {
+    expect(facts('Use `b` and `a`, see [the page](/docs/x#y) and [home](/).')).toEqual([
+      '](/)',
+      '](/docs/x#y)',
+      '`a`',
+      '`b`',
+    ]);
+  });
+
+  it('lists nothing for a plain string', () => {
+    expect(facts('Plain words.')).toEqual([]);
   });
 });

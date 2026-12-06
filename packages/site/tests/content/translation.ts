@@ -95,6 +95,19 @@ export const proseWords = (text: string) =>
     .match(/[A-Za-z]{4,}/g)
     ?.filter((word) => !allowed.has(word.toLowerCase())) ?? [];
 
+/**
+ * Lists what a string must keep in every language: its code spans and the addresses of its links. The words around
+ * them are free, these are facts.
+ *
+ * @param text - A string of a page.
+ * @returns The code spans and the link targets, sorted.
+ */
+export const facts = (text: string): string[] =>
+  [
+    ...(text.match(/`[^`]*`/g) ?? []),
+    ...[...text.matchAll(/\]\(([^)]*)\)/g)].map((match) => `](${match[1]})`),
+  ].sort();
+
 export const checkTranslation = (slug: string) => {
   const page = docs.find((candidate) => candidate.slug === slug)!;
   const translation = russian[slug]!;
@@ -102,6 +115,10 @@ export const checkTranslation = (slug: string) => {
   const original = texts(page);
   const leftovers: string[] = [];
   texts(translated).forEach((text, index) => {
+    const wanted = facts(original[index] as string);
+    const found = facts(text);
+    const missing = wanted.filter((fact) => !found.includes(fact));
+    if (missing.length > 0) leftovers.push(`${index}: lacks ${missing.join(' ')}`);
     const words = proseWords(text);
     if (words.length > 0 && text === original[index])
       leftovers.push(`${index}: ${text.slice(0, 60)}`);
