@@ -1,4 +1,4 @@
-import { callout, code, h2, p, table, ul } from '@site/content/builders';
+import { code, h2, p, table, ul } from '@site/content/builders';
 import type { DocPage } from '@site/content/types';
 
 /** Install, scaffold and write the first elements. */
@@ -6,18 +6,15 @@ export const page: DocPage = {
   slug: 'getting-started',
   title: 'Getting started',
   summary:
-    'Scaffold a project, change its welcome page, run its checks and put your first reactive elements on a page.',
+    'Create a project, change its welcome page, run its checks and write your first reactive elements.',
   group: 'Start',
   blocks: [
     p(
-      'In a few minutes you will create a project, open its welcome page in the browser, change two lines and see the page follow, and run the checks that come with the project.',
-    ),
-    p(
-      'ECMact is a small library for reactive interfaces on the DOM. You build the page from function calls that return real DOM elements, and signals keep those elements up to date. There is no virtual DOM, no template language and no build step that the library depends on.',
+      'ECMact is a small library for reactive interfaces on the DOM. A page is built from function calls that return real DOM elements, and signals keep those elements up to date. There is no virtual DOM, no template language and no build step that the library depends on.',
     ),
     h2('Create a project'),
     p(
-      'The fastest way is the scaffolder. It writes a Vite and TypeScript project with Prettier and ESLint configured, a test, and a small welcome page. It needs Node.js 20.19 or newer. Run it where the new directory should appear, then start the dev server.',
+      'The scaffolder writes a Vite and TypeScript project with Prettier and ESLint configured, a test and a small welcome page. It needs Node.js 20.19 or newer. Run it where the new directory should appear, then start the dev server:',
     ),
     code(
       'bash',
@@ -30,11 +27,18 @@ npm run dev
       'terminal',
     ),
     p(
-      'The scaffolder asks for the template and, for an app, whether to add Tailwind CSS. To skip the questions add `-- --yes`, which takes the defaults: the app template and no Tailwind. Open the address that Vite prints, usually `http://localhost:5173`. The page shows the ECMact mark, the heading **Your app is running.**, the hint **Edit src/app.ts and save to see your changes.**, a panel titled `src/components/counter.ts` with a button that reads `count is 0`, four links (Documentation, Examples, Widgets and GitHub) and a line of commands.',
+      'The scaffolder asks for the template and, for an app, whether to add Tailwind CSS. Add `-- --yes` to skip the questions and take the defaults: the app template and no Tailwind.',
     ),
-    p(
-      'Now change the page. Keep the dev server running, open `src/app.ts` and change the text of the heading:',
+    p('Open the address that Vite prints, usually `http://localhost:5173`. The page shows:'),
+    ul(
+      'the ECMact mark',
+      'the heading **Your app is running.**',
+      'the hint **Edit src/app.ts and save to see your changes.**',
+      'a panel titled `src/components/counter.ts` with a button that reads `count is 0`',
+      'four links: Documentation, Examples, Widgets and GitHub',
+      'a line of commands',
     ),
+    p('Keep the dev server running, open `src/app.ts` and change the heading text:'),
     code(
       'ts',
       `
@@ -45,7 +49,7 @@ npm run dev
       'src/app.ts, excerpt',
     ),
     p(
-      'Save the file: the heading on the page reads **Hello from my app.** Then open `src/components/counter.ts` and change the label of the button. The label is a function that reads a signal, so the button follows the count:',
+      'Save the file, and the heading on the page reads **Hello from my app.** Next, open `src/components/counter.ts` and change the button label. The label is a function that reads a signal, so it changes with the count:',
     ),
     code(
       'ts',
@@ -58,9 +62,11 @@ npm run dev
       'src/components/counter.ts, excerpt',
     ),
     p(
-      'Save it, click the button twice and the page shows `clicked 2 times`. Only the text of the button is rewritten on a click.',
+      'Save and click the button twice: it reads `clicked 2 times`. A click rewrites only the button text.',
     ),
-    p('The project has a test of that counter, so `npm test` now fails and says what it expected:'),
+    p(
+      'The project has a test for this counter, so `npm test` now fails and says what it expected:',
+    ),
     code(
       'text',
       `
@@ -68,9 +74,7 @@ AssertionError: expected 'clicked 0 times' to be 'count is 0'
 `,
       'npm test',
     ),
-    p(
-      'Change the two expected texts in the test to match the new label, then run all the checks of the project at once: `npm run check` runs the type check, ESLint, the formatting check and the tests, and ends green.',
-    ),
+    p('Change the two expected texts in the test to the new label:'),
     code(
       'ts',
       `
@@ -82,24 +86,26 @@ AssertionError: expected 'clicked 0 times' to be 'count is 0'
       'src/components/counter.test.ts, excerpt',
     ),
     p(
-      'The scaffolder has two templates: an **app** (the default) and a **widget**, a custom element that you can embed into any page. The widget template shows a `<price-widget>` twice on its dev page, and `npm run build` also writes the script that embeds it to `dist/widget/price-widget.js`. See [Widgets](/docs/widgets) for the contract of a widget.',
+      'Then run every check of the project at once: `npm run check` runs the type check, ESLint, the formatting check and the tests, and ends green.',
+    ),
+    p(
+      'The scaffolder has two templates: **app** (the default) and **widget**, a custom element that any page can embed. The widget template shows a `<price-widget>` twice on its dev page, and its `npm run build` also writes the embed script to `dist/widget/price-widget.js`. The contract of a widget is described in [Widgets](/docs/widgets). To start from the widget template:',
     ),
     code('bash', 'npm create ecmact@latest my-widget -- --template widget', 'terminal'),
     p(
-      'The same works with `pnpm create ecmact`, `yarn create ecmact` and `bun create ecmact`. What the generated project contains is described in [Tooling and testing](/docs/tooling#what-the-generated-project-has).',
+      '`pnpm create ecmact`, `yarn create ecmact` and `bun create ecmact` work the same way. [Tooling and testing](/docs/tooling#what-the-generated-project-has) lists what the generated project contains.',
     ),
     h2('Add it to an existing project'),
-    p(
-      'Install the package in a project that has a bundler, and make sure the page has an element to mount into, as the starter has in `index.html`:',
-    ),
+    p('Install the package in a project that has a bundler:'),
     code('bash', 'npm install ecmact', 'terminal'),
+    p('The page needs an element to mount into, like the one in the `index.html` of the starter:'),
     code('html', '<div id="app"></div>', 'index.html, excerpt'),
     p(
-      'The package ships ES and CommonJS builds and its own type declarations. It has no runtime dependencies and is marked `sideEffects: false`, so what you do not import is not bundled.',
+      'The package ships ES and CommonJS builds and its own type declarations. It has no runtime dependencies and is marked `sideEffects: false`, so a bundler leaves out what you do not import.',
     ),
     h2('Your first elements'),
     p(
-      'Put this in `src/main.ts`, in the existing project or in the starter in place of its content. The page shows a heading and a button, and each click rewrites the text of the button.',
+      'Put this file in `src/main.ts`: in an existing project, or in the starter in place of its content. The page shows a heading and a button that counts its clicks:',
     ),
     code(
       'ts',
@@ -119,9 +125,9 @@ mount(
       'src/main.ts',
     ),
     ul(
-      '`tags.button(...)` returns a real `<button>`. The first argument is the props when it is a plain object. Everything after it is children.',
-      'A child that is a function is rendered again when a signal it read changes. Here only the text of the button is rewritten on a click.',
-      '`mount` puts the elements into the page, into the element that the selector finds.',
+      '`tags.button(...)` returns a real `<button>`. A plain object as the first argument is the props. Every argument after it is a child.',
+      'A child that is a function runs again when a signal it read changes. That is how the button text counts the clicks.',
+      '`mount` appends the elements to the element that the selector finds.',
     ),
     h2('What you get'),
     table(
@@ -142,26 +148,27 @@ mount(
       ['Async data with loading and error states', '[Data fetching](/docs/data)'],
       ['Custom elements for embedding in other sites', '[Widgets](/docs/widgets)'],
     ),
-    callout(
-      'tip',
-      'Every example in these docs that has a **Run** panel is live ECMact code. Open the [examples](/examples) to try them all.',
+    p(
+      'Every example with a **Run** panel in these docs is live ECMact code. The [examples](/examples) page has them all.',
     ),
     h2('Requirements'),
     ul(
-      'The floor of 3.x is the set of Baseline widely available features at the release of 3.0.0. Calls made by the library itself use only that floor. Newer features, such as scoped custom element registries and Trusted Types, are used only where the browser has them, so the minimum browser does not rise within 3.x. Components and widgets use Custom Elements v1 and Shadow DOM, and styled components use native CSS nesting (Chrome 120, Safari 17.2, Firefox 117 and newer). The table of [Invoker attributes and `closedby`](/docs/limitations#invoker-attributes-and-closedby) gives the minimums of attributes that you write yourself; ECMact adds no check and no fallback for them. No polyfills are included.',
-      'In CI the library tests run in Chromium, Firefox and WebKit through Playwright, headless. The engine versions are those that come with the pinned Playwright version. Only those versions are tested: older versions, including the CSS nesting minimums of the Styled components section, are not checked by these tests.',
-      'The published code is unminified ES and CommonJS and is not transpiled below the default build target of Vite (Baseline widely available), so it uses modern syntax such as class fields and private `#fields`. Constructable stylesheets are used for `css`, shared styles and styled components when the browser has them, with a `<style>` element as the fallback.',
-      'In CI, Chromium and Firefox run on `ubuntu-latest` and WebKit on `macos-latest`. The WebKit of Playwright is built from recent WebKit sources, often ahead of the Safari that users have, and is not the Safari application. The tests do not run on other browsers or on mobile devices.',
+      'The floor of 3.x is the set of Baseline widely available features at the release of 3.0.0, and the library itself calls nothing above it. Newer features, such as scoped custom element registries and Trusted Types, are used only where the browser has them, so the minimum browser does not rise within 3.x. No polyfills are included.',
+      'Components and widgets use Custom Elements v1 and Shadow DOM. Styled components use native CSS nesting: Chrome 120, Safari 17.2, Firefox 117 and newer.',
+      'Attributes that you write yourself have minimums of their own, listed in [Invoker attributes and `closedby`](/docs/limitations#invoker-attributes-and-closedby). ECMact adds no check and no fallback for them.',
+      'The published code is unminified ES and CommonJS. It is not transpiled below the default build target of Vite (Baseline widely available), so it uses modern syntax such as class fields and private `#fields`. `css`, shared styles and styled components use constructable stylesheets where the browser has them, with a `<style>` element as the fallback.',
+      'In CI the library tests run headless in Chromium, Firefox and WebKit through Playwright. The engine versions come with the pinned Playwright version: Chromium and Firefox on `ubuntu-latest`, WebKit on `macos-latest`. Only those versions are tested. Older versions, including the CSS nesting minimums above, other browsers and mobile devices are not.',
+      'The WebKit of Playwright is built from recent WebKit sources, often ahead of the Safari that users have, and is not the Safari application.',
       'Node.js 20.19 or newer for the scaffolder (the `engines` field of `create-ecmact`).',
-      'TypeScript is optional, but the types are the best documentation: props, attributes and events are typed per tag.',
+      'TypeScript is optional. Props, attributes and events are typed per tag, so the types also serve as documentation.',
     ),
     h2('Stability'),
     p(
-      'Version 3.0 is the baseline. Within 3.x nothing that these docs describe is removed or changes its behaviour: code written for 3.0 keeps working on every later 3.x release. New features come in minor versions and fixes in patch versions.',
+      'Version 3.0 is the baseline. Within 3.x nothing that these docs describe is removed or changes its behavior: code written for 3.0 keeps working on every later 3.x release. New features come in minor versions, fixes in patch versions.',
     ),
     h2('Migrating from 2.x'),
     p(
-      '3.0 changes how elements are written. In 2.x every tag was a custom element that rendered one inner element from its props, and updates went through `setState`. Now `tags` returns the element itself, children are arguments, and what changes reads a signal. Go through the table with your code open, and replace each form on the left with the one on the right.',
+      '3.0 changes how elements are written. In 2.x every tag was a custom element that rendered one inner element from its props, and updates went through `setState`. In 3.0 `tags` returns the element itself, children are arguments, and whatever changes reads a signal. With your code open, replace each form on the left with the one on the right:',
     ),
     table(
       ['2.x', '3.0'],
@@ -211,7 +218,7 @@ mount(
       ["`router.link({ to, content: 'Home' })`", "`router.link({ to }, 'Home')`"],
       ["`style: { width: '240px' }`", '`style: { width: 240 }` (a string still works)'],
     ),
-    p('Changes of behavior to check after the rewrite:'),
+    p('Behavior to check after the rewrite:'),
     ul(
       '**`tags` has no host and no shadow root.** `tags.button(...)` is the `<button>`, not an `<em-button>` around it. Selectors, tests and `ref` code that looked for the host or its `shadowRoot` have to change, and the CSS of the page now styles these elements. Style isolation exists only inside an `em` component or a widget.',
       '**Element names of components changed.** In 2.x `em.UserCard` was `<em-usercard>`; now it is `<user-card>`, and only a name of one word gets the prefix.',
@@ -219,16 +226,16 @@ mount(
       '**Props are applied once.** An element cannot be given new props. Reactive values are functions or signals.',
       '**A number in `style` is a length in pixels**, except for unitless properties and custom properties.',
       '**Effects and resources created in `mounted` stop on disconnect.** Code that kept them alive across a removal has to create them outside the hook.',
-      '**A component outside the document does not follow signals.** It catches up when it comes back. A plain element removed by hand keeps following them.',
+      '**A component outside the document ignores signals.** It catches up when it comes back. A plain element removed by hand keeps updating.',
       '**The top of the tree goes through `mount`.** Context lookups in reactive functions and styled components rely on it.',
       '**Styled components have no shadow root of their own.** Their rule goes into the document or into the shadow root around them, and the page can style them when they are not inside a component.',
-      '**A widget renders again when it is put back into a page**, from a clean state, and its `attributes` are an object of defaults that also decides the type of each prop.',
+      '**A widget renders again when it is put back into a page**, from a clean state. Its `attributes` are an object of defaults that also decides the type of each prop.',
       '**In a store, `get()` and the third argument see the values only.** Call another action through the store variable. Names that the store uses itself throw.',
       '**Errors of rendering are not passed to error handlers.** The phases are `event`, `mounted`, `cleanup` and `unmounted`.',
     ),
     h2('Next step'),
     p(
-      'Build the page out of elements in [Elements and components](/docs/components), then make it react in [Signals](/docs/signals). To see more finished code, open the [examples](/examples).',
+      'Build a page from elements in [Elements and components](/docs/components), then make it reactive in [Signals](/docs/signals).',
     ),
   ],
 };
