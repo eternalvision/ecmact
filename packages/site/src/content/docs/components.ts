@@ -1,4 +1,4 @@
-import { callout, code, demo, h2, h3, p, table, ul } from '@site/content/builders';
+import { callout, code, demo, h2, h3, ol, p, table, ul } from '@site/content/builders';
 import type { DocPage } from '@site/content/types';
 
 /** Elements and components: the factories, props, children, events, lists and mounting. */
@@ -6,15 +6,19 @@ export const page: DocPage = {
   slug: 'components',
   title: 'Elements and components',
   summary:
-    'Put elements on a page with tags, make them follow signals, wrap them in em components, render lists and mount.',
+    'Put elements on a page with tags, update them with signals, wrap them in em components, render lists and mount.',
   group: 'Core',
   blocks: [
     p(
-      'You will put elements on a page, make parts of them follow a signal and wrap a piece in a component with its own styles. Every example below is a whole `src/main.ts` for a project made as in [Getting started](/docs/getting-started), where `index.html` has `<div id="app"></div>`: replace the file with the example, save, and the page shows the result.',
+      'Each example is a whole `src/main.ts` for a project made as in [Getting started](/docs/getting-started), where `index.html` has `<div id="app"></div>`. Replace the file with the example and save: the page shows the result.',
     ),
     p(
-      'There are two factories. `tags` creates plain DOM elements: `tags.button(...)` returns an `HTMLButtonElement`, with no wrapper around it. `em` creates components: custom elements with a shadow root, their own stylesheet and lifecycle hooks. Use `tags` for everything, and `em` where you need style isolation or hooks.',
+      'There are two factories. `tags` creates plain DOM elements: `tags.button(...)` returns an `HTMLButtonElement`, with no wrapper around it. `em` creates components: custom elements with a shadow root, their own stylesheet and lifecycle hooks. Use `tags` for everything, and `em` where style isolation or hooks are needed.',
     ),
+    p(
+      'A factory takes the props first, if the first argument is a plain object, and then the children, in order. Both are optional: `p()`, `p("text")` and `p({ class: "lead" }, "text")` all work.',
+    ),
+    p('A card with a heading, a paragraph and a link:'),
     code(
       'ts',
       `
@@ -33,10 +37,8 @@ mount('#app', card);
 `,
       'src/main.ts',
     ),
-    p(
-      'The first argument is the props if it is a plain object. Everything else is children, in order. Both are optional: `p()`, `p("text")` and `p({ class: "lead" }, "text")` all work.',
-    ),
     h2('Children'),
+    p('A child is rendered by its type:'),
     table(
       ['Child', 'What is rendered'],
       ['A node', 'The node itself: an element, a component, a text node, a fragment.'],
@@ -49,8 +51,9 @@ mount('#app', card);
       ],
     ),
     p(
-      'A reactive child may return text, a node, a list or nothing. That is how conditional rendering works: return the element or `null`. In the example below the button shows and hides the paragraph, and the signal `unread` is written into the last paragraph as it is.',
+      'A reactive child may return text, a node, a list or nothing. For a condition, return the element or `null`.',
     ),
+    p('A button that shows and hides a paragraph, and a signal written into the last paragraph:'),
     code(
       'ts',
       `
@@ -73,7 +76,9 @@ mount(
 `,
       'src/main.ts',
     ),
+    p('The last paragraph reads `Unread: 3`.'),
     h2('Props'),
+    p('A prop is handled by its name:'),
     table(
       ['Prop', 'Meaning'],
       [
@@ -86,29 +91,33 @@ mount(
       ],
       [
         '`html`',
-        'Trusted markup for the content: a string, or a `TrustedHTML` value. See the [security model](/docs/security).',
+        'Trusted markup for the content: a string, or a `TrustedHTML` value. The element ignores its children, with a warning. See the [security model](/docs/security).',
       ],
       ['`ref`', 'A function called once with the element, right after it is built.'],
       [
         '`bind`',
         'A signal tied to an `input`, `select` or `textarea` both ways. See [Forms](/docs/forms).',
       ],
-      ['`on<event>`', 'An event listener: `onclick`, `oninput`, `onkeydown`, and so on.'],
-      ['`provide`', 'Values offered to the elements below. See [Context](/docs/context).'],
+      ['`on<event>`', 'An event listener, such as `onclick`, `oninput` or `onkeydown`.'],
+      ['`provide`', 'Values offered to the elements inside. See [Context](/docs/context).'],
       [
         '`error`',
-        'A handler for errors of this element and of everything below it. See [Lifecycle](/docs/lifecycle).',
+        'A handler for errors of this element and of everything inside it. See [Lifecycle](/docs/lifecycle).',
       ],
       ['anything else', 'An attribute of the element.'],
     ),
     callout(
       'note',
-      'An element with `html` ignores its children, with a warning. `html` uses `innerHTML` and does not sanitize, see the [security model](/docs/security). On a page that enforces Trusted Types it takes a `TrustedHTML` value, see [Trusted Types](/docs/security#trusted-types).',
+      '`html` uses `innerHTML` and does not sanitize, see the [security model](/docs/security). On a page that enforces Trusted Types it takes a `TrustedHTML` value, see [Trusted Types](/docs/security#trusted-types).',
     ),
     h3('Attributes'),
-    p(
-      'Strings and numbers are set as they are and `true` sets an empty attribute. `false`, `null` and `undefined` remove the attribute, and any other value is skipped with a warning. Names are the HTML ones: `class`, not `className`. `value`, `checked`, `selected` and `indeterminate` are also written as DOM properties.',
+    ul(
+      'Strings and numbers are set as they are, and `true` sets an empty attribute.',
+      '`false`, `null` and `undefined` remove the attribute. Any other value is skipped with a warning.',
+      'Names are the HTML ones: `class`, not `className`.',
+      '`value`, `checked`, `selected` and `indeterminate` are also written as DOM properties.',
     ),
+    p('An email field with attributes:'),
     code(
       'ts',
       `
@@ -130,7 +139,13 @@ mount('#app', email);
     ),
     h3('Reactive props'),
     p(
-      'Any attribute, `html`, `class`, `style` and each value inside `style` take a plain value, a signal, or a function that reads signals. The element follows the signals and updates only that attribute or style. `on<event>` handlers and `ref` are functions too, but they are never treated as reactive. In the example below the button disables itself after three clicks, and its title and opacity follow the count.',
+      'Any attribute, `html`, `class`, `style` and each value inside `style` take a plain value, a signal, or a function that reads signals. When a signal changes, only that attribute or style updates. `on<event>` handlers and `ref` are functions too, but they are never reactive.',
+    ),
+    p(
+      'The factory applies the props once, when it creates the element. To change a prop later, write to a signal that the prop reads, or change the DOM element directly: it is an ordinary element.',
+    ),
+    p(
+      'A button that disables itself after three clicks, with a title and an opacity that depend on the count:',
     ),
     code(
       'ts',
@@ -157,12 +172,18 @@ mount(
       'src/main.ts',
     ),
     p(
-      'Props are applied once, when the element is created. To change something later, write to a signal that the prop reads, or change the DOM element directly: it is an ordinary element.',
+      'After the third click the button is disabled, its title reads `0 clicks left` and its opacity is `0.5`.',
     ),
     h2('Events'),
     p(
-      'A prop that starts with `on` is a listener on the element. The handler is typed with the right event. To listen in the capture phase, passively or once, pass an object with a `handler` and the options. A string is never evaluated. An error thrown by a handler goes to the `error` handler, see [Lifecycle](/docs/lifecycle). Open the console of the browser to see the example below log.',
+      'A prop that starts with `on` is a listener on the element, and the handler is typed with the right event.',
     ),
+    ul(
+      'To listen in the capture phase, passively or once, pass an object with a `handler` and the options.',
+      'A string is never evaluated.',
+      'An error thrown by a handler goes to the `error` handler, see [Lifecycle](/docs/lifecycle).',
+    ),
+    p('A field with two listeners, and an area with a passive and a one-time listener:'),
     code(
       'ts',
       `
@@ -189,9 +210,12 @@ mount('#app', search, area);
 `,
       'src/main.ts',
     ),
+    p(
+      'The console shows the field value after each key press, `submit` on Enter and `deltaY` on a scroll. Only the first click on the area logs `first click only`.',
+    ),
     h2('Refs'),
     p(
-      'A factory returns the element, so most of the time a variable is enough. `ref` helps when the element is created in the middle of a tree.',
+      'A factory returns the element, so a variable is usually enough. `ref` helps when the element is created in the middle of a tree:',
     ),
     code(
       'ts',
@@ -212,10 +236,12 @@ mount(
 `,
       'src/main.ts',
     ),
+    p('The button moves the focus to the field.'),
     h2('Custom tags'),
     p(
-      'A name with a hyphen creates an element of that name, typed as `HTMLElement`, and accepts any attribute. Use it for a custom element that is defined elsewhere, such as a [widget](/docs/widgets): ECMact does not define it for you.',
+      'A name with a hyphen creates an element of that name, typed as `HTMLElement`, and accepts any attribute. The tag is for a custom element that is defined elsewhere, such as a [widget](/docs/widgets). ECMact does not define it.',
     ),
+    p('An element of a custom tag, with an attribute and a text child:'),
     code(
       'ts',
       `
@@ -225,11 +251,12 @@ mount('#app', tags['x-widget']({ mode: 'compact' }, 'Hello'));
 `,
       'src/main.ts',
     ),
-    p('The page now holds `<x-widget mode="compact">Hello</x-widget>`.'),
+    p('The page holds `<x-widget mode="compact">Hello</x-widget>`.'),
     h2('Components'),
     p(
       '`em.Name(props, ...children)` registers a custom element the first time the name is used and returns an instance. The children go into an open shadow root, and the `css` prop is a stylesheet that applies only to them.',
     ),
+    p('A card with its own styles:'),
     code(
       'ts',
       `
@@ -255,19 +282,28 @@ mount('#app', card);
     ul(
       '**Names.** The words of a camelCase name are joined with hyphens: `em.UserCard` is `<user-card>`. A name of one word gets a prefix, because a custom element name must contain a hyphen: `em.Card` is `<em-card>`.',
       '**The prefix.** `configure({ prefix: "my" })` makes `em.Card` a `<my-card>`. With `configure({ prefix: "" })` every name must have two words, and a name of one word throws.',
-      '**Valid names.** A name must match `/^[A-Za-z][A-Za-z0-9_-]*$/`, otherwise a `TypeError` is thrown. `em.then` and symbol properties return `undefined`, so `await em` and `String(em)` are safe. `tags.then` and symbol properties of `tags` return `undefined` too; a bad tag name fails when the element is created, with `InvalidCharacterError` from the browser.',
+      '**Valid names.** A name that does not match `/^[A-Za-z][A-Za-z0-9_-]*$/` throws a `TypeError`.',
+      '**Special properties.** `em.then` and symbol properties return `undefined`, so `await em` and `String(em)` are safe. `tags.then` and symbol properties of `tags` return `undefined` too. A bad tag name fails when the element is created, with `InvalidCharacterError` from the browser.',
       '**Props.** Attributes, `class`, `style`, listeners and `ref` apply to the custom element itself.',
       '**Component props.** `css`, `shadow`, `mounted` and `unmounted` are described in [Styling](/docs/styling) and [Lifecycle](/docs/lifecycle). `field`, `name` and `disabled` are described in [Forms](/docs/forms).',
-      '**One copy per page.** In 3.0.1 and earlier, two separate copies of ECMact on one page that define a component with the same name make the second copy throw a `TypeError` (#50). It is fixed in 3.0.2. Where the browser has scoped custom element registries (Chromium 159, Firefox 159 and WebKit 27.2 of the Playwright used by the tests of ECMact have them), the second copy defines the name in a registry of its own and both copies render. In a browser without them it throws an error that names the tag and the cause. In 3.0.1 or earlier give each copy its own `prefix` with `configure` (it applies to names of one word, such as `em.Card`; a name of two words ignores the prefix, so rename it). The fix needs 3.0.2 in each copy: with the first copy at 3.0.2 and the second at 3.0.1, the second still throws the `TypeError`. What stays a limitation in the second copy: markup from `innerHTML` or the `html` prop, `tags["two-card"]` and `document.createElement` resolve through the page registry and give the element of the first copy, also inside a shadow root of the second copy, and such an element has not been filled and renders empty; `customElements.get(name)` returns the class of the first copy, and CSS selectors and `querySelector` match the elements of both copies. The advice about `prefix` does not help for a name of two words, such as the internal `router-outlet`, which cannot be renamed.',
+      '**One copy per page.** In 3.0.1 and earlier, a second copy of ECMact on the same page that defines a component with the same name throws a `TypeError` (#50). It is fixed in 3.0.2, and the fix needs 3.0.2 in each copy: with the first copy at 3.0.2 and the second at 3.0.1, the second still throws the `TypeError`.',
+      '**Scoped registries.** Chromium 159, Firefox 159 and WebKit 27.2 of the Playwright used by the tests of ECMact have scoped custom element registries. There the second copy defines the name in a registry of its own, and both copies render. A browser without them throws an error that names the tag and the cause.',
+      '**A prefix per copy.** In 3.0.1 or earlier, give each copy its own `prefix` with `configure`. It applies to names of one word, such as `em.Card`. A name of two words ignores the prefix, so rename it. The internal `router-outlet` cannot be renamed, so the prefix does not help for it.',
+      '**What stays limited in the second copy.** Markup from `innerHTML` or the `html` prop, `tags["two-card"]` and `document.createElement` resolve through the page registry. They give the element of the first copy, also inside a shadow root of the second copy, and such an element is not filled and renders empty. `customElements.get(name)` returns the class of the first copy, and CSS selectors and `querySelector` match the elements of both copies.',
     ),
     h2('Lists'),
     p(
       '`each(items, render, options)` renders one node per item and keeps the list in step with the data. Put it among the children of any element: the nodes are placed right there, with no wrapper.',
     ),
     p(
-      "The example below is a band's running order, a keyed list in a store. Move a song with the arrows, mark it as played, remove it or add a new one. The bar at the bottom adds up the minutes and shows how far the set runs over the curfew: press `-5` a few times to bring the curfew closer. The smallest form of the same list is next.",
+      "The demo is a band's running order: a keyed list in a store, with a bar that adds up the minutes against the curfew. The arrows move a song, **✓** marks it as played, **×** removes it, and the form adds a song.",
     ),
     demo('setlist'),
+    ol(
+      'Press **↓** on **Opening drone**. The song moves below **Harbour lights**.',
+      "Press `-5` four times. The bar reads `SET 26' · CURFEW 25' · OVER BY 1'`.",
+    ),
+    p('The same list in its smallest form:'),
     code(
       'ts',
       `
@@ -297,20 +333,16 @@ mount(
 `,
       'src/main.ts',
     ),
+    p('Each press of **Add** appends a `Ship it` row.'),
     ul(
       '`items` is an array, a signal of an array, or a function that returns one. Put a new array into the signal: an array that is changed in place is not noticed.',
-      '`render` receives the item and the position it had when it was rendered, and returns a node.',
-      '`by` gives an item its key. Without it a string or a number is its own key and anything else is keyed by its position, so give `by` for objects. A key used twice logs a warning, and the second item is rendered anew each time.',
+      '`render` receives the item and its position when the row is rendered, and returns a node.',
+      '`by` gives an item its key. Without it, a string or a number is its own key and any other item is keyed by its position, so pass `by` for objects. A key used twice logs a warning, and the second item is rendered again each time the list updates.',
       '`empty` is shown while there are no items.',
-      'When the list changes, an item that is still there keeps its node. Nodes are added, moved and removed with as few DOM operations as possible. A row that only moves keeps its focus from 3.0.1 (#34); in 3.0.0 the focus is lost.',
-    ),
-    callout(
-      'note',
-      'An item that is a new object under the same key gets its row rendered again, in place. Focus inside the row is restored by position, but other state of the old row, such as a scroll position, is lost. To update a row without replacing it, keep the item the same and let the row read signals.',
-    ),
-    ul(
-      'A keyed list keeps the node of every item that is still there and only moves it, so reordering, removing or appending does not create the other rows again.',
-      'A row that reads signals updates only the text or attribute that changed, without the list being involved.',
+      'An item that keeps its key and stays the same object keeps its node. The list adds, moves and removes nodes with as few DOM operations as possible, so reordering, removing or appending does not create the other rows again.',
+      'A row that only moves keeps its focus from 3.0.1 (#34). In 3.0.0 the focus is lost.',
+      'An item that is a new object under the same key gets its row rendered again, in place. Focus inside the row is restored by position, but other state of the old row, such as a scroll position, is lost.',
+      'To update a row without replacing it, keep the item the same and let the row read signals. Then only the text or attribute that changed updates, and the list is not involved.',
     ),
     p(
       'The library does not virtualize: every item is a real node. For long lists, paginate or render only the rows in view.',
@@ -324,12 +356,13 @@ mount(
       ['10000', '100.5', '33.9', '20.6', '17.3', '60.4', '33.0'],
     ),
     p(
-      'The numbers come from one machine and will differ on yours: use them to compare options, not as a promise. `BENCH_HTML=bench.html npm run bench` writes a page that runs the same benchmark in any browser, without Playwright.',
+      'The numbers come from one machine and differ on others: use them to compare options, not as a promise. `BENCH_HTML=bench.html npm run bench` writes a page that runs the same benchmark in any browser, without Playwright.',
     ),
     h2('Mounting'),
     p(
-      '`mount(target, ...children)` appends children to an element, given as a selector or as the element. It takes anything a child can be and returns the container. It appends: what is already in the container stays. It throws if the selector matches nothing.',
+      '`mount(target, ...children)` appends children to an element, given as a selector or as the element, and returns the container. It takes anything a child can be. What is already in the container stays. It throws if the selector matches nothing.',
     ),
+    p('A heading mounted into `#app`, then a paragraph appended to the returned container:'),
     code(
       'ts',
       `
@@ -347,8 +380,15 @@ mount(root, tags.p('Appended after the heading'));
     ),
     h2('Invoker commands'),
     p(
-      'A button can open and close a dialog, and show and hide a popover, without a click handler: `command` names the action and `commandfor` is the id of the target. The browser does the work. ECMact only writes the attributes, as for any other, and adds no code for them, no feature check and no fallback; the props are typed, see [TypeScript](/docs/typescript). `closedby` on a `dialog` says what closes it: `any` (a close request or a click outside), `closerequest` (a close request only, such as Esc) or `none`. The example opens a modal dialog and closes it with a button.',
+      'A button can open and close a dialog, and show and hide a popover, without a click handler. `command` names the action and `commandfor` is the id of the target. The browser does the work.',
     ),
+    p(
+      'ECMact writes these attributes like any other and adds no code, no feature check and no fallback for them. The props are typed, see [TypeScript](/docs/typescript).',
+    ),
+    p(
+      '`closedby` on a `dialog` sets what closes it: `any` (a close request or a click outside), `closerequest` (a close request only, such as Esc) or `none`.',
+    ),
+    p('A button that opens a modal dialog, and a dialog that a button closes:'),
     code(
       'ts',
       `
@@ -369,13 +409,15 @@ mount(
 `,
       'src/main.ts',
     ),
+    p('The dialog closes with Esc or with **Close**. A click outside leaves it open.'),
     ul(
-      '**Keywords.** `show-modal`, `close` and `request-close` act on a dialog, `show-popover`, `hide-popover` and `toggle-popover` on a popover element (any `popover` value). `request-close` fires a `cancel` event first. Keywords are matched without regard to case.',
-      '**A custom command.** A value that starts with `--` does nothing except fire a `command` event at the target. The event has `command` and `source` (the button), can be cancelled and does not bubble. Listen with the `oncommand` prop. The browsers differ in whether the event is `composed`, so do not depend on it.',
+      '**Keywords.** `show-modal`, `close` and `request-close` act on a dialog. `show-popover`, `hide-popover` and `toggle-popover` act on a popover element (any `popover` value). `request-close` fires a `cancel` event first. Keywords are matched without regard to case.',
+      '**A custom command.** A value that starts with `--` only fires a `command` event at the target. The event has `command` and `source` (the button), can be cancelled and does not bubble. Listen with the `oncommand` prop. The browsers differ in whether the event is `composed`, so do not depend on it.',
       '**A built-in command.** The `command` event fires before the action, and `preventDefault()` in a listener on the target stops it.',
-      '**Nothing happens, and nothing throws,** when the value is unknown or empty, when the target is missing or when the button is disabled.',
-      '**Reactive.** `command` and `commandfor` take a signal or a function. After it changes, the next click runs the new command on the new target; `null` removes the attribute and the click does nothing.',
+      '**No effect.** Nothing happens, and nothing throws, when the value is unknown or empty, when the target is missing or when the button is disabled.',
+      '**Reactive.** `command` and `commandfor` take a signal or a function. After a change, the next click runs the new command on the new target. `null` removes the attribute, and the click does nothing.',
     ),
+    p('A custom command and a listener on the target:'),
     code(
       'ts',
       `
@@ -394,10 +436,12 @@ mount(
 `,
       'src/main.ts',
     ),
+    p('A click on the button logs `--refresh button`.'),
     ul(
       "**Trap, a button in a form.** A button in a form with no `type` neither submits the form nor runs the command. Write `type: 'button'` and the command runs.",
-      '**Trap, shadow roots.** `commandfor` finds its target in the same tree as the button. Inside one shadow root it works; from a button in a shadow root to an element of the document it does nothing.',
+      '**Trap, shadow roots.** `commandfor` finds its target in the same tree as the button. Inside one shadow root it works. From a button in a shadow root to an element of the document it does nothing.',
     ),
+    p('A button in a form that runs its command:'),
     code(
       'ts',
       `
@@ -412,8 +456,9 @@ export const page = form(
 `,
     ),
     p(
-      "A browser that does not have the feature ignores the attributes, and the button does nothing: [Limitations](/docs/limitations#invoker-attributes-and-closedby) lists the versions. Check for it where the button matters and give a click handler as the fallback; `'closedBy' in HTMLDialogElement.prototype` is the check for `closedby`, and its fallback is your own click handler on the dialog.",
+      'A browser without the feature ignores the attributes, and the button does nothing: [Limitations](/docs/limitations#invoker-attributes-and-closedby) lists the versions.',
     ),
+    p('Where the button matters, check for the feature and give a click handler as the fallback:'),
     code(
       'ts',
       `
@@ -434,9 +479,12 @@ mount('#app', opener, settings);
 `,
       'src/main.ts',
     ),
+    p(
+      "For `closedby` the check is `'closedBy' in HTMLDialogElement.prototype`, and the fallback is a click handler on the dialog.",
+    ),
     h2('Next step'),
     p(
-      'Make the values change in [Signals](/docs/signals), then style the result in [Styling](/docs/styling). To see a keyed list inside a larger example, open the [setlist](/examples#setlist).',
+      'Make the values change in [Signals](/docs/signals), then style the result in [Styling](/docs/styling). The [setlist](/examples#setlist) shows a keyed list in a larger example.',
     ),
   ],
 };
