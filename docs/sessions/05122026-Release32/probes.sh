@@ -1,5 +1,5 @@
 #!/bin/sh
-# Probes behind docs/plans/2026-12-05-3-2-spec.md, sections 2.1-2.3. Run from the repository root, on Node 22,
+# Probes behind docs/plans/2026-12-05-3-2-spec.md, sections 2.2 and 2.3. Run from the repository root, on Node 22,
 # after `npm ci` and `npm run browsers:install`. Needs the network for the two extra compilers.
 # Everything is written to a temporary directory; the repository is not changed.
 set -eu
@@ -87,7 +87,8 @@ namespace M {
 }
 EOF
 
-# 2. The proposed signatures (6.1). Expected: no error on the three compilers.
+# 2. The proposed signatures (6.1), against simplified copies of the existing types.
+#    Expected: no error on the three compilers.
 cat > "$work/final.ts" <<'EOF'
 export {};
 type Child = Node | string | number | boolean | null | undefined | Child[] | (() => Child);
@@ -95,7 +96,7 @@ interface ReadonlySignal<T> { readonly value: T }
 type Getter<T> = (() => T) | ReadonlySignal<T>;
 interface Resource<T> { readonly data: T | undefined; readonly loading: boolean; readonly error: unknown; refetch(): void }
 interface RouterLocation { path: string; query: URLSearchParams; hash: string }
-interface RouteContext extends RouterLocation { params: Record<string, string>; data?: Resource<unknown> }
+interface RouteContext extends RouterLocation { params: Record<string, string> }
 interface LoadContext extends RouteContext { signal: AbortSignal }
 interface DataContext<T> extends RouteContext { data: Resource<T> }
 type View = (context: RouteContext) => Node | Promise<Node>;
@@ -116,8 +117,10 @@ createRouter({ routes: [
   { path: '/', view: () => h('home') },
   // 3.1 code: a view typed with RouteContext, a hand-built context
   { path: '/old', view: (context: RouteContext) => h(context.path) },
-  // untyped load: data is optional and unknown
-  { path: '/raw', load: ({ params }) => params.id, view: ({ data }) => h(String(data?.data)) },
+  // load without the helper: the view has no typed data
+  { path: '/raw', load: ({ params }) => params.id, view: (context) => h(String((context as DataContext<string>).data.data)) },
+  // @ts-expect-error F0 data is not a member of RouteContext
+  { path: '/raw2', load: () => 1, view: ({ data }) => h(String(data)) },
   defineRoute({ path: '/u/:id', load: ({ params, signal }) => fetchUser(params.id, signal),
     view: ({ data, params }) => { const name: string | undefined = data.data?.name; void params.id;
       // @ts-expect-error F1 no such member on User
@@ -131,6 +134,11 @@ createRouter({ routes: [
 ] });
 const handBuilt: RouteContext = { path: '/', query: new URLSearchParams(), hash: '', params: {} };
 void handBuilt;
+// 3.1 code that extends the context with its own data member still compiles
+interface PageContext extends RouteContext { data: { title: string } }
+const page: PageContext = { ...handBuilt, data: { title: 't' } }; void page;
+// a route object that is not a fresh literal and has its own load member
+const about = { path: '/a', view: () => h('a'), load: () => 1 }; const list: Route[] = [about]; void list;
 
 type Truthy<T> = Exclude<T, false | 0 | '' | 0n | null | undefined>;
 declare const show: <T>(when: Getter<T>, render: (value: () => Truthy<T>) => Child, fallback?: () => Child) => DocumentFragment;
@@ -171,7 +179,7 @@ EOF
 # 3. View transitions, scroll restoration and observers in the pinned engines (2.3).
 cat > "$work/probe.mjs" <<'EOF'
 import { createRequire } from 'node:module';
-const require = createRequire('' + process.env.REPO + '/package.json');
+const require = createRequire(process.env.REPO + '/package.json');
 const { chromium, firefox, webkit } = require('playwright');
 for (const [name, type] of [['chromium', chromium], ['firefox', firefox], ['webkit', webkit]]) {
   const browser = await type.launch();
@@ -226,6 +234,101 @@ for (const [name, type] of [['chromium', chromium], ['firefox', firefox], ['webk
 }
 EOF
 
+# 4. An anchor of the page, a skipped and a throwing transition, spacer elements (2.3).
+cat > "$work/probe2.mjs" <<'EOF'
+import { createRequire } from 'node:module';
+const require = createRequire(process.env.REPO + '/package.json');
+const { chromium, firefox, webkit } = require('playwright');
+import { createServer } from 'node:http';
+const html = '<!doctype html><body style="margin:0"><a id="link" href="#target">go</a><div style="height:3000px"></div><h2 id="target">t</h2><div style="height:3000px"></div><table><tbody id="tb"></tbody></table><ol id="ol"></ol>';
+const server = createServer((request, response) => { response.setHeader('content-type', 'text/html'); response.end(html); }).listen(0);
+const port = server.address().port;
+for (const [name, type] of [['chromium', chromium], ['firefox', firefox], ['webkit', webkit]]) {
+  const browser = await type.launch();
+  const page = await browser.newPage();
+  await page.goto('http://localhost:' + port + '/page');
+  const result = await page.evaluate(async () => {
+    const out = {};
+    const frame = () => new Promise((done) => requestAnimationFrame(() => setTimeout(done)));
+    history.scrollRestoration = 'manual';
+    history.replaceState({ key: 'k1' }, '');
+    const events = [];
+    addEventListener('popstate', (e) => events.push('popstate state=' + JSON.stringify(e.state)));
+    addEventListener('hashchange', () => events.push('hashchange'));
+    document.getElementById('link').click();
+    await frame(); await frame();
+    out.anchorClick = events.join(', ') + ' | state now ' + JSON.stringify(history.state) + ' scrollY ' + Math.round(scrollY) + ' mode ' + history.scrollRestoration;
+    events.length = 0;
+    history.back();
+    await new Promise((done) => setTimeout(done, 200));
+    out.backFromAnchor = events.join(', ') + ' | state now ' + JSON.stringify(history.state) + ' scrollY ' + Math.round(scrollY) + ' mode ' + history.scrollRestoration;
+    // a skipped transition still runs its callback
+    const box = document.createElement('p'); document.body.prepend(box);
+    const first = document.startViewTransition(() => { box.textContent = 'first'; });
+    const second = document.startViewTransition(() => { box.textContent += '+second'; });
+    const names = [];
+    for (const [label, promise] of [['first.updateCallbackDone', first.updateCallbackDone], ['first.ready', first.ready], ['first.finished', first.finished]]) {
+      names.push(label + ':' + (await promise.then(() => 'ok', (e) => 'rejected ' + e.name)));
+    }
+    await second.finished;
+    out.skipped = names.join(', ') + ' | text ' + box.textContent;
+    const bad = document.startViewTransition(() => { throw new Error('boom'); });
+    const badNames = [];
+    for (const [label, promise] of [['updateCallbackDone', bad.updateCallbackDone], ['ready', bad.ready], ['finished', bad.finished]]) {
+      badNames.push(label + ':' + (await promise.then(() => 'ok', (e) => 'rejected ' + (e.name || e))));
+    }
+    out.throwing = badNames.join(', ');
+    out.reportError = typeof reportError;
+    // spacers
+    const tb = document.getElementById('tb');
+    tb.innerHTML = '<tr id="s1" style="height:500px"></tr><tr><td>a</td><td>b</td></tr><tr id="s2" style="height:500px"><td colspan="999" style="padding:0;border:0"></td></tr>';
+    out.trNoCells = Math.round(document.getElementById('s1').getBoundingClientRect().height);
+    out.trOneCell = Math.round(document.getElementById('s2').getBoundingClientRect().height);
+    const ol = document.getElementById('ol');
+    ol.innerHTML = '<li id="s3" aria-hidden="true" style="height:500px;list-style:none"></li><li id="r">row</li>';
+    out.liSpacer = Math.round(document.getElementById('s3').getBoundingClientRect().height);
+    const unknown = document.createElement('em-row-probe'); unknown.style.height = '500px'; document.body.append(unknown);
+    out.unknownInline = Math.round(unknown.getBoundingClientRect().height);
+    unknown.style.display = 'block';
+    out.unknownBlock = Math.round(unknown.getBoundingClientRect().height);
+    return out;
+  });
+  console.log(name, JSON.stringify(result, null, 1));
+  await browser.close();
+}
+server.close();
+EOF
+
+# 5. The scroll position inside popstate of an anchor click, and the one a scroll listener saw last (2.3).
+cat > "$work/probe3.mjs" <<'EOF'
+import { createRequire } from 'node:module';
+import { createServer } from 'node:http';
+const require = createRequire(process.env.REPO + '/package.json');
+const { chromium, firefox, webkit } = require('playwright');
+const html = '<!doctype html><body style="margin:0"><div style="height:600px"></div><a id="link" href="#target">go</a><div style="height:3000px"></div><h2 id="target">t</h2><div style="height:3000px"></div>';
+const server = createServer((request, response) => { response.setHeader('content-type', 'text/html'); response.end(html); }).listen(0);
+for (const [name, type] of [['chromium', chromium], ['firefox', firefox], ['webkit', webkit]]) {
+  const browser = await type.launch();
+  const page = await browser.newPage();
+  await page.goto('http://localhost:' + server.address().port + '/page');
+  const result = await page.evaluate(async () => {
+    const frame = () => new Promise((done) => requestAnimationFrame(() => setTimeout(done)));
+    let last = 0;
+    addEventListener('scroll', () => { last = scrollY; }, { passive: true });
+    scrollTo(0, 200);
+    await frame(); await frame();
+    const seen = [];
+    addEventListener('popstate', () => seen.push('at popstate: scrollY ' + Math.round(scrollY) + ', last scroll event ' + Math.round(last)));
+    document.getElementById('link').click();
+    await frame(); await frame();
+    return seen.join(' ; ') + ' | later scrollY ' + Math.round(scrollY);
+  });
+  console.log(name, result);
+  await browser.close();
+}
+server.close();
+EOF
+
 cd "$work"
 npm install --no-audit --no-fund --ignore-scripts --silent typescript-54@npm:typescript@5.4.5 typescript-70@npm:typescript@7.0.2
 for file in shapes.ts final.ts; do
@@ -235,4 +338,7 @@ for file in shapes.ts final.ts; do
     "$tsc" -p . || true
   done
 done
-REPO="$repo" node probe.mjs
+for probe in probe.mjs probe2.mjs probe3.mjs; do
+  echo "== $probe"
+  REPO="$repo" node "$probe"
+done
