@@ -99,7 +99,7 @@ mount(
       'src/styles.css, excerpt',
     ),
     ol(
-      'The second row is crimson, because its list gives it the class `urgent`.',
+      'Save both files. The second row is crimson, because its list gives it the class `urgent`.',
       'Click the third row. It and the fourth row are crossed out together, because both read the signal `done`.',
     ),
     h2('The css of a component'),
@@ -144,7 +144,7 @@ mount('#app', toolbar);
     h2('Shared stylesheets'),
     p('Styles that every component needs, such as a reset, go into `configure({ styles })`.'),
     ul(
-      'Each string becomes a stylesheet that the shadow roots of all components and [widgets](/docs/widgets) share.',
+      'Each string becomes a stylesheet of its own, and the shadow roots of all components and [widgets](/docs/widgets) share it.',
       'A `CSSStyleSheet` object is shared as it is.',
       'A new `styles` list replaces the one set before.',
     ),
@@ -161,7 +161,7 @@ configure({ styles: [reset] });
     ),
     h2('Custom properties cross the boundary'),
     p(
-      'CSS custom properties inherit into a shadow root, so they are the way to theme a component from outside: the component reads `var(--accent, #1665e0)`, and the page sets `--accent` on any ancestor. [Widgets](/docs/widgets) are themed this way.',
+      'CSS custom properties inherit into a shadow root, so they theme a component from outside. The component reads `var(--accent, #1665e0)`, and the page sets `--accent` on any ancestor. [Widgets](/docs/widgets) are themed this way.',
     ),
     p('A badge whose background comes from `--accent`:'),
     code(
@@ -194,7 +194,7 @@ mount('#app', badge);
       '**Shared stylesheet.** Build Tailwind to a CSS file and pass it as a shared stylesheet. Utilities, theme values and variants then work inside every shadow root.',
     ),
     p(
-      'With Tailwind built to `src/tailwind.out.css`, the shared stylesheet makes the utilities work in the component:',
+      'A component whose button takes Tailwind utilities from a shared stylesheet built to `src/tailwind.out.css`:',
     ),
     code(
       'ts',
@@ -228,9 +228,7 @@ mount('#app', actions);
       'The `css` prop is ignored without a shadow root, with a warning.',
       'The choice is made when the component is created and cannot be changed afterwards.',
     ),
-    p(
-      'With `shadow: false` as the default, one notice takes the CSS of the page and the other keeps a shadow root:',
-    ),
+    p('Two notices, with `shadow: false` as the default and `shadow: true` on the second:'),
     code(
       'ts',
       `

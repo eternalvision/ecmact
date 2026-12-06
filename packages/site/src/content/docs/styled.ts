@@ -10,12 +10,12 @@ export const page: DocPage = {
   group: 'Core',
   blocks: [
     p(
-      'The demo is a wood-type poster. The ink and the stock are one theme signal, and every styled element restyles when it changes. Each choice pulls a proof that plays a `keyframes` animation.',
+      'The demo is a wood-type poster. Its ink and stock are one theme signal, every styled element restyles from it, and each choice plays a `keyframes` animation.',
     ),
     demo('typecase'),
     ol(
-      'Press the red swatch in the ink row. The poster turns red and fades in once, as the proof plays.',
-      'Press the lemon swatch in the stock row. The poster text turns lemon, and the last line reads `Set in Red ink on Lemon stock.`',
+      'Press the red swatch in the first group of three. The poster turns red and fades in once, as the proof plays.',
+      'Press the yellow swatch, the last in the second group. The poster text and the area around the poster turn lemon, and the last line reads `Set in Red ink on Lemon stock.`',
       'Press **Pull a proof**. The animation plays again with the same colors.',
     ),
     p(
@@ -51,7 +51,7 @@ mount(
     ),
     p('The page shows a blue **Save** and a gray **Cancel**. A click on **Save** logs `saved`.'),
     p(
-      'A styled element takes the same props and children as an element from `tags`. Its styles are attached when the element enters the document, which `mount` does for the tree, see [Mounting](/docs/components).',
+      'A styled element takes the same props and children as an element from `tags`. Its styles are attached when the library puts the element into the document, as `mount` does. A plain `append` may not, see [Mounting](/docs/components#mounting).',
     ),
     h2('What a template can contain'),
     ul(

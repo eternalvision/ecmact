@@ -73,11 +73,11 @@ mount('#app', section({ provide: Locale.provide('cs') }, panel), p(() => Locale.
       'src/main.ts',
     ),
     p(
-      'The first paragraph shows `cs`, and the console shows `mounted with cs`. The last paragraph has no provider above it and shows the fallback, `en`.',
+      'The first paragraph reads `Locale: cs`, and the console shows `mounted with cs`. The last paragraph has no provider above it and shows the fallback, `en`.',
     ),
     callout(
       'note',
-      'A reactive function usually runs for the first time before its element is in the tree. Then `use()` finds no provider and returns the fallback or `undefined`. The function runs again when the element enters the document, provided the tree is put into the page with `mount`, see [Mounting](/docs/components).',
+      'A reactive function usually runs for the first time before its element is in the tree. Then `use()` finds no provider and returns the fallback or `undefined`. The function runs again once the library puts the element into the document, as `mount` does. A plain `append` may not, see [Mounting](/docs/components#mounting).',
     ),
     h2('Reactive values'),
     p(

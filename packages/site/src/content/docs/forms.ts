@@ -16,7 +16,7 @@ export const page: DocPage = {
     p(
       '`bind` ties an `input`, a `select` or a `textarea` to a signal both ways: the control shows the signal, and what the user enters is written to it. No `oninput` handler is needed.',
     ),
-    p('A text field, a number field, a checkbox and a select, bound to four signals:'),
+    p('A text field, a number field, a checkbox and a `select`, bound to four signals:'),
     code(
       'ts',
       `
@@ -41,7 +41,7 @@ mount(
       'src/main.ts',
     ),
     p(
-      'The last paragraph updates with every change. After `Ada` is typed into the first field, it reads `Ada, 30, free, not agreed`.',
+      'The last paragraph updates with every change. After `Ada` is typed into the first field, the paragraph reads `Ada, 30, free, not agreed`.',
     ),
     table(
       ['Control', 'Signal'],
@@ -53,7 +53,7 @@ mount(
       ],
       [
         '`input` of type `number` or `range`',
-        '`Signal<number>` if the signal holds a number, text otherwise. An empty field gives `NaN`.',
+        '`Signal<number>` or `Signal<string>`. While the signal holds a number, the value is read as a number, and an empty or invalid value gives `NaN`. A text `input`, a `textarea` or a `select` bound to a number reads it the same way.',
       ],
       ['`select` with `multiple`', '`Signal<string[]>`: the values of the selected options.'],
     ),
@@ -105,7 +105,7 @@ mount(
       'Tick **Seeds** and press **Submit**. The receipt gains `goods=seeds`.',
       'Tick **Nothing to declare** and press **Submit**. The goods are disabled with their fieldset, and the receipt has no `goods` line.',
       'Tick **In transit: no arrival date** and press **Submit**. The disabled date is left out, and the receipt has no `arrival` line.',
-      'Press **Reset**. The fields return to their defaults, both checkboxes are unticked, and the stamp and the receipt disappear.',
+      'Press **Reset**. The fields return to their defaults, every box is unticked, and the stamp and the receipt disappear.',
     ),
     p('A sign-up form with an email field and a checkbox field, logging what the form holds:'),
     code(
@@ -155,8 +155,8 @@ mount(
       'A control with `bind` tells the field when the signal changed it, so the form always has the current value.',
       'From 3.0.1 (#31), a disabled inner control is left out of submission and validation. In 3.0.0 it is still sent.',
       'The `disabled` prop of the component updates the field automatically. After setting `control.disabled` directly, dispatch a bubbling `change` event on the control to sync the form.',
-      'From 3.0.2, a field with a shadow root delegates focus: `field.focus()` and a click on its non-focusable content focus the first focusable element inside. A `tabindex` on the field is not a tab stop of its own (#61).',
-      'In 3.0.1 and earlier, `field.focus()` does nothing, and `form.reportValidity()` in Firefox logs "The invalid form control ... is not focusable" for an invalid field of a component with a shadow root. In Firefox 159 the focus still moved to the inner input. This is fixed in 3.0.2 (#61).',
+      'From 3.0.2, a field with a shadow root delegates focus: `field.focus()` and a click on its non-focusable content focus the first focusable element inside. A `tabindex` on the field is not a tab stop of its own (#61). In 3.0.1 and earlier, `field.focus()` does nothing.',
+      'In 3.0.1 and earlier, `form.reportValidity()` in Firefox logs "The invalid form control ... is not focusable" for an invalid field of a component with a shadow root. In Firefox 159 the focus still moved to the inner input. This is fixed in 3.0.2 (#61).',
     ),
     callout(
       'note',

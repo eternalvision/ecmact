@@ -1,4 +1,4 @@
-import { callout, code, h2, ol, p, table, ul } from '@site/content/builders';
+import { callout, code, h2, p, table, ul } from '@site/content/builders';
 import type { DocPage } from '@site/content/types';
 
 /** Lifecycle hooks, how long elements stay subscribed to signals, error handling and development warnings. */
@@ -97,7 +97,7 @@ mount('#app', inbox);
     ),
     h2('Handling errors'),
     p(
-      'An error thrown by an event listener or a hook goes to the nearest `error` prop. The lookup starts at the element itself and goes up through the elements above it, across shadow roots. `error` works on any element. Without one, the error goes to `configure({ onError })`. With no handler at all, the error is rethrown, as if there were no error handling.',
+      'A failing listener or hook does not break the page and does not disappear. An error thrown by an event listener or a hook goes to the nearest `error` prop. The lookup starts at the element itself and goes up through the elements above it, across shadow roots. `error` works on any element. Without one, the error goes to `configure({ onError })`. With no handler at all, the error is rethrown, as if there were no error handling.',
     ),
     p(
       'The handler receives the error and `{ element, phase, event }`: the element with the listener or the component with the hook, the phase and, for the `event` phase, the event name. The phase says where the error comes from:',
@@ -138,9 +138,8 @@ mount(
 `,
       'src/main.ts',
     ),
-    ol(
-      'Click **Break**. The section handler logs `event click` and the error.',
-      'The global `onError` stays silent, because the handler closest to the element wins.',
+    p(
+      'A click on **Break** makes the section handler log `event click` and the error. The global `onError` stays silent, because the handler closest to the element wins.',
     ),
     ul(
       'A handled error does not stop later steps: `unmounted` still runs after a failing cleanup.',
@@ -152,7 +151,7 @@ mount(
     ),
     callout(
       'note',
-      'Only these synchronous errors are caught. A rejected promise of an `async` handler is not seen, so handle it inside the handler. An error in a reactive child or prop, or in `ref`, is not passed to the handler either: it is thrown where the element is created, or from the write to the signal that made the function run again.',
+      'Only these synchronous errors are caught. A rejected promise of an `async` handler is not seen, so handle it inside the handler. An error in a reactive child or prop, or in `ref`, is not passed to the handler either. It is thrown where the element is created, or from the write to the signal that made the function run again.',
     ),
     h2('Warnings'),
     p(
