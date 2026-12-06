@@ -1,4 +1,4 @@
-import { callout, code, demo, h2, h3, p, table, ul } from '@site/content/builders';
+import { code, demo, h2, h3, ol, p, table, ul } from '@site/content/builders';
 import type { DocPage } from '@site/content/types';
 
 /** The HTTP client: createHttp, config, errors, interceptors, retries. */
@@ -10,14 +10,23 @@ export const page: DocPage = {
   group: 'Application',
   blocks: [
     p(
-      'You make one client with its base URL, timeout and headers, and send every request through it. Below, a telephone exchange sends one call on each of four lines, and you see the four ways a request can end: answered, cancelled by you, retried and then answered, refused after its retries.',
+      'The demo is a telephone exchange with four lines, and a call on each line ends in a different way. The client is `createHttp({ fetch, retry: { retries: 2, delay: 300 } })` with a made-up `fetch`, so the demo needs no network. A response interceptor writes the log under the lines. Its full source is in the [gallery](/examples#switchboard).',
     ),
     demo('switchboard'),
-    p(
-      'Try it: plug into `Clear`, and the line answers `200` after a moment. `Slow` never answers: press it again to pull the plug, and the call ends with `ERR_CANCELED`, with nothing retried. `Crackly` fails twice with noise and is answered on the third attempt. `Dead` answers `503` every time, and after two retries the call is refused with an `HttpError`. The client is `createHttp({ fetch, retry: { retries: 2, delay: 300 } })` with a made-up `fetch`, so the example needs no network, and a response interceptor writes the strip under the lines. Its full source is in the [gallery](/examples#switchboard).',
+    ol(
+      'Press **Clear**. The line answers after a moment, and the log shows `GET /line/1 ... 200` with the time in milliseconds.',
+      'Press **Slow**, then press it again. The line never answers, and the second press pulls the plug: the log shows `GET /line/2 ... ERR_CANCELED, nothing retried.`',
+      'Press **Crackly**. Two attempts fail with noise, and the third is answered: `GET /line/3 ... failed, failed, 200 on attempt 3 of 3.`',
+      'Press **Dead**. Every attempt gets `503`, and after two retries the call is refused: `GET /line/4 ... 503, 503, 503: refused with status 503 after 2 retries. HttpError.`',
     ),
     p(
-      "`createHttp` makes a client used like axios: the same method shortcuts, config, interceptors and errors, on top of `fetch`. It has no dependencies and runs wherever `fetch` does: browsers, Node 18 and newer, workers. This complete file for `src/users.ts` loads a list of users, then the same list as a bare array, then creates a user. The complete files of this guide are not entry points: to run one, import it from `src/main.ts`, for example `import './users';`.",
+      '`createHttp` makes a client used like axios: the same method shortcuts, config, interceptors and errors, on top of `fetch`. It has no dependencies and runs wherever `fetch` does: browsers, Node 18 and newer, workers.',
+    ),
+    p(
+      "The complete files of this guide are not entry points. To run one, import it from `src/main.ts`, for example `import './users';`.",
+    ),
+    p(
+      'A client with a base URL. It loads a list of users, then the same list as a bare array, then creates a user:',
     ),
     code(
       'ts',
@@ -46,14 +55,14 @@ await api.post('/users', { name: 'Ada' });
     h2('Calls'),
     table(
       ['Call', 'Description'],
-      ['`api(config)`, `api(url, config?)`, `api.request(config)`', 'Send a request.'],
+      ['`api(config)`, `api(url, config?)`, `api.request(config)`', 'Sends a request.'],
       ['`get`, `delete`, `head`, `options`', '`(url, config?)`.'],
-      ['`post`, `put`, `patch`', '`(url, data?, config?)`. Objects are sent as JSON.'],
-      ['`postForm`, `putForm`, `patchForm`', 'An object is sent as `multipart/form-data`.'],
-      ['`getUri(config?)`', 'The URL a config would request. Sends nothing.'],
+      ['`post`, `put`, `patch`', '`(url, data?, config?)`. Sends an object as JSON.'],
+      ['`postForm`, `putForm`, `patchForm`', 'Sends an object as `multipart/form-data`.'],
+      ['`getUri(config?)`', 'Returns the URL a config would request. Sends nothing.'],
       [
         '`resource(url, config?)`',
-        'A GET as a resource with `data`, `error` and `loading`. See [Data fetching](/docs/data).',
+        'Returns a resource of a GET, with `data`, `error` and `loading`. See [Data fetching](/docs/data).',
       ],
       [
         '`defaults`, `interceptors`',
@@ -61,11 +70,21 @@ await api.post('/users', { name: 'Ada' });
       ],
     ),
     p(
-      '`http` is a ready-made client with the library defaults, for scripts and tests. Create your own with `createHttp` for an app. `toFormData(object)` turns a plain object into `FormData`, the way `postForm` does: nested objects use `key[name]`, arrays use `key[]`, `null` and `undefined` are left out, a `Date` is written as an ISO string, and a `FormData` is returned as it is.',
+      '`http` is a ready-made client with the library defaults, for scripts and tests. An app creates its own with `createHttp`.',
+    ),
+    p('`toFormData(object)` turns a plain object into `FormData`, the way `postForm` does:'),
+    ul(
+      'A nested object uses the key `key[name]`, and an array uses `key[]`.',
+      '`null` and `undefined` are left out.',
+      'A `Date` is written as an ISO string.',
+      'A `FormData` is returned as it is.',
     ),
     h2('Config'),
     p(
-      'Set what every request shares when you create the client, and change it for one request in the call. This complete file for `src/api.ts` exports a client with a base URL, a timeout and a header, and a function whose request waits up to 30 seconds and is sent without that header.',
+      'Set what every request shares when the client is created, and change it for one request in the call.',
+    ),
+    p(
+      'A client with a base URL, a timeout and a header. One request waits up to 30 seconds and is sent without that header:',
     ),
     code(
       'ts',
@@ -117,7 +136,7 @@ export const loadReport = () =>
       ],
       [
         '`fetch`, `maxRedirects`, `allowAbsoluteUrls`',
-        'The `fetch` to use instead of the global one (handy in tests); `0` does not follow redirects; `false` also prefixes an absolute URL with `baseURL`.',
+        'The `fetch` to use instead of the global one, handy in tests. `0` turns redirects off. `false` also prefixes an absolute URL with `baseURL`.',
       ],
       ['`redact`', 'Names of config keys and headers that `error.toJSON()` masks.'],
     ),
@@ -126,7 +145,7 @@ export const loadReport = () =>
     ),
     h2('Errors'),
     p(
-      'A request rejects with an `HttpError` when the status fails `validateStatus`, when nothing answered, on a timeout, when it was cancelled and for an invalid URL. It carries `code`, `status`, `response`, `config` and `cause`, and `toJSON()` masks the keys listed in `redact`.',
+      'A request rejects with an `HttpError` when the status fails `validateStatus`, when nothing answers, on a timeout, on a cancellation and for an invalid URL. The error carries `code`, `status`, `response`, `config` and `cause`, and `toJSON()` masks the keys listed in `redact`.',
     ),
     table(
       ['Code', 'Meaning'],
@@ -140,9 +159,7 @@ export const loadReport = () =>
       ['`ERR_CANCELED`', 'The `signal` aborted. The error is a `CanceledError`.'],
       ['`ERR_INVALID_URL`', 'The URL is empty or malformed.'],
     ),
-    p(
-      'Put this complete file in `src/loadUser.ts`. `loadUser` returns the user, returns `undefined` when the call was cancelled, logs the status and the body of a refusal, or the code when there was no answer, and throws the error on.',
-    ),
+    p('A function that handles each kind of failure:'),
     code(
       'ts',
       `
@@ -165,9 +182,19 @@ export const loadUser = async (id: number) => {
 `,
       'src/loadUser.ts',
     ),
-    h2('Interceptors'),
     p(
-      'Request interceptors run in reverse order of adding; response interceptors run in the order of adding. Both take a second argument that handles errors, and an interceptor can recover by returning a value or rethrow. A third argument, `{ runWhen }`, skips a request interceptor for the requests it returns `false` for. `use` returns an id for `eject(id)`; `clear()` removes all. This complete file for `src/session.ts` adds the token to every request and refreshes the session after a `401`, then rethrows, so the caller decides whether to repeat the call.',
+      '`loadUser` returns the user, or `undefined` when the call was cancelled. It logs the status and the body of a refusal, or the code when nothing answered, and throws the error on.',
+    ),
+    h2('Interceptors'),
+    p('Interceptors change a request before it is sent and a response before the caller gets it.'),
+    ul(
+      'Request interceptors run in reverse order of adding. Response interceptors run in the order of adding.',
+      'Both take a second argument that handles errors. An interceptor recovers by returning a value, or rethrows.',
+      'A third argument, `{ runWhen }`, skips a request interceptor for the requests where it returns `false`.',
+      '`use` returns an id for `eject(id)`. `clear()` removes all interceptors.',
+    ),
+    p(
+      'A request interceptor adds the token to every request. A response interceptor refreshes the session after a `401` and rethrows, so the caller decides whether to repeat the call. The last line ejects the response interceptor:',
     ),
     code(
       'ts',
@@ -202,8 +229,9 @@ api.interceptors.response.eject(id);
     ),
     h3('Cancelling, timeouts and retries'),
     p(
-      'Cancel a request with an `AbortSignal`, give it a `timeout`, and ask for `retry` when a failure is worth another attempt. Put this complete file in `src/requests.ts`: the first call is cancelled and logs `true`; the second is tried up to four times; the third is repeated twice, and only after a `503`.',
+      'Cancel a request with an `AbortSignal`, give it a `timeout`, and ask for `retry` when a failure is worth another attempt.',
     ),
+    p('A cancelled call, a call with `retry: 3`, and a call that retries only after a `503`:'),
     code(
       'ts',
       `
@@ -223,19 +251,26 @@ await api.post('/orders', { product: 'book' }, {
 `,
       'src/requests.ts',
     ),
+    p(
+      'The first call is cancelled and logs `true`. The second is tried up to four times. The third is repeated twice, and only after a `503`.',
+    ),
     ul(
       'Cancelling uses `AbortSignal` only. A signal that is already aborted ends the call at once with `ERR_CANCELED`.',
-      'The default retry policy retries network failures, timeouts and 5xx statuses of idempotent methods (`get`, `head`, `options`, `put`, `delete`), never a cancellation, and waits `300 * 2 ** attempt` ms, with `attempt` counted from 0. `delay` can also be a number or a function of the attempt and the error. Axios has nothing like it built in.',
+      'The default retry policy retries network failures, timeouts and 5xx statuses of idempotent methods (`get`, `head`, `options`, `put`, `delete`). It never retries a cancellation.',
+      'The default pause is `300 * 2 ** attempt` ms, with `attempt` counted from 0. `delay` can also be a number or a function of the attempt and the error.',
       'A retry repeats only the send. Request interceptors run once, before the first attempt, and response interceptors once, with the final result. `timeout` counts for each attempt.',
-      'The pause between two attempts listens to the `signal`. If the signal aborts during the pause, the timer is cleared at once and the call rejects with `ERR_CANCELED`; no further attempt starts. A signal that is already aborted starts no pause. In 3.1.0 and earlier the pause ignored the `signal`; fixed in 3.1.1 (#74).',
+      'The pause between two attempts listens to the `signal`. If the signal aborts during the pause, the timer is cleared at once and the call rejects with `ERR_CANCELED`, and no further attempt starts. A signal that is already aborted starts no pause. In 3.1.0 and earlier the pause ignored the `signal`; fixed in 3.1.1 (#74).',
     ),
-    callout(
-      'note',
-      'Differences from axios: it is built on `fetch`, so there is no Node `http` adapter, proxy or upload progress. `CancelToken`, `axios.all` and `axios.spread` are not provided. JSON that cannot be parsed stays text.',
+    p('Differences from axios:'),
+    ul(
+      'The client is built on `fetch`, so there is no Node `http` adapter, proxy or upload progress.',
+      '`CancelToken`, `axios.all` and `axios.spread` are not provided.',
+      'JSON that cannot be parsed stays text.',
+      'Retries are built in, and axios has nothing like them.',
     ),
     h2('Next step'),
     p(
-      'Feed a request into the markup with a loading state and an error state: [Data fetching](/docs/data). See a search that borrows books and meets a closing desk and a rate limit: [Library card catalogue](/examples#catalog).',
+      'The [library card catalogue](/examples#catalog) is a search that borrows books and meets a closing desk and a rate limit. It uses a request interceptor, response interceptors and a signal that cancels the older search.',
     ),
   ],
 };

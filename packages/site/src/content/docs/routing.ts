@@ -9,7 +9,13 @@ export const page: DocPage = {
   group: 'Application',
   blocks: [
     p(
-      'You will give an app several pages and see the address bar and the page change together, without a page load. `createRouter` maps URLs to views using the History API. The location is a signal, so everything built on signals can follow it. The router is tree-shakeable: it is not in your bundle unless you import it. The file below is a whole small app: put `<div id="app"></div>` in your page and this file into your entry module, and the links switch between Home and a user page, while an unknown address shows "Not found".',
+      '`createRouter` maps URLs to views through the History API. The location is a signal, so reactive functions and effects can read it. The router is tree-shakeable: it is in the bundle only when imported.',
+    ),
+    p(
+      'A complete file titled `src/main.ts` goes into the entry module of an app whose page has `<div id="app"></div>`.',
+    ),
+    p(
+      'A small app with a home route, a route with a parameter, a wildcard route and a view for unknown addresses:',
     ),
     code(
       'ts',
@@ -35,6 +41,9 @@ mount(
 `,
       'src/main.ts',
     ),
+    p(
+      'The links switch the heading between `Home` and `User 1`. An unknown address shows `Not found`.',
+    ),
     h2('Routes'),
     table(
       ['Pattern', 'Matches', '`params`'],
@@ -43,8 +52,13 @@ mount(
       ['`/files/*`', '`/files` and everything below it', "`{ '*': 'a/b.txt' }`"],
       ['`*`', 'Any path, as a catch-all', "`{ '*': 'a/b' }`"],
     ),
+    ul(
+      'The first matching route wins, so put the specific routes before a `*`.',
+      'A `view` receives `path`, `params`, `query` (a `URLSearchParams`), `hash` and the `router`. It returns a node or a promise of one.',
+      'A promise is how code splitting works. While it is pending, the outlet keeps what it shows, and a result that arrives after the route changed is dropped.',
+    ),
     p(
-      'The first matching route wins, so put the specific routes before a `*`. A `view` receives `path`, `params`, `query` (a `URLSearchParams`), `hash` and the `router`, and returns a node or a promise of one. A promise is how code splitting works: the outlet stays as it is until the promise resolves, and a late result is dropped if the route changed. Put the view of the next example into `src/settings.ts`, exporting `settingsView`, and a bundler loads that file as a separate chunk on the first visit to `/settings`.',
+      'A route whose view is loaded on demand. `src/settings.ts` exports `settingsView`, and a bundler loads that file as a separate chunk on the first visit to `/settings`:',
     ),
     code(
       'ts',
@@ -65,15 +79,20 @@ const router = createRouter({
     h2('The outlet, links and navigation'),
     ul(
       '`router.outlet(props?)` returns a `<router-outlet>` component that shows the view of the current route. It renders into the light DOM, so the CSS of the page styles the views.',
-      '`router.link({ to, replace?, ...props }, ...children)` returns a real `<a>` with an `href`, so middle click and copy link work. A plain left click navigates without a page load. Modifier keys, other buttons, `target`, `download` and other origins are left to the browser.',
+      '`router.link({ to, replace?, ...props }, ...children)` returns a real `<a>` with an `href`, so middle click and copy link work. A plain left click navigates without a page load. The browser handles modifier keys, other buttons, `target`, `download` and other origins.',
       'The link gets `aria-current="page"` while its path is the current one.',
       '`router.navigate(to, { replace, scroll })` returns a promise of whether the navigation happened. Without async guards the location is already updated when it returns. It scrolls to the top unless `scroll` is `false`.',
-      '`router.back()` and `router.forward()` move through the history. `router.dispose()` stops listening to it.',
-      '`router.location` and `router.match` are signals: the current path, query and hash, and the route that matches.',
+      '`router.back()` and `router.forward()` move through the history. `router.dispose()` stops listening to `popstate`.',
+      '`router.location` is a signal of the current path, query and hash. `router.match` is a signal of the route that matches, or `undefined`.',
       '`base` serves the app from a sub-path: `createRouter({ base: "/app", routes })`.',
+      'There are no transitions, no scroll restoration and no route-level data loading.',
+    ),
+    callout(
+      'note',
+      'Only history mode is supported. The server must answer unknown paths with `index.html` (the default of Vite and of most hosts with an SPA fallback).',
     ),
     p(
-      'This file shows the current path in a paragraph and the view of the route below it, then navigates by code to `/search?q=signals`: the paragraph reads "You are at /search" and the heading "Results for signals".',
+      'A paragraph with the current path, the outlet below it, and a navigation by code to `/search?q=signals`:',
     ),
     code(
       'ts',
@@ -99,10 +118,12 @@ await router.navigate('/search?q=signals');
 `,
       'src/main.ts',
     ),
+    p('The paragraph reads `You are at /search` and the heading reads `Results for signals`.'),
     h2('Nested routes'),
     p(
-      "A route with `children` is a layout. Its path is a prefix, the children's paths are relative, and the layout never matches alone: use a child with an empty path as the index. The layout's view places the child with `router.outlet()`.",
+      'A route with `children` is a layout. Its path is a prefix and the paths of its children are relative. A layout never matches alone, so a child with an empty path serves as the index. The view of the layout places the child with `router.outlet()`.',
     ),
+    p('A `/users` layout with an index route and a route with a parameter:'),
     code(
       'ts',
       `
@@ -128,14 +149,14 @@ mount('#app', router.outlet());
       'src/main.ts',
     ),
     p(
-      'A layout is kept while only its child changes, and rebuilt when the route outside it changes or a parameter in its own part of the path does.',
+      'A layout is kept while only its child changes. It is rebuilt when the route outside it changes or a parameter in its own part of the path does.',
     ),
     h2('Guards'),
     p(
-      'A guard runs before a navigation commits. It receives where the navigation goes and where it comes from, and returns `true` or nothing to proceed, `false` to cancel, or a path to redirect there. It may be asynchronous.',
+      'A guard runs before a navigation commits. It receives where the navigation goes and where it comes from. It returns `true` or nothing to proceed, `false` to cancel, or a path to redirect there, and it may be asynchronous.',
     ),
     p(
-      'In this file nobody is signed in, so `beforeEach` sends a visit to `/admin` to `/login` and the page shows "Sign in". `navigate` still resolves to `true`, because the redirect itself happened. Set `session.value = { admin: true }` first and `/admin` opens.',
+      'A session signal, a `beforeEach` guard that sends `/admin` to `/login` while nobody is signed in, and a `beforeEnter` guard on `/admin`:',
     ),
     code(
       'ts',
@@ -161,6 +182,9 @@ if (await router.navigate('/admin')) console.log('navigated');
 `,
       'src/main.ts',
     ),
+    p(
+      'Nobody is signed in, so the visit to `/admin` is redirected and the page shows `Sign in`. `navigate` still resolves to `true`, because the redirect itself happened, and the console shows `navigated`. With `session.value = { admin: true }` set before the call, `/admin` opens.',
+    ),
     ul(
       '`beforeEach` runs first, then the `beforeEnter` of every route in the chain, outermost first.',
       'Guards also run for the first location and for back and forward. A guard that cancels on back puts the old URL back; one that redirects replaces the entry.',
@@ -170,13 +194,9 @@ if (await router.navigate('/admin')) console.log('navigated');
       'warning',
       'Guards are a user-interface convenience, not security: the client can always bypass them. Check permissions on the server.',
     ),
-    callout(
-      'note',
-      'Only history mode is supported, so the server must answer unknown paths with `index.html` (the default of Vite and of most hosts with an SPA fallback). There are no transitions, no scroll restoration and no route-level data loading.',
-    ),
     h2('Next step'),
     p(
-      'Open the [pocket atlas](/examples#atlas), an island with a page per place that uses nested routes, a guard and a lazy view, or read [Components](/docs/components) to build the views that your routes show.',
+      'The [pocket atlas](/examples#atlas) is an island with a page per place, built with nested routes, a guard and a lazy view. [Components](/docs/components) covers the views that routes show.',
     ),
   ],
 };
