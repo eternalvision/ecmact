@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { callout, code, demo, h2, h3, ol, p, table, ul } from '@site/content/builders';
 import { localize, texts, withAddressesOf } from '@site/content/localize';
 import type { DocPage } from '@site/content/types';
-import { facts } from '@tests/content/translation';
+import { factProblems, facts, voiceProblems } from '@tests/content/translation';
 
 const page: DocPage = {
   slug: 'x',
@@ -133,5 +133,66 @@ describe('facts (the guard of the Russian pages)', () => {
 
   it('lists nothing for a plain string', () => {
     expect(facts('Plain words.')).toEqual([]);
+  });
+});
+
+describe('voiceProblems', () => {
+  const bad: DocPage = {
+    slug: 'bad',
+    title: 'Bad',
+    summary: 'You will see the label follow the `count` signal, and it is colour that changes.',
+    group: 'Core',
+    blocks: [
+      p('Вы увидите, как страница следует за сигналом.'),
+      callout('tip', 'a'),
+      callout('warning', 'b'),
+      callout('tip', 'c'),
+    ],
+  };
+
+  it('names every fault of a page', () => {
+    const problems = voiceProblems(bad).join('\n');
+    for (const name of [
+      '"you will"',
+      '"follow"',
+      'British',
+      '"Вы"',
+      '"следует за"',
+      'over two callouts',
+      'two callouts in a row',
+    ]) {
+      expect(problems).toContain(name);
+    }
+  });
+
+  it('flags a long summary and passes a clean page', () => {
+    expect(voiceProblems({ ...page, summary: 'word '.repeat(26) })).toEqual([
+      'x: the summary is over 25 words',
+    ]);
+    expect(voiceProblems(page)).toEqual([]);
+  });
+
+  it('does not read code spans or link targets', () => {
+    const quiet = { ...page, summary: 'Reads `follow` and [link](/docs/colour).' };
+    expect(voiceProblems(quiet)).toEqual([]);
+  });
+});
+
+describe('factProblems', () => {
+  it('names a code span or a link that the translation lacks', () => {
+    expect(factProblems('Use `a` and [x](/docs/x).', 'Берите `b` и [x](/docs/y).')).toEqual([
+      'lacks ](/docs/x)',
+      'lacks `a`',
+      'has an extra link ](/docs/y)',
+    ]);
+  });
+
+  it('counts a repeated code span', () => {
+    expect(factProblems('`a` and `a`', 'только `a`')).toEqual(['lacks `a`']);
+  });
+
+  it('accepts the same facts in any order, an extra code span and an unchanged string', () => {
+    expect(factProblems('`a` [x](/y)', '[ха](/y), `a`, `b`')).toEqual([]);
+    expect(factProblems('Plain `a`', 'Plain `a`')).toEqual([]);
   });
 });

@@ -1,7 +1,7 @@
 import { callout, code, demo, h2, ol, p, table, ul } from '@site/content/builders';
 import type { DocPage } from '@site/content/types';
 
-/** Signals, computed values, effects and how the markup follows them. */
+/** Signals, computed values, effects and how the markup updates with them. */
 export const page: DocPage = {
   slug: 'signals',
   title: 'Signals',
