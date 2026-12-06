@@ -1,4 +1,4 @@
-import { callout, code, h2, p, table, ul } from '@site/content/builders';
+import { code, h2, ol, p, table, ul } from '@site/content/builders';
 import type { DocPage } from '@site/content/types';
 
 /** resource() and api.resource(): async data with loading and error states. */
@@ -6,18 +6,29 @@ export const page: DocPage = {
   slug: 'data',
   title: 'Data fetching',
   summary:
-    'Show the result of a request in the markup with resource(): data, error and loading that the page follows, and a stale answer never wins.',
+    'Show the result of a request in the markup with resource(): data, error and loading update the page, and a stale answer never wins.',
   group: 'Application',
   blocks: [
     p(
-      'You show the result of a request in the markup and keep it right while the input changes: the page says `Loading...`, then shows the data or the error, and a slow answer to an old request never replaces a newer one. To see it, open the [Ferry departures](/examples#departures) example and switch harbours quickly: the board shows only the harbour you chose last.',
+      'A resource runs a request and exposes `data`, `error` and `loading` as plain properties. A reactive function that reads them updates the markup as the request goes on. When a signal that the request depends on changes, the request runs again. The one in flight is aborted.',
     ),
     p(
-      'A resource runs a request and exposes `data`, `error` and `loading` as plain properties. Read them in a reactive function and the markup follows the request. When a signal that the request depends on changes, the request runs again and the one in flight is aborted, so a slow answer can never overwrite a fresh one.',
+      'The ferry departures board is a resource that reads the chosen harbour. A slow answer for a harbour that is no longer chosen is dropped:',
+    ),
+    ol(
+      'Open the [Ferry departures](/examples#departures) board.',
+      'Press **Rough sea**. The board stays as it is, and the next request takes 1.5 seconds instead of 300 ms.',
+      'Press **Saltmarsh**, then **Lighthouse** right away. The board shows `Loading the board...` and then the two Lighthouse sailings only. The line at the bottom reads `requests aborted: 1`.',
+    ),
+    p(
+      'The complete files of this page go into `src/main.ts` of an app with `<div id="app"></div>`.',
     ),
     h2('From the HTTP client'),
     p(
-      '`api.resource(url, config?)` is a resource fed by a GET of the [HTTP client](/docs/http). The URL is text, or a function that reads signals. Put this complete file in `src/main.ts` of an app with `<div id="app"></div>`: it shows `Loading...`, then `Page 1` and the names of the users, and `Next page` loads the next page of users.',
+      '`api.resource(url, config?)` is a resource fed by a GET of the [HTTP client](/docs/http). The URL is text, or a function that reads signals.',
+    ),
+    p(
+      'A list of users loaded with `api.resource`, a paragraph that shows the state of the request, and a button for the next page:',
     ),
     code(
       'ts',
@@ -46,11 +57,17 @@ mount(
       'src/main.ts',
     ),
     p(
-      'The second argument is the config of the request, such as `params` and `headers`, plus `initial`. The resource sets `url` and `signal` itself. A `retry` in that config works as in the [HTTP client](/docs/http#cancelling-timeouts-and-retries), including its pause, which an abort of the `signal` ends at once (#74, fixed in 3.1.1).',
+      'The paragraph shows `Loading...`, then `Page 1`, and the list shows the names of the users. **Next page** loads the next page of users.',
+    ),
+    p(
+      'The second argument is the config of the request, such as `params` and `headers`, plus `initial`. The resource sets `url` and `signal` itself. A `retry` in that config works as in the [HTTP client](/docs/http#cancelling-timeouts-and-retries), including its pause: an abort of the `signal` ends the pause at once (#74, fixed in 3.1.1).',
     ),
     h2('From any async function'),
     p(
-      '`resource(fetcher, options?)` works with any function that returns a value or a promise. The fetcher receives `{ signal }`, an `AbortSignal` for that request. Put this complete file in `src/main.ts`: it shows `Loading...`, then the name of the user; `Next user` loads another user, and `Reload` asks for the same one again. `fetch` does not fail on a 404, so the fetcher throws for a status that is not ok, and the page shows `Failed`.',
+      '`resource(fetcher, options?)` works with any function that returns a value or a promise. The fetcher receives `{ signal }`, an `AbortSignal` for that request.',
+    ),
+    p(
+      'A user loaded with `fetch`. `fetch` does not fail on a 404, so the fetcher throws for a status that is not ok:',
     ),
     code(
       'ts',
@@ -76,6 +93,12 @@ mount(
 `,
       'src/main.ts',
     ),
+    p(
+      'The page shows `Loading...`, then the name of the user, or `Failed` when the fetcher throws. **Next user** loads another user, and **Reload** asks for the same one again.',
+    ),
+    p(
+      'Pass the `AbortSignal` on to `fetch`, as the fetcher above does. Without it the old request still runs to the end, and its result is ignored either way.',
+    ),
     h2('The resource'),
     table(
       ['Member', 'Description'],
@@ -87,19 +110,15 @@ mount(
       ['`dispose()`', 'Stops reacting, aborts the request in flight and ignores late results.'],
     ),
     ul(
-      '`data`, `error` and `loading` are read without `.value`. Reading one inside a reactive function, an effect or a computed value follows it.',
-      'Signals read **before** the first `await` are dependencies. Read them early, as `id.value` above. To read one without following it, use `peek()`: the [departures board](/examples#departures) reads the state of the sea like that, so switching it does not reload the board.',
+      '`data`, `error` and `loading` are read without `.value`. A reactive function, an effect or a computed value that reads one is subscribed to it.',
+      'Signals read **before** the first `await` are dependencies. Read them early, as `id.value` above. To read one without subscribing to it, use `peek()`: the [departures board](/examples#departures) reads the state of the sea like that, so switching it does not reload the board.',
       'A new request clears `error` and keeps the old `data` until the answer arrives.',
-      'A resource created inside the `mounted` hook of a component, or inside the `render` of a widget, is disposed when the element leaves the document. Anywhere else it lives until you call `dispose()`.',
-      'Fixed in 3.0.2 (#63): in 3.0.1 and earlier the previous request is aborted while the resource is following its signals. A signal that an `abort` listener reads becomes a dependency, and a write to it can run the fetcher again and again. In 3.0.1 or earlier read signals in such a listener with `peek()`, as the departures board does.',
-    ),
-    callout(
-      'tip',
-      'Pass the `AbortSignal` on to `fetch`. Without it the old request still runs to the end; its result is ignored either way.',
+      'A resource created inside the `mounted` hook of a component, or inside the `render` of a widget, is disposed when the element leaves the document. Anywhere else it lives until `dispose()` is called.',
+      'Fixed in 3.0.2 (#63): in 3.0.1 and earlier the previous request is aborted while the resource is reading its signals. A signal that an `abort` listener reads becomes a dependency, and a write to it can run the fetcher again and again. In 3.0.1 or earlier read signals in such a listener with `peek()`, as the departures board does.',
     ),
     h2('Next step'),
     p(
-      'Learn the client that feeds `api.resource`, with interceptors, errors and retries: [HTTP client](/docs/http). Keep what you loaded in a store that survives a reload: [State management](/docs/state). Switch harbours on the [Ferry departures](/examples#departures) board.',
+      'The [HTTP client](/docs/http) covers the interceptors, errors and retries behind `api.resource`. To keep what was loaded across a reload, put it in a store: [State management](/docs/state).',
     ),
   ],
 };
