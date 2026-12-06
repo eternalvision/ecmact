@@ -63,12 +63,16 @@ const types: [string, string, string][] = [
 export const page: DocPage = {
   slug: 'api',
   title: 'API reference',
-  summary: 'Every export of the package in one place, with a link to the page that explains it.',
+  summary: 'Every export of the package, each with a link to the page that explains it.',
   group: 'Reference',
   blocks: [
     p(
-      'Open this page when you know what you need and not where it is explained, or when you want to check that a name exists. Each row gives the export, what it is for and the page that has the signatures, options and defaults. Everything is imported from `ecmact`. The package is ES and CommonJS, has no runtime dependencies and is tree-shakeable (`sideEffects: false`), so you pay only for what you import.',
+      'Everything is imported from `ecmact`. Each table lists the exports of one area with the page that has their signatures, options and defaults.',
     ),
+    p(
+      'The package is ES and CommonJS, has no runtime dependencies and is tree-shakeable (`sideEffects: false`), so the bundle holds only what is imported.',
+    ),
+    p('A counter built from three exports and two types:'),
     code(
       'ts',
       `
@@ -85,14 +89,14 @@ mount('#app', button(props, () => \`count is \${count.value}\`));
     ),
     ...blocks(),
     h2('Exported types'),
-    p('Import them with `import type { ... } from "ecmact"`.'),
+    p('Import the types with `import type { ... } from "ecmact"`.'),
     table(
       ['Area', 'Types', 'Read'],
       ...types.map(([area, names, slug]) => [area, names, `[docs](/docs/${slug})`]),
     ),
     h2('Next step'),
     p(
-      'Open the page in the Read column of the export you need. New to the library? Start with [Getting started](/docs/getting-started). Want the types explained? See [TypeScript](/docs/typescript).',
+      'New to the library? [Getting started](/docs/getting-started) creates a project and writes the first reactive elements. [TypeScript](/docs/typescript) explains the exported types.',
     ),
   ],
 };

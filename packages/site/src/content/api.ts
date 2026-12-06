@@ -14,30 +14,31 @@ export const api: Record<string, ApiEntry[]> = {
     {
       name: 'em',
       summary:
-        'Components: custom elements with a shadow root, a stylesheet and a lifecycle: `em.Name(props, ...children)`.',
+        'Creates a component, a custom element with a shadow root, a stylesheet and a lifecycle: `em.Name(props, ...children)`.',
       page: 'components',
     },
     {
       name: 'tags',
       summary:
-        'Plain DOM elements with reactive props and children: `tags.div(props, ...children)`.',
+        'Creates plain DOM elements with reactive props and children: `tags.div(props, ...children)`.',
       page: 'components',
     },
     {
       name: 'each',
       summary:
-        'A keyed list that follows an array, a signal or a function: `each(items, render, options)`.',
+        'Renders a keyed list from an array, a signal or a function, and updates it when the list changes: `each(items, render, options)`.',
       page: 'components',
     },
     {
       name: 'mount',
-      summary: 'Appends children to a container given as a selector or an element.',
+      summary:
+        'Appends children to a container given as a selector or an element. Returns the container. Throws an error if a selector matches nothing.',
       page: 'components',
     },
     {
       name: 'configure',
       summary:
-        'Global defaults: Shadow DOM, the prefix of component names, shared stylesheets, error handler, warnings.',
+        'Sets the global defaults: Shadow DOM, the prefix of component names, shared stylesheets, the error handler and warnings.',
       page: 'styling',
     },
     {
@@ -48,28 +49,46 @@ export const api: Record<string, ApiEntry[]> = {
     },
   ],
   Signals: [
-    { name: 'signal', summary: 'A writable reactive value.', page: 'signals' },
+    { name: 'signal', summary: 'Creates a writable signal.', page: 'signals' },
     {
       name: 'computed',
-      summary: 'A derived value, lazy and memoized, with an optional equality cutoff.',
+      summary:
+        'Creates a computed value, computed when read and kept until a dependency changes. With `equals`, a result equal to the previous one keeps the old value.',
       page: 'signals',
     },
     {
       name: 'effect',
-      summary: 'Runs now and again when the signals it read change.',
+      summary:
+        'Runs a function now and again when a signal it read changes. Returns a function that stops it.',
       page: 'signals',
     },
-    { name: 'batch', summary: 'Groups writes so that effects run once.', page: 'signals' },
-    { name: 'untracked', summary: 'Reads signals without subscribing.', page: 'signals' },
-    { name: 'isSignal', summary: 'Type guard for signals and computed values.', page: 'signals' },
+    { name: 'batch', summary: 'Groups writes, so that effects run once.', page: 'signals' },
+    {
+      name: 'untracked',
+      summary: 'Runs a function without subscribing to the signals it reads.',
+      page: 'signals',
+    },
+    {
+      name: 'isSignal',
+      summary: 'Checks whether a value is a signal or a computed value.',
+      page: 'signals',
+    },
   ],
   Styling: [
-    { name: 'styled', summary: 'Elements from CSS in tagged templates.', page: 'styled' },
-    { name: 'css', summary: 'A shareable piece of CSS for styled elements.', page: 'styled' },
-    { name: 'keyframes', summary: 'Frames of an animation for styled elements.', page: 'styled' },
+    { name: 'styled', summary: 'Creates elements from CSS in tagged templates.', page: 'styled' },
+    {
+      name: 'css',
+      summary: 'Creates a shareable piece of CSS for styled elements.',
+      page: 'styled',
+    },
+    {
+      name: 'keyframes',
+      summary: 'Creates the frames of an animation for styled elements.',
+      page: 'styled',
+    },
     {
       name: 'ThemeProvider',
-      summary: 'Offers a theme to the styled elements below it.',
+      summary: 'Provides a theme to the styled elements below it.',
       page: 'styled',
     },
     { name: 'themeContext', summary: 'The context that carries the theme.', page: 'styled' },
@@ -82,7 +101,8 @@ export const api: Record<string, ApiEntry[]> = {
   Routing: [
     {
       name: 'createRouter',
-      summary: 'A History API router with outlet, links, nested routes and guards.',
+      summary:
+        'Creates a router on the History API, with an outlet, links, nested routes and guards.',
       page: 'routing',
     },
   ],
@@ -90,34 +110,47 @@ export const api: Record<string, ApiEntry[]> = {
     {
       name: 'createStore',
       summary:
-        'A store of values and actions, with persistence and Redux DevTools as options: `createStore(initial, actions, options)`.',
+        'Creates a store of values and actions, with persistence and Redux DevTools as options: `createStore(initial, actions, options)`.',
       page: 'state',
     },
     {
       name: 'createJSONStorage',
       summary:
-        'A JSON storage for the `persist` option, over `localStorage`, `sessionStorage` or any string storage.',
+        'Creates a JSON storage for the `persist` option, over `localStorage`, `sessionStorage` or any string storage.',
       page: 'state',
     },
-    { name: 'shallow', summary: 'One-level comparison for selectors.', page: 'state' },
+    {
+      name: 'shallow',
+      summary:
+        'Checks whether two values are equal one level deep, for comparing selector results.',
+      page: 'state',
+    },
   ],
   Data: [
     {
       name: 'resource',
       summary:
-        'An async function as `data`, `error` and `loading`, which reactive functions follow.',
+        'Wraps an async function as `data`, `error` and `loading`, which reactive functions read.',
       page: 'data',
     },
     {
       name: 'createHttp',
-      summary: 'An HTTP client on `fetch` with interceptors, retries and resources.',
+      summary: 'Creates an HTTP client on `fetch`, with interceptors, retries and resources.',
       page: 'http',
     },
     { name: 'http', summary: 'A ready-made client with the library defaults.', page: 'http' },
     { name: 'HttpError', summary: 'The error of a failed request.', page: 'http' },
     { name: 'CanceledError', summary: 'The error of a cancelled request.', page: 'http' },
-    { name: 'isHttpError', summary: 'Type guard for `HttpError`.', page: 'http' },
-    { name: 'isCancel', summary: 'Type guard for `CanceledError`.', page: 'http' },
+    {
+      name: 'isHttpError',
+      summary: 'Checks whether a value is an `HttpError`.',
+      page: 'http',
+    },
+    {
+      name: 'isCancel',
+      summary: 'Checks whether a value is a `CanceledError`.',
+      page: 'http',
+    },
     { name: 'toFormData', summary: 'Turns an object into `FormData`.', page: 'http' },
   ],
   Delivery: [
@@ -152,41 +185,45 @@ export const areasRu: Record<string, string> = {
 
 /** What each export is for, in Russian. */
 export const apiRu: Record<string, string> = {
-  em: 'Компоненты: кастомные элементы с shadow root, таблицей стилей и жизненным циклом: `em.Name(props, ...children)`.',
-  tags: 'Обычные DOM-элементы с реактивными пропсами и детьми: `tags.div(props, ...children)`.',
-  each: 'Список с ключами, который следует за массивом, сигналом или функцией: `each(items, render, options)`.',
-  mount: 'Добавляет детей в контейнер, заданный селектором или элементом.',
+  em: 'Создаёт компонент - кастомный элемент с shadow root, таблицей стилей и жизненным циклом: `em.Name(props, ...children)`.',
+  tags: 'Создаёт обычные DOM-элементы с реактивными пропсами и дочерними элементами: `tags.div(props, ...children)`.',
+  each: 'Рендерит список с ключами из массива, сигнала или функции и обновляет его при изменении списка: `each(items, render, options)`.',
+  mount:
+    'Добавляет дочерние элементы в контейнер, заданный селектором или элементом. Возвращает контейнер. Бросает ошибку, если селектор ничего не нашёл.',
   configure:
-    'Глобальные значения по умолчанию: Shadow DOM, префикс имён компонентов, общие таблицы стилей, обработчик ошибок, предупреждения.',
+    'Задаёт глобальные значения по умолчанию: Shadow DOM, префикс имён компонентов, общие таблицы стилей, обработчик ошибок и предупреждения.',
   createContext:
     'Создаёт контекст: `provide` предоставляет значение элементам ниже, `use` читает ближайшее.',
-  signal: 'Записываемое реактивное значение.',
+  signal: 'Создаёт записываемый сигнал.',
   computed:
-    'Производное значение, ленивое и мемоизированное, с необязательным отсечением по равенству.',
-  effect: 'Выполняется сразу и снова при изменении прочитанных сигналов.',
-  batch: 'Группирует записи, чтобы эффекты выполнялись один раз.',
-  untracked: 'Читает сигналы без подписки.',
-  isSignal: 'Проверка типа для сигналов и вычисляемых значений.',
-  styled: 'Элементы из CSS в шаблонных литералах.',
-  css: 'Переиспользуемый кусок CSS для styled-элементов.',
-  keyframes: 'Кадры анимации для styled-элементов.',
+    'Создаёт вычисляемое значение: оно вычисляется при чтении и хранится, пока не изменится зависимость. С `equals` результат, равный предыдущему, оставляет прежнее значение.',
+  effect:
+    'Запускает функцию сразу и снова, когда меняется прочитанный в ней сигнал. Возвращает функцию остановки.',
+  batch: 'Объединяет записи, чтобы эффекты запускались один раз.',
+  untracked: 'Запускает функцию без подписки на прочитанные в ней сигналы.',
+  isSignal: 'Проверяет, что значение - сигнал или вычисляемое значение.',
+  styled: 'Создаёт элементы из CSS в теговых шаблонах.',
+  css: 'Создаёт переиспользуемый фрагмент CSS для styled-элементов.',
+  keyframes: 'Создаёт кадры анимации для styled-элементов.',
   ThemeProvider: 'Предоставляет тему styled-элементам ниже.',
-  themeContext: 'Контекст, который несёт тему.',
+  themeContext: 'Контекст с темой.',
   useTheme: 'Читает сигнал темы, действующей для элемента.',
-  createRouter: 'Роутер на History API с outlet, ссылками, вложенными маршрутами и гардами.',
+  createRouter:
+    'Создаёт роутер на History API с outlet, ссылками, вложенными маршрутами и гардами.',
   createStore:
-    'Стор из значений и действий, с сохранением и Redux DevTools в опциях: `createStore(initial, actions, options)`.',
+    'Создаёт стор из значений и действий, с сохранением и Redux DevTools в опциях: `createStore(initial, actions, options)`.',
   createJSONStorage:
-    'JSON-хранилище для опции `persist` поверх `localStorage`, `sessionStorage` или любого строкового хранилища.',
-  shallow: 'Сравнение на один уровень для селекторов.',
+    'Создаёт JSON-хранилище для опции `persist` поверх `localStorage`, `sessionStorage` или любого строкового хранилища.',
+  shallow:
+    'Проверяет, равны ли два значения на один уровень вглубь, для сравнения результатов селекторов.',
   resource:
-    'Асинхронная функция как `data`, `error` и `loading`, за которыми следят реактивные функции.',
-  createHttp: 'HTTP-клиент на `fetch` с интерцепторами, повторами и ресурсами.',
+    'Оборачивает асинхронную функцию в `data`, `error` и `loading`, которые читают реактивные функции.',
+  createHttp: 'Создаёт HTTP-клиент на `fetch` с интерцепторами, повторами и ресурсами.',
   http: 'Готовый клиент с настройками библиотеки по умолчанию.',
   HttpError: 'Ошибка неудавшегося запроса.',
   CanceledError: 'Ошибка отменённого запроса.',
-  isHttpError: 'Проверка типа для `HttpError`.',
-  isCancel: 'Проверка типа для `CanceledError`.',
+  isHttpError: 'Проверяет, что значение - `HttpError`.',
+  isCancel: 'Проверяет, что значение - `CanceledError`.',
   toFormData: 'Превращает объект в `FormData`.',
   defineWidget: 'Регистрирует кастомный элемент для встраивания в любую страницу.',
 };

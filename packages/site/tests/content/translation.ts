@@ -134,6 +134,7 @@ export const factProblems = (original: string, translated: string): string[] => 
 
 /** The pages rewritten in the plain voice of `CONTRIBUTING.md`; each batch of issue #120 adds its pages here. */
 export const rewritten = new Set<string>([
+  'api',
   'comparison',
   'components',
   'context',
@@ -147,6 +148,8 @@ export const rewritten = new Set<string>([
   'state',
   'styled',
   'styling',
+  'tooling',
+  'widgets',
 ]);
 
 /**
