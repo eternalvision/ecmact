@@ -133,7 +133,7 @@ export const factProblems = (original: string, translated: string): string[] => 
 };
 
 /** The pages rewritten in the plain voice of `CONTRIBUTING.md`; each batch of issue #120 adds its pages here. */
-export const rewritten = new Set<string>(['getting-started', 'signals']);
+export const rewritten = new Set<string>(['comparison', 'getting-started', 'signals']);
 
 /**
  * Builds a pattern for Russian text, where `\\b` does not work: `<` is the start of a word and `>` its end.
