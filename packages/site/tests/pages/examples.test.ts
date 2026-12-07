@@ -37,7 +37,7 @@ describe('examples', () => {
       'Customs declaration',
       'Lighting plot',
       'Telephone exchange',
-      'Library card catalogue',
+      'Library card catalog',
       'Ferry departures',
       'Darkroom trays',
       'Seed packet',
@@ -47,7 +47,7 @@ describe('examples', () => {
 
   it('says that no example needs a network', () => {
     expect(examples(makeRouter('/examples')).querySelector('.lead')?.textContent).toContain(
-      'none of them needs a network',
+      'needs no network',
     );
   });
 

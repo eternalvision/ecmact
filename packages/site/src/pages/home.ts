@@ -210,7 +210,7 @@ const featureGrid = (router: Router) =>
           { to: `/docs/${feature.page}`, class: 'card' },
           span({ class: 'card-icon' }, icon(feature.icon)),
           h3(feature.title),
-          p(feature.text),
+          p(parseInline(feature.text)),
         ),
       ),
     ),

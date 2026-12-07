@@ -21,13 +21,13 @@ export const features: Feature[] = [
       'M12 22.08V12',
     ],
     title: 'Native Web Components',
-    text: 'Elements are real DOM elements, components are real custom elements with an open Shadow DOM. No virtual DOM, no template language, no compiler.',
+    text: 'Elements are DOM elements, and components are custom elements with an open Shadow DOM by default. There is no virtual DOM, template language or compiler.',
     page: 'components',
   },
   {
     icon: ['M13 2 3 14h9l-1 8 10-12h-9l1-8z'],
     title: 'Signals',
-    text: 'Push-based signals, computed values and effects. Give a prop or a child a signal or a function, and only that node updates.',
+    text: 'Signals, computed values and effects. A prop or a child can be a signal or a function: when its value changes, only that node updates.',
     page: 'signals',
   },
   {
@@ -49,7 +49,7 @@ export const features: Feature[] = [
       'M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5',
     ],
     title: 'State management',
-    text: 'A store of values and typed actions that reactive functions follow, with persistence and Redux DevTools as options.',
+    text: 'A store of values and typed actions. A reactive function that reads a field runs again when that field changes. Persistence and Redux DevTools are options.',
     page: 'state',
   },
   {
@@ -64,14 +64,14 @@ export const features: Feature[] = [
   },
   {
     icon: ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'],
-    title: 'Isolation by design',
-    text: 'A component or a widget keeps its styles in a Shadow DOM: out of the page, and the page out of them. Themes cross it as CSS variables.',
+    title: 'Style isolation',
+    text: 'A component or a widget keeps its styles in a Shadow DOM by default: page styles do not reach it, and its styles do not reach the page. Themes cross the boundary as CSS custom properties.',
     page: 'styling',
   },
   {
     icon: ['M16 18l6-6-6-6', 'M8 6l-6 6 6 6'],
     title: 'Typed per tag',
-    text: 'Attributes, events, styles and refs are typed by the tag you choose. A typo in `onclik` is a compile error.',
+    text: 'Attributes, events, styles and refs are typed by tag. A typo such as `onclik` is a compile error.',
     page: 'typescript',
   },
   {
@@ -82,8 +82,8 @@ export const features: Feature[] = [
       'M16 17H8',
       'M10 9H8',
     ],
-    title: 'Forms that work',
-    text: 'Two-way binding of controls to signals, and fields that join the surrounding form across the Shadow DOM.',
+    title: 'Forms',
+    text: 'Controls bind to signals in both directions, and fields join the surrounding form across the Shadow DOM.',
     page: 'forms',
   },
   {
@@ -99,13 +99,13 @@ export const features: Feature[] = [
   {
     icon: ['M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z', 'M16 8 2 22', 'M17.5 15H9'],
     title: 'Embeddable widgets',
-    text: 'defineWidget turns an interface into a custom element that any page can use with one script tag.',
+    text: 'defineWidget turns an interface into a custom element. Any page uses it with one script tag.',
     page: 'widgets',
   },
   {
     icon: ['M22 11.08V12a10 10 0 1 1-5.93-9.14', 'M22 4 12 14.01l-3-3'],
     title: 'Zero dependencies',
-    text: 'Nothing at runtime. ES and CommonJS, tree-shakeable, with 100% test coverage of every line.',
+    text: 'No runtime dependencies. ES and CommonJS builds with tree-shaking, and tests that cover 100% of the lines.',
     page: 'tooling',
   },
 ];
@@ -114,15 +114,15 @@ export const features: Feature[] = [
 export const featuresRu: { title: string; text: string }[] = [
   {
     title: 'Нативные Web Components',
-    text: 'Элементы - настоящие DOM-элементы, компоненты - настоящие кастомные элементы с открытым Shadow DOM. Нет виртуального DOM, нет языка шаблонов, нет компилятора.',
+    text: 'Элемент - это DOM-элемент. Компонент - кастомный элемент с открытым Shadow DOM по умолчанию. Виртуального DOM, языка шаблонов и компилятора нет.',
   },
   {
     title: 'Сигналы',
-    text: 'Сигналы с push-моделью, вычисляемые значения и эффекты. Дайте пропу или ребёнку сигнал или функцию, и обновится только этот узел.',
+    text: 'Сигналы, вычисляемые значения и эффекты. Проп или дочерний элемент может быть сигналом или функцией: когда значение меняется, обновляется только этот узел.',
   },
   {
     title: 'Styled-компоненты',
-    text: 'CSS в шаблонных литералах с пропсами, темами и анимациями, на настоящих элементах со сгенерированным классом.',
+    text: 'CSS в теговых шаблонах с пропсами, темами и анимациями. Стили применяются к обычным элементам через сгенерированный класс.',
   },
   {
     title: 'Роутер',
@@ -130,35 +130,35 @@ export const featuresRu: { title: string; text: string }[] = [
   },
   {
     title: 'Управление состоянием',
-    text: 'Стор из значений и типизированных действий, за которым следят реактивные функции, с сохранением и Redux DevTools в опциях.',
+    text: 'Стор из значений и типизированных действий. Реактивная функция, читающая поле стора, запускается заново, когда это поле меняется. Сохранение и Redux DevTools - опции.',
   },
   {
     title: 'HTTP-клиент',
     text: 'Клиент в стиле axios на fetch: интерцепторы, таймауты, отмена, повторы и типизированные ошибки.',
   },
   {
-    title: 'Изоляция по замыслу',
-    text: 'Компонент или виджет держит свои стили в Shadow DOM: они не попадают на страницу, а страница - в них. Темы проходят сквозь него как CSS-переменные.',
+    title: 'Изоляция стилей',
+    text: 'Компонент или виджет по умолчанию держит стили в Shadow DOM: стили страницы до них не доходят, а их стили не попадают на страницу. Темы проходят через границу как пользовательские свойства CSS.',
   },
   {
     title: 'Типы по тегу',
-    text: 'Атрибуты, события, стили и refs типизируются по выбранному тегу. Опечатка в `onclik` - ошибка компиляции.',
+    text: 'Атрибуты, события, стили и refs типизируются по тегу. Опечатка вроде `onclik` - ошибка компиляции.',
   },
   {
-    title: 'Формы, которые работают',
-    text: 'Двусторонняя привязка элементов управления к сигналам и поля, которые входят в окружающую форму через Shadow DOM.',
+    title: 'Формы',
+    text: 'Элементы управления привязываются к сигналам в обе стороны, а поля входят в окружающую форму через Shadow DOM.',
   },
   {
     title: 'Жизненный цикл и ошибки',
-    text: 'Хуки монтирования и размонтирования с автоматической очисткой и обработчики ошибок для части дерева или всего приложения.',
+    text: 'Хуки монтирования и размонтирования с автоматической очисткой, обработчики ошибок для части дерева или всего приложения.',
   },
   {
     title: 'Встраиваемые виджеты',
-    text: 'defineWidget превращает интерфейс в кастомный элемент, который любая страница подключает одним тегом script.',
+    text: 'defineWidget превращает интерфейс в кастомный элемент. Любая страница подключает его одним тегом script.',
   },
   {
     title: 'Ноль зависимостей',
-    text: 'Ничего в runtime. ES и CommonJS, tree-shaking, 100% покрытие тестами каждой строки.',
+    text: 'Runtime-зависимостей нет. Есть сборки ES и CommonJS с tree-shaking: в бандл попадает только импортированное. Тесты покрывают 100% строк.',
   },
 ];
 
@@ -174,11 +174,11 @@ export interface UseCase {
 export const useCases: UseCase[] = [
   {
     title: 'Widgets for other sites',
-    text: 'Calculators, request forms, pickers and configurators that live inside a page you do not control.',
+    text: 'Calculators, request forms, pickers and configurators that run inside a page owned by someone else.',
   },
   {
     title: 'Blocks for a CMS',
-    text: 'Extra functionality for Webflow, WordPress or any existing site, with one script tag and no build on its side.',
+    text: 'Added features for Webflow, WordPress or any existing site: one script tag and no build step on the site.',
   },
   {
     title: 'Browser utilities',
@@ -194,7 +194,7 @@ export const useCases: UseCase[] = [
   },
   {
     title: 'Gradual modernization',
-    text: 'Add new screens to an older application one component at a time, without rewriting it.',
+    text: 'Screens are added to an older application one component at a time, without a rewrite.',
   },
 ];
 
@@ -202,11 +202,11 @@ export const useCases: UseCase[] = [
 export const useCasesRu: UseCase[] = [
   {
     title: 'Виджеты для чужих сайтов',
-    text: 'Калькуляторы, формы заявок, подборщики и конфигураторы, которые живут на странице, которую вы не контролируете.',
+    text: 'Калькуляторы, формы заявок, подборщики и конфигураторы внутри страницы, которой владеет кто-то другой.',
   },
   {
     title: 'Блоки для CMS',
-    text: 'Дополнительная функциональность для Webflow, WordPress или любого существующего сайта: один тег script и никакой сборки на их стороне.',
+    text: 'Дополнительные возможности для Webflow, WordPress или любого готового сайта: один тег script, сборка на стороне сайта не нужна.',
   },
   {
     title: 'Браузерные утилиты',
@@ -222,7 +222,7 @@ export const useCasesRu: UseCase[] = [
   },
   {
     title: 'Постепенная модернизация',
-    text: 'Добавляйте новые экраны в старое приложение по одному компоненту, не переписывая его.',
+    text: 'Экраны добавляются в старое приложение по одному компоненту, без переписывания.',
   },
 ];
 
