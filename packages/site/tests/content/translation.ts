@@ -149,6 +149,9 @@ export const rewritten = new Set<string>([
   'styled',
   'styling',
   'tooling',
+  'typescript',
+  'security',
+  'limitations',
   'widgets',
 ]);
 
