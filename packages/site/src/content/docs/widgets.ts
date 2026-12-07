@@ -6,20 +6,17 @@ export const page: DocPage = {
   slug: 'widgets',
   title: 'Embedding as a widget',
   summary:
-    'Ship an interface as a custom element that any page uses with one script tag, configured by attributes and heard through events.',
+    'Ship an interface as a custom element that any page loads with one script tag, configures with attributes and hears through events.',
   group: 'Delivery',
   blocks: [
-    p(
-      'You turn an interface into a custom element that any page can use with one script tag. Below you define `<price-widget>`, put it into plain HTML and listen to its event: the page shows a number input and the button `Add Pro plan for 49`, and a click logs the total, `49`, in the console.',
-    ),
     p(
       '`defineWidget` registers a custom element that renders ECMact elements. The page that embeds it needs no framework and no build step: a script tag and the element are enough.',
     ),
     p(
-      'Try it: the [widget demo](https://eternalvision.github.io/ecmact/widget/) and a [page that is not ours](https://eternalvision.github.io/ecmact/widget/embed.html), which loads the built script with one tag and keeps its own fonts and colors. The [widget gallery](/widgets) embeds eight widgets into four unrelated sites, each with a hostile stylesheet of its own. To change the attributes of one widget and hear its event, open the [Seed packet](/examples#seedpacket) example.',
+      'The [widget demo](https://eternalvision.github.io/ecmact/widget/) runs `<price-widget>`. A [page with its own fonts and colors](https://eternalvision.github.io/ecmact/widget/embed.html) loads the built script with one tag and keeps them. In the [Seed packet](/examples#seedpacket) example, the controls beside one widget change its attributes, and the page listens to its event.',
     ),
     p(
-      'Put this complete file in `src/widget.ts`. It defines `<price-widget>` with three attributes, a stylesheet for its shadow root and an `add` event.',
+      'Put this complete file in `src/widget.ts`. It defines `<price-widget>` with three attributes, a stylesheet for its shadow root and an `add` event:',
     ),
     code(
       'ts',
@@ -52,6 +49,9 @@ defineWidget(
 `,
       'src/widget.ts',
     ),
+    p(
+      'A page that embeds the widget loads the script, writes the element with its attributes and listens to `add`:',
+    ),
     code(
       'html',
       `
@@ -64,55 +64,64 @@ defineWidget(
 `,
       'the page that embeds it',
     ),
+    p(
+      'The page shows a number input and the button `Add Pro plan for 49`. A click on the button logs `49` in the console.',
+    ),
     h2('The contract'),
+    p(
+      '`defineWidget(name, render, options)`: `render` receives the context `{ host, props, emit }`, and `options` takes `attributes`, `css` and `shadow`.',
+    ),
     table(
       ['Part', 'Description'],
-      ['`host`', 'The custom element itself.'],
+      ['`host`', 'The custom element itself, the host of the widget.'],
       [
         '`props`',
-        'The attributes as plain properties, read without `.value`. Reading one in a reactive function follows the attribute on the page.',
+        'The attributes as plain properties, read without `.value`. A reactive function that reads one runs again when the attribute changes.',
       ],
       [
         '`emit(type, detail?)`',
         'Dispatches a `CustomEvent` that bubbles, crosses the shadow boundary and can be cancelled. Returns `false` if a listener called `preventDefault`.',
       ],
-      [
-        '`attributes`',
-        'The attributes to follow, as an object of defaults. The type of a default decides how the attribute is read.',
-      ],
+      ['`attributes`', 'The attributes the widget reads, as an object of defaults.'],
       ['`css`', 'The stylesheet of the shadow root of the widget.'],
       [
         '`shadow`',
-        'Render into a Shadow DOM. Defaults to `true`. With `false` the widget renders into the light DOM and `css` is ignored.',
+        'Whether to render into a Shadow DOM. Defaults to `true`. With `false` the widget renders into the light DOM and `css` is ignored.',
       ],
     ),
     h3('Attributes'),
+    p('A widget reads each listed attribute in the type of its default:'),
     table(
       ['Default', 'How the attribute is read'],
       [
         'A number',
-        'With `Number`, so `price="49"` is `49`. Text that is not a number gives `NaN`.',
+        'Read with `Number`, so `price="49"` is `49`. Text that is not a number gives `NaN`.',
       ],
-      ['A boolean', '`true` while the attribute is present. The value `"false"` switches it off.'],
-      ['A string', 'As it is.'],
+      ['A boolean', '`true` while the attribute is present. The value `"false"` gives `false`.'],
+      ['A string', 'The text as it is.'],
     ),
     ul(
       'While the attribute is absent, the prop is the default.',
       'A camelCase key stands for the attribute in kebab-case: `soldOut` is `sold-out`.',
-      '`setAttribute` on the page updates the prop, and the reactive functions that read it run again. Attributes that are not listed are not followed.',
+      '`setAttribute` on the page updates the prop, and the reactive functions that read it run again.',
+      'Attributes that are not listed are ignored.',
     ),
     h3('How a widget behaves'),
     ul(
-      '`render` returns anything a child can be: an element, a list, text. The elements inside are plain `tags` elements, styled by the `css` of the widget.',
-      '`render` runs when the element is put into a page. An `effect` or a [resource](/docs/data) created in it stops when the element is taken out, and `render` runs again, from a clean state, if the element is put back. A widget that is only moved keeps its content.',
-      '**Results come out as events.** A listener on the host, on `document` or anywhere between hears them.',
-      '**The look is set from outside with CSS custom properties**, which inherit into a Shadow DOM: `price-widget { --widget-accent: red }`. Other styles of the page do not reach inside, and the styles of the widget do not leak out.',
+      '`render` returns anything a child can be: an element, a list or text. The elements inside are plain `tags` elements, styled by `css`.',
+      '`render` runs when the element is put into a page.',
+      'An `effect` or a [resource](/docs/data) created in `render` stops when the element is taken out. If the element is put back, `render` runs again from a clean state.',
+      'A widget that is only moved keeps its content.',
+      '**Results come out as events.** A listener on the host, on `document` or on any element between them hears an event.',
+      '**The look is set from outside with CSS custom properties.** They inherit into a Shadow DOM, so `price-widget { --widget-accent: red }` recolors the button of the example.',
+      'In a Shadow DOM, the rules of the page do not match elements of the widget, and the rules of the widget do not match elements of the page, except `:host`, which matches the widget element. Inherited properties such as `color` and `font-family` still cross the boundary.',
       '[Shared stylesheets](/docs/styling) from `configure({ styles })` apply inside a widget too, and [styled components](/docs/styled) put their rules into its shadow root.',
-      'Each instance has its own state. Define a name once: defining it twice throws. A script that can be loaded twice should check `customElements.get(name)` first, as the gallery script does.',
+      'Each instance has its own state.',
+      'A name can be defined once: defining it twice throws an error. A script that can be loaded twice should check `customElements.get(name)` first, as the gallery script does.',
     ),
     h2('Building the script'),
     p(
-      'The embedding page needs one script. Put this complete file in `vite.widget.config.ts`, next to `package.json`, and run `npx vite build --config vite.widget.config.ts`: Vite writes `dist/widget/price-widget.js`, a single script that you upload anywhere and load with a script tag.',
+      'The embedding page needs one script file. Put this complete file in `vite.widget.config.ts`, next to `package.json`:',
     ),
     code(
       'ts',
@@ -134,10 +143,17 @@ export default defineConfig({
 `,
       'vite.widget.config.ts',
     ),
-    p('To start with all of this in place, create a project from the widget template.'),
-    code('bash', 'npm create ecmact@latest my-widget -- --template widget'),
     p(
-      'The widget template sets all of this up: a working `<price-widget>` with the attributes `price`, `currency` and `label` that fires `add` with `{ quantity, total }`, a demo page, tests, the IIFE build (`npm run build:widget`), and the same Prettier and ESLint configuration as the app template.',
+      'Run `npx vite build --config vite.widget.config.ts`. Vite builds `src/widget.ts` and writes `dist/widget/price-widget.js`, a single script to upload anywhere and load with a script tag.',
+    ),
+    p('The widget template creates a project with all of this in place:'),
+    code('bash', 'npm create ecmact@latest my-widget -- --template widget'),
+    p('The project has:'),
+    ul(
+      'A working `<price-widget>` with the attributes `price`, `currency` and `label`. It fires `add` with `{ quantity, total }`.',
+      'A demo page and tests.',
+      'The IIFE build, `npm run build:widget`.',
+      'The same Prettier and ESLint configuration as the app template.',
     ),
     callout(
       'warning',
@@ -145,7 +161,7 @@ export default defineConfig({
     ),
     h2('Next step'),
     p(
-      'Create a widget project: [Tooling and testing](/docs/tooling#create-ecmact). Read what the embedding page has to trust: [Security](/docs/security). See eight finished widgets with their attributes, events and custom properties: [the gallery](/widgets), for example [row-counter](/widgets#row-counter).',
+      '[Tooling and testing](/docs/tooling#create-ecmact) covers the widget template and the tests of a widget. [Security](/docs/security) explains what the embedding page has to trust. The [gallery](/widgets) embeds eight widgets into four unrelated sites with hostile stylesheets and lists their attributes, events and custom properties, for example [row-counter](/widgets#row-counter).',
     ),
   ],
 };
