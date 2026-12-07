@@ -230,11 +230,11 @@ const en: Messages = {
   },
   examples: {
     title: 'Examples',
-    lead: 'Every example runs on its own stage, and none of them needs a network. Open the tab of a file beside Run to read the exact source that runs, and copy it.',
+    lead: 'Each example runs on its own stage and needs no network. The tab of each file next to Run shows the exact source that runs, ready to copy.',
     groups: {
       state: {
         title: 'State and signals',
-        lead: 'Values that change, and the texts and rows that follow them.',
+        lead: 'Values that change, and the texts and rows that update with them.',
       },
       interface: {
         title: 'Interface',
@@ -246,13 +246,13 @@ const en: Messages = {
       },
       lifecycle: {
         title: 'Lifecycle, widgets and routes',
-        lead: 'What happens when a part appears, changes and leaves, and how a page finds its way.',
+        lead: 'What happens when a part appears, changes and leaves, and how routes pick the page.',
       },
     },
   },
   atlas: {
     title: 'Pocket atlas',
-    lead: 'This example is a branch of the routes of this site, so it has an address of its own. Walk the island, reload the page and use Back.',
+    lead: 'This example is a branch of the routes of this site, so it has its own address. Move around the island, reload the page and press Back.',
     back: 'Back to the examples',
     source: 'The source of this example',
   },
@@ -269,7 +269,7 @@ const en: Messages = {
     hosts: {
       cafe: {
         title: 'A bakery: sage green and white',
-        text: 'The sourdough schedule, a row counter for the knitting circle, the crossword clue of the day and a moon dial for the baking calendar, recoloured to sage and terracotta. The page restyles every button and input.',
+        text: 'The sourdough schedule, a row counter for the knitting circle, the crossword clue of the day and a moon dial for the baking calendar, recolored to sage and terracotta. The page restyles every button and input.',
       },
       terminal: {
         title: 'An ops dashboard: dark slate and indigo',
@@ -289,7 +289,7 @@ const en: Messages = {
     embedLead: 'The same two lines, whatever the page looks like:',
     referenceTitle: 'The eight widgets',
     referenceLead:
-      'Attributes configure a widget, events carry results out, custom properties dress it. Each widget lists its own; a widget that replaced one of the first gallery keeps the anchor of the old tag.',
+      'Attributes configure a widget, events carry results out and custom properties set its look. Each widget lists its own. A widget that replaced one of the first gallery keeps the anchor of the old tag.',
     former: 'Replaces <{tag}>, a widget of the first gallery.',
     columns: {
       kind: 'Kind',
@@ -313,13 +313,13 @@ const en: Messages = {
       'morse-key':
         'A telegraph key: hold it with the pointer or the Space key, a short press is a dot, a long one a dash, and a pause turns the marks into a letter.',
       'fret-map':
-        'A guitar fretboard that marks the notes of a key and a scale, with the root in another colour, key chips and a list of scales.',
+        'A guitar fretboard that marks the notes of a key and a scale, with the root in another color, key chips and a list of scales.',
       'clue-box':
         'One crossword clue with a cell for each letter: type, move with the arrows, check without being told the answer, or reveal it.',
     },
     attributes: {
       'print-quote.currency':
-        'The ISO 4217 code of the money. An empty value counts as the default; a code the browser does not know is shown as typed.',
+        'The ISO 4217 code of the currency. An empty value counts as the default; a code the browser does not know is shown as typed.',
       'print-quote.base':
         'The price of a copy at the break of 100, not a price per seat per month as in `price-calculator`, which this widget replaced. An empty or malformed value counts as the default.',
       'print-quote.heading':
@@ -331,7 +331,7 @@ const en: Messages = {
         'When the loaf comes out: `2027-01-01`, `2027-01-01T18:00:00` or a moment with an offset. Ten hours from now when missing or malformed; a moment in the past shows the loaf as out.',
       'proof-clock.label': 'The title above the clock.',
       'row-counter.pattern':
-        'The name of the pattern. The count is kept in the browser under it, so a reload goes on from it.',
+        'The name of the pattern. The count is kept in the browser under that name, so a reload continues from the saved count.',
       'row-counter.repeat':
         'How many rows make a repeat, up to 24. `0`, a negative or a malformed value shows no repeat.',
       'feed-lamp.src':
@@ -352,9 +352,9 @@ const en: Messages = {
         '`major`, `minor`, `pentatonic` (minor pentatonic) or `blues`. An unknown value counts as `pentatonic`.',
       'fret-map.tuning': '`standard`, `drop-d` or `dadgad`. An unknown value counts as `standard`.',
       'fret-map.preset':
-        'A key and a scale together: `a-minor-pentatonic`, `e-blues`, `c-major` or `d-minor`. It wins over `key` and `scale`; an unknown name is ignored. A change of any attribute takes back what the visitor chose.',
+        "A key and a scale together: `a-minor-pentatonic`, `e-blues`, `c-major` or `d-minor`. It wins over `key` and `scale`; an unknown name is ignored. Changing any attribute discards the visitor's choice.",
       'clue-box.clue':
-        'The text of the clue. The count of letters is added after it. A change starts again.',
+        'The text of the clue. The count of letters is added after it. A change starts the example again.',
       'clue-box.answer':
         'The answer: its letters only, in any script, up to eight; spaces, digits and marks are dropped. A value with no letter counts as `PEAR`. A change starts again.',
     },
@@ -374,57 +374,57 @@ const en: Messages = {
         '`{ answer }`, when the typed word becomes the answer. Again only if it stops being right and becomes right again; Reveal does not fire it.',
     },
     properties: {
-      'print-quote.--w-bg': 'The colour of the ticket.',
-      'print-quote.--w-fg': 'The text colour, and the colour of the price-break cards.',
+      'print-quote.--w-bg': 'The color of the ticket.',
+      'print-quote.--w-fg': 'The text color, and the color of the price-break cards.',
       'print-quote.--w-accent': 'The chosen price break and the button.',
       'print-quote.--w-on-accent': 'The text on the chosen card and on the button.',
       'print-quote.--w-font': 'The font family of the text.',
       'print-quote.--w-display': 'The font family of the price and the numbers on the cards.',
       'print-quote.--w-radius': 'The roundness of the ticket.',
-      'moon-dial.--w-bg': 'The base colour of the night sky.',
-      'moon-dial.--w-fg': 'The text colour, the ticks and the ring.',
+      'moon-dial.--w-bg': 'The base color of the night sky.',
+      'moon-dial.--w-fg': 'The text color, the ticks and the ring.',
       'moon-dial.--w-accent': 'The handle, the elapsed part of the ring and the Today button.',
       'moon-dial.--w-on-accent': 'The text of the Today button.',
       'moon-dial.--w-font': 'The font family.',
-      'proof-clock.--w-bg': 'The colour of the card.',
-      'proof-clock.--w-fg': 'The text colour, the finished stages and the slider handle.',
+      'proof-clock.--w-bg': 'The color of the card.',
+      'proof-clock.--w-fg': 'The text color, the finished stages and the slider handle.',
       'proof-clock.--w-accent': 'The big shape, the stage that is running and the slider fill.',
       'proof-clock.--w-on-accent': 'The text on the big shape and on the stages.',
       'proof-clock.--w-accent-text':
         'The temperature, which sits on the card: a darker form of the accent.',
       'proof-clock.--w-font': 'The font family.',
-      'row-counter.--w-bg': 'The colour of the field under the knit pattern.',
-      'row-counter.--w-fg': 'The text colour and the lip of the buttons.',
+      'row-counter.--w-bg': 'The color of the field under the knit pattern.',
+      'row-counter.--w-fg': 'The text color and the lip of the buttons.',
       'row-counter.--w-accent': 'The dashed ring and the dots of the repeat.',
       'row-counter.--w-font': 'The font family.',
-      'feed-lamp.--w-bg': 'The colour of the plate.',
+      'feed-lamp.--w-bg': 'The color of the plate.',
       'feed-lamp.--w-fg':
-        'The text colour. The lamp keeps its own colours: green, amber, red and magenta.',
+        'The text color. The lamp keeps its own colors: green, amber, red and magenta.',
       'feed-lamp.--w-font': 'The font family.',
       'feed-lamp.--w-radius': 'The roundness of the plate.',
-      'morse-key.--w-bg': 'The colour of the field.',
-      'morse-key.--w-fg': 'The text colour, the caret and the focus ring.',
-      'morse-key.--w-key': 'The colour of the key and of the tape.',
+      'morse-key.--w-bg': 'The color of the field.',
+      'morse-key.--w-fg': 'The text color, the caret and the focus ring.',
+      'morse-key.--w-key': 'The color of the key and of the tape.',
       'morse-key.--w-on-key': 'The text on the key and the marks on the tape.',
       'morse-key.--w-accent': 'The mark that is being held.',
       'morse-key.--w-font': 'The font family.',
-      'fret-map.--w-bg': 'The colour of the card.',
-      'fret-map.--w-fg': 'The text colour, the nut and the focus ring.',
+      'fret-map.--w-bg': 'The color of the card.',
+      'fret-map.--w-fg': 'The text color, the nut and the focus ring.',
       'fret-map.--w-accent': 'The notes of the scale and the chosen key.',
       'fret-map.--w-on-accent': 'The text on the notes and on the chosen key.',
       'fret-map.--w-root': 'The root note.',
       'fret-map.--w-font': 'The font family.',
-      'clue-box.--w-bg': 'The colour of the box.',
-      'clue-box.--w-fg': 'The text colour.',
+      'clue-box.--w-bg': 'The color of the box.',
+      'clue-box.--w-fg': 'The text color.',
       'clue-box.--w-accent': 'A right letter, the Check button and the focus ring.',
       'clue-box.--w-on-accent': 'The text on a right letter and on the Check button.',
-      'clue-box.--w-cell': 'The colour of an empty or typed cell.',
+      'clue-box.--w-cell': 'The color of an empty or typed cell.',
       'clue-box.--w-wrong': 'A wrong letter: its text and its ring.',
       'clue-box.--w-font': 'The font family.',
     },
     themeTitle: 'Custom properties',
     themeLead:
-      "Set them on the widget element or on any ancestor. A widget reads them with its own defaults, so setting none gives its original look. A colour that makes text hard to read is the page's choice: the widget keeps 4.5:1 only with its own colours or with values that do.",
+      "Set them on the widget element or on any ancestor. A widget reads them with its own defaults, so setting none gives its original look. A color that makes text hard to read is the page's choice: the widget keeps 4.5:1 only with its own colors or with values that do.",
   },
   demos: {
     exposure: {
@@ -522,35 +522,36 @@ const en: Messages = {
       ['Shadow DOM', 'isolation for components and widgets'],
       ['Typed', 'props, events and attributes per tag'],
     ],
-    featuresTitle: 'Everything an interface needs, nothing it does not',
+    featuresTitle: 'What ECMact includes',
     featuresLead:
-      'One package covers the pieces that usually come from five. Each one is small, typed and tested.',
+      'One package holds elements, signals, styled components, a router, a store and an HTTP client. All of it is typed and tested.',
     liveTitle: 'See it run',
-    liveLead: 'These are real components, not screenshots. Press the buttons, then read the code.',
-    embedTitle: 'Built to be embedded',
+    liveLead:
+      'Each demo is a running component, not a screenshot. Press the buttons, then read the code.',
+    embedTitle: 'Embedding in other sites',
     embedText:
-      'Most interfaces live in a page you control. ECMact is made for the ones that do not: a calculator on a partner site, a form in a CMS, a panel in a browser extension.',
+      'ECMact targets interfaces that run inside a page the author does not control: a calculator on a partner site, a form in a CMS, a panel in a browser extension.',
     embedTicks: [
       'One IIFE script, no framework needed on the host page',
-      'Shadow DOM keeps your styles and the page apart',
+      'Shadow DOM separates the widget styles from the page styles',
       'Settings come in as attributes, results leave as DOM events',
-      'Themed from outside with CSS custom properties',
+      'The page themes the widget with CSS custom properties',
     ],
     embedGallery: 'Open the widget gallery',
-    embedForeign: 'See it on a foreign page',
+    embedForeign: 'See it on a host page',
     embedGuide: 'Read the guide',
-    wholeTitle: 'A whole app, one import',
+    wholeTitle: 'A whole app from one import',
     wholeLead:
-      'A router, a store and an HTTP client, all from ecmact, all working with the same signals.',
-    usesTitle: 'What people build with it',
-    closingTitle: 'Start in a minute',
+      'The router, the store and the HTTP client come from ecmact and share the same signals.',
+    usesTitle: 'What ECMact is for',
+    closingTitle: 'Start a project',
     guide: 'Read the guide',
     tryStarter: 'Try the starter',
   },
   meta: {
     tagline: 'Widgets for any website, in plain TypeScript',
     summary:
-      'ECMact builds embeddable widgets and reactive interfaces in plain TypeScript: isolated styles, typed attributes and one script tag, with signals, a store, an HTTP client and a router built in. No dependencies, no compiler.',
+      'ECMact builds embeddable widgets and reactive interfaces in plain TypeScript: isolated styles, typed attributes and one script tag, with signals, a store, an HTTP client and a router built in. No runtime dependencies, no compiler.',
     examplesTitle: 'Examples',
     examplesDescription:
       'Live ECMact demos with their source: signals, stores, styled components, an HTTP client and forms.',
@@ -633,11 +634,11 @@ const ru: Messages = {
   },
   examples: {
     title: 'Примеры',
-    lead: 'Каждый пример работает на своей сцене, и ни одному не нужна сеть. Откройте вкладку файла рядом с «Запуском», чтобы прочитать исходник, который выполняется, и скопировать его.',
+    lead: 'Каждый пример работает на своей сцене и не требует сети. Вкладка файла рядом с «Запуском» показывает исходник, который выполняется; его можно скопировать.',
     groups: {
       state: {
         title: 'Состояние и сигналы',
-        lead: 'Значения, которые меняются, и тексты и строки, которые за ними следят.',
+        lead: 'Меняющиеся значения и тексты со строками, которые обновляются вместе с ними.',
       },
       interface: {
         title: 'Интерфейс',
@@ -645,17 +646,17 @@ const ru: Messages = {
       },
       requests: {
         title: 'Запросы и данные',
-        lead: 'Обращения к серверу, который может быть медленным, неправым или недоступным. Каждый сервер здесь - функция внутри примера.',
+        lead: 'Обращения к серверу, который отвечает медленно, неверно или не отвечает вовсе. Каждый сервер здесь - функция внутри примера.',
       },
       lifecycle: {
         title: 'Жизненный цикл, виджеты и маршруты',
-        lead: 'Что происходит, когда часть появляется, меняется и уходит, и как страница находит свой путь.',
+        lead: 'Что происходит, когда часть появляется, меняется и уходит, и как роутер выбирает страницу.',
       },
     },
   },
   atlas: {
     title: 'Карманный атлас',
-    lead: 'Этот пример - ветка маршрутов этого сайта, поэтому у него есть собственный адрес. Пройдитесь по острову, перезагрузите страницу и нажмите «Назад».',
+    lead: 'Этот пример - ветка маршрутов сайта, поэтому у него свой адрес. Пройдитесь по острову, перезагрузите страницу и нажмите «Назад».',
     back: 'Назад к примерам',
     source: 'Исходник этого примера',
   },
@@ -667,32 +668,32 @@ const ru: Messages = {
   },
   widgets: {
     title: 'Виджеты',
-    lead: 'Восемь виджетов, у каждого своя задача и свой облик, встроенных в четыре никак не связанных сайта. Каждая страница ниже - отдельный документ со своей таблицей стилей, и каждая таблица враждебна: она глобально перекрашивает кнопки, поля ввода и текст. Виджеты сохраняют свою разметку и берут только то, что страница отдаёт им через CSS custom properties.',
+    lead: 'Восемь виджетов, у каждого своя задача и свой облик, встроены в четыре несвязанных сайта. Каждая страница ниже - отдельный документ со своей таблицей стилей, и каждая таблица враждебна: она глобально перекрашивает кнопки, поля ввода и текст. Разметка виджетов остаётся своей, а от страницы они принимают только пользовательские свойства CSS.',
     openFull: 'Открыть страницу отдельно',
     hosts: {
       cafe: {
         title: 'Пекарня: шалфейно-зелёный и белый',
-        text: 'Расписание закваски, счётчик рядов для вязального кружка, кроссворд дня и лунный круг для календаря выпечки, перекрашенные в шалфей и терракоту. Страница перекрашивает все кнопки и поля.',
+        text: 'Расписание закваски, счётчик рядов для вязального кружка, подсказка кроссворда дня и лунный круг для календаря выпечки в цветах шалфея и терракоты. Страница перекрашивает все кнопки и поля.',
       },
       terminal: {
         title: 'Операционная панель: тёмный сланец и индиго',
-        text: 'Индикатор состояния, читающий ленту печи, телеграфный ключ для сигнала смены, карта грифа для студийной гитары и лунный круг на панели, которая задаёт свои стили для кнопок, полей и span.',
+        text: 'Лампа состояния, читающая ленту печи, телеграфный ключ для сигнала смены, карта грифа для студийной гитары и лунный круг на панели, где свои стили заданы для кнопок, полей и span.',
       },
       zine: {
         title: 'Журнал: чёрный шрифт и один красный',
-        text: 'Расчёт тиража, расписание хлеба, подсказка кроссворда и телеграфный ключ в журнале, который принудительно ставит свой шрифт на каждый абзац и span через !important.',
+        text: 'Расчёт тиража, расписание хлеба, подсказка кроссворда и телеграфный ключ в журнале, который через !important навязывает свой шрифт каждому абзацу и span.',
       },
       kids: {
         title: 'Детский музей: небесно-голубой и солнечный',
-        text: 'Счётчик рядов, карта грифа, индикатор состояния и расчёт тиража на странице из больших округлых форм, которая красит каждый span и div через !important.',
+        text: 'Счётчик рядов, карта грифа, лампа состояния и расчёт тиража на странице из больших округлых форм, где каждый span и div красится через !important.',
       },
     },
-    embedTitle: 'Что делает каждая хост-страница',
+    embedTitle: 'Что делает каждая страница-хост',
     embedCaption: 'любая страница',
-    embedLead: 'Те же две строки, как бы страница ни выглядела:',
+    embedLead: 'Одни и те же две строки на любой странице:',
     referenceTitle: 'Восемь виджетов',
     referenceLead:
-      'Атрибуты настраивают виджет, события выносят результаты наружу, custom properties его одевают. У каждого виджета свои; виджет, заменивший виджет первой галереи, хранит якорь старого тега.',
+      'Атрибуты настраивают виджет, события передают результат наружу, пользовательские свойства задают оформление. У каждого виджета свой набор. Виджет, заменивший виджет первой галереи, сохраняет якорь старого тега.',
     former: 'Заменяет <{tag}>, виджет первой галереи.',
     columns: {
       kind: 'Вид',
@@ -700,28 +701,28 @@ const ru: Messages = {
       default: 'По умолчанию',
       description: 'Что делает',
     },
-    kinds: { attribute: 'атрибут', event: 'событие', property: 'custom property' },
+    kinds: { attribute: 'атрибут', event: 'событие', property: 'пользовательское свойство' },
     empty: 'пусто',
     descriptions: {
       'print-quote':
-        'Расчёт тиража: ступени цены карточками-радио, краски, бумага и кнопка расчёта.',
+        'Расчёт тиража: ступени цены в виде карточек с радиокнопками, краски, бумага и кнопка расчёта.',
       'moon-dial': 'Фаза луны на выбранный день, кольцо из 29 дней месяца и кнопки для перехода.',
       'proof-clock':
-        'Расписание хлеба на закваске, рассчитанное назад от момента, когда он выйдет из печи, с ползунком для кухни.',
+        'Расписание хлеба на закваске, отсчитанное назад от момента выхода из печи, с ползунком для кухни.',
       'row-counter': 'Одна большая круглая кнопка считает ряды вязального узора и помнит их.',
       'feed-lamp': 'Лампа показывает состояние JSON-ленты, каждый сбой - своими словами.',
       'morse-key':
-        'Телеграфный ключ: зажмите его указателем или пробелом, короткое нажатие - точка, долгое - тире, а пауза превращает знаки в букву.',
+        'Телеграфный ключ. Его зажимают указателем или пробелом: короткое нажатие даёт точку, долгое - тире, а пауза превращает знаки в букву.',
       'fret-map':
-        'Гриф гитары отмечает ноты тональности и лада, тоника другого цвета, плашки тональностей и список ладов.',
+        'Гриф гитары с нотами выбранной тональности и гаммы. Тоника выделена другим цветом, есть плашки тональностей и список гамм.',
       'clue-box':
-        'Одна подсказка кроссворда с клеткой на каждую букву: печатайте, ходите стрелками, проверяйте, не узнавая ответа, или откройте его.',
+        'Одна подсказка кроссворда с клеткой на каждую букву. Буквы набирают, между клетками переходят стрелками, ответ проверяют, не узнавая его, или открывают.',
     },
     attributes: {
       'print-quote.currency':
-        'Код денег по ISO 4217. Пустое значение считается значением по умолчанию; код, которого браузер не знает, показывается как написан.',
+        'Код валюты по ISO 4217. Пустое значение считается значением по умолчанию; код, неизвестный браузеру, показывается как набран.',
       'print-quote.base':
-        'Цена экземпляра на ступени 100, а не цена места в месяц, как в `price-calculator`, который этот виджет заменил. Пустое или неверное значение считается значением по умолчанию.',
+        'Цена одного экземпляра на ступени 100. В заменённом виджете `price-calculator` это была цена места в месяц. Пустое или неверное значение считается значением по умолчанию.',
       'print-quote.heading':
         'Заголовок билета. Это не `title`, который показал бы подсказку над всем виджетом.',
       'moon-dial.date':
@@ -729,24 +730,24 @@ const ru: Messages = {
       'moon-dial.hemisphere':
         '`north` или `south`, чтобы отразить луну. Любое другое значение считается `north`.',
       'proof-clock.to':
-        'Когда хлеб выйдет из печи: `2027-01-01`, `2027-01-01T18:00:00` или момент со смещением. Через десять часов от сейчас, если не задан или неверен; момент в прошлом показывает хлеб готовым.',
+        'Когда хлеб выйдет из печи: `2027-01-01`, `2027-01-01T18:00:00` или момент со смещением. Через десять часов от текущего момента, если не задан или неверен; момент в прошлом показывает хлеб готовым.',
       'proof-clock.label': 'Заголовок над часами.',
       'row-counter.pattern':
         'Название узора. Под ним счёт хранится в браузере, поэтому после перезагрузки он продолжается.',
       'row-counter.repeat':
         'Сколько рядов в повторе, до 24. `0`, отрицательное или неверное значение не показывает повтор.',
       'feed-lamp.src':
-        'Адрес ленты, он решает, что показано. `#lag=1500` в конце ждёт столько миллисекунд перед запросом, чтобы показать медленный ответ на статичном файле.',
+        'Адрес ленты, от него зависит, что показано. Суффикс `#lag=1500` задерживает запрос на столько миллисекунд, чтобы показать медленный ответ на статичном файле.',
       'feed-lamp.feeds':
-        'Примеры лент во вкладках, `ok=a.json, missing=b.json`. Первая показывается, когда `src` пуст; смена `src` снимает вкладку.',
+        'Примеры лент во вкладках: `ok=a.json, missing=b.json`. Первая показывается, когда `src` пуст; при смене `src` выбор вкладки снимается.',
       'feed-lamp.retries':
-        'Сколько ещё попыток получают сбой сети, тайм-аут или статус 5xx, не больше 5. Неверное значение считается значением по умолчанию.',
+        'Сколько повторов делается после сбоя сети, таймаута или статуса 5xx, не больше 5. Неверное значение считается значением по умолчанию.',
       'feed-lamp.slow':
-        'Через сколько миллисекунд лампа скажет, что ответ медленный. Неверное значение считается значением по умолчанию.',
+        'Через сколько миллисекунд лампа сообщает, что ответ медленный. Неверное значение считается значением по умолчанию.',
       'feed-lamp.timeout':
         'Через сколько миллисекунд попытка считается неудачной. Неверное значение считается значением по умолчанию.',
       'morse-key.wpm':
-        'Скорость в словах в минуту, от 1 до 40; единица - 1200 делить на неё, нажатие в две единицы - тире, пауза в три заканчивает букву. Неверное значение считается равным 12.',
+        'Скорость в словах в минуту, от 1 до 40. Единица равна 1200 мс, делённым на это число; нажатие в две единицы даёт тире, пауза в три единицы заканчивает букву. Неверное значение считается равным 12.',
       'fret-map.key':
         'Тональность: буква от A до G с необязательным `#` или `b`, в любом регистре. Неизвестное значение считается `A`.',
       'fret-map.scale':
@@ -754,25 +755,26 @@ const ru: Messages = {
       'fret-map.tuning':
         '`standard`, `drop-d` или `dadgad`. Неизвестное значение считается `standard`.',
       'fret-map.preset':
-        'Тональность и лад вместе: `a-minor-pentatonic`, `e-blues`, `c-major` или `d-minor`. Он сильнее `key` и `scale`; неизвестное имя игнорируется. Смена любого атрибута отменяет выбор посетителя.',
-      'clue-box.clue': 'Текст подсказки. После него добавляется число букв. Смена начинает заново.',
+        'Тональность и гамма вместе: `a-minor-pentatonic`, `e-blues`, `c-major` или `d-minor`. Атрибут приоритетнее `key` и `scale`; неизвестное имя игнорируется. Смена любого атрибута отменяет выбор посетителя.',
+      'clue-box.clue':
+        'Текст подсказки; после него добавляется число букв. При смене пример начинается заново.',
       'clue-box.answer':
-        'Ответ: только его буквы, любого письма, до восьми; пробелы, цифры и знаки отбрасываются. Значение без букв считается `PEAR`. Смена начинает заново.',
+        'Ответ: только его буквы, любого письма, до восьми; пробелы, цифры и знаки отбрасываются. Значение без букв считается `PEAR`. При смене пример начинается заново.',
     },
     events: {
       'print-quote.quote':
-        '`{ copies, inks, stock, perCopy, total, currency }`, когда посетитель просит расчёт; оно заменяет детали `{ seats, yearly, total, currency }` виджета `price-calculator`.',
+        '`{ copies, inks, stock, perCopy, total, currency }`, когда посетитель запрашивает расчёт; заменяет `detail` `{ seats, yearly, total, currency }` виджета `price-calculator`.',
       'moon-dial.change': '`{ date, day, phase }`, когда посетитель переходит на другой день.',
       'proof-clock.done':
-        'Когда хлеб готов. Снова, если `to` сдвинули на более поздний момент и он тоже прошёл.',
+        'Когда хлеб готов. Срабатывает снова, если `to` сдвинуть на более поздний момент и тот тоже пройдёт.',
       'row-counter.row': '`{ pattern, count }`, когда счёт меняется.',
       'feed-lamp.loaded': '`{ src, title }`, когда лента прочитана.',
       'morse-key.letter':
-        '`{ pattern, letter, message }`, когда буква готова; `letter` - `?` для знаков, которые не буква, а `message` хранит последние двенадцать.',
+        '`{ pattern, letter, message }`, когда буква готова; `letter` равен `?`, если знаки не образуют букву; `message` хранит последние двенадцать.',
       'fret-map.change':
-        '`{ key, scale, tuning, notes }`, когда посетитель выбирает другую тональность или лад.',
+        '`{ key, scale, tuning, notes }`, когда посетитель выбирает другую тональность или гамму.',
       'clue-box.solved':
-        '`{ answer }`, когда набранное слово становится ответом. Снова - только если оно перестало быть верным и стало верным опять; «Reveal» его не вызывает.',
+        '`{ answer }`, когда набранное слово становится ответом. Срабатывает снова, только если слово перестало быть верным и стало верным опять; кнопка «Reveal» его не вызывает.',
     },
     properties: {
       'print-quote.--w-bg': 'Цвет билета.',
@@ -791,8 +793,7 @@ const ru: Messages = {
       'proof-clock.--w-fg': 'Цвет текста, пройденные этапы и ручка ползунка.',
       'proof-clock.--w-accent': 'Большая форма, идущий этап и заливка ползунка.',
       'proof-clock.--w-on-accent': 'Текст на большой форме и на этапах.',
-      'proof-clock.--w-accent-text':
-        'Температура, которая стоит прямо на карточке: более тёмная форма акцента.',
+      'proof-clock.--w-accent-text': 'Температура на карточке: более тёмный оттенок акцента.',
       'proof-clock.--w-font': 'Семейство шрифтов.',
       'row-counter.--w-bg': 'Цвет поля под вязаным узором.',
       'row-counter.--w-fg': 'Цвет текста и нижний край кнопок.',
@@ -811,7 +812,7 @@ const ru: Messages = {
       'morse-key.--w-font': 'Семейство шрифтов.',
       'fret-map.--w-bg': 'Цвет карточки.',
       'fret-map.--w-fg': 'Цвет текста, порожка и рамки фокуса.',
-      'fret-map.--w-accent': 'Ноты лада и выбранная тональность.',
+      'fret-map.--w-accent': 'Ноты гаммы и выбранная тональность.',
       'fret-map.--w-on-accent': 'Текст на нотах и на выбранной тональности.',
       'fret-map.--w-root': 'Нота-тоника.',
       'fret-map.--w-font': 'Семейство шрифтов.',
@@ -823,9 +824,9 @@ const ru: Messages = {
       'clue-box.--w-wrong': 'Неверная буква: её текст и кольцо.',
       'clue-box.--w-font': 'Семейство шрифтов.',
     },
-    themeTitle: 'Custom properties',
+    themeTitle: 'Пользовательские свойства',
     themeLead:
-      'Задавайте их на элементе виджета или на любом предке. Виджет читает их со своими значениями по умолчанию, поэтому без них он выглядит исходно. Цвет, из-за которого текст трудно читать, - выбор страницы: виджет держит 4.5:1 только со своими цветами или со значениями, которые это дают.',
+      'Их задают на элементе виджета или на любом из его предков. У каждого свойства есть значение по умолчанию, поэтому без них виджет сохраняет исходный вид. Цвет, из-за которого текст плохо читается, - выбор страницы: контраст 4.5:1 виджет обеспечивает только со своими цветами или с цветами, которые его дают.',
   },
   demos: {
     exposure: {
@@ -843,7 +844,7 @@ const ru: Messages = {
     },
     fieldbook: {
       title: 'Полевой блокнот',
-      description: 'Счёт наблюдений орнитолога, который остаётся и после перезагрузки.',
+      description: 'Счёт наблюдений орнитолога, который сохраняется после перезагрузки.',
       hint: 'добавьте наблюдение и перезагрузите страницу',
     },
     typecase: {
@@ -870,13 +871,13 @@ const ru: Messages = {
     },
     catalog: {
       title: 'Библиотечный каталог',
-      description:
-        'Поищите в ящике, возьмите книгу и встретьте стойку, которая закрывается, и лимит запросов.',
+      description: 'Поиск по ящику, выдача книги, закрывающаяся стойка и лимит запросов.',
       hint: 'введите запрос, возьмите книгу, закройте стойку',
     },
     departures: {
       title: 'Отправления паромов',
-      description: 'Табло следует за выбранной гаванью и отбрасывает ответ, который уже не нужен.',
+      description:
+        'Табло показывает отправления выбранной гавани и отбрасывает ответ, который уже не нужен.',
       hint: 'быстро переключайте гавани',
     },
     darkroom: {
@@ -888,13 +889,13 @@ const ru: Messages = {
     seedpacket: {
       title: 'Пакетик семян',
       description:
-        'Кастомный элемент: страница настраивает его атрибутами и слышит его по событию.',
+        'Кастомный элемент: страница настраивает его атрибутами и получает от него событие.',
       hint: 'измените атрибуты',
     },
     atlas: {
       title: 'Карманный атлас',
       description:
-        'Остров со страницей на каждое место: вложенные маршруты, охранник и ленивый вид.',
+        'Остров со страницей на каждое место: вложенные маршруты, гард и ленивое представление.',
       hint: 'предпросмотр',
     },
   },
@@ -914,51 +915,53 @@ const ru: Messages = {
     flowLabel: 'Как устроен ECMact',
     flow: [
       ['Соберите элемент', '`tags` создаёт настоящий DOM-узел.'],
-      ['Дайте ему состояние', 'Сигнал обновляет читателей, когда меняется его значение.'],
-      ['Встройте результат', 'Упакуйте виджет как пользовательский элемент для другой страницы.'],
+      ['Дайте ему состояние', 'Сигнал обновляет подписчиков, когда меняется его значение.'],
+      ['Встройте результат', 'Упакуйте виджет как кастомный элемент для другой страницы.'],
     ],
     badgesLabel: 'Состояние проекта',
     factsLabel: 'Факты',
     facts: [
       ['0', 'runtime-зависимостей'],
-      ['100%', 'покрытие тестами, каждая строка'],
+      ['100%', 'покрытие тестами по строкам'],
       ['Shadow DOM', 'изоляция компонентов и виджетов'],
       ['Типы', 'пропсы, события и атрибуты по тегу'],
     ],
-    featuresTitle: 'Всё, что нужно интерфейсу, и ничего лишнего',
+    featuresTitle: 'Что входит в ECMact',
     featuresLead:
-      'Один пакет закрывает то, что обычно приходит из пяти. Каждая часть небольшая, типизированная и протестированная.',
+      'В одном пакете элементы, сигналы, styled-компоненты, роутер, стор и HTTP-клиент. Всё типизировано и покрыто тестами.',
     liveTitle: 'Смотрите в работе',
-    liveLead: 'Это настоящие компоненты, а не скриншоты. Понажимайте кнопки, затем прочитайте код.',
-    embedTitle: 'Создан для встраивания',
+    liveLead:
+      'Каждое демо - работающий компонент, а не скриншот. Нажмите кнопки, затем прочитайте код.',
+    embedTitle: 'Встраивание в чужие сайты',
     embedText:
-      'Большинство интерфейсов живёт на странице, которую вы контролируете. ECMact сделан для тех, что нет: калькулятор на сайте партнёра, форма в CMS, панель в расширении браузера.',
+      'ECMact рассчитан на интерфейсы, которые работают на чужой странице: калькулятор на сайте партнёра, форма в CMS, панель в расширении браузера.',
     embedTicks: [
       'Один IIFE-скрипт, фреймворк на странице-хосте не нужен',
-      'Shadow DOM разделяет ваши стили и страницу',
+      'Shadow DOM отделяет стили виджета от стилей страницы',
       'Настройки приходят атрибутами, результаты уходят DOM-событиями',
-      'Оформление снаружи через CSS custom properties',
+      'Страница оформляет виджет пользовательскими свойствами CSS',
     ],
     embedGallery: 'Открыть галерею виджетов',
-    embedForeign: 'Посмотреть на чужой странице',
+    embedForeign: 'Посмотреть на странице-хосте',
     embedGuide: 'Читать руководство',
-    wholeTitle: 'Целое приложение, один импорт',
-    wholeLead: 'Роутер, стор и HTTP-клиент - всё из ecmact, всё на одних и тех же сигналах.',
-    usesTitle: 'Что на нём строят',
-    closingTitle: 'Начните за минуту',
+    wholeTitle: 'Целое приложение из одного импорта',
+    wholeLead:
+      'Роутер, стор и HTTP-клиент берутся из ecmact и работают на одних и тех же сигналах.',
+    usesTitle: 'Для чего нужен ECMact',
+    closingTitle: 'Начать проект',
     guide: 'Читать руководство',
     tryStarter: 'Попробовать стартер',
   },
   meta: {
     tagline: 'Виджеты для любого сайта на чистом TypeScript',
     summary:
-      'ECMact собирает встраиваемые виджеты и реактивные интерфейсы на чистом TypeScript: изолированные стили, типизированные атрибуты и один тег script, а сигналы, стор, HTTP-клиент и роутер встроены. Без зависимостей и без компилятора.',
+      'ECMact - библиотека на чистом TypeScript для встраиваемых виджетов и реактивных интерфейсов. Стили изолированы, атрибуты типизированы, подключение - один тег script, а сигналы, стор, HTTP-клиент и роутер встроены. Runtime-зависимостей и компилятора нет.',
     examplesTitle: 'Примеры',
     examplesDescription:
       'Живые демо ECMact с исходниками: сигналы, сторы, styled-компоненты, HTTP-клиент и формы.',
     atlasTitle: 'Карманный атлас',
     atlasDescription:
-      'Пример ECMact, который сам является веткой маршрутов этого сайта: вложенные маршруты, охранник, ленивый вид и query.',
+      'Пример ECMact - ветка маршрутов самого сайта: вложенные маршруты, гард, ленивое представление и query.',
     widgetsTitle: 'Виджеты',
     widgetsDescription:
       'Одни и те же виджеты ECMact, встроенные в четыре несвязанных сайта, у каждого своя враждебная таблица стилей.',

@@ -47,7 +47,7 @@ describe('examples', () => {
 
   it('says that no example needs a network', () => {
     expect(examples(makeRouter('/examples')).querySelector('.lead')?.textContent).toContain(
-      'none of them needs a network',
+      'needs no network',
     );
   });
 

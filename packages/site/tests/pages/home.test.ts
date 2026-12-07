@@ -158,9 +158,9 @@ describe('home', () => {
   it('runs two demos, embeds, shows a whole app and lists the use cases', () => {
     const { page } = build();
     expect(page.querySelectorAll('.demo')).toHaveLength(2);
-    expect(page.querySelector('.split h2')?.textContent).toBe('Built to be embedded');
+    expect(page.querySelector('.split h2')?.textContent).toBe('Embedding in other sites');
     expect(page.querySelectorAll('.use')).toHaveLength(useCases.length);
-    expect(page.textContent).toContain('A whole app, one import');
+    expect(page.textContent).toContain('A whole app from one import');
     expect(page.querySelector('.closing .install')).not.toBeNull();
   });
 
@@ -197,7 +197,7 @@ describe('home in Russian', () => {
     expect(page.querySelector('.card h3')?.textContent).toBe('Нативные Web Components');
     expect(page.querySelectorAll('.fact')).toHaveLength(4);
     expect(page.querySelector('.try-sample')?.textContent).toContain('Пример данных');
-    expect(page.querySelector('.split h2')?.textContent).toBe('Создан для встраивания');
+    expect(page.querySelector('.split h2')?.textContent).toBe('Встраивание в чужие сайты');
     expect(page.querySelector('.use h3')?.textContent).toBe('Виджеты для чужих сайтов');
     expect(page.querySelector('.demo h3')?.textContent).toBe('Треугольник экспозиции');
     await resetLocale();
