@@ -309,7 +309,7 @@ export const demos: Demo[] = [
   {
     id: 'switchboard',
     title: 'Telephone exchange',
-    description: 'Four lines, four fates of a request: answered, cancelled, retried, refused.',
+    description: 'Four lines, four fates of a request: answered, canceled, retried, refused.',
     page: 'http',
     group: 'requests',
     answers: ['http'],
@@ -326,7 +326,7 @@ export const demos: Demo[] = [
   },
   {
     id: 'catalog',
-    title: 'Library card catalogue',
+    title: 'Library card catalog',
     description: 'Search the drawer, borrow a book, and meet a desk that closes and a rate limit.',
     page: 'http',
     group: 'requests',
@@ -345,7 +345,8 @@ export const demos: Demo[] = [
   {
     id: 'departures',
     title: 'Ferry departures',
-    description: 'A board that follows the chosen harbour and drops the answer it no longer needs.',
+    description:
+      'A board that shows the departures of the chosen harbor and drops an answer it no longer needs.',
     page: 'data',
     group: 'requests',
     answers: ['weather'],

@@ -354,9 +354,9 @@ const en: Messages = {
       'fret-map.preset':
         "A key and a scale together: `a-minor-pentatonic`, `e-blues`, `c-major` or `d-minor`. It wins over `key` and `scale`; an unknown name is ignored. Changing any attribute discards the visitor's choice.",
       'clue-box.clue':
-        'The text of the clue. The count of letters is added after it. A change starts the example again.',
+        'The text of the clue. The count of letters is added after it. A change clears the cells.',
       'clue-box.answer':
-        'The answer: its letters only, in any script, up to eight; spaces, digits and marks are dropped. A value with no letter counts as `PEAR`. A change starts again.',
+        'The answer: its letters only, in any script, up to eight; spaces, digits and marks are dropped. A value with no letter counts as `PEAR`. A change clears the cells.',
     },
     events: {
       'print-quote.quote':
@@ -462,11 +462,11 @@ const en: Messages = {
     },
     switchboard: {
       title: 'Telephone exchange',
-      description: 'Four lines, four fates of a request: answered, cancelled, retried, refused.',
+      description: 'Four lines, four fates of a request: answered, canceled, retried, refused.',
       hint: 'plug into a line',
     },
     catalog: {
-      title: 'Library card catalogue',
+      title: 'Library card catalog',
       description:
         'Search the drawer, borrow a book, and meet a desk that closes and a rate limit.',
       hint: 'type, borrow, close the desk',
@@ -474,8 +474,8 @@ const en: Messages = {
     departures: {
       title: 'Ferry departures',
       description:
-        'A board that follows the chosen harbour and drops the answer it no longer needs.',
-      hint: 'switch harbours quickly',
+        'A board that shows the departures of the chosen harbor and drops an answer it no longer needs.',
+      hint: 'switch harbors quickly',
     },
     darkroom: {
       title: 'Darkroom trays',
@@ -530,7 +530,7 @@ const en: Messages = {
       'Each demo is a running component, not a screenshot. Press the buttons, then read the code.',
     embedTitle: 'Embedding in other sites',
     embedText:
-      'ECMact targets interfaces that run inside a page the author does not control: a calculator on a partner site, a form in a CMS, a panel in a browser extension.',
+      "ECMact targets interfaces that run inside someone else's page: a calculator on a partner site, a form in a CMS, a panel in a browser extension.",
     embedTicks: [
       'One IIFE script, no framework needed on the host page',
       'Shadow DOM separates the widget styles from the page styles',
@@ -542,7 +542,7 @@ const en: Messages = {
     embedGuide: 'Read the guide',
     wholeTitle: 'A whole app from one import',
     wholeLead:
-      'The router, the store and the HTTP client come from ecmact and share the same signals.',
+      'The router, the store and the HTTP client come from ecmact and run on the same signals.',
     usesTitle: 'What ECMact is for',
     closingTitle: 'Start a project',
     guide: 'Read the guide',
@@ -638,7 +638,7 @@ const ru: Messages = {
     groups: {
       state: {
         title: 'Состояние и сигналы',
-        lead: 'Меняющиеся значения и тексты со строками, которые обновляются вместе с ними.',
+        lead: 'Меняющиеся значения, а также тексты и строки, которые обновляются вместе с ними.',
       },
       interface: {
         title: 'Интерфейс',
@@ -720,7 +720,7 @@ const ru: Messages = {
     },
     attributes: {
       'print-quote.currency':
-        'Код валюты по ISO 4217. Пустое значение считается значением по умолчанию; код, неизвестный браузеру, показывается как набран.',
+        'Код валюты по ISO 4217. Пустое значение считается значением по умолчанию; код, неизвестный браузеру, показывается как есть.',
       'print-quote.base':
         'Цена одного экземпляра на ступени 100. В заменённом виджете `price-calculator` это была цена места в месяц. Пустое или неверное значение считается значением по умолчанию.',
       'print-quote.heading':
@@ -737,7 +737,7 @@ const ru: Messages = {
       'row-counter.repeat':
         'Сколько рядов в повторе, до 24. `0`, отрицательное или неверное значение не показывает повтор.',
       'feed-lamp.src':
-        'Адрес ленты, от него зависит, что показано. Суффикс `#lag=1500` задерживает запрос на столько миллисекунд, чтобы показать медленный ответ на статичном файле.',
+        'Адрес ленты, от него зависит, что показано. Суффикс `#lag=1500` задерживает запрос на указанное число миллисекунд: так статичный файл показывает медленный ответ.',
       'feed-lamp.feeds':
         'Примеры лент во вкладках: `ok=a.json, missing=b.json`. Первая показывается, когда `src` пуст; при смене `src` выбор вкладки снимается.',
       'feed-lamp.retries':
@@ -757,9 +757,9 @@ const ru: Messages = {
       'fret-map.preset':
         'Тональность и гамма вместе: `a-minor-pentatonic`, `e-blues`, `c-major` или `d-minor`. Атрибут приоритетнее `key` и `scale`; неизвестное имя игнорируется. Смена любого атрибута отменяет выбор посетителя.',
       'clue-box.clue':
-        'Текст подсказки; после него добавляется число букв. При смене пример начинается заново.',
+        'Текст подсказки; после него добавляется число букв. При смене клетки очищаются.',
       'clue-box.answer':
-        'Ответ: только его буквы, любого письма, до восьми; пробелы, цифры и знаки отбрасываются. Значение без букв считается `PEAR`. При смене пример начинается заново.',
+        'Ответ: только его буквы, любого письма, до восьми; пробелы, цифры и знаки отбрасываются. Значение без букв считается `PEAR`. При смене клетки очищаются.',
     },
     events: {
       'print-quote.quote':
@@ -826,7 +826,7 @@ const ru: Messages = {
     },
     themeTitle: 'Пользовательские свойства',
     themeLead:
-      'Их задают на элементе виджета или на любом из его предков. У каждого свойства есть значение по умолчанию, поэтому без них виджет сохраняет исходный вид. Цвет, из-за которого текст плохо читается, - выбор страницы: контраст 4.5:1 виджет обеспечивает только со своими цветами или с цветами, которые его дают.',
+      'Их задают на элементе виджета или на любом из его предков. У каждого свойства есть значение по умолчанию, поэтому, если их не задать, виджет сохраняет исходный вид. Цвет, из-за которого текст плохо читается, - выбор страницы: контраст 4.5:1 виджет обеспечивает только со своими цветами или с цветами, которые его дают.',
   },
   demos: {
     exposure: {
@@ -844,7 +844,7 @@ const ru: Messages = {
     },
     fieldbook: {
       title: 'Полевой блокнот',
-      description: 'Счёт наблюдений орнитолога, который сохраняется после перезагрузки.',
+      description: 'Счёт наблюдений орнитолога: после перезагрузки он сохраняется.',
       hint: 'добавьте наблюдение и перезагрузите страницу',
     },
     typecase: {

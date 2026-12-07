@@ -21,7 +21,7 @@ export const features: Feature[] = [
       'M12 22.08V12',
     ],
     title: 'Native Web Components',
-    text: 'Elements are DOM elements, and components are custom elements with an open Shadow DOM. There is no virtual DOM, template language or compiler.',
+    text: 'Elements are DOM elements, and components are custom elements with an open Shadow DOM by default. There is no virtual DOM, template language or compiler.',
     page: 'components',
   },
   {
@@ -49,7 +49,7 @@ export const features: Feature[] = [
       'M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5',
     ],
     title: 'State management',
-    text: 'A store of values and typed actions. A reactive function that reads the store runs again when a value changes. Persistence and Redux DevTools are options.',
+    text: 'A store of values and typed actions. A reactive function that reads a field runs again when that field changes. Persistence and Redux DevTools are options.',
     page: 'state',
   },
   {
@@ -65,7 +65,7 @@ export const features: Feature[] = [
   {
     icon: ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'],
     title: 'Style isolation',
-    text: 'A component or a widget keeps its styles in a Shadow DOM: page styles do not reach it, and its styles do not reach the page. Themes cross the boundary as CSS custom properties.',
+    text: 'A component or a widget keeps its styles in a Shadow DOM by default: page styles do not reach it, and its styles do not reach the page. Themes cross the boundary as CSS custom properties.',
     page: 'styling',
   },
   {
@@ -114,11 +114,11 @@ export const features: Feature[] = [
 export const featuresRu: { title: string; text: string }[] = [
   {
     title: 'Нативные Web Components',
-    text: 'Элемент - это DOM-элемент, компонент - кастомный элемент с открытым Shadow DOM. Виртуального DOM, языка шаблонов и компилятора нет.',
+    text: 'Элемент - это DOM-элемент. Компонент - кастомный элемент с открытым Shadow DOM по умолчанию. Виртуального DOM, языка шаблонов и компилятора нет.',
   },
   {
     title: 'Сигналы',
-    text: 'Сигналы, вычисляемые значения и эффекты. Проп или дочерний элемент может быть сигналом или функцией: при изменении значения обновляется только этот узел.',
+    text: 'Сигналы, вычисляемые значения и эффекты. Проп или дочерний элемент может быть сигналом или функцией: когда значение меняется, обновляется только этот узел.',
   },
   {
     title: 'Styled-компоненты',
@@ -130,7 +130,7 @@ export const featuresRu: { title: string; text: string }[] = [
   },
   {
     title: 'Управление состоянием',
-    text: 'Стор из значений и типизированных действий. Реактивная функция, читающая стор, запускается заново при изменении значения. Сохранение и Redux DevTools - опции.',
+    text: 'Стор из значений и типизированных действий. Реактивная функция, читающая поле стора, запускается заново, когда это поле меняется. Сохранение и Redux DevTools - опции.',
   },
   {
     title: 'HTTP-клиент',
@@ -138,7 +138,7 @@ export const featuresRu: { title: string; text: string }[] = [
   },
   {
     title: 'Изоляция стилей',
-    text: 'Компонент или виджет держит стили в Shadow DOM: стили страницы до них не доходят, а их стили не попадают на страницу. Темы проходят через границу как пользовательские свойства CSS.',
+    text: 'Компонент или виджет по умолчанию держит стили в Shadow DOM: стили страницы до них не доходят, а их стили не попадают на страницу. Темы проходят через границу как пользовательские свойства CSS.',
   },
   {
     title: 'Типы по тегу',
@@ -158,7 +158,7 @@ export const featuresRu: { title: string; text: string }[] = [
   },
   {
     title: 'Ноль зависимостей',
-    text: 'Runtime-зависимостей нет. Есть сборки ES и CommonJS, в бандл попадает только импортированное. Тесты покрывают 100% строк.',
+    text: 'Runtime-зависимостей нет. Есть сборки ES и CommonJS с tree-shaking: в бандл попадает только импортированное. Тесты покрывают 100% строк.',
   },
 ];
 

@@ -151,6 +151,7 @@ describe('home', () => {
     expect(cards).toHaveLength(features.length);
     expect(cards[0]!.localName).toBe('a');
     expect(cards[0]!.querySelector('.card-icon svg')).not.toBeNull();
+    expect(cards[7]!.querySelector('p code')?.textContent).toBe('onclik');
     cards[0]!.click();
     expect(router.location.value.path).toBe(`/docs/${features[0]!.page}`);
   });
