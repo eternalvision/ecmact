@@ -12,6 +12,10 @@ describe('combineUrls', () => {
     expect(combineUrls('https://a.test', '//b.test/x')).toBe('//b.test/x');
   });
 
+  it('joins a url with a scheme but no slashes to the base, as it is not absolute', () => {
+    expect(combineUrls('https://a.test', 'mailto:x')).toBe('https://a.test/mailto:x');
+  });
+
   it('prefixes an absolute url when it is not allowed', () => {
     expect(combineUrls('https://a.test', 'https://b.test/x', false)).toBe(
       'https://a.test/https://b.test/x',
