@@ -96,7 +96,7 @@ mount('#app', button(props, () => \`count is \${count.value}\`));
     ),
     h2('Next step'),
     p(
-      'New to the library? [Getting started](/docs/getting-started) creates a project and writes the first reactive elements. [TypeScript](/docs/typescript) explains the exported types.',
+      '[Getting started](/docs/getting-started) leads from an empty folder to the first reactive elements. [TypeScript](/docs/typescript) explains the exported types.',
     ),
   ],
 };

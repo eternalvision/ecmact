@@ -27,7 +27,7 @@ npm run dev
       '`npm run dev` serves the starter page, and `npm test` runs the generated test, which passes.',
     ),
     p(
-      'Without `-y` the scaffolder asks for what the options did not give: the directory name, the template (`app` or `widget`) and, for an app, whether to add Tailwind CSS. When it is done, it prints `cd`, the install command and `dev` for the package manager that started it.',
+      'Without `-y` the scaffolder asks for what the options did not give: the directory name, the template (`app` or `widget`) and, for an app, whether to add Tailwind CSS. When it is done, it prints `cd` to the directory (left out for `.`), the install command and `dev` for the package manager that started it.',
     ),
     p(
       'More forms: Tailwind CSS, the widget template, and the current directory without questions:',
@@ -59,7 +59,7 @@ npm create ecmact@latest . -- --yes
       ['`-h, --help`', 'The usage text, printed instead of creating a project.'],
     ),
     p(
-      'The [app starter](https://eternalvision.github.io/ecmact/starter/) and the [widget starter](https://eternalvision.github.io/ecmact/widget/) are live in the browser.',
+      'Both starters run in the browser: [app](https://eternalvision.github.io/ecmact/starter/) and [widget](https://eternalvision.github.io/ecmact/widget/).',
     ),
     h2('What the generated project has'),
     p('The app template of create-ecmact 0.5.0 has these scripts in `package.json`:'),

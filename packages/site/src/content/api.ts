@@ -2,7 +2,7 @@
 export interface ApiEntry {
   /** The exported name. */
   name: string;
-  /** One sentence: what it is for. */
+  /** What it is for: a verb phrase for a function, a noun phrase otherwise, at most four sentences (T02-T05). */
   summary: string;
   /** The documentation page where it is explained. */
   page: string;
@@ -26,7 +26,7 @@ export const api: Record<string, ApiEntry[]> = {
     {
       name: 'each',
       summary:
-        'Renders a keyed list from an array, a signal or a function, and updates it when the list changes: `each(items, render, options)`.',
+        'Renders a keyed list from an array, a signal or a function, and updates it when the list changes: `each(items, render, options?)`.',
       page: 'components',
     },
     {
@@ -44,7 +44,7 @@ export const api: Record<string, ApiEntry[]> = {
     {
       name: 'createContext',
       summary:
-        'Creates a context: `provide` offers a value to the elements below, `use` reads the nearest one.',
+        'Creates a context: `provide` provides a value to the elements below, `use` reads the nearest one.',
       page: 'context',
     },
   ],
@@ -53,7 +53,7 @@ export const api: Record<string, ApiEntry[]> = {
     {
       name: 'computed',
       summary:
-        'Creates a computed value, computed when read and kept until a dependency changes. With `equals`, a result equal to the previous one keeps the old value.',
+        'Creates a computed value: it is worked out when read and kept until a dependency changes. With `equals`, a result equal to the previous one keeps the old value.',
       page: 'signals',
     },
     {
@@ -70,7 +70,7 @@ export const api: Record<string, ApiEntry[]> = {
     },
     {
       name: 'isSignal',
-      summary: 'Checks whether a value is a signal or a computed value.',
+      summary: 'Checks whether a value is a signal or a computed value. A type guard.',
       page: 'signals',
     },
   ],
@@ -110,7 +110,7 @@ export const api: Record<string, ApiEntry[]> = {
     {
       name: 'createStore',
       summary:
-        'Creates a store of values and actions, with persistence and Redux DevTools as options: `createStore(initial, actions, options)`.',
+        'Creates a store of values and actions, with persistence and Redux DevTools as options: `createStore(initial, actions?, options?)`.',
       page: 'state',
     },
     {
@@ -143,12 +143,12 @@ export const api: Record<string, ApiEntry[]> = {
     { name: 'CanceledError', summary: 'The error of a cancelled request.', page: 'http' },
     {
       name: 'isHttpError',
-      summary: 'Checks whether a value is an `HttpError`.',
+      summary: 'Checks whether a value is an `HttpError`. A type guard.',
       page: 'http',
     },
     {
       name: 'isCancel',
-      summary: 'Checks whether a value is a `CanceledError`.',
+      summary: 'Checks whether a value is a `CanceledError`. A type guard.',
       page: 'http',
     },
     { name: 'toFormData', summary: 'Turns an object into `FormData`.', page: 'http' },
@@ -187,9 +187,9 @@ export const areasRu: Record<string, string> = {
 export const apiRu: Record<string, string> = {
   em: 'Создаёт компонент - кастомный элемент с shadow root, таблицей стилей и жизненным циклом: `em.Name(props, ...children)`.',
   tags: 'Создаёт обычные DOM-элементы с реактивными пропсами и дочерними элементами: `tags.div(props, ...children)`.',
-  each: 'Рендерит список с ключами из массива, сигнала или функции и обновляет его при изменении списка: `each(items, render, options)`.',
+  each: 'Рендерит список с ключами из массива, сигнала или функции и обновляет его при изменении списка: `each(items, render, options?)`.',
   mount:
-    'Добавляет дочерние элементы в контейнер, заданный селектором или элементом. Возвращает контейнер. Бросает ошибку, если селектор ничего не нашёл.',
+    'Добавляет дочерние элементы в контейнер, заданный селектором или элементом. Возвращает контейнер. Выбрасывает ошибку, если селектор ничего не находит.',
   configure:
     'Задаёт глобальные значения по умолчанию: Shadow DOM, префикс имён компонентов, общие таблицы стилей, обработчик ошибок и предупреждения.',
   createContext:
@@ -201,7 +201,7 @@ export const apiRu: Record<string, string> = {
     'Запускает функцию сразу и снова, когда меняется прочитанный в ней сигнал. Возвращает функцию остановки.',
   batch: 'Объединяет записи, чтобы эффекты запускались один раз.',
   untracked: 'Запускает функцию без подписки на прочитанные в ней сигналы.',
-  isSignal: 'Проверяет, что значение - сигнал или вычисляемое значение.',
+  isSignal: 'Проверяет, что значение - сигнал или вычисляемое значение. Работает как type guard.',
   styled: 'Создаёт элементы из CSS в теговых шаблонах.',
   css: 'Создаёт переиспользуемый фрагмент CSS для styled-элементов.',
   keyframes: 'Создаёт кадры анимации для styled-элементов.',
@@ -211,19 +211,19 @@ export const apiRu: Record<string, string> = {
   createRouter:
     'Создаёт роутер на History API с outlet, ссылками, вложенными маршрутами и гардами.',
   createStore:
-    'Создаёт стор из значений и действий, с сохранением и Redux DevTools в опциях: `createStore(initial, actions, options)`.',
+    'Создаёт стор из значений и действий, с сохранением и Redux DevTools в опциях: `createStore(initial, actions?, options?)`.',
   createJSONStorage:
     'Создаёт JSON-хранилище для опции `persist` поверх `localStorage`, `sessionStorage` или любого строкового хранилища.',
   shallow:
     'Проверяет, равны ли два значения на один уровень вглубь, для сравнения результатов селекторов.',
   resource:
-    'Оборачивает асинхронную функцию в `data`, `error` и `loading`, которые читают реактивные функции.',
+    'Оборачивает асинхронную функцию в `data`, `error` и `loading`; реактивные функции читают их.',
   createHttp: 'Создаёт HTTP-клиент на `fetch` с интерцепторами, повторами и ресурсами.',
   http: 'Готовый клиент с настройками библиотеки по умолчанию.',
   HttpError: 'Ошибка неудавшегося запроса.',
   CanceledError: 'Ошибка отменённого запроса.',
-  isHttpError: 'Проверяет, что значение - `HttpError`.',
-  isCancel: 'Проверяет, что значение - `CanceledError`.',
+  isHttpError: 'Проверяет, что значение - `HttpError`. Работает как type guard.',
+  isCancel: 'Проверяет, что значение - `CanceledError`. Работает как type guard.',
   toFormData: 'Превращает объект в `FormData`.',
   defineWidget: 'Регистрирует кастомный элемент для встраивания в любую страницу.',
 };

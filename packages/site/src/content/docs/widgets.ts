@@ -13,7 +13,7 @@ export const page: DocPage = {
       '`defineWidget` registers a custom element that renders ECMact elements. The page that embeds it needs no framework and no build step: a script tag and the element are enough.',
     ),
     p(
-      'The [widget demo](https://eternalvision.github.io/ecmact/widget/) is live in the browser. A [page with its own fonts and colors](https://eternalvision.github.io/ecmact/widget/embed.html) loads the built script with one tag. The [Seed packet](/examples#seedpacket) example changes the attributes of one widget and listens to its event.',
+      'The [widget demo](https://eternalvision.github.io/ecmact/widget/) runs `<price-widget>`. A [page with its own fonts and colors](https://eternalvision.github.io/ecmact/widget/embed.html) loads the built script with one tag and keeps them. In the [Seed packet](/examples#seedpacket) example, the controls beside one widget change its attributes, and the page listens to its event.',
     ),
     p(
       'Put this complete file in `src/widget.ts`. It defines `<price-widget>` with three attributes, a stylesheet for its shadow root and an `add` event:',
@@ -82,10 +82,7 @@ defineWidget(
         '`emit(type, detail?)`',
         'Dispatches a `CustomEvent` that bubbles, crosses the shadow boundary and can be cancelled. Returns `false` if a listener called `preventDefault`.',
       ],
-      [
-        '`attributes`',
-        'The attributes the widget reads, as an object of defaults. The type of a default decides how an attribute is read.',
-      ],
+      ['`attributes`', 'The attributes the widget reads, as an object of defaults.'],
       ['`css`', 'The stylesheet of the shadow root of the widget.'],
       [
         '`shadow`',
@@ -117,14 +114,14 @@ defineWidget(
       'A widget that is only moved keeps its content.',
       '**Results come out as events.** A listener on the host, on `document` or on any element between them hears an event.',
       '**The look is set from outside with CSS custom properties.** They inherit into a Shadow DOM, so `price-widget { --widget-accent: red }` recolors the button of the example.',
-      'In a Shadow DOM, the rules of the page do not match elements of the widget, and the rules of the widget do not match elements of the page. Inherited properties such as `color` and `font-family` still cross the boundary.',
+      'In a Shadow DOM, the rules of the page do not match elements of the widget, and the rules of the widget do not match elements of the page, except `:host`, which matches the widget element. Inherited properties such as `color` and `font-family` still cross the boundary.',
       '[Shared stylesheets](/docs/styling) from `configure({ styles })` apply inside a widget too, and [styled components](/docs/styled) put their rules into its shadow root.',
       'Each instance has its own state.',
       'A name can be defined once: defining it twice throws an error. A script that can be loaded twice should check `customElements.get(name)` first, as the gallery script does.',
     ),
     h2('Building the script'),
     p(
-      'The embedding page needs one script file. This complete `vite.widget.config.ts`, next to `package.json`, builds it from `src/widget.ts`:',
+      'The embedding page needs one script file. Put this complete file in `vite.widget.config.ts`, next to `package.json`:',
     ),
     code(
       'ts',
@@ -147,7 +144,7 @@ export default defineConfig({
       'vite.widget.config.ts',
     ),
     p(
-      'Run `npx vite build --config vite.widget.config.ts`. Vite writes `dist/widget/price-widget.js`, a single script to upload anywhere and load with a script tag.',
+      'Run `npx vite build --config vite.widget.config.ts`. Vite builds `src/widget.ts` and writes `dist/widget/price-widget.js`, a single script to upload anywhere and load with a script tag.',
     ),
     p('The widget template creates a project with all of this in place:'),
     code('bash', 'npm create ecmact@latest my-widget -- --template widget'),
