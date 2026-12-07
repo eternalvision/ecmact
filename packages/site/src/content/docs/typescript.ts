@@ -36,20 +36,18 @@ input({ type: 'bogus' });
 div({ onclik: () => {} });
 `,
     ),
-    p(
-      '`link` is an `HTMLAnchorElement` and `field` an `HTMLInputElement`. The three calls under `@ts-expect-error` are compile errors.',
-    ),
+    p('`link` is an `HTMLAnchorElement` and `field` an `HTMLInputElement`.'),
     h2('What is typed'),
     ul(
       '**Attributes by tag.** Global attributes plus `data-*` and `aria-*` apply to every tag. Tag-specific attributes are defined for forms, media, tables, links, dialogs and more. Value types match HTML: booleans for boolean attributes, numbers for numeric ones, string unions for enumerated ones.',
       '**Reactive values.** Where a prop takes a value, it also takes a signal or a function that returns it. That is `Reactive<T>`.',
       '**Events.** `on<event>` props are typed from `HTMLElementEventMap`, and the handler receives the matching event. A prop also takes `{ handler, capture, passive, once }`, and `false`, `null` or `undefined` switch it off.',
-      '**`oncommand`.** ECMact types its event itself, with `command: string` and `source: Element | null`, the same on every supported TypeScript. TypeScript 5.4.5 and 5.9.3 have no `command` event in their DOM typings. TypeScript 6.0.3 and 7.0.2 type it as a plain `Event`. Both checked on 2026-12-03. A handler annotated `(event: Event)` still compiles.',
+      '**`oncommand`.** ECMact types its event itself, with `command: string` and `source: Element | null`, the same on every supported TypeScript. TypeScript 5.4.5 and 5.9.3 have no `command` event in their DOM typings. TypeScript 6.0.3 and 7.0.2 type it as a plain `Event` (all four versions checked on 2026-12-03). A handler annotated `(event: Event)` still compiles.',
       '**Invoker attributes and `closedby`.** `command` and `commandfor` on `button`, and `closedby` on `dialog`, are typed as the HTML Standard defines them. A misspelled keyword is a compile error, and so is `command` on any tag but `button`. Like every attribute, they take a value, a signal or a function.',
       '**Values of the invoker attributes.** `command` is one of `show-modal`, `close`, `request-close`, `toggle-popover`, `show-popover`, `hide-popover`, or a custom command that starts with `--`. `commandfor` is the id of the target, a string. `closedby` is `any`, `closerequest` or `none`.',
       '**Not typed.** `interestfor` and `focusgroup` have no types.',
       '**Browsers and use.** The browsers that run the invoker attributes are on [Limitations](/docs/limitations#invoker-attributes-and-closedby). How to use them is in [Elements and components](/docs/components#invoker-commands).',
-      '**`html`.** Takes a string or a `TrustedHTML` value. The setup is in [Trusted Types and `html`](/docs/typescript#trusted-types-and-html).',
+      '**`html`.** Takes a string, and a `TrustedHTML` value once the project loads the Trusted Types typings: [Trusted Types and `html`](/docs/typescript#trusted-types-and-html).',
       '**Styles.** `style` accepts the string-valued properties of `CSSStyleDeclaration` and custom properties such as `--gap`, with `string | number` values.',
       '**`ref`.** It receives the element type of the tag: `HTMLInputElement` for `input`, the component for `em`.',
       '**`bind`.** Only `input`, `select` and `textarea` take it.',
@@ -118,14 +116,14 @@ defineWidget(
     ),
     ul(
       '**How it is checked.** `npm run test:consumer` packs the library, installs the archive into a temporary project and compiles fixtures there on TypeScript 5.4.5, 6.0.3 and 7.0.2.',
-      '**Options of the check.** The fixtures compile with `strict` on, `skipLibCheck: false` and `target` ES2022. Each fixture is compiled with the default `lib` and with `["ES2015", "DOM"]`.',
+      '**Check options.** The fixtures compile with `strict` on, `skipLibCheck: false` and `target` ES2022. Each fixture is compiled with the default `lib` and with `["ES2015", "DOM"]`.',
       '**Target and `skipLibCheck`.** With `skipLibCheck: false` the declarations need a compile `target` of ES2015 or newer. With the default target of TypeScript 5.x, ES5, the compiler reports `#private` and `Set` errors in the declarations (measured on 5.4.5). With `skipLibCheck: true` it reports nothing.',
-      "**What the compiler decides.** The DOM typings come from your compiler, not from ECMact. They cover the events of the `on<event>` props, the element type that each tag returns and the properties of `style`. A compiler that knows more of them types more. The typed attributes of this page and the event of `oncommand` are ECMact's own, so they do not depend on your version.",
+      "**What the compiler decides.** The DOM typings come from your compiler, not from ECMact. They cover the events of the `on<event>` props, the element type that each tag returns and the properties of `style`. A compiler that knows more of them types more. The typed attributes of this page are ECMact's own, so they do not depend on your version.",
       '**The `lib` of the library.** The repository pins `lib` to `["ES2022", "DOM"]` for its own type check, so the source of ECMact cannot use a language built-in newer than ES2022. The pin covers the language, not the DOM, and it is a rule for the source.',
     ),
     h2('Trusted Types and `html`'),
     p(
-      '`html` takes a string or a `TrustedHTML` value, plain, in a signal or in a function, on elements and on components. The `srcdoc` of an `iframe` takes the same from 3.1.1; in 3.1.0 it takes only strings.',
+      'A `TrustedHTML` value goes in plain, in a signal or in a function, on elements and on components. The `srcdoc` of an `iframe` takes the same from 3.1.1; in 3.1.0 it takes only strings.',
     ),
     p(
       'No `lib.dom.d.ts` has a type `TrustedHTML` (checked on TypeScript 5.0.4, 5.4.5, 5.9.3, 6.0.3, 7.0.2 and 7.1.0-beta). The only typings that exist are the package `@types/trusted-types`. So the declarations of ECMact add an empty global `interface TrustedHTML {}`, and `html` accepts that type only when your project gives it members. The package does.',

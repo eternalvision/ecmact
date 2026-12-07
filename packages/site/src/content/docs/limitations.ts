@@ -73,7 +73,7 @@ export const page: DocPage = {
       ],
     ),
     p(
-      'Fixed in 3.0.2: #50, #61, #63 and #64. Fixed in 3.1.1: #74 and #108. Each entry keeps the behavior of the earlier versions for readers who have not updated.',
+      'Fixed in 3.0.2: #50, #61, #63 and #64. Fixed in 3.1.1: #74 and #108. Each entry also describes the behavior of the earlier versions, for readers who have not updated.',
     ),
     ul(
       '[#50](https://github.com/eternalvision/ecmact/issues/50): two copies of the library on one page define a component with the same name. In 3.0.1 and earlier the second copy throws a `TypeError` when it creates the component. This matters for widgets embedded by independent hosts.',
