@@ -63,6 +63,37 @@ describe('scaffold', () => {
     expect(names).not.toContain('_gitignore');
   });
 
+  it('ignores the files of Yarn in git, ESLint and Prettier', async () => {
+    await generate(false);
+    const gitignore = (await read('.gitignore')).split('\n');
+    expect(gitignore).toEqual(
+      expect.arrayContaining(['.pnp.*', '.yarn/*', '!.yarn/patches', '!.yarn/releases']),
+    );
+    expect((await read('.prettierignore')).split('\n')).toEqual(
+      expect.arrayContaining(['.pnp.*', '.yarn']),
+    );
+    expect(await read('eslint.config.ts')).toContain(
+      "globalIgnores(['dist', 'coverage', 'node_modules', '.pnp.*', '.yarn'])",
+    );
+  });
+
+  it('keeps the ignore entries of Yarn in the tailwind and widget projects', async () => {
+    await generate(true);
+    expect(await read('.prettierignore')).toContain('.pnp.*');
+    await scaffold({
+      templateRoot,
+      target: join(directory, 'widget'),
+      name: 'widget',
+      tailwind: false,
+      template: 'widget',
+      ecmactVersion: '2.3.0',
+    });
+    const widget = (path: string) => readFile(join(directory, 'widget', path), 'utf8');
+    expect(await widget('.gitignore')).toContain('.yarn/*');
+    expect(await widget('.prettierignore')).toContain('.yarn');
+    expect(await widget('eslint.config.ts')).toContain("'.pnp.*'");
+  });
+
   it('fills in the project name and the ecmact version', async () => {
     await generate(false);
     const pkg = JSON.parse(await read('package.json'));
