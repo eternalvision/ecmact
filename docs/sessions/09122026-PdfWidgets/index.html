@@ -313,9 +313,10 @@
     <main>
       <h1>PDF widgets: wireframes and diagrams</h1>
       <p class="lead">
-        Materials of the specification <code>docs/plans/2026-12-09-pdf-widgets-spec.md</code>.
-        Wireframes show structure and states, not the final look. Every document, title, file name
-        and number in a wireframe is <span class="sample">sample data</span>.
+        Materials of the specification
+        <code>docs/plans/2026-12-09-pdf-widgets-spec.md</code> (version 1.1). Wireframes show
+        structure and states, not the final look. Every document, title, file name and number in a
+        wireframe is <span class="sample">sample data</span>.
       </p>
 
       <h2 id="d1">D1. Parts and where they run</h2>
@@ -417,8 +418,8 @@
         <tr>
           <td>4</td>
           <td>
-            A failed cross-origin fetch is classified with a <code>no-cors</code> <code>HEAD</code>;
-            with a proxy set, the file is fetched again through it
+            A failed cross-origin fetch is classified (requirement D08); a CORS failure with a proxy
+            set is fetched again through the proxy
           </td>
           <td>W04; failure: W05 with <code>cors</code> or <code>proxy</code></td>
         </tr>
@@ -594,8 +595,9 @@
       </div>
       <p class="note">
         One layout for every error code; the heading and the sentence change (section 5, US2). "Open
-        a file" is shown only with <code>open-file</code>. Without a known total the bar is
-        indeterminate and no percentage is shown.
+        a file" is shown only with <code>open-file</code>. For the CORS error with a URL source
+        there is also a plain link that opens the file in a new tab. Without a known total the bar
+        is indeterminate and no percentage is shown.
       </p>
 
       <h2 id="w06">W06. Password &nbsp; W07. No document</h2>
@@ -635,8 +637,10 @@
         </div>
       </div>
       <p class="note">
-        W06 is a native modal <code>dialog</code> inside the widget. Cancel leaves the state "A
-        password is needed" with a button that opens the dialog again. W07 appears when there is no
+        W06 is a form in the pages area of the widget, not a modal dialog: it never covers or blocks
+        the host page, and takes the focus only when the focus was already inside the viewer. Cancel
+        leaves the state "A password is needed" with a button that opens the dialog again. W07
+        appears when there is no
         <code>src</code>; without <code>open-file</code> it only says "No document".
       </p>
 
