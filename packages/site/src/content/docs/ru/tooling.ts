@@ -30,7 +30,7 @@ export const translation: string[] = [
   'Текст справки, который печатается вместо создания проекта.',
   'Оба стартера работают в браузере: [app](https://eternalvision.github.io/ecmact/starter/) и [widget](https://eternalvision.github.io/ecmact/widget/).',
   'Что есть в созданном проекте',
-  'У шаблона app из create-ecmact 0.5.0 в `package.json` такие скрипты:',
+  'У шаблона app из create-ecmact 0.5.1 в `package.json` такие скрипты:',
   'Скрипт',
   'Описание',
   '',
