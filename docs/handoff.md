@@ -1,10 +1,10 @@
-# Handoff: ECMact 3.2, plan (2026-12-09)
+# Handoff: ECMact 3.2, tasks (2026-12-09)
 
-State: F2 of 3.2 (standalone applications, D81). The specification `docs/plans/2026-12-05-3-2-spec.md` (version 1.1) is approved by the owner on 2026-12-09 (D88). The plan `docs/plans/2026-12-05-3-2-plan.md` (version 1.1, reviewed by `sdd-reviewer` on Opus 5.5, twenty-two findings taken in) is a draft for approval. Both are on the branch `docs/release-3-2-spec`, PR #118. No issue and no code of 3.2 exists. The patch 3.1.2 is merged on `main` (D87: #133, #121, #116, #125; `ecmact` 3.1.2, `create-ecmact` 0.5.1); the tags `v3.1.2` and `create-ecmact-v0.5.1` are not created and wait for the owner's word. Written on Fable 5.2.
+State: F3 of 3.2 (standalone applications, D81). The specification `docs/plans/2026-12-05-3-2-spec.md` (version 1.1) is approved by the owner on 2026-12-09 (D88). The plan `docs/plans/2026-12-05-3-2-plan.md` (version 1.1, reviewed by `sdd-reviewer` on Opus 5.5, twenty-two findings taken in) is approved by the owner on 2026-12-09 (D89). Both came with PR #118. The issues of section 7 of the plan are proposed and not created; no code of 3.2 exists. The patch 3.1.2 is merged on `main` (D87: #133, #121, #116, #125; `ecmact` 3.1.2, `create-ecmact` 0.5.1); the tags `v3.1.2` and `create-ecmact-v0.5.1` are not created and wait for the owner's word. Written on Fable 5.2.
 
 Done: the plan with eleven stories in five phases: the size rows and the fix of the double view call (P1); route data, scroll restoration, view transitions (P2); `show`, `match`, `virtualList` (P3); the app starter and the guides (P4); the release preparation of `ecmact` 3.2.0 and `create-ecmact` 0.6.0 (P5). Its decisions are PL1-PL15.
 
-Next step, for the owner: approve the plan, or say what to change. Then: record the approval and PL1-PL15 as the next decision; merge PR #118; say "create" for the milestone "ECMact 3.2" and the eleven issues of section 7 of the plan (F3). Implementation (F4) starts in a new session on Sonnet with US1.1.
+Next step, for the owner: say "create" for the milestone "ECMact 3.2" and the eleven issues of section 7 of the plan (F3); their numbers are then written back into the plan. Implementation (F4) starts in a new session on Sonnet with US1.1, never in the session that wrote the plan.
 
 Open questions: none in the plan.
 
@@ -16,7 +16,7 @@ Found, outside the task (not done; each becomes an issue or is dropped by the ow
 
 Risks: section 4 of the plan describes `main` at `50184cf`; 3.1.2 has since changed `src/signals/signals.ts`, `src/core/element.ts` and `packages/create-ecmact`, so check the plan's facts and sizes against `main` before US1.1. The size budgets are estimates, no feature was prototyped; three stories start with a spike (the scrolling test page, the reported error of a transition, the mechanism of the virtual list). The working copy is shared by several chats: work on an own branch and never reset or stash over others' changes. `create-ecmact` 0.6.0 is tagged only after 3.2.0 is on npm. The comparison sizes are measured on 3.0.1 (measure again on 3.1.2). CI: a `macos-latest` job may be cancelled at 15 minutes with no runner (D83); rerun it.
 
-Decisions (do not reopen): D50, D56-D88 (full text in `docs/decisions.md`).
+Decisions (do not reopen): D50, D56-D89 (full text in `docs/decisions.md`).
 
 Materials: the specification, the plan, `docs/sessions/05122026-Release32/`; the writing rules of the guides in `CONTRIBUTING.md`, "Writing the documentation".
 
