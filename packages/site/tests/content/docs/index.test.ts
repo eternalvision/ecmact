@@ -130,6 +130,8 @@ describe('the checked package manager versions', () => {
     )) as { managers: Record<string, { minimum: string }> };
     const ci = readFileSync(resolve(root, '.github/workflows/ci.yml'), 'utf8');
     expect(ci).toContain(`manager: [${Object.keys(managers).join(', ')}]`);
+    expect(ci).toContain('range: [minimum, latest]');
+    expect(ci).toContain('node: [22]');
     const tooling = [
       JSON.stringify(findDoc('tooling', 'en')),
       JSON.stringify(findDoc('tooling', 'ru')),
@@ -137,10 +139,19 @@ describe('the checked package manager versions', () => {
     const readmes = ['README.md', 'packages/create-ecmact/README.md'].map((file) =>
       readFileSync(resolve(root, file), 'utf8'),
     );
+    for (const text of [...readmes, ...tooling]) expect(text).toContain('Node 22');
+    /** Matches a whole word followed by a version, so that `npm 10.0.0` is not found in `pnpm 10.0.0`. */
+    const mention = (name: string, version: string) =>
+      new RegExp(`(?<![\\w-])${name} ${version.replaceAll('.', '\\.')}(?![\\w.])`);
     for (const [id, { minimum }] of Object.entries(managers)) {
-      for (const text of readmes) expect(text).toContain(`${names[id]} ${minimum}`);
-      for (const text of tooling)
-        expect(text).toContain(`\`${names[id]?.toLowerCase()}\` ${minimum}`);
+      for (const text of readmes) expect(text).toMatch(mention(names[id] as string, minimum));
+      for (const text of tooling) {
+        expect(text).toMatch(
+          new RegExp(
+            `\`${(names[id] as string).toLowerCase()}\` ${minimum.replaceAll('.', '\\.')}`,
+          ),
+        );
+      }
     }
   });
 });
