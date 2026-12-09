@@ -43,6 +43,11 @@ interface Listener {
 interface Source {
   /** The listeners that read this source. */
   readonly subs: Set<Listener>;
+  /**
+   * Called when a listener stopped reading this source. A computed value that has no readers left
+   * detaches itself from its own sources; a signal has nothing to release.
+   */
+  release?(): void;
 }
 
 const brand = Symbol('ecmact.signal');
@@ -74,6 +79,19 @@ const track = (source: Source) => {
 const unlink = (listener: Listener) => {
   listener.deps.forEach((source) => source.subs.delete(listener));
   listener.deps.clear();
+};
+
+/**
+ * Lets the sources a listener no longer reads release themselves. Sources that the listener
+ * reads again (collected after `previous` was taken) are skipped, so a re-run keeps their cache.
+ *
+ * @param listener - The effect or computed value that was detached from `previous`.
+ * @param previous - The sources the listener read before it was detached.
+ */
+const releaseUnused = (listener: Listener, previous: Source[]) => {
+  previous.forEach((source) => {
+    if (!listener.deps.has(source)) source.release?.();
+  });
 };
 
 /**
@@ -244,6 +262,19 @@ class ComputedImpl<T> implements ReadonlySignal<T>, Source, Listener {
   }
 
   /**
+   * Detaches the computed value from its sources and marks it stale when nothing reads it any more.
+   * The sources that are computed values and have no other readers release themselves in turn.
+   * The next read relinks it.
+   */
+  release() {
+    if (this.subs.size > 0) return;
+    const previous = [...this.deps];
+    unlink(this);
+    this.#dirty = true;
+    releaseUnused(this, previous);
+  }
+
+  /**
    * Marks the value as stale and notifies its readers. Called when a dependency changes.
    */
   invalidate() {
@@ -283,8 +314,13 @@ class ComputedImpl<T> implements ReadonlySignal<T>, Source, Listener {
    */
   #read() {
     if (this.#dirty) {
+      const previous = [...this.deps];
       unlink(this);
-      this.#value = collect(this, this.#fn);
+      try {
+        this.#value = collect(this, this.#fn);
+      } finally {
+        releaseUnused(this, previous);
+      }
       this.#dirty = false;
     }
     return this.#value;
@@ -320,12 +356,18 @@ class Effect implements Listener {
    */
   run() {
     this.#cleanup?.();
+    const previous = [...this.deps];
     unlink(this);
-    this.#cleanup = collect(this, this.#fn);
+    try {
+      this.#cleanup = collect(this, this.#fn);
+    } finally {
+      releaseUnused(this, previous);
+    }
   }
 
   /**
-   * Stops the effect: runs the last cleanup, detaches from its dependencies and leaves the queue.
+   * Stops the effect: runs the last cleanup, detaches from its dependencies, lets the computed values it alone
+   * read release themselves, and leaves the queue.
    * Safe to call more than once.
    */
   dispose() {
@@ -333,7 +375,9 @@ class Effect implements Listener {
     this.#disposed = true;
     this.#cleanup?.();
     this.#cleanup = undefined;
+    const previous = [...this.deps];
     unlink(this);
+    releaseUnused(this, previous);
     pending.delete(this);
   }
 }
@@ -353,7 +397,8 @@ export const signal = <T>(value: T): Signal<T> => new SignalImpl(value);
 
 /**
  * Creates a read-only signal derived from other signals. It recomputes lazily when a dependency
- * changed and is memoized in between.
+ * changed and is memoized in between. When nothing reads it any more it stops tracking its sources, and the next
+ * read computes it again.
  *
  * @example
  * const double = computed(() => count.value * 2);
