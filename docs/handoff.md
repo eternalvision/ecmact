@@ -1,11 +1,13 @@
-# Handoff (2026-12-07)
+# Handoff (2026-12-09)
 
-State: the documentation rewrite of #120 (D84, D86) is merged in eight PRs (#122-#131) and #120 is closed. All 19 guides, the strings of the interface and the home page follow the rules of `CONTRIBUTING.md`, "Writing the documentation". The patch 3.1.1 is released: tag `v3.1.1` (release run of 2026-12-05), npm `ecmact@3.1.1`.
+State: patch 3.1.2 is merged on `main` (D87): #133 (the router skips guards for another origin; documented, not changed), #121 (a computed with no readers unsubscribes), #116 (the write of `html` is untracked), #125 (the starter with pnpm, Yarn, Bun). The release PRs bump `ecmact` to 3.1.2 and `create-ecmact` to 0.5.1. The tags `v3.1.2` and `create-ecmact-v0.5.1` are not created: they wait for the owner's word. The documentation rewrite of #120 (D84, D86) is merged; 3.1.1 is released.
 
-Next, for the owner: (1) Resume the 3.2 specification: branch `docs/release-3-2-spec`, PR #118 (D81 standalone applications, D85 PDF widgets); it can now write its guides in the new voice and add them to `rewritten` in `packages/site/tests/content/translation.ts`. (2) Issue #133 is open: the router skips guards for a URL on another origin (`src/router/router.ts:285-290`). Issues to propose, none created, in D86(5) and D83: the reactive prop `html` writes `innerHTML` under tracking (`src/core/element.ts:74`); the Trusted Types sinks `script.text`, `script.src`, `embed src`, `object data` (not verified). (3) The home-page headings and leads that changed outside the prototype are listed in the comment of #120; the owner may revert any of them. (4) ecmact-ui (D77), then the `em-spotify-widget` migration (D65).
+Next, for the owner: (1) Tags and the release notes (comments of the release PRs). (2) Ruleset: add the required context `template-result` (D87(4)). (3) Resume the 3.2 specification: PR #118 (D81 standalone applications, D85 PDF widgets); write its guides in the new voice and add them to `rewritten` in `packages/site/tests/content/translation.ts`. (4) ecmact-ui (D77), then the `em-spotify-widget` migration (D65). (5) The home-page changes outside the prototype are listed in the comment of #120.
 
-Risks: the comparison sizes are measured on 3.0.1 (measure again on 3.1.1). No captures of the rewritten pages were reviewed. CI: a `macos-latest` job may be cancelled at 15 minutes with no runner (D83); rerun it.
+Issues to propose, none created: a `javascript:` URL on a page whose `location.origin` is `"null"` (D87(1)); three computed bugs after an exception (D87(2)); the Trusted Types sinks `script.text`, `script.src`, `embed src`, `object data` (D83(3), not verified); `engines` of the starter for Node 22.12 (D87(4)).
 
-Decisions (do not reopen): D50, D56-D86 (full text in `docs/decisions.md`).
+Risks: the comparison sizes are measured on 3.0.1 (measure again on 3.1.2). A computed recomputes when its readers disappear for a moment (3 calls against 1). CI: a `macos-latest` job may be cancelled at 15 minutes with no runner (D83); rerun it.
 
-Materials: `docs/sessions/06122026-DocsVoice/` (the research, the samples, the inventory); the docs redesign [plan](plans/2026-11-19-docs-redesign-plan.md) and [specification](plans/2026-11-19-docs-redesign-spec.md).
+Decisions (do not reopen): D50, D56-D87 (full text in `docs/decisions.md`).
+
+Materials: `docs/sessions/06122026-DocsVoice/`; the docs redesign [plan](plans/2026-11-19-docs-redesign-plan.md) and [specification](plans/2026-11-19-docs-redesign-spec.md).
