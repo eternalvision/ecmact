@@ -110,7 +110,8 @@ export interface Router {
   /** The route that matches the current path, or `undefined`. */
   readonly match: ReadonlySignal<RouteMatch | undefined>;
   /**
-   * Navigates to a path or URL.
+   * Navigates to a path or URL. A URL whose origin is not the page origin is handed to the browser at once and no
+   * guard runs for it, so check such a URL before calling.
    *
    * @param to - An app path starting with `/` (the base is added), or a URL.
    * @param options - Whether to replace the entry and whether to scroll to the top.
@@ -271,9 +272,10 @@ export const createRouter = ({
   const viewKey = computed(() => `${location.value.path}?${location.value.query.toString()}`);
 
   /**
-   * Navigates to a path or URL. Urls on another origin are handed to the browser.
+   * Navigates to a path or URL. A url whose origin is not the page origin (another site, or an opaque origin such as
+   * `javascript:`) is handed to the browser at once and no guard runs for it.
    * Navigating to the current url replaces the history entry instead of adding one.
-   * Guards run first; a guard may cancel the navigation or redirect it.
+   * For a url inside the app the guards run first; a guard may cancel the navigation or redirect it.
    *
    * @param to - An app path starting with `/` (the base is added), or a URL.
    * @param options - Whether to replace the entry and whether to scroll to the top.

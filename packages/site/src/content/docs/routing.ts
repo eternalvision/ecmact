@@ -189,6 +189,7 @@ if (await router.navigate('/admin')) console.log('navigated');
     ul(
       '`beforeEach` runs first, then the `beforeEnter` of every route in the chain, outermost first.',
       'Guards also run for the first location and for back and forward. A guard that cancels on back puts the old URL back; one that redirects replaces the entry.',
+      'Guards run for navigations inside the app only. A URL whose origin is not the page origin, such as another site or a `javascript:` URL, goes to the browser at once and no guard runs. To block it, check the URL before calling `navigate`.',
       'More than ten redirects in a row throw an error.',
     ),
     callout(

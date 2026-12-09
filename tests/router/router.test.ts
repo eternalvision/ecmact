@@ -180,6 +180,35 @@ describe('navigate', () => {
     expect(leavePage).toHaveBeenCalledWith('https://example.com/x');
   });
 
+  it('does not run guards for another origin and still leaves the page', async () => {
+    const beforeEach = vi.fn(() => false);
+    const beforeEnter = vi.fn(() => false);
+    const router = make({
+      routes: [{ path: '*', view: () => page('any'), beforeEnter }],
+      beforeEach,
+    });
+    beforeEach.mockClear();
+    beforeEnter.mockClear();
+    vi.mocked(leavePage).mockImplementationOnce(() => {});
+    await expect(router.navigate('https://example.com/x')).resolves.toBe(true);
+    expect(beforeEach).not.toHaveBeenCalled();
+    expect(beforeEnter).not.toHaveBeenCalled();
+    expect(leavePage).toHaveBeenCalledWith('https://example.com/x');
+  });
+
+  it.each(['javascript:void(0)', 'data:text/plain,hi'])(
+    'does not run guards for the opaque origin of %s',
+    async (target) => {
+      const beforeEach = vi.fn(() => false);
+      const router = make({ routes: [], beforeEach });
+      beforeEach.mockClear();
+      vi.mocked(leavePage).mockImplementationOnce(() => {});
+      await expect(router.navigate(target)).resolves.toBe(true);
+      expect(beforeEach).not.toHaveBeenCalled();
+      expect(leavePage).toHaveBeenCalledWith(target);
+    },
+  );
+
   it('scrolls to the top by default and can skip it', () => {
     const router = make({ routes: [] });
     const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
