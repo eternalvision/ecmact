@@ -93,7 +93,7 @@ AssertionError: expected 'clicked 0 times' to be 'count is 0'
     ),
     code('bash', 'npm create ecmact@latest my-widget -- --template widget', 'terminal'),
     p(
-      '`pnpm create ecmact`, `yarn create ecmact` and `bun create ecmact` work the same way. [Tooling and testing](/docs/tooling#what-the-generated-project-has) lists what the generated project contains.',
+      '`pnpm create ecmact`, `yarn create ecmact` and `bun create ecmact` work the same way. [Tooling and testing](/docs/tooling) names the checked versions of every package manager and lists what the generated project contains.',
     ),
     h2('Add it to an existing project'),
     p('Install the package in a project that has a bundler:'),

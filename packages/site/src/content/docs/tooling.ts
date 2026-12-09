@@ -9,7 +9,11 @@ export const page: DocPage = {
     'Create a working project with the scaffolder, then test its components with Vitest, and build it with Vite.',
   group: 'Delivery',
   blocks: [
-    p('The scaffolder needs Node 20.19 or newer and works with npm, pnpm, yarn and bun.'),
+    p(
+      'The scaffolder needs Node 20.19 or newer. The `template` job of CI installs, checks and builds each generated project (app, app with Tailwind CSS, widget) on Node 22 with the latest version of every package manager and with the oldest one of these:',
+    ),
+    ul('`npm` 10.0.0', '`pnpm` 10.0.0', '`yarn` 1.22.0', '`yarn` 4.11.0', '`bun` 1.1.0'),
+    p('Other versions are not checked.'),
     h2('create-ecmact'),
     p(
       '`create-ecmact` writes a project that is ready to work in. It installs nothing and does not touch git, so run the install yourself:',

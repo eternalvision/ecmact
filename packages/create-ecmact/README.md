@@ -20,7 +20,7 @@ npm install
 npm run dev
 ```
 
-With pnpm: `pnpm create ecmact my-app`. `yarn create ecmact` and `bun create ecmact` work too. Run it without arguments to be asked for the name, the template and, for an app, for Tailwind CSS.
+With pnpm: `pnpm create ecmact my-app`. `yarn create ecmact` and `bun create ecmact` work too. The `template` job of CI installs, checks and builds each generated project on Node 22 with npm 10.0.0, pnpm 10.0.0, Yarn 1.22.0, Yarn 4.11.0 and Bun 1.1.0, and with the latest version of each. Other versions are not checked. Run it without arguments to be asked for the name, the template and, for an app, for Tailwind CSS.
 
 For an embeddable custom element instead of an app: `npm create ecmact@latest my-widget -- --template widget`.
 
