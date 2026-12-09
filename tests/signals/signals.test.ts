@@ -607,6 +607,125 @@ describe('computed released by its last reader', () => {
   });
 });
 
+describe('computed release edge cases', () => {
+  it('finishes a computation that its own write released halfway', () => {
+    const a = signal(1);
+    const b = signal(10);
+    const show = signal(true);
+    const c = computed(() => {
+      const x = a.value;
+      if (x > 5) untracked(() => (show.value = false));
+      return x + b.value;
+    }, Object.is);
+    const stop = effect(() => {
+      if (show.value) void c.value;
+    });
+    a.value = 6;
+    expect(c.value).toBe(16);
+    a.value = 7;
+    expect(c.value).toBe(17);
+    b.value = 20;
+    expect(c.value).toBe(27);
+    stop();
+  });
+
+  it('finishes a computation whose function stops its only reader', () => {
+    const a = signal(1);
+    const b = signal(10);
+    const trigger = signal(0);
+    let stopReader = () => {};
+    let arm = false;
+    const c = computed(() => {
+      const x = a.value;
+      if (arm) {
+        arm = false;
+        stopReader();
+      }
+      return x + b.value;
+    });
+    stopReader = effect(() => {
+      void trigger.value;
+      void c.value;
+    });
+    batch(() => {
+      a.value = 2;
+      arm = true;
+      expect(c.peek()).toBe(12);
+    });
+    a.value = 100;
+    expect(c.value).toBe(110);
+    b.value = 20;
+    expect(c.value).toBe(120);
+  });
+
+  it('does not run its function after a release in the middle of a computation', () => {
+    const a = signal(1);
+    const show = signal(true);
+    const fn = vi.fn(() => {
+      const x = a.value;
+      if (x > 5) untracked(() => (show.value = false));
+      return x;
+    });
+    const c = computed(fn, Object.is);
+    effect(() => {
+      if (show.value) void c.value;
+    });
+    a.value = 6;
+    const runs = fn.mock.calls.length;
+    a.value = 7;
+    a.value = 8;
+    expect(fn).toHaveBeenCalledTimes(runs);
+  });
+
+  it('keeps the previous reference after a release when the result is equal', () => {
+    const source = signal(1);
+    const shallow = (x: { n: number }, y: { n: number }) => x.n === y.n;
+    const c = computed(() => ({ n: source.value % 2 }), shallow);
+    let seen: { n: number } | undefined;
+    const stop = effect(() => {
+      seen = c.value;
+    });
+    const before = seen;
+    stop();
+    source.value = 3;
+    expect(c.value).toBe(before);
+    source.value = 4;
+    expect(c.value).not.toBe(before);
+  });
+
+  it('computes again on the next read after a release without equals', () => {
+    const source = signal(1);
+    const fn = vi.fn(() => source.value);
+    const c = computed(fn);
+    const stop = effect(() => void c.value);
+    stop();
+    expect(c.value).toBe(1);
+    expect(fn).toHaveBeenCalledTimes(2);
+  });
+
+  it('releases a dependency that a computed reader dropped before it threw', () => {
+    const mode = signal(0);
+    const source = signal(0);
+    const fn = vi.fn(() => source.value);
+    const inner = computed(fn, Object.is);
+    const outer = computed(() => {
+      if (mode.value === 1) throw new Error('boom');
+      return inner.value;
+    });
+    const stop = effect(() => {
+      try {
+        void outer.value;
+      } catch {
+        // the error is the point of the test
+      }
+    });
+    mode.value = 1;
+    source.value = 1;
+    expect(fn).toHaveBeenCalledTimes(1);
+    stop();
+  });
+});
+
 describe('owned', () => {
   it('returns the result and stops the effects that were created inside', () => {
     const count = signal(0);
