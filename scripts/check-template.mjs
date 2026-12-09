@@ -72,6 +72,9 @@ const cleanEnvironment = (extra = {}) => ({
   CI: 'true',
   YARN_ENABLE_IMMUTABLE_INSTALLS: 'false',
   YARN_GLOBAL_FOLDER: join(work, 'yarn-global'),
+  YARN_CACHE_FOLDER: join(work, 'yarn1-cache'),
+  npm_config_store_dir: join(work, 'pnpm-store'),
+  pnpm_config_store_dir: join(work, 'pnpm-store'),
   BUN_INSTALL_CACHE_DIR: join(work, 'bun-cache'),
   ...extra,
 });
@@ -100,6 +103,30 @@ const run = (command, args, cwd, environment) => {
 const read = (command, args, cwd) =>
   execFileSync(command, args, { cwd, encoding: 'utf8', env: cleanEnvironment() }).trim();
 
+/**
+ * Resolves the latest version of a manager from the registry: the newest of its major line where the matrix
+ * names one, else the `latest` tag.
+ *
+ * @param {string} id - The key in the matrix.
+ * @returns {string} The version.
+ */
+const latest = (id) => {
+  const { package: packageName, line } = managers[id];
+  if (!line) return read(npm, ['view', packageName, 'dist-tags.latest'], work);
+  const found = JSON.parse(
+    read(npm, ['view', `${packageName}@${line}`, 'version', '--json'], work),
+  );
+  const versions = (Array.isArray(found) ? found : [found]).filter((version) =>
+    /^\d+\.\d+\.\d+$/.test(version),
+  );
+  return versions.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))[
+    versions.length - 1
+  ];
+};
+
+/** A manager that reports another version than the one asked for: always a failure, never a skip. */
+class VersionMismatch extends Error {}
+
 const failures = [];
 const skipped = [];
 let passed = 0;
@@ -127,7 +154,7 @@ const install = (id, version) => {
     // npm 12 and later skip install scripts unless allowed, and Bun and pnpm 12 fetch their binary in one.
     run(process.execPath, ['install.js'], packageFolder);
   }
-  const bin = typeof manifest.bin === 'string' ? manifest.bin : Object.values(manifest.bin)[0];
+  const bin = typeof manifest.bin === 'string' ? manifest.bin : manifest.bin[managers[id].bin];
   const file = join(packageFolder, bin);
   const [command, prefix] = /\.[cm]?js$/.test(file) ? [process.execPath, [file]] : [file, []];
   /**
@@ -141,7 +168,7 @@ const install = (id, version) => {
   const reported = read(command, [...prefix, '--version'], work);
   console.log(`${id} ${version} reports ${reported}`);
   if (reported !== version) {
-    throw new Error(`asked for ${id} ${version} but got ${reported}`);
+    throw new VersionMismatch(`asked for ${id} ${version} but got ${reported}`);
   }
   return manager;
 };
@@ -155,10 +182,7 @@ try {
   for (const id of choose('ECMACT_TEMPLATE_MANAGERS', Object.keys(managers))) {
     for (const range of choose('ECMACT_TEMPLATE_RANGES', ranges)) {
       try {
-        const version =
-          range === 'minimum'
-            ? managers[id].minimum
-            : read(npm, ['view', managers[id].package, 'dist-tags.latest'], work);
+        const version = range === 'minimum' ? managers[id].minimum : latest(id);
         cells.push({ id, range, version });
       } catch (error) {
         if (strict) throw error;
@@ -177,7 +201,7 @@ try {
     try {
       manager = install(id, version);
     } catch (error) {
-      if (strict) {
+      if (strict || error instanceof VersionMismatch) {
         failures.push(`${label}: could not be installed (${error.message})`);
       } else {
         skipped.push(`${label}: could not be installed (${error.message})`);
@@ -218,6 +242,9 @@ try {
   for (const message of skipped) console.log(`skipped ${message}`);
   if (failures.length > 0) {
     console.error(`\nfailed:\n${failures.map((failure) => `  ${failure}`).join('\n')}`);
+    process.exitCode = 1;
+  } else if (passed === 0) {
+    console.error('\nno cell ran, so nothing was checked');
     process.exitCode = 1;
   } else if (skipped.length > 0) {
     console.log(

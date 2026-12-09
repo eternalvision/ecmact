@@ -38,6 +38,7 @@ jobs:
   template:
     name: template (${{ matrix.manager }} ${{ matrix.range }}, node ${{ matrix.node }})
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -59,6 +60,16 @@ jobs:
       - run: npm ci
       - run: npm run build:all
       - run: npm run test:template
+
+  template-result:
+    name: template-result
+    needs: template
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "template: ${{ needs.template.result }}"
+          test "${{ needs.template.result }}" = success
 
   browsers:
     uses: ./.github/workflows/browsers.yml
