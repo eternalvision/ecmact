@@ -1,10 +1,10 @@
 # Plan: PDF widgets - the package `ecmact-pdf`, the ready `<pdf-viewer>` and the starter
 
 - Version: 1.1 (2026-12-09). 1.0 was reviewed by `sdd-reviewer` on Opus 5.5: 22 findings (10 major, 12 minor), all accepted; the list is in section 10
-- State: draft for comments. Not approved
+- State: approved by the owner on 2026-12-09 (version 1.1); its decisions PL1-PL27 are D91 of `docs/decisions.md`
 - Phase: F2. Written on Fable 5.2 (`claude-fable-5-2`), in the session that finished the specification (allowed by the rule: specification and plan may share a session). No code is written in this phase
-- Specification: `docs/plans/2026-12-09-pdf-widgets-spec.md`, version 1.1, approved by the owner on 2026-12-09 (D89)
-- Tracker: GitHub Issues of `eternalvision/ecmact`; the issues of section 7 are proposed, none is created (F3, after the owner's "create")
+- Specification: `docs/plans/2026-12-09-pdf-widgets-spec.md`, version 1.1, approved by the owner on 2026-12-09 (D90)
+- Tracker: GitHub Issues of `eternalvision/ecmact`, milestone "PDF widgets 0.1", issues #146-#161 created in F3 on 2026-12-09 after the owner's "create" (section 7)
 - Materials: `docs/sessions/09122026-PdfWidgets/`: `index.html` (D1, D2, W01-W08), `probe.mjs` and `probe-results.txt` (specification 2.3), `fixtures.mjs` (the draft of the fixture generator, section 4)
 
 The specification says why, this plan says how, in which order and how each step is verified. The acceptance criteria are those of the specification, quoted by story and number ("spec US2 AC-05"); this plan adds its own only where a step needs one, as "PAC-n". Requirement ids (P01, D08, ...) are the specification's; the decisions of this plan are PL1-PL27, so that they cannot be confused with the specification's P1-P21.
@@ -271,28 +271,28 @@ Changes: `packages/pdf/package.json` version `0.1.0` (it is `0.0.0` until here),
 4. On npmjs.com: a trusted publisher for the package `ecmact-pdf` (repository `eternalvision/ecmact`, workflow `release-pdf.yml`).
 5. The tags, in this order: `pdf-v0.1.0`, then the `create-ecmact` tag of the version that carries the starter.
 
-## 7. Issues proposed for F3
+## 7. Issues
 
-None is created. After the owner's "create": the milestone "PDF widgets 0.1", the labels of PL21, and these sixteen issues, each with its story number in the body.
+Created on 2026-12-09 after the owner's "create": the milestone "PDF widgets 0.1", the labels `P0` and `pdf`, and these sixteen issues, each with its story number and its blockers in the body. The branch of a story is `feature/<issue number>-<slug>`.
 
-| Title                                                            | Type  | Story | Labels                        | Size | Blocked by          |
-| ---------------------------------------------------------------- | ----- | ----- | ----------------------------- | ---- | ------------------- |
-| Probe two pdf.js copies, the print frame and the lazy build      | Task  | US0.1 | `P0`, `pdf`                   | S    | -                   |
-| Add the `ecmact-pdf` workspace with tests in three engines       | Task  | US1.1 | `P1`, `pdf`, `browser-tests`  | L    | US0.1               |
-| Load pdf.js lazily and configure it                              | Story | US1.2 | `P1`, `pdf`, `enhancement`    | M    | US1.1               |
-| Open a PDF as a reactive document with clear failures            | Story | US2.1 | `P2`, `pdf`, `enhancement`    | L    | US1.2               |
-| Draw a page with selectable text                                 | Story | US2.2 | `P2`, `pdf`, `enhancement`    | L    | US2.1               |
-| Search a document and mark the matches                           | Story | US2.3 | `P2`, `pdf`, `enhancement`    | M    | US2.2               |
-| Add thumbnails and the outline                                   | Story | US2.4 | `P2`, `pdf`, `enhancement`    | M    | US2.3               |
-| Download and print a document                                    | Story | US2.5 | `P2`, `pdf`, `enhancement`    | M    | US2.1               |
-| Build the `<pdf-viewer>` widget: paging, zoom, states            | Story | US3.1 | `P3`, `pdf`, `enhancement`    | L    | US2.4               |
-| Add the sidebar, search, password and file actions to the viewer | Story | US3.2 | `P3`, `pdf`, `enhancement`    | L    | US3.1, US2.5        |
-| Style the viewer and meet the accessibility criteria             | Story | US3.3 | `P3`, `pdf`, `enhancement`    | M    | US3.2               |
-| Add the PDF proxy entry point                                    | Story | US4.1 | `P4`, `pdf`, `enhancement`    | M    | US1.1               |
-| Add the `pdf` template to `create-ecmact`                        | Story | US5.1 | `P5`, `pdf`, `enhancement`    | M    | US3.2               |
-| Measure sizes and prepare the release workflow of `ecmact-pdf`   | Task  | US5.2 | `P5`, `pdf`, `github_actions` | M    | US3.3, US4.1, US5.1 |
-| Document the PDF viewer and blocks in both languages             | Story | US5.3 | `P5`, `pdf`, `documentation`  | L    | US3.3, US4.1, US5.2 |
-| Prepare the release of `ecmact-pdf` 0.1.0                        | Task  | US5.4 | `P5`, `pdf`                   | S    | US5.1, US5.3        |
+| Issue | Title                                                            | Type  | Story | Labels                        | Size | Blocked by       |
+| ----- | ---------------------------------------------------------------- | ----- | ----- | ----------------------------- | ---- | ---------------- |
+| #146  | Probe two pdf.js copies, the print frame and the lazy build      | Task  | US0.1 | `P0`, `pdf`                   | S    | -                |
+| #147  | Add the `ecmact-pdf` workspace with tests in three engines       | Task  | US1.1 | `P1`, `pdf`, `browser-tests`  | L    | #146             |
+| #148  | Load pdf.js lazily and configure it                              | Story | US1.2 | `P1`, `pdf`, `enhancement`    | M    | #147             |
+| #149  | Open a PDF as a reactive document with clear failures            | Story | US2.1 | `P2`, `pdf`, `enhancement`    | L    | #148             |
+| #150  | Draw a page with selectable text                                 | Story | US2.2 | `P2`, `pdf`, `enhancement`    | L    | #149             |
+| #151  | Search a document and mark the matches                           | Story | US2.3 | `P2`, `pdf`, `enhancement`    | M    | #150             |
+| #152  | Add thumbnails and the outline                                   | Story | US2.4 | `P2`, `pdf`, `enhancement`    | M    | #151             |
+| #153  | Download and print a document                                    | Story | US2.5 | `P2`, `pdf`, `enhancement`    | M    | #149             |
+| #154  | Build the `<pdf-viewer>` widget: paging, zoom, states            | Story | US3.1 | `P3`, `pdf`, `enhancement`    | L    | #152             |
+| #155  | Add the sidebar, search, password and file actions to the viewer | Story | US3.2 | `P3`, `pdf`, `enhancement`    | L    | #154, #153       |
+| #156  | Style the viewer and meet the accessibility criteria             | Story | US3.3 | `P3`, `pdf`, `enhancement`    | M    | #155             |
+| #157  | Add the PDF proxy entry point                                    | Story | US4.1 | `P4`, `pdf`, `enhancement`    | M    | #147             |
+| #158  | Add the `pdf` template to `create-ecmact`                        | Story | US5.1 | `P5`, `pdf`, `enhancement`    | M    | #155             |
+| #159  | Measure sizes and prepare the release workflow of `ecmact-pdf`   | Task  | US5.2 | `P5`, `pdf`, `github_actions` | M    | #156, #157, #158 |
+| #160  | Document the PDF viewer and blocks in both languages             | Story | US5.3 | `P5`, `pdf`, `documentation`  | L    | #156, #157, #159 |
+| #161  | Prepare the release of `ecmact-pdf` 0.1.0                        | Task  | US5.4 | `P5`, `pdf`                   | S    | #158, #160       |
 
 ## 8. Coverage of the requirements
 
