@@ -1,0 +1,59 @@
+# Output of probe.mjs, summarised. Run on 2026-12-09, Node v22.23.4, Playwright 1.65.1, pdfjs-dist 6.5.438 from the npm tarball.
+# Columns: case, facts, whether a mouse drag selected the text of the layer, error of getDocument.
+
+# chromium 159.0.8154.6
+no CSP, CDN, modern | {"realWorker": true, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "decoded", "violations": []} | selected="Sample document" | 
+no CSP, CDN, legacy | {"realWorker": true, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "decoded", "violations": []} | selected="Sample document" | 
+no CSP, CDN, light DOM text layer | {"realWorker": true, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "decoded", "violations": []} | selected="Sample document" | 
+no CSP, CDN, renderer worker | {"realWorker": true, "workerRendering": true, "textDivs": 3, "outline": ["Sample document"], "printImage": "decoded", "violations": []} | selected="Sample document" | 
+CSP: script+connect CDN, worker-src blob: | {"realWorker": true, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "blocked", "violations": []} | selected="Sample document" | 
+CSP: script+connect CDN, worker-src blob: + wasm-unsafe-eval | {"realWorker": true, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "blocked", "violations": []} | selected="Sample document" | 
+CSP: script+connect CDN, worker-src self (no blob) | {"realWorker": false, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "blocked", "violations": ["worker-src blob"]} | selected="Sample document" | 
+CSP: script+connect CDN, no worker-src (falls to script-src) | {"realWorker": false, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "blocked", "violations": ["worker-src blob"]} | selected="Sample document" | 
+CSP: everything same origin, worker-src self | {"realWorker": true, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "blocked", "violations": []} | selected="Sample document" | 
+CSP: script-src self only, library on CDN | {"violations": ["script-src-elem"]} | selected=null | TypeError: Failed to fetch dynamically imported module: http://localhost:<port>49972/pdfjs/build/pdf.min.mjs
+CSP: blob worker + img-src blob: (print image) | {"realWorker": true, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "decoded", "violations": []} | selected="Sample document" | 
+CSP: Trusted Types enforced, blob worker allowed | {"realWorker": false, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "blocked", "violations": ["require-trusted-types-for trusted-types-sink"]} | selected="Sample document" | 
+error: PDF without CORS | {"noCorsHead": "opaque", "violations": []} | selected=null | UnknownErrorException: Failed to fetch
+error: no server at all | {"noCorsHead": "rejected", "violations": []} | selected=null | UnknownErrorException: Failed to fetch
+error: 404 | {"violations": []} | selected=null | ResponseException: Unexpected server response (404) while retrieving PDF 
+error: broken file | {"violations": []} | selected=null | InvalidPDFException: Invalid PDF structure.
+error: HTML instead of PDF | {"violations": []} | selected=null | InvalidPDFException: Invalid PDF structure.
+
+# firefox 159.0
+no CSP, CDN, modern | {"realWorker": true, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "decoded", "violations": []} | selected="Sample document" | 
+no CSP, CDN, legacy | {"realWorker": true, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "decoded", "violations": []} | selected="Sample document" | 
+no CSP, CDN, light DOM text layer | {"realWorker": true, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "decoded", "violations": []} | selected="Sample document" | 
+no CSP, CDN, renderer worker | {"realWorker": true, "workerRendering": true, "textDivs": 3, "outline": ["Sample document"], "printImage": "decoded", "violations": []} | selected="Sample document" | 
+CSP: script+connect CDN, worker-src blob: | {"realWorker": true, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "blocked", "violations": []} | selected="Sample document" | 
+CSP: script+connect CDN, worker-src blob: + wasm-unsafe-eval | {"realWorker": true, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "blocked", "violations": []} | selected="Sample document" | 
+CSP: script+connect CDN, worker-src self (no blob) | {"realWorker": false, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "blocked", "violations": ["worker-src blob"]} | selected="Sample document" | 
+CSP: script+connect CDN, no worker-src (falls to script-src) | {"realWorker": false, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "blocked", "violations": ["worker-src blob"]} | selected="Sample document" | 
+CSP: everything same origin, worker-src self | {"realWorker": true, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "blocked", "violations": []} | selected="Sample document" | 
+CSP: script-src self only, library on CDN | {"violations": ["script-src-elem"]} | selected=null | TypeError: error loading dynamically imported module: http://localhost:<port>49972/pdfjs/build/pdf.min.mjs
+CSP: blob worker + img-src blob: (print image) | {"realWorker": true, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "decoded", "violations": []} | selected="Sample document" | 
+CSP: Trusted Types enforced, blob worker allowed | {"realWorker": false, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "blocked", "violations": ["require-trusted-types-for trusted-types-sink"]} | selected="Sample document" | 
+error: PDF without CORS | {"noCorsHead": "opaque", "violations": []} | selected=null | UnknownErrorException: NetworkError when attempting to fetch resource.
+error: no server at all | {"noCorsHead": "rejected", "violations": []} | selected=null | UnknownErrorException: NetworkError when attempting to fetch resource.
+error: 404 | {"violations": []} | selected=null | ResponseException: Unexpected server response (404) while retrieving PDF 
+error: broken file | {"violations": []} | selected=null | InvalidPDFException: Invalid PDF structure.
+error: HTML instead of PDF | {"violations": []} | selected=null | InvalidPDFException: Invalid PDF structure.
+
+# webkit 27.2
+no CSP, CDN, modern | {"realWorker": true, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "decoded", "violations": []} | selected="Sample document" | 
+no CSP, CDN, legacy | {"realWorker": true, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "decoded", "violations": []} | selected="Sample document" | 
+no CSP, CDN, light DOM text layer | {"realWorker": true, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "decoded", "violations": []} | selected="Sample document" | 
+no CSP, CDN, renderer worker | {"realWorker": true, "workerRendering": true, "textDivs": 3, "outline": ["Sample document"], "printImage": "decoded", "violations": []} | selected="Sample document" | 
+CSP: script+connect CDN, worker-src blob: | {"realWorker": true, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "blocked", "violations": []} | selected="Sample document" | 
+CSP: script+connect CDN, worker-src blob: + wasm-unsafe-eval | {"realWorker": true, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "blocked", "violations": []} | selected="Sample document" | 
+CSP: script+connect CDN, worker-src self (no blob) | {"realWorker": false, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "blocked", "violations": ["worker-src blob"]} | selected="Sample document" | 
+CSP: script+connect CDN, no worker-src (falls to script-src) | {"realWorker": false, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "blocked", "violations": ["worker-src blob"]} | selected="Sample document" | 
+CSP: everything same origin, worker-src self | {"realWorker": true, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "blocked", "violations": []} | selected="Sample document" | 
+CSP: script-src self only, library on CDN | {"violations": ["script-src-elem"]} | selected=null | TypeError: Importing a module script failed.
+CSP: blob worker + img-src blob: (print image) | {"realWorker": true, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "decoded", "violations": []} | selected="Sample document" | 
+CSP: Trusted Types enforced, blob worker allowed | {"realWorker": false, "workerRendering": false, "textDivs": 3, "outline": ["Sample document"], "printImage": "blocked", "violations": ["require-trusted-types-for trusted-types-sink"]} | selected="Sample document" | 
+error: PDF without CORS | {"noCorsHead": "opaque", "violations": []} | selected=null | UnknownErrorException: Load failed
+error: no server at all | {"noCorsHead": "rejected", "violations": []} | selected=null | UnknownErrorException: Load failed
+error: 404 | {"violations": []} | selected=null | ResponseException: Unexpected server response (404) while retrieving PDF 
+error: broken file | {"violations": []} | selected=null | InvalidPDFException: Invalid PDF structure.
+error: HTML instead of PDF | {"violations": []} | selected=null | InvalidPDFException: Invalid PDF structure.
