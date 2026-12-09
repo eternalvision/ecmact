@@ -23,11 +23,12 @@ export const detectPackageManager = (userAgent: string | undefined): PackageMana
 export const installCommand = (manager: PackageManager) => `${manager} install`;
 
 /**
- * Builds the command that runs a package script. npm and bun need `run`, the others do not.
+ * Builds the command that runs a package script. Every manager but pnpm gets `run`: Yarn 1 has built-in
+ * commands such as `check` that would shadow a script of the same name, and `run` always starts the script.
  *
  * @param manager - The package manager.
  * @param script - The script name.
  * @returns The command, for example `npm run dev`.
  */
 export const runCommand = (manager: PackageManager, script: string) =>
-  manager === 'npm' || manager === 'bun' ? `${manager} run ${script}` : `${manager} ${script}`;
+  manager === 'pnpm' ? `pnpm ${script}` : `${manager} run ${script}`;
