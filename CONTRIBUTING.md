@@ -41,7 +41,7 @@ Before submitting a change, run the applicable checks (the scripts are listed be
 | `npm run test:browsers`    | The three engines one after another, fails if any fails                                                                                             |
 | `npm run browsers:install` | Downloads Chromium, Firefox and WebKit for Playwright                                                                                               |
 | `npm run test:structure`   | Checks that `tests/` mirrors `src/`, the browser-only list and the known failures                                                                   |
-| `npm run test:template`    | Generates every variant of the starter and checks it                                                                                                |
+| `npm run test:template`    | Generates every variant of the starter and checks it with every package manager of the matrix (see below)                                           |
 | `npm run test:consumer`    | Packs the library and compiles fixtures against the declarations with TypeScript 5.4.5, 6.0.3 and 7.0.2 (needs the network, not part of `npm test`) |
 | `npm run size`             | Measures the size of widget scripts with the library inside                                                                                         |
 | `npm run bench`            | Measures keyed lists in Chromium (needs the Chromium engine from `npm run browsers:install`, or `BENCH_HTML=<file>` writes a page for any browser)  |
@@ -122,7 +122,7 @@ src/
     warn.ts               development warnings
     env.ts                document, location and HTMLElement, read through here so tests can replace them
 tests/                    mirrors src/, plus helpers.ts, knownFailures.ts and the closed list in browser/
-scripts/                  check-tests.ts, check-browsers.ts, check-template.mjs, size.mjs, benchmark.mjs, brand-images.mjs, github-package.mjs
+scripts/                  check-tests.ts, check-browsers.ts, check-template.mjs, template-matrix.mjs, size.mjs, benchmark.mjs, brand-images.mjs, github-package.mjs
 packages/create-ecmact/
   src/
     index.ts              run: the questions and the flow
@@ -176,6 +176,16 @@ export const mergeJson = (base: Json, overlay: Json): Json => {
 - **100% coverage** of statements, branches, functions and lines. The run fails if coverage drops.
 - Both are enforced: `npm test` first runs `npm run test:structure`, which fails on a source file without a test and on a test without a source file, except the closed list of `tests/browser/`. Adding a file to `src/` means adding its test in the same change.
 - Shared test helpers live in `tests/helpers.ts`; it is not a test file and is not mirrored.
+
+### The starter and the package managers
+
+`npm run test:template` (after `npm run build:all`) packs the library, scaffolds the plain app, the Tailwind app and the widget, and for every package manager of the matrix runs `install`, `run check` and `run build` in each. The matrix is in `scripts/template-matrix.mjs`: npm, pnpm, Yarn 1 and Yarn 4 (PnP, its default) and Bun, each at an exact oldest version and at `latest`. `latest` is read from the registry when the script runs and printed first in the log; for Yarn 1 and Yarn 4 it is the newest version of that major line.
+
+- Yarn 4.11.0 is the lowest version that passes all three variants on Node 22: below it, the Tailwind plugin fails under PnP ("Some options passed to require() aren't supported by PnP yet (conditions)"), and below 4.5.2 the built-in TypeScript patch cannot apply to TypeScript 6. For npm, pnpm, Yarn 1 and Bun the minimum is a chosen lower bound, not the lowest that passes (older versions pass too, down to npm 7, pnpm 9, Yarn 1.21 and Bun 1.0.36 where measured); versions below it are not checked. Change a minimum only after the script passes with the new number, and change the guides and READMEs that name it in the same pull request.
+- Each manager is installed from its npm package into a folder of the run, so nothing is installed globally and corepack is not needed. The stores and caches of pnpm, Yarn 1, Yarn 4 and Bun are redirected into that folder; only the cache of npm itself stays in the user's directory. Without `ECMACT_TEMPLATE_STRICT=1` a manager that cannot be fetched is skipped with a message, and a run in which no cell ran fails. CI sets the flag, so a missing manager fails there. A manager that reports another version than the one asked for always fails.
+- `ECMACT_TEMPLATE_MANAGERS` (`npm,pnpm,yarn1,yarn4,bun`), `ECMACT_TEMPLATE_RANGES` (`minimum,latest`) and `ECMACT_TEMPLATE_VARIANTS` (`plain,tailwind,widget`) narrow a local run.
+- Everything needs the network: the managers, the dependencies of the starter and `latest`. The npm cache makes a repeated run faster.
+- CI runs the matrix in the `template` job of `ci.yml`, one job per manager and range on Node 22, and npm `latest` also on Node 24. The `template-result` job needs the whole `template` matrix and fails unless it succeeded: require this one check, because the names of the matrix jobs change with the matrix.
 
 ### Browser tests
 
@@ -374,7 +384,7 @@ git push origin v<version>
 
 For `create-ecmact`, bump `packages/create-ecmact/package.json` and push the tag `create-ecmact-v<version>`. The scaffolder pins the `ecmact` dependency of generated projects to the version of the root package at the time it is built, so release `ecmact` first.
 
-Each package needs a trusted publisher on npmjs.com (repository `eternalvision/ecmact`, and the workflow name from the table) before its first release. Both workflows run format, lint, typecheck and `test:ci` before publishing. The CI workflow runs the full check (format, lint, typecheck, tests with coverage, build, template check, production audit) on Node.js 22 and 24, and the consumer check (`npm run test:consumer`) on Node.js 22 only for every push to `main` and on pull requests, and the library tests in Chromium, Firefox and WebKit in jobs of their own.
+Each package needs a trusted publisher on npmjs.com (repository `eternalvision/ecmact`, and the workflow name from the table) before its first release. Both workflows run format, lint, typecheck and `test:ci` before publishing. The CI workflow runs the full check (format, lint, typecheck, tests with coverage, build, production audit) on Node.js 22 and 24, the starter check with every package manager in the `template` job, and the consumer check (`npm run test:consumer`) on Node.js 22 only for every push to `main` and on pull requests, and the library tests in Chromium, Firefox and WebKit in jobs of their own.
 
 ## Working together
 

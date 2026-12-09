@@ -20,7 +20,7 @@ npm install
 npm run dev
 ```
 
-With pnpm: `pnpm create ecmact my-app`. `yarn create ecmact` and `bun create ecmact` work too. Run it without arguments to be asked for the name, the template and, for an app, for Tailwind CSS.
+With pnpm: `pnpm create ecmact my-app`. `yarn create ecmact` and `bun create ecmact` work too. The `template` job of CI installs, checks and builds each generated project on Node 22 with npm 10.0.0, pnpm 10.0.0, Yarn 1.22.0, Yarn 4.11.0 and Bun 1.1.0, and with the latest version of each. Other versions are not checked. Run it without arguments to be asked for the name, the template and, for an app, for Tailwind CSS.
 
 For an embeddable custom element instead of an app: `npm create ecmact@latest my-widget -- --template widget`.
 
@@ -34,6 +34,6 @@ For an embeddable custom element instead of an app: `npm create ecmact@latest my
 | `-f, --force`    | Write into a directory that is not empty.                     |
 | `-h, --help`     | Show the options.                                             |
 
-The generated project is a small welcome page in the black and white of the documentation site: the ECMact mark drawn inline, a hint about `src/app.ts`, a counter and a few links, in the light or the dark color scheme of the system. The page requests no web font and no image other than its favicon. The project comes with a test and with Prettier and ESLint configured in detail (`npm run check` runs everything). Requires Node 20.19 or newer.
+The generated project is a small welcome page in the black and white of the documentation site: the ECMact mark drawn inline, a hint about `src/app.ts`, a counter and a few links, in the light or the dark color scheme of the system. The page requests no web font and no image other than its favicon. The project comes with a test and with Prettier and ESLint configured in detail (`npm run check` runs everything). The scaffolder needs Node 20.19 or newer, and the generated project needs Node 22.12 or newer (Vitest 5).
 
 Documentation: https://github.com/eternalvision/ecmact#readme

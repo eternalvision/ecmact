@@ -14,7 +14,7 @@ export const page: DocPage = {
     ),
     h2('Create a project'),
     p(
-      'The scaffolder writes a Vite and TypeScript project with Prettier and ESLint configured, a test and a small welcome page. It needs Node.js 20.19 or newer. Run it where the new directory should appear, then start the dev server:',
+      'The scaffolder writes a Vite and TypeScript project with Prettier and ESLint configured, a test and a small welcome page. It needs Node.js 20.19 or newer, and the project it writes needs Node.js 22.12 or newer. Run it where the new directory should appear, then start the dev server:',
     ),
     code(
       'bash',
@@ -93,7 +93,7 @@ AssertionError: expected 'clicked 0 times' to be 'count is 0'
     ),
     code('bash', 'npm create ecmact@latest my-widget -- --template widget', 'terminal'),
     p(
-      '`pnpm create ecmact`, `yarn create ecmact` and `bun create ecmact` work the same way. [Tooling and testing](/docs/tooling#what-the-generated-project-has) lists what the generated project contains.',
+      '`pnpm create ecmact`, `yarn create ecmact` and `bun create ecmact` work the same way. [Tooling and testing](/docs/tooling) names the checked versions of every package manager and lists what the generated project contains.',
     ),
     h2('Add it to an existing project'),
     p('Install the package in a project that has a bundler:'),
@@ -159,7 +159,7 @@ mount(
       'The published code is unminified ES and CommonJS. It is not transpiled below the default build target of Vite (Baseline widely available), so it uses modern syntax such as class fields and private `#fields`. `css`, shared styles and styled components use constructable stylesheets where the browser has them, with a `<style>` element as the fallback.',
       'In CI the library tests run headless in Chromium, Firefox and WebKit through Playwright. The engine versions come with the pinned Playwright version: Chromium and Firefox on `ubuntu-latest`, WebKit on `macos-latest`. Only those versions are tested. Older versions, including the CSS nesting minimums above, other browsers and mobile devices are not.',
       'The WebKit of Playwright is built from recent WebKit sources, often ahead of the Safari that users have, and is not the Safari application.',
-      'Node.js 20.19 or newer for the scaffolder (the `engines` field of `create-ecmact`).',
+      'Node.js 20.19 or newer for the scaffolder (the `engines` field of `create-ecmact`), and Node.js 22.12 or newer for the generated project (Vitest 5).',
       'TypeScript is optional. Props, attributes and events are typed per tag, so the types also serve as documentation.',
     ),
     h2('Stability'),

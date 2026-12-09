@@ -7,6 +7,8 @@ npm install
 npm run dev
 ```
 
+The scripts run with `pnpm`, `yarn run` and `bun run` too.
+
 The dev page shows `<price-widget>` twice. `npm run build` also writes the embeddable script to `dist/widget/price-widget.js`.
 
 ## Embedding
