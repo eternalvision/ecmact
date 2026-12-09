@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PDF widgets: wireframes and diagrams (2026-12-09)</title>
+    <style>
+      :root {
+        --ink: #1a1a1a;
+        --muted: #6b6b6b;
+        --line: #c9c9c9;
+        --soft: #f3f3f1;
+        --paper: #ffffff;
+        --accent: #2a5bd7;
+        --warn: #b3261e;
+        --mark: #ffe58a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 32px;
+        font:
+          15px/1.5 ui-sans-serif,
+          system-ui,
+          sans-serif;
+        color: var(--ink);
+        background: #fafaf8;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: 26px;
+        margin: 0 0 4px;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 48px 0 6px;
+      }
+      p.lead,
+      p.note {
+        color: var(--muted);
+        margin: 0 0 14px;
+        max-width: 72ch;
+      }
+      code {
+        font:
+          13px ui-monospace,
+          monospace;
+        background: var(--soft);
+        padding: 1px 4px;
+        border-radius: 3px;
+      }
+      .sample {
+        display: inline-block;
+        font-size: 12px;
+        color: var(--muted);
+        border: 1px dashed var(--line);
+        padding: 0 6px;
+        border-radius: 3px;
+      }
+      /* the widget frame */
+      .viewer {
+        border: 1.5px solid var(--ink);
+        border-radius: 8px;
+        background: var(--paper);
+        overflow: hidden;
+        display: grid;
+        grid-template-rows: auto 1fr;
+        height: 420px;
+      }
+      .viewer.narrow {
+        width: 340px;
+        height: 480px;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 8px;
+        border-bottom: 1px solid var(--line);
+        background: var(--soft);
+        flex-wrap: wrap;
+      }
+      .btn,
+      .field {
+        border: 1px solid var(--ink);
+        border-radius: 5px;
+        background: var(--paper);
+        padding: 2px 8px;
+        font-size: 13px;
+        min-height: 28px;
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
+      }
+      .btn.on {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      .btn.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .field {
+        min-width: 44px;
+        color: var(--muted);
+      }
+      .gap {
+        flex: 1;
+      }
+      .body {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        min-height: 0;
+      }
+      .body.single {
+        grid-template-columns: 1fr;
+      }
+      .side {
+        border-right: 1px solid var(--line);
+        padding: 8px;
+        overflow: hidden;
+        font-size: 13px;
+      }
+      .tabs {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 8px;
+      }
+      .thumb {
+        border: 1px solid var(--line);
+        height: 74px;
+        width: 56px;
+        margin: 0 auto 4px;
+        background: var(--paper);
+      }
+      .thumb.cur {
+        outline: 2px solid var(--accent);
+      }
+      .cap {
+        text-align: center;
+        color: var(--muted);
+        font-size: 12px;
+        margin-bottom: 8px;
+      }
+      .tree {
+        margin: 0;
+        padding-left: 16px;
+      }
+      .pages {
+        background: #e4e4e0;
+        padding: 14px;
+        overflow: hidden;
+        display: grid;
+        gap: 14px;
+        justify-items: center;
+        align-content: start;
+        position: relative;
+      }
+      .page {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        width: 78%;
+        height: 300px;
+        padding: 22px;
+      }
+      .ln {
+        height: 8px;
+        background: #dcdcd8;
+        margin-bottom: 9px;
+        border-radius: 2px;
+      }
+      .ln.h {
+        width: 50%;
+        height: 12px;
+        background: #bdbdb8;
+      }
+      .ln.s {
+        width: 72%;
+      }
+      .ln mark,
+      .hit {
+        display: inline-block;
+        height: 8px;
+        width: 52px;
+        background: var(--mark);
+        margin-left: 30%;
+      }
+      .hit.cur {
+        background: #ff9f1a;
+      }
+      .center {
+        place-self: center;
+        text-align: center;
+        max-width: 380px;
+        display: grid;
+        gap: 10px;
+        justify-items: center;
+      }
+      .progress {
+        width: 220px;
+        height: 6px;
+        background: #d0d0cc;
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .progress i {
+        display: block;
+        width: 40%;
+        height: 100%;
+        background: var(--accent);
+      }
+      .alert strong {
+        color: var(--warn);
+      }
+      .drop {
+        border: 2px dashed var(--muted);
+        border-radius: 10px;
+        padding: 26px 34px;
+      }
+      .dialog {
+        position: absolute;
+        inset: 0;
+        background: rgb(0 0 0 / 35%);
+        display: grid;
+        place-items: center;
+      }
+      .dialog > div {
+        background: var(--paper);
+        border: 1.5px solid var(--ink);
+        border-radius: 8px;
+        padding: 16px;
+        width: 280px;
+        display: grid;
+        gap: 10px;
+      }
+      .row {
+        display: flex;
+        gap: 6px;
+        justify-content: flex-end;
+      }
+      .find {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        background: var(--paper);
+        border: 1px solid var(--ink);
+        border-radius: 6px;
+        padding: 6px;
+        font-size: 13px;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+      /* diagrams */
+      svg text {
+        font:
+          13px ui-sans-serif,
+          system-ui,
+          sans-serif;
+        fill: var(--ink);
+      }
+      svg .box {
+        fill: var(--paper);
+        stroke: var(--ink);
+        stroke-width: 1.5;
+      }
+      svg .lazy {
+        stroke-dasharray: 6 4;
+      }
+      svg .zone {
+        fill: none;
+        stroke: var(--muted);
+        stroke-dasharray: 3 4;
+      }
+      svg .arrow {
+        stroke: var(--ink);
+        stroke-width: 1.5;
+        fill: none;
+        marker-end: url(#tip);
+      }
+      svg .small {
+        font-size: 12px;
+        fill: var(--muted);
+      }
+      table {
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      th,
+      td {
+        border: 1px solid var(--line);
+        padding: 4px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: var(--soft);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>PDF widgets: wireframes and diagrams</h1>
+      <p class="lead">
+        Materials of the specification
+        <code>docs/plans/2026-12-09-pdf-widgets-spec.md</code> (version 1.1). Wireframes show
+        structure and states, not the final look. Every document, title, file name and number in a
+        wireframe is <span class="sample">sample data</span>.
+      </p>
+
+      <h2 id="d1">D1. Parts and where they run</h2>
+      <p class="note">
+        Dashed boxes are loaded only when a viewer has something to show. The proxy is optional and
+        is not part of the page.
+      </p>
+      <svg viewBox="0 0 1040 400" width="100%" role="img" aria-labelledby="d1t">
+        <title id="d1t">
+          The host page, the package, pdf.js, its worker, the PDF server and the optional proxy
+        </title>
+        <defs>
+          <marker
+            id="tip"
+            viewBox="0 0 10 10"
+            refX="9"
+            refY="5"
+            markerWidth="7"
+            markerHeight="7"
+            orient="auto"
+          >
+            <path d="M0 0 10 5 0 10z" fill="#1a1a1a" />
+          </marker>
+        </defs>
+        <rect class="zone" x="10" y="30" width="640" height="350" rx="8" />
+        <text x="22" y="24" class="small">
+          the host page (a foreign site or the author's app), main thread
+        </text>
+        <rect class="box" x="30" y="60" width="180" height="70" rx="6" />
+        <text x="44" y="88">&lt;pdf-viewer&gt;</text>
+        <text x="44" y="108" class="small">shadow root, toolbar, pages</text>
+        <rect class="box" x="30" y="170" width="180" height="90" rx="6" />
+        <text x="44" y="198">blocks</text>
+        <text x="44" y="218" class="small">document, page, search,</text>
+        <text x="44" y="236" class="small">thumbnails, outline, print</text>
+        <rect class="box" x="30" y="300" width="180" height="56" rx="6" />
+        <text x="44" y="333">ecmact (peer)</text>
+        <rect class="box lazy" x="290" y="170" width="170" height="90" rx="6" />
+        <text x="304" y="198">pdfjs-dist (peer)</text>
+        <text x="304" y="218" class="small">display library,</text>
+        <text x="304" y="236" class="small">loaded with import()</text>
+        <rect class="box lazy" x="290" y="300" width="170" height="56" rx="6" />
+        <text x="304" y="324">assets</text>
+        <text x="304" y="342" class="small">cmaps, fonts, wasm</text>
+        <rect class="box lazy" x="290" y="60" width="170" height="70" rx="6" />
+        <text x="304" y="88">print frame</text>
+        <text x="304" y="108" class="small">about:blank iframe</text>
+        <rect class="zone" x="690" y="30" width="170" height="130" rx="8" />
+        <text x="700" y="24" class="small">worker thread</text>
+        <rect class="box lazy" x="705" y="60" width="140" height="70" rx="6" />
+        <text x="717" y="88">pdf.js worker</text>
+        <text x="717" y="108" class="small">parses the file</text>
+        <rect class="box" x="705" y="200" width="140" height="60" rx="6" />
+        <text x="717" y="226">PDF server</text>
+        <text x="717" y="244" class="small">with or without CORS</text>
+        <rect class="box lazy" x="880" y="200" width="150" height="60" rx="6" />
+        <text x="892" y="226">proxy (optional)</text>
+        <text x="892" y="244" class="small">Cloudflare Worker</text>
+        <path class="arrow" d="M120 130V170" />
+        <path class="arrow" d="M120 260V300" />
+        <path class="arrow" d="M210 215H290" />
+        <path class="arrow" d="M375 260V300" />
+        <path class="arrow" d="M460 190C580 190 600 95 705 95" />
+        <path class="arrow" d="M460 230H705" />
+        <text x="520" y="222" class="small">fetch, CORS</text>
+        <path class="arrow" d="M460 245C600 300 860 300 930 260" />
+        <text x="600" y="312" class="small">only after a CORS failure, when a proxy is set</text>
+        <path class="arrow" d="M880 230H845" />
+        <path class="arrow" d="M210 95H290" />
+      </svg>
+
+      <h2 id="d2">D2. Opening a document</h2>
+      <table>
+        <tr>
+          <th>Step</th>
+          <th>What happens</th>
+          <th>State the viewer shows</th>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>The element is connected with a <code>src</code>, or a file is chosen or dropped</td>
+          <td>W04 loading</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>
+            <code>import()</code> of pdf.js through the configured loader; the worker URL is set
+          </td>
+          <td>W04; failure: W05 with code <code>library</code> or <code>setup</code></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><code>getDocument</code> fetches the file; progress is reported</td>
+          <td>
+            W04 with a bar; failure: W05 with <code>not-found</code>, <code>http</code>,
+            <code>network</code>
+          </td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>
+            A failed cross-origin fetch is classified (requirement D08); a CORS failure with a proxy
+            set is fetched again through the proxy
+          </td>
+          <td>W04; failure: W05 with <code>cors</code> or <code>proxy</code></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>pdf.js asks for a password</td>
+          <td>W06, again after a wrong one</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>The document is ready; visible pages render, the others are placeholders</td>
+          <td>W01</td>
+        </tr>
+      </table>
+
+      <h2 id="w01">W01. The viewer with a document</h2>
+      <p class="note">
+        Toolbar, left to right: sidebar switch, previous and next page, page number of total, zoom
+        out, zoom in, zoom choice, search, then open file (only with <code>open-file</code>),
+        download, print.
+      </p>
+      <div class="viewer">
+        <div class="bar">
+          <span class="btn">Sidebar</span><span class="btn">Prev</span><span class="btn">Next</span>
+          <span class="field">3</span><span>of 12</span> <span class="btn">-</span
+          ><span class="btn">+</span> <span class="btn">Page width v</span><span class="gap"></span
+          ><span class="btn">Search</span> <span class="btn">Open</span
+          ><span class="btn">Download</span><span class="btn">Print</span>
+        </div>
+        <div class="body single">
+          <div class="pages">
+            <div class="page">
+              <div class="ln h"></div>
+              <div class="ln"></div>
+              <div class="ln"></div>
+              <div class="ln s"></div>
+              <div class="ln"></div>
+              <div class="ln s"></div>
+            </div>
+            <div class="page"></div>
+          </div>
+        </div>
+      </div>
+
+      <h2 id="w02">W02. Sidebar: thumbnails and the outline</h2>
+      <div class="grid2">
+        <div class="viewer">
+          <div class="bar">
+            <span class="btn on">Sidebar</span><span class="btn">Prev</span
+            ><span class="btn">Next</span> <span class="field">3</span><span>of 12</span>
+          </div>
+          <div class="body">
+            <div class="side">
+              <div class="tabs">
+                <span class="btn on">Pages</span><span class="btn">Outline</span>
+              </div>
+              <div class="thumb"></div>
+              <div class="cap">2</div>
+              <div class="thumb cur"></div>
+              <div class="cap">3</div>
+              <div class="thumb"></div>
+            </div>
+            <div class="pages">
+              <div class="page">
+                <div class="ln h"></div>
+                <div class="ln"></div>
+                <div class="ln s"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="viewer">
+          <div class="bar">
+            <span class="btn on">Sidebar</span><span class="btn">Prev</span
+            ><span class="btn">Next</span> <span class="field">3</span><span>of 12</span>
+          </div>
+          <div class="body">
+            <div class="side">
+              <div class="tabs">
+                <span class="btn">Pages</span><span class="btn on">Outline</span>
+              </div>
+              <ul class="tree">
+                <li>Introduction</li>
+                <li>
+                  v Chapter 1
+                  <ul class="tree">
+                    <li>Scope</li>
+                    <li>Terms</li>
+                  </ul>
+                </li>
+                <li>> Chapter 2</li>
+              </ul>
+            </div>
+            <div class="pages">
+              <div class="page">
+                <div class="ln h"></div>
+                <div class="ln"></div>
+                <div class="ln s"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note">
+        A document without an outline shows "This document has no outline" in the Outline tab. Below
+        480 px of width the sidebar covers the pages instead of standing beside them (W08).
+      </p>
+
+      <h2 id="w03">W03. Search</h2>
+      <div class="viewer">
+        <div class="bar">
+          <span class="btn">Sidebar</span><span class="btn">Prev</span><span class="btn">Next</span>
+          <span class="field">5</span><span>of 12</span><span class="gap"></span
+          ><span class="btn on">Search</span>
+        </div>
+        <div class="body single">
+          <div class="pages">
+            <div class="find">
+              <span class="field" style="min-width: 130px">invoice</span><span>2 of 7</span>
+              <span class="btn">Up</span><span class="btn">Down</span><span class="btn">Aa</span>
+              <span class="btn">Close</span>
+            </div>
+            <div class="page">
+              <div class="ln h"></div>
+              <div class="ln"><span class="hit"></span></div>
+              <div class="ln s"></div>
+              <div class="ln"><span class="hit cur"></span></div>
+              <div class="ln"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note">
+        The count is a live region. While pages are still being read it says "7 so far"; with no
+        match, "No matches". The current match is scrolled into view and has a second colour that
+        does not rely on hue alone (an outline in forced colours).
+      </p>
+
+      <h2 id="w04">W04. Loading &nbsp; W05. Error</h2>
+      <div class="grid2">
+        <div class="viewer">
+          <div class="bar">
+            <span class="btn">Sidebar</span><span class="field">-</span><span>of -</span>
+          </div>
+          <div class="body single">
+            <div class="pages">
+              <div class="center">
+                <div>Loading the document, 40%</div>
+                <div class="progress"><i></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="viewer">
+          <div class="bar">
+            <span class="btn">Sidebar</span><span class="field">-</span><span>of -</span>
+          </div>
+          <div class="body single">
+            <div class="pages">
+              <div class="center alert">
+                <strong>This file cannot be read from here</strong>
+                <div>
+                  The server of the file does not allow other sites to read it (CORS). Download the
+                  file and open it from your device.
+                </div>
+                <div class="row">
+                  <span class="btn">Try again</span><span class="btn primary">Open a file</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note">
+        One layout for every error code; the heading and the sentence change (section 5, US2). "Open
+        a file" is shown only with <code>open-file</code>. For the CORS error with a URL source
+        there is also a plain link that opens the file in a new tab. Without a known total the bar
+        is indeterminate and no percentage is shown.
+      </p>
+
+      <h2 id="w06">W06. Password &nbsp; W07. No document</h2>
+      <div class="grid2">
+        <div class="viewer">
+          <div class="bar">
+            <span class="btn">Sidebar</span><span class="field">-</span><span>of -</span>
+          </div>
+          <div class="body single">
+            <div class="pages">
+              <div class="dialog">
+                <div>
+                  <strong>This document is protected</strong>
+                  <label>Password <span class="field" style="display: flex">********</span></label>
+                  <span style="color: var(--warn); font-size: 13px"
+                    >Wrong password, try again (after a failure)</span
+                  >
+                  <div class="row">
+                    <span class="btn">Cancel</span><span class="btn primary">Open</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="viewer">
+          <div class="bar"><span class="btn">Open</span></div>
+          <div class="body single">
+            <div class="pages">
+              <div class="center">
+                <div class="drop">
+                  Drop a PDF here<br />or <span class="btn">Choose a file</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note">
+        W06 is a form in the pages area of the widget, not a modal dialog: it never covers or blocks
+        the host page, and takes the focus only when the focus was already inside the viewer. Cancel
+        leaves the state "A password is needed" with a button that opens the dialog again. W07
+        appears when there is no
+        <code>src</code>; without <code>open-file</code> it only says "No document".
+      </p>
+
+      <h2 id="w08">W08. Narrow width (under 480 px)</h2>
+      <div class="viewer narrow">
+        <div class="bar">
+          <span class="btn">Sidebar</span><span class="btn">Prev</span><span class="btn">Next</span>
+          <span class="field">3</span><span>of 12</span><span class="gap"></span
+          ><span class="btn">More v</span>
+        </div>
+        <div class="body single">
+          <div class="pages">
+            <div class="page" style="width: 92%">
+              <div class="ln h"></div>
+              <div class="ln"></div>
+              <div class="ln s"></div>
+              <div class="ln"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note">
+        Zoom, search, open, download and print move into the "More" menu, a native popover. The
+        breakpoint follows the width of the widget (a container query), not of the window.
+      </p>
+    </main>
+  </body>
+</html>
