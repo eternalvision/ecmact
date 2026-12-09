@@ -435,6 +435,367 @@ describe('computed with equals', () => {
   });
 });
 
+describe('computed released by its last reader', () => {
+  const same = (x: number, y: number) => x === y;
+
+  it('stops running its function after its readers are disposed (equals)', () => {
+    const source = signal(0);
+    const fn = vi.fn(() => source.value * 2);
+    const derived = computed(fn, same);
+    const [, dispose] = owned(() => {
+      effect(() => void derived.value);
+    });
+    expect(fn).toHaveBeenCalledTimes(1);
+    source.value = 1;
+    expect(fn).toHaveBeenCalledTimes(2);
+    dispose();
+    source.value = 2;
+    source.value = 3;
+    expect(fn).toHaveBeenCalledTimes(2);
+  });
+
+  it('relinks on the next read and returns the current value', () => {
+    const source = signal(1);
+    const fn = vi.fn(() => source.value * 2);
+    const derived = computed(fn, same);
+    const stop = effect(() => void derived.value);
+    stop();
+    source.value = 5;
+    expect(derived.value).toBe(10);
+    expect(fn).toHaveBeenCalledTimes(2);
+    const seen: number[] = [];
+    effect(() => {
+      seen.push(derived.value);
+    });
+    source.value = 6;
+    expect(seen).toEqual([10, 12]);
+    expect(fn).toHaveBeenCalledTimes(3);
+  });
+
+  it('stops the function once the last of several readers is gone', () => {
+    const source = signal(0);
+    const fn = vi.fn(() => source.value);
+    const derived = computed(fn, same);
+    const stopA = effect(() => void derived.value);
+    const stopB = effect(() => void derived.value);
+    stopA();
+    source.value = 1;
+    expect(fn).toHaveBeenCalledTimes(2);
+    stopB();
+    source.value = 2;
+    expect(fn).toHaveBeenCalledTimes(2);
+  });
+
+  it('releases a chain of computed values', () => {
+    const source = signal(0);
+    const first = vi.fn(() => source.value + 1);
+    const second = vi.fn(() => a.value + 1);
+    const a = computed(first, same);
+    const b = computed(second, same);
+    const stop = effect(() => void b.value);
+    source.value = 1;
+    expect(first).toHaveBeenCalledTimes(2);
+    expect(second).toHaveBeenCalledTimes(2);
+    stop();
+    source.value = 2;
+    expect(first).toHaveBeenCalledTimes(2);
+    expect(second).toHaveBeenCalledTimes(2);
+    expect(b.value).toBe(4);
+  });
+
+  it('keeps a computed value that another computed value still reads', () => {
+    const source = signal(0);
+    const shared = vi.fn(() => source.value);
+    const base = computed(shared, same);
+    const other = computed(() => base.value + 1);
+    const stopBase = effect(() => void base.value);
+    const stopOther = effect(() => void other.value);
+    stopBase();
+    source.value = 1;
+    expect(shared).toHaveBeenCalledTimes(2);
+    stopOther();
+    source.value = 2;
+    expect(shared).toHaveBeenCalledTimes(2);
+  });
+
+  it('keeps the cache when a reader runs again and reads it again', () => {
+    const source = signal(0);
+    const trigger = signal(0);
+    const fn = vi.fn(() => source.value);
+    const derived = computed(fn, same);
+    const stop = effect(() => {
+      void trigger.value;
+      void derived.value;
+    });
+    trigger.value = 1;
+    trigger.value = 2;
+    expect(fn).toHaveBeenCalledTimes(1);
+    stop();
+  });
+
+  it('keeps the cache when a computed reader recomputes and reads it again', () => {
+    const trigger = signal(0);
+    const fn = vi.fn(() => 1);
+    const inner = computed(fn, same);
+    const outer = computed(() => trigger.value + inner.value);
+    const stop = effect(() => void outer.value);
+    trigger.value = 1;
+    expect(outer.value).toBe(2);
+    expect(fn).toHaveBeenCalledTimes(1);
+    stop();
+  });
+
+  it('releases a computed value that a reader stops reading', () => {
+    const useIt = signal(true);
+    const source = signal(0);
+    const fn = vi.fn(() => source.value);
+    const derived = computed(fn, same);
+    const stop = effect(() => {
+      if (useIt.value) void derived.value;
+    });
+    useIt.value = false;
+    source.value = 1;
+    source.value = 2;
+    expect(fn).toHaveBeenCalledTimes(1);
+    useIt.value = true;
+    expect(fn).toHaveBeenCalledTimes(2);
+    stop();
+  });
+
+  it('releases a computed value that a computed reader stops reading', () => {
+    const useIt = signal(true);
+    const source = signal(0);
+    const fn = vi.fn(() => source.value);
+    const inner = computed(fn, same);
+    const outer = computed(() => (useIt.value ? inner.value : -1));
+    const stop = effect(() => void outer.value);
+    useIt.value = false;
+    source.value = 1;
+    expect(fn).toHaveBeenCalledTimes(1);
+    stop();
+  });
+
+  it('releases the computed values that the readers dropped when an effect throws', () => {
+    const source = signal(0);
+    const boom = signal(false);
+    const fn = vi.fn(() => source.value);
+    const derived = computed(fn, same);
+    const stop = effect(() => {
+      if (boom.value) throw new Error('boom');
+      void derived.value;
+    });
+    expect(() => {
+      boom.value = true;
+    }).toThrow('boom');
+    source.value = 1;
+    expect(fn).toHaveBeenCalledTimes(1);
+    stop();
+  });
+
+  it('releases when a reader is disposed while effects are flushing', () => {
+    const source = signal(0);
+    const fn = vi.fn(() => source.value);
+    const derived = computed(fn, same);
+    const stopReader = effect(() => void derived.value);
+    const stopper = effect(() => {
+      if (source.value === 1) stopReader();
+    });
+    source.value = 1;
+    source.value = 2;
+    expect(fn).toHaveBeenCalledTimes(2);
+    stopper();
+  });
+});
+
+describe('computed release edge cases', () => {
+  it('finishes a computation that its own write released halfway', () => {
+    const a = signal(1);
+    const b = signal(10);
+    const show = signal(true);
+    const c = computed(() => {
+      const x = a.value;
+      if (x > 5) untracked(() => (show.value = false));
+      return x + b.value;
+    }, Object.is);
+    const stop = effect(() => {
+      if (show.value) void c.value;
+    });
+    a.value = 6;
+    expect(c.value).toBe(16);
+    a.value = 7;
+    expect(c.value).toBe(17);
+    b.value = 20;
+    expect(c.value).toBe(27);
+    stop();
+  });
+
+  it('finishes a computation whose function stops its only reader', () => {
+    const a = signal(1);
+    const b = signal(10);
+    const trigger = signal(0);
+    let stopReader = () => {};
+    let arm = false;
+    const c = computed(() => {
+      const x = a.value;
+      if (arm) {
+        arm = false;
+        stopReader();
+      }
+      return x + b.value;
+    });
+    stopReader = effect(() => {
+      void trigger.value;
+      void c.value;
+    });
+    batch(() => {
+      a.value = 2;
+      arm = true;
+      expect(c.peek()).toBe(12);
+    });
+    a.value = 100;
+    expect(c.value).toBe(110);
+    b.value = 20;
+    expect(c.value).toBe(120);
+  });
+
+  it('does not run its function after a release in the middle of a computation', () => {
+    const a = signal(1);
+    const b = signal(10);
+    const show = signal(true);
+    const fn = vi.fn(() => {
+      const x = a.value;
+      if (x > 5) untracked(() => (show.value = false));
+      return x + b.value;
+    });
+    const c = computed(fn, Object.is);
+    effect(() => {
+      if (show.value) void c.value;
+    });
+    a.value = 6;
+    const runs = fn.mock.calls.length;
+    b.value = 20;
+    b.value = 30;
+    a.value = 7;
+    expect(fn).toHaveBeenCalledTimes(runs);
+  });
+
+  it('finishes a computation that is read again by a flush it started', () => {
+    const a = signal(1);
+    const b = signal(10);
+    const mode = signal('idle');
+    const fn = vi.fn(() => {
+      const x = a.value;
+      if (x > 5) {
+        untracked(() => (mode.value = 'read'));
+        untracked(() => (mode.value = 'drop'));
+      }
+      return x + b.value;
+    });
+    const c = computed(fn, Object.is);
+    effect(() => {
+      if (mode.value !== 'drop') void c.value;
+    });
+    a.value = 6;
+    const runs = fn.mock.calls.length;
+    b.value = 20;
+    b.value = 30;
+    expect(fn).toHaveBeenCalledTimes(runs);
+    a.value = 7;
+    expect(c.peek()).toBe(37);
+  });
+
+  it('compares with the value from before a computation that was read again inside it', () => {
+    const s = signal(0);
+    const gate = signal(false);
+    const mid = computed(() => {
+      const v = s.value;
+      untracked(() => (gate.value = v > 0));
+      return v;
+    });
+    const c = computed(() => mid.value * 10, Object.is);
+    let a = -1;
+    let b = -1;
+    effect(() => {
+      a = c.value;
+    });
+    effect(() => {
+      if (gate.value) b = c.value;
+    });
+    s.value = 1;
+    expect(a).toBe(10);
+    expect(b).toBe(10);
+  });
+
+  it('keeps notifying readers after an equals function threw', () => {
+    const source = signal(0);
+    const seen: (number | string)[] = [];
+    const c = computed(
+      () => source.value,
+      (x, y) => {
+        if (y === 3) throw new Error('equals');
+        return x === y;
+      },
+    );
+    effect(() => {
+      seen.push(c.value);
+    });
+    expect(() => {
+      source.value = 3;
+    }).toThrow('equals');
+    source.value = 4;
+    source.value = 5;
+    expect(seen).toEqual([0, 4, 5]);
+  });
+
+  it('keeps the previous reference after a release when the result is equal', () => {
+    const source = signal(1);
+    const shallow = (x: { n: number }, y: { n: number }) => x.n === y.n;
+    const c = computed(() => ({ n: source.value % 2 }), shallow);
+    let seen: { n: number } | undefined;
+    const stop = effect(() => {
+      seen = c.value;
+    });
+    const before = seen;
+    stop();
+    source.value = 3;
+    expect(c.value).toBe(before);
+    source.value = 4;
+    expect(c.value).not.toBe(before);
+  });
+
+  it('computes again on the next read after a release without equals', () => {
+    const source = signal(1);
+    const fn = vi.fn(() => source.value);
+    const c = computed(fn);
+    const stop = effect(() => void c.value);
+    stop();
+    expect(c.value).toBe(1);
+    expect(fn).toHaveBeenCalledTimes(2);
+  });
+
+  it('releases a dependency that a computed reader dropped before it threw', () => {
+    const mode = signal(0);
+    const source = signal(0);
+    const fn = vi.fn(() => source.value);
+    const inner = computed(fn, Object.is);
+    const outer = computed(() => {
+      if (mode.value === 1) throw new Error('boom');
+      return inner.value;
+    });
+    const stop = effect(() => {
+      try {
+        void outer.value;
+      } catch {
+        // the error is the point of the test
+      }
+    });
+    mode.value = 1;
+    source.value = 1;
+    expect(fn).toHaveBeenCalledTimes(1);
+    stop();
+  });
+});
+
 describe('owned', () => {
   it('returns the result and stops the effects that were created inside', () => {
     const count = signal(0);

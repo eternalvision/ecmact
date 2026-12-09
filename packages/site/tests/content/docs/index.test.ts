@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import type { DocPage } from '@site/content/types';
 import { validatePage } from '@tests/content/validate';
@@ -109,6 +110,48 @@ describe('the browser support wording', () => {
       expect(text).toContain('Baseline widely available');
       expect(text).toContain('Trusted Types');
       expect(text).toContain('/docs/limitations#invoker-attributes-and-closedby');
+    }
+  });
+});
+
+describe('the checked package manager versions', () => {
+  const root = resolve(import.meta.dirname, '../../../../..');
+  const names: Record<string, string> = {
+    npm: 'npm',
+    pnpm: 'pnpm',
+    yarn1: 'Yarn',
+    yarn4: 'Yarn',
+    bun: 'Bun',
+  };
+
+  it('are the ones the template check and the CI job run, in the READMEs and in both guides', async () => {
+    const { managers } = (await import(
+      pathToFileURL(resolve(root, 'scripts/template-matrix.mjs')).href
+    )) as { managers: Record<string, { minimum: string }> };
+    const ci = readFileSync(resolve(root, '.github/workflows/ci.yml'), 'utf8');
+    expect(ci).toContain(`manager: [${Object.keys(managers).join(', ')}]`);
+    expect(ci).toContain('range: [minimum, latest]');
+    expect(ci).toContain('node: [22]');
+    const tooling = [
+      JSON.stringify(findDoc('tooling', 'en')),
+      JSON.stringify(findDoc('tooling', 'ru')),
+    ];
+    const readmes = ['README.md', 'packages/create-ecmact/README.md'].map((file) =>
+      readFileSync(resolve(root, file), 'utf8'),
+    );
+    for (const text of [...readmes, ...tooling]) expect(text).toContain('Node 22');
+    /** Matches a whole word followed by a version, so that `npm 10.0.0` is not found in `pnpm 10.0.0`. */
+    const mention = (name: string, version: string) =>
+      new RegExp(`(?<![\\w-])${name} ${version.replaceAll('.', '\\.')}(?![\\w.])`);
+    for (const [id, { minimum }] of Object.entries(managers)) {
+      for (const text of readmes) expect(text).toMatch(mention(names[id] as string, minimum));
+      for (const text of tooling) {
+        expect(text).toMatch(
+          new RegExp(
+            `\`${(names[id] as string).toLowerCase()}\` ${minimum.replaceAll('.', '\\.')}`,
+          ),
+        );
+      }
     }
   });
 });

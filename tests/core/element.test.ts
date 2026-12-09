@@ -157,6 +157,57 @@ const sink = (html: unknown, shadow = false) => {
   return { received, element, root };
 };
 
+describe('build: html tracking', () => {
+  /**
+   * Applies a reactive `html` to an element whose `innerHTML` setter reads a signal.
+   *
+   * @param make - Makes the `html` prop from the source signal.
+   * @param fail - A value for which the setter throws.
+   * @returns The source, the signal the setter reads, and what the setter received.
+   */
+  const watched = (make: (source: ReturnType<typeof signal<string>>) => unknown, fail?: string) => {
+    const source = signal('<i>a</i>');
+    const other = signal(0);
+    const element = document.createElement('div');
+    const received: unknown[] = [];
+    Object.defineProperty(element, 'innerHTML', {
+      configurable: true,
+      set: (value: unknown) => {
+        void other.value;
+        if (value === fail) throw new TypeError('refused');
+        received.push(value);
+      },
+    });
+    build(element, element, { html: make(source) }, []);
+    return { source, other, received };
+  };
+
+  it.each([
+    ['a signal', (source: ReturnType<typeof signal<string>>) => source],
+    ['a function', (source: ReturnType<typeof signal<string>>) => () => source.value],
+  ])('tracks the getter of %s and not what the write reads', (_name, make) => {
+    const { source, other, received } = watched(make);
+    expect(received).toEqual(['<i>a</i>']);
+    other.value = 1;
+    expect(received).toEqual(['<i>a</i>']);
+    source.value = '<b>b</b>';
+    expect(received).toEqual(['<i>a</i>', '<b>b</b>']);
+    other.value = 2;
+    expect(received).toEqual(['<i>a</i>', '<b>b</b>']);
+  });
+
+  it('passes a refusal of the write to the writer and keeps tracking only the getter', () => {
+    const { source, other, received } = watched((value) => value, '<bad>');
+    expect(() => {
+      source.value = '<bad>';
+    }).toThrow(TypeError);
+    source.value = '<b>b</b>';
+    expect(received).toEqual(['<i>a</i>', '<b>b</b>']);
+    other.value = 1;
+    expect(received).toEqual(['<i>a</i>', '<b>b</b>']);
+  });
+});
+
 describe('build: html with Trusted Types', () => {
   const empty = new FakeTrustedHTML('');
 

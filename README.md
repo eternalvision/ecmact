@@ -26,7 +26,7 @@ npm install
 npm run dev
 ```
 
-The command asks for the template and for Tailwind CSS; Enter keeps the defaults (app, no Tailwind). Open the address that Vite prints, usually `http://localhost:5173`. The page says **Your app is running.** and has a counter in a panel. Edit the heading in `src/app.ts`, save, and the page follows. `yarn create ecmact`, `pnpm create ecmact` and `bun create ecmact` work too. Node 20.19 or newer is required.
+The command asks for the template and for Tailwind CSS; Enter keeps the defaults (app, no Tailwind). Open the address that Vite prints, usually `http://localhost:5173`. The page says **Your app is running.** and has a counter in a panel. Edit the heading in `src/app.ts`, save, and the page follows. `yarn create ecmact`, `pnpm create ecmact` and `bun create ecmact` work too. The scaffolder needs Node 20.19 or newer, and the generated project needs Node 22.12 or newer (Vitest 5). The `template` job of CI installs, checks and builds each generated project on Node 22 with npm 10.0.0, pnpm 10.0.0, Yarn 1.22.0, Yarn 4.11.0 and Bun 1.1.0, and with the latest version of each. Other versions are not checked.
 
 ### What you get
 

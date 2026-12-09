@@ -9,7 +9,11 @@ export const page: DocPage = {
     'Create a working project with the scaffolder, then test its components with Vitest, and build it with Vite.',
   group: 'Delivery',
   blocks: [
-    p('The scaffolder needs Node 20.19 or newer and works with npm, pnpm, yarn and bun.'),
+    p(
+      'The scaffolder needs Node 20.19 or newer, and the project it writes needs Node 22.12 or newer. The `template` job of CI scaffolds each project (app, app with Tailwind CSS, widget) and runs install, `check` and `build` on Node 22. Every package manager runs at its latest version and at the version listed here:',
+    ),
+    ul('`npm` 10.0.0', '`pnpm` 10.0.0', '`yarn` 1.22.0', '`yarn` 4.11.0', '`bun` 1.1.0'),
+    p('Other versions are not checked. For Yarn 4, the latest version is the newest 4.x.'),
     h2('create-ecmact'),
     p(
       '`create-ecmact` writes a project that is ready to work in. It installs nothing and does not touch git, so run the install yourself:',
@@ -62,7 +66,7 @@ npm create ecmact@latest . -- --yes
       'Both starters run in the browser: [app](https://eternalvision.github.io/ecmact/starter/) and [widget](https://eternalvision.github.io/ecmact/widget/).',
     ),
     h2('What the generated project has'),
-    p('The app template of create-ecmact 0.5.0 has these scripts in `package.json`:'),
+    p('The app template of create-ecmact 0.5.1 has these scripts in `package.json`:'),
     table(
       ['Script', 'Description'],
       ['`dev`', 'Starts the Vite dev server.'],

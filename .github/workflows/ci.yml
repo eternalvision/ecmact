@@ -31,10 +31,45 @@ jobs:
       - run: npm run typecheck
       - run: npm run test:ci
       - run: npm run build:all
-      - run: npm run test:template
       - run: npm run test:consumer
         if: matrix.node == 22
       - run: npm audit --omit=dev
+
+  template:
+    name: template (${{ matrix.manager }} ${{ matrix.range }}, node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        manager: [npm, pnpm, yarn1, yarn4, bun]
+        range: [minimum, latest]
+        node: [22]
+        include:
+          - { manager: npm, range: latest, node: 24 }
+    env:
+      ECMACT_TEMPLATE_STRICT: 1
+      ECMACT_TEMPLATE_MANAGERS: ${{ matrix.manager }}
+      ECMACT_TEMPLATE_RANGES: ${{ matrix.range }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run build:all
+      - run: npm run test:template
+
+  template-result:
+    name: template-result
+    needs: template
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "template: ${{ needs.template.result }}"
+          test "${{ needs.template.result }}" = success
 
   browsers:
     uses: ./.github/workflows/browsers.yml

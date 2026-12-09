@@ -73,7 +73,7 @@ export const page: DocPage = {
       ],
     ),
     p(
-      'Fixed in 3.0.2: #50, #61, #63 and #64. Fixed in 3.1.1: #74 and #108. Each entry also describes the behavior of the earlier versions, for readers who have not updated.',
+      'Fixed in 3.0.2: #50, #61, #63 and #64. Fixed in 3.1.1: #74 and #108. Fixed in 3.1.2: #116 and #121. Each entry also describes the behavior of the earlier versions, for readers who have not updated.',
     ),
     ul(
       '[#50](https://github.com/eternalvision/ecmact/issues/50): two copies of the library on one page define a component with the same name. In 3.0.1 and earlier the second copy throws a `TypeError` when it creates the component. This matters for widgets embedded by independent hosts.',
@@ -85,6 +85,8 @@ export const page: DocPage = {
       '[#64](https://github.com/eternalvision/ecmact/issues/64): in 3.0.1 and earlier an error in `cleanup` or `unmounted` after `remove()` does not reach an `error` handler on an ancestor. It goes to `onError`, or it is thrown. In 3.0.1 or earlier put the `error` handler on the element itself. In those versions a move to another parent sends both phases to the handler of the new place.',
       '[#74](https://github.com/eternalvision/ecmact/issues/74): in 3.1.0 and earlier the pause between retries of `createHttp` ignores the abort signal. After an abort, one more attempt starts when the pause ends and is refused at once. From 3.1.1 an abort ends the pause at once with `ERR_CANCELED`.',
       "[#108](https://github.com/eternalvision/ecmact/issues/108): in 3.1.0 and earlier `tags.iframe({ srcdoc })` throws a `TypeError` for every string, `''` included, on a page that enforces Trusted Types. It drops a `TrustedHTML` value with a warning. From 3.1.1 `srcdoc` takes a `TrustedHTML` value, and `''` is written as `trustedTypes.emptyHTML`. A non-empty string still throws on such a page.",
+      '[#116](https://github.com/eternalvision/ecmact/issues/116): in 3.1.1 and earlier a signal read while a reactive `html` writes `innerHTML` joins the dependencies of the binding, so the binding runs again when that signal changes. From 3.1.2 the write runs untracked, and only the signals that the `html` function reads are tracked.',
+      '[#121](https://github.com/eternalvision/ecmact/issues/121): in 3.1.1 and earlier a `computed` stays subscribed to its sources after its last reader is gone. With `equals`, its function keeps running on every change of a source while nobody reads it. From 3.1.2 a `computed` with no readers unsubscribes and runs its function again on the next read. The guarantee of `equals` stays: an equal result keeps the old value.',
     ),
     h2('Invoker attributes and `closedby`'),
     p(

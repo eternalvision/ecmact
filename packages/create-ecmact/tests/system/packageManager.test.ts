@@ -24,13 +24,17 @@ describe('installCommand', () => {
 });
 
 describe('runCommand', () => {
-  it('uses "run" for npm and bun', () => {
+  it('uses "run" for npm, yarn and bun', () => {
     expect(runCommand('npm', 'dev')).toBe('npm run dev');
+    expect(runCommand('yarn', 'dev')).toBe('yarn run dev');
     expect(runCommand('bun', 'dev')).toBe('bun run dev');
   });
 
-  it('runs scripts directly for pnpm and yarn', () => {
+  it('starts a script that Yarn 1 has a built-in command for', () => {
+    expect(runCommand('yarn', 'check')).toBe('yarn run check');
+  });
+
+  it('runs scripts directly for pnpm', () => {
     expect(runCommand('pnpm', 'dev')).toBe('pnpm dev');
-    expect(runCommand('yarn', 'dev')).toBe('yarn dev');
   });
 });

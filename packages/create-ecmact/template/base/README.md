@@ -7,7 +7,7 @@ npm install
 npm run dev
 ```
 
-Open the address that Vite prints and edit `src/app.ts`. The same commands work with `pnpm`, `yarn` and `bun`.
+Open the address that Vite prints and edit `src/app.ts`. The scripts run with `pnpm`, `yarn run` and `bun run` too. Write `yarn run check` and not `yarn check`, which is a built-in command of Yarn 1.
 
 ## Scripts
 

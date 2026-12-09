@@ -71,6 +71,17 @@ describe('run', () => {
     expect(out).not.toContain('pnpm run');
   });
 
+  it.each([
+    ['npm/10.9.0 node/v22.0.0', 'npm install', 'npm run dev'],
+    ['pnpm/10.0.0 npm/? node/v22.0.0', 'pnpm install', 'pnpm dev'],
+    ['yarn/1.22.22 npm/? node/v22.0.0', 'yarn install', 'yarn run dev'],
+    ['yarn/4.12.0 npm/? node/v22.0.0', 'yarn install', 'yarn run dev'],
+    ['bun/1.3.0 npm/? node/v22.0.0', 'bun install', 'bun run dev'],
+  ])('prints the next steps for %s', async (userAgent, install, dev) => {
+    const { out } = await execute(['app', '--yes'], [], { npm_config_user_agent: userAgent });
+    expect(out).toContain(`  ${install}\n  ${dev}\n`);
+  });
+
   it('scaffolds into the current directory with "."', async () => {
     const { code, out } = await execute(['.', '--yes']);
     expect(code).toBe(0);

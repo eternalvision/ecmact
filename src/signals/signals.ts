@@ -43,6 +43,11 @@ interface Listener {
 interface Source {
   /** The listeners that read this source. */
   readonly subs: Set<Listener>;
+  /**
+   * Called when a listener stopped reading this source. A computed value that has no readers left
+   * detaches itself from its own sources; a signal has nothing to release.
+   */
+  release?(): void;
 }
 
 const brand = Symbol('ecmact.signal');
@@ -74,6 +79,19 @@ const track = (source: Source) => {
 const unlink = (listener: Listener) => {
   listener.deps.forEach((source) => source.subs.delete(listener));
   listener.deps.clear();
+};
+
+/**
+ * Lets the sources a listener no longer reads release themselves. Sources that the listener
+ * reads again (collected after `previous` was taken) are skipped, so a re-run keeps their cache.
+ *
+ * @param listener - The effect or computed value that was detached from `previous`.
+ * @param previous - The sources the listener read before it was detached.
+ */
+const releaseUnused = (listener: Listener, previous: Source[]) => {
+  previous.forEach((source) => {
+    if (!listener.deps.has(source)) source.release?.();
+  });
 };
 
 /**
@@ -213,6 +231,9 @@ class ComputedImpl<T> implements ReadonlySignal<T>, Source, Listener {
   readonly #equals: ((a: T, b: T) => boolean) | undefined;
   #value!: T;
   #dirty = true;
+  #hasValue = false;
+  #computing = 0;
+  #releasePending = false;
 
   /**
    * @param fn - Computes the value from other signals.
@@ -244,6 +265,23 @@ class ComputedImpl<T> implements ReadonlySignal<T>, Source, Listener {
   }
 
   /**
+   * Detaches the computed value from its sources and marks it stale when nothing reads it any more.
+   * The sources that are computed values and have no other readers release themselves in turn.
+   * The next read relinks it. While the value is being computed the release waits until the computation ends.
+   */
+  release() {
+    if (this.subs.size > 0) return;
+    if (this.#computing > 0) {
+      this.#releasePending = true;
+      return;
+    }
+    const previous = [...this.deps];
+    unlink(this);
+    this.#dirty = true;
+    releaseUnused(this, previous);
+  }
+
+  /**
    * Marks the value as stale and notifies its readers. Called when a dependency changes.
    */
   invalidate() {
@@ -253,13 +291,8 @@ class ComputedImpl<T> implements ReadonlySignal<T>, Source, Listener {
       notify(this);
       return;
     }
-    const previous = this.#value;
     this.#dirty = true;
-    if (this.#equals(previous, this.#read())) {
-      this.#value = previous;
-      return;
-    }
-    notify(this);
+    if (!this.#compute()) notify(this);
   }
 
   /**
@@ -282,12 +315,40 @@ class ComputedImpl<T> implements ReadonlySignal<T>, Source, Listener {
    * @returns The current value.
    */
   #read() {
-    if (this.#dirty) {
-      unlink(this);
-      this.#value = collect(this, this.#fn);
-      this.#dirty = false;
-    }
+    if (this.#dirty) this.#compute();
     return this.#value;
+  }
+
+  /**
+   * Recomputes the value and tracks its dependencies anew. With `equals`, a result equal to the previous
+   * value keeps the previous value. A release requested during the computation runs when it ends.
+   *
+   * @returns Whether the previous value was kept.
+   */
+  #compute() {
+    const previous = [...this.deps];
+    unlink(this);
+    this.#computing++;
+    try {
+      const old = this.#value;
+      const had = this.#hasValue;
+      const next = collect(this, this.#fn);
+      this.#value = next;
+      this.#hasValue = true;
+      this.#dirty = false;
+      if (this.#equals !== undefined && had && this.#equals(old, next)) {
+        this.#value = old;
+        return true;
+      }
+      return false;
+    } finally {
+      this.#computing--;
+      releaseUnused(this, previous);
+      if (this.#computing === 0 && this.#releasePending) {
+        this.#releasePending = false;
+        this.release();
+      }
+    }
   }
 }
 
@@ -320,12 +381,18 @@ class Effect implements Listener {
    */
   run() {
     this.#cleanup?.();
+    const previous = [...this.deps];
     unlink(this);
-    this.#cleanup = collect(this, this.#fn);
+    try {
+      this.#cleanup = collect(this, this.#fn);
+    } finally {
+      releaseUnused(this, previous);
+    }
   }
 
   /**
-   * Stops the effect: runs the last cleanup, detaches from its dependencies and leaves the queue.
+   * Stops the effect: runs the last cleanup, detaches from its dependencies, lets the computed values it alone
+   * read release themselves, and leaves the queue.
    * Safe to call more than once.
    */
   dispose() {
@@ -333,7 +400,9 @@ class Effect implements Listener {
     this.#disposed = true;
     this.#cleanup?.();
     this.#cleanup = undefined;
+    const previous = [...this.deps];
     unlink(this);
+    releaseUnused(this, previous);
     pending.delete(this);
   }
 }
@@ -353,7 +422,8 @@ export const signal = <T>(value: T): Signal<T> => new SignalImpl(value);
 
 /**
  * Creates a read-only signal derived from other signals. It recomputes lazily when a dependency
- * changed and is memoized in between.
+ * changed and is memoized in between. When the last effect or computed value that reads it is stopped or stops
+ * reading it, it is no longer subscribed to its dependencies and computes again on the next read.
  *
  * @example
  * const double = computed(() => count.value * 2);
@@ -361,8 +431,8 @@ export const signal = <T>(value: T): Signal<T> => new SignalImpl(value);
  * @template T - The type of the derived value.
  * @param fn - Computes the value from other signals.
  * @param equals - Makes the signal ignore a recomputed value that it considers the same as the previous one: readers
- * are not notified, and the previous value is kept. Such a signal recomputes as soon as a dependency changes, not
- * when it is read.
+ * are not notified, and the previous value is kept. While an effect or a computed value reads it, such a signal recomputes as
+ * soon as a dependency changes, not when it is read.
  * @returns The computed signal.
  */
 export const computed = <T>(fn: () => T, equals?: (a: T, b: T) => boolean): ReadonlySignal<T> =>
