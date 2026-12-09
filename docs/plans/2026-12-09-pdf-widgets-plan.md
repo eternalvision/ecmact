@@ -1,7 +1,7 @@
 # Plan: PDF widgets - the package `ecmact-pdf`, the ready `<pdf-viewer>` and the starter
 
 - Version: 1.1 (2026-12-09). 1.0 was reviewed by `sdd-reviewer` on Opus 5.5: 22 findings (10 major, 12 minor), all accepted; the list is in section 10
-- State: approved by the owner on 2026-12-09 (version 1.1); its decisions PL1-PL27 are D91 of `docs/decisions.md`
+- State: approved by the owner on 2026-12-09 (version 1.1); its decisions PL1-PL27 are D92 of `docs/decisions.md`
 - Phase: F2. Written on Fable 5.2 (`claude-fable-5-2`), in the session that finished the specification (allowed by the rule: specification and plan may share a session). No code is written in this phase
 - Specification: `docs/plans/2026-12-09-pdf-widgets-spec.md`, version 1.1, approved by the owner on 2026-12-09 (D90)
 - Tracker: GitHub Issues of `eternalvision/ecmact`, milestone "PDF widgets 0.1", issues #146-#161 created in F3 on 2026-12-09 after the owner's "create" (section 7)
