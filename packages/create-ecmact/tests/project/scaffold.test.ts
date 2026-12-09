@@ -77,6 +77,26 @@ describe('scaffold', () => {
     );
   });
 
+  it('tells the reader to start the scripts with yarn run, in the app, the tailwind app and the widget', async () => {
+    await generate(false);
+    expect(await read('README.md')).toContain('`yarn run check`');
+    await generate(true, 'tailwind-app');
+    expect(await readFile(join(directory, 'tailwind-app', 'README.md'), 'utf8')).toContain(
+      '`yarn run check`',
+    );
+    await scaffold({
+      templateRoot,
+      target: join(directory, 'widget-app'),
+      name: 'widget-app',
+      tailwind: false,
+      template: 'widget',
+      ecmactVersion: '2.3.0',
+    });
+    expect(await readFile(join(directory, 'widget-app', 'README.md'), 'utf8')).toContain(
+      '`yarn run`',
+    );
+  });
+
   it('keeps the ignore entries of Yarn in the tailwind and widget projects', async () => {
     await generate(true);
     expect(await read('.prettierignore')).toContain('.pnp.*');
