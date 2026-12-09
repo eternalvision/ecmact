@@ -157,6 +157,28 @@ const sink = (html: unknown, shadow = false) => {
   return { received, element, root };
 };
 
+describe('build: html tracking', () => {
+  it('tracks the getter of a reactive html and not what the write reads', () => {
+    const html = signal('<i>a</i>');
+    const other = signal(0);
+    const element = document.createElement('div');
+    const received: unknown[] = [];
+    Object.defineProperty(element, 'innerHTML', {
+      configurable: true,
+      set: (value: unknown) => {
+        void other.value;
+        received.push(value);
+      },
+    });
+    build(element, element, { html }, []);
+    expect(received).toEqual(['<i>a</i>']);
+    other.value = 1;
+    expect(received).toEqual(['<i>a</i>']);
+    html.value = '<b>b</b>';
+    expect(received).toEqual(['<i>a</i>', '<b>b</b>']);
+  });
+});
+
 describe('build: html with Trusted Types', () => {
   const empty = new FakeTrustedHTML('');
 
