@@ -27,7 +27,7 @@ export const page: DocPage = {
       ],
       [
         '`computed(fn, equals?)`',
-        'Creates a read-only signal derived from other signals. It is lazy and memoized: the value is computed when it is read and kept until a dependency changes. With `equals`, a result equal to the previous one keeps the old value and notifies nobody. Such a signal is recomputed as soon as a dependency changes, because the two results have to be compared.',
+        'Creates a read-only signal derived from other signals. It is lazy and memoized: the value is computed when it is read and kept until a dependency changes. When the last effect or computed value that reads it is stopped or stops reading it, it is no longer subscribed to its dependencies and computes again on the next read. With `equals`, a result equal to the previous one keeps the old value and notifies nobody. While an effect or a computed value reads it, such a signal is recomputed as soon as a dependency changes, because the two results have to be compared.',
       ],
       [
         '`effect(fn)`',
