@@ -704,6 +704,28 @@ describe('computed release edge cases', () => {
     expect(c.peek()).toBe(37);
   });
 
+  it('compares with the value from before a computation that was read again inside it', () => {
+    const s = signal(0);
+    const gate = signal(false);
+    const mid = computed(() => {
+      const v = s.value;
+      untracked(() => (gate.value = v > 0));
+      return v;
+    });
+    const c = computed(() => mid.value * 10, Object.is);
+    let a = -1;
+    let b = -1;
+    effect(() => {
+      a = c.value;
+    });
+    effect(() => {
+      if (gate.value) b = c.value;
+    });
+    s.value = 1;
+    expect(a).toBe(10);
+    expect(b).toBe(10);
+  });
+
   it('keeps notifying readers after an equals function threw', () => {
     const source = signal(0);
     const seen: (number | string)[] = [];

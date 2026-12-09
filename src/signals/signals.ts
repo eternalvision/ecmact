@@ -330,9 +330,9 @@ class ComputedImpl<T> implements ReadonlySignal<T>, Source, Listener {
     unlink(this);
     this.#computing++;
     try {
-      const next = collect(this, this.#fn);
       const old = this.#value;
       const had = this.#hasValue;
+      const next = collect(this, this.#fn);
       this.#value = next;
       this.#hasValue = true;
       this.#dirty = false;
