@@ -23,7 +23,7 @@ export const page: DocPage = {
       '`html` is the one raw-HTML entry point. It uses `innerHTML` and does not sanitize. It also applies to the shadow root of a component. A value from a signal or a function is written the same way, unsanitized, each time it changes. Pass only markup you control, or sanitize it first, for example with DOMPurify.',
       'The tag decides which element is created. `tags[name]` and the `as` prop of a styled component cannot inject markup, but the name should not come from untrusted input (`script`, `iframe`).',
       'Attributes that carry URLs (`href`, `src`, `action`) are set as given, and `javascript:` URLs are not filtered. Validate user-supplied URLs.',
-      '`router.navigate(to)` hands a URL on another origin to the browser with `location.assign`, and `router.link({ to })` writes `to` into `href`. Neither checks the scheme. Check a target that comes from the user before passing it.',
+      '`router.navigate(to)` hands a URL on another origin to the browser with `location.assign`; no guard runs for it. `router.link({ to })` writes `to` into `href`. Neither checks the scheme. Check a target that comes from the user before passing it.',
       'A client from `createHttp` sends a `url` that starts with `//`, or with a scheme and `//`, as it is. `baseURL` does not apply to it, unless `allowAbsoluteUrls: false` is set.',
       'A user-supplied `url` can point to another host, so do not pass it to a client that carries credentials or an `Authorization` header.',
       'Cookies for other origins need `withCredentials: true`. The XSRF token is sent to the same origin only, unless `withXSRFToken` allows more.',

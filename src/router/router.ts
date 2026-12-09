@@ -80,7 +80,7 @@ export interface RouterOptions {
   base?: string;
   /** The view for paths that no route matches. Without it the outlet stays empty. */
   notFound?: View;
-  /** Runs before every navigation, including the first one and back and forward. */
+  /** Runs before every navigation to a URL on the page origin, including the first one and back and forward. */
   beforeEach?: Guard;
 }
 
@@ -110,11 +110,13 @@ export interface Router {
   /** The route that matches the current path, or `undefined`. */
   readonly match: ReadonlySignal<RouteMatch | undefined>;
   /**
-   * Navigates to a path or URL.
+   * Navigates to a path or URL. A URL whose origin is not the page origin is handed to the browser at once and no
+   * guard runs for it, so check such a URL before calling.
    *
    * @param to - An app path starting with `/` (the base is added), or a URL.
    * @param options - Whether to replace the entry and whether to scroll to the top.
-   * @returns Whether the navigation happened: `false` if a guard cancelled it. Without async guards the location is
+   * @returns Whether the navigation happened: `false` if a guard cancelled it; `true` at once for a URL on another
+   * origin, which goes to the browser. Without async guards the location is
    * already updated when `navigate` returns.
    */
   navigate(to: string, options?: NavigateOptions): Promise<boolean>;
@@ -271,14 +273,15 @@ export const createRouter = ({
   const viewKey = computed(() => `${location.value.path}?${location.value.query.toString()}`);
 
   /**
-   * Navigates to a path or URL. Urls on another origin are handed to the browser.
+   * Navigates to a path or URL. A url whose origin is not the page origin (another site, or an opaque origin such as
+   * `javascript:`) is handed to the browser at once and no guard runs for it.
    * Navigating to the current url replaces the history entry instead of adding one.
-   * Guards run first; a guard may cancel the navigation or redirect it.
+   * Guards run only for a url on the page origin: they run first, and a guard may cancel the navigation or redirect it.
    *
    * @param to - An app path starting with `/` (the base is added), or a URL.
    * @param options - Whether to replace the entry and whether to scroll to the top.
    * @param redirects - How many redirects led here, to stop a redirect loop.
-   * @returns Whether the navigation happened.
+   * @returns Whether the navigation happened; `true` at once for a URL on another origin, which goes to the browser.
    */
   const go = (
     to: string,
