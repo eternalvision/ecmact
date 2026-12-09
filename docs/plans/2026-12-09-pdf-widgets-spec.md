@@ -1,7 +1,7 @@
 # Specification: PDF widgets - a package of building blocks, a ready `<pdf-viewer>` and a starter
 
 - Version: 1.1 (2026-12-09). 1.0 was the first draft; 1.1 takes in the review of 1.0 by `sdd-reviewer` on Opus 5.5 (26 findings, none rejected) and the owner's answers to Q1, Q2 and Q3. What changed is listed in section 10
-- State: draft for comments. Not approved. Every question of section 9 is answered
+- State: approved by the owner on 2026-12-09 (version 1.1); the decisions are D89 of `docs/decisions.md`
 - Phase: F1. Written on Fable 5.2 (`claude-fable-5-2`). No code and no plan exist yet
 - Tracker: GitHub Issues of `eternalvision/ecmact`; no issue or milestone for this work exists (proposed in F3, created after "create")
 - Assignment: D85 of `docs/decisions.md` (owner, 2026-12-06), with D38 and D77 for the browser rules and D81 for the starters
