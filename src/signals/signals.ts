@@ -232,7 +232,7 @@ class ComputedImpl<T> implements ReadonlySignal<T>, Source, Listener {
   #value!: T;
   #dirty = true;
   #hasValue = false;
-  #computing = false;
+  #computing = 0;
   #releasePending = false;
 
   /**
@@ -271,7 +271,7 @@ class ComputedImpl<T> implements ReadonlySignal<T>, Source, Listener {
    */
   release() {
     if (this.subs.size > 0) return;
-    if (this.#computing) {
+    if (this.#computing > 0) {
       this.#releasePending = true;
       return;
     }
@@ -328,18 +328,23 @@ class ComputedImpl<T> implements ReadonlySignal<T>, Source, Listener {
   #compute() {
     const previous = [...this.deps];
     unlink(this);
-    this.#computing = true;
+    this.#computing++;
     try {
       const next = collect(this, this.#fn);
-      const kept = this.#equals !== undefined && this.#hasValue && this.#equals(this.#value, next);
-      if (!kept) this.#value = next;
+      const old = this.#value;
+      const had = this.#hasValue;
+      this.#value = next;
       this.#hasValue = true;
       this.#dirty = false;
-      return kept;
+      if (this.#equals !== undefined && had && this.#equals(old, next)) {
+        this.#value = old;
+        return true;
+      }
+      return false;
     } finally {
-      this.#computing = false;
+      this.#computing--;
       releaseUnused(this, previous);
-      if (this.#releasePending) {
+      if (this.#computing === 0 && this.#releasePending) {
         this.#releasePending = false;
         this.release();
       }

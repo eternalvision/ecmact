@@ -660,11 +660,12 @@ describe('computed release edge cases', () => {
 
   it('does not run its function after a release in the middle of a computation', () => {
     const a = signal(1);
+    const b = signal(10);
     const show = signal(true);
     const fn = vi.fn(() => {
       const x = a.value;
       if (x > 5) untracked(() => (show.value = false));
-      return x;
+      return x + b.value;
     });
     const c = computed(fn, Object.is);
     effect(() => {
@@ -672,9 +673,56 @@ describe('computed release edge cases', () => {
     });
     a.value = 6;
     const runs = fn.mock.calls.length;
+    b.value = 20;
+    b.value = 30;
     a.value = 7;
-    a.value = 8;
     expect(fn).toHaveBeenCalledTimes(runs);
+  });
+
+  it('finishes a computation that is read again by a flush it started', () => {
+    const a = signal(1);
+    const b = signal(10);
+    const mode = signal('idle');
+    const fn = vi.fn(() => {
+      const x = a.value;
+      if (x > 5) {
+        untracked(() => (mode.value = 'read'));
+        untracked(() => (mode.value = 'drop'));
+      }
+      return x + b.value;
+    });
+    const c = computed(fn, Object.is);
+    effect(() => {
+      if (mode.value !== 'drop') void c.value;
+    });
+    a.value = 6;
+    const runs = fn.mock.calls.length;
+    b.value = 20;
+    b.value = 30;
+    expect(fn).toHaveBeenCalledTimes(runs);
+    a.value = 7;
+    expect(c.peek()).toBe(37);
+  });
+
+  it('keeps notifying readers after an equals function threw', () => {
+    const source = signal(0);
+    const seen: (number | string)[] = [];
+    const c = computed(
+      () => source.value,
+      (x, y) => {
+        if (y === 3) throw new Error('equals');
+        return x === y;
+      },
+    );
+    effect(() => {
+      seen.push(c.value);
+    });
+    expect(() => {
+      source.value = 3;
+    }).toThrow('equals');
+    source.value = 4;
+    source.value = 5;
+    expect(seen).toEqual([0, 4, 5]);
   });
 
   it('keeps the previous reference after a release when the result is equal', () => {
