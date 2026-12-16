@@ -53,12 +53,15 @@ describe('slot', () => {
       slot(value, (current) => ({
         id: current > 0,
         build: () => {
-          if (current > 0 && fail) throw new Error('no');
+          if (current === 0) return 'off';
+          if (fail) throw new Error('no');
           return 'ok';
         },
       })),
     );
+    expect(host.textContent).toBe('off');
     expect(() => (value.value = 1)).toThrow('no');
+    expect(host.textContent).toBe('off');
     fail = false;
     value.value = 2;
     expect(host.textContent).toBe('ok');

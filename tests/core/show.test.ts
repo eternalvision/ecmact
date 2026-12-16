@@ -145,18 +145,59 @@ describe('show', () => {
 
   it('stops with its parent and resumes with it, keeping the same nodes (PAC-11)', async () => {
     const when = signal<string | null>('a');
-    const host = em.ShowHost(show(when, (current) => tags.p(() => current())));
+    const render = vi.fn((current: () => string) => tags.p(() => current()));
+    const host = em.ShowHost(show(when, render));
     document.body.append(host);
     const paragraph = host.shadowRoot?.querySelector('p');
     host.remove();
     await Promise.resolve();
+    when.value = null;
     when.value = 'b';
+    expect(render).toHaveBeenCalledTimes(1);
     expect(paragraph?.textContent).toBe('a');
     document.body.append(host);
+    expect(render).toHaveBeenCalledTimes(1);
     expect(host.shadowRoot?.querySelector('p')).toBe(paragraph);
     expect(paragraph?.textContent).toBe('b');
     when.value = 'c';
     expect(paragraph?.textContent).toBe('c');
+  });
+
+  it('shows the fallback after it comes back with a falsy value (PAC-11)', async () => {
+    const when = signal<string | null>('a');
+    const host = em.ShowHost(
+      show(
+        when,
+        (current) => tags.p(() => current()),
+        () => tags.u('none'),
+      ),
+    );
+    document.body.append(host);
+    host.remove();
+    await Promise.resolve();
+    when.value = null;
+    document.body.append(host);
+    expect(host.shadowRoot?.innerHTML.replaceAll('<!---->', '')).toBe('<u>none</u>');
+  });
+
+  it('does not run again for what a mounted hook reads, in the condition too (W07)', () => {
+    const when = signal(false);
+    const hook = signal(0);
+    let runs = 0;
+    const host = tags.div(
+      show(
+        () => {
+          runs++;
+          return when.value;
+        },
+        () => em.ShowCard({ mounted: () => void hook.value }),
+      ),
+    );
+    document.body.append(host);
+    when.value = true;
+    const before = runs;
+    hook.value = 1;
+    expect(runs).toBe(before);
   });
 
   it('surfaces errors like a reactive child function does in 3.1: from the build, then from the write (W08)', () => {
@@ -213,9 +254,9 @@ describe('show', () => {
     show(true, () => tags.p('x'));
     show(user, (current) => {
       // @ts-expect-error -- the getter has no null
-      const name: string = current().nothing;
+      const none: null = current();
       const typed: User = current();
-      return tags.p(name + typed.name);
+      return tags.p(String(none) + typed.name);
     });
     const flag = signal<boolean>(false);
     show(flag, (current) => {
