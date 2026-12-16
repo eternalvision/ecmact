@@ -17,6 +17,7 @@ const browserOnly = [
   'focus.test.ts',
   'forms.test.ts',
   'lifecycle.test.ts',
+  'navigation.test.ts',
   'nesting.test.ts',
   'parse-warning.test.ts',
   'trusted-html.test.ts',
