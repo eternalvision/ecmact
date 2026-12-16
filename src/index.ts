@@ -53,11 +53,14 @@ export type { Theme, ThemeProviderProps } from '@em/styled/theme';
 export { defineWidget } from '@em/widget/widget';
 export type { WidgetContext, WidgetOptions } from '@em/widget/widget';
 export { createContext } from '@em/core/context';
-export { createRouter } from '@em/router';
+export { createRouter, defineRoute } from '@em/router';
 export type {
+  DataContext,
+  DataRoute,
   Guard,
   GuardResult,
   LinkProps,
+  LoadContext,
   NavigateOptions,
   OutletProps,
   Route,
