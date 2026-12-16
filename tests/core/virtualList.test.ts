@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { em, mount, signal, tags, virtualList } from '@em';
+import { createContext, em, mount, signal, tags, virtualList } from '@em';
 import { resetWarnings } from '@em/utils/warn';
 
 /** The size of the visible area of the stubbed layout, and where the list is in it. */
-const layout = { height: 300, scroll: 0, hidden: false };
+const layout = { height: 300, scroll: 0, top: 0, body: 1_000_000, hidden: false };
 
 /** A stand-in for `ResizeObserver` that records what it observes and lets a test fire it. */
 class FakeObserver {
@@ -21,6 +21,8 @@ class FakeObserver {
 beforeEach(() => {
   layout.height = 300;
   layout.scroll = 0;
+  layout.top = 0;
+  layout.body = 1_000_000;
   layout.hidden = false;
   FakeObserver.all = [];
   vi.stubGlobal('ResizeObserver', FakeObserver);
@@ -52,11 +54,12 @@ const rectOf = (top: number, height: number, width = 200) =>
  */
 const stubLayout = (box: Element, root: ParentNode = box) =>
   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
-    if (this === box) return rectOf(0, layout.height);
+    if (!this.isConnected) return rectOf(0, 0, 0);
+    if (this === box) return rectOf(layout.top, layout.height);
     if (this === root.querySelector('[aria-hidden]')) {
-      return layout.hidden ? rectOf(0, 0, 0) : rectOf(-layout.scroll, 0);
+      return layout.hidden ? rectOf(0, 0, 0) : rectOf(layout.top - layout.scroll, 0);
     }
-    return rectOf(0, 1_000_000);
+    return rectOf(0, this === document.body ? layout.body : 1_000_000);
   });
 
 /** Scrolls the stubbed layout and tells the target, as the browser does. */
@@ -229,11 +232,16 @@ describe('virtualList: items that change', () => {
     expect(texts(box)).toHaveLength(15);
   });
 
-  it('renders an item again in place when it changed under the same key', async () => {
-    const items = signal(['a', 'b']);
-    const box = tags.div(virtualList(items, (item) => tags.p(item), { rowHeight: 30 }));
-    items.value = ['a', 'c'];
-    expect(texts(box)).toEqual(['a', 'c']);
+  it('renders an item again in place when it changed under the same key', () => {
+    const items = signal([{ id: 1 }, { id: 2 }]);
+    const box = tags.div(
+      virtualList(items, (item) => tags.p(`${item.id}`), { rowHeight: 30, by: (item) => item.id }),
+    );
+    const [first, second] = rowsOf(box);
+    items.value = [items.value[0], { id: 2 }];
+    expect(rowsOf(box)[0]).toBe(first);
+    expect(rowsOf(box)[1]).not.toBe(second);
+    expect(texts(box)).toEqual(['1', '2']);
   });
 
   it('follows a function that returns the items', () => {
@@ -423,5 +431,146 @@ describe('virtualList: listeners and observers', () => {
     await scrollTo(scroller, 3000);
     expect(texts(list)[0]).toBe('95:95');
     expect(FakeObserver.all.at(-1)!.observe).toHaveBeenCalledWith(scroller);
+  });
+});
+
+describe('virtualList: what the review found', () => {
+  it('measures from the top of a scroller that is not at the top of the page (V03)', async () => {
+    layout.top = 200;
+    const box = makeBox(numbers(10_000));
+    await scrollTo(box, 3000);
+    expect(texts(box)[0]).toBe('95:95');
+  });
+
+  it('observes the parent of the rows even when it does not clip (V06)', async () => {
+    const list = tags.div(
+      { style: { overflowY: 'visible' } },
+      virtualList(numbers(100), row, { rowHeight: 30 }),
+    );
+    stubLayout(list);
+    mount(document.body, list);
+    await frames();
+    expect(FakeObserver.all.at(-1)!.observe).toHaveBeenCalledWith(list);
+  });
+
+  it('measures again after the list was removed with a frame waiting and put back (AC-09)', async () => {
+    const host = em.VirtualFrame(
+      tags.div(
+        { style: { height: '300px', overflowY: 'auto' } },
+        virtualList(numbers(10_000), row, { rowHeight: 30 }),
+      ),
+    );
+    document.body.append(host);
+    const root = host.shadowRoot!;
+    const box = root.firstElementChild as HTMLElement;
+    stubLayout(box, root);
+    await frames();
+    layout.scroll = 3000;
+    box.dispatchEvent(new Event('scroll'));
+    host.remove();
+    await frames(3);
+    document.body.append(host);
+    await frames();
+    expect(texts(box)[0]).toBe('95:95');
+    await scrollTo(box, 6000);
+    expect(texts(box)[0]).toBe('195:195');
+  });
+
+  it('fits the spacers to a parent that was not in the document when the list was made (V04)', async () => {
+    const body = tags.tbody(
+      virtualList(numbers(100), (_item, index) => tags.tr(tags.td(`${index}`)), { rowHeight: 30 }),
+    );
+    expect(Array.from(body.querySelectorAll('[aria-hidden]'), (node) => node.localName)).toEqual([
+      'div',
+      'div',
+    ]);
+    mount(document.body, tags.table(body));
+    stubLayout(body);
+    await frames();
+    expect(Array.from(body.querySelectorAll('[aria-hidden]'), (node) => node.localName)).toEqual([
+      'tr',
+      'tr',
+    ]);
+  });
+
+  it('releases what it listens to when it was removed by hand, at the next event (V09)', async () => {
+    const box = makeBox(numbers(100));
+    await frames();
+    const remove = vi.spyOn(window, 'removeEventListener');
+    box.remove();
+    dispatchEvent(new Event('resize'));
+    await frames();
+    expect(remove.mock.calls.some(([type]) => type === 'resize')).toBe(true);
+    expect(FakeObserver.all.at(-1)!.disconnect).toHaveBeenCalled();
+  });
+
+  it('shows rows that arrive after the list was measured empty (V06)', async () => {
+    const items = signal<number[]>([]);
+    const box = makeBox(items);
+    await frames(3);
+    items.value = numbers(100);
+    await frames();
+    expect(texts(box)).toHaveLength(15);
+  });
+
+  it('keeps the height of a list that is below the visible area (V06)', async () => {
+    vi.stubGlobal('innerHeight', 600);
+    layout.top = 3000;
+    const list = tags.div(
+      { style: { overflowY: 'visible' } },
+      virtualList(numbers(1000), row, { rowHeight: 30 }),
+    );
+    stubLayout(list);
+    mount(document.body, list);
+    await frames(3);
+    expect(spacerHeights(list).every((height) => height >= 0)).toBe(true);
+    const total = spacerHeights(list).reduce((sum, height) => sum + height, 0);
+    expect(total + rowsOf(list).length * 30).toBe(30_000);
+  });
+
+  it('renders rows from a frame inside the binding, so a context can be read (V09)', async () => {
+    const Accent = createContext<string>('accent', 'none');
+    const host = em.VirtualProvider(
+      { provide: Accent.provide('red') },
+      tags.div(
+        { style: { height: '300px', overflowY: 'auto' } },
+        virtualList(numbers(1000), (item) => tags.div(`${item}:${Accent.use()}`), {
+          rowHeight: 30,
+        }),
+      ),
+    );
+    document.body.append(host);
+    const root = host.shadowRoot!;
+    const box = root.firstElementChild as HTMLElement;
+    stubLayout(box, root);
+    await frames();
+    await scrollTo(box, 3000);
+    expect(texts(box)[0]).toBe('95:red');
+  });
+
+  it('does not clip by the body when the page leaves its overflow to the viewport (V03)', async () => {
+    document.documentElement.style.overflowY = 'visible';
+    try {
+      const box = makeBox(numbers(1000));
+      layout.body = 100;
+      await frames();
+      expect(texts(box)).toHaveLength(15);
+    } finally {
+      document.documentElement.style.overflowY = '';
+    }
+  });
+
+  it('clips by the body when it is the scroller of an app shell, the page hiding its overflow (V03)', async () => {
+    document.documentElement.style.overflowY = 'hidden';
+    document.body.style.overflowY = 'auto';
+    try {
+      const box = makeBox(numbers(1000));
+      layout.body = 100;
+      await frames();
+      expect(texts(box)).toHaveLength(9);
+    } finally {
+      document.documentElement.style.overflowY = '';
+      document.body.style.overflowY = '';
+    }
   });
 });

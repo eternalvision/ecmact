@@ -1,7 +1,7 @@
 import { trackAttached } from '@em/core/context';
 import { bind, isReactive, read } from '@em/render/bindings';
 import { fill, toNodes } from '@em/render/children';
-import { untracked } from '@em/signals/signals';
+import { signal, untracked } from '@em/signals/signals';
 import type { Child, Getter } from '@em/types';
 import { warn } from '@em/utils/warn';
 
@@ -49,15 +49,25 @@ const defaultKey = (item: unknown, index: number) =>
 
 /**
  * Finds the elements that clip what is inside them: the ancestors of a node, shadow hosts included, whose
- * overflow is not visible.
+ * overflow is not visible, but not the page itself.
  *
  * @param node - The node to start from.
  * @returns The clipping elements, the nearest first.
  */
 const clippers = (node: Node | null) => {
   const found: Element[] = [];
+  const html = document.documentElement;
+  // the viewport clips by itself: `html`, and `body` when `html` leaves its overflow to the viewport
+  const viewport = [
+    html,
+    ...(getComputedStyle(html).overflowY === 'visible' ? [document.body] : []),
+  ];
   for (; node; node = node.parentNode ?? (node as ShadowRoot).host) {
-    if (node.nodeType === 1 && getComputedStyle(node as Element).overflowY !== 'visible') {
+    if (
+      node.nodeType === 1 &&
+      !viewport.includes(node as HTMLElement) &&
+      getComputedStyle(node as Element).overflowY !== 'visible'
+    ) {
       found.push(node as Element);
     }
   }
@@ -88,6 +98,12 @@ const makeSpacer = (tag: string | undefined) => {
  * scrolls the list (the element, an ancestor or the window), and `overscan` rows before and after it. Two
  * spacers hold the height of the other rows, so the list scrolls as if every row were there. Every row must be
  * `rowHeight` tall. Put the result among the children of the element that holds the rows.
+ *
+ * Limits: the spacers fit the parent (`tr`, `li` or `div`) once the list is in the document; before that they
+ * are `div`. A list inside a slot of a component renders more rows than needed, because the element that
+ * scrolls the slot is not found. A list that is removed by hand (`remove()`, `replaceChildren()`) and not
+ * with its component or a `show` is not paused: it releases its listeners at the next event and is not
+ * resumed by putting it back.
  *
  * @example
  * const rows = signal(Array.from({ length: 10_000 }, (_, id) => ({ id })));
@@ -120,6 +136,8 @@ export const virtualList = <T>(
   let spacers: HTMLElement[] = [];
   let kind: string | undefined = '';
   let frame = 0;
+  let release: () => void;
+  const tick = signal(0);
   fragment.append(start, end);
 
   /** Puts the rows of the rendered range between the two markers, with the spacers that hold the rest. */
@@ -131,7 +149,7 @@ export const virtualList = <T>(
         kind = tag;
         spacers = [makeSpacer(tag), makeSpacer(tag)];
       }
-      const last = Math.min(count, Math.ceil(bottom / rowHeight) + overscan);
+      const last = Math.max(0, Math.min(count, Math.ceil(bottom / rowHeight) + overscan));
       const first = Math.min(last, Math.max(0, Math.floor(top / rowHeight) - overscan));
       const next = new Map<unknown, Row>();
       for (let index = first; index < last; index++) {
@@ -167,6 +185,7 @@ export const virtualList = <T>(
   const schedule = () => {
     frame ||= requestAnimationFrame(() => {
       frame = 0;
+      if (!start.isConnected) return release();
       const origin = spacers[0].getBoundingClientRect();
       let low = 0;
       let high = innerHeight;
@@ -178,12 +197,18 @@ export const virtualList = <T>(
       const seen = origin.width || origin.height;
       top = seen ? low - origin.top : 0;
       bottom = seen ? high - origin.top : rowHeight;
-      update();
+      tick.value++;
     });
   };
 
   bind(start, () => {
     list = isReactive(items) ? read(items) : items;
+    if (start.isConnected) schedule();
+    tick.value = tick.peek() + 1;
+  });
+
+  bind(start, () => {
+    void tick.value;
     update();
   });
 
@@ -195,19 +220,20 @@ export const virtualList = <T>(
       if (!(root as ShadowRoot).host) break;
     }
     const observer = new ResizeObserver(schedule);
-    [start.parentNode as Element, ...clippers(start.parentNode)].forEach((element) =>
-      observer.observe(element),
-    );
+    const parent = start.parentNode as ShadowRoot;
+    [parent.host ?? parent, ...clippers(parent)].forEach((element) => observer.observe(element));
     roots.forEach((root) => root.addEventListener('scroll', schedule, true));
     addEventListener('resize', schedule);
     schedule();
-    return () => {
+    /** Stops listening and observing, and drops the frame that is waiting. */
+    release = () => {
       observer.disconnect();
       roots.forEach((root) => root.removeEventListener('scroll', schedule, true));
       removeEventListener('resize', schedule);
       cancelAnimationFrame(frame);
       frame = 0;
     };
+    return release;
   });
 
   return fragment;
