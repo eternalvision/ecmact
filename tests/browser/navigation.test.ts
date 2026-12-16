@@ -1,4 +1,5 @@
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createFactory } from '@em/core/em';
 import { createRouter, type Route, type Router, type RouterOptions } from '@em/router/router';
 
 /** The mode of scroll restoration, the position and the address that a test of this file starts from. */
@@ -320,6 +321,296 @@ describe('scroll restoration', () => {
       expect(seen).toEqual(['b']);
     } finally {
       window.removeEventListener('scroll', onScroll);
+    }
+  });
+});
+
+describe('view transitions', () => {
+  /**
+   * Spies on `document.startViewTransition` and keeps the position of the window when the callback starts and when
+   * it has run.
+   */
+  const watch = () => {
+    const real = document.startViewTransition;
+    const log = { starts: [] as number[], ends: [] as number[], ran: 0 };
+    const spy = vi.spyOn(document, 'startViewTransition').mockImplementation(function (
+      this: Document,
+      update?: unknown,
+    ) {
+      return real.call(this, () => {
+        log.starts.push(window.scrollY);
+        log.ran++;
+        const result = (update as () => void)();
+        log.ends.push(window.scrollY);
+        return result;
+      });
+    });
+    return {
+      spy,
+      log,
+      /** The transition that the nth call returned. */
+      transition: (n: number) => spy.mock.results[n]!.value as ViewTransition,
+    };
+  };
+
+  /** Collects the events that must not happen, and the errors the page reports. */
+  const listen = () => {
+    const errors: ErrorEvent[] = [];
+    const rejections: unknown[] = [];
+    const onError = (event: ErrorEvent) => {
+      errors.push(event);
+      event.preventDefault();
+    };
+    const onRejection = (event: PromiseRejectionEvent) => rejections.push(event.reason);
+    window.addEventListener('error', onError);
+    window.addEventListener('unhandledrejection', onRejection);
+    return {
+      errors,
+      rejections,
+      stop: () => {
+        window.removeEventListener('error', onError);
+        window.removeEventListener('unhandledrejection', onRejection);
+      },
+    };
+  };
+
+  const animated: Partial<RouterOptions> = { scrollRestoration: false, viewTransition: true };
+
+  /** A layout whose view holds a heading and the outlet of its children. */
+  const layout = (holder: { router?: Router }, name: string) => () => {
+    const section = document.createElement('section');
+    section.append(page(name), holder.router!.outlet());
+    return section;
+  };
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('calls startViewTransition once, shows the view after updateCallbackDone, and finishes (AC-01)', async () => {
+    const { spy, transition } = watch();
+    const { router, outlet } = make(simple, animated);
+    expect(spy).not.toHaveBeenCalled();
+    await router.navigate('/two');
+    expect(spy).toHaveBeenCalledTimes(1);
+    await transition(0).updateCallbackDone;
+    expect(outlet.textContent).toBe('two');
+    await expect(transition(0).finished).resolves.toBeUndefined();
+    expect(spy).toHaveBeenCalledTimes(1);
+  });
+
+  it('starts one transition for a layout and its child, and shows both after it (AC-02)', async () => {
+    const holder: { router?: Router } = {};
+    const { spy, transition } = watch();
+    history.replaceState(null, '', '/a/x');
+    const router = createRouter({
+      ...animated,
+      routes: [
+        {
+          path: '/a',
+          view: layout(holder, 'layout a '),
+          children: [{ path: 'x', view: () => page('x') }],
+        },
+        {
+          path: '/b',
+          view: layout(holder, 'layout b '),
+          children: [{ path: 'y', view: () => page('y') }],
+        },
+      ],
+    });
+    created.push(router);
+    holder.router = router;
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    expect(outlet.textContent).toBe('layout a x');
+    await router.navigate('/b/y');
+    expect(spy).toHaveBeenCalledTimes(1);
+    await transition(0).updateCallbackDone;
+    expect(outlet.textContent).toBe('layout b y');
+    await transition(0).finished;
+    expect(spy).toHaveBeenCalledTimes(1);
+  });
+
+  it('lets a navigation and a link override the option, and back and forward follow the router (AC-03)', async () => {
+    const { spy, transition } = watch();
+    const off = make(simple, { ...animated, viewTransition: false });
+    await off.router.navigate('/two', { viewTransition: true });
+    expect(spy).toHaveBeenCalledTimes(1);
+    await transition(0).finished;
+    const link = off.router.link({ to: '/three', viewTransition: true }, 'three');
+    document.body.append(link);
+    link.click();
+    expect(spy).toHaveBeenCalledTimes(2);
+    await transition(1).finished;
+    expect(off.outlet.textContent).toBe('three');
+    await travel('back');
+    await wait(50);
+    expect(spy).toHaveBeenCalledTimes(2);
+    expect(off.outlet.textContent).toBe('two');
+    off.router.dispose();
+    off.outlet.remove();
+    const on = make(simple, animated);
+    await travel('forward');
+    await vi.waitFor(() => expect(spy).toHaveBeenCalledTimes(3));
+    await transition(2).updateCallbackDone;
+    expect(on.outlet.textContent).toBe('three');
+    await transition(2).finished;
+    await on.router.navigate('/', { viewTransition: false });
+    expect(spy).toHaveBeenCalledTimes(3);
+    expect(on.outlet.textContent).toBe('one');
+  });
+
+  it('starts nothing without the option, also on back (AC-09)', async () => {
+    const { spy } = watch();
+    const { router, outlet } = make(simple, { scrollRestoration: false });
+    await router.navigate('/two');
+    await travel('back');
+    await wait(50);
+    expect(outlet.textContent).toBe('one');
+    expect(spy).not.toHaveBeenCalled();
+  });
+
+  it('ends on the second view when a navigation follows before the transition is ready, with no rejection (AC-05)', async () => {
+    const { spy, transition } = watch();
+    const events = listen();
+    try {
+      const { router, outlet } = make(simple, animated);
+      await router.navigate('/two');
+      await transition(0).updateCallbackDone;
+      await router.navigate('/three');
+      expect(spy).toHaveBeenCalledTimes(2);
+      await transition(1).updateCallbackDone;
+      expect(outlet.textContent).toBe('three');
+      await transition(1).finished;
+      await wait(100);
+      expect(events.rejections).toEqual([]);
+    } finally {
+      events.stop();
+    }
+  });
+
+  it('keeps the window where it was until the callback, and at the top when the transition has finished (AC-06, AC-07)', async () => {
+    const { log, transition } = watch();
+    const { router } = make(simple, animated);
+    await scrollTo(800);
+    expect(await router.navigate('/two')).toBe(true);
+    expect(log.ran).toBe(0);
+    expect(router.location.value.path).toBe('/two');
+    expect(window.scrollY).toBe(800);
+    await transition(0).finished;
+    expect(log.starts).toEqual([800]);
+    expect(log.ends).toEqual([0]);
+    expect(window.scrollY).toBe(0);
+  });
+
+  it('swaps a lazy view in a call of its own (AC-08)', async () => {
+    const gate = deferred<Node>();
+    const { spy, transition } = watch();
+    const { router, outlet } = make(
+      [
+        { path: '/', view: () => page('one') },
+        { path: '/lazy', view: () => gate.promise },
+      ],
+      animated,
+    );
+    await scrollTo(600);
+    await router.navigate('/lazy');
+    await wait(50);
+    expect(spy).not.toHaveBeenCalled();
+    expect(window.scrollY).toBe(600);
+    gate.resolve(page('late'));
+    await vi.waitFor(() => expect(spy).toHaveBeenCalledTimes(1));
+    await transition(0).updateCallbackDone;
+    expect(outlet.textContent).toBe('late');
+    await transition(0).finished;
+    expect(window.scrollY).toBe(0);
+  });
+
+  it('starts a second transition for the lazy child of a new layout, and goes to the top in the first (AC-08)', async () => {
+    const holder: { router?: Router } = {};
+    const gate = deferred<Node>();
+    const { spy, log, transition } = watch();
+    const { router, outlet } = make(
+      [
+        { path: '/', view: () => page('one') },
+        {
+          path: '/l',
+          view: layout(holder, 'layout '),
+          children: [{ path: 'c', view: () => gate.promise }],
+        },
+      ],
+      animated,
+    );
+    holder.router = router;
+    await scrollTo(700);
+    await router.navigate('/l/c');
+    expect(spy).toHaveBeenCalledTimes(1);
+    await transition(0).finished;
+    expect(outlet.textContent).toBe('layout ');
+    expect(log.starts[0]).toBe(700);
+    expect(log.ends[0]).toBe(0);
+    gate.resolve(page('child'));
+    await vi.waitFor(() => expect(spy).toHaveBeenCalledTimes(2));
+    await transition(1).updateCallbackDone;
+    expect(outlet.textContent).toBe('layout child');
+    await transition(1).finished;
+  });
+
+  it('is at the old position when the callback starts and at the remembered one when it is done, on back (AC-10)', async () => {
+    const { spy, log, transition } = watch();
+    const { router, outlet } = make(simple, { viewTransition: true });
+    await scrollTo(800);
+    await router.navigate('/two');
+    await transition(0).finished;
+    await scrollTo(300);
+    await travel('back');
+    await vi.waitFor(() => expect(spy).toHaveBeenCalledTimes(2));
+    await transition(1).updateCallbackDone;
+    expect(outlet.textContent).toBe('one');
+    expect(log.starts[1]).toBe(300);
+    expect(log.ends[1]).toBe(800);
+    await transition(1).finished;
+    expect(window.scrollY).toBe(800);
+  });
+
+  it('reports the error of a mounted hook as an error of the window, shows the view and goes on (AC-11)', async () => {
+    const boom = new Error('boom');
+    const { spy, transition } = watch();
+    const events = listen();
+    try {
+      const { router, outlet } = make(
+        [
+          { path: '/', view: () => page('one') },
+          {
+            path: '/boom',
+            view: () =>
+              createFactory('NavBoom')({
+                shadow: false,
+                mounted: () => {
+                  throw boom;
+                },
+              }),
+          },
+          { path: '/two', view: () => page('two') },
+        ],
+        animated,
+      );
+      await router.navigate('/boom');
+      await transition(0).updateCallbackDone;
+      await transition(0).finished;
+      expect(outlet.localName).not.toBe('');
+      expect(outlet.children).toHaveLength(1);
+      expect(events.errors.map((event) => event.error as unknown)).toEqual([boom]);
+      await router.navigate('/two');
+      await transition(1).updateCallbackDone;
+      expect(outlet.textContent).toBe('two');
+      await transition(1).finished;
+      await wait(50);
+      expect(spy).toHaveBeenCalledTimes(2);
+      expect(events.rejections).toEqual([]);
+      expect(events.errors).toHaveLength(1);
+    } finally {
+      events.stop();
     }
   });
 });

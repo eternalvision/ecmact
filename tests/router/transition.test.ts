@@ -70,6 +70,23 @@ describe('startTransition', () => {
     });
   });
 
+  it('swallows the rejection of a skipped or failed transition', async () => {
+    const rejected = [new Error('a'), new Error('b'), new Error('c')].map((error) =>
+      Promise.reject(error),
+    );
+    vi.mocked(pageDocument).mockReturnValue({
+      startViewTransition: () => ({
+        updateCallbackDone: rejected[0],
+        ready: rejected[1],
+        finished: rejected[2],
+      }),
+    } as unknown as Document);
+    startTransition(() => [], vi.fn());
+    await new Promise((done) => setTimeout(done, 0));
+    // an unhandled rejection would fail the run of the file
+    expect(rejected).toHaveLength(3);
+  });
+
   it('runs every step in order and then the scroll, inside the callback', () => {
     const { callbacks } = fakeDocument();
     const order: string[] = [];

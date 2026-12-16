@@ -7,6 +7,7 @@ import { flattenRoutes } from '@em/router/flatten';
 import { runGuards } from '@em/router/guards';
 import { compilePattern, matchPath } from '@em/router/match';
 import { createScroller, type Position } from '@em/router/scroll';
+import { startTransition, transitionsAvailable } from '@em/router/transition';
 import { computed, effect, signal, untracked, type ReadonlySignal } from '@em/signals/signals';
 import { tags } from '@em/core/tags';
 import type { Child, ComponentProps, Props } from '@em/types';
@@ -123,6 +124,12 @@ export interface RouterOptions {
    * It keeps a key in `history.state` and sets `history.scrollRestoration` to `'manual'`. Defaults to `false`.
    */
   scrollRestoration?: boolean;
+  /**
+   * Runs a navigation in a view transition where the browser has them: the views swap inside the callback of
+   * `document.startViewTransition`, after `navigate` has resolved, and you style the animation with CSS. The default
+   * for every navigation, back and forward included; `navigate` and `router.link` override it. Defaults to `false`.
+   */
+  viewTransition?: boolean;
 }
 
 /** Options for `navigate`. */
@@ -131,6 +138,8 @@ export interface NavigateOptions {
   replace?: boolean;
   /** Scrolls to the top after navigating. Defaults to `true`. */
   scroll?: boolean;
+  /** Runs this navigation in a view transition, or not, whatever the router option says. */
+  viewTransition?: boolean;
 }
 
 /** Props of `router.link`: the props of an anchor, with the target in `to` instead of `href`. */
@@ -139,6 +148,8 @@ export type LinkProps = Omit<Props<'a'>, 'href'> & {
   to: string;
   /** Replaces the current history entry instead of adding one. */
   replace?: boolean;
+  /** Runs the navigation of this link in a view transition, or not, whatever the router option says. */
+  viewTransition?: boolean;
 };
 
 /** Props for the outlet: any component props except the ones the router controls. */
@@ -155,7 +166,7 @@ export interface Router {
    * guard runs for it, so check such a URL before calling.
    *
    * @param to - An app path starting with `/` (the base is added), or a URL.
-   * @param options - Whether to replace the entry and whether to scroll to the top.
+   * @param options - Whether to replace the entry, whether to scroll to the top and whether to use a view transition.
    * @returns Whether the navigation happened: `false` if a guard cancelled it; `true` at once for a URL on another
    * origin, which goes to the browser. Without async guards the location is
    * already updated when `navigate` returns.
@@ -168,7 +179,7 @@ export interface Router {
   /**
    * Creates an anchor that navigates without a page load on plain left clicks.
    *
-   * @param props - The anchor props plus `to` and `replace`.
+   * @param props - The anchor props plus `to`, `replace` and `viewTransition`.
    * @param children - The content of the link.
    * @returns The anchor.
    */
@@ -258,6 +269,7 @@ export const createRouter = ({
   notFound,
   beforeEach,
   scrollRestoration = false,
+  viewTransition = false,
 }: RouterOptions): Router => {
   const base = trimTrailingSlashes(rawBase);
   const flat = flattenRoutes(routes);
@@ -271,16 +283,32 @@ export const createRouter = ({
   let pending = 0;
   const maxRedirects = 10;
   let scroller = scrollRestoration ? createScroller(base) : undefined;
-  /** The navigation that is being settled: the scroll it owes, and the loads it started that have not settled. */
-  let record: { owed?: () => void; loads: Set<object> } = { loads: new Set() };
+  /**
+   * The navigation that is being settled: whether it uses a view transition, the scroll to the top and the scroll it
+   * owes, and the loads it started that have not settled.
+   */
+  let record: {
+    transition: boolean;
+    top?: () => void;
+    owed?: () => void;
+    loads: Set<object>;
+  } = { transition: false, loads: new Set() };
   /** The outlets that wait for a lazy view. They are counted across navigations: a newer one takes over what waits. */
   const waits = new Set<object>();
+  /** The swaps that wait for the callback of a view transition, one per outlet: the newest one of the outlet. */
+  const swaps = new Map<object, () => void>();
+  /** Whether a view transition was started and its callback has not run yet. */
+  let scheduled = false;
+  /** Whether the callback of a view transition is running: a swap that happens then runs at once. */
+  let running = false;
 
   /**
    * Starts the record of a new navigation, which drops a scroll that was still waiting.
+   *
+   * @param transition - Whether the navigation swaps its views in a view transition.
    */
-  const next = () => {
-    record = { loads: new Set() };
+  const next = (transition: boolean) => {
+    record = { transition, loads: new Set() };
   };
 
   /**
@@ -304,11 +332,44 @@ export const createRouter = ({
    * Applies the scroll the current navigation owes, once every lazy view and every `load` of it has settled.
    */
   const applyScroll = () => {
-    const { owed } = record;
-    if (owed && waits.size === 0 && record.loads.size === 0) {
+    const { top, owed } = record;
+    const idle = !scheduled && waits.size === 0;
+    if (top && idle) {
+      record.top = undefined;
+      top();
+    }
+    if (owed && idle && record.loads.size === 0) {
       record.owed = undefined;
       owed();
     }
+  };
+
+  /**
+   * Starts the view transition that swaps the views that wait, unless one was started and has not called back.
+   * Inside the callback the swaps run, then the scroll to the top and the scroll the navigation owes.
+   */
+  const schedule = () => {
+    if (scheduled) return;
+    scheduled = true;
+    startTransition(
+      () => {
+        scheduled = false;
+        running = true;
+        const waiting = [...swaps.values()];
+        swaps.clear();
+        return waiting;
+      },
+      () => {
+        try {
+          const { top } = record;
+          record.top = undefined;
+          top?.();
+          applyScroll();
+        } finally {
+          running = false;
+        }
+      },
+    );
   };
 
   /**
@@ -426,13 +487,13 @@ export const createRouter = ({
    * Guards run only for a url on the page origin: they run first, and a guard may cancel the navigation or redirect it.
    *
    * @param to - An app path starting with `/` (the base is added), or a URL.
-   * @param options - Whether to replace the entry and whether to scroll to the top.
+   * @param options - Whether to replace the entry, whether to scroll to the top and whether to use a view transition.
    * @param redirects - How many redirects led here, to stop a redirect loop.
    * @returns Whether the navigation happened; `true` at once for a URL on another origin, which goes to the browser.
    */
   const go = (
     to: string,
-    { replace = false, scroll = true }: NavigateOptions,
+    { replace = false, scroll = true, viewTransition: asked = viewTransition }: NavigateOptions,
     redirects: number,
   ): Promise<boolean> => {
     const url = new URL(to.startsWith('/') ? base + to : to, window.location.href);
@@ -455,18 +516,25 @@ export const createRouter = ({
             `ecmact router: more than ${maxRedirects} redirects, the last one to "${decision}"`,
           );
         }
-        return go(decision, { replace: true, scroll }, redirects + 1);
+        return go(decision, { replace: true, scroll, viewTransition: asked }, redirects + 1);
       }
       const target = url.pathname + url.search + url.hash;
       const now = window.location.pathname + window.location.search + window.location.hash;
       const replaced = replace || target === now;
       scroller?.leave(replaced, true);
       window.history[replaced ? 'replaceState' : 'pushState'](stateOf(), '', target);
-      next();
+      next(asked && transitionsAvailable());
       synchronize();
-      if (scroll) window.scrollTo(0, 0);
-      scroller?.mark();
       owe(scroll ? url.hash : undefined);
+      /**
+       * Scrolls the window to the top, and notes where it is.
+       */
+      const top = () => {
+        if (scroll) window.scrollTo(0, 0);
+        scroller?.mark();
+      };
+      if (record.transition && (scheduled || waits.size > 0)) record.top = top;
+      else top();
       applyScroll();
       return Promise.resolve(true);
     };
@@ -478,7 +546,7 @@ export const createRouter = ({
    * Navigates to a path or URL.
    *
    * @param to - An app path starting with `/` (the base is added), or a URL.
-   * @param options - Whether to replace the entry and whether to scroll to the top.
+   * @param options - Whether to replace the entry, whether to scroll to the top and whether to use a view transition.
    * @returns Whether the navigation happened.
    */
   const navigate = (to: string, options: NavigateOptions = {}) => go(to, options, 0);
@@ -508,7 +576,7 @@ export const createRouter = ({
       }
       const to = scroller?.enter(true);
       if (decision === true) {
-        next();
+        next(viewTransition && transitionsAvailable());
         synchronize();
         owe(to);
         applyScroll();
@@ -547,15 +615,16 @@ export const createRouter = ({
       scroller?.dispose();
       scroller = undefined;
       record.owed = undefined;
+      record.top = undefined;
     },
     /**
      * Creates an anchor that navigates without a page load on plain left clicks.
      *
-     * @param props - The anchor props plus `to` and `replace`.
+     * @param props - The anchor props plus `to`, `replace` and `viewTransition`.
      * @param children - The content of the link.
      * @returns The anchor.
      */
-    link: ({ to, replace, ...props }, ...children) =>
+    link: ({ to, replace, viewTransition: asked, ...props }, ...children) =>
       tags.a(
         {
           ...props,
@@ -582,7 +651,7 @@ export const createRouter = ({
             if (event.defaultPrevented || event.altKey || !plain || !own || props.download) return;
             if (!isInternal(to, base)) return;
             event.preventDefault();
-            navigate(to, { replace });
+            navigate(to, { replace, viewTransition: asked });
           },
         } as Props<'a'>,
         ...children,
@@ -615,6 +684,7 @@ export const createRouter = ({
             let above = parent ? parent.keys : [];
             let seen = parent?.revision.peek();
             let rendered: string | undefined;
+            let first = true;
             let shownData: RouteData | undefined;
             let pendingData: RouteData | undefined;
             const wait = {};
@@ -628,6 +698,7 @@ export const createRouter = ({
               }
               if (above.some((key, index) => key !== keys[index])) {
                 token++;
+                swaps.delete(wait);
                 shownData?.leave();
                 pendingData?.dispose();
                 pendingData = undefined;
@@ -638,6 +709,8 @@ export const createRouter = ({
               const route = entry?.entry.chain[depth];
               if (key === rendered) return;
               rendered = key;
+              const animate = record.transition && (running || !first);
+              first = false;
               const view = entry ? route?.view : notFound;
               const context = untracked(() => ({
                 ...location.value,
@@ -646,6 +719,7 @@ export const createRouter = ({
               }));
               const own = ++token;
               waits.delete(wait);
+              swaps.delete(wait);
               shownData?.leave();
               pendingData?.dispose();
               const load = route?.load;
@@ -672,11 +746,22 @@ export const createRouter = ({
                 shown.value = node;
                 previous?.dispose();
               };
+              /**
+               * Hands a swap to the view transition, or runs it at once.
+               *
+               * @param swap - The swap.
+               */
+              const swapIn = (swap: () => void) => {
+                if (animate && !running) {
+                  swaps.set(wait, swap);
+                  schedule();
+                } else swap();
+              };
               if (isPromise(result)) {
                 void result.then(
                   (node) => {
                     if (own !== token) return;
-                    show(node);
+                    swapIn(() => show(node));
                     waits.delete(wait);
                     applyScroll();
                   },
@@ -693,7 +778,7 @@ export const createRouter = ({
                 );
                 waits.add(wait);
               } else {
-                show(result);
+                swapIn(() => show(result));
               }
               applyScroll();
             });
@@ -701,6 +786,7 @@ export const createRouter = ({
               stop();
               token++;
               waits.delete(wait);
+              swaps.delete(wait);
               shownData?.dispose();
               pendingData?.dispose();
             };
@@ -718,7 +804,9 @@ export const createRouter = ({
    * @param decision - The decision of the guards.
    */
   const settle = (decision: boolean | string) => {
-    if (typeof decision === 'string') void go(decision, { replace: true, scroll: false }, 1);
+    if (typeof decision === 'string') {
+      void go(decision, { replace: true, scroll: false, viewTransition: false }, 1);
+    }
   };
   if (isPromise(initial)) void initial.then(settle);
   else settle(initial);
