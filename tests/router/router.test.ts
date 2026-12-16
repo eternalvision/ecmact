@@ -23,6 +23,48 @@ const page = (text: string) => {
   return element;
 };
 
+/** The part of the Node `process` that the tests use; the test files have no Node types. */
+interface NodeEvents {
+  listeners: (name: string) => ((reason: unknown) => void)[];
+  removeAllListeners: (name: string) => void;
+  on: (name: string, listener: (reason: unknown) => void) => void;
+  off: (name: string, listener: (reason: unknown) => void) => void;
+}
+
+/**
+ * Takes over the reporting of unhandled rejections for one test, so that a rejection the test causes on purpose is
+ * collected instead of failing the run. The listener of the runner is put back by `release`.
+ *
+ * @returns The collected reasons and the function that gives the reporting back.
+ */
+const collectRejections = () => {
+  const reasons: unknown[] = [];
+  if (inject('engine') === undefined) {
+    const process = (globalThis as unknown as { process: NodeEvents }).process;
+    const saved = process.listeners('unhandledRejection');
+    process.removeAllListeners('unhandledRejection');
+    const onNode = (reason: unknown) => reasons.push(reason);
+    process.on('unhandledRejection', onNode);
+    return {
+      reasons,
+      release: () => {
+        process.off('unhandledRejection', onNode);
+        saved.forEach((listener) => process.on('unhandledRejection', listener));
+      },
+    };
+  }
+  const onBrowser = (event: PromiseRejectionEvent) => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    reasons.push(event.reason);
+  };
+  window.addEventListener('unhandledrejection', onBrowser, true);
+  return {
+    reasons,
+    release: () => window.removeEventListener('unhandledrejection', onBrowser, true),
+  };
+};
+
 const flush = () => new Promise((done) => setTimeout(done, 0));
 
 const click = (target: Element, init: MouseEventInit = {}) => {
@@ -1092,9 +1134,14 @@ describe('a view runs once per rendered route', () => {
     });
     const outlet = router.outlet();
     document.body.append(outlet);
+    const { reasons, release } = collectRejections();
     await router.navigate('/teams/a/m');
     await router.navigate('/teams/b/m');
     await flush();
+    await flush();
+    release();
+    expect(reasons).toHaveLength(1);
+    expect((reasons[0] as Error).message).toBe('chunk');
     fail = false;
     const before = calls.layout;
     await router.navigate('/teams/b/n');
@@ -1122,10 +1169,14 @@ describe('a view runs once per rendered route', () => {
     });
     const outlet = router.outlet();
     document.body.append(outlet);
+    const { reasons, release } = collectRejections();
     await router.navigate('/teams/b/m');
     await router.navigate('/teams/c/m');
     reject(new Error('chunk'));
     await flush();
+    await flush();
+    release();
+    expect(reasons).toHaveLength(1);
     const before = calls.layout;
     await router.navigate('/teams/c/n');
     expect(calls.layout).toBe(before);

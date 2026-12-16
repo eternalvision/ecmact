@@ -507,8 +507,9 @@ export const createRouter = ({
               if (isPromise(result)) {
                 void result.then(
                   (node) => own === token && show(node),
-                  () => {
+                  (error: unknown) => {
                     if (own === token) rendered = undefined;
+                    throw error;
                   },
                 );
               } else {
