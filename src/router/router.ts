@@ -219,7 +219,11 @@ export const createRouter = ({
 }: RouterOptions): Router => {
   const base = trimTrailingSlashes(rawBase);
   const flat = flattenRoutes(routes);
-  const depthContext = createContext<{ depth: number }>('ecmact:router-depth');
+  const depthContext = createContext<{
+    depth: number;
+    keys: string[];
+    revision: ReturnType<typeof signal<number>>;
+  }>('ecmact:router-depth');
   const ids = new Map<Route, number>();
   const location = signal(readLocation(base));
   let pending = 0;
@@ -271,6 +275,24 @@ export const createRouter = ({
   });
 
   const viewKey = computed(() => `${location.value.path}?${location.value.query.toString()}`);
+
+  /**
+   * Computes the keys of the rendered routes from the root down to a depth. A view runs once per key.
+   *
+   * @param entry - The matched entry, or `undefined`.
+   * @param count - How many levels to compute.
+   * @returns One key per level: the route, its own parameters, and for the last level of the chain the url. A level deeper than the chain has the key `none`; with no matching route every level has the key of the url.
+   */
+  const routeKeys = (entry: ReturnType<typeof find>, count: number) =>
+    Array.from({ length: count }, (_, depth) => {
+      const route = entry?.entry.chain[depth];
+      if (!entry || !route) return entry ? 'none' : viewKey.value;
+      if (!ids.has(route)) ids.set(route, ids.size);
+      const names = compilePattern(entry.entry.paths[depth]).names;
+      const own = names.map((name) => entry.params[name]).join('\0');
+      const last = depth === entry.entry.chain.length - 1;
+      return `${ids.get(route)}|${own}|${last ? viewKey.value : ''}`;
+    });
 
   /**
    * Navigates to a path or URL. A url whose origin is not the page origin (another site, or an opaque origin such as
@@ -428,7 +450,7 @@ export const createRouter = ({
      */
     outlet: (props = {}) => {
       let token = 0;
-      const level = { depth: 0 };
+      const level = { depth: 0, keys: [] as string[], revision: signal(0) };
       const shown = signal<Node | undefined>(undefined);
       return createFactory('RouterOutlet')(
         {
@@ -445,21 +467,24 @@ export const createRouter = ({
           mounted: (component: Component) => {
             const parent = depthContext.use(component);
             level.depth = parent ? parent.depth + 1 : 0;
+            let above = parent ? parent.keys : [];
+            let seen = parent?.revision.peek();
             let rendered: string | undefined;
             const stop = effect(() => {
               const entry = current.value;
               const { depth } = level;
-              const route = entry?.entry.chain[depth];
-              let key = `${viewKey.value}`;
-              if (entry && route) {
-                if (!ids.has(route)) ids.set(route, ids.size);
-                const names = compilePattern(entry.entry.paths[depth]).names;
-                const own = names.map((name) => entry.params[name]).join('\0');
-                const last = depth === entry.entry.chain.length - 1;
-                key = `${ids.get(route)}|${own}|${last ? viewKey.value : ''}`;
-              } else if (entry) {
-                key = 'none';
+              const keys = routeKeys(entry, depth + 1);
+              if (parent && parent.revision.value !== seen) {
+                seen = parent.revision.value;
+                above = parent.keys;
               }
+              if (above.some((key, index) => key !== keys[index])) {
+                token++;
+                return;
+              }
+              const key = keys[depth];
+              level.keys = keys;
+              const route = entry?.entry.chain[depth];
               if (key === rendered) return;
               rendered = key;
               const view = entry ? route?.view : notFound;
@@ -476,10 +501,17 @@ export const createRouter = ({
                * @param node - The view.
                */
               const show = (node: Node | undefined) => {
+                if (node === shown.peek()) level.revision.value++;
                 shown.value = node;
               };
               if (isPromise(result)) {
-                void result.then((node) => own === token && show(node));
+                void result.then(
+                  (node) => own === token && show(node),
+                  (error: unknown) => {
+                    if (own === token) rendered = undefined;
+                    throw error;
+                  },
+                );
               } else {
                 show(result);
               }

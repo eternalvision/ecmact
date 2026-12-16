@@ -23,6 +23,48 @@ const page = (text: string) => {
   return element;
 };
 
+/** The part of the Node `process` that the tests use; the test files have no Node types. */
+interface NodeEvents {
+  listeners: (name: string) => ((reason: unknown) => void)[];
+  removeAllListeners: (name: string) => void;
+  on: (name: string, listener: (reason: unknown) => void) => void;
+  off: (name: string, listener: (reason: unknown) => void) => void;
+}
+
+/**
+ * Takes over the reporting of unhandled rejections for one test, so that a rejection the test causes on purpose is
+ * collected instead of failing the run. The listener of the runner is put back by `release`.
+ *
+ * @returns The collected reasons and the function that gives the reporting back.
+ */
+const collectRejections = () => {
+  const reasons: unknown[] = [];
+  if (inject('engine') === undefined) {
+    const process = (globalThis as unknown as { process: NodeEvents }).process;
+    const saved = process.listeners('unhandledRejection');
+    process.removeAllListeners('unhandledRejection');
+    const onNode = (reason: unknown) => reasons.push(reason);
+    process.on('unhandledRejection', onNode);
+    return {
+      reasons,
+      release: () => {
+        process.off('unhandledRejection', onNode);
+        saved.forEach((listener) => process.on('unhandledRejection', listener));
+      },
+    };
+  }
+  const onBrowser = (event: PromiseRejectionEvent) => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    reasons.push(event.reason);
+  };
+  window.addEventListener('unhandledrejection', onBrowser, true);
+  return {
+    reasons,
+    release: () => window.removeEventListener('unhandledrejection', onBrowser, true),
+  };
+};
+
 const flush = () => new Promise((done) => setTimeout(done, 0));
 
 const click = (target: Element, init: MouseEventInit = {}) => {
@@ -836,5 +878,308 @@ describe('nested routes', () => {
     document.body.append(outlet);
     await router.navigate('/nowhere');
     expect(text(outlet)).toBe('missing');
+  });
+});
+
+describe('a view runs once per rendered route', () => {
+  it('calls the child and the layout once when the layout parameter changes', async () => {
+    const calls = { layout: 0, child: 0 };
+    const router = make({
+      routes: [
+        {
+          path: '/teams/:team',
+          view: () => {
+            calls.layout++;
+            return router.outlet();
+          },
+          children: [
+            {
+              path: 'm',
+              view: () => {
+                calls.child++;
+                return page('m');
+              },
+            },
+          ],
+        },
+      ],
+    });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    await router.navigate('/teams/a/m');
+    expect(calls).toEqual({ layout: 1, child: 1 });
+    await router.navigate('/teams/b/m');
+    expect(calls).toEqual({ layout: 2, child: 2 });
+  });
+
+  it('calls every view of three levels once', async () => {
+    const calls = { top: 0, middle: 0, leaf: 0 };
+    const router = make({
+      routes: [
+        {
+          path: '/a/:a',
+          view: () => {
+            calls.top++;
+            return router.outlet();
+          },
+          children: [
+            {
+              path: 'b',
+              view: () => {
+                calls.middle++;
+                return router.outlet();
+              },
+              children: [
+                {
+                  path: 'c',
+                  view: () => {
+                    calls.leaf++;
+                    return page('c');
+                  },
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    });
+    document.body.append(router.outlet());
+    await router.navigate('/a/1/b/c');
+    await router.navigate('/a/2/b/c');
+    expect(calls).toEqual({ top: 2, middle: 2, leaf: 2 });
+  });
+
+  it('calls a child once when its own layout parameter changes under a kept layout', async () => {
+    const calls = { root: 0, layout: 0, child: 0 };
+    const router = make({
+      routes: [
+        {
+          path: '/r',
+          view: () => {
+            calls.root++;
+            return router.outlet();
+          },
+          children: [
+            {
+              path: ':team',
+              view: () => {
+                calls.layout++;
+                return router.outlet();
+              },
+              children: [
+                {
+                  path: 'm',
+                  view: () => {
+                    calls.child++;
+                    return page('m');
+                  },
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    });
+    document.body.append(router.outlet());
+    await router.navigate('/r/a/m');
+    await router.navigate('/r/b/m');
+    expect(calls).toEqual({ root: 1, layout: 2, child: 2 });
+  });
+
+  it('calls only the child when a kept layout moves between two children', async () => {
+    const calls = { layout: 0, one: 0, two: 0 };
+    const router = make({
+      routes: [
+        {
+          path: '/teams/:team',
+          view: () => {
+            calls.layout++;
+            return router.outlet();
+          },
+          children: [
+            {
+              path: 'one',
+              view: () => {
+                calls.one++;
+                return page('one');
+              },
+            },
+            {
+              path: 'two',
+              view: () => {
+                calls.two++;
+                return page('two');
+              },
+            },
+          ],
+        },
+      ],
+    });
+    document.body.append(router.outlet());
+    await router.navigate('/teams/a/one');
+    await router.navigate('/teams/a/two');
+    expect(calls).toEqual({ layout: 1, one: 1, two: 1 });
+  });
+
+  it('leaves one new layout with one child and calls the child once on a later navigation', async () => {
+    const calls = { child: 0 };
+    const router = make({
+      routes: [
+        {
+          path: '/teams/:team',
+          view: ({ params }) => {
+            const layout = document.createElement('section');
+            layout.id = `team-${params.team}`;
+            layout.append(router.outlet({ id: `outlet-${params.team}` }));
+            return layout;
+          },
+          children: [
+            {
+              path: ':page',
+              view: ({ params }) => {
+                calls.child++;
+                return page(`${params.team}/${params.page}`);
+              },
+            },
+          ],
+        },
+      ],
+    });
+    document.body.append(router.outlet());
+    await router.navigate('/teams/a/m');
+    calls.child = 0;
+    await router.navigate('/teams/b/m');
+    expect(calls.child).toBe(1);
+    expect(document.querySelectorAll('section')).toHaveLength(1);
+    expect(document.querySelector('#team-a')).toBeNull();
+    expect(document.querySelector('#outlet-a')).toBeNull();
+    expect(document.querySelectorAll('#outlet-b p')).toHaveLength(1);
+    expect(document.querySelector('#outlet-b')!.textContent).toBe('b/m');
+    calls.child = 0;
+    await router.navigate('/teams/b/n');
+    expect(calls.child).toBe(1);
+    expect(document.querySelector('#outlet-b')!.textContent).toBe('b/n');
+  });
+
+  it('drops a pending view of an outlet that steps aside', async () => {
+    const pending: Record<string, (node: Node) => void> = {};
+    const lazy = (name: string) => new Promise<Node>((done) => (pending[name] = done));
+    const router = make({
+      routes: [
+        {
+          path: '/teams/:team',
+          view: ({ params }) => (params.team === 'b' ? lazy('b') : router.outlet()),
+          children: [
+            {
+              path: ':page',
+              view: ({ params }) => (params.page === 'n' ? lazy('n') : page(`${params.team}/m`)),
+            },
+          ],
+        },
+      ],
+    });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    await router.navigate('/teams/a/m');
+    await router.navigate('/teams/a/n');
+    await router.navigate('/teams/b/m');
+    pending.n(page('stale'));
+    await flush();
+    expect(outlet.textContent).toBe('a/m');
+    pending.b(router.outlet());
+    await flush();
+    expect(outlet.textContent).toBe('b/m');
+  });
+
+  it('keeps following a layout that returns the same node every time', async () => {
+    let shell: Node | undefined;
+    const router = make({
+      routes: [
+        {
+          path: '/teams/:team',
+          view: () => (shell ??= router.outlet()),
+          children: [
+            { path: ':page', view: ({ params }) => page(`${params.team}/${params.page}`) },
+          ],
+        },
+      ],
+    });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    await router.navigate('/teams/a/m');
+    expect(outlet.textContent).toBe('a/m');
+    await router.navigate('/teams/b/m');
+    expect(outlet.textContent).toBe('b/m');
+    await router.navigate('/teams/b/n');
+    expect(outlet.textContent).toBe('b/n');
+  });
+
+  it('calls a layout again after its lazy view rejected', async () => {
+    let fail = true;
+    const calls = { layout: 0 };
+    const router = make({
+      routes: [
+        {
+          path: '/teams/:team',
+          view: ({ params }) => {
+            calls.layout++;
+            if (params.team === 'b' && fail) return Promise.reject(new Error('chunk'));
+            return router.outlet();
+          },
+          children: [
+            { path: ':page', view: ({ params }) => page(`${params.team}/${params.page}`) },
+          ],
+        },
+      ],
+    });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    const { reasons, release } = collectRejections();
+    await router.navigate('/teams/a/m');
+    await router.navigate('/teams/b/m');
+    await flush();
+    await flush();
+    release();
+    expect(reasons).toHaveLength(1);
+    expect((reasons[0] as Error).message).toBe('chunk');
+    fail = false;
+    const before = calls.layout;
+    await router.navigate('/teams/b/n');
+    await flush();
+    expect(calls.layout).toBe(before + 1);
+    expect(outlet.textContent).toBe('b/n');
+  });
+  it('ignores the rejection of a lazy layout that a later navigation replaced', async () => {
+    let reject: (error: Error) => void = () => {};
+    const calls = { layout: 0 };
+    const router = make({
+      routes: [
+        {
+          path: '/teams/:team',
+          view: ({ params }) => {
+            calls.layout++;
+            if (params.team === 'b') return new Promise<Node>((_, no) => (reject = no));
+            return router.outlet();
+          },
+          children: [
+            { path: ':page', view: ({ params }) => page(`${params.team}/${params.page}`) },
+          ],
+        },
+      ],
+    });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    const { reasons, release } = collectRejections();
+    await router.navigate('/teams/b/m');
+    await router.navigate('/teams/c/m');
+    reject(new Error('chunk'));
+    await flush();
+    await flush();
+    release();
+    expect(reasons).toHaveLength(1);
+    const before = calls.layout;
+    await router.navigate('/teams/c/n');
+    expect(calls.layout).toBe(before);
+    expect(outlet.textContent).toBe('c/n');
   });
 });
