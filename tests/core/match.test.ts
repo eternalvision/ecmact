@@ -93,18 +93,41 @@ describe('match', () => {
   it('stops with its parent and resumes with it, keeping the same nodes (PAC-11)', async () => {
     const key = signal<'a' | 'b'>('a');
     const text = signal('x');
-    const host = em.MatchHost(
-      match(key, { a: () => tags.p(() => text.value), b: () => tags.p('b') }),
-    );
+    const a = vi.fn(() => tags.p(() => text.value));
+    const host = em.MatchHost(match(key, { a, b: () => tags.i('b') }));
     document.body.append(host);
     const paragraph = host.shadowRoot?.querySelector('p');
     host.remove();
     await Promise.resolve();
+    key.value = 'b';
+    key.value = 'a';
     text.value = 'y';
+    expect(a).toHaveBeenCalledTimes(1);
     expect(paragraph?.textContent).toBe('x');
     document.body.append(host);
+    expect(a).toHaveBeenCalledTimes(1);
     expect(host.shadowRoot?.querySelector('p')).toBe(paragraph);
     expect(paragraph?.textContent).toBe('y');
+  });
+
+  it('shows the case of the new key after it comes back (PAC-11)', async () => {
+    const key = signal<'a' | 'b'>('a');
+    const host = em.MatchHost(match(key, { a: () => tags.p('a'), b: () => tags.i('b') }));
+    document.body.append(host);
+    host.remove();
+    await Promise.resolve();
+    key.value = 'b';
+    document.body.append(host);
+    expect(host.shadowRoot?.innerHTML.replaceAll('<!---->', '')).toBe('<i>b</i>');
+  });
+
+  it('treats an own case whose value is undefined as no case', () => {
+    const key = signal<string>('a');
+    const cases: { a?: () => Node; b: () => Node } = { a: undefined, b: () => tags.b('b') };
+    const host = tags.div(match(key, cases, () => tags.u('other')));
+    expect(html(host)).toBe('<u>other</u>');
+    key.value = 'b';
+    expect(html(host)).toBe('<b>b</b>');
   });
 
   it('surfaces an error of a case and of a fallback, as a reactive child function does (W08)', () => {

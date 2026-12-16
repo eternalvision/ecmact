@@ -38,8 +38,7 @@ export const match: {
   cases: Readonly<Partial<Record<K, () => Child>>>,
   fallback?: () => Child,
 ): DocumentFragment =>
-  slot(value, (key) =>
-    Object.hasOwn(cases, key)
-      ? { id: String(key), build: cases[key] }
-      : { id: other, build: fallback },
-  );
+  slot(value, (key) => {
+    const build = Object.hasOwn(cases, key) ? cases[key] : undefined;
+    return build ? { id: String(key), build } : { id: other, build: fallback };
+  });
