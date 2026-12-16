@@ -6,6 +6,7 @@ import { createRouteData, type RouteData } from '@em/router/data';
 import { flattenRoutes } from '@em/router/flatten';
 import { runGuards } from '@em/router/guards';
 import { compilePattern, matchPath } from '@em/router/match';
+import { createScroller, type Position } from '@em/router/scroll';
 import { computed, effect, signal, untracked, type ReadonlySignal } from '@em/signals/signals';
 import { tags } from '@em/core/tags';
 import type { Child, ComponentProps, Props } from '@em/types';
@@ -117,6 +118,11 @@ export interface RouterOptions {
   notFound?: View;
   /** Runs before every navigation to a URL on the page origin, including the first one and back and forward. */
   beforeEach?: Guard;
+  /**
+   * Restores the scroll position of the window on back, forward and reload, and scrolls to the element of a hash.
+   * It keeps a key in `history.state` and sets `history.scrollRestoration` to `'manual'`. Defaults to `false`.
+   */
+  scrollRestoration?: boolean;
 }
 
 /** Options for `navigate`. */
@@ -174,7 +180,7 @@ export interface Router {
    * @returns The outlet component.
    */
   outlet(props?: OutletProps): Component;
-  /** Stops listening to `popstate`. */
+  /** Stops listening to `popstate`, and with `scrollRestoration` to `scroll` and `pagehide`, and puts the mode of scroll restoration back. */
   dispose(): void;
 }
 
@@ -251,6 +257,7 @@ export const createRouter = ({
   base: rawBase = '',
   notFound,
   beforeEach,
+  scrollRestoration = false,
 }: RouterOptions): Router => {
   const base = trimTrailingSlashes(rawBase);
   const flat = flattenRoutes(routes);
@@ -263,6 +270,89 @@ export const createRouter = ({
   const location = signal(readLocation(base));
   let pending = 0;
   const maxRedirects = 10;
+  let scroller = scrollRestoration ? createScroller(base) : undefined;
+  /** The navigation that is being settled: the scroll it owes, and the loads it started that have not settled. */
+  let record: { owed?: () => void; loads: Set<object> } = { loads: new Set() };
+  /** The outlets that wait for a lazy view. They are counted across navigations: a newer one takes over what waits. */
+  const waits = new Set<object>();
+
+  /**
+   * Starts the record of a new navigation, which drops a scroll that was still waiting.
+   */
+  const next = () => {
+    record = { loads: new Set() };
+  };
+
+  /**
+   * Makes the current navigation owe a scroll.
+   *
+   * @param to - A position or a hash, or nothing.
+   */
+  const owe = (to: Position | string | undefined) => {
+    const active = scroller;
+    if (active && to) {
+      /**
+       * Scrolls to what the navigation owes.
+       *
+       * @returns Nothing.
+       */
+      record.owed = () => active.place(to);
+    }
+  };
+
+  /**
+   * Applies the scroll the current navigation owes, once every lazy view and every `load` of it has settled.
+   */
+  const applyScroll = () => {
+    const { owed } = record;
+    if (owed && waits.size === 0 && record.loads.size === 0) {
+      record.owed = undefined;
+      owed();
+    }
+  };
+
+  /**
+   * Makes the state of an entry that the router writes.
+   *
+   * @returns The state with a key when scroll restoration is on, `null` otherwise.
+   */
+  const stateOf = () => (scroller ? scroller.fresh() : null);
+  owe(scroller?.enter(false));
+
+  /**
+   * Wraps a `load` so that the current navigation waits for it to settle once, with a result or an error.
+   *
+   * @param load - The `load` of a route.
+   * @returns A function that calls it and keeps the record informed.
+   */
+  const counted = (load: (context: LoadContext) => unknown) => {
+    const marker = {};
+    const { loads } = record;
+    loads.add(marker);
+    /**
+     * Marks the first run of the load as settled.
+     */
+    const settled = () => {
+      loads.delete(marker);
+      applyScroll();
+    };
+    return (context: LoadContext) => {
+      let result: unknown;
+      try {
+        result = load(context);
+      } catch (error) {
+        settled();
+        throw error;
+      }
+      if (!isPromise(result)) {
+        settled();
+        return result;
+      }
+      const adopted = Promise.resolve(result);
+      void adopted.then(settled, settled);
+      return adopted;
+    };
+  };
 
   /**
    * Finds the route that matches a path.
@@ -369,9 +459,15 @@ export const createRouter = ({
       }
       const target = url.pathname + url.search + url.hash;
       const now = window.location.pathname + window.location.search + window.location.hash;
-      window.history[replace || target === now ? 'replaceState' : 'pushState'](null, '', target);
+      const replaced = replace || target === now;
+      scroller?.leave(replaced, true);
+      window.history[replaced ? 'replaceState' : 'pushState'](stateOf(), '', target);
+      next();
       synchronize();
       if (scroll) window.scrollTo(0, 0);
+      scroller?.mark();
+      owe(scroll ? url.hash : undefined);
+      applyScroll();
       return Promise.resolve(true);
     };
     const decision = check(toLocation(url, base));
@@ -392,6 +488,7 @@ export const createRouter = ({
    */
   const onPopState = () => {
     const id = ++pending;
+    scroller?.leave(false, false);
     /**
      * Applies the decision of the guards.
      *
@@ -399,12 +496,22 @@ export const createRouter = ({
      */
     const decide = (decision: boolean | string) => {
       if (id !== pending) return;
-      if (decision === true) {
-        synchronize();
-      } else if (decision === false) {
+      if (decision === false) {
         const { path, query, hash } = location.value;
         const search = query.toString();
-        window.history.replaceState(null, '', `${base}${path}${search && `?${search}`}${hash}`);
+        window.history.replaceState(
+          stateOf(),
+          '',
+          `${base}${path}${search && `?${search}`}${hash}`,
+        );
+        return;
+      }
+      const to = scroller?.enter(true);
+      if (decision === true) {
+        next();
+        synchronize();
+        owe(to);
+        applyScroll();
       } else {
         void go(decision, { replace: true }, 1);
       }
@@ -437,6 +544,9 @@ export const createRouter = ({
      */
     dispose: () => {
       window.removeEventListener('popstate', onPopState);
+      scroller?.dispose();
+      scroller = undefined;
+      record.owed = undefined;
     },
     /**
      * Creates an anchor that navigates without a page load on plain left clicks.
@@ -507,6 +617,7 @@ export const createRouter = ({
             let rendered: string | undefined;
             let shownData: RouteData | undefined;
             let pendingData: RouteData | undefined;
+            const wait = {};
             const stop = effect(() => {
               const entry = current.value;
               const { depth } = level;
@@ -534,10 +645,11 @@ export const createRouter = ({
                 router,
               }));
               const own = ++token;
+              waits.delete(wait);
               shownData?.leave();
               pendingData?.dispose();
               const load = route?.load;
-              pendingData = load && createRouteData(load, context);
+              pendingData = load && createRouteData(scroller ? counted(load) : load, context);
               const given = pendingData ? { ...context, data: pendingData.facade } : context;
               let result: Node | Promise<Node> | undefined;
               try {
@@ -562,23 +674,33 @@ export const createRouter = ({
               };
               if (isPromise(result)) {
                 void result.then(
-                  (node) => own === token && show(node),
+                  (node) => {
+                    if (own !== token) return;
+                    show(node);
+                    waits.delete(wait);
+                    applyScroll();
+                  },
                   (error: unknown) => {
                     if (own === token) {
                       rendered = undefined;
                       pendingData?.dispose();
                       pendingData = undefined;
+                      waits.delete(wait);
+                      applyScroll();
                     }
                     throw error;
                   },
                 );
+                waits.add(wait);
               } else {
                 show(result);
               }
+              applyScroll();
             });
             return () => {
               stop();
               token++;
+              waits.delete(wait);
               shownData?.dispose();
               pendingData?.dispose();
             };

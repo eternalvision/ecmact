@@ -5,6 +5,7 @@ import {
   pageDocument,
   pageHTMLElement,
   pageLocation,
+  pageSessionStorage,
   pageTrustedTypes,
   type PageTrustedTypes,
 } from '@em/utils/env';
@@ -70,5 +71,33 @@ describe('pageTrustedTypes', () => {
     vi.unstubAllGlobals();
     const real = (globalThis as { trustedTypes?: PageTrustedTypes }).trustedTypes;
     expect(pageTrustedTypes()).toBe(real);
+  });
+});
+
+describe('pageSessionStorage', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('returns the sessionStorage of the page', () => {
+    const storage = { getItem: () => null, setItem: () => undefined };
+    vi.stubGlobal('sessionStorage', storage);
+    expect(pageSessionStorage()).toBe(storage);
+  });
+
+  it('returns undefined where the page has none', () => {
+    vi.stubGlobal('sessionStorage', undefined);
+    expect(pageSessionStorage()).toBeUndefined();
+  });
+
+  it('returns undefined where reading the global throws', () => {
+    vi.spyOn(globalThis, 'sessionStorage', 'get').mockImplementation(() => {
+      throw new DOMException('blocked', 'SecurityError');
+    });
+    try {
+      expect(pageSessionStorage()).toBeUndefined();
+    } finally {
+      vi.restoreAllMocks();
+    }
   });
 });

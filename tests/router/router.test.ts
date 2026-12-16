@@ -24,7 +24,7 @@ import {
   type RouterOptions,
 } from '@em/router/router';
 import { signal } from '@em/signals/signals';
-import { leavePage } from '@em/utils/env';
+import { leavePage, pageSessionStorage } from '@em/utils/env';
 
 vi.mock('@em/utils/env', { spy: true });
 
@@ -96,7 +96,7 @@ const click = (target: Element, init: MouseEventInit = {}) => {
 };
 
 /** WebKit throws after 100 calls of `pushState` and `replaceState` by one page in 10 seconds. */
-const historyLimit = { calls: 90, span: 10_000 };
+const historyLimit = { calls: 60, span: 10_000 };
 /** The times of the history calls of this file, for the limit of WebKit. */
 const historyCalls: number[] = [];
 let pushState: MockInstance<History['pushState']>;
@@ -2003,5 +2003,704 @@ describe('route data', () => {
     await router.navigate('/nowhere');
     expect(seen.length).toBeGreaterThan(2);
     expect(seen.every((has) => has === false)).toBe(true);
+  });
+});
+
+describe('scroll restoration', () => {
+  let scrollTo: MockInstance<Window['scrollTo']>;
+
+  /** Makes the window report a position. */
+  const at = (x: number, y: number) => {
+    vi.spyOn(window, 'scrollX', 'get').mockReturnValue(x);
+    vi.spyOn(window, 'scrollY', 'get').mockReturnValue(y);
+  };
+
+  /** The key of the current entry. */
+  const keyOfEntry = () => (history.state as { ecmact?: string } | null)?.ecmact;
+
+  /** Moves to an entry the way the browser does for back and forward: the address and the state change, then `popstate`. */
+  const traverse = (to: string, state: unknown) => {
+    window.history.replaceState(state, '', to);
+    window.dispatchEvent(new PopStateEvent('popstate', { state }));
+  };
+
+  /** Starts a router with scroll restoration on an address. */
+  const startOn = (
+    path: string,
+    options: Omit<RouterOptions, 'scrollRestoration'>,
+    state: unknown = null,
+  ) => {
+    window.history.replaceState(state, '', path);
+    const router = make({ ...options, scrollRestoration: true });
+    return { router, first: history.state as unknown };
+  };
+
+  const routes: Route[] = [
+    { path: '/', view: () => page('home') },
+    { path: '/b', view: () => page('b') },
+    { path: '/c', view: () => page('c') },
+  ];
+
+  let startedMode: ScrollRestoration = 'auto';
+
+  beforeEach(() => {
+    startedMode = history.scrollRestoration;
+    history.scrollRestoration = 'auto';
+    window.history.replaceState(null, '', '/');
+    scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+    const values = new Map<string, string>();
+    vi.mocked(pageSessionStorage).mockReturnValue({
+      getItem: (name) => values.get(name) ?? null,
+      setItem: (name, value) => void values.set(name, value),
+    });
+  });
+
+  afterEach(() => {
+    created.splice(0).forEach((router) => router.dispose());
+    history.scrollRestoration = startedMode;
+    window.history.replaceState(null, '', '/');
+  });
+
+  describe('without the option', () => {
+    it('touches no state, no mode and no storage, and scrolls a hash to the top (3.1)', async () => {
+      history.scrollRestoration = 'auto';
+      const router = make({ routes });
+      const element = document.createElement('div');
+      element.id = 'install';
+      document.body.append(element);
+      const into = vi.spyOn(element, 'scrollIntoView').mockImplementation(() => undefined);
+      await router.navigate('/b#install');
+      expect(history.state).toBeNull();
+      expect(history.scrollRestoration).toBe('auto');
+      expect(scrollTo).toHaveBeenCalledWith(0, 0);
+      expect(into).not.toHaveBeenCalled();
+      traverse('/', null);
+      window.dispatchEvent(new Event('pagehide'));
+      expect(history.state).toBeNull();
+      expect(pageSessionStorage).not.toHaveBeenCalled();
+    });
+
+    it('adds no listener to the window but popstate, and removes only that one', () => {
+      const add = vi.spyOn(window, 'addEventListener');
+      const remove = vi.spyOn(window, 'removeEventListener');
+      const router = make({ routes });
+      const names = add.mock.calls.map(([name]) => name);
+      expect(names).toEqual(['popstate']);
+      router.dispose();
+      expect(remove.mock.calls.map(([name]) => name)).toEqual(['popstate']);
+    });
+
+    it('rewrites a cancelled back with the state null', () => {
+      make({ routes, beforeEach: (to) => to.path !== '/b' });
+      traverse('/b', { theirs: 1 });
+      expect(history.state).toBeNull();
+    });
+  });
+
+  describe('keys and modes', () => {
+    it('sets the mode to manual and gives the first entry a key, keeping the state of another script', () => {
+      window.history.replaceState({ theirs: 1 }, '');
+      make({ routes, scrollRestoration: true });
+      expect(history.scrollRestoration).toBe('manual');
+      expect(history.state).toEqual({ theirs: 1, ecmact: expect.any(String) });
+    });
+
+    it('puts the mode back on dispose, and removes the listeners', () => {
+      const remove = vi.spyOn(window, 'removeEventListener');
+      const router = make({ routes, scrollRestoration: true });
+      router.dispose();
+      expect(history.scrollRestoration).toBe('auto');
+      expect(remove.mock.calls.map(([name]) => name).sort()).toEqual([
+        'pagehide',
+        'popstate',
+        'scroll',
+      ]);
+    });
+
+    it('leaves an entry whose state is a string alone: no key, no scroll', () => {
+      const { router } = startOn('/', { routes }, 'text');
+      expect(history.state).toBe('text');
+      at(0, 300);
+      scrollTo.mockClear();
+      return router.navigate('/b').then(() => {
+        traverse('/', 'text');
+        expect(history.state).toBe('text');
+        expect(scrollTo).not.toHaveBeenCalledWith(0, 300);
+        expect(scrollTo).toHaveBeenCalledTimes(1);
+      });
+    });
+
+    it('gives every entry it writes a key of its own: push, replace, redirect and a cancelled back', async () => {
+      const router = make({
+        routes,
+        scrollRestoration: true,
+        beforeEach: (to) => (to.path === '/c' ? '/b' : to.path === '/d' ? false : undefined),
+      });
+      const keys = [keyOfEntry()];
+      await router.navigate('/b');
+      keys.push(keyOfEntry());
+      await router.navigate('/b?x=1', { replace: true });
+      keys.push(keyOfEntry());
+      await router.navigate('/c');
+      keys.push(keyOfEntry());
+      traverse('/d', { ecmact: 'other' });
+      keys.push(keyOfEntry());
+      expect(keys.every((key) => typeof key === 'string')).toBe(true);
+      expect(new Set(keys).size).toBe(keys.length);
+      expect(window.location.pathname).toBe('/b');
+    });
+  });
+
+  describe('back and forward', () => {
+    it('restores the position of the entry, and forward the one of the other', async () => {
+      const { router, first } = startOn('/', { routes });
+      at(0, 800);
+      await router.navigate('/b');
+      const second = history.state;
+      expect(scrollTo).toHaveBeenLastCalledWith(0, 0);
+      at(0, 300);
+      window.dispatchEvent(new Event('scroll'));
+      scrollTo.mockClear();
+      traverse('/', first);
+      expect(scrollTo).toHaveBeenCalledWith(0, 800);
+      at(0, 800);
+      traverse('/b', second);
+      expect(scrollTo).toHaveBeenLastCalledWith(0, 300);
+    });
+
+    it('sends an entry with a key and no position to the top', () => {
+      startOn('/', { routes });
+      traverse('/b', { ecmact: 'never-seen' });
+      expect(scrollTo).toHaveBeenCalledWith(0, 0);
+    });
+
+    it('does not scroll for an entry without a key, and gives it one and the manual mode', () => {
+      startOn('/', { routes });
+      history.scrollRestoration = 'auto';
+      traverse('/#target', null);
+      expect(scrollTo).not.toHaveBeenCalled();
+      expect(history.state).toEqual({ ecmact: expect.any(String) });
+      expect(history.scrollRestoration).toBe('manual');
+    });
+
+    it('remembers the position before the browser followed an anchor, and brings it back', () => {
+      const { first } = startOn('/', { routes });
+      at(0, 200);
+      window.dispatchEvent(new Event('scroll'));
+      at(0, 900);
+      traverse('/#target', null);
+      const anchor = history.state;
+      traverse('/', first);
+      expect(scrollTo).toHaveBeenCalledWith(0, 200);
+      expect(anchor).toEqual({ ecmact: expect.any(String) });
+    });
+
+    it('applies the position in the same task as the commit when nothing is pending, with or without an outlet', () => {
+      const withLayout: Route[] = [
+        ...routes,
+        {
+          path: '/lay',
+          view: () => page('layout'),
+          children: [{ path: 'x', view: () => page('x') }],
+        },
+      ];
+      const cases: [string, Route[], boolean][] = [
+        ['/', routes, false],
+        ['/lay/x', withLayout, true],
+        ['/nowhere', routes, true],
+      ];
+      for (const [path, list, outlet] of cases) {
+        scrollTo.mockClear();
+        const { router, first } = startOn(path, { routes: list });
+        if (outlet) document.body.append(router.outlet());
+        at(0, 800);
+        router.navigate('/b', { scroll: false });
+        scrollTo.mockClear();
+        traverse(path, first);
+        expect(scrollTo).toHaveBeenCalledWith(0, 800);
+        document.body.replaceChildren();
+        router.dispose();
+        window.history.replaceState(null, '', '/');
+      }
+    });
+
+    it('waits for a lazy view, and applies the position after it is shown', async () => {
+      const lazy = deferred<Node>();
+      const { router, first } = startOn('/', {
+        routes: [{ path: '/', view: () => lazy.promise }, ...routes.slice(1)],
+      });
+      const outlet = router.outlet();
+      document.body.append(outlet);
+      lazy.resolve(page('lazy'));
+      await flush();
+      at(0, 800);
+      await router.navigate('/b');
+      scrollTo.mockClear();
+      const again = deferred<Node>();
+      lazy.promise = again.promise;
+      traverse('/', first);
+      expect(scrollTo).not.toHaveBeenCalled();
+      again.resolve(page('lazy again'));
+      await flush();
+      expect(outlet.textContent).toBe('lazy again');
+      expect(scrollTo).toHaveBeenCalledTimes(1);
+      expect(scrollTo).toHaveBeenCalledWith(0, 800);
+    });
+
+    it('waits for a load that settles once, and applies the position then', async () => {
+      const pending = deferred<string>();
+      let slow = false;
+      const { router, first } = startOn('/', {
+        routes: [
+          defineRoute({
+            path: '/',
+            load: () => (slow ? pending.promise : 'now'),
+            view: ({ data }) => status(data),
+          }),
+          ...routes.slice(1),
+        ],
+      });
+      document.body.append(router.outlet());
+      at(0, 800);
+      await router.navigate('/b');
+      slow = true;
+      scrollTo.mockClear();
+      traverse('/', first);
+      await flush();
+      expect(scrollTo).not.toHaveBeenCalled();
+      pending.resolve('later');
+      await flush();
+      expect(scrollTo).toHaveBeenCalledTimes(1);
+      expect(scrollTo).toHaveBeenCalledWith(0, 800);
+    });
+
+    it('applies the position after a load that rejects, or throws', async () => {
+      for (const fail of [
+        () => Promise.reject(new Error('no')),
+        () => {
+          throw new Error('no');
+        },
+      ]) {
+        const collected = collectRejections();
+        let broken = false;
+        const { router, first } = startOn('/', {
+          routes: [
+            defineRoute({
+              path: '/',
+              load: () => (broken ? fail() : 'fine'),
+              view: ({ data }) => status(data),
+            }),
+            ...routes.slice(1),
+          ],
+        });
+        document.body.append(router.outlet());
+        at(0, 800);
+        await router.navigate('/b');
+        broken = true;
+        scrollTo.mockClear();
+        traverse('/', first);
+        await flush();
+        expect(scrollTo).toHaveBeenCalledWith(0, 800);
+        collected.release();
+        document.body.replaceChildren();
+        router.dispose();
+        window.history.replaceState(null, '', '/');
+      }
+    });
+
+    it('never applies the old position when a newer navigation comes while a load is pending', async () => {
+      const pending = deferred<string>();
+      let slow = false;
+      const { router, first } = startOn('/', {
+        routes: [
+          defineRoute({
+            path: '/',
+            load: () => (slow ? pending.promise : 'now'),
+            view: ({ data }) => status(data),
+          }),
+          ...routes.slice(1),
+        ],
+      });
+      document.body.append(router.outlet());
+      at(0, 800);
+      await router.navigate('/b');
+      slow = true;
+      scrollTo.mockClear();
+      traverse('/', first);
+      await router.navigate('/c');
+      scrollTo.mockClear();
+      pending.resolve('late');
+      await flush();
+      expect(scrollTo).not.toHaveBeenCalled();
+    });
+
+    it('applies the position only after a lazy layout and its child are shown (PAC-23)', async () => {
+      let gate = deferred<void>();
+      gate.resolve();
+      const { router, first } = startOn('/l/b', {
+        routes: [
+          {
+            path: '/l',
+            view: () =>
+              gate.promise.then(() => {
+                const layout = document.createElement('section');
+                layout.append(router.outlet());
+                return layout;
+              }),
+            children: [
+              { path: 'a', view: () => page('a') },
+              { path: 'b', view: () => page('b') },
+            ],
+          },
+          ...routes,
+        ],
+      });
+      const outlet = router.outlet();
+      document.body.append(outlet);
+      await flush();
+      at(0, 500);
+      await router.navigate('/l/a');
+      const second = history.state;
+      at(0, 100);
+      await router.navigate('/c');
+      gate = deferred<void>();
+      const seen: (string | null)[] = [];
+      scrollTo.mockClear();
+      scrollTo.mockImplementation(() => void seen.push(outlet.textContent));
+      traverse('/l/a', second);
+      traverse('/l/b', first);
+      await flush();
+      expect(seen).toEqual([]);
+      gate.resolve();
+      await flush();
+      expect(outlet.textContent).toBe('b');
+      expect(scrollTo).toHaveBeenCalledTimes(1);
+      expect(scrollTo).toHaveBeenCalledWith(0, 500);
+      expect(seen).toEqual(['b']);
+    });
+  });
+
+  describe('a navigation that adds an entry', () => {
+    it('scrolls the element of the hash into view, also for an id that is percent-encoded', async () => {
+      const router = make({ routes, scrollRestoration: true });
+      document.body.append(router.outlet());
+      const element = document.createElement('div');
+      element.id = 'a b';
+      document.body.append(element);
+      const into = vi.spyOn(element, 'scrollIntoView').mockImplementation(() => undefined);
+      await router.navigate('/b#a%20b');
+      expect(into).toHaveBeenCalledTimes(1);
+      expect(scrollTo).toHaveBeenCalledWith(0, 0);
+    });
+
+    it('goes to the top for a hash without an element and for an empty hash, and nowhere for scroll false', async () => {
+      const router = make({ routes, scrollRestoration: true });
+      await router.navigate('/b#missing');
+      await router.navigate('/c#');
+      expect(scrollTo).toHaveBeenCalledTimes(2);
+      expect(scrollTo).toHaveBeenNthCalledWith(1, 0, 0);
+      const element = document.createElement('div');
+      element.id = 'here';
+      document.body.append(element);
+      const into = vi.spyOn(element, 'scrollIntoView').mockImplementation(() => undefined);
+      await router.navigate('/b#here', { scroll: false });
+      expect(into).not.toHaveBeenCalled();
+      expect(scrollTo).toHaveBeenCalledTimes(2);
+    });
+
+    it('waits for the view before it scrolls to the hash element', async () => {
+      const lazy = deferred<Node>();
+      const router = make({
+        routes: [...routes, { path: '/lazy', view: () => lazy.promise }],
+        scrollRestoration: true,
+      });
+      document.body.append(router.outlet());
+      const element = document.createElement('div');
+      element.id = 'later';
+      const into = vi.spyOn(element, 'scrollIntoView').mockImplementation(() => undefined);
+      await router.navigate('/lazy#later');
+      expect(into).not.toHaveBeenCalled();
+      lazy.resolve(element);
+      await flush();
+      expect(into).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe('guards', () => {
+    it('leaves the window where it is when back is cancelled, and gives the entry a key that no other has', async () => {
+      const { router, first } = startOn('/', {
+        routes,
+        beforeEach: (to) => to.path !== '/b',
+      });
+      await router.navigate('/c');
+      const second = history.state as { ecmact: string };
+      scrollTo.mockClear();
+      traverse('/b', { ecmact: 'asked-for' });
+      expect(scrollTo).not.toHaveBeenCalled();
+      expect(window.location.pathname).toBe('/c');
+      const now = keyOfEntry();
+      expect([(first as { ecmact: string }).ecmact, second.ecmact, 'asked-for']).not.toContain(now);
+      expect(typeof now).toBe('string');
+    });
+
+    it('goes to the top or the hash element for a redirect on back, not to the position asked for', async () => {
+      let redirect = false;
+      const { router, first } = startOn('/', {
+        routes,
+        beforeEach: (to) => (redirect && to.path === '/' ? '/c' : undefined),
+      });
+      await router.navigate('/b');
+      scrollTo.mockClear();
+      at(0, 800);
+      redirect = true;
+      traverse('/', first);
+      expect(window.location.pathname).toBe('/c');
+      expect(scrollTo).toHaveBeenCalledWith(0, 0);
+      expect(scrollTo).not.toHaveBeenCalledWith(0, 800);
+    });
+  });
+
+  describe('settling, two routers and dispose', () => {
+    const never = () => new Promise<Node>(() => undefined);
+
+    it('adopts a thenable load once, with the option on and off', async () => {
+      for (const option of [true, false]) {
+        const then = vi.fn((resolve: (value: string) => void) => resolve('x'));
+        window.history.replaceState(null, '', '/');
+        const router = make({
+          routes: [
+            defineRoute({
+              path: '/',
+              load: () => ({ then }) as unknown as string,
+              view: () => page('a'),
+            }),
+          ],
+          scrollRestoration: option,
+        });
+        document.body.append(router.outlet());
+        await flush();
+        expect(then).toHaveBeenCalledTimes(1);
+        router.dispose();
+        document.body.replaceChildren();
+      }
+    });
+
+    it('lets two routers of one page share the entry: Back ends at the position of the first', async () => {
+      const { router, first } = startOn('/', { routes });
+      make({ routes, scrollRestoration: true });
+      at(0, 800);
+      await router.navigate('/b');
+      scrollTo.mockClear();
+      traverse('/', first);
+      expect(scrollTo.mock.calls).toEqual([
+        [0, 800],
+        [0, 800],
+      ]);
+    });
+
+    it('stops waiting for a lazy view that a newer navigation replaced with a sync one', async () => {
+      const { router, first } = startOn('/', {
+        routes: [...routes, { path: '/lazy', view: never }],
+      });
+      document.body.append(router.outlet());
+      at(0, 800);
+      await router.navigate('/lazy');
+      await router.navigate('/b');
+      scrollTo.mockClear();
+      traverse('/', first);
+      expect(scrollTo).toHaveBeenCalledWith(0, 800);
+    });
+
+    it('stops waiting for the lazy child of an outlet that steps aside, and of one that is removed', async () => {
+      const shared = document.createElement('section');
+      const holder: { router?: Router } = {};
+      const layout = () => {
+        if (!shared.firstChild) shared.append(holder.router!.outlet());
+        return shared;
+      };
+      const { router } = startOn('/', {
+        routes: [
+          ...routes,
+          { path: '/l1', view: layout, children: [{ path: 'a', view: never }] },
+          { path: '/l2', view: layout, children: [{ path: 'b', view: () => page('b') }] },
+        ],
+      });
+      holder.router = router;
+      const outlet = router.outlet();
+      document.body.append(outlet);
+      await router.navigate('/l1/a');
+      await router.navigate('/l2/b');
+      const element = document.createElement('div');
+      element.id = 'h';
+      document.body.append(element);
+      const into = vi.spyOn(element, 'scrollIntoView').mockImplementation(() => undefined);
+      await router.navigate('/l2/b#h');
+      expect(into).toHaveBeenCalledTimes(1);
+    });
+
+    it('stops waiting for a lazy view whose outlet is removed', async () => {
+      const { router, first } = startOn('/', {
+        routes: [...routes, { path: '/lazy', view: never }],
+      });
+      const outlet = router.outlet();
+      document.body.append(outlet);
+      at(0, 800);
+      await router.navigate('/lazy');
+      outlet.remove();
+      scrollTo.mockClear();
+      traverse('/', first);
+      expect(scrollTo).toHaveBeenCalledWith(0, 800);
+    });
+
+    it('applies the position after a lazy view that rejects', async () => {
+      const failing = deferred<Node>();
+      const collected = collectRejections();
+      try {
+        let broken = false;
+        const { router, first } = startOn('/', {
+          routes: [
+            { path: '/', view: () => (broken ? failing.promise : page('home')) },
+            ...routes.slice(1),
+          ],
+        });
+        document.body.append(router.outlet());
+        at(0, 800);
+        await router.navigate('/b');
+        broken = true;
+        scrollTo.mockClear();
+        traverse('/', first);
+        expect(scrollTo).not.toHaveBeenCalled();
+        failing.reject(new Error('no'));
+        await flush();
+        expect(scrollTo).toHaveBeenCalledWith(0, 800);
+      } finally {
+        collected.release();
+      }
+    });
+
+    it('drops the position that waits when Back reaches an entry without a key', async () => {
+      const lazy = deferred<Node>();
+      let slow = false;
+      const { router, first } = startOn('/', {
+        routes: [
+          { path: '/', view: () => (slow ? lazy.promise : page('home')) },
+          ...routes.slice(1),
+        ],
+      });
+      document.body.append(router.outlet());
+      at(0, 800);
+      await router.navigate('/b');
+      slow = true;
+      traverse('/', first);
+      scrollTo.mockClear();
+      traverse('/#anchor', null);
+      lazy.resolve(page('late'));
+      await flush();
+      expect(scrollTo).not.toHaveBeenCalled();
+    });
+
+    it('does not remember the previous page for the new entry when Back comes before the next frame', async () => {
+      const { router, first } = startOn('/', { routes });
+      scrollTo.mockImplementation((x, y) => at(Number(x), Number(y)));
+      at(0, 800);
+      window.dispatchEvent(new Event('scroll'));
+      await router.navigate('/b');
+      const second = history.state;
+      traverse('/', first);
+      scrollTo.mockClear();
+      traverse('/b', second);
+      expect(scrollTo).toHaveBeenCalledWith(0, 0);
+    });
+
+    it('puts the mode back to what the page had, also when that was manual', () => {
+      history.scrollRestoration = 'manual';
+      const router = make({ routes, scrollRestoration: true });
+      router.dispose();
+      expect(history.scrollRestoration).toBe('manual');
+    });
+
+    it('applies no scroll that was owed when it is disposed, and writes no key afterwards', async () => {
+      const lazy = deferred<Node>();
+      let slow = false;
+      const { router, first } = startOn('/', {
+        routes: [
+          { path: '/', view: () => (slow ? lazy.promise : page('home')) },
+          ...routes.slice(1),
+        ],
+      });
+      document.body.append(router.outlet());
+      at(0, 800);
+      await router.navigate('/b');
+      slow = true;
+      traverse('/', first);
+      scrollTo.mockClear();
+      router.dispose();
+      lazy.resolve(page('late'));
+      await flush();
+      expect(scrollTo).not.toHaveBeenCalled();
+      await router.navigate('/c');
+      expect(history.state).toBeNull();
+    });
+  });
+
+  describe('the session storage', () => {
+    it('works from memory, and says nothing, when every access throws', async () => {
+      const fail = () => {
+        throw new Error('blocked');
+      };
+      vi.mocked(pageSessionStorage).mockReturnValue({ getItem: fail, setItem: fail });
+      const warn = vi.spyOn(console, 'warn');
+      const error = vi.spyOn(console, 'error');
+      const { router, first } = startOn('/', { routes });
+      at(0, 800);
+      await router.navigate('/b');
+      window.dispatchEvent(new Event('pagehide'));
+      scrollTo.mockClear();
+      traverse('/', first);
+      expect(scrollTo).toHaveBeenCalledWith(0, 800);
+      expect(warn).not.toHaveBeenCalled();
+      expect(error).not.toHaveBeenCalled();
+    });
+
+    it('restores the position of the entry in a new router after a reload, once the view is shown', async () => {
+      const values = new Map<string, string>();
+      vi.mocked(pageSessionStorage).mockReturnValue({
+        getItem: (name) => values.get(name) ?? null,
+        setItem: (name, value) => void values.set(name, value),
+      });
+      const first = make({ routes, scrollRestoration: true });
+      at(0, 640);
+      window.dispatchEvent(new Event('pagehide'));
+      first.dispose();
+      expect([...values.keys()]).toEqual(['ecmact:scroll:']);
+      scrollTo.mockClear();
+      const lazy = deferred<Node>();
+      const second = make({
+        routes: [{ path: '/', view: () => lazy.promise }],
+        scrollRestoration: true,
+      });
+      document.body.append(second.outlet());
+      expect(scrollTo).not.toHaveBeenCalled();
+      lazy.resolve(page('home'));
+      await flush();
+      expect(scrollTo).toHaveBeenCalledWith(0, 640);
+    });
+
+    it('keeps the positions of two routers with different bases apart', () => {
+      const values = new Map<string, string>();
+      vi.mocked(pageSessionStorage).mockReturnValue({
+        getItem: (name) => values.get(name) ?? null,
+        setItem: (name, value) => void values.set(name, value),
+      });
+      window.history.replaceState(null, '', '/one/');
+      const one = make({ routes, base: '/one', scrollRestoration: true });
+      window.history.replaceState(null, '', '/two/');
+      const two = make({ routes, base: '/two', scrollRestoration: true });
+      at(0, 10);
+      window.dispatchEvent(new Event('pagehide'));
+      expect([...values.keys()].sort()).toEqual(['ecmact:scroll:/one', 'ecmact:scroll:/two']);
+      one.dispose();
+      two.dispose();
+    });
   });
 });

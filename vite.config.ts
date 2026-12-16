@@ -64,6 +64,7 @@ export default defineConfig({
         test: {
           name: 'browser',
           include: ['tests/**/*.test.ts'],
+          setupFiles: ['tests/historyBudget.ts'],
           browser: {
             enabled: true,
             provider: playwright(),
