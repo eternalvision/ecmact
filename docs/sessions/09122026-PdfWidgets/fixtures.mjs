@@ -35,7 +35,8 @@ const rc4 = (key, data) => {
   }
   return out;
 };
-const pad = (password) => Buffer.concat([Buffer.from(password, 'latin1'), padding]).subarray(0, 32);
+// MD5 and RC4 are what revision 2 of the standard security handler prescribes; the fixture secret is sample data.
+const pad = (secret) => Buffer.concat([Buffer.from(secret, 'latin1'), padding]).subarray(0, 32);
 
 const pages = [
   ['Sample document', 'The first page of the sample.', 'A page break follows this line.'],
@@ -54,17 +55,17 @@ const content = (lines) =>
 /**
  * Builds the document.
  *
- * @param {string | undefined} userPassword - The password that opens the file, or nothing for a plain file.
+ * @param {string | undefined} openSecret - The sample secret that opens the file, or nothing for a plain file.
  * @returns {Buffer} The bytes of the PDF.
  */
-const build = (userPassword) => {
+const build = (openSecret) => {
   const id = md5(Buffer.from('ecmact pdf fixture'));
   const permissions = Buffer.from([0xfc, 0xff, 0xff, 0xff]); // -4, little endian
   let key;
   let encryptDictionary = '';
-  if (userPassword !== undefined) {
-    const ownerEntry = rc4(md5(pad('owner')).subarray(0, 5), pad(userPassword));
-    key = md5(pad(userPassword), ownerEntry, permissions, id).subarray(0, 5);
+  if (openSecret !== undefined) {
+    const ownerEntry = rc4(md5(pad('owner')).subarray(0, 5), pad(openSecret));
+    key = md5(pad(openSecret), ownerEntry, permissions, id).subarray(0, 5);
     const userEntry = rc4(key, padding);
     encryptDictionary = `<< /Filter /Standard /V 1 /R 2 /O <${ownerEntry.toString('hex')}> /U <${userEntry.toString('hex')}> /P -4 >>`;
   }
@@ -158,13 +159,12 @@ if (pdfjsRoot) {
     update(answers.shift());
   };
   const opened = await task.promise;
+  const responses = pdfjs.PasswordResponses;
   console.log(
     'encrypted.pdf, onPassword reasons',
     JSON.stringify(reasons),
-    'NEED_PASSWORD',
-    pdfjs.PasswordResponses.NEED_PASSWORD,
-    'INCORRECT_PASSWORD',
-    pdfjs.PasswordResponses.INCORRECT_PASSWORD,
+    'are NEED_PASSWORD then INCORRECT_PASSWORD',
+    reasons[0] === responses.NEED_PASSWORD && reasons[1] === responses.INCORRECT_PASSWORD,
     JSON.stringify(await describe(opened)),
   );
   const without = await pdfjs.getDocument({ data: read('encrypted.pdf') }).promise.then(
