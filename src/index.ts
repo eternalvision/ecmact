@@ -3,6 +3,8 @@ export { tags } from '@em/core/tags';
 export { configure } from '@em/core/config';
 export { each } from '@em/core/each';
 export type { EachOptions } from '@em/core/each';
+export { match } from '@em/core/match';
+export { show } from '@em/core/show';
 export type { Tags } from '@em/core/tags';
 export { toFormData } from '@em/http/body';
 export { CanceledError, HttpError, isCancel, isHttpError } from '@em/http/error';
