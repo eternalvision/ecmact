@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 import { createScroller, type Scroller } from '@em/router/scroll';
-import { pageSessionStorage, type PageStorage } from '@em/utils/env';
+import { pageDocument, pageSessionStorage, type PageStorage } from '@em/utils/env';
 
 vi.mock('@em/utils/env', { spy: true });
 
@@ -106,6 +106,34 @@ describe('enter', () => {
   });
 });
 
+describe('two scrollers of one page', () => {
+  it('share the entries: what one remembers the other restores', () => {
+    const one = make();
+    const two = make();
+    one.enter(false);
+    const key = (history.state as { ecmact: string }).ecmact;
+    at(0, 300);
+    one.leave(false, true);
+    history.replaceState({ ecmact: key }, '');
+    expect(two.enter(true)).toEqual([0, 300]);
+  });
+
+  it('do not forget the entry that the first of them has already entered', () => {
+    const one = make();
+    const two = make();
+    one.enter(false);
+    const key = (history.state as { ecmact: string }).ecmact;
+    at(0, 300);
+    one.leave(false, true);
+    history.replaceState({ ecmact: key }, '');
+    one.enter(true);
+    at(0, 5);
+    window.dispatchEvent(new Event('scroll'));
+    two.leave(false, false);
+    expect(two.enter(true)).toEqual([0, 300]);
+  });
+});
+
 describe('keys', () => {
   it('makes different keys, also within one millisecond and for two scrollers', () => {
     vi.spyOn(Date, 'now').mockReturnValue(1_000_000);
@@ -136,6 +164,7 @@ describe('leave', () => {
     at(0, 200);
     window.dispatchEvent(new Event('scroll'));
     at(0, 900);
+    history.replaceState({ ecmact: 'elsewhere' }, '');
     scroller.leave(false, false);
     history.replaceState({ ecmact: key }, '');
     expect(scroller.enter(true)).toEqual([0, 200]);
@@ -148,9 +177,31 @@ describe('leave', () => {
     scroller.mark();
     at(0, 999);
     const key = (history.state as { ecmact: string }).ecmact;
+    history.replaceState({ ecmact: 'elsewhere' }, '');
     scroller.leave(false, false);
     history.replaceState({ ecmact: key }, '');
     expect(scroller.enter(true)).toEqual([0, 77]);
+  });
+
+  it('moves an entry that is left again to the end, so that the cut drops the oldest', () => {
+    const scroller = make();
+    const keys: string[] = [];
+    for (let index = 0; index < 100; index++) {
+      keys.push(scroller.fresh().ecmact);
+      at(0, index + 1);
+      scroller.leave(false, true);
+    }
+    history.replaceState({ ecmact: keys[0] }, '');
+    scroller.enter(true);
+    at(0, 999);
+    scroller.leave(false, true);
+    scroller.fresh();
+    at(0, 1000);
+    scroller.leave(false, true);
+    history.replaceState({ ecmact: keys[0] }, '');
+    expect(scroller.enter(true)).toEqual([0, 999]);
+    history.replaceState({ ecmact: keys[1] }, '');
+    expect(scroller.enter(true)).toEqual([0, 0]);
   });
 
   it('forgets the position of an entry that is replaced', () => {
@@ -182,6 +233,7 @@ describe('place', () => {
     scroller.place([3, 40]);
     expect(scrollTo).toHaveBeenCalledWith(3, 40);
     at(9, 9);
+    history.replaceState({ ecmact: 'elsewhere' }, '');
     scroller.leave(false, false);
     history.replaceState({ ecmact: key }, '');
     expect(scroller.enter(true)).toEqual([3, 40]);
@@ -212,6 +264,15 @@ describe('place', () => {
     } finally {
       element.remove();
     }
+  });
+
+  it('reads the document through the accessor, and does nothing when the page has none', () => {
+    const getElementById = vi.fn(() => null);
+    vi.mocked(pageDocument).mockReturnValueOnce({ getElementById } as unknown as Document);
+    make().place('#anything');
+    expect(getElementById).toHaveBeenCalledWith('anything');
+    vi.mocked(pageDocument).mockReturnValue(undefined);
+    expect(() => make().place('#anything')).not.toThrow();
   });
 
   it('does nothing for an empty hash and for an id that no element has', () => {
@@ -248,20 +309,24 @@ describe('the session storage', () => {
     expect(make().enter(false)).toEqual([4, 700]);
   });
 
-  it('keeps the positions of two bases apart', () => {
+  it('keeps the entries of two bases apart in the storage', () => {
     const { storage, values } = memoryStorage();
     vi.mocked(pageSessionStorage).mockReturnValue(storage);
     const one = make('/one');
-    const two = make('/two');
-    const keyOne = one.fresh().ecmact;
-    const keyTwo = two.fresh().ecmact;
+    one.enter(false);
+    const old = (history.state as { ecmact: string }).ecmact;
+    at(0, 50);
+    one.leave(false, true);
+    const current = one.fresh().ecmact;
+    make('/two');
     at(0, 111);
     window.dispatchEvent(new Event('pagehide'));
-    expect(JSON.parse(values.get('ecmact:scroll:/one')!)).toEqual([[keyOne, 0, 111]]);
-    expect(JSON.parse(values.get('ecmact:scroll:/two')!)).toEqual([[keyTwo, 0, 111]]);
-    history.replaceState({ ecmact: keyOne }, '');
-    expect(make('/two').enter(false)).toBeUndefined();
-    expect(make('/one').enter(false)).toEqual([0, 111]);
+    const saved = (name: string) =>
+      (JSON.parse(values.get(`ecmact:scroll:${name}`)!) as [string, number, number][]).map(
+        ([id]) => id,
+      );
+    expect(saved('/one')).toEqual([old, current]);
+    expect(saved('/two')).toEqual([current]);
   });
 
   it('keeps the 100 entries that were left last', () => {

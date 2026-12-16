@@ -270,7 +270,7 @@ export const createRouter = ({
   const location = signal(readLocation(base));
   let pending = 0;
   const maxRedirects = 10;
-  const scroller = scrollRestoration ? createScroller(base) : undefined;
+  let scroller = scrollRestoration ? createScroller(base) : undefined;
   /** The navigation that is being settled: the scroll it owes, and the loads it started that have not settled. */
   let record: { owed?: () => void; loads: Set<object> } = { loads: new Set() };
   /** The outlets that wait for a lazy view. They are counted across navigations: a newer one takes over what waits. */
@@ -289,13 +289,14 @@ export const createRouter = ({
    * @param to - A position or a hash, or nothing.
    */
   const owe = (to: Position | string | undefined) => {
-    if (scroller && to) {
+    const active = scroller;
+    if (active && to) {
       /**
        * Scrolls to what the navigation owes.
        *
        * @returns Nothing.
        */
-      record.owed = () => scroller.place(to);
+      record.owed = () => active.place(to);
     }
   };
 
@@ -343,8 +344,13 @@ export const createRouter = ({
         settled();
         throw error;
       }
-      void Promise.resolve(result).then(settled, settled);
-      return result;
+      if (!isPromise(result)) {
+        settled();
+        return result;
+      }
+      const adopted = Promise.resolve(result);
+      void adopted.then(settled, settled);
+      return adopted;
     };
   };
 
@@ -539,6 +545,8 @@ export const createRouter = ({
     dispose: () => {
       window.removeEventListener('popstate', onPopState);
       scroller?.dispose();
+      scroller = undefined;
+      record.owed = undefined;
     },
     /**
      * Creates an anchor that navigates without a page load on plain left clicks.
@@ -620,7 +628,6 @@ export const createRouter = ({
               }
               if (above.some((key, index) => key !== keys[index])) {
                 token++;
-                waits.delete(wait);
                 shownData?.leave();
                 pendingData?.dispose();
                 pendingData = undefined;
@@ -642,7 +649,7 @@ export const createRouter = ({
               shownData?.leave();
               pendingData?.dispose();
               const load = route?.load;
-              pendingData = load && createRouteData(counted(load), context);
+              pendingData = load && createRouteData(scroller ? counted(load) : load, context);
               const given = pendingData ? { ...context, data: pendingData.facade } : context;
               let result: Node | Promise<Node> | undefined;
               try {

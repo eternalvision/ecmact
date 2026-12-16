@@ -1,4 +1,4 @@
-import { pageSessionStorage } from '@em/utils/env';
+import { pageDocument, pageSessionStorage } from '@em/utils/env';
 
 /** A position of the window: the horizontal and the vertical offset. */
 export type Position = [x: number, y: number];
@@ -47,6 +47,10 @@ export interface Scroller {
 const limit = 100;
 /** Makes the keys of the routers of one page unique, also when they are made in one millisecond. */
 let counter = 0;
+/** The positions of the entries left, for every router of the page: an entry belongs to the page, not to a router. */
+const positions = new Map<string, Position>();
+/** The key of the entry the page is on, for every router of the page, so that a router that did not write it still knows it. */
+let key: string | undefined;
 
 /**
  * Tells whether the state of an entry can carry the key: `null`, or an object that nobody has given a class to.
@@ -62,7 +66,7 @@ const isPlain = (state: unknown): state is Record<string, unknown> | null =>
  * Finds the element a hash points to.
  *
  * @param hash - The hash of a URL, with the `#`.
- * @returns The element with the percent-decoded text as its id, or `null`.
+ * @returns The element with the percent-decoded text as its id, or nothing.
  */
 const target = (hash: string) => {
   let id = hash.slice(1);
@@ -71,7 +75,7 @@ const target = (hash: string) => {
   } catch {
     // a malformed escape: look for the text as it is
   }
-  return document.getElementById(id);
+  return pageDocument()?.getElementById(id);
 };
 
 /**
@@ -85,10 +89,13 @@ export const createScroller = (base: string): Scroller => {
   const storage = pageSessionStorage();
   const name = `ecmact:scroll:${base}`;
   const earlier = history.scrollRestoration;
-  const positions = new Map<string, Position>();
+  const mine = new Set<string>();
   try {
     const saved = JSON.parse(storage?.getItem(name) ?? '[]') as [string, number, number][];
-    for (const [key, x, y] of saved) positions.set(key, [x, y]);
+    for (const [id, x, y] of saved) {
+      positions.set(id, [x, y]);
+      mine.add(id);
+    }
   } catch {
     // the storage is missing, throws, or holds something else: the positions live in memory
   }
@@ -99,14 +106,17 @@ export const createScroller = (base: string): Scroller => {
    */
   const read = (): Position => [window.scrollX, window.scrollY];
   let seen = read();
-  let key: string | undefined;
 
   /**
    * Gives the router a key for the entry it writes.
    *
    * @returns The new key.
    */
-  const renew = () => (key = `${Date.now().toString(36)}-${(counter++).toString(36)}`);
+  const renew = () => {
+    key = `${Date.now().toString(36)}-${(counter++).toString(36)}`;
+    mine.add(key);
+    return key;
+  };
 
   /**
    * Remembers or forgets the position of the current entry.
@@ -115,7 +125,9 @@ export const createScroller = (base: string): Scroller => {
    * @param exact - `true` to read the window.
    */
   const leave = (replaced: boolean, exact: boolean) => {
-    if (!key) return;
+    // after a traversal another router of the page may already have taken the new entry: the key is then not the one left
+    if (!key || (!exact && key === (history.state as { ecmact?: string } | null)?.ecmact)) return;
+    mine.add(key);
     positions.delete(key);
     if (replaced) return;
     positions.set(key, exact ? read() : seen);
@@ -137,7 +149,11 @@ export const createScroller = (base: string): Scroller => {
     try {
       storage?.setItem(
         name,
-        JSON.stringify(Array.from(positions, ([id, [x, y]]) => [id, x, y] as const)),
+        JSON.stringify(
+          Array.from(positions)
+            .filter(([id]) => mine.has(id))
+            .map(([id, [x, y]]) => [id, x, y] as const),
+        ),
       );
     } catch {
       // the storage throws: the positions stay in memory
@@ -165,6 +181,7 @@ export const createScroller = (base: string): Scroller => {
         return undefined;
       }
       key = had;
+      mine.add(had);
       return positions.get(had) ?? (back ? [0, 0] : undefined);
     },
     /**
