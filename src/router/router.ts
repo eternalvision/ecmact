@@ -497,7 +497,7 @@ export const createRouter = ({
            * An outlet inside a layout renders the next route of the chain.
            *
            * @param component - The outlet.
-           * @returns A function that drops pending views; the outlet stops following the route by itself.
+           * @returns A function that drops pending views and disposes the data of the route; the outlet stops following the route by itself.
            */
           mounted: (component: Component) => {
             const parent = depthContext.use(component);
