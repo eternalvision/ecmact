@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createRouter, type Route, type Router, type RouterOptions } from '@em/router/router';
 
 /** The mode of scroll restoration, the position and the address that a test of this file starts from. */
@@ -81,7 +81,9 @@ beforeEach(() => {
   start.x = window.scrollX;
   start.y = window.scrollY;
   history.scrollRestoration = 'auto';
-  history.replaceState(null, '', '/');
+  if (location.pathname + location.search + location.hash !== '/' || history.state !== null) {
+    history.replaceState(null, '', '/');
+  }
   document.body.style.margin = '0';
   document.body.style.height = '3000px';
 });
@@ -92,9 +94,14 @@ afterEach(() => {
   document.body.replaceChildren();
   sessionStorage.removeItem('ecmact:scroll:');
   history.scrollRestoration = start.mode;
-  history.replaceState(null, '', start.address);
   document.body.style.cssText = '';
   window.scrollTo(start.x, start.y);
+});
+
+const first = location.pathname + location.search + location.hash;
+
+afterAll(() => {
+  history.replaceState(null, '', first);
 });
 
 describe('the window of the test page', () => {
