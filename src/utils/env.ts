@@ -35,6 +35,16 @@ export interface PageStorage {
   setItem(key: string, value: string): void;
 }
 
+/** The part of a view transition that the library uses. Declared here so that the declarations name no new library type. */
+export interface PageViewTransition {
+  /** Settles when the callback of the transition has run, or rejects with its error. */
+  readonly updateCallbackDone: Promise<unknown>;
+  /** Settles when the transition is about to animate; rejects when the transition is skipped. */
+  readonly ready: Promise<unknown>;
+  /** Settles when the animation has finished. */
+  readonly finished: Promise<unknown>;
+}
+
 /**
  * Returns the document of the page.
  *
@@ -98,3 +108,11 @@ export const pageSessionStorage = (): PageStorage | undefined => {
     return undefined;
   }
 };
+
+/**
+ * Returns the function that reports an error to the page as an uncaught one, `reportError`.
+ *
+ * @returns The function, or `undefined` where the page has none.
+ */
+export const pageReportError = (): ((error: unknown) => void) | undefined =>
+  typeof globalThis.reportError === 'function' ? globalThis.reportError : undefined;

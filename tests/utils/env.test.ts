@@ -5,6 +5,7 @@ import {
   pageDocument,
   pageHTMLElement,
   pageLocation,
+  pageReportError,
   pageSessionStorage,
   pageTrustedTypes,
   type PageTrustedTypes,
@@ -99,5 +100,22 @@ describe('pageSessionStorage', () => {
     } finally {
       vi.restoreAllMocks();
     }
+  });
+});
+
+describe('pageReportError', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('returns the reportError of the page', () => {
+    const report = () => undefined;
+    vi.stubGlobal('reportError', report);
+    expect(pageReportError()).toBe(report);
+  });
+
+  it('returns undefined where the page has none', () => {
+    vi.stubGlobal('reportError', undefined);
+    expect(pageReportError()).toBeUndefined();
   });
 });
