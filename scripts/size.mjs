@@ -33,20 +33,30 @@ Object.assign(globalThis, { ecmact });
 `,
 );
 
+const routerApp = join(work, 'router-app.ts');
+writeFileSync(
+  routerApp,
+  `import { createRouter, mount, resource, signal, tags } from 'ecmact';
+
+Object.assign(globalThis, { createRouter, mount, resource, signal, tags });
+`,
+);
+
 const entries = [
   ['a counter widget', hello],
   ['the widget of the starter template', 'packages/create-ecmact/template/widget/src/widget.ts'],
   ['the eight widgets of the site gallery', 'packages/site/src/widgets/bundle.ts'],
   ['the whole library', everything],
+  ['a router app', routerApp],
 ];
 
 /**
  * Formats a size in kilobytes.
  *
  * @param {number} bytes - The size in bytes.
- * @returns {string} The size with one decimal.
+ * @returns {string} The size with two decimals.
  */
-const kilobytes = (bytes) => (bytes / 1024).toFixed(1);
+const kilobytes = (bytes) => (bytes / 1024).toFixed(2);
 
 /**
  * Names the script that a build writes.
