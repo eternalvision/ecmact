@@ -17,6 +17,24 @@ export interface PageTrustedTypes {
   emptyHTML?: unknown;
 }
 
+/** The part of `sessionStorage` that the library uses. Declared here so that the declarations name no new library type. */
+export interface PageStorage {
+  /**
+   * Reads a value.
+   *
+   * @param key - The name of the value.
+   * @returns The value, or `null` when there is none.
+   */
+  getItem(key: string): string | null;
+  /**
+   * Writes a value.
+   *
+   * @param key - The name of the value.
+   * @param value - The text to keep.
+   */
+  setItem(key: string, value: string): void;
+}
+
 /**
  * Returns the document of the page.
  *
@@ -65,4 +83,18 @@ export const pageTrustedTypes = (): PageTrustedTypes | undefined => {
  */
 export const leavePage = (href: string) => {
   globalThis.location.assign(href);
+};
+
+/**
+ * Returns the session storage of the page.
+ *
+ * @returns The storage, or `undefined` where there is none or where reading the global throws (a sandboxed frame, a
+ * browser that blocks storage).
+ */
+export const pageSessionStorage = (): PageStorage | undefined => {
+  try {
+    return globalThis.sessionStorage;
+  } catch {
+    return undefined;
+  }
 };
