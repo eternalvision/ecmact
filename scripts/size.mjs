@@ -51,6 +51,15 @@ Object.assign(globalThis, { match, mount, show, signal, tags });
 `,
 );
 
+const virtualListApp = join(work, 'virtual-list.ts');
+writeFileSync(
+  virtualListApp,
+  `import { mount, signal, tags, virtualList } from 'ecmact';
+
+Object.assign(globalThis, { mount, signal, tags, virtualList });
+`,
+);
+
 const entries = [
   ['a counter widget', hello],
   ['the widget of the starter template', 'packages/create-ecmact/template/widget/src/widget.ts'],
@@ -58,6 +67,7 @@ const entries = [
   ['the whole library', everything],
   ['a router app', routerApp],
   ['conditions', conditions],
+  ['a virtual list', virtualListApp],
 ];
 
 /**

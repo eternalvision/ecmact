@@ -42,6 +42,12 @@ export const api: Record<string, ApiEntry[]> = {
       page: 'components',
     },
     {
+      name: 'virtualList',
+      summary:
+        'Renders only the rows of a long list that are in view, from an array, a signal or a function: `virtualList(items, render, options)`. Two empty elements hold the height of the other rows, so the list scrolls as a whole. `options.rowHeight` is required, and every row must be that tall. Available in 3.2, which is not released yet.',
+      page: 'components',
+    },
+    {
       name: 'mount',
       summary:
         'Appends children to a container given as a selector or an element. Returns the container. Throws an error if a selector matches nothing.',
@@ -209,6 +215,8 @@ export const apiRu: Record<string, string> = {
   show: 'Показывает содержимое, пока сигнал или функция истинны, а пока нет - запасной вариант, если он задан. Содержимое строится один раз на период истинности: `show(when, render, fallback?)`. Доступна в 3.2, который ещё не вышел.',
   match:
     'Показывает содержимое случая с ключом из сигнала или функции, чьё значение - строка или число. Для ключа без случая показывает необязательный запасной вариант: `match(value, cases, fallback?)`. Доступна в 3.2, который ещё не вышел.',
+  virtualList:
+    'Рендерит только строки длинного списка, попавшие в видимую область, из массива, сигнала или функции: `virtualList(items, render, options)`. Высоту остальных строк занимают два пустых элемента, поэтому список прокручивается целиком. Опция `options.rowHeight` обязательна: все строки должны быть такой высоты. Доступна в 3.2, который ещё не вышел.',
   mount:
     'Добавляет дочерние элементы в контейнер, заданный селектором или элементом. Возвращает контейнер. Выбрасывает ошибку, если селектор ничего не находит.',
   configure:
