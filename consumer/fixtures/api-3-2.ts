@@ -65,5 +65,8 @@ const built: RouteContext = {
 export const typed: DataRoute<User>['view'] = (context: DataContext<User>) =>
   tags.p(context.data.data?.name);
 export const router = createRouter({ routes: [user, plain, held] });
+// Scroll restoration is an option of the router; the 3.1 call without it still compiles.
+export const restoring = createRouter({ routes: [plain], scrollRestoration: true });
+export const notRestoring = createRouter({ routes: [plain], scrollRestoration: false });
 export { built };
 export type { PageContext };
