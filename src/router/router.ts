@@ -5,6 +5,7 @@ import type { Resource } from '@em/data/resource';
 import { createRouteData, type RouteData } from '@em/router/data';
 import { flattenRoutes } from '@em/router/flatten';
 import { runGuards } from '@em/router/guards';
+import { browserHistory, toLocation } from '@em/router/history';
 import { compilePattern, matchPath } from '@em/router/match';
 import { createScroller, type Position } from '@em/router/scroll';
 import { startTransition, transitionsAvailable } from '@em/router/transition';
@@ -196,42 +197,6 @@ export interface Router {
 }
 
 /**
- * Removes the base path from a pathname. Paths outside the base are returned as they are.
- *
- * @param pathname - The pathname of a URL.
- * @param base - The base path without a trailing slash, or an empty string.
- * @returns The pathname relative to the base, `/` for the base itself.
- */
-const stripBase = (pathname: string, base: string) =>
-  base !== '' && (pathname === base || pathname.startsWith(`${base}/`))
-    ? pathname.slice(base.length) || '/'
-    : pathname;
-
-/**
- * Reads the path, query and hash of a URL, relative to the base.
- *
- * @param url - The URL or `window.location`.
- * @param base - The base path without a trailing slash, or an empty string.
- * @returns The path, query and hash.
- */
-const toLocation = (
-  url: Pick<URL, 'pathname' | 'search' | 'hash'>,
-  base: string,
-): RouterLocation => ({
-  path: stripBase(url.pathname, base),
-  query: new URLSearchParams(url.search),
-  hash: url.hash,
-});
-
-/**
- * Reads the current browser location, relative to the base.
- *
- * @param base - The base path without a trailing slash, or an empty string.
- * @returns The path, query and hash.
- */
-const readLocation = (base: string) => toLocation(window.location, base);
-
-/**
  * Tells whether a value is a promise.
  *
  * @template T - The type the promise resolves to.
@@ -279,10 +244,11 @@ export const createRouter = ({
     revision: ReturnType<typeof signal<number>>;
   }>('ecmact:router-depth');
   const ids = new Map<Route, number>();
-  const location = signal(readLocation(base));
+  const entries = browserHistory(base);
+  const location = signal(entries.read());
   let pending = 0;
   const maxRedirects = 10;
-  let scroller = scrollRestoration ? createScroller(base) : undefined;
+  let scroller = scrollRestoration ? createScroller(base, entries) : undefined;
   /**
    * The navigation that is being settled: whether it uses a view transition, the scroll to the top and the scroll it
    * owes, and the loads it started that have not settled.
@@ -449,7 +415,7 @@ export const createRouter = ({
    * Copies the browser location into the `location` signal.
    */
   const synchronize = () => {
-    location.value = readLocation(base);
+    location.value = entries.read();
   };
 
   const current = computed(() => find(location.value.path));
@@ -520,10 +486,9 @@ export const createRouter = ({
         return go(decision, { replace: true, scroll, viewTransition: asked }, redirects + 1);
       }
       const target = url.pathname + url.search + url.hash;
-      const now = window.location.pathname + window.location.search + window.location.hash;
-      const replaced = replace || target === now;
+      const replaced = replace || target === entries.address();
       scroller?.leave(replaced, true);
-      window.history[replaced ? 'replaceState' : 'pushState'](stateOf(), '', target);
+      entries.write(replaced, stateOf(), target);
       next(asked && transitionsAvailable());
       synchronize();
       owe(scroll ? url.hash : undefined);
@@ -568,11 +533,7 @@ export const createRouter = ({
       if (decision === false) {
         const { path, query, hash } = location.value;
         const search = query.toString();
-        window.history.replaceState(
-          stateOf(),
-          '',
-          `${base}${path}${search && `?${search}`}${hash}`,
-        );
+        entries.restore(stateOf(), `${base}${path}${search && `?${search}`}${hash}`);
         return;
       }
       const to = scroller?.enter(true);
@@ -585,12 +546,12 @@ export const createRouter = ({
         void go(decision, { replace: true }, 1);
       }
     };
-    const decision = check(readLocation(base));
+    const decision = check(entries.read());
     if (isPromise(decision)) void decision.then(decide);
     else decide(decision);
   };
 
-  window.addEventListener('popstate', onPopState);
+  const unlisten = entries.listen(onPopState);
 
   const router: Router = {
     location,
@@ -599,20 +560,16 @@ export const createRouter = ({
     /**
      * Goes one entry back in the history.
      */
-    back: () => {
-      window.history.back();
-    },
+    back: entries.back,
     /**
      * Goes one entry forward in the history.
      */
-    forward: () => {
-      window.history.forward();
-    },
+    forward: entries.forward,
     /**
      * Stops listening to `popstate`.
      */
     dispose: () => {
-      window.removeEventListener('popstate', onPopState);
+      unlisten();
       scroller?.dispose();
       scroller = undefined;
       record.owed = undefined;
@@ -629,7 +586,7 @@ export const createRouter = ({
       tags.a(
         {
           ...props,
-          href: to.startsWith('/') ? base + to : to,
+          href: entries.href(to.startsWith('/') ? base + to : to),
           /**
            * Marks the link while its path is the current one.
            *

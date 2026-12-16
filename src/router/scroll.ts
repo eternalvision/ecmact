@@ -1,3 +1,4 @@
+import { browserHistory, type RouterHistory } from '@em/router/history';
 import { pageDocument, pageSessionStorage } from '@em/utils/env';
 
 /** A position of the window: the horizontal and the vertical offset. */
@@ -83,9 +84,13 @@ const target = (hash: string) => {
  * session storage that keeps them over a reload.
  *
  * @param base - The base of the router, which names the storage key, so that routers with other bases do not share.
+ * @param entries - Where the key of an entry is read and written: the history of the router. Defaults to the one of the browser.
  * @returns The scroller.
  */
-export const createScroller = (base: string): Scroller => {
+export const createScroller = (
+  base: string,
+  entries: RouterHistory = browserHistory(base),
+): Scroller => {
   const storage = pageSessionStorage();
   const name = `ecmact:scroll:${base}`;
   const earlier = history.scrollRestoration;
@@ -126,7 +131,7 @@ export const createScroller = (base: string): Scroller => {
    */
   const leave = (replaced: boolean, exact: boolean) => {
     // after a traversal another router of the page may already have taken the new entry: the key is then not the one left
-    if (!key || (!exact && key === (history.state as { ecmact?: string } | null)?.ecmact)) return;
+    if (!key || (!exact && key === (entries.state() as { ecmact?: string } | null)?.ecmact)) return;
     mine.add(key);
     positions.delete(key);
     if (replaced) return;
@@ -171,13 +176,13 @@ export const createScroller = (base: string): Scroller => {
      * @returns The position to restore, if any.
      */
     enter: (back) => {
-      const state: unknown = history.state;
+      const state = entries.state();
       key = undefined;
       if (!isPlain(state)) return undefined;
       history.scrollRestoration = 'manual';
       const had = state?.ecmact;
       if (typeof had !== 'string') {
-        history.replaceState({ ...state, ecmact: renew() }, '');
+        entries.setState({ ...state, ecmact: renew() });
         return undefined;
       }
       key = had;
