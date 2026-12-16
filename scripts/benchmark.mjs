@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const library = readFileSync(fileURLToPath(new URL('../dist/index.js', import.meta.url)), 'utf8');
 const rounds = Number(process.env.ROUNDS ?? 7);
 const sizes = [1000, 10000];
+const listSizes = [10000, 100000];
 const html = process.env.BENCH_HTML;
 
 const page = `
@@ -62,6 +63,41 @@ window.run = async (rounds, sizes) => {
   document.body.replaceChildren();
   return lines.join('\\n');
 };
+const listSteps = ['create', 'jump', 'append', 'clear'];
+const benchList = async (count) => {
+  document.body.replaceChildren();
+  const items = signal([]);
+  const box = tags.div(
+    { style: { height: '600px', overflow: 'auto' } },
+    virtualList(items, (item) => tags.div({ style: { height: '30px' } }, item.label), { rowHeight: 30 }),
+  );
+  mount(document.body, box);
+  await frame();
+  const results = {};
+  results.create = await measure(() => (items.value = makeRows(count)));
+  results.jump = await measure(() => (box.scrollTop = box.scrollHeight / 2));
+  if (box.scrollHeight !== count * 30 || !box.textContent.includes('row ' + count / 2)) {
+    throw new Error('the list did not follow the jump to the middle');
+  }
+  results.append = await measure(() => (items.value = items.value.concat(makeRows(count / 10, count))));
+  results.clear = await measure(() => (items.value = []));
+  return results;
+};
+window.runList = async (rounds, sizes) => {
+  const lines = [
+    '| items | create | jump to the middle | append 10% | clear |',
+    '| ----- | ------ | ------------------ | ---------- | ----- |',
+  ];
+  for (const count of sizes) {
+    await benchList(count);
+    const runs = [];
+    for (let round = 0; round < rounds; round++) runs.push(await benchList(count));
+    const cells = listSteps.map((step) => median(runs.map((run) => run[step])).toFixed(1));
+    lines.push('| ' + [count, ...cells].join(' | ') + ' |');
+  }
+  document.body.replaceChildren();
+  return lines.join('\\n');
+};
 `;
 
 /**
@@ -73,6 +109,15 @@ window.run = async (rounds, sizes) => {
 const title = (browser) =>
   `ECMact list benchmark, ${browser}, median of ${rounds} runs, ms. Every row is a tr with two td, kept by key with each(); the time includes the next frame.`;
 
+/**
+ * Writes the line that says what the virtual list table measured and where.
+ *
+ * @param {string} browser - The name of the browser.
+ * @returns {string} The title of the table.
+ */
+const listTitle = (browser) =>
+  `ECMact virtual list benchmark, ${browser}, median of ${rounds} runs, ms. A div 600 px high with overflow: auto, rows of 30 px, kept by position with virtualList(); the time includes the next frame.`;
+
 if (html) {
   writeFileSync(
     html,
@@ -80,7 +125,8 @@ if (html) {
 const result = await window.run(${rounds}, ${JSON.stringify(sizes)});
 const output = document.createElement('pre');
 output.id = 'result';
-output.textContent = ${JSON.stringify(title('this browser'))} + '\\n\\n' + result;
+const listResult = await window.runList(${rounds}, ${JSON.stringify(listSizes)});
+output.textContent = ${JSON.stringify(title('this browser'))} + '\\n\\n' + result + '\\n\\n' + ${JSON.stringify(listTitle('this browser'))} + '\\n\\n' + listResult;
 document.body.append(output);
 </script></body>`,
   );
@@ -94,5 +140,9 @@ document.body.append(output);
   await tab.waitForFunction('window.run');
   console.log(`${title(`Chromium ${browser.version()}`)}\n`);
   console.log(await tab.evaluate(([count, list]) => globalThis.run(count, list), [rounds, sizes]));
+  console.log(`\n${listTitle(`Chromium ${browser.version()}`)}\n`);
+  console.log(
+    await tab.evaluate(([count, list]) => globalThis.runList(count, list), [rounds, listSizes]),
+  );
   await browser.close();
 }
