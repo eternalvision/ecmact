@@ -36,9 +36,9 @@ Object.assign(globalThis, { ecmact });
 const routerApp = join(work, 'router-app.ts');
 writeFileSync(
   routerApp,
-  `import { createRouter, mount, resource, signal, tags } from 'ecmact';
+  `import { createRouter, defineRoute, mount, resource, signal, tags } from 'ecmact';
 
-Object.assign(globalThis, { createRouter, mount, resource, signal, tags });
+Object.assign(globalThis, { createRouter, defineRoute, mount, resource, signal, tags });
 `,
 );
 

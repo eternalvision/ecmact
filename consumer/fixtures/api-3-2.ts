@@ -1,0 +1,60 @@
+// The new names of 3.2, compiled as a consumer compiles them. Each story of 3.2 adds the names it exports.
+import {
+  createRouter,
+  defineRoute,
+  tags,
+  type DataContext,
+  type DataRoute,
+  type LoadContext,
+  type Resource,
+  type Route,
+  type RouteContext,
+} from 'ecmact';
+
+interface User {
+  name: string;
+}
+const fetchUser = (id: string, signal: AbortSignal): Promise<User> =>
+  fetch(`/api/users/${id}`, { signal }).then((response) => response.json() as Promise<User>);
+
+// Route data: the type of `data` comes from `load`, in a route and in a child.
+const user = defineRoute({
+  path: '/users/:id',
+  load: ({ params, signal }: LoadContext) => fetchUser(params.id, signal),
+  view: ({ data }) => {
+    const resource: Resource<User> = data;
+    return tags.p(() => resource.data?.name ?? 'loading');
+  },
+  children: [
+    defineRoute({
+      path: 'tags',
+      load: () => ['a', 'b'],
+      view: ({ data }) => tags.p(() => data.data?.join(', ')),
+    }),
+  ],
+});
+
+// A route without the helper, with and without a `load` of its own.
+const plain: Route = {
+  path: '/',
+  load: () => 1,
+  view: (context: RouteContext) => tags.p(context.path),
+};
+
+// The 3.1 shapes keep compiling.
+interface PageData {
+  id: number;
+}
+interface PageContext extends RouteContext {
+  data: PageData;
+}
+const held = {
+  path: '/held',
+  view: (context: RouteContext) => tags.p(context.path),
+  load: () => 0,
+};
+
+export const typed: DataRoute<User>['view'] = (context: DataContext<User>) =>
+  tags.p(context.data.data?.name);
+export const router = createRouter({ routes: [user, plain, held] });
+export type { PageContext };

@@ -105,6 +105,12 @@ export const api: Record<string, ApiEntry[]> = {
         'Creates a router on the History API, with an outlet, links, nested routes and guards.',
       page: 'routing',
     },
+    {
+      name: 'defineRoute',
+      summary:
+        'Describes a route whose `load` starts its data, typed in the view. Returns its argument. Available in 3.2, which is not released yet.',
+      page: 'routing',
+    },
   ],
   State: [
     {
@@ -210,6 +216,8 @@ export const apiRu: Record<string, string> = {
   useTheme: 'Читает сигнал темы, действующей для элемента.',
   createRouter:
     'Создаёт роутер на History API с outlet, ссылками, вложенными маршрутами и гардами.',
+  defineRoute:
+    'Описывает маршрут, чей `load` запускает данные, с типами в представлении. Возвращает свой аргумент. Доступна в 3.2, который ещё не вышел.',
   createStore:
     'Создаёт стор из значений и действий, с сохранением и Redux DevTools в опциях: `createStore(initial, actions?, options?)`.',
   createJSONStorage:
