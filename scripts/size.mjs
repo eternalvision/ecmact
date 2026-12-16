@@ -68,6 +68,7 @@ const entries = [
   ['a router app', routerApp],
   ['conditions', conditions],
   ['a virtual list', virtualListApp],
+  ['the app of the starter template', 'packages/create-ecmact/template/base/src/main.ts'],
 ];
 
 /**
