@@ -10,7 +10,7 @@ export const page: DocPage = {
   group: 'Application',
   blocks: [
     p(
-      'The demo is a bird-watcher notebook. One `createStore` call holds the birds and their counts, and a `persist` option, version 2, converts a notebook saved by version 1. Its full source is in the [gallery](/examples#fieldbook).',
+      'The demo is a bird-watcher notebook. One `createStore` call holds the birds and their counts, and a `persist` option, version 2, converts a notebook saved by version 1. Its full source is in the [gallery](https://github.com/eternalvision/ecmact/blob/main/packages/site/src/demos/fieldbook.ts).',
     ),
     demo('fieldbook'),
     ol(

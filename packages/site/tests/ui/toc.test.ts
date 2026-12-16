@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { Toc, tocId } from '@site/ui/toc';
 
 describe('Toc', () => {
@@ -19,7 +19,17 @@ describe('Toc', () => {
   it('has a title that a skip link can focus', () => {
     const title = Toc([{ id: 'a', text: 'A', level: 2 }]).querySelector('.toc-title')!;
     expect(title.id).toBe(tocId);
-    expect(title.getAttribute('tabindex')).toBe('-1');
+    expect(title.localName).toBe('summary');
     expect(title.textContent).toBe('On this page');
+  });
+
+  it.each([true, false])('sets the initial disclosure state for a narrow screen (%s)', (narrow) => {
+    vi.stubGlobal('matchMedia', () => ({ matches: narrow }));
+    try {
+      const toc = Toc([{ id: 'a', text: 'A', level: 2 }]);
+      expect(toc.querySelector('details')?.open).toBe(!narrow);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

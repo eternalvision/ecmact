@@ -1,32 +1,17 @@
 :root {
-  color-scheme: light;
-  --bg: #ffffff;
-  --surface: #f7f7f7;
-  --border: #d7d7d7;
-  --text: #141414;
-  --muted: #555555;
-  --primary: #141414;
-  --on-primary: #ffffff;
-  --primary-hover: #3a3a3a;
-  --focus: #141414;
+  color-scheme: dark;
+  --bg: #101112;
+  --surface: #1b1d1f;
+  --border: #383a3c;
+  --text: #e9e3da;
+  --muted: #b3ada4;
+  --primary: #a98f6c;
+  --on-primary: #171411;
+  --primary-hover: #bca180;
+  --focus: #cbb18d;
   --font: Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  --radius: 6px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #141414;
-    --surface: #1c1c1c;
-    --border: #444444;
-    --text: #ffffff;
-    --muted: #bcbcbc;
-    --primary: #ffffff;
-    --on-primary: #141414;
-    --primary-hover: #d4d4d4;
-    --focus: #ffffff;
-  }
+  --radius: 8px;
 }
 
 *,

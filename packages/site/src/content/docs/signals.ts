@@ -136,7 +136,7 @@ pointer.value = { ...pointer.value, x: 5 };
     ),
     h2('Next step'),
     p(
-      'Lists and everything else that can be reactive are in [Elements and components](/docs/components). Shared state goes into a [store](/docs/state). The [setlist](/examples#setlist) uses signals in a larger example.',
+      'Lists and everything else that can be reactive are in [Elements and components](/docs/components). Shared state goes into a [store](/docs/state). The [setlist](https://github.com/eternalvision/ecmact/blob/main/packages/site/src/demos/setlist.ts) uses signals in a larger example.',
     ),
   ],
 };

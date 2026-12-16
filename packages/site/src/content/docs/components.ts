@@ -489,7 +489,7 @@ mount('#app', opener, settings);
     ),
     h2('Next step'),
     p(
-      'Make the values change in [Signals](/docs/signals). The [setlist](/examples#setlist) shows a keyed list in a larger example.',
+      'Make the values change in [Signals](/docs/signals). The [setlist](https://github.com/eternalvision/ecmact/blob/main/packages/site/src/demos/setlist.ts) shows a keyed list in a larger example.',
     ),
   ],
 };

@@ -45,6 +45,15 @@ describe('examples', () => {
     ]);
   });
 
+  it('keeps the lighting plot collapsed in the gallery and opens it from its documentation link', () => {
+    expect(examples(makeRouter('/examples')).querySelector<HTMLDetailsElement>('#gels')?.open).toBe(
+      false,
+    );
+    expect(
+      examples(makeRouter('/examples#gels')).querySelector<HTMLDetailsElement>('#gels')?.open,
+    ).toBe(true);
+  });
+
   it('says that no example needs a network', () => {
     expect(examples(makeRouter('/examples')).querySelector('.lead')?.textContent).toContain(
       'needs no network',

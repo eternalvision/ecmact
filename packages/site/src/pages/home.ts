@@ -3,10 +3,10 @@ import { featuresFor, useCasesFor } from '@site/content/features';
 import { text } from '@site/content/messages';
 import { create, entryName, markup, markupName, source } from '@site/demos/estimate';
 import { findDemo } from '@site/demos/index';
-import { icon } from '@site/lib/dom';
+import { icon, siteIcons } from '@site/lib/dom';
 import { currentLocale } from '@site/lib/i18n';
 import { parseInline } from '@site/lib/inline';
-import { CodeBlock } from '@site/ui/codeBlock';
+import { CodeBlock, linkedSource } from '@site/ui/codeBlock';
 import { copyButton } from '@site/ui/copyButton';
 import { DemoFrame } from '@site/ui/demoFrame';
 import { external, outside } from '@site/ui/header';
@@ -95,7 +95,7 @@ const badges = [
 const installLine = () =>
   div(
     { class: 'install' },
-    code(span({ class: 'prompt' }, '$'), ` ${install}`),
+    code(span({ class: 'prompt' }, '$'), ' ', linkedSource(install, 'bash')),
     copyButton(install, 'code-copy', m().installName),
   );
 
@@ -124,16 +124,21 @@ const hero = (router: Router) =>
     { class: 'hero intro wrap' },
     div(
       { class: 'hero-copy' },
+      p({ class: 'hero-name' }, 'ECMact'),
       h1(m().heroTitle),
       p({ class: 'lead' }, m().lead),
       div(
         { class: 'actions' },
-        router.link({ to: '/docs/getting-started', class: 'button' }, m().start),
-        outside(external.github, 'GitHub'),
+        router.link(
+          { to: '/docs/getting-started', class: 'button' },
+          m().start,
+          icon(siteIcons.arrow),
+        ),
+        outside(external.github, 'GitHub', 'button ghost', siteIcons.branch),
       ),
       installLine(),
     ),
-    example(),
+    div({ class: 'hero-visual' }, example()),
   );
 
 /**
@@ -143,15 +148,20 @@ const hero = (router: Router) =>
  * @returns The element.
  */
 const flow = (router: Router) => {
-  const links = [
-    undefined,
-    router.link({ to: '/examples' }, m().live),
-    router.link({ to: '/docs/widgets' }, m().widgetGuide),
+  const [build, state, embed] = m().flow;
+  const steps = [
+    { copy: build, glyph: siteIcons.code, link: undefined },
+    { copy: state, glyph: siteIcons.bolt, link: router.link({ to: '/widgets' }, m().live) },
+    {
+      copy: embed,
+      glyph: siteIcons.box,
+      link: router.link({ to: '/docs/widgets' }, m().widgetGuide),
+    },
   ];
   return div(
     { class: 'flow wrap', role: 'group', 'aria-label': m().flowLabel },
-    m().flow.map(([title, note], index) =>
-      div(strong(title), p(parseInline(note)), links[index] ? p(links[index]) : undefined),
+    steps.map(({ copy: [title, note], glyph, link }) =>
+      div(strong(icon(glyph), title), p(parseInline(note)), link ? p(link) : undefined),
     ),
   );
 };
@@ -164,7 +174,7 @@ const flow = (router: Router) => {
 const starter = () =>
   div(
     { class: 'starter wrap' },
-    div(strong(m().starterTitle), p(m().starterNote)),
+    div(strong(icon(siteIcons.bolt), m().starterTitle), p(m().starterNote)),
     CodeBlock({ code: markup, language: 'html', title: markupName }),
   );
 
@@ -254,8 +264,13 @@ const embedding = (router: Router) =>
       ),
       p(
         { class: 'actions' },
-        router.link({ to: '/widgets', class: 'button' }, m().embedGallery),
-        outside(`${external.widget}embed.html`, m().embedForeign, 'button ghost'),
+        router.link({ to: '/widgets', class: 'button' }, icon(siteIcons.layers), m().embedGallery),
+        outside(
+          `${external.widget}embed.html`,
+          m().embedForeign,
+          'button ghost',
+          siteIcons.external,
+        ),
         router.link({ to: '/docs/widgets', class: 'button ghost' }, m().embedGuide),
       ),
     ),
@@ -308,7 +323,11 @@ const closing = (router: Router) =>
     p(
       { class: 'actions' },
       router.link({ to: '/docs/getting-started', class: 'button' }, m().guide),
-      outside(external.starter, m().tryStarter, 'button ghost'),
+      router.link(
+        { to: '/starter-preview', class: 'button ghost' },
+        icon(siteIcons.bolt),
+        m().tryStarter,
+      ),
     ),
   );
 

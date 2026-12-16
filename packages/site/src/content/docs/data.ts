@@ -16,7 +16,7 @@ export const page: DocPage = {
       'The ferry departures board is a resource that reads the chosen harbour. A slow answer for a harbour that is no longer chosen is dropped:',
     ),
     ol(
-      'Open the [Ferry departures](/examples#departures) board.',
+      'Open the [Ferry departures](https://github.com/eternalvision/ecmact/blob/main/packages/site/src/demos/departures.ts) source in a starter project and mount the node returned by `create()`.',
       'Press **Rough sea**. The board stays as it is, and the next request takes 1.5 seconds instead of 300 ms.',
       'Press **Saltmarsh**, then **Lighthouse** right away. The board shows `Loading the board...` and then the two Lighthouse sailings only. The line at the bottom reads `requests aborted: 1`.',
     ),
@@ -111,7 +111,7 @@ mount(
     ),
     ul(
       '`data`, `error` and `loading` are read without `.value`. A reactive function, an effect or a computed value that reads one is subscribed to it.',
-      'Signals read **before** the first `await` are dependencies. Read them early, as `id.value` above. To read one without subscribing to it, use `peek()`: the [departures board](/examples#departures) reads the state of the sea like that, so switching it does not reload the board.',
+      'Signals read **before** the first `await` are dependencies. Read them early, as `id.value` above. To read one without subscribing to it, use `peek()`: the [departures board](https://github.com/eternalvision/ecmact/blob/main/packages/site/src/demos/departures.ts) reads the state of the sea like that, so switching it does not reload the board.',
       'A new request clears `error` and keeps the old `data` until the answer arrives.',
       'A resource created inside the `mounted` hook of a component, or inside the `render` of a widget, is disposed when the element leaves the document. Anywhere else it lives until `dispose()` is called.',
       'Fixed in 3.0.2 (#63): in 3.0.1 and earlier the previous request is aborted while the resource is reading its signals. A signal that an `abort` listener reads becomes a dependency, and a write to it can run the fetcher again and again. In 3.0.1 or earlier read signals in such a listener with `peek()`, as the departures board does.',

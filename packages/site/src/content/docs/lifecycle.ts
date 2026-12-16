@@ -195,7 +195,7 @@ mount(
     p('`configure({ warnings: false })` turns the warnings off, for example in production builds.'),
     h2('Next step'),
     p(
-      'Open the [darkroom trays](/examples#darkroom) example, where every hook leaves a line in a log.',
+      'Open the [darkroom trays](https://github.com/eternalvision/ecmact/blob/main/packages/site/src/demos/darkroom.ts) example, where every hook leaves a line in a log.',
     ),
   ],
 };

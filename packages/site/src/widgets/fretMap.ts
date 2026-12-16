@@ -5,42 +5,43 @@ const { b, button, div, i, label, option, select, span } = tags;
 
 const css = `
   :host {
+    color-scheme: dark;
     display: block;
     max-width: 21.25rem;
     font-family: var(--w-font, Futura, 'Century Gothic', 'Avenir Next', Avenir, 'URW Gothic', sans-serif);
   }
   .card {
-    --muted: color-mix(in srgb, var(--w-fg, #1a1a2e) 72%, var(--w-bg, #ffffff));
-    --tint: color-mix(in srgb, var(--w-accent, #3b2bff) 9%, var(--w-bg, #ffffff));
-    --plain: color-mix(in srgb, var(--w-fg, #1a1a2e) 4%, var(--w-bg, #ffffff));
-    --wire: color-mix(in srgb, var(--w-fg, #1a1a2e) 38%, var(--w-bg, #ffffff));
-    --fret: color-mix(in srgb, var(--w-fg, #1a1a2e) 22%, var(--w-bg, #ffffff));
+    --muted: color-mix(in srgb, var(--w-fg, #e2eff7) 72%, var(--w-bg, #182c38));
+    --tint: color-mix(in srgb, var(--w-accent, #91d5f1) 9%, var(--w-bg, #182c38));
+    --plain: color-mix(in srgb, var(--w-fg, #e2eff7) 4%, var(--w-bg, #182c38));
+    --wire: color-mix(in srgb, var(--w-fg, #e2eff7) 38%, var(--w-bg, #182c38));
+    --fret: color-mix(in srgb, var(--w-fg, #e2eff7) 22%, var(--w-bg, #182c38));
     box-sizing: border-box;
     padding: 16px 16px 14px;
     border-radius: 16px;
-    background: var(--w-bg, #ffffff);
-    color: var(--w-fg, #1a1a2e);
+    background: var(--w-bg, #182c38);
+    color: var(--w-fg, #e2eff7);
     box-shadow: 0 14px 30px rgba(40, 30, 120, 0.18), 0 2px 4px rgba(40, 30, 120, 0.12);
   }
   .head b { display: block; font-size: 20px; font-weight: 700; line-height: 1.2; }
   .head span { font-size: 13.5px; color: var(--muted); }
   .keys { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 14px; }
   .keys button {
-    width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: var(--tint); color: var(--w-accent, #3b2bff);
+    width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: var(--tint); color: var(--w-accent, #91d5f1);
     font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
   }
   .keys button[aria-pressed='true'] {
-    background: var(--w-accent, #3b2bff); color: var(--w-on-accent, #ffffff); transform: translateY(-2px);
-    box-shadow: 0 4px 0 color-mix(in srgb, var(--w-accent, #3b2bff) 55%, #000000);
+    background: var(--w-accent, #91d5f1); color: var(--w-on-accent, #162936); transform: translateY(-2px);
+    box-shadow: 0 4px 0 color-mix(in srgb, var(--w-accent, #91d5f1) 55%, #000000);
   }
   .scale { position: relative; display: inline-flex; align-items: center; }
   .scale select {
-    box-sizing: border-box; height: 34px; padding: 0 30px 0 12px; border: 2px solid var(--w-accent, #3b2bff); border-radius: 12px; background: var(--tint); color: var(--w-accent, #3b2bff);
+    box-sizing: border-box; height: 34px; padding: 0 30px 0 12px; border: 2px solid var(--w-accent, #91d5f1); border-radius: 12px; background: var(--tint); color: var(--w-accent, #91d5f1);
     font: inherit; font-size: 15px; font-weight: 700; appearance: none; -webkit-appearance: none; cursor: pointer;
   }
   .scale::after {
     content: ''; position: absolute; inset-inline-end: 13px; top: calc(50% - 6px); width: 6px; height: 6px; pointer-events: none;
-    border: solid var(--w-accent, #3b2bff); border-width: 0 2px 2px 0; transform: rotate(45deg);
+    border: solid var(--w-accent, #91d5f1); border-width: 0 2px 2px 0; transform: rotate(45deg);
   }
   .board {
     display: grid; grid-template-columns: 16px repeat(9, minmax(0, 1fr)); padding: 6px 4px 6px 6px; border-radius: 12px; background: var(--plain);
@@ -50,22 +51,30 @@ const css = `
     position: relative; display: grid; place-items: center; height: 30px; border-inline-end: 2px solid var(--fret);
     background: linear-gradient(var(--wire), var(--wire)) center / 100% 2px no-repeat;
   }
-  .board > div.nut { border-inline-end: 5px solid var(--w-fg, #1a1a2e); background: none; }
+  .board > div.nut { border-inline-end: 5px solid var(--w-fg, #e2eff7); background: none; }
   .board > div.nut::before { content: ''; position: absolute; inset-inline: 0; top: 50%; height: 2px; background: var(--wire); }
   .board > div b {
-    position: relative; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--w-accent, #3b2bff);
-    color: var(--w-on-accent, #ffffff); font-size: 12px; font-weight: 700; box-shadow: 0 3px 0 rgba(26, 26, 46, 0.25);
+    position: relative; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--w-accent, #91d5f1);
+    color: var(--w-on-accent, #162936); font-size: 12px; font-weight: 700; box-shadow: 0 3px 0 rgba(26, 26, 46, 0.25);
   }
-  .board > div b.root { background: var(--w-root, #ff2e93); color: #3a001c; }
+  .board > div b.root { background: var(--w-root, #f3a6be); color: #3a001c; }
   .nums { display: grid; grid-template-columns: 16px repeat(9, minmax(0, 1fr)); padding: 4px 4px 0 6px; font-size: 12px; font-weight: 500; color: var(--muted); text-align: center; }
   .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: 13.5px; }
-  .legend i { display: inline-block; width: 12px; height: 12px; margin-inline-end: 6px; border-radius: 50%; background: var(--w-accent, #3b2bff); vertical-align: -1px; }
-  .legend i.root { background: var(--w-root, #ff2e93); }
-  button:focus-visible, select:focus-visible { outline: 3px solid var(--w-fg, #1a1a2e); outline-offset: 2px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; margin-inline-end: 6px; border-radius: 50%; background: var(--w-accent, #91d5f1); vertical-align: -1px; }
+  .legend i.root { background: var(--w-root, #f3a6be); }
+  button:focus-visible, select:focus-visible { outline: 3px solid var(--w-fg, #e2eff7); outline-offset: 2px; }
   @media (prefers-reduced-motion: no-preference) {
     .board > div b { animation: pop 0.34s cubic-bezier(0.34, 1.7, 0.5, 1) both; animation-delay: calc(var(--i) * 45ms); }
     @keyframes pop { from { transform: scale(0); opacity: 0; } }
   }
+
+  .card {
+    border: 2px solid color-mix(in srgb, currentColor 26%, transparent);
+    background-image: linear-gradient(135deg, #fff1, transparent 42%);
+    box-shadow: inset 0 1px #fff3, 0 14px 26px -17px #192532ad;
+  }
+  .head { border-bottom: 1px dashed color-mix(in srgb, currentColor 28%, transparent); }
+  .keys button { font-variant-numeric: tabular-nums; }
 `;
 
 /** The twelve notes, with sharps. */

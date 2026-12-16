@@ -5,35 +5,36 @@ const { b, button, div, i, span } = tags;
 
 const css = `
   :host {
+    color-scheme: dark;
     display: block;
     max-width: 21.25rem;
     font-family: var(--w-font, ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace);
   }
   .grape {
-    --lip: color-mix(in srgb, var(--w-bg, #6d28d9) 60%, #000000);
+    --lip: color-mix(in srgb, var(--w-bg, #352337) 60%, #000000);
     box-sizing: border-box;
     padding: 20px 18px 30px;
     border-radius: 28px;
-    background: var(--w-bg, #6d28d9);
-    color: var(--w-fg, #ffffff);
+    background: var(--w-bg, #352337);
+    color: var(--w-fg, #f7e4f2);
   }
   .tape {
     display: flex; align-items: center; justify-content: flex-end; gap: 5px; height: 44px; padding: 0 16px; border-radius: 999px;
-    background: var(--w-key, #fff6e5); overflow: hidden;
+    background: var(--w-key, #281b2b); overflow: hidden;
     box-shadow: inset 0 3px 6px rgba(60, 20, 120, 0.35), inset 0 -3px 5px #ffffff;
   }
-  .tape i { flex: none; width: 10px; height: 10px; border-radius: 999px; background: var(--w-on-key, #2e1065); }
+  .tape i { flex: none; width: 10px; height: 10px; border-radius: 999px; background: var(--w-on-key, #ead5ed); }
   .tape i.dash { width: 28px; }
   .tape i.first { margin-inline-start: 9px; }
-  .tape i.live { background: var(--w-accent, #ff8a1f); }
+  .tape i.live { background: var(--w-accent, #eda5d5); }
   .out {
     display: flex; align-items: baseline; justify-content: center; gap: 4px; margin: 12px 0 2px;
     font-size: 44px; font-weight: 700; letter-spacing: 0.14em; line-height: 1.1; min-height: 1.1em;
   }
-  .out i { width: 4px; height: 38px; align-self: center; border-radius: 2px; background: var(--w-fg, #ffffff); }
+  .out i { width: 4px; height: 38px; align-self: center; border-radius: 2px; background: var(--w-fg, #f7e4f2); }
   .key {
     display: block; width: 100%; height: 76px; margin-top: 10px; padding: 0; border: 0; border-radius: 999px;
-    background: var(--w-key, #fff6e5); color: var(--w-on-key, #2e1065); font: inherit; font-size: 17px; font-weight: 700; cursor: pointer;
+    background: var(--w-key, #281b2b); color: var(--w-on-key, #ead5ed); font: inherit; font-size: 17px; font-weight: 700; cursor: pointer;
     touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
     box-shadow: inset 0 -9px 14px rgba(109, 40, 217, 0.22), inset 0 7px 10px #ffffff, 0 12px 0 var(--lip), 0 22px 24px rgba(30, 10, 80, 0.5);
   }
@@ -41,15 +42,22 @@ const css = `
     transform: translateY(9px);
     box-shadow: inset 0 -9px 14px rgba(109, 40, 217, 0.22), inset 0 7px 10px #ffffff, 0 3px 0 var(--lip), 0 8px 12px rgba(30, 10, 80, 0.5);
   }
-  .hint { margin-top: 28px; font-size: 13.5px; font-weight: 600; color: color-mix(in srgb, var(--w-fg, #ffffff) 86%, var(--w-bg, #6d28d9)); text-align: center; }
+  .hint { margin-top: 28px; font-size: 13.5px; font-weight: 600; color: color-mix(in srgb, var(--w-fg, #f7e4f2) 86%, var(--w-bg, #352337)); text-align: center; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  button:focus-visible { outline: 3px solid var(--w-fg, #ffffff); outline-offset: 4px; }
+  button:focus-visible { outline: 3px solid var(--w-fg, #f7e4f2); outline-offset: 4px; }
   @media (prefers-reduced-motion: no-preference) {
     .tape i.live { animation: enter 0.18s ease-out; }
     @keyframes enter { from { transform: translateX(24px); opacity: 0; } }
     .out i { animation: caret 1s steps(1) infinite; }
     @keyframes caret { 50% { opacity: 0; } }
   }
+
+  .grape {
+    border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+    background-image: repeating-linear-gradient(120deg, transparent 0 9px, #0001 9px 10px);
+    box-shadow: inset 0 1px #fff3, 0 12px 22px -16px #14172bbb;
+  }
+  .tape { box-shadow: inset 0 1px 5px #0003; }
 `;
 
 /** The letters and digits of the International Morse code. */

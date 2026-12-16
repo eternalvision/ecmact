@@ -5,13 +5,14 @@ const { b, button, div, i, span } = tags;
 
 const css = `
   :host {
+    color-scheme: dark;
     display: block;
     max-width: 20rem;
     font-family: var(--w-font, ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', 'Hiragino Maru Gothic ProN', Quicksand, Comfortaa, Manjari, Calibri, sans-serif);
   }
   .rows {
     --k: rgba(255, 255, 255, 0.16);
-    --lip: color-mix(in srgb, var(--w-fg, #06302c) 55%, var(--w-bg, #12b5a6));
+    --lip: color-mix(in srgb, var(--w-fg, #e2efe5) 55%, var(--w-bg, #123232));
     box-sizing: border-box;
     padding: 16px 18px 20px;
     border-radius: 30px;
@@ -20,32 +21,40 @@ const css = `
       linear-gradient(225deg, var(--k) 25%, transparent 25%) -10px 0 / 20px 20px,
       linear-gradient(315deg, var(--k) 25%, transparent 25%) 0 0 / 20px 20px,
       linear-gradient(45deg, var(--k) 25%, transparent 25%) 0 0 / 20px 20px,
-      var(--w-bg, #12b5a6);
-    color: var(--w-fg, #06302c);
+      var(--w-bg, #123232);
+    color: var(--w-fg, #e2efe5);
     text-align: center;
   }
   .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15.5px; font-weight: 800; text-align: start; }
   .undo {
-    flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff9ee; color: var(--w-fg, #06302c);
+    flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, currentColor 14%, var(--w-bg, #123232)); color: var(--w-fg, #e2efe5);
     font: inherit; font-size: 22px; font-weight: 900; box-shadow: 0 4px 0 var(--lip); cursor: pointer;
   }
   .big {
     position: relative; display: grid; place-content: center; width: min(172px, 100%); aspect-ratio: 1; margin: 6px auto 0; padding: 0; border: 0;
-    border-radius: 50%; background: #fff9ee; color: var(--w-fg, #06302c); font: inherit; cursor: pointer;
+    border-radius: 50%; background: color-mix(in srgb, currentColor 14%, var(--w-bg, #123232)); color: var(--w-fg, #e2efe5); font: inherit; cursor: pointer;
     box-shadow: 0 10px 0 var(--lip), 0 22px 26px rgba(4, 60, 54, 0.4);
   }
-  .big::before { content: ''; position: absolute; inset: 10px; border: 3px dashed var(--w-accent, #ff6b57); border-radius: 50%; }
+  .big::before { content: ''; position: absolute; inset: 10px; border: 3px dashed var(--w-accent, #f3a286); border-radius: 50%; }
   .big b { font-size: 76px; font-weight: 900; line-height: 0.95; letter-spacing: -0.03em; }
   .big span { font-size: 16px; font-weight: 800; }
   .repeat { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 28px 0 8px; }
   .repeat i { box-sizing: border-box; width: 20px; height: 20px; border-radius: 50%; background: rgba(255, 249, 238, 0.5); }
-  .repeat i.on { background: #fff9ee; box-shadow: inset 0 0 0 5px var(--w-accent, #ff6b57); }
+  .repeat i.on { background: color-mix(in srgb, currentColor 14%, var(--w-bg, #123232)); box-shadow: inset 0 0 0 5px var(--w-accent, #f3a286); }
   .next { font-size: 16px; font-weight: 800; }
-  button:focus-visible { outline: 3px solid var(--w-fg, #06302c); outline-offset: 4px; }
+  button:focus-visible { outline: 3px solid var(--w-fg, #e2efe5); outline-offset: 4px; }
   @media (prefers-reduced-motion: no-preference) {
     .big { transition: transform 0.35s cubic-bezier(0.34, 1.9, 0.5, 1), box-shadow 0.35s cubic-bezier(0.34, 1.9, 0.5, 1); }
     .big:active { transform: translateY(8px); box-shadow: 0 2px 0 var(--lip), 0 8px 12px rgba(4, 60, 54, 0.4); }
   }
+
+  .rows {
+    border: 2px solid color-mix(in srgb, currentColor 24%, transparent);
+    background-image: repeating-linear-gradient(115deg, transparent 0 7px, #0000000a 7px 8px);
+    box-shadow: inset 0 1px #fff4, 0 10px 24px -16px #222820aa;
+  }
+  .top { border-bottom: 1px dashed color-mix(in srgb, currentColor 30%, transparent); }
+  .big { font-variant-numeric: tabular-nums; }
 `;
 
 /** The most dots that a repeat shows. */

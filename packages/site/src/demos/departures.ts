@@ -5,10 +5,10 @@ const { button, div, p, small, span } = tags;
 const css = `
   :host {
     display: block;
-    color-scheme: light;
+    color-scheme: dark;
     padding: 18px;
-    background: #ff8a1f;
-    color: #111111;
+    background: #ffab67;
+    color: #1a1816;
     font-family: 'DIN Alternate', Bahnschrift, 'DIN Condensed', 'Franklin Gothic Medium', 'Roboto Condensed', 'Arial Narrow', sans-serif;
   }
   button {
@@ -23,7 +23,7 @@ const css = `
     gap: 2px;
     padding: 6px;
     border-radius: 999px;
-    background: #111111;
+    background: #1a1816;
   }
   .tabs button {
     flex: 1;
@@ -31,12 +31,12 @@ const css = `
     min-height: 40px;
     padding: 0 4px;
     background: transparent;
-    color: #ffffff;
+    color: #f2e6d9;
     font-size: 15.5px;
   }
   .tabs button[aria-pressed='true'] {
-    background: #ff8a1f;
-    color: #111111;
+    background: #ffab67;
+    color: #1a1816;
   }
   .controls {
     display: flex;
@@ -50,8 +50,8 @@ const css = `
     gap: 8px;
     min-height: 36px;
     padding: 0 14px;
-    background: #ffffff;
-    color: #111111;
+    background: #483021;
+    color: #f2e6d9;
     font-size: 15px;
   }
   .controls button[aria-pressed]::before {
@@ -59,20 +59,20 @@ const css = `
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    box-shadow: inset 0 0 0 2.5px #111111;
+    box-shadow: inset 0 0 0 2.5px #1a1816;
   }
   .controls button[aria-pressed='true'] {
-    background: #111111;
-    color: #ffffff;
+    background: #1a1816;
+    color: #f2e6d9;
   }
   .controls button[aria-pressed='true']::before {
-    background: #ff8a1f;
+    background: #ffab67;
     box-shadow: none;
   }
   .controls button:not([aria-pressed]) {
     margin-left: auto;
-    background: #111111;
-    color: #ff8a1f;
+    background: #1a1816;
+    color: #ffab67;
   }
   .rows {
     display: grid;
@@ -82,7 +82,7 @@ const css = `
   }
   .rows[aria-busy='true'] {
     border-radius: 999px;
-    background: linear-gradient(100deg, rgba(255, 255, 255, 0.4) 35%, rgba(255, 255, 255, 0.75) 50%, rgba(255, 255, 255, 0.4) 65%);
+    background: linear-gradient(100deg, rgba(239, 177, 115, 0.08) 35%, rgba(239, 177, 115, 0.22) 50%, rgba(239, 177, 115, 0.08) 65%);
     background-size: 220% 100%;
   }
   .loading,
@@ -98,16 +98,16 @@ const css = `
   .error {
     padding: 14px 20px;
     border-radius: 28px;
-    background: #ffffff;
-    color: #b00020;
+    background: #483021;
+    color: #f69582;
   }
   .error button {
     display: block;
     min-height: 36px;
     margin-top: 10px;
     padding: 0 18px;
-    background: #111111;
-    color: #ff8a1f;
+    background: #1a1816;
+    color: #ffab67;
     font-size: 15px;
   }
   .sailing {
@@ -118,7 +118,7 @@ const css = `
     min-height: 56px;
     padding: 8px 8px 8px 20px;
     border-radius: 999px;
-    background: #ffffff;
+    background: #483021;
   }
   .sailing > span:first-child {
     font-size: 27px;
@@ -134,7 +134,7 @@ const css = `
   .sailing small {
     display: block;
     font-size: 13px;
-    color: #b00020;
+    color: #f69582;
   }
   .sailing > span:last-child {
     display: grid;
@@ -142,8 +142,8 @@ const css = `
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: #111111;
-    color: #ff8a1f;
+    background: #1a1816;
+    color: #ffab67;
     font-size: 17px;
     font-weight: 700;
   }
@@ -157,11 +157,11 @@ const css = `
     font-weight: 700;
   }
   :focus-visible {
-    outline: 3px solid #111111;
+    outline: 3px solid #1a1816;
     outline-offset: 3px;
   }
   .tabs button:focus-visible {
-    outline-color: #ffffff;
+    outline-color: #f2e6d9;
     outline-offset: 0;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -177,6 +177,14 @@ const css = `
       }
     }
   }
+
+  :host { background: #27201b; color: #e8dbcf; }
+  .tabs { border-color: #8c6650; }
+  .rows {
+    border: 2px solid #72533d;
+    box-shadow: inset 0 0 0 3px #f5c48624, 0 10px 17px -12px #070605;
+  }
+  .controls button { box-shadow: 0 2px 0 #0008; }
 `;
 
 /** A sailing on the board. */

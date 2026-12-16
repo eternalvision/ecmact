@@ -5,6 +5,7 @@ const { button, div } = tags;
 
 const css = `
   :host {
+    color-scheme: dark;
     display: block;
     max-width: 22rem;
     font-family: var(--w-font, 'Iowan Old Style', 'Palatino Linotype', Palatino, 'URW Palladio L', P052, 'Book Antiqua', serif);
@@ -22,23 +23,23 @@ const css = `
       radial-gradient(1.3px 1.3px at 24% 62%, #fff 99%, transparent),
       radial-gradient(1px 1px at 92% 58%, #fff 99%, transparent),
       radial-gradient(1.2px 1.2px at 42% 8%, #fff 99%, transparent),
-      var(--w-bg, #0b1030);
-    color: var(--w-fg, #e9e6ff);
+      var(--w-bg, #171e3c);
+    color: var(--w-fg, #e8eaf9);
     text-align: center;
     overflow: clip;
   }
   .dial { position: relative; width: min(214px, 100%); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; touch-action: none; cursor: pointer; }
   .ticks, .past, .ring { position: absolute; inset: 0; border-radius: 50%; }
-  .ring { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--w-fg, #e9e6ff) 55%, transparent); }
+  .ring { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--w-fg, #e8eaf9) 55%, transparent); }
   @supports ((mask: radial-gradient(closest-side, transparent 88%, #000 89%)) or (-webkit-mask: radial-gradient(closest-side, transparent 88%, #000 89%))) {
     .ring { display: none; }
     .ticks {
-      background: repeating-conic-gradient(from -1.2deg, color-mix(in srgb, var(--w-fg, #e9e6ff) 70%, transparent) 0 2.4deg, transparent 2.4deg 12.4138deg);
+      background: repeating-conic-gradient(from -1.2deg, color-mix(in srgb, var(--w-fg, #e8eaf9) 70%, transparent) 0 2.4deg, transparent 2.4deg 12.4138deg);
       -webkit-mask: radial-gradient(closest-side, transparent 88%, #000 89%);
       mask: radial-gradient(closest-side, transparent 88%, #000 89%);
     }
     .past {
-      background: conic-gradient(var(--w-accent, #ffc857) 0 var(--turn, 0deg), transparent var(--turn, 0deg));
+      background: conic-gradient(var(--w-accent, #d8c8a9) 0 var(--turn, 0deg), transparent var(--turn, 0deg));
       -webkit-mask: radial-gradient(closest-side, transparent 93%, #000 94%);
       mask: radial-gradient(closest-side, transparent 93%, #000 94%);
     }
@@ -46,7 +47,7 @@ const css = `
   .hand { position: absolute; inset: 0; transform: rotate(var(--turn, 0deg)); }
   .hand::before {
     content: ''; position: absolute; top: -5px; left: 50%; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%;
-    background: var(--w-accent, #ffc857); box-shadow: 0 0 0 4px var(--w-bg, #0b1030), 0 0 18px var(--w-accent, #ffc857);
+    background: var(--w-accent, #d8c8a9); box-shadow: 0 0 0 4px var(--w-bg, #171e3c), 0 0 18px var(--w-accent, #d8c8a9);
   }
   .disc {
     position: absolute; inset: 16%; border-radius: 50%; overflow: hidden;
@@ -64,21 +65,30 @@ const css = `
       radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.55), transparent 55%);
   }
   .name { margin-top: 12px; font-size: 28px; font-style: italic; line-height: 1.1; }
-  .day { margin-top: 2px; font-size: 16px; font-style: italic; color: color-mix(in srgb, var(--w-fg, #e9e6ff) 86%, var(--w-bg, #0b1030)); }
+  .day { margin-top: 2px; font-size: 16px; font-style: italic; color: color-mix(in srgb, var(--w-fg, #e8eaf9) 86%, var(--w-bg, #171e3c)); }
   .row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; }
   .row button {
     min-width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
-    background: color-mix(in srgb, var(--w-fg, #e9e6ff) 16%, transparent); color: var(--w-fg, #e9e6ff);
+    background: color-mix(in srgb, var(--w-fg, #e8eaf9) 16%, transparent); color: var(--w-fg, #e8eaf9);
     font: inherit; font-size: 22px; cursor: pointer;
   }
-  .row .today { padding: 0 20px; border-radius: 999px; background: var(--w-accent, #ffc857); color: var(--w-on-accent, #0b1030); font-size: 17px; font-style: italic; font-weight: 700; }
+  .row .today { padding: 0 20px; border-radius: 999px; background: var(--w-accent, #d8c8a9); color: var(--w-on-accent, #151a31); font-size: 17px; font-style: italic; font-weight: 700; }
   .row .hemi { font-size: 15px; font-style: italic; font-weight: 700; }
-  .dial:focus-visible, button:focus-visible { outline: 3px solid var(--w-accent, #ffc857); outline-offset: 3px; }
+  .dial:focus-visible, button:focus-visible { outline: 3px solid var(--w-accent, #d8c8a9); outline-offset: 3px; }
   @media (prefers-reduced-motion: no-preference) {
     .disc::before { transition: inset 0.5s ease, background 0.5s ease; }
     .hand { transition: transform 0.3s ease; }
     .disc { transition: background 0.5s ease; }
   }
+
+  .sky {
+    border: 2px solid color-mix(in srgb, currentColor 24%, transparent);
+    box-shadow: inset 0 0 0 4px #fff1, 0 14px 26px -16px #0e1520ce;
+  }
+  .dial {
+    background-image: repeating-radial-gradient(circle, transparent 0 18px, #fff1 19px 20px);
+  }
+  .disc { box-shadow: 0 0 18px #f2df9e32; }
 `;
 
 /** The mean length of a lunar month, in days. */

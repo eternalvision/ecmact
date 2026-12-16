@@ -1,4 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { apiNames } from '@site/content/api';
+import { findDoc } from '@site/content/docs/index';
+import type { HeadingBlock } from '@site/content/types';
+import { anchorIds } from '@site/lib/anchors';
 import { CodeBlock, highlighted } from '@site/ui/codeBlock';
 
 afterEach(() => {
@@ -78,5 +82,91 @@ describe('CodeBlock copy button', () => {
     expect(plain.querySelector('.code-copy')?.getAttribute('aria-label')).toBe(
       'Copy to the clipboard: ts',
     );
+  });
+});
+
+describe('code references', () => {
+  it('links API names without linking comments, strings, property names or lookalikes', () => {
+    vi.stubEnv('BASE_URL', '/ecmact/');
+    const source =
+      "import { signal, keyframes } from 'ecmact'; // effect\nconst value: Signal<number> = signal(0); object.signal; signalCount; 'computed';";
+    const pre = highlighted(source, 'ts');
+    const links = [...pre.querySelectorAll('a')];
+    expect(links.map((link) => link.textContent)).toEqual([
+      'signal',
+      'keyframes',
+      'Signal',
+      'signal',
+    ]);
+    expect(links[1]?.getAttribute('href')).toBe('/ecmact/docs/styled#animations');
+    expect(links[1]?.title).toBe('Documentation: keyframes');
+    expect(pre.textContent).toBe(source);
+  });
+
+  it.each([
+    [
+      'html',
+      '<price-widget></price-widget><em-example></em-example><div></div>',
+      'price-widget',
+      '/docs/widgets#the-contract',
+    ],
+    [
+      'css',
+      '@keyframes turn {} .x { --theme: red; color: var(--theme); }',
+      '@keyframes',
+      '/docs/styled#animations',
+    ],
+    [
+      'bash',
+      'npx create-ecmact app\nnpm create ecmact@latest app\nnpm install ecmact',
+      'create-ecmact',
+      '/docs/tooling#create-ecmact',
+    ],
+  ] as const)(
+    'links documented concepts in %s without modifying the source',
+    (language, source, name, path) => {
+      const pre = highlighted(source, language);
+      expect(pre.textContent).toBe(source);
+      expect(pre.querySelector('a')?.textContent).toBe(name);
+      expect(pre.querySelector('a')?.dataset.internal).toBe(path);
+    },
+  );
+
+  it('links known member calls but leaves similarly named methods alone', () => {
+    const source = 'router.link({ to: "/" }); api.resource("/items"); other.resource();';
+    const pre = highlighted(source, 'ts');
+    const links = [...pre.querySelectorAll('a')];
+    expect(links.map((link) => link.dataset.internal)).toEqual([
+      '/docs/routing#the-outlet-links-and-navigation',
+      '/docs/data#from-the-http-client',
+    ]);
+    expect(pre.textContent).toBe(source);
+  });
+
+  it('keeps plain text and JSON free of links', () => {
+    expect(highlighted('signal keyframes', 'text').querySelector('a')).toBeNull();
+    expect(highlighted('{"signal": "keyframes"}', 'json').querySelector('a')).toBeNull();
+  });
+
+  it('links every documented runtime export and resolves its target in both languages', () => {
+    const names = apiNames();
+    const links = [...highlighted(names.join(' '), 'ts').querySelectorAll('a')];
+    expect(links.map((link) => link.textContent)).toEqual(names);
+    for (const link of links) {
+      const [slug, hash] = link.dataset.internal!.slice('/docs/'.length).split('#');
+      for (const language of ['en', 'ru'] as const) {
+        const page = findDoc(slug!, language);
+        expect(page, link.href).toBeDefined();
+        if (!hash) continue;
+        const headings = page!.blocks.filter(
+          (block): block is HeadingBlock => block.type === 'h2' || block.type === 'h3',
+        );
+        const ids = anchorIds(headings.map((heading) => heading.text));
+        expect(
+          [...ids, ...headings.flatMap((heading) => heading.aliases ?? [])],
+          link.href,
+        ).toContain(hash);
+      }
+    }
   });
 });

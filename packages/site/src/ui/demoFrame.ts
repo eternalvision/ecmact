@@ -1,6 +1,7 @@
 import { signal, tags } from 'ecmact';
 import { findDoc } from '@site/content/docs/index';
 import { text } from '@site/content/messages';
+import { icon, siteIcons } from '@site/lib/dom';
 import type { Demo } from '@site/demos/index';
 import { currentLocale } from '@site/lib/i18n';
 import { withBase } from '@site/lib/paths';
@@ -48,6 +49,7 @@ export const DemoFrame = (demo: Demo) => {
           tab.value = name;
         },
       },
+      icon(name ? siteIcons.code : siteIcons.play),
       label,
     );
 

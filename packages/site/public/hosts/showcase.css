@@ -1,0 +1,154 @@
+:root {
+  color-scheme: dark;
+  color: #f1f1f4;
+  font:
+    400 1rem/1.5 -apple-system,
+    BlinkMacSystemFont,
+    'Helvetica Neue',
+    system-ui,
+    sans-serif;
+  scrollbar-color: #727581 #1a1b20;
+  scrollbar-width: thin;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 87% 4%, var(--light), transparent 62%),
+    radial-gradient(ellipse at 0% 100%, #ffffff0a, transparent 53%), #17181c;
+}
+
+.cafe {
+  --light: #8d9d852b;
+}
+.terminal {
+  --light: #829bc536;
+}
+.zine {
+  --light: #ae988032;
+}
+.kids {
+  --light: #a194b835;
+}
+
+main {
+  padding: clamp(1.2rem, 5vw, 3.8rem);
+  margin: auto;
+  max-width: 77rem;
+}
+
+header {
+  margin-bottom: clamp(1.2rem, 4vw, 2.8rem);
+  max-width: 40rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 640;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+header p {
+  margin: 0.85rem 0 0;
+  color: #c1c2ca;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.9rem;
+}
+
+.tile {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+}
+
+.cafe .tile:first-child,
+.terminal .tile:last-child {
+  grid-column: 1 / -1;
+}
+
+.zine .grid {
+  grid-template-areas: 'newsletter feed' 'blog feed' 'news feed';
+  grid-template-rows: auto auto 1fr;
+}
+
+.zine .tile:nth-child(1) {
+  grid-area: newsletter;
+}
+.zine .tile:nth-child(2) {
+  grid-area: feed;
+}
+.zine .tile:nth-child(3) {
+  grid-area: blog;
+}
+.zine .tile:nth-child(4) {
+  grid-area: news;
+}
+
+details {
+  margin: 0.35rem 0.25rem 0;
+  min-width: 0;
+}
+
+summary {
+  padding: 0.3rem 0.5rem;
+  color: #bdc0cc;
+  font-size: 0.78rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::before {
+  content: '';
+  width: 0.38rem;
+  height: 0.38rem;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(-45deg);
+}
+details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+summary:hover,
+summary:focus-visible {
+  color: #fff;
+}
+
+pre {
+  margin: 0.25rem 0;
+  padding: 0.65rem;
+  border: 1px solid #e8ebf329;
+  border-radius: 0.65rem;
+  background: #141519;
+  overflow: auto;
+  font-size: 0.78rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .zine .grid {
+    grid-template-areas: 'newsletter' 'feed' 'blog' 'news';
+    grid-template-rows: auto;
+  }
+}

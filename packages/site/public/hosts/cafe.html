@@ -1,186 +1,50 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pan &amp; Co. - a neighbourhood bakery</title>
-    <style>
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-      }
-      body {
-        background: #ffffff;
-        color: #1b2b25;
-        font-family:
-          system-ui,
-          -apple-system,
-          'Segoe UI',
-          Roboto,
-          'Helvetica Neue',
-          Arial,
-          sans-serif;
-        line-height: 1.6;
-      }
-      nav {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 8px 22px;
-        padding: 16px 32px;
-        background: #2f5d50;
-        color: #f2f7f3;
-      }
-      nav b {
-        margin-right: auto;
-        font-size: 22px;
-        font-weight: 800;
-        letter-spacing: -0.01em;
-      }
-      nav a {
-        color: #f2f7f3;
-        font-weight: 600;
-        text-decoration: none;
-      }
-      button {
-        padding: 12px 24px;
-        border: 0;
-        border-radius: 999px;
-        background: #c8512a;
-        color: #ffffff;
-        font: inherit;
-        font-weight: 700;
-        cursor: pointer;
-      }
-      .hero {
-        padding: 56px 32px 40px;
-        background: linear-gradient(#e6f0e8, #ffffff);
-      }
-      .hero h1 {
-        max-width: 14ch;
-        margin: 0 0 12px;
-        font-size: clamp(34px, 6vw, 64px);
-        line-height: 1.02;
-        letter-spacing: -0.03em;
-        color: #1f4a3d;
-      }
-      .hero p {
-        max-width: 46ch;
-        margin: 0 0 22px;
-        font-size: 19px;
-      }
-      .row {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-        gap: 28px;
-        align-items: start;
-        padding: 12px 32px 48px;
-      }
-      .cell h2 {
-        margin: 0 0 4px;
-        font-size: 22px;
-        color: #1f4a3d;
-      }
-      .cell p {
-        margin: 0 0 14px;
-        color: #3c4f47;
-      }
-      footer {
-        padding: 22px 32px;
-        background: #f1f5f2;
-        color: #3c4f47;
-        font-size: 14px;
-      }
-      proof-clock {
-        --w-bg: #dcebe0;
-        --w-fg: #17372c;
-        --w-accent: #2f6b57;
-        --w-on-accent: #ffffff;
-        --w-accent-text: #1f5443;
-        --w-font: Georgia, 'Times New Roman', serif;
-      }
-      row-counter {
-        --w-bg: #9fd1b4;
-        --w-fg: #0d2c20;
-        --w-accent: #c8512a;
-      }
-      clue-box {
-        --w-bg: #1f4a3d;
-        --w-fg: #f2f7f3;
-        --w-accent: #f2c14e;
-        --w-on-accent: #1f2a14;
-        --w-cell: #2f5d50;
-        --w-wrong: #ffd6cb;
-        --w-font: Georgia, 'Times New Roman', serif;
-      }
-      moon-dial {
-        --w-bg: #12261f;
-        --w-fg: #eaf4ee;
-        --w-accent: #f2c14e;
-        --w-on-accent: #12261f;
-      }
-      input {
-        padding: 10px 14px;
-        border: 2px solid #2f5d50;
-        border-radius: 999px;
-        font: inherit;
-      }
-      span,
-      div {
-        color: #1b2b25;
-      }
-      @media (max-width: 760px) {
-        nav,
-        .hero,
-        .row,
-        footer {
-          padding-left: 20px;
-          padding-right: 20px;
-        }
-      }
-    </style>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Markets</title>
+    <link rel="stylesheet" href="./showcase.css" />
   </head>
-  <body>
-    <nav>
-      <b>Pan &amp; Co.</b><a href="#cafe">Menu</a><a href="#cafe">Visit</a
-      ><a href="#cafe">Order ahead</a>
-    </nav>
-    <div class="hero">
-      <h1>Bread that takes its time.</h1>
-      <p>
-        Sourdough, rye and the odd cardamom bun, baked on Marsh Street since 2009. Pick up warm, or
-        order ahead.
-      </p>
-      <button type="button">Order ahead</button>
-    </div>
-    <div class="row">
-      <div class="cell">
-        <h2>Today's loaf</h2>
-        <p>The big country loaf is proofing. Here is where it stands.</p>
-        <proof-clock label="Country loaf"></proof-clock>
+  <body class="cafe">
+    <main>
+      <header>
+        <h1>Markets</h1>
+        <p>A chart, currency conversion and a featured project.</p>
+      </header>
+      <div class="grid">
+        <section class="tile">
+          <ecmact-showcase kind="crypto"></ecmact-showcase>
+          <details>
+            <summary>Embed code</summary>
+            <pre
+              tabindex="0"
+            ><code>&lt;script src="https://eternalvision.github.io/ecmact/embed/ecmact-widgets.js"&gt;&lt;/script&gt;
+&lt;ecmact-showcase kind="crypto"&gt;&lt;/ecmact-showcase&gt;</code></pre>
+          </details>
+        </section>
+        <section class="tile">
+          <ecmact-showcase kind="conversion"></ecmact-showcase>
+          <details>
+            <summary>Embed code</summary>
+            <pre
+              tabindex="0"
+            ><code>&lt;script src="https://eternalvision.github.io/ecmact/embed/ecmact-widgets.js"&gt;&lt;/script&gt;
+&lt;ecmact-showcase kind="conversion"&gt;&lt;/ecmact-showcase&gt;</code></pre>
+          </details>
+        </section>
+        <section class="tile">
+          <ecmact-showcase kind="sponsor"></ecmact-showcase>
+          <details>
+            <summary>Embed code</summary>
+            <pre
+              tabindex="0"
+            ><code>&lt;script src="https://eternalvision.github.io/ecmact/embed/ecmact-widgets.js"&gt;&lt;/script&gt;
+&lt;ecmact-showcase kind="sponsor"&gt;&lt;/ecmact-showcase&gt;</code></pre>
+          </details>
+        </section>
       </div>
-      <div class="cell">
-        <h2>Knitting circle</h2>
-        <p>Thursdays at six, over the last bake. Count your rows on the house counter.</p>
-        <row-counter pattern="Raglan sleeve" repeat="6"></row-counter>
-      </div>
-      <div class="cell">
-        <h2>Crossword by the till</h2>
-        <p>One clue a day, set by the regulars. Check as often as you like.</p>
-        <clue-box clue="What a baker kneads" answer="dough"></clue-box>
-      </div>
-      <div class="cell">
-        <h2>Baking by the moon</h2>
-        <p>Our rye starter likes a full moon. The calendar is on the shop wall and here.</p>
-        <moon-dial></moon-dial>
-      </div>
-    </div>
-    <footer>Pan &amp; Co. · 14 Marsh Street · open Tue to Sun, 7 to 15</footer>
-
+    </main>
     <script src="../embed/ecmact-widgets.js"></script>
   </body>
 </html>

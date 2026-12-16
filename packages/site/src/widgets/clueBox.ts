@@ -5,18 +5,19 @@ const { button, div, input, p, span } = tags;
 
 const css = `
   :host {
+    color-scheme: dark;
     display: block;
     max-width: 21.25rem;
     font-family: var(--w-font, Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif);
   }
   .box {
-    --muted: color-mix(in srgb, var(--w-fg, #fafafa) 62%, var(--w-bg, #18181b));
-    --ring: color-mix(in srgb, var(--w-fg, #fafafa) 45%, var(--w-bg, #18181b));
+    --muted: color-mix(in srgb, var(--w-fg, #e9eed8) 62%, var(--w-bg, #25291e));
+    --ring: color-mix(in srgb, var(--w-fg, #e9eed8) 45%, var(--w-bg, #25291e));
     box-sizing: border-box;
     padding: 20px 20px 22px;
     border-radius: 10px;
-    background: var(--w-bg, #18181b);
-    color: var(--w-fg, #fafafa);
+    background: var(--w-bg, #25291e);
+    color: var(--w-fg, #e9eed8);
   }
   .kicker { font-size: 14.5px; font-style: italic; color: var(--muted); }
   .clue { margin: 6px 0 18px; font-size: 25px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
@@ -24,29 +25,37 @@ const css = `
   .cells { container-type: inline-size; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 60px)); gap: 8px; }
   .cells input {
     box-sizing: border-box; width: 100%; aspect-ratio: 1; min-width: 0; padding: 0; border: 0; border-radius: 8px;
-    background: var(--w-cell, #2a2a2e); color: var(--w-fg, #fafafa); font: inherit; font-size: 32px; font-weight: 700; text-align: center;
-    font-size: min(32px, calc(100cqw / var(--n) * 0.5)); caret-color: var(--w-accent, #facc15);
+    background: var(--w-cell, #3e452e); color: var(--w-fg, #e9eed8); font: inherit; font-size: 32px; font-weight: 700; text-align: center;
+    font-size: min(32px, calc(100cqw / var(--n) * 0.5)); caret-color: var(--w-accent, #d9de8d);
     box-shadow: inset 0 0 0 2px var(--ring);
   }
-  .cells input.good { background: var(--w-accent, #facc15); color: var(--w-on-accent, #1c1500); box-shadow: none; }
-  .cells input.wrong { color: var(--w-wrong, #fb7185); box-shadow: inset 0 0 0 3px var(--w-wrong, #fb7185); }
+  .cells input.good { background: var(--w-accent, #d9de8d); color: var(--w-on-accent, #1b2116); box-shadow: none; }
+  .cells input.wrong { color: var(--w-wrong, #f4aaad); box-shadow: inset 0 0 0 3px var(--w-wrong, #f4aaad); }
   .acts { display: flex; align-items: center; gap: 18px; margin-top: 20px; }
   .acts button {
-    min-height: 44px; padding: 0 22px; border: 0; border-radius: 8px; background: var(--w-accent, #facc15); color: var(--w-on-accent, #1c1500);
+    min-height: 44px; padding: 0 22px; border: 0; border-radius: 8px; background: var(--w-accent, #d9de8d); color: var(--w-on-accent, #1b2116);
     font: inherit; font-size: 17px; font-weight: 700; cursor: pointer;
   }
   .acts button.reveal {
-    padding: 0; background: none; color: var(--w-fg, #fafafa); font-weight: 400; font-style: italic; text-decoration: underline; text-underline-offset: 4px;
+    padding: 0; background: none; color: var(--w-fg, #e9eed8); font-weight: 400; font-style: italic; text-decoration: underline; text-underline-offset: 4px;
   }
   .line { margin: 16px 0 0; }
   .by { margin: 0; font-size: 14px; font-style: italic; color: var(--muted); }
-  input:focus-visible, button:focus-visible { outline: 3px solid var(--w-accent, #facc15); outline-offset: 3px; }
+  input:focus-visible, button:focus-visible { outline: 3px solid var(--w-accent, #d9de8d); outline-offset: 3px; }
   @media (prefers-reduced-motion: no-preference) {
     .cells input.good { animation: flip 0.3s ease-out both; animation-delay: calc(var(--i) * 40ms); }
     @keyframes flip { from { transform: rotateX(90deg); } }
     .cells input.wrong { animation: shake 0.32s ease-in-out; }
     @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
   }
+
+  .box {
+    border: 2px solid color-mix(in srgb, currentColor 28%, transparent);
+    background-image: linear-gradient(135deg, #fff1, transparent 48%);
+    box-shadow: inset 0 0 0 4px #0001, 0 10px 20px -12px #121612b0;
+  }
+  .cells input { box-shadow: inset 0 -2px #0003; font-weight: 760; }
+  .kicker { letter-spacing: 0.13em; }
 `;
 
 /** The answer when the attribute holds no letter. */

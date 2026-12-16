@@ -23,10 +23,10 @@ const display = css`
 `;
 
 const Bench = styled.div`
-  color-scheme: light;
+  color-scheme: dark;
   padding: 22px 26px 18px 18px;
-  background: ${(props) => String(props.theme.stock)};
-  color: ${(props) => String(props.theme.ink)};
+  background-color: color-mix(in srgb, ${(props) => String(props.theme.stock)} 6%, #271a1c);
+  color: #f7ded2;
   font-family:
     system-ui,
     -apple-system,
@@ -35,12 +35,14 @@ const Bench = styled.div`
     'Helvetica Neue',
     Arial,
     sans-serif;
+  background-image: repeating-linear-gradient(115deg, #edb7a316 0 1px, transparent 1px 8px);
+  border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
 `;
 
 const Poster = styled.div<{ $pressing: boolean }>`
   ${display}
   padding: 18px 14px 20px;
-  background: ${(props) => String(props.theme.ink)};
+  background: color-mix(in srgb, ${(props) => String(props.theme.ink)} 46%, #171219);
   color: ${(props) => String(props.theme.stock)};
   box-shadow: 10px 10px 0
     color-mix(
@@ -48,6 +50,8 @@ const Poster = styled.div<{ $pressing: boolean }>`
       ${(props) => String(props.theme.ink)} 30%,
       ${(props) => String(props.theme.stock)}
     );
+  outline: 1px dashed color-mix(in srgb, currentColor 54%, transparent);
+  outline-offset: -6px;
   text-align: center;
   text-transform: uppercase;
   animation: ${(props) => (props.$pressing ? press : 'none')} 0.5s ease-out;
@@ -129,12 +133,8 @@ const Field = styled.label`
     border: 0;
     border-bottom: 4px solid ${(props) => String(props.theme.ink)};
     border-radius: 0;
-    background: color-mix(
-      in srgb,
-      ${(props) => String(props.theme.ink)} 5%,
-      ${(props) => String(props.theme.stock)}
-    );
-    color: ${(props) => String(props.theme.ink)};
+    background: color-mix(in srgb, ${(props) => String(props.theme.stock)} 9%, #271a1c);
+    color: ${(props) => String(props.theme.stock)};
     font: inherit;
     font-size: 16px;
     font-weight: 700;

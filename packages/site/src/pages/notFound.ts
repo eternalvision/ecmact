@@ -12,12 +12,12 @@ const { h1, main, p } = tags;
 export const notFound = (router: Router) => {
   const m = text().notFound;
   return main(
-    { class: 'wrap page-simple' },
+    { class: 'wrap page-simple not-found' },
     h1(m.title),
     p({ class: 'lead' }, m.lead),
     p(
+      { class: 'actions' },
       router.link({ to: '/', class: 'button' }, m.home),
-      ' ',
       router.link({ to: '/docs', class: 'button ghost' }, m.docs),
     ),
   );

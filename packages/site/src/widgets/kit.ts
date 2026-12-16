@@ -7,6 +7,12 @@ const baseCss = `
   :host { all: initial; }
   :host([hidden]) { display: none; }
   [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: no-preference) {
+    button:not([disabled], [aria-disabled='true']) {
+      transition: filter 140ms ease-out, border-color 140ms ease-out;
+    }
+    button:not([disabled], [aria-disabled='true']):hover { filter: brightness(1.09); }
+  }
 `;
 
 /**

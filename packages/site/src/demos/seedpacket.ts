@@ -8,13 +8,13 @@ const css = `
     grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
     gap: 18px;
     align-items: start;
-    color-scheme: light;
+    color-scheme: dark;
     padding: 20px 18px;
     background:
       radial-gradient(rgba(14, 122, 70, 0.28) 2px, transparent 2.6px) 0 0 / 26px 26px,
       radial-gradient(rgba(255, 138, 31, 0.5) 2px, transparent 2.6px) 13px 9px / 26px 26px,
-      #eaf8ee;
-    color: #14321f;
+      #1b2b1f;
+    color: #e0edda;
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   }
   .side {
@@ -23,7 +23,7 @@ const css = `
     min-width: 0;
     padding: 14px;
     border-radius: 18px;
-    background: #ffffff;
+    background: #2a3c2c;
     box-shadow: 0 6px 16px rgba(14, 90, 50, 0.14);
     font-size: 13.5px;
     font-weight: 600;
@@ -39,10 +39,10 @@ const css = `
     min-width: 0;
     height: 36px;
     padding: 0 10px;
-    border: 2px solid #5f7d6b;
+    border: 2px solid #b4c7b1;
     border-radius: 10px;
-    background: #eef4f0;
-    color: #14321f;
+    background: #293e2e;
+    color: #e0edda;
     font: inherit;
     font-size: 15px;
     font-weight: 500;
@@ -56,10 +56,10 @@ const css = `
     width: 24px;
     height: 24px;
     margin: 0;
-    accent-color: #0e7a46;
+    accent-color: #9ccc9f;
   }
   .side input[type='checkbox']:not(:focus-visible) {
-    outline: 2px solid #5f7d6b;
+    outline: 2px solid #b4c7b1;
     outline-offset: -2px;
   }
   .inks {
@@ -73,32 +73,32 @@ const css = `
     padding: 0 14px;
     border: 0;
     border-radius: 999px;
-    color: #ffffff;
+    color: #2a3c2c;
     font: inherit;
     font-size: 13.5px;
     font-weight: 700;
     cursor: pointer;
   }
   .inks button[data-ink='Green'] {
-    background: #0e7a46;
+    background: #9ccc9f;
   }
   .inks button[data-ink='Rust'] {
-    background: #c92a1e;
+    background: #f0a384;
   }
   .inks button[data-ink='Indigo'] {
-    background: #6d28d9;
+    background: #c7abe3;
   }
   .inks button[aria-pressed='true'] {
     box-shadow:
-      0 0 0 3px #ffffff,
-      0 0 0 5.5px #14321f;
+      0 0 0 3px #2a3c2c,
+      0 0 0 5.5px #e0edda;
   }
   .tag {
     margin: 0;
     padding: 8px 10px;
     border-radius: 10px;
-    background: #14321f;
-    color: #b9f5cf;
+    background: #e0edda;
+    color: #3e6347;
     font-size: 13px;
     font-weight: 500;
     overflow-wrap: anywhere;
@@ -109,7 +109,7 @@ const css = `
     overflow-wrap: anywhere;
   }
   :focus-visible {
-    outline: 3px solid #14321f;
+    outline: 3px solid #e0edda;
     outline-offset: 3px;
   }
   @media (max-width: 520px) {
@@ -118,20 +118,27 @@ const css = `
       padding: 18px 14px;
     }
   }
+
+  :host {
+    background-color: #18261a;
+    background-image: repeating-linear-gradient(130deg, #9bbc9a1f 0 1px, transparent 1px 8px);
+  }
+  .side { color: #e0edda; box-shadow: inset 0 0 0 3px #b8d9b737, 0 9px 17px -14px #0008; }
+  .tag { border-color: #718b6d; }
 `;
 
 const widgetCss = `
   :host {
     display: block;
-    color-scheme: light;
-    --ink: var(--packet-ink, #0e7a46);
+    color-scheme: dark;
+    --ink: var(--packet-ink, #9ccc9f);
     filter: drop-shadow(0 8px 12px rgba(14, 90, 50, 0.28));
   }
   .packet {
     --s: 8px;
     padding: 22px 12px 16px;
     border-radius: 0 0 14px 14px;
-    background: #ffffff;
+    background: #2a3c2c;
     color: var(--ink);
     font-family: Superclarendon, 'Bookman Old Style', 'URW Bookman', 'URW Bookman L', 'Georgia Pro', Georgia, serif;
     text-align: center;
@@ -149,7 +156,7 @@ const widgetCss = `
     height: 74px;
     margin: 10px auto 8px;
     border-radius: 50%;
-    background: color-mix(in srgb, var(--ink) 10%, #ffffff);
+    background: color-mix(in srgb, var(--ink) 10%, #2a3c2c);
     font-size: 42px;
     line-height: 1;
   }
@@ -172,14 +179,14 @@ const widgetCss = `
     border: 0;
     border-radius: 999px;
     background: var(--ink);
-    color: #ffffff;
+    color: #2a3c2c;
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     font-size: 14.5px;
     font-weight: 700;
     cursor: pointer;
   }
   :focus-visible {
-    outline: 3px solid #14321f;
+    outline: 3px solid #e0edda;
     outline-offset: 3px;
   }
   .status {

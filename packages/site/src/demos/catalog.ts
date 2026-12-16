@@ -16,10 +16,10 @@ const css = `
   :host {
     display: grid;
     gap: 14px;
-    color-scheme: light;
+    color-scheme: dark;
     padding: 18px;
-    background: #ffffff;
-    color: #18181b;
+    background: #222819;
+    color: #e7ecd0;
     font-family: Optima, Candara, 'Noto Sans', 'Segoe UI', sans-serif;
   }
   .find {
@@ -28,14 +28,14 @@ const css = `
     padding: 13px 20px;
     border: 0;
     border-radius: 999px;
-    background: #f1f1f4;
-    box-shadow: 0 0 0 3px #18181b;
+    background: #2e3623;
+    box-shadow: 0 0 0 3px #e7ecd0;
     color: inherit;
     font: inherit;
     font-size: 17px;
   }
   .find::placeholder {
-    color: #52525b;
+    color: #bac3a4;
   }
   .list {
     display: grid;
@@ -47,8 +47,8 @@ const css = `
     overflow-y: auto;
   }
   .card {
-    --spine: #ff5a36;
-    --tint: #ffede8;
+    --spine: #ac4934;
+    --tint: #422820;
     position: relative;
     display: grid;
     align-content: start;
@@ -59,16 +59,16 @@ const css = `
     background: var(--tint);
   }
   .card:nth-of-type(4n + 2) {
-    --spine: #2f5bff;
-    --tint: #e9eeff;
+    --spine: #536941;
+    --tint: #303d29;
   }
   .card:nth-of-type(4n + 3) {
-    --spine: #0fa968;
-    --tint: #e3f7ee;
+    --spine: #489571;
+    --tint: #243d30;
   }
   .card:nth-of-type(4n + 4) {
-    --spine: #ffb800;
-    --tint: #fff5d6;
+    --spine: #d4a04a;
+    --tint: #4c3a21;
   }
   .card b {
     font-size: 17.5px;
@@ -78,7 +78,7 @@ const css = `
   }
   .card small {
     font-size: 13.5px;
-    color: #52525b;
+    color: #bac3a4;
   }
   .card button {
     justify-self: start;
@@ -87,8 +87,8 @@ const css = `
     padding: 0 16px;
     border: 0;
     border-radius: 999px;
-    background: #18181b;
-    color: #ffffff;
+    background: #e7ecd0;
+    color: #222819;
     font: inherit;
     font-size: 14.5px;
     font-weight: 700;
@@ -100,8 +100,8 @@ const css = `
     right: 10px;
     padding: 2px 10px;
     border-radius: 999px;
-    background: #18181b;
-    color: #ffffff;
+    background: #e7ecd0;
+    color: #222819;
     font-size: 12.5px;
     font-weight: 700;
     text-transform: lowercase;
@@ -119,8 +119,8 @@ const css = `
     margin: 0;
     padding: 10px 14px;
     border-radius: 16px;
-    background: #ffede8;
-    color: #8a1c14;
+    background: #422820;
+    color: #ffad94;
     font-size: 15px;
   }
   .notice:empty {
@@ -138,10 +138,10 @@ const css = `
   .desk {
     padding: 7px 14px;
     border-radius: 999px;
-    background: #f1f1f4;
+    background: #2e3623;
   }
   .desk.wait {
-    background: #ffedb3;
+    background: #493c21;
     font-weight: 700;
   }
   .open {
@@ -149,19 +149,19 @@ const css = `
     padding: 0 16px;
     border: 0;
     border-radius: 999px;
-    background: #f1f1f4;
-    color: #18181b;
+    background: #2e3623;
+    color: #e7ecd0;
     font: inherit;
     font-size: 14.5px;
     font-weight: 700;
     cursor: pointer;
   }
   :focus-visible {
-    outline: 3px solid #18181b;
+    outline: 3px solid #e7ecd0;
     outline-offset: 3px;
   }
   .find:focus-visible {
-    outline-color: #2f5bff;
+    outline-color: #536941;
     outline-offset: 6px;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -169,9 +169,18 @@ const css = `
       transition: box-shadow 0.18s;
     }
     .find:focus-visible {
-      box-shadow: 0 0 0 6px #18181b;
+      box-shadow: 0 0 0 6px #e7ecd0;
     }
   }
+
+  :host { background: #191e15; color: #e4e9cf; }
+  .find { border-color: #849373; }
+  .card {
+    background-color: #282f20;
+    border-color: #546448;
+    box-shadow: 3px 4px 0 #0009;
+  }
+  .due { font-variant-numeric: tabular-nums; }
 `;
 
 /** A card of the drawer. */

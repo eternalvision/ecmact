@@ -5,6 +5,7 @@ const { b, div, input, label, li, ol, small, span } = tags;
 
 const css = `
   :host {
+    color-scheme: dark;
     display: block;
     max-width: 24rem;
     font-family: var(--w-font, Rockwell, 'Rockwell Nova', 'Roboto Slab', 'DejaVu Serif', 'Sitka Small', serif);
@@ -14,8 +15,8 @@ const css = `
     box-sizing: border-box;
     padding: 18px 18px 20px;
     border-radius: 32px;
-    background: var(--w-bg, #ffd9cf);
-    color: var(--w-fg, #3a0d2e);
+    background: var(--w-bg, #352823);
+    color: var(--w-fg, #f2dfc9);
     overflow: hidden;
   }
   .yolk {
@@ -26,7 +27,7 @@ const css = `
   .blob {
     position: relative; display: grid; place-content: center; width: 86%; min-height: 150px; box-sizing: border-box;
     margin: 4px 0 0; padding: 18px; border-radius: 62% 38% 46% 54% / 55% 48% 52% 45%;
-    background: var(--w-accent, #d81b60); color: var(--w-on-accent, #fff8ec); text-align: center;
+    background: var(--w-accent, #e8a27b); color: var(--w-on-accent, #2a1914); text-align: center;
   }
   .blob small { font-size: 16px; font-weight: 700; }
   .blob b { font-size: 40px; line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
@@ -34,30 +35,38 @@ const css = `
   ol { position: relative; display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 14.5px; font-weight: 700; }
   li { padding: 6px 12px; background: #ffffff; border-radius: 48% 52% 55% 45% / 60% 44% 56% 40%; }
   li:nth-child(even) { border-radius: 55% 45% 42% 58% / 46% 58% 42% 54%; }
-  li.done { background: var(--w-fg, #3a0d2e); color: var(--w-on-accent, #fff8ec); }
-  li.now { background: var(--w-accent, #d81b60); color: var(--w-on-accent, #fff8ec); }
+  li.done { background: var(--w-fg, #f2dfc9); color: var(--w-on-accent, #2a1914); }
+  li.now { background: var(--w-accent, #e8a27b); color: var(--w-on-accent, #2a1914); }
   .temp { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 10px; margin-top: 18px; font-size: 16px; font-weight: 700; }
-  .temp b { font-size: 22px; color: var(--w-accent-text, #a3134a); }
+  .temp b { font-size: 22px; color: var(--w-accent-text, #f2b996); }
   input[type='range'] { grid-column: 1 / -1; appearance: none; -webkit-appearance: none; width: 100%; height: 30px; margin: 0; background: transparent; }
   input[type='range']::-webkit-slider-runnable-track {
-    height: 14px; border-radius: 999px; background: linear-gradient(90deg, var(--w-accent, #d81b60) 0 var(--fill, 60%), #ffffff var(--fill, 60%));
+    height: 14px; border-radius: 999px; background: linear-gradient(90deg, var(--w-accent, #e8a27b) 0 var(--fill, 60%), #ffffff var(--fill, 60%));
   }
   input[type='range']::-moz-range-track {
-    height: 14px; border-radius: 999px; background: linear-gradient(90deg, var(--w-accent, #d81b60) 0 var(--fill, 60%), #ffffff var(--fill, 60%));
+    height: 14px; border-radius: 999px; background: linear-gradient(90deg, var(--w-accent, #e8a27b) 0 var(--fill, 60%), #ffffff var(--fill, 60%));
   }
   input[type='range']::-webkit-slider-thumb {
     -webkit-appearance: none; width: 32px; height: 30px; margin-top: -8px; box-sizing: border-box; border: 5px solid #ffffff;
-    border-radius: 58% 42% 50% 50% / 50% 46% 54% 50%; background: var(--w-fg, #3a0d2e);
+    border-radius: 58% 42% 50% 50% / 50% 46% 54% 50%; background: var(--w-fg, #f2dfc9);
   }
   input[type='range']::-moz-range-thumb {
-    width: 22px; height: 20px; border: 5px solid #ffffff; border-radius: 58% 42% 50% 50% / 50% 46% 54% 50%; background: var(--w-fg, #3a0d2e);
+    width: 22px; height: 20px; border: 5px solid #ffffff; border-radius: 58% 42% 50% 50% / 50% 46% 54% 50%; background: var(--w-fg, #f2dfc9);
   }
-  input:focus-visible { outline: 3px solid var(--w-fg, #3a0d2e); outline-offset: 3px; }
+  input:focus-visible { outline: 3px solid var(--w-fg, #f2dfc9); outline-offset: 3px; }
   @media (prefers-reduced-motion: no-preference) {
     .blob { scale: calc(1 + var(--rise, 0) * 0.015); transition: scale 0.8s ease; animation: rise 5s ease-in-out infinite alternate; }
     @keyframes rise { to { border-radius: 48% 52% 58% 42% / 46% 58% 42% 54%; transform: scale(1.03); } }
     li { transition: background 0.4s ease, color 0.4s ease; }
   }
+
+  .dough {
+    outline: 2px solid color-mix(in srgb, currentColor 24%, transparent);
+    outline-offset: -6px;
+    box-shadow: inset 0 1px #fff3, 0 12px 20px -14px #151b18a8;
+  }
+  .name { font-weight: 780; letter-spacing: 0.02em; }
+  .temp { font-variant-numeric: tabular-nums; }
 `;
 
 /** One stage of the schedule: its name, its length at 24 °C in hours, and whether warmth shortens it. */

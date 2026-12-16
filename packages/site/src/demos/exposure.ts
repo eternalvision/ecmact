@@ -5,10 +5,10 @@ const { b, button, div, em: emphasis, output, small, span } = tags;
 const css = `
   :host {
     display: block;
-    color-scheme: light;
+    color-scheme: dark;
     padding: 20px;
-    background: #e6eaf0;
-    color: #1f2933;
+    background: #172b3b;
+    color: #dcebf4;
     font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', 'Hiragino Maru Gothic ProN', Quicksand, Comfortaa, Manjari, Calibri, sans-serif;
   }
   .glass {
@@ -21,14 +21,14 @@ const css = `
     padding: 14px 6px 12px;
     border-radius: 22px;
     text-align: center;
-    background: #e6eaf0;
-    box-shadow: 6px 6px 14px #c3cad5, -6px -6px 14px #ffffff;
+    background: #172b3b;
+    box-shadow: 6px 6px 14px #0c151d, -6px -6px 14px #3c5363;
   }
   small {
     display: block;
     font-size: 12.5px;
     font-weight: 600;
-    color: #52606d;
+    color: #bbcbd6;
     text-transform: lowercase;
   }
   small::first-letter {
@@ -50,12 +50,12 @@ const css = `
     right: -5px;
     padding: 1px 7px;
     border-radius: 999px;
-    background: #fff;
-    color: #b83a00;
+    background: #244358;
+    color: #9ae1fb;
     font-style: normal;
     font-size: 12px;
     font-weight: 700;
-    box-shadow: 2px 2px 5px #c3cad5;
+    box-shadow: 2px 2px 5px #0c151d;
   }
   .ev {
     grid-column: 1 / -1;
@@ -67,11 +67,11 @@ const css = `
     gap: 2px 12px;
     padding: 12px 20px;
     border-radius: 24px;
-    box-shadow: inset 5px 5px 10px #c3cad5, inset -5px -5px 10px #ffffff;
+    box-shadow: inset 5px 5px 10px #0c151d, inset -5px -5px 10px #3c5363;
   }
   .ev output {
     font-size: clamp(26px, 8vw, 34px);
-    color: #b83a00;
+    color: #9ae1fb;
   }
   .ev em {
     position: static;
@@ -80,7 +80,7 @@ const css = `
     flex-basis: 100%;
     font-size: 12.5px;
     font-weight: 600;
-    color: #52606d;
+    color: #bbcbd6;
     text-transform: lowercase;
     overflow-wrap: anywhere;
   }
@@ -93,7 +93,7 @@ const css = `
   .pair {
     display: flex;
     border-radius: 999px;
-    box-shadow: 5px 5px 12px #c3cad5, -5px -5px 12px #ffffff;
+    box-shadow: 5px 5px 12px #0c151d, -5px -5px 12px #3c5363;
   }
   .pair button {
     flex: 1;
@@ -101,7 +101,7 @@ const css = `
     padding: 0;
     border: 0;
     background: transparent;
-    color: #1f2933;
+    color: #dcebf4;
     font: inherit;
     font-size: 22px;
     font-weight: 800;
@@ -112,10 +112,10 @@ const css = `
   }
   .pair button:last-child {
     border-radius: 0 999px 999px 0;
-    box-shadow: inset 2px 0 0 #d3d9e2;
+    box-shadow: inset 2px 0 0 #43596a;
   }
   .pair button:active {
-    box-shadow: inset 4px 4px 8px #c3cad5, inset -4px -4px 8px #ffffff;
+    box-shadow: inset 4px 4px 8px #0c151d, inset -4px -4px 8px #3c5363;
   }
   .lock {
     grid-column: 1 / -1;
@@ -126,9 +126,9 @@ const css = `
     padding: 0 10px 0 20px;
     border: 0;
     border-radius: 999px;
-    background: #e6eaf0;
-    box-shadow: 5px 5px 12px #c3cad5, -5px -5px 12px #ffffff;
-    color: #1f2933;
+    background: #172b3b;
+    box-shadow: 5px 5px 12px #0c151d, -5px -5px 12px #3c5363;
+    color: #dcebf4;
     font: inherit;
     font-size: 15px;
     font-weight: 700;
@@ -139,15 +139,15 @@ const css = `
     width: 54px;
     height: 30px;
     border-radius: 999px;
-    background: radial-gradient(circle closest-side, #fff 76%, transparent 82%) 0 0 / 30px 30px no-repeat #75808f;
+    background: radial-gradient(circle closest-side, #244358 76%, transparent 82%) 0 0 / 30px 30px no-repeat #819dba;
     box-shadow: inset 2px 2px 4px rgba(31, 41, 51, 0.28);
   }
   .lock[aria-pressed='true']::after {
     background-position: 24px 0;
-    background-color: #e24a08;
+    background-color: #b2e1ff;
   }
   :focus-visible {
-    outline: 3px solid #1f2933;
+    outline: 3px solid #dcebf4;
     outline-offset: 3px;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -155,6 +155,15 @@ const css = `
       transition: background-position 0.2s;
     }
   }
+
+  :host {
+    background-color: #101c26;
+    background-image: repeating-linear-gradient(135deg, #9ed8fa12 0 1px, transparent 1px 8px);
+    color: #ecf5fc;
+  }
+  .glass > div:not(.ev) { background: #1d3448; box-shadow: inset 0 0 0 1px #466479, 3px 4px 0 #081017a0; }
+  .ev { background: #08131b; box-shadow: inset 0 2px 5px #0009; }
+  .pair, .lock { background: #233848; box-shadow: 0 3px 0 #0008; }
 `;
 
 const apertures = ['1.4', '2', '2.8', '4', '5.6', '8', '11', '16'];

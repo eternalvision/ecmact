@@ -263,25 +263,11 @@ describe('the coverage matrix', () => {
 });
 
 describe('the stages', () => {
-  const schemes: Record<string, string> = {
-    exposure: 'light',
-    setlist: 'light',
-    gels: 'dark',
-    fieldbook: 'light',
-    customs: 'light',
-    typecase: 'light',
-    switchboard: 'light',
-    catalog: 'light',
-    departures: 'light',
-    darkroom: 'dark',
-    seedpacket: 'light',
-    atlas: 'light',
-  };
-
-  it('declare a color scheme of their own, so the frame does not decide the native controls', () => {
-    Object.entries(schemes).forEach(([id, scheme]) =>
-      expect(findDemo(id)?.files[0]?.source, id).toContain(`color-scheme: ${scheme};`),
-    );
+  it('give every live example its own dark scheme, including native controls', () => {
+    demos.forEach((demo) => {
+      expect(demo.files[0]?.source, demo.id).toContain('color-scheme: dark;');
+      expect(demo.files[0]?.source, demo.id).not.toContain('color-scheme: light;');
+    });
   });
 });
 
@@ -565,38 +551,27 @@ describe('the looks of the examples', () => {
     ]);
   });
 
-  it('keep sharp corners, dark stages and monospace within the limits', () => {
-    const dark = Object.entries(sources).flatMap(([id, source]) =>
-      source.includes('color-scheme: dark;') ? [id] : [],
-    );
+  it('keep sharp corners and monospace within the limits', () => {
     const labels = monoLabels(sources);
-    expect(overLimits(looks, dark, labels)).toEqual([]);
+    expect(overLimits(looks, labels)).toEqual([]);
     expect(labels).toEqual([]);
-    expect(dark.sort()).toEqual(['darkroom', 'gels']);
     expect(
-      overLimits(
-        {
-          ...looks,
-          a: { ...looks.exposure!, shape: 'sharp' },
-          b: { ...looks.exposure!, shape: 'sharp' },
-        },
-        dark,
-      ),
+      overLimits({
+        ...looks,
+        a: { ...looks.exposure!, shape: 'sharp' },
+        b: { ...looks.exposure!, shape: 'sharp' },
+      }),
     ).toEqual(['sharp corners']);
-    expect(overLimits(looks, ['a', 'b', 'c', 'd', 'e', 'f'])).toEqual(['dark stages']);
     expect(
-      overLimits(
-        {
-          ...looks,
-          a: { ...looks.exposure!, type: 'mono' },
-          b: { ...looks.exposure!, type: 'mono' },
-          c: { ...looks.exposure!, type: 'mono' },
-        },
-        [],
-      ),
+      overLimits({
+        ...looks,
+        a: { ...looks.exposure!, type: 'mono' },
+        b: { ...looks.exposure!, type: 'mono' },
+        c: { ...looks.exposure!, type: 'mono' },
+      }),
     ).toEqual(['monospace']);
-    expect(overLimits(looks, [], ['a', 'b'])).toEqual([]);
-    expect(overLimits(looks, [], ['a', 'b', 'c'])).toEqual(['uppercase monospace labels']);
+    expect(overLimits(looks, ['a', 'b'])).toEqual([]);
+    expect(overLimits(looks, ['a', 'b', 'c'])).toEqual(['uppercase monospace labels']);
     expect(
       monoLabels({
         a: 'a { font: 12px ui-monospace, monospace; text-transform: uppercase; }',
@@ -836,7 +811,7 @@ describe('focus and the states of the examples', () => {
     expect(at).toBeGreaterThan(-1);
     const fallback = /\n\s*form \{([^}]*)\}/.exec(css.slice(0, at));
     expect(fallback, 'a form rule before the @supports block').not.toBeNull();
-    expect(fallback![1]).toContain('background: #ffffff;');
+    expect(fallback![1]).toContain('background: #172a27;');
     expect(fallback![1]).not.toMatch(/background:\s*rgba/);
   });
 

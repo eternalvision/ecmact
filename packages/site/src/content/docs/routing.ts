@@ -198,7 +198,7 @@ if (await router.navigate('/admin')) console.log('navigated');
     ),
     h2('Next step'),
     p(
-      'The [pocket atlas](/examples#atlas) is an island with a page per place, built with nested routes, a guard and a lazy view. [Components](/docs/components) covers the views that routes show.',
+      'The [pocket atlas](https://github.com/eternalvision/ecmact/blob/main/packages/site/src/demos/atlas.ts) is an island with a page per place, built with nested routes, a guard and a lazy view. [Components](/docs/components) covers the views that routes show.',
     ),
   ],
 };

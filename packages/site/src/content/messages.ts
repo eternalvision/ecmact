@@ -16,10 +16,6 @@ export interface Messages {
   /** The buttons of the header. */
   chrome: {
     home: string;
-    theme: string;
-    themeAuto: string;
-    themeLight: string;
-    themeDark: string;
     language: string;
     languageName: string;
   };
@@ -61,6 +57,7 @@ export interface Messages {
     copied: string;
     failed: string;
     copyLabel: string;
+    reference: string;
     run: string;
     stage: string;
     guide: string;
@@ -126,7 +123,7 @@ export interface Messages {
     starterNote: string;
     installName: string;
     flowLabel: string;
-    flow: [string, string][];
+    flow: [[string, string], [string, string], [string, string]];
     badgesLabel: string;
     factsLabel: string;
     facts: [string, string][];
@@ -175,10 +172,6 @@ const en: Messages = {
   },
   chrome: {
     home: 'ECMact, home',
-    theme: 'Change the color theme',
-    themeAuto: 'Auto',
-    themeLight: 'Light',
-    themeDark: 'Dark',
     language: 'Switch the language',
     languageName: 'RU',
   },
@@ -223,6 +216,7 @@ const en: Messages = {
     copied: 'Copied',
     failed: 'Failed',
     copyLabel: 'Copy to the clipboard',
+    reference: 'Documentation',
     run: 'Run',
     stage: 'Live example',
     guide: 'Guide',
@@ -264,30 +258,30 @@ const en: Messages = {
   },
   widgets: {
     title: 'Widgets',
-    lead: 'Eight widgets, each with its own job and its own look, embedded into four unrelated sites. Every page below is a separate document with its own stylesheet, and every stylesheet is hostile: it restyles buttons, inputs and text globally. The widgets keep their own markup and take only what the page hands them as CSS custom properties.',
+    lead: 'Four pages with fourteen independent, embeddable widgets. Each page has its own set.',
     openFull: 'Open the page on its own',
     hosts: {
       cafe: {
-        title: 'A bakery: sage green and white',
-        text: 'The sourdough schedule, a row counter for the knitting circle, the crossword clue of the day and a moon dial for the baking calendar, recolored to sage and terracotta. The page restyles every button and input.',
+        title: 'Markets',
+        text: 'A crypto chart, a currency converter and a sponsored card.',
       },
       terminal: {
-        title: 'An ops dashboard: dark slate and indigo',
-        text: 'A status lamp that reads the kiln feed, a telegraph key for the shift signal, a fretboard map for the studio guitar and a moon dial, on a dashboard that sets its own button, input and span styles.',
+        title: 'Utilities',
+        text: 'A weather preview, a four-digit input and an embeddable code panel.',
       },
       zine: {
-        title: 'A magazine: black type and one red',
-        text: 'A print quote, the bread schedule, a crossword clue and a telegraph key in a magazine that forces its own type on every paragraph and span with !important.',
+        title: 'Publishing',
+        text: 'A newsletter, a live photo feed, a blog entry and a news card.',
       },
       kids: {
-        title: "A children's museum: sky blue and sunshine",
-        text: 'A row counter, a fretboard map, a status lamp and a print quote on a page of big rounded shapes that paints every span and div with !important.',
+        title: 'Media and profile',
+        text: 'The Spotify widget, a video player, a personal badge and social links.',
       },
     },
-    embedTitle: 'What every host page does',
+    embedTitle: 'Embed a widget',
     embedCaption: 'any page',
-    embedLead: 'The same two lines, whatever the page looks like:',
-    referenceTitle: 'The eight widgets',
+    embedLead: 'Load the bundle, then set the widget kind.',
+    referenceTitle: 'Earlier widgets',
     referenceLead:
       'Attributes configure a widget, events carry results out and custom properties set its look. Each widget lists its own. A widget that replaced one of the first gallery keeps the anchor of the old tag.',
     former: 'Replaces <{tag}>, a widget of the first gallery.',
@@ -579,10 +573,6 @@ const ru: Messages = {
   },
   chrome: {
     home: 'ECMact, главная',
-    theme: 'Сменить цветовую тему',
-    themeAuto: 'Авто',
-    themeLight: 'Светлая',
-    themeDark: 'Тёмная',
     language: 'Сменить язык',
     languageName: 'EN',
   },
@@ -591,7 +581,7 @@ const ru: Messages = {
     selfMade: 'Этот сайт написан на самом ECMact. ',
     source: 'Читать его исходники.',
     learn: 'Изучать',
-    build: 'Строить',
+    build: 'Разработка',
     project: 'Проект',
     gettingStarted: 'Быстрый старт',
     components: 'Компоненты',
@@ -627,6 +617,7 @@ const ru: Messages = {
     copied: 'Скопировано',
     failed: 'Не вышло',
     copyLabel: 'Копировать в буфер обмена',
+    reference: 'Документация',
     run: 'Запуск',
     stage: 'Живой пример',
     guide: 'Руководство',
@@ -668,30 +659,30 @@ const ru: Messages = {
   },
   widgets: {
     title: 'Виджеты',
-    lead: 'Восемь виджетов, у каждого своя задача и свой облик, встроены в четыре несвязанных сайта. Каждая страница ниже - отдельный документ со своей таблицей стилей, и каждая таблица враждебна: она глобально перекрашивает кнопки, поля ввода и текст. Разметка виджетов остаётся своей, а от страницы они принимают только пользовательские свойства CSS.',
+    lead: 'Четыре страницы с четырнадцатью виджетами. У каждой свой набор, а каждый виджет можно встроить отдельно.',
     openFull: 'Открыть страницу отдельно',
     hosts: {
       cafe: {
-        title: 'Пекарня: шалфейно-зелёный и белый',
-        text: 'Расписание закваски, счётчик рядов для вязального кружка, подсказка кроссворда дня и лунный круг для календаря выпечки в цветах шалфея и терракоты. Страница перекрашивает все кнопки и поля.',
+        title: 'Рынки',
+        text: 'Криптографик, конвертер валют и рекламная карточка.',
       },
       terminal: {
-        title: 'Операционная панель: тёмный сланец и индиго',
-        text: 'Лампа состояния, читающая ленту печи, телеграфный ключ для сигнала смены, карта грифа для студийной гитары и лунный круг на панели, где свои стили заданы для кнопок, полей и span.',
+        title: 'Утилиты',
+        text: 'Демонстрация погоды, ввод четырёх цифр и встраиваемая панель кода.',
       },
       zine: {
-        title: 'Журнал: чёрный шрифт и один красный',
-        text: 'Расчёт тиража, расписание хлеба, подсказка кроссворда и телеграфный ключ в журнале, который через !important навязывает свой шрифт каждому абзацу и span.',
+        title: 'Публикации',
+        text: 'Подписка, живая фотолента, запись блога и карточка новостей.',
       },
       kids: {
-        title: 'Детский музей: небесно-голубой и солнечный',
-        text: 'Счётчик рядов, карта грифа, лампа состояния и расчёт тиража на странице из больших округлых форм, где каждый span и div красится через !important.',
+        title: 'Медиа и профиль',
+        text: 'Виджет Spotify, видеоплеер, персональный бейдж и ссылки на соцсети.',
       },
     },
-    embedTitle: 'Что делает каждая страница-хост',
+    embedTitle: 'Как встроить виджет',
     embedCaption: 'любая страница',
-    embedLead: 'Одни и те же две строки на любой странице:',
-    referenceTitle: 'Восемь виджетов',
+    embedLead: 'Подключите скрипт и укажите нужный виджет.',
+    referenceTitle: 'Виджеты предыдущей галереи',
     referenceLead:
       'Атрибуты настраивают виджет, события передают результат наружу, пользовательские свойства задают оформление. У каждого виджета свой набор. Виджет, заменивший виджет первой галереи, сохраняет якорь старого тега.',
     former: 'Заменяет <{tag}>, виджет первой галереи.',

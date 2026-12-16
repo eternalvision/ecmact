@@ -85,7 +85,7 @@ mount('#app', section({ provide: Locale.provide('cs') }, panel), p(() => Locale.
     ),
     h2('Next step'),
     p(
-      'Open the [lighting plot](/examples#gels), where nested zones of a stage each put a gel in front of their lamps, or read [Themes](/docs/styled#themes), which are built on context.',
+      'Open the [lighting plot](https://github.com/eternalvision/ecmact/blob/main/packages/site/src/demos/gels.ts), where nested zones of a stage each put a gel in front of their lamps, or read [Themes](/docs/styled#themes), which are built on context.',
     ),
   ],
 };

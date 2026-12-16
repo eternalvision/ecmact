@@ -5,10 +5,10 @@ const { button, div, p, span } = tags;
 const css = `
   :host {
     display: block;
-    color-scheme: light;
+    color-scheme: dark;
     padding: 22px 16px 18px;
-    background: #ece7ff;
-    color: #241b4b;
+    background: #2c221a;
+    color: #efdfc8;
     font-family: Seravek, 'Gill Sans Nova', 'Gill Sans', Ubuntu, Calibri, 'DejaVu Sans', sans-serif;
   }
   .jacks {
@@ -20,7 +20,7 @@ const css = `
     position: relative;
     padding: 8px 8px 12px;
     border-radius: 999px 999px 22px 22px;
-    background: #ffffff;
+    background: #382b20;
   }
   .lamp {
     display: block;
@@ -30,7 +30,7 @@ const css = `
     right: 8px;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: #d9d2f5;
+    background: #4c3b2b;
   }
   .jack {
     position: relative;
@@ -54,49 +54,49 @@ const css = `
     aspect-ratio: 1;
     margin-top: 7px;
     border-radius: 50%;
-    background: radial-gradient(circle, #1b1340 0 24%, #5b3df5 26%);
+    background: radial-gradient(circle, #f6dfbc 0 24%, #8d6743 26%);
   }
   .name {
     overflow-wrap: anywhere;
   }
   .ringing {
-    background: #fff1d6;
+    background: #533e22;
   }
   .ringing .lamp {
-    background: #ffb020;
+    background: #ffb763;
     box-shadow: 0 0 18px 4px rgba(255, 176, 32, 0.75);
   }
   .ringing .disc {
-    background: radial-gradient(circle, #ffb020 0 24%, #1b1340 26% 40%, #5b3df5 42%);
+    background: radial-gradient(circle, #ffb763 0 24%, #f6dfbc 26% 40%, #8d6743 42%);
   }
   .ok {
-    background: #e3fbef;
+    background: #213b2d;
   }
   .ok .lamp {
-    background: #19c37d;
+    background: #a1e0a9;
     box-shadow: 0 0 16px 3px rgba(25, 195, 125, 0.6);
   }
   .bad {
-    background: #ffe4e4;
+    background: #4c2b26;
   }
   .bad .lamp {
-    background: #ff4d4f;
+    background: #ff9c80;
     box-shadow: 0 0 16px 3px rgba(255, 77, 79, 0.6);
   }
   .cut {
-    background: #f1eff7;
+    background: #241c15;
   }
   .cut .lamp {
-    background: #bdb6d9;
+    background: #6d5641;
   }
   .cut .disc {
-    background: radial-gradient(circle, #1b1340 0 24%, #8d84b8 26%);
+    background: radial-gradient(circle, #f6dfbc 0 24%, #a9896a 26%);
   }
   .strip {
     margin-top: 16px;
     padding: 12px 16px;
     border-radius: 20px 20px 20px 4px;
-    background: #ffffff;
+    background: #382b20;
     font-size: 15.5px;
     line-height: 1.4;
     min-height: 3.4em;
@@ -106,7 +106,7 @@ const css = `
     margin: 0 0 4px;
   }
   :focus-visible {
-    outline: 3px solid #241b4b;
+    outline: 3px solid #efdfc8;
     outline-offset: 3px;
   }
   @media (max-width: 480px) {
@@ -141,6 +141,14 @@ const css = `
       }
     }
   }
+
+  :host {
+    background: linear-gradient(140deg, #251c16, #130e0c);
+    color: #f2dbbc;
+  }
+  .line { box-shadow: inset 0 0 0 1px #bd896452; }
+  .jack { box-shadow: 0 3px 0 #0009; }
+  .disc { outline: 2px solid #c7976d80; outline-offset: -4px; }
 `;
 
 /** One of the four lines of the exchange. */

@@ -3,21 +3,17 @@ import { text } from '@site/content/messages';
 import { hosts, widgets } from '@site/content/widgets';
 import { fitFrame } from '@site/lib/frame';
 import { scrollToHash } from '@site/lib/links';
+import { icon, siteIcons } from '@site/lib/dom';
 import { withBase } from '@site/lib/paths';
 import { renderTable } from '@site/ui/blocks';
 import { CodeBlock } from '@site/ui/codeBlock';
 
-const { a, div, h1, h2, h3, header, iframe, main, p, section, span } = tags;
+const { a, details, div, h1, h2, h3, header, iframe, main, p, section, span, summary } = tags;
 
 const embed = `
-<script src="https://example.com/ecmact-widgets.js"></script>
+<script src="https://eternalvision.github.io/ecmact/embed/ecmact-widgets.js"></script>
 
-<print-quote currency="EUR" base="1.84" heading="Flyers"></print-quote>
-<row-counter pattern="Raglan sleeve" repeat="6"></row-counter>
-
-<style>
-  print-quote { --w-bg: #0b6b4f; --w-accent: #ffe94a; }
-</style>
+<ecmact-showcase kind="weather"></ecmact-showcase>
 `;
 
 /**
@@ -52,6 +48,8 @@ const code = (value: string, empty: string) => (value === '' ? empty : `\`${valu
 const holdHash = (page: HTMLElement) => {
   const target = document.getElementById(window.location.hash.slice(1));
   if (!target) return;
+  const reference = target.closest('details');
+  if (reference) reference.open = true;
   const release = new AbortController();
   let home = 0;
   /** Scrolls to the section, instantly, and notes where it stands. */
@@ -118,6 +116,7 @@ export const widgetsPage = () => {
               rel: 'noreferrer',
               'aria-label': `${m.openFull}: ${copy.title}`,
             },
+            icon(siteIcons.external),
             m.openFull,
           ),
         ),
@@ -127,42 +126,44 @@ export const widgetsPage = () => {
     h2(m.embedTitle),
     p({ class: 'muted' }, m.embedLead),
     CodeBlock({ code: embed.trim(), language: 'html', title: m.embedCaption }),
-    h2(m.referenceTitle),
-    p({ class: 'muted' }, m.referenceLead),
-    widgets.map((widget) =>
-      section(
-        { class: 'widget-reference' },
-        widget.former && span({ id: widget.former, class: 'anchor', 'aria-hidden': 'true' }),
-        h3({ id: widget.tag, tabindex: -1 }, tags.code(`<${widget.tag}>`)),
-        widget.former && p({ class: 'muted' }, m.former.replace('{tag}', widget.former)),
-        p(m.descriptions[widget.tag]),
-        renderTable({
-          type: 'table',
-          head: [m.columns.kind, m.columns.name, m.columns.default, m.columns.description],
-          rows: [
-            ...widget.attributes.map((attribute) => [
-              m.kinds.attribute,
-              `\`${attribute.name}\``,
-              code(attribute.default, m.empty),
-              m.attributes[`${widget.tag}.${attribute.name}`],
-            ]),
-            ...widget.events.map((name) => [
-              m.kinds.event,
-              `\`${name}\``,
-              '',
-              m.events[`${widget.tag}.${name}`],
-            ]),
-            ...widget.properties.map((name) => [
-              m.kinds.property,
-              `\`${name}\``,
-              '',
-              m.properties[`${widget.tag}.${name}`],
-            ]),
-          ],
-        }),
+    details(
+      summary(m.referenceTitle),
+      p({ class: 'muted' }, m.referenceLead),
+      widgets.map((widget) =>
+        section(
+          { class: 'widget-reference' },
+          widget.former && span({ id: widget.former, class: 'anchor', 'aria-hidden': 'true' }),
+          h3({ id: widget.tag, tabindex: -1 }, tags.code(`<${widget.tag}>`)),
+          widget.former && p({ class: 'muted' }, m.former.replace('{tag}', widget.former)),
+          p(m.descriptions[widget.tag]),
+          renderTable({
+            type: 'table',
+            head: [m.columns.kind, m.columns.name, m.columns.default, m.columns.description],
+            rows: [
+              ...widget.attributes.map((attribute) => [
+                m.kinds.attribute,
+                `\`${attribute.name}\``,
+                code(attribute.default, m.empty),
+                m.attributes[`${widget.tag}.${attribute.name}`],
+              ]),
+              ...widget.events.map((name) => [
+                m.kinds.event,
+                `\`${name}\``,
+                '',
+                m.events[`${widget.tag}.${name}`],
+              ]),
+              ...widget.properties.map((name) => [
+                m.kinds.property,
+                `\`${name}\``,
+                '',
+                m.properties[`${widget.tag}.${name}`],
+              ]),
+            ],
+          }),
+        ),
       ),
+      h2(m.themeTitle),
+      p({ class: 'muted' }, m.themeLead),
     ),
-    h2(m.themeTitle),
-    p({ class: 'muted' }, m.themeLead),
   );
 };

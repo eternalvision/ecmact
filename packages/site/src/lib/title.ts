@@ -32,6 +32,9 @@ export const metaFor = (address: string, locale: Locale = 'en'): PageMeta => {
   if (path === '/widgets') {
     return { title: `${m.widgetsTitle} - ${site}`, description: m.widgetsDescription };
   }
+  if (path === '/starter-preview') {
+    return { title: `${messages[locale].nav.starter} - ${site}`, description: m.summary };
+  }
   const doc = path.startsWith('/docs/') ? findDoc(path.slice('/docs/'.length), locale) : undefined;
   if (doc) return { title: `${doc.title} - ${site} ${m.docsSuffix}`, description: doc.summary };
   if (path === '') return { title: `${site} - ${m.tagline}`, description: m.summary };

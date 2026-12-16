@@ -9,6 +9,7 @@ export const makeRouter = (path = '/') => {
       { path: '/', view: () => document.createElement('p') },
       { path: '/docs', view: () => document.createElement('p') },
       { path: '/docs/:slug', view: () => document.createElement('p') },
+      { path: '/widgets', view: () => document.createElement('p') },
       { path: '/examples', view: () => document.createElement('p') },
     ],
   });

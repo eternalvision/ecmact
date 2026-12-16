@@ -4,18 +4,22 @@ const { button, div, h3, p, section, span } = tags;
 
 const css = `
   :host {
+    color-scheme: dark;
     display: block;
     max-width: 20rem;
     font-family: var(--widget-font, Geist, ui-sans-serif, system-ui, sans-serif);
-    color: var(--widget-text, #141414);
+    color: var(--widget-text, #ebf3ee);
   }
   .card {
     display: grid;
     gap: 0.9rem;
     padding: 1.25rem;
-    border: 1px solid var(--widget-border, #d7d7d7);
+    border: 1px solid var(--widget-border, #4a6158);
     border-radius: var(--widget-radius, 6px);
-    background: var(--widget-bg, #ffffff);
+    background:
+      linear-gradient(155deg, #ddfff215, transparent 56%),
+      var(--widget-bg, #172a27);
+    box-shadow: 0 14px 28px -16px #000d;
   }
   h3 {
     margin: 0;
@@ -30,7 +34,7 @@ const css = `
   .step {
     width: 2.2rem;
     height: 2.2rem;
-    border: 1px solid var(--widget-border, #d7d7d7);
+    border: 1px solid var(--widget-border, #4a6158);
     border-radius: 4px;
     background: transparent;
     color: inherit;
@@ -39,22 +43,24 @@ const css = `
   }
   .total {
     margin: 0;
-    font-size: 1.5rem;
+    font-size: 1.9rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.035em;
     font-weight: 700;
   }
   .add {
     padding: 0.7rem 1rem;
     border: 0;
     border-radius: 4px;
-    background: var(--widget-accent, #141414);
-    color: #ffffff;
+    background: var(--widget-accent, #a5e2c5);
+    color: #172a27;
     font: inherit;
     font-weight: 600;
     cursor: pointer;
   }
   .add:focus-visible,
   .step:focus-visible {
-    outline: 2px solid var(--widget-accent, #141414);
+    outline: 2px solid var(--widget-accent, #a5e2c5);
     outline-offset: 2px;
   }
 `;

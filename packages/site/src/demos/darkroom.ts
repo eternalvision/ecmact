@@ -104,6 +104,14 @@ const css = `
       font-size: 14px;
     }
   }
+
+  :host {
+    background: radial-gradient(ellipse at 60% 0, #352025, #170e14 72%);
+    color: #f0d2ce;
+  }
+  .tray { border-color: #8a5258; box-shadow: inset 0 2px 6px #0009; }
+  .picture { box-shadow: 0 12px 22px -12px #000e; }
+  .log { border-top: 1px dashed #8a5258; }
 `;
 
 const printCss = `

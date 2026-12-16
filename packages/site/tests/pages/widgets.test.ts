@@ -39,7 +39,7 @@ describe('widgets page', () => {
       link.getAttribute('aria-label'),
     );
     expect(new Set(labels).size).toBe(hosts.length);
-    expect(labels[0]).toBe('Open the page on its own: A bakery: sage green and white');
+    expect(labels[0]).toBe('Open the page on its own: Markets');
   });
 
   it('shows the embed snippet and, for each widget, one reference table', () => {
@@ -145,6 +145,22 @@ describe('widgets page', () => {
       mount(document.body, widgetsPage());
       await vi.advanceTimersByTimeAsync(0);
       expect(scroll.mock.contexts).toContain(document.getElementById('price-calculator'));
+      expect(document.querySelector<HTMLDetailsElement>('main > details')?.open).toBe(true);
+    });
+
+    it('can scroll to a section outside the earlier-widget reference without opening it', async () => {
+      stubObserver();
+      const scroll = vi
+        .spyOn(Element.prototype, 'scrollIntoView')
+        .mockImplementation(() => undefined);
+      window.history.replaceState(null, '', '/widgets#widget-gallery');
+      const page = widgetsPage();
+      page.id = 'widget-gallery';
+      mount(document.body, page);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(scroll.mock.contexts).toContain(page);
+      expect(page.querySelector('details')?.open).toBe(false);
+      window.dispatchEvent(new Event('wheel'));
     });
 
     /**
@@ -276,54 +292,22 @@ describe('widgets page', () => {
 
 describe('host pages', () => {
   const files = readdirSync(directory).filter((file) => file.endsWith('.html'));
-  const known = widgets.map((widget) => widget.tag);
 
   it('has a file for every host of the gallery and no other', () => {
     expect(files.sort()).toEqual(hosts.map((host) => `${host.id}.html`).sort());
   });
 
-  it.each(hosts)('$id loads the bundle and uses only the registered widgets', (host) => {
-    const html = readFileSync(join(directory, `${host.id}.html`), 'utf8');
-    expect(html).toContain('<script src="../embed/ecmact-widgets.js"></script>');
-    const used = [...html.matchAll(/<([a-z]+-[a-z-]+)[\s>]/g)].map((match) => match[1]!);
-    expect(used.length).toBeGreaterThan(0);
-    used.forEach((name) => expect(known).toContain(name));
-    host.widgets.forEach((name) => expect(html).toContain(`<${name}`));
-  });
-
-  it.each(hosts)('$id embeds exactly the widgets of its row, and no other tag', (host) => {
-    const html = readFileSync(join(directory, `${host.id}.html`), 'utf8');
-    const used = new Set([...html.matchAll(/<([a-z]+-[a-z-]+)[\s>]/g)].map((match) => match[1]));
-    expect([...used].sort()).toEqual([...host.widgets].sort());
-  });
-
-  it('gives every widget its own custom-property values in each host that embeds it', () => {
-    const rule = (html: string, tag: string) =>
-      [...html.matchAll(new RegExp(`\\n\\s*${tag}\\s*\\{([^}]*)\\}`, 'g'))]
-        .map((match) => match[1]!.replace(/\s+/g, ' ').trim())
-        .join(' ');
-    widgets.forEach((widget) => {
-      const values = hosts
-        .filter((host) => host.widgets.includes(widget.tag))
-        .map((host) => rule(readFileSync(join(directory, `${host.id}.html`), 'utf8'), widget.tag));
-      values.forEach((text) => expect(text, widget.tag).toContain('--w-'));
-      expect(new Set(values).size, widget.tag).toBe(values.length);
-    });
-  });
-
-  it('keeps the feeds that the status lamps read beside the pages', () => {
-    expect(JSON.parse(readFileSync(join(directory, 'data/kiln.json'), 'utf8'))).toHaveProperty(
-      'title',
-    );
-    expect(() => JSON.parse(readFileSync(join(directory, 'data/broken.txt'), 'utf8'))).toThrow();
-  });
-
   it.each(hosts)(
-    '$id has no fixed date that can pass, and no title attribute on a widget',
+    '$id renders its own widget kinds once, with an embed snippet for each',
     (host) => {
       const html = readFileSync(join(directory, `${host.id}.html`), 'utf8');
-      expect(html).not.toMatch(/\sto="\d{4}/);
-      expect(html).not.toMatch(/<print-quote[^>]*\stitle=/);
+      expect(html).toContain('<script src="../embed/ecmact-widgets.js"></script>');
+      const used = [...html.matchAll(/<ecmact-showcase kind="([^"]+)"/g)].map((match) => match[1]);
+      expect(used).toEqual(host.widgets);
+      const snippets = [...html.matchAll(/&lt;ecmact-showcase kind="([^"]+)"/g)].map(
+        (match) => match[1],
+      );
+      expect(snippets).toEqual(host.widgets);
     },
   );
 

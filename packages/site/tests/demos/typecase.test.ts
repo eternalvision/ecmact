@@ -33,7 +33,7 @@ describe('typecase example', () => {
     expect(demo.textContent).toContain('One night only');
     expect(demo.textContent).toContain('Doors at eight');
     expect(demo.textContent).toContain('Set in Blue ink on Mint stock.');
-    expect(rule(poster)).toContain('background: #2b2bff');
+    expect(rule(poster)).toContain('background: color-mix(in srgb, #2b2bff 46%, #171219);');
   });
 
   it('restyles every styled element when one theme signal changes', () => {
@@ -46,7 +46,8 @@ describe('typecase example', () => {
     expect(after.filter((name, index) => name !== before[index]).length).toBeGreaterThanOrEqual(5);
     const bench = styled()[0]!;
     expect(rule(bench)).toContain('#fff27a');
-    expect(rule(bench)).toContain('color: #c4161c');
+    expect(rule(bench)).toContain('color: #f7ded2');
+    expect(rule(styled()[1]!)).toContain('#c4161c');
     expect(demo.textContent).toContain('Set in Red ink on Lemon stock.');
     expect(swatch('Red ink').getAttribute('aria-pressed')).toBe('true');
     expect(swatch('Blue ink').getAttribute('aria-pressed')).toBe('false');
@@ -80,9 +81,9 @@ describe('typecase example', () => {
     expect(rule(poster)).not.toMatch(/animation: em-/);
   });
 
-  it('declares a light color scheme for its stage', () => {
+  it('declares a dark color scheme for its stage', () => {
     const { rule, styled } = open();
-    expect(rule(styled()[0]!)).toContain('color-scheme: light');
+    expect(rule(styled()[0]!)).toContain('color-scheme: dark');
   });
 
   it('sets the headline from the field', () => {

@@ -59,6 +59,7 @@ export const docsPage = (router: Router, page: DocPage) => {
       ...(sections ? [{ label: m.skipToc, target: tocId }] : []),
     ]),
     Sidebar(router),
+    sections ? Toc(headings) : null,
     article(
       {
         class: 'prose',
@@ -95,6 +96,5 @@ export const docsPage = (router: Router, page: DocPage) => {
         ),
       ),
     ),
-    sections ? Toc(headings) : span(),
   );
 };

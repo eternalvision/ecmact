@@ -4,7 +4,7 @@ import type { DemoStyle } from '@site/demos/index';
 export interface Host {
   /** The id, which names the page (`/hosts/<id>.html`) and its texts. */
   id: string;
-  /** The widgets it embeds, by tag. */
+  /** The widgets it embeds, by kind. */
   widgets: string[];
 }
 
@@ -34,12 +34,12 @@ export interface WidgetInfo {
   properties: string[];
 }
 
-/** The pages of the gallery. Every widget is in at least two of them. */
+/** The pages of the gallery, each with a separate set of widget kinds. */
 export const hosts: Host[] = [
-  { id: 'cafe', widgets: ['proof-clock', 'row-counter', 'clue-box', 'moon-dial'] },
-  { id: 'terminal', widgets: ['feed-lamp', 'morse-key', 'fret-map', 'moon-dial'] },
-  { id: 'zine', widgets: ['print-quote', 'proof-clock', 'clue-box', 'morse-key'] },
-  { id: 'kids', widgets: ['row-counter', 'fret-map', 'feed-lamp', 'print-quote'] },
+  { id: 'cafe', widgets: ['crypto', 'conversion', 'sponsor'] },
+  { id: 'terminal', widgets: ['weather', 'pin', 'code'] },
+  { id: 'zine', widgets: ['newsletter', 'feed', 'blog', 'news'] },
+  { id: 'kids', widgets: ['spotify', 'video', 'badge', 'socials'] },
 ];
 
 /** The eight widgets. */
@@ -50,7 +50,7 @@ export const widgets: WidgetInfo[] = [
     former: 'price-calculator',
     style: {
       shape: 'notch',
-      palette: 'saturated',
+      palette: 'plum-ink',
       type: 'didone',
       surface: 'flat',
       control: 'radio cards',
@@ -78,7 +78,7 @@ export const widgets: WidgetInfo[] = [
     former: 'weather-now',
     style: {
       shape: 'circle',
-      palette: 'night dark',
+      palette: 'midnight-indigo',
       type: 'old-style italic',
       surface: 'gradient mesh',
       control: 'dial',
@@ -97,7 +97,7 @@ export const widgets: WidgetInfo[] = [
     former: 'countdown-timer',
     style: {
       shape: 'blob',
-      palette: 'pastel',
+      palette: 'clay-ember',
       type: 'slab',
       surface: 'flat',
       control: 'slider',
@@ -116,7 +116,7 @@ export const widgets: WidgetInfo[] = [
     former: 'poll-widget',
     style: {
       shape: 'circle',
-      palette: 'saturated',
+      palette: 'deep-teal',
       type: 'rounded',
       surface: 'pattern',
       control: 'big round button',
@@ -135,7 +135,7 @@ export const widgets: WidgetInfo[] = [
     former: 'repo-card',
     style: {
       shape: 'radius-sm',
-      palette: 'mono-accent light',
+      palette: 'steel',
       type: 'mono',
       surface: 'glossy',
       control: 'underline tabs',
@@ -156,7 +156,7 @@ export const widgets: WidgetInfo[] = [
     kind: 'signal',
     style: {
       shape: 'pill',
-      palette: 'saturated',
+      palette: 'aubergine',
       type: 'mono',
       surface: 'clay',
       control: 'hold key',
@@ -171,7 +171,7 @@ export const widgets: WidgetInfo[] = [
     kind: 'chart',
     style: {
       shape: 'radius-md',
-      palette: 'duotone',
+      palette: 'petrol',
       type: 'geometric',
       surface: 'layered',
       control: 'tap grid',
@@ -191,7 +191,7 @@ export const widgets: WidgetInfo[] = [
     kind: 'puzzle',
     style: {
       shape: 'radius-sm',
-      palette: 'mono-accent dark',
+      palette: 'khaki',
       type: 'transitional serif',
       surface: 'flat',
       control: 'letter cells',

@@ -5,32 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ECMact widget on a third-party page</title>
     <style>
+      :root {
+        color-scheme: dark;
+      }
       body {
         max-width: 42rem;
         margin: 2rem auto;
         padding: 0 1rem;
         font-family: Georgia, serif;
         line-height: 1.6;
-        background: #f1ece2;
-        color: #5a2d0c;
+        background: radial-gradient(ellipse at 78% 12%, #423329, transparent 62%), #1b1715;
+        color: #e9d8bd;
       }
       h1,
       p,
       button {
         font-family: Georgia, serif;
-        color: #5a2d0c;
+        color: #e9d8bd;
       }
       button {
-        background: #d9c9a8;
+        background: #43362b;
       }
       pre {
         padding: 1rem;
         overflow-x: auto;
-        background: #e6dcc6;
+        background: #302721;
+        border: 1px solid #685140;
+        border-radius: 8px;
         font-size: 0.85rem;
       }
       .themed {
-        --widget-accent: #8a3b12;
+        --widget-accent: #e8ad85;
+        --widget-bg: #3a281f;
+        --widget-border: #8d6049;
         --widget-radius: 2px;
       }
     </style>

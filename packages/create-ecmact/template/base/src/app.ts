@@ -22,7 +22,7 @@ const appCss = `
   h1 {
     margin-top: 2.1rem;
     max-width: 11ch;
-    font-size: clamp(2.1rem, 6.5vw, 3.6rem);
+    font-size: clamp(2.6rem, 8vw, 5rem);
     font-weight: 690;
     line-height: 0.98;
     letter-spacing: -0.06em;
@@ -38,6 +38,8 @@ const appCss = `
     border: 1px solid var(--border);
     border-radius: var(--radius);
     overflow: hidden;
+    background: var(--bg);
+    box-shadow: 0 20px 42px -24px #000b;
   }
   .panel-title {
     padding: 0.55rem 0.8rem;
@@ -50,7 +52,7 @@ const appCss = `
     flex-wrap: wrap;
     align-items: center;
     gap: 0.9rem;
-    padding: 1rem 0.8rem;
+    padding: 1.15rem 1rem;
     background: var(--surface);
   }
   .panel-body span {

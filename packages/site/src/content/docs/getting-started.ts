@@ -149,7 +149,7 @@ mount(
       ['Custom elements for embedding in other sites', '[Widgets](/docs/widgets)'],
     ),
     p(
-      'Every example with a **Run** panel in these docs is live ECMact code. The [examples](/examples) page has them all.',
+      'Every example with a **Run** panel in these docs is live ECMact code. The [widget gallery](/widgets) shows separately embeddable widgets.',
     ),
     h2('Requirements'),
     ul(

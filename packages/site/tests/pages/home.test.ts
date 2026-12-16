@@ -33,12 +33,12 @@ describe('home', () => {
     expect(page.querySelector('.install code')?.textContent).toContain('npm create ecmact@latest');
     const actions = [...page.querySelectorAll('.hero .actions a')];
     expect(actions.map((a) => a.textContent)).toEqual(['Get started', 'GitHub']);
-    expect(actions[0]!.className).toBe('button');
-    expect(actions[1]!.className).toBe('');
+    expect(actions[0]!.getAttribute('href')).toBe('/docs/getting-started');
+    expect(actions[1]!.getAttribute('href')).toBe('https://github.com/eternalvision/ecmact');
     expect(page.querySelectorAll('.badges a')).toHaveLength(4);
   });
 
-  it('has the three steps under the hero, with plain links to the examples and the widget guide', () => {
+  it('has the three steps under the hero, with plain links to the widget gallery and guide', () => {
     const { page, router } = build();
     const flow = page.querySelector('.flow')!;
     expect(flow.getAttribute('role')).toBe('group');
@@ -51,11 +51,11 @@ describe('home', () => {
     ]);
     expect(flow.querySelectorAll('a')).toHaveLength(2);
     expect(flow.querySelectorAll('.button')).toHaveLength(0);
-    const [examples, widget] = [...flow.querySelectorAll<HTMLAnchorElement>('a')];
+    const [gallery, widget] = [...flow.querySelectorAll<HTMLAnchorElement>('a')];
     widget!.click();
     expect(router.location.value.path).toBe('/docs/widgets');
-    examples!.click();
-    expect(router.location.value.path).toBe('/examples');
+    gallery!.click();
+    expect(router.location.value.path).toBe('/widgets');
     expect(page.querySelector('.hero')!.nextElementSibling).toBe(flow);
     expect(flow.nextElementSibling?.className).toContain('starter');
   });

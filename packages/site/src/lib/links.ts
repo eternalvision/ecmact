@@ -23,14 +23,20 @@ export const scrollToHash = (address: string, behavior?: ScrollBehavior) => {
  *
  * @param container - The element that holds the links.
  * @param router - The router to navigate with.
- * @param fallback - Called after the page opens when the address names no section, to put the focus somewhere: the link that had it is gone.
+ * @param fallback - Called after the page opens when its address names no section.
+ * @returns A function that removes the listener.
  */
 export const followInternalLinks = (
   container: HTMLElement,
   router: Router,
   fallback?: () => void,
 ) => {
-  container.addEventListener('click', (event) => {
+  /**
+   * Follows an internal link unless another listener or a modified click already handled it.
+   *
+   * @param event - The click on the link or one of its children.
+   */
+  const follow = (event: MouseEvent) => {
     const target = event.target;
     const anchor =
       target instanceof Element ? target.closest<HTMLAnchorElement>('a[data-internal]') : null;
@@ -42,5 +48,7 @@ export const followInternalLinks = (
     void router.navigate(to).then(() => {
       if (!scrollToHash(to)) fallback?.();
     });
-  });
+  };
+  container.addEventListener('click', follow);
+  return () => container.removeEventListener('click', follow);
 };

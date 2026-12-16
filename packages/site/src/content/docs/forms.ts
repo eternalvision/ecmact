@@ -164,7 +164,7 @@ mount(
     ),
     h2('Next step'),
     p(
-      'Open the [customs declaration](/examples#customs) and leave a field wrong, or send the collected values with the [HTTP client](/docs/http).',
+      'Open the [customs declaration](https://github.com/eternalvision/ecmact/blob/main/packages/site/src/demos/customs.ts) to see how a larger form works, or send collected values with the [HTTP client](/docs/http).',
     ),
   ],
 };

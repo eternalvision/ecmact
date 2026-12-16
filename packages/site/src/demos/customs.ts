@@ -12,14 +12,14 @@ const switchRule = `
     height: 26px;
     margin: 0;
     border-radius: 999px;
-    background: radial-gradient(circle closest-side, #ffffff 74%, transparent 80%) 0 0 / 26px 26px
-      no-repeat #7a80aa;
+    background: radial-gradient(circle closest-side, #dcebe1 74%, transparent 80%) 0 0 / 26px 26px
+      no-repeat #526a67;
     box-shadow: inset 0 1px 3px rgba(27, 31, 59, 0.3);
     cursor: pointer;
   }
   input[type='checkbox']:checked {
     background-position: 18px 0;
-    background-color: #3b5bff;
+    background-color: #376f67;
   }
   input[type='checkbox']:disabled {
     cursor: not-allowed;
@@ -36,13 +36,13 @@ const css = `
     display: block;
     position: relative;
     container-type: inline-size;
-    color-scheme: light;
+    color-scheme: dark;
     padding: 18px;
     background:
-      radial-gradient(70% 55% at 0% 0%, #ffb3d9 0, transparent 70%),
-      radial-gradient(60% 55% at 100% 25%, #8fd0ff 0, transparent 70%),
-      radial-gradient(70% 60% at 55% 100%, #8ff0d2 0, transparent 70%), #eef0ff;
-    color: #1b1f3b;
+      radial-gradient(70% 55% at 0% 0%, #2b504d 0, transparent 70%),
+      radial-gradient(60% 55% at 100% 25%, #16312d 0, transparent 70%),
+      radial-gradient(70% 60% at 55% 100%, #3a6150 0, transparent 70%), #10231f;
+    color: #e0f1e7;
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   }
   form {
@@ -51,18 +51,18 @@ const css = `
     margin: 0 auto;
     padding: 20px 18px 18px;
     border-radius: 28px;
-    background: #ffffff;
+    background: #172a27;
     box-shadow: 0 12px 30px rgba(60, 50, 140, 0.18);
   }
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     form {
-      background: rgba(255, 255, 255, 0.5);
+      background: rgba(25, 49, 45, 0.78);
       -webkit-backdrop-filter: blur(18px) saturate(1.4);
       backdrop-filter: blur(18px) saturate(1.4);
       box-shadow:
         0 12px 30px rgba(60, 50, 140, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+        inset 0 1px 0 rgba(161, 220, 206, 0.34),
+        inset 0 0 0 1px rgba(25, 49, 45, 0.78);
     }
   }
   h4 {
@@ -74,7 +74,7 @@ const css = `
   .no {
     margin: 2px 0 6px;
     font-size: 13.5px;
-    color: #4a4f78;
+    color: #a8c9c2;
   }
   label {
     display: block;
@@ -90,7 +90,7 @@ const css = `
     padding: 12px 14px;
     border: 0;
     border-radius: 20px;
-    background: rgba(255, 255, 255, 0.45);
+    background: rgba(106, 170, 147, 0.13);
   }
   legend {
     float: left;
@@ -134,16 +134,16 @@ const css = `
     cursor: pointer;
   }
   button[type='submit'] {
-    background: linear-gradient(135deg, #3b5bff, #5b5bf0);
-    color: #ffffff;
+    background: linear-gradient(135deg, #376f67, #438277);
+    color: #e6fff6;
     box-shadow: 0 6px 14px rgba(59, 91, 255, 0.4);
   }
   button[type='reset'] {
-    background: rgba(255, 255, 255, 0.8);
-    color: #1b1f3b;
+    background: rgba(124, 191, 170, 0.16);
+    color: #e0f1e7;
   }
   :focus-visible {
-    outline: 3px solid #1b1f3b;
+    outline: 3px solid #e0f1e7;
     outline-offset: 3px;
   }
   .stamp {
@@ -151,14 +151,14 @@ const css = `
     padding: 3px 12px;
     border: 3px solid currentColor;
     border-radius: 12px;
-    color: #9c0f45;
+    color: #e99ac4;
     font-size: 15px;
     font-weight: 800;
     letter-spacing: 0.08em;
     transform: rotate(-8deg);
   }
   .stamp.cleared {
-    color: #08593c;
+    color: #99e0bc;
   }
   @container (min-width: 440px) {
     .stamp {
@@ -172,7 +172,7 @@ const css = `
     margin: 14px 0 0;
     padding: 10px 14px;
     border-radius: 16px;
-    background: rgba(255, 255, 255, 0.8);
+    background: rgba(124, 191, 170, 0.16);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     font: inherit;
@@ -189,6 +189,13 @@ const css = `
       }
     }
   }
+
+  :host {
+    background-color: #122421;
+    background-image: repeating-linear-gradient(135deg, #a9d6cb13 0 1px, transparent 1px 9px);
+  }
+  .receipt { border: 1px dashed #678c84; }
+  .stamp { box-shadow: 0 3px 0 #0009; }
 `;
 
 const fieldCss = `
@@ -208,29 +215,29 @@ const fieldCss = `
     padding: 11px 16px;
     border: 0;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.82);
+    background: rgba(16, 37, 33, 0.94);
     box-shadow:
-      inset 0 0 0 2px #6a70a0,
+      inset 0 0 0 2px #a8c7c3,
       inset 0 1px 3px rgba(27, 31, 59, 0.16);
-    color: #1b1f3b;
+    color: #e0f1e7;
     font: inherit;
     font-size: 16px;
     font-weight: 500;
     letter-spacing: 0.04em;
   }
   input:disabled {
-    background: rgba(255, 255, 255, 0.5);
+    background: rgba(25, 49, 45, 0.78);
     box-shadow: none;
-    color: #4a4f78;
+    color: #a8c9c2;
     cursor: not-allowed;
   }
   input:user-invalid {
-    box-shadow: inset 0 0 0 3px #b3261e;
+    box-shadow: inset 0 0 0 3px #ffad9a;
   }
   ${switchRule}
   input:focus-visible,
   input[type='date']:focus-within {
-    outline: 3px solid #1b1f3b;
+    outline: 3px solid #e0f1e7;
     outline-offset: 3px;
   }
 `;

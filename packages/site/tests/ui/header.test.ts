@@ -31,15 +31,17 @@ describe('external', () => {
 });
 
 describe('Header', () => {
-  it('has the logo, the navigation and the theme toggle', () => {
+  it('has the logo, the navigation and the language switch', () => {
     const header = Header(makeRouter('/'));
     document.body.append(header);
     expect(header.localName).toBe('header');
     expect(header.querySelector('.bar > a.logo')).not.toBeNull();
     expect(header.querySelector('.bar > nav.nav > a')?.getAttribute('href')).toBe('/docs');
     const labels = [...header.querySelectorAll('.nav a')].map((a) => a.textContent);
-    expect(labels).toEqual(['Docs', 'Examples', 'Widgets', 'Starter', 'GitHub', 'npm']);
-    expect(header.querySelector('.nav .chip')).not.toBeNull();
+    expect(labels).toEqual(['Docs', 'Widgets', 'Starter', 'GitHub', 'npm']);
+    expect([...header.querySelectorAll('.nav .chip')].map((chip) => chip.textContent)).toEqual([
+      'RU',
+    ]);
     expect(header.querySelector('nav.nav')?.getAttribute('aria-label')).toBe('Main');
   });
 
@@ -66,12 +68,11 @@ describe('Header in Russian', () => {
     const header = Header(makeRouter('/'));
     document.body.append(header);
     const labels = [...header.querySelectorAll('.nav a')].map((a) => a.textContent);
-    expect(labels.slice(0, 4)).toEqual(['Документация', 'Примеры', 'Виджеты', 'Стартер']);
+    expect(labels.slice(0, 3)).toEqual(['Документация', 'Виджеты', 'Стартер']);
     expect(header.querySelector('.menu')?.textContent).toBe('Меню');
     expect(header.querySelector('nav.nav')?.getAttribute('aria-label')).toBe('Основная');
     expect([...header.querySelectorAll('.nav .chip')].map((chip) => chip.textContent)).toEqual([
       'EN',
-      '◐ Авто',
     ]);
     await resetLocale();
   });

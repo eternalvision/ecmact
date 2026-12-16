@@ -1,177 +1,60 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tinker Lab - a children&rsquo;s museum</title>
-    <style>
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-      }
-      body {
-        background: #bfe5ff;
-        color: #12234a;
-        font-family:
-          ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', 'Hiragino Maru Gothic ProN',
-          Quicksand, Calibri, sans-serif;
-        line-height: 1.5;
-      }
-      nav {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 10px 14px;
-        padding: 18px 28px;
-      }
-      nav b {
-        margin-right: auto;
-        padding: 6px 18px;
-        border-radius: 999px;
-        background: #ffd23f;
-        font-size: 24px;
-        font-weight: 900;
-      }
-      nav a {
-        padding: 8px 16px;
-        border-radius: 999px;
-        background: #ffffff;
-        color: #12234a;
-        font-weight: 800;
-        text-decoration: none;
-      }
-      .hero {
-        padding: 20px 28px 36px;
-      }
-      .hero h1 {
-        max-width: 13ch;
-        margin: 0 0 12px;
-        font-size: clamp(38px, 6.4vw, 76px);
-        line-height: 1;
-        font-weight: 900;
-        letter-spacing: -0.02em;
-      }
-      .hero p {
-        max-width: 40ch;
-        margin: 0 0 20px;
-        font-size: 20px;
-        font-weight: 600;
-      }
-      button {
-        padding: 16px 30px;
-        border: 0;
-        border-radius: 999px;
-        background: #ff5d8f;
-        color: #ffffff;
-        font: inherit;
-        font-size: 18px;
-        font-weight: 900;
-        box-shadow: 0 6px 0 #c2325f;
-        cursor: pointer;
-      }
-      .row {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-        gap: 22px;
-        align-items: start;
-        padding: 28px 28px 44px;
-        border-radius: 48px 48px 0 0;
-        background: #fff6d6;
-      }
-      .cell h2 {
-        margin: 0 0 4px;
-        font-size: 24px;
-        font-weight: 900;
-      }
-      .cell p {
-        margin: 0 0 14px;
-        font-weight: 600;
-      }
-      row-counter {
-        --w-bg: #ff7a59;
-        --w-fg: #2a0d04;
-        --w-accent: #7b2cff;
-      }
-      fret-map {
-        --w-bg: #ffffff;
-        --w-fg: #12234a;
-        --w-accent: #7b2cff;
-        --w-root: #ff5d8f;
-        --w-font: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', Calibri, sans-serif;
-      }
-      feed-lamp {
-        --w-bg: #ffffff;
-        --w-fg: #12234a;
-        --w-radius: 30px;
-        --w-font: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', Calibri, sans-serif;
-      }
-      print-quote {
-        --w-bg: #7b2cff;
-        --w-fg: #ffffff;
-        --w-accent: #ffd23f;
-        --w-on-accent: #2b0a66;
-        --w-radius: 36px;
-        --w-font: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', Calibri, sans-serif;
-      }
-      span,
-      div {
-        color: #12234a !important;
-      }
-      input {
-        padding: 12px 18px;
-        border: 3px solid #12234a;
-        border-radius: 999px;
-        font: inherit;
-      }
-      @media (max-width: 760px) {
-        nav,
-        .hero,
-        .row {
-          padding-left: 18px;
-          padding-right: 18px;
-        }
-      }
-    </style>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Media &amp; profile</title>
+    <link rel="stylesheet" href="./showcase.css" />
   </head>
-  <body>
-    <nav>
-      <b>Tinker Lab</b><a href="#kids">Visit</a><a href="#kids">Exhibits</a
-      ><a href="#kids">Birthdays</a>
-    </nav>
-    <div class="hero">
-      <h1>Touch everything!</h1>
-      <p>Gears, robots and a very tall slide. Open every day, for every size of explorer.</p>
-      <button type="button">Plan your visit</button>
-    </div>
-    <div class="row">
-      <div class="cell">
-        <h2>Stairs climbed</h2>
-        <p>Tap once for every step of the Giant Staircase. Your count stays for next time.</p>
-        <row-counter pattern="Giant staircase" repeat="10"></row-counter>
+  <body class="kids">
+    <main>
+      <header>
+        <h1>Media &amp; profile</h1>
+        <p>A Spotify widget, a video player, a personal badge and social links.</p>
+      </header>
+      <div class="grid">
+        <section class="tile">
+          <ecmact-showcase kind="spotify"></ecmact-showcase>
+          <details>
+            <summary>Embed code</summary>
+            <pre
+              tabindex="0"
+            ><code>&lt;script src="https://eternalvision.github.io/ecmact/embed/ecmact-widgets.js"&gt;&lt;/script&gt;
+&lt;ecmact-showcase kind="spotify"&gt;&lt;/ecmact-showcase&gt;</code></pre>
+          </details>
+        </section>
+        <section class="tile">
+          <ecmact-showcase kind="video"></ecmact-showcase>
+          <details>
+            <summary>Embed code</summary>
+            <pre
+              tabindex="0"
+            ><code>&lt;script src="https://eternalvision.github.io/ecmact/embed/ecmact-widgets.js"&gt;&lt;/script&gt;
+&lt;ecmact-showcase kind="video"&gt;&lt;/ecmact-showcase&gt;</code></pre>
+          </details>
+        </section>
+        <section class="tile">
+          <ecmact-showcase kind="badge"></ecmact-showcase>
+          <details>
+            <summary>Embed code</summary>
+            <pre
+              tabindex="0"
+            ><code>&lt;script src="https://eternalvision.github.io/ecmact/embed/ecmact-widgets.js"&gt;&lt;/script&gt;
+&lt;ecmact-showcase kind="badge"&gt;&lt;/ecmact-showcase&gt;</code></pre>
+          </details>
+        </section>
+        <section class="tile">
+          <ecmact-showcase kind="socials"></ecmact-showcase>
+          <details>
+            <summary>Embed code</summary>
+            <pre
+              tabindex="0"
+            ><code>&lt;script src="https://eternalvision.github.io/ecmact/embed/ecmact-widgets.js"&gt;&lt;/script&gt;
+&lt;ecmact-showcase kind="socials"&gt;&lt;/ecmact-showcase&gt;</code></pre>
+          </details>
+        </section>
       </div>
-      <div class="cell">
-        <h2>Play the robot guitar</h2>
-        <p>These are the notes it plays today. Tap a letter to move them.</p>
-        <fret-map preset="c-major"></fret-map>
-      </div>
-      <div class="cell">
-        <h2>Is the robot awake?</h2>
-        <p>Our robot posts how it feels. Try the four sample feeds.</p>
-        <feed-lamp
-          feeds="ok=data/kiln.json, slow=data/kiln.json#lag=3000, missing=data/none.json, malformed=data/broken.txt"
-        ></feed-lamp>
-      </div>
-      <div class="cell">
-        <h2>Print a class poster</h2>
-        <p>School trip posters at cost. Sample prices, pick a stack.</p>
-        <print-quote heading="Class poster" currency="EUR" base="0.9"></print-quote>
-      </div>
-    </div>
-
+    </main>
     <script src="../embed/ecmact-widgets.js"></script>
   </body>
 </html>

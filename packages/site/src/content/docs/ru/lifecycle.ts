@@ -67,5 +67,5 @@ export const translation: string[] = [
   '`undefined`, `null` и `false` не предупреждают: так выключают проп (`disabled: isBusy && true`, `onclick: enabled ? handler : undefined`).',
   '`configure({ warnings: false })` отключает предупреждения, например в сборках для продакшена.',
   'Следующий шаг',
-  'Откройте пример [кюветы фотолаборатории](/examples#darkroom), где каждый хук оставляет строку в журнале.',
+  'Откройте пример [кюветы фотолаборатории](https://github.com/eternalvision/ecmact/blob/main/packages/site/src/demos/darkroom.ts), где каждый хук оставляет строку в журнале.',
 ];

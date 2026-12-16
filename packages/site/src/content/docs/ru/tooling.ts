@@ -28,7 +28,7 @@ export const translation: string[] = [
   'Разрешение писать в непустую папку. Без него генератор останавливается.',
   '',
   'Текст справки, который печатается вместо создания проекта.',
-  'Оба стартера работают в браузере: [app](https://eternalvision.github.io/ecmact/starter/) и [widget](https://eternalvision.github.io/ecmact/widget/).',
+  'Оба стартера работают в браузере: [app](/starter-preview) и [widget](https://eternalvision.github.io/ecmact/widget/).',
   'Что есть в созданном проекте',
   'У шаблона app из create-ecmact 0.5.1 в `package.json` такие скрипты:',
   'Скрипт',

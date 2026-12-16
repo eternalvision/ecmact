@@ -1,204 +1,60 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Offcut - issue 13</title>
-    <style>
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-      }
-      body {
-        background: #fbfbf9;
-        color: #151515;
-        font-family: Georgia, 'Times New Roman', serif;
-        line-height: 1.65;
-      }
-      header {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 6px 24px;
-        padding: 18px 40px;
-        border-bottom: 3px solid #151515;
-      }
-      header b {
-        font-size: 34px;
-        letter-spacing: -0.04em;
-      }
-      header span {
-        color: #5c5c5c;
-        font-size: 14px;
-      }
-      .wrap {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
-        gap: 44px;
-        padding: 36px 40px 56px;
-      }
-      .kicker {
-        margin: 0 0 8px;
-        color: #e11d2e;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-      h1 {
-        margin: 0 0 16px;
-        font-size: clamp(38px, 6.2vw, 78px);
-        line-height: 0.98;
-        letter-spacing: -0.035em;
-      }
-      .by {
-        margin: 0 0 22px;
-        color: #5c5c5c;
-        font-size: 15px;
-      }
-      article p {
-        max-width: 62ch;
-        margin: 0 0 16px;
-        font-size: 19px;
-      }
-      article p.lede::first-letter {
-        float: left;
-        padding: 4px 10px 0 0;
-        font-size: 72px;
-        line-height: 0.8;
-        font-weight: 700;
-        color: #e11d2e;
-      }
-      blockquote {
-        margin: 24px 0;
-        padding: 0 0 0 20px;
-        border-left: 4px solid #e11d2e;
-        font-size: 26px;
-        font-style: italic;
-        line-height: 1.3;
-      }
-      aside h2 {
-        margin: 0 0 4px;
-        font-size: 20px;
-      }
-      aside p {
-        margin: 0 0 14px;
-        color: #5c5c5c;
-        font-size: 15px;
-      }
-      aside > div {
-        margin-bottom: 30px;
-      }
-      button {
-        padding: 10px 18px;
-        border: 2px solid #151515;
-        border-radius: 0;
-        background: #151515;
-        color: #ffffff;
-        font: inherit;
-        font-weight: 700;
-        cursor: pointer;
-      }
-      print-quote {
-        --w-bg: #151515;
-        --w-fg: #ffffff;
-        --w-accent: #ff4a57;
-        --w-on-accent: #170205;
-        --w-radius: 4px;
-        --w-font: Georgia, 'Times New Roman', serif;
-        --w-display: Georgia, 'Times New Roman', serif;
-      }
-      clue-box {
-        --w-bg: #151515;
-        --w-fg: #ffffff;
-        --w-accent: #ff4a57;
-        --w-on-accent: #170205;
-        --w-cell: #2b2b2b;
-        --w-wrong: #ffb3b8;
-        --w-font: Georgia, 'Times New Roman', serif;
-      }
-      morse-key {
-        --w-bg: #e11d2e;
-        --w-fg: #ffffff;
-        --w-key: #ffffff;
-        --w-on-key: #151515;
-        --w-accent: #e11d2e;
-        --w-font: Georgia, 'Times New Roman', serif;
-      }
-      proof-clock {
-        --w-bg: #fde4e6;
-        --w-fg: #2a0a0d;
-        --w-accent: #c91626;
-        --w-on-accent: #ffffff;
-        --w-accent-text: #a50f1c;
-        --w-font: Georgia, 'Times New Roman', serif;
-      }
-      p,
-      span,
-      div,
-      input {
-        font-family: Georgia, 'Times New Roman', serif !important;
-      }
-      @media (max-width: 760px) {
-        .wrap {
-          grid-template-columns: minmax(0, 1fr);
-          gap: 24px;
-          padding: 24px 20px 40px;
-        }
-        header {
-          padding: 14px 20px;
-        }
-      }
-    </style>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Publishing</title>
+    <link rel="stylesheet" href="./showcase.css" />
   </head>
-  <body>
-    <header><b>Offcut</b><span>Issue 13 · Printing, paper and the people who do both</span></header>
-    <div class="wrap">
-      <article>
-        <p class="kicker">Making things</p>
-        <h1>The last small press on Cobble Street</h1>
-        <p class="by">Words by Ines Varga · photographs by Tomas Hale · 9 minute read</p>
-        <p class="lede">
-          The shop opens at seven, when the first sheets are still warm from the dryer. Marta feeds
-          the old machine by hand, the way she has for thirty years, and the whole room smells of
-          ink and toast.
-        </p>
-        <blockquote>"A good run is one you can still afford to be wrong about."</blockquote>
-        <p>
-          Orders that used to be five thousand are now fifty. She has not raised her prices; she has
-          learned to quote them honestly, down to the stock and the second ink.
-        </p>
-      </article>
-      <aside>
-        <div>
-          <h2>Price a run of your own</h2>
-          <p>Flyers, posters or a zine. Sample prices, not an offer.</p>
-          <print-quote heading="Your zine" currency="EUR" base="1.2"></print-quote>
-        </div>
-        <div>
-          <h2>The bread schedule</h2>
-          <p>Marta's lunch loaf, worked back from the oven.</p>
-          <proof-clock label="Lunch loaf"></proof-clock>
-        </div>
-        <div>
-          <h2>Spot the typo</h2>
-          <p>Marta's proof reader sets one clue an issue.</p>
-          <clue-box clue="A slip of the finger in a proof" answer="typo"></clue-box>
-        </div>
-        <div>
-          <h2>Tap it out</h2>
-          <p>How the press room signalled before the phone: hold for a dash.</p>
-          <morse-key wpm="10"></morse-key>
-        </div>
-        <button type="button">Subscribe to Offcut</button>
-      </aside>
-    </div>
-
+  <body class="zine">
+    <main>
+      <header>
+        <h1>Publishing</h1>
+        <p>A newsletter, a live photo feed, a blog entry and project news.</p>
+      </header>
+      <div class="grid">
+        <section class="tile">
+          <ecmact-showcase kind="newsletter"></ecmact-showcase>
+          <details>
+            <summary>Embed code</summary>
+            <pre
+              tabindex="0"
+            ><code>&lt;script src="https://eternalvision.github.io/ecmact/embed/ecmact-widgets.js"&gt;&lt;/script&gt;
+&lt;ecmact-showcase kind="newsletter"&gt;&lt;/ecmact-showcase&gt;</code></pre>
+          </details>
+        </section>
+        <section class="tile">
+          <ecmact-showcase kind="feed"></ecmact-showcase>
+          <details>
+            <summary>Embed code</summary>
+            <pre
+              tabindex="0"
+            ><code>&lt;script src="https://eternalvision.github.io/ecmact/embed/ecmact-widgets.js"&gt;&lt;/script&gt;
+&lt;ecmact-showcase kind="feed"&gt;&lt;/ecmact-showcase&gt;</code></pre>
+          </details>
+        </section>
+        <section class="tile">
+          <ecmact-showcase kind="blog"></ecmact-showcase>
+          <details>
+            <summary>Embed code</summary>
+            <pre
+              tabindex="0"
+            ><code>&lt;script src="https://eternalvision.github.io/ecmact/embed/ecmact-widgets.js"&gt;&lt;/script&gt;
+&lt;ecmact-showcase kind="blog"&gt;&lt;/ecmact-showcase&gt;</code></pre>
+          </details>
+        </section>
+        <section class="tile">
+          <ecmact-showcase kind="news"></ecmact-showcase>
+          <details>
+            <summary>Embed code</summary>
+            <pre
+              tabindex="0"
+            ><code>&lt;script src="https://eternalvision.github.io/ecmact/embed/ecmact-widgets.js"&gt;&lt;/script&gt;
+&lt;ecmact-showcase kind="news"&gt;&lt;/ecmact-showcase&gt;</code></pre>
+          </details>
+        </section>
+      </div>
+    </main>
     <script src="../embed/ecmact-widgets.js"></script>
   </body>
 </html>

@@ -63,7 +63,7 @@ npm create ecmact@latest . -- --yes
       ['`-h, --help`', 'The usage text, printed instead of creating a project.'],
     ),
     p(
-      'Both starters run in the browser: [app](https://eternalvision.github.io/ecmact/starter/) and [widget](https://eternalvision.github.io/ecmact/widget/).',
+      'Both starters run in the browser: [app](/starter-preview) and [widget](https://eternalvision.github.io/ecmact/widget/).',
     ),
     h2('What the generated project has'),
     p('The app template of create-ecmact 0.5.1 has these scripts in `package.json`:'),

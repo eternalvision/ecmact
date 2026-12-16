@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { build, type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
@@ -32,8 +33,36 @@ const widgetsBundle = (): Plugin => {
   };
 };
 
+const starter = new URL('../create-ecmact/template/base/', import.meta.url);
+
+/**
+ * Serves the same starter source in development that the Pages workflow scaffolds and builds.
+ *
+ * @returns The development-only preview plugin.
+ */
+const starterPreview = (): Plugin => ({
+  name: 'ecmact-starter-preview',
+  apply: 'serve',
+  configureServer(server) {
+    const route = `${server.config.base}starter/`;
+    server.middlewares.use(route, async (_request, response, next) => {
+      try {
+        const template = await readFile(new URL('index.html', starter), 'utf8');
+        const entry = fileURLToPath(new URL('src/main.ts', starter));
+        const markup = template
+          .replace('{{name}}', 'ECMact Starter')
+          .replace('/src/main.ts', `/@fs${entry}`);
+        response.setHeader('Content-Type', 'text/html; charset=utf-8');
+        response.end(await server.transformIndexHtml(route, markup));
+      } catch (error) {
+        next(error);
+      }
+    });
+  },
+});
+
 export default defineConfig({
-  plugins: [widgetsBundle()],
+  plugins: [widgetsBundle(), starterPreview()],
   base: process.env.SITE_BASE ?? '/ecmact/',
   resolve: {
     tsconfigPaths: true,

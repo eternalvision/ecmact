@@ -29,7 +29,7 @@ describe('Footer in Russian', () => {
     expect([...footer.querySelectorAll('strong')].map((s) => s.textContent)).toEqual([
       'ECMact',
       'Изучать',
-      'Строить',
+      'Разработка',
       'Проект',
     ]);
     await resetLocale();

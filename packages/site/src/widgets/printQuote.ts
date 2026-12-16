@@ -5,20 +5,21 @@ const { button, div, option, select, span, sup } = tags;
 
 const css = `
   :host {
+    color-scheme: dark;
     display: block;
     max-width: 24rem;
     font-family: var(--w-font, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif);
   }
   .ticket {
     --y: calc(100% - 78px);
-    --on: var(--w-on-accent, #0a1466);
-    --soft: color-mix(in srgb, var(--w-fg, #ffffff) 86%, var(--w-bg, #1e3bff));
+    --on: var(--w-on-accent, #2b1539);
+    --soft: color-mix(in srgb, var(--w-fg, #f4e8f4) 86%, var(--w-bg, #29203d));
     box-sizing: border-box;
     padding: 20px 20px 0;
     border-radius: var(--w-radius, 22px);
-    background: var(--w-bg, #1e3bff);
-    color: var(--w-fg, #ffffff);
-    box-shadow: inset 0 0 0 3px var(--w-fg, #ffffff);
+    background: var(--w-bg, #29203d);
+    color: var(--w-fg, #f4e8f4);
+    box-shadow: inset 0 0 0 3px var(--w-fg, #f4e8f4);
   }
   @supports ((mask: radial-gradient(13px at 0 0, #0000 97%, #000)) or (-webkit-mask: radial-gradient(13px at 0 0, #0000 97%, #000))) {
     .ticket {
@@ -38,7 +39,7 @@ const css = `
   .price {
     display: flex; align-items: flex-start; justify-content: center; gap: 6px; margin: 2px 0 -6px;
     font-family: var(--w-display, Didot, 'Bodoni MT', 'Bodoni 72', 'Noto Serif Display', 'URW Palladio L', Sylfaen, serif);
-    font-size: 112px; line-height: 1; letter-spacing: -0.02em;
+    font-size: clamp(4.5rem, 11vw, 7rem); line-height: 1; letter-spacing: -0.02em;
   }
   .price sup { margin-top: 22px; font-family: inherit; font-size: 15px; font-weight: 700; letter-spacing: 0.02em; }
   .price sup { font-family: var(--w-font, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif); }
@@ -48,36 +49,44 @@ const css = `
   .breaks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 14px; }
   .breaks button {
     display: grid; gap: 1px; padding: 9px 2px 8px; border: 0; border-radius: 14px;
-    background: var(--w-fg, #ffffff); color: var(--w-bg, #1e3bff); font: inherit; cursor: pointer;
+    background: color-mix(in srgb, var(--w-fg, #f4e8f4) 13%, var(--w-bg, #29203d)); color: var(--w-fg, #f4e8f4); font: inherit; cursor: pointer;
   }
   .breaks b { font-family: var(--w-display, Didot, 'Bodoni MT', 'Bodoni 72', 'Noto Serif Display', 'URW Palladio L', Sylfaen, serif); font-size: 24px; font-weight: 400; line-height: 1; }
   .breaks span { font-size: 12px; font-weight: 600; }
-  .breaks button[aria-checked='true'] { background: var(--w-accent, #ffe94a); color: var(--on); transform: translateY(-4px); }
+  .breaks button[aria-checked='true'] { background: var(--w-accent, #d7aef0); color: var(--on); transform: translateY(-4px); }
   .opts { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: center; margin: 14px 0 16px; font-size: 14.5px; font-weight: 600; }
   .dots { display: flex; align-items: center; gap: 6px; }
   .dots button {
     box-sizing: border-box; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50% 50% 50% 4px;
-    background: color-mix(in srgb, var(--w-fg, #ffffff) 30%, transparent); transform: rotate(-45deg); cursor: pointer;
+    background: color-mix(in srgb, var(--w-fg, #f4e8f4) 30%, transparent); transform: rotate(-45deg); cursor: pointer;
   }
-  .dots button.on { background: var(--w-fg, #ffffff); }
-  .dots button.on.hot { background: var(--w-accent, #ffe94a); }
+  .dots button.on { background: var(--w-fg, #f4e8f4); }
+  .dots button.on.hot { background: var(--w-accent, #d7aef0); }
   .dots span { margin-inline-start: 4px; font-weight: 500; color: var(--soft); }
   .opts select {
     justify-self: start; box-sizing: border-box; height: 36px; padding: 0 12px; border: 0; border-radius: 999px;
-    background: var(--w-fg, #ffffff); color: var(--w-bg, #1e3bff); font: inherit; font-size: 14px; font-weight: 600;
+    background: color-mix(in srgb, var(--w-fg, #f4e8f4) 13%, var(--w-bg, #29203d)); color: var(--w-fg, #f4e8f4); font: inherit; font-size: 14px; font-weight: 600;
   }
   .stub { display: flex; align-items: center; height: 78px; margin: 0 -20px; padding: 0 26px; border-top: 3px dashed var(--soft); }
   .stub button {
-    flex: 1; min-height: 46px; border: 0; border-radius: 999px; background: var(--w-accent, #ffe94a);
+    flex: 1; min-height: 46px; border: 0; border-radius: 999px; background: var(--w-accent, #d7aef0);
     color: var(--on); font: inherit; font-size: 16px; font-weight: 800; cursor: pointer;
   }
-  button:focus-visible, select:focus-visible { outline: 3px solid var(--w-fg, #ffffff); outline-offset: 3px; }
-  .breaks button:focus-visible, .opts select:focus-visible { outline-color: var(--w-accent, #ffe94a); }
+  button:focus-visible, select:focus-visible { outline: 3px solid var(--w-fg, #f4e8f4); outline-offset: 3px; }
+  .breaks button:focus-visible, .opts select:focus-visible { outline-color: var(--w-accent, #d7aef0); }
   @media (prefers-reduced-motion: no-preference) {
     .d { animation: roll 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
     .breaks button { transition: transform 0.2s, background 0.2s; }
     @keyframes roll { from { transform: translateY(-0.6em); opacity: 0; } }
   }
+
+  .ticket {
+    border: 2px solid color-mix(in srgb, currentColor 34%, transparent);
+    background-image: repeating-linear-gradient(0deg, transparent 0 7px, #fff1 7px 8px);
+    box-shadow: 0 11px 24px -14px #180f1ab0;
+  }
+  .top { border-bottom: 1px dashed color-mix(in srgb, currentColor 35%, transparent); }
+  .price { font-variant-numeric: tabular-nums; }
 `;
 
 /** The price breaks: how many copies, and what a copy costs against the base price. */

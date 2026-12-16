@@ -10,7 +10,7 @@ export const page: DocPage = {
   group: 'Application',
   blocks: [
     p(
-      'The demo is a telephone exchange with four lines, and a call on each line ends in a different way. The client is `createHttp({ fetch, retry: { retries: 2, delay: 300 } })` with a made-up `fetch`, so the demo needs no network. A response interceptor writes the log under the lines. Its full source is in the [gallery](/examples#switchboard).',
+      'The demo is a telephone exchange with four lines, and a call on each line ends in a different way. The client is `createHttp({ fetch, retry: { retries: 2, delay: 300 } })` with a made-up `fetch`, so the demo needs no network. A response interceptor writes the log under the lines. Its full source is in the [gallery](https://github.com/eternalvision/ecmact/blob/main/packages/site/src/demos/switchboard.ts).',
     ),
     demo('switchboard'),
     ol(
@@ -273,7 +273,7 @@ await api.post('/orders', { product: 'book' }, {
     ),
     h2('Next step'),
     p(
-      'The [library card catalogue](/examples#catalog) is a search that borrows books and meets a closing desk and a rate limit. It uses a request interceptor, a response interceptor and a signal that cancels the older search.',
+      'The [library card catalogue](https://github.com/eternalvision/ecmact/blob/main/packages/site/src/demos/catalog.ts) is a search that borrows books and meets a closing desk and a rate limit. It uses a request interceptor, a response interceptor and a signal that cancels the older search.',
     ),
   ],
 };

@@ -2,19 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { messages } from '@site/content/messages';
 import { hosts, widgets } from '@site/content/widgets';
 import { demos, styleAxes } from '@site/demos/index';
+import { showcase } from '@site/widgets/showcase';
 import { inventory } from '@tests/inventory';
 import { axes, overLimits, tooAlike } from '@tests/looks';
 
 describe('widgets content', () => {
-  it('uses only known widgets in the hosts, and puts every widget in at least two hosts', () => {
-    const known = widgets.map((widget) => widget.tag);
-    hosts.forEach((host) => host.widgets.forEach((name) => expect(known).toContain(name)));
-    widgets.forEach((widget) =>
-      expect(
-        hosts.filter((host) => host.widgets.includes(widget.tag)).length,
-        widget.tag,
-      ).toBeGreaterThanOrEqual(2),
-    );
+  it('assigns every showcase widget to exactly one host', () => {
+    const assigned = hosts.flatMap((host) => host.widgets);
+    expect(assigned.sort()).toEqual(showcase.map((widget) => widget.kind).sort());
+    expect(new Set(assigned).size).toBe(assigned.length);
   });
 
   it('lists each widget once, with a kind of its own and the former tag of the first gallery', () => {
@@ -68,22 +64,6 @@ describe('widgets content', () => {
         `${locale} says that a colour that breaks 4.5:1 is the page's choice`,
       ).toContain('4.5:1');
     });
-  });
-
-  it('puts each widget in exactly the hosts of the host table of the plan', () => {
-    expect(Object.fromEntries(hosts.map((host) => [host.id, [...host.widgets].sort()]))).toEqual({
-      cafe: ['clue-box', 'moon-dial', 'proof-clock', 'row-counter'],
-      terminal: ['feed-lamp', 'fret-map', 'moon-dial', 'morse-key'],
-      zine: ['clue-box', 'morse-key', 'print-quote', 'proof-clock'],
-      kids: ['feed-lamp', 'fret-map', 'print-quote', 'row-counter'],
-    });
-  });
-
-  it('says in both languages that there are eight widgets', () => {
-    expect(messages.en.widgets.lead).toMatch(/^Eight widgets/);
-    expect(messages.en.widgets.referenceTitle).toBe('The eight widgets');
-    expect(messages.ru.widgets.lead).toMatch(/^Восемь виджетов/);
-    expect(messages.ru.widgets.referenceTitle).toBe('Восемь виджетов');
   });
 
   it('names every custom property with the --w- prefix', () => {
@@ -176,15 +156,12 @@ describe('the looks of the widgets', () => {
     );
   });
 
-  it('keep sharp corners, dark stages and monospace within the limits of the matrix', () => {
-    const dark = [
-      ...demos.flatMap((demo) =>
-        demo.files[0]!.source.includes('color-scheme: dark;') ? [demo.id] : [],
-      ),
-      ...widgets.flatMap((widget) => (widget.style.palette.includes('dark') ? [widget.tag] : [])),
-    ];
-    expect(dark.sort()).toEqual(['clue-box', 'darkroom', 'gels', 'moon-dial']);
-    expect(overLimits(looks, dark)).toEqual([]);
+  it('keep dark native controls and give the widgets and examples distinct palettes', () => {
+    Object.entries(sources).forEach(([tag, source]) =>
+      expect(source, tag).toContain('color-scheme: dark;'),
+    );
+    expect(new Set(Object.values(looks).map((look) => look.palette)).size).toBe(20);
+    expect(overLimits(looks)).toEqual([]);
   });
 });
 

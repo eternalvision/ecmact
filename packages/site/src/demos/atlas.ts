@@ -5,10 +5,10 @@ const { button, div, h3, nav, p, span } = tags;
 const css = `
   :host {
     display: block;
-    color-scheme: light;
+    color-scheme: dark;
     padding: 16px;
-    background: #f1faff;
-    color: #0b2b3a;
+    background: #163040;
+    color: #d9edf0;
     font-family: Seravek, 'Gill Sans Nova', 'Gill Sans', Ubuntu, Calibri, 'DejaVu Sans', sans-serif;
   }
   .addr {
@@ -16,9 +16,9 @@ const css = `
     margin: 0 0 12px;
     padding: 8px 14px 8px 34px;
     border-radius: 999px;
-    background: #ffffff;
+    background: #254554;
     box-shadow: 0 2px 8px rgba(0, 70, 110, 0.14);
-    color: #44606c;
+    color: #a7c4c6;
     font-size: 14.5px;
     overflow-wrap: anywhere;
   }
@@ -31,27 +31,27 @@ const css = `
     height: 10px;
     margin-top: -5px;
     border-radius: 50%;
-    background: #19c37d;
+    background: #6dd5b7;
   }
   .sea {
     position: relative;
     height: 216px;
     border-radius: 26px;
     background:
-      radial-gradient(70px 16px at 78% 16%, #c4eeff 97%, transparent),
-      radial-gradient(54px 12px at 86% 82%, #c4eeff 97%, transparent),
-      radial-gradient(40px 10px at 8% 92%, #c4eeff 97%, transparent), #8fdbff;
+      radial-gradient(70px 16px at 78% 16%, #244855 97%, transparent),
+      radial-gradient(54px 12px at 86% 82%, #244855 97%, transparent),
+      radial-gradient(40px 10px at 8% 92%, #244855 97%, transparent), #397c91;
     overflow: hidden;
   }
   .isle {
     position: absolute;
     inset: 22px 76px 30px 26px;
     border-radius: 58% 42% 55% 45% / 48% 60% 40% 52%;
-    background: #8ee06b;
+    background: #4e886e;
     box-shadow:
-      inset -12px -16px 0 #6fcb4e,
-      0 0 0 9px #f7e8a6,
-      0 10px 0 9px #6cc6ec;
+      inset -12px -16px 0 #376b58,
+      0 0 0 9px #9c895c,
+      0 10px 0 9px #72bbcf;
   }
   .place {
     position: absolute;
@@ -60,8 +60,8 @@ const css = `
     gap: 7px;
     padding: 6px 12px 6px 9px;
     border-radius: 999px;
-    background: #ffffff;
-    color: #0b2b3a;
+    background: #254554;
+    color: #d9edf0;
     font-size: 14.5px;
     font-weight: 600;
     text-decoration: none;
@@ -74,12 +74,12 @@ const css = `
     width: 13px;
     height: 13px;
     border-radius: 50% 50% 50% 0;
-    background: #ff5a47;
+    background: #ffaa8c;
     transform: rotate(-45deg);
   }
   .place[aria-current='page'] {
-    background: #0b2b3a;
-    color: #ffffff;
+    background: #d9edf0;
+    color: #254554;
     box-shadow:
       0 4px 0 rgba(11, 60, 40, 0.28),
       0 0 0 6px rgba(255, 90, 71, 0.35);
@@ -93,8 +93,8 @@ const css = `
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: #ffffff;
-    color: #ff5a47;
+    background: #254554;
+    color: #ffaa8c;
     font-size: 20px;
     box-shadow: 0 4px 0 rgba(0, 70, 110, 0.2);
   }
@@ -117,8 +117,8 @@ const css = `
     padding: 0 14px;
     border: 0;
     border-radius: 999px;
-    background: #ddf2fd;
-    color: #0b2b3a;
+    background: #214350;
+    color: #d9edf0;
     font: inherit;
     font-size: 14.5px;
     font-weight: 600;
@@ -126,36 +126,36 @@ const css = `
     cursor: pointer;
   }
   .controls a[aria-current='page'] {
-    background: #0b2b3a;
-    color: #ffffff;
+    background: #d9edf0;
+    color: #254554;
   }
   .controls button {
     margin-left: auto;
     gap: 8px;
-    background: #ffe27a;
-    color: #3b2e00;
+    background: #e7c875;
+    color: #1e1b14;
   }
   .controls button::before {
     content: '';
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    background: #ff9f1a;
+    background: #e7a668;
   }
   .controls button[aria-pressed='true'] {
-    background: #0b2b3a;
-    color: #ffffff;
+    background: #d9edf0;
+    color: #254554;
   }
   .controls button[aria-pressed='true']::before {
     background: transparent;
-    box-shadow: inset -4px -2px 0 #ffe27a;
+    box-shadow: inset -4px -2px 0 #e7c875;
   }
   .sheet {
     position: relative;
     min-height: 120px;
     padding: 22px 18px 16px;
     border-radius: 24px 24px 14px 14px;
-    background: #ffffff;
+    background: #254554;
     box-shadow: 0 10px 24px rgba(0, 70, 110, 0.16);
   }
   .sheet::before {
@@ -167,7 +167,7 @@ const css = `
     height: 4px;
     margin-left: -19px;
     border-radius: 999px;
-    background: #c9d9e0;
+    background: #4d7480;
   }
   .sheet h3 {
     margin: 0 0 4px;
@@ -185,7 +185,7 @@ const css = `
     display: inline-flex;
     align-items: center;
     min-height: 24px;
-    color: #0e6b85;
+    color: #87d4e9;
     font-weight: 600;
   }
   .layers {
@@ -197,21 +197,21 @@ const css = `
   .layers button {
     min-height: 34px;
     border-radius: 14px 4px 14px 4px;
-    background: #e6f6ff;
+    background: #163541;
     font-size: 14.5px;
   }
   .layers button[aria-pressed='true'] {
-    background: #0e6b85;
-    color: #ffffff;
+    background: #87d4e9;
+    color: #254554;
   }
   .notice {
     padding: 10px 14px;
     border-radius: 14px;
-    background: #ffeeeb;
-    color: #8a1c14;
+    background: #432b2e;
+    color: #ffaa92;
   }
   :focus-visible {
-    outline: 3px solid #0b2b3a;
+    outline: 3px solid #d9edf0;
     outline-offset: 3px;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -244,6 +244,15 @@ const css = `
       padding: 14px 12px;
     }
   }
+
+  :host { background-color: #112632; color: #deeff0; }
+  .sea {
+    background-color: #132e3b;
+    outline: 2px solid #436b74;
+    box-shadow: inset 0 0 0 4px #dbcdb72d, 0 12px 22px -17px #050e16;
+  }
+  .addr, .note { border-color: #547987; }
+  .rose { filter: drop-shadow(0 2px 3px #050d13a0); }
 `;
 
 /** A place on the island. */

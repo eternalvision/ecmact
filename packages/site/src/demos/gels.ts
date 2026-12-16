@@ -15,7 +15,7 @@ const css = `
   :host {
     display: block;
     color-scheme: dark;
-    --c: #9aa0b5;
+    --c: #b1a5c7;
     margin-top: 14px;
     padding: 14px 14px 16px;
     border-radius: 1em;
@@ -27,7 +27,7 @@ const css = `
         color-mix(in srgb, var(--c) 24%, transparent),
         transparent 72%
       ),
-      #0e0e18;
+      #151220;
     box-shadow:
       0 0 0 2.5px color-mix(in srgb, var(--c) 80%, transparent),
       0 0 26px color-mix(in srgb, var(--c) 50%, transparent),
@@ -56,7 +56,7 @@ const css = `
     border: 0;
     border-radius: 999px;
     background: var(--c);
-    color: #07070d;
+    color: #110c1b;
     font: inherit;
     font-size: 14.5px;
     font-weight: 600;
@@ -67,16 +67,16 @@ const css = `
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: #07070d;
+    background: #110c1b;
   }
   button[aria-label$='no gel'] {
-    background: #23232f;
-    box-shadow: inset 0 0 0 2px #9aa0b5;
+    background: #342841;
+    box-shadow: inset 0 0 0 2px #b1a5c7;
     color: #f4f4ff;
   }
   button[aria-label$='no gel']::before {
     background: transparent;
-    box-shadow: inset 0 0 0 2px #9aa0b5;
+    box-shadow: inset 0 0 0 2px #b1a5c7;
   }
   .actor {
     display: inline-flex;
@@ -107,6 +107,13 @@ const css = `
         background 0.4s;
     }
   }
+
+  :host {
+    background: radial-gradient(ellipse at 50% 0, #392a4d, #1b142c 72%);
+    color: #e9e9ef;
+  }
+  .head { border-bottom: 2px solid #675578; }
+  .actor { box-shadow: 0 0 0 1px #ffffff21, 0 9px 18px -10px #000b; }
 `;
 
 const stageCss = `
@@ -114,7 +121,7 @@ const stageCss = `
     display: block;
     color-scheme: dark;
     padding: 4px 18px 20px;
-    background: #07070d;
+    background: linear-gradient(160deg, #3e2d56, #1b132c 70%);
     font-size: 53.34px;
   }
 `;

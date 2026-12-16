@@ -52,5 +52,5 @@ export const translation: string[] = [
   '`createGlobalStyle` нет. Глобальные стили пишите в CSS страницы, а для компонентов используйте [общие таблицы стилей](/docs/styling#shared-stylesheets).',
   '`withConfig` и `shouldForwardProp` нет: ту же задачу решают пропсы с префиксом `$`.',
   'Следующий шаг',
-  'Откройте в галерее [афишу деревянным шрифтом](/examples#typecase), чтобы прочитать весь её исходный код, или продолжите страницей [Стилизация](/docs/styling) о пропсах `style` и `class`.',
+  'Откройте [афишу деревянным шрифтом](https://github.com/eternalvision/ecmact/blob/main/packages/site/src/demos/typecase.ts), чтобы прочитать весь её исходный код, или продолжите страницей [Стилизация](/docs/styling) о пропсах `style` и `class`.',
 ];

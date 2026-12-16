@@ -6,10 +6,10 @@ const css = `
   :host {
     position: relative;
     display: block;
-    color-scheme: light;
+    color-scheme: dark;
     padding: 38px 22px 20px;
-    background: #fff27a;
-    color: #1b3bff;
+    background: #2c2417;
+    color: #f5e3b8;
     font-family: 'Bradley Hand', 'Segoe Print', 'Chalkboard SE', 'Comic Sans MS', 'Comic Neue', cursive;
     font-size: 19px;
     font-weight: 700;
@@ -33,7 +33,7 @@ const css = `
     bottom: 0;
     width: 34px;
     height: 34px;
-    background: linear-gradient(135deg, #e9d84e 50%, #f4f4f4 50%);
+    background: linear-gradient(135deg, #675333 50%, #130f0a 50%);
     box-shadow: -2px -2px 4px rgba(60, 50, 0, 0.14);
   }
   p {
@@ -42,7 +42,7 @@ const css = `
   .heading {
     margin: 0 0 6px;
     font-size: 26px;
-    text-decoration: underline wavy #c81e4a 2px;
+    text-decoration: underline wavy #f0ae70 2px;
     text-underline-offset: 6px;
   }
   .row {
@@ -68,9 +68,9 @@ const css = `
     text-decoration-thickness: 2.5px;
   }
   button {
-    border: 2.5px solid #1b3bff;
+    border: 2.5px solid #f5e3b8;
     background: transparent;
-    color: #1b3bff;
+    color: #f5e3b8;
     font: inherit;
     cursor: pointer;
   }
@@ -98,47 +98,47 @@ const css = `
     min-width: 0;
     padding: 4px 2px;
     border: 0;
-    border-bottom: 2.5px dashed #1b3bff;
+    border-bottom: 2.5px dashed #f5e3b8;
     border-radius: 2px;
     background: transparent;
-    color: #1b3bff;
+    color: #f5e3b8;
     font: inherit;
   }
   input::placeholder {
-    color: #1b3bff;
+    color: #f5e3b8;
     font-style: italic;
     opacity: 1;
   }
   form button {
     padding: 5px 16px;
     border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-    background: #1b3bff;
-    color: #fff27a;
+    background: #f5e3b8;
+    color: #2c2417;
     font-size: 17px;
   }
   form .tear {
     border-style: dashed;
-    border-color: #a8103a;
+    border-color: #f0bd92;
     border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
     background: transparent;
-    color: #a8103a;
+    color: #f0bd92;
   }
   .status {
     margin: 14px 28px 0 0;
     font-size: 16.5px;
   }
   .status.lost {
-    color: #a8103a;
+    color: #f0bd92;
     font-weight: 800;
     text-decoration: underline wavy;
     text-underline-offset: 4px;
   }
   :focus-visible {
-    outline: 3px solid #1b3bff;
+    outline: 3px solid #f5e3b8;
     outline-offset: 3px;
   }
   .tear:focus-visible {
-    outline-color: #a8103a;
+    outline-color: #f0bd92;
   }
   @media (prefers-reduced-motion: no-preference) {
     .row {
@@ -149,6 +149,14 @@ const css = `
       to { clip-path: inset(0 0 0 0); }
     }
   }
+
+  :host {
+    background-color: #251e13;
+    background-image: repeating-linear-gradient(0deg, transparent 0 21px, #e0be7225 21px 22px);
+  }
+  .heading { border-bottom: 2px solid #9c7d4a; }
+  .row { border-color: #67553a; }
+  .tally { box-shadow: 2px 2px 0 #0008; }
 `;
 
 /** One kind of bird, and how many were seen. */

@@ -5,7 +5,7 @@ import { followInternalLinks } from '@site/lib/links';
 import { CodeBlock } from '@site/ui/codeBlock';
 import { DemoFrame } from '@site/ui/demoFrame';
 
-const { div, h1, h2, main, p, section, span } = tags;
+const { details, div, h1, h2, main, p, section, span, summary } = tags;
 
 /**
  * The gallery: every demo, running on its stage and grouped by task, with its files one tab away. A link to a page
@@ -26,7 +26,20 @@ export const examples = (router: Router) => {
         { class: 'demo-group', 'aria-label': copy.title },
         h2(copy.title),
         p({ class: 'section-lead' }, copy.lead),
-        div({ class: 'demo-grid' }, demos.filter((demo) => demo.group === group).map(DemoFrame)),
+        div(
+          { class: 'demo-grid' },
+          demos
+            .filter((demo) => demo.group === group)
+            .map((demo) =>
+              demo.id === 'gels'
+                ? details(
+                    { id: demo.id, open: router.location.value.hash === '#gels' },
+                    summary(text().demos.gels.title),
+                    DemoFrame(demo),
+                  )
+                : DemoFrame(demo),
+            ),
+        ),
       );
     }),
   );

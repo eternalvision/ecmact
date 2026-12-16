@@ -1,17 +1,18 @@
 import { signal, tags, type Router } from 'ecmact';
 import { text } from '@site/content/messages';
+import { icon, siteIcons } from '@site/lib/dom';
+import { withBase } from '@site/lib/paths';
 import { LanguageToggle } from '@site/ui/languageToggle';
 import { Logo } from '@site/ui/logo';
-import { ThemeToggle } from '@site/ui/themeToggle';
 
-const { a, button, div, header, nav } = tags;
+const { a, button, dialog, div, form, header, iframe, nav, strong } = tags;
 
 /** The links that leave the site. */
 export const external = {
   github: 'https://github.com/eternalvision/ecmact',
   npm: 'https://www.npmjs.com/package/ecmact',
   widget: 'https://eternalvision.github.io/ecmact/widget/',
-  starter: 'https://eternalvision.github.io/ecmact/starter/',
+  starter: '/starter/',
 };
 
 /**
@@ -20,13 +21,14 @@ export const external = {
  * @param href - The address.
  * @param label - The text.
  * @param className - The class.
+ * @param glyph - The optional icon paths.
  * @returns The anchor.
  */
-export const outside = (href: string, label: string, className = '') =>
-  a({ class: className, href, target: '_blank', rel: 'noreferrer' }, label);
+export const outside = (href: string, label: string, className = '', glyph?: readonly string[]) =>
+  a({ class: className, href, target: '_blank', rel: 'noreferrer' }, glyph && icon(glyph), label);
 
 /**
- * The header: logo, navigation, links to the code and the theme toggle. On a narrow screen the navigation opens
+ * The header: logo, navigation, links to the code and the language toggle. On a narrow screen the navigation opens
  * from a button.
  *
  * @param router - The router.
@@ -42,6 +44,30 @@ export const Header = (router: Router) => {
    * @returns `true` or `false`, as text.
    */
   const state = () => String(open.value);
+
+  const frame = iframe({ class: 'starter-frame', title: m.starter });
+  const preview = dialog(
+    { id: 'starter-dialog', class: 'starter-dialog', 'aria-labelledby': 'starter-dialog-title' },
+    div(
+      { class: 'starter-dialog-bar' },
+      strong({ id: 'starter-dialog-title' }, icon(siteIcons.bolt), m.starter),
+      form({ method: 'dialog' }, button({ class: 'chip', autofocus: true }, m.close)),
+    ),
+    frame,
+  );
+
+  /**
+   * Loads the starter on its first opening and keeps the current page behind it.
+   *
+   * @param event - The click on the preview link.
+   */
+  const showStarter = (event: MouseEvent) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+      return;
+    event.preventDefault();
+    if (!frame.hasAttribute('src')) frame.setAttribute('src', withBase(external.starter));
+    preview.showModal();
+  };
 
   return header(
     { class: 'site-header' },
@@ -76,15 +102,23 @@ export const Header = (router: Router) => {
             open.value = false;
           },
         },
-        router.link({ to: '/docs' }, m.docs),
-        router.link({ to: '/examples' }, m.examples),
-        router.link({ to: '/widgets' }, m.widgets),
-        outside(external.starter, m.starter),
-        outside(external.github, 'GitHub'),
-        outside(external.npm, 'npm'),
-        LanguageToggle(),
-        ThemeToggle(),
+        router.link({ to: '/docs' }, icon(siteIcons.book), m.docs),
+        router.link({ to: '/widgets' }, icon(siteIcons.layers), m.widgets),
+        a(
+          {
+            href: withBase('/starter-preview'),
+            'aria-haspopup': 'dialog',
+            'aria-controls': 'starter-dialog',
+            onclick: showStarter,
+          },
+          icon(siteIcons.bolt),
+          m.starter,
+        ),
+        outside(external.github, 'GitHub', '', siteIcons.branch),
+        outside(external.npm, 'npm', '', siteIcons.box),
+        div({ class: 'nav-settings' }, LanguageToggle()),
       ),
     ),
+    preview,
   );
 };

@@ -5,10 +5,10 @@ const { button, div, form, input, li, ol, p, span } = tags;
 const css = `
   :host {
     display: block;
-    color-scheme: light;
+    color-scheme: dark;
     padding: 18px;
-    background: #ff5ca8;
-    color: #111111;
+    background: #34451f;
+    color: #e8edcb;
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   }
   ol {
@@ -25,17 +25,17 @@ const css = `
     align-items: center;
     gap: 6px 8px;
     padding: 7px 8px 7px 10px;
-    border: 3px solid #111111;
+    border: 2px solid #484e35;
     border-radius: 14px;
-    background: #ffffff;
-    box-shadow: 4px 4px 0 #111111;
+    background: #14180e;
+    box-shadow: 0 6px 12px -8px #000b;
     font-size: 16px;
     font-weight: 800;
   }
   li:hover,
   li:focus-within {
     transform: translate(-2px, -2px);
-    box-shadow: 7px 7px 0 #111111;
+    box-shadow: 0 10px 18px -8px #000c;
   }
   li::before {
     counter-increment: song;
@@ -45,8 +45,8 @@ const css = `
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    background: #111111;
-    color: #ffffff;
+    background: #e8edcb;
+    color: #14180e;
     font-size: 13px;
   }
   li.empty {
@@ -65,9 +65,9 @@ const css = `
   }
   li > span:nth-child(2) {
     padding: 1px 8px;
-    border: 2px solid #111111;
+    border: 2px solid #535d3b;
     border-radius: 999px;
-    background: #c6ff3d;
+    background: #3e5223;
     font-size: 13px;
   }
   .controls {
@@ -79,22 +79,22 @@ const css = `
     min-width: 32px;
     min-height: 32px;
     padding: 0;
-    border: 2px solid #111111;
+    border: 2px solid #535d3b;
     border-radius: 50%;
-    background: #ffe14a;
-    color: #111111;
+    background: #465524;
+    color: #e8edcb;
     font: inherit;
     font-size: 15px;
     font-weight: 900;
     cursor: pointer;
   }
   .controls button[aria-pressed='true'] {
-    background: #111111;
-    color: #c6ff3d;
+    background: #e8edcb;
+    color: #3e5223;
   }
   li.played {
-    background: #ffe1ef;
-    box-shadow: 2px 2px 0 #111111;
+    background: #272819;
+    box-shadow: 0 3px 8px #0006;
   }
   .played .title {
     text-decoration: line-through;
@@ -109,16 +109,16 @@ const css = `
   input {
     min-width: 0;
     padding: 8px 10px;
-    border: 3px solid #111111;
+    border: 2px solid #484e35;
     border-radius: 12px;
-    background: #ffffff;
-    color: #111111;
+    background: #14180e;
+    color: #e8edcb;
     font: inherit;
     font-size: 15px;
     font-weight: 700;
   }
   input::placeholder {
-    color: #595959;
+    color: #bac5a1;
     opacity: 1;
   }
   input[name='title'] {
@@ -130,8 +130,8 @@ const css = `
   form button {
     padding: 8px 16px;
     border-radius: 12px;
-    background: #c6ff3d;
-    box-shadow: 3px 3px 0 #111111;
+    background: #3e5223;
+    box-shadow: 0 3px 8px #0006;
     font-weight: 900;
   }
   .sum {
@@ -143,13 +143,13 @@ const css = `
     margin: 14px 0 0;
     padding: 7px 8px 7px 16px;
     border-radius: 26px;
-    background: #111111;
-    color: #ffffff;
+    background: #2e3820;
+    color: #dced8a;
     font-size: 15px;
     font-weight: 800;
   }
   .sum.over .total {
-    color: #ff9fa0;
+    color: #f2b689;
   }
   .curfew {
     display: flex;
@@ -158,22 +158,31 @@ const css = `
   .curfew button {
     min-width: 40px;
     padding: 0 8px;
-    border-color: #ffffff;
+    border-color: #65704a;
     border-radius: 999px;
     font-size: 13px;
   }
   :focus-visible {
-    outline: 3px solid #111111;
+    outline: 3px solid #e8edcb;
     outline-offset: 3px;
   }
   .sum :focus-visible {
-    outline-color: #ffffff;
+    outline-color: #dced8a;
   }
   @media (prefers-reduced-motion: no-preference) {
     li {
       transition: transform 0.12s, box-shadow 0.12s;
     }
   }
+
+  :host {
+    background-color: #181c13;
+    background-image: repeating-linear-gradient(0deg, transparent 0 15px, #dbef8b12 15px 16px);
+    color: #f0f4dc;
+  }
+  .title { border-bottom: 2px solid #88975d; }
+  .controls button { box-shadow: 2px 3px 0 #0008; }
+  .sum { font-variant-numeric: tabular-nums; }
 `;
 
 /** One song of the running order. */

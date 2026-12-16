@@ -1,5 +1,6 @@
 import { tags, type Router } from 'ecmact';
 import { text } from '@site/content/messages';
+import { icon, siteIcons } from '@site/lib/dom';
 import { external, outside } from '@site/ui/header';
 
 const { div, footer, p, strong } = tags;
@@ -26,21 +27,20 @@ export const Footer = (router: Router) => {
         ),
       ),
       div(
-        strong(m.learn),
+        strong(icon(siteIcons.book), m.learn),
         router.link({ to: '/docs/getting-started' }, m.gettingStarted),
         router.link({ to: '/docs/components' }, m.components),
         router.link({ to: '/docs/signals' }, m.signals),
-        router.link({ to: '/examples' }, m.examples),
       ),
       div(
-        strong(m.build),
+        strong(icon(siteIcons.layers), m.build),
         router.link({ to: '/docs/routing' }, m.routing),
         router.link({ to: '/docs/state' }, m.state),
         router.link({ to: '/docs/http' }, m.http),
         router.link({ to: '/docs/widgets' }, m.widgets),
       ),
       div(
-        strong(m.project),
+        strong(icon(siteIcons.branch), m.project),
         outside(external.github, 'GitHub'),
         outside(external.npm, 'npm'),
         outside(`${external.github}/issues`, m.issues),

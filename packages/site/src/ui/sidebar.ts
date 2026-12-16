@@ -1,12 +1,22 @@
 import { tags, type Router } from 'ecmact';
 import { docsFor, groups } from '@site/content/docs/index';
 import { text } from '@site/content/messages';
+import { icon, siteIcons } from '@site/lib/dom';
 import { currentLocale } from '@site/lib/i18n';
 
 const { details, div, li, nav, strong, summary, ul } = tags;
 
 /** The width up to which the topics fold into a toggle, as in the stylesheet. */
-const narrow = '(max-width: 520px)';
+const narrow = '(max-width: 959px)';
+
+/** Pictograms for the groups of guides. */
+const groupIcons = {
+  Start: siteIcons.arrow,
+  Core: siteIcons.layers,
+  Application: siteIcons.code,
+  Delivery: siteIcons.box,
+  Reference: siteIcons.book,
+};
 
 /**
  * The navigation of the documentation: every page, by group, as lists under the title of the group. The router
@@ -55,7 +65,7 @@ export const Sidebar = (router: Router) => {
       groups.map((group) =>
         div(
           { class: 'sidebar-group' },
-          strong({ class: 'sidebar-title' }, m.groups[group]),
+          strong({ class: 'sidebar-title' }, icon(groupIcons[group]), m.groups[group]),
           ul(
             pages
               .filter((page) => page.group === group)

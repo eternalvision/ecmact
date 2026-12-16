@@ -204,7 +204,7 @@ mount(
     ),
     h2('Next step'),
     p(
-      'Open the [wood-type poster](/examples#typecase) in the gallery to read its whole source, or continue with [Styling](/docs/styling) for the `style` and `class` props.',
+      'Open the [wood-type poster](https://github.com/eternalvision/ecmact/blob/main/packages/site/src/demos/typecase.ts) to read its whole source, or continue with [Styling](/docs/styling) for the `style` and `class` props.',
     ),
   ],
 };
