@@ -5,6 +5,8 @@ export { each } from '@em/core/each';
 export type { EachOptions } from '@em/core/each';
 export { match } from '@em/core/match';
 export { show } from '@em/core/show';
+export { virtualList } from '@em/core/virtualList';
+export type { VirtualListOptions } from '@em/core/virtualList';
 export type { Tags } from '@em/core/tags';
 export { toFormData } from '@em/http/body';
 export { CanceledError, HttpError, isCancel, isHttpError } from '@em/http/error';
