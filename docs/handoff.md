@@ -1,10 +1,10 @@
 # Handoff: ECMact 3.2, tasks (2026-12-09)
 
-State: F3 of 3.2 (standalone applications, D81). The specification `docs/plans/2026-12-05-3-2-spec.md` (version 1.1) is approved by the owner on 2026-12-09 (D88). The plan `docs/plans/2026-12-05-3-2-plan.md` (version 1.1, reviewed by `sdd-reviewer` on Opus 5.5, twenty-two findings taken in) is approved by the owner on 2026-12-09 (D89). Both came with PR #118. The issues of section 7 of the plan are proposed and not created; no code of 3.2 exists. The patch 3.1.2 is merged on `main` (D87: #133, #121, #116, #125; `ecmact` 3.1.2, `create-ecmact` 0.5.1); the tags `v3.1.2` and `create-ecmact-v0.5.1` are not created and wait for the owner's word.
+State: F3 of 3.2 (standalone applications, D81). The specification `docs/plans/2026-12-05-3-2-spec.md` (version 1.1) is approved by the owner on 2026-12-09 (D88). The plan `docs/plans/2026-12-05-3-2-plan.md` (version 1.1, reviewed by `sdd-reviewer` on Opus 5.5, twenty-two findings taken in) is approved by the owner on 2026-12-09 (D89). Both came with PR #118. The issues of section 7 of the plan are proposed and not created; no code of 3.2 exists. The patch 3.1.2 is merged on `main` (D87: #133, #121, #116, #125; `ecmact` 3.1.2, `create-ecmact` 0.5.1); the tags `v3.1.2` and `create-ecmact-v0.5.1` are released (npm `ecmact@3.1.2`, `create-ecmact@0.5.1`, 2026-12-09).
 
 Done: the plan with twelve stories in five phases (the twelfth, the history modes `hash` and `memory`, was added to the specification as US9 and to the plan as US2.4 by D91). Its decisions are PL1-PL16.
 
-Next step, for the owner: say "create" for the milestone "ECMact 3.2" and the twelve issues of section 7 of the plan (F3); their numbers are then written back into the plan. Implementation (F4) starts in a new session on Sonnet with US1.1, never in the session that wrote the plan.
+F3 is done: the milestone "ECMact 3.2" and the issues #164-#175 exist (2026-12-16) and are written into section 7 of the plan. Next: implementation (F4) starts in a new session on Sonnet with US1.1, never in the session that wrote the plan.
 
 Open questions: none in the plan.
 
