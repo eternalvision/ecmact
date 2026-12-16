@@ -3044,6 +3044,7 @@ describe('view transitions', () => {
 
   it('drops a waiting swap when a view above its outlet is replaced', async () => {
     const { run } = withTransitions();
+    const mounted = vi.fn();
     const router = make({
       viewTransition: true,
       routes: [
@@ -3056,7 +3057,7 @@ describe('view transitions', () => {
           },
           children: [
             { path: 'a', view: () => page('a') },
-            { path: 'b', view: () => page('b') },
+            { path: 'b', view: () => em.Dropped({ shadow: false, mounted }) },
           ],
         },
       ],
@@ -3065,11 +3066,44 @@ describe('view transitions', () => {
     router.navigate('/t/1/a');
     const outlet = router.outlet();
     document.body.append(outlet);
-    run();
     await router.navigate('/t/1/b');
-    await router.navigate('/t/2/b');
+    await router.navigate('/t/2/a');
     run();
-    expect(outlet.textContent).toBe('b');
+    expect(mounted).not.toHaveBeenCalled();
+    expect(outlet.textContent).toBe('a');
+  });
+
+  it('replaces the swap that waits when the same outlet is rendered again without a transition', async () => {
+    const { run } = withTransitions();
+    const { router, outlet } = show({ viewTransition: true });
+    await router.navigate('/about');
+    await router.navigate('/other', { viewTransition: false });
+    expect(outlet.textContent).toBe('other');
+    run();
+    expect(outlet.textContent).toBe('other');
+  });
+
+  it('starts one transition for a redirect of a guard, as the navigation asked (T01)', async () => {
+    const { start, run } = withTransitions();
+    const { router, outlet } = show({
+      beforeEach: (to) => (to.path === '/other' ? '/about' : true),
+    });
+    await router.navigate('/other', { viewTransition: true });
+    expect(router.location.value.path).toBe('/about');
+    expect(start).toHaveBeenCalledTimes(1);
+    run();
+    expect(outlet.textContent).toBe('about');
+  });
+
+  it('shows the view of an outlet that mounts after a navigation with a transition at once, and starts none (PAC-24)', async () => {
+    const { start, waiting } = withTransitions();
+    const router = make({ routes, viewTransition: true });
+    await router.navigate('/about');
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    expect(outlet.textContent).toBe('about');
+    expect(start).not.toHaveBeenCalled();
+    expect(waiting()).toBe(0);
   });
 
   it.runIf(inject('engine') === undefined)(
