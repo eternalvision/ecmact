@@ -539,7 +539,14 @@ export const createRouter = ({
               const load = route?.load;
               pendingData = load && createRouteData(load, context);
               const given = pendingData ? { ...context, data: pendingData.facade } : context;
-              const result = view ? untracked(() => view(given)) : undefined;
+              let result: Node | Promise<Node> | undefined;
+              try {
+                result = view ? untracked(() => view(given)) : undefined;
+              } catch (error) {
+                pendingData?.dispose();
+                pendingData = undefined;
+                throw error;
+              }
               /**
                * Renders a view, or nothing, into the outlet, and disposes the data of the view it replaces.
                *
