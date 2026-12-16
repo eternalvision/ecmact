@@ -2,11 +2,23 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { em, signal, tags, virtualList } from '@em';
 import { mount } from '@em/utils/mount';
 
-afterEach(() => {
+afterEach(async () => {
   vi.restoreAllMocks();
   document.body.replaceChildren();
+  document.head.querySelectorAll('style[data-virtual-list]').forEach((style) => style.remove());
   window.scrollTo(0, 0);
+  await Promise.resolve();
 });
+
+/**
+ * Puts an element into the document inside a component, so that its list is paused when the test removes the
+ * component and leaves no listener on the window.
+ */
+const put = (child: Node) => {
+  const host = em.VirtualWrap({ style: { display: 'block' } }, child);
+  mount(document.body, host);
+  return host;
+};
 
 /** The items 0, 1, 2, ... */
 const numbers = (length: number) => Array.from({ length }, (_, index) => index);
@@ -51,7 +63,7 @@ describe('virtualList in a real engine: a scrolling element', () => {
   it('holds only the rows in view, with the height of all of them (AC-01)', async () => {
     const box = makeScroller();
     box.append(virtualList(numbers(10_000), row, { rowHeight: 30 }));
-    mount(document.body, box);
+    put(box);
     await frames();
     expect(rowsOf(box).length).toBeLessThanOrEqual(most);
     expect(box.scrollHeight).toBe(300_000);
@@ -61,7 +73,7 @@ describe('virtualList in a real engine: a scrolling element', () => {
   it('follows a jump, each row with its own index, and comes back (AC-02)', async () => {
     const box = makeScroller();
     box.append(virtualList(numbers(10_000), row, { rowHeight: 30 }));
-    mount(document.body, box);
+    put(box);
     await frames();
     await scrolled(box, () => (box.scrollTop = 150_000));
     const shown = positions(box);
@@ -78,7 +90,7 @@ describe('virtualList in a real engine: a scrolling element', () => {
     const box = makeScroller();
     box.append(virtualList(numbers(10_000), row, { rowHeight: 30 }));
     wrapper.append(box);
-    mount(document.body, wrapper);
+    put(wrapper);
     await frames();
     expect(rowsOf(box)).toHaveLength(6);
     wrapper.style.display = '';
@@ -91,7 +103,7 @@ describe('virtualList in a real engine: a scrolling element', () => {
 describe('virtualList in a real engine: the window and shadow roots', () => {
   it('follows the scroll of the window when no element scrolls (AC-03)', async () => {
     const list = tags.div(virtualList(numbers(10_000), row, { rowHeight: 30 }));
-    mount(document.body, list);
+    put(list);
     await frames();
     expect(positions(list)[0]).toBe(0);
     await scrolled(document, () => window.scrollTo(0, 150_000));
@@ -144,7 +156,7 @@ describe('virtualList in a real engine: spacers that fit the parent', () => {
     );
     const head = tags.thead(tags.tr(tags.th('a'), tags.th('b')));
     box.append(tags.table({ style: { borderCollapse: 'collapse' } }, head, body));
-    mount(document.body, box);
+    put(box);
     await frames();
     const widths = () =>
       Array.from(head.querySelectorAll('th'), (cell) => cell.getBoundingClientRect().width);
@@ -171,7 +183,7 @@ describe('virtualList in a real engine: spacers that fit the parent', () => {
       ),
     );
     box.append(list);
-    mount(document.body, box);
+    put(box);
     await frames();
     const [first, last] = spacersOf(list);
     expect([first.localName, last.localName]).toEqual(['li', 'li']);
@@ -190,7 +202,7 @@ describe('virtualList in a real engine: spacers that fit the parent', () => {
       ),
     );
     box.append(list);
-    mount(document.body, box);
+    put(box);
     await frames();
     expect(spacersOf(list).map((spacer) => spacer.localName)).toEqual(['div', 'div']);
     expect(box.scrollHeight).toBe(300_000);
@@ -207,7 +219,7 @@ describe('virtualList in a real engine: changes and edges', () => {
     const render = vi.fn((item: Item) => tags.div({ style: { height: '30px' } }, `${item.id}`));
     const box = makeScroller();
     box.append(virtualList(items, render, { rowHeight: 30, by: (item) => item.id }));
-    mount(document.body, box);
+    put(box);
     await frames();
     expect(box.scrollHeight).toBe(30_000);
     const calls = render.mock.calls.length;
@@ -225,7 +237,7 @@ describe('virtualList in a real engine: changes and edges', () => {
     const items = signal<number[]>([]);
     const box = makeScroller();
     box.append(virtualList(items, row, { rowHeight: 30, empty: tags.p('Nothing') }));
-    mount(document.body, box);
+    put(box);
     await frames();
     expect(box.textContent).toBe('Nothing');
     expect(spacersOf(box)).toHaveLength(0);
@@ -270,5 +282,66 @@ describe('virtualList in a real engine: removed and put back', () => {
     await frames();
     await scrolled(box, () => (box.scrollTop = 150_000));
     expect(positions(box)).toContain(5000);
+  });
+});
+
+describe('virtualList in a real engine: what the review found', () => {
+  it('works directly in the shadow root of a component, and follows the window (V03)', async () => {
+    const host = em.VirtualDirect(virtualList(numbers(10_000), row, { rowHeight: 30 }));
+    mount(document.body, host);
+    const root = host.shadowRoot!;
+    await frames();
+    expect(positions(root)[0]).toBe(0);
+    await scrolled(document, () => window.scrollTo(0, 150_000));
+    expect(positions(root)).toContain(Math.floor(window.scrollY / 30));
+  });
+
+  it('fills the visible area with items that arrive after the list was empty (V06)', async () => {
+    const items = signal<number[]>([]);
+    const box = makeScroller();
+    box.append(virtualList(items, row, { rowHeight: 30 }));
+    put(box);
+    await frames(3);
+    items.value = numbers(100);
+    await frames();
+    expect(rowsOf(box).length).toBeGreaterThan(10);
+  });
+
+  it('keeps the height of a list below the visible area (V04)', async () => {
+    const above = tags.div({ style: { height: '3000px' } });
+    const list = tags.div(virtualList(numbers(10_000), row, { rowHeight: 30 }));
+    put(tags.div(above, list));
+    window.scrollTo(0, 100);
+    await frames(3);
+    expect(list.getBoundingClientRect().height).toBe(300_000);
+    expect(rowsOf(list).length).toBeLessThanOrEqual(most);
+  });
+
+  it('follows the window when html and body have a height and body hides overflow-x (V03)', async () => {
+    const style = document.createElement('style');
+    style.dataset.virtualList = '';
+    style.textContent = 'html, body { height: 100% } body { overflow-x: hidden }';
+    document.head.append(style);
+    const list = tags.div(virtualList(numbers(10_000), row, { rowHeight: 30 }));
+    put(list);
+    await frames();
+    await scrolled(document, () => window.scrollTo(0, 150_000));
+    expect(positions(list)).toContain(Math.floor(window.scrollY / 30) + 1);
+  });
+
+  it('keeps its height in a scroller that is a flex column (V04)', async () => {
+    const box = tags.div({
+      style: { height: '300px', overflow: 'auto', display: 'flex', flexDirection: 'column' },
+    });
+    box.append(
+      virtualList(
+        numbers(10_000),
+        (_item, index) => tags.div({ style: { height: '30px', flex: 'none' } }, `${index}`),
+        { rowHeight: 30 },
+      ),
+    );
+    put(box);
+    await frames();
+    expect(box.scrollHeight).toBe(300_000);
   });
 });
