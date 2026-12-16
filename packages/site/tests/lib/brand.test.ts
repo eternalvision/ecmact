@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { brand } from '@site/lib/brand';
@@ -35,20 +35,10 @@ describe('brand geometry', () => {
 describe('the starter', () => {
   const template = '../../../create-ecmact/template/base';
 
-  it('draws its mark from the same path data as the site, so the two cannot drift apart', () => {
-    const logo = read(`${template}/src/components/logo.ts`)
-      .toString()
-      .replace(/'\s*\+\s*'/g, '');
-    [brand.block, brand.glyph, brand.wordFill, brand.wordStroke].forEach((path) =>
-      expect(logo).toContain(path.trim()),
+  it('has no logo component any more: the router app draws no mark, the brand is the favicon', () => {
+    expect(existsSync(resolve(import.meta.dirname, `${template}/src/components/logo.ts`))).toBe(
+      false,
     );
-    expect(logo).toContain(`translate(${brand.wordOffset} 0)`);
-    expect(logo).toContain(`d: \`\${brand.block} \${brand.glyph}\`, 'fill-rule': 'evenodd'`);
-    expect(logo).toMatch(
-      /word\.append\(\s*svg\('path', \{ d: brand\.wordFill \}\),\s*svg\('path', \{\s*d: brand\.wordStroke,\s*fill: 'none',\s*stroke: 'currentColor',/,
-    );
-    expect(logo).toContain(`'0 0 ${brand.lockupWidth} ${brand.height}'`);
-    expect(logo).toContain(`'stroke-width': '${brand.strokeWidth}'`);
   });
 
   it('ships the mark as its favicon, rendered by npm run brand:images', () => {

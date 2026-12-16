@@ -1,13 +1,13 @@
 # {{name}}
 
-An [ECMact](https://github.com/eternalvision/ecmact) app built with Vite and TypeScript.
+An [ECMact](https://github.com/eternalvision/ecmact) app built with Vite and TypeScript: a router with a layout, a page that loads data, a form and a "not found" page. The sample content (the notes, the contact form) is there to be replaced.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the address that Vite prints and edit `src/app.ts`. The scripts run with `pnpm`, `yarn run` and `bun run` too. Write `yarn run check` and not `yarn check`, which is a built-in command of Yarn 1.
+Open the address that Vite prints and edit `src/pages/home.ts`. The scripts run with `pnpm`, `yarn run` and `bun run` too. Write `yarn run check` and not `yarn check`, which is a built-in command of Yarn 1.
 
 ## Scripts
 
@@ -24,16 +24,24 @@ Open the address that Vite prints and edit `src/app.ts`. The scripts run with `p
 
 ## Project
 
-| Path                 | What it holds                                                        |
-| -------------------- | -------------------------------------------------------------------- |
-| `src/main.ts`        | The entry: configures ECMact and mounts the app.                     |
-| `src/app.ts`         | The welcome page.                                                    |
-| `src/components/`    | Components: the logo (an inline svg) and the counter.                |
-| `src/setup.ts`       | `configure()` calls, such as the stylesheets every component shares. |
-| `src/styles.css`     | The color variables: ink and paper, light and dark by system.        |
-| `public/favicon.png` | The favicon.                                                         |
+| Path                    | What it holds                                                                                                                  |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `src/main.ts`           | The entry: loads the page stylesheets, calls `setup()` and mounts the router's outlet.                                         |
+| `src/setup.ts`          | `configure({ shadow: false })`: components render into the light DOM, so the stylesheets reach them.                           |
+| `src/router.ts`         | The routes: the layout, its children and the `*` child that shows "not found". Scroll restoration and view transitions are on. |
+| `src/pages/layout.ts`   | The layout: the navigation of `router.link`s and the outlet.                                                                   |
+| `src/pages/home.ts`     | Home, with the counter.                                                                                                        |
+| `src/pages/notes.ts`    | Notes: `defineRoute` with a `load` that fetches `public/notes.json`, and three states with `match`.                            |
+| `src/pages/contact.ts`  | Contact: a native form with `bind`, the browser's validation and the result shown with `show`. It sends nothing.               |
+| `src/pages/notFound.ts` | The page for an address that no route matches.                                                                                 |
+| `src/components/`       | The counter.                                                                                                                   |
+| `src/styles.css`        | The color variables: ink and paper, light and dark by system.                                                                  |
+| `src/reset.css`         | A small reset.                                                                                                                 |
+| `src/app.css`           | The styles of the app, and the `prefers-reduced-motion` rule next to the view transition.                                      |
+| `public/notes.json`     | Forty sample notes. Replace the file, or the address in `loadNotes`, with your data.                                           |
+| `public/favicon.png`    | The favicon.                                                                                                                   |
 
-A component is a function that returns an element. `tags.button(...)` makes a plain element, and `em.Counter({ css }, ...)` wraps elements in a component with its own styles. Props and children accept signals and functions, so `` () => `count is ${count.value}` `` updates by itself. See the [documentation](https://github.com/eternalvision/ecmact#readme) for props, signals, routing and data fetching.
+A component is a function that returns an element. `tags.button(...)` makes a plain element, and `em.Counter(...)` wraps elements in a component. Props and children accept signals and functions, so `` () => `Count: ${count.value}` `` updates by itself. Components render into the light DOM, with no shadow root and no `css` prop: write their styles in `src/app.css`. Each page has a test next to it, and `npm test` runs them. See the [documentation](https://github.com/eternalvision/ecmact#readme) for props, signals, routing and data fetching.
 
 ## Code quality
 

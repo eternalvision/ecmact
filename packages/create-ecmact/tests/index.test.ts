@@ -152,7 +152,7 @@ describe('run', () => {
 
   it('asks for the template when run without arguments', async () => {
     const { out } = await execute([], ['asked-widget', 'widget']);
-    expect(out).toContain('Template: app or widget (app)');
+    expect(out).toContain('Template: app (a router app) or widget (app)');
     expect(await readdir(join(cwd, 'asked-widget', 'src'))).toContain('widget.ts');
   });
 

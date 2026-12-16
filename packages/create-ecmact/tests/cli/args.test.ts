@@ -54,4 +54,9 @@ describe('helpText', () => {
       expect(helpText).toContain(flag);
     }
   });
+
+  it('says what the app template is: a router app with pages, data and a form', () => {
+    expect(helpText).toContain('app (default): a router app with pages, data and a form');
+    expect(helpText).toContain('widget: an embeddable custom element');
+  });
 });

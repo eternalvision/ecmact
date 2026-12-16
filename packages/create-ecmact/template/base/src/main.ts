@@ -1,7 +1,9 @@
 import './styles.css';
+import './reset.css';
+import './app.css';
 import { mount } from 'ecmact';
-import { App } from './app';
+import { router } from './router';
 import { setup } from './setup';
 
 setup();
-mount('#app', App());
+mount('#app', router.outlet());

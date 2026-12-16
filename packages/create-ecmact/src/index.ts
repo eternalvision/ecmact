@@ -53,7 +53,7 @@ export const run = async (argv: string[], io: Io): Promise<number> => {
 
     const answer =
       options.template ??
-      (options.yes ? 'app' : await prompter.ask('Template: app or widget', 'app'));
+      (options.yes ? 'app' : await prompter.ask('Template: app (a router app) or widget', 'app'));
     if (answer !== 'app' && answer !== 'widget') {
       io.stderr.write(`Unknown template "${answer}". Use app or widget.\n`);
       return 1;

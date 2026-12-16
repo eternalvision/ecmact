@@ -17,6 +17,62 @@ afterEach(async () => {
   await rm(directory, { recursive: true, force: true });
 });
 
+/** The files of the app starter, plain variant, sorted. */
+const appFiles = [
+  '.editorconfig',
+  '.gitignore',
+  '.prettierignore',
+  '.prettierrc',
+  '.vscode/extensions.json',
+  '.vscode/settings.json',
+  'README.md',
+  'eslint.config.ts',
+  'index.html',
+  'package.json',
+  'public/favicon.png',
+  'public/notes.json',
+  'src/app.css',
+  'src/components/counter.test.ts',
+  'src/components/counter.ts',
+  'src/main.ts',
+  'src/pages/contact.test.ts',
+  'src/pages/contact.ts',
+  'src/pages/home.ts',
+  'src/pages/layout.ts',
+  'src/pages/notFound.ts',
+  'src/pages/notes.test.ts',
+  'src/pages/notes.ts',
+  'src/reset.css',
+  'src/router.ts',
+  'src/setup.test.ts',
+  'src/setup.ts',
+  'src/styles.css',
+  'tsconfig.json',
+  'vite.config.ts',
+];
+
+/** The files of the widget starter as `main` wrote them before the router app (PAC-15), sorted. */
+const widgetFiles = [
+  '.editorconfig',
+  '.gitignore',
+  '.prettierignore',
+  '.prettierrc',
+  '.vscode/extensions.json',
+  '.vscode/settings.json',
+  'README.md',
+  'eslint.config.ts',
+  'index.html',
+  'package.json',
+  'public/favicon.png',
+  'src/main.ts',
+  'src/styles.css',
+  'src/widget.test.ts',
+  'src/widget.ts',
+  'tsconfig.json',
+  'vite.config.ts',
+  'vite.widget.config.ts',
+];
+
 const generate = (tailwind: boolean, name = 'my-app') =>
   scaffold({
     templateRoot,
@@ -31,29 +87,7 @@ const read = (path: string) => readFile(join(directory, 'my-app', path), 'utf8')
 describe('scaffold', () => {
   it('writes the base template and returns the sorted file list', async () => {
     const files = await generate(false);
-    expect(files).toEqual([
-      '.editorconfig',
-      '.gitignore',
-      '.prettierignore',
-      '.prettierrc',
-      '.vscode/extensions.json',
-      '.vscode/settings.json',
-      'README.md',
-      'eslint.config.ts',
-      'index.html',
-      'package.json',
-      'public/favicon.png',
-      'src/app.ts',
-      'src/components/counter.test.ts',
-      'src/components/counter.ts',
-      'src/components/logo.ts',
-      'src/main.ts',
-      'src/reset.css',
-      'src/setup.ts',
-      'src/styles.css',
-      'tsconfig.json',
-      'vite.config.ts',
-    ]);
+    expect(files).toEqual(appFiles);
   });
 
   it('renames _gitignore to .gitignore', async () => {
@@ -147,15 +181,61 @@ describe('scaffold', () => {
     expect(pkg.scripts.dev).toBe('vite');
     expect(pkg.name).toBe('my-app');
     expect(await read('vite.config.ts')).toContain('tailwindcss()');
-    expect(await read('src/setup.ts')).toContain("from './tailwind.css?inline'");
+    expect(await read('src/setup.ts')).toContain("import './tailwind.css';");
+    expect(await read('src/setup.ts')).not.toContain('?inline');
     expect(await read('src/components/counter.ts')).toContain('bg-[var(--primary)]');
+    expect(await read('src/pages/home.ts')).toContain('class:');
   });
 
   it('writes the same files with and without tailwind apart from the additions', async () => {
     const plain = await generate(false, 'plain');
     const styled = await generate(true, 'styled');
     expect(styled.filter((file) => !plain.includes(file))).toEqual(['src/tailwind.css']);
+    expect(plain.filter((file) => !styled.includes(file))).toEqual([]);
   });
+
+  it('writes a router app: a layout with links and an outlet, the pages and a not-found child', async () => {
+    await generate(false);
+    const router = await read('src/router.ts');
+    expect(router).toContain('scrollRestoration: true');
+    expect(router).toContain('viewTransition: true');
+    expect(await read('src/pages/layout.ts')).toContain('router.link');
+    expect(await read('src/pages/layout.ts')).toContain('router.outlet()');
+    expect(router).toContain("path: '*'");
+    expect(await read('src/pages/notes.ts')).toContain('defineRoute');
+    expect(await read('src/pages/notes.ts')).toContain('match(');
+    expect(await read('src/pages/contact.ts')).toContain('show(');
+    expect(await read('src/pages/contact.ts')).toContain('bind:');
+    expect(await read('src/app.css')).toContain('prefers-reduced-motion');
+    expect(await read('src/setup.ts')).toContain('configure({ shadow: false })');
+    expect(JSON.parse(await read('public/notes.json'))).toHaveLength(40);
+  });
+
+  it.each([false, true])(
+    'keeps shadow roots out of the app files (tailwind: %s, PAC-14)',
+    async (tailwind) => {
+      const files = (await generate(tailwind)).filter(
+        (file) => file.startsWith('src/') && file.endsWith('.ts'),
+      );
+      for (const file of files) {
+        const text = await read(file);
+        expect(text, file).not.toContain('shadow: true');
+        expect(text, file).not.toContain('attachShadow');
+        expect(text, file).not.toMatch(/\bcss:/);
+      }
+    },
+  );
+
+  it.each([false, true])(
+    'loads the page stylesheets from main.ts (tailwind: %s)',
+    async (tailwind) => {
+      await generate(tailwind);
+      const main = await read('src/main.ts');
+      expect(main).toContain("import './styles.css';");
+      expect(main).toContain("import './app.css';");
+      expect(main).toContain('router.outlet()');
+    },
+  );
 
   it('writes into a directory that already exists', async () => {
     await mkdir(join(directory, 'my-app'));
@@ -206,10 +286,26 @@ describe('scaffold the widget template', () => {
     expect(files).not.toContain('_remove');
   });
 
+  it('writes the same files as before the router app (PAC-15)', async () => {
+    expect(await widget()).toEqual(widgetFiles);
+  });
+
+  it('has no file of the router app and no light DOM setting (AC-04)', async () => {
+    const files = await widget();
+    for (const file of files.filter((name) => /\.(ts|css|json|html|md)$/.test(name))) {
+      const text = await read(file);
+      expect(text, file).not.toContain('shadow: false');
+      expect(text, file).not.toContain('createRouter');
+    }
+    expect(files.filter((file) => /router|pages|notes|setup|app\./.test(file))).toEqual([]);
+    expect(await read('src/widget.ts')).toContain('defineWidget');
+  });
+
   it('removes the app files from the disk', async () => {
     await widget();
     const names = await readdir(join(directory, 'my-app', 'src'));
     expect(names.sort()).toEqual(['main.ts', 'styles.css', 'widget.test.ts', 'widget.ts']);
+    expect(await readdir(join(directory, 'my-app', 'public'))).toEqual(['favicon.png']);
   });
 
   it('merges the widget scripts into package.json', async () => {

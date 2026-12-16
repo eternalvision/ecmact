@@ -1,11 +1,11 @@
+import './tailwind.css';
 import { configure } from 'ecmact';
-import reset from './reset.css?inline';
-import tailwind from './tailwind.css?inline';
 
 /**
- * Applies the application-wide ECMact configuration. Tailwind and the reset stylesheet are shared
- * with every shadow root, so utility classes work inside all components.
+ * Applies the application-wide ECMact configuration. Components render into the light DOM, so Tailwind is
+ * an ordinary page stylesheet and its utility classes work in every component, with nothing adopted into
+ * shadow roots.
  */
 export const setup = () => {
-  configure({ styles: [tailwind, reset] });
+  configure({ shadow: false });
 };

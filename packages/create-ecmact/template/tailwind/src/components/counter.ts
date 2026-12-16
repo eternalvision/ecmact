@@ -9,6 +9,7 @@ import { em, signal, tags } from 'ecmact';
 export const Counter = () => {
   const count = signal(0);
   return em.Counter(
+    { class: 'inline-block' },
     tags.button(
       {
         type: 'button',
@@ -16,7 +17,7 @@ export const Counter = () => {
           'cursor-pointer rounded-[4px] bg-[var(--primary)] px-[1.1rem] py-[0.65rem] font-medium leading-[1.2] text-[var(--on-primary)] hover:bg-[var(--primary-hover)] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[var(--focus)]',
         onclick: () => count.value++,
       },
-      () => `count is ${count.value}`,
+      () => `Count: ${count.value}`,
     ),
   );
 };

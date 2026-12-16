@@ -49,7 +49,9 @@ export const parseArguments = (argv: string[]): Options => {
 export const helpText = `Usage: create-ecmact [directory] [options]
 
 Options:
-  -t, --template   What to create: app (default) or widget
+  -t, --template   What to create:
+                     app (default): a router app with pages, data and a form
+                     widget: an embeddable custom element
   --tailwind       Add Tailwind CSS (app only)
   --no-tailwind    Do not add Tailwind CSS
   -y, --yes        Use defaults, do not ask questions
