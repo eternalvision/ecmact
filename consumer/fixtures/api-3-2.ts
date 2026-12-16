@@ -54,7 +54,16 @@ const held = {
   load: () => 0,
 };
 
+const built: RouteContext = {
+  path: '/',
+  query: new URLSearchParams(),
+  hash: '',
+  params: {},
+  router: createRouter({ routes: [] }),
+};
+
 export const typed: DataRoute<User>['view'] = (context: DataContext<User>) =>
   tags.p(context.data.data?.name);
 export const router = createRouter({ routes: [user, plain, held] });
+export { built };
 export type { PageContext };
