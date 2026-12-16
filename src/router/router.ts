@@ -1,6 +1,8 @@
 import type { Component } from '@em/core/component';
 import { createFactory } from '@em/core/em';
 import { createContext } from '@em/core/context';
+import type { Resource } from '@em/data/resource';
+import { createRouteData, type RouteData } from '@em/router/data';
 import { flattenRoutes } from '@em/router/flatten';
 import { runGuards } from '@em/router/guards';
 import { compilePattern, matchPath } from '@em/router/match';
@@ -36,6 +38,22 @@ export interface RouteContext extends RouterLocation {
  */
 type View = (context: RouteContext) => Node | Promise<Node>;
 
+/** What the `load` of a route receives: the context of the navigation and a signal of this run. */
+export interface LoadContext extends RouteContext {
+  /** Aborted when the rendered route is left or the load runs again. */
+  signal: AbortSignal;
+}
+
+/**
+ * What the view of a route made with `defineRoute` receives: the context and the resource of the route's `load`.
+ *
+ * @template T - The type the `load` returns.
+ */
+export interface DataContext<T> extends RouteContext {
+  /** The resource of the route's `load`. */
+  data: Resource<T>;
+}
+
 /**
  * What a guard decides: `true` or nothing to proceed, `false` to cancel, a path to redirect there instead.
  */
@@ -60,6 +78,23 @@ export interface Route {
   children?: Route[];
   /** Runs before the router enters this route, after `beforeEach`. */
   beforeEnter?: Guard;
+  /**
+   * Starts the data of the route when the route is rendered. Its result becomes `context.data`, a resource, in the
+   * view. Use `defineRoute` to have `data` typed.
+   */
+  load?: (context: LoadContext) => unknown;
+}
+
+/**
+ * A route whose `load` is required and whose view receives the typed data.
+ *
+ * @template T - The type the `load` returns.
+ */
+export interface DataRoute<T> extends Omit<Route, 'view' | 'load'> {
+  /** Starts the data of the route; its result is `data.data` in the view. */
+  load: (context: LoadContext) => T | Promise<T>;
+  /** Renders the route; `context.data` is the resource of `load`. */
+  view: (context: DataContext<T>) => Node | Promise<Node>;
 }
 
 /** The route that matches the current path. */
@@ -470,6 +505,8 @@ export const createRouter = ({
             let above = parent ? parent.keys : [];
             let seen = parent?.revision.peek();
             let rendered: string | undefined;
+            let shownData: RouteData | undefined;
+            let pendingData: RouteData | undefined;
             const stop = effect(() => {
               const entry = current.value;
               const { depth } = level;
@@ -480,6 +517,9 @@ export const createRouter = ({
               }
               if (above.some((key, index) => key !== keys[index])) {
                 token++;
+                shownData?.leave();
+                pendingData?.dispose();
+                pendingData = undefined;
                 return;
               }
               const key = keys[depth];
@@ -494,21 +534,34 @@ export const createRouter = ({
                 router,
               }));
               const own = ++token;
-              const result = view ? untracked(() => view(context)) : undefined;
+              shownData?.leave();
+              pendingData?.dispose();
+              const load = route?.load;
+              pendingData = load && createRouteData(load, context);
+              const given = pendingData ? { ...context, data: pendingData.facade } : context;
+              const result = view ? untracked(() => view(given)) : undefined;
               /**
-               * Renders a view, or nothing, into the outlet.
+               * Renders a view, or nothing, into the outlet, and disposes the data of the view it replaces.
                *
                * @param node - The view.
                */
               const show = (node: Node | undefined) => {
+                const previous = shownData;
+                shownData = pendingData;
+                pendingData = undefined;
                 if (node === shown.peek()) level.revision.value++;
                 shown.value = node;
+                previous?.dispose();
               };
               if (isPromise(result)) {
                 void result.then(
                   (node) => own === token && show(node),
                   (error: unknown) => {
-                    if (own === token) rendered = undefined;
+                    if (own === token) {
+                      rendered = undefined;
+                      pendingData?.dispose();
+                      pendingData = undefined;
+                    }
                     throw error;
                   },
                 );
@@ -519,6 +572,8 @@ export const createRouter = ({
             return () => {
               stop();
               token++;
+              shownData?.dispose();
+              pendingData?.dispose();
             };
           },
         },

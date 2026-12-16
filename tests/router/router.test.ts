@@ -1,10 +1,29 @@
-import { afterEach, beforeEach, describe, expect, inject, it, vi, type MockInstance } from 'vitest';
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  expectTypeOf,
+  inject,
+  it,
+  vi,
+  type MockInstance,
+} from 'vitest';
+import { em } from '@em/core/em';
+import { tags } from '@em/core/tags';
+import type { Resource } from '@em/data/resource';
+import { defineRoute } from '@em/router/data';
 import {
   createRouter,
+  type DataContext,
+  type DataRoute,
+  type LoadContext,
+  type Route,
   type RouteContext,
   type Router,
   type RouterOptions,
 } from '@em/router/router';
+import { signal } from '@em/signals/signals';
 import { leavePage } from '@em/utils/env';
 
 vi.mock('@em/utils/env', { spy: true });
@@ -1181,5 +1200,680 @@ describe('a view runs once per rendered route', () => {
     await router.navigate('/teams/c/n');
     expect(calls.layout).toBe(before);
     expect(outlet.textContent).toBe('c/n');
+  });
+});
+
+const deferred = <T>() => {
+  let resolve!: (value: T) => void;
+  let reject!: (reason: unknown) => void;
+  const promise = new Promise<T>((done, fail) => {
+    resolve = done;
+    reject = fail;
+  });
+  return { promise, resolve, reject };
+};
+
+/** A paragraph that shows what a resource holds. */
+const status = (data: Resource<string>) =>
+  tags.p(() => (data.loading ? 'loading' : data.error ? 'error' : `data ${data.data}`));
+
+describe('route data types', () => {
+  interface User {
+    name: string;
+  }
+  const fetchUser = (): Promise<User> => Promise.resolve({ name: 'Ada' });
+
+  it('gives the view the type that load returns', () => {
+    const asValue = defineRoute({
+      path: '/a',
+      load: () => 42,
+      view: ({ data, params }) => {
+        expectTypeOf(data).toEqualTypeOf<Resource<number>>();
+        expectTypeOf(data.data).toEqualTypeOf<number | undefined>();
+        expectTypeOf(params).toEqualTypeOf<Record<string, string>>();
+        return page('a');
+      },
+    });
+    const asPromise = defineRoute({
+      path: '/b',
+      load: ({ params, signal: given }) => {
+        expectTypeOf(given).toEqualTypeOf<AbortSignal>();
+        expectTypeOf(params).toEqualTypeOf<Record<string, string>>();
+        return fetchUser();
+      },
+      view: ({ data }) => {
+        expectTypeOf(data.data).toEqualTypeOf<User | undefined>();
+        return page(data.data?.name ?? '');
+      },
+    });
+    expectTypeOf(asValue).toEqualTypeOf<Route>();
+    expectTypeOf(asPromise).toEqualTypeOf<Route>();
+  });
+
+  it('gives the view of a child the type that its own load returns', () => {
+    const routes: Route[] = [
+      {
+        path: '/teams',
+        view: () => page('layout'),
+        children: [
+          defineRoute({
+            path: ':id',
+            load: () => ['x'],
+            view: ({ data }) => {
+              expectTypeOf(data.data).toEqualTypeOf<string[] | undefined>();
+              return page('child');
+            },
+          }),
+        ],
+      },
+    ];
+    expect(routes).toHaveLength(1);
+  });
+
+  it('refuses a route without load and a view that reads data from a plain route', () => {
+    // @ts-expect-error -- defineRoute needs load
+    defineRoute({ path: '/', view: () => page('x') });
+    const plain: Route = {
+      path: '/',
+      load: () => 1,
+      // @ts-expect-error -- a route without the helper has no data in its context
+      view: ({ data }) => page(String(data)),
+    };
+    expect(plain.load).toBeTypeOf('function');
+  });
+
+  it('keeps compiling the shapes of 3.1', () => {
+    const typed = (context: RouteContext): Node => page(context.path);
+    const built: RouteContext = {
+      path: '/',
+      query: new URLSearchParams(),
+      hash: '',
+      params: {},
+      router: {} as Router,
+    };
+    interface PageData {
+      id: number;
+    }
+    interface PageContext extends RouteContext {
+      data: PageData;
+    }
+    const held = { path: '/', view: typed, load: () => 42 };
+    const routes: Route[] = [held, { path: '/typed', view: typed }];
+    expectTypeOf<PageContext['data']>().toEqualTypeOf<PageData>();
+    expectTypeOf<DataContext<PageData>['data']>().toEqualTypeOf<Resource<PageData>>();
+    expectTypeOf<DataRoute<number>['load']>().toEqualTypeOf<
+      (context: LoadContext) => number | Promise<number>
+    >();
+    expect(typed(built).textContent).toBe('/');
+    expect(routes).toHaveLength(2);
+  });
+});
+
+describe('route data', () => {
+  it('starts load with the navigation, then shows the loading state and the data', async () => {
+    const pending = deferred<string>();
+    const load = vi.fn((_: LoadContext) => pending.promise);
+    const router = make({
+      routes: [defineRoute({ path: '/users/:id', load, view: ({ data }) => status(data) })],
+    });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    await router.navigate('/users/7?tab=a');
+    expect(outlet.textContent).toBe('loading');
+    expect(load).toHaveBeenCalledTimes(1);
+    const given = load.mock.calls[0]![0];
+    expect(given.params).toEqual({ id: '7' });
+    expect(given.path).toBe('/users/7');
+    expect(given.query.get('tab')).toBe('a');
+    expect(given.router).toBe(router);
+    pending.resolve('Ada');
+    await flush();
+    expect(outlet.textContent).toBe('data Ada');
+  });
+
+  it('calls load before a lazy view resolves', async () => {
+    const order: string[] = [];
+    const router = make({
+      routes: [
+        defineRoute({
+          path: '/slow',
+          load: () => {
+            order.push('load');
+            return 'x';
+          },
+          view: ({ data }) => {
+            order.push('view');
+            return new Promise<Node>((done) =>
+              setTimeout(() => {
+                order.push('view resolved');
+                done(status(data));
+              }, 20),
+            );
+          },
+        }),
+      ],
+    });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    await router.navigate('/slow');
+    expect(order).toEqual(['load', 'view']);
+    await new Promise((done) => setTimeout(done, 40));
+    expect(order).toEqual(['load', 'view', 'view resolved']);
+    expect(outlet.textContent).toBe('data x');
+  });
+
+  it('reports a load that rejects or throws as the error of the data, and nothing else', async () => {
+    const router = make({
+      routes: [
+        defineRoute({
+          path: '/rejects',
+          load: (): Promise<string> => Promise.reject(new Error('no')),
+          view: ({ data }) => status(data),
+        }),
+        defineRoute({
+          path: '/throws',
+          load: (): string => {
+            throw new Error('boom');
+          },
+          view: ({ data }) => status(data),
+        }),
+      ],
+    });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    const { reasons, release } = collectRejections();
+    expect(await router.navigate('/rejects')).toBe(true);
+    await flush();
+    expect(outlet.textContent).toBe('error');
+    expect(await router.navigate('/throws')).toBe(true);
+    await flush();
+    await flush();
+    release();
+    expect(outlet.textContent).toBe('error');
+    expect(reasons).toEqual([]);
+  });
+
+  it('aborts the signal of a route that is left and ignores its late result', async () => {
+    const signals: Record<string, AbortSignal> = {};
+    const pending: Record<string, ReturnType<typeof deferred<string>>> = {
+      a: deferred<string>(),
+      b: deferred<string>(),
+    };
+    let old!: Resource<string>;
+    const router = make({
+      routes: [
+        defineRoute({
+          path: '/a',
+          load: ({ signal: given }) => ((signals.a = given), pending.a.promise),
+          view: ({ data }) => ((old = data), status(data)),
+        }),
+        defineRoute({
+          path: '/b',
+          load: ({ signal: given }) => ((signals.b = given), pending.b.promise),
+          view: ({ data }) => status(data),
+        }),
+      ],
+    });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    await router.navigate('/a');
+    expect(signals.a.aborted).toBe(false);
+    await router.navigate('/b');
+    expect(signals.a.aborted).toBe(true);
+    pending.a.resolve('late');
+    await flush();
+    expect(old.data).toBeUndefined();
+    expect(outlet.textContent).toBe('loading');
+    pending.b.resolve('fresh');
+    await flush();
+    expect(outlet.textContent).toBe('data fresh');
+  });
+
+  it('aborts the signal of B when the navigation to a lazy C commits, not when C resolves', async () => {
+    const signals: Record<string, AbortSignal> = {};
+    const lazy = deferred<Node>();
+    const route = (path: string, view: (data: Resource<string>) => Node | Promise<Node>) =>
+      defineRoute({
+        path,
+        load: ({ signal: given }) => ((signals[path] = given), new Promise<string>(() => {})),
+        view: ({ data }) => view(data),
+      });
+    const router = make({
+      routes: [route('/a', status), route('/b', status), route('/c', () => lazy.promise)],
+    });
+    document.body.append(router.outlet());
+    await router.navigate('/a');
+    await router.navigate('/b');
+    expect(signals['/a']!.aborted).toBe(true);
+    expect(signals['/b']!.aborted).toBe(false);
+    await router.navigate('/c');
+    expect(signals['/b']!.aborted).toBe(true);
+    expect(signals['/c']!.aborted).toBe(false);
+    lazy.resolve(page('c'));
+    await flush();
+    expect(signals['/c']!.aborted).toBe(false);
+  });
+
+  it('does not call load for a navigation that a guard cancels or redirects', async () => {
+    const load = vi.fn(() => 'x');
+    const target = vi.fn(() => 'y');
+    const router = make({
+      routes: [
+        defineRoute({ path: '/denied', load, beforeEnter: () => false, view: () => page('x') }),
+        defineRoute({ path: '/moved', load, beforeEnter: () => '/target', view: () => page('x') }),
+        defineRoute({ path: '/target', load: target, view: () => page('target') }),
+      ],
+    });
+    document.body.append(router.outlet());
+    expect(await router.navigate('/denied')).toBe(false);
+    expect(await router.navigate('/moved')).toBe(true);
+    expect(load).not.toHaveBeenCalled();
+    expect(target).toHaveBeenCalledTimes(1);
+  });
+
+  it('calls load only after an asynchronous guard resolved', async () => {
+    const gate = deferred<boolean>();
+    const load = vi.fn(() => 'x');
+    const router = make({
+      routes: [
+        defineRoute({
+          path: '/slow',
+          load,
+          beforeEnter: () => gate.promise,
+          view: ({ data }) => tags.p(() => String(data.data)),
+        }),
+      ],
+    });
+    document.body.append(router.outlet());
+    const navigation = router.navigate('/slow');
+    await flush();
+    expect(load).not.toHaveBeenCalled();
+    gate.resolve(true);
+    await navigation;
+    expect(load).toHaveBeenCalledTimes(1);
+  });
+
+  describe('in nested routes', () => {
+    const signals = { layout: signal(0), child: signal(0) };
+    const calls = { layout: 0, one: 0, two: 0 };
+    const aborted: Record<string, AbortSignal> = {};
+    const tree = () => {
+      calls.layout = calls.one = calls.two = 0;
+      const router = make({
+        routes: [
+          defineRoute({
+            path: '/teams/:team',
+            load: ({ signal: given }) => {
+              calls.layout++;
+              aborted.layout = given;
+              return signals.layout.value;
+            },
+            view: ({ data }) => {
+              const layout = tags.section(
+                tags.h2(() => `layout ${data.data}`),
+                router.outlet(),
+              );
+              return layout;
+            },
+            children: [
+              defineRoute({
+                path: 'one',
+                load: ({ signal: given, query }) => {
+                  calls.one++;
+                  aborted.one = given;
+                  return `${signals.child.value}${query.get('q') ?? ''}`;
+                },
+                view: ({ data }) => tags.p(() => `one ${data.data}`),
+              }),
+              defineRoute({
+                path: 'two',
+                load: ({ signal: given }) => {
+                  calls.two++;
+                  aborted.two = given;
+                  return 'two';
+                },
+                view: ({ data }) => tags.p(() => `two ${data.data}`),
+              }),
+            ],
+          }),
+          { path: '/elsewhere', view: () => page('elsewhere') },
+        ],
+      });
+      return router;
+    };
+
+    it('calls the load of the child and keeps the layout and its resource', async () => {
+      const router = tree();
+      const outlet = router.outlet();
+      document.body.append(outlet);
+      await router.navigate('/teams/a/one');
+      await flush();
+      expect(calls).toEqual({ layout: 1, one: 1, two: 0 });
+      await router.navigate('/teams/a/two');
+      await flush();
+      expect(calls).toEqual({ layout: 1, one: 1, two: 1 });
+      expect(aborted.one!.aborted).toBe(true);
+      expect(aborted.layout!.aborted).toBe(false);
+      signals.layout.value = 5;
+      expect(calls.layout).toBe(2);
+      await flush();
+      expect(outlet.textContent).toBe('layout 5two two');
+    });
+
+    it('ends the resources of the layout and of the child when the layout is left', async () => {
+      const router = tree();
+      document.body.append(router.outlet());
+      await router.navigate('/teams/a/one');
+      await router.navigate('/elsewhere');
+      expect(aborted.layout!.aborted).toBe(true);
+      expect(aborted.one!.aborted).toBe(true);
+      const before = { ...calls };
+      signals.layout.value += 1;
+      signals.child.value += 1;
+      expect(calls).toEqual(before);
+    });
+
+    it('calls the load of the last route again for a query, and of no route for a hash', async () => {
+      const router = tree();
+      document.body.append(router.outlet());
+      await router.navigate('/teams/a/one');
+      await router.navigate('/teams/a/one?q=1');
+      expect(calls).toEqual({ layout: 1, one: 2, two: 0 });
+      await router.navigate('/teams/a/one?q=1#top');
+      expect(calls).toEqual({ layout: 1, one: 2, two: 0 });
+    });
+
+    it('calls each load once when the layout parameter changes', async () => {
+      const router = tree();
+      const outlet = router.outlet();
+      document.body.append(outlet);
+      await router.navigate('/teams/a/one');
+      await router.navigate('/teams/b/one');
+      await flush();
+      expect(calls).toEqual({ layout: 2, one: 2, two: 0 });
+      expect(document.querySelectorAll('section')).toHaveLength(1);
+    });
+  });
+
+  it('runs load again for a signal it read, and for a refetch, and never after the route is left', async () => {
+    const id = signal(1);
+    const signals: AbortSignal[] = [];
+    let held!: Resource<number>;
+    const router = make({
+      routes: [
+        defineRoute({
+          path: '/p',
+          load: ({ signal: given }) => (signals.push(given), id.value),
+          view: ({ data }) => ((held = data), tags.p(() => String(data.data))),
+        }),
+        { path: '/other', view: () => page('other') },
+      ],
+    });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    await router.navigate('/p');
+    id.value = 2;
+    expect(signals).toHaveLength(2);
+    expect(signals[0]!.aborted).toBe(true);
+    await flush();
+    expect(outlet.textContent).toBe('2');
+    held.refetch();
+    expect(signals).toHaveLength(3);
+    expect(signals[1]!.aborted).toBe(true);
+    await router.navigate('/other');
+    id.value = 3;
+    held.refetch();
+    expect(signals).toHaveLength(3);
+  });
+
+  it('resolves navigate before a pending load settles, with the new location in place', async () => {
+    const pending = deferred<string>();
+    const router = make({
+      routes: [
+        defineRoute({ path: '/p', load: () => pending.promise, view: ({ data }) => status(data) }),
+      ],
+    });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    expect(await router.navigate('/p')).toBe(true);
+    expect(router.location.value.path).toBe('/p');
+    expect(outlet.textContent).toBe('loading');
+    pending.resolve('done');
+    await flush();
+  });
+
+  it('calls each load and each view once when the layout changes', async () => {
+    const calls = { layout: 0, child: 0, layoutView: 0, childView: 0 };
+    const router = make({
+      routes: [
+        defineRoute({
+          path: '/teams/:team',
+          load: () => ++calls.layout,
+          view: () => (calls.layoutView++, router.outlet()),
+          children: [
+            defineRoute({
+              path: 'm',
+              load: () => ++calls.child,
+              view: () => (calls.childView++, page('m')),
+            }),
+          ],
+        }),
+      ],
+    });
+    document.body.append(router.outlet());
+    await router.navigate('/teams/a/m');
+    await router.navigate('/teams/b/m');
+    expect(calls).toEqual({ layout: 2, child: 2, layoutView: 2, childView: 2 });
+  });
+
+  it('keeps what the old view shows while the next view is lazy, and stops its fetcher after the swap', async () => {
+    const id = signal(1);
+    const loadA = vi.fn(() => `a${id.value}`);
+    const lazy = deferred<Node>();
+    let old!: Resource<string>;
+    const router = make({
+      routes: [
+        defineRoute({
+          path: '/a',
+          load: loadA,
+          view: ({ data }) => ((old = data), tags.p(() => `${data.loading} ${data.data}`)),
+        }),
+        { path: '/b', view: () => lazy.promise },
+      ],
+    });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    await router.navigate('/a');
+    await flush();
+    expect(outlet.textContent).toBe('false a1');
+    await router.navigate('/b');
+    id.value = 2;
+    old.refetch();
+    old.mutate('by hand');
+    await flush();
+    expect(loadA).toHaveBeenCalledTimes(1);
+    expect(outlet.textContent).toBe('false a1');
+    expect(old.loading).toBe(false);
+    lazy.resolve(page('b'));
+    await flush();
+    expect(outlet.textContent).toBe('b');
+    id.value = 3;
+    expect(loadA).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not let the button or a signal of an old view that shows an error call load again', async () => {
+    const id = signal(1);
+    const loadA = vi.fn((): string => {
+      void id.value;
+      throw new Error('no');
+    });
+    const lazy = deferred<Node>();
+    const router = make({
+      routes: [
+        defineRoute({
+          path: '/a',
+          load: loadA,
+          view: ({ data }) =>
+            tags.div(
+              tags.p(() => (data.error ? 'error' : 'ok')),
+              tags.button({ onclick: () => data.refetch() }, 'Try again'),
+            ),
+        }),
+        { path: '/b', view: () => lazy.promise },
+      ],
+    });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    await router.navigate('/a');
+    await flush();
+    expect(outlet.querySelector('p')!.textContent).toBe('error');
+    await router.navigate('/b');
+    click(outlet.querySelector('button')!);
+    id.value = 2;
+    await flush();
+    expect(loadA).toHaveBeenCalledTimes(1);
+    expect(outlet.querySelector('p')!.textContent).toBe('error');
+    lazy.resolve(page('b'));
+    await flush();
+    expect(outlet.textContent).toBe('b');
+    expect(loadA).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(['lazy', 'sync'])(
+    'keeps the data of the new route alive when a component of the old %s view navigates from mounted',
+    async (kind) => {
+      const id = signal(1);
+      const loadB = vi.fn(() => `b${id.value}`);
+      const goes = () => em.GoesAway({ mounted: () => void router.navigate('/b') });
+      const router = make({
+        routes: [
+          { path: '/a', view: () => (kind === 'lazy' ? Promise.resolve(goes()) : goes()) },
+          defineRoute({
+            path: '/b',
+            load: loadB,
+            view: ({ data }) => tags.p(() => String(data.data)),
+          }),
+        ],
+      });
+      const outlet = router.outlet();
+      await router.navigate('/a');
+      document.body.append(outlet);
+      await flush();
+      await flush();
+      expect(router.location.value.path).toBe('/b');
+      expect(outlet.textContent).toBe('b1');
+      id.value = 2;
+      await flush();
+      expect(loadB).toHaveBeenCalledTimes(2);
+      expect(outlet.textContent).toBe('b2');
+    },
+  );
+
+  it('aborts the signal when the outlet leaves the document while load is pending', async () => {
+    let given!: AbortSignal;
+    const router = make({
+      routes: [
+        defineRoute({
+          path: '/p',
+          load: ({ signal: own }) => ((given = own), new Promise<string>(() => {})),
+          view: ({ data }) => status(data),
+        }),
+      ],
+    });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    await router.navigate('/p');
+    expect(given.aborted).toBe(false);
+    outlet.remove();
+    expect(given.aborted).toBe(true);
+  });
+
+  it('leaves no running resource behind for a lazy view that was dropped before it was shown', async () => {
+    const id = signal(1);
+    const loadLazy = vi.fn(() => id.value);
+    const never = new Promise<Node>(() => {});
+    const router = make({
+      routes: [
+        defineRoute({ path: '/lazy', load: loadLazy, view: () => never }),
+        { path: '/other', view: () => page('other') },
+      ],
+    });
+    document.body.append(router.outlet());
+    await router.navigate('/lazy');
+    expect(loadLazy).toHaveBeenCalledTimes(1);
+    await router.navigate('/other');
+    id.value = 2;
+    expect(loadLazy).toHaveBeenCalledTimes(1);
+  });
+
+  it('leaves no running resource behind for a lazy view that failed', async () => {
+    const id = signal(1);
+    const loadLazy = vi.fn(() => id.value);
+    const router = make({
+      routes: [
+        defineRoute({
+          path: '/lazy',
+          load: loadLazy,
+          view: () => Promise.reject<Node>(new Error('chunk')),
+        }),
+      ],
+    });
+    document.body.append(router.outlet());
+    const { reasons, release } = collectRejections();
+    await router.navigate('/lazy');
+    await flush();
+    release();
+    expect(reasons).toHaveLength(1);
+    id.value = 2;
+    expect(loadLazy).toHaveBeenCalledTimes(1);
+  });
+
+  it('aborts the signal of the child when a layout whose view is lazy replaces its layout', async () => {
+    const signals: Record<string, AbortSignal> = {};
+    const lazy = deferred<Node>();
+    const router = make({
+      routes: [
+        {
+          path: '/l1',
+          view: () => router.outlet(),
+          children: [
+            defineRoute({
+              path: 'a',
+              load: ({ signal: given }) => ((signals.a = given), new Promise<string>(() => {})),
+              view: ({ data }) => status(data),
+            }),
+          ],
+        },
+        {
+          path: '/l2',
+          view: () => lazy.promise,
+          children: [{ path: 'b', view: () => page('b') }],
+        },
+      ],
+    });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    await router.navigate('/l1/a');
+    expect(signals.a!.aborted).toBe(false);
+    await router.navigate('/l2/b');
+    expect(signals.a!.aborted).toBe(true);
+    expect(outlet.textContent).toBe('loading');
+    lazy.resolve(router.outlet());
+    await flush();
+    expect(outlet.textContent).toBe('b');
+  });
+
+  it('gives the guards and the notFound view no data', async () => {
+    const seen: unknown[] = [];
+    const router = make({
+      routes: [defineRoute({ path: '/a', load: () => 1, view: () => page('a') })],
+      beforeEach: (to) => void seen.push('data' in to),
+      notFound: (context) => (seen.push('data' in context), page('missing')),
+    });
+    document.body.append(router.outlet());
+    await router.navigate('/a');
+    await router.navigate('/nowhere');
+    expect(seen.length).toBeGreaterThan(2);
+    expect(seen.every((has) => has === false)).toBe(true);
   });
 });
