@@ -24,7 +24,7 @@ import {
   type RouterOptions,
 } from '@em/router/router';
 import { signal } from '@em/signals/signals';
-import { leavePage, pageSessionStorage } from '@em/utils/env';
+import { leavePage, pageDocument, pageReportError, pageSessionStorage } from '@em/utils/env';
 
 vi.mock('@em/utils/env', { spy: true });
 
@@ -2703,4 +2703,445 @@ describe('scroll restoration', () => {
       two.dispose();
     });
   });
+});
+
+describe('view transitions', () => {
+  let scrollTo: MockInstance<Window['scrollTo']>;
+
+  /** A document whose `startViewTransition` keeps its callbacks until a test runs them, as a browser calls back later. */
+  const withTransitions = () => {
+    const callbacks: (() => void)[] = [];
+    const start = vi.fn((callback: () => void) => {
+      callbacks.push(callback);
+      return {
+        updateCallbackDone: Promise.resolve(),
+        ready: Promise.resolve(),
+        finished: Promise.resolve(),
+      };
+    });
+    vi.mocked(pageDocument).mockReturnValue({
+      startViewTransition: start,
+      getElementById: (id: string) => document.getElementById(id),
+    } as unknown as Document);
+    return {
+      start,
+      /** Runs the callbacks that wait, the way the browser does. */
+      run: () => callbacks.splice(0).forEach((callback) => callback()),
+      waiting: () => callbacks.length,
+    };
+  };
+
+  const routes: Route[] = [
+    { path: '/', view: () => page('home') },
+    { path: '/about', view: () => page('about') },
+    { path: '/other', view: () => page('other') },
+  ];
+
+  /** Starts a router with an outlet in the page. */
+  const show = (options: Partial<RouterOptions> = {}) => {
+    const router = make({ routes, ...options });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    return { router, outlet };
+  };
+
+  /** Moves to an entry the way the browser does for back and forward. */
+  const traverse = (to: string, state: unknown = null) => {
+    window.history.replaceState(state, '', to);
+    window.dispatchEvent(new PopStateEvent('popstate', { state }));
+  };
+
+  beforeEach(() => {
+    scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+  });
+
+  afterEach(() => {
+    vi.mocked(pageDocument).mockReset();
+    vi.mocked(pageReportError).mockReset();
+    window.history.replaceState(null, '', '/');
+  });
+
+  it('swaps in the callback, after navigate has resolved, and starts one transition (AC-01, AC-07, T06)', async () => {
+    const { start, run, waiting } = withTransitions();
+    const { router, outlet } = show({ viewTransition: true });
+    expect(start).not.toHaveBeenCalled();
+    expect(outlet.textContent).toBe('home');
+    expect(await router.navigate('/about')).toBe(true);
+    expect(router.location.value.path).toBe('/about');
+    expect(start).toHaveBeenCalledTimes(1);
+    expect(waiting()).toBe(1);
+    expect(outlet.textContent).toBe('home');
+    run();
+    expect(outlet.textContent).toBe('about');
+  });
+
+  it('starts one transition for a layout and its child, and shows both after the callback (AC-02)', () => {
+    const { start, run } = withTransitions();
+    const layout = (name: string) => () => {
+      const section = document.createElement('section');
+      section.append(page(name), router.outlet());
+      return section;
+    };
+    const router = make({
+      viewTransition: true,
+      routes: [
+        { path: '/a', view: layout('layout a'), children: [{ path: 'x', view: () => page('x') }] },
+        { path: '/b', view: layout('layout b'), children: [{ path: 'y', view: () => page('y') }] },
+      ],
+    });
+    window.history.replaceState(null, '', '/a/x');
+    router.navigate('/a/x');
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    expect(outlet.textContent).toBe('layout ax');
+    void router.navigate('/b/y');
+    expect(start).toHaveBeenCalledTimes(1);
+    expect(outlet.textContent).toBe('layout ax');
+    run();
+    expect(outlet.textContent).toBe('layout by');
+    expect(start).toHaveBeenCalledTimes(1);
+  });
+
+  it('lets a navigation and a link override the router option, and back and forward follow it (AC-03, T01)', async () => {
+    const { start, run } = withTransitions();
+    const { router, outlet } = show();
+    await router.navigate('/about');
+    expect(start).not.toHaveBeenCalled();
+    expect(outlet.textContent).toBe('about');
+    await router.navigate('/other', { viewTransition: true });
+    expect(start).toHaveBeenCalledTimes(1);
+    run();
+    expect(outlet.textContent).toBe('other');
+    const link = router.link({ to: '/about', viewTransition: true }, 'about');
+    document.body.append(link);
+    link.click();
+    expect(start).toHaveBeenCalledTimes(2);
+    run();
+    expect(outlet.textContent).toBe('about');
+    traverse('/');
+    expect(start).toHaveBeenCalledTimes(2);
+    expect(outlet.textContent).toBe('home');
+  });
+
+  it('lets a navigation and a link turn the router option off, and back follows the option (AC-03, T01)', async () => {
+    const { start, run } = withTransitions();
+    const { router, outlet } = show({ viewTransition: true });
+    await router.navigate('/about', { viewTransition: false });
+    expect(start).not.toHaveBeenCalled();
+    expect(outlet.textContent).toBe('about');
+    const link = router.link({ to: '/other', viewTransition: false }, 'other');
+    document.body.append(link);
+    link.click();
+    expect(start).not.toHaveBeenCalled();
+    expect(outlet.textContent).toBe('other');
+    traverse('/');
+    expect(start).toHaveBeenCalledTimes(1);
+    expect(outlet.textContent).toBe('other');
+    run();
+    expect(outlet.textContent).toBe('home');
+  });
+
+  it('swaps in the same task, and throws nothing, where the document has no startViewTransition (AC-04, T05)', async () => {
+    for (const doc of [{ getElementById: () => null }, undefined]) {
+      vi.mocked(pageDocument).mockReturnValue(doc as unknown as Document);
+      const { router, outlet } = show({ viewTransition: true });
+      scrollTo.mockClear();
+      await router.navigate('/about');
+      expect(outlet.textContent).toBe('about');
+      expect(scrollTo).toHaveBeenCalledWith(0, 0);
+      await router.navigate('/other', { viewTransition: true });
+      expect(outlet.textContent).toBe('other');
+      traverse('/');
+      expect(outlet.textContent).toBe('home');
+      router.dispose();
+      outlet.remove();
+      window.history.replaceState(null, '', '/');
+    }
+  });
+
+  it('never starts a transition without the option (AC-09, PAC-9)', async () => {
+    const { start } = withTransitions();
+    const { router, outlet } = show();
+    await router.navigate('/about');
+    expect(outlet.textContent).toBe('about');
+    await router.navigate('/other');
+    traverse('/about');
+    expect(outlet.textContent).toBe('about');
+    expect(start).not.toHaveBeenCalled();
+  });
+
+  it('calls no transition for the first render of an outlet, nor for a redirect of the first location (T09, PAC-24)', async () => {
+    const { start, waiting } = withTransitions();
+    const gate = deferred<boolean | string>();
+    const router = make({
+      routes,
+      viewTransition: true,
+      beforeEach: (to) => (to.path === '/' ? gate.promise : true),
+    });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    expect(outlet.textContent).toBe('home');
+    gate.resolve('/about');
+    await flush();
+    expect(outlet.textContent).toBe('about');
+    expect(start).not.toHaveBeenCalled();
+    expect(waiting()).toBe(0);
+  });
+
+  it('shows the view of a navigation whose callback has not run when a hash-only navigation follows (PAC-25)', async () => {
+    const { start, run } = withTransitions();
+    const { router, outlet } = show({ viewTransition: true });
+    await router.navigate('/about');
+    await router.navigate('/about#top');
+    expect(outlet.textContent).toBe('home');
+    expect(start).toHaveBeenCalledTimes(1);
+    run();
+    expect(outlet.textContent).toBe('about');
+    expect(router.location.value.hash).toBe('#top');
+  });
+
+  it('keeps only the newest view of an outlet when navigations follow before the callback runs', async () => {
+    const { start, run } = withTransitions();
+    const { router, outlet } = show({ viewTransition: true });
+    await router.navigate('/about');
+    await router.navigate('/other');
+    expect(start).toHaveBeenCalledTimes(1);
+    run();
+    expect(outlet.textContent).toBe('other');
+  });
+
+  it('gives the anchor no viewtransition attribute (PAC-8)', () => {
+    const { router } = show();
+    const link = router.link({ to: '/about', viewTransition: true }, 'about');
+    expect(link.hasAttribute('viewtransition')).toBe(false);
+    expect(link.getAttribute('href')).toBe('/about');
+  });
+
+  it('scrolls to the top after the swap, inside the callback (AC-06, T04)', async () => {
+    const { run } = withTransitions();
+    const { router, outlet } = show({ viewTransition: true });
+    const seen: (string | null)[] = [];
+    scrollTo.mockImplementation(() => void seen.push(outlet.textContent));
+    await router.navigate('/about');
+    expect(scrollTo).not.toHaveBeenCalled();
+    run();
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
+    expect(seen).toEqual(['about']);
+  });
+
+  it('puts the window where it was, after the swap and not before, on back (AC-10)', async () => {
+    const { run } = withTransitions();
+    const values = new Map<string, string>();
+    vi.mocked(pageSessionStorage).mockReturnValue({
+      getItem: (name) => values.get(name) ?? null,
+      setItem: (name, value) => void values.set(name, value),
+    });
+    const { router, outlet } = show({ viewTransition: true, scrollRestoration: true });
+    const first = history.state as unknown;
+    vi.spyOn(window, 'scrollY', 'get').mockReturnValue(800);
+    await router.navigate('/about');
+    run();
+    scrollTo.mockClear();
+    const seen: (string | null)[] = [];
+    scrollTo.mockImplementation(() => void seen.push(outlet.textContent));
+    traverse('/', first);
+    expect(outlet.textContent).toBe('about');
+    expect(scrollTo).not.toHaveBeenCalled();
+    run();
+    expect(outlet.textContent).toBe('home');
+    expect(scrollTo).toHaveBeenCalledWith(0, 800);
+    expect(seen).toEqual(['home']);
+  });
+
+  it('swaps a lazy view in a transition of its own, and scrolls to the top inside it (AC-08, T03, T04)', async () => {
+    const { start, run } = withTransitions();
+    const lazy = deferred<Node>();
+    const { router, outlet } = show({
+      viewTransition: true,
+      routes: [
+        { path: '/', view: () => page('home') },
+        { path: '/lazy', view: () => lazy.promise },
+      ],
+    });
+    await router.navigate('/lazy');
+    expect(start).not.toHaveBeenCalled();
+    expect(scrollTo).not.toHaveBeenCalled();
+    lazy.resolve(page('late'));
+    await flush();
+    expect(start).toHaveBeenCalledTimes(1);
+    expect(outlet.textContent).toBe('home');
+    run();
+    expect(outlet.textContent).toBe('late');
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
+  });
+
+  it('scrolls to the top without a transition when the lazy view fails (T04)', async () => {
+    const { start } = withTransitions();
+    const lazy = deferred<Node>();
+    const { router } = show({
+      viewTransition: true,
+      routes: [
+        { path: '/', view: () => page('home') },
+        { path: '/lazy', view: () => lazy.promise },
+      ],
+    });
+    const { release, reasons } = collectRejections();
+    try {
+      await router.navigate('/lazy');
+      lazy.promise.catch(() => undefined);
+      lazy.reject(new Error('gone'));
+      await flush();
+      expect(reasons).toHaveLength(1);
+    } finally {
+      release();
+    }
+    expect(start).not.toHaveBeenCalled();
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
+  });
+
+  it('starts a second transition for the lazy child of a new layout, and goes to the top in the first (AC-08)', async () => {
+    const { start, run } = withTransitions();
+    const lazy = deferred<Node>();
+    const router = make({
+      viewTransition: true,
+      routes: [
+        { path: '/', view: () => page('home') },
+        {
+          path: '/l',
+          view: () => {
+            const section = document.createElement('section');
+            section.append(page('layout'), router.outlet());
+            return section;
+          },
+          children: [{ path: 'c', view: () => lazy.promise }],
+        },
+      ],
+    });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    await router.navigate('/l/c');
+    expect(start).toHaveBeenCalledTimes(1);
+    run();
+    expect(outlet.textContent).toBe('layout');
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
+    scrollTo.mockClear();
+    lazy.resolve(page('child'));
+    await flush();
+    expect(start).toHaveBeenCalledTimes(2);
+    run();
+    expect(outlet.textContent).toBe('layoutchild');
+    expect(scrollTo).not.toHaveBeenCalled();
+  });
+
+  it('shows nothing of a view whose outlet left the document before the callback ran', async () => {
+    const { run } = withTransitions();
+    const { router, outlet } = show({ viewTransition: true });
+    await router.navigate('/about');
+    outlet.remove();
+    run();
+    expect(outlet.textContent).toBe('home');
+  });
+
+  it('drops a waiting swap when a view above its outlet is replaced', async () => {
+    const { run } = withTransitions();
+    const mounted = vi.fn();
+    const router = make({
+      viewTransition: true,
+      routes: [
+        {
+          path: '/t/:team',
+          view: () => {
+            const section = document.createElement('section');
+            section.append(router.outlet());
+            return section;
+          },
+          children: [
+            { path: 'a', view: () => page('a') },
+            { path: 'b', view: () => em.Dropped({ shadow: false, mounted }) },
+          ],
+        },
+      ],
+    });
+    window.history.replaceState(null, '', '/t/1/a');
+    router.navigate('/t/1/a');
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    await router.navigate('/t/1/b');
+    await router.navigate('/t/2/a');
+    run();
+    expect(mounted).not.toHaveBeenCalled();
+    expect(outlet.textContent).toBe('a');
+  });
+
+  it('replaces the swap that waits when the same outlet is rendered again without a transition', async () => {
+    const { run } = withTransitions();
+    const { router, outlet } = show({ viewTransition: true });
+    await router.navigate('/about');
+    await router.navigate('/other', { viewTransition: false });
+    expect(outlet.textContent).toBe('other');
+    run();
+    expect(outlet.textContent).toBe('other');
+  });
+
+  it('starts one transition for a redirect of a guard, as the navigation asked (T01)', async () => {
+    const { start, run } = withTransitions();
+    const { router, outlet } = show({
+      beforeEach: (to) => (to.path === '/other' ? '/about' : true),
+    });
+    await router.navigate('/other', { viewTransition: true });
+    expect(router.location.value.path).toBe('/about');
+    expect(start).toHaveBeenCalledTimes(1);
+    run();
+    expect(outlet.textContent).toBe('about');
+  });
+
+  it('shows the view of an outlet that mounts after a navigation with a transition at once, and starts none (PAC-24)', async () => {
+    const { start, waiting } = withTransitions();
+    const router = make({ routes, viewTransition: true });
+    await router.navigate('/about');
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    expect(outlet.textContent).toBe('about');
+    expect(start).not.toHaveBeenCalled();
+    expect(waiting()).toBe(0);
+  });
+
+  it.runIf(inject('engine') === undefined)(
+    'reports the error of a mounted hook that is thrown inside the callback, and goes on (AC-11, T08)',
+    async () => {
+      const { run } = withTransitions();
+      const report = vi.fn();
+      vi.mocked(pageReportError).mockReturnValue(report);
+      const boom = new Error('boom');
+      const router = make({
+        viewTransition: true,
+        routes: [
+          { path: '/', view: () => page('home') },
+          {
+            path: '/boom',
+            view: () =>
+              em.Boom({
+                shadow: false,
+                mounted: () => {
+                  throw boom;
+                },
+              }),
+          },
+          { path: '/about', view: () => page('about') },
+        ],
+      });
+      const outlet = router.outlet();
+      document.body.append(outlet);
+      await router.navigate('/boom');
+      run();
+      expect(report).toHaveBeenCalledTimes(1);
+      expect(report).toHaveBeenCalledWith(boom);
+      expect(outlet.children).toHaveLength(1);
+      expect(scrollTo).toHaveBeenCalledWith(0, 0);
+      await router.navigate('/about');
+      run();
+      expect(outlet.textContent).toBe('about');
+      expect(report).toHaveBeenCalledTimes(1);
+    },
+  );
 });

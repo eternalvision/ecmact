@@ -68,5 +68,10 @@ export const router = createRouter({ routes: [user, plain, held] });
 // Scroll restoration is an option of the router; the 3.1 call without it still compiles.
 export const restoring = createRouter({ routes: [plain], scrollRestoration: true });
 export const notRestoring = createRouter({ routes: [plain], scrollRestoration: false });
+// View transitions are an option of the router, of a navigation and of a link.
+export const animating = createRouter({ routes: [plain], viewTransition: true });
+export const notAnimating = createRouter({ routes: [plain], viewTransition: false });
+export const navigated: Promise<boolean> = animating.navigate('/', { viewTransition: false });
+export const linked: HTMLAnchorElement = animating.link({ to: '/', viewTransition: true }, 'home');
 export { built };
 export type { PageContext };
