@@ -325,6 +325,38 @@ describe('scroll restoration', () => {
   });
 });
 
+describe('history modes', () => {
+  it('scrolls the element of the hash after the second # into view, and restores on back, in the hash mode (US9 AC-05)', async () => {
+    placed('install', 1500);
+    const { router } = make([{ path: '/docs', view: () => page('docs') }, ...simple], {
+      history: 'hash',
+    });
+    await scrollTo(300);
+    await router.navigate('/docs#install');
+    expect(location.hash).toBe('#/docs#install');
+    await vi.waitFor(() => expect(window.scrollY).toBe(1500));
+    await router.navigate('/two');
+    expect(window.scrollY).toBe(0);
+    const done = popped();
+    router.back();
+    await done;
+    await vi.waitFor(() => expect(window.scrollY).toBe(1500));
+  });
+
+  it('goes to the top and touches nothing of the history in the memory mode, with scroll restoration on (PAC-27)', async () => {
+    const { router } = make(simple, { history: 'memory' });
+    const href = location.href;
+    const length = history.length;
+    await scrollTo(600);
+    await router.navigate('/two');
+    expect(window.scrollY).toBe(0);
+    expect(history.scrollRestoration).toBe('auto');
+    expect(location.href).toBe(href);
+    expect(history.length).toBe(length);
+    expect(sessionStorage.getItem('ecmact:scroll:')).toBeNull();
+  });
+});
+
 describe('view transitions', () => {
   /**
    * Spies on `document.startViewTransition` and keeps the position of the window when the callback starts and when

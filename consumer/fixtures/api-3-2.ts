@@ -9,6 +9,7 @@ import {
   type Resource,
   type Route,
   type RouteContext,
+  type RouterOptions,
 } from 'ecmact';
 
 interface User {
@@ -73,5 +74,10 @@ export const animating = createRouter({ routes: [plain], viewTransition: true })
 export const notAnimating = createRouter({ routes: [plain], viewTransition: false });
 export const navigated: Promise<boolean> = animating.navigate('/', { viewTransition: false });
 export const linked: HTMLAnchorElement = animating.link({ to: '/', viewTransition: true }, 'home');
+// The history mode is one option of the router, three string literals; the 3.1 call without it still compiles.
+export const hashed = createRouter({ routes: [plain], history: 'hash' });
+export const inMemory = createRouter({ routes: [plain], history: 'memory' });
+export const browsing = createRouter({ routes: [plain], history: 'browser' });
+export const mode: NonNullable<RouterOptions['history']> = 'hash';
 export { built };
 export type { PageContext };

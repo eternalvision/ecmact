@@ -25,14 +25,22 @@ import {
 } from '@em/router/router';
 import { signal } from '@em/signals/signals';
 import { leavePage, pageDocument, pageReportError, pageSessionStorage } from '@em/utils/env';
+import { resetWarnings } from '@em/utils/warn';
 
 vi.mock('@em/utils/env', { spy: true });
 
 const created: Router[] = [];
 
+/** The history mode the shared tests run in; the tests of route data and of view transitions run in all three. */
+type Mode = 'browser' | 'hash' | 'memory';
+let mode: Mode = 'browser';
+/** The router made last, which `traverse` of the `memory` mode moves. */
+let last: Router | undefined;
+
 const make = (options: RouterOptions) => {
-  const router = createRouter(options);
+  const router = createRouter(mode === 'browser' ? options : { history: mode, ...options });
   created.push(router);
+  last = router;
   return router;
 };
 
@@ -1309,7 +1317,15 @@ describe('route data types', () => {
   });
 });
 
-describe('route data', () => {
+const routeDataTests = (which: Mode) => {
+  beforeEach(() => {
+    mode = which;
+  });
+
+  afterEach(() => {
+    mode = 'browser';
+  });
+
   it('starts load with the navigation, then shows the loading state and the data', async () => {
     const pending = deferred<string>();
     const load = vi.fn((_: LoadContext) => pending.promise);
@@ -1877,39 +1893,42 @@ describe('route data', () => {
     expect(loadBroken).toHaveBeenCalledTimes(1);
   });
 
-  it('disposes the resource of a view that throws at the first render of the outlet', () => {
-    window.history.replaceState(null, '', '/broken');
-    const id = signal(1);
-    let given!: AbortSignal;
-    const loadBroken = vi.fn(({ signal: own }: LoadContext) => ((given = own), id.value));
-    const router = make({
-      routes: [
-        defineRoute({
-          path: '/broken',
-          load: loadBroken,
-          view: (): Node => {
-            throw new Error('view');
-          },
-        }),
-      ],
-    });
-    const errors: unknown[] = [];
-    const onError = (event: ErrorEvent) => {
-      event.preventDefault();
-      errors.push(event.error ?? event.message);
-    };
-    window.addEventListener('error', onError);
-    try {
-      document.body.append(router.outlet());
-    } catch (error) {
-      errors.push(error);
-    }
-    window.removeEventListener('error', onError);
-    expect(errors.length).toBeGreaterThan(0);
-    expect(given.aborted).toBe(true);
-    id.value = 2;
-    expect(loadBroken).toHaveBeenCalledTimes(1);
-  });
+  it.skipIf(which === 'memory')(
+    'disposes the resource of a view that throws at the first render of the outlet',
+    () => {
+      window.history.replaceState(null, '', which === 'hash' ? '/#/broken' : '/broken');
+      const id = signal(1);
+      let given!: AbortSignal;
+      const loadBroken = vi.fn(({ signal: own }: LoadContext) => ((given = own), id.value));
+      const router = make({
+        routes: [
+          defineRoute({
+            path: '/broken',
+            load: loadBroken,
+            view: (): Node => {
+              throw new Error('view');
+            },
+          }),
+        ],
+      });
+      const errors: unknown[] = [];
+      const onError = (event: ErrorEvent) => {
+        event.preventDefault();
+        errors.push(event.error ?? event.message);
+      };
+      window.addEventListener('error', onError);
+      try {
+        document.body.append(router.outlet());
+      } catch (error) {
+        errors.push(error);
+      }
+      window.removeEventListener('error', onError);
+      expect(errors.length).toBeGreaterThan(0);
+      expect(given.aborted).toBe(true);
+      id.value = 2;
+      expect(loadBroken).toHaveBeenCalledTimes(1);
+    },
+  );
 
   it('disposes the resource of a lazy view that is pending when the outlet leaves the document', async () => {
     const id = signal(1);
@@ -2004,7 +2023,12 @@ describe('route data', () => {
     expect(seen.length).toBeGreaterThan(2);
     expect(seen.every((has) => has === false)).toBe(true);
   });
-});
+};
+
+describe('route data', () => routeDataTests('browser'));
+describe.each(['hash', 'memory'] as const)('route data in the %s mode', (which) =>
+  routeDataTests(which),
+);
 
 describe('scroll restoration', () => {
   let scrollTo: MockInstance<Window['scrollTo']>;
@@ -2705,7 +2729,7 @@ describe('scroll restoration', () => {
   });
 });
 
-describe('view transitions', () => {
+const transitionTests = (which: Mode) => {
   let scrollTo: MockInstance<Window['scrollTo']>;
 
   /** A document whose `startViewTransition` keeps its callbacks until a test runs them, as a browser calls back later. */
@@ -2747,15 +2771,21 @@ describe('view transitions', () => {
 
   /** Moves to an entry the way the browser does for back and forward. */
   const traverse = (to: string, state: unknown = null) => {
-    window.history.replaceState(state, '', to);
+    if (which === 'memory') {
+      for (let step = 0; step < 10 && last!.location.value.path !== to; step++) last!.back();
+      return;
+    }
+    window.history.replaceState(state, '', which === 'hash' ? `/#${to}` : to);
     window.dispatchEvent(new PopStateEvent('popstate', { state }));
   };
 
   beforeEach(() => {
+    mode = which;
     scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
   });
 
   afterEach(() => {
+    mode = 'browser';
     vi.mocked(pageDocument).mockReset();
     vi.mocked(pageReportError).mockReset();
     window.history.replaceState(null, '', '/');
@@ -2910,7 +2940,7 @@ describe('view transitions', () => {
     expect(outlet.textContent).toBe('other');
   });
 
-  it('gives the anchor no viewtransition attribute (PAC-8)', () => {
+  it.skipIf(which === 'hash')('gives the anchor no viewtransition attribute (PAC-8)', () => {
     const { router } = show();
     const link = router.link({ to: '/about', viewTransition: true }, 'about');
     expect(link.hasAttribute('viewtransition')).toBe(false);
@@ -2929,29 +2959,32 @@ describe('view transitions', () => {
     expect(seen).toEqual(['about']);
   });
 
-  it('puts the window where it was, after the swap and not before, on back (AC-10)', async () => {
-    const { run } = withTransitions();
-    const values = new Map<string, string>();
-    vi.mocked(pageSessionStorage).mockReturnValue({
-      getItem: (name) => values.get(name) ?? null,
-      setItem: (name, value) => void values.set(name, value),
-    });
-    const { router, outlet } = show({ viewTransition: true, scrollRestoration: true });
-    const first = history.state as unknown;
-    vi.spyOn(window, 'scrollY', 'get').mockReturnValue(800);
-    await router.navigate('/about');
-    run();
-    scrollTo.mockClear();
-    const seen: (string | null)[] = [];
-    scrollTo.mockImplementation(() => void seen.push(outlet.textContent));
-    traverse('/', first);
-    expect(outlet.textContent).toBe('about');
-    expect(scrollTo).not.toHaveBeenCalled();
-    run();
-    expect(outlet.textContent).toBe('home');
-    expect(scrollTo).toHaveBeenCalledWith(0, 800);
-    expect(seen).toEqual(['home']);
-  });
+  it.skipIf(which === 'memory')(
+    'puts the window where it was, after the swap and not before, on back (AC-10)',
+    async () => {
+      const { run } = withTransitions();
+      const values = new Map<string, string>();
+      vi.mocked(pageSessionStorage).mockReturnValue({
+        getItem: (name) => values.get(name) ?? null,
+        setItem: (name, value) => void values.set(name, value),
+      });
+      const { router, outlet } = show({ viewTransition: true, scrollRestoration: true });
+      const first = history.state as unknown;
+      vi.spyOn(window, 'scrollY', 'get').mockReturnValue(800);
+      await router.navigate('/about');
+      run();
+      scrollTo.mockClear();
+      const seen: (string | null)[] = [];
+      scrollTo.mockImplementation(() => void seen.push(outlet.textContent));
+      traverse('/', first);
+      expect(outlet.textContent).toBe('about');
+      expect(scrollTo).not.toHaveBeenCalled();
+      run();
+      expect(outlet.textContent).toBe('home');
+      expect(scrollTo).toHaveBeenCalledWith(0, 800);
+      expect(seen).toEqual(['home']);
+    },
+  );
 
   it('swaps a lazy view in a transition of its own, and scrolls to the top inside it (AC-08, T03, T04)', async () => {
     const { start, run } = withTransitions();
@@ -3144,4 +3177,460 @@ describe('view transitions', () => {
       expect(report).toHaveBeenCalledTimes(1);
     },
   );
+};
+
+describe('view transitions', () => transitionTests('browser'));
+describe.each(['hash', 'memory'] as const)('view transitions in the %s mode', (which) =>
+  transitionTests(which),
+);
+
+describe('history modes', () => {
+  const routes: Route[] = [
+    { path: '/', view: () => page('home') },
+    { path: '/users/:id', view: ({ params }) => page(`user ${params.id}`) },
+    { path: '/about', view: () => page('about') },
+    { path: '/login', view: () => page('login') },
+    { path: '/docs', view: () => page('docs') },
+    { path: '/a', view: () => page('a') },
+    { path: '/b', view: () => page('b') },
+    { path: '/c', view: () => page('c') },
+  ];
+
+  /** Starts a router with an outlet in the page. */
+  const show = (options: Partial<RouterOptions>) => {
+    const router = make({ routes, ...options });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    return { router, outlet };
+  };
+
+  /** Waits for the next `popstate` of the window. */
+  const popped = () =>
+    new Promise<void>((done) => {
+      window.addEventListener('popstate', () => done(), { once: true });
+    });
+
+  /** Goes back, and waits until the browser has followed. */
+  const back = async (router: Router) => {
+    const done = popped();
+    router.back();
+    await done;
+  };
+
+  /** Changes the fragment by hand, as the address bar does; happy-dom fires no `popstate` for it. */
+  const typeHash = async (hash: string) => {
+    const done = popped();
+    window.location.hash = hash;
+    if (inject('engine') === undefined) window.dispatchEvent(new PopStateEvent('popstate'));
+    await done;
+    await flush();
+  };
+
+  let earlier: ScrollRestoration = 'auto';
+
+  beforeEach(() => {
+    earlier = history.scrollRestoration;
+  });
+
+  afterEach(() => {
+    history.scrollRestoration = earlier;
+    vi.mocked(leavePage).mockReset();
+    vi.mocked(pageSessionStorage).mockReset();
+    window.history.replaceState(null, '', '/');
+  });
+
+  describe('types', () => {
+    it('accepts the three modes and nothing else (AC-09, AC-12)', () => {
+      expectTypeOf<RouterOptions['history']>().toEqualTypeOf<
+        'browser' | 'hash' | 'memory' | undefined
+      >();
+      const options: RouterOptions[] = [
+        { routes: [] },
+        { routes: [], history: 'browser' },
+        { routes: [], history: 'hash' },
+        { routes: [], history: 'memory' },
+      ];
+      // @ts-expect-error -- an unknown mode is a compile error
+      const unknown: RouterOptions = { routes: [], history: 'server' };
+      expect(options).toHaveLength(4);
+      expect(unknown.routes).toEqual([]);
+    });
+  });
+
+  describe('hash', () => {
+    it('keeps the location in the fragment and goes back (AC-01, H02, H03)', async () => {
+      window.history.replaceState(null, '', '/some/page?x=1');
+      const { router, outlet } = show({ history: 'hash' });
+      expect(outlet.textContent).toBe('home');
+      expect(await router.navigate('/users/1?tab=a')).toBe(true);
+      expect(location.pathname + location.search).toBe('/some/page?x=1');
+      expect(location.hash).toBe('#/users/1?tab=a');
+      expect(outlet.textContent).toBe('user 1');
+      const { path, query, hash } = router.location.value;
+      expect([path, query.get('tab'), hash]).toEqual(['/users/1', 'a', '']);
+      await router.navigate('/users/1?tab=a');
+      expect(replaceState).toHaveBeenLastCalledWith(null, '', '#/users/1?tab=a');
+      expect(pushState).toHaveBeenCalledTimes(1);
+      await router.navigate('/about');
+      await back(router);
+      expect(outlet.textContent).toBe('user 1');
+      expect(location.pathname + location.search).toBe('/some/page?x=1');
+    });
+
+    it('reads the path, the query and the hash of the fragment on the first location (AC-02, H02)', () => {
+      window.history.replaceState(null, '', '/page?x=1#/users/2?tab=a#top');
+      const { router, outlet } = show({ history: 'hash' });
+      expect(outlet.textContent).toBe('user 2');
+      const { path, query, hash } = router.location.value;
+      expect([path, query.get('tab'), query.get('x'), hash]).toEqual([
+        '/users/2',
+        'a',
+        null,
+        '#top',
+      ]);
+      const link = router.link({ to: '/users/3' }, 'three');
+      expect(link.getAttribute('href')).toBe('#/users/3');
+    });
+
+    it('navigates when the fragment is changed by hand, and puts the old one back when a guard cancels (AC-03, H04)', async () => {
+      window.history.replaceState(null, '', '/#/users/2');
+      const { outlet } = show({
+        history: 'hash',
+        beforeEach: (to) => to.path !== '/login',
+      });
+      await typeHash('#/about');
+      expect(outlet.textContent).toBe('about');
+      await typeHash('#/login');
+      expect(outlet.textContent).toBe('about');
+      expect(location.hash).toBe('#/about');
+    });
+
+    it('ignores a fragment that is not a path, and shows the root for it on the first location (AC-04, H04)', async () => {
+      window.history.replaceState(null, '', '/#top');
+      const guard = vi.fn(() => true);
+      const { router, outlet } = show({ history: 'hash', beforeEach: guard });
+      expect(outlet.textContent).toBe('home');
+      expect(router.location.value.path).toBe('/');
+      await router.navigate('/about');
+      guard.mockClear();
+      await typeHash('#top');
+      expect(guard).not.toHaveBeenCalled();
+      expect(router.location.value.path).toBe('/about');
+      expect(outlet.textContent).toBe('about');
+    });
+
+    it('writes the hash of the application after a second # and scrolls to its element (AC-05, H09)', async () => {
+      const target = document.createElement('div');
+      target.id = 'install';
+      target.scrollIntoView = vi.fn();
+      document.body.append(target);
+      const { router } = show({ history: 'hash', scrollRestoration: true });
+      vi.mocked(pageSessionStorage).mockReturnValue(undefined);
+      await router.navigate('/docs#install');
+      expect(location.hash).toBe('#/docs#install');
+      const { path, hash } = router.location.value;
+      expect([path, hash]).toEqual(['/docs', '#install']);
+      expect(target.scrollIntoView).toHaveBeenCalledTimes(1);
+      expect((history.state as { ecmact?: string }).ecmact).toEqual(expect.any(String));
+      router.dispose();
+    });
+
+    it('gives a link the fragment as its href, leaves modified clicks to the browser, and opens the route in a new tab (PAC-28)', async () => {
+      const { router } = show({ history: 'hash' });
+      const link = router.link({ to: '/about?x=1#top' }, 'about');
+      document.body.append(link);
+      expect(link.getAttribute('href')).toBe('#/about?x=1#top');
+      for (const init of [
+        { metaKey: true },
+        { ctrlKey: true },
+        { shiftKey: true },
+        { button: 1 },
+      ]) {
+        click(link, init);
+      }
+      expect(router.location.value.path).toBe('/');
+      expect(pushState).not.toHaveBeenCalled();
+      click(link);
+      expect(router.location.value.path).toBe('/about');
+      expect(location.hash).toBe('#/about?x=1#top');
+      window.history.replaceState(null, '', new URL(link.href).href);
+      const tab = show({ history: 'hash' });
+      expect(tab.outlet.textContent).toBe('about');
+    });
+
+    it('resolves a relative target against the location of the router, not the document (H09)', async () => {
+      window.history.replaceState(null, '', '/page.html#/users/1?tab=a');
+      const { router, outlet } = show({ history: 'hash' });
+      const at = () => {
+        const { path, query, hash } = router.location.value;
+        return [path, query.get('tab'), hash, location.hash];
+      };
+      await router.navigate('?tab=b');
+      expect(at()).toEqual(['/users/1', 'b', '', '#/users/1?tab=b']);
+      await router.navigate('#top');
+      expect(at()).toEqual(['/users/1', 'b', '#top', '#/users/1?tab=b#top']);
+      await router.navigate('x');
+      expect(outlet.textContent).toBe('user x');
+      expect(at()).toEqual(['/users/x', null, '', '#/users/x']);
+      await router.navigate('/users/1?tab=a');
+      pushState.mockClear();
+      await router.navigate(location.href);
+      expect(pushState).not.toHaveBeenCalled();
+      expect(at()).toEqual(['/users/1', 'a', '', '#/users/1?tab=a']);
+      expect(location.pathname).toBe('/page.html');
+      const hrefs = ['?tab=c', '#top', 'x'].map((to) =>
+        router.link({ to }, 'l').getAttribute('href'),
+      );
+      expect(hrefs).toEqual(['#/users/1?tab=c', '#/users/1?tab=a#top', '#/users/x']);
+      const link = router.link({ to: '#top' }, 'top');
+      document.body.append(link);
+      click(link);
+      expect(at()).toEqual(['/users/1', 'a', '#top', '#/users/1?tab=a#top']);
+    });
+  });
+
+  describe('memory', () => {
+    it('resolves a relative target against the entry the router is on (H09)', async () => {
+      const { router } = show({ history: 'memory' });
+      await router.navigate('/users/1?tab=a');
+      const at = () => {
+        const { path, query, hash } = router.location.value;
+        return [path, query.get('tab'), hash];
+      };
+      await router.navigate('?tab=b');
+      expect(at()).toEqual(['/users/1', 'b', '']);
+      await router.navigate('#top');
+      expect(at()).toEqual(['/users/1', 'b', '#top']);
+      await router.navigate('x');
+      expect(at()).toEqual(['/users/x', null, '']);
+      await router.navigate('/users/1?tab=a');
+      const link = router.link({ to: '?tab=c' }, 'l');
+      document.body.append(link);
+      click(link);
+      expect(at()).toEqual(['/users/1', 'c', '']);
+      expect(location.pathname + location.search + location.hash).toBe('/');
+    });
+
+    it('keeps the position of the first traversal when a second one is cancelled while the first is undecided (D97)', async () => {
+      const gates: Record<string, Promise<boolean>> = {};
+      const { router, outlet } = show({
+        history: 'memory',
+        beforeEach: (to) => gates[to.path] ?? true,
+      });
+      await router.navigate('/a');
+      await router.navigate('/b');
+      const first = deferred<boolean>();
+      const second = deferred<boolean>();
+      gates['/a'] = first.promise;
+      gates['/'] = second.promise;
+      router.back();
+      router.back();
+      second.resolve(false);
+      await flush();
+      first.resolve(true);
+      await flush();
+      expect(outlet.textContent).toBe('b');
+      delete gates['/a'];
+      delete gates['/'];
+      router.back();
+      // the limitation of D97: the position went back to where the second traversal started, so this is 'home', not 'a'
+      expect(outlet.textContent).toBe('home');
+    });
+
+    it('keeps the entries inside the router and moves through them (AC-06, H05, H06)', async () => {
+      const href = location.href;
+      const length = history.length;
+      const addListener = vi.spyOn(window, 'addEventListener');
+      const { router, outlet } = show({ history: 'memory' });
+      expect(outlet.textContent).toBe('home');
+      await router.navigate('/a');
+      await router.navigate('/b');
+      await router.navigate('/c');
+      expect(outlet.textContent).toBe('c');
+      router.back();
+      router.back();
+      expect(outlet.textContent).toBe('a');
+      router.forward();
+      expect(outlet.textContent).toBe('b');
+      await router.navigate('/about');
+      router.forward();
+      expect(outlet.textContent).toBe('about');
+      expect(location.href).toBe(href);
+      expect(history.length).toBe(length);
+      expect(pushState).not.toHaveBeenCalled();
+      expect(replaceState).not.toHaveBeenCalled();
+      expect(addListener.mock.calls.map(([name]) => name)).not.toContain('popstate');
+      expect(() => router.dispose()).not.toThrow();
+    });
+
+    it('does nothing for back at the first entry, and still navigates (AC-06, H05)', async () => {
+      const { router, outlet } = show({ history: 'memory' });
+      router.back();
+      router.forward();
+      expect(outlet.textContent).toBe('home');
+      expect(await router.navigate('/about')).toBe(true);
+      expect(outlet.textContent).toBe('about');
+      expect(router.location.value.path).toBe('/about');
+      expect(pushState).not.toHaveBeenCalled();
+      expect(replaceState).not.toHaveBeenCalled();
+    });
+
+    it('reads the path, query and hash of an entry, and replaces an entry for the current location (H05)', async () => {
+      const { router, outlet } = show({ history: 'memory' });
+      await router.navigate('/users/4?tab=b#top');
+      const { path, query, hash } = router.location.value;
+      expect([path, query.get('tab'), hash]).toEqual(['/users/4', 'b', '#top']);
+      await router.navigate('/users/4?tab=b#top');
+      router.back();
+      expect(outlet.textContent).toBe('home');
+      router.forward();
+      expect(outlet.textContent).toBe('user 4');
+      router.forward();
+      expect(outlet.textContent).toBe('user 4');
+      expect(pushState).not.toHaveBeenCalled();
+      expect(replaceState).not.toHaveBeenCalled();
+    });
+
+    it('keeps the view and the position when a guard cancels back, and replaces the entry on a redirect (AC-07, H05)', async () => {
+      const { router, outlet } = show({
+        history: 'memory',
+        beforeEach: (to) => (to.path === '/a' ? false : to.path === '/b' ? '/login' : true),
+      });
+      await router.navigate('/about');
+      await router.navigate('/c');
+      expect(await router.navigate('/a')).toBe(false);
+      router.back();
+      expect(outlet.textContent).toBe('about');
+      router.forward();
+      expect(outlet.textContent).toBe('c');
+      router.forward();
+      expect(outlet.textContent).toBe('c');
+      await router.navigate('/c?x=1');
+      await router.navigate('/b').then(() => undefined);
+      expect(router.location.value.path).toBe('/login');
+      router.back();
+      expect(outlet.textContent).toBe('c');
+      router.forward();
+      expect(outlet.textContent).toBe('login');
+      expect(pushState).not.toHaveBeenCalled();
+      expect(replaceState).not.toHaveBeenCalled();
+    });
+
+    it('cancels back with a guard and keeps the position (AC-07)', async () => {
+      let allow = true;
+      const { router, outlet } = show({ history: 'memory', beforeEach: () => allow });
+      await router.navigate('/a');
+      await router.navigate('/b');
+      allow = false;
+      router.back();
+      expect(outlet.textContent).toBe('b');
+      allow = true;
+      router.forward();
+      expect(outlet.textContent).toBe('b');
+      router.back();
+      expect(outlet.textContent).toBe('a');
+    });
+
+    it('follows the redirect of a guard on back by replacing the entry it moved to (AC-07)', async () => {
+      let target: string | boolean = true;
+      const { router, outlet } = show({
+        history: 'memory',
+        beforeEach: (to) => (to.path === '/login' ? true : target),
+      });
+      await router.navigate('/a');
+      await router.navigate('/b');
+      target = '/login';
+      router.back();
+      await flush();
+      expect(outlet.textContent).toBe('login');
+      target = true;
+      router.forward();
+      expect(outlet.textContent).toBe('b');
+      router.back();
+      expect(outlet.textContent).toBe('login');
+    });
+
+    it('calls no History API, adds no listener of the window and touches nothing of scroll restoration (AC-08, PAC-27)', async () => {
+      history.scrollRestoration = 'auto';
+      const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+      const addListener = vi.spyOn(window, 'addEventListener');
+      vi.mocked(pageSessionStorage).mockClear();
+      const { router } = show({ history: 'memory', scrollRestoration: true });
+      await router.navigate('/about');
+      router.back();
+      expect(history.scrollRestoration).toBe('auto');
+      expect(pageSessionStorage).not.toHaveBeenCalled();
+      expect(scrollTo).toHaveBeenCalledWith(0, 0);
+      expect(addListener).not.toHaveBeenCalled();
+      expect(pushState).not.toHaveBeenCalled();
+      expect(replaceState).not.toHaveBeenCalled();
+      expect(() => router.dispose()).not.toThrow();
+      expect(history.scrollRestoration).toBe('auto');
+    });
+
+    it('gives a link the application path and navigates on a plain click (H06)', async () => {
+      const { router, outlet } = show({ history: 'memory' });
+      const link = router.link({ to: '/about' }, 'about');
+      document.body.append(link);
+      expect(link.getAttribute('href')).toBe('/about');
+      click(link, { ctrlKey: true });
+      expect(outlet.textContent).toBe('home');
+      click(link);
+      expect(outlet.textContent).toBe('about');
+      expect(pushState).not.toHaveBeenCalled();
+    });
+
+    it('stops following back and forward after dispose (H05)', async () => {
+      const { router, outlet } = show({ history: 'memory' });
+      await router.navigate('/about');
+      router.dispose();
+      router.back();
+      expect(outlet.textContent).toBe('about');
+    });
+  });
+
+  describe('every mode', () => {
+    it.each(['browser', 'hash', 'memory'] as const)(
+      'hands a URL of another origin to the browser, in the %s mode (AC-10, H07)',
+      async (history) => {
+        vi.mocked(leavePage).mockImplementation(() => undefined);
+        const guard = vi.fn(() => false);
+        const { router, outlet } = show({ history, beforeEach: guard });
+        const calls = guard.mock.calls.length;
+        expect(await router.navigate('https://example.com/x?y#z')).toBe(true);
+        expect(leavePage).toHaveBeenCalledWith('https://example.com/x?y#z');
+        expect(guard.mock.calls).toHaveLength(calls);
+        expect(router.location.value.path).toBe('/');
+        expect(outlet.textContent).toBe('home');
+      },
+    );
+
+    it.each(['hash', 'memory'] as const)(
+      'warns once that base is ignored, and matches the routes without it, in the %s mode (AC-09, H08)',
+      async (history) => {
+        resetWarnings();
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+        window.history.replaceState(null, '', '/#/users/1');
+        const first = show({ history, base: '/app' });
+        const second = show({ history, base: '/app' });
+        expect(warn).toHaveBeenCalledTimes(1);
+        expect(warn.mock.calls[0]![0]).toContain('base');
+        await first.router.navigate('/about');
+        expect(first.router.location.value.path).toBe('/about');
+        expect(first.router.link({ to: '/about' }, 'x').getAttribute('href')).toBe(
+          history === 'hash' ? '#/about' : '/about',
+        );
+        expect(second.router.location.value.path).toBe(history === 'hash' ? '/users/1' : '/');
+        if (history === 'hash') expect(location.hash).toBe('#/about');
+        resetWarnings();
+      },
+    );
+
+    it('warns nothing about base in the browser mode', () => {
+      resetWarnings();
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+      show({ history: 'browser', base: '/app' });
+      expect(warn).not.toHaveBeenCalled();
+    });
+  });
 });

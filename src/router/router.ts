@@ -5,6 +5,7 @@ import type { Resource } from '@em/data/resource';
 import { createRouteData, type RouteData } from '@em/router/data';
 import { flattenRoutes } from '@em/router/flatten';
 import { runGuards } from '@em/router/guards';
+import { createHistory, toLocation } from '@em/router/history';
 import { compilePattern, matchPath } from '@em/router/match';
 import { createScroller, type Position } from '@em/router/scroll';
 import { startTransition, transitionsAvailable } from '@em/router/transition';
@@ -12,6 +13,7 @@ import { computed, effect, signal, untracked, type ReadonlySignal } from '@em/si
 import { tags } from '@em/core/tags';
 import type { Child, ComponentProps, Props } from '@em/types';
 import { leavePage } from '@em/utils/env';
+import { warn } from '@em/utils/warn';
 import { trimTrailingSlashes } from '@em/utils/trimTrailingSlashes';
 
 /** The part of the URL a router works with. */
@@ -113,7 +115,13 @@ export interface RouteMatch {
 export interface RouterOptions {
   /** The routes, checked in order. */
   routes: Route[];
-  /** A path prefix the app is served from, for example `/app`. */
+  /**
+   * Where the router keeps its location: `browser` in the pathname of the page, with the History API; `hash` in the
+   * fragment of the address (`#/users/1`), for a page that no server routes; `memory` in a list inside the router,
+   * which touches neither the address nor the History API. Defaults to `browser`.
+   */
+  history?: 'browser' | 'hash' | 'memory';
+  /** A path prefix the app is served from, for example `/app`. Not used with `history` `hash` or `memory`. */
   base?: string;
   /** The view for paths that no route matches. Without it the outlet stays empty. */
   notFound?: View;
@@ -191,45 +199,9 @@ export interface Router {
    * @returns The outlet component.
    */
   outlet(props?: OutletProps): Component;
-  /** Stops listening to `popstate`, and with `scrollRestoration` to `scroll` and `pagehide`, and puts the mode of scroll restoration back. */
+  /** Stops following back and forward (the `popstate` event, or the memory entries), and with `scrollRestoration` the `scroll` and `pagehide` events, and puts the mode of scroll restoration back. */
   dispose(): void;
 }
-
-/**
- * Removes the base path from a pathname. Paths outside the base are returned as they are.
- *
- * @param pathname - The pathname of a URL.
- * @param base - The base path without a trailing slash, or an empty string.
- * @returns The pathname relative to the base, `/` for the base itself.
- */
-const stripBase = (pathname: string, base: string) =>
-  base !== '' && (pathname === base || pathname.startsWith(`${base}/`))
-    ? pathname.slice(base.length) || '/'
-    : pathname;
-
-/**
- * Reads the path, query and hash of a URL, relative to the base.
- *
- * @param url - The URL or `window.location`.
- * @param base - The base path without a trailing slash, or an empty string.
- * @returns The path, query and hash.
- */
-const toLocation = (
-  url: Pick<URL, 'pathname' | 'search' | 'hash'>,
-  base: string,
-): RouterLocation => ({
-  path: stripBase(url.pathname, base),
-  query: new URLSearchParams(url.search),
-  hash: url.hash,
-});
-
-/**
- * Reads the current browser location, relative to the base.
- *
- * @param base - The base path without a trailing slash, or an empty string.
- * @returns The path, query and hash.
- */
-const readLocation = (base: string) => toLocation(window.location, base);
 
 /**
  * Tells whether a value is a promise.
@@ -242,18 +214,7 @@ const isPromise = <T>(value: T | Promise<T>): value is Promise<T> =>
   typeof (value as Promise<T> | undefined)?.then === 'function';
 
 /**
- * Tells whether a link target stays on the current origin.
- *
- * @param to - The link target.
- * @param base - The base path without a trailing slash, or an empty string.
- * @returns `true` if the browser would stay on this origin.
- */
-const isInternal = (to: string, base: string) =>
-  new URL(to.startsWith('/') ? base + to : to, window.location.href).origin ===
-  window.location.origin;
-
-/**
- * Creates a router that maps URLs to views through the History API.
+ * Creates a router that maps URLs to views. It keeps the location in the pathname of the page, in its fragment or in memory, by the `history` option.
  * The location is a signal, so components, effects and computed values can follow it.
  *
  * @example
@@ -265,13 +226,15 @@ const isInternal = (to: string, base: string) =>
  */
 export const createRouter = ({
   routes,
+  history: mode = 'browser',
   base: rawBase = '',
   notFound,
   beforeEach,
   scrollRestoration = false,
   viewTransition = false,
 }: RouterOptions): Router => {
-  const base = trimTrailingSlashes(rawBase);
+  if (rawBase && mode !== 'browser') warn(`base is ignored with history "${mode}"`);
+  const base = mode === 'browser' ? trimTrailingSlashes(rawBase) : '';
   const flat = flattenRoutes(routes);
   const depthContext = createContext<{
     depth: number;
@@ -279,10 +242,11 @@ export const createRouter = ({
     revision: ReturnType<typeof signal<number>>;
   }>('ecmact:router-depth');
   const ids = new Map<Route, number>();
-  const location = signal(readLocation(base));
+  const entries = createHistory(mode, base);
+  const location = signal(entries.read() ?? { path: '/', query: new URLSearchParams(), hash: '' });
   let pending = 0;
   const maxRedirects = 10;
-  let scroller = scrollRestoration ? createScroller(base) : undefined;
+  let scroller = scrollRestoration && mode !== 'memory' ? createScroller(base, entries) : undefined;
   /**
    * The navigation that is being settled: whether it uses a view transition, the scroll to the top and the scroll it
    * owes, and the loads it started that have not settled.
@@ -446,10 +410,11 @@ export const createRouter = ({
     return runGuards(guards, { ...target, params: found?.params ?? {}, router }, location.value);
   };
   /**
-   * Copies the browser location into the `location` signal.
+   * Copies the location of the history into the `location` signal. It is called after a write and after a traversal
+   * that was checked, where the history holds a route.
    */
   const synchronize = () => {
-    location.value = readLocation(base);
+    location.value = entries.read() as RouterLocation;
   };
 
   const current = computed(() => find(location.value.path));
@@ -482,6 +447,14 @@ export const createRouter = ({
     });
 
   /**
+   * Resolves a navigation target to a URL, against the location of the history.
+   *
+   * @param to - An app path starting with `/` (the base is added), a relative reference, or a URL.
+   * @returns The URL.
+   */
+  const urlOf = (to: string) => new URL(entries.resolve(to.startsWith('/') ? base + to : to));
+
+  /**
    * Navigates to a path or URL. A url whose origin is not the page origin (another site, or an opaque origin such as
    * `javascript:`) is handed to the browser at once and no guard runs for it.
    * Navigating to the current url replaces the history entry instead of adding one.
@@ -497,7 +470,7 @@ export const createRouter = ({
     { replace = false, scroll = true, viewTransition: asked = viewTransition }: NavigateOptions,
     redirects: number,
   ): Promise<boolean> => {
-    const url = new URL(to.startsWith('/') ? base + to : to, window.location.href);
+    const url = urlOf(to);
     if (url.origin !== window.location.origin) {
       leavePage(url.href);
       return Promise.resolve(true);
@@ -520,10 +493,9 @@ export const createRouter = ({
         return go(decision, { replace: true, scroll, viewTransition: asked }, redirects + 1);
       }
       const target = url.pathname + url.search + url.hash;
-      const now = window.location.pathname + window.location.search + window.location.hash;
-      const replaced = replace || target === now;
+      const replaced = replace || target === entries.address();
       scroller?.leave(replaced, true);
-      window.history[replaced ? 'replaceState' : 'pushState'](stateOf(), '', target);
+      entries.write(replaced, stateOf(), target);
       next(asked && transitionsAvailable());
       synchronize();
       owe(scroll ? url.hash : undefined);
@@ -556,6 +528,8 @@ export const createRouter = ({
    * Follows back and forward. The browser has already changed the URL, so a guard that cancels puts the old one back.
    */
   const onPopState = () => {
+    const target = entries.read();
+    if (!target) return;
     const id = ++pending;
     scroller?.leave(false, false);
     /**
@@ -568,11 +542,7 @@ export const createRouter = ({
       if (decision === false) {
         const { path, query, hash } = location.value;
         const search = query.toString();
-        window.history.replaceState(
-          stateOf(),
-          '',
-          `${base}${path}${search && `?${search}`}${hash}`,
-        );
+        entries.restore(stateOf(), `${base}${path}${search && `?${search}`}${hash}`);
         return;
       }
       const to = scroller?.enter(true);
@@ -585,12 +555,12 @@ export const createRouter = ({
         void go(decision, { replace: true }, 1);
       }
     };
-    const decision = check(readLocation(base));
+    const decision = check(target);
     if (isPromise(decision)) void decision.then(decide);
     else decide(decision);
   };
 
-  window.addEventListener('popstate', onPopState);
+  const unlisten = entries.listen(onPopState);
 
   const router: Router = {
     location,
@@ -599,20 +569,16 @@ export const createRouter = ({
     /**
      * Goes one entry back in the history.
      */
-    back: () => {
-      window.history.back();
-    },
+    back: entries.back,
     /**
      * Goes one entry forward in the history.
      */
-    forward: () => {
-      window.history.forward();
-    },
+    forward: entries.forward,
     /**
-     * Stops listening to `popstate`.
+     * Stops following back and forward, and the scroll listeners.
      */
     dispose: () => {
-      window.removeEventListener('popstate', onPopState);
+      unlisten();
       scroller?.dispose();
       scroller = undefined;
       record.owed = undefined;
@@ -629,7 +595,7 @@ export const createRouter = ({
       tags.a(
         {
           ...props,
-          href: to.startsWith('/') ? base + to : to,
+          href: entries.href(to.startsWith('/') ? base + to : to),
           /**
            * Marks the link while its path is the current one.
            *
@@ -650,7 +616,7 @@ export const createRouter = ({
             const plain = event.button === 0 && !(event.metaKey || event.ctrlKey || event.shiftKey);
             const own = !props.target || props.target === '_self';
             if (event.defaultPrevented || event.altKey || !plain || !own || props.download) return;
-            if (!isInternal(to, base)) return;
+            if (urlOf(to).origin !== window.location.origin) return;
             event.preventDefault();
             navigate(to, { replace, viewTransition: asked });
           },
