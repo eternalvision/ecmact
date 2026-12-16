@@ -1005,7 +1005,9 @@ describe('a view runs once per rendered route', () => {
     });
     document.body.append(router.outlet());
     await router.navigate('/teams/a/m');
+    calls.child = 0;
     await router.navigate('/teams/b/m');
+    expect(calls.child).toBe(1);
     expect(document.querySelectorAll('section')).toHaveLength(1);
     expect(document.querySelector('#team-a')).toBeNull();
     expect(document.querySelector('#outlet-a')).toBeNull();
@@ -1018,16 +1020,17 @@ describe('a view runs once per rendered route', () => {
   });
 
   it('drops a pending view of an outlet that steps aside', async () => {
-    let resolve: (node: Node) => void = () => {};
+    const pending: Record<string, (node: Node) => void> = {};
+    const lazy = (name: string) => new Promise<Node>((done) => (pending[name] = done));
     const router = make({
       routes: [
         {
           path: '/teams/:team',
-          view: () => router.outlet(),
+          view: ({ params }) => (params.team === 'b' ? lazy('b') : router.outlet()),
           children: [
             {
-              path: 'm',
-              view: () => new Promise<Node>((done) => (resolve = done)),
+              path: ':page',
+              view: ({ params }) => (params.page === 'n' ? lazy('n') : page(`${params.team}/m`)),
             },
           ],
         },
@@ -1036,10 +1039,96 @@ describe('a view runs once per rendered route', () => {
     const outlet = router.outlet();
     document.body.append(outlet);
     await router.navigate('/teams/a/m');
-    const stale = resolve;
+    await router.navigate('/teams/a/n');
     await router.navigate('/teams/b/m');
-    stale(page('stale'));
+    pending.n(page('stale'));
     await flush();
-    expect(outlet.textContent).not.toContain('stale');
+    expect(outlet.textContent).toBe('a/m');
+    pending.b(router.outlet());
+    await flush();
+    expect(outlet.textContent).toBe('b/m');
+  });
+
+  it('keeps following a layout that returns the same node every time', async () => {
+    let shell: Node | undefined;
+    const router = make({
+      routes: [
+        {
+          path: '/teams/:team',
+          view: () => (shell ??= router.outlet()),
+          children: [
+            { path: ':page', view: ({ params }) => page(`${params.team}/${params.page}`) },
+          ],
+        },
+      ],
+    });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    await router.navigate('/teams/a/m');
+    expect(outlet.textContent).toBe('a/m');
+    await router.navigate('/teams/b/m');
+    expect(outlet.textContent).toBe('b/m');
+    await router.navigate('/teams/b/n');
+    expect(outlet.textContent).toBe('b/n');
+  });
+
+  it('calls a layout again after its lazy view rejected', async () => {
+    let fail = true;
+    const calls = { layout: 0 };
+    const router = make({
+      routes: [
+        {
+          path: '/teams/:team',
+          view: ({ params }) => {
+            calls.layout++;
+            if (params.team === 'b' && fail) return Promise.reject(new Error('chunk'));
+            return router.outlet();
+          },
+          children: [
+            { path: ':page', view: ({ params }) => page(`${params.team}/${params.page}`) },
+          ],
+        },
+      ],
+    });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    await router.navigate('/teams/a/m');
+    await router.navigate('/teams/b/m');
+    await flush();
+    fail = false;
+    const before = calls.layout;
+    await router.navigate('/teams/b/n');
+    await flush();
+    expect(calls.layout).toBe(before + 1);
+    expect(outlet.textContent).toBe('b/n');
+  });
+  it('ignores the rejection of a lazy layout that a later navigation replaced', async () => {
+    let reject: (error: Error) => void = () => {};
+    const calls = { layout: 0 };
+    const router = make({
+      routes: [
+        {
+          path: '/teams/:team',
+          view: ({ params }) => {
+            calls.layout++;
+            if (params.team === 'b') return new Promise<Node>((_, no) => (reject = no));
+            return router.outlet();
+          },
+          children: [
+            { path: ':page', view: ({ params }) => page(`${params.team}/${params.page}`) },
+          ],
+        },
+      ],
+    });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    await router.navigate('/teams/b/m');
+    await router.navigate('/teams/c/m');
+    reject(new Error('chunk'));
+    await flush();
+    const before = calls.layout;
+    await router.navigate('/teams/c/n');
+    expect(calls.layout).toBe(before);
+    expect(outlet.textContent).toBe('c/n');
   });
 });
