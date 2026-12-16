@@ -8,9 +8,9 @@ export interface RouterHistory {
   /**
    * Reads the location the history is on.
    *
-   * @returns The path (without the base), the query and the hash.
+   * @returns The path (without the base), the query and the hash; nothing where the address holds no route.
    */
-  read(): RouterLocation;
+  read(): RouterLocation | undefined;
   /**
    * Tells where the history is on, in the form that `write` takes.
    *
@@ -97,24 +97,40 @@ export const toLocation = (
 });
 
 /**
- * Makes the history of the browser: the address of the page and its entries, through the History API.
+ * Reads the location of an address that is not a URL of the page: a fragment or an entry of the memory.
+ *
+ * @param address - The path, the query and the hash, starting with `/`.
+ * @returns The path, query and hash.
+ */
+const parse = (address: string) => toLocation(new URL(`http://app${address}`), '');
+
+/**
+ * Makes a history that keeps its location in the address of the page, with the History API.
  *
  * @param base - The base path without a trailing slash, or an empty string.
+ * @param prefix - What goes before the address that is written: nothing for the pathname, `#` for the fragment.
  * @returns The history.
  */
-export const browserHistory = (base: string): RouterHistory => ({
+const windowHistory = (base: string, prefix: '' | '#'): RouterHistory => ({
   /**
-   * Reads the location of the page.
+   * Reads the location of the page: the pathname with the search and the hash, or the fragment.
    *
-   * @returns The path, query and hash.
+   * @returns The path, query and hash; nothing for a fragment that is not a path.
    */
-  read: () => toLocation(window.location, base),
+  read: () => {
+    if (!prefix) return toLocation(window.location, base);
+    const fragment = window.location.hash.slice(1);
+    return fragment === '' || fragment.startsWith('/') ? parse(fragment || '/') : undefined;
+  },
   /**
    * Tells the address of the page.
    *
-   * @returns The pathname, the search and the hash.
+   * @returns The pathname, the search and the hash, or the fragment.
    */
-  address: () => window.location.pathname + window.location.search + window.location.hash,
+  address: () =>
+    prefix
+      ? window.location.hash.slice(1) || '/'
+      : window.location.pathname + window.location.search + window.location.hash,
   /**
    * Adds or replaces an entry.
    *
@@ -123,7 +139,7 @@ export const browserHistory = (base: string): RouterHistory => ({
    * @param address - The new address.
    */
   write: (replace, state, address) => {
-    window.history[replace ? 'replaceState' : 'pushState'](state, '', address);
+    window.history[replace ? 'replaceState' : 'pushState'](state, '', prefix + address);
   },
   /**
    * Overwrites the address and the state of the entry the browser is on.
@@ -132,7 +148,7 @@ export const browserHistory = (base: string): RouterHistory => ({
    * @param address - The address.
    */
   restore: (state, address) => {
-    window.history.replaceState(state, '', address);
+    window.history.replaceState(state, '', prefix + address);
   },
   /**
    * Reads the state of the entry.
@@ -149,12 +165,12 @@ export const browserHistory = (base: string): RouterHistory => ({
     window.history.replaceState(state, '');
   },
   /**
-   * Makes the `href` of a link.
+   * Makes the `href` of a link: a path of the application becomes a fragment where the location is one.
    *
    * @param to - The target.
-   * @returns The same text.
+   * @returns The `href`.
    */
-  href: (to) => to,
+  href: (to) => (prefix && /^\/(?!\/)/.test(to) ? prefix + to : to),
   /**
    * Goes one entry back.
    */
@@ -178,3 +194,122 @@ export const browserHistory = (base: string): RouterHistory => ({
     return () => window.removeEventListener('popstate', handler);
   },
 });
+
+/**
+ * Makes the history of the browser: the address of the page and its entries, through the History API.
+ *
+ * @param base - The base path without a trailing slash, or an empty string.
+ * @returns The history.
+ */
+export const browserHistory = (base: string): RouterHistory => windowHistory(base, '');
+
+/**
+ * Makes a history that lives inside the router: a list of entries that starts with the root, and no use of the
+ * address, the History API or the `popstate` event.
+ *
+ * @returns The history.
+ */
+const memoryHistory = (): RouterHistory => {
+  const entries: { address: string; state: unknown }[] = [{ address: '/', state: null }];
+  let index = 0;
+  let before = 0;
+  let handler: (() => void) | undefined;
+
+  /**
+   * Moves along the list and tells the router, unless the move would leave the list.
+   *
+   * @param step - `-1` for back, `1` for forward.
+   */
+  const move = (step: number) => {
+    if (index + step < 0 || index + step >= entries.length) return;
+    before = index;
+    index += step;
+    handler?.();
+  };
+
+  return {
+    /**
+     * Reads the entry the position is on.
+     *
+     * @returns The path, query and hash.
+     */
+    read: () => parse(entries[index].address),
+    /**
+     * Tells the address of the entry.
+     *
+     * @returns The path, the query and the hash.
+     */
+    address: () => entries[index].address,
+    /**
+     * Adds an entry after the current one, and drops the entries after it, or replaces the current one.
+     *
+     * @param replace - `true` to replace.
+     * @param state - The state of the entry.
+     * @param address - The new address.
+     */
+    write: (replace, state, address) => {
+      entries.splice(replace ? index : ++index, replace ? 1 : entries.length, { address, state });
+    },
+    /**
+     * Moves the position back to where it was before the traversal that a guard cancelled.
+     */
+    restore: () => {
+      index = before;
+    },
+    /**
+     * Reads the state of the entry.
+     *
+     * @returns The state.
+     */
+    state: () => entries[index].state,
+    /**
+     * Replaces the state of the entry.
+     *
+     * @param state - The new state.
+     */
+    setState: (state) => {
+      entries[index].state = state;
+    },
+    /**
+     * Makes the `href` of a link: the path of the application.
+     *
+     * @param to - The target.
+     * @returns The same text.
+     */
+    href: (to) => to,
+    /**
+     * Goes one entry back, and does nothing at the first one.
+     */
+    back: () => {
+      move(-1);
+    },
+    /**
+     * Goes one entry forward, and does nothing at the last one.
+     */
+    forward: () => {
+      move(1);
+    },
+    /**
+     * Follows back and forward.
+     *
+     * @param next - Called after the position has moved.
+     * @returns The function that stops following.
+     */
+    listen: (next) => {
+      handler = next;
+      return () => {
+        handler = undefined;
+      };
+    },
+  };
+};
+
+/**
+ * Makes the history of a mode.
+ *
+ * @param mode - `browser` for the pathname of the page, `hash` for its fragment, `memory` for a list inside the router.
+ * @param base - The base path without a trailing slash, or an empty string; the other modes have none.
+ * @returns The history.
+ */
+export const createHistory = (mode: 'browser' | 'hash' | 'memory', base: string): RouterHistory =>
+  mode === 'memory' ? memoryHistory() : windowHistory(base, mode === 'hash' ? '#' : '');
