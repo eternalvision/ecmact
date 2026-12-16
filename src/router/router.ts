@@ -199,7 +199,7 @@ export interface Router {
    * @returns The outlet component.
    */
   outlet(props?: OutletProps): Component;
-  /** Stops listening to `popstate`, and with `scrollRestoration` to `scroll` and `pagehide`, and puts the mode of scroll restoration back. */
+  /** Stops following back and forward (the `popstate` event, or the memory entries), and with `scrollRestoration` the `scroll` and `pagehide` events, and puts the mode of scroll restoration back. */
   dispose(): void;
 }
 
@@ -214,18 +214,7 @@ const isPromise = <T>(value: T | Promise<T>): value is Promise<T> =>
   typeof (value as Promise<T> | undefined)?.then === 'function';
 
 /**
- * Tells whether a link target stays on the current origin.
- *
- * @param to - The link target.
- * @param base - The base path without a trailing slash, or an empty string.
- * @returns `true` if the browser would stay on this origin.
- */
-const isInternal = (to: string, base: string) =>
-  new URL(to.startsWith('/') ? base + to : to, window.location.href).origin ===
-  window.location.origin;
-
-/**
- * Creates a router that maps URLs to views through the History API.
+ * Creates a router that maps URLs to views. It keeps the location in the pathname of the page, in its fragment or in memory, by the `history` option.
  * The location is a signal, so components, effects and computed values can follow it.
  *
  * @example
@@ -458,6 +447,14 @@ export const createRouter = ({
     });
 
   /**
+   * Resolves a navigation target to a URL, against the location of the history.
+   *
+   * @param to - An app path starting with `/` (the base is added), a relative reference, or a URL.
+   * @returns The URL.
+   */
+  const urlOf = (to: string) => new URL(entries.resolve(to.startsWith('/') ? base + to : to));
+
+  /**
    * Navigates to a path or URL. A url whose origin is not the page origin (another site, or an opaque origin such as
    * `javascript:`) is handed to the browser at once and no guard runs for it.
    * Navigating to the current url replaces the history entry instead of adding one.
@@ -473,7 +470,7 @@ export const createRouter = ({
     { replace = false, scroll = true, viewTransition: asked = viewTransition }: NavigateOptions,
     redirects: number,
   ): Promise<boolean> => {
-    const url = new URL(to.startsWith('/') ? base + to : to, window.location.href);
+    const url = urlOf(to);
     if (url.origin !== window.location.origin) {
       leavePage(url.href);
       return Promise.resolve(true);
@@ -578,7 +575,7 @@ export const createRouter = ({
      */
     forward: entries.forward,
     /**
-     * Stops listening to `popstate`.
+     * Stops following back and forward, and the scroll listeners.
      */
     dispose: () => {
       unlisten();
@@ -619,7 +616,7 @@ export const createRouter = ({
             const plain = event.button === 0 && !(event.metaKey || event.ctrlKey || event.shiftKey);
             const own = !props.target || props.target === '_self';
             if (event.defaultPrevented || event.altKey || !plain || !own || props.download) return;
-            if (!isInternal(to, base)) return;
+            if (urlOf(to).origin !== window.location.origin) return;
             event.preventDefault();
             navigate(to, { replace, viewTransition: asked });
           },

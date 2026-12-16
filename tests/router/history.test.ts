@@ -99,7 +99,29 @@ describe('hash history', () => {
     expect(entries.href('/a?b#c')).toBe('#/a?b#c');
     expect(entries.href('//example.com/a')).toBe('//example.com/a');
     expect(entries.href('https://example.com/a')).toBe('https://example.com/a');
-    expect(entries.href('a')).toBe('a');
+  });
+
+  it('resolves a relative target against the fragment, and makes it a fragment href', () => {
+    history.replaceState(null, '', '/page.html#/users/1?tab=a');
+    const entries = createHistory('hash', '');
+    const path = (to: string) => {
+      const { pathname, search, hash } = new URL(entries.resolve(to));
+      return pathname + search + hash;
+    };
+    expect([path('?tab=b'), path('#top'), path('x'), path('/y?z=1#w'), path('../a')]).toEqual([
+      '/users/1?tab=b',
+      '/users/1?tab=a#top',
+      '/users/x',
+      '/y?z=1#w',
+      '/a',
+    ]);
+    expect(path(location.href)).toBe('/users/1?tab=a');
+    expect(path('/other.html#/x')).toBe('/other.html#/x');
+    expect(path('https://example.com/p?q')).toBe('/p?q');
+    expect(entries.href('?tab=b')).toBe('#/users/1?tab=b');
+    expect(entries.href('#top')).toBe('#/users/1?tab=a#top');
+    expect(entries.href('x')).toBe('#/users/x');
+    expect(entries.href('mailto:a@b.c')).toBe('mailto:a@b.c');
   });
 
   it('follows popstate, and stops', () => {
@@ -132,6 +154,7 @@ describe('memory history', () => {
     entries.setState(3);
     entries.listen(() => undefined)();
     expect(entries.href('/d')).toBe('/d');
+    expect(entries.href('?x')).toBe('?x');
     expect([pushState, replaceState, addListener].map((spy) => spy.mock.calls.length)).toEqual([
       0, 0, 0,
     ]);
@@ -155,6 +178,21 @@ describe('memory history', () => {
     expect(entries.address()).toBe('/');
     entries.back();
     expect(entries.address()).toBe('/');
+  });
+
+  it('resolves a relative target against the entry', () => {
+    const entries = createHistory('memory', '');
+    entries.write(false, null, '/users/1?tab=a#t');
+    const path = (to: string) => {
+      const { pathname, search, hash } = new URL(entries.resolve(to));
+      return pathname + search + hash;
+    };
+    expect([path('?tab=b'), path('#top'), path('x'), path('/y')]).toEqual([
+      '/users/1?tab=b',
+      '/users/1?tab=a#top',
+      '/users/x',
+      '/y',
+    ]);
   });
 
   it('calls the listener after it has moved, and not at the ends', () => {

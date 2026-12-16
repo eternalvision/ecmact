@@ -18,6 +18,14 @@ export interface RouterHistory {
    */
   address(): string;
   /**
+   * Resolves a target against the address the application is on: a relative target (`?tab=b`, `#top`, `x`) is read
+   * from the location of the router, and not from the address of the document, where the mode keeps it elsewhere.
+   *
+   * @param to - The target: a path with the base, a relative reference or a URL.
+   * @returns The absolute URL. For a page URL that holds the location of the router, its path, query and hash are those of the router.
+   */
+  resolve(to: string): string;
+  /**
    * Writes the entry of a navigation.
    *
    * @param replace - `true` to replace the current entry, `false` to add one.
@@ -105,95 +113,128 @@ export const toLocation = (
 const parse = (address: string) => toLocation(new URL(`http://app${address}`), '');
 
 /**
+ * Resolves a target against the location of the router, which a mode keeps apart from the address of the document.
+ *
+ * @param to - The target.
+ * @param address - The path, the query and the hash of the router's location.
+ * @returns The absolute URL.
+ */
+const resolveIn = (to: string, address: string) =>
+  new URL(to, new URL(address, window.location.href)).href;
+
+/**
  * Makes a history that keeps its location in the address of the page, with the History API.
  *
  * @param base - The base path without a trailing slash, or an empty string.
  * @param prefix - What goes before the address that is written: nothing for the pathname, `#` for the fragment.
  * @returns The history.
  */
-const windowHistory = (base: string, prefix: '' | '#'): RouterHistory => ({
+const windowHistory = (base: string, prefix: '' | '#'): RouterHistory => {
   /**
-   * Reads the location of the page: the pathname with the search and the hash, or the fragment.
-   *
-   * @returns The path, query and hash; nothing for a fragment that is not a path.
-   */
-  read: () => {
-    if (!prefix) return toLocation(window.location, base);
-    const fragment = window.location.hash.slice(1);
-    return fragment === '' || fragment.startsWith('/') ? parse(fragment || '/') : undefined;
-  },
-  /**
-   * Tells the address of the page.
-   *
-   * @returns The pathname, the search and the hash, or the fragment.
-   */
-  address: () =>
-    prefix
-      ? window.location.hash.slice(1) || '/'
-      : window.location.pathname + window.location.search + window.location.hash,
-  /**
-   * Adds or replaces an entry.
-   *
-   * @param replace - `true` to replace.
-   * @param state - The state of the entry.
-   * @param address - The new address.
-   */
-  write: (replace, state, address) => {
-    window.history[replace ? 'replaceState' : 'pushState'](state, '', prefix + address);
-  },
-  /**
-   * Overwrites the address and the state of the entry the browser is on.
-   *
-   * @param state - The state of the entry.
-   * @param address - The address.
-   */
-  restore: (state, address) => {
-    window.history.replaceState(state, '', prefix + address);
-  },
-  /**
-   * Reads the state of the entry.
-   *
-   * @returns The state.
-   */
-  state: () => window.history.state as unknown,
-  /**
-   * Replaces the state of the entry.
-   *
-   * @param state - The new state.
-   */
-  setState: (state) => {
-    window.history.replaceState(state, '');
-  },
-  /**
-   * Makes the `href` of a link: a path of the application becomes a fragment where the location is one.
+   * Resolves a target against the address of the page, or against the fragment, where the location is one.
    *
    * @param to - The target.
-   * @returns The `href`.
+   * @returns The absolute URL; the URL of the page itself is read as the fragment it holds.
    */
-  href: (to) => (prefix && /^\/(?!\/)/.test(to) ? prefix + to : to),
-  /**
-   * Goes one entry back.
-   */
-  back: () => {
-    window.history.back();
-  },
-  /**
-   * Goes one entry forward.
-   */
-  forward: () => {
-    window.history.forward();
-  },
-  /**
-   * Listens to `popstate`.
-   *
-   * @param handler - Called on every `popstate`.
-   * @returns The function that removes the listener.
-   */
-  listen: (handler) => {
-    window.addEventListener('popstate', handler);
-    return () => window.removeEventListener('popstate', handler);
-  },
-});
+  const resolve = (to: string) => {
+    if (!prefix) return new URL(to, window.location.href).href;
+    const url = new URL(resolveIn(to, window.location.hash.slice(1) || '/'));
+    const fragment = url.hash.slice(1);
+    return url.pathname === window.location.pathname &&
+      url.search === window.location.search &&
+      fragment.startsWith('/')
+      ? new URL(fragment, url).href
+      : url.href;
+  };
+  return {
+    /**
+     * Reads the location of the page: the pathname with the search and the hash, or the fragment.
+     *
+     * @returns The path, query and hash; nothing for a fragment that is not a path.
+     */
+    read: () => {
+      if (!prefix) return toLocation(window.location, base);
+      const fragment = window.location.hash.slice(1);
+      return fragment === '' || fragment.startsWith('/') ? parse(fragment || '/') : undefined;
+    },
+    /**
+     * Tells the address of the page.
+     *
+     * @returns The pathname, the search and the hash, or the fragment.
+     */
+    address: () =>
+      prefix
+        ? window.location.hash.slice(1) || '/'
+        : window.location.pathname + window.location.search + window.location.hash,
+    resolve,
+    /**
+     * Adds or replaces an entry.
+     *
+     * @param replace - `true` to replace.
+     * @param state - The state of the entry.
+     * @param address - The new address.
+     */
+    write: (replace, state, address) => {
+      window.history[replace ? 'replaceState' : 'pushState'](state, '', prefix + address);
+    },
+    /**
+     * Overwrites the address and the state of the entry the browser is on.
+     *
+     * @param state - The state of the entry.
+     * @param address - The address.
+     */
+    restore: (state, address) => {
+      window.history.replaceState(state, '', prefix + address);
+    },
+    /**
+     * Reads the state of the entry.
+     *
+     * @returns The state.
+     */
+    state: () => window.history.state as unknown,
+    /**
+     * Replaces the state of the entry.
+     *
+     * @param state - The new state.
+     */
+    setState: (state) => {
+      window.history.replaceState(state, '');
+    },
+    /**
+     * Makes the `href` of a link: a path or a relative target of the application becomes a fragment where the location is one.
+     *
+     * @param to - The target.
+     * @returns The `href`.
+     */
+    href: (to) => {
+      if (!prefix || /^(\/\/|[a-z][a-z\d+.-]*:)/i.test(to)) return to;
+      const { pathname, search, hash } = new URL(resolve(to));
+      return prefix + pathname + search + hash;
+    },
+    /**
+     * Goes one entry back.
+     */
+    back: () => {
+      window.history.back();
+    },
+    /**
+     * Goes one entry forward.
+     */
+    forward: () => {
+      window.history.forward();
+    },
+    /**
+     * Listens to `popstate`.
+     *
+     * @param handler - Called on every `popstate`.
+     * @returns The function that removes the listener.
+     */
+    listen: (handler) => {
+      window.addEventListener('popstate', handler);
+      return () => window.removeEventListener('popstate', handler);
+    },
+  };
+};
 
 /**
  * Makes the history of the browser: the address of the page and its entries, through the History API.
@@ -240,6 +281,13 @@ const memoryHistory = (): RouterHistory => {
      * @returns The path, the query and the hash.
      */
     address: () => entries[index].address,
+    /**
+     * Resolves a target against the entry the position is on.
+     *
+     * @param to - The target.
+     * @returns The absolute URL.
+     */
+    resolve: (to) => resolveIn(to, entries[index].address),
     /**
      * Adds an entry after the current one, and drops the entries after it, or replaces the current one.
      *

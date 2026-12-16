@@ -34,10 +34,13 @@ const created: Router[] = [];
 /** The history mode the shared tests run in; the tests of route data and of view transitions run in all three. */
 type Mode = 'browser' | 'hash' | 'memory';
 let mode: Mode = 'browser';
+/** The router made last, which `traverse` of the `memory` mode moves. */
+let last: Router | undefined;
 
 const make = (options: RouterOptions) => {
   const router = createRouter(mode === 'browser' ? options : { history: mode, ...options });
   created.push(router);
+  last = router;
   return router;
 };
 
@@ -2768,6 +2771,10 @@ const transitionTests = (which: Mode) => {
 
   /** Moves to an entry the way the browser does for back and forward. */
   const traverse = (to: string, state: unknown = null) => {
+    if (which === 'memory') {
+      for (let step = 0; step < 10 && last!.location.value.path !== to; step++) last!.back();
+      return;
+    }
     window.history.replaceState(state, '', which === 'hash' ? `/#${to}` : to);
     window.dispatchEvent(new PopStateEvent('popstate', { state }));
   };
@@ -2825,85 +2832,73 @@ const transitionTests = (which: Mode) => {
     expect(start).toHaveBeenCalledTimes(1);
   });
 
-  it.skipIf(which === 'memory')(
-    'lets a navigation and a link override the router option, and back and forward follow it (AC-03, T01)',
-    async () => {
-      const { start, run } = withTransitions();
-      const { router, outlet } = show();
-      await router.navigate('/about');
-      expect(start).not.toHaveBeenCalled();
-      expect(outlet.textContent).toBe('about');
-      await router.navigate('/other', { viewTransition: true });
-      expect(start).toHaveBeenCalledTimes(1);
-      run();
-      expect(outlet.textContent).toBe('other');
-      const link = router.link({ to: '/about', viewTransition: true }, 'about');
-      document.body.append(link);
-      link.click();
-      expect(start).toHaveBeenCalledTimes(2);
-      run();
-      expect(outlet.textContent).toBe('about');
-      traverse('/');
-      expect(start).toHaveBeenCalledTimes(2);
-      expect(outlet.textContent).toBe('home');
-    },
-  );
+  it('lets a navigation and a link override the router option, and back and forward follow it (AC-03, T01)', async () => {
+    const { start, run } = withTransitions();
+    const { router, outlet } = show();
+    await router.navigate('/about');
+    expect(start).not.toHaveBeenCalled();
+    expect(outlet.textContent).toBe('about');
+    await router.navigate('/other', { viewTransition: true });
+    expect(start).toHaveBeenCalledTimes(1);
+    run();
+    expect(outlet.textContent).toBe('other');
+    const link = router.link({ to: '/about', viewTransition: true }, 'about');
+    document.body.append(link);
+    link.click();
+    expect(start).toHaveBeenCalledTimes(2);
+    run();
+    expect(outlet.textContent).toBe('about');
+    traverse('/');
+    expect(start).toHaveBeenCalledTimes(2);
+    expect(outlet.textContent).toBe('home');
+  });
 
-  it.skipIf(which === 'memory')(
-    'lets a navigation and a link turn the router option off, and back follows the option (AC-03, T01)',
-    async () => {
-      const { start, run } = withTransitions();
+  it('lets a navigation and a link turn the router option off, and back follows the option (AC-03, T01)', async () => {
+    const { start, run } = withTransitions();
+    const { router, outlet } = show({ viewTransition: true });
+    await router.navigate('/about', { viewTransition: false });
+    expect(start).not.toHaveBeenCalled();
+    expect(outlet.textContent).toBe('about');
+    const link = router.link({ to: '/other', viewTransition: false }, 'other');
+    document.body.append(link);
+    link.click();
+    expect(start).not.toHaveBeenCalled();
+    expect(outlet.textContent).toBe('other');
+    traverse('/');
+    expect(start).toHaveBeenCalledTimes(1);
+    expect(outlet.textContent).toBe('other');
+    run();
+    expect(outlet.textContent).toBe('home');
+  });
+
+  it('swaps in the same task, and throws nothing, where the document has no startViewTransition (AC-04, T05)', async () => {
+    for (const doc of [{ getElementById: () => null }, undefined]) {
+      vi.mocked(pageDocument).mockReturnValue(doc as unknown as Document);
       const { router, outlet } = show({ viewTransition: true });
-      await router.navigate('/about', { viewTransition: false });
-      expect(start).not.toHaveBeenCalled();
-      expect(outlet.textContent).toBe('about');
-      const link = router.link({ to: '/other', viewTransition: false }, 'other');
-      document.body.append(link);
-      link.click();
-      expect(start).not.toHaveBeenCalled();
-      expect(outlet.textContent).toBe('other');
-      traverse('/');
-      expect(start).toHaveBeenCalledTimes(1);
-      expect(outlet.textContent).toBe('other');
-      run();
-      expect(outlet.textContent).toBe('home');
-    },
-  );
-
-  it.skipIf(which === 'memory')(
-    'swaps in the same task, and throws nothing, where the document has no startViewTransition (AC-04, T05)',
-    async () => {
-      for (const doc of [{ getElementById: () => null }, undefined]) {
-        vi.mocked(pageDocument).mockReturnValue(doc as unknown as Document);
-        const { router, outlet } = show({ viewTransition: true });
-        scrollTo.mockClear();
-        await router.navigate('/about');
-        expect(outlet.textContent).toBe('about');
-        expect(scrollTo).toHaveBeenCalledWith(0, 0);
-        await router.navigate('/other', { viewTransition: true });
-        expect(outlet.textContent).toBe('other');
-        traverse('/');
-        expect(outlet.textContent).toBe('home');
-        router.dispose();
-        outlet.remove();
-        window.history.replaceState(null, '', '/');
-      }
-    },
-  );
-
-  it.skipIf(which === 'memory')(
-    'never starts a transition without the option (AC-09, PAC-9)',
-    async () => {
-      const { start } = withTransitions();
-      const { router, outlet } = show();
+      scrollTo.mockClear();
       await router.navigate('/about');
       expect(outlet.textContent).toBe('about');
-      await router.navigate('/other');
-      traverse('/about');
-      expect(outlet.textContent).toBe('about');
-      expect(start).not.toHaveBeenCalled();
-    },
-  );
+      expect(scrollTo).toHaveBeenCalledWith(0, 0);
+      await router.navigate('/other', { viewTransition: true });
+      expect(outlet.textContent).toBe('other');
+      traverse('/');
+      expect(outlet.textContent).toBe('home');
+      router.dispose();
+      outlet.remove();
+      window.history.replaceState(null, '', '/');
+    }
+  });
+
+  it('never starts a transition without the option (AC-09, PAC-9)', async () => {
+    const { start } = withTransitions();
+    const { router, outlet } = show();
+    await router.navigate('/about');
+    expect(outlet.textContent).toBe('about');
+    await router.navigate('/other');
+    traverse('/about');
+    expect(outlet.textContent).toBe('about');
+    expect(start).not.toHaveBeenCalled();
+  });
 
   it('calls no transition for the first render of an outlet, nor for a redirect of the first location (T09, PAC-24)', async () => {
     const { start, waiting } = withTransitions();
@@ -3231,7 +3226,14 @@ describe('history modes', () => {
     await flush();
   };
 
+  let earlier: ScrollRestoration = 'auto';
+
+  beforeEach(() => {
+    earlier = history.scrollRestoration;
+  });
+
   afterEach(() => {
+    history.scrollRestoration = earlier;
     vi.mocked(leavePage).mockReset();
     vi.mocked(pageSessionStorage).mockReset();
     window.history.replaceState(null, '', '/');
@@ -3355,9 +3357,86 @@ describe('history modes', () => {
       const tab = show({ history: 'hash' });
       expect(tab.outlet.textContent).toBe('about');
     });
+
+    it('resolves a relative target against the location of the router, not the document (H09)', async () => {
+      window.history.replaceState(null, '', '/page.html#/users/1?tab=a');
+      const { router, outlet } = show({ history: 'hash' });
+      const at = () => {
+        const { path, query, hash } = router.location.value;
+        return [path, query.get('tab'), hash, location.hash];
+      };
+      await router.navigate('?tab=b');
+      expect(at()).toEqual(['/users/1', 'b', '', '#/users/1?tab=b']);
+      await router.navigate('#top');
+      expect(at()).toEqual(['/users/1', 'b', '#top', '#/users/1?tab=b#top']);
+      await router.navigate('x');
+      expect(outlet.textContent).toBe('user x');
+      expect(at()).toEqual(['/users/x', null, '', '#/users/x']);
+      await router.navigate('/users/1?tab=a');
+      pushState.mockClear();
+      await router.navigate(location.href);
+      expect(pushState).not.toHaveBeenCalled();
+      expect(at()).toEqual(['/users/1', 'a', '', '#/users/1?tab=a']);
+      expect(location.pathname).toBe('/page.html');
+      const hrefs = ['?tab=c', '#top', 'x'].map((to) =>
+        router.link({ to }, 'l').getAttribute('href'),
+      );
+      expect(hrefs).toEqual(['#/users/1?tab=c', '#/users/1?tab=a#top', '#/users/x']);
+      const link = router.link({ to: '#top' }, 'top');
+      document.body.append(link);
+      click(link);
+      expect(at()).toEqual(['/users/1', 'a', '#top', '#/users/1?tab=a#top']);
+    });
   });
 
   describe('memory', () => {
+    it('resolves a relative target against the entry the router is on (H09)', async () => {
+      const { router } = show({ history: 'memory' });
+      await router.navigate('/users/1?tab=a');
+      const at = () => {
+        const { path, query, hash } = router.location.value;
+        return [path, query.get('tab'), hash];
+      };
+      await router.navigate('?tab=b');
+      expect(at()).toEqual(['/users/1', 'b', '']);
+      await router.navigate('#top');
+      expect(at()).toEqual(['/users/1', 'b', '#top']);
+      await router.navigate('x');
+      expect(at()).toEqual(['/users/x', null, '']);
+      await router.navigate('/users/1?tab=a');
+      const link = router.link({ to: '?tab=c' }, 'l');
+      document.body.append(link);
+      click(link);
+      expect(at()).toEqual(['/users/1', 'c', '']);
+      expect(location.pathname + location.search + location.hash).toBe('/');
+    });
+
+    it('keeps the position of the first traversal when a second one is cancelled while the first is undecided (D97)', async () => {
+      const gates: Record<string, Promise<boolean>> = {};
+      const { router, outlet } = show({
+        history: 'memory',
+        beforeEach: (to) => gates[to.path] ?? true,
+      });
+      await router.navigate('/a');
+      await router.navigate('/b');
+      const first = deferred<boolean>();
+      const second = deferred<boolean>();
+      gates['/a'] = first.promise;
+      gates['/'] = second.promise;
+      router.back();
+      router.back();
+      second.resolve(false);
+      await flush();
+      first.resolve(true);
+      await flush();
+      expect(outlet.textContent).toBe('b');
+      delete gates['/a'];
+      delete gates['/'];
+      router.back();
+      // the limitation of D97: the position went back to where the second traversal started, so this is 'home', not 'a'
+      expect(outlet.textContent).toBe('home');
+    });
+
     it('keeps the entries inside the router and moves through them (AC-06, H05, H06)', async () => {
       const href = location.href;
       const length = history.length;
@@ -3516,7 +3595,7 @@ describe('history modes', () => {
       async (history) => {
         vi.mocked(leavePage).mockImplementation(() => undefined);
         const guard = vi.fn(() => false);
-        const { router, outlet } = show({ history });
+        const { router, outlet } = show({ history, beforeEach: guard });
         const calls = guard.mock.calls.length;
         expect(await router.navigate('https://example.com/x?y#z')).toBe(true);
         expect(leavePage).toHaveBeenCalledWith('https://example.com/x?y#z');
