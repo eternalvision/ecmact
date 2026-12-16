@@ -1828,6 +1828,134 @@ describe('route data', () => {
     expect(loadLazy).toHaveBeenCalledTimes(1);
   });
 
+  it('keeps the data of the new route when a component outside the outlet navigates from mounted and is then removed', async () => {
+    const id = signal(1);
+    const loadB = vi.fn(() => `b${id.value}`);
+    const router = make({
+      routes: [
+        { path: '/', view: () => page('home') },
+        defineRoute({
+          path: '/b',
+          load: loadB,
+          view: ({ data }) => tags.p(() => String(data.data)),
+        }),
+      ],
+    });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    const goes = em.LeavesHome({ mounted: () => void router.navigate('/b') });
+    document.body.append(goes);
+    goes.remove();
+    await flush();
+    expect(outlet.textContent).toBe('b1');
+    id.value = 2;
+    await flush();
+    expect(loadB).toHaveBeenCalledTimes(2);
+    expect(outlet.textContent).toBe('b2');
+  });
+
+  it('disposes the resource of a view that throws in the middle of the life of the outlet', async () => {
+    const id = signal(1);
+    let given!: AbortSignal;
+    const loadBroken = vi.fn(({ signal: own }: LoadContext) => ((given = own), id.value));
+    const router = make({
+      routes: [
+        { path: '/', view: () => page('home') },
+        defineRoute({
+          path: '/broken',
+          load: loadBroken,
+          view: (): Node => {
+            throw new Error('view');
+          },
+        }),
+      ],
+    });
+    document.body.append(router.outlet());
+    expect(() => void router.navigate('/broken')).toThrow('view');
+    expect(given.aborted).toBe(true);
+    id.value = 2;
+    expect(loadBroken).toHaveBeenCalledTimes(1);
+  });
+
+  it('disposes the resource of a view that throws at the first render of the outlet', () => {
+    window.history.replaceState(null, '', '/broken');
+    const id = signal(1);
+    let given!: AbortSignal;
+    const loadBroken = vi.fn(({ signal: own }: LoadContext) => ((given = own), id.value));
+    const router = make({
+      routes: [
+        defineRoute({
+          path: '/broken',
+          load: loadBroken,
+          view: (): Node => {
+            throw new Error('view');
+          },
+        }),
+      ],
+    });
+    const errors: unknown[] = [];
+    const onError = (event: ErrorEvent) => {
+      event.preventDefault();
+      errors.push(event.error ?? event.message);
+    };
+    window.addEventListener('error', onError);
+    try {
+      document.body.append(router.outlet());
+    } catch (error) {
+      errors.push(error);
+    }
+    window.removeEventListener('error', onError);
+    expect(errors.length).toBeGreaterThan(0);
+    expect(given.aborted).toBe(true);
+    id.value = 2;
+    expect(loadBroken).toHaveBeenCalledTimes(1);
+  });
+
+  it('disposes the resource of a lazy view that is pending when the outlet leaves the document', async () => {
+    const id = signal(1);
+    let given!: AbortSignal;
+    const loadLazy = vi.fn(({ signal: own }: LoadContext) => ((given = own), id.value));
+    const router = make({
+      routes: [
+        defineRoute({ path: '/lazy', load: loadLazy, view: () => new Promise<Node>(() => {}) }),
+      ],
+    });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    await router.navigate('/lazy');
+    expect(given.aborted).toBe(false);
+    outlet.remove();
+    expect(given.aborted).toBe(true);
+    id.value = 2;
+    expect(loadLazy).toHaveBeenCalledTimes(1);
+  });
+
+  it('disposes the resource of a pending lazy child when its outlet steps aside', async () => {
+    const id = signal(1);
+    let given!: AbortSignal;
+    const loadA = vi.fn(({ signal: own }: LoadContext) => ((given = own), id.value));
+    const lazy = deferred<Node>();
+    const router = make({
+      routes: [
+        {
+          path: '/l1',
+          view: () => router.outlet(),
+          children: [
+            defineRoute({ path: 'a', load: loadA, view: () => new Promise<Node>(() => {}) }),
+          ],
+        },
+        { path: '/l2', view: () => lazy.promise, children: [{ path: 'b', view: () => page('b') }] },
+      ],
+    });
+    document.body.append(router.outlet());
+    await router.navigate('/l1/a');
+    expect(given.aborted).toBe(false);
+    await router.navigate('/l2/b');
+    expect(given.aborted).toBe(true);
+    id.value = 2;
+    expect(loadA).toHaveBeenCalledTimes(1);
+  });
+
   it('aborts the signal of the child when a layout whose view is lazy replaces its layout', async () => {
     const signals: Record<string, AbortSignal> = {};
     const lazy = deferred<Node>();
