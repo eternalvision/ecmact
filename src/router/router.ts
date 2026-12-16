@@ -329,7 +329,8 @@ export const createRouter = ({
   };
 
   /**
-   * Applies the scroll the current navigation owes, once every lazy view and every `load` of it has settled.
+   * Applies the scroll to the top that a transition deferred, once no view transition is scheduled and no lazy view
+   * waits, and the scroll the current navigation owes, once in addition every `load` of it has settled.
    */
   const applyScroll = () => {
     const { top, owed } = record;
