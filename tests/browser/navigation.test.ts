@@ -130,23 +130,27 @@ describe('scroll restoration', () => {
     await vi.waitFor(() => expect(window.scrollY).toBe(300));
   });
 
-  it('waits for a lazy view and for a load, and stays at the top until the content is there (AC-02)', async () => {
-    const lazy: Route[] = [
-      {
-        path: '/',
-        view: () => new Promise<Node>((done) => setTimeout(() => done(page('late')), 50)),
-        load: () => new Promise((done) => setTimeout(done, 50)),
-      },
-      { path: '/two', view: () => page('two') },
+  it('waits for a lazy view, and for a load, and stays at the top until the content is there (AC-02)', async () => {
+    const delayed = <T>(ms: number, value: T) =>
+      new Promise<T>((done) => setTimeout(() => done(value), ms));
+    const cases: [string, Route['view'], Route['load']][] = [
+      ['a lazy view', () => delayed(150, page('late')), undefined],
+      ['a load', () => page('now'), () => delayed(150, 'data')],
     ];
-    const { router } = make(lazy);
-    await wait(100);
-    await scrollTo(800);
-    await router.navigate('/two');
-    await travel('back');
-    await wait(10);
-    expect(window.scrollY).toBe(0);
-    await vi.waitFor(() => expect(window.scrollY).toBe(800));
+    for (const [, view, load] of cases) {
+      history.replaceState(null, '', '/');
+      const { router, outlet } = make([{ path: '/', view, load }, ...simple.slice(1)]);
+      await wait(250);
+      await scrollTo(800);
+      await router.navigate('/two');
+      await travel('back');
+      await wait(60);
+      expect(window.scrollY).toBe(0);
+      await vi.waitFor(() => expect(window.scrollY).toBe(800));
+      router.dispose();
+      outlet.remove();
+      await scrollTo(0);
+    }
   });
 
   it('scrolls the element of a hash into view, and goes to the top without one (AC-03)', async () => {
@@ -239,10 +243,15 @@ describe('scroll restoration', () => {
       beforeEach: (to) => (redirect && to.path === '/' ? '/three#x' : undefined),
     });
     await router.navigate('/two');
+    await scrollTo(300);
     redirect = true;
     await travel('back');
     await vi.waitFor(() => expect(location.pathname).toBe('/three'));
     await vi.waitFor(() => expect(window.scrollY).toBe(1800));
+    redirect = false;
+    await travel('forward');
+    await vi.waitFor(() => expect(location.pathname).toBe('/two'));
+    await vi.waitFor(() => expect(window.scrollY).toBe(300));
   });
 
   it('restores at once for a layout without an outlet and for a path no route matches (AC-11)', async () => {
@@ -297,15 +306,20 @@ describe('scroll restoration', () => {
     await router.navigate('/three');
     gate = deferred<void>();
     const seen: (string | null)[] = [];
-    window.addEventListener('scroll', () => {
+    const onScroll = () => {
       if (window.scrollY === 500) seen.push(outlet.textContent);
-    });
-    await travel('back');
-    await travel('back');
-    await wait(100);
-    expect(window.scrollY).toBe(0);
-    gate.resolve();
-    await vi.waitFor(() => expect(window.scrollY).toBe(500));
-    expect(seen).toEqual(['b']);
+    };
+    window.addEventListener('scroll', onScroll);
+    try {
+      await travel('back');
+      await travel('back');
+      await wait(100);
+      expect(window.scrollY).toBe(0);
+      gate.resolve();
+      await vi.waitFor(() => expect(window.scrollY).toBe(500));
+      expect(seen).toEqual(['b']);
+    } finally {
+      window.removeEventListener('scroll', onScroll);
+    }
   });
 });
