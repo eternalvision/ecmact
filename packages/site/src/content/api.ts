@@ -30,6 +30,18 @@ export const api: Record<string, ApiEntry[]> = {
       page: 'components',
     },
     {
+      name: 'show',
+      summary:
+        'Shows content while a signal or a function is truthy and an optional fallback while it is not, building the content once per truthy stretch: `show(when, render, fallback?)`. Available in 3.2, which is not released yet.',
+      page: 'components',
+    },
+    {
+      name: 'match',
+      summary:
+        'Shows the content of the case that has the key of a signal or a function of a string or a number, with an optional fallback for a key without a case: `match(value, cases, fallback?)`. Available in 3.2, which is not released yet.',
+      page: 'components',
+    },
+    {
       name: 'mount',
       summary:
         'Appends children to a container given as a selector or an element. Returns the container. Throws an error if a selector matches nothing.',
@@ -194,6 +206,9 @@ export const apiRu: Record<string, string> = {
   em: 'Создаёт компонент - кастомный элемент с shadow root, таблицей стилей и жизненным циклом: `em.Name(props, ...children)`.',
   tags: 'Создаёт обычные DOM-элементы с реактивными пропсами и дочерними элементами: `tags.div(props, ...children)`.',
   each: 'Рендерит список с ключами из массива, сигнала или функции и обновляет его при изменении списка: `each(items, render, options?)`.',
+  show: 'Показывает содержимое, пока сигнал или функция истинны, а пока нет - запасной вариант, если он задан. Содержимое строится один раз на период истинности: `show(when, render, fallback?)`. Доступна в 3.2, который ещё не вышел.',
+  match:
+    'Показывает содержимое случая с ключом из сигнала или функции, чьё значение - строка или число. Для ключа без случая показывает необязательный запасной вариант: `match(value, cases, fallback?)`. Доступна в 3.2, который ещё не вышел.',
   mount:
     'Добавляет дочерние элементы в контейнер, заданный селектором или элементом. Возвращает контейнер. Выбрасывает ошибку, если селектор ничего не находит.',
   configure:

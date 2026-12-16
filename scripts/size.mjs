@@ -42,12 +42,22 @@ Object.assign(globalThis, { createRouter, defineRoute, mount, resource, signal, 
 `,
 );
 
+const conditions = join(work, 'conditions.ts');
+writeFileSync(
+  conditions,
+  `import { match, mount, show, signal, tags } from 'ecmact';
+
+Object.assign(globalThis, { match, mount, show, signal, tags });
+`,
+);
+
 const entries = [
   ['a counter widget', hello],
   ['the widget of the starter template', 'packages/create-ecmact/template/widget/src/widget.ts'],
   ['the eight widgets of the site gallery', 'packages/site/src/widgets/bundle.ts'],
   ['the whole library', everything],
   ['a router app', routerApp],
+  ['conditions', conditions],
 ];
 
 /**

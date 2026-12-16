@@ -2,6 +2,9 @@
 import {
   createRouter,
   defineRoute,
+  match,
+  show,
+  signal,
   tags,
   type DataContext,
   type DataRoute,
@@ -81,3 +84,26 @@ export const browsing = createRouter({ routes: [plain], history: 'browser' });
 export const mode: NonNullable<RouterOptions['history']> = 'hash';
 export { built };
 export type { PageContext };
+// Conditions: `show` types the getter without the falsy members, `match` needs a case for every key.
+const account = signal<User | null>(null);
+export const shown: DocumentFragment = show(
+  account,
+  (current) => tags.p(() => current().name),
+  () => tags.p('nobody'),
+);
+export const shownBare: DocumentFragment = show(
+  () => account.value,
+  (current) => tags.p(current().name),
+);
+const phase = signal<'idle' | 'loading' | 'ready'>('idle');
+export const matched: DocumentFragment = match(phase, {
+  idle: () => tags.p('idle'),
+  loading: () => 'loading',
+  ready: () => null,
+});
+export const matchedPartial: DocumentFragment = match(
+  () => phase.value,
+  { idle: () => tags.p('idle') },
+  () => tags.p('other'),
+);
+export const matchedNumbers: DocumentFragment = match(signal(1), { 1: () => 'one' }, () => 'many');
