@@ -108,7 +108,7 @@ export const api: Record<string, ApiEntry[]> = {
     {
       name: 'defineRoute',
       summary:
-        'Describes a route whose `load` starts its data, typed in the view. Returns its argument. Available in 3.2, which is not released yet.',
+        'Describes a route whose `load` starts loading its data with the navigation, typed in the view. Returns its argument. Available in 3.2, which is not released yet.',
       page: 'routing',
     },
   ],
@@ -217,7 +217,7 @@ export const apiRu: Record<string, string> = {
   createRouter:
     'Создаёт роутер на History API с outlet, ссылками, вложенными маршрутами и гардами.',
   defineRoute:
-    'Описывает маршрут, чей `load` запускает данные, с типами в представлении. Возвращает свой аргумент. Доступна в 3.2, который ещё не вышел.',
+    'Описывает маршрут, чей `load` начинает загрузку данных при навигации, с типами в представлении. Возвращает свой аргумент. Доступна в 3.2, который ещё не вышел.',
   createStore:
     'Создаёт стор из значений и действий, с сохранением и Redux DevTools в опциях: `createStore(initial, actions?, options?)`.',
   createJSONStorage:
