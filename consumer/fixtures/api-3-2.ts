@@ -6,6 +6,7 @@ import {
   show,
   signal,
   tags,
+  virtualList,
   type DataContext,
   type DataRoute,
   type LoadContext,
@@ -13,6 +14,7 @@ import {
   type Route,
   type RouteContext,
   type RouterOptions,
+  type VirtualListOptions,
 } from 'ecmact';
 
 interface User {
@@ -107,3 +109,36 @@ export const matchedPartial: DocumentFragment = match(
   () => tags.p('other'),
 );
 export const matchedNumbers: DocumentFragment = match(signal(1), { 1: () => 'one' }, () => 'many');
+// A virtual list: the row height is required, `render` returns an element, `by` and `empty` are the options of `each`.
+interface Row {
+  id: number;
+  name: string;
+}
+const rows: Row[] = [{ id: 1, name: 'one' }];
+const rowOptions: VirtualListOptions<Row> = {
+  rowHeight: 32,
+  overscan: 3,
+  by: (row) => row.id,
+  empty: tags.p('No rows'),
+};
+export const listed: DocumentFragment = virtualList(
+  rows,
+  (row, index) => tags.li(`${index} ${row.name}`),
+  rowOptions,
+);
+export const listedSignal: DocumentFragment = virtualList(
+  signal(rows),
+  (row) => tags.li(row.name),
+  { rowHeight: 32 },
+);
+export const listedFunction: DocumentFragment = virtualList(
+  () => rows,
+  (row) => tags.li(row.name),
+  {
+    rowHeight: 32,
+  },
+);
+// @ts-expect-error -- rowHeight is required
+virtualList(rows, (row) => tags.li(row.name), {});
+// @ts-expect-error -- a row is an element, not a text node
+virtualList(rows, (row) => document.createTextNode(row.name), { rowHeight: 32 });

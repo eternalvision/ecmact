@@ -48,6 +48,7 @@ describe('public API', () => {
       'toFormData',
       'untracked',
       'useTheme',
+      'virtualList',
     ]);
   });
 
@@ -96,6 +97,7 @@ describe('public API', () => {
       'toFormData',
       'untracked',
       'useTheme',
+      'virtualList',
     ]);
   });
 });

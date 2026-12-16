@@ -21,6 +21,7 @@ const browserOnly = [
   'nesting.test.ts',
   'parse-warning.test.ts',
   'trusted-html.test.ts',
+  'virtual-list.test.ts',
 ];
 
 /**
