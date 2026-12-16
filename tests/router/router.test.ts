@@ -838,3 +838,208 @@ describe('nested routes', () => {
     expect(text(outlet)).toBe('missing');
   });
 });
+
+describe('a view runs once per rendered route', () => {
+  it('calls the child and the layout once when the layout parameter changes', async () => {
+    const calls = { layout: 0, child: 0 };
+    const router = make({
+      routes: [
+        {
+          path: '/teams/:team',
+          view: () => {
+            calls.layout++;
+            return router.outlet();
+          },
+          children: [
+            {
+              path: 'm',
+              view: () => {
+                calls.child++;
+                return page('m');
+              },
+            },
+          ],
+        },
+      ],
+    });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    await router.navigate('/teams/a/m');
+    expect(calls).toEqual({ layout: 1, child: 1 });
+    await router.navigate('/teams/b/m');
+    expect(calls).toEqual({ layout: 2, child: 2 });
+  });
+
+  it('calls every view of three levels once', async () => {
+    const calls = { top: 0, middle: 0, leaf: 0 };
+    const router = make({
+      routes: [
+        {
+          path: '/a/:a',
+          view: () => {
+            calls.top++;
+            return router.outlet();
+          },
+          children: [
+            {
+              path: 'b',
+              view: () => {
+                calls.middle++;
+                return router.outlet();
+              },
+              children: [
+                {
+                  path: 'c',
+                  view: () => {
+                    calls.leaf++;
+                    return page('c');
+                  },
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    });
+    document.body.append(router.outlet());
+    await router.navigate('/a/1/b/c');
+    await router.navigate('/a/2/b/c');
+    expect(calls).toEqual({ top: 2, middle: 2, leaf: 2 });
+  });
+
+  it('calls a child once when its own layout parameter changes under a kept layout', async () => {
+    const calls = { root: 0, layout: 0, child: 0 };
+    const router = make({
+      routes: [
+        {
+          path: '/r',
+          view: () => {
+            calls.root++;
+            return router.outlet();
+          },
+          children: [
+            {
+              path: ':team',
+              view: () => {
+                calls.layout++;
+                return router.outlet();
+              },
+              children: [
+                {
+                  path: 'm',
+                  view: () => {
+                    calls.child++;
+                    return page('m');
+                  },
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    });
+    document.body.append(router.outlet());
+    await router.navigate('/r/a/m');
+    await router.navigate('/r/b/m');
+    expect(calls).toEqual({ root: 1, layout: 2, child: 2 });
+  });
+
+  it('calls only the child when a kept layout moves between two children', async () => {
+    const calls = { layout: 0, one: 0, two: 0 };
+    const router = make({
+      routes: [
+        {
+          path: '/teams/:team',
+          view: () => {
+            calls.layout++;
+            return router.outlet();
+          },
+          children: [
+            {
+              path: 'one',
+              view: () => {
+                calls.one++;
+                return page('one');
+              },
+            },
+            {
+              path: 'two',
+              view: () => {
+                calls.two++;
+                return page('two');
+              },
+            },
+          ],
+        },
+      ],
+    });
+    document.body.append(router.outlet());
+    await router.navigate('/teams/a/one');
+    await router.navigate('/teams/a/two');
+    expect(calls).toEqual({ layout: 1, one: 1, two: 1 });
+  });
+
+  it('leaves one new layout with one child and calls the child once on a later navigation', async () => {
+    const calls = { child: 0 };
+    const router = make({
+      routes: [
+        {
+          path: '/teams/:team',
+          view: ({ params }) => {
+            const layout = document.createElement('section');
+            layout.id = `team-${params.team}`;
+            layout.append(router.outlet({ id: `outlet-${params.team}` }));
+            return layout;
+          },
+          children: [
+            {
+              path: ':page',
+              view: ({ params }) => {
+                calls.child++;
+                return page(`${params.team}/${params.page}`);
+              },
+            },
+          ],
+        },
+      ],
+    });
+    document.body.append(router.outlet());
+    await router.navigate('/teams/a/m');
+    await router.navigate('/teams/b/m');
+    expect(document.querySelectorAll('section')).toHaveLength(1);
+    expect(document.querySelector('#team-a')).toBeNull();
+    expect(document.querySelector('#outlet-a')).toBeNull();
+    expect(document.querySelectorAll('#outlet-b p')).toHaveLength(1);
+    expect(document.querySelector('#outlet-b')!.textContent).toBe('b/m');
+    calls.child = 0;
+    await router.navigate('/teams/b/n');
+    expect(calls.child).toBe(1);
+    expect(document.querySelector('#outlet-b')!.textContent).toBe('b/n');
+  });
+
+  it('drops a pending view of an outlet that steps aside', async () => {
+    let resolve: (node: Node) => void = () => {};
+    const router = make({
+      routes: [
+        {
+          path: '/teams/:team',
+          view: () => router.outlet(),
+          children: [
+            {
+              path: 'm',
+              view: () => new Promise<Node>((done) => (resolve = done)),
+            },
+          ],
+        },
+      ],
+    });
+    const outlet = router.outlet();
+    document.body.append(outlet);
+    await router.navigate('/teams/a/m');
+    const stale = resolve;
+    await router.navigate('/teams/b/m');
+    stale(page('stale'));
+    await flush();
+    expect(outlet.textContent).not.toContain('stale');
+  });
+});
