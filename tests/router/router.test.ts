@@ -96,7 +96,7 @@ const click = (target: Element, init: MouseEventInit = {}) => {
 };
 
 /** WebKit throws after 100 calls of `pushState` and `replaceState` by one page in 10 seconds. */
-const historyLimit = { calls: 90, span: 10_000 };
+const historyLimit = { calls: 60, span: 10_000 };
 /** The times of the history calls of this file, for the limit of WebKit. */
 const historyCalls: number[] = [];
 let pushState: MockInstance<History['pushState']>;
@@ -2441,13 +2441,15 @@ describe('scroll restoration', () => {
     });
 
     it('goes to the top or the hash element for a redirect on back, not to the position asked for', async () => {
+      let redirect = false;
       const { router, first } = startOn('/', {
         routes,
-        beforeEach: (to) => (to.path === '/' ? '/c' : undefined),
+        beforeEach: (to) => (redirect && to.path === '/' ? '/c' : undefined),
       });
       await router.navigate('/b');
       scrollTo.mockClear();
       at(0, 800);
+      redirect = true;
       traverse('/', first);
       expect(window.location.pathname).toBe('/c');
       expect(scrollTo).toHaveBeenCalledWith(0, 0);
