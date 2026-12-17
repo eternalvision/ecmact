@@ -979,6 +979,30 @@
       .og svg {
         height: 34px;
       }
+
+      /* WebGL light of cast.js; the CSS blobs stay as the fallback */
+      .cast-gl {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+      }
+      .has-gl > .melt,
+      .has-gl > .a-melt {
+        display: none;
+      }
+      .has-gl::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        opacity: 0.09;
+        mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
     </style>
   </head>
   <body>
@@ -1100,7 +1124,7 @@
 )</pre><div class="run"><button type="button">${l.add}</button><output>$98</output><span>${l.sample}</span></div></div>`;
       const cast = (o) => {
         const l = L[o.lang || 'en'];
-        return `<section class="cast"><div class="melt" aria-hidden="true"><i></i><i></i><i></i></div>${bar({ ...o, current: -1 })}
+        return `<section data-cast class="cast"><div class="melt" aria-hidden="true"><i></i><i></i><i></i></div>${bar({ ...o, current: -1 })}
   <div class="cast-copy"><h1>${l.h1}</h1><p>${l.lead}</p><div class="acts"><a class="pill solid${o.hoverPill ? ' hover' : ''}" href="#">${l.start}</a>${install(l)}</div></div>
   <div class="float">${codeCard(l)}</div><span class="pause${o.ring ? ' ring2' : ''}">${ic.pause}${l.pause}</span></section>`;
       };
@@ -1177,7 +1201,7 @@
     <div class="line-up" style="align-items:stretch"><div style="flex:1">${codeCard(L.en)}</div><div style="flex:1;display:grid;gap:14px;align-content:start">
       <div class="callout"><b>Note.</b> A callout in patina. Reading <code>.value</code> at build time copies the value once.</div>
       <div style="font:600 34px/1.1 Geist;letter-spacing:-.04em"><span>Lit word</span> <span style="opacity:var(--unlit)">unlit at the 3:1 floor</span> <span style="color:var(--hot-text)">hot</span></div>
-      <section class="cast" style="margin:0;padding:22px"><div class="melt"><i></i><i></i><i></i></div><span class="pill solid ring2">Two-tone ring on the cast</span></section></div></div>
+      <section data-cast class="cast" style="margin:0;padding:22px"><div class="melt"><i></i><i></i><i></i></div><span class="pill solid ring2">Two-tone ring on the cast</span></section></div></div>
   </div>`,
               ),
             )
@@ -1347,5 +1371,6 @@
 
       document.getElementById('out').innerHTML = out.join('');
     </script>
+    <script src="cast.js"></script>
   </body>
 </html>
