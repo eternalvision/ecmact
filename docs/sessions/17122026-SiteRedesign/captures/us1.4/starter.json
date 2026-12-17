@@ -1,0 +1,62 @@
+{
+  "chromium dark-360-frame-scheme": {
+    "element": "dark",
+    "framedSeesDark": true
+  },
+  "chromium dark-360-refused-state": "loaded",
+  "chromium dark-1280-frame-scheme": {
+    "element": "dark",
+    "framedSeesDark": true
+  },
+  "chromium dark-1280-refused-state": "loaded",
+  "chromium light-360-frame-scheme": {
+    "element": "light",
+    "framedSeesDark": true
+  },
+  "chromium light-360-refused-state": "loaded",
+  "chromium light-1280-frame-scheme": {
+    "element": "light",
+    "framedSeesDark": true
+  },
+  "chromium light-1280-refused-state": "loaded",
+  "firefox dark-360-frame-scheme": {
+    "element": "dark",
+    "framedSeesDark": true
+  },
+  "firefox dark-360-refused-state": "loading",
+  "firefox dark-1280-frame-scheme": {
+    "element": "dark",
+    "framedSeesDark": true
+  },
+  "firefox dark-1280-refused-state": "loading",
+  "firefox light-360-frame-scheme": {
+    "element": "light",
+    "framedSeesDark": false
+  },
+  "firefox light-360-refused-state": "loading",
+  "firefox light-1280-frame-scheme": {
+    "element": "light",
+    "framedSeesDark": false
+  },
+  "firefox light-1280-refused-state": "loading",
+  "webkit dark-360-frame-scheme": {
+    "element": "dark",
+    "framedSeesDark": true
+  },
+  "webkit dark-360-refused-state": "loading",
+  "webkit dark-1280-frame-scheme": {
+    "element": "dark",
+    "framedSeesDark": true
+  },
+  "webkit dark-1280-refused-state": "loading",
+  "webkit light-360-frame-scheme": {
+    "element": "light",
+    "framedSeesDark": false
+  },
+  "webkit light-360-refused-state": "loading",
+  "webkit light-1280-frame-scheme": {
+    "element": "light",
+    "framedSeesDark": false
+  },
+  "webkit light-1280-refused-state": "loading"
+}

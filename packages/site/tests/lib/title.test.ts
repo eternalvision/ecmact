@@ -29,6 +29,13 @@ describe('metaFor', () => {
     expect(metaFor('//').title).toBe('ECMact - Widgets for any website, in plain TypeScript');
   });
 
+  it('describes the starter page by the label of its link, in both languages (L05)', () => {
+    expect(metaFor('/starter-preview').title).toBe('Starter - ECMact');
+    expect(metaFor('/starter-preview/').description).toContain('create-ecmact');
+    expect(metaFor('/starter-preview', 'ru').title).toBe('Стартер - ECMact');
+    expect(metaFor('/starter-preview', 'ru').description).toContain('create-ecmact');
+  });
+
   it('describes the widget gallery', () => {
     expect(metaFor('/widgets').title).toBe('Widgets - ECMact');
     expect(metaFor('/widgets').description).toContain('hostile CSS');

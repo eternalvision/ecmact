@@ -65,7 +65,7 @@ describe('notFound in Russian', () => {
 
 describe('the calm views (M06)', () => {
   const root = resolve(import.meta.dirname, '../..');
-  const views = ['src/pages/notFound.ts'];
+  const views = ['src/pages/notFound.ts', 'src/pages/starterPreview.ts', 'src/ui/starterDialog.ts'];
   const sheet = readFileSync(resolve(root, 'src/styles/site.css'), 'utf8').replace(
     /\/\*[\s\S]*?\*\//g,
     '',

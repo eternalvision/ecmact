@@ -76,6 +76,18 @@ export interface Messages {
   atlas: { title: string; lead: string; back: string; source: string };
   /** The page for an unknown address. */
   notFound: { title: string; lead: string; home: string; docs: string };
+  /** The starter dialog and the page `/starter-preview`. */
+  starter: {
+    close: string;
+    newTab: string;
+    frameTitle: string;
+    loading: string;
+    failedTitle: string;
+    failedText: string;
+    retry: string;
+    heading: string;
+    lead: string;
+  };
   /** The widget gallery. */
   widgets: {
     title: string;
@@ -157,6 +169,7 @@ export interface Messages {
     atlasDescription: string;
     widgetsTitle: string;
     widgetsDescription: string;
+    starterDescription: string;
     notFound: string;
     docsSuffix: string;
   };
@@ -255,6 +268,17 @@ const en: Messages = {
     lead: 'This example is a branch of the routes of this site, so it has its own address. Move around the island, reload the page and press Back.',
     back: 'Back to the examples',
     source: 'The source of this example',
+  },
+  starter: {
+    close: 'Close',
+    newTab: 'Open in a new tab',
+    frameTitle: 'The starter app, running live',
+    loading: 'Loading',
+    failedTitle: 'The starter did not load',
+    failedText: 'Open it in a new tab, or try again.',
+    retry: 'Try again',
+    heading: 'Starter',
+    lead: 'The app that npm create ecmact@latest makes, running live.',
   },
   notFound: {
     title: 'Page not found',
@@ -561,6 +585,8 @@ const en: Messages = {
     widgetsTitle: 'Widgets',
     widgetsDescription:
       'The same ECMact widgets embedded into four unrelated sites, each with its own hostile CSS.',
+    starterDescription:
+      'The app that create-ecmact makes, running live in a frame, with a link to open it in a new tab.',
     notFound: 'Not found',
     docsSuffix: 'docs',
   },
@@ -659,6 +685,17 @@ const ru: Messages = {
     lead: 'Этот пример - ветка маршрутов сайта, поэтому у него свой адрес. Пройдитесь по острову, перезагрузите страницу и нажмите «Назад».',
     back: 'Назад к примерам',
     source: 'Исходник этого примера',
+  },
+  starter: {
+    close: 'Закрыть',
+    newTab: 'Открыть в новой вкладке',
+    frameTitle: 'Приложение стартера, запущенное вживую',
+    loading: 'Загрузка',
+    failedTitle: 'Стартер не загрузился',
+    failedText: 'Откройте его в новой вкладке или повторите.',
+    retry: 'Повторить',
+    heading: 'Стартер',
+    lead: 'Приложение, которое создаёт npm create ecmact@latest, запущенное вживую.',
   },
   notFound: {
     title: 'Страница не найдена',
@@ -965,6 +1002,8 @@ const ru: Messages = {
     widgetsTitle: 'Виджеты',
     widgetsDescription:
       'Одни и те же виджеты ECMact, встроенные в четыре несвязанных сайта, у каждого своя враждебная таблица стилей.',
+    starterDescription:
+      'Приложение, которое создаёт create-ecmact, запущенное вживую во фрейме, со ссылкой на открытие в новой вкладке.',
     notFound: 'Не найдено',
     docsSuffix: 'документация',
   },

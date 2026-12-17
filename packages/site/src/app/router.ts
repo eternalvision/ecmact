@@ -7,10 +7,11 @@ import { docsPage } from '@site/pages/docs';
 import { atlasPage, examples } from '@site/pages/examples';
 import { home } from '@site/pages/home';
 import { notFound } from '@site/pages/notFound';
+import { starterPreview } from '@site/pages/starterPreview';
 import { widgetsPage } from '@site/pages/widgets';
 
 /**
- * Lists the routes of the site: the home page, the examples, the branch of the atlas example, the documentation
+ * Lists the routes of the site: the home page, the examples, the branch of the atlas example, the starter page, the documentation
  * and the redirect from `/docs` to the first page of the documentation.
  *
  * @param router - Returns the router that the pages link with. It is a function, because the routes are needed to create the router.
@@ -47,6 +48,13 @@ export const siteRoutes = (router: () => Router): Route[] => {
   const widgetsView = () => widgetsPage();
 
   /**
+   * Shows the starter in a page of the site.
+   *
+   * @returns The page.
+   */
+  const starterView = () => starterPreview();
+
+  /**
    * Shows the page for an address that matches nothing. The redirect of `/docs` normally comes first.
    *
    * @returns The page.
@@ -80,6 +88,7 @@ export const siteRoutes = (router: () => Router): Route[] => {
     { path: '/examples', view: examplesView },
     atlasRoute(atlasView),
     { path: '/widgets', view: widgetsView },
+    { path: '/starter-preview', view: starterView },
     { path: '/docs', view: notFoundView, beforeEnter: firstDoc },
     { path: '/docs/:slug', view: docView },
   ];
