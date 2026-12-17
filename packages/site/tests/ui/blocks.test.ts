@@ -48,13 +48,22 @@ const resize = (element: HTMLElement, client: number, scroll: number) => {
   Object.defineProperty(element, 'scrollWidth', { configurable: true, value: scroll });
 };
 
-const render = (...blocks: Block[]) => {
-  const rendered = renderBlocks(blocks);
+const render = (...blocks: Block[]) => renderAt(undefined, ...blocks);
+
+const renderAt = (here: string | undefined, ...blocks: Block[]) => {
+  const rendered = renderBlocks(blocks, here);
   const host = document.createElement('div');
   host.append(...rendered.nodes);
   document.body.append(host);
   return { host, ...rendered };
 };
+
+describe('renderBlocks code links', () => {
+  it('links the names of other guides and leaves the names of its own guide as text', () => {
+    const { host } = renderAt('/docs/signals', code('ts', 'const n = signal(tags.div());'));
+    expect([...host.querySelectorAll('pre a')].map((link) => link.textContent)).toEqual(['tags']);
+  });
+});
 
 describe('renderBlocks', () => {
   it('renders headings with ids and collects them for the table of contents', () => {

@@ -153,6 +153,17 @@ describe('linkNames', () => {
     expect(link('list.signal(1); list?.tags; a.HttpError')).toEqual([]);
   });
 
+  it('does not link a key of an object or a private field', () => {
+    expect(
+      link(
+        'fetch(u, { signal: s }); em.X({ css: 1, tags: 2 }); const { signal: s2 } = o; this.#tags',
+      ),
+    ).toEqual([]);
+    expect(link('const x = ok ? signal : tags; const y = { a, tags };').map((t) => t.text)).toEqual(
+      ['signal', 'tags', 'tags'],
+    );
+  });
+
   it('links a name after a spread, which is not a property', () => {
     expect(link('const all = [...tags, ...signal()];').map((token) => token.text)).toEqual([
       'tags',

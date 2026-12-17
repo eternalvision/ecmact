@@ -49,7 +49,6 @@ const server = createServer(async (request, response) => {
 }).listen(0);
 const port = server.address().port;
 const origin = `http://localhost:${port}`;
-const home = `${origin}/ecmact/`;
 
 let failed = false;
 const check = (engine, name, ok, detail = '') => {
@@ -64,7 +63,10 @@ const open = async (browser, { path, scheme, width, lang }) => {
     reducedMotion: 'reduce',
   });
   const page = await context.newPage();
-  await page.addInitScript((value) => localStorage.setItem('ecmact-site-locale', value), lang);
+  await page.addInitScript(
+    (value) => globalThis.localStorage.setItem('ecmact-site-locale', value),
+    lang,
+  );
   await page.goto(`${origin}/ecmact${path}`, { waitUntil: 'load' });
   await page.waitForSelector('.code a.code-link');
   return { context, page };
@@ -76,7 +78,8 @@ const measure = (page) =>
     const card = link.closest('.code');
     const pre = link.closest('pre');
     const style = getComputedStyle(link);
-    const token = getComputedStyle(link.parentElement);
+    const typed = document.querySelector('.code a.code-link.tok-function');
+    const twin = typed && [...document.querySelectorAll('.code span.tok-function')][0];
     link.focus();
     link.scrollIntoView({ block: 'center' });
     const ring = getComputedStyle(link);
@@ -86,7 +89,8 @@ const measure = (page) =>
       decoration: style.textDecorationLine + ' ' + style.textDecorationStyle,
       decorationColor: style.textDecorationColor,
       color: style.color,
-      parentColor: token.color,
+      typedColor: typed ? getComputedStyle(typed).color : null,
+      twinColor: twin ? getComputedStyle(twin).color : null,
       cardScheme: getComputedStyle(card).colorScheme,
       preScheme: getComputedStyle(pre).colorScheme,
       outline: ring.outlineColor,
@@ -129,9 +133,9 @@ for (const [name, type] of [
       );
       check(
         name,
-        `${label}: the name keeps its token colour`,
-        m.color === m.parentColor,
-        `${m.color} vs ${m.parentColor}`,
+        `${label}: a linked function keeps the colour of its token`,
+        m.typedColor !== null && m.typedColor === m.twinColor,
+        `${m.typedColor} vs ${m.twinColor}`,
       );
       check(
         name,
@@ -154,10 +158,15 @@ for (const [name, type] of [
       if (lang === 'en') {
         await page.evaluate(() => (window.__alive = true));
         const target = await page.locator('.code a.code-link').first().getAttribute('href');
+        const away = !page.url().endsWith(target);
         await page.locator('.code a.code-link').first().click();
         await page.waitForURL(`**${target}*`);
         const alive = await page.evaluate(() => window.__alive === true);
-        check(name, `${label}: a click goes to ${target} with no reload`, alive);
+        check(
+          name,
+          `${label}: a click goes from another guide to ${target} with no reload`,
+          alive && away,
+        );
       }
       if (name === 'chromium') {
         const { page: shot } = await open(browser, {
@@ -166,16 +175,16 @@ for (const [name, type] of [
           width: 1280,
           lang,
         });
-        await shot.locator('.code').nth(2).scrollIntoViewIfNeeded();
-        await shot
-          .locator('.code')
-          .nth(2)
-          .screenshot({ path: `${out}/code-card-${scheme}-${lang}.png` });
-        await shot.locator('.code a.code-link').nth(1).hover();
-        await shot
-          .locator('.code')
-          .nth(2)
-          .screenshot({ path: `${out}/code-card-${scheme}-${lang}-hover.png` });
+        await shot.locator('.code:has(a.code-link)').first().scrollIntoViewIfNeeded();
+        const card = shot.locator('.code:has(a.code-link)').first();
+        await card.scrollIntoViewIfNeeded();
+        await card.screenshot({ path: `${out}/code-card-${scheme}-${lang}.png` });
+        await card.locator('a.code-link').first().hover();
+        const box = await card.boundingBox();
+        await shot.screenshot({
+          path: `${out}/code-card-${scheme}-${lang}-hover.png`,
+          clip: box,
+        });
         await shot.close();
       }
       await context.close();

@@ -14,6 +14,8 @@ export interface CodeBlockProps {
   language: Language;
   /** A file name or caption above the code. */
   title?: string;
+  /** The path of the guide that shows the block: its own names stay text, since a link to the page it is on only scrolls to the top. */
+  here?: string;
 }
 
 /**
@@ -22,15 +24,16 @@ export interface CodeBlockProps {
  *
  * @param code - The source text.
  * @param language - The language.
+ * @param here - The path of the guide that shows the code, whose own names are left as text.
  * @returns The `pre` element.
  */
-export const highlighted = (code: string, language: Language) =>
+export const highlighted = (code: string, language: Language, here?: string) =>
   pre(
     { tabindex: 0 },
     codeTag(
       { class: `language-${language}` },
       (language === 'ts'
-        ? linkNames(highlight(code, language), apiTargets())
+        ? linkNames(highlight(code, language), apiTargets(here))
         : highlight(code, language)
       ).map((token) => {
         const style = token.kind === 'plain' ? '' : ` tok-${token.kind}`;
@@ -49,10 +52,10 @@ export const highlighted = (code: string, language: Language) =>
 /**
  * A block of code with a title and a copy button.
  *
- * @param props - The code, the language and the title.
+ * @param props - The code, the language, the title and the guide that shows it.
  * @returns The `figure` element.
  */
-export const CodeBlock = ({ code, language, title }: CodeBlockProps) =>
+export const CodeBlock = ({ code, language, title, here }: CodeBlockProps) =>
   figure(
     { class: 'code' },
     figcaption(
@@ -60,5 +63,5 @@ export const CodeBlock = ({ code, language, title }: CodeBlockProps) =>
       span({ class: 'code-title' }, title ?? language),
       copyButton(code, 'code-copy', title ?? language),
     ),
-    highlighted(code, language),
+    highlighted(code, language, here),
   );

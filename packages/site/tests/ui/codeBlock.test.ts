@@ -5,6 +5,7 @@ import { CodeBlock, highlighted } from '@site/ui/codeBlock';
 import { resetLocale, useLocale } from '@tests/helpers';
 
 afterEach(() => {
+  vi.unstubAllEnvs();
   vi.unstubAllGlobals();
   document.body.replaceChildren();
 });
@@ -120,7 +121,11 @@ describe('CodeBlock linked names (G07, G08)', () => {
     const block = CodeBlock({ code: 'signal(0)', language: 'ts' });
     expect(block.querySelector('a')?.getAttribute('href')).toBe('/ecmact/docs/signals');
     expect(block.querySelector<HTMLAnchorElement>('a')?.dataset.internal).toBe('/docs/signals');
-    vi.unstubAllEnvs();
+  });
+
+  it('leaves the names of the guide that shows the block as text', () => {
+    const block = CodeBlock({ code: 'signal(tags.div())', language: 'ts', here: '/docs/signals' });
+    expect([...block.querySelectorAll('pre a')].map((link) => link.textContent)).toEqual(['tags']);
   });
 });
 
@@ -130,16 +135,18 @@ describe('the links of the code blocks of every guide (AC-05)', () => {
   it.each(['en', 'ru'] as const)('lead to a guide that exists, in %s', async (locale) => {
     await useLocale(locale);
     const pages = docsFor(locale);
+    expect(pages).toHaveLength(19);
     const slugs = new Set(pages.map((page) => page.slug));
     let walked = 0;
     pages.forEach((page) =>
       page.blocks.forEach((block) => {
         if (block.type !== 'code') return;
-        CodeBlock({ code: block.code, language: block.language })
+        CodeBlock({ code: block.code, language: block.language, here: `/docs/${page.slug}` })
           .querySelectorAll<HTMLAnchorElement>('pre a')
           .forEach((link) => {
             walked++;
             const path = link.dataset.internal as string;
+            expect(path, `${page.slug}: a guide links to itself`).not.toBe(`/docs/${page.slug}`);
             expect(slugs.has(path.slice('/docs/'.length)), `${page.slug}: ${path}`).toBe(true);
             expect(
               apiTargets().get(link.textContent as string),

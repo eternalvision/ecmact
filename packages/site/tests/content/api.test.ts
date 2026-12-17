@@ -37,6 +37,11 @@ describe('apiTargets', () => {
     expect(apiTargets().get('createRouter')).toBe('/docs/routing');
   });
 
+  it('leaves out the guide of the page that shows the code', () => {
+    expect(apiTargets('/docs/signals').has('signal')).toBe(false);
+    expect(apiTargets('/docs/signals').get('tags')).toBe('/docs/components');
+  });
+
   it('points at a guide that exists', () => {
     const slugs = docs.map((doc) => doc.slug);
     apiTargets().forEach((path, name) => {

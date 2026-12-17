@@ -137,7 +137,8 @@ export const highlight = (code: string, language: Language): Token[] => {
 /**
  * Marks the names of documented exports as links. Only an identifier in plain, function or type text can link, so a
  * name in a string or a comment never does, and neither does a property after a dot (`list.signal`), which is not
- * the export. A spread (`...signal`) is not a property.
+ * the export. A spread (`...signal`) is not a property. A key of an object (`{ signal: x }`) and a private field
+ * (`#signal`) are not the export either.
  *
  * @param tokens - The tokens of TypeScript source, from `highlight`.
  * @param targets - The path of the guide of each documented name.
@@ -145,6 +146,8 @@ export const highlight = (code: string, language: Language): Token[] => {
  */
 export const linkNames = (tokens: Token[], targets: ReadonlyMap<string, string>): Token[] => {
   const result: Token[] = [];
+  const source = tokens.map((token) => token.text).join('');
+  let offset = 0;
   let before = '';
   tokens.forEach((token) => {
     if (token.kind !== 'plain' && token.kind !== 'function' && token.kind !== 'type') {
@@ -155,7 +158,10 @@ export const linkNames = (tokens: Token[], targets: ReadonlyMap<string, string>)
         const path = targets.get(match[0]);
         const behind = (before + token.text.slice(0, match.index)).slice(-3);
         const property = behind.endsWith('.') && !behind.endsWith('..');
-        if (path === undefined || property) continue;
+        const end = offset + match.index + match[0].length;
+        const key =
+          /^\s*:/.test(source.slice(end)) && /[{,]\s*$/.test(source.slice(0, offset + match.index));
+        if (path === undefined || property || key || behind.endsWith('#')) continue;
         if (match.index > from) push(result, token.kind, token.text.slice(from, match.index));
         result.push({ kind: token.kind, text: match[0], href: path });
         from = match.index + match[0].length;
@@ -163,6 +169,7 @@ export const linkNames = (tokens: Token[], targets: ReadonlyMap<string, string>)
       if (from < token.text.length) push(result, token.kind, token.text.slice(from));
     }
     before = (before + token.text).slice(-3);
+    offset += token.text.length;
   });
   return result;
 };
