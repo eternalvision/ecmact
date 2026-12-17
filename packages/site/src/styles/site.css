@@ -1226,6 +1226,7 @@ tr:last-child td {
 .page-simple {
   padding: 3rem 0 4rem;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.4rem;
 }
 
@@ -1459,40 +1460,93 @@ tr:last-child td {
   }
 }
 
+.page-simple h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+}
+
+/* A host page is a card: its head holds the title, the tags of its widgets and the pill, and the frame fills the rest (W10). */
 .host {
-  margin: 2.2rem 0;
+  margin: 0.6rem 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+  overflow: hidden;
 }
 
 .host-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 0.8rem 1.5rem;
-  margin-bottom: 0.8rem;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
 }
 
 .host-head > div {
   flex: 1 1 24rem;
   min-width: 0;
+  display: grid;
+  gap: 0.35rem;
 }
 
 .host-head h2 {
-  margin: 0 0 0.3rem;
+  font-size: 1.0625rem;
+  letter-spacing: -0.02em;
 }
 
 .host-head p {
   margin: 0;
+  font-size: 0.84rem;
+}
+
+.host-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
+}
+
+.host-tags code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.pill.sm {
+  padding: 7px 14px;
+  font-size: 13.5px;
 }
 
 .host-frame {
   display: block;
   width: 100%;
   height: 44rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border: 0;
   color-scheme: light;
   background: Canvas;
+}
+
+/* The embed snippet sits beside its heading and lead, one under the other on a narrow screen. */
+.embed {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin: 1.2rem 0;
+}
+
+.embed > div {
+  display: grid;
+  gap: 0.5rem;
+}
+
+@media (max-width: 760px) {
+  .embed {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 640px) {
