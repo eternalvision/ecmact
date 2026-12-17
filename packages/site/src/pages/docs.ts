@@ -34,7 +34,7 @@ const focusArticle = () => {
  * @returns The page.
  */
 export const docsPage = (router: Router, page: DocPage) => {
-  const { nodes, headings } = renderBlocks(page.blocks);
+  const { nodes, headings } = renderBlocks(page.blocks, `/docs/${page.slug}`);
   const m = text().docs;
   const { previous, next } = neighbours(page.slug, currentLocale());
 

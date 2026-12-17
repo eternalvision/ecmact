@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { highlight, type Language } from '@site/lib/highlight';
+import { highlight, linkNames, type Language } from '@site/lib/highlight';
 
 const kinds = (code: string, language: Language) =>
   highlight(code, language)
@@ -108,5 +108,71 @@ describe('highlight', () => {
   it('joins neighbours of the same kind and handles empty input', () => {
     expect(highlight('((', 'ts')).toEqual([{ kind: 'punctuation', text: '((' }]);
     expect(highlight('', 'ts')).toEqual([]);
+  });
+});
+
+describe('linkNames', () => {
+  const targets = new Map([
+    ['signal', '/docs/signals'],
+    ['tags', '/docs/components'],
+    ['HttpError', '/docs/http'],
+  ]);
+  const link = (code: string) =>
+    linkNames(highlight(code, 'ts'), targets).filter((token) => token.href !== undefined);
+
+  it('links the names of documented exports and keeps their token kind', () => {
+    expect(
+      link("import { signal, tags } from 'ecmact';\nconst n = signal(0);\nlet e: HttpError;"),
+    ).toEqual([
+      { kind: 'plain', text: 'signal', href: '/docs/signals' },
+      { kind: 'plain', text: 'tags', href: '/docs/components' },
+      { kind: 'function', text: 'signal', href: '/docs/signals' },
+      { kind: 'type', text: 'HttpError', href: '/docs/http' },
+    ]);
+  });
+
+  it('gives back the source when the tokens are joined', () => {
+    const code = "import { signal } from 'ecmact';\n// signal\nconst a = signal(1) + other.signal;";
+    expect(
+      linkNames(highlight(code, 'ts'), targets)
+        .map((token) => token.text)
+        .join(''),
+    ).toBe(code);
+  });
+
+  it('does not link a name inside a string or a comment', () => {
+    expect(link("const a = 'signal'; // signal\n/* tags */ const b = `tags`;")).toEqual([]);
+  });
+
+  it('does not link a name that no guide documents', () => {
+    expect(link('const value = other(1);')).toEqual([]);
+    expect(link('const signals = 1;')).toEqual([]);
+  });
+
+  it('does not link a property that has the name of an export', () => {
+    expect(link('list.signal(1); list?.tags; a.HttpError')).toEqual([]);
+  });
+
+  it('does not link a key of an object or a private field', () => {
+    expect(
+      link(
+        'fetch(u, { signal: s }); em.X({ css: 1, tags: 2 }); const { signal: s2 } = o; this.#tags',
+      ),
+    ).toEqual([]);
+    expect(link('const x = ok ? signal : tags; const y = { a, tags };').map((t) => t.text)).toEqual(
+      ['signal', 'tags', 'tags'],
+    );
+  });
+
+  it('links a name after a spread, which is not a property', () => {
+    expect(link('const all = [...tags, ...signal()];').map((token) => token.text)).toEqual([
+      'tags',
+      'signal',
+    ]);
+  });
+
+  it('does not merge a link into its neighbours', () => {
+    const tokens = linkNames(highlight('a signal b', 'ts'), targets);
+    expect(tokens.map((token) => token.text)).toEqual(['a ', 'signal', ' b']);
   });
 });
