@@ -86,7 +86,8 @@ export interface Messages {
     failedText: string;
     retry: string;
     heading: string;
-    lead: string;
+    leadBefore: string;
+    leadAfter: string;
   };
   /** The widget gallery. */
   widgets: {
@@ -278,7 +279,8 @@ const en: Messages = {
     failedText: 'Open it in a new tab, or try again.',
     retry: 'Try again',
     heading: 'Starter',
-    lead: 'The app that npm create ecmact@latest makes, running live.',
+    leadBefore: 'The app that ',
+    leadAfter: ' makes, running live.',
   },
   notFound: {
     title: 'Page not found',
@@ -695,7 +697,8 @@ const ru: Messages = {
     failedText: 'Откройте его в новой вкладке или повторите.',
     retry: 'Повторить',
     heading: 'Стартер',
-    lead: 'Приложение, которое создаёт npm create ecmact@latest, запущенное вживую.',
+    leadBefore: 'Приложение, которое создаёт ',
+    leadAfter: ', запущенное вживую.',
   },
   notFound: {
     title: 'Страница не найдена',

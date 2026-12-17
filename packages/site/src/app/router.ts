@@ -2,7 +2,7 @@ import { createRouter, type Route, type RouteContext, type Router } from 'ecmact
 import { docs, findDoc } from '@site/content/docs/index';
 import { atlasRoute } from '@site/demos/atlas';
 import { currentLocale } from '@site/lib/i18n';
-import { basePath } from '@site/lib/paths';
+import { basePath, starterRoute } from '@site/lib/paths';
 import { docsPage } from '@site/pages/docs';
 import { atlasPage, examples } from '@site/pages/examples';
 import { home } from '@site/pages/home';
@@ -88,7 +88,7 @@ export const siteRoutes = (router: () => Router): Route[] => {
     { path: '/examples', view: examplesView },
     atlasRoute(atlasView),
     { path: '/widgets', view: widgetsView },
-    { path: '/starter-preview', view: starterView },
+    { path: starterRoute, view: starterView },
     { path: '/docs', view: notFoundView, beforeEnter: firstDoc },
     { path: '/docs/:slug', view: docView },
   ];

@@ -226,6 +226,31 @@ for (const [name, engine] of [
         backAgain,
       );
 
+      // Escape with the focus inside the frame (the page behind never sees that key).
+      await page.goto(`${base}/docs/signals`);
+      if (width === '360') await page.locator('.site-header .menu').click();
+      await starter.click();
+      await dialog.waitFor({ state: 'visible' });
+      await page.waitForFunction(
+        () => document.querySelector('dialog.starter-dialog')?.dataset.state === 'loaded',
+        null,
+        { timeout: 5000 },
+      );
+      await page.frameLocator('dialog.starter-dialog iframe').locator('body').click();
+      await page.keyboard.press('Escape');
+      await dialog.waitFor({ state: 'hidden' });
+      await settle();
+      const afterFrameEsc = await page.evaluate(
+        () =>
+          document.activeElement?.getAttribute('aria-haspopup') ??
+          document.activeElement?.className,
+      );
+      check(
+        `${tag} Escape pressed inside the frame closes the dialog and gives the focus back (L03)`,
+        width === '360' ? afterFrameEsc.includes('menu') : afterFrameEsc === 'dialog',
+        afterFrameEsc,
+      );
+
       await page.goto(`${base}/starter-preview`);
       await page.waitForSelector('.preview-page iframe');
       const route = await page.evaluate(() => ({
@@ -264,7 +289,7 @@ for (const [name, engine] of [
       }
       await snap('route');
 
-      // The starter refused (L08).
+      // The starter refused (L08): the dialog says so, and still opens and closes.
       const refused = await context.newPage();
       await refused.route('**/ecmact/starter/**', (route) => route.abort());
       await refused.goto(`${base}/docs/signals`);
@@ -272,16 +297,89 @@ for (const [name, engine] of [
       await refused.locator('.nav a[aria-haspopup="dialog"]').click();
       const refusedDialog = refused.locator('dialog.starter-dialog');
       await refusedDialog.waitFor({ state: 'visible' });
-      await refused.waitForTimeout(500);
+      // Chromium answers with an error page at once; Firefox and WebKit say nothing, so the dialog waits 15 s.
+      const wait = name === 'chromium' ? 3000 : 20000;
+      const reached = await refused
+        .waitForFunction(
+          () => document.querySelector('dialog.starter-dialog')?.dataset.state === 'failed',
+          null,
+          { timeout: wait },
+        )
+        .then(
+          () => true,
+          () => false,
+        );
       report[`${tag}-refused-state`] = await refusedDialog.getAttribute('data-state');
+      check(
+        `${tag} a refused starter shows the failed state (L08)`,
+        reached,
+        report[`${tag}-refused-state`],
+      );
+      if (name === 'chromium')
+        await refused.screenshot({ path: join(out, `failed-${theme}-${width}.png`) });
       await refusedDialog.locator('.starter-close').click();
       await refusedDialog.waitFor({ state: 'hidden' });
       check(
-        `${tag} a refused starter: the dialog still opens and closes, its link works (L08)`,
+        `${tag} a refused starter: the dialog still closes, its link works (L08)`,
         (await refused.locator('a.starter-out').getAttribute('href')).includes('/starter/'),
       );
       await refused.close();
       await context.close();
+    }
+  }
+  if (name === 'chromium') {
+    // The Russian strings, and the loading state (the starter held back), for the captures of W14.
+    for (const theme of ['dark', 'light']) {
+      for (const [width, viewport] of Object.entries(sizes)) {
+        const tag = `${name} ${theme}-${width} ru`;
+        const context = await browser.newContext({
+          viewport,
+          colorScheme: 'dark',
+          reducedMotion: 'reduce',
+        });
+        await context.addInitScript((mode) => {
+          window.localStorage.setItem(
+            'ecmact-site-theme',
+            JSON.stringify({ state: { mode }, version: 0 }),
+          );
+        }, theme);
+        const page = await context.newPage();
+        await page.goto(`${base}/docs/signals?lang=ru`);
+        await page.waitForSelector('.site-header .bar');
+        await page.evaluate(() => document.fonts.ready);
+        if (width === '360') await page.locator('.site-header .menu').click();
+        await page.locator('.nav a[aria-haspopup="dialog"]').click();
+        const dialog = page.locator('dialog.starter-dialog');
+        await dialog.waitFor({ state: 'visible' });
+        await page.waitForFunction(
+          () => document.querySelector('dialog.starter-dialog')?.dataset.state === 'loaded',
+          null,
+          { timeout: 5000 },
+        );
+        const head = await dialog.evaluate((el) => {
+          const bar = el.querySelector('.starter-head');
+          return {
+            text: [...bar.children].map((x) => x.textContent.trim()),
+            height: bar.offsetHeight,
+            overflow: bar.scrollWidth - bar.clientWidth,
+          };
+        });
+        report[`${tag}-head`] = head;
+        check(`${tag} the header row of the dialog fits`, head.overflow <= 0, JSON.stringify(head));
+        await page.screenshot({ path: join(out, `dialog-ru-${theme}-${width}.png`) });
+        const held = await context.newPage();
+        await held.route('**/ecmact/starter/**', () => new Promise(() => {}));
+        await held.goto(`${base}/docs/signals`);
+        if (width === '360') await held.locator('.site-header .menu').click();
+        await held.locator('.nav a[aria-haspopup="dialog"]').click();
+        await held.locator('dialog.starter-dialog').waitFor({ state: 'visible' });
+        check(
+          `${tag} the held starter shows Loading`,
+          (await held.locator('dialog.starter-dialog').getAttribute('data-state')) === 'loading',
+        );
+        await held.screenshot({ path: join(out, `loading-${theme}-${width}.png`) });
+        await context.close();
+      }
     }
   }
   await browser.close();

@@ -2,8 +2,20 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { disposeRouters, holdFrames, makeRouter, resetLocale, useLocale } from '@tests/helpers';
-import { external, Header } from '@site/ui/header';
+import { Header } from '@site/ui/header';
 import { openStarter, starterAddress, StarterLink } from '@site/ui/starterDialog';
+
+/** Makes the page in a frame readable, as a page of this site is, or not, as an error page is. */
+const answer = (target: HTMLIFrameElement, readable: boolean) => {
+  Object.defineProperty(target, 'contentDocument', {
+    value: readable ? document : null,
+    configurable: true,
+  });
+  Object.defineProperty(target, 'contentWindow', {
+    value: readable ? window : null,
+    configurable: true,
+  });
+};
 
 const dialog = () => document.querySelector<HTMLDialogElement>('dialog.starter-dialog');
 let asked: ReturnType<typeof holdFrames>;
@@ -109,7 +121,7 @@ describe('openStarter, the dialog (L02)', () => {
     const close = root.querySelector('button.starter-close')!;
     expect(close.textContent).toContain('Close');
     const out = root.querySelector('a.starter-out')!;
-    expect(out.getAttribute('href')).toBe(external.starter);
+    expect(out.getAttribute('href')).toBe('/ecmact/starter/');
     expect(out.getAttribute('target')).toBe('_blank');
     expect(out.getAttribute('rel')).toBe('noreferrer');
     expect(out.textContent).toContain('Open in a new tab');
@@ -166,28 +178,97 @@ describe('openStarter, the frame (L04)', () => {
     openStarter(opener());
     expect(dialog()!.dataset.state).toBe('loading');
     expect(dialog()!.querySelector('.starter-status')?.textContent).toContain('Loading');
+    answer(frame()!, true);
     frame()!.dispatchEvent(new Event('load'));
     expect(dialog()!.dataset.state).toBe('loaded');
+  });
+
+  it('counts a readable page with no window as loaded, and listens to nothing', () => {
+    openStarter(opener());
+    Object.defineProperty(frame()!, 'contentDocument', { value: document, configurable: true });
+    Object.defineProperty(frame()!, 'contentWindow', { value: null, configurable: true });
+    frame()!.dispatchEvent(new Event('load'));
+    expect(dialog()!.dataset.state).toBe('loaded');
+  });
+
+  it('is requested once across a change of language, which writes the texts again and keeps the frame', async () => {
+    openStarter(opener());
+    const first = frame();
+    dialog()!.close();
+    await useLocale('ru');
+    openStarter(opener());
+    expect(frame()).toBe(first);
+    expect(asked).toHaveBeenCalledTimes(1);
+    expect(document.querySelectorAll('dialog.starter-dialog')).toHaveLength(1);
+    await resetLocale();
   });
 });
 
 describe('openStarter, a frame that cannot load (L08)', () => {
-  it('says so and offers to try again, and the dialog still closes and its link works', () => {
-    const opener = document.body.appendChild(document.createElement('button'));
-    openStarter(opener);
-    frame()!.dispatchEvent(new Event('error'));
-    const root = dialog()!;
-    expect(root.dataset.state).toBe('failed');
-    expect(root.querySelector('.starter-failed h3')?.textContent).toBe('The starter did not load');
-    expect(root.querySelector('a.starter-out')?.getAttribute('href')).toBe(external.starter);
-    const retry = root.querySelector<HTMLButtonElement>('.starter-failed button')!;
-    expect(retry.textContent).toBe('Try again');
-    retry.click();
-    expect(root.dataset.state).toBe('loading');
-    expect(asked.mock.calls).toEqual([['/ecmact/starter/'], ['/ecmact/starter/']]);
-    root.querySelector<HTMLButtonElement>('button.starter-close')!.click();
-    expect(root.open).toBe(false);
+  const failures: [string, () => void][] = [
+    ['fires error', () => frame()!.dispatchEvent(new Event('error'))],
+    [
+      'answers with a page that cannot be read (the error page of Chromium)',
+      () => {
+        answer(frame()!, false);
+        frame()!.dispatchEvent(new Event('load'));
+      },
+    ],
+    [
+      'does not answer in time (Firefox and WebKit fire nothing)',
+      () => {
+        vi.advanceTimersByTime(15000);
+      },
+    ],
+    [
+      'throws when its page is read',
+      () => {
+        Object.defineProperty(frame()!, 'contentDocument', {
+          get: () => {
+            throw new Error('cross-origin');
+          },
+          configurable: true,
+        });
+        frame()!.dispatchEvent(new Event('load'));
+      },
+    ],
+  ];
+
+  it('does not call a slow frame failed before the time is up, and not once it has loaded', () => {
+    vi.useFakeTimers();
+    openStarter(document.body.appendChild(document.createElement('button')));
+    vi.advanceTimersByTime(14000);
+    expect(dialog()!.dataset.state).toBe('loading');
+    answer(frame()!, true);
+    frame()!.dispatchEvent(new Event('load'));
+    vi.advanceTimersByTime(60000);
+    expect(dialog()!.dataset.state).toBe('loaded');
+    vi.useRealTimers();
   });
+
+  it.each(failures)(
+    'says so when the frame %s, and offers to try again, with the dialog and its link still working',
+    (_name, fail) => {
+      vi.useFakeTimers();
+      const opener = document.body.appendChild(document.createElement('button'));
+      openStarter(opener);
+      fail();
+      vi.useRealTimers();
+      const root = dialog()!;
+      expect(root.dataset.state).toBe('failed');
+      expect(root.querySelector('.starter-failed h3')?.textContent).toBe(
+        'The starter did not load',
+      );
+      expect(root.querySelector('a.starter-out')?.getAttribute('href')).toBe('/ecmact/starter/');
+      const retry = root.querySelector<HTMLButtonElement>('.starter-failed button')!;
+      expect(retry.textContent).toBe('Try again');
+      retry.click();
+      expect(root.dataset.state).toBe('loading');
+      expect(asked.mock.calls).toEqual([['/ecmact/starter/'], ['/ecmact/starter/']]);
+      root.querySelector<HTMLButtonElement>('button.starter-close')!.click();
+      expect(root.open).toBe(false);
+    },
+  );
 });
 
 describe('openStarter, closing (L03)', () => {
@@ -200,11 +281,24 @@ describe('openStarter, closing (L03)', () => {
     expect(document.activeElement).toBe(opener);
   });
 
-  it('gives the focus back on Escape too, which closes a native dialog', () => {
+  it('gives the focus back whenever the dialog closes, by Escape or any other way', () => {
     const opener = document.body.appendChild(document.createElement('button'));
     vi.spyOn(opener, 'getClientRects').mockReturnValue([{}] as unknown as DOMRectList);
     openStarter(opener);
     dialog()!.dispatchEvent(new Event('close'));
+    expect(document.activeElement).toBe(opener);
+  });
+
+  it('closes on Escape pressed inside the frame, where the key never reaches the page (L03)', () => {
+    const opener = document.body.appendChild(document.createElement('button'));
+    vi.spyOn(opener, 'getClientRects').mockReturnValue([{}] as unknown as DOMRectList);
+    openStarter(opener);
+    answer(frame()!, true);
+    frame()!.dispatchEvent(new Event('load'));
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'a' }));
+    expect(dialog()!.open).toBe(true);
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    expect(dialog()!.open).toBe(false);
     expect(document.activeElement).toBe(opener);
   });
 
@@ -282,7 +376,9 @@ describe('the calm dialog (M06, L08)', () => {
   });
 
   it('fills the window at 360 px, and keeps the page behind it from scrolling', () => {
-    expect(sheet).toMatch(/@media \(max-width: 600px\)[\s\S]*?\.starter-dialog/);
+    expect(sheet).toMatch(
+      /@media \(max-width: 600px\) \{\s*\.starter-dialog \{[^}]*width: 100%;[^}]*height: 100%/,
+    );
     expect(sheet).toMatch(/:has\(\.starter-dialog\[open\]\)\s*\{[^}]*overflow:\s*hidden/);
   });
 });
