@@ -1476,9 +1476,25 @@ tr:last-child td {
   }
 }
 
-.page-simple h2 {
+.widgets-page > h2,
+.embed h2 {
   font-size: 1.5rem;
   letter-spacing: -0.03em;
+}
+
+/* The reference of a widget: its tag, what it is, then its table (W10). */
+.widget-reference {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1.4rem;
+}
+
+.widget-reference table {
+  font-size: 0.84rem;
+}
+
+.widget-reference td code {
+  white-space: nowrap;
 }
 
 /* A host page is a card: its head holds the title, the tags of its widgets and the pill, and the frame fills the rest (W10). */
@@ -1548,7 +1564,7 @@ tr:last-child td {
 /* The embed snippet sits beside its heading and lead, one under the other on a narrow screen. */
 .embed {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   gap: 20px;
   align-items: start;
   margin: 1.2rem 0;

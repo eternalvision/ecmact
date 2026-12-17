@@ -55,36 +55,38 @@ for (const [name, engine] of [
 ]) {
   const browser = await engine.launch();
   for (const theme of ['dark', 'light']) {
-    for (const [width, viewport] of Object.entries(sizes)) {
-      const tag = `${theme}-${width}`;
-      const context = await browser.newContext({
-        viewport,
-        colorScheme: theme,
-        reducedMotion: 'reduce',
-      });
-      await context.addInitScript((mode) => {
-        window.localStorage.setItem(
-          'ecmact-site-theme',
-          JSON.stringify({ state: { mode }, version: 0 }),
+    for (const lang of ['en', 'ru']) {
+      for (const [width, viewport] of Object.entries(sizes)) {
+        const tag = `${theme}-${width}${lang === 'ru' ? '-ru' : ''}`;
+        const context = await browser.newContext({
+          viewport,
+          colorScheme: theme,
+          reducedMotion: 'reduce',
+        });
+        await context.addInitScript((mode) => {
+          window.localStorage.setItem(
+            'ecmact-site-theme',
+            JSON.stringify({ state: { mode }, version: 0 }),
+          );
+        }, theme);
+        const page = await context.newPage();
+        await page.goto(`${base}/widgets${lang === 'ru' ? '?lang=ru' : ''}`);
+        await page.waitForSelector('.host-frame');
+        await page.evaluate(() => document.fonts.ready);
+        if (name === 'chromium') {
+          await page.screenshot({ path: join(out, `page-${tag}.png`) });
+          await page.locator('.embed').scrollIntoViewIfNeeded();
+          await page.screenshot({ path: join(out, `embed-${tag}.png`) });
+          await page.locator('.widget-reference').first().scrollIntoViewIfNeeded();
+          await page.screenshot({ path: join(out, `reference-${tag}.png`) });
+        }
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
         );
-      }, theme);
-      const page = await context.newPage();
-      await page.goto(`${base}/widgets`);
-      await page.waitForSelector('.host-frame');
-      await page.evaluate(() => document.fonts.ready);
-      if (name === 'chromium') {
-        await page.screenshot({ path: join(out, `page-${tag}.png`) });
-        await page.locator('.embed').scrollIntoViewIfNeeded();
-        await page.screenshot({ path: join(out, `embed-${tag}.png`) });
-        await page.locator('.widget-reference').first().scrollIntoViewIfNeeded();
-        await page.screenshot({ path: join(out, `reference-${tag}.png`) });
+        report[`${name}-${tag}-overflow`] = overflow;
+        check(`${name} ${tag} no sideways overflow`, overflow <= 0, String(overflow));
+        await context.close();
       }
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      );
-      report[`${name}-${tag}-overflow`] = overflow;
-      check(`${name} ${tag} no sideways overflow`, overflow <= 0, String(overflow));
-      await context.close();
     }
   }
   for (const hash of ['price-calculator', 'print-quote']) {
@@ -93,6 +95,15 @@ for (const [name, engine] of [
     await page.goto(`${base}/widgets#${hash}`);
     await page.waitForSelector('.host-frame');
     await page.waitForTimeout(3500);
+    const heights = await page.evaluate(() =>
+      [...document.querySelectorAll('.host-frame')].map((frame) => frame.offsetHeight),
+    );
+    report[`${name}-frames-${hash}`] = heights;
+    check(
+      `${name} #${hash} the frames grew`,
+      heights.some((height) => height !== 704),
+      heights.join(','),
+    );
     const top = await page.evaluate((id) => {
       const target = document.getElementById(id);
       return target ? Math.round(target.getBoundingClientRect().top) : null;

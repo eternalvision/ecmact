@@ -90,7 +90,7 @@ export const widgetsPage = () => {
   const m = text().widgets;
   return main(
     {
-      class: 'wrap page-simple',
+      class: 'wrap page-simple widgets-page',
       /**
        * Scrolls to the section that the address names, once the page is in place, and keeps it in view.
        *
@@ -113,7 +113,7 @@ export const widgetsPage = () => {
             h2(copy.title),
             p(
               { class: 'host-tags' },
-              host.widgets.map((tag) => tags.code(`<${tag}>`)),
+              host.widgets.flatMap((tag, index) => [index > 0 && ' ', tags.code(`<${tag}>`)]),
             ),
             p({ class: 'muted' }, copy.text),
           ),
