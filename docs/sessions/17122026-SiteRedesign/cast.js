@@ -1,25 +1,19 @@
 // Cast panel light for the redesign sheets (sketch, not site code).
 // A molten band rises from the bottom of the panel on simplex noise. The pointer
-// moves the field itself: it leaves a wake of up to sixteen points, and each point
-// drags the noise along the pointer's motion and twists it around itself while it
-// fades, so the molten edge bends, swirls and settles behind the cursor; hot
-// threads are drawn out where the wake is strong. A soft light sits under the
-// pointer. Above the bottom quarter (where the copy sits) the composited colour
-// is held under a luminance ceiling, so the lead #d8c9b4 keeps 4.5:1 (A01).
-// Plain WebGL 1, no dependency. Without WebGL or with a lost context the CSS
-// blobs show; reduced motion and the pause control (M09) give one still frame
-// with no wake and the light at rest; nothing is drawn off screen (M05); on a
-// device without a fine pointer the light stays at rest (M02).
-
-const TRAIL = 16;
+// touches the field lightly: near it the band's edge lifts a little towards the
+// cursor and leans a little with the motion, then settles; a soft light sits
+// under the pointer. No wake, no swirl. Above the bottom fifth (where the copy
+// sits) the composited colour is held under a luminance ceiling, so the lead
+// #d8c9b4 keeps 4.5:1 (A01, not measured). Plain WebGL 1, no dependency. Without
+// WebGL or with a lost context the CSS blobs show; reduced motion and the pause
+// control (M09) give one still frame with the light at rest; nothing is drawn off
+// screen (M05); on a device without a fine pointer the light stays at rest (M02).
 
 const vert = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
 
 const frag = `precision highp float;
-#define TRAIL ${TRAIL}
 uniform float uTime; uniform vec2 uRes; uniform vec2 uMouse; uniform float uHover;
-uniform vec4 uTrail[TRAIL]; // xy position in uv, zw velocity in uv per second
-uniform float uLife[TRAIL]; // 1 when made, 0 when gone
+uniform vec2 uVel; // eased pointer velocity in uv per second
 uniform vec3 uDeep; uniform vec3 uMid; uniform vec3 uHot; uniform vec3 uGlow; uniform vec3 uBase;
 
 vec3 perm(vec3 x){ return mod(((x * 34.0) + 1.0) * x, 289.0); }
@@ -44,42 +38,25 @@ void main(){
   float aspect = uRes.x / uRes.y;
   float t = uTime;
 
-  // the wake of the pointer bends the field
-  vec2 warp = vec2(0.0);
-  float stir = 0.0;
-  for (int i = 0; i < TRAIL; i++) {
-    float life = uLife[i];
-    if (life <= 0.0) continue;
-    vec2 d = (uv - uTrail[i].xy) * vec2(aspect, 1.0);
-    float r = 0.07 + 0.18 * (1.0 - life);            // a point spreads as it fades
-    float g = exp(-dot(d, d) / (r * r)) * life;
-    vec2 vel = uTrail[i].zw;
-    warp -= vel * g * 0.1;                             // drag the field with the motion
-    warp += vec2(-d.y, d.x) * g * length(vel) * 1.1;   // and twist it around the point
-    stir += g * min(length(vel), 3.0);
-  }
-  vec2 q = uv + warp;
+  // the pointer touches the field: a small lift of the edge and a lean with the motion
+  vec2 m = (uv - uMouse / uRes) * vec2(aspect, 1.0);
+  float near = exp(-dot(m, m) / 0.045) * uHover;
+  vec2 q = uv - uVel * near * 0.02;
 
   // molten band
   vec3 ramp = q.x < 0.5 ? mix(uDeep, uMid, q.x * 2.0) : mix(uMid, uDeep, (q.x - 0.5) * 2.0);
   float edge = exp(snoise(vec2(q.x * 1.8 + t * 0.07, t * 0.18)) * 0.45);
-  float h = (1.0 - q.y) * 3.2 - edge + 0.1;
+  float h = (1.0 - q.y) * 3.2 - edge + 0.1 + near * 0.35;
   float band = smoothstep(0.05, 0.9, h * 0.62) * 0.82;
   float vein = pow(max(0.0, 1.0 - abs(h * 0.62 - 0.42) * 5.0), 3.0)
              * (0.6 + 0.4 * snoise(vec2(q.x * 6.0 - t * 0.2, q.y * 4.0 + t * 0.3)));
-  vec3 col = ramp * band + uHot * vein * (0.3 + 0.6 * min(stir, 1.0));
+  vec3 col = ramp * band + uHot * vein * (0.3 + 0.15 * near);
   float alpha = max(band, vein * 0.45);
 
-  // hot threads drawn out where the wake is strong
-  float thread = smoothstep(0.5, 1.0, snoise(q * vec2(9.0, 5.0) + t * 0.4)) * min(stir, 1.2);
-  col += uHot * thread * 0.6;
-  alpha = max(alpha, thread * 0.55);
-
   // soft light under the pointer
-  vec2 m = (uv - uMouse / uRes) * vec2(aspect, 1.0);
-  float glow = smoothstep(0.5, 0.0, length(m)) * (0.25 + 0.55 * uHover);
-  col = mix(col, uGlow, glow * 0.45);
-  alpha = max(alpha, glow * 0.42);
+  float glow = smoothstep(0.5, 0.0, length(m)) * (0.2 + 0.4 * uHover);
+  col = mix(col, uGlow, glow * 0.3);
+  alpha = max(alpha, glow * 0.35);
 
   // luminance ceiling behind the copy: composite over the panel base, then scale down
   vec3 comp = col + (1.0 - alpha) * uBase;
@@ -168,8 +145,8 @@ const attach = (panel) => {
   let pos = restUv.slice();
   let hover = 0;
   let hoverTarget = 0;
-  const trail = Array.from({ length: TRAIL }, () => ({ x: 0, y: 0, vx: 0, vy: 0, life: 0 }));
-  let head = 0;
+  let vel = [0, 0];
+  let velTarget = [0, 0];
   let lastPt = null;
   let paused = false;
   const still = () => reduced.matches || paused;
@@ -181,16 +158,8 @@ const attach = (panel) => {
     const now = performance.now();
     if (lastPt) {
       const dt = Math.max((now - lastPt.t) / 1000, 1 / 240);
-      if (Math.hypot(p[0] - lastPt.x, p[1] - lastPt.y) < 0.012) return; // keep points about 1% apart
-      const clamp = (v) => Math.max(-4, Math.min(4, v));
-      trail[head] = {
-        x: p[0],
-        y: p[1],
-        vx: clamp((p[0] - lastPt.x) / dt),
-        vy: clamp((p[1] - lastPt.y) / dt),
-        life: 1,
-      };
-      head = (head + 1) % TRAIL;
+      const clamp = (v) => Math.max(-2, Math.min(2, v));
+      velTarget = [clamp((p[0] - lastPt.x) / dt), clamp((p[1] - lastPt.y) / dt)];
     }
     lastPt = { x: p[0], y: p[1], t: now };
     kick();
@@ -198,6 +167,7 @@ const attach = (panel) => {
   panel.addEventListener('pointerleave', () => {
     target = restUv.slice();
     hoverTarget = 0;
+    velTarget = [0, 0];
     lastPt = null;
   });
 
@@ -210,26 +180,20 @@ const attach = (panel) => {
       target = restUv.slice();
       pos = restUv.slice();
       hover = hoverTarget = 0;
+      vel = velTarget = [0, 0];
     }
     kick();
   });
   reduced.addEventListener('change', () => kick());
 
-  const trailBuf = new Float32Array(TRAIL * 4);
-  const lifeBuf = new Float32Array(TRAIL);
   let clock = 0;
   let last = 0;
   let raf = 0;
   const draw = () => {
-    trail.forEach((pt, i) => {
-      trailBuf.set([pt.x, pt.y, pt.vx, pt.vy], i * 4);
-      lifeBuf[i] = pt.life;
-    });
     gl.uniform1f(u('uTime'), clock);
     gl.uniform2f(u('uMouse'), pos[0] * canvas.width, pos[1] * canvas.height);
     gl.uniform1f(u('uHover'), hover);
-    gl.uniform4fv(u('uTrail'), trailBuf);
-    gl.uniform1fv(u('uLife'), lifeBuf);
+    gl.uniform2f(u('uVel'), vel[0], vel[1]);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -240,8 +204,7 @@ const attach = (panel) => {
     const dt = last ? Math.min(now - last, 50) / 1000 : 0;
     last = now;
     if (still()) {
-      // one still frame: no wake, light at rest
-      trail.forEach((pt) => (pt.life = 0));
+      // one still frame, light at rest
       draw();
       last = 0;
       return;
@@ -250,7 +213,9 @@ const attach = (panel) => {
     const k = 1 - Math.pow(0.004, dt);
     pos = [pos[0] + (target[0] - pos[0]) * k, pos[1] + (target[1] - pos[1]) * k];
     hover += (hoverTarget - hover) * k;
-    trail.forEach((pt) => (pt.life = Math.max(0, pt.life - dt / 1.4))); // a point lives 1.4 s
+    velTarget = velTarget.map((v) => v * Math.pow(0.02, dt)); // the lean fades when the pointer stops
+    const kv = 1 - Math.pow(0.05, dt);
+    vel = [vel[0] + (velTarget[0] - vel[0]) * kv, vel[1] + (velTarget[1] - vel[1]) * kv];
     draw();
     raf = requestAnimationFrame(frame);
   };
