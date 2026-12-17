@@ -6,8 +6,8 @@ import { currentLocale } from '@site/lib/i18n';
 
 const { details, div, li, nav, strong, summary, ul } = tags;
 
-/** The width from which the topics stay open, as in the stylesheet. */
-const wide = '(min-width: 861px)';
+/** The width from which the topics stay open: the exact complement of the `max-width: 860px` rules of the stylesheet. */
+export const topicsWide = '(width > 860px)';
 
 /**
  * The navigation of the documentation: every page, by group, as lists under the title of the group. The router
@@ -33,7 +33,7 @@ export const Sidebar = (router: Router) => {
          * @param element - The details element.
          */
         ref: (element: HTMLDetailsElement) => {
-          openWhen(element, wide);
+          openWhen(element, topicsWide);
         },
       },
       summary(current ? `${m.topics}: ${current.title}` : m.topics),

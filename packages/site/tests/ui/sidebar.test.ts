@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { docs, groups } from '@site/content/docs/index';
 import { disposeRouters, makeRouter, resetLocale, useLocale } from '@tests/helpers';
-import { Sidebar } from '@site/ui/sidebar';
+import { Sidebar, topicsWide } from '@site/ui/sidebar';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -50,7 +50,10 @@ const stubWidth = (matches: boolean) => {
     addEventListener: (_type: string, listener: () => void) => listeners.add(listener),
     removeEventListener: (_type: string, listener: () => void) => listeners.delete(listener),
   };
-  vi.stubGlobal('matchMedia', () => query);
+  vi.stubGlobal('matchMedia', (text: string) => {
+    if (text !== topicsWide) throw new Error(`unexpected query ${text}`);
+    return query;
+  });
   return {
     listeners,
     set: (value: boolean) => {

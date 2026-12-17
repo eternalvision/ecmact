@@ -7,6 +7,8 @@ import { findDemo } from '@site/demos/index';
 import { docsPage } from '@site/pages/docs';
 import { disposeRouters, makeRouter, resetLocale, useLocale } from '@tests/helpers';
 import { baseline } from '@tests/pages/docAnchors';
+import { topicsWide } from '@site/ui/sidebar';
+import { sectionsWide } from '@site/ui/toc';
 
 afterEach(() => {
   vi.useRealTimers();
@@ -241,6 +243,22 @@ describe('the addresses of the Russian headings in English', () => {
   });
 });
 
+describe('the skip link to the sections', () => {
+  it('opens the closed list of sections, so the next Tab reaches its links', () => {
+    vi.stubGlobal('matchMedia', () => ({
+      matches: false,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    }));
+    const { page } = open('routing');
+    const box = page.querySelector<HTMLDetailsElement>('.toc-box')!;
+    expect(box.open).toBe(false);
+    page.querySelector<HTMLElement>('#docs-toc')!.focus();
+    expect(box.open).toBe(true);
+    vi.unstubAllGlobals();
+  });
+});
+
 describe('the layout of a guide (G01 to G05, G09)', () => {
   const root = resolve(import.meta.dirname, '../..');
   const sheet = readFileSync(resolve(root, 'src/styles/site.css'), 'utf8').replace(
@@ -288,6 +306,23 @@ describe('the layout of a guide (G01 to G05, G09)', () => {
     expect(sheet).toMatch(
       /@media \(max-width: 860px\) \{\s*\.docs \{\s*grid-template-columns: minmax\(0, 1fr\)/,
     );
+  });
+
+  it('uses in the script the exact complement of the breakpoints of the stylesheet', () => {
+    expect(topicsWide).toBe('(width > 860px)');
+    expect(sectionsWide).toBe('(width > 1099px)');
+    expect(sheet).toContain('@media (max-width: 860px) {\n  .docs {');
+    expect(sheet).toContain('@media (max-width: 1099px) {\n  .docs {');
+  });
+
+  it('leaves the sections after the article in the layout, as they are in the page (G05)', () => {
+    const narrow = sheet.slice(
+      sheet.indexOf('@media (max-width: 1099px)'),
+      sheet.indexOf('@media (max-width: 860px) {\n  .docs'),
+    );
+    expect(narrow).not.toMatch(/\.toc \{[^}]*grid-row/);
+    expect(narrow).not.toMatch(/\.docs > article \{[^}]*grid-row/);
+    expect(sheet).toContain('.toc {\n  font-size: 0.8125rem;');
   });
 
   it('paints callouts in patina and bronze (G09)', () => {

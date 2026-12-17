@@ -212,6 +212,70 @@ for (const [name, engine] of [
       await context.close();
     }
   }
+  // G03 on every guide at 1280: top, bottom, and up again
+  {
+    const { page, context } = await open(browser, 'dark', sizes[1280], '/docs/signals');
+    const bad = [];
+    for (const slug of slugs) {
+      await page.goto(`${base}/docs/${slug}`);
+      await page.waitForSelector('.docs article h1');
+      const links = await page.evaluate(() =>
+        [...document.querySelectorAll('.toc a')].map((a) => a.getAttribute('href')),
+      );
+      if (links.length < 2) continue;
+      const mark = () =>
+        page.evaluate(async () => {
+          await new Promise((resolve) => setTimeout(resolve, 250));
+          return (
+            document.querySelector('.toc a[aria-current="location"]')?.getAttribute('href') ?? null
+          );
+        });
+      if ((await mark()) !== links[0]) bad.push(`${slug}:top`);
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      if ((await mark()) !== links.at(-1)) bad.push(`${slug}:bottom`);
+      await page.evaluate(
+        (id) => document.getElementById(id).scrollIntoView({ behavior: 'instant' }),
+        links[1].slice(1),
+      );
+      const middle = await mark();
+      if (middle !== links[1] && middle !== links[2]) bad.push(`${slug}:up(${middle})`);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      if ((await mark()) !== links[0]) bad.push(`${slug}:top-again`);
+    }
+    check(
+      `${name} 1280 the section mark is right on every guide (top, bottom, up)`,
+      bad.length === 0,
+      bad.join(' '),
+    );
+    await page.goto(`${base}/docs/signals`);
+    await page.waitForSelector('.docs article h1');
+    await page.click('.toc-box > summary');
+    check(
+      `${name} 1280 a click on the sections title keeps the list open`,
+      await page.evaluate(() => document.querySelector('.toc-box').open),
+    );
+    await context.close();
+  }
+  // G05: skip link, then Tab, at 1000
+  {
+    const { page, context } = await open(browser, 'dark', sizes[1000], '/docs/signals');
+    await page.focus('.skip-link[href="#docs-toc"]');
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Tab');
+    const inside = await page.evaluate(() => !!document.activeElement?.closest('.toc'));
+    check(`${name} 1000 skip link then Tab reaches a link of the sections`, inside);
+    const order = await page.evaluate(() => {
+      const toc = document.querySelector('.toc').getBoundingClientRect().top;
+      const article = document.querySelector('.docs > article').getBoundingClientRect().top;
+      return { toc, article };
+    });
+    check(
+      `${name} 1000 the sections follow the article in the layout as in the page`,
+      order.toc > order.article,
+      JSON.stringify(order),
+    );
+    await context.close();
+  }
   // both languages, all guides, 360 px
   const { page, context } = await open(browser, 'light', sizes[360], '/docs/signals');
   for (const lang of ['en', 'ru']) {

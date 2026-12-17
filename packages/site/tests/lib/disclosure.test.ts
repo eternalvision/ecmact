@@ -42,6 +42,19 @@ const make = () => {
 };
 
 describe('openWhen', () => {
+  it('keeps the details open when the summary is clicked while the query matches, and lets it toggle otherwise', () => {
+    const width = stubWidth(true);
+    const element = make();
+    openWhen(element, '(width > 1099px)');
+    const click = new MouseEvent('click', { cancelable: true, bubbles: true });
+    element.querySelector('summary')!.dispatchEvent(click);
+    expect(click.defaultPrevented).toBe(true);
+    width.set(false);
+    const second = new MouseEvent('click', { cancelable: true, bubbles: true });
+    element.querySelector('summary')!.dispatchEvent(second);
+    expect(second.defaultPrevented).toBe(false);
+  });
+
   it('opens the details while the query matches and takes the summary out of the tab order', () => {
     stubWidth(true);
     const element = make();

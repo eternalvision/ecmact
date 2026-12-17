@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Toc, tocId } from '@site/ui/toc';
+import { afterEach, describe, expect, it, vi, type Mock } from 'vitest';
+import { Toc, sectionsWide, tocId } from '@site/ui/toc';
 
 const headings = [
   { id: 'a', text: 'A', level: 2 as const },
@@ -7,55 +7,83 @@ const headings = [
   { id: 'c', text: 'C', level: 2 as const },
 ];
 
-type Callback = (entries: Partial<IntersectionObserverEntry>[]) => void;
+interface Observed {
+  callback: (entries: Partial<IntersectionObserverEntry>[]) => void;
+  options: unknown;
+  targets: Element[];
+  disconnect: Mock<() => void>;
+}
 
 /**
- * Replaces IntersectionObserver with one the test drives.
+ * Replaces IntersectionObserver with one the test drives, and gives the headings the positions the test sets.
  *
- * @returns The observer that was made, and a function that reports what is in view.
+ * @returns The observers that were made, and functions that scroll and report.
  */
 const stubObserver = () => {
-  const seen = {
-    callback: undefined as Callback | undefined,
-    observed: [] as Element[],
-    options: undefined as unknown,
-  };
-  const disconnect = vi.fn();
+  const made: Observed[] = [];
   vi.stubGlobal(
     'IntersectionObserver',
     class {
-      constructor(callback: Callback, options: unknown) {
-        seen.callback = callback;
-        seen.options = options;
+      entry: Observed;
+      constructor(callback: Observed['callback'], options: unknown) {
+        this.entry = { callback, options, targets: [], disconnect: vi.fn<() => void>() };
+        made.push(this.entry);
       }
-      observe = (target: Element) => seen.observed.push(target);
-      disconnect = disconnect;
+      observe = (target: Element) => this.entry.targets.push(target);
+      disconnect = () => this.entry.disconnect();
     },
   );
+  vi.stubGlobal('innerHeight', 1000);
+  const tops: Record<string, number> = {};
+  /**
+   * Sets where the headings are, from the top of the window.
+   *
+   * @param next - The top of each heading by id.
+   */
+  const place = (next: Record<string, number>) => {
+    Object.assign(tops, next);
+    headings.forEach(({ id }) => {
+      const element = document.getElementById(id);
+      if (element) element.getBoundingClientRect = () => ({ top: tops[id] ?? 5000 }) as DOMRect;
+    });
+  };
   return {
-    seen,
-    disconnect,
-    report: (...entries: [string, boolean][]) =>
-      seen.callback?.(
-        entries.map(([id, isIntersecting]) => ({
-          target: document.getElementById(id) as Element,
-          isIntersecting,
-        })),
-      ),
+    made,
+    place,
+    /** The observer of the headings. */
+    get headings() {
+      return made[0]!;
+    },
+    /** The observer of the end of the article. */
+    get end() {
+      return made[1]!;
+    },
   };
 };
 
 /**
- * Puts the headings of the test in the page, then the table of contents, and lets the observer start.
+ * Puts an article with the headings in the page, then the table of contents, and lets the observers start.
  *
+ * @param place - Where the headings are when the observers start.
+ * @param observer - The stubbed observers.
  * @returns The table of contents.
  */
-const mountToc = async () => {
+const mountToc = async (
+  place?: Record<string, number>,
+  observer?: ReturnType<typeof stubObserver>,
+) => {
+  const docs = document.createElement('main');
+  docs.className = 'docs';
+  const article = document.createElement('article');
+  docs.append(article);
+  document.body.append(docs);
   headings.forEach(({ id }) => {
     const heading = document.createElement('h2');
     heading.id = id;
-    document.body.append(heading);
+    article.append(heading);
   });
+  article.append(document.createElement('p'));
+  if (place) observer?.place(place);
   const toc = Toc(headings);
   document.body.append(toc);
   await vi.advanceTimersByTimeAsync(0);
@@ -99,7 +127,7 @@ describe('Toc', () => {
 
   it('is open from 1100 px and closed below it', () => {
     vi.stubGlobal('matchMedia', (query: string) => ({
-      matches: query === '(min-width: 1100px)',
+      matches: query === sectionsWide,
       addEventListener: () => undefined,
       removeEventListener: () => undefined,
     }));
@@ -113,27 +141,59 @@ describe('Toc', () => {
   });
 });
 
-describe('Toc marks the section in view', () => {
-  it('marks the first heading in view and moves the mark as the page scrolls', async () => {
+describe('Toc marks the section being read', () => {
+  /**
+   * Mounts with the stub in place.
+   *
+   * @param place - Where the headings are at the start.
+   * @returns The observers and the list.
+   */
+  const start = async (place: Record<string, number>) => {
     vi.useFakeTimers();
     const observer = stubObserver();
-    const toc = await mountToc();
-    expect(observer.seen.observed.map((target) => target.id)).toEqual(['a', 'b', 'c']);
-    expect(marked(toc)).toEqual([]);
-    observer.report(['a', true], ['b', true]);
+    const toc = await mountToc(place, observer);
+    return { observer, toc };
+  };
+
+  it('marks the first heading at the top of the page, before any scroll', async () => {
+    const { toc } = await start({ a: 300, b: 900, c: 1500 });
+    expect(marked(toc)).toEqual(['#a']);
     expect(toc.querySelector('a[aria-current="location"]')?.getAttribute('href')).toBe('#a');
-    observer.report(['a', false]);
-    expect(marked(toc)).toEqual(['#b']);
-    observer.report(['b', false], ['c', true]);
-    expect(marked(toc)).toEqual(['#c']);
   });
 
-  it('keeps the last mark while no heading is in view', async () => {
-    vi.useFakeTimers();
-    const observer = stubObserver();
-    const toc = await mountToc();
-    observer.report(['b', true]);
-    observer.report(['b', false]);
+  it('watches every heading through a band under the top of the window', async () => {
+    const { observer } = await start({ a: 300 });
+    expect(observer.headings.targets.map((target) => target.id)).toEqual(['a', 'b', 'c']);
+    expect(observer.headings.options).toEqual({ rootMargin: '-80px 0px -65% 0px' });
+  });
+
+  it('marks the last heading that has reached 35% of the window, down and up', async () => {
+    const { observer, toc } = await start({ a: 300, b: 900, c: 1500 });
+    observer.place({ a: -400, b: 200, c: 800 });
+    observer.headings.callback([]);
+    expect(marked(toc)).toEqual(['#b']);
+    observer.place({ a: -300, b: 800, c: 1400 });
+    observer.headings.callback([]);
+    expect(marked(toc)).toEqual(['#a']);
+    observer.place({ a: 100, b: 900, c: 1500 });
+    observer.headings.callback([]);
+    expect(marked(toc)).toEqual(['#a']);
+  });
+
+  it('keeps the first heading marked while the page is above the first one', async () => {
+    const { observer, toc } = await start({ a: 900, b: 1500, c: 2000 });
+    observer.headings.callback([]);
+    expect(marked(toc)).toEqual(['#a']);
+  });
+
+  it('marks the last section while the end of the article is in view, and gives it back on the way up', async () => {
+    const { observer, toc } = await start({ a: -900, b: -400, c: 700 });
+    expect(observer.end.targets).toHaveLength(1);
+    expect(observer.end.options).toEqual({ threshold: 1 });
+    observer.end.callback([{ isIntersecting: true }]);
+    expect(marked(toc)).toEqual(['#c']);
+    observer.place({ a: -900, b: 100, c: 700 });
+    observer.end.callback([{ isIntersecting: false }]);
     expect(marked(toc)).toEqual(['#b']);
   });
 
@@ -145,19 +205,32 @@ describe('Toc marks the section in view', () => {
       removeEventListener: () => undefined,
     }));
     const observer = stubObserver();
-    const toc = await mountToc();
-    observer.report(['c', true]);
+    const toc = await mountToc({ a: -900, b: -800, c: 100 }, observer);
     expect(marked(toc)).toEqual(['#c']);
   });
 
   it('stops watching when the table of contents has left the page', async () => {
+    const { observer, toc } = await start({ a: 300 });
+    toc.remove();
+    observer.place({ a: -900, b: -800, c: 100 });
+    observer.headings.callback([]);
+    expect(observer.headings.disconnect).toHaveBeenCalledTimes(1);
+    expect(observer.end.disconnect).toHaveBeenCalledTimes(1);
+    expect(marked(toc)).toEqual(['#a']);
+  });
+
+  it('watches no end when the page has no article', async () => {
     vi.useFakeTimers();
     const observer = stubObserver();
-    const toc = await mountToc();
-    toc.remove();
-    observer.report(['a', true]);
-    expect(observer.disconnect).toHaveBeenCalledTimes(1);
-    expect(marked(toc)).toEqual([]);
+    const toc = Toc(headings);
+    headings.forEach(({ id }) => {
+      const heading = document.createElement('h2');
+      heading.id = id;
+      document.body.append(heading);
+    });
+    document.body.append(toc);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(observer.end.targets).toEqual([]);
   });
 
   it('does not watch a table of contents that was never put in the page', async () => {
@@ -165,16 +238,16 @@ describe('Toc marks the section in view', () => {
     const observer = stubObserver();
     Toc(headings);
     await vi.advanceTimersByTimeAsync(0);
-    expect(observer.seen.callback).toBeUndefined();
+    expect(observer.made).toEqual([]);
   });
 
-  it('skips a heading that is not in the page', async () => {
+  it('marks nothing for a heading that is not in the page', async () => {
     vi.useFakeTimers();
     const observer = stubObserver();
     const toc = Toc([{ id: 'gone', text: 'Gone', level: 2 }]);
     document.body.append(toc);
     await vi.advanceTimersByTimeAsync(0);
-    expect(observer.seen.observed).toEqual([]);
+    expect(observer.headings.targets).toEqual([]);
     expect(marked(toc)).toEqual([]);
   });
 
@@ -184,5 +257,21 @@ describe('Toc marks the section in view', () => {
     const toc = await mountToc();
     expect(toc.querySelectorAll('li')).toHaveLength(3);
     expect(marked(toc)).toEqual([]);
+  });
+});
+
+describe('the sections title', () => {
+  it('opens the list when a skip link moves the focus to it', () => {
+    vi.stubGlobal('matchMedia', () => ({
+      matches: false,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    }));
+    const toc = Toc(headings);
+    document.body.append(toc);
+    const box = toc.querySelector('details')!;
+    expect(box.open).toBe(false);
+    toc.querySelector<HTMLElement>(`#${tocId}`)!.focus();
+    expect(box.open).toBe(true);
   });
 });

@@ -1032,6 +1032,10 @@ pre code {
   margin-top: 0;
 }
 
+.toc {
+  font-size: 0.8125rem;
+}
+
 .toc-title {
   display: block;
   font-weight: 650;
@@ -1389,7 +1393,6 @@ tr:last-child td {
   }
   .toc {
     grid-column: 2;
-    grid-row: 1;
     position: static;
     max-height: none;
     margin-inline: 0;
@@ -1397,7 +1400,6 @@ tr:last-child td {
   }
   .docs > article {
     grid-column: 2;
-    grid-row: 2;
   }
   .docs > .sidebar {
     grid-row: 1 / span 2;

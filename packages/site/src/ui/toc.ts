@@ -8,13 +8,18 @@ const { a, details, li, nav, strong, summary, ul } = tags;
 /** The id of the title of the table of contents, which the skip link of the page moves the focus to. */
 export const tocId = 'docs-toc';
 
-/** The width from which the sections stay open beside the article, as in the stylesheet. */
-const wide = '(min-width: 1100px)';
+/** The width from which the sections stay open beside the article: the complement of the `max-width: 1099px` rules. */
+export const sectionsWide = '(width > 1099px)';
+
+/** The share of the window height, from the top, under which a heading no longer counts as the one being read. */
+const line = 0.35;
 
 /**
- * Marks in the list the section that is in view and moves the mark as the page scrolls. The first heading in view is
- * the one marked, and the mark stays on the last one while none is in view. A mark is information, not decoration, so
- * it follows the page whatever the motion setting is. Where `IntersectionObserver` is missing the list stays plain.
+ * Marks in the list the section being read and moves the mark as the page scrolls. The section being read is the last
+ * heading that has reached the line at 35% of the window height, the first one while none has, and the last one
+ * while the end of the article is in view, so a short last section is marked too. The observers only say when to
+ * look again; the answer comes from the position of the headings. A mark is information, not decoration, so it
+ * follows the page whatever the motion setting is. Where `IntersectionObserver` is missing the list stays plain.
  * The headings are looked up after the page has been put together, and the watching stops when the list has left the
  * page.
  *
@@ -29,33 +34,41 @@ const markSection = (toc: HTMLElement, headings: Heading[]) => {
     const links = new Map(
       headings.map((heading) => [heading.id, toc.querySelector(`a[href="#${heading.id}"]`)]),
     );
-    const inView = new Set<string>();
+    const end = document.querySelector('.docs > article')?.lastElementChild;
+    let atEnd = false;
     /**
-     * Moves the mark to the first heading in view, or leaves it where it was.
+     * Moves the mark to the section being read.
      */
     const update = () => {
-      const first = targets.find((target) => inView.has(target.id));
-      if (!first) return;
+      let current: HTMLElement | undefined = targets[0];
+      targets.forEach((target) => {
+        if (target.getBoundingClientRect().top <= window.innerHeight * line) current = target;
+      });
+      if (atEnd) current = targets.at(-1);
       links.forEach((link, id) => {
-        if (id === first.id) link?.setAttribute('aria-current', 'location');
+        if (id === current?.id) link?.setAttribute('aria-current', 'location');
         else link?.removeAttribute('aria-current');
       });
     };
-    const observer = new IntersectionObserver(
+    /**
+     * Looks again, or stops once the list has left the page.
+     */
+    const look = () => {
+      if (toc.isConnected) update();
+      else observers.forEach((observer) => observer.disconnect());
+    };
+    const headingObserver = new IntersectionObserver(look, { rootMargin: '-80px 0px -65% 0px' });
+    const endObserver = new IntersectionObserver(
       (entries) => {
-        if (!toc.isConnected) {
-          observer.disconnect();
-          return;
-        }
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) inView.add(entry.target.id);
-          else inView.delete(entry.target.id);
-        });
-        update();
+        atEnd = entries.some((entry) => entry.isIntersecting);
+        look();
       },
-      { rootMargin: '-80px 0px -65% 0px' },
+      { threshold: 1 },
     );
-    targets.forEach((target) => observer.observe(target));
+    const observers = [headingObserver, endObserver];
+    targets.forEach((target) => headingObserver.observe(target));
+    if (end) endObserver.observe(end);
+    update();
   });
 };
 
@@ -90,10 +103,30 @@ export const Toc = (headings: Heading[]) =>
          * @param element - The details element.
          */
         ref: (element: HTMLDetailsElement) => {
-          openWhen(element, wide);
+          openWhen(element, sectionsWide);
         },
       },
-      summary(strong({ id: tocId, class: 'toc-title', tabindex: -1 }, text().docs.onThisPage)),
+      summary(
+        strong(
+          {
+            id: tocId,
+            class: 'toc-title',
+            tabindex: -1,
+            /**
+             * Opens the list when a skip link moves the focus here, so the next Tab reaches its links.
+             *
+             * @param event - The focus event.
+             */
+            onfocus: (event: FocusEvent) => {
+              const box = (event.currentTarget as HTMLElement).closest(
+                'details',
+              ) as HTMLDetailsElement;
+              box.open = true;
+            },
+          },
+          text().docs.onThisPage,
+        ),
+      ),
       ul(
         headings.map((heading) =>
           li(
