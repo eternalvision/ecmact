@@ -1,0 +1,346 @@
+{
+  "label": "baseline-main",
+  "commit": "8fb5386",
+  "runs": 5,
+  "machine": {
+    "model": "Mac17,2",
+    "cpu": "Apple M5",
+    "cores": 10,
+    "system": "macOS 27.2.1",
+    "node": "v26.14.0",
+    "chromium": "159.0.8154.6",
+    "playwright": "1.65.2"
+  },
+  "sizes": {
+    "en": [
+      {
+        "url": "/ecmact/assets/index-BU0Vk6wZ.css",
+        "type": "stylesheet",
+        "raw": 16925,
+        "gzip": 4232
+      },
+      {
+        "url": "/ecmact/assets/index-D6xbnpxX.js",
+        "type": "script",
+        "raw": 664833,
+        "gzip": 196535
+      }
+    ],
+    "ru": [
+      {
+        "url": "/ecmact/assets/index-BU0Vk6wZ.css",
+        "type": "stylesheet",
+        "raw": 16925,
+        "gzip": 4232
+      },
+      {
+        "url": "/ecmact/assets/index-D6xbnpxX.js",
+        "type": "script",
+        "raw": 664833,
+        "gzip": 196535
+      }
+    ]
+  },
+  "traces": [
+    {
+      "mode": "webgl on",
+      "profile": "desktop 1280x800",
+      "runs": [
+        {
+          "longTasks": 0,
+          "longestTask": 0,
+          "frames": 909,
+          "overShare": 0.30363036303630364,
+          "missedShare": 0,
+          "p95": 16.700000000000728,
+          "layoutShift": 0
+        },
+        {
+          "longTasks": 0,
+          "longestTask": 0,
+          "frames": 907,
+          "overShare": 0.3439911797133407,
+          "missedShare": 0.0011025358324145535,
+          "p95": 16.700000000000728,
+          "layoutShift": 0
+        },
+        {
+          "longTasks": 0,
+          "longestTask": 0,
+          "frames": 907,
+          "overShare": 0.3031973539140022,
+          "missedShare": 0.0011025358324145535,
+          "p95": 16.700000000000728,
+          "layoutShift": 0
+        },
+        {
+          "longTasks": 0,
+          "longestTask": 0,
+          "frames": 908,
+          "overShare": 0.31497797356828194,
+          "missedShare": 0.0011013215859030838,
+          "p95": 16.799999999999272,
+          "layoutShift": 0
+        },
+        {
+          "longTasks": 0,
+          "longestTask": 0,
+          "frames": 913,
+          "overShare": 0.348302300109529,
+          "missedShare": 0.002190580503833516,
+          "p95": 16.700000000000728,
+          "layoutShift": 0
+        }
+      ],
+      "longTasks": {
+        "median": 0,
+        "worst": 0
+      },
+      "longestTask": {
+        "median": 0,
+        "worst": 0
+      },
+      "overShare": {
+        "median": 0.315,
+        "worst": 0.3483
+      },
+      "missedShare": {
+        "median": 0.0011,
+        "worst": 0.0022
+      },
+      "p95": {
+        "median": 16.7,
+        "worst": 16.8
+      },
+      "layoutShift": {
+        "median": 0,
+        "worst": 0
+      }
+    },
+    {
+      "mode": "webgl on",
+      "profile": "phone 360x740, CPU x4",
+      "runs": [
+        {
+          "longTasks": 2,
+          "longestTask": 69,
+          "frames": 908,
+          "overShare": 0.32709251101321585,
+          "missedShare": 0.0011013215859030838,
+          "p95": 16.700000000000728,
+          "layoutShift": 0
+        },
+        {
+          "longTasks": 1,
+          "longestTask": 59,
+          "frames": 905,
+          "overShare": 0.287292817679558,
+          "missedShare": 0.0011049723756906078,
+          "p95": 16.799999999999272,
+          "layoutShift": 0
+        },
+        {
+          "longTasks": 1,
+          "longestTask": 59,
+          "frames": 906,
+          "overShare": 0.3344370860927152,
+          "missedShare": 0.0011037527593818985,
+          "p95": 16.700000000000728,
+          "layoutShift": 0
+        },
+        {
+          "longTasks": 2,
+          "longestTask": 65,
+          "frames": 921,
+          "overShare": 0.31704668838219324,
+          "missedShare": 0.0010857763300760044,
+          "p95": 16.799999999999272,
+          "layoutShift": 0
+        },
+        {
+          "longTasks": 1,
+          "longestTask": 64,
+          "frames": 906,
+          "overShare": 0.2958057395143488,
+          "missedShare": 0.0011037527593818985,
+          "p95": 16.799999999999272,
+          "layoutShift": 0
+        }
+      ],
+      "longTasks": {
+        "median": 1,
+        "worst": 2
+      },
+      "longestTask": {
+        "median": 64,
+        "worst": 69
+      },
+      "overShare": {
+        "median": 0.317,
+        "worst": 0.3344
+      },
+      "missedShare": {
+        "median": 0.0011,
+        "worst": 0.0011
+      },
+      "p95": {
+        "median": 16.8,
+        "worst": 16.8
+      },
+      "layoutShift": {
+        "median": 0,
+        "worst": 0
+      }
+    },
+    {
+      "mode": "webgl off",
+      "profile": "desktop 1280x800",
+      "runs": [
+        {
+          "longTasks": 0,
+          "longestTask": 0,
+          "frames": 910,
+          "overShare": 0.3142857142857143,
+          "missedShare": 0,
+          "p95": 16.799999999999272,
+          "layoutShift": 0
+        },
+        {
+          "longTasks": 0,
+          "longestTask": 0,
+          "frames": 908,
+          "overShare": 0.3314977973568282,
+          "missedShare": 0,
+          "p95": 16.700000000000728,
+          "layoutShift": 0
+        },
+        {
+          "longTasks": 0,
+          "longestTask": 0,
+          "frames": 924,
+          "overShare": 0.29978354978354976,
+          "missedShare": 0.0021645021645021645,
+          "p95": 16.700000000000728,
+          "layoutShift": 0
+        },
+        {
+          "longTasks": 0,
+          "longestTask": 0,
+          "frames": 908,
+          "overShare": 0.31387665198237885,
+          "missedShare": 0.0011013215859030838,
+          "p95": 16.700000000000728,
+          "layoutShift": 0
+        },
+        {
+          "longTasks": 0,
+          "longestTask": 0,
+          "frames": 909,
+          "overShare": 0.29812981298129815,
+          "missedShare": 0,
+          "p95": 16.700000000000728,
+          "layoutShift": 0
+        }
+      ],
+      "longTasks": {
+        "median": 0,
+        "worst": 0
+      },
+      "longestTask": {
+        "median": 0,
+        "worst": 0
+      },
+      "overShare": {
+        "median": 0.3139,
+        "worst": 0.3315
+      },
+      "missedShare": {
+        "median": 0,
+        "worst": 0.0022
+      },
+      "p95": {
+        "median": 16.7,
+        "worst": 16.8
+      },
+      "layoutShift": {
+        "median": 0,
+        "worst": 0
+      }
+    },
+    {
+      "mode": "webgl off",
+      "profile": "phone 360x740, CPU x4",
+      "runs": [
+        {
+          "longTasks": 2,
+          "longestTask": 81,
+          "frames": 922,
+          "overShare": 0.30260303687635576,
+          "missedShare": 0.0010845986984815619,
+          "p95": 16.799999999999272,
+          "layoutShift": 0
+        },
+        {
+          "longTasks": 1,
+          "longestTask": 64,
+          "frames": 920,
+          "overShare": 0.3217391304347826,
+          "missedShare": 0.002173913043478261,
+          "p95": 16.799999999999272,
+          "layoutShift": 0
+        },
+        {
+          "longTasks": 2,
+          "longestTask": 77,
+          "frames": 906,
+          "overShare": 0.31236203090507725,
+          "missedShare": 0.0033112582781456954,
+          "p95": 16.799999999999272,
+          "layoutShift": 0
+        },
+        {
+          "longTasks": 2,
+          "longestTask": 59,
+          "frames": 906,
+          "overShare": 0.33112582781456956,
+          "missedShare": 0.0011037527593818985,
+          "p95": 16.700000000000728,
+          "layoutShift": 0
+        },
+        {
+          "longTasks": 2,
+          "longestTask": 76,
+          "frames": 907,
+          "overShare": 0.2866593164277839,
+          "missedShare": 0.002205071664829107,
+          "p95": 16.799999999999272,
+          "layoutShift": 0
+        }
+      ],
+      "longTasks": {
+        "median": 2,
+        "worst": 2
+      },
+      "longestTask": {
+        "median": 76,
+        "worst": 81
+      },
+      "overShare": {
+        "median": 0.3124,
+        "worst": 0.3311
+      },
+      "missedShare": {
+        "median": 0.0022,
+        "worst": 0.0033
+      },
+      "p95": {
+        "median": 16.8,
+        "worst": 16.8
+      },
+      "layoutShift": {
+        "median": 0,
+        "worst": 0
+      }
+    }
+  ]
+}
