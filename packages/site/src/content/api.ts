@@ -196,6 +196,20 @@ export const apiNames = () =>
     .flat()
     .map((entry) => entry.name);
 
+/**
+ * Lists the guide that documents each export, for the links inside code blocks.
+ *
+ * @param except - The path of a guide to leave out: the page that shows the code has no use for a link to itself.
+ * @returns The path of the guide by exported name.
+ */
+export const apiTargets = (except?: string): ReadonlyMap<string, string> =>
+  new Map(
+    Object.values(api)
+      .flat()
+      .map((entry): [string, string] => [entry.name, `/docs/${entry.page}`])
+      .filter(([, path]) => path !== except),
+  );
+
 /** The names of the areas, in Russian. */
 export const areasRu: Record<string, string> = {
   Components: 'Компоненты',

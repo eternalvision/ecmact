@@ -1,7 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { docsFor } from '@site/content/docs/index';
+import { apiTargets } from '@site/content/api';
 import { CodeBlock, highlighted } from '@site/ui/codeBlock';
+import { resetLocale, useLocale } from '@tests/helpers';
 
 afterEach(() => {
+  vi.unstubAllEnvs();
   vi.unstubAllGlobals();
   document.body.replaceChildren();
 });
@@ -78,5 +82,79 @@ describe('CodeBlock copy button', () => {
     expect(plain.querySelector('.code-copy')?.getAttribute('aria-label')).toBe(
       'Copy to the clipboard: ts',
     );
+  });
+});
+
+describe('CodeBlock linked names (G07, G08)', () => {
+  const source =
+    "import { signal } from 'ecmact';\nconst count = signal(0); // signal\nconst t = 'tags';";
+
+  it('links a documented name in a TypeScript block, with its token colour and a router marker', () => {
+    const block = CodeBlock({ code: source, language: 'ts', title: 'main.ts' });
+    const links = [...block.querySelectorAll<HTMLAnchorElement>('pre a')];
+    expect(links.map((link) => link.textContent)).toEqual(['signal', 'signal']);
+    expect(links[0]?.getAttribute('href')).toBe('/docs/signals');
+    expect(links[0]?.dataset.internal).toBe('/docs/signals');
+    expect(links[0]?.classList.contains('code-link')).toBe(true);
+    expect(links[1]?.classList.contains('tok-function')).toBe(true);
+    expect(block.querySelector('pre')?.textContent).toBe(source);
+  });
+
+  it('does not link a name in a string or a comment, or in a block of another language', () => {
+    const block = CodeBlock({ code: source, language: 'ts' });
+    expect(block.querySelectorAll('pre a')).toHaveLength(2);
+    expect(CodeBlock({ code: 'signal(0)', language: 'bash' }).querySelector('a')).toBeNull();
+    expect(CodeBlock({ code: 'signal(0)', language: 'text' }).querySelector('a')).toBeNull();
+  });
+
+  it('copies the source, with no link text added', async () => {
+    const writeText = vi.fn(async () => {});
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    const block = CodeBlock({ code: source, language: 'ts' });
+    document.body.append(block);
+    block.querySelector<HTMLButtonElement>('.code-copy')!.click();
+    await vi.waitFor(() => expect(writeText).toHaveBeenCalledWith(source));
+  });
+
+  it('keeps the base path in the address of a link', () => {
+    vi.stubEnv('BASE_URL', '/ecmact/');
+    const block = CodeBlock({ code: 'signal(0)', language: 'ts' });
+    expect(block.querySelector('a')?.getAttribute('href')).toBe('/ecmact/docs/signals');
+    expect(block.querySelector<HTMLAnchorElement>('a')?.dataset.internal).toBe('/docs/signals');
+  });
+
+  it('leaves the names of the guide that shows the block as text', () => {
+    const block = CodeBlock({ code: 'signal(tags.div())', language: 'ts', here: '/docs/signals' });
+    expect([...block.querySelectorAll('pre a')].map((link) => link.textContent)).toEqual(['tags']);
+  });
+});
+
+describe('the links of the code blocks of every guide (AC-05)', () => {
+  afterEach(resetLocale);
+
+  it.each(['en', 'ru'] as const)('lead to a guide that exists, in %s', async (locale) => {
+    await useLocale(locale);
+    const pages = docsFor(locale);
+    expect(pages).toHaveLength(19);
+    const slugs = new Set(pages.map((page) => page.slug));
+    let walked = 0;
+    pages.forEach((page) =>
+      page.blocks.forEach((block) => {
+        if (block.type !== 'code') return;
+        CodeBlock({ code: block.code, language: block.language, here: `/docs/${page.slug}` })
+          .querySelectorAll<HTMLAnchorElement>('pre a')
+          .forEach((link) => {
+            walked++;
+            const path = link.dataset.internal as string;
+            expect(path, `${page.slug}: a guide links to itself`).not.toBe(`/docs/${page.slug}`);
+            expect(slugs.has(path.slice('/docs/'.length)), `${page.slug}: ${path}`).toBe(true);
+            expect(
+              apiTargets().get(link.textContent as string),
+              `${page.slug}: ${link.textContent}`,
+            ).toBe(path);
+          });
+      }),
+    );
+    expect(walked).toBeGreaterThan(50);
   });
 });
