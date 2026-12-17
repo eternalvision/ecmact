@@ -1,0 +1,8 @@
+{
+  "engine": "chromium",
+  "method": "PerformanceObserver layout-shift without recent input, home page at 1280x800, fonts blocked, or each font request delayed 4 s; firefox and webkit do not report layout-shift",
+  "shifts": {
+    "block": 0,
+    "delay": 0.0004
+  }
+}

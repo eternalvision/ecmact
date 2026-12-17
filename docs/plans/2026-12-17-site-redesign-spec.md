@@ -502,7 +502,7 @@ Computed for the derived light bronze `#745f44`: 5.38:1 on `--ink`, 6.06:1 on `-
 | Geist      | 400 to 700 variable | woff2, `latin` and `cyrillic` subsets                 | SIL OFL 1.1, no reserved name (verified) |
 | Geist Mono | 400, 500            | woff2, `latin` and `cyrillic` subsets for each weight | SIL OFL 1.1 (verified)                   |
 
-Stacks: `Geist, ui-sans-serif, system-ui, sans-serif` and `'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace`. Not verified: where the subset files are taken from and their sizes (the plan names the source); whether the `latin` subset holds the arrows `←` and `→` that the pager prints (the subset of Google Fonts lists only `U+2191` and `U+2193`). The four other faces that the sheet loads for the fan cards are preview only; a card of the site uses Geist and the system stacks, and the home page loads no font of a widget look (D108; the widgets themselves carry the fonts of their looks, V06).
+Stacks: `Geist, ui-sans-serif, system-ui, sans-serif` and `'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace`. Verified in US1.2: the files come from Google Fonts (sizes 29288, 14900, 23108 and 12872 bytes, see `measure/us1.2-record.md`); the `latin` subset holds `U+2191` and `U+2193` but not the arrows `←` and `→` that the pager prints, which the system stack draws in the three engines. Geist Mono is declared for 400 to 700, since its one file is variable and the site sets it at 650. The four other faces that the sheet loads for the fan cards are preview only; a card of the site uses Geist and the system stacks, and the home page loads no font of a widget look (D108; the widgets themselves carry the fonts of their looks, V06).
 
 ### 7.3 Routes and addresses
 

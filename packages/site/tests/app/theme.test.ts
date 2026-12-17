@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -475,20 +476,21 @@ const cssText = readFileSync(resolve(siteDir, 'src/styles/site.css')).toString()
 const sheetText = cssText.replace(/\/\*[\s\S]*?\*\//g, '');
 
 /**
- * Lists the addresses of another origin that a text asks for: those of `href`, `src`, `content`, `url()` and `@import`,
- * not the ones that only appear as readable text.
+ * Lists every web address of a text whose origin is not the site's own, wherever it stands: in an attribute, in
+ * `url()`, in a script, in upper case, unquoted or escaped. Only the exact origin passes, so a host that begins with
+ * the own origin, or hides behind a user name, is found.
  *
  * @param text - The markup or the stylesheet to scan.
  * @returns The addresses of other origins.
  */
 const foreignAddresses = (text: string) =>
-  [
-    ...text.matchAll(
-      /(?:\b(?:href|src|srcset|content|action)\s*=\s*["']|url\(\s*["']?|@import\s+["']?)((?:https?:)?\/\/[^\s"')<>]+)/g,
-    ),
-  ]
-    .map((match) => match[1]!)
-    .filter((address) => !address.startsWith(own));
+  (text.replaceAll('\\', '').match(/(?:https?:)?\/\/[^\s"'()<>]+/gi) ?? []).filter((address) => {
+    try {
+      return new URL(address, `${own}/`).origin !== own;
+    } catch {
+      return true;
+    }
+  });
 
 /**
  * Reads the `@font-face` rules of the stylesheet.
@@ -522,16 +524,36 @@ describe('foreignAddresses', () => {
     ]);
   });
 
+  it('finds the forms that a narrow pattern misses', () => {
+    const forms = [
+      `<link href="${own}.evil.com/a.css">`,
+      `<link href="${own}@fonts.googleapis.com/css2">`,
+      '<LINK HREF="HTTPS://fonts.googleapis.com/css2">',
+      'a { src: URL(https://fonts.gstatic.com/x.woff2) }',
+      '<link href=https://fonts.googleapis.com/css2>',
+      `<img srcset="${own}/a.png 1x, https://cdn.example.com/b.png 2x">`,
+      'a { background: image-set("https://cdn.example.com/a.png" 1x) }',
+      '<script>import "https://cdn.example.com/a.js"</script>',
+      "<script>fetch('https://cdn.example.com/a.json')</script>",
+      'a { src: url(https\\://fonts.gstatic.com/x.woff2) }',
+      '<link href="//[">',
+    ];
+    for (const form of forms) expect(foreignAddresses(form), form).toHaveLength(1);
+  });
+
   it('lets the own origin and a path of the site pass', () => {
     expect(foreignAddresses(`<link href="${own}/ecmact/">`)).toEqual([]);
-    expect(foreignAddresses('<noscript>https://github.com/x</noscript>')).toEqual([]);
+    expect(foreignAddresses(`<link href="${own.toUpperCase()}/ecmact/">`)).toEqual([]);
     expect(foreignAddresses("url('/fonts/geist-latin.woff2')")).toEqual([]);
   });
 });
 
 describe('no other origin (F02)', () => {
-  it('index.html names no address of another origin', () => {
-    expect(foreignAddresses(pageHtml)).toEqual([]);
+  it('index.html names no address of another origin, apart from the repository link in its noscript text', () => {
+    const withoutText = pageHtml.replace(/<noscript\s*>[\s\S]*?<\/noscript\s*>/, '');
+    expect(withoutText).not.toBe(pageHtml);
+    expect(foreignAddresses(withoutText)).toEqual([]);
+    expect(foreignAddresses(pageHtml)).toEqual(['https://github.com/eternalvision/ecmact.']);
   });
 
   it('site.css names no address of another origin, in a comment or out of it', () => {
@@ -551,8 +573,8 @@ describe('font faces (F01, F03)', () => {
     expect(rules.map((rule) => rule['font-weight'])).toEqual([
       '400 700',
       '400 700',
-      '400 500',
-      '400 500',
+      '400 700',
+      '400 700',
     ]);
     for (const rule of rules) {
       expect(rule['font-display']).toBe('swap');
@@ -575,18 +597,24 @@ describe('font faces (F01, F03)', () => {
     }
   });
 
-  it('keeps the exact bytes that were measured', () => {
-    const sizes = Object.fromEntries(
-      ['geist-latin', 'geist-cyrillic', 'geist-mono-latin', 'geist-mono-cyrillic'].map((name) => [
-        name,
-        statSync(resolve(fontsDir, `${name}.woff2`)).size,
-      ]),
+  it('keeps the exact files that Google Fonts served (Geist 1.800, Geist Mono 1.701)', () => {
+    const hashes = Object.fromEntries(
+      ['geist-latin', 'geist-cyrillic', 'geist-mono-latin', 'geist-mono-cyrillic'].map((name) => {
+        const bytes = readFileSync(resolve(fontsDir, `${name}.woff2`));
+        return [name, [bytes.length, createHash('sha256').update(bytes).digest('hex')]];
+      }),
     );
-    expect(sizes).toEqual({
-      'geist-latin': 29288,
-      'geist-cyrillic': 14900,
-      'geist-mono-latin': 23108,
-      'geist-mono-cyrillic': 12872,
+    expect(hashes).toEqual({
+      'geist-latin': [29288, '9b6f5ff45b278c744b5f379a2c4ecbaf858a842b8eaf82ac8d21b699ca16c608'],
+      'geist-cyrillic': [14900, '6129fc8571c3e0cb0a4c41f5160c974a843b055009dc4ad8858bd808e18a2d86'],
+      'geist-mono-latin': [
+        23108,
+        '5f3d6ad60f29d6cb708414ec6887163d63bf197377ef5417d2483ff31ace6c3b',
+      ],
+      'geist-mono-cyrillic': [
+        12872,
+        '75b3bedbebc35f347c0ae3b416aa871941555357e7b0f83767eb5987875589ed',
+      ],
     });
   });
 
@@ -618,5 +646,6 @@ describe('licence (F04)', () => {
     expect(guide).toMatch(/Geist/);
     expect(guide).toMatch(/SIL Open Font License|OFL/);
     expect(guide).toContain('packages/site/public/fonts');
+    expect(guide).toContain('1.800');
   });
 });

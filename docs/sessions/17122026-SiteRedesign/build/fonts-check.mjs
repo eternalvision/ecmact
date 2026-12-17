@@ -1,22 +1,27 @@
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { chromium, firefox, webkit } from 'playwright';
 
 /*
- * The browser check of US1.2 (AC-03 to AC-05). Run from the repository root after
+ * The browser check of US1.2 (AC-02 to AC-05). Run from the repository root after
  * `npm run build --workspace packages/site`:
  *
  *   node docs/sessions/17122026-SiteRedesign/build/fonts-check.mjs
  *
- * It serves `packages/site/dist` under `/ecmact/` and, in Chromium, Firefox and WebKit, checks that
- *  - every other origin is refused (the badges of the readme are images, and only they ask);
- *  - the Russian home page draws Cyrillic in Geist (`document.fonts.check`) and asks for the Cyrillic file,
- *    the English one asks for none, and every request goes to the one local origin, with all others refused;
+ * It serves `packages/site/dist` under `/ecmact/` only (any other path answers 404, so a lost base path
+ * fails) and, in Chromium, Firefox and WebKit, checks that
+ *  - the four font files and OFL.txt answer under `/ecmact/fonts/`;
+ *  - every other origin is refused: the badges of the readme are images, and only images ask;
+ *  - the Russian home page is in Russian, asks for the Cyrillic files by itself (counted before the script
+ *    loads anything), sets its heading in Geist and draws Cyrillic in Geist and Geist Mono;
+ *  - the English one asks for no Cyrillic file;
  *  - with the font requests blocked, and with them delayed by 4 s, the heading and the main action are
- *    visible with text at once (the fallback stack), and the layout shift of the page is recorded;
- *  - the pager arrows `←` and `→` have a width and are drawn by the fallback stack, not by Geist.
- * Chromium also writes the captures into `captures/us1.2`.
+ *    visible with text at 0.8 s, with no font face loaded yet in the delayed case; the layout shift is recorded
+ *    (Chromium only: the other two engines do not report it) in `captures/us1.2/layout-shift.json`;
+ *  - the arrows of the real pager (`.pager-link`, weight 650) are drawn by the fallback stack, not by Geist.
+ * Chromium also writes the captures into `captures/us1.2`; the delayed one goes through the protocol,
+ * which does not wait for fonts.
  */
 const root = 'packages/site/dist';
 const out = 'docs/sessions/17122026-SiteRedesign/captures/us1.2';
@@ -29,9 +34,16 @@ const types = {
   '.woff2': 'font/woff2',
   '.txt': 'text/plain',
 };
+const fontFiles = ['geist-latin', 'geist-cyrillic', 'geist-mono-latin', 'geist-mono-cyrillic'];
 
 const server = createServer(async (request, response) => {
-  let path = decodeURIComponent(new URL(request.url, 'http://x').pathname).replace(/^\/ecmact/, '');
+  const requested = decodeURIComponent(new URL(request.url, 'http://x').pathname);
+  if (!requested.startsWith('/ecmact/')) {
+    response.writeHead(404);
+    response.end();
+    return;
+  }
+  let path = requested.replace(/^\/ecmact/, '');
   if (!extname(path)) path = '/index.html';
   try {
     const body = await readFile(join(root, path));
@@ -53,7 +65,7 @@ const check = (engine, name, ok, detail = '') => {
 };
 
 /**
- * Opens the home page in a fresh context and waits for it to settle.
+ * Opens a page in a fresh context, refusing every other origin and recording the font requests.
  */
 const open = async (browser, { url, fonts = 'allow', delay = 0 }) => {
   const context = await browser.newContext({
@@ -61,7 +73,7 @@ const open = async (browser, { url, fonts = 'allow', delay = 0 }) => {
     reducedMotion: 'reduce',
   });
   const page = await context.newPage();
-  const seen = { local: [], foreign: [] };
+  const seen = { files: [], paths: [], foreign: [] };
   await page.route('**/*', async (route) => {
     const address = new URL(route.request().url());
     if (address.origin !== origin) {
@@ -69,7 +81,8 @@ const open = async (browser, { url, fonts = 'allow', delay = 0 }) => {
       return route.abort();
     }
     if (address.pathname.endsWith('.woff2')) {
-      seen.local.push(address.pathname.split('/').pop());
+      seen.files.push(address.pathname.split('/').pop());
+      seen.paths.push(address.pathname);
       if (fonts === 'block') return route.abort();
       if (fonts === 'delay') await new Promise((resolve) => setTimeout(resolve, delay));
     }
@@ -111,42 +124,70 @@ const readable = (page) =>
     };
   });
 
+const shifts = {};
+
 for (const engine of [chromium, firefox, webkit]) {
   const name = engine.name();
   const browser = await engine.launch();
 
-  // AC-03: Cyrillic in Geist on the Russian page, none on the English page, one origin.
+  // AC-01, AC-02: the files answer under the base path, with the licence.
+  for (const file of [...fontFiles.map((font) => `${font}.woff2`), 'OFL.txt']) {
+    const answer = await fetch(`${home}fonts/${file}`);
+    const body = await answer.text();
+    check(
+      name,
+      `built site answers /ecmact/fonts/${file}`,
+      answer.status === 200 && (file !== 'OFL.txt' || body.includes('SIL OPEN FONT LICENSE')),
+      String(answer.status),
+    );
+  }
+  check(
+    name,
+    'a path without the base answers 404',
+    (await fetch(`${origin}/fonts/geist-latin.woff2`)).status === 404,
+  );
+
+  // AC-03: Cyrillic in Geist on the Russian page, none on the English page.
   {
     const { context, page, seen } = await open(browser, { url: `${home}?lang=ru` });
     await page.waitForLoadState('load');
     await page.evaluate(() => document.fonts.ready);
+    const own = [...seen.files];
     const result = await page.evaluate(async () => {
       await document.fonts.load('400 16px Geist', 'Привет');
+      await document.fonts.load('400 16px "Geist Mono"', 'Привет');
       return {
-        cyrillic: document.fonts.check('400 16px Geist', 'Привет'),
-        mono:
-          (await document.fonts.load('400 16px "Geist Mono"', 'Привет'),
-          document.fonts.check('400 16px "Geist Mono"', 'Привет')),
         lang: document.documentElement.lang,
+        heading: getComputedStyle(document.querySelector('h1')).fontFamily,
+        cyrillic: document.fonts.check('400 16px Geist', 'Привет'),
+        mono: document.fonts.check('400 16px "Geist Mono"', 'Привет'),
       };
     });
+    check(name, 'ru: the page is in Russian', result.lang === 'ru', result.lang);
     check(
       name,
-      'ru: Cyrillic is drawn in Geist',
-      result.cyrillic && result.mono,
-      JSON.stringify(result),
+      'ru: the heading is set in Geist',
+      /^"?Geist"?,/.test(result.heading),
+      result.heading,
+    );
+    check(name, 'ru: Cyrillic is drawn in Geist and Geist Mono', result.cyrillic && result.mono);
+    check(
+      name,
+      'ru: the page asks for the Cyrillic file by itself',
+      own.includes('geist-cyrillic.woff2'),
+      own.join(','),
     );
     check(
       name,
-      'ru: the Cyrillic file is requested',
-      seen.local.includes('geist-cyrillic.woff2'),
-      seen.local.join(','),
+      'ru: every font request is under /ecmact/fonts/',
+      seen.paths.every((path) => path.startsWith('/ecmact/fonts/')),
+      seen.paths.join(','),
     );
     check(
       name,
-      'ru: no font, stylesheet or script of another origin is asked',
-      !seen.foreign.some((entry) => /^(font|stylesheet|script) /.test(entry)),
-      `${seen.foreign.length} requests of other origins refused, all images`,
+      'ru: only images ask other origins',
+      seen.foreign.every((entry) => entry.startsWith('image ')),
+      `${seen.foreign.length} refused`,
     );
     if (name === 'chromium') await page.screenshot({ path: `${out}/home-ru-1280.png` });
     await context.close();
@@ -159,57 +200,63 @@ for (const engine of [chromium, firefox, webkit]) {
     check(
       name,
       'en: no Cyrillic file is requested',
-      !seen.local.some((file) => file.includes('cyrillic')),
-      seen.local.join(','),
+      !seen.files.some((file) => file.includes('cyrillic')),
+      seen.files.join(','),
     );
     check(
       name,
-      'en: the Latin file is requested',
-      seen.local.includes('geist-latin.woff2'),
-      seen.local.join(','),
+      'en: the Latin files are requested',
+      seen.files.includes('geist-latin.woff2') && seen.files.includes('geist-mono-latin.woff2'),
+      seen.files.join(','),
     );
     check(
       name,
-      'en: no font, stylesheet or script of another origin is asked',
-      !seen.foreign.some((entry) => /^(font|stylesheet|script) /.test(entry)),
-      `${seen.foreign.length} requests of other origins refused, all images`,
+      'en: every font request is under /ecmact/fonts/',
+      seen.paths.every((path) => path.startsWith('/ecmact/fonts/')),
+      seen.paths.join(','),
+    );
+    check(
+      name,
+      'en: only images ask other origins',
+      seen.foreign.every((entry) => entry.startsWith('image ')),
+      `${seen.foreign.length} refused`,
     );
     if (name === 'chromium') await page.screenshot({ path: `${out}/home-en-1280.png` });
+    await context.close();
+  }
 
-    // AC-05: the pager arrows are drawn by the fallback stack.
+  // AC-05: the arrows of the real pager are drawn by the fallback stack.
+  {
+    const { context, page } = await open(browser, { url: `${home}docs/components` });
+    await page.waitForSelector('.pager-link');
+    await page.evaluate(() => document.fonts.ready);
     const arrows = await page.evaluate(() => {
+      const link = document.querySelector('.pager-link');
+      const style = getComputedStyle(link);
       const width = (family) => {
         const span = document.createElement('span');
         span.textContent = '←→';
-        span.style.cssText = `position:absolute;font:400 32px ${family};white-space:nowrap`;
+        span.style.cssText = `position:absolute;white-space:nowrap;font:${style.fontWeight} 32px ${family}`;
         document.body.append(span);
         const value = span.getBoundingClientRect().width;
         span.remove();
         return value;
       };
       return {
-        site: width('Geist, ui-sans-serif, system-ui, sans-serif'),
+        weight: style.fontWeight,
+        family: style.fontFamily,
+        site: width(style.fontFamily),
         fallback: width('ui-sans-serif, system-ui, sans-serif'),
-        geistCovers: document.fonts.check('400 32px Geist', '←→'),
       };
     });
     check(
       name,
-      'arrows: drawn by the fallback stack, with a width',
+      'pager: the arrows have a width and are drawn by the fallback stack',
       arrows.site > 0 && arrows.site === arrows.fallback,
       JSON.stringify(arrows),
     );
-    if (name === 'chromium') {
-      await page.evaluate(() => {
-        const span = document.createElement('div');
-        span.id = 'arrows';
-        span.textContent = '← Previous    Next →';
-        span.style.cssText =
-          'position:fixed;left:24px;top:24px;font:400 32px Geist, ui-sans-serif, system-ui, sans-serif;color:#fff;background:#222;padding:12px';
-        document.body.append(span);
-      });
-      await page.locator('#arrows').screenshot({ path: `${out}/pager-arrows.png` });
-    }
+    if (name === 'chromium')
+      await page.locator('.pager').screenshot({ path: `${out}/pager-arrows.png` });
     await context.close();
   }
 
@@ -225,7 +272,15 @@ for (const engine of [chromium, firefox, webkit]) {
       JSON.stringify(early),
     );
     if (mode === 'delay') {
-      if (name === 'chromium') await page.screenshot({ path: `${out}/home-en-fonts-delayed.png` });
+      const loaded = await page.evaluate(() =>
+        [...document.fonts].some((face) => face.status === 'loaded'),
+      );
+      check(name, 'delay: no font face is loaded at 0.8 s', !loaded);
+      if (name === 'chromium') {
+        const session = await context.newCDPSession(page);
+        const shot = await session.send('Page.captureScreenshot', { format: 'png' });
+        await writeFile(`${out}/home-en-fonts-delayed.png`, Buffer.from(shot.data, 'base64'));
+      }
       await page.waitForLoadState('load');
       await page.waitForTimeout(5000);
     } else {
@@ -240,15 +295,15 @@ for (const engine of [chromium, firefox, webkit]) {
       late.heading === true && late.action === true,
       JSON.stringify(late),
     );
-    console.log(
-      name,
-      'info   ',
-      `${mode}: layout shift ${name === 'chromium' ? shift.toFixed(4) : 'not reported by this engine'}`,
-      `requested ${seen.local.join(',')}`,
-    );
+    if (name === 'chromium') shifts[mode] = Number(shift.toFixed(4));
     await context.close();
   }
   await browser.close();
 }
+await writeFile(
+  `${out}/layout-shift.json`,
+  `${JSON.stringify({ engine: 'chromium', method: 'PerformanceObserver layout-shift without recent input, home page at 1280x800, fonts blocked, or each font request delayed 4 s; firefox and webkit do not report layout-shift', shifts }, null, 2)}\n`,
+);
+console.log('layout shift (chromium)', JSON.stringify(shifts));
 server.close();
 if (failed) process.exitCode = 1;
