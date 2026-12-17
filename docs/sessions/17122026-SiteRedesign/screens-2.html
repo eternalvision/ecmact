@@ -567,7 +567,8 @@
       /* widget looks board */
       .board {
         display: grid;
-        grid-template-columns: repeat(auto-fill, 290px);
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        align-items: start;
         gap: 22px 18px;
         padding: 24px;
         background: #e9e5df;
@@ -580,7 +581,8 @@
       }
       .look {
         display: grid;
-        gap: 8px;
+        gap: 10px;
+        justify-items: start;
       }
       .look .meta {
         font:
@@ -1394,6 +1396,7 @@
         bottom: 12%;
       }
     </style>
+    <script src="widgets.js"></script>
   </head>
   <body>
     <div class="sheet-head">
@@ -1841,19 +1844,8 @@
         'link-tree': () =>
           `<div class="t">Find me</div><div class="big" style="font-size:24px">Sample Name</div><div class="icons"><span>GH</span><span>np</span><span>bs</span><span>in</span></div>`,
       };
-      const widget = (r, st = 'sample') => {
-        const cls = `w p-${slug(r.palette)} t-${slug(r.type)} s-${slug(r.shape)} f-${slug(r.surface)}`;
-        const isNet = net[r.id];
-        const flag = isNet
-          ? st === 'live'
-            ? '<span class="live">Live</span>'
-            : st === 'down'
-              ? '<span class="down">Live data is unavailable <u>Try again</u></span>'
-              : '<span class="sample">Sample data</span>'
-          : '<span class="sample">Sample data</span>';
-        const w = `<div class="${cls}">${body[r.id](st)}${flag}</div>`;
-        return r.surface === 'glass' ? `<div class="glasswrap">${w}</div>` : w;
-      };
+      const widget = (r, st = 'sample') =>
+        `<div class="cell" data-id="${r.id}" data-st="${st}">${renderLook(r.id, st)}</div>`;
       const look = (r) =>
         `<div class="look" id="look-${r.id}">${widget(r)}<div class="meta"><b>&lt;${r.id}&gt;</b> ${names[r.id]} ${oldEight.includes(r.id) ? '· new look' : '<span class="new">· new widget</span>'}${net[r.id] ? ' · network' : ''}<br>${r.shape} · ${r.palette} · ${r.type}<br>${r.surface} · ${r.control} · ${r.motion}</div></div>`;
       out.push(`<section class="screen" id="w10-looks"><h2>W10 The twenty-two looks</h2><p>One drawing and its six axis values for each. The eight keep their tag, attributes, events and custom properties, and get new looks; the fourteen are new elements. A look does not follow the site theme: it is the widget's own, inside its Shadow DOM. Text is produced by the defaults of a widget or marked as sample.</p>
@@ -1862,7 +1854,7 @@
       // ---------- W10 network states ----------
       const netRows = rows.filter((r) => net[r.id]);
       out.push(`<section class="screen" id="w10-net"><h2>W10 Network widgets: sample, live, unavailable</h2><p>Each starts on its marked sample, contacts its service when it comes near the window, and goes back to the sample with a line and "Try again" when the service fails, rate-limits or times out (N03-N06). "Now playing" is a sandboxed frame of the player's /embed page; until the frame has loaded it keeps the sample, and after the time limit it shows the line (N07).</p>
-  <div class="board darkbg" style="grid-template-columns:repeat(3, 290px)">${netRows.map((r) => ['sample', 'live', 'down'].map((st) => `<div class="look">${widget(r, st)}<div class="meta"><b>&lt;${r.id}&gt;</b> ${st === 'down' ? 'unavailable' : st}<br>${net[r.id]}</div></div>`).join('')).join('')}</div></section>`);
+  <div class="board darkbg" style="grid-template-columns:repeat(3, max-content)">${netRows.map((r) => ['sample', 'live', 'down'].map((st) => `<div class="look">${widget(r, st)}<div class="meta"><b>&lt;${r.id}&gt;</b> ${st === 'down' ? 'unavailable' : st}<br>${net[r.id]}</div></div>`).join('')).join('')}</div></section>`);
 
       // ---------- W10 host pages ----------
       const hosts = [
@@ -1984,6 +1976,23 @@
       );
 
       document.getElementById('out').innerHTML = out.join('');
+      // each widget draws inside its own Shadow DOM, as the real ones do
+      const css = '<link rel="stylesheet" href="widgets.css" />';
+      document.querySelectorAll('.cell').forEach((c) => {
+        const html = c.innerHTML;
+        c.innerHTML = '';
+        c.attachShadow({ mode: 'open' }).innerHTML = css + html;
+      });
+      // the live column asks the services, as the widgets will
+      loadLive().then((live) => {
+        document.querySelectorAll('.cell[data-st="live"]').forEach((c) => {
+          const d = live[c.dataset.id];
+          c.shadowRoot.innerHTML =
+            css + renderLook(c.dataset.id, d?.error ? 'down' : 'live', d?.error ? undefined : d);
+          const v = c.shadowRoot.querySelector('video');
+          if (v) v.addEventListener('loadedmetadata', () => (v.currentTime = 2), { once: true });
+        });
+      });
     </script>
   </body>
 </html>

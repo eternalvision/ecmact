@@ -1,0 +1,1561 @@
+/* The twenty-two widget looks of the second sheet (W10). Each look is its own
+   block of rules, as each widget has its own stylesheet in its Shadow DOM.
+   Shapes are carried by the controls and the decoration, never by clipping the
+   card, so no text is ever cut (checked by a hit test in the sheet). */
+
+.wg {
+  position: relative;
+  width: 300px;
+  box-sizing: border-box;
+  padding: 20px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.wg *,
+.wg *::before,
+.wg *::after {
+  box-sizing: border-box;
+}
+.wg h4 {
+  margin: 0;
+  font-size: 15px;
+}
+.wg p {
+  margin: 0;
+}
+.wg button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.wg .flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font:
+    500 11px/1 system-ui,
+    sans-serif;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  opacity: 0.85;
+}
+.wg .flag.live {
+  border-color: transparent;
+  background: #1f8f4e;
+  color: #fff;
+  opacity: 1;
+}
+.wg .flag.live::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9dffc4;
+}
+.wg .down {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font:
+    12.5px/1.3 system-ui,
+    sans-serif;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.wg .down button {
+  flex: none;
+  border: 1px solid currentColor;
+  background: none;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-weight: 600;
+}
+
+/* 1 print-quote: sharp · candy · didone · flat · radio cards · odometer */
+.wg-print-quote {
+  background: linear-gradient(135deg, #ff8fc2, #ffb877);
+  color: #3b0a2a;
+  font-family: Didot, 'Bodoni 72', 'Bodoni MT', serif;
+  border-radius: 0;
+}
+.wg-print-quote h4 {
+  font:
+    400 26px/1 Didot,
+    'Bodoni 72',
+    serif;
+  letter-spacing: -0.01em;
+}
+.wg-print-quote .sub {
+  font-size: 13px;
+  margin: 4px 0 14px;
+  font-style: italic;
+}
+.wg-print-quote .cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.wg-print-quote .cards label {
+  display: grid;
+  gap: 2px;
+  padding: 9px 8px;
+  border: 1.5px solid #3b0a2a;
+  background: #fff6;
+  font-size: 12px;
+}
+.wg-print-quote .cards label b {
+  font-size: 17px;
+  font-weight: 400;
+}
+.wg-print-quote .cards label.on {
+  background: #3b0a2a;
+  color: #fff2d6;
+}
+.wg-print-quote .total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1.5px solid #3b0a2a;
+}
+.wg-print-quote .odo {
+  display: flex;
+  gap: 2px;
+  font:
+    400 34px/1 Didot,
+    'Bodoni 72',
+    serif;
+}
+.wg-print-quote .odo span {
+  display: inline-block;
+  padding: 0 2px;
+  background: #fff8;
+}
+
+/* 2 moon-dial: concentric · night dark · thin · glow · dial */
+.wg-moon-dial {
+  background: radial-gradient(circle at 50% 38%, #1b2550, #0b1026 70%);
+  color: #dfe6ff;
+  border-radius: 26px;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 200;
+  text-align: center;
+  box-shadow:
+    0 0 0 1px #ffd47933,
+    0 0 40px -10px #ffd47966;
+}
+.wg-moon-dial .rings {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: 4px auto 10px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    0 0 0 1px #ffffff1f,
+    0 0 0 12px #ffffff08,
+    0 0 0 13px #ffffff1a,
+    0 0 0 26px #ffffff05;
+}
+.wg-moon-dial .rings::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#ffd479 0 1.2deg, transparent 1.2deg 12deg);
+  -webkit-mask: radial-gradient(circle, transparent 74px, #000 75px);
+  mask: radial-gradient(circle, transparent 74px, #000 75px);
+  opacity: 0.7;
+}
+.wg-moon-dial .moon {
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 70% 45%, #fff3c4 0 38%, transparent 39%),
+    linear-gradient(90deg, #2a3360 50%, #fff3c4 50%);
+  box-shadow: 0 0 40px #ffd47955;
+}
+.wg-moon-dial .knob {
+  position: absolute;
+  right: 6px;
+  top: 44px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffd479;
+  box-shadow: 0 0 12px #ffd479;
+}
+.wg-moon-dial h4 {
+  font:
+    200 30px/1.05 'Helvetica Neue',
+    Arial,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.wg-moon-dial .sub {
+  font-size: 12.5px;
+  opacity: 0.8;
+  margin: 4px 0 14px;
+}
+.wg-moon-dial .ctl {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.wg-moon-dial .ctl button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #ffffff3a;
+  background: #ffffff0d;
+}
+.wg-moon-dial .ctl button.today {
+  width: auto;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #ffd479;
+  color: #0b1026;
+  border-color: #ffd479;
+  font-weight: 500;
+}
+
+/* 3 proof-clock: arch · gradient light · humanist · layered · slider */
+.wg-proof-clock {
+  background: linear-gradient(160deg, #e7f6ff, #fbe9ff);
+  color: #23304a;
+  border-radius: 22px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Optima, Calibri, sans-serif;
+  box-shadow:
+    8px 8px 0 #c7b8ff,
+    16px 16px 0 #23304a22;
+  margin: 0 16px 16px 0;
+}
+.wg-proof-clock .label {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+.wg-proof-clock .arch {
+  margin: 10px 0 14px;
+  padding: 26px 14px 16px;
+  border-radius: 120px 120px 14px 14px;
+  background: #6c63ff;
+  color: #fff;
+  text-align: center;
+}
+.wg-proof-clock .arch small {
+  display: block;
+  font-size: 12px;
+  opacity: 0.85;
+}
+.wg-proof-clock .arch b {
+  display: block;
+  font:
+    600 34px/1.1 'Gill Sans',
+    Optima,
+    sans-serif;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.wg-proof-clock .stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.wg-proof-clock .stages span {
+  padding: 4px 10px 3px;
+  border-radius: 14px 14px 4px 4px;
+  background: #ffffffb3;
+  font-size: 12.5px;
+}
+.wg-proof-clock .stages span.on {
+  background: #23304a;
+  color: #fff;
+}
+.wg-proof-clock .temp {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.wg-proof-clock .track {
+  position: relative;
+  height: 6px;
+  margin: 10px 2px 4px;
+  border-radius: 3px;
+  background: #23304a26;
+}
+.wg-proof-clock .track i {
+  position: absolute;
+  inset: 0 40% 0 0;
+  border-radius: 3px;
+  background: #6c63ff;
+}
+.wg-proof-clock .track b {
+  position: absolute;
+  left: 60%;
+  top: -8px;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border-radius: 11px 11px 4px 4px;
+  background: #fff;
+  box-shadow: 0 2px 6px #23304a55;
+}
+
+/* 4 row-counter: blob · saturated · geometric · clay · big round button */
+.wg-row-counter {
+  background: #ff5a36;
+  color: #fff;
+  border-radius: 28px;
+  font-family: Futura, 'Century Gothic', 'Avenir Next', sans-serif;
+  overflow: hidden;
+  box-shadow:
+    inset -8px -10px 18px #0000002e,
+    inset 8px 10px 18px #ffffff40,
+    0 16px 28px -16px #000a;
+}
+.wg-row-counter::before {
+  content: '';
+  position: absolute;
+  right: -40px;
+  top: -50px;
+  width: 170px;
+  height: 150px;
+  border-radius: 62% 38% 54% 46% / 47% 58% 42% 53%;
+  background: #ffc83d;
+}
+.wg-row-counter > * {
+  position: relative;
+}
+.wg-row-counter .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+.wg-row-counter .top button {
+  width: 34px;
+  height: 34px;
+  border-radius: 45% 55% 50% 50%;
+  border: 0;
+  background: #fff;
+  color: #ff5a36;
+  font-weight: 700;
+}
+.wg-row-counter .tap {
+  width: 150px;
+  height: 150px;
+  margin: 14px auto 10px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border-radius: 58% 42% 50% 50% / 50% 55% 45% 50%;
+  background: #fff3e6;
+  color: #c2361a;
+  box-shadow:
+    inset -6px -8px 14px #00000026,
+    inset 6px 8px 14px #ffffff,
+    0 10px 18px -8px #0007;
+}
+.wg-row-counter .tap b {
+  font-size: 56px;
+  line-height: 1;
+}
+.wg-row-counter .tap small {
+  font-size: 12px;
+}
+.wg-row-counter .dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.wg-row-counter .dots i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50% 40% 55% 45%;
+  background: #ffffff55;
+}
+.wg-row-counter .dots i.on {
+  background: #fff;
+}
+.wg-row-counter .foot {
+  text-align: center;
+  font-size: 12.5px;
+}
+
+/* 5 feed-lamp: radius-sm · neon dark · din · glow · underline tabs */
+.wg-feed-lamp {
+  background: #0a0a12;
+  color: #e6faff;
+  border-radius: 6px;
+  font-family: 'DIN Alternate', 'DIN Condensed', Bahnschrift, sans-serif;
+  box-shadow:
+    0 0 0 1px #39ff1444,
+    0 0 36px -8px #39ff1466;
+}
+.wg-feed-lamp .tabs {
+  display: flex;
+  gap: 18px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid #ffffff1f;
+  margin-bottom: 16px;
+}
+.wg-feed-lamp .tabs span {
+  padding-bottom: 8px;
+  opacity: 0.6;
+}
+.wg-feed-lamp .tabs span.on {
+  opacity: 1;
+  box-shadow: inset 0 -2px 0 #39ff14;
+}
+.wg-feed-lamp .state {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.wg-feed-lamp .lamp {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d8ffcc, #39ff14 45%, #0e6b06);
+  box-shadow: 0 0 26px #39ff14aa;
+  flex: none;
+}
+.wg-feed-lamp .state b {
+  display: block;
+  font-size: 22px;
+  letter-spacing: 0.02em;
+}
+.wg-feed-lamp .state small {
+  font-size: 12.5px;
+  opacity: 0.75;
+}
+.wg-feed-lamp .meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  font-size: 12.5px;
+  opacity: 0.85;
+}
+.wg-feed-lamp .meta button {
+  border: 1px solid #39ff1488;
+  background: none;
+  border-radius: 4px;
+  padding: 4px 10px;
+  color: #39ff14;
+  letter-spacing: 0.04em;
+}
+
+/* 6 morse-key: notch · mono-accent dark · mono · flat · hold key */
+.wg-morse-key {
+  background: #141416;
+  color: #ececec;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  clip-path: polygon(
+    14px 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0 calc(100% - 14px),
+    0 14px
+  );
+  padding: 22px;
+}
+.wg-morse-key .hd {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #9a9a9a;
+}
+.wg-morse-key .out {
+  margin: 12px 0;
+  padding: 12px;
+  background: #1f1f22;
+  font-size: 22px;
+  letter-spacing: 0.18em;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+.wg-morse-key .tape {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 14px;
+  margin-bottom: 14px;
+}
+.wg-morse-key .tape i {
+  height: 8px;
+  border-radius: 4px;
+  background: #3ddc97;
+}
+.wg-morse-key .tape i.s {
+  width: 8px;
+}
+.wg-morse-key .tape i.l {
+  width: 24px;
+}
+.wg-morse-key .tape b {
+  width: 8px;
+}
+.wg-morse-key .key {
+  display: block;
+  width: 100%;
+  padding: 18px 0;
+  border: 0;
+  background: #3ddc97;
+  color: #0d2a1e;
+  font:
+    700 15px ui-monospace,
+    monospace;
+  letter-spacing: 0.12em;
+  clip-path: polygon(
+    10px 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    10px 100%,
+    0 calc(100% - 10px),
+    0 10px
+  );
+}
+.wg-morse-key .note {
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: #9a9a9a;
+}
+
+/* 7 fret-map: zigzag · duotone (yellow, blue) · condensed display · sticker · tap grid */
+.wg-fret-map {
+  background: #f6c344;
+  color: #1f3a93;
+  font-family: Impact, 'Arial Narrow', sans-serif;
+  border: 5px solid #fff;
+  border-radius: 4px;
+  box-shadow: 0 12px 22px -10px #0008;
+  rotate: -1.2deg;
+  padding-bottom: 34px;
+}
+.wg-fret-map::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  background:
+    linear-gradient(135deg, #1f3a93 25%, transparent 25%) -7px 0 / 14px 14px,
+    linear-gradient(225deg, #1f3a93 25%, transparent 25%) -7px 0 / 14px 14px;
+}
+.wg-fret-map h4 {
+  font:
+    400 30px/1 Impact,
+    'Arial Narrow',
+    sans-serif;
+  text-transform: uppercase;
+}
+.wg-fret-map .sub {
+  font:
+    600 12px/1.3 'Arial Narrow',
+    Arial,
+    sans-serif;
+  margin: 4px 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.wg-fret-map .keys {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.wg-fret-map .keys span {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  background: #fff8;
+  font-size: 15px;
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 80% 100%, 60% 80%, 40% 100%, 20% 80%, 0 100%);
+}
+.wg-fret-map .keys span.on {
+  background: #1f3a93;
+  color: #f6c344;
+}
+.wg-fret-map .frets {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+}
+.wg-fret-map .frets i {
+  height: 20px;
+  background: #1f3a9322;
+  display: grid;
+  place-items: center;
+  font:
+    normal 10px Impact,
+    sans-serif;
+  color: #f6c344;
+}
+.wg-fret-map .frets i.n {
+  background: #1f3a93;
+}
+.wg-fret-map .frets i.r {
+  background: #e63946;
+  color: #fff;
+}
+
+/* 8 clue-box: leaf · duotone (green, cream) · transitional serif · pattern · letter cells */
+.wg-clue-box {
+  background-color: #1e4d3a;
+  background-image: radial-gradient(#f3ead22e 1px, transparent 1.4px);
+  background-size: 16px 16px;
+  color: #f3ead2;
+  border-radius: 30px 6px 30px 6px;
+  font-family: Baskerville, 'Baskerville Old Face', Georgia, serif;
+  padding: 22px;
+}
+.wg-clue-box .kind {
+  font-style: italic;
+  font-size: 14px;
+}
+.wg-clue-box h4 {
+  font:
+    600 22px/1.2 Baskerville,
+    Georgia,
+    serif;
+  margin: 6px 0 2px;
+}
+.wg-clue-box .len {
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+.wg-clue-box .cells {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.wg-clue-box .cells span {
+  width: 38px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px 2px 10px 2px;
+  background: #f3ead2;
+  color: #1e4d3a;
+  font:
+    600 20px Baskerville,
+    Georgia,
+    serif;
+}
+.wg-clue-box .cells span.e {
+  background: #f3ead233;
+}
+.wg-clue-box .acts {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.wg-clue-box .acts button {
+  border: 0;
+  background: #f3ead2;
+  color: #1e4d3a;
+  padding: 8px 18px;
+  border-radius: 14px 3px 14px 3px;
+  font-weight: 600;
+}
+.wg-clue-box .acts u {
+  font-style: italic;
+  font-size: 15px;
+}
+
+/* 9 market-chart: radius-md · night dark · din · glass · range tabs (network) */
+.wg-market-chart {
+  width: 300px;
+  background: #0b1026cc;
+  color: #dfe6ff;
+  border-radius: 16px;
+  font-family: 'DIN Alternate', Bahnschrift, sans-serif;
+  border: 1px solid #ffffff2a;
+  backdrop-filter: blur(14px);
+}
+.glass-bg {
+  border-radius: 22px;
+  padding: 16px;
+  display: inline-block;
+  background:
+    radial-gradient(circle at 18% 22%, #ffd479 0 14%, transparent 15%),
+    radial-gradient(circle at 85% 80%, #3a6df0 0 24%, transparent 25%), #2a2f45;
+}
+.wg-market-chart .hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+.wg-market-chart .rng {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #ffffff12;
+}
+.wg-market-chart .rng span {
+  padding: 3px 9px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.wg-market-chart .rng span.on {
+  background: #ffd479;
+  color: #0b1026;
+}
+.wg-market-chart .px {
+  font-size: 32px;
+  letter-spacing: -0.01em;
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.wg-market-chart .ch {
+  font-size: 12.5px;
+  color: #ff9b8a;
+}
+.wg-market-chart .ch.up {
+  color: #7ee2a8;
+}
+.wg-market-chart svg {
+  display: block;
+  width: 100%;
+  height: 90px;
+  margin-top: 8px;
+}
+.wg-market-chart .src {
+  font-size: 11.5px;
+  opacity: 0.7;
+  margin-top: 6px;
+}
+
+/* 10 rate-swap: squircle · mono-accent light · grotesk · neumorphic · amount field */
+.wg-rate-swap {
+  background: #efefec;
+  color: #1d1d1f;
+  border-radius: 30px;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  box-shadow:
+    10px 10px 22px #0000002a,
+    -10px -10px 22px #ffffff;
+}
+.wg-rate-swap .lbl {
+  font-size: 12px;
+  color: #6b6b6b;
+  margin-bottom: 6px;
+}
+.wg-rate-swap .field {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 18px;
+  box-shadow:
+    inset 4px 4px 8px #00000022,
+    inset -4px -4px 8px #ffffff;
+  font-size: 22px;
+}
+.wg-rate-swap .field b {
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  box-shadow:
+    3px 3px 6px #00000022,
+    -3px -3px 6px #ffffff;
+}
+.wg-rate-swap .swap {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 10px auto;
+  border-radius: 14px;
+  color: #e4572e;
+  font-size: 18px;
+  box-shadow:
+    4px 4px 8px #00000022,
+    -4px -4px 8px #ffffff;
+}
+.wg-rate-swap .res {
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.wg-rate-swap .res span {
+  color: #e4572e;
+}
+.wg-rate-swap .note {
+  font-size: 12px;
+  color: #6b6b6b;
+  margin-top: 4px;
+}
+
+/* 11 project-card: leaf · gradient light · flare · gradient mesh · card link */
+.wg-project-card {
+  color: #23304a;
+  border-radius: 32px 6px 32px 6px;
+  font-family: Optima, Candara, sans-serif;
+  background:
+    radial-gradient(at 12% 18%, #b8a6ff 0, transparent 50%),
+    radial-gradient(at 88% 10%, #ffb3cf 0, transparent 50%),
+    radial-gradient(at 70% 95%, #9ff0e6 0, transparent 55%), #f2f4ff;
+  padding: 24px;
+}
+.wg-project-card .kind {
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+}
+.wg-project-card h4 {
+  font:
+    600 30px/1.05 Optima,
+    Candara,
+    sans-serif;
+  margin: 8px 0;
+}
+.wg-project-card p {
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+.wg-project-card .tags {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.wg-project-card .tags span {
+  padding: 3px 10px;
+  border-radius: 10px 2px 10px 2px;
+  background: #ffffffaa;
+  font-size: 12px;
+}
+.wg-project-card a {
+  display: inline-flex;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 16px 3px 16px 3px;
+  background: #23304a;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* 12 pin-pad: radius-sm · mono-accent light · mono · glossy · pin pad */
+.wg-pin-pad {
+  background: linear-gradient(180deg, #ffffff 0, #f1f1ef 48%, #e9e9e6 52%, #f4f4f2);
+  color: #1d1d1f;
+  border-radius: 8px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 12px 24px -14px #0008,
+    0 0 0 1px #0000001a;
+}
+.wg-pin-pad .hd {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #555;
+}
+.wg-pin-pad .dots {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 14px 0;
+}
+.wg-pin-pad .dots i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #1d1d1f;
+}
+.wg-pin-pad .dots i.f {
+  background: #e4572e;
+  border-color: #e4572e;
+}
+.wg-pin-pad .pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+.wg-pin-pad .pad span {
+  padding: 10px 0;
+  text-align: center;
+  border-radius: 5px;
+  font-size: 17px;
+  background: linear-gradient(180deg, #fff 0, #f3f3f1 50%, #e7e7e4 51%, #f0f0ee);
+  box-shadow:
+    0 1px 0 #0000002a,
+    inset 0 1px 0 #fff;
+}
+.wg-pin-pad .pad span.x {
+  color: #e4572e;
+}
+.wg-pin-pad .pad span.gap {
+  visibility: hidden;
+}
+.wg-pin-pad .note {
+  font-size: 11.5px;
+  color: #666;
+  margin-top: 10px;
+}
+
+/* 13 weather-strip: pill · gradient light · humanist · glass · day strip */
+.wg-weather-strip {
+  color: #1c3554;
+  border-radius: 30px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Optima, Calibri, sans-serif;
+  background: linear-gradient(140deg, #e9f7ffcc, #fff1e3cc);
+  border: 1px solid #ffffffaa;
+  backdrop-filter: blur(14px);
+  padding: 22px;
+}
+.glass-bg.sky {
+  background:
+    radial-gradient(circle at 80% 18%, #ffcf6b 0 16%, transparent 17%),
+    radial-gradient(circle at 15% 85%, #7cc4ff 0 26%, transparent 27%), #b9d6ea;
+}
+.wg-weather-strip .city {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: #ffffff88;
+  width: max-content;
+  font-size: 13px;
+}
+.wg-weather-strip .city span {
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.wg-weather-strip .city span.on {
+  background: #1c3554;
+  color: #fff;
+}
+.wg-weather-strip .now {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0;
+}
+.wg-weather-strip .now b {
+  font-size: 54px;
+  font-weight: 300;
+  line-height: 1;
+}
+.wg-weather-strip .now small {
+  display: block;
+  font-size: 14px;
+}
+.wg-weather-strip .days {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+.wg-weather-strip .days span {
+  display: grid;
+  gap: 2px;
+  padding: 8px 0;
+  border-radius: 999px;
+  text-align: center;
+  font-size: 12px;
+  background: #ffffff7a;
+}
+.wg-weather-strip .days span b {
+  font-size: 14px;
+}
+.wg-weather-strip .days span.on {
+  background: #1c3554;
+  color: #fff;
+}
+
+/* 14 code-sheet: sharp · mono-accent dark · mono · layered · file tabs */
+.wg-code-sheet {
+  width: 340px;
+  background: #17171a;
+  color: #e8e8e8;
+  border-radius: 0;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  box-shadow:
+    8px 8px 0 #f0a35a,
+    16px 16px 0 #ffffff1a;
+  margin: 0 16px 16px 0;
+  padding: 0;
+}
+.wg-code-sheet .tabs {
+  display: flex;
+  border-bottom: 1px solid #ffffff1f;
+  font-size: 12.5px;
+}
+.wg-code-sheet .tabs span {
+  padding: 10px 14px;
+  color: #9a9a9a;
+}
+.wg-code-sheet .tabs span.on {
+  color: #fff;
+  box-shadow: inset 0 -2px 0 #f0a35a;
+}
+.wg-code-sheet .tabs button {
+  margin-left: auto;
+  border: 0;
+  border-left: 1px solid #ffffff1f;
+  background: #f0a35a;
+  color: #17171a;
+  padding: 0 14px;
+  font:
+    600 12px ui-monospace,
+    monospace;
+}
+.wg-code-sheet pre {
+  margin: 0;
+  padding: 14px 16px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  white-space: pre;
+  overflow: hidden;
+}
+.wg-code-sheet .k {
+  color: #f0a35a;
+}
+.wg-code-sheet .s {
+  color: #9fd3a6;
+}
+.wg-code-sheet .f {
+  color: #8ec5ff;
+}
+
+/* 15 mail-slip: wobble · saturated (blue) · clarendon · paper · inline form */
+.wg-mail-slip {
+  background-color: #2c4bff;
+  background-image: repeating-linear-gradient(0deg, transparent 0 25px, #ffffff1c 25px 26px);
+  color: #fff;
+  border-radius: 22px 8px 26px 10px / 10px 24px 8px 22px;
+  font-family: Clarendon, Rockwell, Georgia, serif;
+  padding: 22px;
+}
+.wg-mail-slip .kind {
+  font:
+    13px/1 Georgia,
+    serif;
+  font-style: italic;
+  opacity: 0.85;
+}
+.wg-mail-slip h4 {
+  font:
+    700 26px/1.1 Clarendon,
+    Rockwell,
+    Georgia,
+    serif;
+  margin: 8px 0 6px;
+}
+.wg-mail-slip p {
+  font:
+    14px/1.4 Georgia,
+    serif;
+  margin-bottom: 14px;
+}
+.wg-mail-slip .form {
+  display: flex;
+  gap: 6px;
+}
+.wg-mail-slip .form span {
+  flex: 1;
+  padding: 10px 12px;
+  background: #fff;
+  color: #7a7a7a;
+  font:
+    14px Georgia,
+    serif;
+  border-radius: 10px 3px 12px 4px / 4px 12px 3px 10px;
+}
+.wg-mail-slip .form button {
+  border: 0;
+  background: #ffd23f;
+  color: #1a1a4a;
+  padding: 0 14px;
+  font:
+    700 14px Clarendon,
+    Rockwell,
+    Georgia,
+    serif;
+  border-radius: 4px 12px 3px 10px / 10px 3px 12px 4px;
+}
+.wg-mail-slip .note {
+  font:
+    12px Georgia,
+    serif;
+  opacity: 0.8;
+  margin-top: 10px;
+}
+
+/* 16 sky-feed: squircle · saturated (sky) · grotesk · flat · carousel arrows (network) */
+.wg-sky-feed {
+  background: #0a7cff;
+  color: #fff;
+  border-radius: 30px;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  padding: 18px;
+}
+.wg-sky-feed .hd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wg-sky-feed .av {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #fff center / cover;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 17px;
+}
+.wg-sky-feed .who b {
+  display: block;
+  font-size: 14px;
+}
+.wg-sky-feed .who small {
+  font-size: 12px;
+  opacity: 0.8;
+}
+.wg-sky-feed .img {
+  height: 150px;
+  margin: 12px 0 10px;
+  border-radius: 18px;
+  background: #0b3d91 center / cover;
+}
+.wg-sky-feed .txt {
+  font-size: 13.5px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.wg-sky-feed .ft {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 12px;
+}
+.wg-sky-feed .ft .arr {
+  display: flex;
+  gap: 6px;
+}
+.wg-sky-feed .ft .arr button {
+  width: 32px;
+  height: 32px;
+  border-radius: 11px;
+  border: 0;
+  background: #ffffff2e;
+  font-size: 15px;
+}
+
+/* 17 blog-roll: radius-md · mono-accent light · old-style italic · paper · list rows */
+.wg-blog-roll {
+  background-color: #fbfaf6;
+  color: #1d1d1f;
+  border-radius: 16px;
+  font-family: Palatino, 'Book Antiqua', serif;
+  box-shadow: 0 0 0 1px #0000001a;
+}
+.wg-blog-roll h4 {
+  font:
+    italic 400 22px/1.1 Palatino,
+    'Book Antiqua',
+    serif;
+  margin-bottom: 8px;
+}
+.wg-blog-roll .row {
+  display: block;
+  padding: 10px 0;
+  border-top: 1px solid #00000014;
+}
+.wg-blog-roll .row b {
+  display: block;
+  font:
+    italic 400 16px/1.25 Palatino,
+    serif;
+}
+.wg-blog-roll .row b u {
+  text-decoration: none;
+  box-shadow: inset 0 -2px 0 #e4572e;
+}
+.wg-blog-roll .row small {
+  font-size: 12px;
+  color: #6b6b6b;
+}
+
+/* 18 news-wire: notch · duotone (red, ink) · din · pattern · timeline */
+.wg-news-wire {
+  background-color: #f1ede4;
+  background-image: repeating-linear-gradient(45deg, #c8102e14 0 2px, transparent 2px 9px);
+  color: #1b1b1f;
+  font-family: 'DIN Alternate', Bahnschrift, sans-serif;
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+  padding: 22px;
+}
+.wg-news-wire .kind {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: #c8102e;
+}
+.wg-news-wire h4 {
+  font-size: 20px;
+  margin: 6px 0 12px;
+}
+.wg-news-wire .tl {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding-left: 20px;
+}
+.wg-news-wire .tl::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  background: #1b1b1f;
+}
+.wg-news-wire .tl div {
+  position: relative;
+  font-size: 13.5px;
+}
+.wg-news-wire .tl div::before {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 3px;
+  width: 12px;
+  height: 12px;
+  background: #c8102e;
+  clip-path: polygon(3px 0, 100% 0, 100% calc(100% - 3px), calc(100% - 3px) 100%, 0 100%, 0 3px);
+}
+.wg-news-wire .tl b {
+  display: block;
+  font-size: 15px;
+}
+.wg-news-wire .tl small {
+  color: #555;
+}
+.wg-news-wire a {
+  display: inline-block;
+  margin-top: 14px;
+  color: #c8102e;
+  font-size: 13px;
+  text-decoration: none;
+  border-bottom: 2px solid #c8102e;
+}
+
+/* 19 now-playing: circle · night dark · geometric · glass · framed player (network) */
+.wg-now-playing {
+  width: 354px;
+  background: #0b1026cc;
+  color: #dfe6ff;
+  border-radius: 22px;
+  font-family: Futura, 'Century Gothic', 'Avenir Next', sans-serif;
+  border: 1px solid #ffffff2a;
+  backdrop-filter: blur(14px);
+  padding: 16px;
+}
+.glass-bg.vinyl {
+  background:
+    radial-gradient(circle at 20% 20%, #1db954 0 12%, transparent 13%),
+    radial-gradient(circle at 80% 85%, #ffd479 0 18%, transparent 19%), #22263a;
+}
+.wg-now-playing .hd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.wg-now-playing .disc {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffd479 0 18%, #0b1026 19% 24%, #333a5c 25% 100%);
+  box-shadow: 0 0 0 2px #ffd47955;
+  flex: none;
+}
+.wg-now-playing .hd b {
+  font-size: 15px;
+  font-weight: 500;
+}
+.wg-now-playing .hd small {
+  display: block;
+  font-size: 11.5px;
+  opacity: 0.7;
+}
+.wg-now-playing .player {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #121212;
+}
+.wg-now-playing iframe {
+  display: block;
+  width: 320px;
+  height: 506px;
+  border: 0;
+} /* the size the player's own generator gives */
+/* a copy of the player's own "not playing" card, shown until the frame has loaded */
+.wg-now-playing .np {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #181818;
+  border: 1px solid #ffffff14;
+  color: #fff;
+  font:
+    600 14px/1.2 -apple-system,
+    'Segoe UI',
+    sans-serif;
+}
+.wg-now-playing .np i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #8a8a8a;
+}
+
+/* 20 film-strip: radius-md · duotone (violet, lime) · condensed display · glossy · scrubber (network) */
+.wg-film-strip {
+  background: linear-gradient(180deg, #6b3fd8 0, #5a2fc4 50%, #4b25ad 51%, #5a33c0);
+  color: #d9ff5b;
+  border-radius: 16px;
+  font-family: Impact, 'Arial Narrow', sans-serif;
+  box-shadow:
+    inset 0 1px 0 #ffffff66,
+    0 12px 24px -12px #000a;
+}
+.wg-film-strip h4 {
+  font:
+    400 22px/1 Impact,
+    'Arial Narrow',
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.wg-film-strip .vid {
+  position: relative;
+  margin: 12px 0 10px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #24124f;
+  aspect-ratio: 16 / 10;
+}
+.wg-film-strip .vid video,
+.wg-film-strip .vid .still {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.wg-film-strip .vid .still {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 30% 30%, #ffffff22, transparent 60%),
+    linear-gradient(160deg, #24124f, #3b1d86 60%, #12082c);
+}
+.wg-film-strip .vid .still span {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #d9ff5b;
+  color: #3a1d8f;
+  font-size: 20px;
+  box-shadow:
+    inset 0 1px 0 #fff8,
+    0 8px 20px #0006;
+}
+.wg-film-strip .vid .still small {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  font:
+    600 11px 'Arial Narrow',
+    Arial,
+    sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: #0008;
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+.wg-film-strip .ctl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font:
+    600 12px 'Arial Narrow',
+    Arial,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.wg-film-strip .ctl button {
+  border: 0;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: #d9ff5b;
+  color: #3a1d8f;
+  font: inherit;
+  box-shadow: inset 0 1px 0 #fff8;
+}
+.wg-film-strip .bar {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: #ffffff2e;
+  position: relative;
+}
+.wg-film-strip .bar i {
+  position: absolute;
+  inset: 0 62% 0 0;
+  border-radius: 4px;
+  background: #d9ff5b;
+}
+.wg-film-strip .src {
+  font:
+    11.5px 'Arial Narrow',
+    Arial,
+    sans-serif;
+  opacity: 0.85;
+  margin-top: 8px;
+  letter-spacing: 0.04em;
+}
+
+/* 21 name-badge: pill · candy · slab · sticker · flip card */
+.wg-name-badge {
+  background: linear-gradient(120deg, #ff7eb6, #ffb86b);
+  color: #3b0a2a;
+  border-radius: 30px;
+  font-family: Rockwell, 'Roboto Slab', 'Courier New', serif;
+  border: 5px solid #fff;
+  box-shadow: 0 12px 22px -10px #0009;
+  rotate: 1.2deg;
+  padding: 18px 22px;
+}
+.wg-name-badge .hello {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #3b0a2a;
+  color: #fffb7a;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+.wg-name-badge .row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+}
+.wg-name-badge .av {
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: #fffb7a;
+  font-weight: 700;
+  flex: none;
+}
+.wg-name-badge .row b {
+  display: block;
+  font-size: 19px;
+  line-height: 1.15;
+}
+.wg-name-badge .row small {
+  font-size: 12.5px;
+}
+.wg-name-badge .acts {
+  display: flex;
+  gap: 6px;
+}
+.wg-name-badge .acts span {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 13px;
+}
+
+/* 22 link-tree: leaf · pastel · rounded · clay · icon row */
+.wg-link-tree {
+  background: #dff3ea;
+  color: #24443a;
+  border-radius: 28px 6px 28px 6px;
+  font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', sans-serif;
+  box-shadow:
+    inset -6px -8px 14px #0000001f,
+    inset 6px 8px 14px #ffffff,
+    0 14px 24px -14px #0007;
+  padding: 22px;
+}
+.wg-link-tree h4 {
+  font-size: 18px;
+}
+.wg-link-tree p {
+  font-size: 13px;
+  opacity: 0.8;
+  margin: 4px 0 14px;
+}
+.wg-link-tree .icons {
+  display: flex;
+  gap: 10px;
+}
+.wg-link-tree .icons a {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px 4px 18px 4px;
+  background: #ffd6e0;
+  color: #24443a;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+  box-shadow:
+    inset -3px -4px 8px #0000001a,
+    inset 3px 4px 8px #ffffffcc;
+}
+.wg-link-tree .icons a:nth-child(2) {
+  background: #fff1b8;
+}
+.wg-link-tree .icons a:nth-child(3) {
+  background: #cfe5ff;
+}
+.wg-link-tree .icons a:nth-child(4) {
+  background: #e5d9ff;
+}
