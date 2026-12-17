@@ -67,7 +67,7 @@ void main(){
     col *= k;
   }
 
-  gl_FragColor = vec4(col, alpha);
+  gl_FragColor = vec4(min(col, vec3(alpha)), alpha); // valid premultiplied colour
 }`;
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
@@ -205,6 +205,9 @@ const attach = (panel) => {
     last = now;
     if (still()) {
       // one still frame, light at rest
+      pos = restUv.slice();
+      hover = hoverTarget = 0;
+      vel = velTarget = [0, 0];
       draw();
       last = 0;
       return;
