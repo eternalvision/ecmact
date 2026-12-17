@@ -13,6 +13,7 @@ describe('LanguageToggle', () => {
     const button = LanguageToggle();
     document.body.append(button);
     expect(button.localName).toBe('button');
+    expect(button.className).toBe('ib');
     expect(button.textContent).toBe('RU');
     expect(button.lang).toBe('');
     expect(button.querySelector('span')?.lang).toBe('ru');

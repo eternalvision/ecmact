@@ -180,7 +180,7 @@ describe('start and the language', () => {
     const target = document.createElement('div');
     document.body.append(target);
     const { stop } = start(target);
-    target.querySelector<HTMLButtonElement>('button.chip[aria-label^="Сменить язык"]')!.click();
+    target.querySelector<HTMLButtonElement>('button.ib[aria-label^="Сменить язык"]')!.click();
     expect(currentLocale()).toBe('en');
     expect(JSON.parse(localStorage.getItem('ecmact-site-locale')!).state).toEqual({ locale: 'en' });
     stop();
@@ -215,7 +215,7 @@ describe('start and the language', () => {
     const { target, stop } = await reload('/ecmact/');
     expect(document.documentElement.lang).toBe('en');
     target
-      .querySelector<HTMLButtonElement>('button.chip[aria-label^="Switch the language"]')!
+      .querySelector<HTMLButtonElement>('button.ib[aria-label^="Switch the language"]')!
       .click();
     expect(document.documentElement.lang).toBe('ru');
     expect(target.querySelector('.nav a')?.textContent).toBe('Документация');
@@ -230,7 +230,7 @@ describe('start and the language', () => {
     const { target, stop } = await reload('/ecmact/');
     expect(document.documentElement.lang).toBe('en');
     expect(target.querySelector('.nav a')?.textContent).toBe('Docs');
-    expect(target.querySelector('button.chip[aria-label^="Switch the language"]')).not.toBeNull();
+    expect(target.querySelector('button.ib[aria-label^="Switch the language"]')).not.toBeNull();
     stop();
   });
 

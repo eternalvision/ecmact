@@ -86,7 +86,7 @@ export const ThemeToggle = () => {
   return tags.button(
     {
       type: 'button',
-      class: 'icon-btn theme-toggle',
+      class: 'ib theme-toggle',
       'data-mode': mode,
       'aria-label': label,
       onclick: themeStore.cycle,
