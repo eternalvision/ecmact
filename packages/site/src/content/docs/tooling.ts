@@ -163,6 +163,9 @@ it('counts clicks', () => {
     p(
       'The tests of ECMact itself run headless in Chromium, Firefox and WebKit through Playwright. In CI, Chromium and Firefox run on `ubuntu-latest` and WebKit on `macos-latest`, with the engine versions of the pinned Playwright version.',
     ),
+    p(
+      'The tests of ECMact cover 100% of the library and of the site, and `npm test` fails below it.',
+    ),
     h2('Build'),
     p(
       "Any bundler works, because the library is plain ES modules. Vite needs nothing beyond its defaults. The library is not transpiled below Vite's default target, so it uses modern syntax such as class fields and private `#fields`.",

@@ -9,4 +9,12 @@ describe('docs in Russian: tooling', () => {
       page.blocks.map((block) => block.type),
     );
   });
+
+  it('has the added block', () => {
+    expect(
+      checkTranslation('tooling').translated.blocks.some((block) =>
+        JSON.stringify(block).includes('100%'),
+      ),
+    ).toBe(true);
+  });
 });

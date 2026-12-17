@@ -196,6 +196,44 @@ if (await router.navigate('/admin')) console.log('navigated');
       'warning',
       'Guards are a user-interface convenience, not security: the client can always bypass them. Check permissions on the server.',
     ),
+    h2('A whole app with ECMact'),
+    p(
+      'The router, a store and the HTTP client come from `ecmact` and run on the same signals. This whole file shows them together: a cart button that reads the store, and a route that reads a resource from the client.',
+    ),
+    code(
+      'ts',
+      `
+import { createHttp, createRouter, createStore, mount, tags } from 'ecmact';
+
+const api = createHttp({ baseURL: '/api', retry: 2 });
+const cart = createStore({ count: 0 }, (set) => ({
+  add: () => set((state) => ({ count: state.count + 1 })),
+}));
+
+const router = createRouter({
+  routes: [
+    { path: '/', view: () => tags.h1('Shop') },
+    {
+      path: '/products',
+      view: () => {
+        const products = api.resource('/products');
+        return tags.p(() => (products.loading ? 'Loading...' : 'Loaded'));
+      },
+    },
+  ],
+});
+
+mount(
+  '#app',
+  tags.button({ onclick: cart.add }, () => \`Cart (\${cart.count})\`),
+  router.outlet(),
+);
+`,
+      'src/main.ts',
+    ),
+    p(
+      'The button counts the clicks, `/` shows `Shop`, and `/products` shows `Loading...` and then `Loaded` when the request to `/api/products` ends. See [State](/docs/state) and [HTTP client](/docs/http).',
+    ),
     h2('Next step'),
     p(
       'The [pocket atlas](/examples#atlas) is an island with a page per place, built with nested routes, a guard and a lazy view. [Components](/docs/components) covers the views that routes show.',
