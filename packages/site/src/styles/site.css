@@ -752,7 +752,7 @@ pre code {
   margin-bottom: 1rem;
 }
 
-/* The stage is a demonstration as a whole: its content carries its own palette, so the frame stays grayscale. */
+/* The stage is a demonstration as a whole: its content carries its own palette, so the frame stays neutral. */
 .demo-run {
   border: 1px solid var(--line);
   border-radius: var(--radius);

@@ -36,6 +36,7 @@ afterEach(() => {
   delete document.documentElement.dataset.theme;
   document.head.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.remove());
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 describe('themeStore', () => {
@@ -78,11 +79,9 @@ describe('themeStore', () => {
     const broken = () => {
       throw new Error('blocked');
     };
-    vi.stubGlobal('localStorage', {
-      getItem: broken,
-      setItem: broken,
-      removeItem: broken,
-    });
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(broken);
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(broken);
+    vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(broken);
     await themeStore.persist!.rehydrate();
     expect(themeStore.mode).toBe('system');
     expect(() => themeStore.cycle()).not.toThrow();
@@ -177,10 +176,8 @@ describe('the early script of index.html', () => {
   });
 
   it('leaves the system alone with a storage that throws', () => {
-    vi.stubGlobal('localStorage', {
-      getItem: () => {
-        throw new Error('blocked');
-      },
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('blocked');
     });
     expect(run).not.toThrow();
     expect(document.documentElement.dataset.theme).toBeUndefined();
@@ -363,9 +360,17 @@ describe('stylesheet themes', () => {
     expect(rule.selector.split(', ')).toEqual([':root', '.code', '.cast']);
     expect(rule.body).toContain('color-scheme: dark;');
     names.forEach((name) => expect(rule.body, name).toContain(`${name}:`));
-    // The light blocks sit on :root only, so they never reach the scopes.
-    expect(lightSelector.startsWith(':root')).toBe(true);
-    expect(lightSystemSelector.startsWith(':root')).toBe(true);
+    // No other rule declares a token, so nothing can reach the scopes from outside the three blocks.
+    const blocks = [darkSelector, lightSystemSelector, lightSelector];
+    rules()
+      .filter((candidate) => !blocks.includes(candidate.selector))
+      .forEach((candidate) => {
+        names.forEach((name) => {
+          expect(candidate.body, `${candidate.selector} declares ${name}`).not.toMatch(
+            new RegExp(`${name}\\s*:`),
+          );
+        });
+      });
   });
 
   it.each(['light', 'dark'] as const)(
@@ -424,5 +429,41 @@ describe('stylesheet themes', () => {
     };
     expect(dark).toMatchObject(expected);
     expect(light).toMatchObject(expected);
+  });
+
+  it('holds the value of every token of section 7.1 in both themes', () => {
+    const { dark, light } = themes();
+    const table: Record<string, [string, string]> = {
+      '--ink': ['#0d0b09', '#f3f1ee'],
+      '--panel': ['#18140f', '#ffffff'],
+      '--panel-2': ['#211b15', '#ebe7e1'],
+      '--line': ['#2e261d', '#d9d2c7'],
+      '--text': ['#efe6d8', '#1c1712'],
+      '--muted': ['#a89c8c', '#62584c'],
+      '--bronze': ['#a98f6c', '#745f44'],
+      '--bronze-hot': ['#c6ad88', '#a98f6c'],
+      '--bronze-hover': ['#c6ad88', '#574833'],
+      '--hot-text': ['#c6ad88', '#745f44'],
+      '--focus': ['#c6ad88', '#745f44'],
+      '--on-bronze': ['#1a120a', '#fff8ef'],
+      '--patina': ['#5f9c8f', '#326a60'],
+      '--code': ['#15110d', '#1a1510'],
+    };
+    Object.entries(table).forEach(([name, [d, l]]) => {
+      expect(dark[name], `${name} dark`).toBe(d);
+      expect(light[name], `${name} light`).toBe(l);
+    });
+  });
+
+  it('keeps the focus ring at 3:1 on a code card, which is dark in both themes (A02)', () => {
+    const { dark } = themes();
+    expect(contrast(dark['--focus']!, dark['--code']!)).toBeGreaterThanOrEqual(3);
+  });
+
+  it('shows one drawing of the theme control, the one of the current mode', () => {
+    expect(stylesheet).toMatch(/\.theme-toggle svg \{\s*display: none;/);
+    (['system', 'light', 'dark'] as const).forEach((mode) => {
+      expect(stylesheet).toContain(`.theme-toggle[data-mode='${mode}'] .icon-${mode}`);
+    });
   });
 });
