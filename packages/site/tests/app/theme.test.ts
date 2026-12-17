@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { applyTheme, themeColors, themeStore, watchTheme } from '@site/app/theme';
@@ -465,5 +465,158 @@ describe('stylesheet themes', () => {
     (['system', 'light', 'dark'] as const).forEach((mode) => {
       expect(stylesheet).toContain(`.theme-toggle[data-mode='${mode}'] .icon-${mode}`);
     });
+  });
+});
+
+const fontsDir = resolve(siteDir, 'public/fonts');
+const own = 'https://eternalvision.github.io';
+const pageHtml = readFileSync(resolve(siteDir, 'index.html')).toString();
+const cssText = readFileSync(resolve(siteDir, 'src/styles/site.css')).toString();
+const sheetText = cssText.replace(/\/\*[\s\S]*?\*\//g, '');
+
+/**
+ * Lists the addresses of another origin that a text asks for: those of `href`, `src`, `content`, `url()` and `@import`,
+ * not the ones that only appear as readable text.
+ *
+ * @param text - The markup or the stylesheet to scan.
+ * @returns The addresses of other origins.
+ */
+const foreignAddresses = (text: string) =>
+  [
+    ...text.matchAll(
+      /(?:\b(?:href|src|srcset|content|action)\s*=\s*["']|url\(\s*["']?|@import\s+["']?)((?:https?:)?\/\/[^\s"')<>]+)/g,
+    ),
+  ]
+    .map((match) => match[1]!)
+    .filter((address) => !address.startsWith(own));
+
+/**
+ * Reads the `@font-face` rules of the stylesheet.
+ *
+ * @returns The declarations of each rule by property.
+ */
+const faces = () =>
+  [...sheetText.matchAll(/@font-face\s*\{([^{}]*)\}/g)].map((match) =>
+    Object.fromEntries(
+      [...match[1]!.matchAll(/([\w-]+):\s*([^;]+);/g)].map((entry) => [
+        entry[1],
+        entry[2]!.trim().replace(/\s+/g, ' '),
+      ]),
+    ),
+  );
+
+const latin =
+  'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
+const cyrillic = 'U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116';
+
+describe('foreignAddresses', () => {
+  it('finds an address of another origin, with or without a scheme', () => {
+    expect(foreignAddresses('a { src: url(https://fonts.gstatic.com/x.woff2) }')).toEqual([
+      'https://fonts.gstatic.com/x.woff2',
+    ]);
+    expect(foreignAddresses('<link href="//fonts.googleapis.com/css2">')).toEqual([
+      '//fonts.googleapis.com/css2',
+    ]);
+    expect(foreignAddresses('@import "http://example.com/a.css";')).toEqual([
+      'http://example.com/a.css',
+    ]);
+  });
+
+  it('lets the own origin and a path of the site pass', () => {
+    expect(foreignAddresses(`<link href="${own}/ecmact/">`)).toEqual([]);
+    expect(foreignAddresses('<noscript>https://github.com/x</noscript>')).toEqual([]);
+    expect(foreignAddresses("url('/fonts/geist-latin.woff2')")).toEqual([]);
+  });
+});
+
+describe('no other origin (F02)', () => {
+  it('index.html names no address of another origin', () => {
+    expect(foreignAddresses(pageHtml)).toEqual([]);
+  });
+
+  it('site.css names no address of another origin, in a comment or out of it', () => {
+    expect(foreignAddresses(cssText)).toEqual([]);
+  });
+});
+
+describe('font faces (F01, F03)', () => {
+  it('declares Geist and Geist Mono, latin and cyrillic, swapped in, with their ranges', () => {
+    const rules = faces();
+    expect(rules.map((rule) => [rule['font-family'], rule['unicode-range']])).toEqual([
+      ["'Geist'", latin],
+      ["'Geist'", cyrillic],
+      ["'Geist Mono'", latin],
+      ["'Geist Mono'", cyrillic],
+    ]);
+    expect(rules.map((rule) => rule['font-weight'])).toEqual([
+      '400 700',
+      '400 700',
+      '400 500',
+      '400 500',
+    ]);
+    for (const rule of rules) {
+      expect(rule['font-display']).toBe('swap');
+      expect(rule['font-style']).toBe('normal');
+    }
+  });
+
+  it('points each face at a woff2 file of the site that exists', () => {
+    const sources = faces().map((rule) => rule['src']);
+    expect(sources).toEqual([
+      "url('/fonts/geist-latin.woff2') format('woff2')",
+      "url('/fonts/geist-cyrillic.woff2') format('woff2')",
+      "url('/fonts/geist-mono-latin.woff2') format('woff2')",
+      "url('/fonts/geist-mono-cyrillic.woff2') format('woff2')",
+    ]);
+    for (const source of sources) {
+      const file = /url\('\/fonts\/([^']+)'\)/.exec(source!)![1]!;
+      expect(statSync(resolve(fontsDir, file)).size).toBeGreaterThan(10000);
+      expect(readFileSync(resolve(fontsDir, file)).subarray(0, 4).toString()).toBe('wOF2');
+    }
+  });
+
+  it('keeps the exact bytes that were measured', () => {
+    const sizes = Object.fromEntries(
+      ['geist-latin', 'geist-cyrillic', 'geist-mono-latin', 'geist-mono-cyrillic'].map((name) => [
+        name,
+        statSync(resolve(fontsDir, `${name}.woff2`)).size,
+      ]),
+    );
+    expect(sizes).toEqual({
+      'geist-latin': 29288,
+      'geist-cyrillic': 14900,
+      'geist-mono-latin': 23108,
+      'geist-mono-cyrillic': 12872,
+    });
+  });
+
+  it('sets the stacks in Geist and Geist Mono, with no IBM Plex Mono', () => {
+    expect(sheetText).toMatch(/--font:\s*Geist,/);
+    expect(sheetText).toMatch(/--mono:\s*'Geist Mono',\s*ui-monospace/);
+    expect(cssText).not.toContain('IBM Plex');
+  });
+
+  it('preloads only the Latin file of Geist, so the English page asks for no Cyrillic', () => {
+    const links = (pageHtml.match(/<link\s[^>]*rel="preload"[^>]*>/g) ?? []).map((link) =>
+      link.replace(/\s+/g, ' '),
+    );
+    expect(links).toEqual([
+      '<link rel="preload" as="font" type="font/woff2" crossorigin href="%BASE_URL%fonts/geist-latin.woff2" />',
+    ]);
+  });
+});
+
+describe('licence (F04)', () => {
+  it('ships OFL.txt beside the font files, naming the Geist project', () => {
+    const licence = readFileSync(resolve(fontsDir, 'OFL.txt')).toString();
+    expect(licence).toContain('The Geist Project Authors');
+    expect(licence).toContain('SIL OPEN FONT LICENSE Version 1.1');
+  });
+
+  it('names the fonts and the licence in CONTRIBUTING.md', () => {
+    const guide = readFileSync(resolve(siteDir, '../../CONTRIBUTING.md')).toString();
+    expect(guide).toMatch(/Geist/);
+    expect(guide).toMatch(/SIL Open Font License|OFL/);
+    expect(guide).toContain('packages/site/public/fonts');
   });
 });
