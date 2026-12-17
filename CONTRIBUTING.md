@@ -226,6 +226,10 @@ For documentation-only changes, check formatting, links and the accuracy of the 
 - Include browser reproduction steps for DOM, focus, form and Shadow DOM issues; DOM emulators do not cover every browser behavior.
 - Do not include generated build output, credentials or unrelated formatting changes.
 
+## Fonts
+
+The site is set in Geist and Geist Mono (SIL Open Font License 1.1, copyright The Geist Project Authors). The files are the `latin` and `cyrillic` woff2 subsets that Google Fonts serves (Geist 1.800 from `gstatic` `geist/v5`, Geist Mono 1.701 from `geistmono/v6`, one variable `wght` file each), committed once in `packages/site/public/fonts/` with `OFL.txt`; `site.css` declares them with the same `unicode-range`. Nothing is fetched at build time or at run time, and no page asks another origin for a font or a stylesheet (a unit test scans `index.html` and `site.css`). The arrows `←` and `→` are outside the `latin` range and are drawn by the system stack. Do not rename or edit a font file; for each family you add, put its licence file (`OFL-<family>.txt`) beside its files.
+
 ## Writing the documentation
 
 The guides of the site (`packages/site/src/content/docs/`, English and `ru/`) follow these rules. The research behind them, with the approved samples and the inventory, is in `docs/sessions/06122026-DocsVoice/index.html`; the decision is D84. A page that follows the rules is listed in `rewritten` in `packages/site/tests/content/translation.ts`, and its test then also checks the banned patterns, the length of the summary and the callouts.
