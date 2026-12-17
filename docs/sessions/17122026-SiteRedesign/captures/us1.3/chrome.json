@@ -1,0 +1,62 @@
+{
+  "chromium-dark-1280-tab-order": [
+    "ECMact, home",
+    "Docs",
+    "Widgets",
+    "Examples",
+    "Starter",
+    "GitHub",
+    "Switch the language: RU",
+    "Change the color theme: Dark"
+  ],
+  "chromium-light-1280-tab-order": [
+    "ECMact, home",
+    "Docs",
+    "Widgets",
+    "Examples",
+    "Starter",
+    "GitHub",
+    "Switch the language: RU",
+    "Change the color theme: Light"
+  ],
+  "firefox-dark-1280-tab-order": [
+    "ECMact, home",
+    "Docs",
+    "Widgets",
+    "Examples",
+    "Starter",
+    "GitHub",
+    "Switch the language: RU",
+    "Change the color theme: Dark"
+  ],
+  "firefox-light-1280-tab-order": [
+    "ECMact, home",
+    "Docs",
+    "Widgets",
+    "Examples",
+    "Starter",
+    "GitHub",
+    "Switch the language: RU",
+    "Change the color theme: Light"
+  ],
+  "webkit-dark-1280-tab-order": [
+    "ECMact, home",
+    "Docs",
+    "Widgets",
+    "Examples",
+    "Starter",
+    "GitHub",
+    "Switch the language: RU",
+    "Change the color theme: Dark"
+  ],
+  "webkit-light-1280-tab-order": [
+    "ECMact, home",
+    "Docs",
+    "Widgets",
+    "Examples",
+    "Starter",
+    "GitHub",
+    "Switch the language: RU",
+    "Change the color theme: Light"
+  ]
+}

@@ -128,7 +128,7 @@ const hero = (router: Router) =>
       p({ class: 'lead' }, m().lead),
       div(
         { class: 'actions' },
-        router.link({ to: '/docs/getting-started', class: 'button' }, m().start),
+        router.link({ to: '/docs/getting-started', class: 'pill solid' }, m().start),
         outside(external.github, 'GitHub'),
       ),
       installLine(),
@@ -254,9 +254,9 @@ const embedding = (router: Router) =>
       ),
       p(
         { class: 'actions' },
-        router.link({ to: '/widgets', class: 'button' }, m().embedGallery),
-        outside(`${external.widget}embed.html`, m().embedForeign, 'button ghost'),
-        router.link({ to: '/docs/widgets', class: 'button ghost' }, m().embedGuide),
+        router.link({ to: '/widgets', class: 'pill solid' }, m().embedGallery),
+        outside(`${external.widget}embed.html`, m().embedForeign, 'pill ghost'),
+        router.link({ to: '/docs/widgets', class: 'pill ghost' }, m().embedGuide),
       ),
     ),
     div(
@@ -307,8 +307,8 @@ const closing = (router: Router) =>
     installLine(),
     p(
       { class: 'actions' },
-      router.link({ to: '/docs/getting-started', class: 'button' }, m().guide),
-      outside(external.starter, m().tryStarter, 'button ghost'),
+      router.link({ to: '/docs/getting-started', class: 'pill solid' }, m().guide),
+      outside(external.starter, m().tryStarter, 'pill ghost'),
     ),
   );
 

@@ -52,7 +52,7 @@ for (const engine of [chromium, firefox, webkit]) {
     );
     window.__log = [];
     const tick = () => {
-      const button = document.querySelector('.button');
+      const button = document.querySelector('.pill');
       window.__log.push({
         theme: document.documentElement.dataset.theme ?? null,
         page: document.body ? getComputedStyle(document.body).backgroundColor : null,

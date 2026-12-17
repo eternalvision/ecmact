@@ -14,7 +14,7 @@ describe('ThemeToggle', () => {
     document.body.append(button);
     expect(button.tagName).toBe('BUTTON');
     expect(button.getAttribute('type')).toBe('button');
-    expect(button.classList.contains('icon-btn')).toBe(true);
+    expect(button.classList.contains('ib')).toBe(true);
     expect(button.textContent).toBe('');
     const icons = [...button.querySelectorAll('svg')];
     expect(icons.map((icon) => icon.getAttribute('class'))).toEqual([

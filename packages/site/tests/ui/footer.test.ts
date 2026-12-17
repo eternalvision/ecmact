@@ -20,6 +20,27 @@ describe('Footer', () => {
     expect(hrefs).toContain('https://www.npmjs.com/package/ecmact');
     expect(hrefs.some((href) => href?.endsWith('/docs/routing'))).toBe(true);
   });
+
+  it('keeps every link of the sheet, npm among them, in order (C04)', () => {
+    const footer = Footer(makeRouter('/'));
+    const groups = [...footer.querySelectorAll('.footer-grid > div')].map((group) =>
+      [...group.querySelectorAll('a')].map((a) => a.textContent),
+    );
+    expect(groups).toEqual([
+      ['Read its source.'],
+      ['Getting started', 'Components', 'Signals', 'Examples'],
+      ['Routing', 'State management', 'HTTP client', 'Widgets'],
+      ['GitHub', 'npm', 'Issues', 'Security'],
+    ]);
+  });
+
+  it('loads nothing from another origin (C04)', () => {
+    const footer = Footer(makeRouter('/'));
+    expect(footer.querySelectorAll('img, iframe, script, link, source, video, audio')).toHaveLength(
+      0,
+    );
+    expect(footer.querySelectorAll('[src], [srcset]')).toHaveLength(0);
+  });
 });
 
 describe('Footer in Russian', () => {

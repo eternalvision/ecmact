@@ -1,7 +1,7 @@
 import { tags, type Router } from 'ecmact';
 import { text } from '@site/content/messages';
 
-const { h1, main, p } = tags;
+const { div, h1, main, p } = tags;
 
 /**
  * The page for an address that matches nothing.
@@ -12,13 +12,14 @@ const { h1, main, p } = tags;
 export const notFound = (router: Router) => {
   const m = text().notFound;
   return main(
-    { class: 'wrap page-simple' },
+    { class: 'wrap nf' },
+    div({ class: 'nf-code', 'aria-hidden': 'true' }, '404'),
     h1(m.title),
     p({ class: 'lead' }, m.lead),
     p(
-      router.link({ to: '/', class: 'button' }, m.home),
-      ' ',
-      router.link({ to: '/docs', class: 'button ghost' }, m.docs),
+      { class: 'nf-actions' },
+      router.link({ to: '/', class: 'pill solid' }, m.home),
+      router.link({ to: '/docs', class: 'pill ghost' }, m.docs),
     ),
   );
 };

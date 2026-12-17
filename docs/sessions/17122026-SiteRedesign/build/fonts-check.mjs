@@ -120,7 +120,7 @@ const readable = (page) =>
     };
     return {
       heading: look(document.querySelector('h1')),
-      action: look(document.querySelector('.button')),
+      action: look(document.querySelector('.pill.solid')),
     };
   });
 

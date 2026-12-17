@@ -11,7 +11,7 @@ const svgNamespace = 'http://www.w3.org/2000/svg';
  * @param attributes - The attributes.
  * @returns The element.
  */
-const svg = (name: string, attributes: Record<string, string>) => {
+export const svg = (name: string, attributes: Record<string, string>) => {
   const element = document.createElementNS(svgNamespace, name);
   Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
   return element;
