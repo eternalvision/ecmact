@@ -108,3 +108,11 @@ The dated log of decisions made after the specification and the plan. D1-D21 are
 ## D109 (2026-12-17) Issues of the site redesign created; issues closed by hand on merges into `redesign`
 
 The owner answered "да" to "Создать эти 25 задач, milestone «Site redesign» и метки P6, site, и закрывать задачи вручную при слиянии их PR в redesign?". Created: the labels `P6` and `site`, the milestone "Site redesign", the issues #191-#215 (section 7 of the plan, numbers written back into the plan) with "is blocked by" links. PL25 is confirmed: the session closes the issue of a story by hand when its pull request merges into `redesign`, because GitHub closes by keyword only on the default branch.
+
+## D110 (2026-12-17) The idle player and the frame metric of the site redesign
+
+After the probes of US0.1 (PR #216) the owner chose, through the question tool: "a с условием (Recommended)" for Q2 and "Кадры > 20 мс (Recommended)" for P01/P03.
+
+- Q2 (US4.7): the player page is transparent when idle but draws its own dark "Not playing" bar of 320×60. The widget keeps its own "Not playing" panel exactly under that bar and no larger than it, so that only one panel shows. The owner's player service is not changed.
+- P01/P03 (US3.3): the share of frames over 16.7 ms is already 31-34% on `main` because `requestAnimationFrame` intervals jitter around 16.67 ms. The limits use the share of frames over 20 ms and the 95th percentile instead.
+- Also accepted from US1.1 (PR #217), reversible by the owner: the token `--bronze-hover` for the hover of a pill, `.host-frame` with `color-scheme: light; background: Canvas`, and the theme toggle as an icon button.
