@@ -1,11 +1,12 @@
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { brand } from '../packages/site/src/lib/brand.ts';
 
 /**
- * Renders the brand images from the geometry in `packages/site/src/lib/brand.ts`: the lockup, the mark, the social
- * card and the favicons (the site's and the starter's). Run it with `npm run brand:images` after the geometry changes.
+ * Renders the brand images from the geometry and the colors in `packages/site/src/lib/brand.ts`: the three lockups
+ * (one color, light, dark), the mark, the social card and the favicons (the site's and the starter's). Run it with
+ * `npm run brand:images` after the geometry or the colors change; a second run changes no file.
  */
 const root = fileURLToPath(new URL('..', import.meta.url));
 const { colors } = brand;
@@ -77,14 +78,29 @@ await render(
   256,
   'packages/create-ecmact/template/base/public/favicon.png',
 );
-await render(
-  `<div style="width:1024px;height:1024px;display:grid;place-items:center;background:${colors.ink}"><div style="width:800px">${lockup(colors.bronzeDark, colors.textDark)}</div></div>`.replace(
-    '<svg ',
-    '<svg style="width:800px;height:auto" ',
-  ),
-  1024,
-  1024,
-  'public/ecmact.png',
-  colors.ink,
+
+/**
+ * Renders the social image as drawn on the sheet of W12 (`screens-1.html`, `.og`): a card of 600 x 315 units drawn at
+ * twice the size, with the molten light of the cast panel behind the lockup, the heading and the install line.
+ */
+const font = readFileSync(`${root}packages/site/public/fonts/geist-latin.woff2`).toString('base64');
+const card = await browser.newPage({ viewport: { width: 600, height: 315 }, deviceScaleFactor: 2 });
+await card.setContent(
+  `<style>
+@font-face{font-family:Geist;font-weight:100 900;src:url(data:font/woff2;base64,${font}) format('woff2')}
+html,body{margin:0}
+.og{width:600px;height:315px;position:relative;overflow:hidden;background:#0b0806;color:${colors.cardText};display:grid;align-content:center;padding:0 44px;box-sizing:border-box;isolation:isolate;font-family:Geist,sans-serif}
+.melt{position:absolute;inset:-20%;z-index:-1;filter:blur(60px) saturate(1.1)}
+.melt i{position:absolute;border-radius:50%;mix-blend-mode:screen}
+.melt i:nth-child(1){width:60%;height:70%;left:5%;top:30%;background:radial-gradient(#b0651f,transparent 65%)}
+.melt i:nth-child(2){width:45%;height:55%;left:48%;top:5%;background:radial-gradient(#f2b66b,transparent 60%);opacity:.5}
+.melt i:nth-child(3){width:55%;height:60%;left:40%;top:50%;background:radial-gradient(#6b2d12,transparent 65%)}
+h4{margin:14px 0 6px;font-size:40px;line-height:1.02;letter-spacing:-.05em;font-weight:600;max-width:12ch}
+p{margin:0;color:${colors.cardMuted};font-size:15px}
+svg{height:34px;width:auto}
+</style><div class="og"><div class="melt"><i></i><i></i><i></i></div>${lockup(colors.cardMark, colors.cardText)}<h4>Reactive UI right on the DOM</h4><p>npm create ecmact@latest</p></div>`,
 );
+await card.evaluate(() => globalThis.document.fonts.ready);
+await card.screenshot({ path: `${root}public/ecmact.png` });
+await card.close();
 await browser.close();

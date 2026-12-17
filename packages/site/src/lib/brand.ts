@@ -1,6 +1,7 @@
 /**
- * The geometry of the ECMact identity, drawn once on a grid where the mark is 64 units tall. The header, the favicon
- * and the raster images in `public/` are all made from these strings, so the three cannot drift apart. After a change,
+ * The geometry and the colors of the ECMact identity. The geometry is drawn once on a grid where the mark is 64 units
+ * tall. The header, the favicon and the raster images in `public/` are all made from these strings and colors, so
+ * they cannot drift apart. After a change,
  * run `npm run brand:images` (`scripts/brand-images.mjs`) to render the images again.
  */
 export const brand = {
@@ -39,9 +40,15 @@ export const brand = {
     textLight: '#1c1712',
     /** The one color of the lockup at the old address, which npm shows on white: at least 3:1 on both pages. */
     mono: '#876f4f',
-    /** The ink of the dark theme, the ground of the social image. */
-    ink: '#0d0b09',
+    /** The mark on the card of the social image (W12): the hot bronze. */
+    cardMark: '#c6ad88',
+    /** The wordmark and the heading on the card of the social image. */
+    cardText: '#f4ebde',
+    /** The install line on the card of the social image. */
+    cardMuted: '#d8c9b4',
   },
   /** The pages the README images are read on: the light and the dark page of GitHub (npm is white). */
   pages: { light: '#ffffff', dark: '#0d1117' },
+  /** The browser tabs the favicon is read on: the light and the dark tab of Chrome. */
+  tabs: { light: '#dee1e6', dark: '#35363a' },
 } as const;

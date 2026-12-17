@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { PNG } from 'pngjs';
 import { describe, expect, it } from 'vitest';
 import { brand } from '@site/lib/brand';
 
@@ -61,7 +62,7 @@ const contrast = (a: string, b: string) => {
 };
 
 describe('the colors of the README images (R03)', () => {
-  const { pages, colors } = brand;
+  const { pages, tabs, colors } = brand;
 
   it('gives the light lockup at least 3:1 on the light page of GitHub and npm', () => {
     [colors.bronzeLight, colors.textLight].forEach((color) =>
@@ -81,18 +82,58 @@ describe('the colors of the README images (R03)', () => {
     );
   });
 
-  it('shows the bronze mark on the light and the dark browser tab', () => {
-    expect(contrast(colors.bronzeLight, pages.light)).toBeGreaterThanOrEqual(3);
-    expect(contrast(colors.bronzeDark, pages.dark)).toBeGreaterThanOrEqual(3);
-    expect(contrast(colors.mono, pages.light)).toBeGreaterThanOrEqual(3);
-    expect(contrast(colors.mono, pages.dark)).toBeGreaterThanOrEqual(3);
+  it('shows the favicon on the light and the dark browser tab (R05)', () => {
+    expect(contrast(colors.bronzeLight, tabs.light)).toBeGreaterThanOrEqual(3);
+    expect(contrast(colors.bronzeDark, tabs.dark)).toBeGreaterThanOrEqual(3);
   });
 
-  it('keeps the bronze and the text of the site tokens', () => {
+  it('takes the colors from the tokens of the site, in the order of the style sheet', () => {
     const css = read('../../src/styles/site.css').toString();
-    [colors.bronzeDark, colors.bronzeLight, colors.textDark, colors.textLight].forEach((color) =>
-      expect(css).toContain(color),
+    const values = (token: string) =>
+      [...css.matchAll(new RegExp(`^\\s*--${token}:\\s*(#[0-9a-f]{6});`, 'gm'))].map((m) => m[1]);
+    expect(values('bronze')).toEqual([colors.bronzeDark, colors.bronzeLight, colors.bronzeLight]);
+    expect(values('text')).toEqual([colors.textDark, colors.textLight, colors.textLight]);
+  });
+
+  it('paints the mark of the header in bronze', () => {
+    expect(read('../../src/styles/site.css').toString()).toMatch(
+      /\.logo-mark\s*\{\s*fill:\s*var\(--bronze\);\s*\}/,
     );
+  });
+});
+
+/**
+ * Reads the color of one pixel of a PNG file.
+ *
+ * @param path - The path of the file, relative to this test.
+ * @param x - The column.
+ * @param y - The row.
+ * @returns The color as `#rrggbb`.
+ */
+const pixel = (path: string, x: number, y: number) => {
+  const png = PNG.sync.read(read(path));
+  const at = (y * png.width + x) * 4;
+  return `#${[0, 1, 2].map((i) => (png.data[at + i] ?? 0).toString(16).padStart(2, '0')).join('')}`;
+};
+
+describe('the rendered images carry the colors of brand.ts', () => {
+  const { colors } = brand;
+  const publicDir = '../../../../public';
+
+  it('draws the block of the mark in the one color and the letters of the wordmark in the text color', () => {
+    expect(pixel(`${publicDir}/ecmact-logo.png`, 4, 4)).toBe(colors.mono);
+    expect(pixel(`${publicDir}/ecmact-mark.png`, 4, 4)).toBe(colors.mono);
+    expect(pixel(`${publicDir}/ecmact-logo-light.png`, 4, 4)).toBe(colors.bronzeLight);
+    expect(pixel(`${publicDir}/ecmact-logo-dark.png`, 4, 4)).toBe(colors.bronzeDark);
+    expect(pixel('../../public/favicon.png', 4, 4)).toBe(colors.mono);
+  });
+
+  it('draws the stem of the letter M in the text color of the lockup', () => {
+    // The first stem of M spans x 64..71 of 267 units wide at 4 units per unit, y 14..50 of 64.
+    expect(pixel(`${publicDir}/ecmact-logo-light.png`, (82 + 67) * 4, 32 * 4)).toBe(
+      colors.textLight,
+    );
+    expect(pixel(`${publicDir}/ecmact-logo-dark.png`, (82 + 67) * 4, 32 * 4)).toBe(colors.textDark);
   });
 });
 
@@ -147,7 +188,7 @@ describe('public brand images', () => {
     expect(pngSize('../../public/ecmact-logo.png')).toEqual([1068, 256]);
     expect(pngSize('../../../../public/ecmact-logo.png')).toEqual([1068, 256]);
     expect(pngSize('../../../../public/ecmact-mark.png')).toEqual([256, 256]);
-    expect(pngSize('../../../../public/ecmact.png')).toEqual([1024, 1024]);
+    expect(pngSize('../../../../public/ecmact.png')).toEqual([1200, 630]);
     expect(pngSize('../../public/favicon.png')).toEqual([256, 256]);
   });
 

@@ -66,6 +66,18 @@ const sheet = await browser.newPage({ viewport: { width: 760, height: 1100 } });
 await sheet.setContent(html);
 await sheet.screenshot({ path: `${out}/w12-sheet.png`, fullPage: true });
 await sheet.close();
+for (const [scheme, bg, fg] of [
+  ['light', '#dee1e6', '#1f2328'],
+  ['dark', '#35363a', '#e8eaed'],
+]) {
+  // the svg favicon in the scheme of its tab, at 16 and 32 px (R05, W12)
+  const page = await browser.newPage({ colorScheme: scheme, viewport: { width: 260, height: 60 } });
+  await page.setContent(
+    `<body style="margin:0;background:${bg};color:${fg};font:12px sans-serif;display:flex;gap:16px;align-items:center;padding:12px"><img src="${svgUrl}" width="16"><img src="${svgUrl}" width="32"><span>ECMact</span></body>`,
+  );
+  await page.screenshot({ path: `${out}/favicon-svg-${scheme}-tab.png` });
+  await page.close();
+}
 for (const [scheme, bg] of [
   ['light', '#ffffff'],
   ['dark', '#0d1117'],
@@ -97,6 +109,8 @@ const addresses = ['ecmact-logo.png', 'favicon.png', 'favicon.svg'];
 for (const name of addresses) {
   const response = await fetch(`${base}/${name}`);
   console.log(name, response.status, response.headers.get('content-type'));
+  if (response.status !== 200 || !/^image\//.test(response.headers.get('content-type') ?? ''))
+    process.exitCode = 1;
 }
 await browser.close();
 server.close();
