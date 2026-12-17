@@ -25,6 +25,29 @@ describe('DemoFrame', () => {
     expect(frame.querySelector('.demo-since')).toBeNull();
   });
 
+  it('groups the description, the notes and the links of a frame in one block under the head', () => {
+    const frame = DemoFrame(findDemo('atlas')!);
+    const notes = frame.querySelector('.demo-notes')!;
+    const head = frame.querySelector('.demo-head')!;
+    expect(notes.parentElement).toBe(frame);
+    expect(head.nextElementSibling).toBe(notes);
+    expect(frame.querySelectorAll('.demo-note')).toHaveLength(
+      notes.querySelectorAll('.demo-note').length,
+    );
+    expect(notes.querySelectorAll('.demo-note').length).toBeGreaterThanOrEqual(3);
+    expect(notes.querySelector('.demo-guide a')).not.toBeNull();
+    expect(notes.querySelector('.demo-open a')).not.toBeNull();
+    expect(frame.querySelector('.stage-bar')?.closest('.demo-notes')).toBeNull();
+  });
+
+  it('puts the tabs in one tab list of the head and the stage bar in front of the stage', () => {
+    const frame = DemoFrame(exposure);
+    const list = frame.querySelector('.demo-head [role="tablist"]')!;
+    expect([...list.children].every((child) => child.classList.contains('tab'))).toBe(true);
+    const run = frame.querySelector('.demo-run')!;
+    expect([...run.children].map((child) => child.className)).toEqual(['stage-bar', 'stage']);
+  });
+
   it('names a tab after each file and switches between the stage and a file', () => {
     const frame = DemoFrame(exposure);
     mount(document.body, frame);
