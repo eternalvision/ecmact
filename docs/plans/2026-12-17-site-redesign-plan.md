@@ -134,7 +134,7 @@ Each story lists its changes, the requirements and screens it covers, its accept
 
 ### P0. Measure and probe
 
-### US0.1 Baselines and probes
+### US0.1 Baselines and probes (#191)
 
 As the owner I want the numbers of today and the answers to what could not be checked before any code, so that the limits and the requirements of area N rest on facts.
 
@@ -150,7 +150,7 @@ As the owner I want the numbers of today and the answers to what could not be ch
 
 ### P1. Foundation
 
-### US1.1 Tokens and the two themes
+### US1.1 Tokens and the two themes (#192)
 
 As a visitor I want the site in the bronze tokens, dark by default and light when my system or my choice says so, so that every page reads well in both.
 
@@ -166,7 +166,7 @@ As a visitor I want the site in the bronze tokens, dark by default and light whe
 - Tests: unit (theme, toggle, early script, token and contrast test). Browser script: no dark frame for a visitor who chose light on a dark system.
 - Estimate M. Depends on: US0.1.
 
-### US1.2 Fonts
+### US1.2 Fonts (#193)
 
 As a visitor I want Geist and Geist Mono from the site itself, in Latin and Cyrillic, so that no other origin is asked and Russian is not set in a fallback.
 
@@ -180,7 +180,7 @@ As a visitor I want Geist and Geist Mono from the site itself, in Latin and Cyri
 - Tests: unit (the scan, the `@font-face` rules). Browser script (AC-03, AC-04).
 - Estimate S. Depends on: US1.1.
 
-### US1.3 Header, footer, controls, not-found
+### US1.3 Header, footer, controls, not-found (#194)
 
 As a visitor I want the rounded bar, the pills and the footer of the sheets on every page, so that the chrome is one system.
 
@@ -196,7 +196,7 @@ As a visitor I want the rounded bar, the pills and the footer of the sheets on e
 - Tests: unit (header, menu, footer, copy button, not-found, tokens of the focus mark). Browser script: captures against W07 and W08 at 1280 and 360 px in both themes.
 - Estimate M. Depends on: US1.1, US1.2.
 
-### US1.4 Starter dialog and the route `/starter-preview`
+### US1.4 Starter dialog and the route `/starter-preview` (#195)
 
 As a visitor I want to try the starter without leaving the page, and to open it by its own address, so that one click shows what `create-ecmact` gives.
 
@@ -214,7 +214,7 @@ As a visitor I want to try the starter without leaving the page, and to open it 
 
 ### P2. Calm pages
 
-### US2.1 Guide page
+### US2.1 Guide page (#196)
 
 As a reader I want the three columns of W04 with the bronze marks, so that I know where I am in a guide.
 
@@ -228,7 +228,7 @@ As a reader I want the three columns of W04 with the bronze marks, so that I kno
 - Tests: unit (docs page, sidebar, toc, blocks). Browser script: captures against W04 at 1280, 1000 and 360 px.
 - Estimate M. Depends on: US1.3.
 
-### US2.2 Code card with linked names
+### US2.2 Code card with linked names (#197)
 
 As a reader I want the name of a documented export in a code block to lead to its guide, so that I can follow the API from an example.
 
@@ -242,7 +242,7 @@ As a reader I want the name of a documented export in a code block to lead to it
 - Tests: unit (highlight, code block, the walk of AC-05).
 - Estimate M. Depends on: US1.1.
 
-### US2.3 Examples gallery and the frame of an example
+### US2.3 Examples gallery and the frame of an example (#198)
 
 As a visitor I want the examples in the new frame and the stages untouched, so that the twelve keep the looks the owner approved.
 
@@ -256,7 +256,7 @@ As a visitor I want the examples in the new frame and the stages untouched, so t
 - Tests: unit (frame, page). Browser script (AC-04, AC-05, captures against W09).
 - Estimate S. Depends on: US2.2, US1.3.
 
-### US2.4 The two additions to the guides
+### US2.4 The two additions to the guides (#199)
 
 As a reader I want the whole-app sample and the fact about the tests in the guides, so that nothing is lost when the home page drops their blocks.
 
@@ -270,7 +270,7 @@ As a reader I want the whole-app sample and the fact about the tests in the guid
 - Tests: unit (the guards, the import check). Review by a Russian reader.
 - Estimate S. Depends on: US1.1.
 
-### US2.5 The gallery page around the widgets
+### US2.5 The gallery page around the widgets (#200)
 
 As a visitor I want the page of `/widgets` in the new tokens before the widgets themselves change, so that the gallery is never half in the old chrome.
 
@@ -285,7 +285,7 @@ As a visitor I want the page of `/widgets` in the new tokens before the widgets 
 
 ### P3. Home page
 
-### US3.1 The four blocks on the still cast panel
+### US3.1 The four blocks on the still cast panel (#201)
 
 As a visitor I want the home page of concept A in its still state, so that the page is right before anything moves.
 
@@ -302,7 +302,7 @@ As a visitor I want the home page of concept A in its still state, so that the p
 - Tests: unit (home, messages). Browser script: captures against W01, W13, W15, W16, the request list, the contrast over the CSS lights.
 - Estimate L. Depends on: US1.4, US2.2, US2.4.
 
-### US3.2 Scroll motion: the word reveal, the fan, the closing call, the pause control
+### US3.2 Scroll motion: the word reveal, the fan, the closing call, the pause control (#202)
 
 As a visitor I want the words to light and the fan to open as I scroll, and a way to stop what moves by itself, so that the page is alive and still mine to control.
 
@@ -318,7 +318,7 @@ As a visitor I want the words to light and the fan to open as I scroll, and a wa
 - Tests: unit (motion with fake observers and frames, home). Browser script: captures of the states of W02 and W03, the keyboard walk of the fan.
 - Estimate M. Depends on: US3.1.
 
-### US3.3 The light of the cast panel
+### US3.3 The light of the cast panel (#203)
 
 As a visitor I want the molten band and the soft light behind the hero, reacting a little to my pointer, so that the first screen has the light the owner chose.
 
@@ -339,7 +339,7 @@ As a visitor I want the molten band and the soft light behind the hero, reacting
 
 ### P4. Widget gallery
 
-### US4.1 Widget foundation: the looks rule, the fonts, the network kit
+### US4.1 Widget foundation: the looks rule, the fonts, the network kit (#204)
 
 As a maintainer I want the rules that twenty-two widgets share in place first, so that each widget story only adds a widget.
 
@@ -356,7 +356,7 @@ As a maintainer I want the rules that twenty-two widgets share in place first, s
 - Tests: unit (looks rule, `net.ts` with a replaced `fetch` and fake timers, kit).
 - Estimate M. Depends on: US1.1, US2.5, US0.1 (the licences and the files of the fonts). Reviewed on its own.
 
-### US4.2 New looks of the eight widgets
+### US4.2 New looks of the eight widgets (#205)
 
 As a visitor I want the eight widgets in the looks of the sheet, with everything they do unchanged, so that a host that embeds one today loses nothing.
 
@@ -370,7 +370,7 @@ As a visitor I want the eight widgets in the looks of the sheet, with everything
 - Tests: unit (the eight). Browser script: `hosts.mjs` and `hosts-shots.mjs` of the earlier session run over the pages, captures against W10, the contrast inside each look.
 - Estimate L. Depends on: US4.1.
 
-### US4.3 Three new widgets: `rate-swap`, `project-card`, `pin-pad`
+### US4.3 Three new widgets: `rate-swap`, `project-card`, `pin-pad` (#206)
 
 As a visitor I want a converter, a project card and a code pad in the gallery, so that it shows what a small widget with a control can be.
 
@@ -384,7 +384,7 @@ As a visitor I want a converter, a project card and a code pad in the gallery, s
 - Tests: unit (three files at 100%). Browser script: captures against W10.
 - Estimate M. Depends on: US4.1.
 
-### US4.4 Three more: `weather-strip`, `code-sheet`, `mail-slip`
+### US4.4 Three more: `weather-strip`, `code-sheet`, `mail-slip` (#207)
 
 As a visitor I want a weather strip, a code sheet and a newsletter slip in the gallery, so that it shows widgets that present content.
 
@@ -398,7 +398,7 @@ As a visitor I want a weather strip, a code sheet and a newsletter slip in the g
 - Tests: unit (three files at 100%). Browser script: captures against W10.
 - Estimate M. Depends on: US4.1.
 
-### US4.5 Four content widgets: `blog-roll`, `news-wire`, `name-badge`, `link-tree`
+### US4.5 Four content widgets: `blog-roll`, `news-wire`, `name-badge`, `link-tree` (#208)
 
 As a visitor I want `blog-roll`, `news-wire`, `name-badge` and `link-tree`, so that the content widgets of the sheet are in the gallery.
 
@@ -412,7 +412,7 @@ As a visitor I want `blog-roll`, `news-wire`, `name-badge` and `link-tree`, so t
 - Tests: unit (four files at 100%). Browser script: captures against W10.
 - Estimate M. Depends on: US4.1.
 
-### US4.6 The two widgets that read a service: `market-chart` and `sky-feed`
+### US4.6 The two widgets that read a service: `market-chart` and `sky-feed` (#209)
 
 As a visitor I want a live chart and a live post where the service allows it, and honest sample data where it does not, so that the widgets never show a broken state.
 
@@ -427,7 +427,7 @@ As a visitor I want a live chart and a live post where the service allows it, an
 - Tests: unit with a replaced `fetch` and the fixtures. Browser script: the three states against W10, the request list of the host page.
 - Estimate L. Depends on: US4.1, US0.1 (the probes). Reviewed on its own.
 
-### US4.7 The player and the video: `now-playing` and `film-strip`
+### US4.7 The player and the video: `now-playing` and `film-strip` (#210)
 
 As a visitor I want the owner's player and a short film in the gallery, inside a frame and a media element that can do nothing to the page.
 
@@ -443,7 +443,7 @@ As a visitor I want the owner's player and a short film in the gallery, inside a
 - Tests: unit with a replaced frame and media element. Browser script: the three states against W10, the request lists.
 - Estimate L. Depends on: US4.1, US0.1 (the probes; the owner's word if the probe gives b for Q2). Reviewed on its own.
 
-### US4.8 Close the gallery: the count, the hosts, the note, the size
+### US4.8 Close the gallery: the count, the hosts, the note, the size (#211)
 
 As the owner I want the gallery complete and measured, so that I can fix the limit of the bundle and the page says what four widgets contact.
 
@@ -459,7 +459,7 @@ As the owner I want the gallery complete and measured, so that I can fix the lim
 
 ### P5. Mark and starter
 
-### US5.1 The mark, the lockups, the favicon, the README
+### US5.1 The mark, the lockups, the favicon, the README (#212)
 
 As a reader of the README I want the logo in bronze on the light and the dark page, so that the project looks the same on GitHub, on npm and on the site.
 
@@ -473,7 +473,7 @@ As a reader of the README I want the logo in bronze on the light and the dark pa
 - Tests: unit (brand, logo). Because the template changes: `npm run build:all && npm run test:template`.
 - Estimate M. Depends on: US1.1, US1.3.
 
-### US5.2 The starter in the bronze tokens
+### US5.2 The starter in the bronze tokens (#213)
 
 As a developer who runs `create-ecmact` I want a starter that looks like the site, so that my first screen is the one the site shows.
 
@@ -490,7 +490,7 @@ As a developer who runs `create-ecmact` I want a starter that looks like the sit
 
 ### P6. Closing
 
-### US6.1 The closing pass
+### US6.1 The closing pass (#214)
 
 As the owner I want one pass over every page against the requirements that cross pages, so that the redesign is finished as a whole and not story by story.
 
@@ -539,39 +539,39 @@ After US6.1 and the review of the whole feature. It is the one step of this plan
 
 ## 7. F3 proposal: the issues
 
-Nothing below exists. It is created only after the owner's "create": the milestone, the two labels, then the issues in this order, with "is blocked by" links for the dependencies. The numbers are then written back into this plan and into the branch names. The branch of a story is cut from `redesign` and its pull request targets `redesign` (D108); the description of each issue says so, and that the issue is closed by hand when that pull request merges (PL25). The milestone and the labels are as proposed in version 1.1; the last row, the task of the merge, is new.
+Created on 2026-12-17 after the owner's "да" to "create" (D109): the issues #191-#215 in the milestone "Site redesign", with "is blocked by" links. As proposed: the milestone, the two labels, then the issues in this order, with "is blocked by" links for the dependencies. The numbers are then written back into this plan and into the branch names. The branch of a story is cut from `redesign` and its pull request targets `redesign` (D108); the description of each issue says so, and that the issue is closed by hand when that pull request merges (PL25). The milestone and the labels are as proposed in version 1.1; the last row, the task of the merge, is new.
 
 - Milestone (new): "Site redesign".
 - Labels: the phase labels `P0` to `P5` exist; `P6` is new. The topic label `site` is new. `enhancement` and `documentation` exist.
 - Each description follows the template of the skill (Story: scope, description with paths and requirement ids, wireframes, acceptance criteria as a checklist, tests, estimate and dependencies, materials: the specification and this plan with the story number). US0.1 and US6.1 use the Task template.
 
-| Story     | Type  | Title                                                             | Parent                    | Labels                        | Estimate | Depends on              |
-| --------- | ----- | ----------------------------------------------------------------- | ------------------------- | ----------------------------- | -------- | ----------------------- |
-| US0.1     | Task  | Measure the site of today and probe the four services             | milestone "Site redesign" | `P0`, `site`                  | M        | -                       |
-| US1.1     | Story | Move the site to the bronze tokens with a dark and a light theme  | milestone "Site redesign" | `P1`, `site`, `enhancement`   | M        | US0.1                   |
-| US1.2     | Story | Serve Geist and Geist Mono from the site                          | milestone "Site redesign" | `P1`, `site`, `enhancement`   | S        | US1.1                   |
-| US1.3     | Story | Rebuild the header, the footer and the shared controls            | milestone "Site redesign" | `P1`, `site`, `enhancement`   | M        | US1.1, US1.2            |
-| US1.4     | Story | Open the starter in a dialog and at `/starter-preview`            | milestone "Site redesign" | `P1`, `site`, `enhancement`   | M        | US1.3                   |
-| US2.1     | Story | Lay out a guide in three columns with the bronze marks            | milestone "Site redesign" | `P2`, `site`, `enhancement`   | M        | US1.3                   |
-| US2.2     | Story | Link documented names inside code cards                           | milestone "Site redesign" | `P2`, `site`, `enhancement`   | M        | US1.1                   |
-| US2.3     | Story | Restyle the frame of the examples and keep their stages           | milestone "Site redesign" | `P2`, `site`, `enhancement`   | S        | US2.2, US1.3            |
-| US2.4     | Story | Add the whole-app sample and the coverage fact to the guides      | milestone "Site redesign" | `P2`, `site`, `documentation` | S        | US1.1                   |
-| US2.5     | Story | Restyle the widget gallery page around the widgets                | milestone "Site redesign" | `P2`, `site`, `enhancement`   | S        | US1.3                   |
-| US3.1     | Story | Rebuild the home page as four blocks on a still cast panel        | milestone "Site redesign" | `P3`, `site`, `enhancement`   | L        | US1.4, US2.2, US2.4     |
-| US3.2     | Story | Light the words and open the fan on scroll, with a pause control  | milestone "Site redesign" | `P3`, `site`, `enhancement`   | M        | US3.1                   |
-| US3.3     | Story | Draw the light of the cast panel with a shader                    | milestone "Site redesign" | `P3`, `site`, `enhancement`   | L        | US3.2, US0.1            |
-| US4.1     | Story | Prepare the looks rule, the fonts and the network kit for widgets | milestone "Site redesign" | `P4`, `site`, `enhancement`   | M        | US1.1, US2.5, US0.1     |
-| US4.2     | Story | Give the eight widgets their new looks                            | milestone "Site redesign" | `P4`, `site`, `enhancement`   | L        | US4.1                   |
-| US4.3     | Story | Add the converter, project card and code pad widgets              | milestone "Site redesign" | `P4`, `site`, `enhancement`   | M        | US4.1                   |
-| US4.4     | Story | Add the weather, code sheet and newsletter widgets                | milestone "Site redesign" | `P4`, `site`, `enhancement`   | M        | US4.1                   |
-| US4.5     | Story | Add the blog, news, badge and links widgets                       | milestone "Site redesign" | `P4`, `site`, `enhancement`   | M        | US4.1                   |
-| US4.6     | Story | Add the market chart and the social feed with live data           | milestone "Site redesign" | `P4`, `site`, `enhancement`   | L        | US4.1, US0.1            |
-| US4.7     | Story | Add the player and the video widgets                              | milestone "Site redesign" | `P4`, `site`, `enhancement`   | L        | US4.1, US0.1            |
-| US4.8     | Story | Complete the widget gallery and measure its bundle                | milestone "Site redesign" | `P4`, `site`, `enhancement`   | M        | US4.2 to US4.7          |
-| US5.1     | Story | Redraw the mark and the README images in bronze                   | milestone "Site redesign" | `P5`, `site`, `enhancement`   | M        | US1.1, US1.3            |
-| US5.2     | Story | Restyle the starter templates in the bronze tokens                | milestone "Site redesign" | `P5`, `site`, `enhancement`   | M        | US1.1, US5.1            |
-| US6.1     | Task  | Check every page against the cross-page requirements              | milestone "Site redesign" | `P6`, `site`                  | M        | all before it           |
-| the merge | Task  | Merge the redesign into `main`                                    | milestone "Site redesign" | `P6`, `site`                  | S        | US6.1, the owner's word |
+| Story          | Type  | Title                                                             | Parent                    | Labels                        | Estimate | Depends on              |
+| -------------- | ----- | ----------------------------------------------------------------- | ------------------------- | ----------------------------- | -------- | ----------------------- |
+| US0.1 #191     | Task  | Measure the site of today and probe the four services             | milestone "Site redesign" | `P0`, `site`                  | M        | -                       |
+| US1.1 #192     | Story | Move the site to the bronze tokens with a dark and a light theme  | milestone "Site redesign" | `P1`, `site`, `enhancement`   | M        | US0.1                   |
+| US1.2 #193     | Story | Serve Geist and Geist Mono from the site                          | milestone "Site redesign" | `P1`, `site`, `enhancement`   | S        | US1.1                   |
+| US1.3 #194     | Story | Rebuild the header, the footer and the shared controls            | milestone "Site redesign" | `P1`, `site`, `enhancement`   | M        | US1.1, US1.2            |
+| US1.4 #195     | Story | Open the starter in a dialog and at `/starter-preview`            | milestone "Site redesign" | `P1`, `site`, `enhancement`   | M        | US1.3                   |
+| US2.1 #196     | Story | Lay out a guide in three columns with the bronze marks            | milestone "Site redesign" | `P2`, `site`, `enhancement`   | M        | US1.3                   |
+| US2.2 #197     | Story | Link documented names inside code cards                           | milestone "Site redesign" | `P2`, `site`, `enhancement`   | M        | US1.1                   |
+| US2.3 #198     | Story | Restyle the frame of the examples and keep their stages           | milestone "Site redesign" | `P2`, `site`, `enhancement`   | S        | US2.2, US1.3            |
+| US2.4 #199     | Story | Add the whole-app sample and the coverage fact to the guides      | milestone "Site redesign" | `P2`, `site`, `documentation` | S        | US1.1                   |
+| US2.5 #200     | Story | Restyle the widget gallery page around the widgets                | milestone "Site redesign" | `P2`, `site`, `enhancement`   | S        | US1.3                   |
+| US3.1 #201     | Story | Rebuild the home page as four blocks on a still cast panel        | milestone "Site redesign" | `P3`, `site`, `enhancement`   | L        | US1.4, US2.2, US2.4     |
+| US3.2 #202     | Story | Light the words and open the fan on scroll, with a pause control  | milestone "Site redesign" | `P3`, `site`, `enhancement`   | M        | US3.1                   |
+| US3.3 #203     | Story | Draw the light of the cast panel with a shader                    | milestone "Site redesign" | `P3`, `site`, `enhancement`   | L        | US3.2, US0.1            |
+| US4.1 #204     | Story | Prepare the looks rule, the fonts and the network kit for widgets | milestone "Site redesign" | `P4`, `site`, `enhancement`   | M        | US1.1, US2.5, US0.1     |
+| US4.2 #205     | Story | Give the eight widgets their new looks                            | milestone "Site redesign" | `P4`, `site`, `enhancement`   | L        | US4.1                   |
+| US4.3 #206     | Story | Add the converter, project card and code pad widgets              | milestone "Site redesign" | `P4`, `site`, `enhancement`   | M        | US4.1                   |
+| US4.4 #207     | Story | Add the weather, code sheet and newsletter widgets                | milestone "Site redesign" | `P4`, `site`, `enhancement`   | M        | US4.1                   |
+| US4.5 #208     | Story | Add the blog, news, badge and links widgets                       | milestone "Site redesign" | `P4`, `site`, `enhancement`   | M        | US4.1                   |
+| US4.6 #209     | Story | Add the market chart and the social feed with live data           | milestone "Site redesign" | `P4`, `site`, `enhancement`   | L        | US4.1, US0.1            |
+| US4.7 #210     | Story | Add the player and the video widgets                              | milestone "Site redesign" | `P4`, `site`, `enhancement`   | L        | US4.1, US0.1            |
+| US4.8 #211     | Story | Complete the widget gallery and measure its bundle                | milestone "Site redesign" | `P4`, `site`, `enhancement`   | M        | US4.2 to US4.7          |
+| US5.1 #212     | Story | Redraw the mark and the README images in bronze                   | milestone "Site redesign" | `P5`, `site`, `enhancement`   | M        | US1.1, US1.3            |
+| US5.2 #213     | Story | Restyle the starter templates in the bronze tokens                | milestone "Site redesign" | `P5`, `site`, `enhancement`   | M        | US1.1, US5.1            |
+| US6.1 #214     | Task  | Check every page against the cross-page requirements              | milestone "Site redesign" | `P6`, `site`                  | M        | all before it           |
+| the merge #215 | Task  | Merge the redesign into `main`                                    | milestone "Site redesign" | `P6`, `site`                  | S        | US6.1, the owner's word |
 
 ## 8. To decide
 
