@@ -23,6 +23,14 @@ describe('home', () => {
     return { page, router };
   };
 
+  it('follows a linked name of a code card through the router, with no reload', async () => {
+    const { page, router } = build();
+    const link = page.querySelector<HTMLAnchorElement>('.code a.code-link[data-internal]')!;
+    expect(link).not.toBeNull();
+    link.click();
+    await vi.waitFor(() => expect(router.location.value.path).toBe(link.dataset.internal));
+  });
+
   it('has the hero with the promise, the entry points and the install command', () => {
     const { page } = build();
     expect(page.querySelector('.hero h1')?.textContent).toBe('Reactive UI on the DOM.');

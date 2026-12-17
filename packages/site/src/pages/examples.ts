@@ -44,7 +44,7 @@ export const examples = (router: Router) => {
 export const atlasPage = (router: Router, stage: Node) => {
   const m = text();
   const demo = findDemo('atlas') as Demo;
-  return main(
+  const page = main(
     { class: 'wrap page-simple' },
     p({ class: 'demo-note demo-back' }, router.link({ to: '/examples' }, m.atlas.back)),
     h1(m.atlas.title),
@@ -64,4 +64,6 @@ export const atlasPage = (router: Router, stage: Node) => {
       title: 'atlas.ts',
     }),
   );
+  followInternalLinks(page, router);
+  return page;
 };
