@@ -6,4 +6,13 @@ describe('docs: tooling', () => {
   it('is a valid page with working demos, links and tables', () => {
     expect(validatePage(page, 'tooling')).toEqual([]);
   });
+
+  it('says in one sentence that the tests cover 100% and the gate fails below it', () => {
+    const sentences = page.blocks.flatMap((block) => (block.type === 'p' ? [block.text] : []));
+    const fact = sentences.filter((text) => text.includes('100%'));
+    expect(fact).toHaveLength(1);
+    expect(fact[0]).toMatch(/library/);
+    expect(fact[0]).toMatch(/site/);
+    expect(fact[0]).toMatch(/fails/);
+  });
 });

@@ -9,4 +9,12 @@ describe('docs in Russian: routing', () => {
       page.blocks.map((block) => block.type),
     );
   });
+
+  it('has the added block', () => {
+    expect(
+      checkTranslation('routing').translated.blocks.some((block) =>
+        JSON.stringify(block).includes('Целое приложение'),
+      ),
+    ).toBe(true);
+  });
 });
