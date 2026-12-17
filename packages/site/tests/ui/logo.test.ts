@@ -9,7 +9,7 @@ afterEach(() => {
 });
 
 describe('lockup', () => {
-  it('draws the mark and the wordmark from the shared geometry in the text color', () => {
+  it('draws the mark (in bronze, by its class) and the wordmark from the shared geometry in the text color', () => {
     const svg = lockup();
     expect(svg.namespaceURI).toBe('http://www.w3.org/2000/svg');
     expect(svg.getAttribute('viewBox')).toBe(`0 0 ${brand.lockupWidth} ${brand.height}`);
@@ -22,6 +22,7 @@ describe('lockup', () => {
       brand.wordStroke,
     ]);
     expect(paths[0]?.getAttribute('fill-rule')).toBe('evenodd');
+    expect(paths[0]?.getAttribute('class')).toBe('logo-mark');
     expect(paths[2]?.getAttribute('stroke')).toBe('currentColor');
     expect(svg.querySelector('g')?.getAttribute('transform')).toBe(
       `translate(${brand.wordOffset} 0)`,

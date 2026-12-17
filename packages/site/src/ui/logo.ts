@@ -18,8 +18,8 @@ export const svg = (name: string, attributes: Record<string, string>) => {
 };
 
 /**
- * Draws the lockup of the mark and the wordmark in the current text color, so that it follows the theme. The
- * letters of the mark are cut out of the block and show the page behind it.
+ * Draws the lockup: the mark in bronze (`--bronze`, by the class `logo-mark`) and the wordmark in the current text
+ * color, so that both follow the theme. The letters of the mark are cut out of the block and show the page behind it.
  *
  * @returns The svg element, hidden from assistive technology.
  */
@@ -43,7 +43,14 @@ export const lockup = () => {
       'stroke-width': String(brand.strokeWidth),
     }),
   );
-  root.append(svg('path', { d: `${brand.block} ${brand.glyph}`, 'fill-rule': 'evenodd' }), word);
+  root.append(
+    svg('path', {
+      class: 'logo-mark',
+      d: `${brand.block} ${brand.glyph}`,
+      'fill-rule': 'evenodd',
+    }),
+    word,
+  );
   return root;
 };
 

@@ -24,11 +24,96 @@ describe('brand geometry', () => {
     expect(brand.lockupWidth).toBeGreaterThan(brand.wordOffset);
   });
 
-  it('is the geometry of the favicon file', () => {
+  it('is the geometry of the favicon file, knocked out of a bronze block for each scheme', () => {
     const favicon = read('../../public/favicon.svg').toString();
-    expect(favicon).toContain(`d="${brand.block}"`);
-    expect(favicon).toContain(`d="${brand.glyph}"`);
+    expect(favicon).toContain(`d="${brand.block} ${brand.glyph}"`);
+    expect(favicon).toContain('fill-rule="evenodd"');
+    expect(favicon).toContain(`fill:${brand.colors.bronzeLight}`);
+    expect(favicon).toContain(`fill:${brand.colors.bronzeDark}`);
     expect(favicon).toContain('prefers-color-scheme:dark');
+  });
+});
+
+/**
+ * Computes the relative luminance of a color of the form `#rrggbb`.
+ *
+ * @param hex - The color.
+ * @returns The luminance, from 0 to 1.
+ */
+const luminance = (hex: string) => {
+  const [r, g, b] = [1, 3, 5].map((at) => {
+    const value = parseInt(hex.slice(at, at + 2), 16) / 255;
+    return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * (r ?? 0) + 0.7152 * (g ?? 0) + 0.0722 * (b ?? 0);
+};
+
+/**
+ * Computes the contrast ratio of two colors.
+ *
+ * @param a - The first color.
+ * @param b - The second color.
+ * @returns The ratio, from 1 to 21.
+ */
+const contrast = (a: string, b: string) => {
+  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return ((light ?? 0) + 0.05) / ((dark ?? 0) + 0.05);
+};
+
+describe('the colors of the README images (R03)', () => {
+  const { pages, colors } = brand;
+
+  it('gives the light lockup at least 3:1 on the light page of GitHub and npm', () => {
+    [colors.bronzeLight, colors.textLight].forEach((color) =>
+      expect(contrast(color, pages.light)).toBeGreaterThanOrEqual(3),
+    );
+  });
+
+  it('gives the dark lockup at least 3:1 on the dark page of GitHub', () => {
+    [colors.bronzeDark, colors.textDark].forEach((color) =>
+      expect(contrast(color, pages.dark)).toBeGreaterThanOrEqual(3),
+    );
+  });
+
+  it('gives the one-color lockup at the old address at least 3:1 on every page', () => {
+    [pages.light, pages.dark].forEach((page) =>
+      expect(contrast(colors.mono, page)).toBeGreaterThanOrEqual(3),
+    );
+  });
+
+  it('shows the bronze mark on the light and the dark browser tab', () => {
+    expect(contrast(colors.bronzeLight, pages.light)).toBeGreaterThanOrEqual(3);
+    expect(contrast(colors.bronzeDark, pages.dark)).toBeGreaterThanOrEqual(3);
+    expect(contrast(colors.mono, pages.light)).toBeGreaterThanOrEqual(3);
+    expect(contrast(colors.mono, pages.dark)).toBeGreaterThanOrEqual(3);
+  });
+
+  it('keeps the bronze and the text of the site tokens', () => {
+    const css = read('../../src/styles/site.css').toString();
+    [colors.bronzeDark, colors.bronzeLight, colors.textDark, colors.textLight].forEach((color) =>
+      expect(css).toContain(color),
+    );
+  });
+});
+
+describe('the README head (R01, R04; the anchors are held by the docs index test)', () => {
+  const readme = read('../../../../README.md').toString();
+  const base = 'https://raw.githubusercontent.com/eternalvision/ecmact/main/public';
+
+  it('is a picture with a dark and a light lockup and the one-color lockup as the fallback', () => {
+    expect(readme).toContain(
+      `<source media="(prefers-color-scheme: dark)" srcset="${base}/ecmact-logo-dark.png" />`,
+    );
+    expect(readme).toContain(
+      `<source media="(prefers-color-scheme: light)" srcset="${base}/ecmact-logo-light.png" />`,
+    );
+    expect(readme).toContain(`<img src="${base}/ecmact-logo.png" alt="ECMact" width="360" />`);
+  });
+
+  it('colors the website badge in the bronze of the light scheme', () => {
+    expect(readme).toContain(
+      `img.shields.io/badge/website-docs%20and%20demos-${brand.colors.bronzeLight.slice(1)}`,
+    );
   });
 });
 
@@ -64,6 +149,11 @@ describe('public brand images', () => {
     expect(pngSize('../../../../public/ecmact-mark.png')).toEqual([256, 256]);
     expect(pngSize('../../../../public/ecmact.png')).toEqual([1024, 1024]);
     expect(pngSize('../../public/favicon.png')).toEqual([256, 256]);
+  });
+
+  it('adds the light and the dark lockup beside the one-color lockup', () => {
+    expect(pngSize('../../../../public/ecmact-logo-light.png')).toEqual([1068, 256]);
+    expect(pngSize('../../../../public/ecmact-logo-dark.png')).toEqual([1068, 256]);
   });
 
   it('shares the lockup between the README image and the site', () => {

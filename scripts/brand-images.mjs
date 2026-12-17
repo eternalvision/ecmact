@@ -8,33 +8,30 @@ import { brand } from '../packages/site/src/lib/brand.ts';
  * card and the favicons (the site's and the starter's). Run it with `npm run brand:images` after the geometry changes.
  */
 const root = fileURLToPath(new URL('..', import.meta.url));
-const ink = '#141414';
-const paper = '#ffffff';
-/** The one color of the transparent lockup: at least 4.5:1 on white and on black (D37). */
-const gray = '#767676';
+const { colors } = brand;
 
 /**
- * Draws the mark as a block with a glyph.
+ * Draws the mark: a block of one color with the letters knocked out of it.
  *
- * @param {string} block - The color of the block.
- * @param {string} glyph - The color of the letters.
+ * @param {string} color - The color of the block.
  * @returns {string} The svg markup.
  */
-const mark = (block, glyph) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="${brand.block}" fill="${block}"/><path d="${brand.glyph}" fill="${glyph}"/></svg>`;
+const mark = (color) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="${brand.block} ${brand.glyph}" fill="${color}" fill-rule="evenodd"/></svg>`;
 
 /**
- * Draws the lockup of the mark and the wordmark in one color.
+ * Draws the lockup of the mark and the wordmark: the mark in one color and the wordmark in another.
  *
- * @param {string} color - The color.
+ * @param {string} markColor - The color of the mark.
+ * @param {string} wordColor - The color of the wordmark.
  * @returns {string} The svg markup.
  */
-const lockup = (color) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${brand.lockupWidth} ${brand.height}" fill="${color}"><path d="${brand.block} ${brand.glyph}" fill-rule="evenodd"/><g transform="translate(${brand.wordOffset} 0)"><path d="${brand.wordFill}"/><path d="${brand.wordStroke}" fill="none" stroke="${color}" stroke-width="${brand.strokeWidth}"/></g></svg>`;
+const lockup = (markColor, wordColor) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${brand.lockupWidth} ${brand.height}"><path d="${brand.block} ${brand.glyph}" fill="${markColor}" fill-rule="evenodd"/><g transform="translate(${brand.wordOffset} 0)" fill="${wordColor}"><path d="${brand.wordFill}"/><path d="${brand.wordStroke}" fill="none" stroke="${wordColor}" stroke-width="${brand.strokeWidth}"/></g></svg>`;
 
 writeFileSync(
   `${root}packages/site/public/favicon.svg`,
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><style>.b{fill:${ink}}.g{fill:${paper}}@media (prefers-color-scheme:dark){.b{fill:${paper}}.g{fill:${ink}}}</style><path class="b" d="${brand.block}"/><path class="g" d="${brand.glyph}"/></svg>\n`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><style>path{fill:${colors.bronzeLight}}@media (prefers-color-scheme:dark){path{fill:${colors.bronzeDark}}}</style><path d="${brand.block} ${brand.glyph}" fill-rule="evenodd"/></svg>\n`,
 );
 
 const browser = await chromium.launch();
@@ -59,18 +56,35 @@ const render = async (svg, width, height, file, background) => {
 const height = 256;
 const width = Math.round((height * brand.lockupWidth) / brand.height);
 for (const dir of ['public', 'packages/site/public'])
-  await render(lockup(gray), width, height, `${dir}/ecmact-logo.png`);
-await render(mark(ink, paper), 256, 256, 'public/ecmact-mark.png');
-await render(mark(ink, paper), 256, 256, 'packages/site/public/favicon.png');
-await render(mark(ink, paper), 256, 256, 'packages/create-ecmact/template/base/public/favicon.png');
+  await render(lockup(colors.mono, colors.mono), width, height, `${dir}/ecmact-logo.png`);
 await render(
-  `<div style="width:1024px;height:1024px;display:grid;place-items:center;background:${ink}"><div style="width:800px">${lockup(paper)}</div></div>`.replace(
+  lockup(colors.bronzeLight, colors.textLight),
+  width,
+  height,
+  'public/ecmact-logo-light.png',
+);
+await render(
+  lockup(colors.bronzeDark, colors.textDark),
+  width,
+  height,
+  'public/ecmact-logo-dark.png',
+);
+await render(mark(colors.mono), 256, 256, 'public/ecmact-mark.png');
+await render(mark(colors.mono), 256, 256, 'packages/site/public/favicon.png');
+await render(
+  mark(colors.mono),
+  256,
+  256,
+  'packages/create-ecmact/template/base/public/favicon.png',
+);
+await render(
+  `<div style="width:1024px;height:1024px;display:grid;place-items:center;background:${colors.ink}"><div style="width:800px">${lockup(colors.bronzeDark, colors.textDark)}</div></div>`.replace(
     '<svg ',
     '<svg style="width:800px;height:auto" ',
   ),
   1024,
   1024,
   'public/ecmact.png',
-  ink,
+  colors.ink,
 );
 await browser.close();
