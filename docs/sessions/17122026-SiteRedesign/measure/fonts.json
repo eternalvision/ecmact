@@ -1,0 +1,754 @@
+{
+  "probedAt": "2026-12-17T10:03:35.929Z",
+  "source": "fonts.googleapis.com css2, fonts.google.com/metadata/fonts, github.com/google/fonts",
+  "rows": [
+    {
+      "family": "Alegreya Sans",
+      "looks": ["proof-clock"],
+      "asks": ["Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400"],
+      "subsets": [
+        "cyrillic-ext",
+        "cyrillic",
+        "greek-ext",
+        "greek",
+        "vietnamese",
+        "latin-ext",
+        "latin"
+      ],
+      "cyrillic": true,
+      "files": {
+        "latin": 5,
+        "cyrillic": 5
+      },
+      "bytes": {
+        "latin": 86320,
+        "cyrillic": 41860,
+        "both": 128180
+      },
+      "variable": false,
+      "variableBy": {
+        "metadata": false,
+        "css2": false
+      },
+      "axes": [],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans) | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "reservedName": false
+      },
+      "failures": []
+    },
+    {
+      "family": "Alfa Slab One",
+      "looks": ["name-badge"],
+      "asks": ["Alfa+Slab+One"],
+      "subsets": ["vietnamese", "latin-ext", "latin"],
+      "cyrillic": false,
+      "files": {
+        "latin": 1,
+        "cyrillic": 0
+      },
+      "bytes": {
+        "latin": 11580,
+        "cyrillic": 0,
+        "both": 11580
+      },
+      "variable": false,
+      "variableBy": {
+        "metadata": false,
+        "css2": false
+      },
+      "axes": [],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright 2016 The Alfa Slab One Project Authors (http://www.jmsole.cl | info@jmsole.cl), with Reserved Font Name \"Alfa Slab\".\r | This Font Software is licensed under the SIL Open Font License, Version 1.1.\r",
+        "reservedName": true
+      },
+      "failures": []
+    },
+    {
+      "family": "Barlow",
+      "looks": ["feed-lamp", "market-chart", "news-wire"],
+      "asks": ["Barlow:wght@400;500;600", "Barlow:wght@400;500;600;700"],
+      "subsets": ["vietnamese", "latin-ext", "latin"],
+      "cyrillic": false,
+      "files": {
+        "latin": 4,
+        "cyrillic": 0
+      },
+      "bytes": {
+        "latin": 62872,
+        "cyrillic": 0,
+        "both": 62872
+      },
+      "variable": false,
+      "variableBy": {
+        "metadata": false,
+        "css2": false
+      },
+      "axes": [],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "reservedName": false
+      },
+      "failures": []
+    },
+    {
+      "family": "Barlow Semi Condensed",
+      "looks": ["feed-lamp", "market-chart", "news-wire"],
+      "asks": ["Barlow+Semi+Condensed:wght@500;600", "Barlow+Semi+Condensed:wght@600;700"],
+      "subsets": ["vietnamese", "latin-ext", "latin"],
+      "cyrillic": false,
+      "files": {
+        "latin": 3,
+        "cyrillic": 0
+      },
+      "bytes": {
+        "latin": 47504,
+        "cyrillic": 0,
+        "both": 47504
+      },
+      "variable": false,
+      "variableBy": {
+        "metadata": false,
+        "css2": false
+      },
+      "axes": [],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "reservedName": false
+      },
+      "failures": []
+    },
+    {
+      "family": "Baskervville",
+      "looks": ["clue-box"],
+      "asks": ["Baskervville:ital,wght@0,400;0,600;1,400;1,500"],
+      "subsets": ["latin-ext", "latin"],
+      "cyrillic": false,
+      "files": {
+        "latin": 2,
+        "cyrillic": 0
+      },
+      "bytes": {
+        "latin": 65036,
+        "cyrillic": 0,
+        "both": 65036
+      },
+      "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
+      "axes": ["wght 400..700"],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright 2018 The Baskervville Project Authors (https://github.com/anrt-type/ANRT-Baskervville) | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "reservedName": false
+      },
+      "failures": []
+    },
+    {
+      "family": "Belleza",
+      "looks": ["project-card"],
+      "asks": ["Belleza"],
+      "subsets": ["latin-ext", "latin"],
+      "cyrillic": false,
+      "files": {
+        "latin": 1,
+        "cyrillic": 0
+      },
+      "bytes": {
+        "latin": 10828,
+        "cyrillic": 0,
+        "both": 10828
+      },
+      "variable": false,
+      "variableBy": {
+        "metadata": false,
+        "css2": false
+      },
+      "axes": [],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright 2012 The Belleza Project Authors (https://github.com/etunni/belleza)\r | This Font Software is licensed under the SIL Open Font License, Version 1.1.\r",
+        "reservedName": false
+      },
+      "failures": []
+    },
+    {
+      "family": "Besley",
+      "looks": ["mail-slip"],
+      "asks": ["Besley:ital,wght@0,400;0,600;0,800;1,400"],
+      "subsets": ["latin-ext", "latin"],
+      "cyrillic": false,
+      "files": {
+        "latin": 2,
+        "cyrillic": 0
+      },
+      "bytes": {
+        "latin": 55916,
+        "cyrillic": 0,
+        "both": 55916
+      },
+      "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
+      "axes": ["wght 400..900"],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright 2020 The Besley Project Authors (https://github.com/indestructible-type/Besley) | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "reservedName": false
+      },
+      "failures": []
+    },
+    {
+      "family": "Big Shoulders Display",
+      "looks": ["film-strip", "fret-map"],
+      "asks": ["Big+Shoulders+Display:wght@600;800", "Big+Shoulders+Display:wght@600;800;900"],
+      "subsets": ["vietnamese", "latin-ext", "latin"],
+      "cyrillic": false,
+      "files": {
+        "latin": 1,
+        "cyrillic": 0
+      },
+      "bytes": {
+        "latin": 35520,
+        "cyrillic": 0,
+        "both": 35520
+      },
+      "variable": true,
+      "variableBy": {
+        "metadata": "not found",
+        "css2": true
+      },
+      "axes": [],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders) | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "reservedName": false
+      },
+      "failures": [
+        "not in the metadata of Google Fonts (renamed or merged?): axes come from css2 only"
+      ]
+    },
+    {
+      "family": "Big Shoulders Text",
+      "looks": ["film-strip", "fret-map"],
+      "asks": ["Big+Shoulders+Text:wght@500;600;700", "Big+Shoulders+Text:wght@500;700"],
+      "subsets": ["vietnamese", "latin-ext", "latin"],
+      "cyrillic": false,
+      "files": {
+        "latin": 1,
+        "cyrillic": 0
+      },
+      "bytes": {
+        "latin": 36268,
+        "cyrillic": 0,
+        "both": 36268
+      },
+      "variable": true,
+      "variableBy": {
+        "metadata": "not found",
+        "css2": true
+      },
+      "axes": [],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders) | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "reservedName": false
+      },
+      "failures": [
+        "not in the metadata of Google Fonts (renamed or merged?): axes come from css2 only"
+      ]
+    },
+    {
+      "family": "Bodoni Moda",
+      "looks": ["print-quote"],
+      "asks": ["Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900"],
+      "subsets": ["math", "symbols", "latin-ext", "latin"],
+      "cyrillic": false,
+      "files": {
+        "latin": 2,
+        "cyrillic": 0
+      },
+      "bytes": {
+        "latin": 99888,
+        "cyrillic": 0,
+        "both": 99888
+      },
+      "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
+      "axes": ["opsz 6..96", "wght 400..900"],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni) | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "reservedName": false
+      },
+      "failures": []
+    },
+    {
+      "family": "Familjen Grotesk",
+      "looks": ["rate-swap"],
+      "asks": ["Familjen+Grotesk:wght@400;500;600;700"],
+      "subsets": ["vietnamese", "latin-ext", "latin"],
+      "cyrillic": false,
+      "files": {
+        "latin": 1,
+        "cyrillic": 0
+      },
+      "bytes": {
+        "latin": 18884,
+        "cyrillic": 0,
+        "both": 18884
+      },
+      "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
+      "axes": ["wght 400..700"],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright 2021 The Familjen Grotesk Project Authors (https://github.com/Familjen-Sthlm/Familjen-Grotesk) | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "reservedName": false
+      },
+      "failures": []
+    },
+    {
+      "family": "Figtree",
+      "looks": ["row-counter"],
+      "asks": ["Figtree:wght@400;600;700"],
+      "subsets": ["latin-ext", "latin"],
+      "cyrillic": false,
+      "files": {
+        "latin": 1,
+        "cyrillic": 0
+      },
+      "bytes": {
+        "latin": 20184,
+        "cyrillic": 0,
+        "both": 20184
+      },
+      "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
+      "axes": ["wght 300..900"],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree) | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "reservedName": false
+      },
+      "failures": []
+    },
+    {
+      "family": "Fira Sans",
+      "looks": ["weather-strip"],
+      "asks": ["Fira+Sans:wght@200;300;400;500"],
+      "subsets": [
+        "cyrillic-ext",
+        "cyrillic",
+        "greek-ext",
+        "greek",
+        "vietnamese",
+        "latin-ext",
+        "latin"
+      ],
+      "cyrillic": true,
+      "files": {
+        "latin": 4,
+        "cyrillic": 4
+      },
+      "bytes": {
+        "latin": 70536,
+        "cyrillic": 28548,
+        "both": 99084
+      },
+      "variable": false,
+      "variableBy": {
+        "metadata": false,
+        "css2": false
+      },
+      "axes": [],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright (c) 2012-2015, The Mozilla Foundation and Telefonica S.A. | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "reservedName": false
+      },
+      "failures": []
+    },
+    {
+      "family": "Fredoka",
+      "looks": ["link-tree"],
+      "asks": ["Fredoka:wght@400;500;600"],
+      "subsets": ["hebrew", "latin-ext", "latin"],
+      "cyrillic": false,
+      "files": {
+        "latin": 1,
+        "cyrillic": 0
+      },
+      "bytes": {
+        "latin": 29704,
+        "cyrillic": 0,
+        "both": 29704
+      },
+      "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
+      "axes": ["wdth 75..125", "wght 300..700"],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One) | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "reservedName": false
+      },
+      "failures": []
+    },
+    {
+      "family": "Geist",
+      "looks": ["site"],
+      "asks": ["Geist:wght@400..700"],
+      "subsets": ["cyrillic-ext", "cyrillic", "vietnamese", "latin-ext", "latin"],
+      "cyrillic": true,
+      "files": {
+        "latin": 1,
+        "cyrillic": 1
+      },
+      "bytes": {
+        "latin": 29288,
+        "cyrillic": 14900,
+        "both": 44188
+      },
+      "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
+      "axes": ["wght 100..900"],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git) | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "reservedName": false
+      },
+      "failures": []
+    },
+    {
+      "family": "Geist Mono",
+      "looks": ["site"],
+      "asks": ["Geist+Mono:wght@400;500"],
+      "subsets": ["cyrillic-ext", "cyrillic", "symbols2", "vietnamese", "latin-ext", "latin"],
+      "cyrillic": true,
+      "files": {
+        "latin": 1,
+        "cyrillic": 1
+      },
+      "bytes": {
+        "latin": 23108,
+        "cyrillic": 12872,
+        "both": 35980
+      },
+      "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
+      "axes": ["wght 100..900"],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git) | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "reservedName": false
+      },
+      "failures": []
+    },
+    {
+      "family": "Josefin Sans",
+      "looks": ["moon-dial"],
+      "asks": ["Josefin+Sans:ital,wght@0,100..400;1,100..300"],
+      "subsets": ["vietnamese", "latin-ext", "latin"],
+      "cyrillic": false,
+      "files": {
+        "latin": 2,
+        "cyrillic": 0
+      },
+      "bytes": {
+        "latin": 59716,
+        "cyrillic": 0,
+        "both": 59716
+      },
+      "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
+      "axes": ["wght 100..700"],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright 2010 The Josefin Sans Project Authors (https://github.com/ThomasJockin/JosefinSansFont-master), with Reserved Font Name \"Josefin Sans\". | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "reservedName": true
+      },
+      "failures": []
+    },
+    {
+      "family": "Jost",
+      "looks": ["now-playing"],
+      "asks": ["Jost:wght@400;500;600"],
+      "subsets": ["cyrillic", "latin-ext", "latin"],
+      "cyrillic": true,
+      "files": {
+        "latin": 1,
+        "cyrillic": 1
+      },
+      "bytes": {
+        "latin": 26588,
+        "cyrillic": 10140,
+        "both": 36728
+      },
+      "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
+      "axes": ["wght 100..900"],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type) | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "reservedName": false
+      },
+      "failures": []
+    },
+    {
+      "family": "Marcellus",
+      "looks": ["project-card"],
+      "asks": ["Marcellus"],
+      "subsets": ["latin-ext", "latin"],
+      "cyrillic": false,
+      "files": {
+        "latin": 1,
+        "cyrillic": 0
+      },
+      "bytes": {
+        "latin": 14272,
+        "cyrillic": 0,
+        "both": 14272
+      },
+      "variable": false,
+      "variableBy": {
+        "metadata": false,
+        "css2": false
+      },
+      "axes": [],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright (c) 2012, Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved Font Names \"Marcellus\" | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "reservedName": true
+      },
+      "failures": []
+    },
+    {
+      "family": "Martian Mono",
+      "looks": ["morse-key", "pin-pad"],
+      "asks": [
+        "Martian+Mono:wdth,wght@112.5,300;112.5,500;112.5,700",
+        "Martian+Mono:wght@300;400;600"
+      ],
+      "subsets": ["cyrillic-ext", "cyrillic", "latin-ext", "latin"],
+      "cyrillic": true,
+      "files": {
+        "latin": 2,
+        "cyrillic": 2
+      },
+      "bytes": {
+        "latin": 46616,
+        "cyrillic": 20956,
+        "both": 67572
+      },
+      "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
+      "axes": ["wdth 75..112.5", "wght 100..800"],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright 2021 The Martian Mono Project Authors (https://github.com/evilmartians/mono) | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "reservedName": false
+      },
+      "failures": []
+    },
+    {
+      "family": "Newsreader",
+      "looks": ["blog-roll"],
+      "asks": ["Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500"],
+      "subsets": ["vietnamese", "latin-ext", "latin"],
+      "cyrillic": false,
+      "files": {
+        "latin": 2,
+        "cyrillic": 0
+      },
+      "bytes": {
+        "latin": 278908,
+        "cyrillic": 0,
+        "both": 278908
+      },
+      "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
+      "axes": ["opsz 6..72", "wght 200..800"],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader) | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "reservedName": false
+      },
+      "failures": []
+    },
+    {
+      "family": "Schibsted Grotesk",
+      "looks": ["sky-feed"],
+      "asks": ["Schibsted+Grotesk:wght@400;500;600;700;800"],
+      "subsets": ["latin-ext", "latin"],
+      "cyrillic": false,
+      "files": {
+        "latin": 1,
+        "cyrillic": 0
+      },
+      "bytes": {
+        "latin": 46864,
+        "cyrillic": 0,
+        "both": 46864
+      },
+      "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
+      "axes": ["wght 400..900"],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk) | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "reservedName": false
+      },
+      "failures": []
+    },
+    {
+      "family": "Spline Sans Mono",
+      "looks": ["code-sheet"],
+      "asks": ["Spline+Sans+Mono:wght@300;400;500;600"],
+      "subsets": ["latin-ext", "latin"],
+      "cyrillic": false,
+      "files": {
+        "latin": 1,
+        "cyrillic": 0
+      },
+      "bytes": {
+        "latin": 36528,
+        "cyrillic": 0,
+        "both": 36528
+      },
+      "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
+      "axes": ["wght 300..700"],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright 2022 The Spline Sans Mono Project Authors (https://github.com/SorkinType/SplineSansMono) | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "reservedName": false
+      },
+      "failures": []
+    },
+    {
+      "family": "Unbounded",
+      "looks": ["row-counter"],
+      "asks": ["Unbounded:wght@500;800"],
+      "subsets": ["cyrillic-ext", "cyrillic", "vietnamese", "latin-ext", "latin"],
+      "cyrillic": true,
+      "files": {
+        "latin": 1,
+        "cyrillic": 1
+      },
+      "bytes": {
+        "latin": 50892,
+        "cyrillic": 31460,
+        "both": 82352
+      },
+      "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
+      "axes": ["wght 200..900"],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded) | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "reservedName": false
+      },
+      "failures": []
+    },
+    {
+      "family": "Zilla Slab",
+      "looks": ["name-badge"],
+      "asks": ["Zilla+Slab:ital,wght@0,500;0,700;1,500"],
+      "subsets": ["latin-ext", "latin"],
+      "cyrillic": false,
+      "files": {
+        "latin": 3,
+        "cyrillic": 0
+      },
+      "bytes": {
+        "latin": 52068,
+        "cyrillic": 0,
+        "both": 52068
+      },
+      "variable": false,
+      "variableBy": {
+        "metadata": false,
+        "css2": false
+      },
+      "axes": [],
+      "licence": {
+        "kind": "OFL",
+        "folder": "ofl",
+        "head": "Copyright 2017, The Mozilla Foundation | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "reservedName": false
+      },
+      "failures": []
+    }
+  ]
+}
