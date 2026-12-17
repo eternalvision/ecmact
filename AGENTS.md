@@ -2,7 +2,7 @@
 
 Handoff and state: `docs/handoff.md` · plans: `docs/plans/` · conventions: `CONTRIBUTING.md`
 
-Tracker: GitHub Issues of `eternalvision/ecmact`. Branches: `feature/<issue number>-<slug>` from `main`.
+Tracker: GitHub Issues of `eternalvision/ecmact`. Branches: `feature/<issue number>-<slug>` from `main`. Exception (D108): the stories of the site redesign branch from the long branch `redesign` and their pull requests target it; `redesign` reaches `main` in one merge on the owner's word.
 
 ## Autonomy (owner decision 2026-11-13)
 

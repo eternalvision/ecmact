@@ -1,0 +1,1376 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      ECMact site redesign - second sheet, part 1: chrome, home, brand, tokens (W07, W08, W12-W17)
+    </title>
+    <!-- Preview only: the sheet loads Geist from Google Fonts. The site self-hosts woff2 subsets (F01, Q12). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ---------- tokens of spec 7.1 (accent: the hue of 9 December, D103) ---------- */
+      [data-t='dark'] {
+        --ink: #0d0b09;
+        --panel: #18140f;
+        --panel-2: #211b15;
+        --line: #2e261d;
+        --text: #efe6d8;
+        --muted: #a89c8c;
+        --bronze: #a98f6c;
+        --bronze-hot: #c6ad88;
+        --hot-text: #c6ad88;
+        --focus: #c6ad88;
+        --pill-hover: #c6ad88;
+        --on-bronze: #1a120a;
+        --patina: #5f9c8f;
+        --unlit: 0.38;
+        color-scheme: dark;
+      }
+      [data-t='light'] {
+        --ink: #f3f1ee;
+        --panel: #ffffff;
+        --panel-2: #ebe7e1;
+        --line: #d9d2c7;
+        --text: #1c1712;
+        --muted: #62584c;
+        --bronze: #745f44;
+        --bronze-hot: #a98f6c;
+        --hot-text: #745f44;
+        --focus: #745f44;
+        --pill-hover: #574833;
+        --on-bronze: #fff8ef;
+        --patina: #326a60;
+        --unlit: 0.47;
+        color-scheme: light;
+      }
+      :root {
+        --code: #15110d;
+        --tok-k: #f2b66b;
+        --tok-s: #9fc7bb;
+        --tok-f: #e9d3b4;
+        --tok-n: #e8a76d;
+        --tok-c: #8c8072;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #2a2622;
+        color: #efe6d8;
+        font:
+          15px/1.55 Geist,
+          system-ui,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      code,
+      pre,
+      .mono {
+        font-family: 'Geist Mono', ui-monospace, monospace;
+      }
+
+      /* ---------- sheet chrome ---------- */
+      .sheet-head {
+        padding: 28px 32px 8px;
+        max-width: 80rem;
+      }
+      .sheet-head h1 {
+        margin: 0 0 6px;
+        font-size: 1.5rem;
+        letter-spacing: -0.02em;
+      }
+      .sheet-head p {
+        margin: 0 0 6px;
+        color: #c9bdad;
+        max-width: 70ch;
+      }
+      .toc {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 8px 32px 20px;
+        position: sticky;
+        top: 0;
+        z-index: 99;
+        background: #2a2622ee;
+        backdrop-filter: blur(8px);
+      }
+      .toc a {
+        color: #efe6d8;
+        text-decoration: none;
+        font-size: 13px;
+        padding: 4px 10px;
+        border: 1px solid #ffffff22;
+        border-radius: 999px;
+      }
+      .screen {
+        padding: 18px 32px 40px;
+        border-top: 1px solid #ffffff14;
+      }
+      .screen > h2 {
+        margin: 0 0 4px;
+        font-size: 1.15rem;
+      }
+      .screen > p {
+        margin: 0 0 16px;
+        color: #c9bdad;
+        max-width: 80ch;
+        font-size: 14px;
+      }
+      .row {
+        display: flex;
+        gap: 24px;
+        flex-wrap: wrap;
+        align-items: flex-start;
+      }
+      .frame {
+        flex: none;
+      }
+      .frame > b {
+        display: block;
+        font-size: 12px;
+        color: #c9bdad;
+        font-weight: 500;
+        margin-bottom: 6px;
+      }
+      .vp {
+        overflow: hidden;
+        border-radius: 10px;
+        box-shadow:
+          0 0 0 1px #ffffff1a,
+          0 20px 40px -20px #000;
+        background: var(--ink);
+        color: var(--text);
+      }
+      .vp.d {
+        width: 1280px;
+        zoom: 0.5;
+      }
+      .vp.m {
+        width: 360px;
+        zoom: 0.75;
+      }
+      .vp.d.big {
+        zoom: 0.62;
+      }
+
+      /* ---------- site parts ---------- */
+      .wrap {
+        width: min(78rem, 100% - 2.5rem);
+        margin-inline: auto;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        padding: 10px 12px 10px 18px;
+        border-radius: 18px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        font-size: 15px;
+      }
+      .bar .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-right: auto;
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .bar .brand svg {
+        height: 24px;
+      }
+      .bar a.l {
+        color: var(--muted);
+        text-decoration: none;
+        padding: 4px 2px;
+      }
+      .bar a.l[aria-current] {
+        color: var(--text);
+        box-shadow: inset 0 -2px 0 var(--bronze);
+      }
+      .bar .ctl {
+        display: flex;
+        gap: 6px;
+        padding-left: 14px;
+        border-left: 1px solid var(--line);
+      }
+      .ib {
+        display: inline-grid;
+        place-items: center;
+        min-width: 36px;
+        height: 36px;
+        padding: 0 9px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--panel-2);
+        color: var(--text);
+        font: 600 13px Geist;
+      }
+      .ib svg {
+        width: 18px;
+        height: 18px;
+      }
+      .focus {
+        outline: 2px solid var(--focus);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+      .menu-btn {
+        display: none;
+      }
+      .m .bar a.l,
+      .m .bar .ctl {
+        display: none;
+      }
+      .m .menu-btn {
+        display: inline-grid;
+      }
+      .drop {
+        margin-top: 8px;
+        border-radius: 16px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        padding: 8px;
+        display: grid;
+      }
+      .drop a {
+        padding: 12px 14px;
+        border-radius: 10px;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 16px;
+      }
+      .drop a[aria-current] {
+        background: color-mix(in srgb, var(--bronze) 16%, transparent);
+        box-shadow: inset 2px 0 0 var(--bronze);
+      }
+      .drop .ctlrow {
+        display: flex;
+        gap: 8px;
+        padding: 10px 14px 4px;
+        border-top: 1px solid var(--line);
+        margin-top: 6px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 20px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 15px;
+        text-decoration: none;
+        border: 1px solid transparent;
+      }
+      .pill.solid {
+        background: var(--bronze);
+        color: var(--on-bronze);
+      }
+      .pill.solid.hover {
+        background: var(--pill-hover);
+      }
+      .pill.ghost {
+        border-color: var(--line);
+        color: var(--text);
+        background: var(--panel);
+      }
+      .install {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        padding: 8px 8px 8px 16px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        font: 14px 'Geist Mono';
+        color: var(--text);
+        max-width: 100%;
+      }
+      .install span {
+        white-space: nowrap;
+        overflow: auto;
+      }
+      .install button {
+        border: 1px solid var(--line);
+        background: var(--panel-2);
+        color: var(--text);
+        border-radius: 8px;
+        padding: 4px 10px;
+        font: 13px Geist;
+      }
+      .code-card {
+        border-radius: 16px;
+        border: 1px solid #ffffff14;
+        background: var(--code);
+        color: #e9e0d2;
+        overflow: hidden;
+      }
+      .code-card header {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 14px;
+        font-size: 13px;
+        color: #a89c8c;
+        border-bottom: 1px solid #ffffff10;
+      }
+      .code-card pre {
+        margin: 0;
+        padding: 14px 16px;
+        font-size: 13px;
+        line-height: 1.7;
+        overflow: auto;
+      }
+      .code-card .run {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 10px 14px;
+        border-top: 1px solid #ffffff10;
+        font-size: 13px;
+        color: #a89c8c;
+      }
+      .code-card .run button {
+        border: 1px solid #a98f6c;
+        background: #a98f6c22;
+        color: #f1e3cc;
+        border-radius: 999px;
+        padding: 6px 14px;
+        font: 600 13px Geist;
+      }
+      .code-card .run output {
+        font: 600 18px 'Geist Mono';
+        color: #c6ad88;
+      }
+      .k {
+        color: var(--tok-k);
+      }
+      .s {
+        color: var(--tok-s);
+      }
+      .f {
+        color: var(--tok-f);
+      }
+      .n {
+        color: var(--tok-n);
+      }
+      .c {
+        color: var(--tok-c);
+        font-style: italic;
+      }
+
+      /* cast panel: dark scope in both themes (A07) */
+      .cast {
+        --text: #f4ebde;
+        --muted: #d8c9b4;
+        --panel: #00000040;
+        --panel-2: #ffffff14;
+        --line: #ffffff24;
+        --bronze: #a98f6c;
+        --on-bronze: #1a120a;
+        color-scheme: dark;
+        position: relative;
+        overflow: hidden;
+        border-radius: 28px;
+        margin: 14px;
+        background: #0b0806;
+        color: var(--text);
+        isolation: isolate;
+      }
+      .melt {
+        position: absolute;
+        inset: -20%;
+        z-index: -1;
+        filter: blur(60px) saturate(1.1);
+      }
+      .melt i {
+        position: absolute;
+        border-radius: 50%;
+        mix-blend-mode: screen;
+      }
+      .melt i:nth-child(1) {
+        width: 60%;
+        height: 70%;
+        left: 5%;
+        top: 30%;
+        background: radial-gradient(#b0651f, transparent 65%);
+      }
+      .melt i:nth-child(2) {
+        width: 45%;
+        height: 55%;
+        left: 48%;
+        top: 5%;
+        background: radial-gradient(#f2b66b, transparent 60%);
+        opacity: 0.5;
+      }
+      .melt i:nth-child(3) {
+        width: 55%;
+        height: 60%;
+        left: 40%;
+        top: 50%;
+        background: radial-gradient(#6b2d12, transparent 65%);
+      }
+      .cast .bar {
+        margin: 18px auto 0;
+        width: min(64rem, 100% - 36px);
+        backdrop-filter: blur(8px);
+      }
+      .cast-copy {
+        text-align: center;
+        padding: 72px 20px 0;
+      }
+      .cast-copy h1 {
+        margin: 0 auto;
+        max-width: 13ch;
+        font-size: 96px;
+        line-height: 0.98;
+        letter-spacing: -0.055em;
+        font-weight: 600;
+      }
+      .cast-copy p {
+        max-width: 42ch;
+        margin: 22px auto 28px;
+        color: var(--muted);
+        font-size: 18px;
+      }
+      .cast-copy .acts {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .cast .float {
+        width: min(36rem, 100% - 40px);
+        margin: 44px auto 48px;
+      }
+      .pause {
+        position: absolute;
+        right: 18px;
+        bottom: 16px;
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        padding: 7px 12px;
+        border-radius: 999px;
+        border: 1px solid #ffffff2a;
+        background: #0b0806aa;
+        color: #f4ebde;
+        font: 500 13px Geist;
+      }
+      .pause svg {
+        width: 14px;
+        height: 14px;
+      }
+      .ring2 {
+        outline: 2px solid #fff6e6;
+        outline-offset: 2px;
+        box-shadow: 0 0 0 6px #0b0806;
+      }
+      .m .cast-copy {
+        padding-top: 40px;
+      }
+      .m .cast-copy h1 {
+        font-size: 46px;
+      }
+      .m .cast-copy p {
+        font-size: 16px;
+      }
+      .m .cast .float {
+        margin: 32px 16px 64px;
+        width: auto;
+      }
+      .m .cast .bar {
+        width: calc(100% - 24px);
+      }
+
+      .reveal {
+        padding: 110px 24px;
+      }
+      .reveal p {
+        margin: 0 auto;
+        max-width: 22ch;
+        text-align: center;
+        font-size: 60px;
+        line-height: 1.08;
+        letter-spacing: -0.045em;
+        font-weight: 600;
+      }
+      .reveal span {
+        opacity: var(--unlit);
+      }
+      .reveal span.on {
+        opacity: 1;
+      }
+      .reveal span.hot {
+        color: var(--hot-text);
+      }
+      .m .reveal {
+        padding: 64px 20px;
+      }
+      .m .reveal p {
+        font-size: 32px;
+      }
+
+      .fan {
+        padding: 20px 0 60px;
+        text-align: center;
+      }
+      .fan h3 {
+        margin: 0 0 6px;
+        font-size: 28px;
+        letter-spacing: -0.03em;
+        font-weight: 600;
+      }
+      .fan > p {
+        margin: 0 0 28px;
+        color: var(--muted);
+      }
+      .cards {
+        position: relative;
+        height: 330px;
+      }
+      .cards .cd {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: 220px;
+        height: 296px;
+        margin-left: -110px;
+        border-radius: 20px;
+        transform-origin: 50% 140%;
+        transform: rotate(calc(var(--i) * 7deg)) translateX(calc(var(--i) * 128px));
+        border: 1px dashed var(--line);
+        background: var(--panel);
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+        font: 13px 'Geist Mono';
+        box-shadow: 0 24px 50px -24px #0009;
+      }
+      .m .cards {
+        height: auto;
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        padding: 0 20px 8px;
+        scroll-snap-type: x mandatory;
+      }
+      .m .cards .cd {
+        position: static;
+        transform: none;
+        margin: 0;
+        flex: none;
+        scroll-snap-align: center;
+        width: 220px;
+      }
+
+      .closing {
+        text-align: center;
+        padding: 80px 24px 96px;
+      }
+      .closing h2 {
+        margin: 0 0 22px;
+        font-size: 44px;
+        letter-spacing: -0.04em;
+        font-weight: 600;
+      }
+      .closing .acts {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+      .badges {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 28px;
+      }
+      .badges span {
+        display: inline-flex;
+        height: 20px;
+        border-radius: 4px;
+        overflow: hidden;
+        font:
+          11px/20px Verdana,
+          sans-serif;
+        color: #fff;
+      }
+      .badges span b {
+        background: #555;
+        padding: 0 6px;
+        font-weight: 400;
+      }
+      .badges span i {
+        padding: 0 6px;
+        font-style: normal;
+      }
+      .m .closing {
+        padding: 56px 20px 64px;
+      }
+      .m .closing h2 {
+        font-size: 32px;
+      }
+
+      footer.site {
+        background: var(--panel);
+        border-top: 1px solid var(--line);
+        padding: 48px 0 40px;
+        font-size: 14px;
+      }
+      footer.site .grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 32px;
+      }
+      footer.site strong {
+        display: block;
+        margin-bottom: 10px;
+      }
+      footer.site a {
+        display: block;
+        color: var(--muted);
+        text-decoration: none;
+        padding: 3px 0;
+      }
+      footer.site .brandline {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      footer.site .brandline svg {
+        height: 22px;
+      }
+      footer.site p {
+        color: var(--muted);
+        margin: 0 0 8px;
+      }
+      footer.site p a {
+        display: inline;
+        color: var(--bronze);
+        text-decoration: underline;
+      }
+      .m footer.site .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .m footer.site .grid > :first-child {
+        grid-column: 1 / -1;
+      }
+
+      .page-top {
+        padding: 14px 20px 0;
+      }
+      .nf {
+        padding: 120px 24px 140px;
+        text-align: center;
+      }
+      .nf .code {
+        font: 600 140px/1 Geist;
+        letter-spacing: -0.06em;
+        background: linear-gradient(#c6ad88, #6b4422);
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+      .nf h1 {
+        margin: 8px 0;
+        font-size: 34px;
+        letter-spacing: -0.03em;
+      }
+      .nf p {
+        color: var(--muted);
+        margin: 0 0 26px;
+      }
+      .m .nf .code {
+        font-size: 96px;
+      }
+      .m .nf {
+        padding: 72px 20px 90px;
+      }
+
+      /* dialog */
+      .scrim {
+        position: relative;
+      }
+      .scrim::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: #0b0806b3;
+        backdrop-filter: blur(3px);
+      }
+      .dlg {
+        position: absolute;
+        z-index: 2;
+        left: 50%;
+        top: 70px;
+        translate: -50% 0;
+        width: min(68rem, 100% - 48px);
+        height: calc(100% - 120px);
+        border-radius: 20px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        box-shadow: 0 40px 100px -30px #000;
+        display: grid;
+        grid-template-rows: auto 1fr;
+        overflow: hidden;
+      }
+      .dlg header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px 12px 20px;
+        border-bottom: 1px solid var(--line);
+      }
+      .dlg header b {
+        margin-right: auto;
+        font-size: 16px;
+      }
+      .dlg header a,
+      .dlg header button {
+        font: 500 13px Geist;
+        color: var(--text);
+        text-decoration: none;
+        border: 1px solid var(--line);
+        background: var(--panel-2);
+        border-radius: 999px;
+        padding: 6px 12px;
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .dlg header svg {
+        width: 14px;
+        height: 14px;
+      }
+      .dlg .body {
+        position: relative;
+        display: grid;
+        place-items: center;
+        background: var(--ink);
+      }
+      .spin {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 3px solid var(--line);
+        border-top-color: var(--bronze);
+      }
+      .fail {
+        text-align: center;
+        max-width: 34ch;
+      }
+      .fail p {
+        color: var(--muted);
+      }
+      .starter-app {
+        width: 100%;
+        height: 100%;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 20px;
+      }
+      .starter-app h1 {
+        margin: 10px 0 6px;
+        font-size: 44px;
+        letter-spacing: -0.04em;
+      }
+      .starter-app p {
+        color: var(--muted);
+        margin: 0 0 18px;
+      }
+      .m .dlg {
+        top: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+        border: 0;
+      }
+      .m .starter-app h1 {
+        font-size: 30px;
+      }
+      .preview-page {
+        padding: 40px 0 60px;
+      }
+      .preview-page h1 {
+        margin: 0 0 6px;
+        font-size: 40px;
+        letter-spacing: -0.035em;
+      }
+      .preview-page p {
+        color: var(--muted);
+        margin: 0 0 20px;
+      }
+      .preview-page .frame-box {
+        height: 520px;
+        border-radius: 18px;
+        border: 1px solid var(--line);
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        background: var(--ink);
+      }
+
+      /* tokens board (W17) */
+      .board {
+        padding: 36px;
+        display: grid;
+        gap: 28px;
+      }
+      .sw {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 10px;
+      }
+      .sw div {
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        overflow: hidden;
+        font-size: 12px;
+        background: var(--panel);
+      }
+      .sw i {
+        display: block;
+        height: 54px;
+      }
+      .sw span {
+        display: block;
+        padding: 6px 9px;
+        color: var(--muted);
+      }
+      .sw span b {
+        color: var(--text);
+        font-weight: 600;
+        display: block;
+      }
+      .callout {
+        padding: 14px 16px;
+        border-radius: 12px;
+        border: 1px solid color-mix(in srgb, var(--patina) 50%, transparent);
+        background: color-mix(in srgb, var(--patina) 10%, transparent);
+      }
+      .callout b {
+        color: var(--patina);
+      }
+      .board h3 {
+        margin: 0 0 10px;
+        font-size: 15px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .line-up {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      /* brand board (W12) */
+      .brandboard {
+        padding: 32px;
+        display: grid;
+        gap: 26px;
+      }
+      .lockups {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .lockups div {
+        border-radius: 14px;
+        padding: 28px 20px;
+        display: grid;
+        place-items: center;
+        gap: 10px;
+        font-size: 12px;
+      }
+      .lockups svg {
+        height: 44px;
+      }
+      .readme {
+        border-radius: 12px;
+        padding: 22px 26px;
+        border: 1px solid;
+        font:
+          14px -apple-system,
+          Segoe UI,
+          sans-serif;
+      }
+      .readme svg {
+        height: 40px;
+        display: block;
+        margin-bottom: 10px;
+      }
+      .readme .shields {
+        display: flex;
+        gap: 6px;
+        margin: 10px 0;
+      }
+      .readme .shields span {
+        height: 20px;
+        width: 92px;
+        border-radius: 4px;
+        background: linear-gradient(90deg, #555 50%, #a98f6c 50%);
+      }
+      .tabs {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .tab {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 10px 10px 0 0;
+        font:
+          13px -apple-system,
+          sans-serif;
+        min-width: 210px;
+      }
+      .tab svg {
+        width: 16px;
+        height: 16px;
+      }
+      .tab svg.b {
+        width: 32px;
+        height: 32px;
+      }
+      .og {
+        width: 600px;
+        height: 315px;
+        border-radius: 12px;
+        overflow: hidden;
+        position: relative;
+        background: #0b0806;
+        color: #f4ebde;
+        display: grid;
+        align-content: center;
+        padding: 0 44px;
+        isolation: isolate;
+      }
+      .og h4 {
+        margin: 14px 0 6px;
+        font-size: 40px;
+        line-height: 1.02;
+        letter-spacing: -0.05em;
+        font-weight: 600;
+        max-width: 12ch;
+      }
+      .og p {
+        margin: 0;
+        color: #d8c9b4;
+        font-size: 15px;
+      }
+      .og svg {
+        height: 34px;
+      }
+
+      /* WebGL light of cast.js; the CSS blobs stay as the fallback */
+      .cast-gl {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+      }
+      .has-gl > .melt,
+      .has-gl > .a-melt {
+        display: none;
+      }
+      .has-gl::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        opacity: 0.09;
+        mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sheet-head">
+      <h1>Second sheet, part 1 - chrome, home, brand and tokens</h1>
+      <p>
+        Concept A in the bronze of 9 December (D103), with the corrected values of the specification
+        1.2. Every screen is drawn in the dark and the light theme; desktop frames are 1280 px wide
+        shown at half size, phone frames 360 px. Part 2 (W09 to W11: the galleries with the
+        twenty-two widget looks, and the starter) follows.
+      </p>
+      <p>
+        Data on the screens is sample data. The fan cards are placeholders: their looks are drawn in
+        W10.
+      </p>
+    </div>
+    <nav class="toc">
+      <a href="#w17">W17 tokens</a><a href="#w07">W07 header and not-found</a
+      ><a href="#w08">W08 footer</a><a href="#w13">W13 home at 360 px</a>
+      <a href="#w15">W15 closing call</a><a href="#w16">W16 home in Russian</a
+      ><a href="#w14">W14 starter dialog</a><a href="#w12">W12 brand</a>
+    </nav>
+    <main id="out"></main>
+
+    <script>
+      // ---------- shared pieces ----------
+      const B = {
+        block: 'M0 0H64V64H0Z',
+        glyph: 'M10 10H25V19H19V45H25V54H10Z M35 10H54V19H44V27.5H51V36.5H44V45H54V54H35Z',
+        wordFill:
+          'M0 14H20V21H7V28.5H17V35.5H7V43H20V50H0Z M64 50V14H72L83.5 32L95 14H103V50H96V25.5L83.5 43.5L71 25.5V50Z M172 17H179V26H185V33H179V50H172V33H167V26H172Z M126 26H133V50H126Z',
+        wordStroke:
+          'M55.11 22.68A14.5 14.5 0 1 0 55.11 41.32 M129.5 38A8.5 8.5 0 1 1 112.5 38A8.5 8.5 0 1 1 129.5 38 M157.51 32.53A8.5 8.5 0 1 0 157.51 43.47',
+      };
+      const mark = (fill) =>
+        `<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="${fill}" fill-rule="evenodd" d="${B.block} ${B.glyph}"/></svg>`;
+      const lockup = (markFill, wordFill) =>
+        `<svg viewBox="0 0 267 64" aria-hidden="true"><path fill="${markFill}" fill-rule="evenodd" d="${B.block} ${B.glyph}"/><g transform="translate(82 0)"><path fill="${wordFill}" d="${B.wordFill}"/><path fill="none" stroke="${wordFill}" stroke-width="7" d="${B.wordStroke}"/></g></svg>`;
+      const ic = {
+        sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+        moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+        menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+        close:
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+        ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+        pause:
+          '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+      };
+      const L = {
+        en: {
+          links: ['Docs', 'Widgets', 'Examples', 'Starter', 'GitHub'],
+          lang: 'RU',
+          h1: 'Reactive UI right on the DOM',
+          lead: "Typed elements, signals and Web Components in one small package. Build a page, or embed a widget in someone else's.",
+          start: 'Get started',
+          card: 'runs in the page',
+          add: 'Add an hour',
+          sample: 'Sample data',
+          reveal:
+            'A signal changes. Only the text that reads it updates. Nothing else renders again.',
+          hot: ['Only', 'reads', 'Nothing'],
+          fanH: 'Widgets that keep their look on any page',
+          fanP: 'Each one is a custom element with its own Shadow DOM.',
+          closeH: 'Start a project',
+          guide: 'Read the guide',
+          tryS: 'Try the starter',
+          copy: 'Copy',
+          pause: 'Pause motion',
+          menu: 'Menu',
+        },
+        ru: {
+          links: ['Документация', 'Виджеты', 'Примеры', 'Стартер', 'GitHub'],
+          lang: 'EN',
+          h1: 'Реактивный UI прямо на DOM',
+          lead: 'Типизированные элементы, сигналы и Web Components в одном небольшом пакете. Соберите страницу или встройте виджет в чужую.',
+          start: 'Начать',
+          card: 'работает на этой странице',
+          add: 'Добавить час',
+          sample: 'Пример данных',
+          reveal:
+            'Сигнал меняется. Обновляется только текст, который его читает. Больше ничего не рендерится заново.',
+          hot: ['только', 'читает', 'ничего'],
+          fanH: 'Виджеты, которые сохраняют свой вид на любой странице',
+          fanP: 'Каждый из них - кастомный элемент со своим Shadow DOM.',
+          closeH: 'Начать проект',
+          guide: 'Читать руководство',
+          tryS: 'Попробовать стартер',
+          copy: 'Копировать',
+          pause: 'Остановить движение',
+          menu: 'Меню',
+        },
+      };
+      const bar = (o = {}) => {
+        const l = L[o.lang || 'en'];
+        const links = l.links
+          .map(
+            (x, i) =>
+              `<a class="l${o.focus === i ? ' focus' : ''}" href="#"${o.current === i ? ' aria-current="page"' : ''}>${x}</a>`,
+          )
+          .join('');
+        return `<nav class="bar"><a class="brand" href="#">${mark('var(--bronze)')}ECMact</a>${links}
+    <span class="ctl"><span class="ib">${l.lang}</span><span class="ib" aria-label="Theme">${o.t === 'light' ? ic.sun : ic.moon}</span></span>
+    <span class="ib menu-btn" aria-expanded="${!!o.open}">${o.open ? ic.close : ic.menu}</span></nav>
+    ${o.open ? `<div class="drop">${l.links.map((x, i) => `<a href="#"${o.current === i ? ' aria-current="page"' : ''}>${x}</a>`).join('')}<div class="ctlrow"><span class="ib">${l.lang}</span><span class="ib">${o.t === 'light' ? ic.sun : ic.moon}</span></div></div>` : ''}`;
+      };
+      const install = (l, focus) =>
+        `<span class="install"><span>npm create ecmact@latest</span><button type="button"${focus ? ' class="focus"' : ''}>${l.copy}</button></span>`;
+      const codeCard = (
+        l,
+      ) => `<div class="code-card"><header><span>main.ts</span><span>${l.card}</span></header>
+<pre><span class="k">import</span> { mount, signal, tags } <span class="k">from</span> <span class="s">'ecmact'</span>
+
+<span class="k">const</span> hours = <span class="f">signal</span>(<span class="n">1</span>)
+<span class="k">const</span> estimate = () =&gt; <span class="s">\`$\${hours.value * 49}\`</span>
+
+<span class="f">mount</span>(<span class="s">'#app'</span>,
+  tags.<span class="f">button</span>({ <span class="f">onclick</span>: () =&gt; hours.value++ }, <span class="s">'${l.add}'</span>),
+  tags.<span class="f">output</span>(estimate),
+)</pre><div class="run"><button type="button">${l.add}</button><output>$98</output><span>${l.sample}</span></div></div>`;
+      const cast = (o) => {
+        const l = L[o.lang || 'en'];
+        return `<section data-cast class="cast"><div class="melt" aria-hidden="true"><i></i><i></i><i></i></div>${bar({ ...o, current: -1 })}
+  <div class="cast-copy"><h1>${l.h1}</h1><p>${l.lead}</p><div class="acts"><a class="pill solid${o.hoverPill ? ' hover' : ''}" href="#">${l.start}</a>${install(l)}</div></div>
+  <div class="float">${codeCard(l)}</div><span class="pause${o.ring ? ' ring2' : ''}">${ic.pause}${l.pause}</span></section>`;
+      };
+      const reveal = (l, lit = 1) => {
+        const words = l.reveal.split(' ');
+        const n = Math.round(words.length * lit);
+        return `<section class="reveal"><p>${words.map((w, i) => `<span class="${i < n ? 'on' : ''}${l.hot.some((h) => w.startsWith(h)) ? ' hot' : ''}">${w}</span>`).join(' ')}</p></section>`;
+      };
+      const fan = (l) =>
+        `<section class="fan"><h3>${l.fanH}</h3><p>${l.fanP}</p><div class="cards">${['moon-dial', 'print-quote', 'feed-lamp', 'row-counter', 'clue-box'].map((t, i) => `<div class="cd" style="--i:${i - 2}">&lt;${t}&gt;<br>new look in W10</div>`).join('')}</div></section>`;
+      const badges = `<div class="badges"><span><b>npm</b><i style="background:#a98f6c">v3.1.2</i></span><span><b>downloads</b><i style="background:#5f9c8f">sample</i></span><span><b>CI</b><i style="background:#4c9a5f">passing</i></span><span><b>license</b><i style="background:#7a6a55">MIT</i></span></div>`;
+      const closing = (l) =>
+        `<section class="closing"><h2>${l.closeH}</h2>${install(l)}<div class="acts"><a class="pill ghost" href="#">${l.guide}</a><a class="pill solid" href="#">${l.tryS}</a></div>${badges}</section>`;
+      const footer =
+        () => `<footer class="site"><div class="wrap grid"><div><div class="brandline">${mark('var(--bronze)')}ECMact</div><p>Widgets for any website, in plain TypeScript. MIT licensed.</p><p>This site is written with ECMact itself. <a href="#">Read its source.</a></p></div>
+  <div><strong>Learn</strong><a href="#">Getting started</a><a href="#">Components</a><a href="#">Signals</a><a href="#">Examples</a></div>
+  <div><strong>Build</strong><a href="#">Routing</a><a href="#">State management</a><a href="#">HTTP client</a><a href="#">Widgets</a></div>
+  <div><strong>Project</strong><a href="#">GitHub</a><a href="#">npm</a><a href="#">Issues</a><a href="#">Security</a></div></div></footer>`;
+
+      // ---------- frames ----------
+      const frame = (label, t, kind, html, extra = '') =>
+        `<div class="frame"><b>${label} - ${t}</b><div class="vp ${kind} ${extra}" data-t="${t}">${html}</div></div>`;
+      const both = (label, kind, fn, extra) =>
+        ['dark', 'light'].map((t) => frame(label, t, kind, fn(t), extra)).join('');
+      const screen = (id, title, note, body) =>
+        `<section class="screen" id="${id}"><h2>${id.toUpperCase()} ${title}</h2><p>${note}</p><div class="row">${body}</div></section>`;
+      const swatch = (n, v, c) =>
+        `<div><i style="background:${v}"></i><span><b>${n}</b>${v}${c ? ' · ' + c : ''}</span></div>`;
+
+      const out = [];
+
+      // W17
+      out.push(
+        screen(
+          'w17',
+          'Decided accent and corrected values',
+          'The hue of 9 December: dark <code>#a98f6c</code> / glow <code>#c6ad88</code>; light derived <code>#745f44</code>, hover <code>#574833</code>. Patina <code>#326a60</code> and comment <code>#8c8072</code> are the proposed corrections. Contrast figures are computed (spec 7.1), not measured.',
+          ['dark', 'light']
+            .map((t) =>
+              frame(
+                'Tokens',
+                t,
+                'd',
+                `<div class="board">
+    <div><h3>Surfaces and text</h3><div class="sw">${
+      t === 'dark'
+        ? swatch('--ink', '#0d0b09') +
+          swatch('--panel', '#18140f') +
+          swatch('--panel-2', '#211b15') +
+          swatch('--line', '#2e261d') +
+          swatch('--text', '#efe6d8') +
+          swatch('--muted', '#a89c8c')
+        : swatch('--ink', '#f3f1ee') +
+          swatch('--panel', '#ffffff') +
+          swatch('--panel-2', '#ebe7e1') +
+          swatch('--line', '#d9d2c7') +
+          swatch('--text', '#1c1712') +
+          swatch('--muted', '#62584c')
+    }</div></div>
+    <div><h3>Bronze and patina</h3><div class="sw">${
+      t === 'dark'
+        ? swatch('--bronze', '#a98f6c', '6.39:1 on ink') +
+          swatch('--bronze-hot', '#c6ad88', 'glow, text ok') +
+          swatch('--focus', '#c6ad88') +
+          swatch('--patina', '#5f9c8f') +
+          swatch('--on-bronze', '#1a120a', '6.02:1')
+        : swatch('--bronze', '#745f44', '5.38:1 on ink') +
+          swatch('--bronze-hot', '#a98f6c', 'glow only') +
+          swatch('pill hover', '#574833', '8.37:1') +
+          swatch('--patina', '#326a60', 'proposed') +
+          swatch('--on-bronze', '#fff8ef', '5.75:1')
+    }</div></div>
+    <div><h3>Controls at rest, hover and focus</h3><div class="line-up"><a class="pill solid" href="#">Get started</a><a class="pill solid hover" href="#">Hover</a><a class="pill solid focus" href="#">Focus</a><a class="pill ghost" href="#">Read the guide</a>${install(L.en, true)}<span class="ib focus">${t === 'light' ? ic.sun : ic.moon}</span></div></div>
+    <div class="line-up" style="align-items:stretch"><div style="flex:1">${codeCard(L.en)}</div><div style="flex:1;display:grid;gap:14px;align-content:start">
+      <div class="callout"><b>Note.</b> A callout in patina. Reading <code>.value</code> at build time copies the value once.</div>
+      <div style="font:600 34px/1.1 Geist;letter-spacing:-.04em"><span>Lit word</span> <span style="opacity:var(--unlit)">unlit at the 3:1 floor</span> <span style="color:var(--hot-text)">hot</span></div>
+      <section data-cast class="cast" style="margin:0;padding:22px"><div class="melt"><i></i><i></i><i></i></div><span class="pill solid ring2">Two-tone ring on the cast</span></section></div></div>
+  </div>`,
+              ),
+            )
+            .join(''),
+        ),
+      );
+
+      // W07
+      out.push(
+        screen(
+          'w07',
+          'Header outside the home page, and the not-found page',
+          'The same rounded bar on every page, here on a guide page: Docs is the current link (bronze underline), Widgets has keyboard focus. Below 860 px the links and both controls move into the menu.',
+          both(
+            'Guide page header, 1280',
+            'd',
+            (t) =>
+              `<div class="page-top">${bar({ current: 0, focus: 1, t })}</div><div style="height:120px"></div>`,
+          ) +
+            both(
+              'Menu open, 360',
+              'm',
+              (t) =>
+                `<div class="page-top">${bar({ current: 0, open: true, t })}</div><div style="height:60px"></div>`,
+            ) +
+            both(
+              'Not found, 1280',
+              'd',
+              (t) =>
+                `<div class="page-top">${bar({ t })}</div><div class="nf"><div class="code">404</div><h1>Page not found</h1><p>There is nothing at this address.</p><a class="pill solid" href="#">Back to the home page</a> <a class="pill ghost" href="#">Read the docs</a></div>`,
+            ) +
+            both(
+              'Not found, 360',
+              'm',
+              (t) =>
+                `<div class="page-top">${bar({ t })}</div><div class="nf"><div class="code">404</div><h1>Page not found</h1><p>There is nothing at this address.</p><a class="pill solid" href="#">Back to the home page</a><p></p><a class="pill ghost" href="#">Read the docs</a></div>`,
+            ),
+        ),
+      );
+
+      // W08
+      out.push(
+        screen(
+          'w08',
+          'Footer',
+          'Four groups and every link of today, npm among them. Nothing from another origin.',
+          both('Footer, 1280', 'd', () => footer()) + both('Footer, 360', 'm', () => footer()),
+        ),
+      );
+
+      // W13
+      out.push(
+        screen(
+          'w13',
+          'Home at 360 px',
+          'Top to bottom: the cast panel with the menu button, a flat code card and the pause control; the word reveal (here half lit while scrolling); the fan as a row with snap points that scrolls inside its own box; the closing call. The page never scrolls sideways.',
+          both(
+            'Home, 360',
+            'm',
+            (t) => cast({ t }) + reveal(L.en, 0.5) + fan(L.en) + closing(L.en) + footer(),
+          ),
+        ),
+      );
+
+      // W15
+      out.push(
+        screen(
+          'w15',
+          'Closing call',
+          'At rest. It rises once by 24 px over 0.8 s when it enters the view (M10); with reduced motion it is simply there.',
+          both('Closing, 1280', 'd', () => closing(L.en)),
+        ),
+      );
+
+      // W16
+      out.push(
+        screen(
+          'w16',
+          'Home in Russian',
+          'The Russian strings of section 7.4 set in the layout, for the owner to edit. Hot words: только, читает, ничего. The pause control on the cast is shown with the two-tone focus ring.',
+          both(
+            'Home RU, 1280',
+            'd',
+            (t) =>
+              cast({ lang: 'ru', t, ring: true }) + reveal(L.ru, 1) + fan(L.ru) + closing(L.ru),
+            'big',
+          ),
+        ),
+      );
+
+      // W14
+      const page = (t) =>
+        `<div class="page-top">${bar({ current: 3, t })}</div><div class="wrap" style="padding:40px 0"><h1 style="font-size:40px;letter-spacing:-.03em;margin:0">Signals</h1><p style="color:var(--muted)">A signal holds a value.</p><div style="height:420px"></div></div>`;
+      const starterApp = `<div class="starter-app"><div>${mark('var(--bronze)').replace('<svg', '<svg style="height:44px"')}<h1>Your app is running.</h1><p>Edit <code>src/main.ts</code> and save.</p><a class="pill solid" href="#">Count: 0</a></div></div>`;
+      const dlg = (state) =>
+        `<div class="dlg" role="dialog" aria-label="Starter"><header><b>Starter</b><a href="#">${ic.ext}Open in a new tab</a><button type="button">${ic.close}Close</button></header><div class="body">${
+          state === 'loading'
+            ? '<div class="spin" aria-label="Loading"></div>'
+            : state === 'failed'
+              ? '<div class="fail"><h3>The starter did not load</h3><p>Open it in a new tab, or try again.</p><a class="pill solid" href="#">Try again</a></div>'
+              : starterApp
+        }</div></div>`;
+      out.push(
+        screen(
+          'w14',
+          'Starter dialog and /starter-preview',
+          'Native dialog over the current page: title, "Open in a new tab", "Close" (Esc too, focus returns to the Starter link). The frame loads on first open only. At 360 px the dialog fills the screen. The route shows the same frame on a page of its own.',
+          both(
+            'Dialog, loaded, 1280',
+            'd',
+            (t) => `<div class="scrim">${page(t)}</div>${dlg('loaded')}`,
+            'big',
+          ).replace(/class="vp d big"/g, 'class="vp d big" style="position:relative"') +
+            both(
+              'Loading, 1280',
+              'd',
+              (t) => `<div class="scrim">${page(t)}</div>${dlg('loading')}`,
+            ).replace(/class="vp d "/g, 'class="vp d " style="position:relative"') +
+            both(
+              'Failed, 1280',
+              'd',
+              (t) => `<div class="scrim">${page(t)}</div>${dlg('failed')}`,
+            ).replace(/class="vp d "/g, 'class="vp d " style="position:relative"') +
+            both(
+              'Dialog, 360',
+              'm',
+              (t) => `<div class="scrim">${page(t)}</div>${dlg('loaded')}`,
+            ).replace(/class="vp m "/g, 'class="vp m " style="position:relative"') +
+            both(
+              '/starter-preview, 1280',
+              'd',
+              (t) =>
+                `<div class="page-top">${bar({ current: 3, t })}</div><div class="wrap preview-page"><h1>Starter</h1><p>The app that <code>npm create ecmact@latest</code> makes, running live.</p>${install(L.en)}<p></p><div class="frame-box">${starterApp}</div></div>`,
+            ),
+        ),
+      );
+
+      // W12
+      const ghLight = '#ffffff',
+        ghDark = '#0d1117';
+      out.push(
+        screen(
+          'w12',
+          'Mark, lockup, README head, favicon, social image',
+          'The geometry of <code>brand.ts</code> stays. The mark is bronze; the wordmark takes the text colour. The one-colour lockup <code>#876f4f</code> serves the old README address (4.75:1 on white, 3.98:1 on GitHub dark, computed). The README uses <code>&lt;picture&gt;</code> for light and dark.',
+          `<div class="frame"><b>Brand board</b><div class="vp d" style="zoom:.62;background:#1b1714;color:#efe6d8"><div class="brandboard">
+    <div class="lockups">
+      <div style="background:#f3f1ee;color:#1c1712">${lockup('#745f44', '#1c1712')}light lockup</div>
+      <div style="background:#0d0b09;color:#efe6d8">${lockup('#a98f6c', '#efe6d8')}dark lockup</div>
+      <div style="background:linear-gradient(90deg,#ffffff 50%,#0d1117 50%);color:#876f4f">${lockup('#876f4f', '#876f4f')}one colour #876f4f</div>
+    </div>
+    <div class="lockups">
+      <div class="readme" style="background:${ghLight};color:#1f2328;border-color:#d1d9e0;place-items:start">${lockup('#745f44', '#1f2328')}<div class="shields"><span></span><span></span><span></span></div>Widgets for any website, in plain TypeScript.<br><small>GitHub light</small></div>
+      <div class="readme" style="background:${ghDark};color:#f0f6fc;border-color:#3d444d;place-items:start">${lockup('#a98f6c', '#f0f6fc')}<div class="shields"><span></span><span></span><span></span></div>Widgets for any website, in plain TypeScript.<br><small>GitHub dark</small></div>
+      <div class="readme" style="background:#fff;color:#111;border-color:#e5e5e5;place-items:start">${lockup('#745f44', '#111111')}<div class="shields"><span></span><span></span><span></span></div>Widgets for any website, in plain TypeScript.<br><small>npm</small></div>
+    </div>
+    <div class="tabs">
+      <div class="tab" style="background:#ffffff;color:#1f2328">${mark('#745f44')}<span>ECMact - 16 px, light tab</span></div>
+      <div class="tab" style="background:#35363a;color:#e8eaed">${mark('#a98f6c')}<span>ECMact - 16 px, dark tab</span></div>
+      <div class="tab" style="background:#ffffff;color:#1f2328">${mark('#745f44').replace('<svg', '<svg class="b"')}<span>32 px</span></div>
+      <div class="tab" style="background:#35363a;color:#e8eaed">${mark('#a98f6c').replace('<svg', '<svg class="b"')}<span>32 px</span></div>
+    </div>
+    <div class="og"><div class="melt"><i></i><i></i><i></i></div>${lockup('#c6ad88', '#f4ebde')}<h4>Reactive UI right on the DOM</h4><p>npm create ecmact@latest</p></div>
+  </div></div></div>`,
+        ),
+      );
+
+      document.getElementById('out').innerHTML = out.join('');
+    </script>
+    <script src="cast.js"></script>
+  </body>
+</html>

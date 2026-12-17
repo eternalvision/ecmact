@@ -1,0 +1,71 @@
+/* Shared by every widget look of the second sheet (W10): only the flags of
+   the network widgets. Everything else belongs to each look's own file. */
+:host {
+  display: block;
+}
+.wg,
+.wg *,
+.wg *::before,
+.wg *::after {
+  box-sizing: border-box;
+}
+.wg button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.wg .flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font:
+    500 11px/1 system-ui,
+    sans-serif;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  opacity: 0.85;
+}
+.wg .flag.live {
+  border-color: transparent;
+  background: #1f8f4e;
+  color: #fff;
+  opacity: 1;
+}
+.wg .flag.live::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9dffc4;
+}
+.wg .down {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font:
+    12.5px/1.3 system-ui,
+    sans-serif;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.wg .down button {
+  flex: none;
+  border: 1px solid currentColor;
+  background: none;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wg *,
+  .wg *::before,
+  .wg *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

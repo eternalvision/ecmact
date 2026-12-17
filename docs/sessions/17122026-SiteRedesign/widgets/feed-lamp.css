@@ -1,0 +1,169 @@
+.wg-feed-lamp {
+  --ink: #070a14;
+  --panel: #0d1222;
+  --mint: #3cf2b4;
+  --amber: #ffb648;
+  --mist: #9aa6c4;
+  --paper: #e9eefb;
+  width: 320px;
+  padding: 6px 20px 18px;
+  border-radius: 6px;
+  color: var(--paper);
+  font:
+    400 14px/1.35 'Barlow',
+    system-ui,
+    sans-serif;
+  background:
+    radial-gradient(
+      220px 160px at 64px 118px,
+      color-mix(in srgb, var(--mint) 16%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(180deg, var(--panel), var(--ink));
+  border: 1px solid color-mix(in srgb, var(--mint) 18%, #1a2238);
+  box-shadow:
+    0 0 0 1px #000,
+    0 24px 60px -24px color-mix(in srgb, var(--mint) 35%, transparent);
+}
+.wg-feed-lamp .tabs {
+  display: flex;
+  gap: 18px;
+  border-bottom: 1px solid #1f2840;
+}
+.wg-feed-lamp .tabs button {
+  position: relative;
+  padding: 12px 0 10px;
+  border: 0;
+  background: none;
+  color: var(--mist);
+  font:
+    500 14px/1 'Barlow Semi Condensed',
+    'Barlow',
+    sans-serif;
+  letter-spacing: 0.02em;
+}
+.wg-feed-lamp .tabs button.on {
+  color: var(--paper);
+}
+.wg-feed-lamp .tabs button.on::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--mint);
+  box-shadow: 0 0 10px var(--mint);
+}
+.wg-feed-lamp .tabs button:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+.wg-feed-lamp .state {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 0 18px;
+}
+.wg-feed-lamp .lamp {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(90deg, #ffffff1f 0 1px, transparent 1px 6px),
+    radial-gradient(circle at 50% 42%, #eafff6 0 12%, var(--mint) 46%, #0f7a58 100%);
+  box-shadow:
+    0 0 0 1px #0007 inset,
+    0 0 22px var(--mint),
+    0 0 64px color-mix(in srgb, var(--mint) 55%, transparent);
+  animation: fl-breathe 3.4s ease-in-out infinite;
+}
+@keyframes fl-breathe {
+  50% {
+    filter: brightness(0.72) saturate(0.9);
+    box-shadow:
+      0 0 0 1px #0007 inset,
+      0 0 8px var(--mint),
+      0 0 24px color-mix(in srgb, var(--mint) 30%, transparent);
+  }
+}
+.wg-feed-lamp .read {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.wg-feed-lamp .read b {
+  font:
+    600 30px/1 'Barlow Semi Condensed',
+    'Barlow',
+    sans-serif;
+  letter-spacing: -0.01em;
+  color: var(--mint);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--mint) 45%, transparent);
+}
+.wg-feed-lamp .read span {
+  color: var(--mist);
+}
+.wg-feed-lamp .bars {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 3px;
+  height: 22px;
+}
+.wg-feed-lamp .bars i {
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--mint) 70%, transparent);
+}
+.wg-feed-lamp .bars i.d {
+  background: var(--amber);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--amber) 60%, transparent);
+}
+.wg-feed-lamp .bars i:last-child {
+  background: var(--mint);
+  box-shadow: 0 0 8px var(--mint);
+}
+.wg-feed-lamp .axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #6c7898;
+}
+.wg-feed-lamp .last {
+  margin: 14px 0 0;
+  padding-left: 10px;
+  border-left: 2px solid var(--amber);
+  font-size: 13px;
+  color: #c9d1e6;
+}
+.wg-feed-lamp .foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #1f2840;
+  font-size: 13px;
+  color: var(--mist);
+}
+.wg-feed-lamp .retry {
+  padding: 7px 12px;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--mint) 60%, transparent);
+  background: color-mix(in srgb, var(--mint) 10%, transparent);
+  color: var(--mint);
+  font:
+    600 13px/1 'Barlow',
+    sans-serif;
+}
+.wg-feed-lamp .retry:hover {
+  background: color-mix(in srgb, var(--mint) 18%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--mint) 40%, transparent);
+}
+.wg-feed-lamp .retry:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}

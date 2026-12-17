@@ -1,0 +1,169 @@
+.wg-print-quote {
+  --pink: #ffcfe3;
+  --grape: #3d0f5e;
+  --cherry: #ff3f7f;
+  --lemon: #fff16a;
+  width: 340px;
+  padding: 22px 22px 20px;
+  background: var(--pink);
+  color: var(--grape);
+  font-family: 'Bodoni Moda', 'Didot', serif;
+  border-radius: 0;
+}
+.wg-print-quote header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.wg-print-quote h4 {
+  margin: 0;
+  font-size: 26px;
+  font-style: italic;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 48;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.wg-print-quote .stock {
+  font-size: 13px;
+  font-variation-settings: 'opsz' 11;
+}
+
+/* sizes: three radio cards, each holding its sheet to scale */
+.wg-print-quote .sheets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin-top: 18px;
+  border: 1.5px solid var(--grape);
+}
+.wg-print-quote .sheet {
+  display: grid;
+  justify-items: start;
+  align-content: end;
+  gap: 2px;
+  min-height: 118px;
+  padding: 10px;
+  border: 0;
+  border-right: 1.5px solid var(--grape);
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+}
+.wg-print-quote .sheet:last-child {
+  border-right: 0;
+}
+.wg-print-quote .paper {
+  width: var(--w);
+  aspect-ratio: 1 / 1.414;
+  margin-bottom: 8px;
+  background: #fff;
+  border: 1.5px solid var(--grape);
+}
+.wg-print-quote .sheet b {
+  font-size: 20px;
+  font-weight: 700;
+  font-variation-settings: 'opsz' 32;
+  line-height: 1;
+}
+.wg-print-quote .sheet small {
+  font-size: 11.5px;
+  font-variation-settings: 'opsz' 9;
+  font-variant-numeric: lining-nums;
+}
+.wg-print-quote .sheet.on {
+  background: var(--grape);
+  color: var(--pink);
+}
+.wg-print-quote .sheet.on .paper {
+  background: var(--lemon);
+  border-color: var(--lemon);
+}
+
+/* copies: a row of square radio cards */
+.wg-print-quote .qty {
+  display: grid;
+  grid-template-columns: auto repeat(4, 1fr);
+  align-items: stretch;
+  gap: 6px;
+  margin-top: 12px;
+}
+.wg-print-quote .ql {
+  align-self: center;
+  padding-right: 6px;
+  font-size: 14px;
+  font-style: italic;
+}
+.wg-print-quote .qty button {
+  padding: 8px 0;
+  border: 1.5px solid var(--grape);
+  border-radius: 0;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+}
+.wg-print-quote .qty button.on {
+  background: var(--cherry);
+  border-color: var(--cherry);
+  color: #fff;
+}
+.wg-print-quote button:focus-visible {
+  outline: 2px solid var(--cherry);
+  outline-offset: 2px;
+}
+
+/* the price: Didone numerals rolling into place */
+.wg-print-quote .total {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1.5px solid var(--grape);
+}
+.wg-print-quote .cur {
+  font-size: 34px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.25;
+  font-variation-settings: 'opsz' 48;
+}
+.wg-print-quote .odo {
+  display: inline-flex;
+  font-size: 76px;
+  line-height: 1;
+  font-weight: 400;
+  font-variation-settings: 'opsz' 96;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.02em;
+}
+.wg-print-quote .odo .d {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+}
+.wg-print-quote .odo .d::before {
+  content: '0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9';
+  display: block;
+  white-space: pre;
+  line-height: 1;
+  transform: translateY(calc(var(--n) * -1em));
+  animation: pq-roll 1.2s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  animation-delay: calc(var(--i) * 90ms);
+}
+.wg-print-quote .odo .sep {
+  line-height: 1;
+}
+@keyframes pq-roll {
+  from {
+    transform: translateY(0);
+  }
+}
+.wg-print-quote .each {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  font-style: italic;
+  line-height: 1.4;
+}

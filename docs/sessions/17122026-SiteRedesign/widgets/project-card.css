@@ -1,0 +1,178 @@
+.wg-project-card {
+  --ink: #1b1640;
+  --soft: #4a4470;
+  --violet: #5b3cff;
+  --rx: 0deg;
+  --ry: 0deg;
+  --sx: -60%;
+  width: 340px;
+  perspective: 900px;
+  font:
+    400 15px/1.45 'Belleza',
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+}
+.wg-project-card .leaf {
+  position: relative;
+  display: block;
+  padding: 28px 28px 30px;
+  border-radius: 10px 76px 10px 76px;
+  isolation: isolate;
+  background: #fbfaff;
+  color: inherit;
+  text-decoration: none;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow:
+    0 1px 0 #ffffff inset,
+    0 28px 50px -28px #3b2a9a66,
+    0 0 0 1px #1b164014;
+}
+.wg-project-card .bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: #fbfaff;
+  clip-path: inset(0 round 10px 76px 10px 76px);
+}
+.wg-project-card .mesh {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  filter: blur(26px) saturate(120%);
+}
+.wg-project-card .mesh i {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+}
+.wg-project-card .mesh i:nth-child(1) {
+  background: #ffc9df;
+  top: -80px;
+  right: -60px;
+}
+.wg-project-card .mesh i:nth-child(2) {
+  background: #c7e2ff;
+  top: 60px;
+  left: -110px;
+}
+.wg-project-card .mesh i:nth-child(3) {
+  background: #ffefb8;
+  bottom: -110px;
+  right: -40px;
+}
+.wg-project-card .mesh i:nth-child(4) {
+  background: #cdefdd;
+  bottom: -60px;
+  left: 60px;
+  width: 160px;
+  height: 160px;
+}
+.wg-project-card .sheen {
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  background: linear-gradient(115deg, transparent 40%, #ffffffb0 50%, transparent 60%);
+  transform: translateX(var(--sx));
+  transition: transform 0.7s ease;
+}
+.wg-project-card .vein {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 92px;
+  height: 92px;
+  color: #5b3cff40;
+}
+.wg-project-card .body {
+  position: relative;
+  display: grid;
+  gap: 0;
+}
+.wg-project-card .kind {
+  justify-self: start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ffffffa8;
+  font-size: 13px;
+  color: var(--soft);
+}
+.wg-project-card .title {
+  margin: 22px 0 10px;
+  max-width: 230px;
+  font:
+    400 40px/1.02 'Marcellus',
+    serif;
+  letter-spacing: -0.015em;
+}
+.wg-project-card .text {
+  max-width: 270px;
+  color: var(--soft);
+}
+.wg-project-card .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+.wg-project-card .tags span {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid #1b164026;
+  font-size: 13px;
+}
+.wg-project-card .go {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  font-size: 16px;
+  color: var(--violet);
+}
+.wg-project-card .disc {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--violet);
+  color: #fff;
+  transition: transform 0.35s ease;
+}
+.wg-project-card .zones {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: 1fr 1fr / 1fr 1fr;
+}
+.wg-project-card:has(.z1:hover) {
+  --rx: 5deg;
+  --ry: -6deg;
+}
+.wg-project-card:has(.z2:hover) {
+  --rx: 5deg;
+  --ry: 6deg;
+}
+.wg-project-card:has(.z3:hover) {
+  --rx: -5deg;
+  --ry: -6deg;
+}
+.wg-project-card:has(.z4:hover) {
+  --rx: -5deg;
+  --ry: 6deg;
+}
+.wg-project-card .leaf:hover {
+  --sx: 60%;
+}
+.wg-project-card .leaf:hover .disc {
+  transform: rotate(45deg);
+}
+.wg-project-card .leaf:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 4px;
+}

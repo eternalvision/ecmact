@@ -104,6 +104,28 @@ export default defineConfig([
     rules: { '@typescript-eslint/no-empty-function': 'off' },
   },
   {
+    // sketch scripts of a session's design sheets: classic scripts in a browser page sharing the sheet's globals
+    files: ['docs/sessions/*/*.js', 'docs/sessions/*/widgets/*.js'],
+    languageOptions: {
+      globals: {
+        console: 'readonly',
+        document: 'readonly',
+        window: 'readonly',
+        fetch: 'readonly',
+        matchMedia: 'readonly',
+        performance: 'readonly',
+        devicePixelRatio: 'readonly',
+        requestAnimationFrame: 'readonly',
+        IntersectionObserver: 'readonly',
+        ResizeObserver: 'readonly',
+        LOOKS: 'writable',
+        WIDGET_FONTS: 'writable',
+        TAGS: 'writable',
+        flag: 'writable',
+      },
+    },
+  },
+  {
     files: ['src/**/*.ts', 'tests/**/*.ts', 'packages/*/src/**/*.ts', 'packages/*/tests/**/*.ts'],
     rules: {
       'no-restricted-imports': [

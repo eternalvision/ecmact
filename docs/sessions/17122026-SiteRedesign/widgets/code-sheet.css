@@ -1,0 +1,169 @@
+/* code-sheet: sharp · mono-accent dark · mono · layered · file tabs · type on */
+.wg-code-sheet {
+  --back: #0e1430;
+  --mid: #131b3d;
+  --front: #19234d;
+  --ice: #9cc0ff;
+  --text: #dbe5ff;
+  width: 344px;
+  font-family: 'Spline Sans Mono', ui-monospace, monospace;
+  color: var(--text);
+}
+.wg-code-sheet .stack {
+  position: relative;
+  padding: 48px 20px 0 0;
+}
+/* sheets step back up and to the right; each tab sits on its own sheet */
+.wg-code-sheet .sheet {
+  display: block;
+  border: 1px solid #9cc0ff33;
+}
+.wg-code-sheet .s2,
+.wg-code-sheet .s1 {
+  position: absolute;
+  bottom: 20px;
+}
+.wg-code-sheet .s2 {
+  top: 28px;
+  left: 20px;
+  right: 0;
+  background: var(--back);
+}
+.wg-code-sheet .s1 {
+  top: 38px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  background: var(--mid);
+}
+.wg-code-sheet .s0 {
+  position: relative;
+  z-index: 2;
+  background: var(--front);
+  border-color: #9cc0ff59;
+  box-shadow: 0 26px 40px -26px #000;
+}
+.wg-code-sheet button {
+  border: 0;
+  font-size: 11px;
+  letter-spacing: -0.01em;
+}
+.wg-code-sheet .tab {
+  position: absolute;
+  z-index: 3;
+  height: 29px;
+  padding: 0 12px;
+  border: 1px solid #9cc0ff33;
+  border-bottom: 0;
+  color: #9cc0ff99;
+}
+.wg-code-sheet .tab:hover {
+  color: var(--ice);
+}
+.wg-code-sheet .t0 {
+  top: 20px;
+  left: 0;
+  background: var(--front);
+  color: var(--text);
+  border-color: #9cc0ff59;
+  box-shadow: inset 0 2px 0 var(--ice);
+}
+.wg-code-sheet .t1 {
+  top: 10px;
+  left: 108px;
+  background: var(--mid);
+}
+.wg-code-sheet .t2 {
+  top: 0;
+  left: 200px;
+  background: var(--back);
+}
+/* the front tab joins its sheet: cover the sheet's top line under it */
+.wg-code-sheet .t0::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 3px;
+  background: var(--front);
+}
+.wg-code-sheet button:focus-visible {
+  outline: 1px solid var(--ice);
+  outline-offset: -4px;
+}
+.wg-code-sheet pre {
+  margin: 0;
+  padding: 18px 12px 16px 0;
+  font:
+    300 11px/1.9 'Spline Sans Mono',
+    ui-monospace,
+    monospace;
+  white-space: pre;
+}
+.wg-code-sheet .ln {
+  display: inline-block;
+  width: 32px;
+  padding-right: 12px;
+  text-align: right;
+  color: #9cc0ff4d;
+  user-select: none;
+}
+.wg-code-sheet .k {
+  color: var(--ice);
+  font-weight: 500;
+}
+.wg-code-sheet .f {
+  color: #cfe0ff;
+  font-weight: 400;
+}
+.wg-code-sheet .s {
+  color: #7f9fe0;
+}
+.wg-code-sheet .p {
+  color: #9cc0ff8c;
+}
+.wg-code-sheet .foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 8px 8px 14px;
+  border-top: 1px solid #9cc0ff26;
+  font-size: 11px;
+  color: #9cc0ff8c;
+}
+.wg-code-sheet .copy {
+  padding: 7px 14px;
+  color: var(--back);
+  background: var(--ice);
+  font-weight: 600;
+}
+.wg-code-sheet .copy:hover {
+  background: #cfe0ff;
+}
+/* the one motion: the last argument types itself on, then the caret rests */
+.wg-code-sheet .type {
+  display: inline-block;
+  vertical-align: top;
+  animation: cs-type 1.8s steps(30, end) 0.8s backwards;
+}
+.wg-code-sheet .type::after {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 1.3em;
+  margin-left: 2px;
+  vertical-align: -0.3em;
+  background: var(--ice);
+  animation: cs-caret 1.1s steps(1) 2.6s infinite;
+}
+@keyframes cs-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes cs-caret {
+  50% {
+    opacity: 0;
+  }
+}

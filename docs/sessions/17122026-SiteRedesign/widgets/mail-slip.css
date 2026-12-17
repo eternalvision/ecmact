@@ -1,0 +1,159 @@
+/* mail-slip: wobble · saturated · clarendon · paper · inline form · envelope fold */
+.wg-mail-slip {
+  --blue: #2d3cff;
+  --flap: #4b5aff;
+  --lemon: #fff27a;
+  --ink: #15125e;
+  --red: #ff3d5a;
+  width: 330px;
+  padding-top: 50px;
+  perspective: 700px;
+  font-family: 'Besley', 'Clarendon', Georgia, serif;
+  color: var(--ink);
+}
+.wg-mail-slip .env {
+  position: relative;
+  padding: 66px 18px 16px;
+  background: repeating-linear-gradient(115deg, #ffffff08 0 2px, transparent 2px 5px), var(--blue);
+  border-radius: 6px 6px 26px 18px / 6px 6px 18px 28px;
+  box-shadow:
+    inset 0 -2px 0 #0000002e,
+    0 22px 34px -22px #15125ecc;
+}
+/* the flap: shut over the empty top of the envelope, then folded up and open */
+.wg-mail-slip .flap {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 52px;
+  background: linear-gradient(#5f6dff, var(--flap));
+  clip-path: polygon(0 0, 100% 0, 52% 100%, 48% 100%);
+  transform-origin: 50% 0;
+  animation: ms-fold 7s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+  filter: drop-shadow(0 4px 0 #15125e40);
+}
+@keyframes ms-fold {
+  0%,
+  38% {
+    transform: rotateX(0deg);
+  }
+  50%,
+  88% {
+    transform: rotateX(178deg);
+    background: #6e7bff;
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+.wg-mail-slip .letter {
+  position: relative;
+  padding: 18px 20px 18px;
+  background:
+    radial-gradient(#15125e0d 1px, transparent 1.2px) 0 0 / 7px 7px,
+    var(--lemon);
+  border-radius: 3px 14px 4px 18px / 16px 4px 14px 3px;
+  transform: rotate(-1.6deg);
+  box-shadow: 0 10px 18px -12px #15125e;
+  animation: ms-rise 7s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+/* while the flap is open the letter lifts a little out of the envelope */
+@keyframes ms-rise {
+  0%,
+  44%,
+  96%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  56%,
+  84% {
+    transform: translateY(-12px) rotate(-2.6deg);
+  }
+}
+.wg-mail-slip h4 {
+  margin: 0 64px 8px 0;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+.wg-mail-slip .letter p {
+  margin: 0;
+  font-size: 14.5px;
+  font-style: italic;
+  line-height: 1.45;
+}
+.wg-mail-slip .stamp {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 46px;
+  height: 54px;
+  padding: 4px;
+  background:
+    radial-gradient(circle at 50% 0, transparent 3px, #fff 3.5px) 0 -3px / 8px 8px repeat-x,
+    radial-gradient(circle at 50% 100%, transparent 3px, #fff 3.5px) 0 calc(100% + 3px) / 8px 8px
+      repeat-x,
+    #fff;
+  transform: rotate(5deg);
+}
+.wg-mail-slip .stamp i {
+  display: block;
+  height: 100%;
+  background:
+    radial-gradient(circle at 50% 62%, var(--lemon) 0 7px, transparent 7.5px),
+    linear-gradient(var(--red) 0 60%, var(--blue) 60%);
+}
+.wg-mail-slip .slot {
+  display: flex;
+  gap: 8px;
+  margin: 18px 0 0;
+}
+.wg-mail-slip input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 14px 4px 12px 5px / 5px 12px 4px 14px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    400 14px/1.2 'Besley',
+    Georgia,
+    serif;
+}
+.wg-mail-slip input::placeholder {
+  color: #15125e80;
+}
+.wg-mail-slip button {
+  flex: none;
+  padding: 10px 16px 11px;
+  border: 2px solid var(--ink);
+  border-radius: 22px 8px 20px 9px / 9px 20px 8px 22px;
+  background: var(--red);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.wg-mail-slip button:hover {
+  transform: translate(-1px, -1px) rotate(-2deg);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.wg-mail-slip button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+.wg-mail-slip input:focus-visible,
+.wg-mail-slip button:focus-visible {
+  outline: 2px solid var(--lemon);
+  outline-offset: 2px;
+}
+.wg-mail-slip .note {
+  margin: 12px 2px 0;
+  font-size: 12.5px;
+  font-style: italic;
+  color: #dfe3ff;
+}

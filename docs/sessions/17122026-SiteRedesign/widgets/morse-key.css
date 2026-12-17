@@ -1,0 +1,186 @@
+.wg-morse-key {
+  --bg: #1b1e25;
+  --line: #2c313c;
+  --dim: #7d8596;
+  --text: #e6e2d6;
+  --sodium: #f6c544;
+  position: relative;
+  isolation: isolate;
+  width: 320px;
+  padding: 20px 22px 18px;
+  color: var(--text);
+  font:
+    300 12px/1.4 'Martian Mono',
+    ui-monospace,
+    monospace;
+  font-stretch: 112.5%;
+}
+/* the card: flat, with a notch cut out of the top right corner */
+.wg-morse-key::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg);
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%);
+}
+.wg-morse-key::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  z-index: -1;
+  background: linear-gradient(
+    225deg,
+    transparent 50%,
+    var(--sodium) 50% calc(50% + 1.5px),
+    transparent calc(50% + 1.5px)
+  );
+}
+.wg-morse-key .hd {
+  display: flex;
+  justify-content: space-between;
+  padding-right: 22px;
+  color: var(--dim);
+}
+.wg-morse-key .out {
+  display: flex;
+  align-items: center;
+  margin-top: 14px;
+  font:
+    700 34px/1 'Martian Mono',
+    monospace;
+  font-stretch: 112.5%;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+.wg-morse-key .caret {
+  width: 16px;
+  height: 4px;
+  margin: 24px 0 0 4px;
+  background: var(--sodium);
+}
+.wg-morse-key .now {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  margin-top: 12px;
+  color: var(--dim);
+}
+.wg-morse-key .sig {
+  color: var(--sodium);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+.wg-morse-key .tape {
+  position: relative;
+  height: 34px;
+  margin: 18px -22px 0;
+  contain: paint;
+  background: var(--text);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+/* sprocket holes along the tape */
+.wg-morse-key .tape::before,
+.wg-morse-key .tape::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: radial-gradient(circle, var(--bg) 1.2px, transparent 1.6px) 0 0 / 8px 3px;
+}
+.wg-morse-key .tape::before {
+  top: 3px;
+}
+.wg-morse-key .tape::after {
+  bottom: 3px;
+}
+.wg-morse-key .run {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: max-content;
+  height: 100%;
+  animation: mk-slide 9s linear infinite;
+}
+.wg-morse-key .run i {
+  flex: none;
+  height: 8px;
+  background: var(--bg);
+}
+.wg-morse-key .run i.m1 {
+  width: 8px;
+}
+.wg-morse-key .run i.m3 {
+  width: 24px;
+}
+.wg-morse-key .run b {
+  flex: none;
+  width: 12px;
+}
+@keyframes mk-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.wg-morse-key .key {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 64px;
+  margin-top: 18px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--bg);
+  font:
+    500 13px/1 'Martian Mono',
+    monospace;
+  font-stretch: 112.5%;
+}
+/* the key cap: a slab with two notches, the label sits well inside them */
+.wg-morse-key .key::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--sodium);
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%, 0 14px);
+  transition: transform 0.08s;
+}
+.wg-morse-key .key span {
+  position: relative;
+}
+.wg-morse-key .key:active::before {
+  transform: translateY(3px);
+  filter: brightness(0.9);
+}
+.wg-morse-key .key:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+.wg-morse-key .foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  color: var(--dim);
+  font-size: 10.5px;
+}
+.wg-morse-key .clear {
+  flex: none;
+  border: 1px solid var(--line);
+  background: none;
+  padding: 6px 10px;
+  color: var(--text);
+  font-size: 11px;
+}
+.wg-morse-key .clear:focus-visible {
+  outline: 2px solid var(--sodium);
+  outline-offset: 2px;
+}

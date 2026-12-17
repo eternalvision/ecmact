@@ -1,0 +1,187 @@
+.wg-name-badge {
+  --gum: #ff7ab6;
+  --lemon: #ffe15a;
+  --mint: #5ee6c0;
+  --grape: #2b1055;
+  --paper: #fffdf8;
+  width: 300px;
+  margin: 0 auto;
+  padding: 10px 0 18px;
+  perspective: 1100px;
+  font-family: 'Zilla Slab', Rockwell, serif;
+  color: var(--grape);
+}
+.wg-name-badge .sw {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.wg-name-badge .card {
+  position: relative;
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+.wg-name-badge:has(.sw:checked) .card {
+  transform: rotateY(180deg);
+}
+.wg-name-badge .face {
+  grid-area: 1 / 1;
+  height: 420px;
+  border-radius: 999px;
+  border: 7px solid var(--paper);
+  box-shadow:
+    0 0 0 1px #2b105522,
+    0 18px 30px -14px #5b1d6f99,
+    0 4px 0 -1px #e9dff0;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 26px 48px;
+  position: relative;
+  isolation: isolate;
+}
+/* the vinyl sheen, a soft diagonal light across the sticker */
+.wg-name-badge .face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(118deg, #fff0 30%, #ffffff3d 42%, #fff0 54%);
+  pointer-events: none;
+  z-index: -1;
+}
+.wg-name-badge .front {
+  background: radial-gradient(circle at 50% 30%, #ff9cc8 0 34%, transparent 35%), var(--gum);
+}
+.wg-name-badge .back {
+  background: var(--mint);
+  transform: rotateY(180deg);
+}
+.wg-name-badge .slot {
+  width: 58px;
+  height: 12px;
+  flex: none;
+  border-radius: 99px;
+  background: var(--paper);
+  box-shadow: inset 0 2px 3px #2b105544;
+}
+.wg-name-badge .av {
+  margin-top: 26px;
+  width: 92px;
+  height: 92px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--lemon);
+  border: 4px solid var(--grape);
+  box-shadow: 4px 5px 0 var(--grape);
+  font:
+    30px/1 'Alfa Slab One',
+    serif;
+  transform: rotate(-6deg);
+}
+.wg-name-badge h3 {
+  margin: 22px 0 0;
+  font:
+    40px/0.94 'Alfa Slab One',
+    serif;
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+.wg-name-badge .role {
+  margin: 10px 0 0;
+  font-size: 17px;
+  font-weight: 500;
+  font-style: italic;
+}
+.wg-name-badge .acts {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wg-name-badge .go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 99px;
+  background: var(--grape);
+  color: var(--lemon);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+}
+.wg-name-badge .turn {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--grape);
+  border: 3px solid var(--grape);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.wg-name-badge .turn:hover {
+  transform: rotate(-30deg);
+}
+.wg-name-badge .go:focus-visible,
+.wg-name-badge:has(.sw:focus-visible) .turn {
+  outline: 3px solid var(--grape);
+  outline-offset: 3px;
+}
+.wg-name-badge .back h4 {
+  margin: 44px 0 0;
+  font:
+    30px/1 'Alfa Slab One',
+    serif;
+}
+.wg-name-badge .tags {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.wg-name-badge .tags li {
+  padding: 7px 16px;
+  border-radius: 99px;
+  border: 3px solid var(--paper);
+  box-shadow: 0 3px 0 #2b105533;
+  font-weight: 700;
+  font-size: 16px;
+}
+.wg-name-badge .t1 {
+  background: var(--gum);
+  transform: rotate(-3deg);
+}
+.wg-name-badge .t2 {
+  background: var(--lemon);
+  transform: rotate(2deg) translateX(10px);
+}
+.wg-name-badge .t3 {
+  background: var(--paper);
+  transform: rotate(-1.5deg) translateX(-8px);
+}
+.wg-name-badge .bio {
+  margin: 18px 0 0;
+  max-width: 200px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 500;
+}
+.wg-name-badge .back .turn {
+  margin-top: auto;
+}

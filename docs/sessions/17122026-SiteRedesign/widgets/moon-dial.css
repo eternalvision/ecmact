@@ -1,0 +1,197 @@
+.wg-moon-dial {
+  --night: #0b1236;
+  --deep: #060a24;
+  --bone: #f2ead0;
+  --halo: #a9b8ff;
+  --ring: #2b3772;
+  --dim: #8f99c9;
+  width: 330px;
+  padding: 22px 22px 22px;
+  border-radius: 36px;
+  background:
+    radial-gradient(circle at 50% 42%, #24306e 0, transparent 46%),
+    linear-gradient(180deg, var(--night), var(--deep));
+  color: var(--bone);
+  font-family: 'Josefin Sans', system-ui, sans-serif;
+  font-weight: 200;
+  text-align: center;
+  box-shadow:
+    inset 0 0 0 1px #ffffff14,
+    0 0 60px -10px #6f85ff55;
+}
+.wg-moon-dial header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 4px;
+}
+.wg-moon-dial h4 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+}
+.wg-moon-dial header span {
+  font-size: 13px;
+  color: var(--dim);
+}
+
+/* the dial: concentric rings, 30 ticks, a glowing knob */
+.wg-moon-dial .dial {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin: 26px auto 18px;
+}
+.wg-moon-dial .ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.wg-moon-dial .ring circle {
+  fill: none;
+}
+.wg-moon-dial .r1 {
+  stroke: var(--ring);
+  stroke-width: 1;
+}
+.wg-moon-dial .r2 {
+  stroke: #ffffff10;
+  stroke-width: 1;
+}
+.wg-moon-dial .ring line {
+  stroke: #3a4785;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.wg-moon-dial .ring line.p {
+  stroke: var(--halo);
+}
+.wg-moon-dial .arc {
+  fill: none;
+  stroke: var(--halo);
+  stroke-width: 2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px var(--halo));
+}
+.wg-moon-dial .lb {
+  fill: var(--dim);
+  font-size: 11px;
+  font-weight: 300;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+.wg-moon-dial .knob {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bone);
+  box-shadow:
+    0 0 0 5px #a9b8ff33,
+    0 0 18px 2px var(--halo);
+}
+.wg-moon-dial .knob:focus-visible {
+  outline: 2px solid var(--halo);
+  outline-offset: 6px;
+}
+
+/* the moon: dark disc, lit right half, terminator ellipse */
+.wg-moon-dial .moon {
+  --lit:
+    radial-gradient(ellipse 22% 18% at 36% 36%, #d8cfb0cc, transparent),
+    radial-gradient(ellipse 14% 12% at 60% 28%, #dcd3b5aa, transparent),
+    radial-gradient(ellipse 26% 20% at 54% 64%, #d4caa8bb, transparent),
+    radial-gradient(circle at 42% 42%, #fbf6e3 0, var(--bone) 45%, #ddd2ae 100%);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 140px;
+  height: 140px;
+  margin: -70px 0 0 -70px;
+  border-radius: 50%;
+  background: #1a2252;
+  overflow: hidden;
+  box-shadow:
+    0 0 40px 6px #f2ead033,
+    0 0 90px 20px #6f85ff22;
+}
+.wg-moon-dial .moon i {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: var(--lit);
+  background-size: 140px 140px;
+}
+.wg-moon-dial .half {
+  right: 0;
+  width: 50%;
+  background-position: right center !important;
+}
+.wg-moon-dial .term {
+  left: 50%;
+  width: calc(var(--k) * 140px);
+  margin-left: calc(var(--k) * -70px);
+  border-radius: 50%;
+  background-position: center !important;
+  transform-origin: 50% 50%;
+  animation: md-sweep 2.4s cubic-bezier(0.3, 0.7, 0.2, 1) both 0.2s;
+}
+@keyframes md-sweep {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.wg-moon-dial .phase {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 100;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+.wg-moon-dial .meta {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--dim);
+}
+
+/* stepping: concentric to the card, its radius is the card's minus the gap */
+.wg-moon-dial .step {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 4px;
+  margin-top: 18px;
+  padding: 4px;
+  border-radius: 18px;
+  background: #ffffff0d;
+  box-shadow: inset 0 0 0 1px #ffffff12;
+}
+.wg-moon-dial .step button {
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--dim);
+}
+.wg-moon-dial .step button.on {
+  background: #a9b8ff1f;
+  color: var(--bone);
+  box-shadow: 0 0 16px -4px var(--halo);
+}
+.wg-moon-dial .step button:focus-visible {
+  outline: 1px solid var(--halo);
+}
