@@ -6,6 +6,7 @@ import { findDemo } from '@site/demos/index';
 import { icon } from '@site/lib/dom';
 import { currentLocale } from '@site/lib/i18n';
 import { parseInline } from '@site/lib/inline';
+import { followInternalLinks } from '@site/lib/links';
 import { CodeBlock } from '@site/ui/codeBlock';
 import { copyButton } from '@site/ui/copyButton';
 import { DemoFrame } from '@site/ui/demoFrame';
@@ -318,8 +319,8 @@ const closing = (router: Router) =>
  * @param router - The router.
  * @returns The page.
  */
-export const home = (router: Router) =>
-  main(
+export const home = (router: Router) => {
+  const page = main(
     { class: 'home' },
     hero(router),
     flow(router),
@@ -333,3 +334,6 @@ export const home = (router: Router) =>
     uses(),
     closing(router),
   );
+  followInternalLinks(page, router);
+  return page;
+};

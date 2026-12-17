@@ -1,7 +1,7 @@
 import * as library from 'ecmact';
 import { describe, expect, it } from 'vitest';
-import { api, apiNames, apiRu, areasRu } from '@site/content/api';
-import { findDoc } from '@site/content/docs/index';
+import { api, apiNames, apiRu, apiTargets, areasRu } from '@site/content/api';
+import { docs, findDoc } from '@site/content/docs/index';
 
 describe('api', () => {
   it('documents every runtime export of the package, and nothing else', () => {
@@ -27,5 +27,20 @@ describe('api in Russian', () => {
     expect(Object.keys(apiRu).sort()).toEqual([...apiNames()].sort());
     expect(Object.keys(areasRu)).toEqual(Object.keys(api));
     Object.values(apiRu).forEach((summary) => expect(summary.endsWith('.')).toBe(true));
+  });
+});
+
+describe('apiTargets', () => {
+  it('maps every exported name to the path of its guide', () => {
+    expect([...apiTargets().keys()].sort()).toEqual([...apiNames()].sort());
+    expect(apiTargets().get('signal')).toBe('/docs/signals');
+    expect(apiTargets().get('createRouter')).toBe('/docs/routing');
+  });
+
+  it('points at a guide that exists', () => {
+    const slugs = docs.map((doc) => doc.slug);
+    apiTargets().forEach((path, name) => {
+      expect(slugs, name).toContain(path.slice('/docs/'.length));
+    });
   });
 });

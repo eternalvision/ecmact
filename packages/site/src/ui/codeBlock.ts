@@ -1,8 +1,10 @@
 import { tags } from 'ecmact';
-import { highlight, type Language } from '@site/lib/highlight';
+import { apiTargets } from '@site/content/api';
+import { highlight, linkNames, type Language } from '@site/lib/highlight';
+import { withBase } from '@site/lib/paths';
 import { copyButton } from '@site/ui/copyButton';
 
-const { code: codeTag, figcaption, figure, pre, span } = tags;
+const { a, code: codeTag, figcaption, figure, pre, span } = tags;
 
 /** What `CodeBlock` shows. */
 export interface CodeBlockProps {
@@ -15,7 +17,8 @@ export interface CodeBlockProps {
 }
 
 /**
- * Builds the highlighted `pre` for a piece of code.
+ * Builds the highlighted `pre` for a piece of code. In TypeScript the names of documented exports are links to their
+ * guides; the text of the links is the source, so copying the code needs nothing from them.
  *
  * @param code - The source text.
  * @param language - The language.
@@ -26,9 +29,20 @@ export const highlighted = (code: string, language: Language) =>
     { tabindex: 0 },
     codeTag(
       { class: `language-${language}` },
-      highlight(code, language).map((token) =>
-        token.kind === 'plain' ? token.text : span({ class: `tok-${token.kind}` }, token.text),
-      ),
+      (language === 'ts'
+        ? linkNames(highlight(code, language), apiTargets())
+        : highlight(code, language)
+      ).map((token) => {
+        const style = token.kind === 'plain' ? '' : ` tok-${token.kind}`;
+        if (token.href !== undefined)
+          return a(
+            { class: `code-link${style}`, href: withBase(token.href), 'data-internal': token.href },
+            token.text,
+          );
+        return token.kind === 'plain'
+          ? token.text
+          : span({ class: `tok-${token.kind}` }, token.text);
+      }),
     ),
   );
 

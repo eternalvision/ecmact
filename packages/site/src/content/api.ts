@@ -196,6 +196,18 @@ export const apiNames = () =>
     .flat()
     .map((entry) => entry.name);
 
+/**
+ * Lists the guide that documents each export, for the links inside code blocks.
+ *
+ * @returns The path of the guide by exported name.
+ */
+export const apiTargets = (): ReadonlyMap<string, string> =>
+  new Map(
+    Object.values(api)
+      .flat()
+      .map((entry) => [entry.name, `/docs/${entry.page}`]),
+  );
+
 /** The names of the areas, in Russian. */
 export const areasRu: Record<string, string> = {
   Components: 'Компоненты',
