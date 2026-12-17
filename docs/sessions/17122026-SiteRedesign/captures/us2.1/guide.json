@@ -1,0 +1,344 @@
+{
+  "chromium dark-360": {
+    "columns": "328px",
+    "gap": "16px",
+    "h1": "32px",
+    "lead": "18.4px",
+    "h2": "21.6px",
+    "text": "16px",
+    "topic": "Routing",
+    "tocOpen": false,
+    "topicsOpen": false,
+    "tocSummary": 44.390625,
+    "tocLeft": 16,
+    "articleLeft": 16,
+    "overflow": 0
+  },
+  "chromium dark-1000": {
+    "columns": "208px 720px",
+    "gap": "32px",
+    "h1": "38.4px",
+    "lead": "18.4px",
+    "h2": "21.6px",
+    "text": "16px",
+    "topic": "Routing",
+    "tocOpen": false,
+    "topicsOpen": true,
+    "tocSummary": 44.390625,
+    "tocLeft": 260,
+    "articleLeft": 260,
+    "overflow": 0
+  },
+  "chromium dark-1280": {
+    "columns": "240px 624px 208px",
+    "gap": "40px",
+    "h1": "38.4px",
+    "lead": "18.4px",
+    "h2": "21.6px",
+    "text": "16px",
+    "topic": "Routing",
+    "tocOpen": true,
+    "topicsOpen": true,
+    "tocSummary": 22.390625,
+    "tocLeft": 1002,
+    "articleLeft": 344,
+    "overflow": 0
+  },
+  "chromium dark-1280 callouts": [
+    {
+      "kind": "callout callout-note",
+      "border": "color(srgb 0.372549 0.611765 0.560784 / 0.45)",
+      "label": "rgb(95, 156, 143)"
+    },
+    {
+      "kind": "callout callout-warning",
+      "border": "color(srgb 0.662745 0.560784 0.423529 / 0.55)",
+      "label": "rgb(169, 143, 108)"
+    }
+  ],
+  "chromium light-360": {
+    "columns": "328px",
+    "gap": "16px",
+    "h1": "32px",
+    "lead": "18.4px",
+    "h2": "21.6px",
+    "text": "16px",
+    "topic": "Routing",
+    "tocOpen": false,
+    "topicsOpen": false,
+    "tocSummary": 44.390625,
+    "tocLeft": 16,
+    "articleLeft": 16,
+    "overflow": 0
+  },
+  "chromium light-1000": {
+    "columns": "208px 720px",
+    "gap": "32px",
+    "h1": "38.4px",
+    "lead": "18.4px",
+    "h2": "21.6px",
+    "text": "16px",
+    "topic": "Routing",
+    "tocOpen": false,
+    "topicsOpen": true,
+    "tocSummary": 44.390625,
+    "tocLeft": 260,
+    "articleLeft": 260,
+    "overflow": 0
+  },
+  "chromium light-1280": {
+    "columns": "240px 624px 208px",
+    "gap": "40px",
+    "h1": "38.4px",
+    "lead": "18.4px",
+    "h2": "21.6px",
+    "text": "16px",
+    "topic": "Routing",
+    "tocOpen": true,
+    "topicsOpen": true,
+    "tocSummary": 22.390625,
+    "tocLeft": 1002,
+    "articleLeft": 344,
+    "overflow": 0
+  },
+  "chromium light-1280 callouts": [
+    {
+      "kind": "callout callout-note",
+      "border": "color(srgb 0.196078 0.415686 0.376471 / 0.45)",
+      "label": "rgb(50, 106, 96)"
+    },
+    {
+      "kind": "callout callout-warning",
+      "border": "color(srgb 0.454902 0.372549 0.266667 / 0.55)",
+      "label": "rgb(116, 95, 68)"
+    }
+  ],
+  "firefox dark-360": {
+    "columns": "328px",
+    "gap": "16px",
+    "h1": "32px",
+    "lead": "18.4px",
+    "h2": "21.6px",
+    "text": "16px",
+    "topic": "Routing",
+    "tocOpen": false,
+    "topicsOpen": false,
+    "tocSummary": 44.399993896484375,
+    "tocLeft": 16,
+    "articleLeft": 16,
+    "overflow": 0
+  },
+  "firefox dark-1000": {
+    "columns": "208px 720px",
+    "gap": "32px",
+    "h1": "38.4px",
+    "lead": "18.4px",
+    "h2": "21.6px",
+    "text": "16px",
+    "topic": "Routing",
+    "tocOpen": false,
+    "topicsOpen": true,
+    "tocSummary": 44.399993896484375,
+    "tocLeft": 260,
+    "articleLeft": 260,
+    "overflow": 0
+  },
+  "firefox dark-1280": {
+    "columns": "240px 624px 208px",
+    "gap": "40px",
+    "h1": "38.4px",
+    "lead": "18.4px",
+    "h2": "21.6px",
+    "text": "16px",
+    "topic": "Routing",
+    "tocOpen": true,
+    "topicsOpen": true,
+    "tocSummary": 22.399993896484375,
+    "tocLeft": 1002,
+    "articleLeft": 344,
+    "overflow": 0
+  },
+  "firefox dark-1280 callouts": [
+    {
+      "kind": "callout callout-note",
+      "border": "color(srgb 0.372549 0.611765 0.560784 / 0.45)",
+      "label": "rgb(95, 156, 143)"
+    },
+    {
+      "kind": "callout callout-warning",
+      "border": "color(srgb 0.662745 0.560784 0.423529 / 0.55)",
+      "label": "rgb(169, 143, 108)"
+    }
+  ],
+  "firefox light-360": {
+    "columns": "328px",
+    "gap": "16px",
+    "h1": "32px",
+    "lead": "18.4px",
+    "h2": "21.6px",
+    "text": "16px",
+    "topic": "Routing",
+    "tocOpen": false,
+    "topicsOpen": false,
+    "tocSummary": 44.399993896484375,
+    "tocLeft": 16,
+    "articleLeft": 16,
+    "overflow": 0
+  },
+  "firefox light-1000": {
+    "columns": "208px 720px",
+    "gap": "32px",
+    "h1": "38.4px",
+    "lead": "18.4px",
+    "h2": "21.6px",
+    "text": "16px",
+    "topic": "Routing",
+    "tocOpen": false,
+    "topicsOpen": true,
+    "tocSummary": 44.399993896484375,
+    "tocLeft": 260,
+    "articleLeft": 260,
+    "overflow": 0
+  },
+  "firefox light-1280": {
+    "columns": "240px 624px 208px",
+    "gap": "40px",
+    "h1": "38.4px",
+    "lead": "18.4px",
+    "h2": "21.6px",
+    "text": "16px",
+    "topic": "Routing",
+    "tocOpen": true,
+    "topicsOpen": true,
+    "tocSummary": 22.399993896484375,
+    "tocLeft": 1002,
+    "articleLeft": 344,
+    "overflow": 0
+  },
+  "firefox light-1280 callouts": [
+    {
+      "kind": "callout callout-note",
+      "border": "color(srgb 0.196078 0.415686 0.376471 / 0.45)",
+      "label": "rgb(50, 106, 96)"
+    },
+    {
+      "kind": "callout callout-warning",
+      "border": "color(srgb 0.454902 0.372549 0.266667 / 0.55)",
+      "label": "rgb(116, 95, 68)"
+    }
+  ],
+  "webkit dark-360": {
+    "columns": "328px",
+    "gap": "16px",
+    "h1": "32px",
+    "lead": "18.4px",
+    "h2": "21.6px",
+    "text": "16px",
+    "topic": "Routing",
+    "tocOpen": false,
+    "topicsOpen": false,
+    "tocSummary": 44.390625,
+    "tocLeft": 16,
+    "articleLeft": 16,
+    "overflow": 0
+  },
+  "webkit dark-1000": {
+    "columns": "208px 720px",
+    "gap": "32px",
+    "h1": "38.400002px",
+    "lead": "18.4px",
+    "h2": "21.6px",
+    "text": "16px",
+    "topic": "Routing",
+    "tocOpen": false,
+    "topicsOpen": true,
+    "tocSummary": 44.390625,
+    "tocLeft": 260,
+    "articleLeft": 260,
+    "overflow": 0
+  },
+  "webkit dark-1280": {
+    "columns": "240px 624px 208px",
+    "gap": "40px",
+    "h1": "38.400002px",
+    "lead": "18.4px",
+    "h2": "21.6px",
+    "text": "16px",
+    "topic": "Routing",
+    "tocOpen": true,
+    "topicsOpen": true,
+    "tocSummary": 22.390625,
+    "tocLeft": 1002,
+    "articleLeft": 344,
+    "overflow": 0
+  },
+  "webkit dark-1280 callouts": [
+    {
+      "kind": "callout callout-note",
+      "border": "color(srgb 0.372549 0.611765 0.560784 / 0.45)",
+      "label": "rgb(95, 156, 143)"
+    },
+    {
+      "kind": "callout callout-warning",
+      "border": "color(srgb 0.662745 0.560784 0.423529 / 0.55)",
+      "label": "rgb(169, 143, 108)"
+    }
+  ],
+  "webkit light-360": {
+    "columns": "328px",
+    "gap": "16px",
+    "h1": "32px",
+    "lead": "18.4px",
+    "h2": "21.6px",
+    "text": "16px",
+    "topic": "Routing",
+    "tocOpen": false,
+    "topicsOpen": false,
+    "tocSummary": 44.390625,
+    "tocLeft": 16,
+    "articleLeft": 16,
+    "overflow": 0
+  },
+  "webkit light-1000": {
+    "columns": "208px 720px",
+    "gap": "32px",
+    "h1": "38.400002px",
+    "lead": "18.4px",
+    "h2": "21.6px",
+    "text": "16px",
+    "topic": "Routing",
+    "tocOpen": false,
+    "topicsOpen": true,
+    "tocSummary": 44.390625,
+    "tocLeft": 260,
+    "articleLeft": 260,
+    "overflow": 0
+  },
+  "webkit light-1280": {
+    "columns": "240px 624px 208px",
+    "gap": "40px",
+    "h1": "38.400002px",
+    "lead": "18.4px",
+    "h2": "21.6px",
+    "text": "16px",
+    "topic": "Routing",
+    "tocOpen": true,
+    "topicsOpen": true,
+    "tocSummary": 22.390625,
+    "tocLeft": 1002,
+    "articleLeft": 344,
+    "overflow": 0
+  },
+  "webkit light-1280 callouts": [
+    {
+      "kind": "callout callout-note",
+      "border": "color(srgb 0.196078 0.415686 0.376471 / 0.45)",
+      "label": "rgb(50, 106, 96)"
+    },
+    {
+      "kind": "callout callout-warning",
+      "border": "color(srgb 0.454902 0.372549 0.266667 / 0.55)",
+      "label": "rgb(116, 95, 68)"
+    }
+  ]
+}
