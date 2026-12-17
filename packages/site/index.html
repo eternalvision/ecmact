@@ -8,8 +8,22 @@
       name="description"
       content="ECMact builds embeddable widgets and reactive interfaces in plain TypeScript: isolated styles, typed attributes and one script tag, with signals, a store, an HTTP client and a router built in. No dependencies, no compiler."
     />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f3f1ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0b09" media="(prefers-color-scheme: dark)" />
+    <script>
+      (function () {
+        try {
+          var record = JSON.parse(localStorage.getItem('ecmact-site-theme'));
+          var mode = record && record.state && record.state.mode;
+          if (mode === 'light' || mode === 'dark') {
+            document.documentElement.dataset.theme = mode;
+            var color = mode === 'light' ? '#f3f1ee' : '#0d0b09';
+            var metas = document.querySelectorAll('meta[name="theme-color"]');
+            for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', color);
+          }
+        } catch (error) {}
+      })();
+    </script>
     <link rel="icon" type="image/png" sizes="256x256" href="%BASE_URL%favicon.png" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <link rel="canonical" href="https://eternalvision.github.io/ecmact/" />

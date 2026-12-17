@@ -40,6 +40,7 @@ describe('Header', () => {
     const labels = [...header.querySelectorAll('.nav a')].map((a) => a.textContent);
     expect(labels).toEqual(['Docs', 'Examples', 'Widgets', 'Starter', 'GitHub', 'npm']);
     expect(header.querySelector('.nav .chip')).not.toBeNull();
+    expect(header.querySelector('.nav .theme-toggle')).not.toBeNull();
     expect(header.querySelector('nav.nav')?.getAttribute('aria-label')).toBe('Main');
   });
 
@@ -71,8 +72,10 @@ describe('Header in Russian', () => {
     expect(header.querySelector('nav.nav')?.getAttribute('aria-label')).toBe('Основная');
     expect([...header.querySelectorAll('.nav .chip')].map((chip) => chip.textContent)).toEqual([
       'EN',
-      '◐ Авто',
     ]);
+    expect(header.querySelector('.nav .theme-toggle')?.getAttribute('aria-label')).toBe(
+      'Сменить цветовую тему: Авто',
+    );
     await resetLocale();
   });
 });
