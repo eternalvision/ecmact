@@ -1,6 +1,6 @@
 # ECMact site redesign: Foundry
 
-Version 1.5 · F1 · draft for comments · 17 December 2026 · written on Fable 5.2
+Version 1.5 (final) · F1 · approved by the owner on 2026-12-17 (D107) · written on Fable 5.2
 
 1.1 review: the twenty findings of `sdd-reviewer` (Opus 5.5) on version 1.0 (`232b01e`) are taken in. The bronze follows the owner's words (Q11), the word reveal has its real end point and a question of its own (Q14), the focus ring, the pause control, the fan by keyboard and the measuring method are specified (A02, A07, M09, H11, section 7.7), and the theme-colour, the stored theme record, the README image on npm and the badges are corrected.
 
@@ -12,9 +12,9 @@ Version 1.5 · F1 · draft for comments · 17 December 2026 · written on Fable 
 
 1.5 owner answer: a light under the pointer alone is not enough, and the reaction of the shader is to be minimal (D106). Near the pointer the edge of the molten band lifts a little and leans a little with the motion, then settles; no wake, no swirl; the soft light stays, weaker (M02, M04, M05, M09, P02, P03, sections 7.5 and 7.7). The sketch now has a ceiling behind the copy: computed, the secondary text keeps 4.60:1 under it, and the bottom fifth of the panel is not covered (A01, section 2.1).
 
-Assignment: the owner's messages of 16 and 17 December 2026, recorded as D102 to D106 in the [decision log](../decisions.md). Tracker: no milestone and no issue yet; they are proposed in F3. Materials: the concept sheet [concepts.html](../sessions/17122026-SiteRedesign/concepts.html), concept A "Foundry" (open it with `#a`), and the sketch of its light, [cast.js](../sessions/17122026-SiteRedesign/cast.js). Reference only: the branch `origin/design/session-2026-12-09`, commit `8837c13`.
+Assignment: the owner's messages of 16 and 17 December 2026, recorded as D102 to D107 in the [decision log](../decisions.md). Tracker: no milestone and no issue yet; they are proposed in F3. Materials: the concept sheet [concepts.html](../sessions/17122026-SiteRedesign/concepts.html), concept A "Foundry" (open it with `#a`), and the sketch of its light, [cast.js](../sessions/17122026-SiteRedesign/cast.js). Reference only: the branch `origin/design/session-2026-12-09`, commit `8837c13`.
 
-This text stays a draft until the owner writes "approved". By D103 it is approved together with the second sheet, which draws the screens W07 to W17 of section 6. No question is open (section 9).
+Approved by the owner on 2026-12-17 (D107), together with both sheets: the first, [screens-1.html](../sessions/17122026-SiteRedesign/screens-1.html), and the second, [screens-2.html](../sessions/17122026-SiteRedesign/screens-2.html), which draws the screens W07 to W17 of section 6, as they stand at `c8b58cc`, and the sketch of the light, `cast.js`, as it stands at `827b5a9`. No requirement changed with the approval. The plan is [2026-12-17-site-redesign-plan.md](2026-12-17-site-redesign-plan.md); a later change to this text is a new version that the owner approves.
 
 ## 1. Purpose
 
@@ -452,6 +452,8 @@ The drawn ones are parts of [concepts.html](../sessions/17122026-SiteRedesign/co
 
 W07 to W17 are drawn in a second sheet in `docs/sessions/17122026-SiteRedesign/`, each in both themes and at 1280 px and 360 px unless its row says otherwise. The owner approves that sheet together with this text (D103). A requirement that names one of these screens is verified against the sheet. If the approved sheet lacks a state that a story needs, the story draws it first and shows the owner the capture before it goes on.
 
+The twenty-two looks of W10 are defined by the files of `docs/sessions/17122026-SiteRedesign/widgets/` as they stand at `c8b58cc`: one pair per widget, `<tag>.css` and `<tag>.js`, named by the tag of the widget, with `_base.css` for the flag of the network widgets and `widgets.js` as their loader. Each look was designed on its own, at the level of the fan cards of concept A (D107). The looks of `8837c13` are an idea of what a widget does, not a look to copy (D107, as V06 says). The files are sketches of a look, not code to copy: they ask Google Fonts for their type and hold fixed sample text. One point of them contradicts this text and is the first question of the plan: the looks set web fonts, and V06 asks for system fonts while F02 allows no other origin.
+
 ## 7. Data and interfaces
 
 ### 7.1 Tokens
@@ -613,4 +615,4 @@ Not verified at this stage: any rendered result of concept A in Firefox and WebK
 
 ## 9. To decide
 
-Nothing is open. The fourteen questions of version 1.1 and the three of version 1.2 are answered (section 2.3, D103, D104). What is left belongs to the next steps and comes back to the owner there: the second sheet (W07 to W17), which is approved together with this text; the limits of size and frame time, which the owner fixes after the measuring of section 7.7 (P01, V05); and the choices of the plan (the guide that takes the sample of G11, the names of the fourteen tags, the number of host pages).
+Nothing was open when the owner approved this text (D107); what the plan found afterwards is in section 8 of the plan. The fourteen questions of version 1.1 and the three of version 1.2 are answered (section 2.3, D103, D104). What is left belongs to the next steps and comes back to the owner there: the second sheet (W07 to W17), which is approved together with this text; the limits of size and frame time, which the owner fixes after the measuring of section 7.7 (P01, V05); and the choices of the plan (the guide that takes the sample of G11, the names of the fourteen tags, the number of host pages).
