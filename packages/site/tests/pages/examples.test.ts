@@ -77,6 +77,15 @@ describe('atlasPage', () => {
     expect(page.querySelector('pre')?.textContent).toContain('atlasRoute');
   });
 
+  it('follows a linked name of the source through the router, with no reload', async () => {
+    const router = makeRouter('/examples/atlas');
+    const page = atlasPage(router, document.createElement('p'));
+    mount(document.body, page);
+    const link = page.querySelector<HTMLAnchorElement>('.code a.code-link[data-internal]')!;
+    link.click();
+    await vi.waitFor(() => expect(router.location.value.path).toBe(link.dataset.internal));
+  });
+
   it('is in Russian when the language is', async () => {
     await useLocale('ru');
     const page = atlasPage(makeRouter('/examples/atlas'), document.createElement('p'));
