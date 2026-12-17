@@ -863,7 +863,7 @@ pre code {
 .code {
   margin: 0;
   max-width: 100%;
-  border-radius: var(--radius);
+  border-radius: 16px;
   overflow: hidden;
   background: var(--code);
   color: var(--text);
@@ -903,6 +903,22 @@ pre code {
 
 .code pre:focus-visible {
   outline-offset: -3px;
+}
+
+/* The name of a documented export inside a code card: the colour of its token, a dotted underline (W05). */
+.code-link {
+  color: inherit;
+  text-decoration: underline dotted var(--bronze);
+  text-underline-offset: 3px;
+}
+
+.code-link:hover {
+  color: var(--bronze-hover);
+  text-decoration-style: solid;
+}
+
+.code-link:focus-visible {
+  border-radius: 3px;
 }
 
 .sr-only {

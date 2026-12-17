@@ -356,6 +356,17 @@ describe('stylesheet themes', () => {
     });
   });
 
+  it('draws the linked names of a code card with tokens only: a dotted underline, solid on hover (G07)', () => {
+    const link = rules().find((candidate) => candidate.selector === '.code-link')!;
+    expect(link.body).toContain('text-decoration: underline dotted var(--bronze);');
+    expect(link.body).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+    const hover = rules().find((candidate) => candidate.selector === '.code-link:hover')!;
+    expect(hover.body).toContain('text-decoration-style: solid;');
+    expect(rules().find((candidate) => candidate.selector === '.code')!.body).toContain(
+      'border-radius: 16px;',
+    );
+  });
+
   it('gives the code card and the cast panel the dark set under both themes (A07)', () => {
     const rule = rules().find((candidate) => candidate.selector === darkSelector)!;
     expect(rule.selector.split(', ')).toEqual([':root', '.code', '.cast']);

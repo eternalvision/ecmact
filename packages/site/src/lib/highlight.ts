@@ -17,6 +17,8 @@ export interface Token {
   kind: TokenKind;
   /** The text. */
   text: string;
+  /** Where the text links to, for the name of a documented export. */
+  href?: string;
 }
 
 /** The languages that the highlighter knows. */
@@ -92,7 +94,7 @@ const rules: Record<Exclude<Language, 'text'>, Rule[]> = {
  */
 const push = (tokens: Token[], kind: TokenKind, text: string) => {
   const last = tokens.at(-1);
-  if (last?.kind === kind) last.text += text;
+  if (last?.kind === kind && last.href === undefined) last.text += text;
   else tokens.push({ kind, text });
 };
 
@@ -130,4 +132,44 @@ export const highlight = (code: string, language: Language): Token[] => {
     }
   }
   return tokens;
+};
+
+/**
+ * Marks the names of documented exports as links. Only an identifier in plain, function or type text can link, so a
+ * name in a string or a comment never does, and neither does a property after a dot (`list.signal`), which is not
+ * the export. A spread (`...signal`) is not a property. A key of an object (`{ signal: x }`) and a private field
+ * (`#signal`) are not the export either.
+ *
+ * @param tokens - The tokens of TypeScript source, from `highlight`.
+ * @param targets - The path of the guide of each documented name.
+ * @returns The tokens with the linked names cut out of their neighbours; joining their texts still gives the source.
+ */
+export const linkNames = (tokens: Token[], targets: ReadonlyMap<string, string>): Token[] => {
+  const result: Token[] = [];
+  const source = tokens.map((token) => token.text).join('');
+  let offset = 0;
+  let before = '';
+  tokens.forEach((token) => {
+    if (token.kind !== 'plain' && token.kind !== 'function' && token.kind !== 'type') {
+      push(result, token.kind, token.text);
+    } else {
+      let from = 0;
+      for (const match of token.text.matchAll(/[A-Za-z_$][\w$]*/g)) {
+        const path = targets.get(match[0]);
+        const behind = (before + token.text.slice(0, match.index)).slice(-3);
+        const property = behind.endsWith('.') && !behind.endsWith('..');
+        const end = offset + match.index + match[0].length;
+        const key =
+          /^\s*:/.test(source.slice(end)) && /[{,]\s*$/.test(source.slice(0, offset + match.index));
+        if (path === undefined || property || key || behind.endsWith('#')) continue;
+        if (match.index > from) push(result, token.kind, token.text.slice(from, match.index));
+        result.push({ kind: token.kind, text: match[0], href: path });
+        from = match.index + match[0].length;
+      }
+      if (from < token.text.length) push(result, token.kind, token.text.slice(from));
+    }
+    before = (before + token.text).slice(-3);
+    offset += token.text.length;
+  });
+  return result;
 };
