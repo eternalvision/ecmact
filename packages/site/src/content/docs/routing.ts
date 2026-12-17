@@ -196,7 +196,7 @@ if (await router.navigate('/admin')) console.log('navigated');
       'warning',
       'Guards are a user-interface convenience, not security: the client can always bypass them. Check permissions on the server.',
     ),
-    h2('A whole app'),
+    h2('A whole app with ECMact'),
     p(
       'The router, a store and the HTTP client come from `ecmact` and run on the same signals. This whole file shows them together: a cart button that reads the store, and a route that reads a resource from the client.',
     ),

@@ -13,6 +13,6 @@ describe('docs: tooling', () => {
     expect(fact).toHaveLength(1);
     expect(fact[0]).toMatch(/library/);
     expect(fact[0]).toMatch(/site/);
-    expect(fact[0]).toMatch(/fails/);
+    expect(fact[0]).toMatch(/`npm test` fails/);
   });
 });

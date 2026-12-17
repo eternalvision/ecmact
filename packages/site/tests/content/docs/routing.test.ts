@@ -10,7 +10,7 @@ describe('docs: routing', () => {
 
   it('has a whole-app sample, before the next step, whose imports are exports of the library', () => {
     const index = page.blocks.findIndex(
-      (block) => block.type === 'h2' && block.text === 'A whole app',
+      (block) => block.type === 'h2' && block.text === 'A whole app with ECMact',
     );
     expect(index).toBeGreaterThan(0);
     const next = page.blocks.findIndex(
