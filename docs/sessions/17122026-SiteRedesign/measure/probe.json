@@ -1,5 +1,5 @@
 {
-  "probedAt": "2026-12-17T09:38:58.594Z",
+  "probedAt": "2026-12-17T10:08:56.923Z",
   "engines": {
     "chromium": {
       "version": "159.0.8154.6",
@@ -23,7 +23,7 @@
         "coinbase": {
           "name": "coinbase",
           "ok": true,
-          "ms": 490,
+          "ms": 506,
           "status": 200,
           "isArray": true,
           "rows": 350,
@@ -33,7 +33,7 @@
         "bluesky": {
           "name": "bluesky",
           "ok": true,
-          "ms": 331,
+          "ms": 324,
           "status": 200,
           "topKeys": ["feed", "cursor"],
           "posts": 10,
@@ -67,26 +67,26 @@
         "pictureFetch": {
           "name": "picture fetch (cors, omit)",
           "ok": false,
-          "ms": 110,
+          "ms": 74,
           "error": "TypeError: Failed to fetch"
         },
         "pictureImg": {
           "name": "img crossorigin=anonymous",
           "ok": false,
-          "ms": 38,
+          "ms": 37,
           "error": "Error: img error"
         },
         "pictureImgPlain": {
           "name": "img without crossorigin",
           "ok": true,
-          "ms": 114,
+          "ms": 108,
           "loaded": true,
           "width": 1000
         },
         "film": {
           "name": "film fetch (cors, omit)",
           "ok": true,
-          "ms": 247,
+          "ms": 171,
           "status": 200,
           "type": "video/mp4",
           "bytes": 1128375,
@@ -95,7 +95,7 @@
         "filmPlay": {
           "name": "film from a blob address",
           "ok": true,
-          "ms": 12,
+          "ms": 15,
           "duration": 5.055,
           "width": 960,
           "height": 540,
@@ -109,7 +109,8 @@
           "frameScheme": "(none)",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -118,22 +119,36 @@
             "htmlBackground": "rgba(0, 0, 0, 0)",
             "origin": "https://spotify-widget.eternalvision.cc"
           },
-          "cornerPixel": [255, 255, 255],
-          "opaque": true,
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
           "requests": [
             {
               "url": "https://spotify-widget.eternalvision.cc/embed",
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -145,7 +160,8 @@
           "frameScheme": "(none)",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -154,22 +170,36 @@
             "htmlBackground": "rgba(0, 0, 0, 0)",
             "origin": "https://spotify-widget.eternalvision.cc"
           },
-          "cornerPixel": [255, 255, 255],
-          "opaque": true,
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
           "requests": [
             {
               "url": "https://spotify-widget.eternalvision.cc/embed",
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -181,7 +211,8 @@
           "frameScheme": "(none)",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -190,29 +221,50 @@
             "htmlBackground": "rgba(0, 0, 0, 0)",
             "origin": "https://spotify-widget.eternalvision.cc"
           },
-          "cornerPixel": [255, 255, 255],
-          "opaque": true,
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
           "requests": [
             {
               "url": "https://spotify-widget.eternalvision.cc/embed",
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": "https://spotify-widget.eternalvision.cc/embed"
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
               "type": "fetch",
               "status": 200,
               "cookieHeader": false,
-              "referer": "https://spotify-widget.eternalvision.cc/embed"
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -224,7 +276,8 @@
           "frameScheme": "(none)",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -233,29 +286,50 @@
             "htmlBackground": "rgba(0, 0, 0, 0)",
             "origin": "https://spotify-widget.eternalvision.cc"
           },
-          "cornerPixel": [255, 255, 255],
-          "opaque": true,
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
           "requests": [
             {
               "url": "https://spotify-widget.eternalvision.cc/embed",
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": "https://spotify-widget.eternalvision.cc/embed"
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
               "type": "fetch",
               "status": 200,
               "cookieHeader": false,
-              "referer": "https://spotify-widget.eternalvision.cc/embed"
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -269,7 +343,8 @@
           "frameScheme": "(none)",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -286,14 +361,28 @@
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -305,7 +394,8 @@
           "frameScheme": "light",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -322,14 +412,28 @@
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -341,7 +445,8 @@
           "frameScheme": "dark",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -358,14 +463,28 @@
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -377,7 +496,8 @@
           "frameScheme": "light dark",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -394,14 +514,28 @@
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -413,43 +547,8 @@
           "frameScheme": "(none)",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
-            "tags": ["spotify-widget"],
-            "colorScheme": "normal",
-            "metaColorScheme": null,
-            "prefersDark": true,
-            "documentBackground": "rgba(0, 0, 0, 0)",
-            "htmlBackground": "rgba(0, 0, 0, 0)",
-            "origin": "https://spotify-widget.eternalvision.cc"
-          },
-          "cornerPixel": [255, 255, 255],
-          "opaque": true,
-          "requests": [
-            {
-              "url": "https://spotify-widget.eternalvision.cc/embed",
-              "type": "document",
-              "status": 200,
-              "cookieHeader": false,
-              "referer": null
-            },
-            {
-              "url": "https://spotify-widget.eternalvision.cc/widget.js",
-              "type": "script",
-              "status": 200,
-              "cookieHeader": false,
-              "referer": null
-            }
-          ],
-          "consoleLines": [],
-          "pageErrors": []
-        },
-        {
-          "sandbox": "allow-scripts",
-          "scheme": "dark",
-          "frameScheme": "light",
-          "loaded": true,
-          "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -466,14 +565,79 @@
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts",
+          "scheme": "dark",
+          "frameScheme": "light",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": true,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -485,7 +649,8 @@
           "frameScheme": "dark",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -502,14 +667,28 @@
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -521,7 +700,8 @@
           "frameScheme": "light dark",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -538,20 +718,659 @@
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts allow-same-origin",
+          "scheme": "light",
+          "frameScheme": "(none)",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": false,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
+              "type": "fetch",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts allow-same-origin",
+          "scheme": "light",
+          "frameScheme": "light",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": false,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
+              "type": "fetch",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts allow-same-origin",
+          "scheme": "light",
+          "frameScheme": "dark",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": false,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [255, 255, 255],
+          "opaque": true,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
+              "type": "fetch",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts allow-same-origin",
+          "scheme": "light",
+          "frameScheme": "light dark",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": false,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
+              "type": "fetch",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts allow-same-origin",
+          "scheme": "dark",
+          "frameScheme": "(none)",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": true,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
+              "type": "fetch",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts allow-same-origin",
+          "scheme": "dark",
+          "frameScheme": "light",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": true,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
+              "type": "fetch",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts allow-same-origin",
+          "scheme": "dark",
+          "frameScheme": "dark",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": true,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [255, 255, 255],
+          "opaque": true,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
+              "type": "fetch",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts allow-same-origin",
+          "scheme": "dark",
+          "frameScheme": "light dark",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": true,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [255, 255, 255],
+          "opaque": true,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
+              "type": "fetch",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
           "pageErrors": []
         }
-      ]
+      ],
+      "headers": {
+        "coinbase": {
+          "status": 200,
+          "headers": {
+            "access-control-allow-origin": "*",
+            "access-control-expose-headers": "cb-before, cb-after, cb-gdpr",
+            "x-frame-options": "SAMEORIGIN",
+            "content-security-policy": null,
+            "set-cookie": true,
+            "accept-ranges": "bytes",
+            "content-length": null,
+            "content-type": "application/json; charset=utf-8"
+          }
+        },
+        "bluesky": {
+          "status": 200,
+          "headers": {
+            "access-control-allow-origin": "*",
+            "access-control-expose-headers": "*",
+            "x-frame-options": null,
+            "content-security-policy": null,
+            "set-cookie": false,
+            "accept-ranges": null,
+            "content-length": null,
+            "content-type": "application/json; charset=utf-8"
+          }
+        },
+        "blueskyUrlCounts": {
+          "cdn.bsky.app": 62,
+          "video.bsky.app": 8,
+          "www.esa.int": 2
+        },
+        "picture": {
+          "status": 200,
+          "headers": {
+            "access-control-allow-origin": null,
+            "access-control-expose-headers": null,
+            "x-frame-options": null,
+            "content-security-policy": null,
+            "set-cookie": false,
+            "accept-ranges": null,
+            "content-length": "100134",
+            "content-type": "image/webp"
+          }
+        },
+        "film": {
+          "status": 200,
+          "headers": {
+            "access-control-allow-origin": "*",
+            "access-control-expose-headers": null,
+            "x-frame-options": null,
+            "content-security-policy": null,
+            "set-cookie": false,
+            "accept-ranges": "bytes",
+            "content-length": "1128375",
+            "content-type": "video/mp4"
+          }
+        },
+        "player": {
+          "status": 200,
+          "headers": {
+            "access-control-allow-origin": null,
+            "access-control-expose-headers": null,
+            "x-frame-options": null,
+            "content-security-policy": null,
+            "set-cookie": false,
+            "accept-ranges": null,
+            "content-length": null,
+            "content-type": "text/html; charset=utf-8"
+          }
+        },
+        "playerApi": {
+          "status": 200,
+          "headers": {
+            "access-control-allow-origin": "*",
+            "access-control-expose-headers": null,
+            "x-frame-options": null,
+            "content-security-policy": null,
+            "set-cookie": false,
+            "accept-ranges": null,
+            "content-length": null,
+            "content-type": "application/json; charset=utf-8"
+          }
+        },
+        "playerApiKeys": ["state", "track", "fetchedAt"],
+        "playerScript": {
+          "status": 200,
+          "headers": {
+            "access-control-allow-origin": null,
+            "access-control-expose-headers": null,
+            "x-frame-options": null,
+            "content-security-policy": null,
+            "set-cookie": false,
+            "accept-ranges": null,
+            "content-length": null,
+            "content-type": "text/javascript"
+          }
+        },
+        "playerScriptMentions": {
+          "localStorage": true,
+          "locationOrigin": true,
+          "cookie": false,
+          "windowOpen": false
+        }
+      }
     },
     "firefox": {
       "version": "159.0",
@@ -575,7 +1394,7 @@
         "coinbase": {
           "name": "coinbase",
           "ok": true,
-          "ms": 56,
+          "ms": 136,
           "status": 200,
           "isArray": true,
           "rows": 350,
@@ -585,7 +1404,7 @@
         "bluesky": {
           "name": "bluesky",
           "ok": true,
-          "ms": 272,
+          "ms": 60,
           "status": 200,
           "topKeys": ["feed", "cursor"],
           "posts": 10,
@@ -619,26 +1438,26 @@
         "pictureFetch": {
           "name": "picture fetch (cors, omit)",
           "ok": false,
-          "ms": 112,
+          "ms": 73,
           "error": "TypeError: NetworkError when attempting to fetch resource."
         },
         "pictureImg": {
           "name": "img crossorigin=anonymous",
           "ok": false,
-          "ms": 34,
+          "ms": 36,
           "error": "Error: img error"
         },
         "pictureImgPlain": {
           "name": "img without crossorigin",
           "ok": true,
-          "ms": 23,
+          "ms": 21,
           "loaded": true,
           "width": 1000
         },
         "film": {
           "name": "film fetch (cors, omit)",
           "ok": true,
-          "ms": 204,
+          "ms": 185,
           "status": 200,
           "type": "video/mp4",
           "bytes": 1128375,
@@ -647,7 +1466,7 @@
         "filmPlay": {
           "name": "film from a blob address",
           "ok": true,
-          "ms": 11,
+          "ms": 6,
           "duration": 5.055,
           "width": 960,
           "height": 540,
@@ -661,7 +1480,8 @@
           "frameScheme": "(none)",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -670,22 +1490,36 @@
             "htmlBackground": "rgba(0, 0, 0, 0)",
             "origin": "https://spotify-widget.eternalvision.cc"
           },
-          "cornerPixel": [255, 255, 255],
-          "opaque": true,
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
           "requests": [
             {
               "url": "https://spotify-widget.eternalvision.cc/embed",
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": "https://spotify-widget.eternalvision.cc/"
+              "referer": "https://spotify-widget.eternalvision.cc/",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -697,7 +1531,8 @@
           "frameScheme": "(none)",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -706,22 +1541,36 @@
             "htmlBackground": "rgba(0, 0, 0, 0)",
             "origin": "https://spotify-widget.eternalvision.cc"
           },
-          "cornerPixel": [255, 255, 255],
-          "opaque": true,
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
           "requests": [
             {
               "url": "https://spotify-widget.eternalvision.cc/embed",
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": "https://spotify-widget.eternalvision.cc/"
+              "referer": "https://spotify-widget.eternalvision.cc/",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -733,7 +1582,8 @@
           "frameScheme": "(none)",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -742,29 +1592,50 @@
             "htmlBackground": "rgba(0, 0, 0, 0)",
             "origin": "https://spotify-widget.eternalvision.cc"
           },
-          "cornerPixel": [255, 255, 255],
-          "opaque": true,
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
           "requests": [
             {
               "url": "https://spotify-widget.eternalvision.cc/embed",
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": "https://spotify-widget.eternalvision.cc/embed"
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
               "type": "fetch",
               "status": 200,
               "cookieHeader": false,
-              "referer": "https://spotify-widget.eternalvision.cc/embed"
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -776,7 +1647,8 @@
           "frameScheme": "(none)",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -785,29 +1657,50 @@
             "htmlBackground": "rgba(0, 0, 0, 0)",
             "origin": "https://spotify-widget.eternalvision.cc"
           },
-          "cornerPixel": [255, 255, 255],
-          "opaque": true,
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
           "requests": [
             {
               "url": "https://spotify-widget.eternalvision.cc/embed",
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": "https://spotify-widget.eternalvision.cc/embed"
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
               "type": "fetch",
               "status": 200,
               "cookieHeader": false,
-              "referer": "https://spotify-widget.eternalvision.cc/embed"
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -821,7 +1714,8 @@
           "frameScheme": "(none)",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -838,14 +1732,28 @@
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": "https://spotify-widget.eternalvision.cc/"
+              "referer": "https://spotify-widget.eternalvision.cc/",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -857,7 +1765,8 @@
           "frameScheme": "light",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -874,14 +1783,28 @@
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": "https://spotify-widget.eternalvision.cc/"
+              "referer": "https://spotify-widget.eternalvision.cc/",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -893,7 +1816,8 @@
           "frameScheme": "dark",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -910,14 +1834,28 @@
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": "https://spotify-widget.eternalvision.cc/"
+              "referer": "https://spotify-widget.eternalvision.cc/",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -929,7 +1867,8 @@
           "frameScheme": "light dark",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -946,14 +1885,28 @@
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": "https://spotify-widget.eternalvision.cc/"
+              "referer": "https://spotify-widget.eternalvision.cc/",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -965,7 +1918,8 @@
           "frameScheme": "(none)",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -974,22 +1928,36 @@
             "htmlBackground": "rgba(0, 0, 0, 0)",
             "origin": "https://spotify-widget.eternalvision.cc"
           },
-          "cornerPixel": [255, 255, 255],
-          "opaque": true,
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
           "requests": [
             {
               "url": "https://spotify-widget.eternalvision.cc/embed",
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": "https://spotify-widget.eternalvision.cc/"
+              "referer": "https://spotify-widget.eternalvision.cc/",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -1001,7 +1969,8 @@
           "frameScheme": "light",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -1018,14 +1987,28 @@
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": "https://spotify-widget.eternalvision.cc/"
+              "referer": "https://spotify-widget.eternalvision.cc/",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -1037,7 +2020,8 @@
           "frameScheme": "dark",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -1054,14 +2038,28 @@
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": "https://spotify-widget.eternalvision.cc/"
+              "referer": "https://spotify-widget.eternalvision.cc/",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -1073,7 +2071,8 @@
           "frameScheme": "light dark",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -1090,20 +2089,659 @@
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": "https://spotify-widget.eternalvision.cc/"
+              "referer": "https://spotify-widget.eternalvision.cc/",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts allow-same-origin",
+          "scheme": "light",
+          "frameScheme": "(none)",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": false,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
+              "type": "fetch",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts allow-same-origin",
+          "scheme": "light",
+          "frameScheme": "light",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": false,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
+              "type": "fetch",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts allow-same-origin",
+          "scheme": "light",
+          "frameScheme": "dark",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": true,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [255, 255, 255],
+          "opaque": true,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
+              "type": "fetch",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts allow-same-origin",
+          "scheme": "light",
+          "frameScheme": "light dark",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": false,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
+              "type": "fetch",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts allow-same-origin",
+          "scheme": "dark",
+          "frameScheme": "(none)",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": true,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
+              "type": "fetch",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts allow-same-origin",
+          "scheme": "dark",
+          "frameScheme": "light",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": false,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
+              "type": "fetch",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts allow-same-origin",
+          "scheme": "dark",
+          "frameScheme": "dark",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": true,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [255, 255, 255],
+          "opaque": true,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
+              "type": "fetch",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts allow-same-origin",
+          "scheme": "dark",
+          "frameScheme": "light dark",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": true,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [255, 255, 255],
+          "opaque": true,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
+              "type": "fetch",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": "https://spotify-widget.eternalvision.cc/embed",
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
           "pageErrors": []
         }
-      ]
+      ],
+      "headers": {
+        "coinbase": {
+          "status": 200,
+          "headers": {
+            "access-control-allow-origin": "*",
+            "access-control-expose-headers": "cb-before, cb-after, cb-gdpr",
+            "x-frame-options": "SAMEORIGIN",
+            "content-security-policy": null,
+            "set-cookie": true,
+            "accept-ranges": "bytes",
+            "content-length": null,
+            "content-type": "application/json; charset=utf-8"
+          }
+        },
+        "bluesky": {
+          "status": 200,
+          "headers": {
+            "access-control-allow-origin": "*",
+            "access-control-expose-headers": "*",
+            "x-frame-options": null,
+            "content-security-policy": null,
+            "set-cookie": false,
+            "accept-ranges": null,
+            "content-length": null,
+            "content-type": "application/json; charset=utf-8"
+          }
+        },
+        "blueskyUrlCounts": {
+          "cdn.bsky.app": 62,
+          "video.bsky.app": 8,
+          "www.esa.int": 2
+        },
+        "picture": {
+          "status": 200,
+          "headers": {
+            "access-control-allow-origin": null,
+            "access-control-expose-headers": null,
+            "x-frame-options": null,
+            "content-security-policy": null,
+            "set-cookie": false,
+            "accept-ranges": null,
+            "content-length": "100134",
+            "content-type": "image/webp"
+          }
+        },
+        "film": {
+          "status": 200,
+          "headers": {
+            "access-control-allow-origin": "*",
+            "access-control-expose-headers": null,
+            "x-frame-options": null,
+            "content-security-policy": null,
+            "set-cookie": false,
+            "accept-ranges": "bytes",
+            "content-length": "1128375",
+            "content-type": "video/mp4"
+          }
+        },
+        "player": {
+          "status": 200,
+          "headers": {
+            "access-control-allow-origin": null,
+            "access-control-expose-headers": null,
+            "x-frame-options": null,
+            "content-security-policy": null,
+            "set-cookie": false,
+            "accept-ranges": null,
+            "content-length": null,
+            "content-type": "text/html; charset=utf-8"
+          }
+        },
+        "playerApi": {
+          "status": 200,
+          "headers": {
+            "access-control-allow-origin": "*",
+            "access-control-expose-headers": null,
+            "x-frame-options": null,
+            "content-security-policy": null,
+            "set-cookie": false,
+            "accept-ranges": null,
+            "content-length": null,
+            "content-type": "application/json; charset=utf-8"
+          }
+        },
+        "playerApiKeys": ["state", "track", "fetchedAt"],
+        "playerScript": {
+          "status": 200,
+          "headers": {
+            "access-control-allow-origin": null,
+            "access-control-expose-headers": null,
+            "x-frame-options": null,
+            "content-security-policy": null,
+            "set-cookie": false,
+            "accept-ranges": null,
+            "content-length": null,
+            "content-type": "text/javascript"
+          }
+        },
+        "playerScriptMentions": {
+          "localStorage": true,
+          "locationOrigin": true,
+          "cookie": false,
+          "windowOpen": false
+        }
+      }
     },
     "webkit": {
       "version": "27.2",
@@ -1127,7 +2765,7 @@
         "coinbase": {
           "name": "coinbase",
           "ok": true,
-          "ms": 70,
+          "ms": 63,
           "status": 200,
           "isArray": true,
           "rows": 350,
@@ -1137,7 +2775,7 @@
         "bluesky": {
           "name": "bluesky",
           "ok": true,
-          "ms": 282,
+          "ms": 47,
           "status": 200,
           "topKeys": ["feed", "cursor"],
           "posts": 10,
@@ -1171,26 +2809,26 @@
         "pictureFetch": {
           "name": "picture fetch (cors, omit)",
           "ok": false,
-          "ms": 97,
+          "ms": 66,
           "error": "TypeError: Load failed"
         },
         "pictureImg": {
           "name": "img crossorigin=anonymous",
           "ok": false,
-          "ms": 34,
+          "ms": 39,
           "error": "Error: img error"
         },
         "pictureImgPlain": {
           "name": "img without crossorigin",
           "ok": true,
-          "ms": 103,
+          "ms": 122,
           "loaded": true,
           "width": 1000
         },
         "film": {
           "name": "film fetch (cors, omit)",
           "ok": true,
-          "ms": 227,
+          "ms": 195,
           "status": 200,
           "type": "video/mp4",
           "bytes": 1128375,
@@ -1199,7 +2837,7 @@
         "filmPlay": {
           "name": "film from a blob address",
           "ok": true,
-          "ms": 122,
+          "ms": 102,
           "duration": 5.011,
           "width": 960,
           "height": 540,
@@ -1213,7 +2851,8 @@
           "frameScheme": "(none)",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -1222,22 +2861,36 @@
             "htmlBackground": "rgba(0, 0, 0, 0)",
             "origin": "https://spotify-widget.eternalvision.cc"
           },
-          "cornerPixel": [255, 255, 255],
-          "opaque": true,
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
           "requests": [
             {
               "url": "https://spotify-widget.eternalvision.cc/embed",
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -1249,7 +2902,8 @@
           "frameScheme": "(none)",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -1258,22 +2912,36 @@
             "htmlBackground": "rgba(0, 0, 0, 0)",
             "origin": "https://spotify-widget.eternalvision.cc"
           },
-          "cornerPixel": [255, 255, 255],
-          "opaque": true,
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
           "requests": [
             {
               "url": "https://spotify-widget.eternalvision.cc/embed",
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -1285,7 +2953,8 @@
           "frameScheme": "(none)",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -1294,29 +2963,50 @@
             "htmlBackground": "rgba(0, 0, 0, 0)",
             "origin": "https://spotify-widget.eternalvision.cc"
           },
-          "cornerPixel": [255, 255, 255],
-          "opaque": true,
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
           "requests": [
             {
               "url": "https://spotify-widget.eternalvision.cc/embed",
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
               "type": "fetch",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -1328,7 +3018,8 @@
           "frameScheme": "(none)",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -1337,29 +3028,50 @@
             "htmlBackground": "rgba(0, 0, 0, 0)",
             "origin": "https://spotify-widget.eternalvision.cc"
           },
-          "cornerPixel": [255, 255, 255],
-          "opaque": true,
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
           "requests": [
             {
               "url": "https://spotify-widget.eternalvision.cc/embed",
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
               "type": "fetch",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -1373,7 +3085,8 @@
           "frameScheme": "(none)",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -1390,14 +3103,28 @@
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -1409,7 +3136,8 @@
           "frameScheme": "light",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -1426,14 +3154,28 @@
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -1445,7 +3187,8 @@
           "frameScheme": "dark",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -1462,14 +3205,28 @@
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -1481,7 +3238,8 @@
           "frameScheme": "light dark",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -1498,14 +3256,28 @@
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -1517,7 +3289,8 @@
           "frameScheme": "(none)",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -1526,22 +3299,36 @@
             "htmlBackground": "rgba(0, 0, 0, 0)",
             "origin": "https://spotify-widget.eternalvision.cc"
           },
-          "cornerPixel": [255, 255, 255],
-          "opaque": true,
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
           "requests": [
             {
               "url": "https://spotify-widget.eternalvision.cc/embed",
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -1553,7 +3340,8 @@
           "frameScheme": "light",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -1570,14 +3358,28 @@
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -1589,7 +3391,8 @@
           "frameScheme": "dark",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -1606,14 +3409,28 @@
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
@@ -1625,7 +3442,8 @@
           "frameScheme": "light dark",
           "loaded": true,
           "state": {
-            "text": "Not playing0:000:00",
+            "idle": true,
+            "textLength": 19,
             "tags": ["spotify-widget"],
             "colorScheme": "normal",
             "metaColorScheme": null,
@@ -1642,20 +3460,659 @@
               "type": "document",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
             },
             {
               "url": "https://spotify-widget.eternalvision.cc/widget.js",
               "type": "script",
               "status": 200,
               "cookieHeader": false,
-              "referer": null
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts allow-same-origin",
+          "scheme": "light",
+          "frameScheme": "(none)",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": false,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
+              "type": "fetch",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts allow-same-origin",
+          "scheme": "light",
+          "frameScheme": "light",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": false,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
+              "type": "fetch",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts allow-same-origin",
+          "scheme": "light",
+          "frameScheme": "dark",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": true,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [255, 255, 255],
+          "opaque": true,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
+              "type": "fetch",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts allow-same-origin",
+          "scheme": "light",
+          "frameScheme": "light dark",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": false,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
+              "type": "fetch",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts allow-same-origin",
+          "scheme": "dark",
+          "frameScheme": "(none)",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": true,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
+              "type": "fetch",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts allow-same-origin",
+          "scheme": "dark",
+          "frameScheme": "light",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": false,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [204, 51, 51],
+          "opaque": false,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
+              "type": "fetch",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts allow-same-origin",
+          "scheme": "dark",
+          "frameScheme": "dark",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": true,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [255, 255, 255],
+          "opaque": true,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
+              "type": "fetch",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
+            }
+          ],
+          "consoleLines": [],
+          "pageErrors": []
+        },
+        {
+          "sandbox": "allow-scripts allow-same-origin",
+          "scheme": "dark",
+          "frameScheme": "light dark",
+          "loaded": true,
+          "state": {
+            "idle": true,
+            "textLength": 19,
+            "tags": ["spotify-widget"],
+            "colorScheme": "normal",
+            "metaColorScheme": null,
+            "prefersDark": true,
+            "documentBackground": "rgba(0, 0, 0, 0)",
+            "htmlBackground": "rgba(0, 0, 0, 0)",
+            "origin": "https://spotify-widget.eternalvision.cc"
+          },
+          "cornerPixel": [255, 255, 255],
+          "opaque": true,
+          "requests": [
+            {
+              "url": "https://spotify-widget.eternalvision.cc/embed",
+              "type": "document",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/html; charset=utf-8"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/widget.js",
+              "type": "script",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": null,
+                "content-type": "text/javascript"
+              },
+              "setCookie": false
+            },
+            {
+              "url": "https://spotify-widget.eternalvision.cc/api/now-playing",
+              "type": "fetch",
+              "status": 200,
+              "cookieHeader": false,
+              "referer": null,
+              "answer": {
+                "x-frame-options": null,
+                "content-security-policy": null,
+                "access-control-allow-origin": "*",
+                "content-type": "application/json; charset=utf-8"
+              },
+              "setCookie": false
             }
           ],
           "consoleLines": [],
           "pageErrors": []
         }
-      ]
+      ],
+      "headers": {
+        "coinbase": {
+          "status": 200,
+          "headers": {
+            "access-control-allow-origin": "*",
+            "access-control-expose-headers": "cb-before, cb-after, cb-gdpr",
+            "x-frame-options": "SAMEORIGIN",
+            "content-security-policy": null,
+            "set-cookie": true,
+            "accept-ranges": "bytes",
+            "content-length": null,
+            "content-type": "application/json; charset=utf-8"
+          }
+        },
+        "bluesky": {
+          "status": 200,
+          "headers": {
+            "access-control-allow-origin": "*",
+            "access-control-expose-headers": "*",
+            "x-frame-options": null,
+            "content-security-policy": null,
+            "set-cookie": false,
+            "accept-ranges": null,
+            "content-length": null,
+            "content-type": "application/json; charset=utf-8"
+          }
+        },
+        "blueskyUrlCounts": {
+          "cdn.bsky.app": 62,
+          "video.bsky.app": 8,
+          "www.esa.int": 2
+        },
+        "picture": {
+          "status": 200,
+          "headers": {
+            "access-control-allow-origin": null,
+            "access-control-expose-headers": null,
+            "x-frame-options": null,
+            "content-security-policy": null,
+            "set-cookie": false,
+            "accept-ranges": null,
+            "content-length": "100134",
+            "content-type": "image/webp"
+          }
+        },
+        "film": {
+          "status": 200,
+          "headers": {
+            "access-control-allow-origin": "*",
+            "access-control-expose-headers": null,
+            "x-frame-options": null,
+            "content-security-policy": null,
+            "set-cookie": false,
+            "accept-ranges": "bytes",
+            "content-length": "1128375",
+            "content-type": "video/mp4"
+          }
+        },
+        "player": {
+          "status": 200,
+          "headers": {
+            "access-control-allow-origin": null,
+            "access-control-expose-headers": null,
+            "x-frame-options": null,
+            "content-security-policy": null,
+            "set-cookie": false,
+            "accept-ranges": null,
+            "content-length": null,
+            "content-type": "text/html; charset=utf-8"
+          }
+        },
+        "playerApi": {
+          "status": 200,
+          "headers": {
+            "access-control-allow-origin": "*",
+            "access-control-expose-headers": null,
+            "x-frame-options": null,
+            "content-security-policy": null,
+            "set-cookie": false,
+            "accept-ranges": null,
+            "content-length": null,
+            "content-type": "application/json; charset=utf-8"
+          }
+        },
+        "playerApiKeys": ["state", "track", "fetchedAt"],
+        "playerScript": {
+          "status": 200,
+          "headers": {
+            "access-control-allow-origin": null,
+            "access-control-expose-headers": null,
+            "x-frame-options": null,
+            "content-security-policy": null,
+            "set-cookie": false,
+            "accept-ranges": null,
+            "content-length": null,
+            "content-type": "text/javascript"
+          }
+        },
+        "playerScriptMentions": {
+          "localStorage": true,
+          "locationOrigin": true,
+          "cookie": false,
+          "windowOpen": false
+        }
+      }
     }
   }
 }

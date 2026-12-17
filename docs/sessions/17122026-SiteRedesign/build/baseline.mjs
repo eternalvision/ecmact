@@ -32,6 +32,8 @@ const PORT = Number(process.env.PORT ?? 4191);
 const LABEL = process.env.LABEL ?? 'baseline-main';
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 const HOME = `${ORIGIN}/ecmact/`;
+/** The page that `vite preview` must serve: the built one, byte for byte, so a foreign server on the port is refused. */
+const DIST_HTML = fs.readFileSync('packages/site/dist/index.html', 'utf8');
 
 const profiles = [
   { name: 'desktop 1280x800', width: 1280, height: 800, cpu: 1 },
@@ -76,7 +78,7 @@ const startPreview = async () => {
     try {
       if (child.exitCode !== null) throw new Error(`vite preview exited (is port ${PORT} taken?)`);
       const response = await fetch(HOME);
-      if (response.ok && (await response.text()).includes('<title>ECMact')) return child;
+      if (response.ok && (await response.text()) === DIST_HTML) return child;
     } catch (error) {
       if (String(error.message).startsWith('vite preview exited')) throw error;
     }
@@ -119,7 +121,8 @@ const collector = () => {
   const data = { long: [], shifts: [], frames: [], done: false };
   window.__trace = data;
   new PerformanceObserver((list) => {
-    for (const entry of list.getEntries()) data.long.push(entry.duration);
+    for (const entry of list.getEntries())
+      data.long.push({ at: entry.startTime, duration: entry.duration });
   }).observe({ type: 'longtask', buffered: true });
   new PerformanceObserver((list) => {
     for (const entry of list.getEntries()) {
@@ -144,8 +147,6 @@ const trace = async (browser, profile) => {
   const page = await context.newPage();
   const client = await context.newCDPSession(page);
   await client.send('Emulation.setCPUThrottlingRate', { rate: profile.cpu });
-  await page.goto(HOME, { waitUntil: 'load' });
-  await page.evaluate(() => document.fonts.ready);
   let moving = true;
   const pointer = (async () => {
     let t = 0;
@@ -157,6 +158,8 @@ const trace = async (browser, profile) => {
       await new Promise((resolve) => setTimeout(resolve, 16));
     }
   })();
+  await page.goto(HOME, { waitUntil: 'load' });
+  const loadEnd = await page.evaluate(() => document.fonts.ready.then(() => performance.now()));
   await page.evaluate(
     () =>
       new Promise((resolve) => {
@@ -182,7 +185,14 @@ const trace = async (browser, profile) => {
   const frames = data.frames;
   return {
     longTasks: data.long.length,
-    longestTask: Math.max(0, ...data.long),
+    longestTask: Math.max(0, ...data.long.map((task) => task.duration)),
+    longTasksScroll: data.long.filter((task) => task.at >= loadEnd).length,
+    longestTaskScroll: Math.max(
+      0,
+      ...data.long.filter((task) => task.at >= loadEnd).map((task) => task.duration),
+    ),
+    longTasksOver50Scroll: data.long.filter((task) => task.at >= loadEnd && task.duration > 50)
+      .length,
     frames: frames.length,
     overShare: frames.filter((f) => f > 16.7).length / Math.max(1, frames.length),
     missedShare: frames.filter((f) => f > 20).length / Math.max(1, frames.length),
@@ -193,10 +203,11 @@ const trace = async (browser, profile) => {
 
 const fixed = (n, d) => Number(n.toFixed(d));
 
+const commit = execFileSync('git', ['rev-parse', '--short', 'HEAD']).toString().trim();
 const preview = await startPreview();
 const record = {
   label: LABEL,
-  commit: execFileSync('git', ['rev-parse', '--short', 'HEAD']).toString().trim(),
+  commit,
   runs: RUNS,
 };
 try {
@@ -222,6 +233,9 @@ try {
       for (const key of [
         'longTasks',
         'longestTask',
+        'longTasksScroll',
+        'longestTaskScroll',
+        'longTasksOver50Scroll',
         'overShare',
         'missedShare',
         'p95',

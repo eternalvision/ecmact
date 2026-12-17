@@ -52,7 +52,7 @@ const server = http.createServer((request, response) => {
     const scheme = url.searchParams.get('scheme');
     const style = scheme && scheme !== '(none)' ? `color-scheme:${scheme};` : '';
     response.end(
-      `<!doctype html><meta charset="utf-8"><body style="margin:0;background:#c33;color-scheme:light dark">` +
+      `<!doctype html><meta charset="utf-8"><body style="margin:0;background:#c33">` +
         `<iframe id="f" src="${PLAYER}" sandbox="${sandbox}" referrerpolicy="no-referrer" ` +
         `style="${style}width:400px;height:560px;border:0;display:block" title="Player"></iframe>`,
     );
@@ -267,7 +267,8 @@ const frameProbe = () => {
   walk(document);
   const meta = document.querySelector('meta[name="color-scheme"]')?.content ?? null;
   return {
-    text: text.join(' | ').slice(0, 600),
+    idle: text.some((piece) => piece.startsWith('Not playing')),
+    textLength: text.join(' | ').length,
     tags: [...tags],
     colorScheme: getComputedStyle(document.documentElement).colorScheme,
     metaColorScheme: meta,
@@ -301,12 +302,22 @@ const playerRun = async (
     if (!request.url().startsWith('http://127.0.0.1')) {
       const response = await request.response();
       const headers = await request.allHeaders();
+      const answer = (await response?.allHeaders()) ?? {};
       requests.push({
         url: request.url().split('?')[0],
         type: request.resourceType(),
         status: response?.status() ?? null,
         cookieHeader: 'cookie' in headers,
         referer: headers.referer ?? null,
+        answer: Object.fromEntries(
+          [
+            'x-frame-options',
+            'content-security-policy',
+            'access-control-allow-origin',
+            'content-type',
+          ].map((name) => [name, answer[name] ?? null]),
+        ),
+        setCookie: 'set-cookie' in answer,
       });
     }
   });
@@ -351,7 +362,7 @@ const playerRun = async (
       consoleLines,
       pageErrors,
     };
-    if (shot) fs.writeFileSync(shot, PNG.sync.write(png));
+    if (shot && state.idle) fs.writeFileSync(shot, PNG.sync.write(png));
     await context.close();
     return result;
   } catch (error) {
@@ -367,6 +378,86 @@ const playerRun = async (
       pageErrors,
     };
   }
+};
+
+/** Reads the headers of the answers from Node, with an Origin header and nothing else (no cookie, no credential). */
+const headersProbe = async () => {
+  const names = [
+    'access-control-allow-origin',
+    'access-control-expose-headers',
+    'x-frame-options',
+    'content-security-policy',
+    'set-cookie',
+    'accept-ranges',
+    'content-length',
+    'content-type',
+  ];
+  const ask = async (url) => {
+    try {
+      const response = await fetch(url, {
+        headers: { origin: `http://127.0.0.1:${PORT}`, 'user-agent': 'ecmact-probe' },
+        signal: AbortSignal.timeout(LIMIT),
+      });
+      return {
+        status: response.status,
+        headers: Object.fromEntries(
+          names.map((name) => [
+            name,
+            name === 'set-cookie'
+              ? response.headers.has(name)
+              : (response.headers.get(name) ?? null),
+          ]),
+        ),
+        response,
+      };
+    } catch (error) {
+      return { error: String(error.name ?? error) };
+    }
+  };
+  const out = {};
+  for (const [key, url] of Object.entries({
+    coinbase: COINBASE,
+    bluesky: BLUESKY,
+    film: FILM,
+    player: PLAYER,
+    playerApi: PLAYER.replace('/embed', '/api/now-playing'),
+    playerScript: PLAYER.replace('/embed', '/widget.js'),
+  })) {
+    const { response, ...rest } = await ask(url);
+    out[key] = rest;
+    if (key === 'bluesky' && response) {
+      const body = await response.json();
+      const counts = {};
+      const walk = (value) => {
+        if (typeof value === 'string' && /^https:\/\//.test(value))
+          counts[new URL(value).host] = (counts[new URL(value).host] ?? 0) + 1;
+        else if (value && typeof value === 'object') Object.values(value).forEach(walk);
+      };
+      walk(body);
+      out.blueskyUrlCounts = counts;
+      const thumb = body.feed
+        ?.flatMap((item) => item.post?.embed?.images ?? [])
+        .map((image) => image.thumb)[0];
+      if (thumb) {
+        const picture = await ask(thumb);
+        await picture.response?.arrayBuffer().catch(() => null);
+        delete picture.response;
+        out.picture = picture;
+      }
+    } else if (key === 'playerApi' && response) {
+      const body = await response.json();
+      out.playerApiKeys = Object.keys(body);
+    } else if (key === 'playerScript' && response) {
+      const text = await response.text();
+      out.playerScriptMentions = {
+        localStorage: text.includes('localStorage'),
+        locationOrigin: text.includes('location.origin'),
+        cookie: text.includes('document.cookie'),
+        windowOpen: text.includes('window.open'),
+      };
+    } else if (response) await response.arrayBuffer().catch(() => null);
+  }
+  return out;
 };
 
 const record = { probedAt: new Date().toISOString(), engines: {} };
@@ -387,21 +478,23 @@ try {
     });
     await context.close();
     entry.player = [];
-    for (const sandbox of SANDBOXES) {
-      entry.player.push(
-        await playerRun(browser, sandbox, {
-          shot:
-            name === 'chromium'
-              ? `${OUT}/player-idle-${sandbox.replaceAll('allow-', '').replaceAll(' ', '-')}.png`
-              : null,
-        }),
-      );
-    }
+    for (const sandbox of SANDBOXES) entry.player.push(await playerRun(browser, sandbox));
     entry.scheme = [];
-    for (const scheme of ['light', 'dark']) {
-      for (const frameScheme of FRAME_SCHEMES)
-        entry.scheme.push(await playerRun(browser, 'allow-scripts', { scheme, frameScheme }));
+    for (const sandbox of [SANDBOXES[0], SANDBOXES[2]]) {
+      for (const scheme of ['light', 'dark']) {
+        for (const frameScheme of FRAME_SCHEMES) {
+          const shot =
+            name === 'chromium' &&
+            sandbox === SANDBOXES[2] &&
+            scheme === 'dark' &&
+            ['dark', 'light'].includes(frameScheme)
+              ? `${OUT}/player-idle-${frameScheme === 'light' ? 'matched' : 'mismatched'}.png`
+              : null;
+          entry.scheme.push(await playerRun(browser, sandbox, { scheme, frameScheme, shot }));
+        }
+      }
     }
+    entry.headers = await headersProbe();
     record.engines[name] = entry;
     await browser.close();
     console.log(name, 'done');

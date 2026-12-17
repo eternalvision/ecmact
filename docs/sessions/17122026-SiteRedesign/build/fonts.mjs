@@ -60,10 +60,12 @@ for (const family of ['Geist', 'Geist Mono']) {
   });
 }
 
-const metadata = JSON.parse(
-  (await get('https://fonts.google.com/metadata/fonts')).body.replace(/^\)\]\}'/, ''),
-);
-const byName = new Map(metadata.familyMetadataList.map((family) => [family.family, family]));
+const metadataAnswer = await get('https://fonts.google.com/metadata/fonts');
+const byName = new Map();
+if (metadataAnswer.ok) {
+  const metadata = JSON.parse(metadataAnswer.body.replace(/^\)\]\}'/, ''));
+  for (const family of metadata.familyMetadataList) byName.set(family.family, family);
+}
 
 /** The licence of a family from the repository google/fonts. */
 const licence = async (family) => {
@@ -101,6 +103,7 @@ for (const [family, { looks, asks }] of [...entries].sort((a, b) => a[0].localeC
   const files = new Map();
   const subsets = new Set();
   const failures = [];
+  const weightsOfFile = new Map();
   for (const ask of asks) {
     const css = await get(`https://fonts.googleapis.com/css2?family=${ask}&display=swap`);
     if (!css.ok) {
@@ -113,6 +116,8 @@ for (const [family, { looks, asks }] of [...entries].sort((a, b) => a[0].localeC
       const url = /url\(([^)]+)\)/.exec(block)?.[1];
       if (url && ['latin', 'cyrillic'].includes(subset))
         files.set(`${subset} ${url}`, { subset, url });
+      const weight = /font-weight:\s*([^;]+);/.exec(block)?.[1].trim();
+      if (url && weight) weightsOfFile.set(url, (weightsOfFile.get(url) ?? new Set()).add(weight));
     }
   }
   const sizes = { latin: 0, cyrillic: 0 };
@@ -122,6 +127,15 @@ for (const [family, { looks, asks }] of [...entries].sort((a, b) => a[0].localeC
     else failures.push(`file ${url}: ${file.status ?? file.error}`);
   }
   const meta = byName.get(family);
+  if (!meta)
+    failures.push(
+      'not in the metadata of Google Fonts (renamed or merged?): axes come from css2 only',
+    );
+  // a file shared by several weights, or declared for a range of weights, is a variable file
+  const cssVariable = [...weightsOfFile.values()].some(
+    (weights) => weights.size > 1 || [...weights].some((weight) => weight.includes(' ')),
+  );
+  const metaVariable = Boolean(meta?.axes?.some((axis) => axis.tag === 'wght'));
   rows.push({
     family,
     looks: [...looks].sort(),
@@ -133,7 +147,8 @@ for (const [family, { looks, asks }] of [...entries].sort((a, b) => a[0].localeC
       cyrillic: [...files.values()].filter((f) => f.subset === 'cyrillic').length,
     },
     bytes: { ...sizes, both: sizes.latin + sizes.cyrillic },
-    variable: Boolean(meta?.axes?.some((axis) => axis.tag === 'wght')),
+    variable: metaVariable || cssVariable,
+    variableBy: { metadata: meta ? metaVariable : 'not found', css2: cssVariable },
     axes: (meta?.axes ?? []).map((axis) => `${axis.tag} ${axis.min}..${axis.max}`),
     licence: await licence(family),
     failures,

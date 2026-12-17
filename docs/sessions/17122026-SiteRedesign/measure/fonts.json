@@ -1,5 +1,5 @@
 {
-  "probedAt": "2026-12-17T09:38:58.406Z",
+  "probedAt": "2026-12-17T10:03:35.929Z",
   "source": "fonts.googleapis.com css2, fonts.google.com/metadata/fonts, github.com/google/fonts",
   "rows": [
     {
@@ -26,6 +26,10 @@
         "both": 128180
       },
       "variable": false,
+      "variableBy": {
+        "metadata": false,
+        "css2": false
+      },
       "axes": [],
       "licence": {
         "kind": "OFL",
@@ -51,6 +55,10 @@
         "both": 11580
       },
       "variable": false,
+      "variableBy": {
+        "metadata": false,
+        "css2": false
+      },
       "axes": [],
       "licence": {
         "kind": "OFL",
@@ -76,6 +84,10 @@
         "both": 62872
       },
       "variable": false,
+      "variableBy": {
+        "metadata": false,
+        "css2": false
+      },
       "axes": [],
       "licence": {
         "kind": "OFL",
@@ -101,6 +113,10 @@
         "both": 47504
       },
       "variable": false,
+      "variableBy": {
+        "metadata": false,
+        "css2": false
+      },
       "axes": [],
       "licence": {
         "kind": "OFL",
@@ -126,6 +142,10 @@
         "both": 65036
       },
       "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
       "axes": ["wght 400..700"],
       "licence": {
         "kind": "OFL",
@@ -151,6 +171,10 @@
         "both": 10828
       },
       "variable": false,
+      "variableBy": {
+        "metadata": false,
+        "css2": false
+      },
       "axes": [],
       "licence": {
         "kind": "OFL",
@@ -176,6 +200,10 @@
         "both": 55916
       },
       "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
       "axes": ["wght 400..900"],
       "licence": {
         "kind": "OFL",
@@ -200,7 +228,11 @@
         "cyrillic": 0,
         "both": 35520
       },
-      "variable": false,
+      "variable": true,
+      "variableBy": {
+        "metadata": "not found",
+        "css2": true
+      },
       "axes": [],
       "licence": {
         "kind": "OFL",
@@ -208,7 +240,9 @@
         "head": "Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders) | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
         "reservedName": false
       },
-      "failures": []
+      "failures": [
+        "not in the metadata of Google Fonts (renamed or merged?): axes come from css2 only"
+      ]
     },
     {
       "family": "Big Shoulders Text",
@@ -225,7 +259,11 @@
         "cyrillic": 0,
         "both": 36268
       },
-      "variable": false,
+      "variable": true,
+      "variableBy": {
+        "metadata": "not found",
+        "css2": true
+      },
       "axes": [],
       "licence": {
         "kind": "OFL",
@@ -233,7 +271,9 @@
         "head": "Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders) | This Font Software is licensed under the SIL Open Font License, Version 1.1.",
         "reservedName": false
       },
-      "failures": []
+      "failures": [
+        "not in the metadata of Google Fonts (renamed or merged?): axes come from css2 only"
+      ]
     },
     {
       "family": "Bodoni Moda",
@@ -251,6 +291,10 @@
         "both": 99888
       },
       "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
       "axes": ["opsz 6..96", "wght 400..900"],
       "licence": {
         "kind": "OFL",
@@ -276,6 +320,10 @@
         "both": 18884
       },
       "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
       "axes": ["wght 400..700"],
       "licence": {
         "kind": "OFL",
@@ -301,6 +349,10 @@
         "both": 20184
       },
       "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
       "axes": ["wght 300..900"],
       "licence": {
         "kind": "OFL",
@@ -334,6 +386,10 @@
         "both": 99084
       },
       "variable": false,
+      "variableBy": {
+        "metadata": false,
+        "css2": false
+      },
       "axes": [],
       "licence": {
         "kind": "OFL",
@@ -359,6 +415,10 @@
         "both": 29704
       },
       "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
       "axes": ["wdth 75..125", "wght 300..700"],
       "licence": {
         "kind": "OFL",
@@ -384,6 +444,10 @@
         "both": 44188
       },
       "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
       "axes": ["wght 100..900"],
       "licence": {
         "kind": "OFL",
@@ -409,6 +473,10 @@
         "both": 35980
       },
       "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
       "axes": ["wght 100..900"],
       "licence": {
         "kind": "OFL",
@@ -434,6 +502,10 @@
         "both": 59716
       },
       "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
       "axes": ["wght 100..700"],
       "licence": {
         "kind": "OFL",
@@ -459,6 +531,10 @@
         "both": 36728
       },
       "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
       "axes": ["wght 100..900"],
       "licence": {
         "kind": "OFL",
@@ -484,6 +560,10 @@
         "both": 14272
       },
       "variable": false,
+      "variableBy": {
+        "metadata": false,
+        "css2": false
+      },
       "axes": [],
       "licence": {
         "kind": "OFL",
@@ -512,6 +592,10 @@
         "both": 67572
       },
       "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
       "axes": ["wdth 75..112.5", "wght 100..800"],
       "licence": {
         "kind": "OFL",
@@ -537,6 +621,10 @@
         "both": 278908
       },
       "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
       "axes": ["opsz 6..72", "wght 200..800"],
       "licence": {
         "kind": "OFL",
@@ -562,6 +650,10 @@
         "both": 46864
       },
       "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
       "axes": ["wght 400..900"],
       "licence": {
         "kind": "OFL",
@@ -587,6 +679,10 @@
         "both": 36528
       },
       "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
       "axes": ["wght 300..700"],
       "licence": {
         "kind": "OFL",
@@ -612,6 +708,10 @@
         "both": 82352
       },
       "variable": true,
+      "variableBy": {
+        "metadata": true,
+        "css2": true
+      },
       "axes": ["wght 200..900"],
       "licence": {
         "kind": "OFL",
@@ -637,6 +737,10 @@
         "both": 52068
       },
       "variable": false,
+      "variableBy": {
+        "metadata": false,
+        "css2": false
+      },
       "axes": [],
       "licence": {
         "kind": "OFL",
