@@ -1977,18 +1977,19 @@
 
       document.getElementById('out').innerHTML = out.join('');
       // each widget draws inside its own Shadow DOM, as the real ones do
-      const css = '<link rel="stylesheet" href="widgets.css" />';
+      linkFonts();
       document.querySelectorAll('.cell').forEach((c) => {
         const html = c.innerHTML;
         c.innerHTML = '';
-        c.attachShadow({ mode: 'open' }).innerHTML = css + html;
+        c.attachShadow({ mode: 'open' }).innerHTML = lookStyles(c.dataset.id) + html;
       });
       // the live column asks the services, as the widgets will
       loadLive().then((live) => {
         document.querySelectorAll('.cell[data-st="live"]').forEach((c) => {
           const d = live[c.dataset.id];
           c.shadowRoot.innerHTML =
-            css + renderLook(c.dataset.id, d?.error ? 'down' : 'live', d?.error ? undefined : d);
+            lookStyles(c.dataset.id) +
+            renderLook(c.dataset.id, d?.error ? 'down' : 'live', d?.error ? undefined : d);
           const v = c.shadowRoot.querySelector('video');
           if (v) v.addEventListener('loadedmetadata', () => (v.currentTime = 2), { once: true });
         });

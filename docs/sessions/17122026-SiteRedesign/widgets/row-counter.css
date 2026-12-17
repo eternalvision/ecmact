@@ -1,0 +1,148 @@
+.wg-row-counter {
+  --cobalt: #2d43ff;
+  --cobalt-deep: #1b2ad1;
+  --tomato: #ff4b2b;
+  --sun: #ffc61a;
+  --milk: #fff6ea;
+  width: 320px;
+  padding: 22px 22px 24px;
+  border-radius: 42px 38px 46px 40px;
+  background: var(--cobalt);
+  color: var(--milk);
+  font-family: 'Figtree', system-ui, sans-serif;
+  box-shadow:
+    inset 0 6px 10px #ffffff33,
+    inset 0 -10px 18px var(--cobalt-deep),
+    0 18px 34px -16px #1b2ad1aa;
+}
+.wg-row-counter header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.wg-row-counter h4 {
+  margin: 0;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.wg-row-counter header p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  opacity: 0.8;
+}
+.wg-row-counter button:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 4px;
+}
+
+/* undo: a small clay pebble */
+.wg-row-counter .undo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 52% 48% 46% 54% / 56% 50% 50% 44%;
+  background: #4a5cff;
+  color: var(--milk);
+  box-shadow:
+    inset 0 3px 4px #ffffff44,
+    inset 0 -4px 6px #1b2ad1,
+    0 4px 8px -2px #0d178a88;
+}
+.wg-row-counter .undo svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* the big round button: a tomato clay blob */
+.wg-row-counter .tap {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 4px;
+  width: 210px;
+  height: 196px;
+  margin: 18px auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 54% 46% 50% 50% / 48% 52% 48% 52%;
+  background: radial-gradient(circle at 34% 28%, #ff8a6b 0, var(--tomato) 42%, #e33212 100%);
+  color: var(--milk);
+  box-shadow:
+    inset 0 10px 16px #ffffff55,
+    inset 0 -16px 24px #b8250a,
+    0 16px 0 -4px #1b2ad1,
+    0 24px 30px -8px #0d178a99;
+  transition: transform 0.45s cubic-bezier(0.3, 1.8, 0.5, 1);
+  animation: rc-spring 1.1s cubic-bezier(0.3, 1.6, 0.4, 1) both 0.2s;
+}
+.wg-row-counter .tap:active {
+  transform: scale(0.92, 0.88);
+  transition-duration: 0.08s;
+}
+.wg-row-counter .tap b {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 76px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-shadow: 0 3px 0 #b8250a;
+}
+.wg-row-counter .tap small {
+  font-size: 14px;
+  font-weight: 600;
+}
+@keyframes rc-spring {
+  0% {
+    transform: scale(0.6, 0.5);
+  }
+  45% {
+    transform: scale(1.06, 1.1);
+  }
+  70% {
+    transform: scale(0.97, 0.95);
+  }
+}
+
+/* the repeat: six beads, the done ones in sunflower */
+.wg-row-counter .beads {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+.wg-row-counter .beads i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50% 46% 52% 48%;
+  background: #4a5cff;
+  box-shadow:
+    inset 0 3px 3px #ffffff33,
+    inset 0 -3px 4px #1b2ad1;
+}
+.wg-row-counter .beads i.on {
+  background: var(--sun);
+  box-shadow:
+    inset 0 3px 3px #ffffffaa,
+    inset 0 -3px 4px #d99700,
+    0 3px 6px -2px #0d178a88;
+  animation: rc-bead 0.7s cubic-bezier(0.3, 1.8, 0.5, 1) both;
+  animation-delay: calc(0.6s + var(--i) * 70ms);
+}
+@keyframes rc-bead {
+  from {
+    transform: scale(0);
+  }
+}
+.wg-row-counter .next {
+  margin: 12px 0 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-align: center;
+}

@@ -1,0 +1,139 @@
+.wg-link-tree {
+  --lilac: #e9e2ff;
+  --pist: #cdefc4;
+  --peach: #ffd3c0;
+  --sky: #cde4ff;
+  --butter: #ffefb0;
+  --ink: #40345f;
+  --stem: #8fbf8a;
+  width: 330px;
+  margin: 0 auto;
+  padding: 24px 22px 20px;
+  border-radius: 34px;
+  background: var(--lilac);
+  color: var(--ink);
+  font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  box-shadow:
+    inset 6px 6px 14px #ffffffb3,
+    inset -8px -10px 18px #b8a8ec66,
+    14px 18px 34px -12px #6d58b066;
+}
+.wg-link-tree h3 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.wg-link-tree .sub {
+  margin: 4px 0 0;
+  font-size: 15px;
+  opacity: 0.75;
+}
+.wg-link-tree .sprig {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: 130px;
+  margin: 14px -4px 0;
+}
+.wg-link-tree .vine {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.wg-link-tree .vine path {
+  fill: none;
+  stroke: var(--stem);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.wg-link-tree .leaf {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-top: 8px;
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+.wg-link-tree .leaf.low {
+  padding-top: 60px;
+}
+.wg-link-tree .blade {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px 70% 4px 70%;
+  box-shadow:
+    inset 4px 4px 8px #ffffffcc,
+    inset -5px -6px 10px #0000001a,
+    5px 8px 14px -6px #5a4a9480;
+}
+.wg-link-tree .low .blade {
+  border-radius: 70% 4px 70% 4px;
+}
+.wg-link-tree .blade svg {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wg-link-tree .pist .blade {
+  background: var(--pist);
+}
+.wg-link-tree .peach .blade {
+  background: var(--peach);
+}
+.wg-link-tree .sky .blade {
+  background: var(--sky);
+}
+.wg-link-tree .butter .blade {
+  background: var(--butter);
+}
+.wg-link-tree .name {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.wg-link-tree .leaf.low .name {
+  order: -1;
+  position: absolute;
+  top: 34px;
+}
+.wg-link-tree .leaf:hover .blade,
+.wg-link-tree .leaf:focus-visible .blade {
+  animation: lt-hop 0.6s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+.wg-link-tree .leaf:focus-visible .blade {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+@keyframes lt-hop {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  18% {
+    transform: translateY(2px) scale(1.12, 0.86);
+  }
+  45% {
+    transform: translateY(-16px) scale(0.94, 1.08) rotate(-8deg);
+  }
+  72% {
+    transform: translateY(0) scale(1.06, 0.92);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+.wg-link-tree .note {
+  margin: 8px 0 0;
+  font-size: 13px;
+  opacity: 0.7;
+}

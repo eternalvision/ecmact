@@ -1,0 +1,224 @@
+.wg-proof-clock {
+  --dawn: #ffd6bd;
+  --lilac: #e3dafd;
+  --sky: #cfe6ff;
+  --ink: #392a55;
+  --soft: #6e6189;
+  --violet: #6d4cf5;
+  --dough: #fff4e2;
+  width: 340px;
+  padding: 10px;
+  border-radius: 30px;
+  background: linear-gradient(150deg, var(--dawn) 0%, var(--lilac) 55%, var(--sky) 100%);
+  color: var(--ink);
+  font-family: 'Alegreya Sans', 'Gill Sans', sans-serif;
+}
+/* the layered sheet: frosted white over the dawn gradient */
+.wg-proof-clock .plate {
+  padding: 18px 18px 16px;
+  border-radius: 22px;
+  background: #ffffff8c;
+  box-shadow:
+    0 1px 0 #fff inset,
+    0 10px 30px -12px #5a3e9a55;
+  backdrop-filter: blur(6px);
+}
+.wg-proof-clock .top {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 18px;
+  align-items: end;
+}
+
+/* the arch: a back layer, then the window the dough rises in */
+.wg-proof-clock .oven {
+  position: relative;
+  width: 112px;
+  height: 150px;
+}
+.wg-proof-clock .oven .back,
+.wg-proof-clock .oven .win {
+  position: absolute;
+  inset: 0;
+  border-radius: 56px 56px 12px 12px;
+}
+.wg-proof-clock .oven .back {
+  transform: translate(8px, 6px);
+  background: linear-gradient(180deg, #ffd1bb, #ffb594);
+  opacity: 0.7;
+}
+.wg-proof-clock .oven .win {
+  clip-path: inset(0 round 56px 56px 12px 12px);
+  background: linear-gradient(180deg, #e4dbff 0%, #cdbdff 100%);
+  box-shadow: inset 0 0 0 1.5px #ffffffcc;
+}
+.wg-proof-clock .oven .line {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 34%;
+  border-top: 1.5px dashed var(--violet);
+  opacity: 0.55;
+}
+.wg-proof-clock .oven .dough {
+  position: absolute;
+  left: -14%;
+  right: -14%;
+  bottom: -6%;
+  height: 66%;
+  border-radius: 50% 50% 18% 18% / 58% 62% 10% 10%;
+  background:
+    radial-gradient(ellipse 30% 22% at 38% 20%, #ffffffd0, transparent),
+    linear-gradient(180deg, #fff6e6, #ffe2bf);
+  box-shadow:
+    inset 0 -16px 22px -6px #eaa96c,
+    inset 0 0 0 1.5px #f3cf9f,
+    0 -4px 14px #fff3e080;
+  transform-origin: 50% 100%;
+  animation: pc-rise 3.2s cubic-bezier(0.34, 1.15, 0.5, 1) both 0.2s;
+}
+@keyframes pc-rise {
+  from {
+    transform: scale(0.82, 0.5);
+    border-radius: 50% 50% 18% 18% / 30% 30% 10% 10%;
+  }
+}
+
+.wg-proof-clock .time h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+.wg-proof-clock .time b {
+  display: block;
+  margin-top: 6px;
+  font-size: 60px;
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+  background: linear-gradient(180deg, var(--ink), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.wg-proof-clock .time p {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  line-height: 1.25;
+  color: var(--soft);
+}
+.wg-proof-clock .time .at {
+  margin-top: 8px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* the stages: a sequence, so a joined track */
+.wg-proof-clock .stages {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.wg-proof-clock .stages li {
+  position: relative;
+  padding-top: 10px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--soft);
+}
+.wg-proof-clock .stages li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 4px;
+  background: #3a2a5520;
+}
+.wg-proof-clock .stages li.done::before {
+  background: #6d4cf566;
+}
+.wg-proof-clock .stages li.on {
+  color: var(--ink);
+  font-weight: 700;
+}
+.wg-proof-clock .stages li.on::before {
+  background: linear-gradient(90deg, var(--violet) 62%, #6d4cf533 62%);
+}
+
+/* kitchen temperature slider, cool to warm */
+.wg-proof-clock .temp {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: #ffffffb0;
+}
+.wg-proof-clock .tl {
+  font-size: 14px;
+  color: var(--soft);
+}
+.wg-proof-clock .tv {
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.wg-proof-clock input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  background: transparent;
+}
+.wg-proof-clock input[type='range']::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #8fb8ff, #c3a8ff, #ff9f7a);
+}
+.wg-proof-clock input[type='range']::-moz-range-track {
+  height: 6px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #8fb8ff, #c3a8ff, #ff9f7a);
+}
+.wg-proof-clock input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0;
+  box-shadow:
+    0 0 0 4px #6d4cf533,
+    0 3px 8px #392a5540;
+}
+.wg-proof-clock input[type='range']::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0;
+  box-shadow:
+    0 0 0 4px #6d4cf533,
+    0 3px 8px #392a5540;
+}
+.wg-proof-clock input[type='range']:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+.wg-proof-clock .hint {
+  margin: 10px 2px 0;
+  font-size: 13.5px;
+  font-style: italic;
+  color: var(--soft);
+}

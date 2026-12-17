@@ -1,0 +1,174 @@
+.wg-rate-swap {
+  --base: #e6e9ef;
+  --hi: #ffffff;
+  --sh: #b9c1ce;
+  --ink: #1d2330;
+  --mute: #6b7486;
+  --cobalt: #2e5bff;
+  width: 340px;
+  padding: 24px 22px 20px;
+  border-radius: 36px;
+  corner-shape: squircle;
+  background: var(--base);
+  color: var(--ink);
+  font:
+    500 14px/1.35 'Familjen Grotesk',
+    system-ui,
+    sans-serif;
+  box-shadow:
+    -10px -10px 24px var(--hi),
+    12px 14px 28px var(--sh);
+}
+@supports (corner-shape: squircle) {
+  .wg-rate-swap {
+    border-radius: 56px;
+  }
+}
+.wg-rate-swap .lbl {
+  display: block;
+  margin: 0 4px 8px;
+  color: var(--mute);
+  font-size: 13px;
+}
+.wg-rate-swap .field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 20px;
+  corner-shape: squircle;
+  background: var(--base);
+  box-shadow:
+    inset 5px 5px 10px var(--sh),
+    inset -5px -5px 10px var(--hi);
+}
+@supports (corner-shape: squircle) {
+  .wg-rate-swap .field,
+  .wg-rate-swap .cur {
+    border-radius: 30px;
+  }
+}
+.wg-rate-swap .amt {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font:
+    600 26px/1.2 'Familjen Grotesk',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  padding: 4px 0;
+}
+.wg-rate-swap .amt:focus {
+  outline: none;
+}
+.wg-rate-swap .field:focus-within {
+  box-shadow:
+    inset 5px 5px 10px var(--sh),
+    inset -5px -5px 10px var(--hi),
+    0 0 0 2px var(--cobalt);
+}
+.wg-rate-swap .cur {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  padding: 8px 12px 8px 8px;
+  border-radius: 16px;
+  corner-shape: squircle;
+  background: var(--base);
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow:
+    -4px -4px 8px var(--hi),
+    4px 4px 9px var(--sh);
+}
+.wg-rate-swap .cur i {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--base);
+  font-style: normal;
+  font-size: 12px;
+}
+.wg-rate-swap .mid {
+  display: flex;
+  justify-content: center;
+  margin: 14px 0 6px;
+}
+.wg-rate-swap .swap {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 0;
+  border-radius: 20px;
+  corner-shape: squircle;
+  background: var(--base);
+  color: var(--cobalt);
+  box-shadow:
+    -6px -6px 12px var(--hi),
+    7px 7px 14px var(--sh);
+  transition:
+    box-shadow 0.15s ease,
+    transform 0.25s ease;
+}
+@supports (corner-shape: squircle) {
+  .wg-rate-swap .swap {
+    border-radius: 29px;
+  }
+}
+.wg-rate-swap .swap:active {
+  box-shadow:
+    inset 4px 4px 8px var(--sh),
+    inset -4px -4px 8px var(--hi);
+}
+.wg-rate-swap .swap:hover svg {
+  transform: rotate(180deg);
+}
+.wg-rate-swap .swap svg {
+  transition: transform 0.35s ease;
+}
+.wg-rate-swap button:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+}
+.wg-rate-swap .res {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 8px 0 4px;
+}
+.wg-rate-swap .sum {
+  font:
+    700 42px/1.1 'Familjen Grotesk',
+    sans-serif;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.wg-rate-swap .sum .d {
+  display: inline-block;
+  animation: rs-roll 0.55s calc(var(--i) * 70ms + 0.2s) cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+}
+.wg-rate-swap .sum .p {
+  color: var(--mute);
+}
+@keyframes rs-roll {
+  from {
+    transform: translateY(0.45em) rotateX(70deg);
+    opacity: 0;
+  }
+}
+.wg-rate-swap .rate {
+  margin: 16px 4px 0;
+  color: var(--mute);
+  font-size: 13px;
+}

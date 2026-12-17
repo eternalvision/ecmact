@@ -1,0 +1,173 @@
+.wg-market-chart {
+  --ink: #e8edff;
+  --mute: #8791b8;
+  --ice: #8ee3ff;
+  --rose: #ff8fa3;
+  position: relative;
+  width: 340px;
+  padding: 0;
+  border-radius: 12px;
+  background:
+    radial-gradient(160px 120px at 12% 8%, #2b3fd6aa, transparent 70%),
+    radial-gradient(180px 140px at 95% 70%, #0fa3b188, transparent 70%), #070c1f;
+  color: var(--ink);
+  font:
+    500 14px/1.35 'Barlow',
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.wg-market-chart .glass {
+  border-radius: 12px;
+  padding: 18px 20px 18px;
+  background: linear-gradient(180deg, #a0b4ff14, #a0b4ff08);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid #c8d4ff22;
+  box-shadow:
+    inset 0 1px 0 #ffffff18,
+    0 24px 48px -24px #000c;
+}
+.wg-market-chart .top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.wg-market-chart .pair {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.wg-market-chart .pair em {
+  display: block;
+  font:
+    500 12px/1.2 'Barlow Semi Condensed',
+    sans-serif;
+  font-style: normal;
+  letter-spacing: 0.06em;
+  color: var(--mute);
+}
+.wg-market-chart .coin {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #f7931a;
+  color: #1a1206;
+  font-weight: 600;
+  font-size: 16px;
+}
+.wg-market-chart .chg {
+  padding: 4px 9px;
+  border-radius: 8px;
+  font:
+    600 13px/1 'Barlow Semi Condensed',
+    sans-serif;
+}
+.wg-market-chart .chg.up {
+  color: var(--ice);
+  background: #8ee3ff1a;
+}
+.wg-market-chart .chg.dn {
+  color: var(--rose);
+  background: #ff8fa31a;
+}
+.wg-market-chart .px {
+  margin-top: 14px;
+  font:
+    500 38px/1 'Barlow Semi Condensed',
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+.wg-market-chart .plot {
+  display: block;
+  width: calc(100% + 38px);
+  height: auto;
+  margin: 6px -19px 0;
+}
+.wg-market-chart .open {
+  stroke: #c8d4ff40;
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+}
+.wg-market-chart .line {
+  fill: none;
+  stroke: var(--ice);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px #8ee3ff88);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: mc-draw 1.6s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+.wg-market-chart .area {
+  animation: mc-fade 1.6s ease both;
+}
+.wg-market-chart .pen {
+  fill: #fff;
+  animation: mc-fade 0.4s 1.5s ease both;
+}
+.wg-market-chart .halo {
+  fill: #8ee3ff33;
+  animation: mc-fade 0.4s 1.5s ease both;
+}
+@keyframes mc-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes mc-fade {
+  from {
+    opacity: 0;
+  }
+}
+.wg-market-chart .range {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-top: 6px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #00000040;
+  border: 1px solid #c8d4ff14;
+}
+.wg-market-chart .range button {
+  border: 0;
+  border-radius: 7px;
+  padding: 7px 0;
+  background: none;
+  color: var(--mute);
+  font:
+    600 13px/1 'Barlow Semi Condensed',
+    sans-serif;
+  letter-spacing: 0.04em;
+}
+.wg-market-chart .range button[aria-pressed='true'] {
+  background: #c8d4ff1f;
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 #ffffff1c;
+}
+.wg-market-chart .range button:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 1px;
+}
+.wg-market-chart .foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-size: 13px;
+}
+.wg-market-chart .src {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--mute);
+}
+.wg-market-chart .flag {
+  color: var(--mute);
+}
+.wg-market-chart .down {
+  color: var(--ink);
+}
