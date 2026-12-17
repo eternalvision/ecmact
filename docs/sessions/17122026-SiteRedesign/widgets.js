@@ -57,7 +57,7 @@ window.linkFonts = () => {
   document.head.append(l);
 };
 // each look's own script
-TAGS.forEach((t) => document.write(`<script src="widgets/${t}.js?v=${V}"><\/script>`));
+TAGS.forEach((t) => document.write(`<script src="widgets/${t}.js?v=${V}"><${'/'}script>`));
 
 // the live column: real requests, as the widgets make them
 window.loadLive = async () => {
