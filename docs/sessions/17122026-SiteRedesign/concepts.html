@@ -1530,10 +1530,14 @@ tags.<span class="f">output</span>(ev) <span class="c">// updates alone</span></
         cast.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
       });
       const words = document.querySelector('#a-words p');
-      words.innerHTML = words.textContent
-        .split(' ')
-        .map((w) => `<span${/^(Only|reads|Nothing)/.test(w) ? ' class="hot"' : ''}>${w}</span> `)
-        .join('');
+      words.replaceChildren(
+        ...words.textContent.split(' ').flatMap((w) => {
+          const s = document.createElement('span');
+          s.textContent = w;
+          if (/^(Only|reads|Nothing)/.test(w)) s.className = 'hot';
+          return [s, ' '];
+        }),
+      );
       const progress = (el) => {
         const r = el.getBoundingClientRect();
         return Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.9)));
