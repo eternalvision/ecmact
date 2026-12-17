@@ -660,3 +660,71 @@ describe('licence (F04)', () => {
     expect(guide).toContain('1.800');
   });
 });
+
+describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
+  /**
+   * Reads the body of the first rule whose selector is exactly the given one.
+   *
+   * @param selector - The selector.
+   * @returns The body, or an empty string.
+   */
+  const body = (selector: string) => {
+    const escaped = selector.replace(/[.[\]()*+?^$|\\]/g, '\\$&');
+    return new RegExp(`(?:^|\\})\\s*${escaped}\\s*\\{([^{}]*)\\}`).exec(sheetText)?.[1] ?? '';
+  };
+
+  it('draws the bar as the rounded panel of W01 and W07', () => {
+    const bar = body('.bar');
+    expect(bar).toContain('border-radius: 18px');
+    expect(bar).toContain('background: var(--panel)');
+    expect(bar).toContain('border: 1px solid var(--line)');
+  });
+
+  it('moves the links and both controls into the menu below 860 px (C02)', () => {
+    const block = /@media \(max-width: 860px\) \{([\s\S]*?)\n\}\n/.exec(sheetText)?.[1] ?? '';
+    expect(block).toMatch(/\.menu \{\s*display: inline-grid;/);
+    expect(block).toMatch(/\.nav \{[^}]*display: none;[^}]*position: absolute;/);
+    expect(block).toMatch(/\.nav\[data-open='true'\] \{\s*display: grid;/);
+    expect(body('.menu')).toContain('display: none');
+  });
+
+  it('keeps every control at least 24 px by 24 px (A03)', () => {
+    const ib = body('.ib');
+    expect(Number(/min-width: (\d+)px/.exec(ib)?.[1])).toBeGreaterThanOrEqual(24);
+    expect(Number(/height: (\d+)px/.exec(ib)?.[1])).toBeGreaterThanOrEqual(24);
+  });
+
+  it('has pills, solid and ghost, and no square button of the old look (C03)', () => {
+    expect(body('.pill')).toContain('border-radius: 999px');
+    expect(body('.pill.solid')).toContain('background: var(--bronze)');
+    expect(body('.pill.solid:hover')).toContain('background: var(--bronze-hover)');
+    expect(body('.pill.ghost')).toContain('border-color: var(--line)');
+    expect(sheetText).not.toMatch(/\.button\b/);
+  });
+
+  it('marks the focus on the controls with the focus token, not by removing the outline (A02)', () => {
+    expect(body(':focus-visible')).toContain('outline: 2px solid var(--focus)');
+    expect(sheetText).not.toMatch(/outline:\s*(none|0)/);
+  });
+
+  it('draws the mark of the current section and the icon of the menu button', () => {
+    expect(body(".nav > a[data-current='true']")).toBeDefined();
+    expect(sheetText).toMatch(
+      /\.nav > a\[aria-current='page'\],\s*\.nav > a\[data-current='true'\] \{[^}]*inset 0 -2px 0 var\(--bronze\)/,
+    );
+    expect(sheetText).toMatch(
+      /\.menu\[aria-expanded='false'\] \.icon-menu,\s*\.menu\[aria-expanded='true'\] \.icon-close \{\s*display: block;/,
+    );
+    expect(body('.menu svg')).toContain('display: none');
+  });
+
+  it('keeps the bar in an opaque band, so the page does not show around it', () => {
+    expect(body('.site-header')).toContain('background: var(--ink)');
+  });
+
+  it('draws the footer as the panel with a line above (W08)', () => {
+    const footer = body('.site-footer');
+    expect(footer).toContain('background: var(--panel)');
+    expect(footer).toContain('border-top: 1px solid var(--line)');
+  });
+});

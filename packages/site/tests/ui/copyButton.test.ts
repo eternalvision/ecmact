@@ -42,6 +42,28 @@ describe('copyButton', () => {
   });
 });
 
+describe('copyButton, a refused clipboard (C03, AC-05)', () => {
+  it('says so in text and to assistive technology, and throws nothing', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('navigator', {
+      clipboard: {
+        writeText: async () => {
+          throw new Error('denied');
+        },
+      },
+    });
+    document.execCommand = vi.fn(() => false);
+    const button = copyButton('x', 'c');
+    document.body.append(button);
+    button.click();
+    await vi.advanceTimersByTimeAsync(20);
+    expect(button.textContent).toBe('Failed');
+    expect(document.querySelector('.sr-status')?.textContent).toBe('Failed');
+    await vi.advanceTimersByTimeAsync(1500);
+    expect(button.textContent).toBe('Copy');
+  });
+});
+
 describe('copyButton accessibility', () => {
   it('has a name that tells what it copies, or the general name without one', () => {
     expect(copyButton('x', 'c', 'main.ts').getAttribute('aria-label')).toBe(

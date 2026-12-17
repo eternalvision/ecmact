@@ -69,6 +69,7 @@ export const translation: string[] = [
   "Тестируйте виджет через страницу: `document.createElement('price-widget')`, `setAttribute`, `document.body.append(element)` и `element.shadowRoot`, как это делает `src/widget.test.ts` шаблона widget.",
   'Эмуляторы DOM не покрывают всё поведение браузеров: фокусу, формам через Shadow DOM и `ElementInternals` нужен настоящий браузер. Воспроизводите такие проблемы в Chromium, Firefox или Safari.',
   'Тесты самого ECMact запускаются через Playwright в headless-режиме в Chromium, Firefox и WebKit. В CI Chromium и Firefox работают на `ubuntu-latest`, а WebKit - на `macos-latest`, с версиями движков из закреплённой версии Playwright.',
+  'Тесты ECMact покрывают 100% библиотеки и сайта, и `npm test` падает при меньшем покрытии.',
   'Сборка',
   'Подойдёт любой сборщик, потому что библиотека - обычные ES-модули. Vite не требует ничего, кроме настроек по умолчанию. Библиотека не транспилируется ниже целевой версии Vite по умолчанию, поэтому использует современный синтаксис, например поля классов и приватные `#fields`.',
   'В проекте widget `npm run build` ещё записывает встраиваемый скрипт в `dist/widget/price-widget.js`, а `npm run build:widget` записывает только его.',

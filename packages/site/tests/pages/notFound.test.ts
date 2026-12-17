@@ -1,7 +1,11 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { mount } from 'ecmact';
 import { afterEach, describe, expect, it } from 'vitest';
 import { disposeRouters, makeRouter, resetLocale, useLocale } from '@tests/helpers';
 import { notFound } from '@site/pages/notFound';
+import { Footer } from '@site/ui/footer';
+import { Header } from '@site/ui/header';
 
 afterEach(() => {
   disposeRouters();
@@ -16,6 +20,21 @@ describe('notFound', () => {
     expect([...page.querySelectorAll('a')].map((a) => a.textContent)).toEqual([
       'Back to the home page',
       'Read the docs',
+    ]);
+  });
+});
+
+describe('notFound, the sheet (W07)', () => {
+  it('shows the decorative 404 above the heading, and the pills solid then ghost', () => {
+    const page = notFound(makeRouter('/nope'));
+    const code = page.querySelector('.nf-code');
+    expect(code?.textContent).toBe('404');
+    expect(code?.getAttribute('aria-hidden')).toBe('true');
+    expect(page.className).toContain('nf');
+    expect(page.querySelector('.nf-code + h1')).not.toBeNull();
+    expect([...page.querySelectorAll('a')].map((a) => a.className)).toEqual([
+      'pill solid',
+      'pill ghost',
     ]);
   });
 });
@@ -41,5 +60,42 @@ describe('notFound in Russian', () => {
       'Читать документацию',
     ]);
     await resetLocale();
+  });
+});
+
+describe('the calm views (M06)', () => {
+  const root = resolve(import.meta.dirname, '../..');
+  const views = ['src/pages/notFound.ts'];
+  const sheet = readFileSync(resolve(root, 'src/styles/site.css'), 'utf8').replace(
+    /\/\*[\s\S]*?\*\//g,
+    '',
+  );
+
+  it.each(views)('%s has no animation and no scroll listener', (view) => {
+    const source = readFileSync(resolve(root, view), 'utf8');
+    expect(source).not.toMatch(/animation|keyframes|requestAnimationFrame|IntersectionObserver/i);
+    expect(source).not.toMatch(/['"]scroll['"]|onscroll|scrollend/i);
+  });
+
+  it('has no animation, and no transition over 200 ms, in any rule of the page, the bar or the footer', () => {
+    const router = makeRouter('/nope');
+    const page = notFound(router);
+    document.body.append(Header(router), page, Footer(router));
+    const classes = new Set(
+      [...document.body.querySelectorAll('[class]')].flatMap((element) => [...element.classList]),
+    );
+    classes.add('nf');
+    const rules = [...sheet.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((match) =>
+      [...classes].some((name) => new RegExp(`\\.${name}(?![\\w-])`).test(match[1]!)),
+    );
+    expect(rules.length).toBeGreaterThan(20);
+    rules.forEach((match) => {
+      expect(match[2], match[1]).not.toMatch(/animation/);
+      [...match[2]!.matchAll(/transition:[^;]*/g)].forEach((transition) =>
+        [...transition[0].matchAll(/([\d.]+)(m?s)/g)].forEach((time) =>
+          expect(Number(time[1]) * (time[2] === 's' ? 1000 : 1), match[1]).toBeLessThanOrEqual(200),
+        ),
+      );
+    });
   });
 });

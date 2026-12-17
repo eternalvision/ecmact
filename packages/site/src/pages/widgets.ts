@@ -112,7 +112,7 @@ export const widgetsPage = () => {
           div(h2(copy.title), p({ class: 'muted' }, copy.text)),
           a(
             {
-              class: 'button ghost',
+              class: 'pill ghost',
               href: address,
               target: '_blank',
               rel: 'noreferrer',

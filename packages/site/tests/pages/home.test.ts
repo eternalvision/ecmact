@@ -41,7 +41,7 @@ describe('home', () => {
     expect(page.querySelector('.install code')?.textContent).toContain('npm create ecmact@latest');
     const actions = [...page.querySelectorAll('.hero .actions a')];
     expect(actions.map((a) => a.textContent)).toEqual(['Get started', 'GitHub']);
-    expect(actions[0]!.className).toBe('button');
+    expect(actions[0]!.className).toBe('pill solid');
     expect(actions[1]!.className).toBe('');
     expect(page.querySelectorAll('.badges a')).toHaveLength(4);
   });
@@ -58,7 +58,7 @@ describe('home', () => {
       'Embed the result',
     ]);
     expect(flow.querySelectorAll('a')).toHaveLength(2);
-    expect(flow.querySelectorAll('.button')).toHaveLength(0);
+    expect(flow.querySelectorAll('.pill')).toHaveLength(0);
     const [examples, widget] = [...flow.querySelectorAll<HTMLAnchorElement>('a')];
     widget!.click();
     expect(router.location.value.path).toBe('/docs/widgets');
