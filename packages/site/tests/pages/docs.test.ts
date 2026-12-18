@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { mount } from 'ecmact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { docs, docsFor, findDoc } from '@site/content/docs/index';
@@ -5,6 +7,8 @@ import { findDemo } from '@site/demos/index';
 import { docsPage } from '@site/pages/docs';
 import { disposeRouters, makeRouter, resetLocale, useLocale } from '@tests/helpers';
 import { baseline } from '@tests/pages/docAnchors';
+import { topicsWide } from '@site/ui/sidebar';
+import { sectionsWide } from '@site/ui/toc';
 
 afterEach(() => {
   vi.useRealTimers();
@@ -236,5 +240,108 @@ describe('the addresses of the Russian headings in English', () => {
     mount(document.body, page);
     const english = [...page.querySelectorAll('article > h2')];
     expect(page.querySelector('#section-2')?.closest('h2')).toBe(english[1]);
+  });
+});
+
+describe('the skip link to the sections', () => {
+  it('opens the closed list of sections, so the next Tab reaches its links', () => {
+    vi.stubGlobal('matchMedia', () => ({
+      matches: false,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    }));
+    const { page } = open('routing');
+    const box = page.querySelector<HTMLDetailsElement>('.toc-box')!;
+    expect(box.open).toBe(false);
+    page.querySelector<HTMLElement>('#docs-toc')!.focus();
+    expect(box.open).toBe(true);
+    vi.unstubAllGlobals();
+  });
+});
+
+describe('the layout of a guide (G01 to G05, G09)', () => {
+  const root = resolve(import.meta.dirname, '../..');
+  const sheet = readFileSync(resolve(root, 'src/styles/site.css'), 'utf8').replace(
+    /\/\*[\s\S]*?\*\//g,
+    '',
+  );
+  /**
+   * Reads the declarations of the first rule with this exact selector.
+   *
+   * @param selector - The selector.
+   * @returns The text between the braces.
+   */
+  const rule = (selector: string) =>
+    sheet.match(
+      new RegExp(`(?:^|\\n)${selector.replace(/[.[\]()>]/g, '\\$&')} \\{([^}]*)\\}`),
+    )?.[1] ?? '';
+
+  it('has three columns of 15rem, 43rem and 13rem with a 40px gap (G01)', () => {
+    const docs = rule('.docs');
+    expect(docs).toContain('grid-template-columns: 15rem minmax(0, 43rem) 13rem');
+    expect(docs).toContain('gap: 40px');
+  });
+
+  it('marks the current topic with a tint and a 2px bar, and a section with a bronze line (G02, G03)', () => {
+    const topic = rule(".sidebar a[aria-current='page']");
+    expect(topic).toContain('color-mix(in srgb, var(--bronze) 16%, transparent)');
+    expect(topic).toContain('inset 2px 0 0 var(--bronze)');
+    expect(rule(".toc a[aria-current='location']")).toContain('border-left-color: var(--bronze)');
+  });
+
+  it('sets the type of G04', () => {
+    expect(rule('.prose > h1')).toContain('font-size: 2.4rem');
+    expect(rule('.prose .lead')).toContain('font-size: 1.15rem');
+    expect(rule('.prose .lead')).toContain('color: var(--muted)');
+    expect(rule('.prose > h2')).toContain('font-size: 1.35rem');
+    expect(rule('.prose')).toContain('font-size: 1rem');
+    expect(rule('.prose')).toContain('line-height: 1.6');
+    expect(rule('code')).toContain('background: var(--panel-2)');
+  });
+
+  it('moves the sections at 1099px and folds the topics at 860px (G05)', () => {
+    expect(sheet).toMatch(
+      /@media \(max-width: 1099px\) \{\s*\.docs \{\s*grid-template-columns: 13rem/,
+    );
+    expect(sheet).toMatch(
+      /@media \(max-width: 860px\) \{\s*\.docs \{\s*grid-template-columns: minmax\(0, 1fr\)/,
+    );
+  });
+
+  it('uses in the script the exact complement of the breakpoints of the stylesheet', () => {
+    expect(topicsWide).toBe('(width > 860px)');
+    expect(sectionsWide).toBe('(width > 1099px)');
+    expect(sheet).toContain('@media (max-width: 860px) {\n  .docs {');
+    expect(sheet).toContain('@media (max-width: 1099px) {\n  .docs {');
+  });
+
+  it('leaves the sections after the article in the layout, as they are in the page (G05)', () => {
+    const narrow = sheet.slice(
+      sheet.indexOf('@media (max-width: 1099px)'),
+      sheet.indexOf('@media (max-width: 860px) {\n  .docs'),
+    );
+    expect(narrow).not.toMatch(/\.toc \{[^}]*grid-row/);
+    expect(narrow).not.toMatch(/\.docs > article \{[^}]*grid-row/);
+    expect(sheet).toContain('.toc {\n  font-size: 0.8125rem;');
+  });
+
+  it('paints callouts in patina and bronze (G09)', () => {
+    expect(rule('.callout')).toContain('var(--patina)');
+    expect(rule('.callout-warning')).toContain('var(--bronze)');
+    expect(rule('.callout-warning strong')).toContain('var(--bronze)');
+  });
+
+  it('is a calm view: only the table of contents watches the scroll, and no guide file animates (M06)', () => {
+    ['src/pages/docs.ts', 'src/ui/sidebar.ts', 'src/ui/toc.ts'].forEach((file) => {
+      const source = readFileSync(resolve(root, file), 'utf8');
+      expect(source).not.toMatch(
+        /animation|keyframes|requestAnimationFrame|addEventListener\('scroll'/,
+      );
+    });
+    ['src/pages/docs.ts', 'src/ui/sidebar.ts'].forEach((file) => {
+      expect(readFileSync(resolve(root, file), 'utf8')).not.toContain('IntersectionObserver');
+    });
+    const guide = sheet.slice(sheet.indexOf('.docs {'), sheet.indexOf('.page-simple {'));
+    expect(guide).not.toMatch(/animation|transition|@keyframes/);
   });
 });
