@@ -92,7 +92,7 @@ for (const row of record.rows) {
   const taken = new Set();
   for (const [id, entry] of merged) {
     const [url] = id.split('|');
-    const stretch = entry.stretch === '' ? '' : `-w${entry.stretch}`;
+    const stretch = entry.stretch === '' ? '' : `-w${entry.stretch.replace('.', '-')}`;
     const low = Math.min(...entry.weights);
     const high = Math.max(...entry.weights);
     const weight = low === high ? String(low) : `${low} ${high}`;
@@ -129,6 +129,8 @@ export interface FontFile {
   weight: string;
   /** The style of the file. */
   style: 'normal' | 'italic';
+  /** The width of the file as a percentage, for a family whose width is pinned, such as \`112.5%\`. */
+  stretch?: string;
   /** The \`unicode-range\` of the subset, as the source of the file gives it. */
   range: string;
 }
