@@ -222,6 +222,18 @@ describe('home', () => {
     });
   });
 
+  it('shows the text of a badge in place of its picture when the service does not answer (H13)', () => {
+    const { page } = build();
+    const link = page.querySelector<HTMLAnchorElement>('.badges a')!;
+    const picture = link.querySelector('img')!;
+    const fallback = link.querySelector<HTMLElement>('.badge-text')!;
+    expect(fallback.hidden).toBe(true);
+    expect(fallback.textContent).toBe('npm version');
+    picture.dispatchEvent(new Event('error'));
+    expect(picture.hidden).toBe(true);
+    expect(fallback.hidden).toBe(false);
+  });
+
   it('asks no origin but the one of the badges (PL22), and names the dropped blocks nowhere', () => {
     const file = readFileSync(resolve(import.meta.dirname, '../../src/pages/home.ts')).toString();
     const origins = new Set([...file.matchAll(/https?:\/\/[^/'"`\s]+/g)].map((match) => match[0]));

@@ -143,26 +143,34 @@ const widgetFan = (router: Router) =>
   );
 
 /**
+ * One badge: the picture over its own text, with a fixed size and lazy loading. When the service does not
+ * answer, the picture is hidden and the text takes its place, so the badge is never an empty box.
+ *
+ * @param badge - The picture, its width, the text and where it leads.
+ * @returns The link.
+ */
+const badge = ([src, width, alt, href]: (typeof badges)[number]) => {
+  const fallback = span({ class: 'badge-text', hidden: true }, alt);
+  const picture = img({ src, alt, width, height: 20, loading: 'lazy', decoding: 'async' });
+  picture.addEventListener('error', () => {
+    picture.hidden = true;
+    fallback.hidden = false;
+  });
+  return a(
+    { href, target: '_blank', rel: 'noreferrer', style: { width: `${width}px`, height: '20px' } },
+    picture,
+    fallback,
+  );
+};
+
+/**
  * The badges of the project, each with its text, a fixed size and lazy loading, so that a service that does not
  * answer leaves the text and moves nothing.
  *
  * @returns The element.
  */
 const badgeRow = () =>
-  div(
-    { class: 'badges', role: 'group', 'aria-label': m().badgesLabel },
-    badges.map(([src, width, alt, href]) =>
-      a(
-        {
-          href,
-          target: '_blank',
-          rel: 'noreferrer',
-          style: { width: `${width}px`, height: '20px' },
-        },
-        img({ src, alt, width, height: 20, loading: 'lazy', decoding: 'async' }),
-      ),
-    ),
-  );
+  div({ class: 'badges', role: 'group', 'aria-label': m().badgesLabel }, badges.map(badge));
 
 /**
  * The closing call: start a project, with the install command, the guide, the starter and the badges.

@@ -195,6 +195,14 @@ for (const [name, engine] of [
             () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
           );
           check(`${here} no sideways overflow at 375`, wide <= 0, String(wide));
+          for (const mid of [861, 880, 900, 920, 960]) {
+            await page.setViewportSize({ width: mid, height: 760 });
+            const over = await page.evaluate(
+              () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+            );
+            check(`${here} no sideways overflow at ${mid}`, over <= 0, String(over));
+          }
+          await page.setViewportSize({ width: 375, height: 760 });
           const card = await page.evaluate(() => {
             const el = document.querySelector('.float');
             return getComputedStyle(el).transform;
@@ -293,6 +301,20 @@ for (const [name, engine] of [
           `${JSON.stringify(boxes)} ${JSON.stringify(after)}`,
         );
         check(`${here} no page error with the service refused`, refusedErrors.length === 0);
+        const texts = await refused.evaluate(() =>
+          [...document.querySelectorAll('.badges a')].map((link) => {
+            const t = link.querySelector('.badge-text');
+            const r = t.getBoundingClientRect();
+            const ok =
+              !t.hidden && r.width > 20 && r.height >= 14 && t.scrollHeight <= t.clientHeight + 1;
+            return [t.textContent, ok, link.querySelector('img').hidden];
+          }),
+        );
+        check(
+          `${here} each refused badge shows its text on one line`,
+          texts.length === 4 && texts.every(([, ok, hidden]) => ok && hidden),
+          JSON.stringify(texts),
+        );
         await refused.close();
 
         // The menu at 360 px lies over the panel and has the dark set (A07).

@@ -810,8 +810,9 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
 
   it('opens the fan from the middle card on a wide screen and lays it as a snap row below 860 px (H05, H09)', () => {
     expect(body('.cd')).toContain(
-      'transform: rotate(calc(var(--i) * 7deg)) translateX(calc(var(--i) * 128px))',
+      'transform: rotate(calc(var(--i) * 7deg)) translateX(calc(var(--i) * min(128px, 11vw)))',
     );
+    expect(body('.fan')).toContain('overflow-x: clip');
     const block = /@media \(max-width: 860px\) \{([\s\S]*?)\n\}\n/.exec(sheetText)?.[1] ?? '';
     expect(block).toMatch(/\.cards \{[^}]*overflow-x: auto;[^}]*scroll-snap-type: x mandatory;/);
     expect(block).toMatch(/\.cd \{[^}]*position: static;[^}]*transform: none;/);

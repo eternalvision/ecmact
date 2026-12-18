@@ -22,5 +22,8 @@ English and Russian, dark and light, 1280 and 360 px: the bar lies inside the ca
 - The lights are three static blobs in the lower part of the panel with a mask that fades them out above the code card, so no text without a background of its own stands on them (A01). The drift, the pause control and the pointer light are US3.2 and US3.3.
 - The cards of the fan are plain cards with the tag, laid open as W03; their drawings are US3.2. A later card covers the right of the one before it, as the sheet draws; the rule that a covered card is not a target of its own is US3.2 AC-07.
 - The Russian H1 is written "Реактивный UI прямо на DOM" as section 7.4 proposes; the English H1 drops the full stop of today.
-- `demos/estimate.ts` keeps `markup`, `markupName` and `entryPath`: no page reads them now, but `estimate.test.ts` checks with them that the source runs in a starter.
+- The Russian card keeps `Add an hour` in the source and on the button (W16 shows `Добавить час`): the source is the one of `demos/estimate.ts` (H03), and the guides keep code in English.
+- `--cast-glow` and `--cast-light` are declared ahead of use: the CSS lights use `deep`, `mid` and `vein`; the shader of US3.3 reads the other two.
+- The fan steps by `min(128px, 11vw)` and `.fan` clips sideways, so there is no sideways scroll between 861 and 960 px (found by review; checked at 861, 880, 900, 920, 960). A refused badge shows its text on one line (the script asserts it in three engines). The unused `icon` helper of `lib/dom.ts` is gone.
+- Exception to AC-04: `demos/estimate.ts` keeps `markup`, `markupName` and `entryPath`: no page reads them now, but `estimate.test.ts` checks with them that the source runs in a starter.
 - `external.widget` has no reader on the home page any more; it stays for the header test and the gallery.

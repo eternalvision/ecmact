@@ -624,6 +624,7 @@ pre code {
 
 .fan {
   padding: 20px 0 60px;
+  overflow-x: clip;
   text-align: center;
 }
 
@@ -660,7 +661,7 @@ pre code {
   text-align: left;
   text-decoration: none;
   transform-origin: 50% 140%;
-  transform: rotate(calc(var(--i) * 7deg)) translateX(calc(var(--i) * 128px));
+  transform: rotate(calc(var(--i) * 7deg)) translateX(calc(var(--i) * min(128px, 11vw)));
   box-shadow: 0 24px 50px -24px var(--cast-ink);
 }
 
@@ -699,7 +700,23 @@ pre code {
 .badges a {
   display: block;
   overflow: hidden;
-  line-height: 0;
+}
+
+.badge-text {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted);
+}
+
+.badge-text[hidden] {
+  display: none;
 }
 
 .badges img {
@@ -1425,7 +1442,7 @@ tr:last-child td {
     display: flex;
     gap: 12px;
     height: auto;
-    padding: 0 20px 8px;
+    padding: 8px 20px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
   }
