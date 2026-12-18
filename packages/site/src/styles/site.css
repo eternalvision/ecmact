@@ -1286,6 +1286,7 @@ tr:last-child td {
 .page-simple {
   padding: 3rem 0 4rem;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.4rem;
 }
 
@@ -1527,6 +1528,167 @@ tr:last-child td {
   }
 }
 
+/* The starter dialog and the page of /starter-preview (W14): calm, with no animation of its own. */
+.starter-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(68rem, 100% - 48px);
+  height: calc(100% - 120px);
+  max-width: none;
+  max-height: none;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 40px 100px -30px color-mix(in srgb, var(--text) 20%, transparent);
+  overflow: hidden;
+}
+
+.starter-dialog[open] {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.starter-dialog::backdrop {
+  background: color-mix(in srgb, var(--ink) 70%, transparent);
+  backdrop-filter: blur(3px);
+}
+
+body:has(.starter-dialog[open]) {
+  overflow: hidden;
+}
+
+.starter-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px 12px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.starter-head h2 {
+  margin: 0 auto 0 0;
+  font-size: 16px;
+}
+
+.starter-out,
+.starter-close {
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.starter-body {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  background: var(--ink);
+}
+
+.starter-body iframe {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  color-scheme: light dark;
+  background: transparent;
+}
+
+:root[data-theme='dark'] .starter-body iframe {
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] .starter-body iframe {
+  color-scheme: light;
+}
+
+.starter-status,
+.starter-failed {
+  display: none;
+  grid-area: 1 / 1;
+  justify-items: center;
+  gap: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.starter-failed {
+  max-width: 34ch;
+}
+
+.starter-failed h3 {
+  margin: 0;
+  color: var(--text);
+}
+
+.starter-failed p {
+  margin: 0;
+}
+
+[data-state='loading'] .starter-status {
+  display: grid;
+}
+
+[data-state='failed'] .starter-failed {
+  display: grid;
+}
+
+[data-state='failed'] .starter-body iframe {
+  visibility: hidden;
+}
+
+.starter-ring {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid var(--line);
+  border-top-color: var(--bronze);
+}
+
+.preview-page {
+  padding: 40px 0 60px;
+}
+
+.preview-page h1 {
+  margin: 0 0 6px;
+  font-size: 40px;
+  letter-spacing: -0.035em;
+}
+
+.preview-page p {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+.preview-page .frame-box {
+  height: 520px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .starter-dialog {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+  .starter-head {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .preview-page h1 {
+    font-size: 30px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1536,40 +1698,109 @@ tr:last-child td {
   }
 }
 
+.widgets-page > h2,
+.embed h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+}
+
+/* The reference of a widget: its tag, what it is, then its table (W10). */
+.widget-reference {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1.4rem;
+}
+
+.widget-reference table {
+  font-size: 0.84rem;
+}
+
+.widget-reference td code {
+  white-space: nowrap;
+}
+
+/* A host page is a card: its head holds the title, the tags of its widgets and the pill, and the frame fills the rest (W10). */
 .host {
-  margin: 2.2rem 0;
+  margin: 0.6rem 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+  overflow: hidden;
 }
 
 .host-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 0.8rem 1.5rem;
-  margin-bottom: 0.8rem;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
 }
 
 .host-head > div {
   flex: 1 1 24rem;
   min-width: 0;
+  display: grid;
+  gap: 0.35rem;
 }
 
 .host-head h2 {
-  margin: 0 0 0.3rem;
+  font-size: 1.0625rem;
+  letter-spacing: -0.02em;
 }
 
 .host-head p {
   margin: 0;
+  font-size: 0.84rem;
+}
+
+.host-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
+}
+
+.host-tags code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.pill.sm {
+  padding: 7px 14px;
+  font-size: 13.5px;
 }
 
 .host-frame {
   display: block;
   width: 100%;
   height: 44rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border: 0;
   color-scheme: light;
   background: Canvas;
+}
+
+/* The embed snippet sits beside its heading and lead, one under the other on a narrow screen. */
+.embed {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 20px;
+  align-items: start;
+  margin: 1.2rem 0;
+}
+
+.embed > div {
+  display: grid;
+  gap: 0.5rem;
+}
+
+@media (max-width: 760px) {
+  .embed {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 640px) {

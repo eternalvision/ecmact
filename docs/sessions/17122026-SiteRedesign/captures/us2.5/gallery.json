@@ -1,0 +1,50 @@
+{
+  "chromium-dark-360-overflow": 0,
+  "chromium-dark-1280-overflow": 0,
+  "chromium-dark-360-ru-overflow": 0,
+  "chromium-dark-1280-ru-overflow": 0,
+  "chromium-light-360-overflow": 0,
+  "chromium-light-1280-overflow": 0,
+  "chromium-light-360-ru-overflow": 0,
+  "chromium-light-1280-ru-overflow": 0,
+  "chromium-frames-price-calculator": [1545, 1235, 2082, 1553],
+  "chromium-hash-price-calculator": 92,
+  "chromium-frames-print-quote": [1545, 1235, 2082, 1553],
+  "chromium-hash-print-quote": 92,
+  "chromium-hash-none": {
+    "scrollY": 0,
+    "errors": []
+  },
+  "firefox-dark-360-overflow": 0,
+  "firefox-dark-1280-overflow": 0,
+  "firefox-dark-360-ru-overflow": 0,
+  "firefox-dark-1280-ru-overflow": 0,
+  "firefox-light-360-overflow": 0,
+  "firefox-light-1280-overflow": 0,
+  "firefox-light-360-ru-overflow": 0,
+  "firefox-light-1280-ru-overflow": 0,
+  "firefox-frames-price-calculator": [1552, 1248, 704, 1560],
+  "firefox-hash-price-calculator": 92,
+  "firefox-frames-print-quote": [1552, 1248, 704, 1560],
+  "firefox-hash-print-quote": 92,
+  "firefox-hash-none": {
+    "scrollY": 0,
+    "errors": []
+  },
+  "webkit-dark-360-overflow": 0,
+  "webkit-dark-1280-overflow": 0,
+  "webkit-dark-360-ru-overflow": 0,
+  "webkit-dark-1280-ru-overflow": 0,
+  "webkit-light-360-overflow": 0,
+  "webkit-light-1280-overflow": 0,
+  "webkit-light-360-ru-overflow": 0,
+  "webkit-light-1280-ru-overflow": 0,
+  "webkit-frames-price-calculator": [704, 704, 704, 1484],
+  "webkit-hash-price-calculator": 92,
+  "webkit-frames-print-quote": [704, 704, 704, 1484],
+  "webkit-hash-print-quote": 92,
+  "webkit-hash-none": {
+    "scrollY": 0,
+    "errors": []
+  }
+}

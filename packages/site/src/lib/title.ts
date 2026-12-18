@@ -1,7 +1,7 @@
 import { findDoc } from '@site/content/docs/index';
 import { messages } from '@site/content/messages';
 import type { Locale } from '@site/lib/i18n';
-import { trimSlashes } from '@site/lib/paths';
+import { starterRoute, trimSlashes } from '@site/lib/paths';
 
 const site = 'ECMact';
 
@@ -31,6 +31,12 @@ export const metaFor = (address: string, locale: Locale = 'en'): PageMeta => {
   }
   if (path === '/widgets') {
     return { title: `${m.widgetsTitle} - ${site}`, description: m.widgetsDescription };
+  }
+  if (path === starterRoute) {
+    return {
+      title: `${messages[locale].nav.starter} - ${site}`,
+      description: m.starterDescription,
+    };
   }
   const doc = path.startsWith('/docs/') ? findDoc(path.slice('/docs/'.length), locale) : undefined;
   if (doc) return { title: `${doc.title} - ${site} ${m.docsSuffix}`, description: doc.summary };

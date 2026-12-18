@@ -4,6 +4,7 @@ import { mount } from 'ecmact';
 import { afterEach, describe, expect, it } from 'vitest';
 import { disposeRouters, makeRouter, resetLocale, useLocale } from '@tests/helpers';
 import { notFound } from '@site/pages/notFound';
+import { widgetsPage } from '@site/pages/widgets';
 import { Footer } from '@site/ui/footer';
 import { Header } from '@site/ui/header';
 
@@ -65,7 +66,7 @@ describe('notFound in Russian', () => {
 
 describe('the calm views (M06)', () => {
   const root = resolve(import.meta.dirname, '../..');
-  const views = ['src/pages/notFound.ts'];
+  const views = ['src/pages/notFound.ts', 'src/pages/starterPreview.ts', 'src/ui/starterDialog.ts'];
   const sheet = readFileSync(resolve(root, 'src/styles/site.css'), 'utf8').replace(
     /\/\*[\s\S]*?\*\//g,
     '',
@@ -89,6 +90,32 @@ describe('the calm views (M06)', () => {
       [...classes].some((name) => new RegExp(`\\.${name}(?![\\w-])`).test(match[1]!)),
     );
     expect(rules.length).toBeGreaterThan(20);
+    rules.forEach((match) => {
+      expect(match[2], match[1]).not.toMatch(/animation/);
+      [...match[2]!.matchAll(/transition:[^;]*/g)].forEach((transition) =>
+        [...transition[0].matchAll(/([\d.]+)(m?s)/g)].forEach((time) =>
+          expect(Number(time[1]) * (time[2] === 's' ? 1000 : 1), match[1]).toBeLessThanOrEqual(200),
+        ),
+      );
+    });
+  });
+
+  it('keeps the widget gallery page calm: no animation in its source, the one scroll listener is the hash holder of D71', () => {
+    const source = readFileSync(resolve(root, 'src/pages/widgets.ts'), 'utf8');
+    expect(source).not.toMatch(/animation|keyframes|requestAnimationFrame|IntersectionObserver/i);
+    expect(source.match(/['"]scroll['"]/g)).toHaveLength(1);
+    expect(source).not.toMatch(/onscroll|scrollend/i);
+  });
+
+  it('has no animation, and no transition over 200 ms, in any rule of the widget gallery page', () => {
+    const page = widgetsPage();
+    const classes = new Set(
+      [...page.querySelectorAll('[class]'), page].flatMap((element) => [...element.classList]),
+    );
+    const rules = [...sheet.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((match) =>
+      [...classes].some((name) => new RegExp(`\\.${name}(?![\\w-])`).test(match[1]!)),
+    );
+    expect(rules.length).toBeGreaterThan(15);
     rules.forEach((match) => {
       expect(match[2], match[1]).not.toMatch(/animation/);
       [...match[2]!.matchAll(/transition:[^;]*/g)].forEach((transition) =>
