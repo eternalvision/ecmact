@@ -2,6 +2,7 @@ import { signal, tags, type Router } from 'ecmact';
 import { text } from '@site/content/messages';
 import { LanguageToggle } from '@site/ui/languageToggle';
 import { Logo, svg } from '@site/ui/logo';
+import { StarterLink } from '@site/ui/starterDialog';
 import { ThemeToggle } from '@site/ui/themeToggle';
 
 const { a, button, div, header, nav } = tags;
@@ -175,7 +176,7 @@ export const Header = (router: Router) => {
           section('/docs', m.docs),
           section('/widgets', m.widgets),
           section('/examples', m.examples),
-          outside(external.starter, m.starter),
+          StarterLink(router, m.starter),
           outside(external.github, 'GitHub'),
           div({ class: 'ctl' }, LanguageToggle(), ThemeToggle()),
         ),
