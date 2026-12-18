@@ -2,7 +2,7 @@
 
 Handoff and state: `docs/handoff.md` · plans: `docs/plans/` · conventions: `CONTRIBUTING.md`
 
-Tracker: GitHub Issues of `eternalvision/ecmact`. Branches: `feature/<issue number>-<slug>` from `main`. Exception (D108): the stories of the site redesign branch from the long branch `redesign` and their pull requests target it; `redesign` reaches `main` in one merge on the owner's word. Exception (D111): the sessions of the site redesign may each work in their own git worktree, so that stories without a dependency between them run in parallel; each worktree is cut from `redesign`.
+Tracker: GitHub Issues of `eternalvision/ecmact`. Branches: `feature/<issue number>-<slug>` from `main`. Exception (D108): the stories of the site redesign branch from the long branch `redesign` and their pull requests target it; `redesign` reaches `main` in one merge on the owner's word. Exception (D111): the sessions of the site redesign may each work in their own git worktree, so that stories without a dependency between them run in parallel; each worktree is cut from `redesign`. Exception (D113): those stories open no pull request and wait for no CI; after the local gate and the review they are pushed onto `redesign`, and the whole redesign is checked once by CI on its pull request into `main`.
 
 ## Autonomy (owner decision 2026-11-13)
 
