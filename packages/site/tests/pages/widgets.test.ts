@@ -332,18 +332,22 @@ describe('host pages', () => {
     expect([...used].sort()).toEqual([...host.widgets].sort());
   });
 
-  it('gives every widget its own custom-property values in each host that embeds it', () => {
+  it('gives every widget that has custom properties its own values in each host that embeds it', () => {
     const rule = (html: string, tag: string) =>
       [...html.matchAll(new RegExp(`\\n\\s*${tag}\\s*\\{([^}]*)\\}`, 'g'))]
         .map((match) => match[1]!.replace(/\s+/g, ' ').trim())
         .join(' ');
-    widgets.forEach((widget) => {
-      const values = hosts
-        .filter((host) => host.widgets.includes(widget.tag))
-        .map((host) => rule(readFileSync(join(directory, `${host.id}.html`), 'utf8'), widget.tag));
-      values.forEach((text) => expect(text, widget.tag).toContain('--w-'));
-      expect(new Set(values).size, widget.tag).toBe(values.length);
-    });
+    widgets
+      .filter((widget) => widget.properties.length > 0)
+      .forEach((widget) => {
+        const values = hosts
+          .filter((host) => host.widgets.includes(widget.tag))
+          .map((host) =>
+            rule(readFileSync(join(directory, `${host.id}.html`), 'utf8'), widget.tag),
+          );
+        values.forEach((text) => expect(text, widget.tag).toContain('--w-'));
+        expect(new Set(values).size, widget.tag).toBe(values.length);
+      });
   });
 
   it('keeps the feeds that the status lamps read beside the pages', () => {

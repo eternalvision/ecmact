@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mara Lind - a portfolio</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4f1ea;
+        color: #1c1c1c;
+        font-family: Georgia, 'Times New Roman', serif;
+        line-height: 1.55;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 8px 22px;
+        padding: 22px 28px;
+        border-bottom: 1px solid #1c1c1c;
+      }
+      nav b {
+        margin-right: auto;
+        font-size: 22px;
+        letter-spacing: 0.02em;
+      }
+      nav a {
+        color: #1c1c1c;
+        font:
+          15px system-ui,
+          sans-serif;
+        text-decoration: underline;
+      }
+      main {
+        padding: 28px;
+      }
+      h1 {
+        max-width: 16ch;
+        margin: 0 0 12px;
+        font-size: clamp(34px, 6vw, 64px);
+        line-height: 1.02;
+        font-weight: 400;
+      }
+      p {
+        max-width: 46ch;
+        margin: 0 0 20px;
+      }
+      span,
+      div {
+        font-family: Georgia, 'Times New Roman', serif !important;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px;
+        align-items: flex-start;
+      }
+      .cell {
+        min-width: 0;
+        max-width: 100%;
+      }
+      h2 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        font-weight: 400;
+        font-style: italic;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <b>Mara Lind</b><a href="#portfolio">Work</a><a href="#portfolio">Studio</a
+      ><a href="#portfolio">Contact</a>
+    </nav>
+    <main>
+      <h1>Sound and print for small rooms.</h1>
+      <p>Posters, sleeves and the odd record. Here is what plays in the studio right now.</p>
+      <div class="row">
+        <div class="cell">
+          <h2>In the studio</h2>
+          <now-playing></now-playing>
+        </div>
+      </div>
+    </main>
+
+    <script src="../embed/ecmact-widgets.js"></script>
+  </body>
+</html>

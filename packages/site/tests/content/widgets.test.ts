@@ -18,6 +18,8 @@ const tags = [
   'morse-key',
   'fret-map',
   'clue-box',
+  'now-playing',
+  'film-strip',
 ];
 
 /** The widgets whose row in the registry is still the row of the first gallery. US4.2 empties this list. */
@@ -51,6 +53,8 @@ describe('widgets content', () => {
       'morse-key',
       'fret-map',
       'clue-box',
+      'now-playing',
+      'film-strip',
     ]);
   });
 
@@ -97,6 +101,8 @@ describe('widgets content', () => {
       terminal: ['feed-lamp', 'fret-map', 'moon-dial', 'morse-key'],
       zine: ['clue-box', 'morse-key', 'print-quote', 'proof-clock'],
       kids: ['feed-lamp', 'fret-map', 'print-quote', 'row-counter'],
+      portfolio: ['now-playing'],
+      travel: ['film-strip'],
     });
   });
 
@@ -181,6 +187,8 @@ describe('the looks of the widgets', () => {
         'morse-key': 'hold key',
         'fret-map': 'tap grid',
         'clue-box': 'letter cells',
+        'now-playing': 'framed player',
+        'film-strip': 'scrubber',
       },
     );
   });
@@ -204,7 +212,7 @@ describe('the looks of the widgets', () => {
       ),
       ...widgets.flatMap((widget) => (widget.style.palette.includes('dark') ? [widget.tag] : [])),
     ];
-    expect(dark.sort()).toEqual(['clue-box', 'darkroom', 'gels', 'moon-dial']);
+    expect(dark.sort()).toEqual(['clue-box', 'darkroom', 'gels', 'moon-dial', 'now-playing']);
     const labels = monoLabels(sources);
     expect(overLimits(looks, dark, labels)).toEqual([]);
     expect(labels).toEqual([]);

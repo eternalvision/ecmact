@@ -309,6 +309,14 @@ const en: Messages = {
         title: "A children's museum: sky blue and sunshine",
         text: 'A row counter, a fretboard map, a status lamp and a print quote on a page of big rounded shapes that paints every span and div with !important.',
       },
+      portfolio: {
+        title: 'A portfolio: warm paper and serif type',
+        text: "The owner's own player in a sandboxed frame, on a page that forces its serif face on every span and div with !important.",
+      },
+      travel: {
+        title: 'A travel journal: cream and espresso',
+        text: 'A short film that loads only when you press Play, on a page that sets its own font on every button and span with !important.',
+      },
     },
     embedTitle: 'What every host page does',
     embedCaption: 'any page',
@@ -342,6 +350,10 @@ const en: Messages = {
         'A guitar fretboard that marks the notes of a key and a scale, with the root in another color, key chips and a list of scales.',
       'clue-box':
         'One crossword clue with a cell for each letter: type, move with the arrows, check without being told the answer, or reveal it.',
+      'now-playing':
+        "The owner's own Spotify player in a sandboxed frame, in a glass bezel under a night sky. It shows an idle panel until the player has loaded.",
+      'film-strip':
+        'A short CC0 film with play, a scrubber and mute. It shows a poster and loads the clip only when you press Play.',
     },
     attributes: {
       'print-quote.currency':
@@ -727,6 +739,14 @@ const ru: Messages = {
         title: 'Детский музей: небесно-голубой и солнечный',
         text: 'Счётчик рядов, карта грифа, лампа состояния и расчёт тиража на странице из больших округлых форм, где каждый span и div красится через !important.',
       },
+      portfolio: {
+        title: 'Портфолио: тёплая бумага и антиква',
+        text: 'Собственный плеер владельца во фрейме с песочницей на странице, которая через !important навязывает свою антикву каждому span и div.',
+      },
+      travel: {
+        title: 'Дневник путешествий: сливочный и эспрессо',
+        text: 'Короткий фильм, который загружается только по нажатию Play, на странице со своим шрифтом для каждой кнопки и span через !important.',
+      },
     },
     embedTitle: 'Что делает каждая страница-хост',
     embedCaption: 'любая страница',
@@ -757,6 +777,10 @@ const ru: Messages = {
         'Гриф гитары с нотами выбранной тональности и гаммы. Тоника выделена другим цветом, есть плашки тональностей и список гамм.',
       'clue-box':
         'Одна подсказка кроссворда с клеткой на каждую букву. Буквы набирают, между клетками переходят стрелками, ответ проверяют, не узнавая его, или открывают.',
+      'now-playing':
+        'Собственный плеер Spotify владельца во фрейме с песочницей, в стеклянной раме под ночным небом. Пока плеер не загрузился, виджет показывает панель покоя.',
+      'film-strip':
+        'Короткий фильм CC0 с кнопкой Play, ползунком и выключением звука. Показывает постер и загружает ролик только по нажатию Play.',
     },
     attributes: {
       'print-quote.currency':

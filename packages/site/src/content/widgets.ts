@@ -40,6 +40,8 @@ export const hosts: Host[] = [
   { id: 'terminal', widgets: ['feed-lamp', 'morse-key', 'fret-map', 'moon-dial'] },
   { id: 'zine', widgets: ['print-quote', 'proof-clock', 'clue-box', 'morse-key'] },
   { id: 'kids', widgets: ['row-counter', 'fret-map', 'feed-lamp', 'print-quote'] },
+  { id: 'portfolio', widgets: ['now-playing'] },
+  { id: 'travel', widgets: ['film-strip'] },
 ];
 
 /** The eight widgets. */
@@ -211,5 +213,35 @@ export const widgets: WidgetInfo[] = [
       '--w-wrong',
       '--w-font',
     ],
+  },
+  {
+    tag: 'now-playing',
+    kind: 'player',
+    style: {
+      shape: 'circle',
+      palette: 'night dark',
+      type: 'geometric',
+      surface: 'glass',
+      control: 'framed player',
+      motion: 'equalizer bars',
+    },
+    attributes: [],
+    events: [],
+    properties: [],
+  },
+  {
+    tag: 'film-strip',
+    kind: 'video',
+    style: {
+      shape: 'radius-md',
+      palette: 'duotone',
+      type: 'condensed display',
+      surface: 'glossy',
+      control: 'scrubber',
+      motion: 'progress fill',
+    },
+    attributes: [],
+    events: [],
+    properties: [],
   },
 ];

@@ -1,8 +1,10 @@
 import { defineClueBox } from '@site/widgets/clueBox';
 import { defineFeedLamp } from '@site/widgets/feedLamp';
+import { defineFilmStrip } from '@site/widgets/filmStrip';
 import { defineFretMap } from '@site/widgets/fretMap';
 import { defineMorseKey } from '@site/widgets/morseKey';
 import { defineMoonDial } from '@site/widgets/moonDial';
+import { defineNowPlaying } from '@site/widgets/nowPlaying';
 import { definePrintQuote } from '@site/widgets/printQuote';
 import { defineProofClock } from '@site/widgets/proofClock';
 import { defineRowCounter } from '@site/widgets/rowCounter';
@@ -21,6 +23,8 @@ export const defineAll = () => {
     ['morse-key', defineMorseKey],
     ['fret-map', defineFretMap],
     ['clue-box', defineClueBox],
+    ['now-playing', defineNowPlaying],
+    ['film-strip', defineFilmStrip],
   ];
   widgets.forEach(([name, define]) => {
     if (!customElements.get(name)) define();
