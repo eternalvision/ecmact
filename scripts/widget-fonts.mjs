@@ -92,7 +92,7 @@ for (const row of record.rows) {
   const taken = new Set();
   for (const [id, entry] of merged) {
     const [url] = id.split('|');
-    const stretch = entry.stretch === '' ? '' : `-w${entry.stretch}`;
+    const stretch = entry.stretch === '' ? '' : `-w${entry.stretch.replace('.', '-')}`;
     const low = Math.min(...entry.weights);
     const high = Math.max(...entry.weights);
     const weight = low === high ? String(low) : `${low} ${high}`;
