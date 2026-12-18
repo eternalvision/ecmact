@@ -63,7 +63,7 @@ const read = (path: string) => readFileSync(join(templateRoot, path), 'utf8');
  */
 const declarations = (css: string, opening: string) => {
   const start = css.indexOf(opening);
-  expect(start, opening).toBeGreaterThanOrEqual(0);
+  if (start < 0) return {};
   const end = css.indexOf('}', start);
   return Object.fromEntries(
     [...css.slice(start, end).matchAll(/--([a-z0-9-]+):\s*([^;]+);/g)].map((match) => [
@@ -108,6 +108,10 @@ const contrast = (a: string, b: string) => {
 
 describe('the starter tokens', () => {
   it('declares every shared token in the dark base and in the light scheme', () => {
+    expect(Object.keys(dark).length).toBeGreaterThan(0);
+    expect(Object.keys(light).length).toBeGreaterThan(0);
+    expect(Object.keys(siteDark).length).toBeGreaterThan(0);
+    expect(Object.keys(siteLight).length).toBeGreaterThan(0);
     shared.forEach((name) => {
       expect(dark[name], `dark --${name}`).toBeDefined();
       expect(light[name], `light --${name}`).toBeDefined();
@@ -127,6 +131,13 @@ describe('the starter tokens', () => {
       /@media \(prefers-color-scheme: light\) \{\s*:root \{\s*color-scheme: light;/,
     );
     expect(starter).not.toContain('data-theme');
+    files
+      .filter((file) => /(base|tailwind|widget)\/(src\/|index\.html)/.test(file))
+      .forEach((file) => {
+        expect(readFileSync(file, 'utf8'), relative(templateRoot, file)).not.toMatch(
+          /data-theme|localStorage/,
+        );
+      });
     expect(starter).not.toContain('prefers-color-scheme: dark');
   });
 
@@ -175,6 +186,22 @@ describe('the starter tokens', () => {
     });
   });
 
+  it('gives every accent of the widget dev page 4.5:1 with white text and 3:1 against the panel', () => {
+    const accents = [...read('widget/index.html').matchAll(/--widget-accent:\s*(#[0-9a-f]{6})/gi)];
+    expect(accents.length).toBeGreaterThan(0);
+    accents.forEach(([, accent]) => {
+      expect(contrast(accent as string, '#ffffff'), `${accent} with white`).toBeGreaterThanOrEqual(
+        4.5,
+      );
+      [dark, light].forEach((tokens) => {
+        expect(
+          contrast(accent as string, tokens['panel'] as string),
+          `${accent} on panel`,
+        ).toBeGreaterThanOrEqual(3);
+      });
+    });
+  });
+
   it('colors the browser chrome like the ink of each scheme', () => {
     [read('base/index.html'), read('widget/index.html')].forEach((html) => {
       expect(html).toContain(`content="${dark['ink']}" media="(prefers-color-scheme: dark)"`);
@@ -198,13 +225,14 @@ describe('the starter and other origins', () => {
 
   it('asks no other origin for a font, a stylesheet or a script', () => {
     textFiles
-      .filter((file) => /\.(css|html)$/.test(file) || file.endsWith('app.ts'))
+      .filter((file) => /\.(css|html|ts)$/.test(file))
       .forEach((file) => {
         const text = readFileSync(file, 'utf8');
         const name = relative(templateRoot, file);
-        expect(text, name).not.toMatch(/url\(\s*['"]?https?:/);
-        expect(text, name).not.toMatch(/@import\s+(url\()?['"]?https?:/);
-        expect(text, name).not.toMatch(/<(link|script)[^>]+(href|src)="https?:/);
+        expect(text, name).not.toMatch(/url\(\s*['"]?(https?:)?\/\//);
+        expect(text, name).not.toMatch(/@import\s+(url\()?['"]?(https?:)?\/\//);
+        expect(text, name).not.toMatch(/<(link|script)[^>]+(href|src)=["'](https?:)?\/\//);
+        expect(text, name).not.toMatch(/(import|from)\s*\(?\s*['"](https?:)?\/\//);
       });
   });
 });
