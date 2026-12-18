@@ -133,3 +133,13 @@ The owner wrote: "так не гоняй ничего, разрабатывай 
 
 Taken by the session of #200 in the line of the autonomy rule; the owner may reverse them. (a) Each host card keeps its description paragraph under the new line of widget tags, which W10 does not draw: the text is existing copy in both languages and dropping it would remove message keys. (b) `.pill.sm` is 7px 14px at 13.5px, the scale of the site's pill, where W10 has 5px 12px at 12px. (c) The calm scan (M06) holds the widgets page in its own tests, not in the `views` list, because the page keeps the one `scroll` listener of the hash holder (D71, V04); the test fixes it at exactly one. (d) The page copy still says eight widgets and four sites: the twenty-two-widget copy and the note of N08 belong to US4.x. (e) The rule of the wider headings is scoped to `.widgets-page`, so `/examples` keeps its own (US2.3). (f) At 360 px the host frame keeps its fit-to-height of D71, not the inner scroll that the note of W10 describes.
 ||||||| 01bec16
+
+## D115 (2026-12-19) The limits of the home page (P01, P03) and of the widget bundle (V05)
+
+The owner fixed the limits in advance, through the question tool, from the baseline of US0.1 (`docs/sessions/17122026-SiteRedesign/measure/us0.1-record.md`): "Свободные" for the home page and "≤ 80 кБ gzip" for the widget bundle.
+
+- P01, the home page: JavaScript at most 225 kB gzip (baseline 196.5), CSS at most 15 kB gzip (baseline 4.2), fonts as US1.2 serves them (52 kB for English, 88 kB for Russian); the shader sources count as JavaScript.
+- P03, measured by section 7.7 with the shader running and the pointer on the band; the profile of 360 px with CPU x4 decides: the share of frames over 20 ms at most 5%, the 95th percentile of the frame interval at most 25 ms, no task longer than 50 ms while scrolling, the layout shift of the first load at most 0.05.
+- V05, the widget bundle: at most 80 kB gzip for the one bundle of the 22 widgets (baseline 23.4 kB for eight); the woff2 files of the looks are reported beside it and do not count.
+
+These are the stops of section 6 for US3.3 and US4.8; with the limits fixed, those stories stop only when a limit is broken. The owner still sees the recording of the light before US3.3 lands.
