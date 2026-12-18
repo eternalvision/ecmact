@@ -256,6 +256,11 @@ pre code {
   width: auto;
 }
 
+/* The mark is bronze, the wordmark takes the text color (R01). */
+.logo-mark {
+  fill: var(--bronze);
+}
+
 .nav {
   display: flex;
   align-items: center;
