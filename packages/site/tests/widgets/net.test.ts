@@ -5,7 +5,6 @@ import {
   isListed,
   netWords,
   origins,
-  request,
   requestBlob,
   setFrame,
   setPicture,
@@ -109,6 +108,7 @@ describe('the list of origins (N01)', () => {
     expect(isListed('http://api.exchange.coinbase.com/x')).toBe(false);
     expect(isListed('https://api.exchange.coinbase.com.evil.example/x')).toBe(false);
     expect(isListed('https://user@api.exchange.coinbase.com/x')).toBe(false);
+    expect(isListed('https://:p@api.exchange.coinbase.com/x')).toBe(false);
     expect(isListed('//api.exchange.coinbase.com/x')).toBe(false);
     expect(isListed('/relative')).toBe(false);
     expect(isListed('javascript:alert(1)')).toBe(false);
@@ -117,6 +117,7 @@ describe('the list of origins (N01)', () => {
 
   it('takes an address from an answer only when it is https (N05)', () => {
     expect(httpsAddress('https://example.com/a')).toBe('https://example.com/a');
+    expect(httpsAddress(' \thttps://example.com/a\n')).toBe('https://example.com/a');
     expect(httpsAddress('http://example.com/a')).toBeUndefined();
     expect(httpsAddress('javascript:alert(1)')).toBeUndefined();
     expect(httpsAddress('data:text/html,x')).toBeUndefined();
@@ -127,13 +128,13 @@ describe('the list of origins (N01)', () => {
   });
 });
 
-describe('request', () => {
+describe('requestBlob', () => {
   it('goes out with no credentials, no referrer and no redirect, and returns the answer', async () => {
     const mock = vi.fn(async () => json({ ok: true }));
     vi.stubGlobal('fetch', mock);
     const signal = new AbortController().signal;
-    const answer = await request(`${origins.market}/x`, signal);
-    expect(await answer.json()).toEqual({ ok: true });
+    const answer = await requestBlob(`${origins.market}/x`, signal);
+    expect(JSON.parse(await answer.text())).toEqual({ ok: true });
     expect(mock).toHaveBeenCalledTimes(1);
     const [address, init] = mock.mock.calls[0] as unknown as [string, RequestInit];
     expect(address).toBe(`${origins.market}/x`);
@@ -151,23 +152,23 @@ describe('request', () => {
   it('refuses an address of an origin that is not listed, without asking', async () => {
     const mock = vi.fn(async () => json({}));
     vi.stubGlobal('fetch', mock);
-    await expect(request('https://evil.example/x')).rejects.toThrow('unlisted');
-    await expect(request('/same-origin')).rejects.toThrow('unlisted');
+    await expect(requestBlob('https://evil.example/x')).rejects.toThrow('unlisted');
+    await expect(requestBlob('/same-origin')).rejects.toThrow('unlisted');
     expect(mock).not.toHaveBeenCalled();
   });
 
   it('rejects an answer with an error status, 429 included', async () => {
     vi.stubGlobal('fetch', async () => json({}, 429));
-    await expect(request(`${origins.market}/x`)).rejects.toThrow('status');
+    await expect(requestBlob(`${origins.market}/x`)).rejects.toThrow('status');
     vi.stubGlobal('fetch', async () => json({}, 500));
-    await expect(request(`${origins.market}/x`)).rejects.toThrow('status');
+    await expect(requestBlob(`${origins.market}/x`)).rejects.toThrow('status');
   });
 
   it('rejects when the request fails, as it does when the policy of the host forbids it', async () => {
     vi.stubGlobal('fetch', async () => {
       throw new TypeError('Failed to fetch');
     });
-    await expect(request(`${origins.market}/x`)).rejects.toThrow('offline');
+    await expect(requestBlob(`${origins.market}/x`)).rejects.toThrow('offline');
   });
 
   it('gives up after the time limit and aborts the request', async () => {
@@ -180,7 +181,7 @@ describe('request', () => {
           seen.addEventListener('abort', () => reject(seen!.reason));
         }),
     );
-    const pending = request(`${origins.market}/x`);
+    const pending = requestBlob(`${origins.market}/x`);
     const outcome = expect(pending).rejects.toThrow('timeout');
     await vi.advanceTimersByTimeAsync(requestLimitMs - 1);
     expect(seen!.aborted).toBe(false);
@@ -200,7 +201,7 @@ describe('request', () => {
         }),
     );
     const controller = new AbortController();
-    const pending = request(`${origins.market}/x`, controller.signal);
+    const pending = requestBlob(`${origins.market}/x`, controller.signal);
     const outcome = expect(pending).rejects.toThrow('aborted');
     controller.abort();
     await outcome;
@@ -213,13 +214,53 @@ describe('request', () => {
     vi.stubGlobal('fetch', mock);
     const controller = new AbortController();
     controller.abort();
-    await expect(request(`${origins.market}/x`, controller.signal)).rejects.toThrow('aborted');
+    await expect(requestBlob(`${origins.market}/x`, controller.signal)).rejects.toThrow('aborted');
     expect(mock).not.toHaveBeenCalled();
+  });
+
+  it('gives up when the body stalls after the headers came, and aborts', async () => {
+    vi.stubGlobal('fetch', async (_address: string, init: RequestInit) => {
+      const signal = init.signal as AbortSignal;
+      return new Response(
+        new ReadableStream({
+          start(controller) {
+            signal.addEventListener('abort', () => controller.error(signal.reason));
+          },
+        }),
+        { status: 200 },
+      );
+    });
+    const outcome = expect(requestBlob(`${origins.film}/f.mp4`)).rejects.toThrow('timeout');
+    await vi.advanceTimersByTimeAsync(requestLimitMs);
+    await outcome;
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('stops reading when the caller aborts in the middle of the body', async () => {
+    vi.stubGlobal('fetch', async (_address: string, init: RequestInit) => {
+      const signal = init.signal as AbortSignal;
+      return new Response(
+        new ReadableStream({
+          start(controller) {
+            signal.addEventListener('abort', () => controller.error(signal.reason));
+          },
+        }),
+        { status: 200 },
+      );
+    });
+    const caller = new AbortController();
+    const outcome = expect(requestBlob(`${origins.film}/f.mp4`, caller.signal)).rejects.toThrow(
+      'aborted',
+    );
+    await vi.advanceTimersByTimeAsync(10);
+    caller.abort();
+    await outcome;
+    expect(vi.getTimerCount()).toBe(0);
   });
 
   it('clears its timer when the answer comes', async () => {
     vi.stubGlobal('fetch', async () => json({}));
-    await request(`${origins.market}/x`);
+    await requestBlob(`${origins.market}/x`);
     expect(vi.getTimerCount()).toBe(0);
   });
 });
@@ -311,6 +352,7 @@ describe('createFeed', () => {
     expect(load).toHaveBeenCalledTimes(1);
     expect(feed.state.value).toBe('live');
     expect(feed.data.value).toBe(7);
+    expect(feed.at.value).toBe(Date.now());
   });
 
   it('keeps the sample state while the first request is in flight', async () => {
@@ -387,6 +429,7 @@ describe('createFeed', () => {
     await vi.advanceTimersByTimeAsync(0);
     expect(feed.state.value).toBe('unavailable');
     expect(feed.data.value).toBeUndefined();
+    expect(feed.at.value).toBeUndefined();
     observer.fire(false);
     observer.fire(true);
     showTab('hidden');
@@ -518,7 +561,7 @@ describe('createFeed', () => {
   });
 });
 
-describe('requestBlob', () => {
+describe('requestBlob on a body', () => {
   it('returns the body as a blob, and fails like any other request', async () => {
     vi.stubGlobal('fetch', async () => new Response('film', { status: 200 }));
     const blob = await requestBlob(`${origins.film}/f.mp4`);

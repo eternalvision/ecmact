@@ -61,6 +61,7 @@ const blocks = (css) =>
       subset,
       style: /font-style:\s*(\w+)/.exec(body)?.[1] ?? 'normal',
       weight: /font-weight:\s*([\d ]+);/.exec(body)?.[1].trim() ?? '400',
+      stretch: /font-stretch:\s*([\d.]+)%/.exec(body)?.[1] ?? '',
       range: /unicode-range:\s*([^;]+);/.exec(body)?.[1].trim() ?? '',
       url: /url\((https:\/\/fonts\.gstatic\.com\/[^)]+\.woff2)\)/.exec(body)?.[1] ?? '',
     }),
@@ -81,25 +82,35 @@ for (const row of record.rows) {
     for (const block of blocks(css)) {
       if (!SUBSETS.includes(block.subset)) continue;
       if (block.url === '') throw new Error(`no woff2 address for ${row.family} ${block.subset}`);
-      const id = `${block.url}|${block.style}`;
+      const id = `${block.url}|${block.style}|${block.stretch}`;
       const known = merged.get(id) ?? { ...block, weights: [] };
       known.weights.push(...block.weight.split(' ').map(Number));
       merged.set(id, known);
     }
   }
   const files = [];
+  const taken = new Set();
   for (const [id, entry] of merged) {
     const [url] = id.split('|');
+    const stretch = entry.stretch === '' ? '' : `-w${entry.stretch}`;
     const low = Math.min(...entry.weights);
     const high = Math.max(...entry.weights);
     const weight = low === high ? String(low) : `${low} ${high}`;
-    const name = `${key}-${entry.subset}${entry.style === 'italic' ? '-italic' : ''}${
+    const name = `${key}-${entry.subset}${entry.style === 'italic' ? '-italic' : ''}${stretch}${
       low === high ? `-${low}` : ''
     }.woff2`;
+    if (taken.has(name)) throw new Error(`two files would be named ${name}`);
+    taken.add(name);
     const body = await get(url, true);
     fs.writeFileSync(path.join(FILES, name), body);
     bytes += body.length;
-    files.push({ file: name, weight, style: entry.style, range: entry.range });
+    files.push({
+      file: name,
+      weight,
+      style: entry.style,
+      ...(entry.stretch === '' ? {} : { stretch: `${entry.stretch}%` }),
+      range: entry.range,
+    });
   }
   files.sort((a, b) => a.file.localeCompare(b.file));
   manifest[key] = { files };
@@ -135,4 +146,5 @@ export interface FontFamily {
 export const widgetFonts: Record<string, FontFamily> = ${JSON.stringify(manifest, null, 2)};
 `;
 fs.writeFileSync(MANIFEST, header);
+console.log('Now run: npx prettier --write packages/site/src/widgets/fonts.ts');
 console.log(`${bytes} bytes of woff2 in ${FILES}`);

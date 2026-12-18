@@ -246,6 +246,37 @@ describe('the fonts of the looks (V06, D108)', () => {
     expect(fontAddress('a.woff2')).toBeUndefined();
   });
 
+  it('makes no address, and throws nothing, when the bundle was not a script of the web', async () => {
+    const kit = await loadKit('blob:https://site.example/1234');
+    expect(kit.fontAddress('a.woff2')).toBeUndefined();
+    expect(() => kit.useFonts(['big-serif'], manifest)).not.toThrow();
+    expect(added).toHaveLength(0);
+    expect((await loadKit('data:text/javascript,1')).fontAddress('a.woff2')).toBeUndefined();
+    expect((await loadKit('http://localhost:5173/embed/w.js')).fontAddress('a.woff2')).toBe(
+      'http://localhost:5173/embed/fonts/a.woff2',
+    );
+    expect((await loadKit('about:blank')).fontAddress('a.woff2')).toBeUndefined();
+  });
+
+  it('quotes the source, so that a bracket in the path of the bundle cannot break it, and passes a width', async () => {
+    const kit = await loadKit('https://site.example/a(b)/embed/ecmact-widgets.js');
+    kit.useFonts(['wide'], {
+      wide: {
+        files: [
+          {
+            file: 'wide.woff2',
+            weight: '400',
+            style: 'normal',
+            stretch: '112.5%',
+            range: 'U+0000-00FF',
+          },
+        ],
+      },
+    });
+    expect(added[0]!.source).toBe('url("https://site.example/a(b)/embed/fonts/wide.woff2")');
+    expect(added[0]!.descriptors).toMatchObject({ stretch: '112.5%' });
+  });
+
   it('registers each file at the level of the document, under the prefixed name, with its range', async () => {
     const kit = await loadKit(bundle);
     kit.useFonts(['big-serif', 'small-mono'], manifest);
@@ -255,7 +286,7 @@ describe('the fonts of the looks (V06, D108)', () => {
       'ecmact-w-small-mono',
     ]);
     expect(added[1]).toMatchObject({
-      source: 'url(https://site.example/ecmact/embed/fonts/big-serif-cyrillic.woff2)',
+      source: 'url("https://site.example/ecmact/embed/fonts/big-serif-cyrillic.woff2")',
       descriptors: {
         weight: '400 700',
         style: 'normal',

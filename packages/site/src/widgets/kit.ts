@@ -181,7 +181,12 @@ export const fontFamily = (key: string) => `${fontPrefix}${key}`;
  */
 export const fontAddress = (file: string) => {
   if (bundleAddress === '' || !/^[a-z0-9-]+\.woff2$/.test(file)) return undefined;
-  return new URL(`fonts/${file}`, bundleAddress).href;
+  try {
+    const url = new URL(`fonts/${file}`, bundleAddress);
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
 };
 
 /** The families that the page has been given already. */
@@ -204,13 +209,14 @@ export const useFonts = (keys: string[], families: Record<string, FontFamily> = 
     if (!family || registered.has(key)) return;
     registered.add(key);
     family.files.forEach((font) => {
-      const address = fontAddress(font.file);
-      if (address === undefined) return;
       try {
+        const address = fontAddress(font.file);
+        if (address === undefined) return;
         document.fonts.add(
-          new FontFace(fontFamily(key), `url(${address})`, {
+          new FontFace(fontFamily(key), `url("${address}")`, {
             weight: font.weight,
             style: font.style,
+            ...(font.stretch === undefined ? {} : { stretch: font.stretch }),
             unicodeRange: font.range,
             display: 'swap',
           }),

@@ -20,6 +20,9 @@ const tags = [
   'clue-box',
 ];
 
+/** The widgets whose row in the registry is still the row of the first gallery. US4.2 empties this list. */
+const pendingRows = tags.slice(0, 8);
+
 /** The four widgets that may contact another origin, and so the only ones that may import `net.ts` (N01). */
 const networkTags = ['market-chart', 'sky-feed', 'now-playing', 'film-strip'];
 
@@ -229,8 +232,12 @@ describe('the thirty-four looks of the sheet (PL23, V07)', () => {
     );
   });
 
-  it('have a row for every widget that exists, and the widget stories move the rows of the registry to them', () => {
-    widgets.forEach((widget) => expect(sheetRows[widget.tag], widget.tag).toBeDefined());
+  it('are the rows of the registry for every widget that exists, except the eight that US4.2 moves (AC-08)', () => {
+    widgets.forEach((widget) => {
+      expect(sheetRows[widget.tag], widget.tag).toBeDefined();
+      if (!pendingRows.includes(widget.tag))
+        expect(widget.style, widget.tag).toEqual(sheetRows[widget.tag]);
+    });
   });
 
   it('share at most two values between any two of them', () => {
@@ -275,10 +282,26 @@ describe('the thirty-four looks of the sheet (PL23, V07)', () => {
 describe('the sources of the widgets keep out the devices of the first build', () => {
   const monospace = /monospace|Courier|Menlo|Consolas|Monaco|SF Mono|Liberation Mono/;
 
-  it('register no font and take no image by address: `kit.ts` alone builds a font address (D108, V06)', () => {
-    Object.entries(sources).forEach(([tag, source]) =>
-      expect(source, tag).not.toMatch(/@font-face|\burl\(/),
-    );
+  /** Every file of `src/widgets` but the module that lists the origins, by its path. */
+  const others = Object.entries(raw).filter(([path]) => path !== '/src/widgets/net.ts');
+
+  /**
+   * Finds the tag of the widget that a file holds.
+   *
+   * @param path - The path of the file.
+   * @returns The tag, or the name of the file when it is not a widget.
+   */
+  const tagOf = (path: string) =>
+    path
+      .slice(path.lastIndexOf('/') + 1, -3)
+      .replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+
+  it('register no font and take no image by address in any file but `kit.ts`, which alone builds a font address (D108, V06)', () => {
+    others
+      .filter(([path]) => path !== '/src/widgets/kit.ts')
+      .forEach(([path, source]) => {
+        expect(source, path).not.toMatch(/@font-face|\burl\(|\bnew FontFace\(/);
+      });
   });
 
   it('use a monospace stack only in the pieces whose row has a monospace main type', () => {
@@ -289,19 +312,19 @@ describe('the sources of the widgets keep out the devices of the first build', (
     ).toEqual(widgets.filter((widget) => widget.style.type === 'mono').map((widget) => widget.tag));
   });
 
-  it('name no address on another origin and ask for nothing outside the site: the addresses are in `net.ts`', () => {
-    Object.entries(sources).forEach(([tag, source]) => {
-      expect(source, tag).not.toMatch(/https?:\/\//);
-      expect(source, tag).not.toMatch(/['"`]\/\/[a-z]/i);
-      expect(source, tag).not.toMatch(/\bfetch\(/);
+  it('name no address on another origin and ask for nothing outside the site in any file but `net.ts`', () => {
+    others.forEach(([path, source]) => {
+      expect(source, path).not.toMatch(/https?:\/\//);
+      expect(source, path).not.toMatch(/['"`]\/\/[a-z]/i);
+      expect(source, path).not.toMatch(/\bfetch\(/);
     });
   });
 
   it('import only from ecmact and the site, and `net.ts` only in the four network widgets', () => {
-    Object.entries(sources).forEach(([tag, source]) =>
+    others.forEach(([path, source]) =>
       [...source.matchAll(/from '([^']+)'/g)].forEach((match) => {
-        expect(match[1], tag).toMatch(/^(ecmact|@site\/widgets\/[a-zA-Z]+)$/);
-        if (match[1] === '@site/widgets/net') expect(networkTags, tag).toContain(tag);
+        expect(match[1], path).toMatch(/^(ecmact|@site\/widgets\/[a-zA-Z]+)$/);
+        if (match[1] === '@site/widgets/net') expect(networkTags, path).toContain(tagOf(path));
       }),
     );
   });

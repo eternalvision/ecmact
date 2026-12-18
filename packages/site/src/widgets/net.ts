@@ -48,12 +48,13 @@ export const isListed = (address: string) => {
  * Takes an address out of data that is not trusted (N05): only an absolute `https:` address passes.
  *
  * @param value - A field of an answer.
- * @returns The address, or `undefined` for anything else, a `javascript:` or `data:` address included.
+ * @returns The address in its normal form, or `undefined` for anything else, a `javascript:` or `data:` address included.
  */
 export const httpsAddress = (value: unknown) => {
   if (typeof value !== 'string') return undefined;
   try {
-    return new URL(value).protocol === 'https:' ? value : undefined;
+    const url = new URL(value);
+    return url.protocol === 'https:' ? url.href : undefined;
   } catch {
     return undefined;
   }
@@ -125,16 +126,6 @@ const guarded = async <T>(
     outer?.removeEventListener('abort', cancel);
   }
 };
-
-/**
- * Asks for an address and returns the answer.
- *
- * @param address - The address, on a listed origin.
- * @param signal - Cancels the request.
- * @returns The answer, whose status is a success. Its body is not read inside the time limit.
- */
-export const request = (address: string, signal?: AbortSignal) =>
-  guarded(address, (answer) => Promise.resolve(answer), signal);
 
 /**
  * Asks for an address and returns its JSON, checked by a parser.
@@ -241,6 +232,8 @@ export interface Feed<T> {
   state: Signal<NetState>;
   /** The live data, once it has arrived whole. */
   data: Signal<T | undefined>;
+  /** When the live data arrived, as a time in milliseconds, for the line that shows the time of the data (PL20). */
+  at: Signal<number | undefined>;
   /** Starts watching the widget; the request goes out when it is near the window and the tab is visible. */
   start: () => void;
   /** Stops for good: the request is aborted and no state is set afterwards. */
@@ -266,6 +259,7 @@ export const createFeed = <T>(
 ): Feed<T> => {
   const state = signal<NetState>('sample');
   const data = signal<T | undefined>(undefined);
+  const at = signal<number | undefined>(undefined);
   let running: AbortController | undefined;
   let observer: IntersectionObserver | undefined;
   let started = false;
@@ -298,6 +292,7 @@ export const createFeed = <T>(
         return;
       }
       data.value = result;
+      at.value = Date.now();
       state.value = 'live';
     } catch {
       if (mine !== generation) return;
@@ -362,5 +357,5 @@ export const createFeed = <T>(
     sync();
   };
 
-  return { state, data, start, stop, retry };
+  return { state, data, at, start, stop, retry };
 };
