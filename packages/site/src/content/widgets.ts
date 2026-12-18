@@ -40,9 +40,11 @@ export const hosts: Host[] = [
   { id: 'terminal', widgets: ['feed-lamp', 'morse-key', 'fret-map', 'moon-dial'] },
   { id: 'zine', widgets: ['print-quote', 'proof-clock', 'clue-box', 'morse-key'] },
   { id: 'kids', widgets: ['row-counter', 'fret-map', 'feed-lamp', 'print-quote'] },
+  { id: 'portfolio', widgets: ['project-card'] },
+  { id: 'travel', widgets: ['rate-swap', 'pin-pad'] },
 ];
 
-/** The eight widgets. */
+/** The widgets of the gallery, in its order. */
 export const widgets: WidgetInfo[] = [
   {
     tag: 'print-quote',
@@ -211,5 +213,67 @@ export const widgets: WidgetInfo[] = [
       '--w-wrong',
       '--w-font',
     ],
+  },
+  {
+    tag: 'rate-swap',
+    kind: 'converter',
+    style: {
+      shape: 'squircle',
+      palette: 'mono-accent light',
+      type: 'grotesk',
+      surface: 'neumorphic',
+      control: 'amount field',
+      motion: 'digit roll',
+    },
+    attributes: [
+      { name: 'amount', default: '100' },
+      { name: 'from', default: 'EUR' },
+      { name: 'to', default: 'CZK' },
+    ],
+    events: ['convert'],
+    properties: ['--w-bg', '--w-fg', '--w-accent', '--w-font'],
+  },
+  {
+    tag: 'project-card',
+    kind: 'project',
+    style: {
+      shape: 'leaf',
+      palette: 'gradient light',
+      type: 'flare',
+      surface: 'gradient mesh',
+      control: 'card link',
+      motion: 'tilt hover',
+    },
+    attributes: [
+      { name: 'heading', default: 'Build with ECMact' },
+      {
+        name: 'text',
+        default: 'A reactive UI library for plain TypeScript and native Web Components.',
+      },
+      { name: 'kind', default: 'Featured project' },
+      { name: 'tags', default: 'TypeScript, Signals, MIT licence' },
+      { name: 'href', default: '' },
+      { name: 'cta', default: 'Explore the project' },
+    ],
+    events: [],
+    properties: ['--w-bg', '--w-fg', '--w-accent', '--w-font', '--w-display'],
+  },
+  {
+    tag: 'pin-pad',
+    kind: 'keypad',
+    style: {
+      shape: 'radius-sm',
+      palette: 'mono-accent light',
+      type: 'mono',
+      surface: 'glossy',
+      control: 'pin pad',
+      motion: 'dot fill',
+    },
+    attributes: [
+      { name: 'code', default: '2580' },
+      { name: 'heading', default: 'Enter the code' },
+    ],
+    events: ['submit'],
+    properties: ['--w-bg', '--w-fg', '--w-accent', '--w-font'],
   },
 ];

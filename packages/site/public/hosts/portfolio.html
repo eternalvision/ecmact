@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>studio / work</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0f0f0f;
+        color: #f2f2ee;
+        font-family: Futura, 'Century Gothic', 'Trebuchet MS', sans-serif;
+        line-height: 1.55;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6px 24px;
+        padding: 20px 40px;
+        border-bottom: 1px solid #2a2a2a;
+      }
+      header b {
+        color: #c6ff3d;
+        font-size: 22px;
+        letter-spacing: 0.02em;
+      }
+      header span {
+        color: #a8a8a0;
+        font-size: 14px;
+      }
+      .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+        gap: 48px;
+        padding: 44px 40px 64px;
+      }
+      h1 {
+        margin: 0 0 18px;
+        font-size: clamp(40px, 7vw, 88px);
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+      }
+      h1 em {
+        color: #c6ff3d;
+        font-style: normal;
+      }
+      article p {
+        max-width: 56ch;
+        margin: 0 0 16px;
+        color: #cfcfc8;
+        font-size: 18px;
+      }
+      a.contact {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 12px 22px;
+        border: 2px solid #c6ff3d;
+        border-radius: 999px;
+        background: transparent;
+        color: #c6ff3d;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      aside h2 {
+        margin: 0 0 4px;
+        color: #c6ff3d;
+        font-size: 18px;
+      }
+      aside p {
+        margin: 0 0 14px;
+        color: #a8a8a0;
+        font-size: 15px;
+      }
+      project-card {
+        --w-bg: #fbfaff;
+        --w-fg: #1b1640;
+        --w-accent: #4b2fd6;
+        --w-font: Futura, 'Century Gothic', 'Trebuchet MS', sans-serif;
+        --w-display: Futura, 'Century Gothic', 'Trebuchet MS', sans-serif;
+      }
+      p,
+      span,
+      div,
+      b,
+      a {
+        font-family: Futura, 'Century Gothic', 'Trebuchet MS', sans-serif !important;
+        color: #c6ff3d;
+      }
+      @media (max-width: 760px) {
+        .wrap {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 28px;
+          padding: 28px 20px 44px;
+        }
+        header {
+          padding: 14px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header><b>studio / work</b><span>Identity, interfaces and the odd poster</span></header>
+    <div class="wrap">
+      <article>
+        <h1>Small studio, <em>loud</em> work.</h1>
+        <p>
+          Three people, one long table and a habit of finishing what we start. We build identities
+          and interfaces for people who would rather ship than present.
+        </p>
+        <a class="contact" href="/">Say hello</a>
+      </article>
+      <aside>
+        <h2>Featured project</h2>
+        <p>Our own library, in the studio's one open source release.</p>
+        <project-card
+          heading="Build with ECMact"
+          kind="Featured project"
+          text="A reactive UI library for plain TypeScript and native Web Components."
+          tags="TypeScript, Signals, MIT licence"
+          href="/"
+          cta="Explore the project"
+        ></project-card>
+      </aside>
+    </div>
+
+    <script src="../embed/ecmact-widgets.js"></script>
+  </body>
+</html>
