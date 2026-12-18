@@ -309,6 +309,14 @@ const en: Messages = {
         title: "A children's museum: sky blue and sunshine",
         text: 'A row counter, a fretboard map, a status lamp and a print quote on a page of big rounded shapes that paints every span and div with !important.',
       },
+      newsroom: {
+        title: 'A newsroom: newsprint grey',
+        text: 'A release-notes line and a blog list on a page that sets its own serif on every element and colours every link and list.',
+      },
+      portfolio: {
+        title: 'A portfolio: black and lime',
+        text: 'A name badge and a link tree on a dark page that restyles every button, label, list and link with !important.',
+      },
     },
     embedTitle: 'What every host page does',
     embedCaption: 'any page',
@@ -342,6 +350,14 @@ const en: Messages = {
         'A guitar fretboard that marks the notes of a key and a scale, with the root in another color, key chips and a list of scales.',
       'clue-box':
         'One crossword clue with a cell for each letter: type, move with the arrows, check without being told the answer, or reveal it.',
+      'blog-roll':
+        'The latest posts of a blog as a list, with the day in the margin of each row. The posts come from an attribute.',
+      'news-wire':
+        'Release notes as a transit line: the newest release is a pin on its stop, and pressing a stop opens its notes.',
+      'name-badge':
+        'A lanyard badge that turns over: name, role and a link on the front, tags and a few words on the back.',
+      'link-tree':
+        'A sprig of clay leaves, each one a profile link that hops when it is pointed at.',
     },
     attributes: {
       'print-quote.currency':
@@ -383,6 +399,37 @@ const en: Messages = {
         'The text of the clue. The count of letters is added after it. A change clears the cells.',
       'clue-box.answer':
         'The answer: its letters only, in any script, up to eight; spaces, digits and marks are dropped. A value with no letter counts as `PEAR`. A change clears the cells.',
+      'blog-roll.heading': 'The title of the list.',
+      'blog-roll.intro':
+        'The line under the title. `Newest first` when the posts are given, a note that they are a sample when they are not.',
+      'blog-roll.posts':
+        'The posts, as JSON: `[{"title":"…","date":"2026-12-02","minutes":6,"href":"/blog/x"}]`, at most six. `title` is required; `date` is `YYYY-MM-DD`; `href` is used only when it is `https:` or a path of the host. An empty or malformed value shows three sample posts, `[]` shows the empty state.',
+      'blog-roll.all':
+        'The address of the link to every post, under the same rule as `href`. Without it there is no link.',
+      'blog-roll.all-label': 'The text of that link.',
+      'news-wire.heading': 'The title above the line.',
+      'news-wire.intro':
+        'The line under the title. `Newest first` when the releases are given, a note that they are a sample when they are not.',
+      'news-wire.releases':
+        'The releases, newest first, as JSON: `[{"version":"2.0","title":"…","notes":["…"]}]`, at most eight, with at most six notes each. A release needs a version or a title; one with no notes has nothing to open. An empty or malformed value shows three sample releases, `[]` shows the empty state.',
+      'news-wire.all':
+        'The address of the link to every release, used only when it is `https:` or a path of the host. Without it there is no link.',
+      'news-wire.all-label': 'The text of that link.',
+      'name-badge.name':
+        'The name, drawn on two lines. Without it a sample badge is shown, and says so.',
+      'name-badge.role': 'The line under the name.',
+      'name-badge.initials':
+        'Up to three letters for the round mark. Made from the name when empty.',
+      'name-badge.href':
+        'The address of the link on the front, used only when it is `https:` or a path of the host. Without it there is no link.',
+      'name-badge.link-label': 'The text of that link.',
+      'name-badge.tags': 'Up to three tags for the back, separated by commas.',
+      'name-badge.bio': 'A short text for the back.',
+      'link-tree.heading':
+        "The title. Empty for the host's own list; a sample title when the list is the sample.",
+      'link-tree.intro': 'The line under the title.',
+      'link-tree.links':
+        'The links, as JSON: `[{"label":"Code","href":"https://…","icon":"code"}]`, at most four. `label` and an `href` that is `https:` or a path of the host are required, anything else is dropped; `icon` is `code`, `work`, `music` or `pkg`, and a plain link when unknown. An empty or malformed value shows four sample leaves, `[]` shows the empty state.',
     },
     events: {
       'print-quote.quote':
@@ -398,6 +445,8 @@ const en: Messages = {
         '`{ key, scale, tuning, notes }`, when the visitor chooses another key or scale.',
       'clue-box.solved':
         '`{ answer }`, when the typed word becomes the answer. Again only if it stops being right and becomes right again; Reveal does not fire it.',
+      'news-wire.toggle': '`{ version, open }`, when a stop is opened or closed.',
+      'name-badge.flip': '`{ back }`, when the badge is turned over: `true` for the back.',
     },
     properties: {
       'print-quote.--w-bg': 'The color of the ticket.',
@@ -447,6 +496,21 @@ const en: Messages = {
       'clue-box.--w-cell': 'The color of an empty or typed cell.',
       'clue-box.--w-wrong': 'A wrong letter: its text and its ring.',
       'clue-box.--w-font': 'The font family.',
+      'blog-roll.--w-bg': 'The color of the paper.',
+      'blog-roll.--w-fg': 'The text color and the rule under the title.',
+      'blog-roll.--w-accent': 'The day, the line under the title and the link.',
+      'blog-roll.--w-font': 'The font family.',
+      'news-wire.--w-bg': 'The color of the map.',
+      'news-wire.--w-fg': 'The color of the line, the pin and the text.',
+      'news-wire.--w-font': 'The font family.',
+      'name-badge.--w-bg': 'The color of the front.',
+      'name-badge.--w-back': 'The color of the back.',
+      'name-badge.--w-fg': 'The ink: the text, the outlines and the button.',
+      'name-badge.--w-accent': 'The round mark and the second tag.',
+      'name-badge.--w-font': 'The font family.',
+      'link-tree.--w-bg': 'The color of the clay.',
+      'link-tree.--w-fg': 'The text color and the line of the icons.',
+      'link-tree.--w-font': 'The font family.',
     },
     themeTitle: 'Custom properties',
     themeLead:
@@ -727,6 +791,14 @@ const ru: Messages = {
         title: 'Детский музей: небесно-голубой и солнечный',
         text: 'Счётчик рядов, карта грифа, лампа состояния и расчёт тиража на странице из больших округлых форм, где каждый span и div красится через !important.',
       },
+      newsroom: {
+        title: 'Редакция: газетная бумага',
+        text: 'Лента заметок о релизах и список записей блога на странице, которая задаёт свой шрифт с засечками всем элементам и красит каждую ссылку и список.',
+      },
+      portfolio: {
+        title: 'Портфолио: чёрный и лайм',
+        text: 'Бейдж с именем и дерево ссылок на тёмной странице, которая через !important переделывает каждую кнопку, подпись, список и ссылку.',
+      },
     },
     embedTitle: 'Что делает каждая страница-хост',
     embedCaption: 'любая страница',
@@ -757,6 +829,14 @@ const ru: Messages = {
         'Гриф гитары с нотами выбранной тональности и гаммы. Тоника выделена другим цветом, есть плашки тональностей и список гамм.',
       'clue-box':
         'Одна подсказка кроссворда с клеткой на каждую букву. Буквы набирают, между клетками переходят стрелками, ответ проверяют, не узнавая его, или открывают.',
+      'blog-roll':
+        'Последние записи блога списком, с числом на полях каждой строки. Записи приходят из атрибута.',
+      'news-wire':
+        'Заметки о релизах в виде транспортной линии: свежий релиз стоит булавкой на своей остановке, а нажатие на остановку открывает её заметки.',
+      'name-badge':
+        'Бейдж на ленте, который переворачивается: имя, должность и ссылка спереди, теги и пара слов сзади.',
+      'link-tree':
+        'Веточка глиняных листьев, каждый лист - ссылка на профиль, и он подпрыгивает, когда на него наводят.',
     },
     attributes: {
       'print-quote.currency':
@@ -800,6 +880,36 @@ const ru: Messages = {
         'Текст подсказки; после него добавляется число букв. При смене клетки очищаются.',
       'clue-box.answer':
         'Ответ: только его буквы, любого письма, до восьми; пробелы, цифры и знаки отбрасываются. Значение без букв считается `PEAR`. При смене клетки очищаются.',
+      'blog-roll.heading': 'Заголовок списка.',
+      'blog-roll.intro':
+        'Строка под заголовком. `Newest first`, когда записи заданы, и пометка, что это образец, когда нет.',
+      'blog-roll.posts':
+        'Записи в JSON: `[{"title":"…","date":"2026-12-02","minutes":6,"href":"/blog/x"}]`, не больше шести. `title` обязателен; `date` в виде `YYYY-MM-DD`; `href` используется, только если это `https:` или путь на странице-хозяине. Пустое или неверное значение показывает три записи-образца, `[]` показывает пустое состояние.',
+      'blog-roll.all':
+        'Адрес ссылки на все записи, по тому же правилу, что и `href`. Без него ссылки нет.',
+      'blog-roll.all-label': 'Текст этой ссылки.',
+      'news-wire.heading': 'Заголовок над линией.',
+      'news-wire.intro':
+        'Строка под заголовком. `Newest first`, когда релизы заданы, и пометка, что это образец, когда нет.',
+      'news-wire.releases':
+        'Релизы, свежий первым, в JSON: `[{"version":"2.0","title":"…","notes":["…"]}]`, не больше восьми, по шесть заметок в каждом. Релизу нужны версия или название; у релиза без заметок нечего раскрывать. Пустое или неверное значение показывает три релиза-образца, `[]` показывает пустое состояние.',
+      'news-wire.all':
+        'Адрес ссылки на все релизы; используется, только если это `https:` или путь на странице-хозяине. Без него ссылки нет.',
+      'news-wire.all-label': 'Текст этой ссылки.',
+      'name-badge.name':
+        'Имя, на двух строках. Без него показывается бейдж-образец, и он об этом говорит.',
+      'name-badge.role': 'Строка под именем.',
+      'name-badge.initials': 'До трёх букв для круглого значка. Если пусто, берутся из имени.',
+      'name-badge.href':
+        'Адрес ссылки на лицевой стороне; используется, только если это `https:` или путь на странице-хозяине. Без него ссылки нет.',
+      'name-badge.link-label': 'Текст этой ссылки.',
+      'name-badge.tags': 'До трёх тегов для оборота, через запятую.',
+      'name-badge.bio': 'Короткий текст для оборота.',
+      'link-tree.heading':
+        'Заголовок. Пусто для списка страницы-хозяина; для образца показывается заголовок-образец.',
+      'link-tree.intro': 'Строка под заголовком.',
+      'link-tree.links':
+        'Ссылки в JSON: `[{"label":"Code","href":"https://…","icon":"code"}]`, не больше четырёх. Нужны `label` и `href`, который `https:` или путь на странице-хозяине; остальное отбрасывается. `icon` - `code`, `work`, `music` или `pkg`, а неизвестный даёт простую ссылку. Пустое или неверное значение показывает четыре листа-образца, `[]` показывает пустое состояние.',
     },
     events: {
       'print-quote.quote':
@@ -815,6 +925,8 @@ const ru: Messages = {
         '`{ key, scale, tuning, notes }`, когда посетитель выбирает другую тональность или гамму.',
       'clue-box.solved':
         '`{ answer }`, когда набранное слово становится ответом. Срабатывает снова, только если слово перестало быть верным и стало верным опять; кнопка «Reveal» его не вызывает.',
+      'news-wire.toggle': '`{ version, open }`, когда остановку открывают или закрывают.',
+      'name-badge.flip': '`{ back }`, когда бейдж переворачивают: `true` для оборота.',
     },
     properties: {
       'print-quote.--w-bg': 'Цвет билета.',
@@ -863,6 +975,21 @@ const ru: Messages = {
       'clue-box.--w-cell': 'Цвет пустой или заполненной клетки.',
       'clue-box.--w-wrong': 'Неверная буква: её текст и кольцо.',
       'clue-box.--w-font': 'Семейство шрифтов.',
+      'blog-roll.--w-bg': 'Цвет бумаги.',
+      'blog-roll.--w-fg': 'Цвет текста и линии под заголовком.',
+      'blog-roll.--w-accent': 'Число, линия под заголовком и ссылка.',
+      'blog-roll.--w-font': 'Семейство шрифтов.',
+      'news-wire.--w-bg': 'Цвет карты.',
+      'news-wire.--w-fg': 'Цвет линии, булавки и текста.',
+      'news-wire.--w-font': 'Семейство шрифтов.',
+      'name-badge.--w-bg': 'Цвет лицевой стороны.',
+      'name-badge.--w-back': 'Цвет оборота.',
+      'name-badge.--w-fg': 'Чернила: текст, контуры и кнопка.',
+      'name-badge.--w-accent': 'Круглый значок и второй тег.',
+      'name-badge.--w-font': 'Семейство шрифтов.',
+      'link-tree.--w-bg': 'Цвет глины.',
+      'link-tree.--w-fg': 'Цвет текста и линий значков.',
+      'link-tree.--w-font': 'Семейство шрифтов.',
     },
     themeTitle: 'Пользовательские свойства',
     themeLead:

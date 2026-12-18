@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>studio / work - about</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #0f0f0f;
+        color: #c6ff3d;
+        font-family: Futura, 'Century Gothic', 'Trebuchet MS', sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        align-items: baseline;
+        padding: 22px 28px;
+        border-bottom: 2px solid #c6ff3d;
+      }
+      header b {
+        margin-right: auto;
+        font-size: 22px;
+        letter-spacing: 0.12em;
+        text-transform: lowercase;
+      }
+      header a {
+        color: #c6ff3d;
+        font-size: 14px;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+        gap: 36px;
+        align-items: start;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 32px 28px 48px;
+      }
+      h1 {
+        grid-column: 1 / -1;
+        margin: 0;
+        font-size: clamp(34px, 7vw, 64px);
+        line-height: 1;
+        text-transform: lowercase;
+      }
+      p {
+        margin: 0 0 14px;
+        max-width: 38ch;
+        color: #e9ffb8;
+        font-size: 15px;
+      }
+      a,
+      button,
+      label,
+      li,
+      ul,
+      span,
+      div,
+      h3,
+      h4,
+      input {
+        color: #c6ff3d !important;
+        font-family: Futura, 'Century Gothic', sans-serif !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.1em !important;
+        background: transparent !important;
+        border-radius: 0 !important;
+      }
+      name-badge {
+        --w-bg: #ff7ab6;
+        --w-back: #c6ff3d;
+        --w-fg: #1a0b2e;
+        --w-accent: #fff3a3;
+      }
+      link-tree {
+        --w-bg: #d9d2ff;
+        --w-fg: #2a1f4d;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <b>studio / work</b>
+      <a href="#portfolio">work</a><a href="#portfolio">about</a><a href="#portfolio">contact</a>
+    </header>
+    <main>
+      <h1>a sample studio, small and calm</h1>
+      <section>
+        <p>The person behind the work, on a badge. Sample name.</p>
+        <name-badge
+          name="Sample Name"
+          role="Interface designer"
+          href="/"
+          link-label="See the work"
+          tags="Design systems, Motion, Accessibility"
+          bio="Makes small, careful interfaces. Sample badge."
+        ></name-badge>
+      </section>
+      <section>
+        <p>Where else to find the studio. Sample profiles.</p>
+        <link-tree
+          heading="Studio, elsewhere"
+          intro="Four places to follow along."
+          links='[{"label":"Code","href":"https://example.com/code","icon":"code"},{"label":"Work","href":"https://example.com/work","icon":"work"},{"label":"Music","href":"https://example.com/music","icon":"music"},{"label":"Kits","href":"https://example.com/kits","icon":"pkg"}]'
+        ></link-tree>
+      </section>
+    </main>
+
+    <script src="../embed/ecmact-widgets.js"></script>
+  </body>
+</html>

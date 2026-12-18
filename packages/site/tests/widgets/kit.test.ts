@@ -8,6 +8,9 @@ import {
   moveIndex,
   plain,
   readNumber,
+  readRecords,
+  safeHref,
+  svgIcon,
   useFonts,
   widgetCss,
 } from '@site/widgets/kit';
@@ -358,5 +361,55 @@ describe('the fonts of the looks (V06, D108)', () => {
 
   it('calls the module of the page with the real manifest without throwing', () => {
     expect(() => useFonts([])).not.toThrow();
+  });
+});
+
+describe('safeHref', () => {
+  it('keeps an https address and a path of the host', () => {
+    expect(safeHref('https://example.com/a?b=1')).toBe('https://example.com/a?b=1');
+    expect(safeHref('  /blog/post  ')).toBe('/blog/post');
+    expect(safeHref('/')).toBe('/');
+  });
+
+  it('drops javascript, data, http, protocol-relative, backslash, malformed and empty values', () => {
+    [
+      'javascript:alert(1)',
+      ' JavaScript:alert(1)',
+      'data:text/html,x',
+      'http://example.com',
+      '//example.com',
+      '/\\example.com',
+      '/a\nb',
+      'https://',
+      'example.com',
+      '',
+      '   ',
+    ].forEach((value) => expect(safeHref(value), value).toBeUndefined());
+  });
+});
+
+describe('readRecords', () => {
+  it('reads a JSON array of objects and skips every other item', () => {
+    expect(readRecords('[{"a":1}, 3, null, "x", [1], {"b":"c"}]')).toEqual([{ a: 1 }, { b: 'c' }]);
+    expect(readRecords('[]')).toEqual([]);
+  });
+
+  it('gives nothing for an empty, malformed or non-array value', () => {
+    ['', '  ', '{"a":1}', 'nope', '[', '5', 'null'].forEach((value) =>
+      expect(readRecords(value), value).toBeUndefined(),
+    );
+  });
+});
+
+describe('svgIcon', () => {
+  it('makes an SVG element in the right namespace from a fixed markup', () => {
+    const icon = svgIcon('<svg viewBox="0 0 2 2"><path d="M0 0h2"/></svg>');
+    expect(icon.namespaceURI).toBe('http://www.w3.org/2000/svg');
+    expect(icon.querySelector('path')?.namespaceURI).toBe('http://www.w3.org/2000/svg');
+    expect(icon.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('makes a fresh element on every call', () => {
+    expect(svgIcon('<svg></svg>')).not.toBe(svgIcon('<svg></svg>'));
   });
 });

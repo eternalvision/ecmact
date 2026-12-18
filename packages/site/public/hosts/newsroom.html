@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Morning Ledger - desk</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 0 0 40px;
+        background: #ecebe6;
+        color: #222222;
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 17px;
+        line-height: 1.5;
+      }
+      header.mast {
+        padding: 18px 24px 10px;
+        border-bottom: 4px double #222222;
+        text-align: center;
+      }
+      header.mast b {
+        display: block;
+        font-size: 38px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      header.mast span {
+        font-size: 14px;
+        font-style: italic;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 22px;
+        justify-content: center;
+        padding: 10px 24px;
+        border-bottom: 1px solid #222222;
+      }
+      nav a {
+        color: #222222;
+        font-size: 15px;
+        text-decoration: underline;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+        gap: 28px;
+        align-items: start;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      h2 {
+        margin: 0 0 6px;
+        font-size: 22px;
+        border-bottom: 1px solid #222222;
+      }
+      p {
+        margin: 0 0 14px;
+        font-size: 15px;
+      }
+      li,
+      ol,
+      ul {
+        list-style: square;
+        color: #222222;
+        font-family: 'Times New Roman', Times, serif;
+      }
+      a {
+        color: #7a1f1f;
+      }
+      div,
+      span,
+      button {
+        color: #222222;
+        font-family: 'Times New Roman', Times, serif;
+      }
+      news-wire {
+        --w-bg: #1d4a3a;
+        --w-fg: #f4d35e;
+      }
+      blog-roll {
+        --w-bg: #fbfaf5;
+        --w-fg: #222222;
+        --w-accent: #7a1f1f;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="mast">
+      <b>The Morning Ledger</b>
+      <span>Late edition. Sample pages, no real news.</span>
+    </header>
+    <nav>
+      <a href="#newsroom">Front page</a><a href="#newsroom">Markets</a
+      ><a href="#newsroom">Letters</a><a href="#newsroom">Desk notes</a>
+    </nav>
+    <main>
+      <section>
+        <h2>From the desk</h2>
+        <p>What changed in how the paper is made, as a line of stops. Sample notes.</p>
+        <news-wire
+          heading="Desk changes"
+          releases='[{"version":"Dec","title":"The late edition moves to 9 pm","notes":["Sample note: the print deadline moves an hour earlier.","Sample note: letters close at noon."]},{"version":"Nov","title":"A new corrections page"},{"version":"Oct","title":"Weekend supplement"}]'
+          all="/"
+          all-label="All desk changes"
+        ></news-wire>
+      </section>
+      <section>
+        <h2>From the blog</h2>
+        <p>Notes from the people who write the paper. Sample posts.</p>
+        <blog-roll
+          heading="The reporters' blog"
+          intro="Notes from the desk, newest first"
+          posts='[{"title":"How we checked a number three times","date":"2026-12-04","minutes":5,"href":"/"},{"title":"Why the headline changed at midnight","date":"2026-11-27","minutes":3,"href":"/"},{"title":"A week inside the print shop","date":"2026-11-10","minutes":8,"href":"/"}]'
+          all="/"
+          all-label="All blog posts"
+        ></blog-roll>
+      </section>
+    </main>
+
+    <script src="../embed/ecmact-widgets.js"></script>
+  </body>
+</html>
