@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { findDoc } from '@site/content/docs/index';
 import { defineAll } from '@site/widgets/index';
 import { inventory } from '@tests/inventory';
-import { axes, overLimits, tooAlike } from '@tests/looks';
+import { axes, monoLabels, overLimits, tooAlike } from '@tests/looks';
 import { cleanSource, demos, findDemo, groups, styleAxes, type Demo } from '@site/demos/index';
 
 /** Every file of `src/demos`, as the bundler reads it: the text that runs. */
@@ -310,20 +310,6 @@ const forbidden = (id: string, source: string) => {
 };
 
 /**
- * Finds the pieces that set small labels in capitals in a monospace face: both devices in one source.
- *
- * @param all - The source of each piece, by id.
- * @returns The ids of the pieces that have both.
- */
-const monoLabels = (all: Record<string, string>) =>
-  Object.entries(all).flatMap(([id, source]) =>
-    /text-transform:\s*uppercase/.test(source) &&
-    /monospace|Courier|Menlo|Consolas|Monaco|SF Mono|Liberation Mono/.test(source)
-      ? [id]
-      : [],
-  );
-
-/**
  * Reads one template literal. A `css` or `keyframes` template nested in one of its interpolations is a rule of
  * its own: it is handed to `emit` and left out of the body.
  *
@@ -554,6 +540,50 @@ describe('the looks of the examples', () => {
     });
   });
 
+  it('close the sets: fourteen values more on control and on motion for the widgets, none on another axis (PL23)', () => {
+    expect(Object.fromEntries(axes.map((axis) => [axis, styleAxes[axis].length]))).toEqual({
+      shape: 13,
+      palette: 9,
+      type: 15,
+      surface: 11,
+      control: 34,
+      motion: 34,
+    });
+    Object.values(styleAxes).forEach((values) => expect(new Set(values).size).toBe(values.length));
+    expect(styleAxes.control.slice(-14)).toEqual([
+      'range tabs',
+      'amount field',
+      'card link',
+      'pin pad',
+      'day strip',
+      'file tabs',
+      'inline form',
+      'carousel arrows',
+      'list rows',
+      'timeline',
+      'framed player',
+      'scrubber',
+      'flip card',
+      'icon row',
+    ]);
+    expect(styleAxes.motion.slice(-14)).toEqual([
+      'line draw',
+      'digit roll',
+      'tilt hover',
+      'dot fill',
+      'cloud drift',
+      'type on',
+      'envelope fold',
+      'slide over',
+      'underline grow',
+      'pin drop',
+      'equalizer bars',
+      'progress fill',
+      'card flip',
+      'hop',
+    ]);
+  });
+
   it('share at most two values between any two examples', () => {
     expect(tooAlike(looks)).toEqual([]);
   });
@@ -579,11 +609,15 @@ describe('the looks of the examples', () => {
           ...looks,
           a: { ...looks.exposure!, shape: 'sharp' },
           b: { ...looks.exposure!, shape: 'sharp' },
+          c: { ...looks.exposure!, shape: 'sharp' },
+          d: { ...looks.exposure!, shape: 'sharp' },
         },
         dark,
       ),
     ).toEqual(['sharp corners']);
-    expect(overLimits(looks, ['a', 'b', 'c', 'd', 'e', 'f'])).toEqual(['dark stages']);
+    expect(overLimits(looks, ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'])).toEqual([
+      'dark stages',
+    ]);
     expect(
       overLimits(
         {
@@ -591,12 +625,13 @@ describe('the looks of the examples', () => {
           a: { ...looks.exposure!, type: 'mono' },
           b: { ...looks.exposure!, type: 'mono' },
           c: { ...looks.exposure!, type: 'mono' },
+          d: { ...looks.exposure!, type: 'mono' },
         },
         [],
       ),
     ).toEqual(['monospace']);
-    expect(overLimits(looks, [], ['a', 'b'])).toEqual([]);
-    expect(overLimits(looks, [], ['a', 'b', 'c'])).toEqual(['uppercase monospace labels']);
+    expect(overLimits(looks, [], ['a', 'b', 'c'])).toEqual([]);
+    expect(overLimits(looks, [], ['a', 'b', 'c', 'd'])).toEqual(['uppercase monospace labels']);
     expect(
       monoLabels({
         a: 'a { font: 12px ui-monospace, monospace; text-transform: uppercase; }',

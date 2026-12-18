@@ -1,5 +1,17 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { announcer, money, moveIndex, plain, readNumber, widgetCss } from '@site/widgets/kit';
+import {
+  announcer,
+  fontAddress,
+  fontFamily,
+  fontPrefix,
+  money,
+  moveIndex,
+  plain,
+  readNumber,
+  useFonts,
+  widgetCss,
+} from '@site/widgets/kit';
+import type { FontFamily } from '@site/widgets/fonts';
 
 afterEach(() => {
   document.documentElement.lang = '';
@@ -129,5 +141,181 @@ describe('announcer', () => {
     stop();
     await vi.advanceTimersByTimeAsync(100);
     expect(target.value).toBe('');
+  });
+});
+
+const bundle = 'https://site.example/ecmact/embed/ecmact-widgets.js';
+
+/** A manifest of two families, as `fonts.ts` makes it. */
+const manifest: Record<string, FontFamily> = {
+  'big-serif': {
+    files: [
+      { file: 'big-serif-latin.woff2', weight: '400 700', style: 'normal', range: 'U+0000-00FF' },
+      {
+        file: 'big-serif-cyrillic.woff2',
+        weight: '400 700',
+        style: 'normal',
+        range: 'U+0400-045F',
+      },
+    ],
+  },
+  'small-mono': {
+    files: [
+      { file: 'small-mono-latin.woff2', weight: '500', style: 'italic', range: 'U+0000-00FF' },
+    ],
+  },
+};
+
+/** What the page has added to its fonts. */
+const added: { family: string; source: string; descriptors: FontFaceDescriptors }[] = [];
+
+/** The stand-in for `FontFace`. */
+class FakeFace {
+  family: string;
+  source: string;
+  descriptors: FontFaceDescriptors;
+
+  /**
+   * Keeps what the widget asked for.
+   *
+   * @param family - The family name.
+   * @param source - The source.
+   * @param descriptors - The descriptors.
+   */
+  constructor(family: string, source: string, descriptors: FontFaceDescriptors = {}) {
+    this.family = family;
+    this.source = source;
+    this.descriptors = descriptors;
+  }
+}
+
+/**
+ * Loads a fresh copy of `kit.ts` as a script of the given address starts it: `document.currentScript` is what the
+ * bundle reads when it starts.
+ *
+ * @param address - The address of the script, or `undefined` for a page that has none.
+ * @returns The fresh module.
+ */
+const loadKit = async (address: string | undefined) => {
+  vi.resetModules();
+  const script =
+    address === undefined
+      ? null
+      : Object.assign(document.createElement('script'), { src: address });
+  Object.defineProperty(document, 'currentScript', { configurable: true, get: () => script });
+  const fresh = await import('@site/widgets/kit');
+  Object.defineProperty(document, 'currentScript', { configurable: true, get: () => null });
+  return fresh;
+};
+
+describe('the fonts of the looks (V06, D108)', () => {
+  beforeEach(() => {
+    added.length = 0;
+    vi.stubGlobal('FontFace', FakeFace);
+    Object.defineProperty(document, 'fonts', {
+      configurable: true,
+      value: { add: (face: FakeFace) => added.push(face) },
+    });
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    Reflect.deleteProperty(document, 'fonts');
+    Reflect.deleteProperty(document, 'currentScript');
+  });
+
+  it('prefixes every family name with the prefix of the project', () => {
+    expect(fontPrefix).toBe('ecmact-w-');
+    expect(fontFamily('newsreader')).toBe('ecmact-w-newsreader');
+  });
+
+  it('makes a font address from the address of the bundle, beside it, on the same origin', async () => {
+    const kit = await loadKit(bundle);
+    expect(kit.fontAddress('big-serif-latin.woff2')).toBe(
+      'https://site.example/ecmact/embed/fonts/big-serif-latin.woff2',
+    );
+  });
+
+  it('makes no address when the bundle has none, or when a file name is not a plain woff2 name', async () => {
+    expect((await loadKit(undefined)).fontAddress('a.woff2')).toBeUndefined();
+    const kit = await loadKit(bundle);
+    expect(kit.fontAddress('../a.woff2')).toBeUndefined();
+    expect(kit.fontAddress('//evil.example/a.woff2')).toBeUndefined();
+    expect(kit.fontAddress('https://evil.example/a.woff2')).toBeUndefined();
+    expect(kit.fontAddress('a.ttf')).toBeUndefined();
+    expect(fontAddress('a.woff2')).toBeUndefined();
+  });
+
+  it('registers each file at the level of the document, under the prefixed name, with its range', async () => {
+    const kit = await loadKit(bundle);
+    kit.useFonts(['big-serif', 'small-mono'], manifest);
+    expect(added.map((face) => face.family)).toEqual([
+      'ecmact-w-big-serif',
+      'ecmact-w-big-serif',
+      'ecmact-w-small-mono',
+    ]);
+    expect(added[1]).toMatchObject({
+      source: 'url(https://site.example/ecmact/embed/fonts/big-serif-cyrillic.woff2)',
+      descriptors: {
+        weight: '400 700',
+        style: 'normal',
+        unicodeRange: 'U+0400-045F',
+        display: 'swap',
+      },
+    });
+    expect(added[2]!.descriptors).toMatchObject({ weight: '500', style: 'italic' });
+  });
+
+  it('asks for a family once, however many widgets use it, and for no family nobody uses', async () => {
+    const kit = await loadKit(bundle);
+    kit.useFonts([], manifest);
+    expect(added).toHaveLength(0);
+    kit.useFonts(['small-mono'], manifest);
+    kit.useFonts(['small-mono'], manifest);
+    expect(added).toHaveLength(1);
+  });
+
+  it('does nothing for a family that is not in the manifest', async () => {
+    const kit = await loadKit(bundle);
+    expect(() => kit.useFonts(['nope'], manifest)).not.toThrow();
+    expect(added).toHaveLength(0);
+  });
+
+  it('registers nothing, and throws nothing, when the bundle has no address', async () => {
+    const kit = await loadKit(undefined);
+    expect(() => kit.useFonts(['big-serif'], manifest)).not.toThrow();
+    expect(added).toHaveLength(0);
+  });
+
+  it('registers nothing where the browser has no FontFace or no font set', async () => {
+    const kit = await loadKit(bundle);
+    vi.stubGlobal('FontFace', undefined);
+    kit.useFonts(['big-serif'], manifest);
+    vi.stubGlobal('FontFace', FakeFace);
+    Reflect.deleteProperty(document, 'fonts');
+    kit.useFonts(['small-mono'], manifest);
+    expect(added).toHaveLength(0);
+  });
+
+  it('throws nothing when the browser refuses a face or the font set', async () => {
+    const kit = await loadKit(bundle);
+    vi.stubGlobal('FontFace', () => {
+      throw new SyntaxError('bad descriptor');
+    });
+    expect(() => kit.useFonts(['big-serif'], manifest)).not.toThrow();
+    vi.stubGlobal('FontFace', FakeFace);
+    Object.defineProperty(document, 'fonts', {
+      configurable: true,
+      value: {
+        add: () => {
+          throw new DOMException('no', 'InvalidStateError');
+        },
+      },
+    });
+    expect(() => kit.useFonts(['small-mono'], manifest)).not.toThrow();
+  });
+
+  it('calls the module of the page with the real manifest without throwing', () => {
+    expect(() => useFonts([])).not.toThrow();
   });
 });

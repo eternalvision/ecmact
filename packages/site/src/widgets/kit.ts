@@ -1,3 +1,5 @@
+import { widgetFonts, type FontFamily } from '@site/widgets/fonts';
+
 /**
  * What every widget stylesheet starts with: the page around the widget cannot restyle the host through inheritance
  * (`all: initial` leaves `direction` alone, so right-to-left pages still mirror the widget), and the `hidden`
@@ -148,4 +150,74 @@ export const announcer = (target: { value: string }) => {
     }, announceGapMs);
   };
   return { say, stop };
+};
+
+/** The prefix of every family name that the widgets register, so that a family never meets a font of the host page. */
+export const fontPrefix = 'ecmact-w-';
+
+/**
+ * The address of the script that holds the widgets, read when the bundle starts: `document.currentScript` is set
+ * only while a classic script runs. An empty text means that the widgets were not started by a script element (a
+ * module, or a test), and then no font is registered and every look stays in its system stack.
+ */
+const bundleAddress =
+  document.currentScript instanceof HTMLScriptElement ? document.currentScript.src : '';
+
+/**
+ * Names the family of a look for a stylesheet.
+ *
+ * @param key - The key of the family in the manifest, such as `newsreader`.
+ * @returns The family name with the prefix of the project.
+ */
+export const fontFamily = (key: string) => `${fontPrefix}${key}`;
+
+/**
+ * Makes the address of a font file, beside the bundle in `fonts/`. This is the one place in the widgets that builds
+ * a font address (D108, V06), and the one place that decides where it may point: only a plain `.woff2` name, and
+ * only on the origin of the bundle, so no font is asked of another origin (F02).
+ *
+ * @param file - The name of the file.
+ * @returns The address, or `undefined` when the bundle has none or the name is not a plain file name.
+ */
+export const fontAddress = (file: string) => {
+  if (bundleAddress === '' || !/^[a-z0-9-]+\.woff2$/.test(file)) return undefined;
+  return new URL(`fonts/${file}`, bundleAddress).href;
+};
+
+/** The families that the page has been given already. */
+const registered = new Set<string>();
+
+/**
+ * Gives the page the fonts of a look. A rule inside a Shadow DOM loads no font, so each file is registered with the
+ * document under a family name with the prefix; the browser downloads a file only when text in that family is drawn
+ * and, by `unicode-range`, only the subsets the text needs. A family is registered once, however many widgets use
+ * it. While a font loads, when it fails, and when the policy of the host forbids it, the stack of the look draws the
+ * text, and nothing is thrown.
+ *
+ * @param keys - The keys of the families that the widget uses.
+ * @param families - The manifest; the committed one unless a test gives its own.
+ */
+export const useFonts = (keys: string[], families: Record<string, FontFamily> = widgetFonts) => {
+  if (typeof FontFace === 'undefined' || !('fonts' in document)) return;
+  keys.forEach((key) => {
+    const family = families[key];
+    if (!family || registered.has(key)) return;
+    registered.add(key);
+    family.files.forEach((font) => {
+      const address = fontAddress(font.file);
+      if (address === undefined) return;
+      try {
+        document.fonts.add(
+          new FontFace(fontFamily(key), `url(${address})`, {
+            weight: font.weight,
+            style: font.style,
+            unicodeRange: font.range,
+            display: 'swap',
+          }),
+        );
+      } catch {
+        // The look stays in its system stack.
+      }
+    });
+  });
 };
