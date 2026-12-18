@@ -129,6 +129,8 @@ export interface FontFile {
   weight: string;
   /** The style of the file. */
   style: 'normal' | 'italic';
+  /** The width of the file as a percentage, for a family whose width is pinned, such as \`112.5%\`. */
+  stretch?: string;
   /** The \`unicode-range\` of the subset, as the source of the file gives it. */
   range: string;
 }
