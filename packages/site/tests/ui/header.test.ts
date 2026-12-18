@@ -49,7 +49,7 @@ describe('Header', () => {
       '/docs',
       '/widgets',
       '/examples',
-      external.starter,
+      '/starter-preview',
       external.github,
     ]);
     expect(header.querySelector('.nav .ctl > button.ib')?.getAttribute('aria-label')).toBe(
@@ -57,6 +57,18 @@ describe('Header', () => {
     );
     expect(header.querySelector('.nav .ctl > .theme-toggle.ib')).not.toBeNull();
     expect(header.querySelector('nav.nav')?.getAttribute('aria-label')).toBe('Main');
+  });
+
+  it('has a Starter link that opens a dialog (L01) and marks its own route (L05)', () => {
+    const header = Header(makeRouter('/docs'));
+    document.body.append(header);
+    const link = header.querySelector('.nav a[aria-haspopup="dialog"]');
+    expect(link?.textContent).toBe('Starter');
+    expect(link?.getAttribute('aria-current')).toBeNull();
+    const onRoute = Header(makeRouter('/starter-preview'));
+    expect(
+      onRoute.querySelector('.nav a[aria-haspopup="dialog"]')?.getAttribute('aria-current'),
+    ).toBe('page');
   });
 
   it('marks the current link', () => {

@@ -1,4 +1,5 @@
 import { createRouter, type Router } from 'ecmact';
+import { vi } from 'vitest';
 
 export const routers: Router[] = [];
 
@@ -29,3 +30,10 @@ export const resetLocale = async () => {
   await useLocale('en');
   localStorage.removeItem('ecmact-site-locale');
 };
+
+/**
+ * Replaces the `src` of a frame, which happy-dom answers at once with an error because it loads no page, so that a
+ * test sees the state between the address and the answer. Returns the spy; its calls are the addresses asked for.
+ */
+export const holdFrames = () =>
+  vi.spyOn(HTMLIFrameElement.prototype, 'src', 'set').mockImplementation(() => undefined);
