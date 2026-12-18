@@ -970,12 +970,13 @@ pre code {
   color: var(--tok-punctuation);
 }
 
-/* The article layout of the design study (#docs): topics, a readable column with inline borders, sections of the page. */
+/* The guide of the design study (W04): topics 15rem, text up to 43rem, sections 13rem, a 40px gap. */
 .docs {
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr) 128px;
-  gap: 24px;
-  padding: 0 0 4rem;
+  grid-template-columns: 15rem minmax(0, 43rem) 13rem;
+  justify-content: center;
+  gap: 40px;
+  padding: 40px 0 72px;
   align-items: start;
 }
 
@@ -1023,7 +1024,23 @@ pre code {
   margin-top: 14px;
 }
 
-.sidebar-title,
+.sidebar-title {
+  display: block;
+  margin: 18px 0 6px;
+  padding-inline: 12px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.sidebar-group:first-child .sidebar-title {
+  margin-top: 0;
+}
+
+.toc {
+  font-size: 0.8125rem;
+}
+
 .toc-title {
   display: block;
   font-weight: 650;
@@ -1034,21 +1051,25 @@ pre code {
   margin: 6px 0 0;
   padding: 0;
   list-style: none;
-  line-height: 1.75;
+  line-height: 1.5;
 }
 
 .sidebar a,
 .toc a {
-  display: inline-block;
+  display: block;
   color: var(--muted);
   text-decoration: none;
   overflow-wrap: anywhere;
 }
 
+.sidebar a {
+  padding: 5px 12px;
+  border-radius: 8px;
+}
+
 .sidebar a:hover,
 .toc a:hover {
   color: var(--text);
-  text-decoration: underline;
 }
 
 .sidebar a:focus-visible,
@@ -1056,31 +1077,51 @@ pre code {
   outline-offset: 1px;
 }
 
+/* G02: the current topic has a tint of bronze and a 2px bar. */
 .sidebar a[aria-current='page'] {
   color: var(--text);
-  font-weight: 650;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
+  background: color-mix(in srgb, var(--bronze) 16%, transparent);
+  box-shadow: inset 2px 0 0 var(--bronze);
 }
 
-.toc .toc-sub {
-  padding-left: 12px;
+/* G03: the section in view has the bronze line. */
+.toc a {
+  padding: 3px 0 3px 12px;
+  border-left: 1px solid var(--line);
+}
+
+.toc a[aria-current='location'] {
+  color: var(--text);
+  border-left-color: var(--bronze);
+}
+
+.toc .toc-sub a {
+  padding-left: 24px;
 }
 
 .toc-title:focus-visible {
   outline-offset: 2px;
 }
 
+.toc-box > summary {
+  list-style: none;
+  cursor: default;
+}
+
+.toc-box > summary::-webkit-details-marker {
+  display: none;
+}
+
 .docs > article {
-  padding: 28px 26px 24px;
-  border-inline: 1px solid var(--line);
+  padding: 0;
 }
 
 .prose {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.1rem;
-  line-height: 1.7;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 .prose > * {
@@ -1095,20 +1136,21 @@ pre code {
 }
 
 .prose > h1 {
-  font-size: clamp(1.75rem, 4vw, 1.94rem);
+  font-size: 2.4rem;
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.04em;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
 .prose .lead {
-  font-size: 1.125rem;
+  color: var(--muted);
+  font-size: 1.15rem;
   line-height: 1.6;
 }
 
 .prose > h2 {
   margin-top: 1.6rem;
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.02em;
@@ -1189,29 +1231,26 @@ tr:last-child td {
 .callout {
   display: grid;
   gap: 0.25rem;
-  padding: 12px 17px;
-  border: 1px solid var(--line);
-  border-left-width: 3px;
-  border-radius: var(--radius);
-  background: var(--panel);
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--patina) 45%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--patina) 10%, transparent);
 }
 
 .callout strong {
+  color: var(--patina);
   font: 650 0.75rem var(--mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-.callout-note {
-  border-left-color: var(--text);
-}
-.callout-tip {
-  border-left-color: var(--muted);
-}
 .callout-warning {
-  border-left-style: double;
-  border-left-width: 6px;
-  border-left-color: var(--text);
+  border-color: color-mix(in srgb, var(--bronze) 55%, transparent);
+  background: color-mix(in srgb, var(--bronze) 12%, transparent);
+}
+
+.callout-warning strong {
+  color: var(--bronze);
 }
 
 .pager {
@@ -1232,7 +1271,7 @@ tr:last-child td {
 }
 
 .pager-link:hover {
-  border-color: var(--text);
+  border-color: var(--bronze);
   background: var(--panel);
 }
 
@@ -1351,55 +1390,39 @@ tr:last-child td {
   }
 }
 
-@media (max-width: 960px) {
+/* G05: below 1100px the sections move to a disclosure under the title; below 860px the topics fold as well. */
+@media (max-width: 1099px) {
   .docs {
-    grid-template-columns: 160px minmax(0, 1fr);
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 32px;
   }
   .toc {
-    grid-column: 1 / -1;
+    grid-column: 2;
     position: static;
     max-height: none;
-    padding-block: 0;
+    margin-inline: 0;
+    padding: 0;
   }
-}
-
-@media (max-width: 780px) {
-  .docs {
-    grid-template-columns: 125px minmax(0, 1fr);
+  .docs > article {
+    grid-column: 2;
+  }
+  .docs > .sidebar {
+    grid-row: 1 / span 2;
+  }
+  .toc-box > summary {
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .toc-box[open] > summary {
+    margin-bottom: 8px;
   }
 }
 
 @media (max-width: 520px) {
   .wrap {
     width: calc(100% - 32px);
-  }
-  .docs {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-  .docs > article {
-    padding-inline: 0;
-    border-inline: 0;
-  }
-  .sidebar {
-    position: static;
-    max-height: none;
-    overflow: visible;
-  }
-  .sidebar li {
-    display: inline-block;
-    margin-right: 10px;
-  }
-  .sidebar-topics > summary {
-    display: block;
-    padding: 10px 14px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    font-weight: 650;
-    cursor: pointer;
-  }
-  .sidebar-topics[open] > summary {
-    margin-bottom: 14px;
   }
   .pager {
     flex-direction: column;
@@ -1447,6 +1470,39 @@ tr:last-child td {
     padding: 10px 14px 4px;
     border-left: 0;
     border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 860px) {
+  .docs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-top: 16px;
+  }
+  .toc,
+  .docs > article,
+  .docs > .sidebar {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  .sidebar-topics > summary {
+    display: block;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .sidebar-topics[open] > summary {
+    margin-bottom: 14px;
+  }
+  .prose > h1 {
+    font-size: 2rem;
   }
 }
 
