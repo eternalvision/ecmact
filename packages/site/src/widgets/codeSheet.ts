@@ -42,7 +42,7 @@ const css = `
   button:focus-visible, pre:focus-visible { outline: 1px solid var(--ice); outline-offset: -4px; }
   pre { margin: 0; padding: 18px 12px 16px 0; overflow-x: auto; font: inherit; font-size: 11px; font-weight: 300; line-height: 1.9; white-space: pre; }
   .line { display: block; }
-  .ln { display: inline-block; width: 32px; padding-right: 12px; text-align: right; color: #9cc0ffa6; user-select: none; }
+  .ln { display: inline-block; width: 32px; padding-right: 12px; text-align: right; color: #9cc0ffb8; user-select: none; }
   .k { color: var(--ice); font-weight: 500; }
   .f { color: #cfe0ff; font-weight: 400; }
   .s { color: #8fadee; }
@@ -282,6 +282,7 @@ export const defineCodeSheet = () =>
         return button(
           {
             type: 'button',
+            class: 'tab',
             role: 'tab',
             id: `cs-tab-${index}`,
             'data-slot': index,

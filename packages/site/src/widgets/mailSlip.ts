@@ -48,9 +48,9 @@ const css = `
     display: block; height: 100%;
     background: radial-gradient(circle at 50% 62%, var(--lemon) 0 7px, transparent 7.5px), linear-gradient(var(--red) 0 60%, var(--blue) 60%);
   }
-  .slot { display: flex; gap: 8px; margin: 18px 0 0; }
+  .slot { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
   input {
-    flex: 1; min-width: 0; padding: 11px 14px; border: 0; border-radius: 14px 4px 12px 5px / 5px 12px 4px 14px;
+    flex: 1 1 9rem; min-width: 0; padding: 11px 14px; border: 0; border-radius: 14px 4px 12px 5px / 5px 12px 4px 14px;
     background: #fff; color: var(--ink); font: inherit; font-size: 14px; line-height: 1.2;
   }
   input::placeholder { color: #15125eb3; }

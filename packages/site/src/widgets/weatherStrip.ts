@@ -30,7 +30,7 @@ const css = `
     content: ''; position: absolute; top: 58px; right: 34px; width: 92px; height: 92px; border-radius: 50%;
     background: radial-gradient(circle, #ffc58f 0 45%, #ffd9b366 62%, transparent 72%);
   }
-  .cloud {
+  .drift {
     position: absolute; top: 64px; left: 0; width: 58%; height: 92px; filter: blur(2px);
     background:
       radial-gradient(closest-side at 28% 66%, #fff 0 70%, transparent),
@@ -79,7 +79,7 @@ const css = `
     box-shadow: 5px 2px 0 #7f97c2, 10px -1px 0 #7f97c2;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .cloud { animation: drift 38s ease-in-out infinite alternate; }
+    .drift { animation: drift 38s ease-in-out infinite alternate; }
     @keyframes drift { to { transform: translateX(70%); } }
     .days button { transition: background 0.2s; }
   }
@@ -270,7 +270,7 @@ export const defineWeatherStrip = () =>
 
       return div(
         { class: 'wg' },
-        div({ class: 'sky', 'aria-hidden': 'true' }, i({ class: 'cloud' })),
+        div({ class: 'sky', 'aria-hidden': 'true' }, i({ class: 'drift' })),
         div({ class: 'cities', role: 'group', 'aria-label': 'City' }, ...cityNames.map(cityButton)),
         div(
           { class: 'pane', 'aria-live': 'polite' },
