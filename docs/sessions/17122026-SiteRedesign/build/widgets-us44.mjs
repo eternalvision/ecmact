@@ -68,7 +68,7 @@ const open = async (browser, id, options = {}) => {
       foreign.push(request.url());
   });
   await page.goto(`${base}/hosts/${id}.html`);
-  await page.waitForFunction((tag) => customElements.get(tag) !== undefined, hosts[id]);
+  await page.waitForFunction((tag) => globalThis.customElements.get(tag) !== undefined, hosts[id]);
   await page.evaluate(() => document.fonts.ready);
   return { context, page, errors };
 };
