@@ -181,6 +181,8 @@ describe('home', () => {
     expect(guide!.className).toBe('pill ghost');
     expect(starter!.textContent).toBe('Try the starter');
     expect(starter!.className).toContain('pill solid');
+    expect(starter!.getAttribute('aria-haspopup')).toBe('dialog');
+    expect(starter!.getAttribute('href')).toBe('/starter-preview');
     guide!.click();
     expect(router.location.value.path).toBe('/docs/getting-started');
     const badges = closing.querySelector('.badges')!;
@@ -193,6 +195,14 @@ describe('home', () => {
       `${external.github}/actions`,
       `${external.github}/blob/main/LICENSE`,
     ]);
+  });
+
+  it('opens the starter dialog from "Try the starter" and does not navigate (AC-03)', () => {
+    const { page, router } = build();
+    const starter = page.querySelector<HTMLAnchorElement>('.closing .acts a.pill.solid')!;
+    starter.click();
+    expect(router.location.value.path).toBe('/');
+    expect(document.querySelector('dialog')).not.toBeNull();
   });
 
   it('gives each badge its text as alt, a fixed size and lazy loading (H13)', () => {

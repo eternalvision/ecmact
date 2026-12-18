@@ -4,7 +4,8 @@ import { create, entryName, source } from '@site/demos/estimate';
 import { followInternalLinks } from '@site/lib/links';
 import { CodeBlock } from '@site/ui/codeBlock';
 import { copyButton } from '@site/ui/copyButton';
-import { external, outside } from '@site/ui/header';
+import { external } from '@site/ui/header';
+import { StarterLink } from '@site/ui/starterDialog';
 
 const { a, code, div, h1, h2, img, main, p, section, span } = tags;
 
@@ -177,7 +178,7 @@ const closing = (router: Router) =>
     div(
       { class: 'acts' },
       router.link({ to: '/docs/getting-started', class: 'pill ghost' }, m().guide),
-      outside(external.starter, m().tryStarter, 'pill solid'),
+      StarterLink(router, m().tryStarter, 'pill solid'),
     ),
     badgeRow(),
   );
