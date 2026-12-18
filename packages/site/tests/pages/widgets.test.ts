@@ -33,6 +33,41 @@ describe('widgets page', () => {
     expect(page.querySelectorAll('.host-head a')).toHaveLength(hosts.length);
   });
 
+  it('draws each host as a card: the title with the tags of its widgets, a small ghost pill, then the frame', () => {
+    const page = widgetsPage();
+    hosts.forEach((host, index) => {
+      const card = page.querySelectorAll('.host')[index]!;
+      expect(card.querySelector('.host-head h2')?.textContent).toBeTruthy();
+      expect([...card.querySelectorAll('.host-tags code')].map((tag) => tag.textContent)).toEqual(
+        host.widgets.map((tag) => `<${tag}>`),
+      );
+      expect(card.querySelector('.host-tags')?.textContent).toBe(
+        host.widgets.map((tag) => `<${tag}>`).join(' '),
+      );
+      expect(card.querySelector('.host-head a')?.classList.contains('sm')).toBe(true);
+      expect(card.querySelector('.host-head a')?.classList.contains('ghost')).toBe(true);
+      expect(card.lastElementChild?.tagName).toBe('IFRAME');
+    });
+  });
+
+  it('sets the embed snippet beside its heading and lead', () => {
+    const embed = widgetsPage().querySelector('.embed')!;
+    expect(embed.querySelector('h2')?.textContent).toBe('What every host page does');
+    expect(embed.querySelector('pre')?.textContent).toContain('ecmact-widgets.js');
+  });
+
+  it('draws the cards and the embed in Russian too', async () => {
+    await useLocale('ru');
+    const page = widgetsPage();
+    expect(page.classList.contains('widgets-page')).toBe(true);
+    expect(page.querySelector('.host-head a')?.textContent).toBe('Открыть страницу отдельно');
+    expect(page.querySelectorAll('.host-tags code')).toHaveLength(
+      hosts.reduce((count, host) => count + host.widgets.length, 0),
+    );
+    expect(page.querySelector('.embed h2')?.textContent).toBeTruthy();
+    expect(page.querySelector('.embed h2')?.textContent).not.toBe('What every host page does');
+  });
+
   it('names each link by the page it opens', () => {
     const page = widgetsPage();
     const labels = [...page.querySelectorAll('.host-head a')].map((link) =>

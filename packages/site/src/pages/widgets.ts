@@ -90,7 +90,7 @@ export const widgetsPage = () => {
   const m = text().widgets;
   return main(
     {
-      class: 'wrap page-simple',
+      class: 'wrap page-simple widgets-page',
       /**
        * Scrolls to the section that the address names, once the page is in place, and keeps it in view.
        *
@@ -109,10 +109,17 @@ export const widgetsPage = () => {
         { class: 'host' },
         header(
           { class: 'host-head' },
-          div(h2(copy.title), p({ class: 'muted' }, copy.text)),
+          div(
+            h2(copy.title),
+            p(
+              { class: 'host-tags' },
+              host.widgets.flatMap((tag, index) => [index > 0 && ' ', tags.code(`<${tag}>`)]),
+            ),
+            p({ class: 'muted' }, copy.text),
+          ),
           a(
             {
-              class: 'pill ghost',
+              class: 'pill ghost sm',
               href: address,
               target: '_blank',
               rel: 'noreferrer',
@@ -124,9 +131,11 @@ export const widgetsPage = () => {
         fitted(address, copy.title),
       );
     }),
-    h2(m.embedTitle),
-    p({ class: 'muted' }, m.embedLead),
-    CodeBlock({ code: embed.trim(), language: 'html', title: m.embedCaption }),
+    div(
+      { class: 'embed' },
+      div(h2(m.embedTitle), p({ class: 'muted' }, m.embedLead)),
+      CodeBlock({ code: embed.trim(), language: 'html', title: m.embedCaption }),
+    ),
     h2(m.referenceTitle),
     p({ class: 'muted' }, m.referenceLead),
     widgets.map((widget) =>
