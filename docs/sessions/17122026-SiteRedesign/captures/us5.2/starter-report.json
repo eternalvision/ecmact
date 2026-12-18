@@ -3,9 +3,7 @@
     "name": "plain",
     "scheme": "dark",
     "width": "1280",
-    "origins": [
-      "http://localhost:5206"
-    ],
+    "origins": ["http://localhost:5206"],
     "sideways": false,
     "stops": [
       {
@@ -84,9 +82,7 @@
     "name": "plain",
     "scheme": "dark",
     "width": "360",
-    "origins": [
-      "http://localhost:5206"
-    ],
+    "origins": ["http://localhost:5206"],
     "sideways": false,
     "stops": [
       {
@@ -165,9 +161,7 @@
     "name": "plain",
     "scheme": "light",
     "width": "1280",
-    "origins": [
-      "http://localhost:5206"
-    ],
+    "origins": ["http://localhost:5206"],
     "sideways": false,
     "stops": [
       {
@@ -246,9 +240,7 @@
     "name": "plain",
     "scheme": "light",
     "width": "360",
-    "origins": [
-      "http://localhost:5206"
-    ],
+    "origins": ["http://localhost:5206"],
     "sideways": false,
     "stops": [
       {
@@ -327,9 +319,7 @@
     "name": "tw",
     "scheme": "dark",
     "width": "1280",
-    "origins": [
-      "http://localhost:5203"
-    ],
+    "origins": ["http://localhost:5203"],
     "sideways": false,
     "stops": [
       {
@@ -408,9 +398,7 @@
     "name": "tw",
     "scheme": "dark",
     "width": "360",
-    "origins": [
-      "http://localhost:5203"
-    ],
+    "origins": ["http://localhost:5203"],
     "sideways": false,
     "stops": [
       {
@@ -489,9 +477,7 @@
     "name": "tw",
     "scheme": "light",
     "width": "1280",
-    "origins": [
-      "http://localhost:5203"
-    ],
+    "origins": ["http://localhost:5203"],
     "sideways": false,
     "stops": [
       {
@@ -570,9 +556,7 @@
     "name": "tw",
     "scheme": "light",
     "width": "360",
-    "origins": [
-      "http://localhost:5203"
-    ],
+    "origins": ["http://localhost:5203"],
     "sideways": false,
     "stops": [
       {
@@ -651,9 +635,7 @@
     "name": "widget",
     "scheme": "dark",
     "width": "1280",
-    "origins": [
-      "http://localhost:5204"
-    ],
+    "origins": ["http://localhost:5204"],
     "sideways": false,
     "stops": [
       {
@@ -739,9 +721,7 @@
     "name": "widget",
     "scheme": "dark",
     "width": "360",
-    "origins": [
-      "http://localhost:5204"
-    ],
+    "origins": ["http://localhost:5204"],
     "sideways": false,
     "stops": [
       {
@@ -827,9 +807,7 @@
     "name": "widget",
     "scheme": "light",
     "width": "1280",
-    "origins": [
-      "http://localhost:5204"
-    ],
+    "origins": ["http://localhost:5204"],
     "sideways": false,
     "stops": [
       {
@@ -915,9 +893,7 @@
     "name": "widget",
     "scheme": "light",
     "width": "360",
-    "origins": [
-      "http://localhost:5204"
-    ],
+    "origins": ["http://localhost:5204"],
     "sideways": false,
     "stops": [
       {
