@@ -255,7 +255,17 @@ describe('the fonts of the looks (V06, D108)', () => {
     expect((await loadKit('http://localhost:5173/embed/w.js')).fontAddress('a.woff2')).toBe(
       'http://localhost:5173/embed/fonts/a.woff2',
     );
+    expect((await loadKit('file:///site/embed/w.js')).fontAddress('a.woff2')).toBeUndefined();
     expect((await loadKit('about:blank')).fontAddress('a.woff2')).toBeUndefined();
+  });
+
+  it('makes no address when the browser cannot build one from the address of the bundle', async () => {
+    const kit = await loadKit(bundle);
+    vi.stubGlobal('URL', function refuse() {
+      throw new TypeError('Invalid URL');
+    });
+    expect(kit.fontAddress('a.woff2')).toBeUndefined();
+    vi.unstubAllGlobals();
   });
 
   it('quotes the source, so that a bracket in the path of the bundle cannot break it, and passes a width', async () => {
