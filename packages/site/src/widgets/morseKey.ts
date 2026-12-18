@@ -1,5 +1,5 @@
 import { batch, computed, defineWidget, each, effect, signal, tags, untracked } from 'ecmact';
-import { announcer, readNumber, widgetCss } from '@site/widgets/kit';
+import { announcer, fontFamily, readNumber, useFonts, widgetCss } from '@site/widgets/kit';
 
 const { b, button, div, i, span } = tags;
 
@@ -7,44 +7,58 @@ const css = `
   :host {
     display: block;
     max-width: 21.25rem;
-    font-family: var(--w-font, ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace);
+    font: 300 12px/1.4 var(--w-font, '${fontFamily('martian-mono')}', ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace);
+    font-stretch: 112.5%;
   }
   .grape {
-    --lip: color-mix(in srgb, var(--w-bg, #6d28d9) 60%, #000000);
+    --dim: color-mix(in srgb, var(--w-fg, #e6e2d6) 66%, var(--w-bg, #1b1e25));
+    --hot: var(--w-accent, #f6c544);
+    position: relative;
     box-sizing: border-box;
-    padding: 20px 18px 30px;
-    border-radius: 28px;
-    background: var(--w-bg, #6d28d9);
-    color: var(--w-fg, #ffffff);
+    padding: 20px 22px 18px;
+    background: var(--w-bg, #1b1e25);
+    color: var(--w-fg, #e6e2d6);
+    clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%);
+  }
+  .grape::after {
+    content: ''; position: absolute; top: 0; right: 0; width: 28px; height: 28px;
+    background: linear-gradient(225deg, transparent 50%, var(--hot) 50% calc(50% + 1.5px), transparent calc(50% + 1.5px));
   }
   .tape {
-    display: flex; align-items: center; justify-content: flex-end; gap: 5px; height: 44px; padding: 0 16px; border-radius: 999px;
-    background: var(--w-key, #fff6e5); overflow: hidden;
-    box-shadow: inset 0 3px 6px rgba(60, 20, 120, 0.35), inset 0 -3px 5px #ffffff;
+    position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 4px; height: 34px; margin: 6px -22px 0; padding: 0 22px;
+    background: var(--w-fg, #e6e2d6); overflow: hidden;
   }
-  .tape i { flex: none; width: 10px; height: 10px; border-radius: 999px; background: var(--w-on-key, #2e1065); }
-  .tape i.dash { width: 28px; }
-  .tape i.first { margin-inline-start: 9px; }
-  .tape i.live { background: var(--w-accent, #ff8a1f); }
+  .tape i { flex: none; width: 8px; height: 8px; background: var(--w-bg, #1b1e25); }
+  .tape i.dash { width: 24px; }
+  .tape i.first { margin-inline-start: 12px; }
+  .tape i.live { background: var(--hot); box-shadow: 0 0 0 2px var(--w-bg, #1b1e25); }
+  .tape::before, .tape::after {
+    content: ''; position: absolute; left: 0; right: 0; height: 3px;
+    background: radial-gradient(circle, var(--w-bg, #1b1e25) 1.2px, transparent 1.6px) 0 0 / 8px 3px;
+  }
+  .tape::before { top: 3px; }
+  .tape::after { bottom: 3px; }
   .out {
-    display: flex; align-items: baseline; justify-content: center; gap: 4px; margin: 12px 0 2px;
-    font-size: 44px; font-weight: 700; letter-spacing: 0.14em; line-height: 1.1; min-height: 1.1em;
+    display: flex; align-items: center; gap: 4px; min-height: 1em; margin: 14px 0 2px;
+    font-size: 34px; font-weight: 700; letter-spacing: 0.02em; line-height: 1; color: var(--w-fg, #e6e2d6);
   }
-  .out i { width: 4px; height: 38px; align-self: center; border-radius: 2px; background: var(--w-fg, #ffffff); }
+  .out i { width: 16px; height: 4px; align-self: flex-end; margin-bottom: 2px; background: var(--hot); }
   .key {
-    display: block; width: 100%; height: 76px; margin-top: 10px; padding: 0; border: 0; border-radius: 999px;
-    background: var(--w-key, #fff6e5); color: var(--w-on-key, #2e1065); font: inherit; font-size: 17px; font-weight: 700; cursor: pointer;
+    position: relative; display: grid; place-items: center; width: 100%; height: 64px; margin-top: 18px; padding: 0; border: 0; background: none;
+    color: var(--w-on-key, #1b1e25); font-family: inherit; cursor: pointer;
     touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
-    box-shadow: inset 0 -9px 14px rgba(109, 40, 217, 0.22), inset 0 7px 10px #ffffff, 0 12px 0 var(--lip), 0 22px 24px rgba(30, 10, 80, 0.5);
   }
-  .key.down {
-    transform: translateY(9px);
-    box-shadow: inset 0 -9px 14px rgba(109, 40, 217, 0.22), inset 0 7px 10px #ffffff, 0 3px 0 var(--lip), 0 8px 12px rgba(30, 10, 80, 0.5);
+  .key::before {
+    content: ''; position: absolute; inset: 0; background: var(--w-key, #f6c544);
+    clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%, 0 14px);
   }
-  .hint { margin-top: 28px; font-size: 13.5px; font-weight: 600; color: color-mix(in srgb, var(--w-fg, #ffffff) 86%, var(--w-bg, #6d28d9)); text-align: center; }
+  .key.down::before { transform: translateY(3px); filter: brightness(0.9); }
+  .key { font-size: 13px; font-weight: 500; line-height: 1; }
+  .hint { margin-top: 12px; font-size: 10.5px; color: var(--dim); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  button:focus-visible { outline: 3px solid var(--w-fg, #ffffff); outline-offset: 4px; }
+  button:focus-visible { outline: 2px solid var(--w-fg, #e6e2d6); outline-offset: 3px; }
   @media (prefers-reduced-motion: no-preference) {
+    .key::before { transition: transform 0.08s; }
     .tape i.live { animation: enter 0.18s ease-out; }
     @keyframes enter { from { transform: translateX(24px); opacity: 0; } }
     .out i { animation: caret 1s steps(1) infinite; }
@@ -144,6 +158,7 @@ export const defineMorseKey = () =>
   defineWidget(
     'morse-key',
     ({ props, emit }) => {
+      useFonts(['martian-mono']);
       /**
        * Reads the speed: words a minute, from 1 to 40.
        *

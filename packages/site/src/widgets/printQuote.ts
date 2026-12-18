@@ -1,5 +1,13 @@
 import { computed, defineWidget, each, signal, tags } from 'ecmact';
-import { money, moveIndex, plain, readNumber, widgetCss } from '@site/widgets/kit';
+import {
+  fontFamily,
+  money,
+  moveIndex,
+  plain,
+  readNumber,
+  useFonts,
+  widgetCss,
+} from '@site/widgets/kit';
 
 const { button, div, option, select, span, sup } = tags;
 
@@ -7,76 +15,63 @@ const css = `
   :host {
     display: block;
     max-width: 24rem;
-    font-family: var(--w-font, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif);
+    font-family: var(--w-font, ${fontFamily('bodoni-moda')}, Didot, 'Bodoni MT', 'Bodoni 72', 'Noto Serif Display', Georgia, serif);
   }
   .ticket {
-    --y: calc(100% - 78px);
-    --on: var(--w-on-accent, #0a1466);
-    --soft: color-mix(in srgb, var(--w-fg, #ffffff) 86%, var(--w-bg, #1e3bff));
+    --ink: var(--w-fg, #3d0f5e);
+    --on: var(--w-on-accent, #2a0a42);
+    --hot: var(--w-accent, #ff3f7f);
     box-sizing: border-box;
-    padding: 20px 20px 0;
-    border-radius: var(--w-radius, 22px);
-    background: var(--w-bg, #1e3bff);
-    color: var(--w-fg, #ffffff);
-    box-shadow: inset 0 0 0 3px var(--w-fg, #ffffff);
+    padding: 22px 22px 20px;
+    border-radius: var(--w-radius, 0);
+    background: var(--w-bg, #ffcfe3);
+    color: var(--ink);
   }
-  @supports ((mask: radial-gradient(13px at 0 0, #0000 97%, #000)) or (-webkit-mask: radial-gradient(13px at 0 0, #0000 97%, #000))) {
-    .ticket {
-      box-shadow: none;
-      -webkit-mask:
-        radial-gradient(13px at 0 var(--y), #0000 97%, #000),
-        radial-gradient(13px at 100% var(--y), #0000 97%, #000);
-      -webkit-mask-composite: source-in;
-      mask:
-        radial-gradient(13px at 0 var(--y), #0000 97%, #000),
-        radial-gradient(13px at 100% var(--y), #0000 97%, #000);
-      mask-composite: intersect;
-    }
-  }
-  .top { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 600; }
-  .top span:last-child { color: var(--soft); font-weight: 500; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .top span:first-child { font-size: 26px; font-style: italic; font-weight: 500; letter-spacing: -0.01em; line-height: 1.1; }
+  .top span:last-child { font-size: 13px; }
   .price {
-    display: flex; align-items: flex-start; justify-content: center; gap: 6px; margin: 2px 0 -6px;
-    font-family: var(--w-display, Didot, 'Bodoni MT', 'Bodoni 72', 'Noto Serif Display', 'URW Palladio L', Sylfaen, serif);
-    font-size: 112px; line-height: 1; letter-spacing: -0.02em;
+    display: flex; align-items: flex-start; gap: 6px; margin-top: 18px; padding-top: 14px;
+    border-top: 1.5px solid var(--ink);
+    font-family: var(--w-display, ${fontFamily('bodoni-moda')}, Didot, 'Bodoni MT', 'Bodoni 72', 'Noto Serif Display', Georgia, serif);
+    font-size: 76px; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums;
   }
-  .price sup { margin-top: 22px; font-family: inherit; font-size: 15px; font-weight: 700; letter-spacing: 0.02em; }
-  .price sup { font-family: var(--w-font, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif); }
-  .digits { display: flex; overflow: hidden; }
+  .price sup { margin-top: 4px; font-family: inherit; font-size: 28px; font-style: italic; font-weight: 400; line-height: 1.25; letter-spacing: 0; }
+  .digits { display: inline-flex; overflow: hidden; height: 1em; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .per { text-align: center; font-size: 14px; color: var(--soft); }
-  .breaks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 14px; }
+  .per { margin-top: 8px; font-size: 13.5px; font-style: italic; line-height: 1.4; }
+  .breaks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 18px; border: 1.5px solid var(--ink); }
   .breaks button {
-    display: grid; gap: 1px; padding: 9px 2px 8px; border: 0; border-radius: 14px;
-    background: var(--w-fg, #ffffff); color: var(--w-bg, #1e3bff); font: inherit; cursor: pointer;
+    display: grid; justify-items: start; align-content: end; gap: 2px; min-height: 64px; padding: 10px; border: 0;
+    border-right: 1.5px solid var(--ink); border-radius: 0; background: transparent; color: var(--ink); font: inherit; text-align: start; cursor: pointer;
   }
-  .breaks b { font-family: var(--w-display, Didot, 'Bodoni MT', 'Bodoni 72', 'Noto Serif Display', 'URW Palladio L', Sylfaen, serif); font-size: 24px; font-weight: 400; line-height: 1; }
-  .breaks span { font-size: 12px; font-weight: 600; }
-  .breaks button[aria-checked='true'] { background: var(--w-accent, #ffe94a); color: var(--on); transform: translateY(-4px); }
-  .opts { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: center; margin: 14px 0 16px; font-size: 14.5px; font-weight: 600; }
+  .breaks button:last-child { border-right: 0; }
+  .breaks b { font-size: 20px; font-weight: 700; line-height: 1; font-variant-numeric: lining-nums; }
+  .breaks span { font-size: 11.5px; font-variant-numeric: lining-nums; }
+  .breaks button[aria-checked='true'] { background: var(--ink); color: var(--w-bg, #ffcfe3); }
+  .opts { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: center; margin: 12px 0 0; font-size: 14px; font-style: italic; }
   .dots { display: flex; align-items: center; gap: 6px; }
   .dots button {
-    box-sizing: border-box; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50% 50% 50% 4px;
-    background: color-mix(in srgb, var(--w-fg, #ffffff) 30%, transparent); transform: rotate(-45deg); cursor: pointer;
+    box-sizing: border-box; width: 22px; height: 22px; padding: 0; border: 1.5px solid var(--ink); border-radius: 0;
+    background: transparent; cursor: pointer;
   }
-  .dots button.on { background: var(--w-fg, #ffffff); }
-  .dots button.on.hot { background: var(--w-accent, #ffe94a); }
-  .dots span { margin-inline-start: 4px; font-weight: 500; color: var(--soft); }
+  .dots button.on { background: var(--ink); }
+  .dots button.on.hot { background: var(--hot); border-color: var(--hot); }
+  .dots span { margin-inline-start: 4px; font-style: italic; }
   .opts select {
-    justify-self: start; box-sizing: border-box; height: 36px; padding: 0 12px; border: 0; border-radius: 999px;
-    background: var(--w-fg, #ffffff); color: var(--w-bg, #1e3bff); font: inherit; font-size: 14px; font-weight: 600;
+    justify-self: start; box-sizing: border-box; height: 34px; padding: 0 10px; border: 1.5px solid var(--ink); border-radius: 0;
+    background: transparent; color: var(--ink); font: inherit; font-size: 14px;
   }
-  .stub { display: flex; align-items: center; height: 78px; margin: 0 -20px; padding: 0 26px; border-top: 3px dashed var(--soft); }
+  .stub { margin-top: 18px; }
   .stub button {
-    flex: 1; min-height: 46px; border: 0; border-radius: 999px; background: var(--w-accent, #ffe94a);
-    color: var(--on); font: inherit; font-size: 16px; font-weight: 800; cursor: pointer;
+    width: 100%; min-height: 46px; border: 0; border-radius: 0; background: var(--hot); color: var(--on);
+    font: inherit; font-size: 17px; font-style: italic; font-weight: 700; cursor: pointer;
   }
-  button:focus-visible, select:focus-visible { outline: 3px solid var(--w-fg, #ffffff); outline-offset: 3px; }
-  .breaks button:focus-visible, .opts select:focus-visible { outline-color: var(--w-accent, #ffe94a); }
+  button:focus-visible, select:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+  .breaks button:focus-visible { outline-offset: -4px; outline-color: var(--hot); }
   @media (prefers-reduced-motion: no-preference) {
-    .d { animation: roll 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-    .breaks button { transition: transform 0.2s, background 0.2s; }
-    @keyframes roll { from { transform: translateY(-0.6em); opacity: 0; } }
+    .d { animation: roll 1.2s cubic-bezier(0.2, 0.9, 0.25, 1) both; animation-delay: calc(var(--i, 0) * 90ms); }
+    @keyframes roll { from { transform: translateY(-0.9em); opacity: 0; } }
   }
 `;
 
@@ -129,6 +124,7 @@ export const definePrintQuote = () =>
   defineWidget(
     'print-quote',
     ({ props, emit }) => {
+      useFonts(['bodoni-moda']);
       const chosen = signal(1);
       const inks = signal(1);
       const stock = signal(1);

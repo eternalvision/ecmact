@@ -20,9 +20,6 @@ const tags = [
   'clue-box',
 ];
 
-/** The widgets whose row in the registry is still the row of the first gallery. US4.2 empties this list. */
-const pendingRows = tags.slice(0, 8);
-
 /** The four widgets that may contact another origin, and so the only ones that may import `net.ts` (N01). */
 const networkTags = ['market-chart', 'sky-feed', 'now-playing', 'film-strip'];
 
@@ -204,7 +201,7 @@ describe('the looks of the widgets', () => {
       ),
       ...widgets.flatMap((widget) => (widget.style.palette.includes('dark') ? [widget.tag] : [])),
     ];
-    expect(dark.sort()).toEqual(['clue-box', 'darkroom', 'gels', 'moon-dial']);
+    expect(dark.sort()).toEqual(['darkroom', 'feed-lamp', 'gels', 'moon-dial', 'morse-key']);
     const labels = monoLabels(sources);
     expect(overLimits(looks, dark, labels)).toEqual([]);
     expect(labels).toEqual([]);
@@ -232,11 +229,10 @@ describe('the thirty-four looks of the sheet (PL23, V07)', () => {
     );
   });
 
-  it('are the rows of the registry for every widget that exists, except the eight that US4.2 moves (AC-08)', () => {
+  it('are the rows of the registry for every widget that exists (AC-08)', () => {
     widgets.forEach((widget) => {
       expect(sheetRows[widget.tag], widget.tag).toBeDefined();
-      if (!pendingRows.includes(widget.tag))
-        expect(widget.style, widget.tag).toEqual(sheetRows[widget.tag]);
+      expect(widget.style, widget.tag).toEqual(sheetRows[widget.tag]);
     });
   });
 
@@ -358,13 +354,11 @@ describe('the sources of the widgets keep out the devices of the first build', (
     );
   });
 
-  it('draw masks only inside @supports, so that a browser without them shows a plain card and a plain ring', () => {
-    ['print-quote', 'moon-dial'].forEach((tag) => {
-      const source = sources[tag]!;
-      expect(source, tag).toContain('@supports');
-      expect(without(source, '@supports ('), tag).not.toMatch(/\bmask(?:-composite)?\s*:/);
-    });
-    expect(sources['print-quote']).toContain('box-shadow: inset 0 0 0 3px');
-    expect(sources['moon-dial']).toMatch(/\.ring \{ box-shadow: inset 0 0 0 2px/);
+  it('draw masks only inside @supports, so that a browser without them shows a plain ring', () => {
+    const source = sources['moon-dial']!;
+    expect(source).toContain('@supports');
+    expect(without(source, '@supports ('), 'moon-dial').not.toMatch(/\bmask(?:-composite)?\s*:/);
+    expect(source).toMatch(/\.ring \{ box-shadow: inset 0 0 0 1px/);
+    expect(sources['print-quote']).not.toMatch(/\bmask(?:-composite)?\s*:/);
   });
 });

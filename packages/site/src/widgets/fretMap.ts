@@ -1,5 +1,5 @@
 import { computed, defineWidget, each, effect, signal, tags, untracked } from 'ecmact';
-import { widgetCss } from '@site/widgets/kit';
+import { fontFamily, useFonts, widgetCss } from '@site/widgets/kit';
 
 const { b, button, div, i, label, option, select, span } = tags;
 
@@ -7,63 +7,65 @@ const css = `
   :host {
     display: block;
     max-width: 21.25rem;
-    font-family: var(--w-font, Futura, 'Century Gothic', 'Avenir Next', Avenir, 'URW Gothic', sans-serif);
+    font-family: var(--w-font, '${fontFamily('big-shoulders-text')}', 'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue', Arial, sans-serif);
+    font-size: 15px;
   }
   .card {
-    --muted: color-mix(in srgb, var(--w-fg, #1a1a2e) 72%, var(--w-bg, #ffffff));
-    --tint: color-mix(in srgb, var(--w-accent, #3b2bff) 9%, var(--w-bg, #ffffff));
-    --plain: color-mix(in srgb, var(--w-fg, #1a1a2e) 4%, var(--w-bg, #ffffff));
-    --wire: color-mix(in srgb, var(--w-fg, #1a1a2e) 38%, var(--w-bg, #ffffff));
-    --fret: color-mix(in srgb, var(--w-fg, #1a1a2e) 22%, var(--w-bg, #ffffff));
+    --ink: var(--w-fg, #1e2fd6);
+    --hot: var(--w-accent, #ff4fa3);
+    --blush: color-mix(in srgb, var(--hot) 28%, var(--w-bg, #ffffff));
+    --muted: color-mix(in srgb, var(--ink) 80%, var(--w-bg, #ffffff));
+    --wire: color-mix(in srgb, var(--ink) 55%, var(--w-bg, #ffffff));
+    --fret: color-mix(in srgb, var(--ink) 28%, var(--w-bg, #ffffff));
     box-sizing: border-box;
-    padding: 16px 16px 14px;
-    border-radius: 16px;
+    padding: 0 0 16px;
+    border-radius: 14px;
     background: var(--w-bg, #ffffff);
-    color: var(--w-fg, #1a1a2e);
-    box-shadow: 0 14px 30px rgba(40, 30, 120, 0.18), 0 2px 4px rgba(40, 30, 120, 0.12);
+    color: var(--ink);
+    box-shadow: 0 0 0 2px var(--ink), 6px 6px 0 2px var(--hot);
   }
-  .head b { display: block; font-size: 20px; font-weight: 700; line-height: 1.2; }
-  .head span { font-size: 13.5px; color: var(--muted); }
-  .keys { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 14px; }
+  .head { position: relative; padding: 16px 18px 22px; border-radius: 12px 12px 0 0; background: var(--blush); }
+  .head::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -9px; height: 10px;
+    background: conic-gradient(from -45deg at 50% 100%, var(--blush) 90deg, transparent 0) 0 0 / 18px 10px repeat-x;
+  }
+  .head b { display: block; font-family: '${fontFamily('big-shoulders-display')}', 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif; font-size: 38px; font-weight: 900; line-height: 0.9; letter-spacing: -0.01em; }
+  .head span { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .keys { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 22px 16px 14px; }
   .keys button {
-    width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: var(--tint); color: var(--w-accent, #3b2bff);
+    min-width: 34px; height: 34px; padding: 0 4px; border: 2px solid var(--ink); border-radius: 8px; background: var(--w-bg, #ffffff); color: var(--ink);
     font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
   }
-  .keys button[aria-pressed='true'] {
-    background: var(--w-accent, #3b2bff); color: var(--w-on-accent, #ffffff); transform: translateY(-2px);
-    box-shadow: 0 4px 0 color-mix(in srgb, var(--w-accent, #3b2bff) 55%, #000000);
-  }
-  .scale { position: relative; display: inline-flex; align-items: center; }
+  .keys button[aria-pressed='true'] { background: var(--ink); color: var(--w-bg, #ffffff); box-shadow: 2px 2px 0 var(--hot); }
+  .scale { position: relative; display: inline-flex; align-items: center; margin-inline-start: 6px; }
   .scale select {
-    box-sizing: border-box; height: 34px; padding: 0 30px 0 12px; border: 2px solid var(--w-accent, #3b2bff); border-radius: 12px; background: var(--tint); color: var(--w-accent, #3b2bff);
+    box-sizing: border-box; height: 34px; padding: 0 30px 0 12px; border: 2px solid var(--ink); border-radius: 8px; background: var(--w-bg, #ffffff); color: var(--ink);
     font: inherit; font-size: 15px; font-weight: 700; appearance: none; -webkit-appearance: none; cursor: pointer;
   }
   .scale::after {
     content: ''; position: absolute; inset-inline-end: 13px; top: calc(50% - 6px); width: 6px; height: 6px; pointer-events: none;
-    border: solid var(--w-accent, #3b2bff); border-width: 0 2px 2px 0; transform: rotate(45deg);
+    border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(45deg);
   }
-  .board {
-    display: grid; grid-template-columns: 16px repeat(9, minmax(0, 1fr)); padding: 6px 4px 6px 6px; border-radius: 12px; background: var(--plain);
-  }
+  .board { display: grid; grid-template-columns: 16px repeat(9, minmax(0, 1fr)); margin: 0 16px 0 14px; padding: 0 0 0 0; }
   .board > span { display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--muted); }
   .board > div {
     position: relative; display: grid; place-items: center; height: 30px; border-inline-end: 2px solid var(--fret);
     background: linear-gradient(var(--wire), var(--wire)) center / 100% 2px no-repeat;
   }
-  .board > div.nut { border-inline-end: 5px solid var(--w-fg, #1a1a2e); background: none; }
+  .board > div.nut { border-inline-end: 4px solid var(--ink); background: none; }
   .board > div.nut::before { content: ''; position: absolute; inset-inline: 0; top: 50%; height: 2px; background: var(--wire); }
   .board > div b {
-    position: relative; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--w-accent, #3b2bff);
-    color: var(--w-on-accent, #ffffff); font-size: 12px; font-weight: 700; box-shadow: 0 3px 0 rgba(26, 26, 46, 0.25);
+    position: relative; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--hot);
+    color: var(--w-on-accent, #3a001c); font-size: 12px; font-weight: 800; box-shadow: 0 0 0 2px var(--w-bg, #ffffff);
   }
-  .board > div b.root { background: var(--w-root, #ff2e93); color: #3a001c; }
-  .nums { display: grid; grid-template-columns: 16px repeat(9, minmax(0, 1fr)); padding: 4px 4px 0 6px; font-size: 12px; font-weight: 500; color: var(--muted); text-align: center; }
-  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: 13.5px; }
-  .legend i { display: inline-block; width: 12px; height: 12px; margin-inline-end: 6px; border-radius: 50%; background: var(--w-accent, #3b2bff); vertical-align: -1px; }
-  .legend i.root { background: var(--w-root, #ff2e93); }
-  button:focus-visible, select:focus-visible { outline: 3px solid var(--w-fg, #1a1a2e); outline-offset: 2px; }
+  .board > div b.root { background: var(--w-root, #1e2fd6); color: #ffffff; }
+  .nums { display: grid; grid-template-columns: 16px repeat(9, minmax(0, 1fr)); margin: 4px 16px 0 14px; font-size: 12px; font-weight: 700; color: var(--muted); text-align: center; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 16px 0; font-size: 14px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; margin-inline-end: 6px; border-radius: 50%; background: var(--hot); vertical-align: -1px; }
+  .legend i.root { background: var(--w-root, #1e2fd6); }
+  button:focus-visible, select:focus-visible { outline: 3px solid var(--hot); outline-offset: 1px; }
   @media (prefers-reduced-motion: no-preference) {
-    .board > div b { animation: pop 0.34s cubic-bezier(0.34, 1.7, 0.5, 1) both; animation-delay: calc(var(--i) * 45ms); }
+    .board > div b { animation: pop 0.42s cubic-bezier(0.3, 1.6, 0.5, 1) both; animation-delay: calc(var(--i) * 28ms); }
     @keyframes pop { from { transform: scale(0); opacity: 0; } }
   }
 `;
@@ -184,6 +186,7 @@ export const defineFretMap = () =>
   defineWidget(
     'fret-map',
     ({ props, emit }) => {
+      useFonts(['big-shoulders-display', 'big-shoulders-text']);
       const chosen = signal<Choice | null>(null);
       /**
        * Names the attributes that a choice is made against.

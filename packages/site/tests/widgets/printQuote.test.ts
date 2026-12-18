@@ -143,15 +143,16 @@ describe('print-quote', () => {
     ]);
   });
 
-  it('draws the ticket as a plain rounded card where masks are not supported', async () => {
+  it('has the look of the sheet: sharp corners, the pink poster, the Didone family under the prefix of the project', async () => {
     const { element } = await mountWidget('print-quote');
-    const sheet = element.shadowRoot?.adoptedStyleSheets[0];
-    const rules = [...(sheet?.cssRules ?? [])];
-    const plain = rules.filter((rule) => rule.cssText.startsWith('.ticket'));
-    expect(plain.some((rule) => rule.cssText.includes('box-shadow: inset 0 0 0 3px'))).toBe(true);
-    const guarded = rules.find((rule) => rule.cssText.startsWith('@supports'));
-    expect(guarded?.cssText).toContain('mask');
-    expect(plain.every((rule) => !rule.cssText.includes('mask'))).toBe(true);
+    const rules = [...(element.shadowRoot?.adoptedStyleSheets[0]?.cssRules ?? [])].map(
+      (rule) => rule.cssText,
+    );
+    const ticket = rules.find((rule) => rule.startsWith('.ticket'));
+    expect(ticket).toContain('border-radius: var(--w-radius, 0)');
+    expect(ticket).toContain('#ffcfe3');
+    expect(rules.join(' ')).toContain('ecmact-w-bodoni-moda');
+    expect(rules.some((rule) => rule.includes('mask'))).toBe(false);
   });
 
   it('is hidden by the hidden attribute, whatever display the widget sets', async () => {
