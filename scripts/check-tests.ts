@@ -9,6 +9,9 @@ const repository = fileURLToPath(new URL('..', import.meta.url));
 /** The folder of the browser-only tests, relative to `tests/` of the library (D24). */
 const browserDir = 'browser';
 
+/** The folder of `create-ecmact` that tests the files of its template, which have no source in `src`. */
+const templateDir = 'template';
+
 /** The closed list of browser-only test files (B07): a new name needs a decision of the owner. */
 const browserOnly = [
   'adopted-sheets.test.ts',
@@ -75,7 +78,7 @@ const fail = (message: string): void => {
   failed = true;
 };
 
-/** Tests mirror src in every package; the browser-only folder of the library has no sources. */
+/** Tests mirror src in every package; the browser-only folder of the library and the template folder of `create-ecmact` have no sources. */
 let total = 0;
 for (const root of roots) {
   const label = relative(repository, root) || '.';
@@ -84,7 +87,9 @@ for (const root of roots) {
   );
   const actual = new Set(
     files(root, 'tests', '.test.ts').filter(
-      (file) => root !== repository || !file.startsWith(`${browserDir}/`),
+      (file) =>
+        (root !== repository || !file.startsWith(`${browserDir}/`)) &&
+        (!root.endsWith('/create-ecmact') || !file.startsWith(`${templateDir}/`)),
     ),
   );
   total += expected.size;
