@@ -1,20 +1,45 @@
 import { tags, type Router } from 'ecmact';
-import { featuresFor, useCasesFor } from '@site/content/features';
 import { text } from '@site/content/messages';
-import { create, entryName, markup, markupName, source } from '@site/demos/estimate';
-import { findDemo } from '@site/demos/index';
-import { icon } from '@site/lib/dom';
-import { currentLocale } from '@site/lib/i18n';
-import { parseInline } from '@site/lib/inline';
+import { create, entryName, source } from '@site/demos/estimate';
 import { followInternalLinks } from '@site/lib/links';
 import { CodeBlock } from '@site/ui/codeBlock';
 import { copyButton } from '@site/ui/copyButton';
-import { DemoFrame } from '@site/ui/demoFrame';
 import { external, outside } from '@site/ui/header';
 
-const { a, code, div, h1, h2, h3, img, li, main, p, section, span, strong, ul } = tags;
+const { a, code, div, h1, h2, img, main, p, section, span } = tags;
 
-const install = 'npm create ecmact@latest my-app';
+const install = 'npm create ecmact@latest';
+
+/** The widgets of the fan, in the order they are laid out from the left. */
+const fan = ['moon-dial', 'print-quote', 'feed-lamp', 'row-counter', 'clue-box'];
+
+/** The badges: the picture, its width (shields.io draws them 20 px high), the text, and where it leads. */
+const badges = [
+  [
+    'https://img.shields.io/npm/v/ecmact?logo=npm&color=CB3837&label=npm',
+    97,
+    'npm version',
+    external.npm,
+  ],
+  [
+    'https://img.shields.io/npm/dm/ecmact?logo=npm&color=CB3837',
+    161,
+    'npm downloads',
+    external.npm,
+  ],
+  [
+    'https://img.shields.io/github/actions/workflow/status/eternalvision/ecmact/ci.yml?branch=main&logo=github&label=CI',
+    91,
+    'CI status',
+    `${external.github}/actions`,
+  ],
+  [
+    'https://img.shields.io/npm/l/ecmact',
+    78,
+    'MIT license',
+    `${external.github}/blob/main/LICENSE`,
+  ],
+] as const;
 
 /**
  * Reads the texts of the home page in the language in use.
@@ -22,71 +47,6 @@ const install = 'npm create ecmact@latest my-app';
  * @returns The texts.
  */
 const m = () => text().home;
-
-const app = `
-import { createHttp, createRouter, createStore, mount, tags } from 'ecmact';
-
-const api = createHttp({ baseURL: '/api', retry: 2 });
-const cart = createStore({ count: 0 }, (set) => ({
-  add: () => set((state) => ({ count: state.count + 1 })),
-}));
-
-const router = createRouter({
-  routes: [
-    { path: '/', view: () => tags.h1('Shop') },
-    {
-      path: '/products',
-      view: () => {
-        const products = api.resource('/products');
-        return tags.p(() => (products.loading ? 'Loading...' : 'Loaded'));
-      },
-    },
-  ],
-});
-
-mount(
-  '#app',
-  tags.button({ onclick: cart.add }, () => \`Cart (\${cart.count})\`),
-  router.outlet(),
-);
-`;
-
-const widget = `
-import { defineWidget, signal, tags } from 'ecmact';
-
-defineWidget(
-  'price-widget',
-  ({ props, emit }) => {
-    const quantity = signal(1);
-    const total = () => props.price * quantity.value;
-    return tags.button(
-      { onclick: () => emit('add', { total: total() }) },
-      () => \`Add \${quantity.value} for \${total()}\`,
-    );
-  },
-  { attributes: { price: 0 } },
-);
-`;
-
-const embed = `
-<script src="https://example.com/price-widget.js"></script>
-<price-widget price="49"></price-widget>
-`;
-
-const badges = [
-  [
-    'https://img.shields.io/npm/v/ecmact?logo=npm&color=CB3837&label=npm',
-    'npm version',
-    external.npm,
-  ],
-  ['https://img.shields.io/npm/dm/ecmact?logo=npm&color=CB3837', 'npm downloads', external.npm],
-  [
-    'https://img.shields.io/github/actions/workflow/status/eternalvision/ecmact/ci.yml?branch=main&logo=github&label=CI',
-    'CI status',
-    `${external.github}/actions`,
-  ],
-  ['https://img.shields.io/npm/l/ecmact', 'MIT license', `${external.github}/blob/main/LICENSE`],
-] as const;
 
 /**
  * Shows the command that creates a project, with a button that copies it.
@@ -101,239 +61,135 @@ const installLine = () =>
   );
 
 /**
- * The example beside the promise: the entry file, the running result under it labeled as sample data and the markup
- * the file needs. The displayed source is checked against the running example by its test.
+ * The code card: the source of the example as `main.ts`, and under it the example running, labeled as sample data.
+ * The displayed source is checked against the running example by its test.
  *
  * @returns The element.
  */
-const example = () =>
+const codeCard = () =>
   div(
-    { class: 'try', role: 'group', 'aria-label': m().exampleLabel },
-    CodeBlock({ code: source, language: 'ts', title: entryName }),
-    div({ class: 'preview', role: 'group', 'aria-label': m().exampleResult }, create()),
+    { class: 'code-card', role: 'group', 'aria-label': m().exampleLabel },
+    CodeBlock({ code: source, language: 'ts', title: entryName, note: m().cardNote }),
+    div({ class: 'run', role: 'group', 'aria-label': m().exampleResult }, create()),
     p({ class: 'try-sample' }, m().exampleSample),
   );
 
 /**
- * The hero: the promise, the entry points and the install command beside a runnable example.
+ * The cast panel: the lights, the promise, the main action, the install command and the code card. The header bar
+ * sits over its top edge (C01).
  *
  * @param router - The router.
  * @returns The section.
  */
-const hero = (router: Router) =>
+const cast = (router: Router) =>
   section(
-    { class: 'hero intro wrap' },
+    { class: 'cast' },
+    div({ class: 'melt', 'aria-hidden': 'true' }, span(), span(), span()),
     div(
-      { class: 'hero-copy' },
+      { class: 'cast-copy' },
       h1(m().heroTitle),
       p({ class: 'lead' }, m().lead),
       div(
-        { class: 'actions' },
+        { class: 'acts' },
         router.link({ to: '/docs/getting-started', class: 'pill solid' }, m().start),
-        outside(external.github, 'GitHub'),
+        installLine(),
       ),
-      installLine(),
     ),
-    example(),
+    div({ class: 'float' }, codeCard()),
   );
 
 /**
- * The three steps from an element to an embedded widget, each with a plain link where one helps.
+ * The sentence of the word reveal, one paragraph with a span for each word. Every word is lit; the marked words of
+ * the language take the hot color.
  *
- * @param router - The router.
  * @returns The element.
  */
-const flow = (router: Router) => {
-  const links = [
-    undefined,
-    router.link({ to: '/examples' }, m().live),
-    router.link({ to: '/docs/widgets' }, m().widgetGuide),
-  ];
+const reveal = () => {
+  const { reveal: sentence, revealHot } = m();
   return div(
-    { class: 'flow wrap', role: 'group', 'aria-label': m().flowLabel },
-    m().flow.map(([title, note], index) =>
-      div(strong(title), p(parseInline(note)), links[index] ? p(links[index]) : undefined),
+    { class: 'reveal' },
+    p(
+      sentence
+        .split(' ')
+        .flatMap((word, index) => [
+          index > 0 ? ' ' : undefined,
+          span({ class: revealHot.some((hot) => word.startsWith(hot)) ? 'on hot' : 'on' }, word),
+        ]),
     ),
   );
 };
 
 /**
- * The strip that says how to run the example in a starter: where to paste it and the markup the starter already has.
- *
- * @returns The element.
- */
-const starter = () =>
-  div(
-    { class: 'starter wrap' },
-    div(strong(m().starterTitle), p(m().starterNote)),
-    CodeBlock({ code: markup, language: 'html', title: markupName }),
-  );
-
-/**
- * The badges of the project, below the first screen.
- *
- * @returns The element.
- */
-const badgeRow = () =>
-  div(
-    { class: 'badges wrap', role: 'group', 'aria-label': m().badgesLabel },
-    badges.map(([src, alt, href]) =>
-      a({ href, target: '_blank', rel: 'noreferrer' }, img({ src, alt, height: 20 })),
-    ),
-  );
-
-/**
- * A row of facts that a visitor weighs first.
- *
- * @returns The section.
- */
-const facts = () =>
-  section(
-    { class: 'facts wrap', 'aria-label': m().factsLabel },
-    m().facts.map(([value, label]) => div({ class: 'fact' }, strong(value), span(label))),
-  );
-
-/**
- * The grid of what the library offers, each card leading to its documentation.
+ * The fan of five widgets, laid open. Each card names its widget and leads to its entry in the gallery.
  *
  * @param router - The router.
  * @returns The section.
  */
-const featureGrid = (router: Router) =>
+const widgetFan = (router: Router) =>
   section(
-    { class: 'wrap section', id: 'features' },
-    h2(m().featuresTitle),
-    p({ class: 'section-lead' }, m().featuresLead),
+    { class: 'fan' },
+    h2(m().fanTitle),
+    p(m().fanLine),
     div(
-      { class: 'cards' },
-      featuresFor(currentLocale()).map((feature) =>
+      { class: 'cards', role: 'group', 'aria-label': m().fanLabel },
+      fan.map((tag, index) =>
         router.link(
-          { to: `/docs/${feature.page}`, class: 'card' },
-          span({ class: 'card-icon' }, icon(feature.icon)),
-          h3(feature.title),
-          p(parseInline(feature.text)),
+          { to: `/widgets#${tag}`, class: 'cd', style: { '--i': String(index - 2) } },
+          code(`<${tag}>`),
         ),
       ),
     ),
   );
 
 /**
- * Two live demos side by side, so that the page proves something at once.
+ * The badges of the project, each with its text, a fixed size and lazy loading, so that a service that does not
+ * answer leaves the text and moves nothing.
  *
- * @returns The section.
+ * @returns The element.
  */
-const live = () =>
-  section(
-    { class: 'wrap section' },
-    h2(m().liveTitle),
-    p({ class: 'section-lead' }, m().liveLead),
-    div(
-      { class: 'demo-grid' },
-      ['exposure', 'typecase']
-        .map((id) => findDemo(id))
-        .filter((demo) => demo !== undefined)
-        .map((demo) => DemoFrame(demo)),
-    ),
-  );
-
-/**
- * The section about embedding: the widget, and the two lines that put it on any page.
- *
- * @param router - The router.
- * @returns The section.
- */
-const embedding = (router: Router) =>
-  section(
-    { class: 'wrap section split' },
-    div(
-      { class: 'split-text' },
-      h2(m().embedTitle),
-      p(m().embedText),
-      ul(
-        { class: 'ticks' },
-        m().embedTicks.map((tick) => li(tick)),
-      ),
-      p(
-        { class: 'actions' },
-        router.link({ to: '/widgets', class: 'pill solid' }, m().embedGallery),
-        outside(`${external.widget}embed.html`, m().embedForeign, 'pill ghost'),
-        router.link({ to: '/docs/widgets', class: 'pill ghost' }, m().embedGuide),
+const badgeRow = () =>
+  div(
+    { class: 'badges', role: 'group', 'aria-label': m().badgesLabel },
+    badges.map(([src, width, alt, href]) =>
+      a(
+        {
+          href,
+          target: '_blank',
+          rel: 'noreferrer',
+          style: { width: `${width}px`, height: '20px' },
+        },
+        img({ src, alt, width, height: 20, loading: 'lazy', decoding: 'async' }),
       ),
     ),
-    div(
-      { class: 'split-code' },
-      CodeBlock({ code: widget.trim(), language: 'ts', title: 'widget.ts' }),
-      CodeBlock({ code: embed.trim(), language: 'html', title: 'any page' }),
-    ),
   );
 
 /**
- * What the library is for, as a grid of use cases.
- *
- * @returns The section.
- */
-const uses = () =>
-  section(
-    { class: 'wrap section' },
-    h2(m().usesTitle),
-    div(
-      { class: 'uses' },
-      useCasesFor(currentLocale()).map((use) => div({ class: 'use' }, h3(use.title), p(use.text))),
-    ),
-  );
-
-/**
- * One piece of code that shows that routing, state and data fit together.
- *
- * @returns The section.
- */
-const whole = () =>
-  section(
-    { class: 'wrap section' },
-    h2(m().wholeTitle),
-    p({ class: 'section-lead' }, m().wholeLead),
-    CodeBlock({ code: app.trim(), language: 'ts', title: 'main.ts' }),
-  );
-
-/**
- * The closing call to action.
+ * The closing call: start a project, with the install command, the guide, the starter and the badges.
  *
  * @param router - The router.
  * @returns The section.
  */
 const closing = (router: Router) =>
   section(
-    { class: 'wrap section closing' },
+    { class: 'closing' },
     h2(m().closingTitle),
     installLine(),
-    p(
-      { class: 'actions' },
-      router.link({ to: '/docs/getting-started', class: 'pill solid' }, m().guide),
-      outside(external.starter, m().tryStarter, 'pill ghost'),
+    div(
+      { class: 'acts' },
+      router.link({ to: '/docs/getting-started', class: 'pill ghost' }, m().guide),
+      outside(external.starter, m().tryStarter, 'pill solid'),
     ),
+    badgeRow(),
   );
 
 /**
- * The home page of the site.
+ * The home page of the site: the cast panel, the word reveal, the fan and the closing call.
  *
  * @param router - The router.
  * @returns The page.
  */
 export const home = (router: Router) => {
-  const page = main(
-    { class: 'home' },
-    hero(router),
-    flow(router),
-    starter(),
-    badgeRow(),
-    facts(),
-    featureGrid(router),
-    live(),
-    embedding(router),
-    whole(),
-    uses(),
-    closing(router),
-  );
+  const page = main({ class: 'home' }, cast(router), reveal(), widgetFan(router), closing(router));
   followInternalLinks(page, router);
   return page;
 };

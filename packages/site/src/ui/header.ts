@@ -55,7 +55,8 @@ export const outside = (href: string, label: string, className = '') =>
 
 /**
  * The header: the rounded bar with the mark, the links, the language control and the theme control. Below 860 px
- * the links and both controls open from a button.
+ * the links and both controls open from a button. It stays first in the document on every page; on the home page the
+ * stylesheet lays it over the top of the cast panel, so the order of the document is the same everywhere.
  *
  * @param router - The router.
  * @returns The `header` element.
@@ -123,6 +124,12 @@ export const Header = (router: Router) => {
   return header(
     {
       class: 'site-header',
+      /**
+       * Tells whether the page is the home page, where the bar sits over the cast panel and takes its dark set (C01).
+       *
+       * @returns `true` or `false`, as text.
+       */
+      'data-home': () => String(router.location.value.path === '/'),
       /**
        * Closes the open menu when the focus leaves the header, so that it never covers the page the focus moved to.
        *

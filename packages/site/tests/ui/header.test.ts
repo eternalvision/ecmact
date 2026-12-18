@@ -31,6 +31,17 @@ describe('external', () => {
 });
 
 describe('Header', () => {
+  it('says that it is on the home page, and stops saying so after a navigation (C01)', async () => {
+    const router = makeRouter('/');
+    const header = Header(router);
+    document.body.append(header);
+    expect(header.getAttribute('data-home')).toBe('true');
+    await router.navigate('/docs');
+    expect(header.getAttribute('data-home')).toBe('false');
+    await router.navigate('/');
+    expect(header.getAttribute('data-home')).toBe('true');
+  });
+
   it('has the mark, the five links, the language control and the theme control (C01)', () => {
     const header = Header(makeRouter('/'));
     document.body.append(header);

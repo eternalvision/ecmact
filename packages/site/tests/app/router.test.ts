@@ -23,7 +23,7 @@ const open = (path: string) => {
 describe('createSiteRouter', () => {
   it('shows the home page', () => {
     const { router, outlet } = open('/ecmact/');
-    expect(outlet.querySelector('.hero')).not.toBeNull();
+    expect(outlet.querySelector('.cast')).not.toBeNull();
     router.dispose();
   });
 
