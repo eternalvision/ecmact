@@ -27,7 +27,7 @@ const css = `
   header { padding-inline-end: 30px; }
   h4 { margin: 0; font: 700 24px/1.1 ${condensed}; letter-spacing: 0.005em; overflow-wrap: anywhere; }
   header p { margin: 4px 0 0; font-size: 14px; color: var(--sun-2); }
-  .line { position: relative; list-style: none; margin: 22px 0 0; padding: 0; }
+  .line { position: relative; list-style: none; margin: 34px 0 0; padding: 0; }
   .line > li { position: relative; padding-bottom: 16px; }
   .line > li:last-child { padding-bottom: 4px; }
   .line > li:not(:last-child)::before {
@@ -113,7 +113,7 @@ const sample = [
     title: 'A sample dashboard',
     notes: ['A sample note about the dashboard', 'A sample note about themes'],
   },
-  { version: '1.3.1', title: 'Small sample fixes' },
+  { version: '1.3.1', title: 'Small sample fixes', notes: ['A sample note about a fix'] },
   { version: '1.3', title: 'A sample search' },
 ];
 
@@ -198,6 +198,16 @@ export const defineNewsWire = () =>
         emit('toggle', { version, open: next === index });
       };
       /**
+       * Makes the handler of the press on a stop.
+       *
+       * @param index - The stop.
+       * @param version - Its version.
+       * @returns The handler.
+       */
+      const opener = (index: number, version: string) => () => {
+        toggle(index, version);
+      };
+      /**
        * Draws one stop: a button that opens its notes, or a plain heading when it has none.
        *
        * @param release - The release.
@@ -220,9 +230,7 @@ export const defineNewsWire = () =>
                   type: 'button',
                   'aria-expanded': computed(() => String(open.value === index)),
                   'aria-controls': id,
-                  onclick: () => {
-                    toggle(index, release.version);
-                  },
+                  onclick: opener(index, release.version),
                 },
                 ...head,
               ),

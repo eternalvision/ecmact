@@ -1,7 +1,7 @@
 import { computed, defineWidget, signal, tags } from 'ecmact';
 import { fontFamily, safeHref, svgIcon, useFonts, widgetCss } from '@site/widgets/kit';
 
-const { a, div, h3, h4, i, input, label, li, p, section, span, ul } = tags;
+const { a, div, h3, h4, input, label, li, p, section, span, ul } = tags;
 
 const slab = `var(--w-font, '${fontFamily('zilla-slab')}', Rockwell, 'Roboto Slab', serif)`;
 const display = `var(--w-font, '${fontFamily('alfa-slab-one')}', 'Rockwell Extra Bold', 'Arial Black', serif)`;
