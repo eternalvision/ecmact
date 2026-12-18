@@ -6,6 +6,9 @@ import {
   netWords,
   origins,
   request,
+  requestBlob,
+  setFrame,
+  setPicture,
   requestJson,
   requestLimitMs,
   type Feed,
@@ -512,5 +515,57 @@ describe('createFeed', () => {
     await vi.advanceTimersByTimeAsync(0);
     expect(load).toHaveBeenCalledTimes(1);
     expect(feed.data.value).toBe(6);
+  });
+});
+
+describe('requestBlob', () => {
+  it('returns the body as a blob, and fails like any other request', async () => {
+    vi.stubGlobal('fetch', async () => new Response('film', { status: 200 }));
+    const blob = await requestBlob(`${origins.film}/f.mp4`);
+    expect(await blob.text()).toBe('film');
+    vi.stubGlobal('fetch', async () => json({}, 404));
+    await expect(requestBlob(`${origins.film}/f.mp4`)).rejects.toThrow('status');
+  });
+});
+
+describe('setPicture (N04, N05)', () => {
+  it('sets a listed https address with no referrer, and CORS only when asked', () => {
+    const picture = document.createElement('img');
+    expect(setPicture(picture, `${origins.pictures}/a.jpg`)).toBe(true);
+    expect(picture.src).toBe(`${origins.pictures}/a.jpg`);
+    expect(picture.referrerPolicy).toBe('no-referrer');
+    expect(picture.crossOrigin).toBeNull();
+    const cors = document.createElement('img');
+    expect(setPicture(cors, `${origins.pictures}/b.jpg`, true)).toBe(true);
+    expect(cors.crossOrigin).toBe('anonymous');
+  });
+
+  it('sets nothing for an address that is not https, not listed, or not an address', () => {
+    const picture = document.createElement('img');
+    [
+      'http://cdn.bsky.app/a.jpg',
+      'https://evil.example/a.jpg',
+      'javascript:alert(1)',
+      5,
+      undefined,
+    ].forEach((bad) => expect(setPicture(picture, bad)).toBe(false));
+    expect(picture.getAttribute('src')).toBeNull();
+  });
+});
+
+describe('setFrame (N04, N07)', () => {
+  it('sets the sandbox and the policy before the address, for a listed address', () => {
+    const frame = document.createElement('iframe');
+    expect(setFrame(frame, `${origins.player}/embed`, 'allow-scripts')).toBe(true);
+    expect(frame.getAttribute('sandbox')).toBe('allow-scripts');
+    expect(frame.referrerPolicy).toBe('no-referrer');
+    expect(frame.src).toBe(`${origins.player}/embed`);
+  });
+
+  it('sets nothing for an address that is not listed', () => {
+    const frame = document.createElement('iframe');
+    expect(setFrame(frame, 'https://evil.example/embed', 'allow-scripts')).toBe(false);
+    expect(frame.getAttribute('src')).toBeNull();
+    expect(frame.getAttribute('sandbox')).toBeNull();
   });
 });

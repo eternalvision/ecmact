@@ -160,6 +160,53 @@ export const requestJson = <T>(
     signal,
   );
 
+/**
+ * Asks for an address and returns its body as a blob, for a media element that cannot drop the referrer itself (PL21):
+ * the film is fetched here and played from a blob address. The body is read inside the time limit.
+ *
+ * @param address - The address, on a listed origin.
+ * @param signal - Cancels the request.
+ * @returns The blob.
+ */
+export const requestBlob = (address: string, signal?: AbortSignal) =>
+  guarded(address, (answer) => answer.blob(), signal);
+
+/**
+ * Gives a picture its address under the rules of N04 and N05: only a listed `https:` address is set, the referrer is
+ * dropped, and the picture asks with CORS only when its host answers with CORS headers (the host of the Bluesky
+ * pictures does not, so there it must stay off).
+ *
+ * @param picture - The `img` element.
+ * @param address - The address, from an answer that is not trusted.
+ * @param cors - Whether the host of the picture answers with CORS headers.
+ * @returns Whether the address was set.
+ */
+export const setPicture = (picture: HTMLImageElement, address: unknown, cors = false) => {
+  const checked = httpsAddress(address);
+  if (checked === undefined || !isListed(checked)) return false;
+  picture.referrerPolicy = 'no-referrer';
+  if (cors) picture.crossOrigin = 'anonymous';
+  picture.src = checked;
+  return true;
+};
+
+/**
+ * Puts a page into a frame under the rules of N04 and N07: only a listed `https:` address, the referrer dropped, and
+ * the `sandbox` set before the address so that the page never loads without it.
+ *
+ * @param frame - The `iframe` element.
+ * @param address - The address.
+ * @param sandbox - The grants of the sandbox, the smallest set that the page needs (PL14).
+ * @returns Whether the address was set.
+ */
+export const setFrame = (frame: HTMLIFrameElement, address: string, sandbox: string) => {
+  if (!isListed(address)) return false;
+  frame.setAttribute('sandbox', sandbox);
+  frame.referrerPolicy = 'no-referrer';
+  frame.src = address;
+  return true;
+};
+
 /** The three strings of the states of a network widget. */
 export interface NetWords {
   /** The words that mark the sample state. */
