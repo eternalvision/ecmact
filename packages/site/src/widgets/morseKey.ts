@@ -52,6 +52,7 @@ const css = `
     content: ''; position: absolute; inset: 0; background: var(--w-key, #f6c544);
     clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%, 0 14px);
   }
+  .key > * { position: relative; }
   .key.down::before { transform: translateY(3px); filter: brightness(0.9); }
   .key { font-size: 13px; font-weight: 500; line-height: 1; }
   .hint { margin-top: 12px; font-size: 10.5px; color: var(--dim); }
@@ -340,7 +341,7 @@ export const defineMorseKey = () =>
             onkeyup: up,
             oncontextmenu: noMenu,
           },
-          'Hold to send',
+          span('Hold to send'),
         ),
         div({ class: 'hint', id: 'hint' }, hint),
       );

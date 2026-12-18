@@ -31,7 +31,7 @@ const css = `
   .big {
     display: grid; place-items: center; align-content: center; gap: 4px; width: 210px; max-width: 100%; height: 196px; margin: 18px auto 0; padding: 0; border: 0;
     border-radius: 54% 46% 50% 50% / 48% 52% 48% 52%; color: #2b0a00; font: inherit; cursor: pointer;
-    background: radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--hot) 70%, #ffffff) 0, var(--hot) 42%, color-mix(in srgb, var(--hot) 85%, #000000) 100%);
+    background: radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--hot) 70%, #ffffff) 0, var(--hot) 42%, color-mix(in srgb, var(--hot) 92%, #000000) 100%);
     box-shadow: inset 0 10px 16px #ffffff55, inset 0 -16px 24px color-mix(in srgb, var(--hot) 70%, #000000), 0 16px 0 -4px var(--deep), 0 24px 30px -8px #0d178a99;
   }
   .big b { font-family: '${fontFamily('unbounded')}', inherit; font-size: 76px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }

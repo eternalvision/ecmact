@@ -1,0 +1,1310 @@
+{
+  "zine-light-1280-overflow": 0,
+  "print-quote-light-1280-box": {
+    "widget": 340,
+    "host": 340,
+    "scroll": 0
+  },
+  "print-quote-light-contrast": [
+    {
+      "text": "Your zine",
+      "ratio": 18.26,
+      "size": "26px",
+      "weight": "500"
+    },
+    {
+      "text": "Print-run quote",
+      "ratio": 18.26,
+      "size": "13px",
+      "weight": "400"
+    },
+    {
+      "text": "EUR",
+      "ratio": 18.26,
+      "size": "28px",
+      "weight": "400"
+    },
+    {
+      "text": "€1.20 a copy · two inks ",
+      "ratio": 18.26,
+      "size": "13.5px",
+      "weight": "400"
+    },
+    {
+      "text": "50",
+      "ratio": 18.26,
+      "size": "20px",
+      "weight": "700"
+    },
+    {
+      "text": "1.56",
+      "ratio": 18.26,
+      "size": "11.5px",
+      "weight": "400"
+    },
+    {
+      "text": "100",
+      "ratio": 18.26,
+      "size": "20px",
+      "weight": "700"
+    },
+    {
+      "text": "1.20",
+      "ratio": 18.26,
+      "size": "11.5px",
+      "weight": "400"
+    },
+    {
+      "text": "250",
+      "ratio": 18.26,
+      "size": "20px",
+      "weight": "700"
+    },
+    {
+      "text": "0.72",
+      "ratio": 18.26,
+      "size": "11.5px",
+      "weight": "400"
+    },
+    {
+      "text": "500",
+      "ratio": 18.26,
+      "size": "20px",
+      "weight": "700"
+    },
+    {
+      "text": "0.56",
+      "ratio": 18.26,
+      "size": "11.5px",
+      "weight": "400"
+    },
+    {
+      "text": "Inks",
+      "ratio": 18.26,
+      "size": "14px",
+      "weight": "400"
+    },
+    {
+      "text": "two inks",
+      "ratio": 18.26,
+      "size": "14px",
+      "weight": "400"
+    },
+    {
+      "text": "Stock",
+      "ratio": 18.26,
+      "size": "14px",
+      "weight": "400"
+    },
+    {
+      "text": "Request quote",
+      "ratio": 6.08,
+      "size": "17px",
+      "weight": "700"
+    }
+  ],
+  "cafe-light-1280-overflow": 0,
+  "moon-dial-light-1280-box": {
+    "widget": 352,
+    "host": 387,
+    "scroll": 0
+  },
+  "moon-dial-light-contrast": [
+    {
+      "text": "Waxing gibbous",
+      "ratio": "mixed"
+    },
+    {
+      "text": "day 11 of 29 · 77% lit ·",
+      "ratio": "mixed"
+    },
+    {
+      "text": "‹",
+      "ratio": "mixed"
+    },
+    {
+      "text": "Today",
+      "ratio": 9.46,
+      "size": "15px",
+      "weight": "400"
+    },
+    {
+      "text": "›",
+      "ratio": "mixed"
+    },
+    {
+      "text": "N",
+      "ratio": "mixed"
+    }
+  ],
+  "proof-clock-light-1280-box": {
+    "widget": 384,
+    "host": 387,
+    "scroll": 0
+  },
+  "proof-clock-light-contrast": [
+    {
+      "text": "Country loaf",
+      "ratio": "mixed"
+    },
+    {
+      "text": "Starts in",
+      "ratio": "mixed"
+    },
+    {
+      "text": "01:59:59",
+      "ratio": "mixed"
+    },
+    {
+      "text": "loaf out at 10:53 AM",
+      "ratio": "mixed"
+    },
+    {
+      "text": "Autolyse",
+      "ratio": "mixed"
+    },
+    {
+      "text": "Bulk",
+      "ratio": "mixed"
+    },
+    {
+      "text": "Shape",
+      "ratio": "mixed"
+    },
+    {
+      "text": "Proof",
+      "ratio": "mixed"
+    },
+    {
+      "text": "Bake",
+      "ratio": "mixed"
+    },
+    {
+      "text": "Kitchen",
+      "ratio": "mixed"
+    },
+    {
+      "text": "24 °C",
+      "ratio": "mixed"
+    },
+    {
+      "text": "A warmer kitchen proofs ",
+      "ratio": "mixed"
+    }
+  ],
+  "clue-box-light-1280-box": {
+    "widget": 340,
+    "host": 387,
+    "scroll": 0
+  },
+  "clue-box-light-contrast": [
+    {
+      "text": "Crossword clue · 5 lette",
+      "ratio": 6.56,
+      "size": "15px",
+      "weight": "400"
+    },
+    {
+      "text": "What a baker kneads",
+      "ratio": 9.2,
+      "size": "29px",
+      "weight": "400"
+    },
+    {
+      "text": "(5)",
+      "ratio": 6.56,
+      "size": "29px",
+      "weight": "400"
+    },
+    {
+      "text": "Check",
+      "ratio": 9.2,
+      "size": "15px",
+      "weight": "600"
+    },
+    {
+      "text": "Reveal",
+      "ratio": 9.2,
+      "size": "15px",
+      "weight": "400"
+    },
+    {
+      "text": "Set by the host page thr",
+      "ratio": 6.56,
+      "size": "14px",
+      "weight": "400"
+    }
+  ],
+  "kids-light-1280-overflow": 0,
+  "row-counter-light-1280-box": {
+    "widget": 320,
+    "host": 393,
+    "scroll": 0
+  },
+  "row-counter-light-contrast": [
+    {
+      "text": "Giant staircase",
+      "ratio": 7.07,
+      "size": "17px",
+      "weight": "500"
+    },
+    {
+      "text": "↩",
+      "ratio": 8.63,
+      "size": "20px",
+      "weight": "500"
+    },
+    {
+      "text": "0",
+      "ratio": "mixed"
+    },
+    {
+      "text": "tap for a row",
+      "ratio": "mixed"
+    },
+    {
+      "text": "Repeat 1 · next starts a",
+      "ratio": 7.07,
+      "size": "14.5px",
+      "weight": "600"
+    }
+  ],
+  "fret-map-light-1280-box": {
+    "widget": 340,
+    "host": 393,
+    "scroll": 0
+  },
+  "fret-map-light-contrast": [
+    {
+      "text": "C major",
+      "ratio": 9.75,
+      "size": "38px",
+      "weight": "900"
+    },
+    {
+      "text": "standard tuning · frets ",
+      "ratio": 5.18,
+      "size": "14px",
+      "weight": "400"
+    },
+    {
+      "text": "A",
+      "ratio": 15.38,
+      "size": "15px",
+      "weight": "700"
+    },
+    {
+      "text": "C",
+      "ratio": 15.38,
+      "size": "15px",
+      "weight": "700"
+    },
+    {
+      "text": "D",
+      "ratio": 15.38,
+      "size": "15px",
+      "weight": "700"
+    },
+    {
+      "text": "E",
+      "ratio": 15.38,
+      "size": "15px",
+      "weight": "700"
+    },
+    {
+      "text": "G",
+      "ratio": 15.38,
+      "size": "15px",
+      "weight": "700"
+    },
+    {
+      "text": "e",
+      "ratio": 8.17,
+      "size": "12px",
+      "weight": "700"
+    },
+    {
+      "text": "E",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "F",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "G",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "A",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "B",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "C",
+      "ratio": 5.34,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "B",
+      "ratio": 8.17,
+      "size": "12px",
+      "weight": "700"
+    },
+    {
+      "text": "B",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "C",
+      "ratio": 5.34,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "D",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "E",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "F",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "G",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "G",
+      "ratio": 8.17,
+      "size": "12px",
+      "weight": "700"
+    },
+    {
+      "text": "G",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "A",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "B",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "C",
+      "ratio": 5.34,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "D",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "D",
+      "ratio": 8.17,
+      "size": "12px",
+      "weight": "700"
+    },
+    {
+      "text": "D",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "E",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "F",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "G",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "A",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "A",
+      "ratio": 8.17,
+      "size": "12px",
+      "weight": "700"
+    },
+    {
+      "text": "A",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "B",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "C",
+      "ratio": 5.34,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "D",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "E",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "F",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "E",
+      "ratio": 8.17,
+      "size": "12px",
+      "weight": "700"
+    },
+    {
+      "text": "E",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "F",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "G",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "A",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "B",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "C",
+      "ratio": 5.34,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "root",
+      "ratio": 15.38,
+      "size": "14px",
+      "weight": "400"
+    },
+    {
+      "text": "note of the scale",
+      "ratio": 15.38,
+      "size": "14px",
+      "weight": "400"
+    }
+  ],
+  "terminal-light-1280-overflow": 0,
+  "feed-lamp-light-1280-box": {
+    "widget": 287,
+    "host": 321,
+    "scroll": 0
+  },
+  "feed-lamp-light-contrast": [
+    {
+      "text": "↻",
+      "ratio": "mixed"
+    },
+    {
+      "text": "Kiln is done",
+      "ratio": "mixed"
+    },
+    {
+      "text": "fired at 14:20 · 200 · a",
+      "ratio": "mixed"
+    }
+  ],
+  "morse-key-light-1280-box": {
+    "widget": 287,
+    "host": 321,
+    "scroll": 0
+  },
+  "morse-key-light-contrast": [
+    {
+      "text": "Hold to send",
+      "ratio": 12.98,
+      "size": "13px",
+      "weight": "500"
+    },
+    {
+      "text": "12 words a minute · shor",
+      "ratio": 5.25,
+      "size": "10.5px",
+      "weight": "300"
+    }
+  ],
+  "zine-light-360-overflow": 0,
+  "print-quote-light-360-box": {
+    "widget": 320,
+    "host": 320,
+    "scroll": 0
+  },
+  "cafe-light-360-overflow": 0,
+  "moon-dial-light-360-box": {
+    "widget": 320,
+    "host": 320,
+    "scroll": 0
+  },
+  "proof-clock-light-360-box": {
+    "widget": 320,
+    "host": 320,
+    "scroll": 0
+  },
+  "clue-box-light-360-box": {
+    "widget": 320,
+    "host": 320,
+    "scroll": 0
+  },
+  "kids-light-360-overflow": 0,
+  "row-counter-light-360-box": {
+    "widget": 320,
+    "host": 324,
+    "scroll": 0
+  },
+  "fret-map-light-360-box": {
+    "widget": 324,
+    "host": 324,
+    "scroll": 0
+  },
+  "terminal-light-360-overflow": 0,
+  "feed-lamp-light-360-box": {
+    "widget": 294,
+    "host": 328,
+    "scroll": 0
+  },
+  "morse-key-light-360-box": {
+    "widget": 294,
+    "host": 328,
+    "scroll": 0
+  },
+  "zine-dark-1280-overflow": 0,
+  "print-quote-dark-1280-box": {
+    "widget": 340,
+    "host": 340,
+    "scroll": 0
+  },
+  "print-quote-dark-contrast": [
+    {
+      "text": "Your zine",
+      "ratio": 18.26,
+      "size": "26px",
+      "weight": "500"
+    },
+    {
+      "text": "Print-run quote",
+      "ratio": 18.26,
+      "size": "13px",
+      "weight": "400"
+    },
+    {
+      "text": "EUR",
+      "ratio": 18.26,
+      "size": "28px",
+      "weight": "400"
+    },
+    {
+      "text": "€1.20 a copy · two inks ",
+      "ratio": 18.26,
+      "size": "13.5px",
+      "weight": "400"
+    },
+    {
+      "text": "50",
+      "ratio": 18.26,
+      "size": "20px",
+      "weight": "700"
+    },
+    {
+      "text": "1.56",
+      "ratio": 18.26,
+      "size": "11.5px",
+      "weight": "400"
+    },
+    {
+      "text": "100",
+      "ratio": 18.26,
+      "size": "20px",
+      "weight": "700"
+    },
+    {
+      "text": "1.20",
+      "ratio": 18.26,
+      "size": "11.5px",
+      "weight": "400"
+    },
+    {
+      "text": "250",
+      "ratio": 18.26,
+      "size": "20px",
+      "weight": "700"
+    },
+    {
+      "text": "0.72",
+      "ratio": 18.26,
+      "size": "11.5px",
+      "weight": "400"
+    },
+    {
+      "text": "500",
+      "ratio": 18.26,
+      "size": "20px",
+      "weight": "700"
+    },
+    {
+      "text": "0.56",
+      "ratio": 18.26,
+      "size": "11.5px",
+      "weight": "400"
+    },
+    {
+      "text": "Inks",
+      "ratio": 18.26,
+      "size": "14px",
+      "weight": "400"
+    },
+    {
+      "text": "two inks",
+      "ratio": 18.26,
+      "size": "14px",
+      "weight": "400"
+    },
+    {
+      "text": "Stock",
+      "ratio": 18.26,
+      "size": "14px",
+      "weight": "400"
+    },
+    {
+      "text": "Request quote",
+      "ratio": 6.08,
+      "size": "17px",
+      "weight": "700"
+    }
+  ],
+  "cafe-dark-1280-overflow": 0,
+  "moon-dial-dark-1280-box": {
+    "widget": 352,
+    "host": 387,
+    "scroll": 0
+  },
+  "moon-dial-dark-contrast": [
+    {
+      "text": "Waxing gibbous",
+      "ratio": "mixed"
+    },
+    {
+      "text": "day 11 of 29 · 77% lit ·",
+      "ratio": "mixed"
+    },
+    {
+      "text": "‹",
+      "ratio": "mixed"
+    },
+    {
+      "text": "Today",
+      "ratio": 9.46,
+      "size": "15px",
+      "weight": "400"
+    },
+    {
+      "text": "›",
+      "ratio": "mixed"
+    },
+    {
+      "text": "N",
+      "ratio": "mixed"
+    }
+  ],
+  "proof-clock-dark-1280-box": {
+    "widget": 384,
+    "host": 387,
+    "scroll": 0
+  },
+  "proof-clock-dark-contrast": [
+    {
+      "text": "Country loaf",
+      "ratio": "mixed"
+    },
+    {
+      "text": "Starts in",
+      "ratio": "mixed"
+    },
+    {
+      "text": "02:00:00",
+      "ratio": "mixed"
+    },
+    {
+      "text": "loaf out at 10:53 AM",
+      "ratio": "mixed"
+    },
+    {
+      "text": "Autolyse",
+      "ratio": "mixed"
+    },
+    {
+      "text": "Bulk",
+      "ratio": "mixed"
+    },
+    {
+      "text": "Shape",
+      "ratio": "mixed"
+    },
+    {
+      "text": "Proof",
+      "ratio": "mixed"
+    },
+    {
+      "text": "Bake",
+      "ratio": "mixed"
+    },
+    {
+      "text": "Kitchen",
+      "ratio": "mixed"
+    },
+    {
+      "text": "24 °C",
+      "ratio": "mixed"
+    },
+    {
+      "text": "A warmer kitchen proofs ",
+      "ratio": "mixed"
+    }
+  ],
+  "clue-box-dark-1280-box": {
+    "widget": 340,
+    "host": 387,
+    "scroll": 0
+  },
+  "clue-box-dark-contrast": [
+    {
+      "text": "Crossword clue · 5 lette",
+      "ratio": 6.56,
+      "size": "15px",
+      "weight": "400"
+    },
+    {
+      "text": "What a baker kneads",
+      "ratio": 9.2,
+      "size": "29px",
+      "weight": "400"
+    },
+    {
+      "text": "(5)",
+      "ratio": 6.56,
+      "size": "29px",
+      "weight": "400"
+    },
+    {
+      "text": "Check",
+      "ratio": 9.2,
+      "size": "15px",
+      "weight": "600"
+    },
+    {
+      "text": "Reveal",
+      "ratio": 9.2,
+      "size": "15px",
+      "weight": "400"
+    },
+    {
+      "text": "Set by the host page thr",
+      "ratio": 6.56,
+      "size": "14px",
+      "weight": "400"
+    }
+  ],
+  "kids-dark-1280-overflow": 0,
+  "row-counter-dark-1280-box": {
+    "widget": 320,
+    "host": 393,
+    "scroll": 0
+  },
+  "row-counter-dark-contrast": [
+    {
+      "text": "Giant staircase",
+      "ratio": 7.07,
+      "size": "17px",
+      "weight": "500"
+    },
+    {
+      "text": "↩",
+      "ratio": 8.63,
+      "size": "20px",
+      "weight": "500"
+    },
+    {
+      "text": "0",
+      "ratio": "mixed"
+    },
+    {
+      "text": "tap for a row",
+      "ratio": "mixed"
+    },
+    {
+      "text": "Repeat 1 · next starts a",
+      "ratio": 7.07,
+      "size": "14.5px",
+      "weight": "600"
+    }
+  ],
+  "fret-map-dark-1280-box": {
+    "widget": 340,
+    "host": 393,
+    "scroll": 0
+  },
+  "fret-map-dark-contrast": [
+    {
+      "text": "C major",
+      "ratio": 9.75,
+      "size": "38px",
+      "weight": "900"
+    },
+    {
+      "text": "standard tuning · frets ",
+      "ratio": 5.18,
+      "size": "14px",
+      "weight": "400"
+    },
+    {
+      "text": "A",
+      "ratio": 15.38,
+      "size": "15px",
+      "weight": "700"
+    },
+    {
+      "text": "C",
+      "ratio": 15.38,
+      "size": "15px",
+      "weight": "700"
+    },
+    {
+      "text": "D",
+      "ratio": 15.38,
+      "size": "15px",
+      "weight": "700"
+    },
+    {
+      "text": "E",
+      "ratio": 15.38,
+      "size": "15px",
+      "weight": "700"
+    },
+    {
+      "text": "G",
+      "ratio": 15.38,
+      "size": "15px",
+      "weight": "700"
+    },
+    {
+      "text": "e",
+      "ratio": 8.17,
+      "size": "12px",
+      "weight": "700"
+    },
+    {
+      "text": "E",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "F",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "G",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "A",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "B",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "C",
+      "ratio": 5.34,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "B",
+      "ratio": 8.17,
+      "size": "12px",
+      "weight": "700"
+    },
+    {
+      "text": "B",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "C",
+      "ratio": 5.34,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "D",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "E",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "F",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "G",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "G",
+      "ratio": 8.17,
+      "size": "12px",
+      "weight": "700"
+    },
+    {
+      "text": "G",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "A",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "B",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "C",
+      "ratio": 5.34,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "D",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "D",
+      "ratio": 8.17,
+      "size": "12px",
+      "weight": "700"
+    },
+    {
+      "text": "D",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "E",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "F",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "G",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "A",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "A",
+      "ratio": 8.17,
+      "size": "12px",
+      "weight": "700"
+    },
+    {
+      "text": "A",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "B",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "C",
+      "ratio": 5.34,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "D",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "E",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "F",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "E",
+      "ratio": 8.17,
+      "size": "12px",
+      "weight": "700"
+    },
+    {
+      "text": "E",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "F",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "G",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "A",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "B",
+      "ratio": 5.76,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "C",
+      "ratio": 5.34,
+      "size": "12px",
+      "weight": "800"
+    },
+    {
+      "text": "root",
+      "ratio": 15.38,
+      "size": "14px",
+      "weight": "400"
+    },
+    {
+      "text": "note of the scale",
+      "ratio": 15.38,
+      "size": "14px",
+      "weight": "400"
+    }
+  ],
+  "terminal-dark-1280-overflow": 0,
+  "feed-lamp-dark-1280-box": {
+    "widget": 287,
+    "host": 321,
+    "scroll": 0
+  },
+  "feed-lamp-dark-contrast": [
+    {
+      "text": "↻",
+      "ratio": "mixed"
+    },
+    {
+      "text": "Kiln is done",
+      "ratio": "mixed"
+    },
+    {
+      "text": "fired at 14:20 · 200 · a",
+      "ratio": "mixed"
+    }
+  ],
+  "morse-key-dark-1280-box": {
+    "widget": 287,
+    "host": 321,
+    "scroll": 0
+  },
+  "morse-key-dark-contrast": [
+    {
+      "text": "Hold to send",
+      "ratio": 12.98,
+      "size": "13px",
+      "weight": "500"
+    },
+    {
+      "text": "12 words a minute · shor",
+      "ratio": 5.25,
+      "size": "10.5px",
+      "weight": "300"
+    }
+  ],
+  "zine-dark-360-overflow": 0,
+  "print-quote-dark-360-box": {
+    "widget": 320,
+    "host": 320,
+    "scroll": 0
+  },
+  "cafe-dark-360-overflow": 0,
+  "moon-dial-dark-360-box": {
+    "widget": 320,
+    "host": 320,
+    "scroll": 0
+  },
+  "proof-clock-dark-360-box": {
+    "widget": 320,
+    "host": 320,
+    "scroll": 0
+  },
+  "clue-box-dark-360-box": {
+    "widget": 320,
+    "host": 320,
+    "scroll": 0
+  },
+  "kids-dark-360-overflow": 0,
+  "row-counter-dark-360-box": {
+    "widget": 320,
+    "host": 324,
+    "scroll": 0
+  },
+  "fret-map-dark-360-box": {
+    "widget": 324,
+    "host": 324,
+    "scroll": 0
+  },
+  "terminal-dark-360-overflow": 0,
+  "feed-lamp-dark-360-box": {
+    "widget": 294,
+    "host": 328,
+    "scroll": 0
+  },
+  "morse-key-dark-360-box": {
+    "widget": 294,
+    "host": 328,
+    "scroll": 0
+  }
+}

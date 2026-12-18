@@ -67,7 +67,7 @@ const css = `
     min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 14px; background: transparent;
     color: var(--dim); font: inherit; font-size: 15px; font-weight: 300; cursor: pointer;
   }
-  .row .today { background: #a9b8ff1f; color: var(--w-on-accent, #f2ead0); box-shadow: 0 0 16px -4px var(--w-accent, #a9b8ff); }
+  .row .today { background: var(--w-accent, #a9b8ff); color: var(--w-on-accent, #0b1236); font-weight: 400; box-shadow: 0 0 16px -4px var(--w-accent, #a9b8ff); }
   .row .hemi { font-weight: 400; }
   .dial:focus-visible, button:focus-visible { outline: 2px solid var(--w-accent, #a9b8ff); outline-offset: 4px; }
   @media (prefers-reduced-motion: no-preference) {

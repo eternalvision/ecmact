@@ -12,7 +12,7 @@ const css = `
   }
   .card {
     --ink: var(--w-fg, #1e2fd6);
-    --hot: var(--w-accent, #ff4fa3);
+    --hot: var(--w-accent, #d6246e);
     --blush: color-mix(in srgb, var(--hot) 28%, var(--w-bg, #ffffff));
     --muted: color-mix(in srgb, var(--ink) 80%, var(--w-bg, #ffffff));
     --wire: color-mix(in srgb, var(--ink) 55%, var(--w-bg, #ffffff));
@@ -56,7 +56,7 @@ const css = `
   .board > div.nut::before { content: ''; position: absolute; inset-inline: 0; top: 50%; height: 2px; background: var(--wire); }
   .board > div b {
     position: relative; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--hot);
-    color: var(--w-on-accent, #3a001c); font-size: 12px; font-weight: 800; box-shadow: 0 0 0 2px var(--w-bg, #ffffff);
+    color: var(--w-on-accent, #ffffff); font-size: 12px; font-weight: 800; box-shadow: 0 0 0 2px var(--w-bg, #ffffff);
   }
   .board > div b.root { background: var(--w-root, #1e2fd6); color: #ffffff; }
   .nums { display: grid; grid-template-columns: 16px repeat(9, minmax(0, 1fr)); margin: 4px 16px 0 14px; font-size: 12px; font-weight: 700; color: var(--muted); text-align: center; }

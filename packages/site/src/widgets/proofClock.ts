@@ -10,6 +10,7 @@ const css = `
     font-family: var(--w-font, '${fontFamily('alegreya-sans')}', 'Gill Sans', 'Gill Sans MT', Calibri, sans-serif);
   }
   .dough {
+    container-type: inline-size;
     --soft: color-mix(in srgb, var(--w-fg, #392a55) 82%, #ffffff);
     box-sizing: border-box;
     padding: 10px;
@@ -39,7 +40,7 @@ const css = `
   .blob { display: grid; gap: 2px; min-width: 0; }
   .blob small { font-size: 15px; font-weight: 700; }
   .blob b {
-    display: block; font-size: 52px; line-height: 0.95; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums;
+    display: block; font-size: 34px; line-height: 0.95; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums;
     color: var(--w-fg, #392a55);
   }
   @supports (-webkit-background-clip: text) or (background-clip: text) {
@@ -49,6 +50,12 @@ const css = `
     }
   }
   .blob span { font-size: 14.5px; line-height: 1.25; color: var(--soft); }
+  @container (max-width: 22rem) {
+    .top { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; }
+    .oven { width: 84px; height: 112px; }
+    .oven .back, .oven .win { border-radius: 42px 42px 10px 10px; }
+    .blob b { font-size: 26px; }
+  }
   ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 20px 0 0; padding: 0; list-style: none; }
   li { position: relative; padding-top: 10px; font-size: 13px; text-align: center; color: var(--soft); }
   li::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: 4px; background: #3a2a5520; }
