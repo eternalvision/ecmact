@@ -866,33 +866,34 @@ pre code {
   color: var(--code-text);
 }
 
-/* The tabs are one segmented pill (W09). */
+/* The tabs are a segmented control: a rounded track and a raised selected tab (W09). */
 .tabs {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 0.2rem;
-  padding: 0.2rem;
-  border-radius: 999px;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 12px;
   background: var(--panel-2);
 }
 
 .tabs .tab {
   border-color: transparent;
-  border-radius: 999px;
+  border-radius: 9px;
   background: transparent;
   color: var(--muted);
-  padding: 0.3rem 0.85rem;
+  padding: 0.35rem 0.85rem;
 }
 
 .tabs .tab:hover {
-  border-color: var(--bronze);
+  border-color: var(--line);
   color: var(--text);
 }
 
 .tabs .tab[aria-selected='true'] {
-  background: var(--bronze);
-  border-color: var(--bronze);
-  color: var(--on-bronze);
+  background: var(--panel);
+  border-color: var(--line);
+  color: var(--text);
+  box-shadow: 0 1px 0 var(--line);
 }
 
 .code {

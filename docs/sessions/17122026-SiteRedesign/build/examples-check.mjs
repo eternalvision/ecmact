@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { PNG } from 'pngjs';
 import { chromium, firefox, webkit } from 'playwright';
@@ -14,7 +14,8 @@ import { chromium, firefox, webkit } from 'playwright';
  * that
  *  - the pixels of every stage are equal in the two themes (a capture of each `.stage`, compared pixel by pixel);
  *  - at 360 px the page does not scroll sideways and no frame is wider than the page;
- *  - the tabs of a frame are reached by the keyboard and Enter shows the source tab, with a focus ring.
+ *  - Tab from the Run tab of the first frame reaches the next tab with a focus ring, and Enter shows its source;
+ *  - the stage of the page of the atlas is equal in both themes too.
  * Each page waits 6.5 s before it is captured: the print of the darkroom develops by a timer and is done after 5 s, so
  * that example is in the same state in every capture. Chromium also writes the captures into `captures/us2.3`.
  */
@@ -46,8 +47,9 @@ const port = server.address().port;
 await mkdir(out, { recursive: true });
 
 /**
- * Counts the pixels that differ between two captures of a stage, leaving out a square of 24 px at each corner and a
- * margin of 2 px: the rounded corners and the border of the frame belong to the site and change with the theme.
+ * Counts the pixels that differ between two captures of a stage, leaving out a square of 24 px at each bottom corner
+ * (the frame clips them with its radius) and a margin of 2 px (the box of the stage is a fraction of a pixel wide, so
+ * its last row and column blend with the border of the frame): both belong to the site and change with the theme.
  *
  * @param {string} a - The first capture, as base64.
  * @param {string} b - The second one.
@@ -59,7 +61,7 @@ const differ = (a, b) => {
   let count = 0;
   for (let row = 0; row < x.height; row++) {
     for (let column = 0; column < x.width; column++) {
-      const corner = (row < 24 || row >= x.height - 24) && (column < 24 || column >= x.width - 24);
+      const corner = row >= x.height - 24 && (column < 24 || column >= x.width - 24);
       const at = (row * x.width + column) * 4;
       const edge = row < 2 || row >= x.height - 2 || column < 2 || column >= x.width - 2;
       if (!corner && !edge && [0, 1, 2, 3].some((k) => x.data[at + k] !== y.data[at + k])) count++;
@@ -116,6 +118,7 @@ for (const [name, engine] of [
       );
       if (width === 1280) {
         const handles = await page.$$('.demo .stage');
+        check(handles.length === 12, `${tag}: twelve stages (${handles.length})`);
         for (const [index, handle] of handles.entries()) {
           await handle.scrollIntoViewIfNeeded();
           await page.waitForTimeout(60);
@@ -123,37 +126,46 @@ for (const [name, engine] of [
             await handle.screenshot({ animations: 'disabled' })
           ).toString('base64');
         }
+        await page.goto(`http://localhost:${port}/ecmact/examples/atlas`);
+        await page.waitForSelector('.stage');
+        await page.waitForTimeout(800);
+        (stages.atlas ??= {})[theme] = (
+          await (await page.$('.stage')).screenshot({ animations: 'disabled' })
+        ).toString('base64');
+        await page.goto(`http://localhost:${port}/ecmact/examples`);
+        await page.waitForSelector('.demo .stage');
       }
       if (width === 360) {
-        const keyboard = await page.evaluate(async () => {
-          const frame = document.querySelector('.demo');
-          const tabs = [...frame.querySelectorAll('.tab')];
-          tabs[1].focus();
-          const ring = getComputedStyle(tabs[1]).outlineStyle;
-          return { count: tabs.length, focused: document.activeElement === tabs[1], ring };
+        await page.evaluate(() => document.querySelector('.demo .tab').focus());
+        // WebKit moves focus to a button only with Alt, as Safari does with its default setting.
+        const alt = name === 'webkit' ? 'Alt+' : '';
+        await page.keyboard.press(`${alt}Tab`);
+        const keyboard = await page.evaluate(() => {
+          const tab = document.querySelectorAll('.demo .tab')[1];
+          return {
+            focused: document.activeElement === tab,
+            visible: tab.matches(':focus-visible'),
+            ring: getComputedStyle(tab).outlineStyle,
+          };
         });
         await page.keyboard.press('Enter');
         const shown = await page.evaluate(() => !document.querySelector('.demo-source').hidden);
         check(
-          keyboard.focused && keyboard.ring !== 'none' && shown,
+          keyboard.focused && keyboard.visible && keyboard.ring !== 'none' && shown,
           `${tag}: tab by keyboard ${JSON.stringify(keyboard)} source ${shown}`,
         );
+        await page.keyboard.press(`${alt}Shift+Tab`);
+        await page.keyboard.press('Enter');
       }
       if (name === 'chromium') {
         await page.evaluate(() => window.scrollTo(0, 0));
-        await page.screenshot({
-          path: join(out, `examples-${theme}-${width}.png`),
-          fullPage: width === 360 ? false : false,
-        });
+        await page.screenshot({ path: join(out, `examples-${theme}-${width}.png`) });
         const frame = await page.$('.demo');
         await frame.scrollIntoViewIfNeeded();
         await frame.screenshot({ path: join(out, `frame-${theme}-${width}.png`) });
-        const source = await page.$('.demo');
-        await page.evaluate(() =>
-          document.querySelectorAll('.demo')[0].querySelectorAll('.tab')[1].click(),
-        );
+        await page.evaluate(() => document.querySelectorAll('.demo .tab')[1].click());
         await page.waitForTimeout(100);
-        await source.screenshot({ path: join(out, `frame-source-${theme}-${width}.png`) });
+        await frame.screenshot({ path: join(out, `frame-source-${theme}-${width}.png`) });
       }
       await context.close();
     }
@@ -168,5 +180,4 @@ for (const [name, engine] of [
   await browser.close();
 }
 server.close();
-await writeFile(join(out, '.keep'), '');
 process.exit(failed ? 1 : 0);

@@ -40,6 +40,13 @@ describe('DemoFrame', () => {
     expect(frame.querySelector('.stage-bar')?.closest('.demo-notes')).toBeNull();
   });
 
+  it('shows the source in the code card with its linked names', () => {
+    const card = DemoFrame(exposure).querySelector('.demo-source figure.code')!;
+    expect(card.querySelector('.code-title')?.textContent).toBe('exposure.ts');
+    const link = card.querySelector<HTMLAnchorElement>('a.code-link')!;
+    expect(link.dataset.internal).toMatch(/^\/docs\//);
+  });
+
   it('puts the tabs in one tab list of the head and the stage bar in front of the stage', () => {
     const frame = DemoFrame(exposure);
     const list = frame.querySelector('.demo-head [role="tablist"]')!;

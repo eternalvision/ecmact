@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { mount } from 'ecmact';
 import { afterEach, describe, expect, it } from 'vitest';
 import { disposeRouters, makeRouter, resetLocale, useLocale } from '@tests/helpers';
+import { atlasPage, examples } from '@site/pages/examples';
 import { notFound } from '@site/pages/notFound';
 import { Footer } from '@site/ui/footer';
 import { Header } from '@site/ui/header';
@@ -65,7 +66,7 @@ describe('notFound in Russian', () => {
 
 describe('the calm views (M06)', () => {
   const root = resolve(import.meta.dirname, '../..');
-  const views = ['src/pages/notFound.ts'];
+  const views = ['src/pages/notFound.ts', 'src/pages/examples.ts', 'src/ui/demoFrame.ts'];
   const sheet = readFileSync(resolve(root, 'src/styles/site.css'), 'utf8').replace(
     /\/\*[\s\S]*?\*\//g,
     '',
@@ -85,6 +86,31 @@ describe('the calm views (M06)', () => {
       [...document.body.querySelectorAll('[class]')].flatMap((element) => [...element.classList]),
     );
     classes.add('nf');
+    const rules = [...sheet.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((match) =>
+      [...classes].some((name) => new RegExp(`\\.${name}(?![\\w-])`).test(match[1]!)),
+    );
+    expect(rules.length).toBeGreaterThan(20);
+    rules.forEach((match) => {
+      expect(match[2], match[1]).not.toMatch(/animation/);
+      [...match[2]!.matchAll(/transition:[^;]*/g)].forEach((transition) =>
+        [...transition[0].matchAll(/([\d.]+)(m?s)/g)].forEach((time) =>
+          expect(Number(time[1]) * (time[2] === 's' ? 1000 : 1), match[1]).toBeLessThanOrEqual(200),
+        ),
+      );
+    });
+  });
+
+  it('has no animation, and no transition over 200 ms, in any rule of the examples and their frame', () => {
+    const router = makeRouter('/examples');
+    const stage = document.createElement('p');
+    document.body.append(Header(router), examples(router), Footer(router));
+    document.body.append(atlasPage(router, stage));
+    const classes = new Set(
+      [...document.body.querySelectorAll('[class]')].flatMap((element) => [...element.classList]),
+    );
+    ['demo', 'demo-notes', 'tabs', 'tab', 'stage-bar', 'stage'].forEach((name) =>
+      expect(classes.has(name), name).toBe(true),
+    );
     const rules = [...sheet.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((match) =>
       [...classes].some((name) => new RegExp(`\\.${name}(?![\\w-])`).test(match[1]!)),
     );

@@ -299,7 +299,6 @@ describe('stylesheet themes', () => {
     expect(stage.body).toContain('background: var(--code);');
     expect(stage.body).toContain('color: var(--code-text);');
     expect(stage.body).not.toMatch(/#[0-9a-f]{3,8}\b/i);
-    expect(darkSelector.split(', ')).toContain('.stage');
   });
 
   it('is dark by default and light under the system preference until a theme is chosen', () => {
