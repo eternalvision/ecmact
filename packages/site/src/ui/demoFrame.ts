@@ -85,22 +85,25 @@ export const DemoFrame = (demo: Demo) => {
         demo.files.map((file) => tabButton(file.name, file.name)),
       ),
     ),
-    p({ class: 'demo-note' }, copy.description),
-    copy.note && p({ class: 'demo-note demo-since' }, copy.note),
-    p(
-      { class: 'demo-note demo-guide' },
-      `${m.code.guide}: `,
-      a(
-        { href: withBase(`/docs/${demo.page}`), 'data-internal': `/docs/${demo.page}` },
-        findDoc(demo.page, currentLocale())?.title ?? demo.page,
-      ),
-    ),
-    demo.open &&
+    div(
+      { class: 'demo-notes' },
+      p({ class: 'demo-note' }, copy.description),
+      copy.note && p({ class: 'demo-note demo-since' }, copy.note),
       p(
-        { class: 'demo-note demo-open' },
-        `${m.code.open}: `,
-        a({ href: withBase(demo.open), 'data-internal': demo.open }, copy.title),
+        { class: 'demo-note demo-guide' },
+        `${m.code.guide}: `,
+        a(
+          { href: withBase(`/docs/${demo.page}`), 'data-internal': `/docs/${demo.page}` },
+          findDoc(demo.page, currentLocale())?.title ?? demo.page,
+        ),
       ),
+      demo.open &&
+        p(
+          { class: 'demo-note demo-open' },
+          `${m.code.open}: `,
+          a({ href: withBase(demo.open), 'data-internal': demo.open }, copy.title),
+        ),
+    ),
     panel(
       '',
       'demo-run',

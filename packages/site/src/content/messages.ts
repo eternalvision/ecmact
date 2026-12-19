@@ -296,11 +296,15 @@ const en: Messages = {
       },
       newsroom: {
         title: 'A newsroom: newsprint grey',
-        text: 'A release-notes line and a blog list on a page that sets its own serif on every element and colours every link and list.',
+        text: 'A release-notes line, a blog list, a newsletter slip on a page that sets its own serif on every element and restyles every input, button, link and list.',
       },
       portfolio: {
         title: 'A portfolio: black and lime',
-        text: 'A name badge and a link tree on a dark page that restyles every button, label, list and link with !important.',
+        text: 'A name badge, a link tree and a code sheet on a dark page that sets its own type on every element and restyles every button, label, list and link with !important.',
+      },
+      travel: {
+        title: 'A travel desk: ocean and sand',
+        text: 'A weather strip on a page that sets its own type and colors and restyles every button and span with !important.',
       },
     },
     embedTitle: 'What every host page does',
@@ -343,6 +347,12 @@ const en: Messages = {
         'A lanyard badge that turns over: name, role and a link on the front, tags and a few words on the back.',
       'link-tree':
         'A sprig of clay leaves, each one a profile link that hops when it is pointed at.',
+      'weather-strip':
+        'A frosted pane over a dawn sky: three cities, a strip of five days and a thin numeral. The forecast is a made-up sample, and the widget says so.',
+      'code-sheet':
+        'Files as a stack of index sheets with a tab each, the open one in front. The code is shown as text, a long line scrolls inside the sheet and a button copies it.',
+      'mail-slip':
+        'A newsletter slip on an envelope whose flap folds open and shut. It checks the address and fires an event, but sends nothing: it is a demo.',
     },
     attributes: {
       'print-quote.currency':
@@ -415,6 +425,16 @@ const en: Messages = {
       'link-tree.intro': 'The line under the title.',
       'link-tree.links':
         'The links, as JSON: `[{"label":"Code","href":"https://…","icon":"code"}]`, at most four. `label` and an `href` that is `https:` or a path of the host are required, anything else is dropped; `icon` is `code`, `work`, `music` or `pkg`, and a plain link when unknown. An empty or malformed value shows four sample leaves, `[]` shows the empty state.',
+      'weather-strip.city':
+        'The city: `Prague`, `Oslo` or `Lisbon`, in any case. An empty or unknown value counts as `Prague`. A change takes back the choice of the visitor.',
+      'weather-strip.units': '`c` for Celsius or `f` for Fahrenheit. Anything else counts as `c`.',
+      'code-sheet.files':
+        'The files as JSON, `[{"name":"main.ts","code":"..."}]`, at most three. The code is shown as text, never as markup. An empty or malformed value shows three sample files.',
+      'code-sheet.file':
+        'The name of the file to open first. A missing or unknown name opens the first file. A change takes back the choice of the visitor.',
+      'mail-slip.heading': 'The headline of the letter. An empty value counts as the default.',
+      'mail-slip.text': 'The line under the headline. An empty value counts as the default.',
+      'mail-slip.button': 'The words on the button. An empty value counts as `Subscribe`.',
     },
     events: {
       'print-quote.quote':
@@ -432,6 +452,12 @@ const en: Messages = {
         '`{ answer }`, when the typed word becomes the answer. Again only if it stops being right and becomes right again; Reveal does not fire it.',
       'news-wire.toggle': '`{ version, open }`, when a stop is opened or closed.',
       'name-badge.flip': '`{ back }`, when the badge is turned over: `true` for the back.',
+      'weather-strip.change': '`{ city, day, units }`, when the visitor chooses a city or a day.',
+      'code-sheet.change': '`{ file }`, when the visitor opens another file.',
+      'code-sheet.copy':
+        '`{ file }`, when the code of a file has been copied; not when the browser refuses.',
+      'mail-slip.subscribe':
+        '`{ email }`, when the visitor sends a valid address. Nothing is sent anywhere: the widget is a demo.',
     },
     properties: {
       'print-quote.--w-bg': 'The color of the ticket.',
@@ -496,6 +522,9 @@ const en: Messages = {
       'link-tree.--w-bg': 'The color of the clay.',
       'link-tree.--w-fg': 'The text color and the line of the icons.',
       'link-tree.--w-font': 'The font family.',
+      'weather-strip.--w-font': 'The font family.',
+      'code-sheet.--w-font': 'The font family of the code and the tabs.',
+      'mail-slip.--w-font': 'The font family.',
     },
     themeTitle: 'Custom properties',
     themeLead:
@@ -744,11 +773,15 @@ const ru: Messages = {
       },
       newsroom: {
         title: 'Редакция: газетная бумага',
-        text: 'Лента заметок о релизах и список записей блога на странице, которая задаёт свой шрифт с засечками всем элементам и красит каждую ссылку и список.',
+        text: 'Лента заметок о релизах, список записей блога и бланк подписки на странице, которая задаёт свой шрифт с засечками всем элементам и перекрашивает каждое поле, кнопку, ссылку и список.',
       },
       portfolio: {
         title: 'Портфолио: чёрный и лайм',
-        text: 'Бейдж с именем и дерево ссылок на тёмной странице, которая через !important переделывает каждую кнопку, подпись, список и ссылку.',
+        text: 'Бейдж с именем, дерево ссылок и лист с кодом на тёмной странице, которая задаёт свой шрифт каждому элементу и через !important переделывает каждую кнопку, подпись, список и ссылку.',
+      },
+      travel: {
+        title: 'Туристическое бюро: океан и песок',
+        text: 'Полоса погоды на странице, у которой свои шрифт и цвета и которая через !important перекрашивает каждую кнопку и span.',
       },
     },
     embedTitle: 'Что делает каждая страница-хост',
@@ -788,6 +821,12 @@ const ru: Messages = {
         'Бейдж на ленте, который переворачивается: имя, должность и ссылка спереди, теги и пара слов сзади.',
       'link-tree':
         'Веточка глиняных листьев, каждый лист - ссылка на профиль, и он подпрыгивает, когда на него наводят.',
+      'weather-strip':
+        'Матовая панель на фоне рассвета: три города, полоса из пяти дней и тонкая цифра. Прогноз выдуманный, и виджет об этом говорит.',
+      'code-sheet':
+        'Файлы стопкой листов-карточек, у каждого своя вкладка, открытый лежит сверху. Код показывается как текст, длинная строка прокручивается внутри листа, а кнопка копирует код.',
+      'mail-slip':
+        'Бланк подписки на конверте, клапан которого открывается и закрывается. Он проверяет адрес и посылает событие, но ничего не отправляет: это демонстрация.',
     },
     attributes: {
       'print-quote.currency':
@@ -861,6 +900,17 @@ const ru: Messages = {
       'link-tree.intro': 'Строка под заголовком.',
       'link-tree.links':
         'Ссылки в JSON: `[{"label":"Code","href":"https://…","icon":"code"}]`, не больше четырёх. Нужны `label` и `href`, который `https:` или путь на странице-хосте; остальное отбрасывается. `icon` - `code`, `work`, `music` или `pkg`, а неизвестный даёт простую ссылку. Пустое или неверное значение показывает четыре листа-образца, `[]` показывает пустое состояние.',
+      'weather-strip.city':
+        'Город: `Prague`, `Oslo` или `Lisbon`, в любом регистре. Пустое или неизвестное значение считается `Prague`. Изменение отменяет выбор посетителя.',
+      'weather-strip.units':
+        '`c` для градусов Цельсия или `f` для Фаренгейта. Всё остальное считается `c`.',
+      'code-sheet.files':
+        'Файлы в виде JSON, `[{"name":"main.ts","code":"..."}]`, не больше трёх. Код показывается как текст, не как разметка. Пустое или неверное значение показывает три файла-образца.',
+      'code-sheet.file':
+        'Имя файла, который открыт первым. Отсутствующее или неизвестное имя открывает первый файл. Изменение отменяет выбор посетителя.',
+      'mail-slip.heading': 'Заголовок письма. Пустое значение считается значением по умолчанию.',
+      'mail-slip.text': 'Строка под заголовком. Пустое значение считается значением по умолчанию.',
+      'mail-slip.button': 'Слова на кнопке. Пустое значение считается `Subscribe`.',
     },
     events: {
       'print-quote.quote':
@@ -878,6 +928,12 @@ const ru: Messages = {
         '`{ answer }`, когда набранное слово становится ответом. Срабатывает снова, только если слово перестало быть верным и стало верным опять; кнопка «Reveal» его не вызывает.',
       'news-wire.toggle': '`{ version, open }`, когда остановку открывают или закрывают.',
       'name-badge.flip': '`{ back }`, когда бейдж переворачивают: `true` для оборота.',
+      'weather-strip.change': '`{ city, day, units }`, когда посетитель выбирает город или день.',
+      'code-sheet.change': '`{ file }`, когда посетитель открывает другой файл.',
+      'code-sheet.copy':
+        '`{ file }`, когда код файла скопирован; если браузер отказал, события нет.',
+      'mail-slip.subscribe':
+        '`{ email }`, когда посетитель отправляет верный адрес. Никуда ничего не уходит: виджет - демонстрация.',
     },
     properties: {
       'print-quote.--w-bg': 'Цвет билета.',
@@ -941,6 +997,9 @@ const ru: Messages = {
       'link-tree.--w-bg': 'Цвет глины.',
       'link-tree.--w-fg': 'Цвет текста и линий значков.',
       'link-tree.--w-font': 'Семейство шрифтов.',
+      'weather-strip.--w-font': 'Семейство шрифтов.',
+      'code-sheet.--w-font': 'Семейство шрифтов кода и вкладок.',
+      'mail-slip.--w-font': 'Семейство шрифтов.',
     },
     themeTitle: 'Пользовательские свойства',
     themeLead:

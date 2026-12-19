@@ -22,6 +22,9 @@ const tags = [
   'news-wire',
   'name-badge',
   'link-tree',
+  'weather-strip',
+  'code-sheet',
+  'mail-slip',
 ];
 
 /** The widgets whose row in the registry is still the row of the first gallery. US4.2 empties this list. */
@@ -59,6 +62,9 @@ describe('widgets content', () => {
       'news-wire',
       'name-badge',
       'link-tree',
+      'weather-strip',
+      'code-sheet',
+      'mail-slip',
     ]);
   });
 
@@ -105,8 +111,9 @@ describe('widgets content', () => {
       terminal: ['feed-lamp', 'fret-map', 'moon-dial', 'morse-key'],
       zine: ['clue-box', 'morse-key', 'print-quote', 'proof-clock'],
       kids: ['feed-lamp', 'fret-map', 'print-quote', 'row-counter'],
-      newsroom: ['blog-roll', 'news-wire'],
-      portfolio: ['link-tree', 'name-badge'],
+      newsroom: ['blog-roll', 'mail-slip', 'news-wire'],
+      portfolio: ['code-sheet', 'link-tree', 'name-badge'],
+      travel: ['weather-strip'],
     });
   });
 
@@ -195,6 +202,9 @@ describe('the looks of the widgets', () => {
         'news-wire': 'timeline',
         'name-badge': 'flip card',
         'link-tree': 'icon row',
+        'weather-strip': 'day strip',
+        'code-sheet': 'file tabs',
+        'mail-slip': 'inline form',
       },
     );
   });
@@ -218,7 +228,7 @@ describe('the looks of the widgets', () => {
       ),
       ...widgets.flatMap((widget) => (widget.style.palette.includes('dark') ? [widget.tag] : [])),
     ];
-    expect(dark.sort()).toEqual(['clue-box', 'darkroom', 'gels', 'moon-dial']);
+    expect(dark.sort()).toEqual(['clue-box', 'code-sheet', 'darkroom', 'gels', 'moon-dial']);
     const labels = monoLabels(sources);
     expect(overLimits(looks, dark, labels)).toEqual([]);
     expect(labels).toEqual([]);

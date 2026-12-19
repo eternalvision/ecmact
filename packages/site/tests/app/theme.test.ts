@@ -238,7 +238,7 @@ describe('stylesheet themes', () => {
     ) as Record<string, string>;
   };
 
-  const darkSelector = ":root, .code, .cast, .site-header[data-home='true']";
+  const darkSelector = ":root, .code, .cast, .site-header[data-home='true'], .stage";
   const lightSystemSelector = ":root:not([data-theme='dark'])";
   const lightSelector = ":root[data-theme='light']";
 
@@ -302,6 +302,13 @@ describe('stylesheet themes', () => {
     '--cast-glow',
     '--cast-ring',
   ];
+
+  it('paints the stage of an example from the dark set, the same in every theme (X03)', () => {
+    const stage = rules().find((rule) => rule.selector === '.stage')!;
+    expect(stage.body).toContain('background: var(--code);');
+    expect(stage.body).toContain('color: var(--code-text);');
+    expect(stage.body).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+  });
 
   it('is dark by default and light under the system preference until a theme is chosen', () => {
     const { dark, light, system } = themes();
@@ -377,13 +384,14 @@ describe('stylesheet themes', () => {
     );
   });
 
-  it('gives the code card, the cast panel and the bar over it the dark set under both themes (A07)', () => {
+  it('gives the code card, the cast panel, the bar over it and the stage the dark set under both themes (A07)', () => {
     const rule = rules().find((candidate) => candidate.selector === darkSelector)!;
     expect(rule.selector.split(', ')).toEqual([
       ':root',
       '.code',
       '.cast',
       ".site-header[data-home='true']",
+      '.stage',
     ]);
     expect(rule.body).toContain('color-scheme: dark;');
     names.forEach((name) => expect(rule.body, name).toContain(`${name}:`));

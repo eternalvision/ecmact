@@ -1,0 +1,763 @@
+{
+  "chromium-travel-360": {
+    "overflow": 0,
+    "widgetRightEdgeOver": -20,
+    "errors": []
+  },
+  "chromium-travel-1280": {
+    "overflow": 0,
+    "widgetRightEdgeOver": -70,
+    "errors": []
+  },
+  "chromium-travel-reduced-motion-animations": 0,
+  "chromium-portfolio-360": {
+    "overflow": 0,
+    "widgetRightEdgeOver": -20,
+    "errors": []
+  },
+  "chromium-portfolio-1280": {
+    "overflow": 0,
+    "widgetRightEdgeOver": -56,
+    "errors": []
+  },
+  "chromium-portfolio-reduced-motion-animations": 0,
+  "chromium-newsroom-360": {
+    "overflow": 0,
+    "widgetRightEdgeOver": -20,
+    "errors": []
+  },
+  "chromium-newsroom-1280": {
+    "overflow": 0,
+    "widgetRightEdgeOver": -70,
+    "errors": []
+  },
+  "chromium-newsroom-reduced-motion-animations": 0,
+  "chromium-code-sheet-scroll": {
+    "scroll": 686,
+    "client": 298
+  },
+  "contrast-weather-strip-default": [
+    {
+      "text": "Prague",
+      "size": 14,
+      "ratio": 13.02
+    },
+    {
+      "text": "Oslo",
+      "size": 14,
+      "ratio": 6.11
+    },
+    {
+      "text": "Lisbon",
+      "size": 14,
+      "ratio": 6.24
+    },
+    {
+      "text": "2",
+      "size": 104,
+      "ratio": 12.39
+    },
+    {
+      "text": "°",
+      "size": 52,
+      "ratio": 12.56
+    },
+    {
+      "text": "Overcast",
+      "size": 21,
+      "ratio": 11.01
+    },
+    {
+      "text": "Feels like -1°",
+      "size": 14,
+      "ratio": 6.61
+    },
+    {
+      "text": "High 4°, low -1°",
+      "size": 14,
+      "ratio": 6.32
+    },
+    {
+      "text": "Today",
+      "size": 13,
+      "ratio": 13.02
+    },
+    {
+      "text": "2°",
+      "size": 17,
+      "ratio": 13.02
+    },
+    {
+      "text": "Thu",
+      "size": 13,
+      "ratio": 6.11
+    },
+    {
+      "text": "4°",
+      "size": 17,
+      "ratio": 10.63
+    },
+    {
+      "text": "Fri",
+      "size": 13,
+      "ratio": 6.11
+    },
+    {
+      "text": "1°",
+      "size": 17,
+      "ratio": 10.63
+    },
+    {
+      "text": "Sat",
+      "size": 13,
+      "ratio": 6.11
+    },
+    {
+      "text": "-2°",
+      "size": 17,
+      "ratio": 10.64
+    },
+    {
+      "text": "Sun",
+      "size": 13,
+      "ratio": 6.07
+    },
+    {
+      "text": "3°",
+      "size": 17,
+      "ratio": 10.63
+    },
+    {
+      "text": "Sample forecast, not live weather",
+      "size": 12.5,
+      "ratio": 5.72
+    }
+  ],
+  "contrast-weather-strip-oslo-saturday": [
+    {
+      "text": "Prague",
+      "size": 14,
+      "ratio": 5.94
+    },
+    {
+      "text": "Oslo",
+      "size": 14,
+      "ratio": 13.02
+    },
+    {
+      "text": "Lisbon",
+      "size": 14,
+      "ratio": 6.24
+    },
+    {
+      "text": "1",
+      "size": 104,
+      "ratio": 12.34
+    },
+    {
+      "text": "°",
+      "size": 52,
+      "ratio": 12.56
+    },
+    {
+      "text": "Sunny",
+      "size": 21,
+      "ratio": 11.73
+    },
+    {
+      "text": "Feels like -2°",
+      "size": 14,
+      "ratio": 6.91
+    },
+    {
+      "text": "High 3°, low -3°",
+      "size": 14,
+      "ratio": 6.37
+    },
+    {
+      "text": "Today",
+      "size": 13,
+      "ratio": 6.14
+    },
+    {
+      "text": "-3°",
+      "size": 17,
+      "ratio": 10.63
+    },
+    {
+      "text": "Thu",
+      "size": 13,
+      "ratio": 6.11
+    },
+    {
+      "text": "-2°",
+      "size": 17,
+      "ratio": 10.63
+    },
+    {
+      "text": "Fri",
+      "size": 13,
+      "ratio": 6.11
+    },
+    {
+      "text": "0°",
+      "size": 17,
+      "ratio": 10.63
+    },
+    {
+      "text": "Sat",
+      "size": 13,
+      "ratio": 13.02
+    },
+    {
+      "text": "1°",
+      "size": 17,
+      "ratio": 13.02
+    },
+    {
+      "text": "Sun",
+      "size": 13,
+      "ratio": 6.07
+    },
+    {
+      "text": "-1°",
+      "size": 17,
+      "ratio": 10.64
+    },
+    {
+      "text": "Sample forecast, not live weather",
+      "size": 12.5,
+      "ratio": 5.72
+    }
+  ],
+  "contrast-code-sheet-default": [
+    {
+      "text": "app.ts",
+      "size": 11,
+      "ratio": 12
+    },
+    {
+      "text": "theme.css",
+      "size": 11,
+      "ratio": 10.63
+    },
+    {
+      "text": "notes.json",
+      "size": 11,
+      "ratio": 11.46
+    },
+    {
+      "text": "signal",
+      "size": 11,
+      "ratio": 12
+    },
+    {
+      "text": "1",
+      "size": 11,
+      "ratio": 4.98
+    },
+    {
+      "text": "import",
+      "size": 11,
+      "ratio": 8.21
+    },
+    {
+      "text": "{",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": "}",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": "from",
+      "size": 11,
+      "ratio": 8.21
+    },
+    {
+      "text": "'ecmact'",
+      "size": 11,
+      "ratio": 6.75
+    },
+    {
+      "text": ";",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": "2",
+      "size": 11,
+      "ratio": 4.98
+    },
+    {
+      "text": "visits",
+      "size": 11,
+      "ratio": 12
+    },
+    {
+      "text": "3",
+      "size": 11,
+      "ratio": 4.98
+    },
+    {
+      "text": "export",
+      "size": 11,
+      "ratio": 8.21
+    },
+    {
+      "text": "const",
+      "size": 11,
+      "ratio": 8.21
+    },
+    {
+      "text": "=",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": "signal",
+      "size": 11,
+      "ratio": 11.35
+    },
+    {
+      "text": "(",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": "0",
+      "size": 11,
+      "ratio": 6.75
+    },
+    {
+      "text": ");",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": "4",
+      "size": 11,
+      "ratio": 4.98
+    },
+    {
+      "text": "5",
+      "size": 11,
+      "ratio": 4.98
+    },
+    {
+      "text": "// A long line scrolls inside the sheet ",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": "6",
+      "size": 11,
+      "ratio": 4.98
+    },
+    {
+      "text": "note",
+      "size": 11,
+      "ratio": 12
+    },
+    {
+      "text": "export",
+      "size": 11,
+      "ratio": 8.21
+    },
+    {
+      "text": "const",
+      "size": 11,
+      "ratio": 8.21
+    },
+    {
+      "text": "=",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": "()",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": "=>",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": "`Visits so far: ${visits.value}, and cou",
+      "size": 11,
+      "ratio": 6.75
+    },
+    {
+      "text": ";",
+      "size": 11,
+      "ratio": 6.66
+    },
+    {
+      "text": "TypeScript, 6 lines",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": "Copy",
+      "size": 11,
+      "ratio": 9.81
+    }
+  ],
+  "contrast-code-sheet-second-file": [
+    {
+      "text": "app.ts",
+      "size": 11,
+      "ratio": 10.63
+    },
+    {
+      "text": "theme.css",
+      "size": 11,
+      "ratio": 12
+    },
+    {
+      "text": "notes.json",
+      "size": 11,
+      "ratio": 11.46
+    },
+    {
+      "text": "root",
+      "size": 11,
+      "ratio": 12
+    },
+    {
+      "text": "1",
+      "size": 11,
+      "ratio": 4.98
+    },
+    {
+      "text": ":",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": "{",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": "lime # c6ff3d",
+      "size": 11,
+      "ratio": 12
+    },
+    {
+      "text": "2",
+      "size": 11,
+      "ratio": 4.98
+    },
+    {
+      "text": "--",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": ":",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": ";",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": "ink # f0f0f",
+      "size": 11,
+      "ratio": 12
+    },
+    {
+      "text": "3",
+      "size": 11,
+      "ratio": 4.98
+    },
+    {
+      "text": "--",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": ":",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": "0",
+      "size": 11,
+      "ratio": 6.75
+    },
+    {
+      "text": ";",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": "4",
+      "size": 11,
+      "ratio": 4.98
+    },
+    {
+      "text": "}",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": "5",
+      "size": 11,
+      "ratio": 4.98
+    },
+    {
+      "text": "body",
+      "size": 11,
+      "ratio": 12
+    },
+    {
+      "text": "6",
+      "size": 11,
+      "ratio": 4.98
+    },
+    {
+      "text": "{",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": "background ink",
+      "size": 11,
+      "ratio": 12
+    },
+    {
+      "text": "7",
+      "size": 11,
+      "ratio": 4.98
+    },
+    {
+      "text": ":",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": "var",
+      "size": 11,
+      "ratio": 8.21
+    },
+    {
+      "text": "(--",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": ");",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": "color lime",
+      "size": 11,
+      "ratio": 12
+    },
+    {
+      "text": "8",
+      "size": 11,
+      "ratio": 4.98
+    },
+    {
+      "text": ":",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": "var",
+      "size": 11,
+      "ratio": 8.21
+    },
+    {
+      "text": "(--",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": ");",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": "9",
+      "size": 11,
+      "ratio": 4.98
+    },
+    {
+      "text": "}",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": "CSS, 9 lines",
+      "size": 11,
+      "ratio": 5.37
+    },
+    {
+      "text": "Copy",
+      "size": 11,
+      "ratio": 9.81
+    }
+  ],
+  "contrast-mail-slip-default": [
+    {
+      "text": "The Ledger, once a week",
+      "size": 25,
+      "ratio": 14.24
+    },
+    {
+      "text": "The week in one letter, before the kettl",
+      "size": 14.5,
+      "ratio": 14.24
+    },
+    {
+      "text": "Send me the letter",
+      "size": 15,
+      "ratio": 5.06
+    },
+    {
+      "text": "Demo only. No email is sent.",
+      "size": 12.5,
+      "ratio": 5.17
+    }
+  ],
+  "contrast-mail-slip-refused": [
+    {
+      "text": "The Ledger, once a week",
+      "size": 25,
+      "ratio": 14.24
+    },
+    {
+      "text": "The week in one letter, before the kettl",
+      "size": 14.5,
+      "ratio": 14.24
+    },
+    {
+      "text": "Send me the letter",
+      "size": 15,
+      "ratio": 5.06
+    },
+    {
+      "text": "Enter an address like you@example.com.",
+      "size": 13,
+      "ratio": 6.23
+    },
+    {
+      "text": "Demo only. No email is sent.",
+      "size": 12.5,
+      "ratio": 5.17
+    }
+  ],
+  "contrast-mail-slip-sent": [
+    {
+      "text": "The Ledger, once a week",
+      "size": 25,
+      "ratio": 14.24
+    },
+    {
+      "text": "The week in one letter, before the kettl",
+      "size": 14.5,
+      "ratio": 14.24
+    },
+    {
+      "text": "Send me the letter",
+      "size": 15,
+      "ratio": 5.06
+    },
+    {
+      "text": "Thanks. This is a demo, so nothing was s",
+      "size": 13,
+      "ratio": 6.24
+    },
+    {
+      "text": "Demo only. No email is sent.",
+      "size": 12.5,
+      "ratio": 5.17
+    }
+  ],
+  "firefox-travel-360": {
+    "overflow": 0,
+    "widgetRightEdgeOver": -20,
+    "errors": []
+  },
+  "firefox-travel-1280": {
+    "overflow": 0,
+    "widgetRightEdgeOver": -70,
+    "errors": []
+  },
+  "firefox-travel-reduced-motion-animations": 0,
+  "firefox-portfolio-360": {
+    "overflow": 0,
+    "widgetRightEdgeOver": -20,
+    "errors": []
+  },
+  "firefox-portfolio-1280": {
+    "overflow": 0,
+    "widgetRightEdgeOver": -56,
+    "errors": []
+  },
+  "firefox-portfolio-reduced-motion-animations": 0,
+  "firefox-newsroom-360": {
+    "overflow": 0,
+    "widgetRightEdgeOver": -20,
+    "errors": []
+  },
+  "firefox-newsroom-1280": {
+    "overflow": 0,
+    "widgetRightEdgeOver": -70,
+    "errors": []
+  },
+  "firefox-newsroom-reduced-motion-animations": 0,
+  "firefox-code-sheet-scroll": {
+    "scroll": 685,
+    "client": 298
+  },
+  "webkit-travel-360": {
+    "overflow": 0,
+    "widgetRightEdgeOver": -20,
+    "errors": []
+  },
+  "webkit-travel-1280": {
+    "overflow": 0,
+    "widgetRightEdgeOver": -70,
+    "errors": []
+  },
+  "webkit-travel-reduced-motion-animations": 0,
+  "webkit-portfolio-360": {
+    "overflow": 0,
+    "widgetRightEdgeOver": -20,
+    "errors": []
+  },
+  "webkit-portfolio-1280": {
+    "overflow": 0,
+    "widgetRightEdgeOver": -56,
+    "errors": []
+  },
+  "webkit-portfolio-reduced-motion-animations": 0,
+  "webkit-newsroom-360": {
+    "overflow": 0,
+    "widgetRightEdgeOver": -20,
+    "errors": []
+  },
+  "webkit-newsroom-1280": {
+    "overflow": 0,
+    "widgetRightEdgeOver": -70,
+    "errors": []
+  },
+  "webkit-newsroom-reduced-motion-animations": 0,
+  "webkit-code-sheet-scroll": {
+    "scroll": 685,
+    "client": 298
+  },
+  "foreign": []
+}
