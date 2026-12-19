@@ -21,7 +21,7 @@ for (const scheme of ['light', 'dark']) {
     const np = page.locator('now-playing');
     await np.screenshot({ path: `${out}/now-playing-sample-${scheme}-${width}.png` });
     results[`np-hscroll-${scheme}-${width}`] = await page.evaluate(
-      () => document.documentElement.scrollWidth - innerWidth,
+      () => document.documentElement.scrollWidth - window.innerWidth,
     );
     await page.unroute('**/spotify-widget.eternalvision.cc/**');
     await page.route('**/spotify-widget.eternalvision.cc/**', () => {});
@@ -59,7 +59,7 @@ for (const scheme of ['light', 'dark']) {
       return { src: v.currentSrc.slice(0, 5), t: v.currentTime, paused: v.paused };
     });
     results[`film-hscroll-${scheme}-${width}`] = await page.evaluate(
-      () => document.documentElement.scrollWidth - innerWidth,
+      () => document.documentElement.scrollWidth - window.innerWidth,
     );
     // unavailable
     await page.route('**/interactive-examples.mdn.mozilla.net/**', (r) => r.abort());
