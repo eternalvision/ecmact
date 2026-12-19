@@ -92,6 +92,7 @@ describe('home messages', () => {
     'guide',
     'tryStarter',
     'badgesLabel',
+    'pause',
   ];
 
   it.each(['en', 'ru'] as const)(

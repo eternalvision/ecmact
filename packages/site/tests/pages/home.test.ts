@@ -258,6 +258,118 @@ describe('home', () => {
   });
 });
 
+describe('home motion (US3.2)', () => {
+  afterEach(() => {
+    localStorage.clear();
+  });
+
+  const build = () => {
+    const page = home(makeRouter('/'));
+    mount(document.body, page);
+    return page;
+  };
+
+  it('draws each card of the fan as a drawing that holds no text and is hidden from assistive technology (H05, H06, A04)', () => {
+    const page = build();
+    const cards = [...page.querySelectorAll('.cards > a.cd')];
+    expect(cards.map((card) => card.querySelector('.art')?.className)).toEqual(
+      fanTags.map((tag) => `art ${tag}`),
+    );
+    cards.forEach((card) => {
+      const art = card.querySelector('.art')!;
+      expect(art.getAttribute('aria-hidden')).toBe('true');
+      expect(art.textContent).toBe('');
+      expect(card.textContent).toBe(`<${card.getAttribute('href')!.slice(9)}>`);
+    });
+  });
+
+  it('has a pause control in the cast panel: a button with its state in aria-pressed, named in the language (M09, AC-04)', () => {
+    const page = build();
+    const control = page.querySelector<HTMLButtonElement>('.cast button.pause')!;
+    expect(control.type).toBe('button');
+    expect(control.textContent).toBe('Pause motion');
+    expect(control.getAttribute('aria-pressed')).toBe('false');
+    expect(page.getAttribute('data-paused')).toBe('false');
+    expect(control.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('pauses on a press, keeps the choice under ecmact-site-motion and reads it after a reload (M09, AC-04)', () => {
+    const page = build();
+    const control = page.querySelector<HTMLButtonElement>('.cast button.pause')!;
+    control.click();
+    expect(control.getAttribute('aria-pressed')).toBe('true');
+    expect(page.getAttribute('data-paused')).toBe('true');
+    expect(localStorage.getItem('ecmact-site-motion')).toBe('paused');
+    document.body.replaceChildren();
+    const again = build();
+    expect(again.querySelector('.cast button.pause')?.getAttribute('aria-pressed')).toBe('true');
+    expect(again.getAttribute('data-paused')).toBe('true');
+    again.querySelector<HTMLButtonElement>('.cast button.pause')!.click();
+    expect(localStorage.getItem('ecmact-site-motion')).toBeNull();
+    expect(again.getAttribute('data-paused')).toBe('false');
+  });
+
+  it('works for the visit when the storage throws (M09, AC-06)', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('blocked');
+    });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('blocked');
+    });
+    const page = build();
+    const control = page.querySelector<HTMLButtonElement>('.cast button.pause')!;
+    expect(() => control.click()).not.toThrow();
+    expect(control.getAttribute('aria-pressed')).toBe('true');
+    expect(page.getAttribute('data-paused')).toBe('true');
+  });
+
+  it('can be reached by keyboard: a button with no tabindex that takes focus (M09)', () => {
+    const control = build().querySelector<HTMLButtonElement>('.cast button.pause')!;
+    expect(control.hasAttribute('tabindex')).toBe(false);
+    control.focus();
+    expect(document.activeElement).toBe(control);
+  });
+
+  it('starts the scroll motion when the page is in the document, and stops it when it leaves (M03)', () => {
+    class Observer {
+      observe() {}
+      disconnect() {}
+    }
+    vi.stubGlobal('IntersectionObserver', Observer);
+    vi.stubGlobal('matchMedia', () => ({
+      matches: false,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    }));
+    const page = build();
+    expect(page.dataset.motion).toBe('live');
+    expect(page.querySelector('.closing')?.getAttribute('data-rise')).toBe('wait');
+    document.body.replaceChildren();
+    expect(page.dataset.motion).toBeUndefined();
+    expect(page.querySelectorAll('.reveal span.on')).toHaveLength(14);
+  });
+
+  it('leaves every word lit, the fan open and the closing call in place under reduced motion (M04, AC-06)', () => {
+    vi.stubGlobal('matchMedia', () => ({
+      matches: true,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    }));
+    const page = build();
+    expect(page.dataset.motion).toBeUndefined();
+    expect(page.querySelectorAll('.reveal span.on')).toHaveLength(14);
+    expect(page.querySelector('.cards')?.hasAttribute('data-stacked')).toBe(false);
+    expect(page.querySelector('.closing')?.hasAttribute('data-rise')).toBe(false);
+  });
+
+  it('names the pause control in Russian', async () => {
+    await useLocale('ru');
+    const page = build();
+    expect(page.querySelector('.cast button.pause')?.textContent).toBe('Остановить движение');
+    await resetLocale();
+  });
+});
+
 describe('home in Russian', () => {
   it('has the copy, the reveal and the fan in Russian, with the marked words of the language (H08)', async () => {
     await useLocale('ru');

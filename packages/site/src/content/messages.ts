@@ -144,6 +144,7 @@ export interface Messages {
     guide: string;
     tryStarter: string;
     badgesLabel: string;
+    pause: string;
   };
   /** The title and the description of the pages that are not documentation. */
   meta: {
@@ -683,6 +684,7 @@ const en: Messages = {
     guide: 'Read the guide',
     tryStarter: 'Try the starter',
     badgesLabel: 'Project status',
+    pause: 'Pause motion',
   },
   meta: {
     tagline: 'Widgets for any website, in plain TypeScript',
@@ -1228,6 +1230,7 @@ const ru: Messages = {
     guide: 'Читать руководство',
     tryStarter: 'Попробовать стартер',
     badgesLabel: 'Состояние проекта',
+    pause: 'Остановить движение',
   },
   meta: {
     tagline: 'Виджеты для любого сайта на чистом TypeScript',

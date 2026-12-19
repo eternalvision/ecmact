@@ -366,8 +366,18 @@ describe('stylesheet themes', () => {
 
   it('uses only declared tokens', () => {
     const used = new Set([...stylesheet.matchAll(/var\((--[\w-]+)/g)].map((match) => match[1]));
-    // `--i` is the place of a card in the fan, set by the page on the card itself.
-    const others = new Set(['--font', '--mono', '--radius', '--header', '--i']);
+    // `--i` is the place of a card in the fan, set by the page on the card itself; `--open` is the share of the fan that is open, set by the scroll script on the cards; `--step` and `--cw` are the step and the width of a card.
+    const others = new Set([
+      '--font',
+      '--mono',
+      '--radius',
+      '--header',
+      '--i',
+      '--open',
+      '--unlit',
+      '--step',
+      '--cw',
+    ]);
     used.forEach((name) => {
       expect(names.includes(name!) || others.has(name!), name).toBe(true);
     });
@@ -407,6 +417,38 @@ describe('stylesheet themes', () => {
         });
       });
   });
+
+  it.each(['light', 'dark'] as const)(
+    'keeps a word of the reveal that is not lit yet at 3:1 against the page (A01, D103)',
+    (name) => {
+      const t = themes()[name];
+      const selector = { dark: darkSelector, light: lightSelector }[name];
+      const rule = rules().find((candidate) => candidate.selector === selector)!;
+      const alpha = Number(/--unlit:\s*([\d.]+);/.exec(rule.body)![1]);
+      const systemRule = rules().find((candidate) => candidate.selector === lightSystemSelector)!;
+      expect(/--unlit:\s*([\d.]+);/.exec(systemRule.body)![1]).toBe('0.47');
+      const mix = (ink: string, page: string) =>
+        '#' +
+        [1, 3, 5]
+          .map((i) => {
+            const front = parseInt(ink.slice(i, i + 2), 16);
+            const back = parseInt(page.slice(i, i + 2), 16);
+            return Math.round(front * alpha + back * (1 - alpha))
+              .toString(16)
+              .padStart(2, '0');
+          })
+          .join('');
+      expect(contrast(mix(t['--text']!, t['--ink']!), t['--ink']!)).toBeGreaterThanOrEqual(3);
+      expect(alpha).toBe(name === 'dark' ? 0.38 : 0.47);
+      // A marked word in the hot colour would fall to 2:1, so it keeps the text colour until it is lit.
+      expect(contrast(mix(t['--hot-text']!, t['--ink']!), t['--ink']!)).toBeLessThan(3);
+      expect(
+        rules().find(
+          (candidate) => candidate.selector === ".home[data-motion='live'] .reveal .hot:not(.on)",
+        )!.body,
+      ).toContain('color: var(--text)');
+    },
+  );
 
   it.each(['light', 'dark'] as const)(
     'keeps every pair of the tokens at 4.5:1 in the %s theme (A01)',
@@ -796,7 +838,15 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     expect(melt).toContain('z-index: -1');
     expect(melt).toContain('pointer-events: none');
     expect(melt).toMatch(/mask-image: linear-gradient\(\s*to top,\s*var\(--cast-ink\) 0%,/);
-    expect(sheetText).not.toMatch(/\.melt[^{]*\{[^}]*animation/);
+    expect(sheetText).toMatch(
+      /\.home:not\(\[data-paused='true'\]\) \.melt span:nth-child\(1\) \{[^}]*animation: drift 15s/,
+    );
+    expect(sheetText).toMatch(/span:nth-child\(2\) \{[^}]*animation: drift 19s/);
+    expect(sheetText).toMatch(/span:nth-child\(3\) \{[^}]*animation: drift 23s/);
+    expect(sheetText).not.toMatch(/\n\.melt[^{]*\{[^}]*animation/);
+    expect(sheetText).toMatch(
+      /@media \(prefers-reduced-motion: reduce\) \{\s*\.melt span \{\s*animation: none !important;/,
+    );
     const cast = body('.cast');
     expect(cast).toContain('border-radius: 28px');
     expect(cast).toContain('background: var(--cast-ink)');
@@ -817,9 +867,14 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
   });
 
   it('opens the fan from the middle card on a wide screen and lays it as a snap row below 860 px (H05, H09)', () => {
-    expect(body('.cd')).toContain(
-      'transform: rotate(calc(var(--i) * 7deg)) translateX(calc(var(--i) * min(128px, 11vw)))',
+    expect(body('.cd').replace(/\s+/g, ' ')).toContain(
+      'transform: rotate(calc(var(--i) * 7deg * var(--open, 1))) translateX(calc(var(--i) * var(--step) * var(--open, 1)))',
     );
+    expect(body('.cards')).toContain('--step: min(128px, 11vw)');
+    expect(sheetText).toMatch(
+      /@media \(min-width: 861px\) \{\s*\.cards\[data-stacked\] \.cd:not\(:last-child\) \{\s*pointer-events: none;/,
+    );
+    expect(body('.cd:focus')).toContain('z-index: 3');
     expect(body('.fan')).toContain('overflow-x: clip');
     const block = /@media \(max-width: 860px\) \{([\s\S]*?)\n\}\n/.exec(sheetText)?.[1] ?? '';
     expect(block).toMatch(/\.cards \{[^}]*overflow-x: auto;[^}]*scroll-snap-type: x mandatory;/);

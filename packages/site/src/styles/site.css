@@ -61,6 +61,7 @@
   --bronze-hot: #c6ad88;
   --bronze-hover: #c6ad88;
   --hot-text: #c6ad88;
+  --unlit: 0.38;
   --focus: #c6ad88;
   --on-bronze: #1a120a;
   --patina: #5f9c8f;
@@ -99,6 +100,7 @@
     --bronze-hot: #a98f6c;
     --bronze-hover: #574833;
     --hot-text: #745f44;
+    --unlit: 0.47;
     --focus: #745f44;
     --on-bronze: #fff8ef;
     --patina: #326a60;
@@ -137,6 +139,7 @@
   --bronze-hot: #a98f6c;
   --bronze-hover: #574833;
   --hot-text: #745f44;
+  --unlit: 0.47;
   --focus: #745f44;
   --on-bronze: #fff8ef;
   --patina: #326a60;
@@ -430,7 +433,7 @@ pre code {
   text-decoration: none;
 }
 
-/* The home page (H01 to H13): the cast panel with the bar over its top edge, the word reveal, the fan and the closing call. Nothing moves yet: the lights are at rest, every word is lit and the fan is open. */
+/* The home page (H01 to H13): the cast panel with the bar over its top edge, the word reveal, the fan and the closing call. The markup is the final state: every word lit, the fan open, the closing call in place. The motion of US3.2 (the scroll script sets `data-motion` and its states) only takes words away and closes the fan, so a page without it is whole. */
 .site-header[data-home='true'] {
   position: absolute;
   inset: 0 0 auto;
@@ -498,6 +501,66 @@ pre code {
   left: 40%;
   top: 70%;
   background: radial-gradient(var(--cast-deep), transparent 65%);
+}
+
+em-motion-control {
+  display: contents;
+}
+
+.pause {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 12px;
+  border: 1px solid color-mix(in srgb, var(--cast-text) 24%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cast-ink) 82%, transparent);
+  color: var(--cast-text);
+  font: 500 13px var(--font);
+  cursor: pointer;
+}
+
+.pause svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.pause[aria-pressed='true'] {
+  background: var(--cast-text);
+  color: var(--cast-ink);
+}
+
+/* What moves by itself in the cast panel: the lights drift, each over its own 15 to 23 seconds. Paused, or with reduced motion, they rest. */
+@keyframes drift {
+  from {
+    transform: translate3d(-5%, -6%, 0) scale(0.96);
+  }
+
+  to {
+    transform: translate3d(6%, 7%, 0) scale(1.06);
+  }
+}
+
+.home:not([data-paused='true']) .melt span:nth-child(1) {
+  animation: drift 15s ease-in-out infinite alternate;
+}
+
+.home:not([data-paused='true']) .melt span:nth-child(2) {
+  animation: drift 19s ease-in-out infinite alternate-reverse;
+}
+
+.home:not([data-paused='true']) .melt span:nth-child(3) {
+  animation: drift 23s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .melt span {
+    animation: none !important;
+  }
 }
 
 .cast :focus-visible,
@@ -623,6 +686,19 @@ pre code {
   color: var(--hot-text);
 }
 
+.reveal span {
+  transition: opacity 0.25s ease;
+}
+
+.home[data-motion='live'] .reveal span:not(.on) {
+  opacity: var(--unlit);
+}
+
+/* A marked word in the hot colour would fall under 3:1 at this opacity (A01), so it keeps the text colour until it is lit. */
+.home[data-motion='live'] .reveal .hot:not(.on) {
+  color: var(--text);
+}
+
 .fan {
   padding: 20px 0 60px;
   overflow-x: clip;
@@ -640,6 +716,8 @@ pre code {
 }
 
 .cards {
+  --step: min(128px, 11vw);
+  --cw: min(220px, 18.9vw);
   position: relative;
   height: 330px;
 }
@@ -649,11 +727,11 @@ pre code {
   top: 0;
   left: 50%;
   display: grid;
-  align-content: space-between;
+  grid-template-rows: minmax(0, 1fr) auto;
   gap: 14px;
-  width: 220px;
+  width: var(--cw);
   height: 296px;
-  margin-left: -110px;
+  margin-left: calc(var(--cw) / -2);
   padding: 20px;
   border: 1px solid var(--line);
   border-radius: 20px;
@@ -662,7 +740,8 @@ pre code {
   text-align: left;
   text-decoration: none;
   transform-origin: 50% 140%;
-  transform: rotate(calc(var(--i) * 7deg)) translateX(calc(var(--i) * min(128px, 11vw)));
+  transform: rotate(calc(var(--i) * 7deg * var(--open, 1)))
+    translateX(calc(var(--i) * var(--step) * var(--open, 1)));
   box-shadow: 0 24px 50px -24px var(--cast-ink);
 }
 
@@ -670,8 +749,15 @@ pre code {
   border-color: var(--bronze);
 }
 
-.cd code {
-  justify-self: start;
+.cd:focus {
+  z-index: 3;
+}
+
+/* While the cards lie on each other a covered card is not a target of its own (H11): only the top one is. */
+@media (min-width: 861px) {
+  .cards[data-stacked] .cd:not(:last-child) {
+    pointer-events: none;
+  }
 }
 
 .closing {
@@ -687,6 +773,34 @@ pre code {
 
 .closing .acts {
   margin-top: 18px;
+}
+
+/* The closing call rises once, its parts one after another (M10). Only the script asks for the hidden state, so a page where it did not run shows the call in place. */
+@supports (translate: 0 1px) {
+  .closing[data-rise] > * {
+    opacity: 0;
+    translate: 0 24px;
+  }
+
+  .closing[data-rise='in'] > * {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 0.8s ease,
+      translate 0.8s ease;
+  }
+
+  .closing[data-rise='in'] > :nth-child(2) {
+    transition-delay: 0.1s;
+  }
+
+  .closing[data-rise='in'] > :nth-child(3) {
+    transition-delay: 0.2s;
+  }
+
+  .closing[data-rise='in'] > :nth-child(4) {
+    transition-delay: 0.3s;
+  }
 }
 
 .badges {
@@ -1480,6 +1594,7 @@ tr:last-child td {
   .cd {
     position: static;
     flex: none;
+    width: 220px;
     margin: 0;
     transform: none;
     scroll-snap-align: center;

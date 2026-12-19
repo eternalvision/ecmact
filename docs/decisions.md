@@ -173,3 +173,16 @@ Taken by the session on the autonomy rule; the owner may reverse any of them.
 ## D121 (2026-12-19) US4.7: a bare `load` of the player frame never says "Live" (#210)
 
 Owner decision (AC-06, option c). Chromium and WebKit fire `load` for a refused or CSP-blocked frame, so `load` cannot tell a working player from a blocked one, and a handshake would change the player (D110). `now-playing` therefore never writes "Live": after `load` the header says "Player from Spotify", the "Sample" flag goes, and its own "Not playing" panel stays in the DOM under the frame. A blocked frame in Chromium may still paint its error page over the panel; the 8 s limit still gives "unavailable" where the browser fires nothing (Firefox). The live capture of the owner's playing track stays.
+
+## D122 (2026-12-19) US3.2: the scroll motion of the home page (#202)
+
+Decided by the session inside the plan; the owner may reverse any of them.
+
+- The motion is one module, `lib/motion.ts`, started by the `mounted` hook of a small component (`em.MotionControl`, no Shadow DOM, `display: contents`) that wraps the pause button, so that it runs while the page is in the document and stops when it leaves, with no change to `app.ts` or the router.
+- The page is built in its final state (every word lit, the fan open, the closing call in place). The script only takes words away and closes the fan (`data-motion="live"` on the page), so a page where the script did not run, where `IntersectionObserver` is missing or where `prefers-reduced-motion: reduce` holds is whole (M04, M08). The closing call is hidden only by `data-rise="wait"`, which the script sets, inside `@supports (translate: 0 1px)`.
+- The fan opens by the progress of its own `.cards` box (the rule of section 7.5), and at the end of the page's scroll both the words and the fan take progress 1.
+- A marked word in `--hot-text` at the unlit opacity falls to about 2:1 (1.98 dark, 2.23 light), under the 3:1 of A01. So a marked word that is not lit yet keeps the `--text` colour; the token test holds both numbers.
+- The width of a card follows the step of the fan (`min(220px, 18.9vw)` against `min(128px, 11vw)`), so that between 861 and 1160 px the centre of a card is not under the next one and the hit test of H11 passes; while the fan is stacked, covered cards get `pointer-events: none`, and a focused card takes `z-index: 3`.
+- The drawings of the five cards hold colours of the widgets' own palettes, not tokens of the site, so they live in `styles/fanArt.css` and not in `site.css` (T01). They are shapes with no text (H06).
+- The pause control stops the drift of the CSS lights (15, 19 and 23 s) by removing the animation; the scroll-driven words, fan and the one-time rise are the visitor's own motion and are not paused. The pointer reaction and the shader are US3.3. No fan card "breathes": M09 names it as a possibility, and nothing in the sheets draws it.
+- Trace by section 7.7 on the CSS lights, the pointer not moved (no band yet): at 360 px with the CPU slowed four times, no long task, the 95th percentile of the frame interval 16.7 ms, no frame over 20 ms, the layout shift 0.018; at 1280 px the same with a shift of 0.011. All inside D115. Headless Chromium paces frames at 60 Hz, so the frame numbers are a floor; the traces with the shader are US3.3's.
