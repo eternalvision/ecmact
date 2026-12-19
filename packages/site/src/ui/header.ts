@@ -39,8 +39,6 @@ const menuIcon = (name: keyof typeof menuIcons) => {
 export const external = {
   github: 'https://github.com/eternalvision/ecmact',
   npm: 'https://www.npmjs.com/package/ecmact',
-  widget: 'https://eternalvision.github.io/ecmact/widget/',
-  starter: 'https://eternalvision.github.io/ecmact/starter/',
 };
 
 /**

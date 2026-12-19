@@ -25,8 +25,6 @@ describe('external', () => {
   it('points at the repository, npm, the widget demo and the starter', () => {
     expect(external.github).toBe('https://github.com/eternalvision/ecmact');
     expect(external.npm).toBe('https://www.npmjs.com/package/ecmact');
-    expect(external.widget).toContain('/widget/');
-    expect(external.starter).toContain('/starter/');
   });
 });
 
