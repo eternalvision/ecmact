@@ -5,7 +5,7 @@
  * with: node docs/sessions/17122026-SiteRedesign/build/us4.8.mjs docs/sessions/17122026-SiteRedesign/captures/us4.8
  * It serves packages/site/dist at http://localhost:4803/ecmact/ itself; `?csp=1` adds the policy header. */
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { chromium } from 'playwright';
 
@@ -32,6 +32,7 @@ const server = createServer(async (request, response) => {
     try {
       body = await readFile(file);
     } catch {
+      if (extname(path) !== '') throw new Error('missing');
       file = join(root, 'index.html');
       body = await readFile(file);
     }
@@ -49,14 +50,18 @@ const base = 'http://localhost:4803/ecmact';
 const hosts = ['cafe', 'terminal', 'zine', 'kids', 'newsroom', 'portfolio', 'travel'];
 const network = ['market-chart', 'sky-feed', 'now-playing', 'film-strip'];
 const browser = await chromium.launch();
-const results = { hscroll: {}, policy: {}, origins: {} };
+const results = { hscroll: {}, policy: {}, origins: {}, errors: {} };
 for (const scheme of ['light', 'dark']) {
   for (const width of [1280, 360]) {
     const ctx = await browser.newContext({ colorScheme: scheme, viewport: { width, height: 900 } });
     const requests = [];
     const page = await ctx.newPage();
+    const errors = [];
     page.on('request', (r) => requests.push(r.url()));
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     await page.goto(`${base}/widgets`);
+    await page.addStyleTag({ content: '.site-header { position: static !important; }' });
     await page.waitForTimeout(800);
     await page.screenshot({ path: `${out}/gallery-top-${scheme}-${width}.png` });
     results.hscroll[`gallery-${scheme}-${width}`] = await page.evaluate(
@@ -69,7 +74,11 @@ for (const scheme of ['light', 'dark']) {
       .screenshot({ path: `${out}/reference-sky-feed-${scheme}-${width}.png` });
     for (const host of hosts) {
       await page.goto(`${base}/hosts/${host}.html`);
-      await page.waitForTimeout(1200);
+      await page.waitForTimeout(600);
+      for (const tag of network)
+        if (await page.locator(tag).count()) await page.locator(tag).scrollIntoViewIfNeeded();
+      await page.waitForTimeout(900);
+      await page.evaluate(() => window.scrollTo(0, 0));
       results.hscroll[`${host}-${scheme}-${width}`] = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
       );
@@ -78,6 +87,7 @@ for (const scheme of ['light', 'dark']) {
     results.origins[`${scheme}-${width}`] = [
       ...new Set(requests.map((u) => new URL(u).origin)),
     ].sort();
+    results.errors[`${scheme}-${width}`] = errors;
     await ctx.close();
   }
 }
@@ -115,4 +125,5 @@ for (const host of ['newsroom', 'portfolio', 'travel']) {
 }
 await browser.close();
 server.close();
+await writeFile(`${out}/results.json`, JSON.stringify(results, null, 1));
 console.log(JSON.stringify(results, null, 1));

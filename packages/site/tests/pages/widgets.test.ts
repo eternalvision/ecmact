@@ -114,6 +114,18 @@ describe('widgets page', () => {
     expect(policy('print-quote')).toBeNull();
   });
 
+  it('puts under each network widget its own line of what it shows without the origins, in both languages', async () => {
+    const { messages } = await import('@site/content/messages');
+    for (const locale of ['en', 'ru'] as const) {
+      await useLocale(locale);
+      const page = widgetsPage();
+      Object.entries(messages[locale].widgets.unavailable).forEach(([tag, line]) => {
+        const block = page.querySelector(`.widget-reference:has(#${tag}) .policy`);
+        expect(block?.textContent, `${locale} ${tag}`).toContain(line);
+      });
+    }
+  });
+
   it('says it all in Russian too', async () => {
     await useLocale('ru');
     const page = widgetsPage();

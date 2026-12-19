@@ -323,11 +323,11 @@ const en: Messages = {
       'Attributes configure a widget, events carry results out and custom properties set its look. Each widget lists its own. A widget that replaced one of the first gallery keeps the anchor of the old tag.',
     note: {
       title: 'Four widgets read live data.',
-      text: 'Each starts on a marked sample and asks its service only when it is needed, and the browser of the visitor then sends that service its address. A host page with a Content Security Policy has to allow the origins that the reference of each widget lists; without them the widget stays on its sample and says so.',
+      text: 'Each starts on a marked sample and asks its service only when it is needed, and the browser of the visitor then sends that service its address. A host page with a Content Security Policy has to allow the origins that the reference of each widget lists; without them the widget stays on its sample and says so (the player is an exception, see its reference).',
     },
     services: {
       'market-chart':
-        'Coinbase Exchange (api.exchange.coinbase.com) for the candles, when the chart comes near the window.',
+        'Coinbase Exchange (api.exchange.coinbase.com) for the candles, when the chart comes near the window and once more for each other range the visitor picks.',
       'sky-feed':
         'Bluesky (public.api.bsky.app) for the posts and cdn.bsky.app for their pictures, when the feed comes near the window.',
       'now-playing':
@@ -340,7 +340,7 @@ const en: Messages = {
       'market-chart':
         'When the origin is refused, offline or out of requests, the chart keeps its sample candles, says that they are a sample and offers Try again.',
       'sky-feed':
-        'When an origin is refused or the service fails, the feed keeps its sample post, says so and offers Try again; a picture that cannot load leaves the card without one.',
+        'When an origin is refused or the service fails, the feed keeps its sample post, says so and offers Try again; a picture that cannot load leaves its place on the card as a violet plate.',
       'now-playing':
         'When the frame does not load in time, the bezel keeps its idle panel, says that the player is unavailable and offers Try again. Chromium and WebKit fire a load event for a frame that the policy refused, so there the widget cannot tell it from a working player: it shows its own Not playing panel under the frame, and the browser may paint its error page over it.',
       'film-strip':
@@ -729,7 +729,7 @@ const en: Messages = {
       'An ECMact example that is a branch of the routes of this site: nested routes, a guard, a lazy view and a query.',
     widgetsTitle: 'Widgets',
     widgetsDescription:
-      'The same ECMact widgets embedded into four unrelated sites, each with its own hostile CSS.',
+      'The same ECMact widgets embedded into seven unrelated sites, each with its own hostile CSS.',
     starterDescription:
       'The app that create-ecmact makes, running live in a frame, with a link to open it in a new tab.',
     notFound: 'Not found',
@@ -891,11 +891,11 @@ const ru: Messages = {
       'Атрибуты настраивают виджет, события передают результат наружу, пользовательские свойства задают оформление. У каждого виджета свой набор. Виджет, заменивший виджет первой галереи, сохраняет якорь старого тега.',
     note: {
       title: 'Четыре виджета читают живые данные.',
-      text: 'Каждый начинается с помеченного образца и обращается к своему сервису только когда это нужно; браузер посетителя при этом отправляет сервису свой адрес. Странице хоста с Content Security Policy нужно разрешить источники, перечисленные в справочнике каждого виджета, иначе виджет остаётся на образце и говорит об этом.',
+      text: 'Каждый начинается с помеченного образца и обращается к своему сервису только когда это нужно; браузер посетителя при этом отправляет сервису свой адрес. Странице хоста с Content Security Policy нужно разрешить источники, перечисленные в справочнике каждого виджета, иначе виджет остаётся на образце и говорит об этом (исключение - плеер, см. его справочник).',
     },
     services: {
       'market-chart':
-        'Coinbase Exchange (api.exchange.coinbase.com): свечи, когда график подходит к окну.',
+        'Coinbase Exchange (api.exchange.coinbase.com): свечи, когда график подходит к окну и ещё раз для каждого другого диапазона, который выберет посетитель.',
       'sky-feed':
         'Bluesky (public.api.bsky.app): посты, и cdn.bsky.app: их картинки, когда лента подходит к окну.',
       'now-playing':
@@ -908,7 +908,7 @@ const ru: Messages = {
       'market-chart':
         'Если источник запрещён, сети нет или лимит запросов исчерпан, график оставляет образец свечей, говорит, что это образец, и предлагает «Повторить».',
       'sky-feed':
-        'Если источник запрещён или сервис не отвечает, лента оставляет образец поста, говорит об этом и предлагает «Повторить»; картинка, которая не загрузилась, остаётся без места на карточке.',
+        'Если источник запрещён или сервис не отвечает, лента оставляет образец поста, говорит об этом и предлагает «Повторить»; картинка, которая не загрузилась, оставляет на карточке фиолетовую плашку.',
       'now-playing':
         'Если фрейм не загрузился вовремя, рама оставляет панель покоя, говорит, что плеер недоступен, и предлагает «Повторить». Chromium и WebKit посылают событие load и для фрейма, который запретила политика, поэтому там виджет не отличает его от работающего плеера: под фреймом остаётся его собственная панель «Не играет», а браузер может нарисовать поверх неё свою страницу ошибки.',
       'film-strip':
@@ -1299,7 +1299,7 @@ const ru: Messages = {
       'Пример ECMact - ветка маршрутов самого сайта: вложенные маршруты, гард, ленивое представление и query.',
     widgetsTitle: 'Виджеты',
     widgetsDescription:
-      'Одни и те же виджеты ECMact, встроенные в четыре несвязанных сайта, у каждого своя враждебная таблица стилей.',
+      'Одни и те же виджеты ECMact, встроенные в семь несвязанных сайтов, у каждого своя враждебная таблица стилей.',
     starterDescription:
       'Приложение, которое создаёт create-ecmact, запущенное вживую во фрейме, со ссылкой на открытие в новой вкладке.',
     notFound: 'Не найдено',

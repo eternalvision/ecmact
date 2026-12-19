@@ -169,6 +169,20 @@ describe('widgets content', () => {
       expect(texts.note.title).toBeTruthy();
       expect(texts.policyLead).toBeTruthy();
     });
+    expect(messages.en.meta.widgetsDescription).toContain('seven unrelated sites');
+    expect(messages.ru.meta.widgetsDescription).toContain('семь несвязанных сайтов');
+    (['en', 'ru'] as const).forEach((locale) =>
+      Object.entries(policies).forEach(([tag, policy]) =>
+        Object.values(policy)
+          .flat()
+          .filter((source) => source !== 'blob:')
+          .forEach((source) =>
+            expect(messages[locale].widgets.services[tag], `${locale} ${tag}`).toContain(
+              new URL(source).host,
+            ),
+          ),
+      ),
+    );
     expect(messages.en.widgets.note.text).toContain('address');
     expect(messages.ru.widgets.note.text).toContain('адрес');
   });
