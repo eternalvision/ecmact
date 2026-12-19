@@ -84,6 +84,15 @@
       mail-slip {
         --w-font: initial;
       }
+      news-wire {
+        --w-bg: #1d4a3a;
+        --w-fg: #f4d35e;
+      }
+      blog-roll {
+        --w-bg: #fbfaf5;
+        --w-fg: #222222;
+        --w-accent: #7a1f1f;
+      }
       market-chart {
         --w-bg: #0b1226;
         --w-fg: #eef1ff;
@@ -153,6 +162,27 @@
             text="The week in one letter, before the kettle boils."
             button="Send me the letter"
           ></mail-slip>
+        </div>
+        <div>
+          <h2>From the desk</h2>
+          <p>What changed in how the paper is made. Sample notes.</p>
+          <news-wire
+            heading="Desk changes"
+            releases='[{"version":"Dec","title":"The late edition moves to 9 pm","notes":["Sample note: the print deadline moves an hour earlier.","Sample note: letters close at noon."]},{"version":"Nov","title":"A new corrections page","notes":["Sample note: corrections now sit under each story."]},{"version":"Oct","title":"Weekend supplement"}]'
+            all="/ecmact/widgets"
+            all-label="All desk changes"
+          ></news-wire>
+        </div>
+        <div>
+          <h2>From the blog</h2>
+          <p>Notes from the people who write the paper. Sample posts.</p>
+          <blog-roll
+            heading="The reporters' blog"
+            intro="Notes from the desk, newest first"
+            posts='[{"title":"How we checked a number three times","date":"2026-12-04","minutes":5,"href":"/ecmact/widgets"},{"title":"Why the headline changed at midnight","date":"2026-11-27","minutes":3,"href":"/ecmact/widgets"},{"title":"A week inside the print shop","date":"2026-11-10","minutes":8,"href":"/ecmact/widgets"}]'
+            all="/ecmact/widgets"
+            all-label="All blog posts"
+          ></blog-roll>
         </div>
         <button type="button">Back to the front page</button>
       </aside>

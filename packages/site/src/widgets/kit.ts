@@ -228,6 +228,69 @@ export const useFonts = (keys: string[], families: Record<string, FontFamily> = 
   });
 };
 
+/**
+ * Checks an address that a visitor of the host page gave in an attribute. Only an `https:` address and a path of the
+ * host are used; `javascript:`, `data:`, plain `http:`, a protocol-relative address (two slashes or a slash and a backslash at the start), a path with
+ * a control character and anything that does not parse are dropped (N04, US4.5 AC-04).
+ *
+ * @param value - The attribute value.
+ * @returns The address to put in `href`, or `undefined` when it must not be used.
+ */
+export const safeHref = (value: string) => {
+  const text = value.trim();
+  // eslint-disable-next-line no-control-regex
+  if (/[\u0000-\u001f\u007f]/.test(text)) return undefined;
+  if (/^\/(?![/\\])/.test(text)) return text;
+  try {
+    const url = new URL(text);
+    return url.protocol === 'https:' && url.hostname !== '' ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
+/**
+ * Reads a list of records from an attribute that holds JSON. Items that are not plain objects are skipped.
+ *
+ * @param value - The attribute value.
+ * @returns The records, or `undefined` for an empty, malformed or non-array value, so that the widget can show its
+ * sample.
+ */
+export const readRecords = (value: string) => {
+  if (value.trim() === '') return undefined;
+  try {
+    const data: unknown = JSON.parse(value);
+    if (!Array.isArray(data)) return undefined;
+    return data.filter(
+      (item): item is Record<string, unknown> =>
+        typeof item === 'object' && item !== null && !Array.isArray(item),
+    );
+  } catch {
+    return undefined;
+  }
+};
+
+/** The description of an SVG element of a widget: its tag, its attributes and its children. */
+export type SvgSpec = [tag: string, attributes: Record<string, string>, children?: SvgSpec[]];
+
+/**
+ * Makes an SVG element from a description written in the source of the widget (never from text of the page). It
+ * builds the nodes one by one, because `tags` makes no SVG and a parser of markup (`innerHTML`) throws on a host page
+ * that enforces Trusted Types.
+ *
+ * @param spec - The description.
+ * @param root - Whether this is the outermost element, which is hidden from assistive technology.
+ * @returns A new element.
+ */
+export const svgIcon = (spec: SvgSpec, root = true): SVGElement => {
+  const [tag, attributes, children = []] = spec;
+  const element = document.createElementNS(svgNamespace, tag) as SVGElement;
+  Object.entries(attributes).forEach(([name, value]) => element.setAttribute(name, value));
+  children.forEach((child) => element.append(svgIcon(child, false)));
+  if (root) element.setAttribute('aria-hidden', 'true');
+  return element;
+};
+
 /** The namespace that gives an element the meaning of SVG. */
 const svgNamespace = 'http://www.w3.org/2000/svg';
 

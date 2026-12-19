@@ -8,8 +8,12 @@ import {
   moveIndex,
   plain,
   readNumber,
+  readRecords,
+  safeHref,
+  svgIcon,
   svg,
   useFonts,
+  type SvgSpec,
   widgetCss,
 } from '@site/widgets/kit';
 import type { FontFamily } from '@site/widgets/fonts';
@@ -359,6 +363,77 @@ describe('the fonts of the looks (V06, D108)', () => {
 
   it('calls the module of the page with the real manifest without throwing', () => {
     expect(() => useFonts([])).not.toThrow();
+  });
+});
+
+describe('safeHref', () => {
+  it('keeps an https address and a path of the host', () => {
+    expect(safeHref('https://example.com/a?b=1')).toBe('https://example.com/a?b=1');
+    expect(safeHref('  /blog/post  ')).toBe('/blog/post');
+    expect(safeHref('/')).toBe('/');
+  });
+
+  it('drops javascript, data, http, protocol-relative, backslash, malformed and empty values', () => {
+    [
+      'javascript:alert(1)',
+      ' JavaScript:alert(1)',
+      'data:text/html,x',
+      'http://example.com',
+      '//example.com',
+      '/\\example.com',
+      '/a\nb',
+      'https://',
+      'example.com',
+      '',
+      '   ',
+    ].forEach((value) => expect(safeHref(value), value).toBeUndefined());
+  });
+});
+
+describe('readRecords', () => {
+  it('reads a JSON array of objects and skips every other item', () => {
+    expect(readRecords('[{"a":1}, 3, null, "x", [1], {"b":"c"}]')).toEqual([{ a: 1 }, { b: 'c' }]);
+    expect(readRecords('[]')).toEqual([]);
+  });
+
+  it('gives nothing for an empty, malformed or non-array value', () => {
+    ['', '  ', '{"a":1}', 'nope', '[', '5', 'null'].forEach((value) =>
+      expect(readRecords(value), value).toBeUndefined(),
+    );
+  });
+});
+
+describe('svgIcon', () => {
+  const spec: SvgSpec = ['svg', { viewBox: '0 0 2 2' }, [['path', { d: 'M0 0h2' }]]];
+
+  it('makes SVG elements in the right namespace from a description, and hides the outer one', () => {
+    const icon = svgIcon(spec);
+    expect(icon.namespaceURI).toBe('http://www.w3.org/2000/svg');
+    expect(icon.getAttribute('viewBox')).toBe('0 0 2 2');
+    expect(icon.getAttribute('aria-hidden')).toBe('true');
+    const path = icon.querySelector('path');
+    expect(path?.namespaceURI).toBe('http://www.w3.org/2000/svg');
+    expect(path?.getAttribute('d')).toBe('M0 0h2');
+    expect(path?.hasAttribute('aria-hidden')).toBe(false);
+  });
+
+  it('makes a fresh element on every call, and one with no children', () => {
+    expect(svgIcon(spec)).not.toBe(svgIcon(spec));
+    expect(svgIcon(['svg', {}]).childElementCount).toBe(0);
+  });
+
+  it('never parses markup, so a page that enforces Trusted Types does not break it', () => {
+    const set = vi.fn(() => {
+      throw new TypeError('Trusted Types');
+    });
+    const original = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
+    Object.defineProperty(Element.prototype, 'innerHTML', { configurable: true, set });
+    try {
+      expect(() => svgIcon(spec)).not.toThrow();
+    } finally {
+      Object.defineProperty(Element.prototype, 'innerHTML', original!);
+    }
+    expect(set).not.toHaveBeenCalled();
   });
 });
 

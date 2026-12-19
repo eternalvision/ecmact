@@ -84,6 +84,16 @@
       code-sheet {
         --w-font: initial;
       }
+      name-badge {
+        --w-bg: #ff7ab6;
+        --w-back: #c6ff3d;
+        --w-fg: #1a0b2e;
+        --w-accent: #fff3a3;
+      }
+      link-tree {
+        --w-bg: #d9d2ff;
+        --w-fg: #2a1f4d;
+      }
       project-card {
         --w-bg: #fbfaff;
         --w-fg: #1b1640;
@@ -132,6 +142,27 @@
           <code-sheet
             files='[{"name":"app.ts","code":"import { signal } from &#x27;ecmact&#x27;;\n\nexport const visits = signal(0);\n\n// A long line scrolls inside the sheet instead of widening the page.\nexport const note = () =&gt; `Visits so far: ${visits.value}, and counting every single one of them.`;"},{"name":"theme.css","code":":root {\n  --lime: #c6ff3d;\n  --ink: #0f0f0f;\n}\n\nbody {\n  background: var(--ink);\n  color: var(--lime);\n}"},{"name":"notes.json","code":"{\n  \"studio\": \"work\",\n  \"open\": true\n}"}]'
           ></code-sheet>
+        </div>
+        <div>
+          <h2>The person</h2>
+          <p>The person behind the work, on a badge. Sample name.</p>
+          <name-badge
+            name="Sample Name"
+            role="Interface designer"
+            href="/ecmact/widgets"
+            link-label="See the work"
+            tags="Design systems, Motion, Accessibility"
+            bio="Makes small, careful interfaces. Sample badge."
+          ></name-badge>
+        </div>
+        <div>
+          <h2>Elsewhere</h2>
+          <p>Where else to find the studio. Sample profiles.</p>
+          <link-tree
+            heading="Studio, elsewhere"
+            intro="Four places to follow along."
+            links='[{"label":"Code","href":"https://example.com/code","icon":"code"},{"label":"Work","href":"https://example.com/work","icon":"work"},{"label":"Music","href":"https://example.com/music","icon":"music"},{"label":"Kits","href":"https://example.com/kits","icon":"pkg"}]'
+          ></link-tree>
         </div>
         <div>
           <h2>Featured project</h2>
