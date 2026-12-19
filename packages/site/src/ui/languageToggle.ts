@@ -13,7 +13,7 @@ export const LanguageToggle = () => {
   return tags.button(
     {
       type: 'button',
-      class: 'chip',
+      class: 'ib',
       'aria-label': `${m.language}: ${m.languageName}`,
       onclick: localeStore.cycle,
     },

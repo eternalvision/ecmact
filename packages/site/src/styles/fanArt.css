@@ -1,0 +1,60 @@
+/* The drawings on the five cards of the fan on the home page (H05). Each is a picture of a widget in its own look, so its colours are the widget's palette (the looks of the gallery), not tokens of the site, and the same in both themes. The drawings hold no text and are hidden from assistive technology. */
+
+.art {
+  display: block;
+  min-height: 0;
+  border-radius: 12px;
+}
+
+.art.moon-dial {
+  background:
+    radial-gradient(circle at 50% 50%, #f2ead0 0 5px, #a9b8ff 6px 9px, transparent 12px),
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 24px, #2b3772 24px 25px),
+    radial-gradient(circle at 50% 42%, #24306e 0, transparent 70%),
+    linear-gradient(180deg, #0b1236, #060a24);
+}
+
+.art.print-quote {
+  background:
+    linear-gradient(#fff, #fff) 12% 68% / 22% 46% no-repeat,
+    linear-gradient(#3d0f5e, #3d0f5e) 11% 67% / 24% 48% no-repeat,
+    linear-gradient(#fff, #fff) 39% 52% / 22% 62% no-repeat,
+    linear-gradient(#3d0f5e, #3d0f5e) 38% 51% / 24% 64% no-repeat,
+    linear-gradient(#fff, #fff) 66% 36% / 22% 78% no-repeat,
+    linear-gradient(#3d0f5e, #3d0f5e) 65% 35% / 24% 80% no-repeat,
+    linear-gradient(#ff3f7f, #ff3f7f) 12% 12% / 40% 4% no-repeat,
+    #ffcfe3;
+}
+
+.art.feed-lamp {
+  background:
+    radial-gradient(circle at 26% 34%, #3cf2b4 0 6px, #3cf2b455 7px, transparent 46px),
+    linear-gradient(#9aa6c4, #9aa6c4) 50% 30% / 40% 3px no-repeat,
+    linear-gradient(#9aa6c455, #9aa6c455) 50% 44% / 40% 3px no-repeat,
+    linear-gradient(#ffb648, #ffb648) 12% 66% / 76% 2px no-repeat,
+    linear-gradient(#9aa6c455, #9aa6c455) 12% 78% / 76% 2px no-repeat,
+    linear-gradient(#9aa6c455, #9aa6c455) 12% 90% / 56% 2px no-repeat,
+    linear-gradient(180deg, #0d1222, #070a14);
+}
+
+.art.row-counter {
+  border-radius: 40px 34px 42px 36px;
+  background:
+    radial-gradient(circle at 78% 18%, #ffc61a 0 9px, transparent 10px),
+    radial-gradient(circle at 50% 58%, #ff4b2b 0 34%, transparent 35%), #2d43ff;
+}
+
+.art.clue-box {
+  border-radius: 20px 3px 20px 3px;
+  background:
+    linear-gradient(#0f4633, #0f4633) 56% 20% / 18px 18px no-repeat,
+    linear-gradient(#0f4633, #0f4633) 74% 38% / 18px 18px no-repeat,
+    linear-gradient(#0f4633, #0f4633) 38% 56% / 18px 18px no-repeat,
+    repeating-linear-gradient(90deg, #0f463344 0 1px, transparent 1px 18px),
+    repeating-linear-gradient(0deg, #0f463344 0 1px, transparent 1px 18px),
+    #e3efd9;
+}
+
+.cd code {
+  justify-self: start;
+}

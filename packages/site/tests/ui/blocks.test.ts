@@ -48,13 +48,22 @@ const resize = (element: HTMLElement, client: number, scroll: number) => {
   Object.defineProperty(element, 'scrollWidth', { configurable: true, value: scroll });
 };
 
-const render = (...blocks: Block[]) => {
-  const rendered = renderBlocks(blocks);
+const render = (...blocks: Block[]) => renderAt(undefined, ...blocks);
+
+const renderAt = (here: string | undefined, ...blocks: Block[]) => {
+  const rendered = renderBlocks(blocks, here);
   const host = document.createElement('div');
   host.append(...rendered.nodes);
   document.body.append(host);
   return { host, ...rendered };
 };
+
+describe('renderBlocks code links', () => {
+  it('links the names of other guides and leaves the names of its own guide as text', () => {
+    const { host } = renderAt('/docs/signals', code('ts', 'const n = signal(tags.div());'));
+    expect([...host.querySelectorAll('pre a')].map((link) => link.textContent)).toEqual(['tags']);
+  });
+});
 
 describe('renderBlocks', () => {
   it('renders headings with ids and collects them for the table of contents', () => {
@@ -158,6 +167,22 @@ describe('renderBlocks', () => {
     );
     expect(watch.observed).toContain(wrap);
     expect(watch.observed).toContain(wrap.firstElementChild);
+  });
+
+  it('judges a table once, in place, where the page has no ResizeObserver', () => {
+    vi.stubGlobal('ResizeObserver', undefined);
+    const frames: FrameRequestCallback[] = [];
+    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) =>
+      frames.push(callback),
+    );
+    const { host } = render(table(['A'], ['x']));
+    const wrap = host.querySelector<HTMLElement>('.table-wrap')!;
+    resize(wrap, 100, 300);
+    const gone = render(table(['A'], ['x'])).host.querySelector<HTMLElement>('.table-wrap')!;
+    gone.remove();
+    frames.forEach((callback) => callback(0));
+    expect(wrap.getAttribute('tabindex')).toBe('0');
+    expect(gone.hasAttribute('tabindex')).toBe(false);
   });
 
   it('names a scrolling table with no heading above it by a generic label', () => {

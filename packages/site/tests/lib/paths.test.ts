@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { basePath, trimSlashes, withBase } from '@site/lib/paths';
+import { basePath, starterRoute, trimSlashes, withBase } from '@site/lib/paths';
 
 beforeEach(() => {
   vi.stubEnv('BASE_URL', '/ecmact/');
@@ -36,5 +36,11 @@ describe('trimSlashes', () => {
     const started = Date.now();
     trimSlashes(`${'/'.repeat(200000)}x`);
     expect(Date.now() - started).toBeLessThan(200);
+  });
+});
+
+describe('starterRoute', () => {
+  it('is the page of the starter', () => {
+    expect(starterRoute).toBe('/starter-preview');
   });
 });

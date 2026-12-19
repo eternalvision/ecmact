@@ -1,0 +1,978 @@
+[
+  {
+    "name": "plain",
+    "scheme": "dark",
+    "width": "1280",
+    "origins": ["http://localhost:5206"],
+    "sideways": false,
+    "stops": [
+      {
+        "tag": "button",
+        "text": "count is 0",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "Documentation",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "Examples",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "Widgets",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "GitHub",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "button",
+        "text": "count is 0",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "Documentation",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "Examples",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "Widgets",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "GitHub",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      }
+    ]
+  },
+  {
+    "name": "plain",
+    "scheme": "dark",
+    "width": "360",
+    "origins": ["http://localhost:5206"],
+    "sideways": false,
+    "stops": [
+      {
+        "tag": "button",
+        "text": "count is 0",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "Documentation",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "Examples",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "Widgets",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "GitHub",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "button",
+        "text": "count is 0",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "Documentation",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "Examples",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "Widgets",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "GitHub",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      }
+    ]
+  },
+  {
+    "name": "plain",
+    "scheme": "light",
+    "width": "1280",
+    "origins": ["http://localhost:5206"],
+    "sideways": false,
+    "stops": [
+      {
+        "tag": "button",
+        "text": "count is 0",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "Documentation",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "Examples",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "Widgets",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "GitHub",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "count is 0",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "Documentation",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "Examples",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "Widgets",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "GitHub",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      }
+    ]
+  },
+  {
+    "name": "plain",
+    "scheme": "light",
+    "width": "360",
+    "origins": ["http://localhost:5206"],
+    "sideways": false,
+    "stops": [
+      {
+        "tag": "button",
+        "text": "count is 0",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "Documentation",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "Examples",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "Widgets",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "GitHub",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "count is 0",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "Documentation",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "Examples",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "Widgets",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "GitHub",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      }
+    ]
+  },
+  {
+    "name": "tw",
+    "scheme": "dark",
+    "width": "1280",
+    "origins": ["http://localhost:5203"],
+    "sideways": false,
+    "stops": [
+      {
+        "tag": "button",
+        "text": "count is 0",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "Documentation",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "Examples",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "Widgets",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "GitHub",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "button",
+        "text": "count is 0",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "Documentation",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "Examples",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "Widgets",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "GitHub",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      }
+    ]
+  },
+  {
+    "name": "tw",
+    "scheme": "dark",
+    "width": "360",
+    "origins": ["http://localhost:5203"],
+    "sideways": false,
+    "stops": [
+      {
+        "tag": "button",
+        "text": "count is 0",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "Documentation",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "Examples",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "Widgets",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "GitHub",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "button",
+        "text": "count is 0",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "Documentation",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "Examples",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "Widgets",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      },
+      {
+        "tag": "a",
+        "text": "GitHub",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(198, 173, 136)"
+      }
+    ]
+  },
+  {
+    "name": "tw",
+    "scheme": "light",
+    "width": "1280",
+    "origins": ["http://localhost:5203"],
+    "sideways": false,
+    "stops": [
+      {
+        "tag": "button",
+        "text": "count is 0",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "Documentation",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "Examples",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "Widgets",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "GitHub",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "count is 0",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "Documentation",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "Examples",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "Widgets",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "GitHub",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      }
+    ]
+  },
+  {
+    "name": "tw",
+    "scheme": "light",
+    "width": "360",
+    "origins": ["http://localhost:5203"],
+    "sideways": false,
+    "stops": [
+      {
+        "tag": "button",
+        "text": "count is 0",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "Documentation",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "Examples",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "Widgets",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "GitHub",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "count is 0",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "Documentation",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "Examples",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "Widgets",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "a",
+        "text": "GitHub",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      }
+    ]
+  },
+  {
+    "name": "widget",
+    "scheme": "dark",
+    "width": "1280",
+    "origins": ["http://localhost:5204"],
+    "sideways": false,
+    "stops": [
+      {
+        "tag": "button",
+        "text": "-",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "+",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "Add to cart",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "-",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(54, 112, 100)"
+      },
+      {
+        "tag": "button",
+        "text": "+",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(54, 112, 100)"
+      },
+      {
+        "tag": "button",
+        "text": "Add to cart",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(54, 112, 100)"
+      },
+      {
+        "tag": "button",
+        "text": "-",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "+",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "Add to cart",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "-",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(54, 112, 100)"
+      },
+      {
+        "tag": "button",
+        "text": "+",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(54, 112, 100)"
+      }
+    ]
+  },
+  {
+    "name": "widget",
+    "scheme": "dark",
+    "width": "360",
+    "origins": ["http://localhost:5204"],
+    "sideways": false,
+    "stops": [
+      {
+        "tag": "button",
+        "text": "-",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "+",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "Add to cart",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "-",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(54, 112, 100)"
+      },
+      {
+        "tag": "button",
+        "text": "+",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(54, 112, 100)"
+      },
+      {
+        "tag": "button",
+        "text": "Add to cart",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(54, 112, 100)"
+      },
+      {
+        "tag": "pre",
+        "text": "<script src=\"price-widge",
+        "outlineStyle": "auto",
+        "outlineWidth": "1px",
+        "outlineColor": "rgb(153, 200, 255)"
+      },
+      {
+        "tag": "button",
+        "text": "-",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "+",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "Add to cart",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "-",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(54, 112, 100)"
+      }
+    ]
+  },
+  {
+    "name": "widget",
+    "scheme": "light",
+    "width": "1280",
+    "origins": ["http://localhost:5204"],
+    "sideways": false,
+    "stops": [
+      {
+        "tag": "button",
+        "text": "-",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "+",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "Add to cart",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "-",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(54, 112, 100)"
+      },
+      {
+        "tag": "button",
+        "text": "+",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(54, 112, 100)"
+      },
+      {
+        "tag": "button",
+        "text": "Add to cart",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(54, 112, 100)"
+      },
+      {
+        "tag": "button",
+        "text": "-",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "+",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "Add to cart",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "-",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(54, 112, 100)"
+      },
+      {
+        "tag": "button",
+        "text": "+",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(54, 112, 100)"
+      }
+    ]
+  },
+  {
+    "name": "widget",
+    "scheme": "light",
+    "width": "360",
+    "origins": ["http://localhost:5204"],
+    "sideways": false,
+    "stops": [
+      {
+        "tag": "button",
+        "text": "-",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "+",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "Add to cart",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "-",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(54, 112, 100)"
+      },
+      {
+        "tag": "button",
+        "text": "+",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(54, 112, 100)"
+      },
+      {
+        "tag": "button",
+        "text": "Add to cart",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(54, 112, 100)"
+      },
+      {
+        "tag": "pre",
+        "text": "<script src=\"price-widge",
+        "outlineStyle": "auto",
+        "outlineWidth": "1px",
+        "outlineColor": "rgb(0, 95, 204)"
+      },
+      {
+        "tag": "button",
+        "text": "-",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "+",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "Add to cart",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(116, 95, 68)"
+      },
+      {
+        "tag": "button",
+        "text": "-",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(54, 112, 100)"
+      }
+    ]
+  }
+]

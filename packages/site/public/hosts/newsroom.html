@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Morning Ledger - edition 214</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #ecebe6;
+        color: #222222;
+        font-family: 'Times New Roman', Times, serif;
+        line-height: 1.6;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6px 24px;
+        padding: 18px 40px;
+        border-bottom: 4px double #222222;
+      }
+      header b {
+        font-size: 28px;
+        letter-spacing: -0.02em;
+      }
+      header span {
+        font-size: 14px;
+        opacity: 0.8;
+      }
+      .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+        gap: 44px;
+        padding: 36px 40px 56px;
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: clamp(34px, 5.4vw, 64px);
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+      article p {
+        max-width: 60ch;
+        margin: 0 0 16px;
+        font-size: 18px;
+      }
+      aside h2 {
+        margin: 0 0 4px;
+        font-size: 20px;
+      }
+      aside p {
+        margin: 0 0 14px;
+        font-size: 15px;
+        opacity: 0.85;
+      }
+      aside > div {
+        margin-bottom: 30px;
+      }
+      button {
+        padding: 10px 18px;
+        border: 2px solid #222222;
+        border-radius: 0;
+        background: #222222;
+        color: #ecebe6;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      input {
+        padding: 10px 12px;
+        border: 2px solid #222222;
+        border-radius: 0;
+        background: transparent;
+        color: #222222;
+        font: inherit;
+      }
+      mail-slip {
+        --w-font: initial;
+      }
+      news-wire {
+        --w-bg: #1d4a3a;
+        --w-fg: #f4d35e;
+      }
+      blog-roll {
+        --w-bg: #fbfaf5;
+        --w-fg: #222222;
+        --w-accent: #7a1f1f;
+      }
+      market-chart {
+        --w-bg: #0b1226;
+        --w-fg: #eef1ff;
+        --w-accent: #8ee3ff;
+        --w-down: #ff9aa9;
+        --w-font: 'Times New Roman', Times, serif;
+      }
+      sky-feed {
+        --w-bg: #2f3a8f;
+        --w-fg: #1c1c3a;
+        --w-accent: #f2c14e;
+        --w-font: 'Times New Roman', Times, serif;
+      }
+
+      p,
+      span,
+      div,
+      input,
+      button {
+        font-family: 'Times New Roman', Times, serif !important;
+      }
+      @media (max-width: 760px) {
+        .wrap {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 24px;
+          padding: 24px 20px 40px;
+        }
+        header {
+          padding: 14px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <b>The Morning Ledger</b><span>Edition 214 · weather, markets and the city</span>
+    </header>
+    <div class="wrap">
+      <article>
+        <h1>The ferry timetable returns</h1>
+        <p>
+          After a winter of detours the harbour ferry is back on its old timetable, and the two
+          o'clock crossing is the one to catch. The harbour master says the quay will open an hour
+          earlier on weekends.
+        </p>
+        <p>
+          Readers asked for a shorter way to follow the paper. The slip beside this story is a demo
+          of one: it checks the address and sends nothing anywhere.
+        </p>
+      </article>
+      <aside>
+        <div>
+          <h2>The market, live</h2>
+          <p>The chart asks one public service, once, when you scroll to it.</p>
+          <market-chart product="BTC-USD"></market-chart>
+        </div>
+        <div>
+          <h2>From the sky desk</h2>
+          <p>The latest picture post of a space agency.</p>
+          <sky-feed actor="esa.int"></sky-feed>
+        </div>
+        <div>
+          <h2>The Ledger by mail</h2>
+          <p>One letter when an edition goes out. A demo, no address is kept.</p>
+          <mail-slip
+            heading="The Ledger, once a week"
+            text="The week in one letter, before the kettle boils."
+            button="Send me the letter"
+          ></mail-slip>
+        </div>
+        <div>
+          <h2>From the desk</h2>
+          <p>What changed in how the paper is made. Sample notes.</p>
+          <news-wire
+            heading="Desk changes"
+            releases='[{"version":"Dec","title":"The late edition moves to 9 pm","notes":["Sample note: the print deadline moves an hour earlier.","Sample note: letters close at noon."]},{"version":"Nov","title":"A new corrections page","notes":["Sample note: corrections now sit under each story."]},{"version":"Oct","title":"Weekend supplement"}]'
+            all="/ecmact/widgets"
+            all-label="All desk changes"
+          ></news-wire>
+        </div>
+        <div>
+          <h2>From the blog</h2>
+          <p>Notes from the people who write the paper. Sample posts.</p>
+          <blog-roll
+            heading="The reporters' blog"
+            intro="Notes from the desk, newest first"
+            posts='[{"title":"How we checked a number three times","date":"2026-12-04","minutes":5,"href":"/ecmact/widgets"},{"title":"Why the headline changed at midnight","date":"2026-11-27","minutes":3,"href":"/ecmact/widgets"},{"title":"A week inside the print shop","date":"2026-11-10","minutes":8,"href":"/ecmact/widgets"}]'
+            all="/ecmact/widgets"
+            all-label="All blog posts"
+          ></blog-roll>
+        </div>
+        <button type="button">Back to the front page</button>
+      </aside>
+    </div>
+
+    <script src="../embed/ecmact-widgets.js"></script>
+  </body>
+</html>

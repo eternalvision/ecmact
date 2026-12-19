@@ -33,6 +33,41 @@ describe('widgets page', () => {
     expect(page.querySelectorAll('.host-head a')).toHaveLength(hosts.length);
   });
 
+  it('draws each host as a card: the title with the tags of its widgets, a small ghost pill, then the frame', () => {
+    const page = widgetsPage();
+    hosts.forEach((host, index) => {
+      const card = page.querySelectorAll('.host')[index]!;
+      expect(card.querySelector('.host-head h2')?.textContent).toBeTruthy();
+      expect([...card.querySelectorAll('.host-tags code')].map((tag) => tag.textContent)).toEqual(
+        host.widgets.map((tag) => `<${tag}>`),
+      );
+      expect(card.querySelector('.host-tags')?.textContent).toBe(
+        host.widgets.map((tag) => `<${tag}>`).join(' '),
+      );
+      expect(card.querySelector('.host-head a')?.classList.contains('sm')).toBe(true);
+      expect(card.querySelector('.host-head a')?.classList.contains('ghost')).toBe(true);
+      expect(card.lastElementChild?.tagName).toBe('IFRAME');
+    });
+  });
+
+  it('sets the embed snippet beside its heading and lead', () => {
+    const embed = widgetsPage().querySelector('.embed')!;
+    expect(embed.querySelector('h2')?.textContent).toBe('What every host page does');
+    expect(embed.querySelector('pre')?.textContent).toContain('ecmact-widgets.js');
+  });
+
+  it('draws the cards and the embed in Russian too', async () => {
+    await useLocale('ru');
+    const page = widgetsPage();
+    expect(page.classList.contains('widgets-page')).toBe(true);
+    expect(page.querySelector('.host-head a')?.textContent).toBe('Открыть страницу отдельно');
+    expect(page.querySelectorAll('.host-tags code')).toHaveLength(
+      hosts.reduce((count, host) => count + host.widgets.length, 0),
+    );
+    expect(page.querySelector('.embed h2')?.textContent).toBeTruthy();
+    expect(page.querySelector('.embed h2')?.textContent).not.toBe('What every host page does');
+  });
+
   it('names each link by the page it opens', () => {
     const page = widgetsPage();
     const labels = [...page.querySelectorAll('.host-head a')].map((link) =>
@@ -40,6 +75,65 @@ describe('widgets page', () => {
     );
     expect(new Set(labels).size).toBe(hosts.length);
     expect(labels[0]).toBe('Open the page on its own: A bakery: sage green and white');
+  });
+
+  it('says under the lead which four widgets contact which service, once, in a note (N08)', () => {
+    const page = widgetsPage();
+    const note = page.querySelector('.privacy')!;
+    expect(note.previousElementSibling?.classList.contains('lead')).toBe(true);
+    expect(page.querySelectorAll('.privacy')).toHaveLength(1);
+    expect(note.querySelector('b')?.textContent).toBe('Four widgets read live data.');
+    expect([...note.querySelectorAll('li code')].map((tag) => tag.textContent)).toEqual([
+      '<market-chart>',
+      '<sky-feed>',
+      '<now-playing>',
+      '<film-strip>',
+    ]);
+    expect(note.textContent).toContain('Coinbase');
+    expect(note.textContent).toContain('address');
+  });
+
+  it('lists in the reference of each network widget the directives a host policy needs, and of no other (N08)', () => {
+    const page = widgetsPage();
+    const policy = (tag: string) =>
+      page.querySelector(`.widget-reference:has(#${tag}) .policy`) as HTMLElement | null;
+    expect([...page.querySelectorAll('.policy')]).toHaveLength(4);
+    expect(
+      [...policy('sky-feed')!.querySelectorAll('code')].map((code) => code.textContent),
+    ).toEqual(['connect-src https://public.api.bsky.app', 'img-src https://cdn.bsky.app']);
+    expect(
+      [...policy('film-strip')!.querySelectorAll('code')].map((code) => code.textContent),
+    ).toEqual(['connect-src https://interactive-examples.mdn.mozilla.net', 'media-src blob:']);
+    expect(policy('now-playing')!.textContent).toContain(
+      'frame-src https://spotify-widget.eternalvision.cc',
+    );
+    expect(policy('market-chart')!.textContent).toContain(
+      'connect-src https://api.exchange.coinbase.com',
+    );
+    expect(policy('market-chart')!.textContent).toContain('sample');
+    expect(policy('print-quote')).toBeNull();
+  });
+
+  it('puts under each network widget its own line of what it shows without the origins, in both languages', async () => {
+    const { messages } = await import('@site/content/messages');
+    for (const locale of ['en', 'ru'] as const) {
+      await useLocale(locale);
+      const page = widgetsPage();
+      Object.entries(messages[locale].widgets.unavailable).forEach(([tag, line]) => {
+        const block = page.querySelector(`.widget-reference:has(#${tag}) .policy`);
+        expect(block?.textContent, `${locale} ${tag}`).toContain(line);
+      });
+    }
+  });
+
+  it('says it all in Russian too', async () => {
+    await useLocale('ru');
+    const page = widgetsPage();
+    expect(page.querySelector('.privacy b')?.textContent).toBe(
+      'Четыре виджета читают живые данные.',
+    );
+    expect(page.querySelectorAll('.policy')).toHaveLength(4);
+    expect(page.querySelector('.policy')?.textContent).toContain('connect-src');
   });
 
   it('shows the embed snippet and, for each widget, one reference table', () => {
@@ -134,6 +228,19 @@ describe('widgets page', () => {
       window.history.replaceState(null, '', '/');
       vi.useRealTimers();
       vi.unstubAllGlobals();
+    });
+
+    it('scrolls to the anchor once and holds nothing where there is no ResizeObserver', async () => {
+      vi.stubGlobal('ResizeObserver', undefined);
+      const scroll = vi
+        .spyOn(Element.prototype, 'scrollIntoView')
+        .mockImplementation(() => undefined);
+      window.history.replaceState(null, '', '/widgets#price-calculator');
+      mount(document.body, widgetsPage());
+      await vi.advanceTimersByTimeAsync(0);
+      expect(scroll.mock.contexts).toContain(document.getElementById('price-calculator'));
+      window.dispatchEvent(new Event('wheel'));
+      await vi.advanceTimersByTimeAsync(6000);
     });
 
     it('scrolls to the anchor of a former tag once the page is in place', async () => {
@@ -297,18 +404,22 @@ describe('host pages', () => {
     expect([...used].sort()).toEqual([...host.widgets].sort());
   });
 
-  it('gives every widget its own custom-property values in each host that embeds it', () => {
+  it('gives every widget that has custom properties its own values in each host that embeds it', () => {
     const rule = (html: string, tag: string) =>
       [...html.matchAll(new RegExp(`\\n\\s*${tag}\\s*\\{([^}]*)\\}`, 'g'))]
         .map((match) => match[1]!.replace(/\s+/g, ' ').trim())
         .join(' ');
-    widgets.forEach((widget) => {
-      const values = hosts
-        .filter((host) => host.widgets.includes(widget.tag))
-        .map((host) => rule(readFileSync(join(directory, `${host.id}.html`), 'utf8'), widget.tag));
-      values.forEach((text) => expect(text, widget.tag).toContain('--w-'));
-      expect(new Set(values).size, widget.tag).toBe(values.length);
-    });
+    widgets
+      .filter((widget) => widget.properties.length > 0)
+      .forEach((widget) => {
+        const values = hosts
+          .filter((host) => host.widgets.includes(widget.tag))
+          .map((host) =>
+            rule(readFileSync(join(directory, `${host.id}.html`), 'utf8'), widget.tag),
+          );
+        values.forEach((text) => expect(text, widget.tag).toContain('--w-'));
+        expect(new Set(values).size, widget.tag).toBe(values.length);
+      });
   });
 
   it('keeps the feeds that the status lamps read beside the pages', () => {

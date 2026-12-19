@@ -7,7 +7,7 @@ import { withBase } from '@site/lib/paths';
 import { renderTable } from '@site/ui/blocks';
 import { CodeBlock } from '@site/ui/codeBlock';
 
-const { a, div, h1, h2, h3, header, iframe, main, p, section, span } = tags;
+const { a, b, div, h1, h2, h3, header, iframe, li, main, p, section, span, ul } = tags;
 
 const embed = `
 <script src="https://example.com/ecmact-widgets.js"></script>
@@ -16,7 +16,7 @@ const embed = `
 <row-counter pattern="Raglan sleeve" repeat="6"></row-counter>
 
 <style>
-  print-quote { --w-bg: #0b6b4f; --w-accent: #ffe94a; }
+  print-quote { --w-bg: #0b6b4f; --w-fg: #ffffff; --w-accent: #ffe94a; }
 </style>
 `;
 
@@ -59,11 +59,11 @@ const holdHash = (page: HTMLElement) => {
     scrollToHash(window.location.hash, 'instant');
     home = target.getBoundingClientRect().top;
   };
-  const observer = new ResizeObserver(again);
+  const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(again) : undefined;
   const limit = setTimeout(() => stop(), 5000);
   /** Stops watching: the visitor has taken over, or the time is up. */
   const stop = () => {
-    observer.disconnect();
+    observer?.disconnect();
     release.abort();
     clearTimeout(limit);
   };
@@ -72,7 +72,7 @@ const holdHash = (page: HTMLElement) => {
     if (Math.abs(target.getBoundingClientRect().top - home) > 2) stop();
   };
   again();
-  observer.observe(page);
+  observer?.observe(page);
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((type) =>
     window.addEventListener(type, stop, { once: true, passive: true, signal: release.signal }),
   );
@@ -80,8 +80,9 @@ const holdHash = (page: HTMLElement) => {
 };
 
 /**
- * The gallery of widgets: four unrelated pages that embed the widgets, each in an iframe, and the reference of
- * attributes, events and custom properties of each widget. An address with the old tag of a widget as its hash
+ * The gallery of widgets: seven unrelated pages that embed the widgets, each in an iframe, and the reference of
+ * attributes, events and custom properties of each widget; four of them also list what a host policy must allow.
+ * A note under the lead says which four widgets contact another service. An address with the old tag of a widget as its hash
  * opens on the widget that replaced it.
  *
  * @returns The page.
@@ -90,7 +91,7 @@ export const widgetsPage = () => {
   const m = text().widgets;
   return main(
     {
-      class: 'wrap page-simple',
+      class: 'wrap page-simple widgets-page',
       /**
        * Scrolls to the section that the address names, once the page is in place, and keeps it in view.
        *
@@ -102,6 +103,15 @@ export const widgetsPage = () => {
     },
     h1(m.title),
     p({ class: 'lead' }, m.lead),
+    div(
+      { class: 'privacy' },
+      p(b(m.note.title), ' ', m.note.text),
+      ul(
+        widgets
+          .filter((widget) => widget.network)
+          .map((widget) => li(tags.code(`<${widget.tag}>`), ' ', m.services[widget.tag])),
+      ),
+    ),
     hosts.map((host) => {
       const copy = m.hosts[host.id];
       const address = withBase(`/hosts/${host.id}.html`);
@@ -109,10 +119,17 @@ export const widgetsPage = () => {
         { class: 'host' },
         header(
           { class: 'host-head' },
-          div(h2(copy.title), p({ class: 'muted' }, copy.text)),
+          div(
+            h2(copy.title),
+            p(
+              { class: 'host-tags' },
+              host.widgets.flatMap((tag, index) => [index > 0 && ' ', tags.code(`<${tag}>`)]),
+            ),
+            p({ class: 'muted' }, copy.text),
+          ),
           a(
             {
-              class: 'button ghost',
+              class: 'pill ghost sm',
               href: address,
               target: '_blank',
               rel: 'noreferrer',
@@ -124,9 +141,11 @@ export const widgetsPage = () => {
         fitted(address, copy.title),
       );
     }),
-    h2(m.embedTitle),
-    p({ class: 'muted' }, m.embedLead),
-    CodeBlock({ code: embed.trim(), language: 'html', title: m.embedCaption }),
+    div(
+      { class: 'embed' },
+      div(h2(m.embedTitle), p({ class: 'muted' }, m.embedLead)),
+      CodeBlock({ code: embed.trim(), language: 'html', title: m.embedCaption }),
+    ),
     h2(m.referenceTitle),
     p({ class: 'muted' }, m.referenceLead),
     widgets.map((widget) =>
@@ -136,6 +155,18 @@ export const widgetsPage = () => {
         h3({ id: widget.tag, tabindex: -1 }, tags.code(`<${widget.tag}>`)),
         widget.former && p({ class: 'muted' }, m.former.replace('{tag}', widget.former)),
         p(m.descriptions[widget.tag]),
+        widget.network &&
+          div(
+            { class: 'policy' },
+            p(m.policyLead),
+            p(
+              { class: 'policy-list' },
+              Object.entries(widget.network).map(([directive, sources]) =>
+                tags.code(`${directive} ${sources.join(' ')}`),
+              ),
+            ),
+            p({ class: 'muted' }, m.unavailable[widget.tag]),
+          ),
         renderTable({
           type: 'table',
           head: [m.columns.kind, m.columns.name, m.columns.default, m.columns.description],

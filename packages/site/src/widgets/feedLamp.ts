@@ -1,6 +1,6 @@
 import { computed, defineWidget, effect, signal, tags, untracked } from 'ecmact';
 import { loadFeed, type FeedError } from '@site/widgets/api';
-import { moveIndex, readNumber, widgetCss } from '@site/widgets/kit';
+import { fontFamily, moveIndex, readNumber, useFonts, widgetCss } from '@site/widgets/kit';
 
 const { button, div } = tags;
 
@@ -8,49 +8,56 @@ const css = `
   :host {
     display: block;
     max-width: 24rem;
-    font-family: var(--w-font, ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace);
+    font: 400 14px/1.35 var(--w-font, '${fontFamily('barlow')}', 'Barlow', 'Segoe UI', system-ui, sans-serif);
   }
   .plate {
+    --mist: color-mix(in srgb, var(--w-fg, #e9eefb) 78%, var(--w-bg, #0d1222));
+    --line: color-mix(in srgb, var(--w-fg, #e9eefb) 14%, transparent);
+    --disp: var(--w-font, '${fontFamily('barlow-semi-condensed')}', 'Barlow', 'Segoe UI', system-ui, sans-serif);
     position: relative;
+    display: flex;
+    flex-direction: column;
     box-sizing: border-box;
-    padding: 18px 16px 6px;
-    border-radius: var(--w-radius, 10px);
+    padding: 6px 20px 18px;
+    border-radius: var(--w-radius, 6px);
+    color: var(--w-fg, #e9eefb);
     background:
-      radial-gradient(circle at 10px 10px, #9ca3af 0 2.5px, #e5e7eb 3px 4.5px, transparent 5px),
-      radial-gradient(circle at calc(100% - 10px) 10px, #9ca3af 0 2.5px, #e5e7eb 3px 4.5px, transparent 5px),
-      radial-gradient(150px 120px at 64px 74px, color-mix(in srgb, var(--l) 34%, transparent), transparent 70%),
-      linear-gradient(var(--w-bg, #ffffff), color-mix(in srgb, var(--w-bg, #ffffff) 92%, #9ca3af) 45%, color-mix(in srgb, var(--w-bg, #ffffff) 86%, #9ca3af));
-    box-shadow: inset 0 1px 0 #ffffff, inset 0 -2px 0 #d1d5db, 0 8px 20px rgba(17, 24, 39, 0.14);
-    color: var(--w-fg, #111827);
+      radial-gradient(220px 160px at 64px 118px, color-mix(in srgb, var(--l) 16%, transparent), transparent 70%),
+      linear-gradient(180deg, var(--w-bg, #0d1222), color-mix(in srgb, var(--w-bg, #0d1222) 86%, #000000));
+    border: 1px solid color-mix(in srgb, var(--l) 18%, #1a2238);
+    box-shadow: 0 0 0 1px #000, 0 24px 60px -24px color-mix(in srgb, var(--l) 35%, transparent);
   }
-  .plate[data-lamp='ok'] { --l: #19c37d; --hi: #9bffcb; --lo: #0a8a55; }
-  .plate[data-lamp='wait'] { --l: #ffb020; --hi: #ffe2a3; --lo: #b36b00; }
-  .plate[data-lamp='fail'] { --l: #ff4d4f; --hi: #ffb3b4; --lo: #b01618; }
-  .plate[data-lamp='odd'] { --l: #c026d3; --hi: #f0abfc; --lo: #86198f; }
-  .plate[data-lamp='idle'] { --l: #9ca3af; --hi: #e5e7eb; --lo: #6b7280; }
-  .body { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px; padding: 8px 6px 14px; }
-  .lamp {
-    width: 92px; height: 92px; border-radius: 50%;
-    background: radial-gradient(circle at 34% 28%, #ffffff 0 5%, rgba(255, 255, 255, 0) 22%), radial-gradient(circle at 50% 42%, var(--hi), var(--l) 48%, var(--lo));
-    box-shadow: 0 0 0 6px #d1d5db, 0 0 0 8px #ffffff, 0 2px 0 9px #b6bbc4, 0 14px 30px color-mix(in srgb, var(--l) 70%, transparent), inset 0 -10px 14px rgba(0, 0, 0, 0.22);
-  }
-  .state { padding-inline-end: 44px; font-size: 17px; font-weight: 700; line-height: 1.2; }
-  .meta { margin-top: 6px; font-size: 12.5px; line-height: 1.5; color: color-mix(in srgb, var(--w-fg, #111827) 75%, var(--w-bg, #ffffff)); overflow-wrap: anywhere; }
-  .tabs { display: flex; align-items: flex-end; gap: 2px; border-top: 2px solid #d1d5db; }
+  .plate[data-lamp='ok'] { --l: #3cf2b4; }
+  .plate[data-lamp='wait'] { --l: #ffb648; }
+  .plate[data-lamp='fail'] { --l: #ff7a7a; }
+  .plate[data-lamp='odd'] { --l: #e07bff; }
+  .plate[data-lamp='idle'] { --l: #9aa6c4; }
+  .tabs { display: flex; gap: 18px; min-height: 44px; padding-inline-end: 130px; border-bottom: 1px solid var(--line); }
   .tabs button {
-    flex: 1; min-width: 0; min-height: 44px; margin-top: -2px; padding: 0 2px; border: 0; border-top: 4px solid transparent;
-    background: none; color: color-mix(in srgb, var(--w-fg, #111827) 75%, var(--w-bg, #ffffff)); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    position: relative; min-height: 44px; padding: 12px 0 10px; border: 0; background: none; color: var(--mist);
+    font: 500 14px/1 var(--disp); letter-spacing: 0.02em; cursor: pointer;
   }
-  .tabs button[aria-selected='true'] { border-top-color: var(--l); color: var(--w-fg, #111827); font-weight: 700; }
+  .tabs button[aria-selected='true'] { color: var(--w-fg, #e9eefb); font-weight: 700; }
+  .tabs button[aria-selected='true']::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 1px; background: var(--l); box-shadow: 0 0 10px var(--l);
+  }
+  .body { display: flex; align-items: center; gap: 18px; padding: 22px 0 6px; }
+  .lamp {
+    flex: none; width: 88px; height: 88px; border-radius: 6px;
+    background: repeating-linear-gradient(90deg, #ffffff1f 0 1px, transparent 1px 6px), radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--l) 18%, #ffffff) 0 12%, var(--l) 46%, color-mix(in srgb, var(--l) 45%, #000000) 100%);
+    box-shadow: 0 0 0 1px #0007 inset, 0 0 22px var(--l), 0 0 64px color-mix(in srgb, var(--l) 55%, transparent);
+  }
+  .state { font: 600 30px/1 var(--disp); letter-spacing: -0.01em; color: var(--w-fg, #e9eefb); }
+  .meta { margin-top: 6px; color: var(--mist); overflow-wrap: anywhere; }
   .refresh {
-    position: absolute; top: 14px; inset-inline-end: 26px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%;
-    background: linear-gradient(color-mix(in srgb, var(--w-fg, #111827) 4%, var(--w-bg, #ffffff)), color-mix(in srgb, var(--w-fg, #111827) 14%, var(--w-bg, #ffffff))); box-shadow: 0 2px 5px rgba(17, 24, 39, 0.25), inset 0 1px 0 color-mix(in srgb, var(--w-fg, #111827) 6%, var(--w-bg, #ffffff));
-    color: var(--w-fg, #111827); font: inherit; font-size: 19px; cursor: pointer;
+    position: absolute; top: 6px; inset-inline-end: 20px; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--w-fg, #e9eefb);
+    font-family: inherit; font-size: 20px; font-weight: 600; line-height: 1; cursor: pointer;
   }
-  button:focus-visible { outline: 3px solid var(--w-fg, #111827); outline-offset: 2px; }
+  .refresh:hover { text-shadow: 0 0 14px var(--l); }
+  button:focus-visible { outline: 2px solid var(--w-fg, #e9eefb); outline-offset: 2px; }
   @media (prefers-reduced-motion: no-preference) {
-    .plate[data-lamp='wait'] .lamp { animation: breathe 2.4s ease-in-out infinite; }
-    @keyframes breathe { 50% { filter: brightness(0.8) saturate(0.8); } }
+    .plate:not([data-lamp='fail'], [data-lamp='idle']) .lamp { animation: breathe 3.4s ease-in-out infinite; }
+    @keyframes breathe { 50% { filter: brightness(0.72) saturate(0.9); } }
   }
 `;
 
@@ -109,6 +116,7 @@ export const defineFeedLamp = () =>
   defineWidget(
     'feed-lamp',
     ({ props, emit }) => {
+      useFonts(['barlow', 'barlow-semi-condensed']);
       const chosen = signal<number | null>(null);
       const reading = signal<Reading>({
         lamp: 'idle',
@@ -296,18 +304,18 @@ export const defineFeedLamp = () =>
 
       return div(
         { class: 'plate', 'data-lamp': lampOf },
-        button({ type: 'button', class: 'refresh', 'aria-label': 'Refresh', onclick: reload }, '↻'),
-        div(
-          { class: 'body', id: 'panel', role: 'tabpanel' },
-          div({ class: 'lamp', role: 'img', 'aria-label': lampLabel }),
-          div(div({ class: 'state', role: 'status' }, stateText), div({ class: 'meta' }, noteText)),
-        ),
         () =>
           samples().length > 0 &&
           div(
             { class: 'tabs', role: 'tablist', 'aria-label': 'Feed', onkeydown: steer },
             samples().map(tab),
           ),
+        div(
+          { class: 'body', id: 'panel', role: 'tabpanel' },
+          div({ class: 'lamp', role: 'img', 'aria-label': lampLabel }),
+          div(div({ class: 'state', role: 'status' }, stateText), div({ class: 'meta' }, noteText)),
+        ),
+        button({ type: 'button', class: 'refresh', 'aria-label': 'Refresh', onclick: reload }, '↻'),
       );
     },
     {

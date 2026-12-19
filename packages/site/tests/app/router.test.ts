@@ -2,6 +2,7 @@ import { mount } from 'ecmact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createSiteRouter, siteRoutes } from '@site/app/router';
 import { docs } from '@site/content/docs/index';
+import { holdFrames } from '@tests/helpers';
 
 beforeEach(() => {
   vi.stubEnv('BASE_URL', '/ecmact/');
@@ -23,7 +24,7 @@ const open = (path: string) => {
 describe('createSiteRouter', () => {
   it('shows the home page', () => {
     const { router, outlet } = open('/ecmact/');
-    expect(outlet.querySelector('.hero')).not.toBeNull();
+    expect(outlet.querySelector('.cast')).not.toBeNull();
     router.dispose();
   });
 
@@ -36,6 +37,15 @@ describe('createSiteRouter', () => {
   it('shows the widget gallery', () => {
     const { router, outlet } = open('/ecmact/widgets');
     expect(outlet.querySelector('h1')?.textContent).toBe('Widgets');
+    router.dispose();
+  });
+
+  it('shows the starter page at /starter-preview, in the page of the site (L05)', () => {
+    const asked = holdFrames();
+    const { router, outlet } = open('/ecmact/starter-preview');
+    expect(outlet.querySelector('h1')?.textContent).toBe('Starter');
+    expect(asked.mock.calls).toEqual([['/ecmact/starter/']]);
+    asked.mockRestore();
     router.dispose();
   });
 

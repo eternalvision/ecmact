@@ -5,7 +5,13 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig([
-  globalIgnores(['**/dist', '**/coverage', 'packages/*/template']),
+  globalIgnores([
+    '**/dist',
+    '**/coverage',
+    'packages/*/template',
+    '.claude/worktrees',
+    '.shuriken',
+  ]),
   js.configs.recommended,
   tseslint.configs.strict,
   tseslint.configs.stylistic,
@@ -99,6 +105,17 @@ export default defineConfig([
         KeyboardEvent: 'readonly',
         setTimeout: 'readonly',
         DOMException: 'readonly',
+        fetch: 'readonly',
+        AbortSignal: 'readonly',
+        Buffer: 'readonly',
+        performance: 'readonly',
+        PerformanceObserver: 'readonly',
+        requestAnimationFrame: 'readonly',
+        innerHeight: 'readonly',
+        scrollTo: 'readonly',
+        Image: 'readonly',
+        matchMedia: 'readonly',
+        location: 'readonly',
       },
     },
     rules: { '@typescript-eslint/no-empty-function': 'off' },

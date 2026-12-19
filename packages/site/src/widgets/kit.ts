@@ -1,3 +1,5 @@
+import { widgetFonts, type FontFamily } from '@site/widgets/fonts';
+
 /**
  * What every widget stylesheet starts with: the page around the widget cannot restyle the host through inheritance
  * (`all: initial` leaves `direction` alone, so right-to-left pages still mirror the widget), and the `hidden`
@@ -148,4 +150,177 @@ export const announcer = (target: { value: string }) => {
     }, announceGapMs);
   };
   return { say, stop };
+};
+
+/** The prefix of every family name that the widgets register, so that a family never meets a font of the host page. */
+export const fontPrefix = 'ecmact-w-';
+
+/**
+ * The address of the script that holds the widgets, read when the bundle starts: `document.currentScript` is set
+ * only while a classic script runs. An empty text means that the widgets were not started by a script element (a
+ * module, or a test), and then no font is registered and every look stays in its system stack.
+ */
+const bundleAddress =
+  document.currentScript instanceof HTMLScriptElement ? document.currentScript.src : '';
+
+/**
+ * Names the family of a look for a stylesheet.
+ *
+ * @param key - The key of the family in the manifest, such as `newsreader`.
+ * @returns The family name with the prefix of the project.
+ */
+export const fontFamily = (key: string) => `${fontPrefix}${key}`;
+
+/**
+ * Makes the address of a font file, beside the bundle in `fonts/`. This is the one place in the widgets that builds
+ * a font address (D108, V06), and the one place that decides where it may point: only a plain `.woff2` name, and
+ * only on the origin of the bundle, so no font is asked of another origin (F02).
+ *
+ * @param file - The name of the file.
+ * @returns The address, or `undefined` when the bundle has none or the name is not a plain file name.
+ */
+export const fontAddress = (file: string) => {
+  if (bundleAddress === '' || !/^[a-z0-9-]+\.woff2$/.test(file)) return undefined;
+  try {
+    const url = new URL(`fonts/${file}`, bundleAddress);
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
+/** The families that the page has been given already. */
+const registered = new Set<string>();
+
+/**
+ * Gives the page the fonts of a look. A rule inside a Shadow DOM loads no font, so each file is registered with the
+ * document under a family name with the prefix; the browser downloads a file only when text in that family is drawn
+ * and, by `unicode-range`, only the subsets the text needs. A family is registered once, however many widgets use
+ * it. While a font loads, when it fails, and when the policy of the host forbids it, the stack of the look draws the
+ * text, and nothing is thrown.
+ *
+ * @param keys - The keys of the families that the widget uses.
+ * @param families - The manifest; the committed one unless a test gives its own.
+ */
+export const useFonts = (keys: string[], families: Record<string, FontFamily> = widgetFonts) => {
+  if (typeof FontFace === 'undefined' || !('fonts' in document)) return;
+  keys.forEach((key) => {
+    const family = families[key];
+    if (!family || registered.has(key)) return;
+    registered.add(key);
+    family.files.forEach((font) => {
+      try {
+        const address = fontAddress(font.file);
+        if (address === undefined) return;
+        document.fonts.add(
+          new FontFace(fontFamily(key), `url("${address}")`, {
+            weight: font.weight,
+            style: font.style,
+            ...(font.stretch === undefined ? {} : { stretch: font.stretch }),
+            unicodeRange: font.range,
+            display: 'swap',
+          }),
+        );
+      } catch {
+        // The look stays in its system stack.
+      }
+    });
+  });
+};
+
+/**
+ * Checks an address that a visitor of the host page gave in an attribute. Only an `https:` address and a path of the
+ * host are used; `javascript:`, `data:`, plain `http:`, a protocol-relative address (two slashes or a slash and a backslash at the start), a path with
+ * a control character and anything that does not parse are dropped (N04, US4.5 AC-04).
+ *
+ * @param value - The attribute value.
+ * @returns The address to put in `href`, or `undefined` when it must not be used.
+ */
+export const safeHref = (value: string) => {
+  const text = value.trim();
+  // eslint-disable-next-line no-control-regex
+  if (/[\u0000-\u001f\u007f]/.test(text)) return undefined;
+  if (/^\/(?![/\\])/.test(text)) return text;
+  try {
+    const url = new URL(text);
+    return url.protocol === 'https:' && url.hostname !== '' ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
+/**
+ * Reads a list of records from an attribute that holds JSON. Items that are not plain objects are skipped.
+ *
+ * @param value - The attribute value.
+ * @returns The records, or `undefined` for an empty, malformed or non-array value, so that the widget can show its
+ * sample.
+ */
+export const readRecords = (value: string) => {
+  if (value.trim() === '') return undefined;
+  try {
+    const data: unknown = JSON.parse(value);
+    if (!Array.isArray(data)) return undefined;
+    return data.filter(
+      (item): item is Record<string, unknown> =>
+        typeof item === 'object' && item !== null && !Array.isArray(item),
+    );
+  } catch {
+    return undefined;
+  }
+};
+
+/** The description of an SVG element of a widget: its tag, its attributes and its children. */
+export type SvgSpec = [tag: string, attributes: Record<string, string>, children?: SvgSpec[]];
+
+/**
+ * Makes an SVG element from a description written in the source of the widget (never from text of the page). It
+ * builds the nodes one by one, because `tags` makes no SVG and a parser of markup (`innerHTML`) throws on a host page
+ * that enforces Trusted Types.
+ *
+ * @param spec - The description.
+ * @param root - Whether this is the outermost element, which is hidden from assistive technology.
+ * @returns A new element.
+ */
+export const svgIcon = (spec: SvgSpec, root = true): SVGElement => {
+  const [tag, attributes, children = []] = spec;
+  const element = document.createElementNS(svgNamespace, tag) as SVGElement;
+  Object.entries(attributes).forEach(([name, value]) => element.setAttribute(name, value));
+  children.forEach((child) => element.append(svgIcon(child, false)));
+  if (root) element.setAttribute('aria-hidden', 'true');
+  return element;
+};
+
+/** The namespace that gives an element the meaning of SVG. */
+const svgNamespace = 'http://www.w3.org/2000/svg';
+
+/** The elements that `svg` refuses: each can run a script or load something by address. */
+const unsafeSvg = /^(script|foreignobject|use|image|a|style|animate|set)$/i;
+
+/**
+ * Makes an SVG element, which `tags` cannot make: an element made without the namespace of SVG is drawn as nothing.
+ * Every value is set as an attribute, so nothing here is read as markup; and for the widgets' sake it refuses what
+ * could run or load something: the elements `script`, `foreignObject`, `use`, `image`, `a`, `style`, `animate` and
+ * `set`, and the attributes that start with `on` or are `href` or `xlink:href`.
+ *
+ * @param name - The element name, such as `path`.
+ * @param attributes - Its attributes.
+ * @param children - Its children.
+ * @returns The element.
+ * @throws {Error} For an element or an attribute that is refused.
+ */
+export const svg = (
+  name: string,
+  attributes: Record<string, string> = {},
+  ...children: Element[]
+) => {
+  if (unsafeSvg.test(name)) throw new Error(`svg: the element ${name} is refused`);
+  const element = document.createElementNS(svgNamespace, name);
+  Object.entries(attributes).forEach(([key, value]) => {
+    if (/^(on|href$|xlink:href$)/i.test(key))
+      throw new Error(`svg: the attribute ${key} is refused`);
+    element.setAttribute(key, value);
+  });
+  element.append(...children);
+  return element;
 };

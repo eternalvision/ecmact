@@ -41,7 +41,7 @@ const watchOverflow = (wrap: HTMLElement, labelledBy?: string) => {
    */
   const update = () => {
     if (!wrap.isConnected) {
-      observer.disconnect();
+      observer?.disconnect();
     } else if (wrap.scrollWidth > wrap.clientWidth) {
       wrap.setAttribute('tabindex', '0');
       wrap.setAttribute('role', 'region');
@@ -53,9 +53,14 @@ const watchOverflow = (wrap: HTMLElement, labelledBy?: string) => {
       });
     }
   };
-  const observer = new ResizeObserver(update);
-  observer.observe(wrap);
-  observer.observe(wrap.firstElementChild as Element);
+  const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(update) : undefined;
+  if (observer) {
+    observer.observe(wrap);
+    observer.observe(wrap.firstElementChild as Element);
+  } else {
+    // Without observers the table is judged once, when it is in place.
+    requestAnimationFrame(update);
+  }
 };
 
 /**
@@ -82,9 +87,10 @@ export const renderTable = (block: TableBlock, labelledBy?: string) => {
  * empty `span` for each of its aliases, so that an old link still lands on it. Demos that do not exist are left out.
  *
  * @param blocks - The blocks.
+ * @param here - The path of the guide that the blocks belong to, so that its code does not link to itself.
  * @returns The nodes and the headings.
  */
-export const renderBlocks = (blocks: Block[]): Rendered => {
+export const renderBlocks = (blocks: Block[], here?: string): Rendered => {
   const headings: Heading[] = [];
   const headingBlocks = blocks.filter(
     (block): block is HeadingBlock => block.type === 'h2' || block.type === 'h3',
@@ -129,7 +135,12 @@ export const renderBlocks = (blocks: Block[]): Rendered => {
       case 'ol':
         return tags[block.type](block.items.map((item) => li(parseInline(item))));
       case 'code':
-        return CodeBlock({ code: block.code, language: block.language, title: block.title });
+        return CodeBlock({
+          code: block.code,
+          language: block.language,
+          title: block.title,
+          here,
+        });
       case 'demo': {
         const demo = findDemo(block.id);
         return demo && DemoFrame(demo);

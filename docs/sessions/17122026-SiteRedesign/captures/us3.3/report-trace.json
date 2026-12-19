@@ -1,0 +1,474 @@
+{
+  "trace": {
+    "1280 shader": [
+      {
+        "hold": {
+          "frames": 304,
+          "over20": 0,
+          "p95": 16.799999999999955,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "scroll": {
+          "frames": 900,
+          "over20": 0.0011111111111111111,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "shift": 0.0109375,
+        "draws": 873
+      },
+      {
+        "hold": {
+          "frames": 303,
+          "over20": 0,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "scroll": {
+          "frames": 902,
+          "over20": 0,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "shift": 0.0109375,
+        "draws": 878
+      },
+      {
+        "hold": {
+          "frames": 303,
+          "over20": 0.0033003300330033004,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "scroll": {
+          "frames": 901,
+          "over20": 0,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "shift": 0.0109375,
+        "draws": 875
+      },
+      {
+        "hold": {
+          "frames": 304,
+          "over20": 0,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "scroll": {
+          "frames": 902,
+          "over20": 0,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "shift": 0.0109375,
+        "draws": 873
+      },
+      {
+        "hold": {
+          "frames": 304,
+          "over20": 0,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "scroll": {
+          "frames": 902,
+          "over20": 0,
+          "p95": 16.799999999999272,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "shift": 0.0109375,
+        "draws": 878
+      }
+    ],
+    "1280 css": [
+      {
+        "hold": {
+          "frames": 301,
+          "over20": 0,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "scroll": {
+          "frames": 901,
+          "over20": 0,
+          "p95": 16.799999999999272,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "shift": 0.0109375,
+        "draws": 0
+      },
+      {
+        "hold": {
+          "frames": 301,
+          "over20": 0,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "scroll": {
+          "frames": 901,
+          "over20": 0,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "shift": 0.0109375,
+        "draws": 0
+      },
+      {
+        "hold": {
+          "frames": 301,
+          "over20": 0,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "scroll": {
+          "frames": 902,
+          "over20": 0,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "shift": 0.0109375,
+        "draws": 0
+      },
+      {
+        "hold": {
+          "frames": 301,
+          "over20": 0,
+          "p95": 16.700000000000273,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "scroll": {
+          "frames": 902,
+          "over20": 0,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "shift": 0.0109375,
+        "draws": 0
+      },
+      {
+        "hold": {
+          "frames": 301,
+          "over20": 0,
+          "p95": 16.799999999999727,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "scroll": {
+          "frames": 902,
+          "over20": 0,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "shift": 0.0109375,
+        "draws": 0
+      }
+    ],
+    "360-cpu4 shader": [
+      {
+        "hold": {
+          "frames": 303,
+          "over20": 0,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "scroll": {
+          "frames": 901,
+          "over20": 0,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "shift": 0.018421052631578946,
+        "draws": 815
+      },
+      {
+        "hold": {
+          "frames": 303,
+          "over20": 0,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "scroll": {
+          "frames": 903,
+          "over20": 0,
+          "p95": 16.799999999999272,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "shift": 0.018421052631578946,
+        "draws": 817
+      },
+      {
+        "hold": {
+          "frames": 303,
+          "over20": 0,
+          "p95": 16.799999999999272,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "scroll": {
+          "frames": 903,
+          "over20": 0,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "shift": 0.018421052631578946,
+        "draws": 817
+      },
+      {
+        "hold": {
+          "frames": 303,
+          "over20": 0,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "scroll": {
+          "frames": 900,
+          "over20": 0.0044444444444444444,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "shift": 0.018421052631578946,
+        "draws": 814
+      },
+      {
+        "hold": {
+          "frames": 303,
+          "over20": 0,
+          "p95": 16.799999999999727,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "scroll": {
+          "frames": 902,
+          "over20": 0,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "shift": 0.018421052631578946,
+        "draws": 813
+      }
+    ],
+    "360-cpu4 css": [
+      {
+        "hold": {
+          "frames": 302,
+          "over20": 0,
+          "p95": 16.799999999999727,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "scroll": {
+          "frames": 902,
+          "over20": 0,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "shift": 0.018421052631578946,
+        "draws": 0
+      },
+      {
+        "hold": {
+          "frames": 303,
+          "over20": 0,
+          "p95": 16.700000000000273,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "scroll": {
+          "frames": 901,
+          "over20": 0,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "shift": 0.018421052631578946,
+        "draws": 0
+      },
+      {
+        "hold": {
+          "frames": 302,
+          "over20": 0,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "scroll": {
+          "frames": 903,
+          "over20": 0,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "shift": 0.018421052631578946,
+        "draws": 0
+      },
+      {
+        "hold": {
+          "frames": 302,
+          "over20": 0,
+          "p95": 16.799999999999727,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "scroll": {
+          "frames": 902,
+          "over20": 0,
+          "p95": 16.799999999999272,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "shift": 0.018421052631578946,
+        "draws": 0
+      },
+      {
+        "hold": {
+          "frames": 302,
+          "over20": 0,
+          "p95": 16.799999999999955,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "scroll": {
+          "frames": 902,
+          "over20": 0,
+          "p95": 16.700000000000728,
+          "longTasks": 0,
+          "longest": 0
+        },
+        "shift": 0.018421052631578946,
+        "draws": 0
+      }
+    ]
+  },
+  "results": [
+    {
+      "name": "trace 1280 shader run 0: the shader is on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trace 1280 shader run 1: the shader is on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trace 1280 shader run 2: the shader is on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trace 1280 shader run 3: the shader is on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trace 1280 shader run 4: the shader is on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trace 1280 css run 0: the shader is off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trace 1280 css run 1: the shader is off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trace 1280 css run 2: the shader is off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trace 1280 css run 3: the shader is off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trace 1280 css run 4: the shader is off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trace 360-cpu4 shader run 0: the shader is on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trace 360-cpu4 shader run 1: the shader is on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trace 360-cpu4 shader run 2: the shader is on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trace 360-cpu4 shader run 3: the shader is on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trace 360-cpu4 shader run 4: the shader is on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trace 360-cpu4 css run 0: the shader is off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trace 360-cpu4 css run 1: the shader is off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trace 360-cpu4 css run 2: the shader is off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trace 360-cpu4 css run 3: the shader is off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trace 360-cpu4 css run 4: the shader is off",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

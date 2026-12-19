@@ -226,6 +226,32 @@ For documentation-only changes, check formatting, links and the accuracy of the 
 - Include browser reproduction steps for DOM, focus, form and Shadow DOM issues; DOM emulators do not cover every browser behavior.
 - Do not include generated build output, credentials or unrelated formatting changes.
 
+## Fonts
+
+The site is set in Geist and Geist Mono (SIL Open Font License 1.1, copyright The Geist Project Authors). The files are the `latin` and `cyrillic` woff2 subsets that Google Fonts serves (Geist 1.800 from `gstatic` `geist/v5`, Geist Mono 1.701 from `geistmono/v6`, one variable `wght` file each), committed once in `packages/site/public/fonts/` with `OFL.txt`; `site.css` declares them with the same `unicode-range`. Nothing is fetched at build time or at run time, and no page asks another origin for a font or a stylesheet (a unit test scans `index.html` and `site.css`). The arrows `←` and `→` are outside the `latin` range and are drawn by the system stack. Do not rename or edit a font file; for each family you add, put its licence file (`OFL-<family>.txt`) beside its files.
+
+The widget looks use twenty-three more families (SIL Open Font License 1.1; Alfa Slab One, Josefin Sans and Marcellus have a Reserved Font Name, so their files are used as served). They are committed once in `packages/site/widget-public/fonts/` with the licence of each (`OFL-<key>.txt`), made by `scripts/widget-fonts.mjs` (D117), copied beside the widgets bundle at build time, and registered with the document by `widgets/kit.ts` under the family name `ecmact-w-<key>`.
+
+## The site design
+
+The site is the redesign of December 2026 (specification and plan in `docs/plans/2026-12-17-site-redesign-*.md`, sheets and records in `docs/sessions/17122026-SiteRedesign/`).
+
+### Tokens and themes
+
+Every colour that a page or a component of the site uses is a custom property declared once in `packages/site/src/styles/site.css` (`--ink`, `--panel`, `--line`, `--text`, `--muted`, `--bronze`, `--bronze-hot`, `--hot-text`, `--focus`, `--patina`, the `--tok-*` colours of code, the `--cast-*` lights). A component never writes a colour of its own; the exceptions are the drawings of the fan cards in `styles/fanArt.css`, which hold the palettes of the widgets they show (D123), and the widgets, which carry their own looks. Radii and sizes are written where they are used. The dark set is the base; the light set follows `prefers-color-scheme` and is forced by `data-theme` on the root (the choice is kept in `localStorage` under `ecmact-site-theme`). The code card, the cast panel, the home header over it and the stage of an example stay dark in both themes. Text keeps 4.5:1 against what is behind it in both themes (a word of the reveal that is not lit: 3:1) and a focus mark keeps 3:1; `closing.mjs` (below) measures both.
+
+### Motion
+
+The pages are calm: no animation besides the short transitions of the controls (M06), the examples and the widgets themselves. All the motion of the home page lives in `src/lib/motion.ts`: the reveal, the fan, the card, the fades and the shader of the cast panel with the CSS lights as the fallback. `src/lib/gl.ts` is only the seam that opens the WebGL context. The module reads `prefers-reduced-motion` and the pause control (`ecmact-site-motion`); without WebGL, without observers or with reduced motion every page is complete and nothing moves. Nothing may flash more than three times a second. Do not add a motion library, and do not start motion in a guide, the gallery, the examples, the starter preview, the not-found page or the starter dialog; the tests of the calm views fail if you do.
+
+### Widgets
+
+A widget of the gallery is one file in `packages/site/src/widgets/`, named by its tag, built with `kit.ts` and listed in `content/widgets.ts` (tag, attributes, events, custom properties, host page). Its custom properties start with `--w-`. Its source holds no address and no `url(`: the origins of the network widgets live in `net.ts` only, links go through `safeHref` of `kit.ts` (`project-card` keeps a stricter one of its own), SVG through `svgIcon`, and a live widget shows a sample, marked as one, while the service is out of reach. The one bundle of all the widgets stays under 80 kB gzip (D115); `npm run size` says where it is. Fonts of a look are woff2 files in `widget-public/fonts/`, made by `scripts/widget-fonts.mjs`, never fetched at run time.
+
+### The closing check
+
+Before a change to a page or to the styles lands, run `npm run build --workspace packages/site` and `node docs/sessions/17122026-SiteRedesign/build/closing.mjs`. It reports text contrast, focus marks, requests to other origins, sideways scroll at 360 and 640 px, running animations on the calm pages and the pages with the motion broken, for every route in both languages and both themes.
+
 ## Writing the documentation
 
 The guides of the site (`packages/site/src/content/docs/`, English and `ru/`) follow these rules. The research behind them, with the approved samples and the inventory, is in `docs/sessions/06122026-DocsVoice/index.html`; the decision is D84. A page that follows the rules is listed in `rewritten` in `packages/site/tests/content/translation.ts`, and its test then also checks the banned patterns, the length of the summary and the callouts.

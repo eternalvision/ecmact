@@ -1,0 +1,116 @@
+{
+  "W01": ["W01-first-screen-light-1280.png", "W01-first-screen-dark-1280.png"],
+  "W02": [
+    "W02-reveal-light-1280.png",
+    "W02-reveal-light-360.png",
+    "W02-reveal-dark-1280.png",
+    "W02-reveal-dark-360.png"
+  ],
+  "W03": [
+    "W03-fan-light-1280.png",
+    "W03-fan-light-360.png",
+    "W03-fan-dark-1280.png",
+    "W03-fan-dark-360.png"
+  ],
+  "W15": [
+    "W15-closing-light-1280.png",
+    "W15-closing-light-360.png",
+    "W15-closing-dark-1280.png",
+    "W15-closing-dark-360.png"
+  ],
+  "W13": [
+    "W13-home-full-light-1280.png",
+    "W13-first-screen-light-360.png",
+    "W13-home-full-light-360.png",
+    "W13-home-full-dark-1280.png",
+    "W13-first-screen-dark-360.png",
+    "W13-home-full-dark-360.png"
+  ],
+  "W05": [
+    "W05-controls-first-screen-light-1280.png",
+    "W05-code-card-light-1280.png",
+    "W05-code-card-light-360.png",
+    "W05-controls-first-screen-dark-1280.png",
+    "W05-code-card-dark-1280.png",
+    "W05-code-card-dark-360.png"
+  ],
+  "W12": ["W12-header-mark-light-1280.png", "W12-header-mark-dark-1280.png"],
+  "W16": [
+    "W16-home-ru-first-screen-light-1280.png",
+    "W16-home-ru-full-light-1280.png",
+    "W16-home-ru-first-screen-light-360.png",
+    "W16-home-ru-full-light-360.png",
+    "W16-home-ru-first-screen-dark-1280.png",
+    "W16-home-ru-full-dark-1280.png",
+    "W16-home-ru-first-screen-dark-360.png",
+    "W16-home-ru-full-dark-360.png"
+  ],
+  "W04": [
+    "W04-guide-light-1280.png",
+    "W04-guide-light-360.png",
+    "W04-guide-dark-1280.png",
+    "W04-guide-dark-360.png"
+  ],
+  "W08": [
+    "W08-footer-light-1280.png",
+    "W08-footer-light-360.png",
+    "W08-footer-dark-1280.png",
+    "W08-footer-dark-360.png"
+  ],
+  "W07": [
+    "W07-guide-header-light-1280.png",
+    "W07-not-found-light-1280.png",
+    "W07-home-menu-open-light-360.png",
+    "W07-guide-header-light-360.png",
+    "W07-not-found-light-360.png",
+    "W07-guide-header-dark-1280.png",
+    "W07-not-found-dark-1280.png",
+    "W07-home-menu-open-dark-360.png",
+    "W07-guide-header-dark-360.png",
+    "W07-not-found-dark-360.png"
+  ],
+  "W09": [
+    "W09-gallery-light-1280.png",
+    "W09-frame-light-1280.png",
+    "W09-gallery-light-360.png",
+    "W09-frame-light-360.png",
+    "W09-gallery-dark-1280.png",
+    "W09-frame-dark-1280.png",
+    "W09-gallery-dark-360.png",
+    "W09-frame-dark-360.png"
+  ],
+  "W10": [
+    "W10-gallery-light-1280.png",
+    "W10-embed-light-1280.png",
+    "W10-reference-light-1280.png",
+    "W10-gallery-light-360.png",
+    "W10-embed-light-360.png",
+    "W10-reference-light-360.png",
+    "W10-gallery-dark-1280.png",
+    "W10-embed-dark-1280.png",
+    "W10-reference-dark-1280.png",
+    "W10-gallery-dark-360.png",
+    "W10-embed-dark-360.png",
+    "W10-reference-dark-360.png"
+  ],
+  "W14": [
+    "W14-dialog-light-1280.png",
+    "W14-route-light-1280.png",
+    "W14-dialog-light-360.png",
+    "W14-route-light-360.png",
+    "W14-dialog-dark-1280.png",
+    "W14-route-dark-1280.png",
+    "W14-dialog-dark-360.png",
+    "W14-route-dark-360.png"
+  ],
+  "W17": [
+    "W17-focus-light-1280.png",
+    "W17-focus-light-360.png",
+    "W17-focus-dark-1280.png",
+    "W17-focus-dark-360.png"
+  ],
+  "W06": [
+    "the theme pairs: every capture above exists in light and dark (W01, W04, W09, W10, W14)"
+  ],
+  "W11": ["captures/us5.2/ (the generated starter, taken from the template in US5.2)"]
+}

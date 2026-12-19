@@ -1,0 +1,784 @@
+{
+  "edge chromium dark 1280 shader": {
+    "faded": 3.7222222222222285,
+    "hard": 37.333333333333336,
+    "tilts": [1, 0.75, 0.5, 0.25, 0, 0]
+  },
+  "edge chromium dark 1280 css": {
+    "faded": 0.5555555555555554,
+    "hard": 2.666666666666666,
+    "tilts": [1, 0.75, 0.5, 0.25, 0, 0]
+  },
+  "edge chromium dark 360 shader": {
+    "faded": 3.6111111111111143,
+    "hard": 38.27777777777778,
+    "tilts": [1, 0.75, 0.5, 0.25, 0, 0]
+  },
+  "edge chromium dark 360 css": {
+    "faded": 0.6666666666666643,
+    "hard": 2.666666666666666,
+    "tilts": [1, 0.75, 0.5, 0.25, 0, 0]
+  },
+  "edge chromium light 1280 shader": {
+    "faded": 4.166666666666671,
+    "hard": 192.33333333333331,
+    "tilts": [1, 0.75, 0.5, 0.25, 0, 0]
+  },
+  "edge chromium light 1280 css": {
+    "faded": 2.444444444444457,
+    "hard": 232.33333333333331,
+    "tilts": [1, 0.75, 0.5, 0.25, 0, 0]
+  },
+  "edge chromium light 360 shader": {
+    "faded": 4.277777777777786,
+    "hard": 191.38888888888889,
+    "tilts": [1, 0.75, 0.5, 0.25, 0, 0]
+  },
+  "edge chromium light 360 css": {
+    "faded": 2.3888888888888857,
+    "hard": 232.33333333333331,
+    "tilts": [1, 0.75, 0.5, 0.25, 0, 0]
+  },
+  "edge firefox dark 1280 shader": {
+    "faded": 2.8333333333333215,
+    "hard": 38,
+    "tilts": [1, 0.75, 0.5, 0.25, 0, 0]
+  },
+  "edge firefox dark 1280 css": {
+    "faded": 0.6666666666666679,
+    "hard": 2.666666666666666,
+    "tilts": [1, 0.75, 0.5, 0.25, 0, 0]
+  },
+  "edge firefox dark 360 shader": {
+    "faded": 3,
+    "hard": 38.833333333333336,
+    "tilts": [1, 0.75, 0.5, 0.25, 0, 0]
+  },
+  "edge firefox dark 360 css": {
+    "faded": 0.6111111111111107,
+    "hard": 2.666666666666666,
+    "tilts": [1, 0.75, 0.5, 0.25, 0, 0]
+  },
+  "edge firefox light 1280 shader": {
+    "faded": 4.5,
+    "hard": 191.66666666666666,
+    "tilts": [1, 0.75, 0.5, 0.25, 0, 0]
+  },
+  "edge firefox light 1280 css": {
+    "faded": 3,
+    "hard": 232.33333333333331,
+    "tilts": [1, 0.75, 0.5, 0.25, 0, 0]
+  },
+  "edge firefox light 360 shader": {
+    "faded": 4.7777777777777715,
+    "hard": 190.83333333333331,
+    "tilts": [1, 0.75, 0.5, 0.25, 0, 0]
+  },
+  "edge firefox light 360 css": {
+    "faded": 3,
+    "hard": 232.33333333333331,
+    "tilts": [1, 0.75, 0.5, 0.25, 0, 0]
+  },
+  "edge webkit dark 1280 shader": {
+    "faded": 2.8333333333333215,
+    "hard": 38,
+    "tilts": [1, 0.75, 0.5, 0.25, 0, 0]
+  },
+  "edge webkit dark 1280 css": {
+    "faded": 0.9444444444444446,
+    "hard": 2.666666666666666,
+    "tilts": [1, 0.75, 0.5, 0.25, 0, 0]
+  },
+  "edge webkit dark 360 shader": {
+    "faded": 3,
+    "hard": 38.833333333333336,
+    "tilts": [1, 0.75, 0.5, 0.25, 0, 0]
+  },
+  "edge webkit dark 360 css": {
+    "faded": 1.1666666666666679,
+    "hard": 2.666666666666666,
+    "tilts": [1, 0.75, 0.5, 0.25, 0, 0]
+  },
+  "edge webkit light 1280 shader": {
+    "faded": 4.055555555555557,
+    "hard": 191.66666666666666,
+    "tilts": [1, 0.75, 0.5, 0.25, 0, 0]
+  },
+  "edge webkit light 1280 css": {
+    "faded": 4.055555555555571,
+    "hard": 232.33333333333331,
+    "tilts": [1, 0.75, 0.5, 0.25, 0, 0]
+  },
+  "edge webkit light 360 shader": {
+    "faded": 4,
+    "hard": 190.83333333333331,
+    "tilts": [1, 0.75, 0.5, 0.25, 0, 0]
+  },
+  "edge webkit light 360 css": {
+    "faded": 3.9444444444444287,
+    "hard": 232.33333333333331,
+    "tilts": [1, 0.75, 0.5, 0.25, 0, 0]
+  },
+  "results": [
+    {
+      "name": "chromium dark 1280 shader has-gl is true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium dark 1280 shader tilt 1 0.75 0.5 0.25 0 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium dark 1280 shader the card leans at the top and stands at the end (height ratio 0.888 then 0.999)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium dark 1280 shader no edge: the largest step between rows is 3.72 (without the fade 37.33)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium dark 1280 shader no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium dark 1280 css has-gl is false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium dark 1280 css tilt 1 0.75 0.5 0.25 0 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium dark 1280 css the card leans at the top and stands at the end (height ratio 0.888 then 0.999)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium dark 1280 css no edge: the largest step between rows is 0.56 (without the fade 2.67)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium dark 1280 css no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium dark 1280 reduced the card is upright",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium dark 360 shader has-gl is true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium dark 360 shader tilt 1 0.75 0.5 0.25 0 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium dark 360 shader the card is flat on a narrow screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium dark 360 shader no edge: the largest step between rows is 3.61 (without the fade 38.28)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium dark 360 shader no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium dark 360 css has-gl is false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium dark 360 css tilt 1 0.75 0.5 0.25 0 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium dark 360 css the card is flat on a narrow screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium dark 360 css no edge: the largest step between rows is 0.67 (without the fade 2.67)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium dark 360 css no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium dark 360 reduced the card is upright",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium light 1280 shader has-gl is true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium light 1280 shader tilt 1 0.75 0.5 0.25 0 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium light 1280 shader the card leans at the top and stands at the end (height ratio 0.888 then 0.999)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium light 1280 shader no edge: the largest step between rows is 4.17 (without the fade 192.33)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium light 1280 shader no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium light 1280 css has-gl is false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium light 1280 css tilt 1 0.75 0.5 0.25 0 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium light 1280 css the card leans at the top and stands at the end (height ratio 0.888 then 0.999)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium light 1280 css no edge: the largest step between rows is 2.44 (without the fade 232.33)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium light 1280 css no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium light 1280 reduced the card is upright",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium light 360 shader has-gl is true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium light 360 shader tilt 1 0.75 0.5 0.25 0 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium light 360 shader the card is flat on a narrow screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium light 360 shader no edge: the largest step between rows is 4.28 (without the fade 191.39)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium light 360 shader no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium light 360 css has-gl is false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium light 360 css tilt 1 0.75 0.5 0.25 0 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium light 360 css the card is flat on a narrow screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium light 360 css no edge: the largest step between rows is 2.39 (without the fade 232.33)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium light 360 css no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium light 360 reduced the card is upright",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox dark 1280 shader has-gl is true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox dark 1280 shader tilt 1 0.75 0.5 0.25 0 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox dark 1280 shader the card leans at the top and stands at the end (height ratio 0.888 then 1.000)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox dark 1280 shader no edge: the largest step between rows is 2.83 (without the fade 38.00)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox dark 1280 shader no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox dark 1280 css has-gl is false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox dark 1280 css tilt 1 0.75 0.5 0.25 0 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox dark 1280 css the card leans at the top and stands at the end (height ratio 0.888 then 1.000)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox dark 1280 css no edge: the largest step between rows is 0.67 (without the fade 2.67)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox dark 1280 css no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox dark 1280 reduced the card is upright",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox dark 360 shader has-gl is true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox dark 360 shader tilt 1 0.75 0.5 0.25 0 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox dark 360 shader the card is flat on a narrow screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox dark 360 shader no edge: the largest step between rows is 3.00 (without the fade 38.83)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox dark 360 shader no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox dark 360 css has-gl is false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox dark 360 css tilt 1 0.75 0.5 0.25 0 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox dark 360 css the card is flat on a narrow screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox dark 360 css no edge: the largest step between rows is 0.61 (without the fade 2.67)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox dark 360 css no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox dark 360 reduced the card is upright",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox light 1280 shader has-gl is true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox light 1280 shader tilt 1 0.75 0.5 0.25 0 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox light 1280 shader the card leans at the top and stands at the end (height ratio 0.888 then 1.000)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox light 1280 shader no edge: the largest step between rows is 4.50 (without the fade 191.67)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox light 1280 shader no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox light 1280 css has-gl is false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox light 1280 css tilt 1 0.75 0.5 0.25 0 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox light 1280 css the card leans at the top and stands at the end (height ratio 0.888 then 1.000)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox light 1280 css no edge: the largest step between rows is 3.00 (without the fade 232.33)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox light 1280 css no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox light 1280 reduced the card is upright",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox light 360 shader has-gl is true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox light 360 shader tilt 1 0.75 0.5 0.25 0 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox light 360 shader the card is flat on a narrow screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox light 360 shader no edge: the largest step between rows is 4.78 (without the fade 190.83)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox light 360 shader no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox light 360 css has-gl is false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox light 360 css tilt 1 0.75 0.5 0.25 0 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox light 360 css the card is flat on a narrow screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox light 360 css no edge: the largest step between rows is 3.00 (without the fade 232.33)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox light 360 css no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox light 360 reduced the card is upright",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit dark 1280 shader has-gl is true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit dark 1280 shader tilt 1 0.75 0.5 0.25 0 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit dark 1280 shader the card leans at the top and stands at the end (height ratio 0.888 then 0.999)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit dark 1280 shader no edge: the largest step between rows is 2.83 (without the fade 38.00)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit dark 1280 shader no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit dark 1280 css has-gl is false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit dark 1280 css tilt 1 0.75 0.5 0.25 0 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit dark 1280 css the card leans at the top and stands at the end (height ratio 0.888 then 0.999)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit dark 1280 css no edge: the largest step between rows is 0.94 (without the fade 2.67)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit dark 1280 css no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit dark 1280 reduced the card is upright",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit dark 360 shader has-gl is true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit dark 360 shader tilt 1 0.75 0.5 0.25 0 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit dark 360 shader the card is flat on a narrow screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit dark 360 shader no edge: the largest step between rows is 3.00 (without the fade 38.83)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit dark 360 shader no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit dark 360 css has-gl is false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit dark 360 css tilt 1 0.75 0.5 0.25 0 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit dark 360 css the card is flat on a narrow screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit dark 360 css no edge: the largest step between rows is 1.17 (without the fade 2.67)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit dark 360 css no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit dark 360 reduced the card is upright",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit light 1280 shader has-gl is true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit light 1280 shader tilt 1 0.75 0.5 0.25 0 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit light 1280 shader the card leans at the top and stands at the end (height ratio 0.888 then 0.999)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit light 1280 shader no edge: the largest step between rows is 4.06 (without the fade 191.67)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit light 1280 shader no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit light 1280 css has-gl is false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit light 1280 css tilt 1 0.75 0.5 0.25 0 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit light 1280 css the card leans at the top and stands at the end (height ratio 0.888 then 0.999)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit light 1280 css no edge: the largest step between rows is 4.06 (without the fade 232.33)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit light 1280 css no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit light 1280 reduced the card is upright",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit light 360 shader has-gl is true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit light 360 shader tilt 1 0.75 0.5 0.25 0 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit light 360 shader the card is flat on a narrow screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit light 360 shader no edge: the largest step between rows is 4.00 (without the fade 190.83)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit light 360 shader no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit light 360 css has-gl is false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit light 360 css tilt 1 0.75 0.5 0.25 0 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit light 360 css the card is flat on a narrow screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit light 360 css no edge: the largest step between rows is 3.94 (without the fade 232.33)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit light 360 css no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit light 360 reduced the card is upright",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

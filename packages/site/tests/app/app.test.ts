@@ -21,13 +21,36 @@ afterEach(async () => {
 });
 
 describe('start', () => {
+  it('starts the tooltips of the names in code, and stop removes them', () => {
+    Object.defineProperty(HTMLElement.prototype, 'showPopover', {
+      configurable: true,
+      value: () => undefined,
+    });
+    Object.defineProperty(HTMLElement.prototype, 'hidePopover', {
+      configurable: true,
+      value: () => undefined,
+    });
+    window.history.replaceState(null, '', '/ecmact/');
+    const target = document.createElement('div');
+    document.body.append(target);
+    const { stop } = start(target);
+    const link = target.querySelector('a.code-link') as HTMLElement;
+    expect(link).not.toBeNull();
+    link.dispatchEvent(new Event('focusin', { bubbles: true }));
+    expect(document.getElementById('code-tip')).not.toBeNull();
+    stop();
+    expect(document.getElementById('code-tip')).toBeNull();
+    Reflect.deleteProperty(HTMLElement.prototype, 'showPopover');
+    Reflect.deleteProperty(HTMLElement.prototype, 'hidePopover');
+  });
+
   it('mounts the header, the page and the footer into the light DOM', () => {
     window.history.replaceState(null, '', '/ecmact/');
     const target = document.createElement('div');
     document.body.append(target);
     const { stop } = start(target);
     expect(target.querySelector('header.site-header')).not.toBeNull();
-    expect(target.querySelector('router-outlet.outlet > main.home .hero')).not.toBeNull();
+    expect(target.querySelector('router-outlet.outlet > main.home .cast')).not.toBeNull();
     expect([...target.children].map((child) => child.localName)).toEqual([
       'header',
       'router-outlet',
@@ -35,6 +58,20 @@ describe('start', () => {
     ]);
     expect(target.querySelector('footer.site-footer')).not.toBeNull();
     expect(document.title).toContain('ECMact');
+    stop();
+  });
+
+  it('keeps the header first in the document on the home page, where it sits over the cast panel (C01)', async () => {
+    window.history.replaceState(null, '', '/ecmact/');
+    const target = document.createElement('div');
+    document.body.append(target);
+    const { router, stop } = start(target);
+    const header = target.querySelector('header.site-header')!;
+    expect(target.firstElementChild).toBe(header);
+    expect(header.getAttribute('data-home')).toBe('true');
+    expect(header.contains(target.querySelector('.cast'))).toBe(false);
+    await router.navigate('/docs/getting-started');
+    expect(header.getAttribute('data-home')).toBe('false');
     stop();
   });
 
@@ -180,7 +217,7 @@ describe('start and the language', () => {
     const target = document.createElement('div');
     document.body.append(target);
     const { stop } = start(target);
-    target.querySelector<HTMLButtonElement>('button.chip[aria-label^="Сменить язык"]')!.click();
+    target.querySelector<HTMLButtonElement>('button.ib[aria-label^="Сменить язык"]')!.click();
     expect(currentLocale()).toBe('en');
     expect(JSON.parse(localStorage.getItem('ecmact-site-locale')!).state).toEqual({ locale: 'en' });
     stop();
@@ -215,7 +252,7 @@ describe('start and the language', () => {
     const { target, stop } = await reload('/ecmact/');
     expect(document.documentElement.lang).toBe('en');
     target
-      .querySelector<HTMLButtonElement>('button.chip[aria-label^="Switch the language"]')!
+      .querySelector<HTMLButtonElement>('button.ib[aria-label^="Switch the language"]')!
       .click();
     expect(document.documentElement.lang).toBe('ru');
     expect(target.querySelector('.nav a')?.textContent).toBe('Документация');
@@ -230,7 +267,7 @@ describe('start and the language', () => {
     const { target, stop } = await reload('/ecmact/');
     expect(document.documentElement.lang).toBe('en');
     expect(target.querySelector('.nav a')?.textContent).toBe('Docs');
-    expect(target.querySelector('button.chip[aria-label^="Switch the language"]')).not.toBeNull();
+    expect(target.querySelector('button.ib[aria-label^="Switch the language"]')).not.toBeNull();
     stop();
   });
 

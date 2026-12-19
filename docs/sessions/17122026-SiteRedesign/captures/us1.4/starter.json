@@ -1,0 +1,82 @@
+{
+  "chromium dark-360-frame-scheme": {
+    "element": "dark",
+    "framedSeesDark": true
+  },
+  "chromium dark-360-refused-state": "failed",
+  "chromium dark-1280-frame-scheme": {
+    "element": "dark",
+    "framedSeesDark": true
+  },
+  "chromium dark-1280-refused-state": "failed",
+  "chromium light-360-frame-scheme": {
+    "element": "light",
+    "framedSeesDark": true
+  },
+  "chromium light-360-refused-state": "failed",
+  "chromium light-1280-frame-scheme": {
+    "element": "light",
+    "framedSeesDark": true
+  },
+  "chromium light-1280-refused-state": "failed",
+  "chromium dark-360 ru-head": {
+    "text": ["Стартер", "Открыть в новой вкладке", "Закрыть"],
+    "height": 93,
+    "overflow": 0
+  },
+  "chromium dark-1280 ru-head": {
+    "text": ["Стартер", "Открыть в новой вкладке", "Закрыть"],
+    "height": 60,
+    "overflow": 0
+  },
+  "chromium light-360 ru-head": {
+    "text": ["Стартер", "Открыть в новой вкладке", "Закрыть"],
+    "height": 93,
+    "overflow": 0
+  },
+  "chromium light-1280 ru-head": {
+    "text": ["Стартер", "Открыть в новой вкладке", "Закрыть"],
+    "height": 60,
+    "overflow": 0
+  },
+  "firefox dark-360-frame-scheme": {
+    "element": "dark",
+    "framedSeesDark": true
+  },
+  "firefox dark-360-refused-state": "failed",
+  "firefox dark-1280-frame-scheme": {
+    "element": "dark",
+    "framedSeesDark": true
+  },
+  "firefox dark-1280-refused-state": "failed",
+  "firefox light-360-frame-scheme": {
+    "element": "light",
+    "framedSeesDark": false
+  },
+  "firefox light-360-refused-state": "failed",
+  "firefox light-1280-frame-scheme": {
+    "element": "light",
+    "framedSeesDark": false
+  },
+  "firefox light-1280-refused-state": "failed",
+  "webkit dark-360-frame-scheme": {
+    "element": "dark",
+    "framedSeesDark": true
+  },
+  "webkit dark-360-refused-state": "failed",
+  "webkit dark-1280-frame-scheme": {
+    "element": "dark",
+    "framedSeesDark": true
+  },
+  "webkit dark-1280-refused-state": "failed",
+  "webkit light-360-frame-scheme": {
+    "element": "light",
+    "framedSeesDark": false
+  },
+  "webkit light-360-refused-state": "failed",
+  "webkit light-1280-frame-scheme": {
+    "element": "light",
+    "framedSeesDark": false
+  },
+  "webkit light-1280-refused-state": "failed"
+}

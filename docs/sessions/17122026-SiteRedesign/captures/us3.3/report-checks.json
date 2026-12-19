@@ -1,0 +1,720 @@
+{
+  "chromium 1280 has-gl": true,
+  "chromium 360 has-gl": true,
+  "firefox 1280 has-gl": true,
+  "firefox 360 has-gl": true,
+  "webkit 1280 has-gl": true,
+  "webkit 360 has-gl": true,
+  "results": [
+    {
+      "name": "chromium 1280 the program links and the canvas is shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1280 the canvas is behind the content, takes no pointer event and is hidden from assistive technology",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1280 the canvas is drawn at min(devicePixelRatio, 1.5)",
+      "ok": true,
+      "detail": "{\"width\":1252,\"client\":1252,\"ratio\":1}"
+    },
+    {
+      "name": "chromium 1280 a drawn frame is not empty",
+      "ok": true,
+      "detail": "{\"colours\":7238,\"range\":229.33333333333331}"
+    },
+    {
+      "name": "chromium 1280 two frames three seconds apart differ",
+      "ok": true,
+      "detail": "0.3228"
+    },
+    {
+      "name": "chromium 1280 the hit test finds every control",
+      "ok": true,
+      "detail": "[[\".site-header .nav > a\",true],[\".cast .pill.solid\",true],[\".cast .install button\",true],[\".cast button.pause\",true]]"
+    },
+    {
+      "name": "chromium 1280 the pointer reaches the shader",
+      "ok": true,
+      "detail": "hover 1.00, fine true"
+    },
+    {
+      "name": "chromium 1280 no frame while the panel is outside the window",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1280 drawing goes on when it comes back",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1280 paused: no further frame, the pointer changes nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1280 paused: the light is at its rest point",
+      "ok": true,
+      "detail": "[0.5,0.78]"
+    },
+    {
+      "name": "chromium 1280 released: drawing goes on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1280 no error and nothing logged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1280 reduced motion: one still frame",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "chromium 1280 reduced motion: drawn again when the panel changes its size",
+      "ok": true,
+      "detail": "1 to 2"
+    },
+    {
+      "name": "chromium 1280 reduced motion: the pointer draws nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1280 reduced motion: no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1280 no WebGL: the CSS lights show",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1280 no WebGL: no error and nothing logged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1280 context lost: the CSS lights show",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1280 context restored: the program is built again and the canvas shows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1280 context restored: drawing goes on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1280 lost and restored: no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 360 the program links and the canvas is shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 360 the canvas is behind the content, takes no pointer event and is hidden from assistive technology",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 360 the canvas is drawn at min(devicePixelRatio, 1.5)",
+      "ok": true,
+      "detail": "{\"width\":332,\"client\":332,\"ratio\":1}"
+    },
+    {
+      "name": "chromium 360 a drawn frame is not empty",
+      "ok": true,
+      "detail": "{\"colours\":2550,\"range\":226}"
+    },
+    {
+      "name": "chromium 360 two frames three seconds apart differ",
+      "ok": true,
+      "detail": "0.1357"
+    },
+    {
+      "name": "chromium 360 the hit test finds every control",
+      "ok": true,
+      "detail": "[[\".site-header .nav > a\",\"missing\"],[\".cast .pill.solid\",true],[\".cast .install button\",true],[\".cast button.pause\",true]]"
+    },
+    {
+      "name": "chromium 360 the pointer reaches the shader",
+      "ok": true,
+      "detail": "hover 1.00, fine true"
+    },
+    {
+      "name": "chromium 360 no frame while the panel is outside the window",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 360 drawing goes on when it comes back",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 360 paused: no further frame, the pointer changes nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 360 paused: the light is at its rest point",
+      "ok": true,
+      "detail": "[0.5,0.78]"
+    },
+    {
+      "name": "chromium 360 released: drawing goes on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 360 no error and nothing logged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 360 reduced motion: one still frame",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "chromium 360 reduced motion: drawn again when the panel changes its size",
+      "ok": true,
+      "detail": "1 to 2"
+    },
+    {
+      "name": "chromium 360 reduced motion: the pointer draws nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 360 reduced motion: no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 360 no WebGL: the CSS lights show",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 360 no WebGL: no error and nothing logged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 360 context lost: the CSS lights show",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 360 context restored: the program is built again and the canvas shows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 360 context restored: drawing goes on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 360 lost and restored: no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium touch: the profile has no fine pointer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium touch: taps and drags change nothing in the band",
+      "ok": true,
+      "detail": "{\"hover\":0,\"mouse\":[0.5,0.78]}"
+    },
+    {
+      "name": "chromium touch: no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 1280 the program links and the canvas is shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 1280 the canvas is behind the content, takes no pointer event and is hidden from assistive technology",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 1280 the canvas is drawn at min(devicePixelRatio, 1.5)",
+      "ok": true,
+      "detail": "{\"width\":1252,\"client\":1252,\"ratio\":1}"
+    },
+    {
+      "name": "firefox 1280 a drawn frame is not empty",
+      "ok": true,
+      "detail": "{\"colours\":7363,\"range\":229.33333333333331}"
+    },
+    {
+      "name": "firefox 1280 two frames three seconds apart differ",
+      "ok": true,
+      "detail": "0.3314"
+    },
+    {
+      "name": "firefox 1280 the hit test finds every control",
+      "ok": true,
+      "detail": "[[\".site-header .nav > a\",true],[\".cast .pill.solid\",true],[\".cast .install button\",true],[\".cast button.pause\",true]]"
+    },
+    {
+      "name": "firefox 1280 the pointer reaches the shader",
+      "ok": true,
+      "detail": "hover 1.00, fine true"
+    },
+    {
+      "name": "firefox 1280 no frame while the panel is outside the window",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 1280 drawing goes on when it comes back",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 1280 paused: no further frame, the pointer changes nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 1280 paused: the light is at its rest point",
+      "ok": true,
+      "detail": "[0.5,0.78]"
+    },
+    {
+      "name": "firefox 1280 released: drawing goes on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 1280 no error and nothing logged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 1280 reduced motion: one still frame",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "firefox 1280 reduced motion",
+      "note": true,
+      "detail": "two frames; the lines given to the program: [[0.571229996219758,0.03776553894571204],[0.5844068542578754,0.03864734299516908]]"
+    },
+    {
+      "name": "firefox 1280 reduced motion: drawn again when the panel changes its size",
+      "ok": true,
+      "detail": "2 to 3"
+    },
+    {
+      "name": "firefox 1280 reduced motion: the pointer draws nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 1280 reduced motion: no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 1280 no WebGL: the CSS lights show",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 1280 no WebGL: no error and nothing logged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 1280 context lost: the CSS lights show",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 1280 context restored: the program is built again and the canvas shows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 1280 context restored: drawing goes on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 1280 lost and restored: no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 360 the program links and the canvas is shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 360 the canvas is behind the content, takes no pointer event and is hidden from assistive technology",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 360 the canvas is drawn at min(devicePixelRatio, 1.5)",
+      "ok": true,
+      "detail": "{\"width\":332,\"client\":332,\"ratio\":1}"
+    },
+    {
+      "name": "firefox 360 a drawn frame is not empty",
+      "ok": true,
+      "detail": "{\"colours\":2528,\"range\":226}"
+    },
+    {
+      "name": "firefox 360 two frames three seconds apart differ",
+      "ok": true,
+      "detail": "0.1365"
+    },
+    {
+      "name": "firefox 360 the hit test finds every control",
+      "ok": true,
+      "detail": "[[\".site-header .nav > a\",\"missing\"],[\".cast .pill.solid\",true],[\".cast .install button\",true],[\".cast button.pause\",true]]"
+    },
+    {
+      "name": "firefox 360 the pointer reaches the shader",
+      "ok": true,
+      "detail": "hover 1.00, fine true"
+    },
+    {
+      "name": "firefox 360 no frame while the panel is outside the window",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 360 drawing goes on when it comes back",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 360 paused: no further frame, the pointer changes nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 360 paused: the light is at its rest point",
+      "ok": true,
+      "detail": "[0.5,0.78]"
+    },
+    {
+      "name": "firefox 360 released: drawing goes on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 360 no error and nothing logged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 360 reduced motion: one still frame",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "firefox 360 reduced motion: drawn again when the panel changes its size",
+      "ok": true,
+      "detail": "1 to 2"
+    },
+    {
+      "name": "firefox 360 reduced motion: the pointer draws nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 360 reduced motion: no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 360 no WebGL: the CSS lights show",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 360 no WebGL: no error and nothing logged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 360 context lost: the CSS lights show",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 360 context restored: the program is built again and the canvas shows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 360 context restored: drawing goes on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "firefox 360 lost and restored: no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1280 the program links and the canvas is shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1280 the canvas is behind the content, takes no pointer event and is hidden from assistive technology",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1280 the canvas is drawn at min(devicePixelRatio, 1.5)",
+      "ok": true,
+      "detail": "{\"width\":1252,\"client\":1252,\"ratio\":1}"
+    },
+    {
+      "name": "webkit 1280 a drawn frame is not empty",
+      "ok": true,
+      "detail": "{\"colours\":6925,\"range\":229.33333333333331}"
+    },
+    {
+      "name": "webkit 1280 two frames three seconds apart differ",
+      "ok": true,
+      "detail": "0.3256"
+    },
+    {
+      "name": "webkit 1280 the hit test finds every control",
+      "ok": true,
+      "detail": "[[\".site-header .nav > a\",true],[\".cast .pill.solid\",true],[\".cast .install button\",true],[\".cast button.pause\",true]]"
+    },
+    {
+      "name": "webkit 1280 the pointer reaches the shader",
+      "ok": true,
+      "detail": "hover 1.00, fine true"
+    },
+    {
+      "name": "webkit 1280 no frame while the panel is outside the window",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1280 drawing goes on when it comes back",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1280 paused: no further frame, the pointer changes nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1280 paused: the light is at its rest point",
+      "ok": true,
+      "detail": "[0.5,0.78]"
+    },
+    {
+      "name": "webkit 1280 released: drawing goes on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1280 no error and nothing logged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1280 reduced motion: one still frame",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "webkit 1280 reduced motion: drawn again when the panel changes its size",
+      "ok": true,
+      "detail": "1 to 2"
+    },
+    {
+      "name": "webkit 1280 reduced motion: the pointer draws nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1280 reduced motion: no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1280 no WebGL: the CSS lights show",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1280 no WebGL: no error and nothing logged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1280 context lost: the CSS lights show",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1280 context restored: the program is built again and the canvas shows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1280 context restored: drawing goes on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1280 lost and restored: no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 360 the program links and the canvas is shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 360 the canvas is behind the content, takes no pointer event and is hidden from assistive technology",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 360 the canvas is drawn at min(devicePixelRatio, 1.5)",
+      "ok": true,
+      "detail": "{\"width\":332,\"client\":332,\"ratio\":1}"
+    },
+    {
+      "name": "webkit 360 a drawn frame is not empty",
+      "ok": true,
+      "detail": "{\"colours\":2425,\"range\":226}"
+    },
+    {
+      "name": "webkit 360 two frames three seconds apart differ",
+      "ok": true,
+      "detail": "0.1365"
+    },
+    {
+      "name": "webkit 360 the hit test finds every control",
+      "ok": true,
+      "detail": "[[\".site-header .nav > a\",\"missing\"],[\".cast .pill.solid\",true],[\".cast .install button\",true],[\".cast button.pause\",true]]"
+    },
+    {
+      "name": "webkit 360 the pointer reaches the shader",
+      "ok": true,
+      "detail": "hover 1.00, fine true"
+    },
+    {
+      "name": "webkit 360 no frame while the panel is outside the window",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 360 drawing goes on when it comes back",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 360 paused: no further frame, the pointer changes nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 360 paused: the light is at its rest point",
+      "ok": true,
+      "detail": "[0.5,0.78]"
+    },
+    {
+      "name": "webkit 360 released: drawing goes on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 360 no error and nothing logged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 360 reduced motion: one still frame",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "webkit 360 reduced motion: drawn again when the panel changes its size",
+      "ok": true,
+      "detail": "1 to 2"
+    },
+    {
+      "name": "webkit 360 reduced motion: the pointer draws nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 360 reduced motion: no error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 360 no WebGL: the CSS lights show",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 360 no WebGL: no error and nothing logged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 360 context lost: the CSS lights show",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 360 context restored: the program is built again and the canvas shows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 360 context restored: drawing goes on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 360 lost and restored: no error",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

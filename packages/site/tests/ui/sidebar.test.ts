@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { docs, groups } from '@site/content/docs/index';
 import { disposeRouters, makeRouter, resetLocale, useLocale } from '@tests/helpers';
-import { Sidebar } from '@site/ui/sidebar';
+import { Sidebar, topicsWide } from '@site/ui/sidebar';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -40,7 +40,7 @@ describe('Sidebar', () => {
 /**
  * Replaces matchMedia with one whose answer the test controls.
  *
- * @param matches - Whether the screen is narrow.
+ * @param matches - Whether the screen is wide.
  * @returns A function that changes the answer and tells the listeners.
  */
 const stubWidth = (matches: boolean) => {
@@ -50,7 +50,10 @@ const stubWidth = (matches: boolean) => {
     addEventListener: (_type: string, listener: () => void) => listeners.add(listener),
     removeEventListener: (_type: string, listener: () => void) => listeners.delete(listener),
   };
-  vi.stubGlobal('matchMedia', () => query);
+  vi.stubGlobal('matchMedia', (text: string) => {
+    if (text !== topicsWide) throw new Error(`unexpected query ${text}`);
+    return query;
+  });
   return {
     listeners,
     set: (value: boolean) => {
@@ -60,9 +63,9 @@ const stubWidth = (matches: boolean) => {
   };
 };
 
-describe('Sidebar on a narrow screen', () => {
+describe('Sidebar below 860 px', () => {
   it('folds the topics into a closed details that names the current page', () => {
-    stubWidth(true);
+    stubWidth(false);
     const sidebar = Sidebar(makeRouter('/docs/routing'));
     document.body.append(sidebar);
     const topics = sidebar.querySelector('details')!;
@@ -72,28 +75,28 @@ describe('Sidebar on a narrow screen', () => {
   });
 
   it('is open on a wide screen, and follows the width when it changes', () => {
-    const width = stubWidth(false);
+    const width = stubWidth(true);
     const sidebar = Sidebar(makeRouter('/docs/routing'));
     document.body.append(sidebar);
     const topics = sidebar.querySelector('details')!;
     expect(topics.open).toBe(true);
-    width.set(true);
-    expect(topics.open).toBe(false);
     width.set(false);
+    expect(topics.open).toBe(false);
+    width.set(true);
     expect(topics.open).toBe(true);
   });
 
   it('stops following the width once the navigation has left the page', () => {
-    const width = stubWidth(false);
+    const width = stubWidth(true);
     const sidebar = Sidebar(makeRouter('/docs/routing'));
     document.body.append(sidebar);
     sidebar.remove();
-    width.set(true);
+    width.set(false);
     expect(width.listeners.size).toBe(0);
   });
 
   it('names no page for an address that is not a topic', () => {
-    stubWidth(true);
+    stubWidth(false);
     const sidebar = Sidebar(makeRouter('/docs/nope'));
     expect(sidebar.querySelector('summary')?.textContent).toBe('Topics');
   });

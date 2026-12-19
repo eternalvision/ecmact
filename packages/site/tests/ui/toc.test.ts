@@ -1,25 +1,277 @@
-import { describe, expect, it } from 'vitest';
-import { Toc, tocId } from '@site/ui/toc';
+import { afterEach, describe, expect, it, vi, type Mock } from 'vitest';
+import { Toc, sectionsWide, tocId } from '@site/ui/toc';
+
+const headings = [
+  { id: 'a', text: 'A', level: 2 as const },
+  { id: 'b', text: 'B', level: 3 as const },
+  { id: 'c', text: 'C', level: 2 as const },
+];
+
+interface Observed {
+  callback: (entries: Partial<IntersectionObserverEntry>[]) => void;
+  options: unknown;
+  targets: Element[];
+  disconnect: Mock<() => void>;
+}
+
+/**
+ * Replaces IntersectionObserver with one the test drives, and gives the headings the positions the test sets.
+ *
+ * @returns The observers that were made, and functions that scroll and report.
+ */
+const stubObserver = () => {
+  const made: Observed[] = [];
+  vi.stubGlobal(
+    'IntersectionObserver',
+    class {
+      entry: Observed;
+      constructor(callback: Observed['callback'], options: unknown) {
+        this.entry = { callback, options, targets: [], disconnect: vi.fn<() => void>() };
+        made.push(this.entry);
+      }
+      observe = (target: Element) => this.entry.targets.push(target);
+      disconnect = () => this.entry.disconnect();
+    },
+  );
+  vi.stubGlobal('innerHeight', 1000);
+  const tops: Record<string, number> = {};
+  /**
+   * Sets where the headings are, from the top of the window.
+   *
+   * @param next - The top of each heading by id.
+   */
+  const place = (next: Record<string, number>) => {
+    Object.assign(tops, next);
+    headings.forEach(({ id }) => {
+      const element = document.getElementById(id);
+      if (element) element.getBoundingClientRect = () => ({ top: tops[id] ?? 5000 }) as DOMRect;
+    });
+  };
+  return {
+    made,
+    place,
+    /** The observer of the headings. */
+    get headings() {
+      return made[0]!;
+    },
+    /** The observer of the end of the article. */
+    get end() {
+      return made[1]!;
+    },
+  };
+};
+
+/**
+ * Puts an article with the headings in the page, then the table of contents, and lets the observers start.
+ *
+ * @param place - Where the headings are when the observers start.
+ * @param observer - The stubbed observers.
+ * @returns The table of contents.
+ */
+const mountToc = async (
+  place?: Record<string, number>,
+  observer?: ReturnType<typeof stubObserver>,
+) => {
+  const docs = document.createElement('main');
+  docs.className = 'docs';
+  const article = document.createElement('article');
+  docs.append(article);
+  document.body.append(docs);
+  headings.forEach(({ id }) => {
+    const heading = document.createElement('h2');
+    heading.id = id;
+    article.append(heading);
+  });
+  article.append(document.createElement('p'));
+  if (place) observer?.place(place);
+  const toc = Toc(headings);
+  document.body.append(toc);
+  await vi.advanceTimersByTimeAsync(0);
+  return toc;
+};
+
+/**
+ * Lists the links that carry the mark of the section in view.
+ *
+ * @param toc - The table of contents.
+ * @returns Their targets.
+ */
+const marked = (toc: HTMLElement) =>
+  [...toc.querySelectorAll('a[aria-current]')].map((link) => link.getAttribute('href'));
+
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+  document.body.replaceChildren();
+});
 
 describe('Toc', () => {
   it('lists the headings as anchors and marks the subsections', () => {
-    const toc = Toc([
-      { id: 'a', text: 'A', level: 2 },
-      { id: 'b', text: 'B', level: 3 },
-    ]);
+    const toc = Toc(headings);
     const items = [...toc.querySelectorAll('li')];
     expect(toc.getAttribute('aria-label')).toBe('On this page');
     expect(items.map((item) => item.querySelector('a')?.getAttribute('href'))).toEqual([
       '#a',
       '#b',
+      '#c',
     ]);
-    expect(items.map((item) => item.className)).toEqual(['', 'toc-sub']);
+    expect(items.map((item) => item.className)).toEqual(['', 'toc-sub', '']);
   });
 
-  it('has a title that a skip link can focus', () => {
-    const title = Toc([{ id: 'a', text: 'A', level: 2 }]).querySelector('.toc-title')!;
+  it('has a title that a skip link can focus, in the summary of the disclosure', () => {
+    const title = Toc(headings).querySelector('details > summary > .toc-title')!;
     expect(title.id).toBe(tocId);
     expect(title.getAttribute('tabindex')).toBe('-1');
     expect(title.textContent).toBe('On this page');
+  });
+
+  it('is open from 1100 px and closed below it', () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === sectionsWide,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    }));
+    expect(Toc(headings).querySelector('details')?.open).toBe(true);
+    vi.stubGlobal('matchMedia', () => ({
+      matches: false,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    }));
+    expect(Toc(headings).querySelector('details')?.open).toBe(false);
+  });
+});
+
+describe('Toc marks the section being read', () => {
+  /**
+   * Mounts with the stub in place.
+   *
+   * @param place - Where the headings are at the start.
+   * @returns The observers and the list.
+   */
+  const start = async (place: Record<string, number>) => {
+    vi.useFakeTimers();
+    const observer = stubObserver();
+    const toc = await mountToc(place, observer);
+    return { observer, toc };
+  };
+
+  it('marks the first heading at the top of the page, before any scroll', async () => {
+    const { toc } = await start({ a: 300, b: 900, c: 1500 });
+    expect(marked(toc)).toEqual(['#a']);
+    expect(toc.querySelector('a[aria-current="location"]')?.getAttribute('href')).toBe('#a');
+  });
+
+  it('watches every heading through a band under the top of the window', async () => {
+    const { observer } = await start({ a: 300 });
+    expect(observer.headings.targets.map((target) => target.id)).toEqual(['a', 'b', 'c']);
+    expect(observer.headings.options).toEqual({ rootMargin: '-80px 0px -65% 0px' });
+  });
+
+  it('marks the last heading that has reached 35% of the window, down and up', async () => {
+    const { observer, toc } = await start({ a: 300, b: 900, c: 1500 });
+    observer.place({ a: -400, b: 200, c: 800 });
+    observer.headings.callback([]);
+    expect(marked(toc)).toEqual(['#b']);
+    observer.place({ a: -300, b: 800, c: 1400 });
+    observer.headings.callback([]);
+    expect(marked(toc)).toEqual(['#a']);
+    observer.place({ a: 100, b: 900, c: 1500 });
+    observer.headings.callback([]);
+    expect(marked(toc)).toEqual(['#a']);
+  });
+
+  it('keeps the first heading marked while the page is above the first one', async () => {
+    const { observer, toc } = await start({ a: 900, b: 1500, c: 2000 });
+    observer.headings.callback([]);
+    expect(marked(toc)).toEqual(['#a']);
+  });
+
+  it('marks the last section while the end of the article is in view, and gives it back on the way up', async () => {
+    const { observer, toc } = await start({ a: -900, b: -400, c: 700 });
+    expect(observer.end.targets).toHaveLength(1);
+    expect(observer.end.options).toEqual({ threshold: 1 });
+    observer.end.callback([{ isIntersecting: true }]);
+    expect(marked(toc)).toEqual(['#c']);
+    observer.place({ a: -900, b: 100, c: 700 });
+    observer.end.callback([{ isIntersecting: false }]);
+    expect(marked(toc)).toEqual(['#b']);
+  });
+
+  it('marks the same way with reduced motion', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query.includes('reduce'),
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    }));
+    const observer = stubObserver();
+    const toc = await mountToc({ a: -900, b: -800, c: 100 }, observer);
+    expect(marked(toc)).toEqual(['#c']);
+  });
+
+  it('stops watching when the table of contents has left the page', async () => {
+    const { observer, toc } = await start({ a: 300 });
+    toc.remove();
+    observer.place({ a: -900, b: -800, c: 100 });
+    observer.headings.callback([]);
+    expect(observer.headings.disconnect).toHaveBeenCalledTimes(1);
+    expect(observer.end.disconnect).toHaveBeenCalledTimes(1);
+    expect(marked(toc)).toEqual(['#a']);
+  });
+
+  it('watches no end when the page has no article', async () => {
+    vi.useFakeTimers();
+    const observer = stubObserver();
+    const toc = Toc(headings);
+    headings.forEach(({ id }) => {
+      const heading = document.createElement('h2');
+      heading.id = id;
+      document.body.append(heading);
+    });
+    document.body.append(toc);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(observer.end.targets).toEqual([]);
+  });
+
+  it('does not watch a table of contents that was never put in the page', async () => {
+    vi.useFakeTimers();
+    const observer = stubObserver();
+    Toc(headings);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(observer.made).toEqual([]);
+  });
+
+  it('marks nothing for a heading that is not in the page', async () => {
+    vi.useFakeTimers();
+    const observer = stubObserver();
+    const toc = Toc([{ id: 'gone', text: 'Gone', level: 2 }]);
+    document.body.append(toc);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(observer.headings.targets).toEqual([]);
+    expect(marked(toc)).toEqual([]);
+  });
+
+  it('shows the list without a mark, and throws nothing, where IntersectionObserver is missing', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('IntersectionObserver', undefined);
+    const toc = await mountToc();
+    expect(toc.querySelectorAll('li')).toHaveLength(3);
+    expect(marked(toc)).toEqual([]);
+  });
+});
+
+describe('the sections title', () => {
+  it('opens the list when a skip link moves the focus to it', () => {
+    vi.stubGlobal('matchMedia', () => ({
+      matches: false,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    }));
+    const toc = Toc(headings);
+    document.body.append(toc);
+    const box = toc.querySelector('details')!;
+    expect(box.open).toBe(false);
+    toc.querySelector<HTMLElement>(`#${tocId}`)!.focus();
+    expect(box.open).toBe(true);
   });
 });

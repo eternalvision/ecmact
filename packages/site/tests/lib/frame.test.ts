@@ -84,6 +84,14 @@ describe('fitFrame', () => {
     expect(log.disconnected).toBe(1);
   });
 
+  it('fits the frame once and watches nothing where there is no ResizeObserver', () => {
+    vi.stubGlobal('ResizeObserver', undefined);
+    const frame = frameWith({ documentElement: { offsetHeight: 700 } }, 2);
+    fitFrame(frame);
+    frame.dispatchEvent(new Event('load'));
+    expect(frame.style.height).toBe('702px');
+  });
+
   it('does nothing while the page is not reachable', () => {
     const log = stubObserver();
     const frame = frameWith(null);

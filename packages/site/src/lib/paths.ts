@@ -25,3 +25,6 @@ export const basePath = () => trimSlashes(import.meta.env.BASE_URL);
  * @returns The path with the base.
  */
 export const withBase = (path: string) => `${basePath()}${path}`;
+
+/** The route that shows the starter in a page of the site; the header link points to it and opens the dialog. */
+export const starterRoute = '/starter-preview';

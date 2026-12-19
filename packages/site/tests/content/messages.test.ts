@@ -69,9 +69,52 @@ describe('messages', () => {
 
   it('are Russian where the text is Russian', () => {
     expect(messages.ru.nav.docs).toBe('Документация');
-    expect(messages.ru.home.facts).toHaveLength(messages.en.home.facts.length);
-    expect(messages.ru.home.embedTicks).toHaveLength(messages.en.home.embedTicks.length);
+    expect(messages.ru.home.revealHot).toHaveLength(messages.en.home.revealHot.length);
   });
+});
+
+describe('home messages', () => {
+  const kept = [
+    'heroTitle',
+    'lead',
+    'start',
+    'installName',
+    'cardNote',
+    'exampleLabel',
+    'exampleResult',
+    'exampleSample',
+    'reveal',
+    'revealHot',
+    'fanTitle',
+    'fanLine',
+    'fanLabel',
+    'closingTitle',
+    'guide',
+    'tryStarter',
+    'badgesLabel',
+    'pause',
+  ];
+
+  it.each(['en', 'ru'] as const)(
+    'hold the four blocks of the page and nothing of the blocks that left it (H12) in %s',
+    (locale) => {
+      expect(Object.keys(messages[locale].home).sort()).toEqual([...kept].sort());
+    },
+  );
+
+  it.each(['en', 'ru'] as const)(
+    'mark words of the reveal that occur in the sentence in %s',
+    (locale) => {
+      const { reveal, revealHot } = messages[locale].home;
+      const words = reveal.split(' ');
+      revealHot.forEach((hot) =>
+        expect(
+          words.some((word) => word.startsWith(hot)),
+          hot,
+        ).toBe(true),
+      );
+    },
+  );
 });
 
 describe('text', () => {
