@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mara Lind - a portfolio</title>
+    <title>studio / work - selected projects</title>
     <style>
       *,
       *::before,
@@ -12,82 +12,128 @@
       }
       body {
         margin: 0;
-        background: #f4f1ea;
-        color: #1c1c1c;
-        font-family: Georgia, 'Times New Roman', serif;
-        line-height: 1.55;
+        background: #0f0f0f;
+        color: #c6ff3d;
+        font-family: Futura, 'Century Gothic', 'Trebuchet MS', sans-serif;
+        line-height: 1.6;
       }
-      nav {
+      header {
         display: flex;
         flex-wrap: wrap;
         align-items: baseline;
-        gap: 8px 22px;
-        padding: 22px 28px;
-        border-bottom: 1px solid #1c1c1c;
+        justify-content: space-between;
+        gap: 6px 24px;
+        padding: 18px 40px;
+        border-bottom: 1px solid #c6ff3d;
       }
-      nav b {
-        margin-right: auto;
-        font-size: 22px;
-        letter-spacing: 0.02em;
+      header b {
+        font-size: 28px;
+        letter-spacing: -0.02em;
       }
-      nav a {
-        color: #1c1c1c;
-        font:
-          15px system-ui,
-          sans-serif;
-        text-decoration: underline;
+      header span {
+        font-size: 14px;
+        opacity: 0.8;
       }
-      main {
-        padding: 28px;
+      .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+        gap: 44px;
+        padding: 36px 40px 56px;
       }
       h1 {
-        max-width: 16ch;
-        margin: 0 0 12px;
-        font-size: clamp(34px, 6vw, 64px);
-        line-height: 1.02;
-        font-weight: 400;
+        margin: 0 0 16px;
+        font-size: clamp(34px, 5.4vw, 64px);
+        line-height: 1;
+        letter-spacing: -0.03em;
       }
-      p {
-        max-width: 46ch;
-        margin: 0 0 20px;
+      article p {
+        max-width: 60ch;
+        margin: 0 0 16px;
+        font-size: 18px;
       }
-      span,
-      div {
-        font-family: Georgia, 'Times New Roman', serif !important;
-      }
-      .row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 28px;
-        align-items: flex-start;
-      }
-      .cell {
-        min-width: 0;
-        max-width: 100%;
-      }
-      h2 {
-        margin: 0 0 8px;
+      aside h2 {
+        margin: 0 0 4px;
         font-size: 20px;
-        font-weight: 400;
-        font-style: italic;
+      }
+      aside p {
+        margin: 0 0 14px;
+        font-size: 15px;
+        opacity: 0.85;
+      }
+      aside > div {
+        margin-bottom: 30px;
+      }
+      button {
+        padding: 10px 18px;
+        border: 2px solid #c6ff3d;
+        border-radius: 0;
+        background: #c6ff3d;
+        color: #0f0f0f;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      input {
+        padding: 10px 12px;
+        border: 2px solid #c6ff3d;
+        border-radius: 0;
+        background: transparent;
+        color: #c6ff3d;
+        font: inherit;
+      }
+      code-sheet {
+        --w-font: initial;
+      }
+
+      p,
+      span,
+      div,
+      input,
+      button {
+        font-family: Futura, 'Century Gothic', 'Trebuchet MS', sans-serif !important;
+      }
+      @media (max-width: 760px) {
+        .wrap {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 24px;
+          padding: 24px 20px 40px;
+        }
+        header {
+          padding: 14px 20px;
+        }
       }
     </style>
   </head>
   <body>
-    <nav>
-      <b>Mara Lind</b><a href="#portfolio">Work</a><a href="#portfolio">Studio</a
-      ><a href="#portfolio">Contact</a>
-    </nav>
-    <main>
-      <h1>Sound and print for small rooms.</h1>
-      <p>Posters, sleeves and the odd record. Here is what plays in the studio right now.</p>
-      <div class="row">
-        <div class="cell">
+    <header><b>studio / work</b><span>Selected projects, 2024 to 2026</span></header>
+    <div class="wrap">
+      <article>
+        <h1>Small tools, built to last</h1>
+        <p>
+          A studio of one: interfaces, tools and the odd typeface. Every project here ships with its
+          source, and every source is short enough to read in a sitting.
+        </p>
+        <p>
+          The sheet beside this text is a widget on a page that sets its own type on every element.
+          It keeps its tabs, its colours and its own code font.
+        </p>
+      </article>
+      <aside>
+        <div>
+          <h2>Read the source</h2>
+          <p>Three files, open one by tab or by the arrow keys.</p>
+          <code-sheet
+            files='[{"name":"app.ts","code":"import { signal } from &#x27;ecmact&#x27;;\n\nexport const visits = signal(0);\n\n// A long line scrolls inside the sheet instead of widening the page.\nexport const note = () =&gt; `Visits so far: ${visits.value}, and counting every single one of them.`;"},{"name":"theme.css","code":":root {\n  --lime: #c6ff3d;\n  --ink: #0f0f0f;\n}\n\nbody {\n  background: var(--ink);\n  color: var(--lime);\n}"},{"name":"notes.json","code":"{\n  \"studio\": \"work\",\n  \"open\": true\n}"}]'
+          ></code-sheet>
+        </div>
+        <div>
           <h2>In the studio</h2>
+          <p>What plays here right now, from the studio's own player.</p>
           <now-playing></now-playing>
         </div>
-      </div>
-    </main>
+        <button type="button">Start a project</button>
+      </aside>
+    </div>
 
     <script src="../embed/ecmact-widgets.js"></script>
   </body>

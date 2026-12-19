@@ -27,7 +27,7 @@ describe('start', () => {
     document.body.append(target);
     const { stop } = start(target);
     expect(target.querySelector('header.site-header')).not.toBeNull();
-    expect(target.querySelector('router-outlet.outlet > main.home .hero')).not.toBeNull();
+    expect(target.querySelector('router-outlet.outlet > main.home .cast')).not.toBeNull();
     expect([...target.children].map((child) => child.localName)).toEqual([
       'header',
       'router-outlet',
@@ -35,6 +35,20 @@ describe('start', () => {
     ]);
     expect(target.querySelector('footer.site-footer')).not.toBeNull();
     expect(document.title).toContain('ECMact');
+    stop();
+  });
+
+  it('keeps the header first in the document on the home page, where it sits over the cast panel (C01)', async () => {
+    window.history.replaceState(null, '', '/ecmact/');
+    const target = document.createElement('div');
+    document.body.append(target);
+    const { router, stop } = start(target);
+    const header = target.querySelector('header.site-header')!;
+    expect(target.firstElementChild).toBe(header);
+    expect(header.getAttribute('data-home')).toBe('true');
+    expect(header.contains(target.querySelector('.cast'))).toBe(false);
+    await router.navigate('/docs/getting-started');
+    expect(header.getAttribute('data-home')).toBe('false');
     stop();
   });
 

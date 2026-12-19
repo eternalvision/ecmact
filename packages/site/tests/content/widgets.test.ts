@@ -18,6 +18,9 @@ const tags = [
   'morse-key',
   'fret-map',
   'clue-box',
+  'weather-strip',
+  'code-sheet',
+  'mail-slip',
   'now-playing',
   'film-strip',
 ];
@@ -53,6 +56,9 @@ describe('widgets content', () => {
       'morse-key',
       'fret-map',
       'clue-box',
+      'weather-strip',
+      'code-sheet',
+      'mail-slip',
       'now-playing',
       'film-strip',
     ]);
@@ -101,8 +107,9 @@ describe('widgets content', () => {
       terminal: ['feed-lamp', 'fret-map', 'moon-dial', 'morse-key'],
       zine: ['clue-box', 'morse-key', 'print-quote', 'proof-clock'],
       kids: ['feed-lamp', 'fret-map', 'print-quote', 'row-counter'],
-      portfolio: ['now-playing'],
-      travel: ['film-strip'],
+      travel: ['film-strip', 'weather-strip'],
+      portfolio: ['code-sheet', 'now-playing'],
+      newsroom: ['mail-slip'],
     });
   });
 
@@ -187,6 +194,9 @@ describe('the looks of the widgets', () => {
         'morse-key': 'hold key',
         'fret-map': 'tap grid',
         'clue-box': 'letter cells',
+        'weather-strip': 'day strip',
+        'code-sheet': 'file tabs',
+        'mail-slip': 'inline form',
         'now-playing': 'framed player',
         'film-strip': 'scrubber',
       },
@@ -212,7 +222,14 @@ describe('the looks of the widgets', () => {
       ),
       ...widgets.flatMap((widget) => (widget.style.palette.includes('dark') ? [widget.tag] : [])),
     ];
-    expect(dark.sort()).toEqual(['clue-box', 'darkroom', 'gels', 'moon-dial', 'now-playing']);
+    expect(dark.sort()).toEqual([
+      'clue-box',
+      'code-sheet',
+      'darkroom',
+      'gels',
+      'moon-dial',
+      'now-playing',
+    ]);
     const labels = monoLabels(sources);
     expect(overLimits(looks, dark, labels)).toEqual([]);
     expect(labels).toEqual([]);

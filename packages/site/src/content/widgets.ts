@@ -40,8 +40,9 @@ export const hosts: Host[] = [
   { id: 'terminal', widgets: ['feed-lamp', 'morse-key', 'fret-map', 'moon-dial'] },
   { id: 'zine', widgets: ['print-quote', 'proof-clock', 'clue-box', 'morse-key'] },
   { id: 'kids', widgets: ['row-counter', 'fret-map', 'feed-lamp', 'print-quote'] },
-  { id: 'portfolio', widgets: ['now-playing'] },
-  { id: 'travel', widgets: ['film-strip'] },
+  { id: 'travel', widgets: ['weather-strip', 'film-strip'] },
+  { id: 'portfolio', widgets: ['code-sheet', 'now-playing'] },
+  { id: 'newsroom', widgets: ['mail-slip'] },
 ];
 
 /** The eight widgets. */
@@ -213,6 +214,61 @@ export const widgets: WidgetInfo[] = [
       '--w-wrong',
       '--w-font',
     ],
+  },
+  {
+    tag: 'weather-strip',
+    kind: 'weather',
+    style: {
+      shape: 'pill',
+      palette: 'gradient light',
+      type: 'humanist',
+      surface: 'glass',
+      control: 'day strip',
+      motion: 'cloud drift',
+    },
+    attributes: [
+      { name: 'city', default: 'Prague' },
+      { name: 'units', default: 'c' },
+    ],
+    events: ['change'],
+    properties: ['--w-font'],
+  },
+  {
+    tag: 'code-sheet',
+    kind: 'code',
+    style: {
+      shape: 'sharp',
+      palette: 'mono-accent dark',
+      type: 'mono',
+      surface: 'layered',
+      control: 'file tabs',
+      motion: 'type on',
+    },
+    attributes: [
+      { name: 'files', default: '' },
+      { name: 'file', default: '' },
+    ],
+    events: ['change', 'copy'],
+    properties: ['--w-font'],
+  },
+  {
+    tag: 'mail-slip',
+    kind: 'newsletter',
+    style: {
+      shape: 'wobble',
+      palette: 'saturated',
+      type: 'clarendon',
+      surface: 'paper',
+      control: 'inline form',
+      motion: 'envelope fold',
+    },
+    attributes: [
+      { name: 'heading', default: '' },
+      { name: 'text', default: '' },
+      { name: 'button', default: '' },
+    ],
+    events: ['subscribe'],
+    properties: ['--w-font'],
   },
   {
     tag: 'now-playing',
