@@ -25,7 +25,7 @@ const logoCss = `
     display: block;
     width: auto;
     height: 30px;
-    color: var(--text);
+    color: var(--hot-text);
   }
 `;
 

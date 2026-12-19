@@ -4,16 +4,16 @@ const counterCss = `
   button {
     padding: 0.65rem 1.1rem;
     border: 0;
-    border-radius: 4px;
-    background: var(--primary);
-    color: var(--on-primary);
+    border-radius: 999px;
+    background: var(--bronze);
+    color: var(--on-bronze);
     font: inherit;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.2;
     cursor: pointer;
   }
   button:hover {
-    background: var(--primary-hover);
+    background: var(--bronze-hover);
   }
   button:active {
     transform: translateY(1px);
