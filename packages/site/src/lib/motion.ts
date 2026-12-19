@@ -124,14 +124,16 @@ export const startMotion = (root: HTMLElement) => {
   let observer: IntersectionObserver | undefined;
 
   /**
-   * Draws the words and the fan for the current scroll position. The layout is read once, before anything is written.
+   * Draws the words, the fan and the tilt of the code card for the current scroll position. The layout is read once,
+   * before anything is written.
    */
   const draw = () => {
     pending = 0;
     const height = window.innerHeight;
     const wordsTop = paragraph.getBoundingClientRect().top;
     const fanTop = cards.getBoundingClientRect().top;
-    const end = window.scrollY + height >= document.documentElement.scrollHeight - 2;
+    const scrolled = window.scrollY;
+    const end = scrolled + height >= document.documentElement.scrollHeight - 2;
     const count = words.filter((_, index) =>
       isLit(index, words.length, end ? 1 : progress(wordsTop, height)),
     ).length;
@@ -139,7 +141,7 @@ export const startMotion = (root: HTMLElement) => {
       lit = count;
       words.forEach((word, index) => word.classList.toggle('on', index < count));
     }
-    const lean = Math.round(1000 * tiltOf(window.scrollY, height)) / 1000;
+    const lean = Math.round(1000 * tiltOf(scrolled, height)) / 1000;
     if (lean !== tilt) {
       tilt = lean;
       float.style.setProperty('--tilt', String(lean));

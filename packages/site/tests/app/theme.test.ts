@@ -866,12 +866,20 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     expect(back).toContain('pointer-events: none');
     expect(back).not.toContain('mask');
     const veil = body('.cast::after').replace(/\s+/g, ' ');
+    expect(veil).toContain('position: absolute');
+    expect(veil).toContain('inset: auto 0 0');
     expect(veil).toContain('height: var(--fade)');
     expect(veil).toContain('z-index: -1');
     expect(veil).toContain('pointer-events: none');
     expect(veil).toMatch(/linear-gradient\( to bottom, transparent,/);
     expect(veil).toMatch(/, var\(--page\) \)/);
     expect(body('.pause')).toContain('bottom: calc(var(--fade) + 12px)');
+    // `--ink` is the dark inside the scope of the panel, so the page colour is read at the root, where it is the theme's.
+    expect(body(':root')).toContain('--page: var(--ink)');
+    expect(body(":root, .code, .cast, .site-header[data-home='true'], .stage")).not.toContain(
+      '--page',
+    );
+    expect(body(":root[data-theme='light']")).not.toContain('--page');
   });
 
   it('marks the focus on the cast panel and on the bar over it with the two tones of the ring (A02)', () => {

@@ -265,6 +265,15 @@ describe('startMotion (M03, M04, M08, M10, P02)', () => {
     expect(float.style.getPropertyValue('--tilt')).toBe('1');
     media.set(true);
     expect(float.style.getPropertyValue('--tilt')).toBe('');
+    media.set(false);
+    expect(float.style.getPropertyValue('--tilt')).toBe('1');
+  });
+
+  it('rounds the tilt to a thousandth', () => {
+    const float = page.querySelector<HTMLElement>('.float')!;
+    vi.stubGlobal('scrollY', 1);
+    start(page);
+    expect(float.style.getPropertyValue('--tilt')).toBe('0.997');
   });
 
   it('lights the words by the scroll position, forward and back (M03, AC-01)', () => {
@@ -413,9 +422,20 @@ describe('startMotion (M03, M04, M08, M10, P02)', () => {
       log.push(observer.takeRecords().length ? 'write' : 'read');
       return { top: 100 } as DOMRect;
     };
+    let scrollReads = 0;
+    vi.stubGlobal('scrollY', 0);
+    Object.defineProperty(window, 'scrollY', {
+      configurable: true,
+      get: () => {
+        scrollReads += 1;
+        log.push(observer.takeRecords().length ? 'write' : 'read');
+        return 0;
+      },
+    });
     scroll();
     flush();
-    expect(log).toEqual(['read', 'read']);
+    expect(log).toEqual(['read', 'read', 'read']);
+    expect(scrollReads).toBe(1);
     observer.disconnect();
   });
 

@@ -8,7 +8,13 @@ import { PNG } from 'pngjs';
  * The browser check of US3.3 (the shader of the cast panel). Run from the repository root after
  * `npm run build --workspace packages/site`:
  *
- *   node docs/sessions/17122026-SiteRedesign/build/hero.mjs [--checks] [--contrast] [--trace] [--record]
+ *   node docs/sessions/17122026-SiteRedesign/build/hero.mjs [--checks] [--contrast] [--trace] [--record] [--edge]
+ *   [--scroll-record]
+ *
+ * `--edge` and `--scroll-record` (D125) write to `captures/d125/`; the environment variable `TRACE_ONLY` (for example
+ * `1280 shader`) limits `--trace` to one profile and `TRACE_STYLE` adds a stylesheet to the page for it (an experiment:
+ * the mask that was tried over the canvas gave long tasks of 55, 70 and 312 ms in the scroll at 1280 px; that run was
+ * not kept). The reports of `--edge` and `--scroll-record` are named `report-edge.json` and `report-scroll-record.json`.
  *
  * With no flag it runs everything. It serves `packages/site/dist` under `/ecmact/` and answers `img.shields.io` from a
  * fixture, so that nothing leaves the machine.
@@ -1009,8 +1015,12 @@ if (flags.includes('--scroll-record')) {
 }
 
 report.results = results;
+const reportDir =
+  flags.length > 0 && flags.every((flag) => ['--edge', '--scroll-record'].includes(flag))
+    ? `${docs}/captures/d125`
+    : out;
 await writeFile(
-  `${out}/report${flags.length ? `-${flags.map((f) => f.slice(2)).join('-')}` : ''}.json`,
+  `${reportDir}/report${flags.length ? `-${flags.map((f) => f.slice(2)).join('-')}` : ''}.json`,
   JSON.stringify(report, null, 2),
 );
 server.close();
