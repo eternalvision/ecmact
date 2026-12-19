@@ -58,15 +58,16 @@ const read = (path: string) => readFileSync(join(templateRoot, path), 'utf8');
  * Reads the declarations of a block of a stylesheet.
  *
  * @param css - The stylesheet.
- * @param opening - The text that opens the block, such as `:root {`.
+ * @param opening - The text that starts the selector of the block, such as `:root {`.
  * @returns The custom properties of the block.
  */
 const declarations = (css: string, opening: string) => {
   const start = css.indexOf(opening);
   if (start < 0) return {};
-  const end = css.indexOf('}', start);
+  const open = css.indexOf('{', start);
+  const end = css.indexOf('}', open);
   return Object.fromEntries(
-    [...css.slice(start, end).matchAll(/--([a-z0-9-]+):\s*([^;]+);/g)].map((match) => [
+    [...css.slice(open, end).matchAll(/--([a-z0-9-]+):\s*([^;]+);/g)].map((match) => [
       match[1],
       match[2],
     ]),
@@ -77,7 +78,7 @@ const starter = read('base/src/styles.css');
 const site = readFileSync(siteCss, 'utf8');
 const dark = declarations(starter, ':root {');
 const light = declarations(starter, '(prefers-color-scheme: light) {');
-const siteDark = declarations(site, ':root,\n.code,\n.cast {');
+const siteDark = declarations(site, ':root,\n.code,\n.cast');
 const siteLight = declarations(site, ":root[data-theme='light'] {");
 
 /**
