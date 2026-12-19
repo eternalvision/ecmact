@@ -5,6 +5,7 @@ import {
   isListed,
   netWords,
   origins,
+  policies,
   requestBlob,
   setFrame,
   setPicture,
@@ -99,6 +100,19 @@ describe('the list of origins (N01)', () => {
       player: 'https://spotify-widget.eternalvision.cc',
       film: 'https://interactive-examples.mdn.mozilla.net',
     });
+  });
+
+  it('says for each network widget the directives that a host policy must allow (N08)', () => {
+    expect(policies).toEqual({
+      'market-chart': { 'connect-src': [origins.market] },
+      'sky-feed': { 'connect-src': [origins.feed], 'img-src': [origins.pictures] },
+      'now-playing': { 'frame-src': [origins.player] },
+      'film-strip': { 'connect-src': [origins.film], 'media-src': ['blob:'] },
+    });
+    Object.values(policies)
+      .flatMap((policy) => Object.values(policy).flat())
+      .filter((source) => source !== 'blob:')
+      .forEach((source) => expect(Object.values(origins)).toContain(source));
   });
 
   it('lists an address of a listed origin and nothing else', () => {

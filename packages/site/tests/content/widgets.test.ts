@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { messages } from '@site/content/messages';
 import { hosts, widgets } from '@site/content/widgets';
 import { demos, styleAxes, type DemoStyle } from '@site/demos/index';
+import { policies } from '@site/widgets/net';
 import { inventory } from '@tests/inventory';
 import { axes, monoLabels, overLimits, sheetRows, tooAlike } from '@tests/looks';
 
 /**
- * The tags of the widgets, in the order of the gallery. Each widget story adds its tag here (V01); US4.8 closes the
- * list at twenty-two.
+ * The tags of the widgets, in the order of the gallery: the twenty-two of V01, closed by US4.8.
  */
 const tags = [
   'print-quote',
@@ -131,11 +131,46 @@ describe('widgets content', () => {
     });
   });
 
-  it('says in both languages that there are eight widgets', () => {
-    expect(messages.en.widgets.lead).toMatch(/^Eight widgets/);
-    expect(messages.en.widgets.referenceTitle).toBe('The eight widgets');
-    expect(messages.ru.widgets.lead).toMatch(/^Восемь виджетов/);
-    expect(messages.ru.widgets.referenceTitle).toBe('Восемь виджетов');
+  it('has twenty-two widgets and seven host pages (V01, V08)', () => {
+    expect(tags).toHaveLength(22);
+    expect(widgets).toHaveLength(22);
+    expect(hosts).toHaveLength(7);
+    expect(new Set(hosts.flatMap((host) => host.widgets))).toEqual(new Set(tags));
+  });
+
+  it('says in both languages that there are twenty-two widgets on seven sites', () => {
+    expect(messages.en.widgets.lead).toMatch(/^Twenty-two widgets/);
+    expect(messages.en.widgets.lead).toContain('seven unrelated sites');
+    expect(messages.en.widgets.referenceTitle).toBe('The twenty-two widgets');
+    expect(messages.ru.widgets.lead).toMatch(/^Двадцать два виджета/);
+    expect(messages.ru.widgets.lead).toContain('семь несвязанных сайтов');
+    expect(messages.ru.widgets.referenceTitle).toBe('Двадцать два виджета');
+  });
+
+  it('gives the four network widgets, and only them, a policy of the host (N08)', () => {
+    expect(widgets.filter((widget) => widget.network).map((widget) => widget.tag)).toEqual(
+      tags.filter((tag) => networkTags.includes(tag)),
+    );
+    widgets.forEach((widget) => {
+      if (widget.network)
+        expect(widget.network).toEqual(policies[widget.tag as keyof typeof policies]);
+    });
+  });
+
+  it('says in both languages what each network widget contacts and what it shows without leave (N08)', () => {
+    (['en', 'ru'] as const).forEach((locale) => {
+      const texts = messages[locale].widgets;
+      expect(Object.keys(texts.services).sort(), locale).toEqual([...networkTags].sort());
+      expect(Object.keys(texts.unavailable).sort(), locale).toEqual([...networkTags].sort());
+      networkTags.forEach((tag) => {
+        expect(texts.services[tag], `${locale} ${tag}`).toBeTruthy();
+        expect(texts.unavailable[tag], `${locale} ${tag}`).toBeTruthy();
+      });
+      expect(texts.note.title).toBeTruthy();
+      expect(texts.policyLead).toBeTruthy();
+    });
+    expect(messages.en.widgets.note.text).toContain('address');
+    expect(messages.ru.widgets.note.text).toContain('адрес');
   });
 
   it('names every custom property with the --w- prefix', () => {

@@ -100,6 +100,14 @@ export interface Messages {
     embedLead: string;
     referenceTitle: string;
     referenceLead: string;
+    /** The note under the lead about the four widgets that contact another service (N08). */
+    note: { title: string; text: string };
+    /** For each network widget, by tag, the service it contacts and when. */
+    services: Record<string, string>;
+    /** The line before the directives of a host policy in the reference of a network widget. */
+    policyLead: string;
+    /** For each network widget, by tag, what it shows when the host policy or the network refuses the service. */
+    unavailable: Record<string, string>;
     /** The note under the title of a widget that replaced one of the first gallery; `{tag}` is the old tag. */
     former: string;
     columns: {
@@ -275,7 +283,7 @@ const en: Messages = {
   },
   widgets: {
     title: 'Widgets',
-    lead: 'Eight widgets, each with its own job and its own look, embedded into four unrelated sites. Every page below is a separate document with its own stylesheet, and every stylesheet is hostile: it restyles buttons, inputs and text globally. The widgets keep their own markup and take only what the page hands them as CSS custom properties.',
+    lead: 'Twenty-two widgets, each with its own job and its own look, embedded into seven unrelated sites. Every page below is a separate document with its own stylesheet, and every stylesheet is hostile: it restyles buttons, inputs and text globally. The widgets keep their own markup and take only what the page hands them as CSS custom properties.',
     openFull: 'Open the page on its own',
     hosts: {
       cafe: {
@@ -310,9 +318,34 @@ const en: Messages = {
     embedTitle: 'What every host page does',
     embedCaption: 'any page',
     embedLead: 'The same two lines, whatever the page looks like:',
-    referenceTitle: 'The eight widgets',
+    referenceTitle: 'The twenty-two widgets',
     referenceLead:
       'Attributes configure a widget, events carry results out and custom properties set its look. Each widget lists its own. A widget that replaced one of the first gallery keeps the anchor of the old tag.',
+    note: {
+      title: 'Four widgets read live data.',
+      text: 'Each starts on a marked sample and asks its service only when it is needed, and the browser of the visitor then sends that service its address. A host page with a Content Security Policy has to allow the origins that the reference of each widget lists; without them the widget stays on its sample and says so.',
+    },
+    services: {
+      'market-chart':
+        'Coinbase Exchange (api.exchange.coinbase.com) for the candles, when the chart comes near the window.',
+      'sky-feed':
+        'Bluesky (public.api.bsky.app) for the posts and cdn.bsky.app for their pictures, when the feed comes near the window.',
+      'now-playing':
+        'The player of the owner (spotify-widget.eternalvision.cc), in a sandboxed frame, when the widget comes near the window.',
+      'film-strip':
+        'The sample film of MDN (interactive-examples.mdn.mozilla.net), only when you press Play.',
+    },
+    policyLead: 'A host page with a Content Security Policy has to allow:',
+    unavailable: {
+      'market-chart':
+        'When the origin is refused, offline or out of requests, the chart keeps its sample candles, says that they are a sample and offers Try again.',
+      'sky-feed':
+        'When an origin is refused or the service fails, the feed keeps its sample post, says so and offers Try again; a picture that cannot load leaves the card without one.',
+      'now-playing':
+        'When the frame does not load in time, the bezel keeps its idle panel, says that the player is unavailable and offers Try again. Chromium and WebKit fire a load event for a frame that the policy refused, so there the widget cannot tell it from a working player: it shows its own Not playing panel under the frame, and the browser may paint its error page over it.',
+      'film-strip':
+        'When the film cannot be fetched or played, the poster stays, with a line that says so and Try again; nothing is asked before Play.',
+    },
     former: 'Replaces <{tag}>, a widget of the first gallery.',
     columns: {
       kind: 'Kind',
@@ -348,9 +381,9 @@ const en: Messages = {
       'link-tree':
         'A sprig of clay leaves, each one a profile link that hops when it is pointed at.',
       'market-chart':
-        'The price of a product over a day, a week, a month or three months, as a line on a night glass panel. It shows sample data at first and asks Coinbase Exchange once when it comes near the window, so the browser of the visitor sends that service its address. A host page with a Content Security Policy has to allow `connect-src https://api.exchange.coinbase.com`; without it the sample data stays, with a line that says so and a Try again button.',
+        'The price of a product over a day, a week, a month or three months, as a line on a night glass panel. It shows sample data at first and asks Coinbase Exchange once when it comes near the window, so the browser of the visitor sends that service its address.',
       'sky-feed':
-        'One post at a time from the public feed of a Bluesky account, on a flat violet frame, with arrows to the other posts. It shows a sample post at first and asks `public.api.bsky.app` once when it comes near the window, so the browser of the visitor sends that service, and the picture host `cdn.bsky.app`, its address; the pictures are fetched without a referrer. A host page with a Content Security Policy has to allow `connect-src https://public.api.bsky.app` and `img-src https://cdn.bsky.app`; without them the sample post stays, with a line that says so and a Try again button.',
+        'One post at a time from the public feed of a Bluesky account, on a flat violet frame, with arrows to the other posts. It shows a sample post at first and asks public.api.bsky.app once when it comes near the window, so the browser of the visitor sends that service, and the picture host cdn.bsky.app, its address; the pictures are fetched without a referrer.',
       'rate-swap':
         'A currency converter: an amount, a button for each currency, a swap button, and the result rolling in digit by digit. The rates are sample data.',
       'project-card':
@@ -818,7 +851,7 @@ const ru: Messages = {
   },
   widgets: {
     title: 'Виджеты',
-    lead: 'Восемь виджетов, у каждого своя задача и свой облик, встроены в четыре несвязанных сайта. Каждая страница ниже - отдельный документ со своей таблицей стилей, и каждая таблица враждебна: она глобально перекрашивает кнопки, поля ввода и текст. Разметка виджетов остаётся своей, а от страницы они принимают только пользовательские свойства CSS.',
+    lead: 'Двадцать два виджета, у каждого своя задача и свой облик, встроены в семь несвязанных сайтов. Каждая страница ниже - отдельный документ со своей таблицей стилей, и каждая таблица враждебна: она глобально перекрашивает кнопки, поля ввода и текст. Разметка виджетов остаётся своей, а от страницы они принимают только пользовательские свойства CSS.',
     openFull: 'Открыть страницу отдельно',
     hosts: {
       cafe: {
@@ -853,9 +886,34 @@ const ru: Messages = {
     embedTitle: 'Что делает каждая страница-хост',
     embedCaption: 'любая страница',
     embedLead: 'Одни и те же две строки на любой странице:',
-    referenceTitle: 'Восемь виджетов',
+    referenceTitle: 'Двадцать два виджета',
     referenceLead:
       'Атрибуты настраивают виджет, события передают результат наружу, пользовательские свойства задают оформление. У каждого виджета свой набор. Виджет, заменивший виджет первой галереи, сохраняет якорь старого тега.',
+    note: {
+      title: 'Четыре виджета читают живые данные.',
+      text: 'Каждый начинается с помеченного образца и обращается к своему сервису только когда это нужно; браузер посетителя при этом отправляет сервису свой адрес. Странице хоста с Content Security Policy нужно разрешить источники, перечисленные в справочнике каждого виджета, иначе виджет остаётся на образце и говорит об этом.',
+    },
+    services: {
+      'market-chart':
+        'Coinbase Exchange (api.exchange.coinbase.com): свечи, когда график подходит к окну.',
+      'sky-feed':
+        'Bluesky (public.api.bsky.app): посты, и cdn.bsky.app: их картинки, когда лента подходит к окну.',
+      'now-playing':
+        'Плеер владельца (spotify-widget.eternalvision.cc) во фрейме с песочницей, когда виджет подходит к окну.',
+      'film-strip':
+        'Пробный фильм MDN (interactive-examples.mdn.mozilla.net), только после нажатия Play.',
+    },
+    policyLead: 'Странице хоста с Content Security Policy нужно разрешить:',
+    unavailable: {
+      'market-chart':
+        'Если источник запрещён, сети нет или лимит запросов исчерпан, график оставляет образец свечей, говорит, что это образец, и предлагает «Повторить».',
+      'sky-feed':
+        'Если источник запрещён или сервис не отвечает, лента оставляет образец поста, говорит об этом и предлагает «Повторить»; картинка, которая не загрузилась, остаётся без места на карточке.',
+      'now-playing':
+        'Если фрейм не загрузился вовремя, рама оставляет панель покоя, говорит, что плеер недоступен, и предлагает «Повторить». Chromium и WebKit посылают событие load и для фрейма, который запретила политика, поэтому там виджет не отличает его от работающего плеера: под фреймом остаётся его собственная панель «Не играет», а браузер может нарисовать поверх неё свою страницу ошибки.',
+      'film-strip':
+        'Если фильм не загрузить или не воспроизвести, остаётся постер со строкой об этом и кнопкой «Повторить»; до нажатия Play ничего не запрашивается.',
+    },
     former: 'Заменяет <{tag}>, виджет первой галереи.',
     columns: {
       kind: 'Вид',
@@ -888,9 +946,9 @@ const ru: Messages = {
       'link-tree':
         'Веточка глиняных листьев, каждый лист - ссылка на профиль, и он подпрыгивает, когда на него наводят.',
       'market-chart':
-        'Цена инструмента за день, неделю, месяц или три месяца: линия на тёмной стеклянной панели. Сначала показываются примерные данные, а когда виджет оказывается у окна, он один раз спрашивает Coinbase Exchange, поэтому браузер посетителя сообщает этому сервису свой адрес. Странице с Content Security Policy нужно разрешить `connect-src https://api.exchange.coinbase.com`; без этого остаются примерные данные, строка об этом и кнопка «Повторить».',
+        'Цена инструмента за день, неделю, месяц или три месяца: линия на тёмной стеклянной панели. Сначала показываются примерные данные, а когда виджет оказывается у окна, он один раз спрашивает Coinbase Exchange, поэтому браузер посетителя сообщает этому сервису свой адрес.',
       'sky-feed':
-        'Один пост за раз из публичной ленты аккаунта Bluesky на плоской фиолетовой раме, со стрелками к другим постам. Сначала показан примерный пост; когда виджет оказывается у окна, он один раз обращается к `public.api.bsky.app`, поэтому браузер посетителя сообщает этому сервису и хосту картинок `cdn.bsky.app` свой адрес; картинки запрашиваются без реферера. Странице с Content Security Policy нужно разрешить `connect-src https://public.api.bsky.app` и `img-src https://cdn.bsky.app`; без этого остаётся примерный пост, строка об этом и кнопка «Повторить».',
+        'Один пост за раз из публичной ленты аккаунта Bluesky на плоской фиолетовой раме, со стрелками к другим постам. Сначала показан примерный пост; когда виджет оказывается у окна, он один раз обращается к public.api.bsky.app, поэтому браузер посетителя сообщает этому сервису и хосту картинок cdn.bsky.app свой адрес; картинки запрашиваются без реферера.',
       'rate-swap':
         'Конвертер валют: сумма, кнопка на каждую валюту, кнопка обмена и результат, который выкатывается по цифрам. Курсы - образцы, не живые данные.',
       'project-card':

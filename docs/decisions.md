@@ -173,3 +173,13 @@ Taken by the session on the autonomy rule; the owner may reverse any of them.
 ## D121 (2026-12-19) US4.7: a bare `load` of the player frame never says "Live" (#210)
 
 Owner decision (AC-06, option c). Chromium and WebKit fire `load` for a refused or CSP-blocked frame, so `load` cannot tell a working player from a blocked one, and a handshake would change the player (D110). `now-playing` therefore never writes "Live": after `load` the header says "Player from Spotify", the "Sample" flag goes, and its own "Not playing" panel stays in the DOM under the frame. A blocked frame in Chromium may still paint its error page over the panel; the 8 s limit still gives "unavailable" where the browser fires nothing (Firefox). The live capture of the owner's playing track stays.
+
+## D122 (2026-12-19) US4.8: the gallery is complete, the bundle is measured (#211)
+
+The gallery shows the twenty-two widgets on seven host pages, with the note of N08 under the lead and, in the reference of each network widget, the directives a host policy must allow. The bundle of the twenty-two is 52.59 kB gzip by `npm run size` (limit of D115: 80); the owner's limit holds, so the story did not stop. Decisions inside the story that the owner may reverse:
+
+- (a) The directives live in `policies` of `widgets/net.ts`, next to the origins, not in `widgets/api.ts` as the plan says: `api.ts` is the feed loader of `feed-lamp`, and N01 wants the addresses in one file. `content/widgets.ts` reads them into `network` of the four rows, and the page draws a `.policy` block (the directives as code, then what the widget shows without them) in their reference.
+- (b) `film-strip` needs `media-src blob:` as well as `connect-src`, because the film is fetched and played from a blob address (D120).
+- (c) What `now-playing` shows under a policy that forbids its frame is written as it is (D121): Chromium and WebKit fire `load` for the refused frame, so the widget keeps its own "Not playing" panel and the browser may paint its error page over it. AC-04 asks for the unavailable line there; it holds for the other three and for `now-playing` where `load` never fires (the 8 s limit).
+- (d) The sentences about the policy in the descriptions of `market-chart` and `sky-feed` (with raw backticks, which the cell does not render) are removed; the policy block says them once.
+- (e) The row of `scripts/size.mjs` is "the one bundle of the 22 widgets of the site gallery". Not changed, as G10 says: the sentence "eight widgets into four unrelated sites" in `content/docs/widgets.ts`; it is stale and needs the owner's word to change.

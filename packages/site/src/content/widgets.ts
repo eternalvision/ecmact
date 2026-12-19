@@ -1,4 +1,5 @@
 import type { DemoStyle } from '@site/demos/index';
+import { policies } from '@site/widgets/net';
 
 /** A page that embeds the widgets, in the gallery. */
 export interface Host {
@@ -32,9 +33,11 @@ export interface WidgetInfo {
   events: string[];
   /** The custom properties it reads. */
   properties: string[];
+  /** For a network widget only: the sources, by directive, that a host policy has to allow for it (N08). */
+  network?: Record<string, readonly string[]>;
 }
 
-/** The pages of the gallery. Every widget is in at least two of them. */
+/** The pages of the gallery. Every widget is on at least one of them (V08). */
 export const hosts: Host[] = [
   { id: 'cafe', widgets: ['proof-clock', 'row-counter', 'clue-box', 'moon-dial'] },
   { id: 'terminal', widgets: ['feed-lamp', 'morse-key', 'fret-map', 'moon-dial'] },
@@ -319,6 +322,7 @@ export const widgets: WidgetInfo[] = [
     ],
     events: ['range-change'],
     properties: ['--w-bg', '--w-fg', '--w-accent', '--w-down', '--w-font'],
+    network: policies['market-chart'],
   },
   {
     tag: 'sky-feed',
@@ -334,6 +338,7 @@ export const widgets: WidgetInfo[] = [
     attributes: [{ name: 'actor', default: 'esa.int' }],
     events: ['post-change'],
     properties: ['--w-bg', '--w-fg', '--w-accent', '--w-font'],
+    network: policies['sky-feed'],
   },
   {
     tag: 'rate-swap',
@@ -466,6 +471,7 @@ export const widgets: WidgetInfo[] = [
     attributes: [],
     events: [],
     properties: [],
+    network: policies['now-playing'],
   },
   {
     tag: 'film-strip',
@@ -481,5 +487,6 @@ export const widgets: WidgetInfo[] = [
     attributes: [],
     events: [],
     properties: [],
+    network: policies['film-strip'],
   },
 ];

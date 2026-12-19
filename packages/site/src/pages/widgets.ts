@@ -7,7 +7,7 @@ import { withBase } from '@site/lib/paths';
 import { renderTable } from '@site/ui/blocks';
 import { CodeBlock } from '@site/ui/codeBlock';
 
-const { a, div, h1, h2, h3, header, iframe, main, p, section, span } = tags;
+const { a, b, div, h1, h2, h3, header, iframe, li, main, p, section, span, ul } = tags;
 
 const embed = `
 <script src="https://example.com/ecmact-widgets.js"></script>
@@ -80,8 +80,9 @@ const holdHash = (page: HTMLElement) => {
 };
 
 /**
- * The gallery of widgets: four unrelated pages that embed the widgets, each in an iframe, and the reference of
- * attributes, events and custom properties of each widget. An address with the old tag of a widget as its hash
+ * The gallery of widgets: seven unrelated pages that embed the widgets, each in an iframe, and the reference of
+ * attributes, events and custom properties of each widget; four of them also list what a host policy must allow.
+ * A note under the lead says which four widgets contact another service. An address with the old tag of a widget as its hash
  * opens on the widget that replaced it.
  *
  * @returns The page.
@@ -102,6 +103,15 @@ export const widgetsPage = () => {
     },
     h1(m.title),
     p({ class: 'lead' }, m.lead),
+    div(
+      { class: 'privacy' },
+      p(b(m.note.title), ' ', m.note.text),
+      ul(
+        widgets
+          .filter((widget) => widget.network)
+          .map((widget) => li(tags.code(`<${widget.tag}>`), ' ', m.services[widget.tag])),
+      ),
+    ),
     hosts.map((host) => {
       const copy = m.hosts[host.id];
       const address = withBase(`/hosts/${host.id}.html`);
@@ -145,6 +155,18 @@ export const widgetsPage = () => {
         h3({ id: widget.tag, tabindex: -1 }, tags.code(`<${widget.tag}>`)),
         widget.former && p({ class: 'muted' }, m.former.replace('{tag}', widget.former)),
         p(m.descriptions[widget.tag]),
+        widget.network &&
+          div(
+            { class: 'policy' },
+            p(m.policyLead),
+            p(
+              { class: 'policy-list' },
+              Object.entries(widget.network).map(([directive, sources]) =>
+                tags.code(`${directive} ${sources.join(' ')}`),
+              ),
+            ),
+            p({ class: 'muted' }, m.unavailable[widget.tag]),
+          ),
         renderTable({
           type: 'table',
           head: [m.columns.kind, m.columns.name, m.columns.default, m.columns.description],

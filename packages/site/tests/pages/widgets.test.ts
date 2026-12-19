@@ -77,6 +77,53 @@ describe('widgets page', () => {
     expect(labels[0]).toBe('Open the page on its own: A bakery: sage green and white');
   });
 
+  it('says under the lead which four widgets contact which service, once, in a note (N08)', () => {
+    const page = widgetsPage();
+    const note = page.querySelector('.privacy')!;
+    expect(note.previousElementSibling?.classList.contains('lead')).toBe(true);
+    expect(page.querySelectorAll('.privacy')).toHaveLength(1);
+    expect(note.querySelector('b')?.textContent).toBe('Four widgets read live data.');
+    expect([...note.querySelectorAll('li code')].map((tag) => tag.textContent)).toEqual([
+      '<market-chart>',
+      '<sky-feed>',
+      '<now-playing>',
+      '<film-strip>',
+    ]);
+    expect(note.textContent).toContain('Coinbase');
+    expect(note.textContent).toContain('address');
+  });
+
+  it('lists in the reference of each network widget the directives a host policy needs, and of no other (N08)', () => {
+    const page = widgetsPage();
+    const policy = (tag: string) =>
+      page.querySelector(`.widget-reference:has(#${tag}) .policy`) as HTMLElement | null;
+    expect([...page.querySelectorAll('.policy')]).toHaveLength(4);
+    expect(
+      [...policy('sky-feed')!.querySelectorAll('code')].map((code) => code.textContent),
+    ).toEqual(['connect-src https://public.api.bsky.app', 'img-src https://cdn.bsky.app']);
+    expect(
+      [...policy('film-strip')!.querySelectorAll('code')].map((code) => code.textContent),
+    ).toEqual(['connect-src https://interactive-examples.mdn.mozilla.net', 'media-src blob:']);
+    expect(policy('now-playing')!.textContent).toContain(
+      'frame-src https://spotify-widget.eternalvision.cc',
+    );
+    expect(policy('market-chart')!.textContent).toContain(
+      'connect-src https://api.exchange.coinbase.com',
+    );
+    expect(policy('market-chart')!.textContent).toContain('sample');
+    expect(policy('print-quote')).toBeNull();
+  });
+
+  it('says it all in Russian too', async () => {
+    await useLocale('ru');
+    const page = widgetsPage();
+    expect(page.querySelector('.privacy b')?.textContent).toBe(
+      'Четыре виджета читают живые данные.',
+    );
+    expect(page.querySelectorAll('.policy')).toHaveLength(4);
+    expect(page.querySelector('.policy')?.textContent).toContain('connect-src');
+  });
+
   it('shows the embed snippet and, for each widget, one reference table', () => {
     const page = widgetsPage();
     expect(page.querySelector('pre')?.textContent).toContain('ecmact-widgets.js');

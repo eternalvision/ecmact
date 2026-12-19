@@ -63,7 +63,7 @@ Object.assign(globalThis, { mount, signal, tags, virtualList });
 const entries = [
   ['a counter widget', hello],
   ['the widget of the starter template', 'packages/create-ecmact/template/widget/src/widget.ts'],
-  ['the eight widgets of the site gallery', 'packages/site/src/widgets/bundle.ts'],
+  ['the one bundle of the 22 widgets of the site gallery', 'packages/site/src/widgets/bundle.ts'],
   ['the whole library', everything],
   ['a router app', routerApp],
   ['conditions', conditions],
