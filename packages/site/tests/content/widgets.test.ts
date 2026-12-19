@@ -147,14 +147,8 @@ const looks = {
   ...Object.fromEntries(widgets.map((widget) => [widget.tag, widget.style])),
 };
 
-/*
- * The eight whose registry row is still the old one are compared by their row of the sheet: the old look of
- * feed-lamp shares four values with pin-pad and is one more monospace piece than the cap allows; US4.2 retires it.
- */
-const settled: Record<string, DemoStyle> = {
-  ...looks,
-  ...Object.fromEntries(pendingRows.map((tag) => [tag, sheetRows[tag]!])),
-};
+/* Every registry row is the row of the sheet now (US4.2 retired the old rows of the eight), so none is swapped in. */
+const settled: Record<string, DemoStyle> = { ...looks };
 
 /**
  * Cuts the balanced blocks that start with a head out of a source.
