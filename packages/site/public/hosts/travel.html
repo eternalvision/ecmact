@@ -84,6 +84,18 @@
       weather-strip {
         --w-font: initial;
       }
+      rate-swap {
+        --w-bg: #f7ecd6;
+        --w-fg: #0b3c4d;
+        --w-accent: #0e5e7a;
+        --w-font: Optima, Candara, 'Segoe UI', sans-serif;
+      }
+      pin-pad {
+        --w-bg: #ead6ad;
+        --w-fg: #0b3c4d;
+        --w-accent: #d9531e;
+        --w-font: ui-monospace, Menlo, Consolas, monospace;
+      }
 
       p,
       span,
@@ -124,6 +136,16 @@
           <h2>What to pack</h2>
           <p>Three cities, five days each. Sample forecast, not an offer.</p>
           <weather-strip></weather-strip>
+        </div>
+        <div>
+          <h2>What will it cost?</h2>
+          <p>Sample rates, not an offer.</p>
+          <rate-swap amount="150" from="EUR" to="CZK"></rate-swap>
+        </div>
+        <div>
+          <h2>The key locker</h2>
+          <p>Your booking code is on the voucher. Try the pad.</p>
+          <pin-pad heading="Locker code" code="4821"></pin-pad>
         </div>
         <div>
           <h2>From the harbour</h2>

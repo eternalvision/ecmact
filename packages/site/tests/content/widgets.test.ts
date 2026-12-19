@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { messages } from '@site/content/messages';
 import { hosts, widgets } from '@site/content/widgets';
-import { demos, styleAxes } from '@site/demos/index';
+import { demos, styleAxes, type DemoStyle } from '@site/demos/index';
 import { inventory } from '@tests/inventory';
 import { axes, monoLabels, overLimits, sheetRows, tooAlike } from '@tests/looks';
 
@@ -18,6 +18,11 @@ const tags = [
   'morse-key',
   'fret-map',
   'clue-box',
+  'market-chart',
+  'sky-feed',
+  'rate-swap',
+  'project-card',
+  'pin-pad',
   'weather-strip',
   'code-sheet',
   'mail-slip',
@@ -25,8 +30,8 @@ const tags = [
   'film-strip',
 ];
 
-/** The widgets whose row in the registry is still the row of the first gallery. US4.2 empties this list. */
-const pendingRows = tags.slice(0, 8);
+/** The namespace of SVG: a name, not an address that is asked for, so the scan for addresses lets it by. */
+const svgNamespace = /http:\/\/www\.w3\.org\/2000\/svg(?![\w./-])/g;
 
 /** The four widgets that may contact another origin, and so the only ones that may import `net.ts` (N01). */
 const networkTags = ['market-chart', 'sky-feed', 'now-playing', 'film-strip'];
@@ -56,6 +61,11 @@ describe('widgets content', () => {
       'morse-key',
       'fret-map',
       'clue-box',
+      'market-chart',
+      'sky-feed',
+      'rate-swap',
+      'project-card',
+      'pin-pad',
       'weather-strip',
       'code-sheet',
       'mail-slip',
@@ -107,9 +117,9 @@ describe('widgets content', () => {
       terminal: ['feed-lamp', 'fret-map', 'moon-dial', 'morse-key'],
       zine: ['clue-box', 'morse-key', 'print-quote', 'proof-clock'],
       kids: ['feed-lamp', 'fret-map', 'print-quote', 'row-counter'],
-      travel: ['film-strip', 'weather-strip'],
-      portfolio: ['code-sheet', 'now-playing'],
-      newsroom: ['mail-slip'],
+      travel: ['film-strip', 'pin-pad', 'rate-swap', 'weather-strip'],
+      portfolio: ['code-sheet', 'now-playing', 'project-card'],
+      newsroom: ['mail-slip', 'market-chart', 'sky-feed'],
     });
   });
 
@@ -147,6 +157,9 @@ const looks = {
   ...Object.fromEntries(demos.map((demo) => [demo.id, demo.style])),
   ...Object.fromEntries(widgets.map((widget) => [widget.tag, widget.style])),
 };
+
+/* Every registry row is the row of the sheet now (US4.2 retired the old rows of the eight), so none is swapped in. */
+const settled: Record<string, DemoStyle> = { ...looks };
 
 /**
  * Cuts the balanced blocks that start with a head out of a source.
@@ -194,6 +207,11 @@ describe('the looks of the widgets', () => {
         'morse-key': 'hold key',
         'fret-map': 'tap grid',
         'clue-box': 'letter cells',
+        'market-chart': 'range tabs',
+        'sky-feed': 'carousel arrows',
+        'rate-swap': 'amount field',
+        'project-card': 'card link',
+        'pin-pad': 'pin pad',
         'weather-strip': 'day strip',
         'code-sheet': 'file tabs',
         'mail-slip': 'inline form',
@@ -205,7 +223,7 @@ describe('the looks of the widgets', () => {
 
   it('share at most two values with any other widget or example: the pairwise check of AC-24', () => {
     expect(Object.keys(looks)).toHaveLength(12 + tags.length);
-    expect(tooAlike(looks)).toEqual([]);
+    expect(tooAlike(settled)).toEqual([]);
   });
 
   it('fail the rule when a widget is the same as an example', () => {
@@ -223,15 +241,17 @@ describe('the looks of the widgets', () => {
       ...widgets.flatMap((widget) => (widget.style.palette.includes('dark') ? [widget.tag] : [])),
     ];
     expect(dark.sort()).toEqual([
-      'clue-box',
       'code-sheet',
       'darkroom',
+      'feed-lamp',
       'gels',
+      'market-chart',
       'moon-dial',
+      'morse-key',
       'now-playing',
     ]);
     const labels = monoLabels(sources);
-    expect(overLimits(looks, dark, labels)).toEqual([]);
+    expect(overLimits(settled, dark, labels)).toEqual([]);
     expect(labels).toEqual([]);
   });
 });
@@ -257,11 +277,10 @@ describe('the thirty-four looks of the sheet (PL23, V07)', () => {
     );
   });
 
-  it('are the rows of the registry for every widget that exists, except the eight that US4.2 moves (AC-08)', () => {
+  it('are the rows of the registry for every widget that exists (AC-08)', () => {
     widgets.forEach((widget) => {
       expect(sheetRows[widget.tag], widget.tag).toBeDefined();
-      if (!pendingRows.includes(widget.tag))
-        expect(widget.style, widget.tag).toEqual(sheetRows[widget.tag]);
+      expect(widget.style, widget.tag).toEqual(sheetRows[widget.tag]);
     });
   });
 
@@ -304,6 +323,16 @@ describe('the thirty-four looks of the sheet (PL23, V07)', () => {
   });
 });
 
+describe('the custom properties of the widgets (V03)', () => {
+  it('are all read by the stylesheet of the widget that documents them, so that no look drops one', () => {
+    widgets.forEach((widget) =>
+      widget.properties.forEach((name) =>
+        expect(sources[widget.tag], `${widget.tag} ${name}`).toContain(`var(${name}`),
+      ),
+    );
+  });
+});
+
 describe('the sources of the widgets keep out the devices of the first build', () => {
   const monospace = /monospace|Courier|Menlo|Consolas|Monaco|SF Mono|Liberation Mono/;
 
@@ -325,7 +354,7 @@ describe('the sources of the widgets keep out the devices of the first build', (
     others
       .filter(([path]) => path !== '/src/widgets/kit.ts')
       .forEach(([path, source]) => {
-        expect(source, path).not.toMatch(/@font-face|\burl\(|\bnew FontFace\(/);
+        expect(source, path).not.toMatch(/@font-face|\burl\((?!#)|\bnew FontFace\(/);
       });
   });
 
@@ -339,7 +368,7 @@ describe('the sources of the widgets keep out the devices of the first build', (
 
   it('name no address on another origin and ask for nothing outside the site in any file but `net.ts`', () => {
     others.forEach(([path, source]) => {
-      expect(source, path).not.toMatch(/https?:\/\//);
+      expect(source.replace(svgNamespace, ''), path).not.toMatch(/https?:\/\//);
       expect(source, path).not.toMatch(/['"`]\/\/[a-z]/i);
       expect(source, path).not.toMatch(/\bfetch\(/);
     });
@@ -351,6 +380,13 @@ describe('the sources of the widgets keep out the devices of the first build', (
         expect(match[1], path).toMatch(/^(ecmact|@site\/widgets\/[a-zA-Z]+)$/);
         if (match[1] === '@site/widgets/net') expect(networkTags, path).toContain(tagOf(path));
       }),
+    );
+  });
+
+  it('let the namespace of SVG pass the scan for addresses, and nothing that only starts like it', () => {
+    expect('x http://www.w3.org/2000/svg y'.replace(svgNamespace, '')).not.toMatch(/https?:\/\//);
+    expect('http://www.w3.org/2000/svg.example.com/x'.replace(svgNamespace, '')).toMatch(
+      /example\.com/,
     );
   });
 
@@ -383,13 +419,11 @@ describe('the sources of the widgets keep out the devices of the first build', (
     );
   });
 
-  it('draw masks only inside @supports, so that a browser without them shows a plain card and a plain ring', () => {
-    ['print-quote', 'moon-dial'].forEach((tag) => {
-      const source = sources[tag]!;
-      expect(source, tag).toContain('@supports');
-      expect(without(source, '@supports ('), tag).not.toMatch(/\bmask(?:-composite)?\s*:/);
-    });
-    expect(sources['print-quote']).toContain('box-shadow: inset 0 0 0 3px');
-    expect(sources['moon-dial']).toMatch(/\.ring \{ box-shadow: inset 0 0 0 2px/);
+  it('draw masks only inside @supports, so that a browser without them shows a plain ring', () => {
+    const source = sources['moon-dial']!;
+    expect(source).toContain('@supports');
+    expect(without(source, '@supports ('), 'moon-dial').not.toMatch(/\bmask(?:-composite)?\s*:/);
+    expect(source).toMatch(/\.ring \{ box-shadow: inset 0 0 0 1px/);
+    expect(sources['print-quote']).not.toMatch(/\bmask(?:-composite)?\s*:/);
   });
 });

@@ -296,15 +296,15 @@ const en: Messages = {
       },
       travel: {
         title: 'A travel desk: ocean and sand',
-        text: 'A weather strip and a short film that loads only when you press Play, on a page that sets its own type and colors and restyles every button and span with !important.',
+        text: 'A weather strip, a currency converter, a code pad for the key locker and a short film that loads only when you press Play, on a page that sets its own type and colors and restyles every button and span with !important.',
       },
       portfolio: {
         title: 'A portfolio: black and lime',
-        text: "A code sheet and the owner's own player in a sandboxed frame, on a page of black and lime that sets its own type on every element with !important.",
+        text: 'A code sheet, a featured project card and the own player of the owner in a sandboxed frame, on a page of black and lime that sets its own type on every element with !important.',
       },
       newsroom: {
         title: 'A newsroom: newsprint grey',
-        text: 'A newsletter slip on a page of newsprint that restyles every input and button with !important.',
+        text: 'A market chart, a social feed and a newsletter slip among the headlines of a daily paper, on a page of newsprint that sets its own serif type and restyles every input, link and button with !important. The chart and the feed contact a public service when they come near the window; where that is not allowed they keep their sample data.',
       },
     },
     embedTitle: 'What every host page does',
@@ -339,6 +339,16 @@ const en: Messages = {
         'A guitar fretboard that marks the notes of a key and a scale, with the root in another color, key chips and a list of scales.',
       'clue-box':
         'One crossword clue with a cell for each letter: type, move with the arrows, check without being told the answer, or reveal it.',
+      'market-chart':
+        'The price of a product over a day, a week, a month or three months, as a line on a night glass panel. It shows sample data at first and asks Coinbase Exchange once when it comes near the window, so the browser of the visitor sends that service its address. A host page with a Content Security Policy has to allow `connect-src https://api.exchange.coinbase.com`; without it the sample data stays, with a line that says so and a Try again button.',
+      'sky-feed':
+        'One post at a time from the public feed of a Bluesky account, on a flat violet frame, with arrows to the other posts. It shows a sample post at first and asks `public.api.bsky.app` once when it comes near the window, so the browser of the visitor sends that service, and the picture host `cdn.bsky.app`, its address; the pictures are fetched without a referrer. A host page with a Content Security Policy has to allow `connect-src https://public.api.bsky.app` and `img-src https://cdn.bsky.app`; without them the sample post stays, with a line that says so and a Try again button.',
+      'rate-swap':
+        'A currency converter: an amount, a button for each currency, a swap button, and the result rolling in digit by digit. The rates are sample data.',
+      'project-card':
+        'A leaf-shaped card for one featured project: the whole card is the link, and it tilts toward the pointer.',
+      'pin-pad':
+        'A keypad for a four-digit code: the digits fill the wells one after another, and the check key says right or wrong.',
       'weather-strip':
         'A frosted pane over a dawn sky: three cities, a strip of five days and a thin numeral. The forecast is a made-up sample, and the widget says so.',
       'code-sheet':
@@ -390,6 +400,30 @@ const en: Messages = {
         'The text of the clue. The count of letters is added after it. A change clears the cells.',
       'clue-box.answer':
         'The answer: its letters only, in any script, up to eight; spaces, digits and marks are dropped. A value with no letter counts as `PEAR`. A change clears the cells.',
+      'market-chart.product':
+        'The product, two codes joined by a hyphen, such as `ETH-EUR`. An empty value or any other text counts as `BTC-USD`; the text of the page never reaches the address of the request.',
+      'market-chart.range':
+        'The range shown first: `1D`, `1W`, `1M` or `3M`. Any other value counts as `1D`. The visitor can pick another one; each range is asked once, when it is first shown.',
+      'sky-feed.actor':
+        'The handle or the DID of the Bluesky account, such as `esa.int`. An empty value or any other text counts as `esa.int`. Only posts with a picture are shown, ten at most.',
+      'rate-swap.amount':
+        'The amount to send, as text. A comma before exactly three digits is a thousands separator (`1,000` is one thousand); any other comma counts as a point. An empty value or one that is not a number counts as `100`.',
+      'rate-swap.from':
+        'The currency to send: `EUR`, `USD`, `GBP`, `CZK`, `PLN` or `CHF`, in either case. Any other value counts as `EUR`.',
+      'rate-swap.to':
+        'The currency to receive, from the same list. Any other value counts as `CZK`. The rates are sample data, shown as such, and no service is asked.',
+      'project-card.heading': 'The title. An empty value counts as the default.',
+      'project-card.text':
+        'One or two sentences about the project. An empty value counts as the default.',
+      'project-card.kind': 'The small label above the title. An empty value counts as the default.',
+      'project-card.tags':
+        'A comma separated list; the first four show as pills. An empty value shows none.',
+      'project-card.href':
+        'Where the card leads. Only an `https:` address or a path of the host page, such as `/projects/ecmact`, is used; anything else leaves a card with no link.',
+      'project-card.cta': 'The words by the arrow. An empty value counts as the default.',
+      'pin-pad.code':
+        'The right code: exactly four digits. Any other value counts as `2580`. The code is only compared in the page and is never sent anywhere.',
+      'pin-pad.heading': 'The line above the wells. An empty value counts as the default.',
       'weather-strip.city':
         'The city: `Prague`, `Oslo` or `Lisbon`, in any case. An empty or unknown value counts as `Prague`. A change takes back the choice of the visitor.',
       'weather-strip.units': '`c` for Celsius or `f` for Fahrenheit. Anything else counts as `c`.',
@@ -415,6 +449,12 @@ const en: Messages = {
         '`{ key, scale, tuning, notes }`, when the visitor chooses another key or scale.',
       'clue-box.solved':
         '`{ answer }`, when the typed word becomes the answer. Again only if it stops being right and becomes right again; Reveal does not fire it.',
+      'market-chart.range-change': '`{ range }`, when the visitor picks another range.',
+      'sky-feed.post-change': '`{ index }`, when the visitor moves to another post.',
+      'rate-swap.convert':
+        '`{ from, to, amount, result, rate }`, when the visitor changes the amount or a currency; `amount` and `result` are `null` while the amount is not a number.',
+      'pin-pad.check':
+        '`{ correct }`, when the visitor presses the check key with four digits typed. The digits are not in the detail.',
       'weather-strip.change': '`{ city, day, units }`, when the visitor chooses a city or a day.',
       'code-sheet.change': '`{ file }`, when the visitor opens another file.',
       'code-sheet.copy':
@@ -470,6 +510,28 @@ const en: Messages = {
       'clue-box.--w-cell': 'The color of an empty or typed cell.',
       'clue-box.--w-wrong': 'A wrong letter: its text and its ring.',
       'clue-box.--w-font': 'The font family.',
+      'market-chart.--w-bg': 'The color of the panel behind the glass.',
+      'market-chart.--w-fg': 'The text color.',
+      'market-chart.--w-accent': 'The line, the pen at its end and a rise.',
+      'market-chart.--w-down': 'A fall.',
+      'market-chart.--w-font': 'The font family.',
+      'sky-feed.--w-bg': 'The color of the frame and of the arrows.',
+      'sky-feed.--w-fg': 'The text on the card.',
+      'sky-feed.--w-accent': 'The sheet behind the card, the avatar and the focus ring.',
+      'sky-feed.--w-font': 'The font family.',
+      'rate-swap.--w-bg': 'The color of the plastic.',
+      'rate-swap.--w-fg': 'The text color.',
+      'rate-swap.--w-accent': 'The swap arrows and the focus ring.',
+      'rate-swap.--w-font': 'The font family.',
+      'project-card.--w-bg': 'The color of the card under its light.',
+      'project-card.--w-fg': 'The text color.',
+      'project-card.--w-accent': 'The arrow, the link text and the focus ring.',
+      'project-card.--w-font': 'The font family of the text.',
+      'project-card.--w-display': 'The font family of the title.',
+      'pin-pad.--w-bg': 'The color of the body.',
+      'pin-pad.--w-fg': 'The text color.',
+      'pin-pad.--w-accent': 'The filled wells and the check key.',
+      'pin-pad.--w-font': 'The font family.',
       'weather-strip.--w-font': 'The font family.',
       'code-sheet.--w-font': 'The font family of the code and the tabs.',
       'mail-slip.--w-font': 'The font family.',
@@ -721,15 +783,15 @@ const ru: Messages = {
       },
       travel: {
         title: 'Туристическое бюро: океан и песок',
-        text: 'Полоса погоды и короткий фильм, который загружается только по нажатию Play, на странице со своими шрифтом и цветами, которая через !important перекрашивает каждую кнопку и span.',
+        text: 'Полоса погоды, конвертер валют, кодовая панель для ячейки с ключом и короткий фильм, который загружается только по нажатию Play, на странице, у которой свои шрифт и цвета и которая через !important перекрашивает каждую кнопку и span.',
       },
       portfolio: {
         title: 'Портфолио: чёрный и лайм',
-        text: 'Лист с кодом и собственный плеер владельца во фрейме с песочницей на чёрно-лаймовой странице, которая через !important задаёт свой шрифт каждому элементу.',
+        text: 'Лист с кодом, карточка проекта и собственный плеер владельца во фрейме с песочницей на чёрно-лаймовой странице, которая через !important задаёт свой шрифт каждому элементу.',
       },
       newsroom: {
-        title: 'Редакция: газетная бумага',
-        text: 'Бланк подписки на странице из газетной бумаги, которая через !important перекрашивает каждое поле и кнопку.',
+        title: 'Редакция: серая газетная бумага',
+        text: 'График рынка, лента соцсети и бланк подписки среди заголовков ежедневной газеты, на странице из газетной бумаги со своими засечками, которая через !important перекрашивает каждое поле, ссылку и кнопку. График и лента обращаются к публичному сервису, когда оказываются у окна; если это запрещено, они остаются на примере данных.',
       },
     },
     embedTitle: 'Что делает каждая страница-хост',
@@ -761,6 +823,16 @@ const ru: Messages = {
         'Гриф гитары с нотами выбранной тональности и гаммы. Тоника выделена другим цветом, есть плашки тональностей и список гамм.',
       'clue-box':
         'Одна подсказка кроссворда с клеткой на каждую букву. Буквы набирают, между клетками переходят стрелками, ответ проверяют, не узнавая его, или открывают.',
+      'market-chart':
+        'Цена инструмента за день, неделю, месяц или три месяца: линия на тёмной стеклянной панели. Сначала показываются примерные данные, а когда виджет оказывается у окна, он один раз спрашивает Coinbase Exchange, поэтому браузер посетителя сообщает этому сервису свой адрес. Странице с Content Security Policy нужно разрешить `connect-src https://api.exchange.coinbase.com`; без этого остаются примерные данные, строка об этом и кнопка «Повторить».',
+      'sky-feed':
+        'Один пост за раз из публичной ленты аккаунта Bluesky на плоской фиолетовой раме, со стрелками к другим постам. Сначала показан примерный пост; когда виджет оказывается у окна, он один раз обращается к `public.api.bsky.app`, поэтому браузер посетителя сообщает этому сервису и хосту картинок `cdn.bsky.app` свой адрес; картинки запрашиваются без реферера. Странице с Content Security Policy нужно разрешить `connect-src https://public.api.bsky.app` и `img-src https://cdn.bsky.app`; без этого остаётся примерный пост, строка об этом и кнопка «Повторить».',
+      'rate-swap':
+        'Конвертер валют: сумма, кнопка на каждую валюту, кнопка обмена и результат, который выкатывается по цифрам. Курсы - образцы, не живые данные.',
+      'project-card':
+        'Карточка-лист для одного проекта: вся карточка - ссылка, и она наклоняется к указателю.',
+      'pin-pad':
+        'Клавиатура для четырёхзначного кода: цифры по очереди заполняют ячейки, а клавиша проверки говорит, верен ли код.',
       'weather-strip':
         'Матовая панель на фоне рассвета: три города, полоса из пяти дней и тонкая цифра. Прогноз выдуманный, и виджет об этом говорит.',
       'code-sheet':
@@ -814,6 +886,31 @@ const ru: Messages = {
         'Текст подсказки; после него добавляется число букв. При смене клетки очищаются.',
       'clue-box.answer':
         'Ответ: только его буквы, любого письма, до восьми; пробелы, цифры и знаки отбрасываются. Значение без букв считается `PEAR`. При смене клетки очищаются.',
+      'market-chart.product':
+        'Инструмент: два кода через дефис, например `ETH-EUR`. Пустое значение и любой другой текст считаются `BTC-USD`; текст страницы никогда не попадает в адрес запроса.',
+      'market-chart.range':
+        'Диапазон, который показан первым: `1D`, `1W`, `1M` или `3M`. Любое другое значение считается `1D`. Посетитель может выбрать другой; каждый диапазон запрашивается один раз, когда его впервые показывают.',
+      'sky-feed.actor':
+        'Хэндл или DID аккаунта Bluesky, например `esa.int`. Пустое значение и любой другой текст считаются `esa.int`. Показываются только посты с картинкой, не больше десяти.',
+      'rate-swap.amount':
+        'Сумма к отправке, текстом. Запятая перед ровно тремя цифрами - разделитель тысяч (`1,000` - это тысяча), любая другая запятая считается точкой. Пустое значение или не число считается как `100`.',
+      'rate-swap.from':
+        'Валюта отправки: `EUR`, `USD`, `GBP`, `CZK`, `PLN` или `CHF`, в любом регистре. Любое другое значение считается как `EUR`.',
+      'rate-swap.to':
+        'Валюта получения, из того же списка. Любое другое значение считается как `CZK`. Курсы - образцы, так и подписаны, ни один сервис не запрашивается.',
+      'project-card.heading': 'Заголовок. Пустое значение считается значением по умолчанию.',
+      'project-card.text':
+        'Одно-два предложения о проекте. Пустое значение считается значением по умолчанию.',
+      'project-card.kind':
+        'Маленькая подпись над заголовком. Пустое значение считается значением по умолчанию.',
+      'project-card.tags':
+        'Список через запятую; первые четыре показываются плашками. Пустое значение не показывает ничего.',
+      'project-card.href':
+        'Куда ведёт карточка. Используется только адрес `https:` или путь страницы-хозяина, например `/projects/ecmact`; всё остальное оставляет карточку без ссылки.',
+      'project-card.cta': 'Слова у стрелки. Пустое значение считается значением по умолчанию.',
+      'pin-pad.code':
+        'Верный код: ровно четыре цифры. Любое другое значение считается как `2580`. Код только сравнивается на странице и никуда не отправляется.',
+      'pin-pad.heading': 'Строка над ячейками. Пустое значение считается значением по умолчанию.',
       'weather-strip.city':
         'Город: `Prague`, `Oslo` или `Lisbon`, в любом регистре. Пустое или неизвестное значение считается `Prague`. Изменение отменяет выбор посетителя.',
       'weather-strip.units':
@@ -840,6 +937,12 @@ const ru: Messages = {
         '`{ key, scale, tuning, notes }`, когда посетитель выбирает другую тональность или гамму.',
       'clue-box.solved':
         '`{ answer }`, когда набранное слово становится ответом. Срабатывает снова, только если слово перестало быть верным и стало верным опять; кнопка «Reveal» его не вызывает.',
+      'market-chart.range-change': '`{ range }`, когда посетитель выбирает другой диапазон.',
+      'sky-feed.post-change': '`{ index }`, когда посетитель переходит к другому посту.',
+      'rate-swap.convert':
+        '`{ from, to, amount, result, rate }`, когда посетитель меняет сумму или валюту; пока сумма не число, `amount` и `result` равны `null`.',
+      'pin-pad.check':
+        '`{ correct }`, когда посетитель нажимает клавишу проверки при четырёх набранных цифрах. Цифр в detail нет.',
       'weather-strip.change': '`{ city, day, units }`, когда посетитель выбирает город или день.',
       'code-sheet.change': '`{ file }`, когда посетитель открывает другой файл.',
       'code-sheet.copy':
@@ -894,6 +997,28 @@ const ru: Messages = {
       'clue-box.--w-cell': 'Цвет пустой или заполненной клетки.',
       'clue-box.--w-wrong': 'Неверная буква: её текст и кольцо.',
       'clue-box.--w-font': 'Семейство шрифтов.',
+      'market-chart.--w-bg': 'Цвет панели под стеклом.',
+      'market-chart.--w-fg': 'Цвет текста.',
+      'market-chart.--w-accent': 'Линия, перо на её конце и рост.',
+      'market-chart.--w-down': 'Падение.',
+      'market-chart.--w-font': 'Семейство шрифтов.',
+      'sky-feed.--w-bg': 'Цвет рамы и стрелок.',
+      'sky-feed.--w-fg': 'Текст на карточке.',
+      'sky-feed.--w-accent': 'Лист за карточкой, аватар и рамка фокуса.',
+      'sky-feed.--w-font': 'Семейство шрифтов.',
+      'rate-swap.--w-bg': 'Цвет пластика.',
+      'rate-swap.--w-fg': 'Цвет текста.',
+      'rate-swap.--w-accent': 'Стрелки обмена и рамка фокуса.',
+      'rate-swap.--w-font': 'Семейство шрифтов.',
+      'project-card.--w-bg': 'Цвет карточки под её светом.',
+      'project-card.--w-fg': 'Цвет текста.',
+      'project-card.--w-accent': 'Стрелка, текст ссылки и рамка фокуса.',
+      'project-card.--w-font': 'Семейство шрифтов текста.',
+      'project-card.--w-display': 'Семейство шрифтов заголовка.',
+      'pin-pad.--w-bg': 'Цвет корпуса.',
+      'pin-pad.--w-fg': 'Цвет текста.',
+      'pin-pad.--w-accent': 'Заполненные ячейки и клавиша проверки.',
+      'pin-pad.--w-font': 'Семейство шрифтов.',
       'weather-strip.--w-font': 'Семейство шрифтов.',
       'code-sheet.--w-font': 'Семейство шрифтов кода и вкладок.',
       'mail-slip.--w-font': 'Семейство шрифтов.',
