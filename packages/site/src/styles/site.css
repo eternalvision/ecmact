@@ -44,11 +44,12 @@
   --header: 76px;
 }
 
-/* The dark set: the base, and the scope of the code card, the cast panel and the header bar over it, in both themes (A07). The cast tokens are the lights of the panel and its focus ring (7.1). */
+/* The dark set: the base, and the scope of the code card, the cast panel and the header bar over it and the stage of an example, in both themes (A07, X03). The cast tokens are the lights of the panel and its focus ring (7.1). */
 :root,
 .code,
 .cast,
-.site-header[data-home='true'] {
+.site-header[data-home='true'],
+.stage {
   color-scheme: dark;
   --ink: #0d0b09;
   --panel: #18140f;
@@ -778,13 +779,14 @@ pre code {
   align-items: start;
 }
 
+/* The frame of an example (W09): a card of the site around a stage that is not redrawn. */
 .demo {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0.75rem;
+  gap: 0.9rem;
   padding: 1.1rem;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 18px;
   background: var(--panel);
   min-width: 0;
 }
@@ -798,7 +800,15 @@ pre code {
 }
 
 .demo-head h3 {
-  font-size: 1.05rem;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.demo-notes {
+  display: grid;
+  gap: 0.4rem;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--line);
 }
 
 .demo-note {
@@ -828,14 +838,14 @@ pre code {
 }
 
 .demo-group > .section-lead {
-  margin-bottom: 1rem;
+  margin: 0.4rem 0 1rem;
 }
 
-/* The stage is a demonstration as a whole: its content carries its own palette, so the frame stays neutral. */
+/* The stage is a demonstration as a whole: its content carries its own palette, and the frame gives it a fixed one, so it looks the same in both themes (X03). */
 .demo-run {
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--ink);
+  border-radius: 14px;
+  background: var(--panel);
   overflow: hidden;
 }
 
@@ -855,17 +865,38 @@ pre code {
 .stage {
   min-width: 0;
   overflow-x: auto;
+  background: var(--code);
+  color: var(--code-text);
 }
 
+/* The tabs are a segmented control: a rounded track and a raised selected tab (W09). */
 .tabs {
   display: inline-flex;
-  gap: 0.3rem;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 12px;
+  background: var(--panel-2);
 }
 
-.tab[aria-selected='true'] {
-  background: var(--bronze);
-  border-color: var(--bronze);
-  color: var(--on-bronze);
+.tabs .tab {
+  border-color: transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  padding: 0.35rem 0.85rem;
+}
+
+.tabs .tab:hover {
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.tabs .tab[aria-selected='true'] {
+  background: var(--panel);
+  border-color: var(--line);
+  color: var(--text);
+  box-shadow: 0 1px 0 var(--line);
 }
 
 .code {
@@ -1830,7 +1861,7 @@ body:has(.starter-dialog[open]) {
 
 .demo-guide a,
 .demo-open a {
-  color: var(--text);
+  color: var(--hot-text);
 }
 
 .demo-back a {
