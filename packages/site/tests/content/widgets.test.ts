@@ -18,10 +18,15 @@ const tags = [
   'morse-key',
   'fret-map',
   'clue-box',
+  'market-chart',
+  'sky-feed',
 ];
 
 /** The widgets whose row in the registry is still the row of the first gallery. US4.2 empties this list. */
 const pendingRows = tags.slice(0, 8);
+
+/** The namespace of SVG: a name, not an address that is asked for, so the scan for addresses lets it by. */
+const svgNamespace = /http:\/\/www\.w3\.org\/2000\/svg(?![\w./-])/g;
 
 /** The four widgets that may contact another origin, and so the only ones that may import `net.ts` (N01). */
 const networkTags = ['market-chart', 'sky-feed', 'now-playing', 'film-strip'];
@@ -51,6 +56,8 @@ describe('widgets content', () => {
       'morse-key',
       'fret-map',
       'clue-box',
+      'market-chart',
+      'sky-feed',
     ]);
   });
 
@@ -97,6 +104,7 @@ describe('widgets content', () => {
       terminal: ['feed-lamp', 'fret-map', 'moon-dial', 'morse-key'],
       zine: ['clue-box', 'morse-key', 'print-quote', 'proof-clock'],
       kids: ['feed-lamp', 'fret-map', 'print-quote', 'row-counter'],
+      newsroom: ['market-chart', 'sky-feed'],
     });
   });
 
@@ -181,6 +189,8 @@ describe('the looks of the widgets', () => {
         'morse-key': 'hold key',
         'fret-map': 'tap grid',
         'clue-box': 'letter cells',
+        'market-chart': 'range tabs',
+        'sky-feed': 'carousel arrows',
       },
     );
   });
@@ -204,7 +214,7 @@ describe('the looks of the widgets', () => {
       ),
       ...widgets.flatMap((widget) => (widget.style.palette.includes('dark') ? [widget.tag] : [])),
     ];
-    expect(dark.sort()).toEqual(['clue-box', 'darkroom', 'gels', 'moon-dial']);
+    expect(dark.sort()).toEqual(['clue-box', 'darkroom', 'gels', 'market-chart', 'moon-dial']);
     const labels = monoLabels(sources);
     expect(overLimits(looks, dark, labels)).toEqual([]);
     expect(labels).toEqual([]);
@@ -300,7 +310,7 @@ describe('the sources of the widgets keep out the devices of the first build', (
     others
       .filter(([path]) => path !== '/src/widgets/kit.ts')
       .forEach(([path, source]) => {
-        expect(source, path).not.toMatch(/@font-face|\burl\(|\bnew FontFace\(/);
+        expect(source, path).not.toMatch(/@font-face|\burl\((?!#)|\bnew FontFace\(/);
       });
   });
 
@@ -314,7 +324,7 @@ describe('the sources of the widgets keep out the devices of the first build', (
 
   it('name no address on another origin and ask for nothing outside the site in any file but `net.ts`', () => {
     others.forEach(([path, source]) => {
-      expect(source, path).not.toMatch(/https?:\/\//);
+      expect(source.replace(svgNamespace, ''), path).not.toMatch(/https?:\/\//);
       expect(source, path).not.toMatch(/['"`]\/\/[a-z]/i);
       expect(source, path).not.toMatch(/\bfetch\(/);
     });
@@ -326,6 +336,13 @@ describe('the sources of the widgets keep out the devices of the first build', (
         expect(match[1], path).toMatch(/^(ecmact|@site\/widgets\/[a-zA-Z]+)$/);
         if (match[1] === '@site/widgets/net') expect(networkTags, path).toContain(tagOf(path));
       }),
+    );
+  });
+
+  it('let the namespace of SVG pass the scan for addresses, and nothing that only starts like it', () => {
+    expect('x http://www.w3.org/2000/svg y'.replace(svgNamespace, '')).not.toMatch(/https?:\/\//);
+    expect('http://www.w3.org/2000/svg.example.com/x'.replace(svgNamespace, '')).toMatch(
+      /example\.com/,
     );
   });
 

@@ -40,6 +40,7 @@ export const hosts: Host[] = [
   { id: 'terminal', widgets: ['feed-lamp', 'morse-key', 'fret-map', 'moon-dial'] },
   { id: 'zine', widgets: ['print-quote', 'proof-clock', 'clue-box', 'morse-key'] },
   { id: 'kids', widgets: ['row-counter', 'fret-map', 'feed-lamp', 'print-quote'] },
+  { id: 'newsroom', widgets: ['market-chart', 'sky-feed'] },
 ];
 
 /** The eight widgets. */
@@ -211,5 +212,38 @@ export const widgets: WidgetInfo[] = [
       '--w-wrong',
       '--w-font',
     ],
+  },
+  {
+    tag: 'market-chart',
+    kind: 'market',
+    style: {
+      shape: 'radius-md',
+      palette: 'night dark',
+      type: 'din',
+      surface: 'glass',
+      control: 'range tabs',
+      motion: 'line draw',
+    },
+    attributes: [
+      { name: 'product', default: 'BTC-USD' },
+      { name: 'range', default: '1D' },
+    ],
+    events: ['range-change'],
+    properties: ['--w-bg', '--w-fg', '--w-accent', '--w-down', '--w-font'],
+  },
+  {
+    tag: 'sky-feed',
+    kind: 'social feed',
+    style: {
+      shape: 'squircle',
+      palette: 'saturated',
+      type: 'grotesk',
+      surface: 'flat',
+      control: 'carousel arrows',
+      motion: 'slide over',
+    },
+    attributes: [{ name: 'actor', default: 'esa.int' }],
+    events: ['post-change'],
+    properties: ['--w-bg', '--w-fg', '--w-accent', '--w-font'],
   },
 ];

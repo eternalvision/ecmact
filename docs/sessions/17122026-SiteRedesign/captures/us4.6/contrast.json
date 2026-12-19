@@ -1,0 +1,101 @@
+{
+  "chromium": {
+    "sample": {
+      ".pair em": 6.67,
+      ".src": 8.18,
+      ".flag": 8.51,
+      ".foot span": 9.46,
+      ".range button[aria-pressed=\"false\"]": 6.55
+    },
+    "afterEnter": {
+      "docActive": "SKY-FEED",
+      "shadowActive": "Next post",
+      "count": "2 of 4"
+    },
+    "afterEnter2": {
+      "count": "3 of 4",
+      "shadowActive": "Next post"
+    },
+    "live": {
+      ".pair em": 6.75,
+      ".src": 9.34,
+      ".flag": null,
+      ".foot span": 10.98,
+      ".range button[aria-pressed=\"false\"]": 6.74
+    },
+    "overflow360": {
+      "sw": 360,
+      "cw": 360,
+      "widgets": [
+        340,
+        340
+      ]
+    }
+  },
+  "firefox": {
+    "sample": {
+      ".pair em": 6.6,
+      ".src": 7.7,
+      ".flag": 8.72,
+      ".foot span": 8.75,
+      ".range button[aria-pressed=\"false\"]": 6.38
+    },
+    "afterEnter": {
+      "docActive": "SKY-FEED",
+      "shadowActive": "Next post",
+      "count": "2 of 4"
+    },
+    "afterEnter2": {
+      "count": "3 of 4",
+      "shadowActive": "Next post"
+    },
+    "live": {
+      ".pair em": 6.64,
+      ".src": 8.86,
+      ".flag": null,
+      ".foot span": 10.28,
+      ".range button[aria-pressed=\"false\"]": 6.38
+    },
+    "overflow360": {
+      "sw": 360,
+      "cw": 360,
+      "widgets": [
+        340,
+        340
+      ]
+    }
+  },
+  "webkit": {
+    "sample": {
+      ".pair em": 6.6,
+      ".src": 7.71,
+      ".flag": 8.63,
+      ".foot span": 8.96,
+      ".range button[aria-pressed=\"false\"]": 6.38
+    },
+    "afterEnter": {
+      "docActive": "SKY-FEED",
+      "shadowActive": "Next post",
+      "count": "2 of 4"
+    },
+    "afterEnter2": {
+      "count": "3 of 4",
+      "shadowActive": "Next post"
+    },
+    "live": {
+      ".pair em": 6.62,
+      ".src": 8.77,
+      ".flag": null,
+      ".foot span": 10.28,
+      ".range button[aria-pressed=\"false\"]": 6.3
+    },
+    "overflow360": {
+      "sw": 360,
+      "cw": 360,
+      "widgets": [
+        340,
+        340
+      ]
+    }
+  }
+}
