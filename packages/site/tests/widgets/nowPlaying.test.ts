@@ -97,7 +97,7 @@ describe('now-playing: the frame (N04, N07)', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('keeps the sample until the frame has loaded, then shows that it is live', async () => {
+  it('keeps the sample until the frame has loaded, then never says Live (a bare load proves nothing, D121)', async () => {
     const { root, text } = await mountWidget('now-playing');
     FakeObserver.all[0]!.fire(true);
     await settle();
@@ -106,7 +106,10 @@ describe('now-playing: the frame (N04, N07)', () => {
     frame(root)!.dispatchEvent(new Event('load'));
     await settle();
     expect(root.querySelector('.wg')?.classList.contains('is-live')).toBe(true);
-    expect(text()).toContain('Live from Spotify');
+    expect(text()).toContain('Player from Spotify');
+    expect(text()).not.toContain('Live');
+    expect(root.querySelector('.flag')).toBeNull();
+    expect(root.querySelector('.idle')).not.toBeNull();
     expect(text()).not.toContain('Sample data');
     expect(text()).toContain('Not playing');
     expect(frame(root)).not.toBeNull();

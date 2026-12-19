@@ -76,7 +76,6 @@ const css = `
   .is-live iframe { visibility: visible; }
   .flag, .down { margin: 12px 4px 0; font: 500 12px/1.3 system-ui, sans-serif; }
   .flag { display: inline-block; padding: 2px 9px; border-radius: 999px; border: 1px solid currentColor; color: var(--lilac); }
-  .flag.on { background: #1a7a43; border-color: #1a7a43; color: #ffffff; }
   .down { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 8px; border-radius: 10px; background: #ffffff14; font-size: 13px; }
   .down button {
     min-height: 32px; padding: 0 12px; border: 1px solid currentColor; border-radius: 8px;
@@ -177,7 +176,7 @@ export const defineNowPlaying = () =>
           span(
             { class: 'hd' },
             b('Now playing'),
-            small(() => (live.value ? 'Live from Spotify' : 'Sample until the player loads')),
+            small(() => (live.value ? 'Player from Spotify' : 'Sample until the player loads')),
           ),
         ),
         div({ class: 'bezel' }, stage),
@@ -188,9 +187,9 @@ export const defineNowPlaying = () =>
                 span(words.unavailable),
                 button({ type: 'button', onclick: again }, words.retry),
               )
-            : span({ class: computed(() => (live.value ? 'flag on' : 'flag')) }, () =>
-                live.value ? 'Live' : words.sample,
-              ),
+            : live.value
+              ? null
+              : span({ class: 'flag' }, words.sample),
       );
     },
     { css: widgetCss(css) },
