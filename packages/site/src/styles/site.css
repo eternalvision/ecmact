@@ -2084,3 +2084,107 @@ body:has(.starter-dialog[open]) {
 .demo-back a {
   color: var(--text);
 }
+
+/* The tooltip of a name in code (D128): one popover for the whole document, in the top layer, so no clipped box cuts it. It follows the theme, and the text keeps 4.5:1 on `--panel` in both. */
+.tip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(22rem, calc(100% - 16px));
+  padding: 0.65rem 0.8rem;
+  overflow: visible;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--bronze);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 28px -14px color-mix(in srgb, var(--text) 45%, transparent);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  pointer-events: auto;
+}
+
+/* Flex only while open: an author `display` would otherwise beat the `display: none` of a closed popover. */
+.tip:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+
+.tip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.6rem;
+  margin-bottom: 0.3rem;
+  flex-shrink: 0;
+}
+
+.tip-name {
+  color: var(--hot-text);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.tip-area {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* When the tooltip fits on neither side the script gives `.tip` a max-height; the text scrolls and the arrow stays. */
+.tip-text {
+  min-height: 0;
+  margin: 0;
+  overflow: auto;
+}
+
+.tip-text code {
+  padding: 0.05rem 0.3rem;
+  font-size: 0.75rem;
+  background: var(--panel-2);
+  border-radius: 3px;
+  overflow-wrap: anywhere;
+}
+
+/* The arrow points at the middle of the name; the script sets how far along the tooltip it sits. */
+.tip::before {
+  content: '';
+  position: absolute;
+  left: var(--tip-arrow, 50%);
+  width: 10px;
+  height: 10px;
+  background: var(--panel);
+  border: 1px solid var(--bronze);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.tip[data-side='above']::before {
+  bottom: -6px;
+  border-top: 0;
+  border-left: 0;
+}
+
+.tip[data-side='below']::before {
+  top: -6px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+/* A short fade and a rise of 4px on opening; none with reduced motion or with the motion paused. */
+@media (prefers-reduced-motion: no-preference) {
+  .tip:popover-open:not([data-still]) {
+    animation: tip-in 0.12s ease-out;
+  }
+}
+
+@keyframes tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 4px));
+  }
+}
+
+.tip[data-side='below']:popover-open {
+  --rise: -4px;
+}

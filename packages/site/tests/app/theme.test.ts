@@ -366,7 +366,7 @@ describe('stylesheet themes', () => {
 
   it('uses only declared tokens', () => {
     const used = new Set([...stylesheet.matchAll(/var\((--[\w-]+)/g)].map((match) => match[1]));
-    // `--i` is the place of a card in the fan, set by the page on the card itself; `--open` is the share of the fan that is open, set by the scroll script on the cards; `--step` and `--cw` are the step and the width of a card; `--tilt` is how far the code card lies back, set by the scroll script on the card; `--page` is the colour of the page for the scopes where `--ink` is the dark; `--fade` is the height of the strip where the back of the cast panel fades out.
+    // `--i` is the place of a card in the fan, set by the page on the card itself; `--open` is the share of the fan that is open, set by the scroll script on the cards; `--step` and `--cw` are the step and the width of a card; `--tilt` is how far the code card lies back, set by the scroll script on the card; `--page` is the colour of the page for the scopes where `--ink` is the dark; `--fade` is the height of the strip where the back of the cast panel fades out; `--tip-arrow` is how far along the tooltip of a name in code its arrow sits, set by the script, and `--rise` is the way the tooltip rises when it opens.
     const others = new Set([
       '--font',
       '--mono',
@@ -380,6 +380,8 @@ describe('stylesheet themes', () => {
       '--fade',
       '--tilt',
       '--page',
+      '--tip-arrow',
+      '--rise',
     ]);
     used.forEach((name) => {
       expect(names.includes(name!) || others.has(name!), name).toBe(true);

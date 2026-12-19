@@ -21,6 +21,29 @@ afterEach(async () => {
 });
 
 describe('start', () => {
+  it('starts the tooltips of the names in code, and stop removes them', () => {
+    Object.defineProperty(HTMLElement.prototype, 'showPopover', {
+      configurable: true,
+      value: () => undefined,
+    });
+    Object.defineProperty(HTMLElement.prototype, 'hidePopover', {
+      configurable: true,
+      value: () => undefined,
+    });
+    window.history.replaceState(null, '', '/ecmact/');
+    const target = document.createElement('div');
+    document.body.append(target);
+    const { stop } = start(target);
+    const link = target.querySelector('a.code-link') as HTMLElement;
+    expect(link).not.toBeNull();
+    link.dispatchEvent(new Event('focusin', { bubbles: true }));
+    expect(document.getElementById('code-tip')).not.toBeNull();
+    stop();
+    expect(document.getElementById('code-tip')).toBeNull();
+    Reflect.deleteProperty(HTMLElement.prototype, 'showPopover');
+    Reflect.deleteProperty(HTMLElement.prototype, 'hidePopover');
+  });
+
   it('mounts the header, the page and the footer into the light DOM', () => {
     window.history.replaceState(null, '', '/ecmact/');
     const target = document.createElement('div');
