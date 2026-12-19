@@ -41,7 +41,7 @@ const watchOverflow = (wrap: HTMLElement, labelledBy?: string) => {
    */
   const update = () => {
     if (!wrap.isConnected) {
-      observer.disconnect();
+      observer?.disconnect();
     } else if (wrap.scrollWidth > wrap.clientWidth) {
       wrap.setAttribute('tabindex', '0');
       wrap.setAttribute('role', 'region');
@@ -53,9 +53,14 @@ const watchOverflow = (wrap: HTMLElement, labelledBy?: string) => {
       });
     }
   };
-  const observer = new ResizeObserver(update);
-  observer.observe(wrap);
-  observer.observe(wrap.firstElementChild as Element);
+  const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(update) : undefined;
+  if (observer) {
+    observer.observe(wrap);
+    observer.observe(wrap.firstElementChild as Element);
+  } else {
+    // Without observers the table is judged once, when it is in place.
+    requestAnimationFrame(update);
+  }
 };
 
 /**

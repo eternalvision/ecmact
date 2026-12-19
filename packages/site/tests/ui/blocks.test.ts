@@ -169,6 +169,22 @@ describe('renderBlocks', () => {
     expect(watch.observed).toContain(wrap.firstElementChild);
   });
 
+  it('judges a table once, in place, where the page has no ResizeObserver', () => {
+    vi.stubGlobal('ResizeObserver', undefined);
+    const frames: FrameRequestCallback[] = [];
+    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) =>
+      frames.push(callback),
+    );
+    const { host } = render(table(['A'], ['x']));
+    const wrap = host.querySelector<HTMLElement>('.table-wrap')!;
+    resize(wrap, 100, 300);
+    const gone = render(table(['A'], ['x'])).host.querySelector<HTMLElement>('.table-wrap')!;
+    gone.remove();
+    frames.forEach((callback) => callback(0));
+    expect(wrap.getAttribute('tabindex')).toBe('0');
+    expect(gone.hasAttribute('tabindex')).toBe(false);
+  });
+
   it('names a scrolling table with no heading above it by a generic label', () => {
     const watch = stubResizeObserver();
     const { host } = render(table(['A'], ['x']));

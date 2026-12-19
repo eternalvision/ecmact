@@ -59,11 +59,11 @@ const holdHash = (page: HTMLElement) => {
     scrollToHash(window.location.hash, 'instant');
     home = target.getBoundingClientRect().top;
   };
-  const observer = new ResizeObserver(again);
+  const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(again) : undefined;
   const limit = setTimeout(() => stop(), 5000);
   /** Stops watching: the visitor has taken over, or the time is up. */
   const stop = () => {
-    observer.disconnect();
+    observer?.disconnect();
     release.abort();
     clearTimeout(limit);
   };
@@ -72,7 +72,7 @@ const holdHash = (page: HTMLElement) => {
     if (Math.abs(target.getBoundingClientRect().top - home) > 2) stop();
   };
   again();
-  observer.observe(page);
+  observer?.observe(page);
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((type) =>
     window.addEventListener(type, stop, { once: true, passive: true, signal: release.signal }),
   );

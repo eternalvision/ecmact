@@ -230,6 +230,19 @@ describe('widgets page', () => {
       vi.unstubAllGlobals();
     });
 
+    it('scrolls to the anchor once and holds nothing where there is no ResizeObserver', async () => {
+      vi.stubGlobal('ResizeObserver', undefined);
+      const scroll = vi
+        .spyOn(Element.prototype, 'scrollIntoView')
+        .mockImplementation(() => undefined);
+      window.history.replaceState(null, '', '/widgets#price-calculator');
+      mount(document.body, widgetsPage());
+      await vi.advanceTimersByTimeAsync(0);
+      expect(scroll.mock.contexts).toContain(document.getElementById('price-calculator'));
+      window.dispatchEvent(new Event('wheel'));
+      await vi.advanceTimersByTimeAsync(6000);
+    });
+
     it('scrolls to the anchor of a former tag once the page is in place', async () => {
       stubObserver();
       const scroll = vi

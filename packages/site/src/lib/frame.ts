@@ -18,7 +18,7 @@ export const fitFrame = (frame: HTMLIFrameElement) => {
     fit();
     observer?.disconnect();
     const page = frame.contentDocument?.documentElement;
-    if (!page) return;
+    if (!page || typeof ResizeObserver !== 'function') return;
     observer = new ResizeObserver(fit);
     observer.observe(page);
   });
