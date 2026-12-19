@@ -1,7 +1,11 @@
+import { openContext } from '@site/lib/gl';
+
 /** The key under which the pause control of the home page keeps its choice. */
 export const motionKey = 'ecmact-site-motion';
 
 const reducedQuery = '(prefers-reduced-motion: reduce)';
+
+const finePointerQuery = '(pointer: fine)';
 
 /** The share of the fan under which its cards still lie on each other, so that a covered card is not a target. */
 const stackedBelow = 0.7;
@@ -247,5 +251,600 @@ export const startMotion = (root: HTMLElement) => {
   return () => {
     media.removeEventListener('change', follow);
     release();
+  };
+};
+
+/** The three channels of a colour, each from 0 to 1. */
+type Rgb = [number, number, number];
+
+/** A point, or a velocity, in the unit square of the cast panel: x from the left, y up. */
+type Pair = readonly [number, number];
+
+/**
+ * What the pointer does to the cast panel: the place and the strength of the light, and the velocity that leans the
+ * band. The target of each is what the easing runs towards.
+ */
+export interface CastPointer {
+  /** Where the light is now. */
+  readonly pos: Pair;
+  /** Where the light is going. */
+  readonly target: Pair;
+  /** How strongly the pointer is felt now, from 0 to 1. */
+  readonly hover: number;
+  /** How strongly it will be felt: 1 while a fine pointer moves over the panel, 0 otherwise. */
+  readonly hoverTarget: number;
+  /** The eased velocity of the pointer, in panel units a second. */
+  readonly vel: Pair;
+  /** The velocity the easing runs towards; it fades by itself after the last move. */
+  readonly velTarget: Pair;
+}
+
+/** The rest point of the light: the middle of the width, 22% of the height from the top (section 7.5). */
+const restPoint: Pair = [0.5, 0.78];
+
+/** The pointer at rest: the light at its rest point, no strength, no velocity. */
+export const castRest: CastPointer = {
+  pos: restPoint,
+  target: restPoint,
+  hover: 0,
+  hoverTarget: 0,
+  vel: [0, 0],
+  velTarget: [0, 0],
+};
+
+/** The fastest the band is leaned by, in panel units a second, so the lean is 4% of the panel at most (M02). */
+const castSpeed = 2;
+
+/** The margin under the lowest text without a background of its own where the luminance is still capped, in px. */
+const castMargin = 24;
+
+/** The distance over which the cap lets go below that margin, in px. No text stands there. */
+const castRamp = 48;
+
+/**
+ * The pixel ratio the canvas of the cast panel is drawn at: the ratio of the device, at most 1.5 (P03).
+ *
+ * @param ratio - The device pixel ratio.
+ * @returns The ratio to draw at.
+ */
+export const pixelRatio = (ratio: number) => Math.min(ratio || 1, 1.5);
+
+/**
+ * Reads a colour of a cast token, as the six digits of a hex colour.
+ *
+ * @param value - The value of the custom property.
+ * @returns The three channels from 0 to 1, or `undefined` where the value is not such a colour.
+ */
+export const parseColour = (value: string): Rgb | undefined => {
+  const match = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(value.trim());
+  return match ? (match.slice(1).map((channel) => parseInt(channel, 16) / 255) as Rgb) : undefined;
+};
+
+/**
+ * Lets the light and the band follow the pointer: sets where the light goes, that it is felt, and the velocity that
+ * leans the band, held to its limit.
+ *
+ * @param pointer - The pointer so far.
+ * @param place - Where the pointer is, in the unit square of the panel.
+ * @param velocity - How fast it moved, in panel units a second.
+ * @returns The pointer after the move.
+ */
+export const castFollow = (pointer: CastPointer, place: Pair, velocity: Pair): CastPointer => {
+  /**
+   * Holds one component of the velocity to the limit.
+   *
+   * @param value - The component.
+   * @returns The component, at most the limit either way.
+   */
+  const hold = (value: number) => Math.max(-castSpeed, Math.min(castSpeed, value));
+  return {
+    ...pointer,
+    target: place,
+    hoverTarget: 1,
+    velTarget: [hold(velocity[0]), hold(velocity[1])],
+  };
+};
+
+/**
+ * Lets go of the pointer when it leaves the panel: the light goes back to its rest point and nothing is felt.
+ *
+ * @param pointer - The pointer so far.
+ * @returns The pointer after it left.
+ */
+export const castRelease = (pointer: CastPointer): CastPointer => ({
+  ...pointer,
+  target: restPoint,
+  hoverTarget: 0,
+  velTarget: [0, 0],
+});
+
+/**
+ * Moves the pointer on by one frame. The place and the strength run towards their targets by `1 - 0.004^dt`, the
+ * velocity target fades by `0.02^dt` (under 2% a second after the last move), and the velocity runs towards it by
+ * `1 - 0.05^dt` (section 7.5).
+ *
+ * @param pointer - The pointer so far.
+ * @param dt - The time since the last frame, in seconds.
+ * @returns The pointer after the frame.
+ */
+export const castStep = (pointer: CastPointer, dt: number): CastPointer => {
+  const k = 1 - 0.004 ** dt;
+  const kv = 1 - 0.05 ** dt;
+  const fade = 0.02 ** dt;
+  const velTarget: Pair = [pointer.velTarget[0] * fade, pointer.velTarget[1] * fade];
+  return {
+    ...pointer,
+    pos: [
+      pointer.pos[0] + (pointer.target[0] - pointer.pos[0]) * k,
+      pointer.pos[1] + (pointer.target[1] - pointer.pos[1]) * k,
+    ],
+    hover: pointer.hover + (pointer.hoverTarget - pointer.hover) * k,
+    vel: [
+      pointer.vel[0] + (velTarget[0] - pointer.vel[0]) * kv,
+      pointer.vel[1] + (velTarget[1] - pointer.vel[1]) * kv,
+    ],
+    velTarget,
+  };
+};
+
+/** The vertex shader of the cast panel: one triangle that covers it. */
+export const castVertex = `attribute vec2 p;
+void main() { gl_Position = vec4(p, 0.0, 1.0); }`;
+
+/**
+ * The fragment shader of the cast panel: the molten band, its vein, the soft light under the pointer and a grain,
+ * composed over the base colour, with the luminance capped above the line of `uLine` so that the text there keeps
+ * 4.5:1 (A01, PL5). The constants are those of `cast.js` at `827b5a9`; the reaction of the band to the pointer is the
+ * upper bound of M02. The colours are uniforms, read from the cast tokens once. The picture is opaque: the shader
+ * draws the base colour itself, so no engine composites a colour above its alpha.
+ */
+export const castFragment = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform float uTime; uniform vec2 uRes; uniform vec2 uMouse; uniform float uHover; uniform vec2 uVel;
+uniform vec2 uLine;
+uniform vec3 uDeep; uniform vec3 uMid; uniform vec3 uHot; uniform vec3 uGlow; uniform vec3 uBase;
+
+vec3 perm(vec3 x) { return mod(((x * 34.0) + 1.0) * x, 289.0); }
+float snoise(vec2 v) {
+  const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+  vec2 i = floor(v + dot(v, C.yy)); vec2 x0 = v - i + dot(i, C.xx);
+  vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+  vec4 x12 = x0.xyxy + C.xxzz; x12.xy -= i1; i = mod(i, 289.0);
+  vec3 p = perm(perm(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
+  vec3 m = max(0.5 - vec3(dot(x0, x0), dot(x12.xy, x12.xy), dot(x12.zw, x12.zw)), 0.0);
+  m = m * m; m = m * m;
+  vec3 x = 2.0 * fract(p * C.www) - 1.0; vec3 h = abs(x) - 0.5;
+  vec3 ox = floor(x + 0.5); vec3 a0 = x - ox;
+  m *= 1.79284291400159 - 0.85373472095314 * (a0 * a0 + h * h);
+  vec3 g; g.x = a0.x * x0.x + h.x * x0.y; g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+  return 130.0 * dot(m, g);
+}
+vec3 toLin(vec3 c) { return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(vec3(0.04045), c)); }
+vec3 toSrgb(vec3 c) { return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), c)); }
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / uRes;
+  float aspect = uRes.x / uRes.y;
+  float t = uTime;
+
+  vec2 m = (uv - uMouse) * vec2(aspect, 1.0);
+  float near = exp(-dot(m, m) / 0.045) * uHover;
+  vec2 q = uv - uVel * near * 0.02;
+
+  vec3 ramp = q.x < 0.5 ? mix(uDeep, uMid, q.x * 2.0) : mix(uMid, uDeep, (q.x - 0.5) * 2.0);
+  float edge = exp(snoise(vec2(q.x * 1.8 + t * 0.07, t * 0.18)) * 0.45);
+  float h = (1.0 - q.y) * 3.2 - edge + 0.1 + near * 0.35;
+  float band = smoothstep(0.05, 0.9, h * 0.62) * 0.82;
+  float vein = pow(max(0.0, 1.0 - abs(h * 0.62 - 0.42) * 5.0), 3.0)
+             * (0.6 + 0.4 * snoise(vec2(q.x * 6.0 - t * 0.2, q.y * 4.0 + t * 0.3)));
+  vec3 col = ramp * band + uHot * vein * (0.3 + 0.15 * near);
+  float alpha = max(band, vein * 0.45);
+
+  float glow = smoothstep(0.5, 0.0, length(m)) * (0.2 + 0.4 * uHover);
+  col = mix(col, uGlow, glow * 0.3);
+  alpha = max(alpha, glow * 0.35);
+
+  vec3 comp = min(col, vec3(alpha)) + (1.0 - alpha) * uBase;
+  comp += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.03;
+
+  vec3 lin = toLin(clamp(comp, 0.0, 1.0));
+  float lum = dot(lin, vec3(0.2126, 0.7152, 0.0722));
+  float cap = mix(1.0, 0.0793, smoothstep(uLine.x - uLine.y, uLine.x, uv.y));
+  lin *= min(1.0, cap / max(lum, 0.00001));
+  gl_FragColor = vec4(toSrgb(lin), 1.0);
+}`;
+
+/** The tokens the program reads, with the uniform that each fills. */
+const castTokens = [
+  ['uDeep', '--cast-deep'],
+  ['uMid', '--cast-mid'],
+  ['uHot', '--cast-vein'],
+  ['uGlow', '--cast-light'],
+  ['uBase', '--cast-ink'],
+] as const;
+
+/** The uniforms of the program, looked up once after it links. */
+const castUniforms = [
+  'uTime',
+  'uRes',
+  'uMouse',
+  'uHover',
+  'uVel',
+  'uLine',
+  'uDeep',
+  'uMid',
+  'uHot',
+  'uGlow',
+  'uBase',
+] as const;
+
+/** The name of a uniform of the program. */
+type CastUniform = (typeof castUniforms)[number];
+
+/**
+ * Reads the colours of the cast tokens, once.
+ *
+ * @param panel - The cast panel, whose stylesheet holds the tokens.
+ * @returns Each uniform with its colour, or `undefined` where a token is missing or is not a six digit hex colour.
+ */
+const readColours = (panel: HTMLElement) => {
+  const style = getComputedStyle(panel);
+  const found = castTokens.map(
+    ([uniform, token]) => [uniform, parseColour(style.getPropertyValue(token))] as const,
+  );
+  return found.every(([, colour]) => colour) ? (found as [CastUniform, Rgb][]) : undefined;
+};
+
+/**
+ * Draws the light of the cast panel with a WebGL program on the canvas behind its content (M01 to M05, M07 to M09).
+ *
+ * The program is built once, with the colours read from the cast tokens. While the panel is in the window and the tab
+ * is shown, a frame is asked for, the pointer is followed a little and the band moves on its noise. Under reduced
+ * motion and when paused the band is one still frame with the light at rest; it is drawn again only when the panel
+ * changes its size. Where WebGL, an observer or a token is missing, the context is refused, the program does not
+ * compile or link, or the context is lost, the panel shows the CSS lights and nothing is thrown or logged.
+ *
+ * @param root - The page, holding `.cast` with its `.cast-gl` canvas.
+ * @param isPaused - Tells whether the pause control is pressed.
+ * @returns `refresh`, to call when the pause control changes, and `stop`, which puts the CSS lights back and lets the
+ *   context go.
+ */
+export const startCast = (root: HTMLElement, isPaused: () => boolean) => {
+  const panel = part(root, '.cast');
+  const canvas = part(panel, '.cast-gl') as HTMLCanvasElement;
+  const idle = {
+    /**
+     * Does nothing: the panel shows the CSS lights.
+     */
+    refresh: () => {
+      // The panel shows the CSS lights, which the pause control stops by CSS.
+    },
+    /**
+     * Does nothing: there is nothing to stop.
+     */
+    stop: () => {
+      // Nothing was started.
+    },
+  };
+  if (typeof IntersectionObserver !== 'function' || typeof ResizeObserver !== 'function')
+    return idle;
+  const colours = readColours(panel);
+  const gl = colours && openContext(canvas);
+  if (!colours || !gl) return idle;
+  const reduced = window.matchMedia(reducedQuery);
+  const fine = window.matchMedia(finePointerQuery);
+  let uniforms = {} as Record<CastUniform, WebGLUniformLocation | null>;
+  let pointer = castRest;
+  let sample: { x: number; y: number; time: number } | undefined;
+  let previous: { place: Pair; time: number } | undefined;
+  let clock = 0;
+  let last = 0;
+  let raf = 0;
+  let visible = false;
+  let lost = false;
+  let dirty = true;
+  let stopped = false;
+  let ceiling: Pair = [Number.NaN, Number.NaN];
+
+  /**
+   * Compiles one shader.
+   *
+   * @param type - The kind of shader.
+   * @param source - Its source.
+   * @returns The shader, or `null` where it did not compile.
+   */
+  const compile = (type: number, source: string) => {
+    const shader = gl.createShader(type);
+    if (!shader) return null;
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
+    gl.deleteShader(shader);
+    return null;
+  };
+
+  /**
+   * Builds the program, the triangle and the colours. Nothing is logged where it fails; the panel shows the CSS lights.
+   *
+   * @returns `true` when the program is ready to draw.
+   */
+  const build = () => {
+    const program = gl.createProgram();
+    const vertex = compile(gl.VERTEX_SHADER, castVertex);
+    const fragment = compile(gl.FRAGMENT_SHADER, castFragment);
+    if (!program || !vertex || !fragment) {
+      gl.deleteProgram(program);
+      return false;
+    }
+    gl.attachShader(program, vertex);
+    gl.attachShader(program, fragment);
+    gl.linkProgram(program);
+    gl.deleteShader(vertex);
+    gl.deleteShader(fragment);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      gl.deleteProgram(program);
+      return false;
+    }
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const place = gl.getAttribLocation(program, 'p');
+    gl.enableVertexAttribArray(place);
+    gl.vertexAttribPointer(place, 2, gl.FLOAT, false, 0, 0);
+    uniforms = Object.fromEntries(
+      castUniforms.map((name) => [name, gl.getUniformLocation(program, name)]),
+    ) as typeof uniforms;
+    colours.forEach(([uniform, [red, green, blue]]) =>
+      gl.uniform3f(uniforms[uniform], red, green, blue),
+    );
+    return true;
+  };
+
+  /**
+   * Tells whether the band is in its still state: reduced motion, or the pause control pressed.
+   *
+   * @returns `true` when the band is one still frame.
+   */
+  const still = () => reduced.matches || isPaused();
+
+  /**
+   * Asks for a frame where one is wanted: the panel is in the window, the tab is shown, the context is there, and
+   * either the band moves or the still frame is not drawn yet.
+   */
+  const kick = () => {
+    if (!raf && visible && !document.hidden && !lost && (!still() || dirty)) {
+      raf = requestAnimationFrame(frame);
+    }
+  };
+
+  /**
+   * Follows the window and the tab: gives up a frame that is asked for while nothing may be drawn, and asks for one
+   * where it may.
+   */
+  const sync = () => {
+    last = 0;
+    if (visible && !document.hidden && !lost) kick();
+    else if (raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
+  };
+
+  /**
+   * Measures the line under the lowest text of the panel that has no background of its own, with the margin: above
+   * it the shader caps the luminance. It runs on a change of size and once after the fonts, never per frame (PL5).
+   *
+   * @returns `true` when the line moved.
+   */
+  const measure = () => {
+    const copy = panel.querySelector('.cast-copy');
+    const height = Math.max(panel.clientHeight, 1);
+    const line = copy
+      ? 1 -
+        (copy.getBoundingClientRect().bottom - panel.getBoundingClientRect().top + castMargin) /
+          height
+      : -1;
+    const moved = line !== ceiling[0] || castRamp / height !== ceiling[1];
+    ceiling = [line, castRamp / height];
+    return moved;
+  };
+
+  /**
+   * Gives the program the size of the canvas and the line of the cap, and asks for a frame that draws them.
+   */
+  const place = () => {
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(uniforms.uRes, canvas.width, canvas.height);
+    gl.uniform2f(uniforms.uLine, ceiling[0], ceiling[1]);
+    dirty = true;
+    kick();
+  };
+
+  /**
+   * Sizes the canvas by the pixel ratio, and measures the line again. The observer reports a size when it starts
+   * watching; nothing is drawn again unless the size or the line did change.
+   */
+  const size = () => {
+    const ratio = pixelRatio(window.devicePixelRatio);
+    const width = Math.max(1, Math.round(panel.clientWidth * ratio));
+    const height = Math.max(1, Math.round(panel.clientHeight * ratio));
+    const resized = width !== canvas.width || height !== canvas.height;
+    if (resized) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+    if (measure() || resized) place();
+  };
+
+  /**
+   * Gives the values of the frame to the program, once, and draws.
+   */
+  const draw = () => {
+    gl.uniform1f(uniforms.uTime, clock);
+    gl.uniform2f(uniforms.uMouse, pointer.pos[0], pointer.pos[1]);
+    gl.uniform1f(uniforms.uHover, pointer.hover);
+    gl.uniform2f(uniforms.uVel, pointer.vel[0], pointer.vel[1]);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+
+  /**
+   * Turns the last place the pointer was seen at into the move of the pointer: the place in the unit square of the
+   * panel, and the velocity from the one before it. The layout is read here, once for the frame.
+   *
+   * @param seen - The last place the pointer was seen at, and when.
+   */
+  const follow = (seen: { x: number; y: number; time: number }) => {
+    const box = panel.getBoundingClientRect();
+    const place: Pair = [
+      (seen.x - box.left) / Math.max(box.width, 1),
+      1 - (seen.y - box.top) / Math.max(box.height, 1),
+    ];
+    const gap = previous ? Math.max((seen.time - previous.time) / 1000, 1 / 240) : 1;
+    const velocity: Pair = previous
+      ? [(place[0] - previous.place[0]) / gap, (place[1] - previous.place[1]) / gap]
+      : pointer.velTarget;
+    pointer = castFollow(pointer, place, velocity);
+    previous = { place, time: seen.time };
+  };
+
+  /**
+   * Draws one frame; it is asked for only while the panel is in the window and the tab is shown. In the still state
+   * it is the one still frame, the light at rest; otherwise the pointer is followed, the time moves on and the next
+   * frame is asked for.
+   *
+   * @param now - The time of the frame, in milliseconds.
+   */
+  function frame(now: number) {
+    raf = 0;
+    if (still()) {
+      pointer = castRest;
+      dirty = false;
+      last = 0;
+      draw();
+      return;
+    }
+    dirty = false;
+    const dt = last ? Math.min(now - last, 50) / 1000 : 0;
+    last = now;
+    if (sample) {
+      follow(sample);
+      sample = undefined;
+    }
+    clock += dt;
+    pointer = castStep(pointer, dt);
+    draw();
+    raf = requestAnimationFrame(frame);
+  }
+
+  /**
+   * Records where the pointer is and when, and asks for a frame. Nothing is read from the layout here (PL7). A
+   * pointer that is not fine is not followed, and neither is any in the still state.
+   *
+   * @param event - The event.
+   */
+  const onMove = (event: PointerEvent) => {
+    if (!fine.matches || still()) return;
+    sample = { x: event.clientX, y: event.clientY, time: event.timeStamp };
+    kick();
+  };
+
+  /**
+   * Lets go of the pointer when it leaves the panel.
+   */
+  const onLeave = () => {
+    pointer = castRelease(pointer);
+    previous = undefined;
+    sample = undefined;
+    kick();
+  };
+
+  /**
+   * Shows the CSS lights and stops drawing when the context is lost.
+   *
+   * @param event - The event.
+   */
+  const onLost = (event: Event) => {
+    event.preventDefault();
+    lost = true;
+    panel.classList.remove('has-gl');
+    sync();
+  };
+
+  /**
+   * Builds the program again when the context comes back, and shows the canvas where that works.
+   */
+  const onRestored = () => {
+    if (!build()) return;
+    lost = false;
+    panel.classList.add('has-gl');
+    place();
+  };
+
+  /**
+   * Puts the band in its still state, or lets it move again, when the pause control or the preference changes.
+   */
+  const refresh = () => {
+    if (still()) {
+      pointer = castRest;
+      previous = undefined;
+      sample = undefined;
+    }
+    dirty = true;
+    last = 0;
+    kick();
+  };
+
+  /**
+   * Follows what the window and the tab show.
+   *
+   * @param entries - What the observer saw.
+   */
+  const onSeen = (entries: IntersectionObserverEntry[]) => {
+    visible = entries.reduce((_, entry) => entry.isIntersecting, visible);
+    sync();
+  };
+
+  if (!build()) return idle;
+  const seen = new IntersectionObserver(onSeen);
+  const resized = new ResizeObserver(size);
+  panel.classList.add('has-gl');
+  canvas.addEventListener('webglcontextlost', onLost);
+  canvas.addEventListener('webglcontextrestored', onRestored);
+  panel.addEventListener('pointermove', onMove);
+  panel.addEventListener('pointerleave', onLeave);
+  document.addEventListener('visibilitychange', sync);
+  reduced.addEventListener('change', refresh);
+  seen.observe(panel);
+  resized.observe(panel);
+  const copy = panel.querySelector('.cast-copy');
+  if (copy) resized.observe(copy);
+  size();
+  void document.fonts?.ready.then(() => {
+    if (!stopped) size();
+  });
+
+  return {
+    refresh,
+    /**
+     * Stops drawing, puts the CSS lights back and lets the context go.
+     */
+    stop: () => {
+      stopped = true;
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      seen.disconnect();
+      resized.disconnect();
+      canvas.removeEventListener('webglcontextlost', onLost);
+      canvas.removeEventListener('webglcontextrestored', onRestored);
+      panel.removeEventListener('pointermove', onMove);
+      panel.removeEventListener('pointerleave', onLeave);
+      document.removeEventListener('visibilitychange', sync);
+      reduced.removeEventListener('change', refresh);
+      panel.classList.remove('has-gl');
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+    },
   };
 };

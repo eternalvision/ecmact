@@ -1,15 +1,15 @@
-import { em, signal, tags, type Router, type Signal } from 'ecmact';
+import { effect, em, signal, tags, type Router, type Signal } from 'ecmact';
 import { text } from '@site/content/messages';
 import { create, entryName, source } from '@site/demos/estimate';
 import { followInternalLinks } from '@site/lib/links';
-import { readPaused, startMotion, writePaused } from '@site/lib/motion';
+import { readPaused, startCast, startMotion, writePaused } from '@site/lib/motion';
 import { CodeBlock } from '@site/ui/codeBlock';
 import { copyButton } from '@site/ui/copyButton';
 import { external } from '@site/ui/header';
 import { svg } from '@site/ui/logo';
 import { StarterLink } from '@site/ui/starterDialog';
 
-const { a, button, code, div, h1, h2, img, main, p, section, span } = tags;
+const { a, button, canvas, code, div, h1, h2, img, main, p, section, span } = tags;
 
 const install = 'npm create ecmact@latest';
 
@@ -93,11 +93,11 @@ const pauseIcon = () => {
 
 /**
  * The pause control of the cast panel: a button that stops what moves by itself, with its state in `aria-pressed`.
- * It sits in a component that runs the scroll motion of the page while the page is in the document and stops it when
- * the page leaves.
+ * It sits in a component that runs the scroll motion and the light of the cast panel while the page is in the document
+ * and stops them when the page leaves.
  *
  * @param paused - Whether the motion is paused.
- * @param run - Starts the scroll motion of the page and returns the function that stops it.
+ * @param run - Starts the motion of the page and returns the function that stops it.
  * @returns The element.
  */
 const pauseControl = (paused: Signal<boolean>, run: () => () => void) =>
@@ -135,8 +135,8 @@ const pauseControl = (paused: Signal<boolean>, run: () => () => void) =>
   );
 
 /**
- * The cast panel: the lights, the promise, the main action, the install command, the code card and the pause
- * control. The header bar sits over its top edge (C01).
+ * The cast panel: the canvas of the shader, the CSS lights that show where the shader does not, the promise, the main
+ * action, the install command, the code card and the pause control. The header bar sits over its top edge (C01).
  *
  * @param router - The router.
  * @param paused - Whether the motion is paused.
@@ -146,6 +146,7 @@ const pauseControl = (paused: Signal<boolean>, run: () => () => void) =>
 const cast = (router: Router, paused: Signal<boolean>, run: () => () => void) =>
   section(
     { class: 'cast' },
+    canvas({ class: 'cast-gl', 'aria-hidden': 'true' }),
     div({ class: 'melt', 'aria-hidden': 'true' }, span(), span(), span()),
     div(
       { class: 'cast-copy' },
@@ -273,7 +274,20 @@ export const home = (router: Router) => {
        */
       'data-paused': () => String(paused.value),
     },
-    cast(router, paused, () => startMotion(page)),
+    cast(router, paused, () => {
+      const stopScroll = startMotion(page);
+      const light = startCast(page, () => paused.value);
+      const follow = effect(() => {
+        // The pause control changes what the band does: one still frame at rest, or the band moving again.
+        void paused.value;
+        light.refresh();
+      });
+      return () => {
+        follow();
+        light.stop();
+        stopScroll();
+      };
+    }),
     reveal(),
     widgetFan(router),
     closing(router),

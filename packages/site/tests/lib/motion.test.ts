@@ -1,13 +1,25 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { openContext } from '@site/lib/gl';
 import {
+  castFollow,
+  castFragment,
+  castRelease,
+  castRest,
+  castStep,
+  castVertex,
   fanOpen,
   isLit,
   motionKey,
+  parseColour,
+  pixelRatio,
   progress,
   readPaused,
+  startCast,
   startMotion,
   writePaused,
 } from '@site/lib/motion';
+
+vi.mock('@site/lib/gl', () => ({ openContext: vi.fn() }));
 
 /** The number of words that are lit at a progress. */
 const litAt = (total: number, value: number) =>
@@ -469,5 +481,687 @@ describe('startMotion (M03, M04, M08, M10, P02)', () => {
     expect(media.listeners.size).toBe(0);
     scroll();
     expect(() => stop()).not.toThrow();
+  });
+});
+
+describe('the pointer of the cast panel (M02, section 7.5)', () => {
+  it('rests in the middle of the width, 22% of the height from the top, with nothing followed', () => {
+    expect(castRest).toEqual({
+      pos: [0.5, 0.78],
+      target: [0.5, 0.78],
+      hover: 0,
+      hoverTarget: 0,
+      vel: [0, 0],
+      velTarget: [0, 0],
+    });
+  });
+
+  it('eases the place and the strength by 1 - 0.004^dt', () => {
+    const next = castStep(castFollow(castRest, [0.9, 0.3], [0, 0]), 0.5);
+    const k = 1 - 0.004 ** 0.5;
+    expect(next.pos[0]).toBeCloseTo(0.5 + 0.4 * k);
+    expect(next.pos[1]).toBeCloseTo(0.78 - 0.48 * k);
+    expect(next.hover).toBeCloseTo(k);
+    expect(next.target).toEqual([0.9, 0.3]);
+    expect(next.hoverTarget).toBe(1);
+  });
+
+  it('eases the velocity by 1 - 0.05^dt towards a target that fades by 0.02^dt', () => {
+    const next = castStep(castFollow(castRest, [0.5, 0.5], [1, -1]), 0.1);
+    const fade = 0.02 ** 0.1;
+    const kv = 1 - 0.05 ** 0.1;
+    expect(next.velTarget[0]).toBeCloseTo(fade);
+    expect(next.velTarget[1]).toBeCloseTo(-fade);
+    expect(next.vel[0]).toBeCloseTo(fade * kv);
+    expect(next.vel[1]).toBeCloseTo(-fade * kv);
+  });
+
+  it('holds the velocity to two panel units a second', () => {
+    const next = castFollow(castRest, [0.5, 0.5], [50, -50]);
+    expect(next.velTarget).toEqual([2, -2]);
+  });
+
+  it('is under 2% of the velocity target a second after the last move, and at 2% exactly', () => {
+    let state = castFollow(castRest, [0.5, 0.5], [2, 2]);
+    state = castStep(state, 1);
+    expect(state.velTarget[0]).toBeCloseTo(2 * 0.02);
+    expect(state.velTarget[0]! / 2).toBeLessThanOrEqual(0.02 + 1e-12);
+  });
+
+  it('lets go at once on leave: the light goes back to its rest point, the strength and the velocity target to zero', () => {
+    const state = castRelease(castFollow(castRest, [0.9, 0.3], [1, 1]));
+    expect(state.target).toEqual([0.5, 0.78]);
+    expect(state.hoverTarget).toBe(0);
+    expect(state.velTarget).toEqual([0, 0]);
+  });
+
+  it('draws at no more than 1.5 of the device ratio, and at 1 where the ratio is unknown', () => {
+    expect([1, 1.5, 2, 3].map(pixelRatio)).toEqual([1, 1.5, 1.5, 1.5]);
+    expect(pixelRatio(0)).toBe(1);
+    expect(pixelRatio(Number.NaN)).toBe(1);
+  });
+
+  it('reads a six digit colour of a token and nothing else', () => {
+    expect(parseColour(' #6B2d12 ')).toEqual([0x6b / 255, 0x2d / 255, 0x12 / 255]);
+    expect(parseColour('#fff')).toBeUndefined();
+    expect(parseColour('')).toBeUndefined();
+    expect(parseColour('rgb(1, 2, 3)')).toBeUndefined();
+  });
+
+  it('has two shader sources that hold no colour of the tokens and cap the luminance', () => {
+    expect(castVertex).toContain('gl_Position');
+    expect(castFragment).toContain('gl_FragColor');
+    expect(castFragment).toContain('uniform vec3 uDeep');
+    for (const hex of ['6b2d12', 'b0651f', 'f2b66b', 'c97a2c', '0b0806']) {
+      expect(castFragment.toLowerCase()).not.toContain(hex);
+    }
+    expect(castFragment).toContain('0.0793');
+    expect(castFragment).toContain('gl_FragColor = vec4(toSrgb(lin), 1.0)');
+  });
+});
+
+/** A fake observer of size, fed by the test. */
+class FakeResize {
+  static all: FakeResize[] = [];
+  disconnected = false;
+  observed: Element[] = [];
+  callback: () => void;
+  constructor(callback: () => void) {
+    this.callback = callback;
+    FakeResize.all.push(this);
+  }
+  observe(element: Element) {
+    this.observed.push(element);
+  }
+  disconnect() {
+    this.disconnected = true;
+  }
+}
+
+/** The options of a fake drawing context. */
+interface FakeOptions {
+  compiled?: boolean;
+  linked?: boolean;
+  noShader?: boolean;
+  noProgram?: boolean;
+  noExtension?: boolean;
+}
+
+/** A drawing context that records its calls; a uniform location is `{ name }`. */
+const fakeGl = (options: FakeOptions = {}) => {
+  const lose = vi.fn();
+  const gl = {
+    VERTEX_SHADER: 1,
+    FRAGMENT_SHADER: 2,
+    COMPILE_STATUS: 3,
+    LINK_STATUS: 4,
+    ARRAY_BUFFER: 5,
+    STATIC_DRAW: 6,
+    FLOAT: 7,
+    TRIANGLES: 8,
+    createShader: vi.fn(() => (options.noShader ? null : { shader: true })),
+    shaderSource: vi.fn(),
+    compileShader: vi.fn(),
+    getShaderParameter: vi.fn(() => options.compiled ?? true),
+    deleteShader: vi.fn(),
+    createProgram: vi.fn(() => (options.noProgram ? null : { program: true })),
+    attachShader: vi.fn(),
+    linkProgram: vi.fn(),
+    getProgramParameter: vi.fn(() => options.linked ?? true),
+    deleteProgram: vi.fn(),
+    useProgram: vi.fn(),
+    createBuffer: vi.fn(() => ({ buffer: true })),
+    bindBuffer: vi.fn(),
+    bufferData: vi.fn(),
+    getAttribLocation: vi.fn(() => 0),
+    enableVertexAttribArray: vi.fn(),
+    vertexAttribPointer: vi.fn(),
+    getUniformLocation: vi.fn((_: unknown, name: string) => ({ name })),
+    uniform1f: vi.fn(),
+    uniform2f: vi.fn(),
+    uniform3f: vi.fn(),
+    viewport: vi.fn(),
+    drawArrays: vi.fn(),
+    getExtension: vi.fn(() => (options.noExtension ? null : { loseContext: lose })),
+  };
+  return { gl, lose };
+};
+
+/** The values a uniform was given, in order. */
+const uniformCalls = (
+  gl: ReturnType<typeof fakeGl>['gl'],
+  method: 'uniform1f' | 'uniform2f' | 'uniform3f',
+  name: string,
+) =>
+  gl[method].mock.calls
+    .filter((call) => (call[0] as unknown as { name: string }).name === name)
+    .map((call) => (call as unknown as unknown[]).slice(1));
+
+describe('startCast (M01, M02, M04, M05, M07, M08, M09, P02, P03)', () => {
+  let reduced: FakeMedia;
+  let fine: FakeMedia;
+  let frames: Map<number, FrameRequestCallback>;
+  let nextFrame: number;
+  let page: HTMLElement;
+  let panel: HTMLElement;
+  let canvas: HTMLCanvasElement;
+  let copy: HTMLElement;
+  let reads: number;
+  let paused: boolean;
+  let fake: ReturnType<typeof fakeGl>;
+  const stops: (() => void)[] = [];
+  const logged = ['log', 'info', 'warn', 'error', 'debug'].map((name) =>
+    vi.spyOn(console, name as 'log'),
+  );
+
+  const tokens: Record<string, string> = {
+    '--cast-deep': '#6b2d12',
+    '--cast-mid': '#b0651f',
+    '--cast-vein': '#f2b66b',
+    '--cast-light': '#c97a2c',
+    '--cast-ink': '#0b0806',
+  };
+
+  const mountPanel = (withTokens = true) => {
+    page = document.createElement('main');
+    page.innerHTML =
+      '<section class="cast"><canvas class="cast-gl"></canvas><div class="cast-copy">copy</div></section>';
+    document.body.append(page);
+    panel = page.querySelector<HTMLElement>('.cast')!;
+    canvas = page.querySelector<HTMLCanvasElement>('.cast-gl')!;
+    copy = page.querySelector<HTMLElement>('.cast-copy')!;
+    if (withTokens) {
+      for (const [name, value] of Object.entries(tokens)) panel.style.setProperty(name, value);
+    }
+    Object.defineProperty(panel, 'clientWidth', { configurable: true, value: 1000 });
+    Object.defineProperty(panel, 'clientHeight', { configurable: true, value: 800 });
+    panel.getBoundingClientRect = () => {
+      reads += 1;
+      return { left: 100, top: 50, width: 1000, height: 800, bottom: 850 } as DOMRect;
+    };
+    copy.getBoundingClientRect = () => ({ bottom: 450 }) as DOMRect;
+  };
+
+  const start = (isPaused = () => paused) => {
+    const handle = startCast(page, isPaused);
+    stops.push(handle.stop);
+    return handle;
+  };
+
+  const flush = (now = 1000) => {
+    const run = [...frames.values()];
+    frames.clear();
+    run.forEach((frame) => frame(now));
+    return run.length;
+  };
+  const see = (isIntersecting: boolean) => FakeObserver.all[0]!.see(isIntersecting);
+  const move = (x: number, y: number, time: number) => {
+    const event = new Event('pointermove', { bubbles: true });
+    Object.defineProperties(event, {
+      clientX: { value: x },
+      clientY: { value: y },
+      timeStamp: { value: time },
+    });
+    panel.dispatchEvent(event);
+  };
+  const draws = () => fake.gl.drawArrays.mock.calls.length;
+  /** Changes the width of the panel and lets the observer of size report it. */
+  const resize = (width: number) => {
+    Object.defineProperty(panel, 'clientWidth', { configurable: true, value: width });
+    FakeResize.all[0]!.callback();
+  };
+
+  beforeEach(() => {
+    reduced = new FakeMedia(false);
+    fine = new FakeMedia(true);
+    frames = new Map();
+    nextFrame = 0;
+    reads = 0;
+    paused = false;
+    FakeObserver.all = [];
+    FakeResize.all = [];
+    fake = fakeGl();
+    vi.mocked(openContext).mockReturnValue(fake.gl as unknown as WebGLRenderingContext);
+    vi.stubGlobal('matchMedia', (query: string) => (query.includes('reduced') ? reduced : fine));
+    vi.stubGlobal('IntersectionObserver', FakeObserver);
+    vi.stubGlobal('ResizeObserver', FakeResize);
+    vi.stubGlobal('devicePixelRatio', 2);
+    vi.stubGlobal('requestAnimationFrame', (frame: FrameRequestCallback) => {
+      nextFrame += 1;
+      frames.set(nextFrame, frame);
+      return nextFrame;
+    });
+    vi.stubGlobal('cancelAnimationFrame', (id: number) => frames.delete(id));
+    logged.forEach((spy) => spy.mockClear());
+    mountPanel();
+  });
+
+  afterEach(() => {
+    stops.splice(0).forEach((stop) => stop());
+    vi.unstubAllGlobals();
+    vi.mocked(openContext).mockReset();
+    Reflect.deleteProperty(document, 'fonts');
+    Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+    document.body.replaceChildren();
+  });
+
+  it('names the part that is missing from a page that cannot be lit', () => {
+    const bare = document.createElement('main');
+    expect(() => startCast(bare, () => false)).toThrow('.cast');
+    bare.innerHTML = '<section class="cast"></section>';
+    expect(() => startCast(bare, () => false)).toThrow('.cast-gl');
+  });
+
+  it('compiles and links the two sources, hands the token colours to the program and shows the canvas (M01)', () => {
+    start();
+    const { gl } = fake;
+    expect(gl.shaderSource).toHaveBeenCalledWith(expect.anything(), castVertex);
+    expect(gl.shaderSource).toHaveBeenCalledWith(expect.anything(), castFragment);
+    expect(gl.linkProgram).toHaveBeenCalledTimes(1);
+    expect(gl.useProgram).toHaveBeenCalledTimes(1);
+    expect(gl.deleteProgram).not.toHaveBeenCalled();
+    expect(panel.classList.contains('has-gl')).toBe(true);
+    const rgb = (hex: string) => parseColour(hex)!;
+    expect(uniformCalls(gl, 'uniform3f', 'uDeep')).toEqual([rgb('#6b2d12')]);
+    expect(uniformCalls(gl, 'uniform3f', 'uMid')).toEqual([rgb('#b0651f')]);
+    expect(uniformCalls(gl, 'uniform3f', 'uHot')).toEqual([rgb('#f2b66b')]);
+    expect(uniformCalls(gl, 'uniform3f', 'uGlow')).toEqual([rgb('#c97a2c')]);
+    expect(uniformCalls(gl, 'uniform3f', 'uBase')).toEqual([rgb('#0b0806')]);
+    expect(gl.bufferData).toHaveBeenCalledTimes(1);
+  });
+
+  it('sizes the canvas by the device ratio, at most 1.5, and the viewport and the size uniform with it (P03)', () => {
+    start();
+    expect(canvas.width).toBe(1500);
+    expect(canvas.height).toBe(1200);
+    expect(fake.gl.viewport).toHaveBeenLastCalledWith(0, 0, 1500, 1200);
+    expect(uniformCalls(fake.gl, 'uniform2f', 'uRes').at(-1)).toEqual([1500, 1200]);
+  });
+
+  it('shows the CSS lights and logs and throws nothing where WebGL is missing or the page cannot be watched (M08, PL8)', () => {
+    vi.mocked(openContext).mockReturnValue(null);
+    expect(() => start().refresh()).not.toThrow();
+    expect(panel.classList.contains('has-gl')).toBe(false);
+    expect(FakeObserver.all).toHaveLength(0);
+
+    vi.mocked(openContext).mockReturnValue(fake.gl as unknown as WebGLRenderingContext);
+    vi.stubGlobal('IntersectionObserver', undefined);
+    start();
+    expect(panel.classList.contains('has-gl')).toBe(false);
+    vi.stubGlobal('IntersectionObserver', FakeObserver);
+    vi.stubGlobal('ResizeObserver', undefined);
+    start();
+    expect(panel.classList.contains('has-gl')).toBe(false);
+    expect(openContext).toHaveBeenCalledTimes(1);
+    expect(logged.every((spy) => spy.mock.calls.length === 0)).toBe(true);
+  });
+
+  it('shows the CSS lights where a token is missing or is not a colour the program can take', () => {
+    document.body.replaceChildren();
+    mountPanel(false);
+    start();
+    expect(panel.classList.contains('has-gl')).toBe(false);
+    for (const [name, value] of Object.entries(tokens)) panel.style.setProperty(name, value);
+    panel.style.setProperty('--cast-mid', 'rebeccapurple');
+    start();
+    expect(panel.classList.contains('has-gl')).toBe(false);
+    expect(openContext).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['a source that does not compile', { compiled: false }],
+    ['a program that does not link', { linked: false }],
+    ['a shader the context will not make', { noShader: true }],
+    ['a program the context will not make', { noProgram: true }],
+  ])('shows the CSS lights, cleans up and logs nothing for %s (M08, PL8)', (_, options) => {
+    fake = fakeGl(options);
+    vi.mocked(openContext).mockReturnValue(fake.gl as unknown as WebGLRenderingContext);
+    expect(() => start()).not.toThrow();
+    expect(panel.classList.contains('has-gl')).toBe(false);
+    expect(fake.gl.useProgram).not.toHaveBeenCalled();
+    expect(FakeObserver.all).toHaveLength(0);
+    expect(logged.every((spy) => spy.mock.calls.length === 0)).toBe(true);
+  });
+
+  it('asks for no frame, and draws none, while the panel is outside the window, with a pointer event in it (M05, AC-04)', () => {
+    start();
+    expect(frames.size).toBe(0);
+    move(600, 450, 10);
+    expect(frames.size).toBe(0);
+    see(true);
+    expect(flush()).toBe(1);
+    expect(draws()).toBe(1);
+    see(false);
+    expect(frames.size).toBe(0);
+    move(600, 450, 20);
+    window.dispatchEvent(new Event('resize'));
+    resize(900);
+    expect(frames.size).toBe(0);
+    expect(draws()).toBe(1);
+  });
+
+  it('asks for no frame and draws none in a hidden tab, and goes on when the tab is shown (M05)', () => {
+    start();
+    see(true);
+    flush();
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+    expect(frames.size).toBe(0);
+    move(600, 450, 10);
+    expect(frames.size).toBe(0);
+    Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+    document.dispatchEvent(new Event('visibilitychange'));
+    expect(flush()).toBe(1);
+    expect(draws()).toBe(2);
+  });
+
+  it('draws every frame while it is in the window, asks for the next one, and counts time from the second frame (M01)', () => {
+    start();
+    see(true);
+    flush(1000);
+    expect(uniformCalls(fake.gl, 'uniform1f', 'uTime').at(-1)).toEqual([0]);
+    expect(frames.size).toBe(1);
+    flush(1016);
+    expect(uniformCalls(fake.gl, 'uniform1f', 'uTime').at(-1)![0]).toBeCloseTo(0.016);
+    flush(1016 + 500);
+    expect(uniformCalls(fake.gl, 'uniform1f', 'uTime').at(-1)![0]).toBeCloseTo(0.016 + 0.05);
+    expect(draws()).toBe(3);
+  });
+
+  it('gives each value to the program once per frame and reads the layout once per frame, and none in the handler (P02, PL7)', () => {
+    start();
+    see(true);
+    flush(1000);
+    reads = 0;
+    const before = (name: string, method: 'uniform1f' | 'uniform2f') =>
+      uniformCalls(fake.gl, method, name).length;
+    const counts = [
+      before('uTime', 'uniform1f'),
+      before('uHover', 'uniform1f'),
+      before('uMouse', 'uniform2f'),
+      before('uVel', 'uniform2f'),
+    ];
+    for (let i = 0; i < 5; i += 1) move(300 + i * 10, 400, 1000 + i);
+    expect(reads).toBe(0);
+    expect(frames.size).toBe(1);
+    flush(1016);
+    expect(reads).toBe(1);
+    expect([
+      before('uTime', 'uniform1f'),
+      before('uHover', 'uniform1f'),
+      before('uMouse', 'uniform2f'),
+      before('uVel', 'uniform2f'),
+    ]).toEqual(counts.map((count) => count + 1));
+  });
+
+  it('follows a fine pointer: the place in the unit square of the panel, y up, eased by the step (M02)', () => {
+    start();
+    see(true);
+    flush(1000);
+    move(600, 450, 1000);
+    flush(1016);
+    const expected = castStep(castFollow(castRest, [0.5, 0.5], [0, 0]), 0.016);
+    const [x, y] = uniformCalls(fake.gl, 'uniform2f', 'uMouse').at(-1) as number[];
+    expect(x).toBeCloseTo(expected.pos[0]);
+    expect(y).toBeCloseTo(expected.pos[1]);
+    expect(uniformCalls(fake.gl, 'uniform1f', 'uHover').at(-1)![0]).toBeCloseTo(expected.hover);
+  });
+
+  it('takes the velocity from two samples, holds it to its limit and lets it fade (M02)', () => {
+    start();
+    see(true);
+    flush(1000);
+    move(300, 450, 1000);
+    flush(1016);
+    move(1000, 450, 1010);
+    flush(1032);
+    const [vx] = uniformCalls(fake.gl, 'uniform2f', 'uVel').at(-1) as number[];
+    expect(vx).toBeGreaterThan(0);
+    expect(vx).toBeLessThanOrEqual(2);
+    for (let i = 0; i < 40; i += 1) flush(1032 + (i + 1) * 50);
+    const [fadedX] = uniformCalls(fake.gl, 'uniform2f', 'uVel').at(-1) as number[];
+    expect(Math.abs(fadedX!)).toBeLessThan(0.02 * 2);
+  });
+
+  it('lets go on leave: the light returns to its rest point and the strength to zero (M02)', () => {
+    start();
+    see(true);
+    flush(1000);
+    move(900, 150, 1000);
+    for (let i = 0; i < 20; i += 1) flush(1016 + i * 50);
+    expect(uniformCalls(fake.gl, 'uniform1f', 'uHover').at(-1)![0]).toBeGreaterThan(0.9);
+    panel.dispatchEvent(new Event('pointerleave'));
+    for (let i = 0; i < 40; i += 1) flush(3000 + i * 50);
+    expect(uniformCalls(fake.gl, 'uniform1f', 'uHover').at(-1)![0]).toBeLessThan(0.01);
+    const [x, y] = uniformCalls(fake.gl, 'uniform2f', 'uMouse').at(-1) as number[];
+    expect(x).toBeCloseTo(0.5, 1);
+    expect(y).toBeCloseTo(0.78, 1);
+  });
+
+  it('follows no pointer that is not fine: the light stays at rest and no frame is asked for by it (M02, AC-02)', () => {
+    fine.matches = false;
+    start();
+    see(true);
+    flush(1000);
+    move(900, 150, 1000);
+    expect(frames.size).toBe(1);
+    flush(1016);
+    flush(1032);
+    expect(uniformCalls(fake.gl, 'uniform1f', 'uHover').at(-1)![0]).toBe(0);
+    expect(uniformCalls(fake.gl, 'uniform2f', 'uMouse').at(-1)).toEqual([0.5, 0.78]);
+    expect(uniformCalls(fake.gl, 'uniform2f', 'uVel').at(-1)).toEqual([0, 0]);
+  });
+
+  it('draws one still frame under reduced motion, the light at rest, and follows nothing (M04, AC-03)', () => {
+    reduced.matches = true;
+    start();
+    see(true);
+    expect(flush()).toBe(1);
+    expect(draws()).toBe(1);
+    expect(frames.size).toBe(0);
+    move(900, 150, 1000);
+    expect(frames.size).toBe(0);
+    expect(uniformCalls(fake.gl, 'uniform1f', 'uHover').at(-1)![0]).toBe(0);
+    expect(uniformCalls(fake.gl, 'uniform2f', 'uMouse').at(-1)).toEqual([0.5, 0.78]);
+    see(false);
+    see(true);
+    expect(frames.size).toBe(0);
+    expect(draws()).toBe(1);
+  });
+
+  it('draws again in the still state only when the panel changes its size or the state changes (M05, AC-03)', () => {
+    reduced.matches = true;
+    start();
+    see(true);
+    flush();
+    resize(900);
+    expect(flush()).toBe(1);
+    expect(draws()).toBe(2);
+    expect(flush()).toBe(0);
+    resize(800);
+    see(false);
+    expect(frames.size).toBe(0);
+    see(true);
+    expect(flush()).toBe(1);
+    expect(draws()).toBe(3);
+  });
+
+  it('draws no second still frame for the size the observer reports when it starts watching, nor for the fonts that did not move the text (AC-03)', async () => {
+    reduced.matches = true;
+    Object.defineProperty(document, 'fonts', {
+      configurable: true,
+      value: { ready: Promise.resolve() },
+    });
+    start();
+    see(true);
+    expect(flush()).toBe(1);
+    FakeResize.all[0]!.callback();
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(flush()).toBe(0);
+    expect(draws()).toBe(1);
+  });
+
+  it('draws the still frame once the panel is in the window, though the size changed outside it', () => {
+    reduced.matches = true;
+    start();
+    resize(700);
+    expect(frames.size).toBe(0);
+    see(true);
+    expect(flush()).toBe(1);
+    expect(draws()).toBe(1);
+  });
+
+  it('stops the band when the pause control is pressed, draws one still frame at rest, and goes on when it is released (M09)', () => {
+    const handle = start();
+    see(true);
+    flush(1000);
+    move(900, 150, 1000);
+    flush(1016);
+    expect(uniformCalls(fake.gl, 'uniform1f', 'uHover').at(-1)![0]).toBeGreaterThan(0);
+    paused = true;
+    handle.refresh();
+    expect(flush(1032)).toBe(1);
+    expect(frames.size).toBe(0);
+    expect(uniformCalls(fake.gl, 'uniform1f', 'uHover').at(-1)![0]).toBe(0);
+    expect(uniformCalls(fake.gl, 'uniform2f', 'uMouse').at(-1)).toEqual([0.5, 0.78]);
+    move(900, 150, 1040);
+    expect(frames.size).toBe(0);
+    paused = false;
+    handle.refresh();
+    flush(2000);
+    flush(2016);
+    expect(frames.size).toBe(1);
+  });
+
+  it('follows the preference for reduced motion when it changes (M04)', () => {
+    start();
+    see(true);
+    flush(1000);
+    reduced.set(true);
+    expect(flush(1016)).toBe(1);
+    expect(frames.size).toBe(0);
+    reduced.set(false);
+    flush(1032);
+    expect(frames.size).toBe(1);
+  });
+
+  it('measures the line under the lowest text without a background once, and again on a change of size or after the fonts (PL5)', () => {
+    start();
+    // the copy ends 400 px under the top of the panel; 24 px of margin: 1 - 424/800 = 0.47
+    expect(uniformCalls(fake.gl, 'uniform2f', 'uLine').at(-1)![0]).toBeCloseTo(0.47);
+    expect(uniformCalls(fake.gl, 'uniform2f', 'uLine').at(-1)![1]).toBeCloseTo(48 / 800);
+    const count = uniformCalls(fake.gl, 'uniform2f', 'uLine').length;
+    see(true);
+    flush(1000);
+    flush(1016);
+    flush(1032);
+    expect(uniformCalls(fake.gl, 'uniform2f', 'uLine')).toHaveLength(count);
+    copy.getBoundingClientRect = () => ({ bottom: 650 }) as DOMRect;
+    FakeResize.all[0]!.callback();
+    expect(uniformCalls(fake.gl, 'uniform2f', 'uLine').at(-1)![0]).toBeCloseTo(1 - 624 / 800);
+    expect(FakeResize.all[0]!.observed).toEqual([panel, copy]);
+  });
+
+  it('measures again after document.fonts.ready, and not after it was stopped (PL5)', async () => {
+    let ready!: () => void;
+    Object.defineProperty(document, 'fonts', {
+      configurable: true,
+      value: { ready: new Promise<void>((resolve) => (ready = resolve)) },
+    });
+    const handle = start();
+    const count = uniformCalls(fake.gl, 'uniform2f', 'uLine').length;
+    copy.getBoundingClientRect = () => ({ bottom: 500 }) as DOMRect;
+    ready();
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(uniformCalls(fake.gl, 'uniform2f', 'uLine')).toHaveLength(count + 1);
+    expect(uniformCalls(fake.gl, 'uniform2f', 'uLine').at(-1)![0]).toBeCloseTo(1 - 474 / 800);
+
+    let late!: () => void;
+    Object.defineProperty(document, 'fonts', {
+      configurable: true,
+      value: { ready: new Promise<void>((resolve) => (late = resolve)) },
+    });
+    document.body.replaceChildren();
+    mountPanel();
+    const other = start();
+    other.stop();
+    const total = uniformCalls(fake.gl, 'uniform2f', 'uLine').length;
+    late();
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(uniformCalls(fake.gl, 'uniform2f', 'uLine')).toHaveLength(total);
+    handle.stop();
+  });
+
+  it('caps the luminance over the whole panel where it cannot find the copy, and does not divide by an empty panel (A01)', () => {
+    copy.remove();
+    Object.defineProperty(panel, 'clientHeight', { configurable: true, value: 0 });
+    start();
+    const [line, ramp] = uniformCalls(fake.gl, 'uniform2f', 'uLine').at(-1) as number[];
+    expect(line).toBe(-1);
+    expect(Number.isFinite(ramp)).toBe(true);
+  });
+
+  it('shows the CSS lights when the context is lost, and builds the program again when it is restored (M08)', () => {
+    start();
+    see(true);
+    flush(1000);
+    const lost = new Event('webglcontextlost', { cancelable: true });
+    canvas.dispatchEvent(lost);
+    expect(lost.defaultPrevented).toBe(true);
+    expect(panel.classList.contains('has-gl')).toBe(false);
+    expect(frames.size).toBe(0);
+    const drawn = draws();
+    move(600, 450, 10);
+    document.dispatchEvent(new Event('visibilitychange'));
+    expect(frames.size).toBe(0);
+    expect(draws()).toBe(drawn);
+    canvas.dispatchEvent(new Event('webglcontextrestored'));
+    expect(fake.gl.linkProgram).toHaveBeenCalledTimes(2);
+    expect(panel.classList.contains('has-gl')).toBe(true);
+    expect(uniformCalls(fake.gl, 'uniform3f', 'uDeep')).toHaveLength(2);
+    expect(uniformCalls(fake.gl, 'uniform2f', 'uLine')).toHaveLength(2);
+    expect(uniformCalls(fake.gl, 'uniform2f', 'uRes')).toHaveLength(2);
+    expect(flush(2000)).toBe(1);
+    expect(draws()).toBe(drawn + 1);
+    expect(logged.every((spy) => spy.mock.calls.length === 0)).toBe(true);
+  });
+
+  it('stays on the CSS lights when the program cannot be built again after a restore, and throws nothing (M08)', () => {
+    start();
+    see(true);
+    canvas.dispatchEvent(new Event('webglcontextlost', { cancelable: true }));
+    fake.gl.getProgramParameter.mockReturnValue(false);
+    expect(() => canvas.dispatchEvent(new Event('webglcontextrestored'))).not.toThrow();
+    expect(panel.classList.contains('has-gl')).toBe(false);
+    expect(flush()).toBe(0);
+  });
+
+  it('stops: the listeners and the observers go, the frame is cancelled, the CSS lights show and the context is released', () => {
+    const handle = start();
+    see(true);
+    expect(frames.size).toBe(1);
+    handle.stop();
+    expect(frames.size).toBe(0);
+    expect(FakeObserver.all[0]!.disconnected).toBe(true);
+    expect(FakeResize.all[0]!.disconnected).toBe(true);
+    expect(panel.classList.contains('has-gl')).toBe(false);
+    expect(fake.lose).toHaveBeenCalledTimes(1);
+    expect(reduced.listeners.size).toBe(0);
+    move(600, 450, 10);
+    panel.dispatchEvent(new Event('pointerleave'));
+    document.dispatchEvent(new Event('visibilitychange'));
+    canvas.dispatchEvent(new Event('webglcontextlost', { cancelable: true }));
+    expect(frames.size).toBe(0);
+  });
+
+  it('stops without a context extension, and without a frame that was asked for', () => {
+    fake = fakeGl({ noExtension: true });
+    vi.mocked(openContext).mockReturnValue(fake.gl as unknown as WebGLRenderingContext);
+    const handle = start();
+    expect(() => handle.stop()).not.toThrow();
+    expect(fake.lose).not.toHaveBeenCalled();
   });
 });

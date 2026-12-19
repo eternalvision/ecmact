@@ -461,6 +461,25 @@ pre code {
   color: var(--cast-text);
 }
 
+/* The shader draws on the canvas behind the content (M01). It is shown only while the script has a program that works (`has-gl`); otherwise, and when the context is lost, the CSS lights below show (M08). The canvas takes no pointer event. */
+.cast-gl {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: none;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.cast.has-gl .cast-gl {
+  display: block;
+}
+
+.cast.has-gl .melt {
+  display: none;
+}
+
 /* The lights stay in the lower part of the panel, under the code card and beside it, and fade out above: no text without a background of its own stands on them (A01). */
 .melt {
   position: absolute;

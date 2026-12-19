@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { mount } from 'ecmact';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { messages } from '@site/content/messages';
 import { entryName, source } from '@site/demos/estimate';
 import { home } from '@site/pages/home';
@@ -242,11 +242,20 @@ describe('home', () => {
     expect(file).not.toMatch(/widget\/embed|bundle|<iframe|iframe\(/);
   });
 
-  it('hides the lights from assistive technology and holds no drawing that is read (A04)', () => {
+  it('hides the canvas of the shader and the CSS lights from assistive technology and holds no drawing that is read (A04)', () => {
     const { page } = build();
+    const canvas = page.querySelector('.cast > canvas.cast-gl')!;
+    expect(canvas.getAttribute('aria-hidden')).toBe('true');
+    expect(canvas.textContent).toBe('');
+    expect(page.querySelectorAll('.cast canvas')).toHaveLength(1);
     expect(page.querySelector('.cast .melt')?.getAttribute('aria-hidden')).toBe('true');
     expect(page.querySelectorAll('.cast .melt > span')).toHaveLength(3);
-    expect(page.querySelector('.cast canvas')).toBeNull();
+  });
+
+  it('keeps the CSS lights where the browser gives no WebGL: the canvas is not shown (M08, AC-07)', () => {
+    const { page } = build();
+    expect(page.querySelector('.cast')?.classList.contains('has-gl')).toBe(false);
+    expect(page.querySelectorAll('.cast .melt > span')).toHaveLength(3);
   });
 
   it('leaves none of the blocks that left the page (H12)', () => {
@@ -401,5 +410,122 @@ describe('home in Russian', () => {
       'Копировать в буфер обмена: команда установки',
     );
     await resetLocale();
+  });
+});
+
+describe('home light (US3.3)', () => {
+  let frames: FrameRequestCallback[];
+  let seen: ((entries: Partial<IntersectionObserverEntry>[]) => void)[];
+  let draws: ReturnType<typeof vi.fn>;
+  let lose: ReturnType<typeof vi.fn>;
+  let sheet: HTMLStyleElement;
+
+  beforeEach(() => {
+    frames = [];
+    seen = [];
+    draws = vi.fn();
+    lose = vi.fn();
+    sheet = document.createElement('style');
+    sheet.textContent =
+      '.cast { --cast-deep: #6b2d12; --cast-mid: #b0651f; --cast-vein: #f2b66b; --cast-light: #c97a2c; --cast-ink: #0b0806; }';
+    document.head.append(sheet);
+    const context = new Proxy(
+      { drawArrays: draws, getExtension: () => ({ loseContext: lose }) },
+      {
+        get: (target, name) =>
+          name in target
+            ? target[name as keyof typeof target]
+            : typeof name === 'string' && /^[A-Z_]+$/.test(name)
+              ? 1
+              : () => ({}),
+      },
+    );
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
+      context as unknown as RenderingContext,
+    );
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(callback: (entries: Partial<IntersectionObserverEntry>[]) => void) {
+          seen.push(callback);
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe() {}
+        disconnect() {}
+      },
+    );
+    vi.stubGlobal('matchMedia', () => ({
+      matches: false,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    }));
+    vi.stubGlobal('requestAnimationFrame', (frame: FrameRequestCallback) => frames.push(frame));
+    vi.stubGlobal('cancelAnimationFrame', () => frames.splice(0));
+  });
+
+  afterEach(() => {
+    sheet.remove();
+    localStorage.clear();
+  });
+
+  it('shows the canvas only while the program works, takes no pointer event, and hides the CSS lights behind it (A01, M01, M08)', () => {
+    const css = readFileSync(resolve(import.meta.dirname, '../../src/styles/site.css')).toString();
+    const rule = (selector: string) =>
+      css.match(new RegExp(`${selector.replace(/[.]/g, '\\.')} \\{([^}]*)\\}`))?.[1] ?? '';
+    expect(rule('.cast-gl')).toMatch(/pointer-events: none/);
+    expect(rule('.cast-gl')).toMatch(/display: none/);
+    expect(rule('.cast-gl')).toMatch(/z-index: -1/);
+    expect(rule('.cast.has-gl .cast-gl')).toMatch(/display: block/);
+    expect(rule('.cast.has-gl .melt')).toMatch(/display: none/);
+  });
+
+  const build = () => {
+    const page = home(makeRouter('/'));
+    mount(document.body, page);
+    return page;
+  };
+  const flush = () => frames.splice(0).forEach((frame) => frame(1000));
+
+  it('shows the canvas and draws while the panel is in the window, and puts the CSS lights back when the page leaves (M01, M08)', () => {
+    const page = build();
+    const panel = page.querySelector('.cast')!;
+    expect(panel.classList.contains('has-gl')).toBe(true);
+    seen.forEach((callback) => callback([{ isIntersecting: true }]));
+    flush();
+    expect(draws).toHaveBeenCalled();
+    document.body.replaceChildren();
+    expect(panel.classList.contains('has-gl')).toBe(false);
+    expect(lose).toHaveBeenCalledTimes(1);
+    expect(frames).toHaveLength(0);
+  });
+
+  it('draws one still frame at rest when the pause control is pressed, and goes on when it is released (M09, AC-03)', () => {
+    const page = build();
+    seen.forEach((callback) => callback([{ isIntersecting: true }]));
+    flush();
+    const control = page.querySelector<HTMLButtonElement>('.cast button.pause')!;
+    control.click();
+    draws.mockClear();
+    flush();
+    expect(draws).toHaveBeenCalledTimes(1);
+    expect(frames).toHaveLength(0);
+    control.click();
+    flush();
+    expect(frames).toHaveLength(1);
+  });
+
+  it('starts paused when the choice was kept: one still frame and no loop (M09)', () => {
+    localStorage.setItem('ecmact-site-motion', 'paused');
+    build();
+    seen.forEach((callback) => callback([{ isIntersecting: true }]));
+    flush();
+    expect(draws).toHaveBeenCalledTimes(1);
+    expect(frames).toHaveLength(0);
   });
 });
