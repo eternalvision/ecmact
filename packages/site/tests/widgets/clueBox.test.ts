@@ -430,7 +430,7 @@ describe('clue-box', () => {
     expect(outside.every((rule) => !/transition|animation/.test(rule.cssText))).toBe(true);
     expect(rules.some((rule) => rule.cssText.includes('no-preference'))).toBe(true);
     expect(
-      outside.some((rule) => /\.wrong/.test(rule.cssText) && /#fb7185/i.test(rule.cssText)),
+      outside.some((rule) => /\.wrong/.test(rule.cssText) && /#b4233f/i.test(rule.cssText)),
     ).toBe(true);
   });
 

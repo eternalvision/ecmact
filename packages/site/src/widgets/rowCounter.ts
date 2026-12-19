@@ -1,5 +1,5 @@
 import { computed, defineWidget, effect, each, signal, tags, untracked } from 'ecmact';
-import { widgetCss } from '@site/widgets/kit';
+import { fontFamily, useFonts, widgetCss } from '@site/widgets/kit';
 
 const { b, button, div, i, span } = tags;
 
@@ -7,44 +7,50 @@ const css = `
   :host {
     display: block;
     max-width: 20rem;
-    font-family: var(--w-font, ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', 'Hiragino Maru Gothic ProN', Quicksand, Comfortaa, Manjari, Calibri, sans-serif);
+    font-family: var(--w-font, '${fontFamily('figtree')}', ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, sans-serif);
   }
   .rows {
-    --k: rgba(255, 255, 255, 0.16);
-    --lip: color-mix(in srgb, var(--w-fg, #06302c) 55%, var(--w-bg, #12b5a6));
+    --deep: color-mix(in srgb, var(--w-fg, #fff6ea) 18%, color-mix(in srgb, var(--w-bg, #2d43ff) 70%, #000000));
+    --display: var(--w-font, '${fontFamily('unbounded')}', '${fontFamily('figtree')}', ui-rounded, system-ui, sans-serif);
+    --pebble: color-mix(in srgb, var(--w-bg, #2d43ff) 78%, #ffffff);
+    --hot: var(--w-accent, #ffc61a);
+    --tomato: #ff4b2b;
     box-sizing: border-box;
-    padding: 16px 18px 20px;
-    border-radius: 30px;
-    background:
-      linear-gradient(135deg, var(--k) 25%, transparent 25%) -10px 0 / 20px 20px,
-      linear-gradient(225deg, var(--k) 25%, transparent 25%) -10px 0 / 20px 20px,
-      linear-gradient(315deg, var(--k) 25%, transparent 25%) 0 0 / 20px 20px,
-      linear-gradient(45deg, var(--k) 25%, transparent 25%) 0 0 / 20px 20px,
-      var(--w-bg, #12b5a6);
-    color: var(--w-fg, #06302c);
+    padding: 22px 22px 24px;
+    border-radius: 42px 38px 46px 40px;
+    background: var(--w-bg, #2d43ff);
+    color: var(--w-fg, #fff6ea);
     text-align: center;
+    box-shadow: inset 0 6px 10px #ffffff33, inset 0 -10px 18px var(--deep), 0 18px 34px -16px var(--deep);
   }
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15.5px; font-weight: 800; text-align: start; }
+  .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; font-family: var(--display); font-size: 17px; font-weight: 500; line-height: 1.2; text-align: start; }
   .undo {
-    flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff9ee; color: var(--w-fg, #06302c);
-    font: inherit; font-size: 22px; font-weight: 900; box-shadow: 0 4px 0 var(--lip); cursor: pointer;
+    flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0;
+    border-radius: 52% 48% 46% 54% / 56% 50% 50% 44%; background: var(--pebble); color: var(--w-fg, #fff6ea);
+    font: inherit; font-size: 20px; cursor: pointer; box-shadow: inset 0 3px 4px #ffffff44, inset 0 -4px 6px var(--deep), 0 4px 8px -2px #0d178a88;
   }
+  .undo:disabled { opacity: 0.6; cursor: default; }
   .big {
-    position: relative; display: grid; place-content: center; width: min(172px, 100%); aspect-ratio: 1; margin: 6px auto 0; padding: 0; border: 0;
-    border-radius: 50%; background: #fff9ee; color: var(--w-fg, #06302c); font: inherit; cursor: pointer;
-    box-shadow: 0 10px 0 var(--lip), 0 22px 26px rgba(4, 60, 54, 0.4);
+    position: relative; display: grid; place-items: center; align-content: center; gap: 4px; width: 210px; max-width: 100%; height: 196px; margin: 18px auto 0; padding: 0; border: 0;
+    border-radius: 54% 46% 50% 50% / 48% 52% 48% 52%; color: #2b0a00; font: inherit; cursor: pointer;
+    background: radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--tomato) 70%, #ffffff) 0, var(--tomato) 42%, color-mix(in srgb, var(--tomato) 92%, #000000) 100%);
+    box-shadow: inset 0 10px 16px #ffffff55, inset 0 -16px 24px color-mix(in srgb, var(--tomato) 70%, #000000), 0 16px 0 -4px var(--deep), 0 24px 30px -8px #0d178a99;
   }
-  .big::before { content: ''; position: absolute; inset: 10px; border: 3px dashed var(--w-accent, #ff6b57); border-radius: 50%; }
-  .big b { font-size: 76px; font-weight: 900; line-height: 0.95; letter-spacing: -0.03em; }
-  .big span { font-size: 16px; font-weight: 800; }
-  .repeat { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 28px 0 8px; }
-  .repeat i { box-sizing: border-box; width: 20px; height: 20px; border-radius: 50%; background: rgba(255, 249, 238, 0.5); }
-  .repeat i.on { background: #fff9ee; box-shadow: inset 0 0 0 5px var(--w-accent, #ff6b57); }
-  .next { font-size: 16px; font-weight: 800; }
-  button:focus-visible { outline: 3px solid var(--w-fg, #06302c); outline-offset: 4px; }
+  .big::before { content: ''; position: absolute; inset: 14px; border: 3px dashed var(--hot); border-radius: inherit; pointer-events: none; }
+  .big > * { position: relative; }
+  .big b { font-family: var(--display); font-size: 76px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+  .big span { font-size: 14px; font-weight: 700; }
+  .repeat { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+  .repeat i { width: 22px; height: 22px; border-radius: 50% 46% 52% 48%; background: var(--pebble); box-shadow: inset 0 3px 3px #ffffff33, inset 0 -3px 4px var(--deep); }
+  .repeat i.on { background: var(--hot); box-shadow: inset 0 3px 3px #ffffffaa, inset 0 -3px 4px color-mix(in srgb, var(--hot) 70%, #000000), 0 3px 6px -2px #0d178a88; }
+  .next { margin-top: 12px; font-size: 14.5px; font-weight: 600; }
+  button:focus-visible { outline: 3px solid var(--w-fg, #fff6ea); outline-offset: 4px; }
   @media (prefers-reduced-motion: no-preference) {
-    .big { transition: transform 0.35s cubic-bezier(0.34, 1.9, 0.5, 1), box-shadow 0.35s cubic-bezier(0.34, 1.9, 0.5, 1); }
-    .big:active { transform: translateY(8px); box-shadow: 0 2px 0 var(--lip), 0 8px 12px rgba(4, 60, 54, 0.4); }
+    .big { transition: transform 0.45s cubic-bezier(0.3, 1.8, 0.5, 1); animation: spring 1.1s cubic-bezier(0.3, 1.6, 0.4, 1) both 0.2s; }
+    .big:active { transform: scale(0.92, 0.88); transition-duration: 0.08s; }
+    .repeat i.on { animation: bead 0.7s cubic-bezier(0.3, 1.8, 0.5, 1) both; }
+    @keyframes spring { 0% { transform: scale(0.6, 0.5); } 45% { transform: scale(1.06, 1.1); } 70% { transform: scale(0.97, 0.95); } }
+    @keyframes bead { from { transform: scale(0); } }
   }
 `;
 
@@ -95,6 +101,7 @@ export const defineRowCounter = () =>
   defineWidget(
     'row-counter',
     ({ props, emit }) => {
+      useFonts(['figtree', 'unbounded']);
       /**
        * Reads the name of the pattern: the attribute, or `Pattern` when it is empty.
        *

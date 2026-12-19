@@ -28,9 +28,6 @@ const tags = [
   'mail-slip',
 ];
 
-/** The widgets whose row in the registry is still the row of the first gallery. US4.2 empties this list. */
-const pendingRows = tags.slice(0, 8);
-
 /** The namespace of SVG: a name, not an address that is asked for, so the scan for addresses lets it by. */
 const svgNamespace = /http:\/\/www\.w3\.org\/2000\/svg(?![\w./-])/g;
 
@@ -157,14 +154,8 @@ const looks = {
   ...Object.fromEntries(widgets.map((widget) => [widget.tag, widget.style])),
 };
 
-/*
- * The eight whose registry row is still the old one are compared by their row of the sheet: the old look of
- * feed-lamp shares four values with pin-pad and is one more monospace piece than the cap allows; US4.2 retires it.
- */
-const settled: Record<string, DemoStyle> = {
-  ...looks,
-  ...Object.fromEntries(pendingRows.map((tag) => [tag, sheetRows[tag]!])),
-};
+/* Every registry row is the row of the sheet now (US4.2 retired the old rows of the eight), so none is swapped in. */
+const settled: Record<string, DemoStyle> = { ...looks };
 
 /**
  * Cuts the balanced blocks that start with a head out of a source.
@@ -244,12 +235,13 @@ describe('the looks of the widgets', () => {
       ...widgets.flatMap((widget) => (widget.style.palette.includes('dark') ? [widget.tag] : [])),
     ];
     expect(dark.sort()).toEqual([
-      'clue-box',
       'code-sheet',
       'darkroom',
+      'feed-lamp',
       'gels',
       'market-chart',
       'moon-dial',
+      'morse-key',
     ]);
     const labels = monoLabels(sources);
     expect(overLimits(settled, dark, labels)).toEqual([]);
@@ -278,11 +270,10 @@ describe('the thirty-four looks of the sheet (PL23, V07)', () => {
     );
   });
 
-  it('are the rows of the registry for every widget that exists, except the eight that US4.2 moves (AC-08)', () => {
+  it('are the rows of the registry for every widget that exists (AC-08)', () => {
     widgets.forEach((widget) => {
       expect(sheetRows[widget.tag], widget.tag).toBeDefined();
-      if (!pendingRows.includes(widget.tag))
-        expect(widget.style, widget.tag).toEqual(sheetRows[widget.tag]);
+      expect(widget.style, widget.tag).toEqual(sheetRows[widget.tag]);
     });
   });
 
@@ -322,6 +313,16 @@ describe('the thirty-four looks of the sheet (PL23, V07)', () => {
     expect(overLimits({ ...rows, extra: { ...extra, type: 'mono' } }, dark)).toEqual(['monospace']);
     expect(overLimits(rows, [...dark, 'extra'])).toEqual(['dark stages']);
     expect(overLimits(rows, dark, ['a', 'b', 'c', 'd'])).toEqual(['uppercase monospace labels']);
+  });
+});
+
+describe('the custom properties of the widgets (V03)', () => {
+  it('are all read by the stylesheet of the widget that documents them, so that no look drops one', () => {
+    widgets.forEach((widget) =>
+      widget.properties.forEach((name) =>
+        expect(sources[widget.tag], `${widget.tag} ${name}`).toContain(`var(${name}`),
+      ),
+    );
   });
 });
 
@@ -411,13 +412,11 @@ describe('the sources of the widgets keep out the devices of the first build', (
     );
   });
 
-  it('draw masks only inside @supports, so that a browser without them shows a plain card and a plain ring', () => {
-    ['print-quote', 'moon-dial'].forEach((tag) => {
-      const source = sources[tag]!;
-      expect(source, tag).toContain('@supports');
-      expect(without(source, '@supports ('), tag).not.toMatch(/\bmask(?:-composite)?\s*:/);
-    });
-    expect(sources['print-quote']).toContain('box-shadow: inset 0 0 0 3px');
-    expect(sources['moon-dial']).toMatch(/\.ring \{ box-shadow: inset 0 0 0 2px/);
+  it('draw masks only inside @supports, so that a browser without them shows a plain ring', () => {
+    const source = sources['moon-dial']!;
+    expect(source).toContain('@supports');
+    expect(without(source, '@supports ('), 'moon-dial').not.toMatch(/\bmask(?:-composite)?\s*:/);
+    expect(source).toMatch(/\.ring \{ box-shadow: inset 0 0 0 1px/);
+    expect(sources['print-quote']).not.toMatch(/\bmask(?:-composite)?\s*:/);
   });
 });

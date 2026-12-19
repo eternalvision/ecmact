@@ -1,5 +1,5 @@
 import { batch, computed, defineWidget, effect, signal, tags, untracked } from 'ecmact';
-import { announcer, widgetCss } from '@site/widgets/kit';
+import { announcer, fontFamily, useFonts, widgetCss } from '@site/widgets/kit';
 
 const { button, div, input, p, span } = tags;
 
@@ -7,43 +7,60 @@ const css = `
   :host {
     display: block;
     max-width: 21.25rem;
-    font-family: var(--w-font, Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif);
+    font-family: var(--w-font, '${fontFamily('baskervville')}', Baskerville, 'Baskerville Old Face', Georgia, serif);
+    font-size: 15px;
+    line-height: 1.5;
   }
   .box {
-    --muted: color-mix(in srgb, var(--w-fg, #fafafa) 62%, var(--w-bg, #18181b));
-    --ring: color-mix(in srgb, var(--w-fg, #fafafa) 45%, var(--w-bg, #18181b));
+    --muted: color-mix(in srgb, var(--w-fg, #0f4633) 80%, var(--w-bg, #e3efd9));
+    --ring: color-mix(in srgb, var(--w-fg, #0f4633) 55%, var(--w-bg, #e3efd9));
+    --leaf: var(--w-accent, #2f7a58);
+    position: relative;
     box-sizing: border-box;
-    padding: 20px 20px 22px;
-    border-radius: 10px;
-    background: var(--w-bg, #18181b);
-    color: var(--w-fg, #fafafa);
+    padding: 20px 22px 20px;
+    border-radius: 28px 4px 28px 4px;
+    background: var(--w-bg, #e3efd9);
+    color: var(--w-fg, #0f4633);
+    overflow: hidden;
   }
-  .kicker { font-size: 14.5px; font-style: italic; color: var(--muted); }
-  .clue { margin: 6px 0 18px; font-size: 25px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
-  .clue span { font-weight: 400; color: var(--muted); }
+  .box::before {
+    content: ''; position: absolute; top: 0; right: 0; width: 150px; height: 120px; pointer-events: none; opacity: 0.16;
+    background:
+      linear-gradient(var(--w-fg, #0f4633), var(--w-fg, #0f4633)) 18px 18px / 18px 18px no-repeat,
+      linear-gradient(var(--w-fg, #0f4633), var(--w-fg, #0f4633)) 72px 36px / 18px 18px no-repeat,
+      linear-gradient(var(--w-fg, #0f4633), var(--w-fg, #0f4633)) 108px 0 / 18px 18px no-repeat,
+      linear-gradient(var(--w-fg, #0f4633), var(--w-fg, #0f4633)) 126px 72px / 18px 18px no-repeat,
+      repeating-linear-gradient(90deg, color-mix(in srgb, var(--w-fg, #0f4633) 30%, transparent) 0 1px, transparent 1px 18px),
+      repeating-linear-gradient(0deg, color-mix(in srgb, var(--w-fg, #0f4633) 30%, transparent) 0 1px, transparent 1px 18px);
+  }
+  .box > * { position: relative; }
+  .kicker { font-style: italic; color: var(--muted); }
+  .clue { margin: 10px 0 22px; max-width: 15ch; font-size: 29px; font-style: italic; font-weight: 400; line-height: 1.08; letter-spacing: -0.01em; }
+  .clue span { color: var(--muted); }
   .cells { container-type: inline-size; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 60px)); gap: 8px; }
   .cells input {
-    box-sizing: border-box; width: 100%; aspect-ratio: 1; min-width: 0; padding: 0; border: 0; border-radius: 8px;
-    background: var(--w-cell, #2a2a2e); color: var(--w-fg, #fafafa); font: inherit; font-size: 32px; font-weight: 700; text-align: center;
-    font-size: min(32px, calc(100cqw / var(--n) * 0.5)); caret-color: var(--w-accent, #facc15);
-    box-shadow: inset 0 0 0 2px var(--ring);
+    box-sizing: border-box; width: 100%; aspect-ratio: 1; min-width: 0; padding: 0; border: 1.5px solid var(--w-fg, #0f4633); border-radius: 16px 3px 16px 3px;
+    background: var(--w-cell, #f4f9ef); color: var(--w-fg, #0f4633); font: inherit; font-weight: 600; text-align: center;
+    font-size: min(24px, calc(100cqw / var(--n) * 0.5)); caret-color: var(--leaf);
   }
-  .cells input.good { background: var(--w-accent, #facc15); color: var(--w-on-accent, #1c1500); box-shadow: none; }
-  .cells input.wrong { color: var(--w-wrong, #fb7185); box-shadow: inset 0 0 0 3px var(--w-wrong, #fb7185); }
-  .acts { display: flex; align-items: center; gap: 18px; margin-top: 20px; }
+  .cells input.good { background: var(--leaf); border-color: var(--leaf); color: var(--w-on-accent, #f4f9ef); }
+  .cells input.wrong { color: var(--w-wrong, #b4233f); border-color: var(--w-wrong, #b4233f); box-shadow: 0 0 0 2px var(--w-wrong, #b4233f); }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 18px; }
   .acts button {
-    min-height: 44px; padding: 0 22px; border: 0; border-radius: 8px; background: var(--w-accent, #facc15); color: var(--w-on-accent, #1c1500);
-    font: inherit; font-size: 17px; font-weight: 700; cursor: pointer;
+    min-height: 44px; padding: 0 22px; border: 0; border-radius: 18px 3px 18px 3px; background: var(--leaf); color: var(--w-on-accent, #f4f9ef);
+    font: inherit; font-weight: 600; cursor: pointer;
   }
   .acts button.reveal {
-    padding: 0; background: none; color: var(--w-fg, #fafafa); font-weight: 400; font-style: italic; text-decoration: underline; text-underline-offset: 4px;
+    padding: 0 2px; background: none; color: var(--w-fg, #0f4633); font-weight: 400; text-decoration: underline; text-underline-offset: 4px;
+    text-decoration-color: color-mix(in srgb, var(--w-fg, #0f4633) 40%, transparent);
   }
-  .line { margin: 16px 0 0; }
+  .line { margin: 14px 0 0; }
   .by { margin: 0; font-size: 14px; font-style: italic; color: var(--muted); }
-  input:focus-visible, button:focus-visible { outline: 3px solid var(--w-accent, #facc15); outline-offset: 3px; }
+  .cells input:focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
+  button:focus-visible { outline: 2px solid var(--leaf); outline-offset: 3px; }
   @media (prefers-reduced-motion: no-preference) {
-    .cells input.good { animation: flip 0.3s ease-out both; animation-delay: calc(var(--i) * 40ms); }
-    @keyframes flip { from { transform: rotateX(90deg); } }
+    .cells input.good { animation: flip 0.45s ease-out both; animation-delay: calc(var(--i) * 90ms); }
+    @keyframes flip { from { transform: rotateY(-180deg); } }
     .cells input.wrong { animation: shake 0.32s ease-in-out; }
     @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
   }
@@ -100,6 +117,7 @@ export const defineClueBox = () =>
   defineWidget(
     'clue-box',
     ({ props, emit }) => {
+      useFonts(['baskervville']);
       const answer = computed(() => parseAnswer(props.answer));
       const typed = signal<string[]>([]);
       const marks = signal<Mark[]>([]);
