@@ -83,7 +83,7 @@ const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'ok'];
  * keyboard work too: digits, Backspace and Enter.
  * Attributes: `code` (the right code, four digits; `2580` for any other value), `heading` (the line on top; `Enter the
  * code` when empty).
- * Event: `submit` with `{ correct }`, when the visitor presses the check key with four digits typed. The detail never
+ * Event: `check` with `{ correct }`, when the visitor presses the check key with four digits typed. The detail never
  * holds the digits.
  * Custom properties: `--w-bg`, `--w-fg`, `--w-accent`, `--w-font`.
  *
@@ -135,7 +135,7 @@ export const definePinPad = () =>
           return;
         }
         const correct = typed.value === readCode(props.code, '2580');
-        emit('submit', { correct });
+        emit('check', { correct });
         tell(correct ? 'Code accepted.' : 'Wrong code, try again.', !correct);
         if (!correct) typed.value = '';
       };
@@ -148,7 +148,7 @@ export const definePinPad = () =>
         if (event.ctrlKey || event.metaKey || event.altKey) return;
         if (/^\d$/.test(event.key)) add(event.key);
         else if (event.key === 'Backspace') del();
-        else if (event.key === 'Enter' && !(event.target as Element).matches('button')) check();
+        else if (event.key === 'Enter' && !(event.target as Element).matches('.fn, .ok')) check();
         else return;
         event.preventDefault();
       };

@@ -398,19 +398,20 @@ const en: Messages = {
       'clue-box.answer':
         'The answer: its letters only, in any script, up to eight; spaces, digits and marks are dropped. A value with no letter counts as `PEAR`. A change clears the cells.',
       'rate-swap.amount':
-        'The amount to send, as text. A comma counts as a point. An empty value or one that is not a number counts as `100`.',
+        'The amount to send, as text. A comma before exactly three digits is a thousands separator (`1,000` is one thousand); any other comma counts as a point. An empty value or one that is not a number counts as `100`.',
       'rate-swap.from':
         'The currency to send: `EUR`, `USD`, `GBP`, `CZK`, `PLN` or `CHF`, in either case. Any other value counts as `EUR`.',
       'rate-swap.to':
         'The currency to receive, from the same list. Any other value counts as `CZK`. The rates are sample data, shown as such, and no service is asked.',
       'project-card.heading': 'The title. An empty value counts as the default.',
-      'project-card.text': 'One or two sentences about the project.',
-      'project-card.kind': 'The small label above the title.',
+      'project-card.text':
+        'One or two sentences about the project. An empty value counts as the default.',
+      'project-card.kind': 'The small label above the title. An empty value counts as the default.',
       'project-card.tags':
         'A comma separated list; the first four show as pills. An empty value shows none.',
       'project-card.href':
         'Where the card leads. Only an `https:` address or a path of the host page, such as `/projects/ecmact`, is used; anything else leaves a card with no link.',
-      'project-card.cta': 'The words by the arrow.',
+      'project-card.cta': 'The words by the arrow. An empty value counts as the default.',
       'pin-pad.code':
         'The right code: exactly four digits. Any other value counts as `2580`. The code is only compared in the page and is never sent anywhere.',
       'pin-pad.heading': 'The line above the wells. An empty value counts as the default.',
@@ -431,7 +432,7 @@ const en: Messages = {
         '`{ answer }`, when the typed word becomes the answer. Again only if it stops being right and becomes right again; Reveal does not fire it.',
       'rate-swap.convert':
         '`{ from, to, amount, result, rate }`, when the visitor changes the amount or a currency; `amount` and `result` are `null` while the amount is not a number.',
-      'pin-pad.submit':
+      'pin-pad.check':
         '`{ correct }`, when the visitor presses the check key with four digits typed. The digits are not in the detail.',
     },
     properties: {
@@ -863,19 +864,21 @@ const ru: Messages = {
       'clue-box.answer':
         'Ответ: только его буквы, любого письма, до восьми; пробелы, цифры и знаки отбрасываются. Значение без букв считается `PEAR`. При смене клетки очищаются.',
       'rate-swap.amount':
-        'Сумма к отправке, текстом. Запятая считается точкой. Пустое значение или не число считается как `100`.',
+        'Сумма к отправке, текстом. Запятая перед ровно тремя цифрами - разделитель тысяч (`1,000` - это тысяча), любая другая запятая считается точкой. Пустое значение или не число считается как `100`.',
       'rate-swap.from':
         'Валюта отправки: `EUR`, `USD`, `GBP`, `CZK`, `PLN` или `CHF`, в любом регистре. Любое другое значение считается как `EUR`.',
       'rate-swap.to':
         'Валюта получения, из того же списка. Любое другое значение считается как `CZK`. Курсы - образцы, так и подписаны, ни один сервис не запрашивается.',
       'project-card.heading': 'Заголовок. Пустое значение считается значением по умолчанию.',
-      'project-card.text': 'Одно-два предложения о проекте.',
-      'project-card.kind': 'Маленькая подпись над заголовком.',
+      'project-card.text':
+        'Одно-два предложения о проекте. Пустое значение считается значением по умолчанию.',
+      'project-card.kind':
+        'Маленькая подпись над заголовком. Пустое значение считается значением по умолчанию.',
       'project-card.tags':
         'Список через запятую; первые четыре показываются плашками. Пустое значение не показывает ничего.',
       'project-card.href':
         'Куда ведёт карточка. Используется только адрес `https:` или путь страницы-хозяина, например `/projects/ecmact`; всё остальное оставляет карточку без ссылки.',
-      'project-card.cta': 'Слова у стрелки.',
+      'project-card.cta': 'Слова у стрелки. Пустое значение считается значением по умолчанию.',
       'pin-pad.code':
         'Верный код: ровно четыре цифры. Любое другое значение считается как `2580`. Код только сравнивается на странице и никуда не отправляется.',
       'pin-pad.heading': 'Строка над ячейками. Пустое значение считается значением по умолчанию.',
@@ -896,7 +899,7 @@ const ru: Messages = {
         '`{ answer }`, когда набранное слово становится ответом. Срабатывает снова, только если слово перестало быть верным и стало верным опять; кнопка «Reveal» его не вызывает.',
       'rate-swap.convert':
         '`{ from, to, amount, result, rate }`, когда посетитель меняет сумму или валюту; пока сумма не число, `amount` и `result` равны `null`.',
-      'pin-pad.submit':
+      'pin-pad.check':
         '`{ correct }`, когда посетитель нажимает клавишу проверки при четырёх набранных цифрах. Цифр в detail нет.',
     },
     properties: {

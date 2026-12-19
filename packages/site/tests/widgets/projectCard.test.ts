@@ -4,6 +4,13 @@ import { mountWidget } from '@tests/widgets/helpers';
 
 defineProjectCard();
 
+/** The text of the widget: its stylesheet is adopted, so a test reads the rules from the source. */
+const source = import.meta.glob<string>('/src/widgets/projectCard.ts', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
 beforeEach(() => {
   vi.useFakeTimers();
 });
@@ -79,6 +86,20 @@ describe('project-card', () => {
     expect(text()).toContain('New');
     expect(text()).toContain('Open');
     expect(text()).toContain('Short.');
+  });
+
+  it('shows the default for an empty kind, text or call to action', async () => {
+    const { root, text } = await mountWidget('project-card', { kind: ' ', text: '', cta: '' });
+    expect(root.querySelector('.kind')?.textContent).toBe('Featured project');
+    expect(text()).toContain('A reactive UI library');
+    expect(root.querySelector('.go')?.textContent).toBe('Explore the project');
+  });
+
+  it('tilts toward the pointer by the zone under it, with the motion that the visitor allows', async () => {
+    const css = source['/src/widgets/projectCard.ts']!;
+    expect(css).toContain('@media (prefers-reduced-motion: no-preference)');
+    [1, 2, 3, 4].forEach((zone) => expect(css).toContain(`.card:has(.z${zone}:hover)`));
+    expect(css).not.toContain(':host(:has(');
   });
 
   it('hides its decoration from assistive technology', async () => {

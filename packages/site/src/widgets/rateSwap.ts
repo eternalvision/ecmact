@@ -16,7 +16,7 @@ const css = `
   .swap-box {
     --base: var(--w-bg, #e6e9ef);
     --hi: #ffffff;
-    --sh: color-mix(in srgb, var(--base) 78%, #55657f);
+    --sh: color-mix(in srgb, var(--base) 70%, #55657f);
     --ink: var(--w-fg, #1d2330);
     --mute: color-mix(in srgb, var(--ink) 74%, var(--base));
     --cobalt: var(--w-accent, #2e5bff);
@@ -67,8 +67,8 @@ const css = `
   }
   .flip:active { box-shadow: inset 4px 4px 8px var(--sh), inset -4px -4px 8px var(--hi); }
   button:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
-  .res { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 8px 0 4px; }
-  .sum { font: 700 42px/1.1 var(--w-font, '${family}', system-ui, sans-serif); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .res { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 0 8px 0 4px; }
+  .sum { min-width: 0; font: 700 var(--fs, 42px)/1.1 var(--w-font, '${family}', system-ui, sans-serif); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .sum .p { color: var(--mute); }
   .rate { margin: 16px 4px 0; color: var(--mute); font-size: 13px; }
   .oops { margin: 12px 4px 0; color: #b3261e; font-size: 13px; }
@@ -104,6 +104,16 @@ const nextCode: Record<Code, Code> = {
   CHF: 'EUR',
 };
 
+/** The name of each currency, for the name of its button. */
+const names: Record<Code, string> = {
+  EUR: 'euro',
+  USD: 'US dollar',
+  GBP: 'pound sterling',
+  CZK: 'Czech koruna',
+  PLN: 'Polish zloty',
+  CHF: 'Swiss franc',
+};
+
 /** The sign on the round mark of each currency. */
 const signs: Record<Code, string> = {
   EUR: '€',
@@ -130,14 +140,17 @@ export const readCurrency = (value: string, fallback: Code): Code => {
 };
 
 /**
- * Reads an amount that a visitor typed: digits with one decimal separator, a comma counting as a point and spaces
- * ignored.
+ * Reads an amount that a visitor typed: digits with one decimal separator and spaces ignored. A comma before exactly
+ * three digits (`1,000` or `1,234.50`) is a thousands separator; any other comma counts as a point.
  *
  * @param text - The text of the field.
  * @returns The amount, or `undefined` when the text is not a number from 0 to a thousand million.
  */
 export const readAmount = (text: string) => {
-  const clean = text.replace(/\s/g, '').replace(',', '.');
+  const spaced = text.replace(/\s/g, '');
+  const clean = /^\d{1,3}(,\d{3})+(\.\d*)?$/.test(spaced)
+    ? spaced.replaceAll(',', '')
+    : spaced.replace(',', '.');
   if (!/^(\d+\.?\d*|\.\d+)$/.test(clean)) return undefined;
   const amount = Number(clean);
   return amount <= mostAmount ? amount : undefined;
@@ -147,7 +160,8 @@ export const readAmount = (text: string) => {
  * Registers `<rate-swap>`: a converter between two currencies, with an amount field, a button for each currency that
  * steps through the list, and a button that swaps them. The rates are sample data and the widget says so; it contacts
  * no service. The result rolls in digit by digit.
- * Attributes: `amount` (the amount to send, as text; `100` when empty or not a number), `from` (the code of the
+ * Attributes: `amount` (the amount to send, as text; `100` when empty or not a number; a comma before exactly three
+ * digits is a thousands separator, any other comma a decimal point), `from` (the code of the
  * currency to send: `EUR`, `USD`, `GBP`, `CZK`, `PLN` or `CHF`; `EUR` for any other value), `to` (the currency to
  * receive, same codes; `CZK` for any other value).
  * Event: `convert` with `{ from, to, amount, result, rate }`, when the visitor changes the amount or a currency.
@@ -164,15 +178,21 @@ export const defineRateSwap = () =>
       const to = signal<Code>('CZK');
       const text = signal('100');
       effect(() => {
-        const [a, b, c] = [
-          readCurrency(props.from, 'EUR'),
-          readCurrency(props.to, 'CZK'),
-          props.amount,
-        ];
+        const code = readCurrency(props.from, 'EUR');
         untracked(() => {
-          from.value = a;
-          to.value = b;
-          text.value = readAmount(c) === undefined ? '100' : c.trim();
+          from.value = code;
+        });
+      });
+      effect(() => {
+        const code = readCurrency(props.to, 'CZK');
+        untracked(() => {
+          to.value = code;
+        });
+      });
+      effect(() => {
+        const value = props.amount;
+        untracked(() => {
+          text.value = readAmount(value) === undefined ? '100' : value.trim();
         });
       });
       const amount = computed(() => readAmount(text.value));
@@ -182,6 +202,7 @@ export const defineRateSwap = () =>
       );
       const shown = computed(() => (result.value === undefined ? '-' : plain(result.value, 2)));
       const bad = computed(() => amount.value === undefined);
+      const size = computed(() => `${Math.min(42, Math.floor(480 / shown.value.length))}px`);
       /** Tells the page what the visitor changed. */
       const say = () => {
         emit('convert', {
@@ -228,7 +249,9 @@ export const defineRateSwap = () =>
           {
             type: 'button',
             class: 'cur',
-            'aria-label': computed(() => `Currency to ${verb}: ${side.value}, press to change`),
+            'aria-label': computed(
+              () => `Currency to ${verb}: ${names[side.value]}, press to change`,
+            ),
             onclick: step(side),
           },
           i(computed(() => signs[side.value])),
@@ -256,7 +279,6 @@ export const defineRateSwap = () =>
             class: 'amt',
             inputmode: 'decimal',
             autocomplete: 'off',
-            'aria-label': 'Amount to convert',
             'aria-invalid': computed(() => String(bad.value)),
             value: text,
             oninput: typed,
@@ -276,6 +298,7 @@ export const defineRateSwap = () =>
           output(
             {
               class: 'sum',
+              style: { '--fs': size },
               for: 'amount',
               'aria-label': computed(() =>
                 result.value === undefined ? 'No result' : `${shown.value} ${to.value}`,

@@ -47,6 +47,25 @@ describe('rate-swap', () => {
     expect(sum(root).textContent).toBe('24,312.15');
   });
 
+  it('shrinks a long result so that it fits the box, and keeps the full size for a short one', async () => {
+    const { root } = await mountWidget('rate-swap');
+    const size = () => (sum(root) as HTMLElement).style.getPropertyValue('--fs');
+    expect(size()).toBe('42px');
+    await type(root, '999999999');
+    expect(sum(root).textContent).toBe('24,299,999,975.70');
+    expect(size()).toBe('28px');
+  });
+
+  it('keeps what the visitor chose when another attribute changes', async () => {
+    const { element, root } = await mountWidget('rate-swap');
+    currencies(root)[0]!.click();
+    await vi.advanceTimersByTimeAsync(0);
+    element.setAttribute('amount', '7');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(field(root).value).toBe('7');
+    expect(currencies(root)[0]!.textContent).toBe('$USD');
+  });
+
   it('answers an amount that is not a number in text and to assistive technology', async () => {
     const { root, text } = await mountWidget('rate-swap');
     for (const bad of ['abc', '', '-5', '1e5', '12.3.4', '99999999999']) {
@@ -85,7 +104,7 @@ describe('rate-swap', () => {
     await vi.advanceTimersByTimeAsync(0);
     expect(currencies(root).map((button) => button.textContent)).toEqual(['€EUR', '$USD']);
     expect(currencies(root)[1]!.getAttribute('aria-label')).toBe(
-      'Currency to receive: USD, press to change',
+      'Currency to receive: US dollar, press to change',
     );
   });
 
@@ -118,11 +137,12 @@ describe('rate-swap', () => {
 
   it('is built from controls with names, a labelled field and a result tied to it', async () => {
     const { root } = await mountWidget('rate-swap');
-    expect(field(root).getAttribute('aria-label')).toBe('Amount to convert');
+    expect(root.querySelector('label')?.getAttribute('for')).toBe(field(root).id);
+    expect(field(root).hasAttribute('aria-label')).toBe(false);
     expect(swapButton(root).getAttribute('aria-label')).toBe('Swap currencies');
     expect(swapButton(root).querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
     expect(currencies(root)[0]!.getAttribute('aria-label')).toBe(
-      'Currency to send: EUR, press to change',
+      'Currency to send: euro, press to change',
     );
     expect(root.querySelector('output')?.getAttribute('for')).toBe('amount');
   });
@@ -143,5 +163,9 @@ describe('readCurrency and readAmount', () => {
     expect(readAmount('1.')).toBe(1);
     expect(readAmount('.5')).toBe(0.5);
     expect(readAmount('1e3')).toBeUndefined();
+    expect(readAmount('1,000')).toBe(1000);
+    expect(readAmount('1,234,567.5')).toBe(1234567.5);
+    expect(readAmount('1,5')).toBe(1.5);
+    expect(readAmount('1,2345')).toBe(1.2345);
   });
 });

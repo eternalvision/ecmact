@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { chromium, firefox, webkit } from 'playwright';
+import { PNG } from 'pngjs';
 
 /*
  * The browser check of US4.3 (rate-swap, project-card, pin-pad). Run from the repository root after
@@ -89,6 +90,22 @@ for (const [name, engine] of [
     check(`${name} ${host} 360 does not scroll sideways`, !wide);
     check(`${name} ${host} raises no page error`, errors.length === 0, errors.join(' | '));
     if (host === 'portfolio') {
+      if (name === 'chromium' || name === 'firefox' || name === 'webkit') {
+        const zone = page.locator('project-card').locator('.z1');
+        await zone.hover({ force: true });
+        await page.waitForTimeout(700);
+        const tilt = await page.evaluate(
+          () =>
+            getComputedStyle(
+              document.querySelector('project-card').shadowRoot.querySelector('.card'),
+            ).transform,
+        );
+        check(
+          `${name} project-card tilts when a zone is hovered`,
+          tilt !== 'none' && !tilt.startsWith('matrix(1, 0, 0, 1'),
+          tilt,
+        );
+      }
       await page.locator('project-card a.card').focus();
       const focused = await page.evaluate(() => {
         const card = document.querySelector('project-card').shadowRoot.activeElement;
@@ -105,6 +122,21 @@ for (const [name, engine] of [
       await swap.fill('200');
       const sum = await page.locator('rate-swap').locator('.sum').textContent();
       check(`${name} rate-swap converts a typed amount`, sum === '4,860.00', sum);
+      for (const amount of ['99999', '999999999']) {
+        await swap.fill(amount);
+        const fit = await page.evaluate(() => {
+          const root = document.querySelector('rate-swap').shadowRoot;
+          const box = root.querySelector('.swap-box').getBoundingClientRect();
+          const inside = [...root.querySelectorAll('.sum, .res .cur')].every(
+            (element) => element.getBoundingClientRect().right <= box.right + 0.5,
+          );
+          return (
+            inside && document.documentElement.scrollWidth <= document.documentElement.clientWidth
+          );
+        });
+        check(`${name} rate-swap result of ${amount} fits at 360`, fit);
+      }
+      await swap.fill('200');
       await page.locator('rate-swap').locator('.flip').focus();
       await page.keyboard.press('Enter');
       const after = await page.locator('rate-swap').locator('.cur').first().textContent();
@@ -142,9 +174,9 @@ for (const theme of ['dark', 'light']) {
   for (const [width, viewport] of Object.entries(sizes)) {
     const context = await browser.newContext({ viewport });
     await context.addInitScript((value) => {
-      localStorage.setItem(
+      globalThis.localStorage.setItem(
         'ecmact-site-theme',
-        JSON.stringify({ state: { mode: value }, version: 1 }),
+        JSON.stringify({ state: { mode: value }, version: 0 }),
       );
     }, theme);
     const page = await context.newPage();
@@ -233,6 +265,81 @@ for (const reduced of ['no-preference', 'reduce']) {
       const value = Number(ratio(text, back).toFixed(2));
       report.contrast[label] = value;
       check(`contrast ${label}`, value >= 4.5, `${value}:1`);
+    }
+  }
+  await context.close();
+}
+for (const reduced of ['no-preference', 'reduce']) {
+  const context = await browser.newContext({ viewport: sizes[1280], reducedMotion: reduced });
+  const page = await context.newPage();
+  await page.goto(`${base}/hosts/portfolio.html`);
+  await page.waitForTimeout(1200);
+  if (reduced === 'reduce') {
+    await page.locator('project-card').locator('.z1').hover({ force: true });
+    await page.waitForTimeout(700);
+    const tilt = await page.evaluate(
+      () =>
+        getComputedStyle(document.querySelector('project-card').shadowRoot.querySelector('.card'))
+          .transform,
+    );
+    check(
+      'reduced motion: project-card does not tilt',
+      tilt === 'none' || tilt.startsWith('matrix(1, 0, 0, 1'),
+      tilt,
+    );
+  } else {
+    // The text sits on a blurred mesh: hide the text, photograph the box behind each text and take the worst pixel.
+    const items = await page.evaluate(() => {
+      const root = document.querySelector('project-card').shadowRoot;
+      const sheet = new globalThis.CSSStyleSheet();
+      sheet.replaceSync('* { color: transparent !important; }');
+      const out = {};
+      const canvas = document
+        .createElement('canvas')
+        .getContext('2d', { willReadFrequently: true });
+      const norm = (color) => {
+        canvas.clearRect(0, 0, 1, 1);
+        canvas.fillStyle = color;
+        canvas.fillRect(0, 0, 1, 1);
+        const [r, g, b] = canvas.getImageData(0, 0, 1, 1).data;
+        return `rgb(${r}, ${g}, ${b})`;
+      };
+      for (const [label, selector] of [
+        ['kind', '.kind'],
+        ['lead', '.lead'],
+        ['go', '.go'],
+        ['tag', '.tags span'],
+      ]) {
+        const element = root.querySelector(selector);
+        const range = document.createRange();
+        range.selectNodeContents(label === 'go' ? element.firstChild : element);
+        const r = range.getBoundingClientRect();
+        out[label] = {
+          x: r.x,
+          y: r.y,
+          width: r.width,
+          height: r.height,
+          color: norm(getComputedStyle(element).color),
+        };
+      }
+      root.adoptedStyleSheets.push(sheet);
+      return out;
+    });
+    for (const [label, box] of Object.entries(items)) {
+      const png = PNG.sync.read(
+        await page.screenshot({
+          clip: { x: box.x, y: box.y, width: box.width, height: box.height },
+        }),
+      );
+      let worst = Infinity;
+      for (let i = 0; i < png.data.length; i += 4) {
+        worst = Math.min(
+          worst,
+          ratio(box.color, `rgb(${png.data[i]}, ${png.data[i + 1]}, ${png.data[i + 2]})`),
+        );
+      }
+      report.contrast[`project-card ${label}`] = Number(worst.toFixed(2));
+      check(`contrast project-card ${label} (worst pixel)`, worst >= 4.5, `${worst.toFixed(2)}:1`);
     }
   }
   await context.close();

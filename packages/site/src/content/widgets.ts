@@ -273,7 +273,7 @@ export const widgets: WidgetInfo[] = [
       { name: 'code', default: '2580' },
       { name: 'heading', default: 'Enter the code' },
     ],
-    events: ['submit'],
+    events: ['check'],
     properties: ['--w-bg', '--w-fg', '--w-accent', '--w-font'],
   },
 ];

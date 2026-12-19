@@ -52,14 +52,17 @@ const css = `
     .card { transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
     .sheen { transition: transform 0.7s ease; }
     .disc { transition: transform 0.35s ease; }
-    :host(:has(.z1:hover)) .card { --rx: 5deg; --ry: -6deg; }
-    :host(:has(.z2:hover)) .card { --rx: 5deg; --ry: 6deg; }
-    :host(:has(.z3:hover)) .card { --rx: -5deg; --ry: -6deg; }
-    :host(:has(.z4:hover)) .card { --rx: -5deg; --ry: 6deg; }
+    .card:has(.z1:hover) { --rx: 5deg; --ry: -6deg; }
+    .card:has(.z2:hover) { --rx: 5deg; --ry: 6deg; }
+    .card:has(.z3:hover) { --rx: -5deg; --ry: -6deg; }
+    .card:has(.z4:hover) { --rx: -5deg; --ry: 6deg; }
     a.card:hover { --sx: 60%; }
     a.card:hover .disc { transform: rotate(45deg); }
   }
 `;
+
+/** The sentence that an empty `text` stands for. */
+const defaultText = 'A reactive UI library for plain TypeScript and native Web Components.';
 
 /** The most tags that the card shows. */
 const mostTags = 4;
@@ -139,17 +142,17 @@ export const defineProjectCard = () =>
             { class: 'text-box' },
             span(
               { class: 'kind' },
-              computed(() => props.kind),
+              computed(() => props.kind.trim() || 'Featured project'),
             ),
             b({ class: 'name' }, name),
             span(
               { class: 'lead' },
-              computed(() => props.text),
+              computed(() => props.text.trim() || defaultText),
             ),
             span({ class: 'tags' }, items.value.map(pill)),
             span(
               { class: 'go' },
-              computed(() => props.cta),
+              computed(() => props.cta.trim() || 'Explore the project'),
               span({ class: 'disc' }, icon(14, 'M5 11 11 5M6 5h5v5', 1.8)),
             ),
           ),
@@ -170,7 +173,7 @@ export const defineProjectCard = () =>
     {
       attributes: {
         heading: 'Build with ECMact',
-        text: 'A reactive UI library for plain TypeScript and native Web Components.',
+        text: defaultText,
         kind: 'Featured project',
         tags: 'TypeScript, Signals, MIT licence',
         href: '',

@@ -53,7 +53,7 @@ describe('pin-pad', () => {
     const { root, text } = await mountWidget(
       'pin-pad',
       {},
-      { submit: (event) => seen.push(event.detail) },
+      { check: (event) => seen.push(event.detail) },
     );
     await press(root, '2', '5', '8', '0', 'Enter the code');
     expect(text()).toContain('Code accepted.');
@@ -66,7 +66,7 @@ describe('pin-pad', () => {
     const { root, text } = await mountWidget(
       'pin-pad',
       {},
-      { submit: (event) => seen.push(event.detail) },
+      { check: (event) => seen.push(event.detail) },
     );
     await press(root, '1', '1', '1', '1', 'Enter the code');
     expect(text()).toContain('Wrong code, try again.');
@@ -84,7 +84,7 @@ describe('pin-pad', () => {
     const { root, text } = await mountWidget(
       'pin-pad',
       {},
-      { submit: (event) => seen.push(event.detail) },
+      { check: (event) => seen.push(event.detail) },
     );
     await press(root, '1', 'Enter the code');
     expect(text()).toContain('Enter 4 digits first.');
@@ -100,7 +100,7 @@ describe('pin-pad', () => {
     const { root, text } = await mountWidget(
       'pin-pad',
       { code: '1234' },
-      { submit: (event) => seen.push(event.detail) },
+      { check: (event) => seen.push(event.detail) },
     );
     const box = root.querySelector('.pad-box')!;
     const send = (init: KeyboardEventInit) => {
@@ -111,7 +111,10 @@ describe('pin-pad', () => {
     '1234'.split('').forEach((digit) => expect(send({ key: digit }).defaultPrevented).toBe(true));
     send({ key: 'Backspace' });
     send({ key: '4' });
-    send({ key: 'Enter' });
+    const digitKey = key(root, '4');
+    const enter = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+    digitKey.dispatchEvent(enter);
+    expect(enter.defaultPrevented).toBe(true);
     await vi.advanceTimersByTimeAsync(0);
     expect(text()).toContain('Code accepted.');
     expect(seen).toEqual([{ correct: true }]);
@@ -119,11 +122,13 @@ describe('pin-pad', () => {
     expect(send({ key: '5', ctrlKey: true }).defaultPrevented).toBe(false);
   });
 
-  it('leaves Enter on a key to the key itself', async () => {
+  it('leaves Enter on the check and delete keys to the keys themselves', async () => {
     const { root } = await mountWidget('pin-pad');
-    const event = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
-    key(root, '1').dispatchEvent(event);
-    expect(event.defaultPrevented).toBe(false);
+    ['Enter the code', 'Delete the last digit'].forEach((name) => {
+      const event = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+      key(root, name).dispatchEvent(event);
+      expect(event.defaultPrevented).toBe(false);
+    });
   });
 
   it('reads the code and the heading from attributes, with a fallback for a bad one', async () => {
