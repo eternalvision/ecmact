@@ -4,7 +4,7 @@ export const motionKey = 'ecmact-site-motion';
 const reducedQuery = '(prefers-reduced-motion: reduce)';
 
 /** The share of the fan under which its cards still lie on each other, so that a covered card is not a target. */
-const stackedBelow = 0.9;
+const stackedBelow = 0.7;
 
 /**
  * The progress of an element that moves up the window: 0 while its top is at the bottom edge, 1 when it has risen
@@ -101,6 +101,7 @@ export const startMotion = (root: HTMLElement) => {
   let lit = words.length;
   let open = 1;
   let focused = false;
+  let byPointer = false;
   let observer: IntersectionObserver | undefined;
 
   /**
@@ -138,8 +139,28 @@ export const startMotion = (root: HTMLElement) => {
    * Opens the fan at once when focus enters it.
    */
   const onFocusIn = () => {
+    if (byPointer) {
+      byPointer = false;
+      return;
+    }
     focused = true;
+    if (pending) cancelAnimationFrame(pending);
     draw();
+  };
+
+  /**
+   * Notes that focus is about to come from a press, so that the fan does not move from under the pointer before the
+   * press ends and the click reaches the card.
+   */
+  const onPointerDown = () => {
+    byPointer = true;
+  };
+
+  /**
+   * Notes that the press is over, so that focus that comes later comes from the keyboard.
+   */
+  const onPointerEnd = () => {
+    byPointer = false;
   };
 
   /**
@@ -178,6 +199,9 @@ export const startMotion = (root: HTMLElement) => {
     }
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule, { passive: true });
+    cards.addEventListener('pointerdown', onPointerDown);
+    cards.addEventListener('pointerup', onPointerEnd);
+    cards.addEventListener('pointercancel', onPointerEnd);
     cards.addEventListener('focusin', onFocusIn);
     cards.addEventListener('focusout', onFocusOut);
     draw();
@@ -191,6 +215,9 @@ export const startMotion = (root: HTMLElement) => {
     live = false;
     window.removeEventListener('scroll', schedule);
     window.removeEventListener('resize', schedule);
+    cards.removeEventListener('pointerdown', onPointerDown);
+    cards.removeEventListener('pointerup', onPointerEnd);
+    cards.removeEventListener('pointercancel', onPointerEnd);
     cards.removeEventListener('focusin', onFocusIn);
     cards.removeEventListener('focusout', onFocusOut);
     if (pending) cancelAnimationFrame(pending);
@@ -204,6 +231,7 @@ export const startMotion = (root: HTMLElement) => {
     lit = words.length;
     open = 1;
     focused = false;
+    byPointer = false;
   };
 
   /**

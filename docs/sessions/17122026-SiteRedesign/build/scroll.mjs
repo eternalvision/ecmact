@@ -176,6 +176,30 @@ for (const [name, engine] of [
         JSON.stringify(openHits),
       );
       if (name === 'chromium') await page.screenshot({ path: `${out}/fan-open-${width}.png` });
+      // Just above the stacked threshold (--open 0.7) every centre is a target of its own.
+      await placeTop(page, '.cards', 0.38 * height);
+      const nearOpen = Number(await openValue(page));
+      const nearHits = await hits(page);
+      check(
+        `${tag} the fan at --open ${nearOpen.toFixed(2)} is not stacked and every centre hits its own card`,
+        nearOpen >= 0.7 && nearHits.every(Boolean),
+        JSON.stringify(nearHits),
+      );
+      // A press on the top card of the stack follows its link: the fan does not move from under the pointer.
+      await placeTop(page, '.cards', height - 200);
+      const target = await page.evaluate(() => {
+        const rect = document.querySelector('.cards .cd:last-child').getBoundingClientRect();
+        return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+      });
+      await page.mouse.click(target.x, target.y);
+      await page.waitForTimeout(300);
+      check(
+        `${tag} a mouse click on the top card of the stack leads to its entry`,
+        page.url().endsWith('/widgets#clue-box'),
+        page.url(),
+      );
+      await page.goto(`${base}/`, { waitUntil: 'networkidle' });
+      await page.evaluate(() => document.fonts.ready);
       // The keyboard walk: focus enters while the fan is stacked.
       await placeTop(page, '.cards', 0.35 * height);
       await page.evaluate(() => document.querySelector('.cards .cd').focus());
@@ -317,6 +341,9 @@ for (const [name, engine] of [
       total: document.querySelectorAll('.reveal span').length,
       open: document.querySelector('.cards').style.getPropertyValue('--open'),
       rise: document.querySelector('.closing').dataset.rise,
+      opacities: [...document.querySelectorAll('.closing > *')].map(
+        (el) => getComputedStyle(el).opacity,
+      ),
       behavior: getComputedStyle(document.documentElement).scrollBehavior,
       running: document
         .getAnimations()
@@ -328,11 +355,40 @@ for (const [name, engine] of [
         state.lit === state.total &&
         state.open === '' &&
         state.rise === undefined &&
+        state.opacities.every((v) => v === '1') &&
         state.behavior === 'auto' &&
         state.running === 0,
       JSON.stringify(state),
     );
     await reduced.context.close();
+    // M08: no IntersectionObserver.
+    const bare = await browser.newContext({ viewport: sizes[width] });
+    await bare.addInitScript(() => {
+      delete window.IntersectionObserver;
+    });
+    const barePage = await bare.newPage();
+    await barePage.route('**/img.shields.io/**', (route) =>
+      route.fulfill({ contentType: 'image/svg+xml', body: badge(90) }),
+    );
+    await barePage.goto(`${base}/`, { waitUntil: 'networkidle' });
+    const missing = await barePage.evaluate(() => ({
+      motion: document.querySelector('main').dataset.motion,
+      lit: document.querySelectorAll('.reveal span.on').length,
+      total: document.querySelectorAll('.reveal span').length,
+      open: document.querySelector('.cards').style.getPropertyValue('--open'),
+      opacities: [...document.querySelectorAll('.closing > *')].map(
+        (el) => getComputedStyle(el).opacity,
+      ),
+    }));
+    check(
+      `${tag} no IntersectionObserver: all lit, fan open, closing call in place`,
+      missing.motion === undefined &&
+        missing.lit === missing.total &&
+        missing.open === '' &&
+        missing.opacities.every((v) => v === '1'),
+      JSON.stringify(missing),
+    );
+    await bare.close();
   }
   await browser.close();
 }

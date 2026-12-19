@@ -272,6 +272,91 @@ describe('startMotion (M03, M04, M08, M10, P02)', () => {
     expect(cards.hasAttribute('data-stacked')).toBe(true);
   });
 
+  it('does not open the fan from under the pointer when focus comes from a press (H11)', () => {
+    start(page);
+    const first = cards.querySelector<HTMLElement>('.cd')!;
+    first.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    first.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    expect(cards.style.getPropertyValue('--open')).toBe('0');
+    first.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    first.dispatchEvent(new Event('pointerup', { bubbles: true }));
+    first.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    expect(cards.style.getPropertyValue('--open')).toBe('1');
+    first.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    flush();
+    first.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    first.dispatchEvent(new Event('pointercancel', { bubbles: true }));
+    first.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    expect(cards.style.getPropertyValue('--open')).toBe('1');
+  });
+
+  it('keeps the cards a target while they do not cover each other: stacked only below 0.7 (H11)', () => {
+    start(page);
+    fanTop = 800 - 0.5 * 0.9 * 800 - 0.2 * 800 * 0;
+    // open = 1.4 * p - 0.2 with p = 0.5 gives 0.5; p = 0.64 gives 0.696, p = 0.65 gives 0.71.
+    fanTop = 800 - 0.64 * 0.9 * 800;
+    scroll();
+    flush();
+    expect(cards.hasAttribute('data-stacked')).toBe(true);
+    fanTop = 800 - 0.65 * 0.9 * 800;
+    scroll();
+    flush();
+    expect(cards.hasAttribute('data-stacked')).toBe(false);
+  });
+
+  it('asks for one frame and reads once when a scroll, a focus and a scroll come together (P02)', () => {
+    start(page);
+    reads.length = 0;
+    scroll();
+    cards.querySelector('.cd')!.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    scroll();
+    expect(frames).toHaveLength(1);
+    flush();
+    expect(reads.filter((read) => read === 'words')).toHaveLength(2);
+    expect(frames).toHaveLength(0);
+  });
+
+  it('puts the fan back in the open state when the motion stops while it is stacked', () => {
+    const add = vi.spyOn(window, 'addEventListener');
+    const addCards = vi.spyOn(cards, 'addEventListener');
+    const removeCards = vi.spyOn(cards, 'removeEventListener');
+    start(page);
+    expect(add).toHaveBeenCalledWith('scroll', expect.any(Function), { passive: true });
+    expect(add).toHaveBeenCalledWith('resize', expect.any(Function), { passive: true });
+    expect(cards.hasAttribute('data-stacked')).toBe(true);
+    scroll();
+    media.set(true);
+    expect(frames).toHaveLength(0);
+    expect(cards.hasAttribute('data-stacked')).toBe(false);
+    ['pointerdown', 'pointerup', 'pointercancel', 'focusin', 'focusout'].forEach((type) => {
+      expect(addCards).toHaveBeenCalledWith(type, expect.any(Function));
+      expect(removeCards).toHaveBeenCalledWith(type, expect.any(Function));
+    });
+    fanTop = 800;
+    media.set(false);
+    expect(cards.style.getPropertyValue('--open')).toBe('0');
+    expect(cards.hasAttribute('data-stacked')).toBe(true);
+  });
+
+  it('reads the layout before it writes anything in a frame (P02)', () => {
+    start(page);
+    const log: string[] = [];
+    const observer = new MutationObserver(() => undefined);
+    observer.observe(page, { attributes: true, subtree: true });
+    page.querySelector<HTMLElement>('.reveal p')!.getBoundingClientRect = () => {
+      log.push('read');
+      return { top: 100 } as DOMRect;
+    };
+    cards.getBoundingClientRect = () => {
+      log.push(observer.takeRecords().length ? 'write' : 'read');
+      return { top: 100 } as DOMRect;
+    };
+    scroll();
+    flush();
+    expect(log).toEqual(['read', 'read']);
+    observer.disconnect();
+  });
+
   it('reads the layout once per frame however many events came, and writes only classes and a custom property (P02, AC-05)', () => {
     start(page);
     reads.length = 0;

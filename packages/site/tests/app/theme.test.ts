@@ -881,6 +881,17 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     expect(block).toMatch(/\.cd \{[^}]*position: static;[^}]*transform: none;/);
   });
 
+  it('hides a part of the closing call only under data-rise and only where translate is supported (M10, AC-06)', () => {
+    const hidden = [...sheetText.matchAll(/([^{}]*)\{[^{}]*opacity: 0;/g)]
+      .map((match) => match[1]!.trim())
+      .filter((selector) => selector.includes('.closing'));
+    expect(hidden).toEqual(['.closing[data-rise] > *']);
+    const block = /@supports \(translate: 0 1px\) \{([\s\S]*?)\n\}\n/.exec(sheetText)?.[1] ?? '';
+    expect(block).toContain('.closing[data-rise] > * {');
+    expect(block).toContain('opacity: 0;');
+    expect(sheetText.replace(block, '')).not.toMatch(/\.closing[^{]*\{[^}]*opacity: 0/);
+  });
+
   it('draws the marked words of the reveal with the hot token, and leaves no rule of a dropped block (H12)', () => {
     expect(body('.reveal .hot')).toContain('color: var(--hot-text)');
     [
