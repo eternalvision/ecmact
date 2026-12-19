@@ -47,7 +47,7 @@ const css = `
   .go { justify-self: end; display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; font-size: 16px; color: var(--violet); }
   .disc { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--violet); color: #fff; }
   .zones { position: absolute; inset: 0; display: grid; grid-template: 1fr 1fr / 1fr 1fr; }
-  a.card:focus-visible { outline: 3px solid var(--violet); outline-offset: 4px; }
+  a.card:focus-visible { outline: 3px solid #ffffff; outline-offset: 4px; box-shadow: 0 1px 0 #ffffff inset, 0 28px 50px -28px #3b2a9a66, 0 0 0 4px var(--violet); }
   @media (prefers-reduced-motion: no-preference) {
     .card { transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
     .sheen { transition: transform 0.7s ease; }

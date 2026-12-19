@@ -11,7 +11,7 @@ const css = `
     font: 400 14px/1.35 var(--w-font, '${fontFamily('barlow')}', 'Barlow', 'Segoe UI', system-ui, sans-serif);
   }
   .plate {
-    --mist: color-mix(in srgb, var(--w-fg, #e9eefb) 68%, var(--w-bg, #0d1222));
+    --mist: color-mix(in srgb, var(--w-fg, #e9eefb) 78%, var(--w-bg, #0d1222));
     --line: color-mix(in srgb, var(--w-fg, #e9eefb) 14%, transparent);
     --disp: var(--w-font, '${fontFamily('barlow-semi-condensed')}', 'Barlow', 'Segoe UI', system-ui, sans-serif);
     position: relative;

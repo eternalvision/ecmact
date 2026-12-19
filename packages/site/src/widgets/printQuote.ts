@@ -73,6 +73,7 @@ const css = `
   }
   button:focus-visible, select:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .breaks button:focus-visible { outline-offset: -4px; }
+  .breaks button[aria-checked='true']:focus-visible { outline-color: var(--on); }
   @media (prefers-reduced-motion: no-preference) {
     .d { animation: roll 1.2s cubic-bezier(0.2, 0.9, 0.25, 1) both; animation-delay: calc(var(--i, 0) * 90ms); }
     @keyframes roll { from { transform: translateY(-0.9em); opacity: 0; } }

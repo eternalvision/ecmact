@@ -29,7 +29,7 @@ const css = `
     border-radius: 52% 48% 46% 54% / 56% 50% 50% 44%; background: var(--pebble); color: var(--w-fg, #fff6ea);
     font: inherit; font-size: 20px; cursor: pointer; box-shadow: inset 0 3px 4px #ffffff44, inset 0 -4px 6px var(--deep), 0 4px 8px -2px #0d178a88;
   }
-  .undo:disabled { opacity: 0.6; cursor: default; }
+  .undo:disabled { opacity: 0.8; cursor: default; }
   .big {
     position: relative; display: grid; place-items: center; align-content: center; gap: 4px; width: 210px; max-width: 100%; height: 196px; margin: 18px auto 0; padding: 0; border: 0;
     border-radius: 54% 46% 50% 50% / 48% 52% 48% 52%; color: #2b0a00; font: inherit; cursor: pointer;

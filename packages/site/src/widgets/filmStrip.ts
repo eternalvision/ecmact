@@ -34,7 +34,7 @@ const css = `
   header { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
   h4 {
     margin: 0; font: 800 58px/0.86 '${fontFamily('big-shoulders-display')}', 'Arial Narrow', sans-serif;
-    letter-spacing: -0.01em; color: var(--pink);
+    letter-spacing: -0.01em; color: #ffb0d8;
   }
   .tc { display: grid; justify-items: end; padding-bottom: 3px; }
   .tc b {

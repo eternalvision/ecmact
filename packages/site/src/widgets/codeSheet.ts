@@ -40,6 +40,7 @@ const css = `
   .tab[aria-selected='true'] { background: var(--front); color: var(--text); border-color: #9cc0ff59; box-shadow: inset 0 2px 0 var(--ice); }
   .tab[aria-selected='true']::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; background: var(--front); }
   button:focus-visible, pre:focus-visible { outline: 1px solid var(--ice); outline-offset: -4px; }
+  .copy:focus-visible { outline: 2px solid var(--back); outline-offset: -4px; }
   pre { margin: 0; padding: 18px 12px 16px 0; overflow-x: auto; font: inherit; font-size: 11px; font-weight: 300; line-height: 1.9; white-space: pre; }
   .line { display: block; }
   .ln { display: inline-block; width: 32px; padding-right: 12px; text-align: right; color: #9cc0ffb8; user-select: none; }
