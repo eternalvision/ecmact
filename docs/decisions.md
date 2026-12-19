@@ -169,3 +169,7 @@ Taken by the session on the autonomy rule; the owner may reverse any of them.
 - (d) `svgIcon` builds the nodes by `createElementNS` from a description and never parses markup, so a host page with Trusted Types keeps working; the one address a widget source may hold is the SVG namespace, which `kit.ts` names (the address guard strips that string).
 - (e) Host pages: `newsroom` has `news-wire` and `blog-roll`, `portfolio` has `name-badge` and `link-tree` (PL12); the other widgets of the plan join them in their own stories. Their links point at `/ecmact/widgets`, a path of the project.
 - (f) Measured with `npm run size` on this branch and on `origin/redesign` in one session: the widget bundle grew from 70.62 kB min / 23.43 kB gzip (eight) to 106.63 / 31.44 (twelve), +8.0 kB gzip for the four.
+
+## D121 (2026-12-19) US4.7: a bare `load` of the player frame never says "Live" (#210)
+
+Owner decision (AC-06, option c). Chromium and WebKit fire `load` for a refused or CSP-blocked frame, so `load` cannot tell a working player from a blocked one, and a handshake would change the player (D110). `now-playing` therefore never writes "Live": after `load` the header says "Player from Spotify", the "Sample" flag goes, and its own "Not playing" panel stays in the DOM under the frame. A blocked frame in Chromium may still paint its error page over the panel; the 8 s limit still gives "unavailable" where the browser fires nothing (Firefox). The live capture of the owner's playing track stays.
