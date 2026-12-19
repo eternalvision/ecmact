@@ -33,7 +33,7 @@
   },
   "chromium-newsroom-reduced-motion-animations": 0,
   "chromium-code-sheet-scroll": {
-    "scroll": 688,
+    "scroll": 686,
     "client": 298
   },
   "contrast-weather-strip-default": [
@@ -45,37 +45,37 @@
     {
       "text": "Oslo",
       "size": 14,
-      "ratio": 6.08
+      "ratio": 6.11
     },
     {
       "text": "Lisbon",
       "size": 14,
-      "ratio": 6.23
+      "ratio": 6.24
     },
     {
       "text": "2",
       "size": 104,
-      "ratio": 12.34
+      "ratio": 12.39
     },
     {
       "text": "°",
       "size": 52,
-      "ratio": 12.54
+      "ratio": 12.56
     },
     {
       "text": "Overcast",
       "size": 21,
-      "ratio": 11.94
+      "ratio": 11.01
     },
     {
       "text": "Feels like -1°",
       "size": 14,
-      "ratio": 7.02
+      "ratio": 6.61
     },
     {
       "text": "High 4°, low -1°",
       "size": 14,
-      "ratio": 6.53
+      "ratio": 6.32
     },
     {
       "text": "Today",
@@ -147,32 +147,32 @@
     {
       "text": "Lisbon",
       "size": 14,
-      "ratio": 6.23
+      "ratio": 6.24
     },
     {
       "text": "1",
       "size": 104,
-      "ratio": 12.42
+      "ratio": 12.34
     },
     {
       "text": "°",
       "size": 52,
-      "ratio": 12.54
+      "ratio": 12.56
     },
     {
       "text": "Sunny",
       "size": 21,
-      "ratio": 12.14
+      "ratio": 11.73
     },
     {
       "text": "Feels like -2°",
       "size": 14,
-      "ratio": 7.02
+      "ratio": 6.91
     },
     {
       "text": "High 3°, low -3°",
       "size": 14,
-      "ratio": 6.53
+      "ratio": 6.37
     },
     {
       "text": "Today",
@@ -677,7 +677,7 @@
     {
       "text": "Thanks. This is a demo, so nothing was s",
       "size": 13,
-      "ratio": 6.56
+      "ratio": 6.24
     },
     {
       "text": "Demo only. No email is sent.",
@@ -719,7 +719,7 @@
   },
   "firefox-newsroom-reduced-motion-animations": 0,
   "firefox-code-sheet-scroll": {
-    "scroll": 687,
+    "scroll": 685,
     "client": 298
   },
   "webkit-travel-360": {
@@ -756,7 +756,7 @@
   },
   "webkit-newsroom-reduced-motion-animations": 0,
   "webkit-code-sheet-scroll": {
-    "scroll": 705,
+    "scroll": 685,
     "client": 298
   },
   "foreign": []
