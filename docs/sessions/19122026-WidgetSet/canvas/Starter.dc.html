@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ECMact starter redrawn</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+body{margin:0;background:#F1F0EC}
+.mono{font-family:'Geist Mono',monospace}
+.win{border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -30px #3a2a1a77,0 12px 24px -12px #00000033}
+.bar{display:flex;align-items:center;gap:8px;padding:14px 18px;font:500 12px/1 'Geist Mono',monospace}
+.bar i{width:11px;height:11px;border-radius:50%;display:block}
+.bar span{flex:1;text-align:center}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;text-decoration:none;font:500 15px/1 Geist,sans-serif}
+.chip:focus-visible,.w button:focus-visible{outline:2px solid #C6AD88;outline-offset:3px}
+.fan{display:flex;justify-content:center;align-items:center}
+.w{flex:none;border-radius:30px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:0 30px 56px -24px #00000099,0 10px 20px -10px #00000055;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.fan>.w:hover,.fan>.w:focus-within{transform:translateY(-16px) rotate(0)!important;z-index:5}
+.step{width:44px;height:44px;border-radius:50%;cursor:pointer;font:600 20px/1 Geist,sans-serif}
+@keyframes pulse{0%,60%{opacity:.35}80%{opacity:1}100%{opacity:.35}}
+.logo:hover .n1,.logo:focus-visible .n1{animation:pulse 2.4s ease-in-out .6s infinite}.logo:hover .n2,.logo:focus-visible .n2{animation:pulse 2.4s ease-in-out infinite}.logo:hover .n3,.logo:focus-visible .n3{animation:pulse 2.4s ease-in-out .3s infinite}
+@media (max-width:900px){.split{flex-direction:column}.fan{flex-wrap:wrap;gap:20px}.fan>.w{transform:none!important;margin:0!important}}
+@media (prefers-reduced-motion:reduce){.w{transition:none}*{animation:none!important}}
+</style>
+</helmet>
+<div style="background:#F1F0EC;color:#18140F;font-family:Geist,sans-serif;min-height:100vh;box-sizing:border-box;padding:72px 24px 96px">
+<div style="max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
+
+<header style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px">
+<span class="mono" style="font-size:13px;color:#6B6358">ecmact / starter</span>
+<h1 style="margin:0;font:400 clamp(48px,7vw,100px)/.95 'Instrument Serif',serif;letter-spacing:-.02em">npm create ecmact,<br><i>redrawn.</i></h1>
+<p style="margin:0;max-width:660px;font-size:18px;line-height:1.5;color:#5A5248">The same two pages the starter makes today, with the same words, tokens and fonts: the app's welcome page and the widget's demo page. What changes is the look: the signal fan, cards instead of boxes, the counter and the widget as the heroes.</p>
+</header>
+
+<section style="display:flex;flex-direction:column;gap:14px">
+<p class="mono" style="margin:0;font-size:13px;color:#6B6358">01 · base · src/app.ts · dark, as the starter opens by default</p>
+<div class="win" style="background:#0D0B09;color:#EFE6D8">
+<div class="bar" style="background:#18140F;color:#A89C8C;border-bottom:1px solid #2E261D"><i style="background:#3A3128"></i><i style="background:#3A3128"></i><i style="background:#3A3128"></i><span>localhost:5173</span><b style="width:49px"></b></div>
+<div style="padding:44px 56px 52px;display:flex;flex-direction:column;gap:44px">
+<a class="logo" href="#" aria-label="ECMact" style="display:flex;align-items:center;gap:14px;color:#C6AD88;text-decoration:none;align-self:flex-start">
+<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><g fill="#C6AD88"><rect x="8" y="8" width="12" height="48" rx="6"></rect><rect x="8" y="8" width="32" height="12" rx="6" transform="rotate(-12 14 14)"></rect><rect x="8" y="26" width="26" height="12" rx="6"></rect><rect x="8" y="44" width="32" height="12" rx="6" transform="rotate(12 14 50)"></rect><circle class="n1" cx="46" cy="8" r="6"></circle><circle class="n3" cx="46" cy="56" r="6"></circle></g><circle class="n2" cx="44" cy="32" r="6" fill="none" stroke="#C6AD88" stroke-width="4"></circle></svg>
+<svg viewBox="-4 10 193 44" role="img" aria-label="ECMact" style="height:19px;width:auto;overflow:visible"><path d="M0 14H20V21H7V28.5H17V35.5H7V43H20V50H0Z M64 50V14H72L83.5 32L95 14H103V50H96V25.5L83.5 43.5L71 25.5V50Z M172 17H179V26H185V33H179V50H172V33H167V26H172Z M126 26H133V50H126Z" fill="currentColor"></path><path d="M55.11 22.68A14.5 14.5 0 1 0 55.11 41.32 M129.5 38A8.5 8.5 0 1 1 112.5 38A8.5 8.5 0 1 1 129.5 38 M157.51 32.53A8.5 8.5 0 1 0 157.51 43.47" fill="none" stroke="currentColor" stroke-width="7"></path></svg></a>
+
+<div class="split" style="display:flex;gap:56px;align-items:center">
+<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:22px">
+<h2 style="margin:0;font:700 clamp(48px,6vw,84px)/.94 Geist;letter-spacing:-.06em;max-width:9ch">Your app is running.</h2>
+<p style="margin:0;max-width:36ch;font-size:18px;line-height:1.55;color:#A89C8C">Edit <code class="mono" style="color:#EFE6D8;background:#211B15;border:1px solid #2E261D;border-radius:8px;padding:2px 8px;font-size:15px">src/app.ts</code> and save to see your changes.</p>
+<nav aria-label="Where to go next" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px"><sc-for list="{{links}}" as="l" hint-placeholder-count="4"><a class="chip" href="#" style="{{l.style}}">{{l.n}} <span aria-hidden="true">↗</span></a></sc-for></nav>
+<div class="mono" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;font-size:13px;color:#A89C8C"><span style="border:1px dashed #3A3128;border-radius:10px;padding:8px 12px">npm test</span><span style="border:1px dashed #3A3128;border-radius:10px;padding:8px 12px">npm run check</span><span style="border:1px dashed #3A3128;border-radius:10px;padding:8px 12px">npm run build</span></div>
+</div>
+
+<div class="fan" style="flex:0 0 auto;padding:20px 10px 40px">
+<div class="w" style="width:300px;height:300px;padding:24px;background:#211B15;color:#A89C8C;border:1px solid #2E261D;transform:rotate(-8deg) translate(60px,26px)">
+<p class="mono" style="margin:0;font-size:12px">src/main.ts</p>
+<div class="mono" style="white-space:pre;font-size:11px;line-height:1.75;color:#EFE6D8"><div><span style="color:#C6AD88">import</span> { mount } <span style="color:#C6AD88">from</span> 'ecmact';</div><div><span style="color:#C6AD88">import</span> { App } <span style="color:#C6AD88">from</span> './app';</div><div><span style="color:#C6AD88">import</span> { setup } <span style="color:#C6AD88">from</span> './setup';</div><div>&nbsp;</div><div><span style="color:#C6AD88">setup</span>();</div><div><span style="color:#C6AD88">mount</span>('#app', <span style="color:#C6AD88">App</span>());</div></div>
+<p class="mono" style="margin:0;font-size:12px">mounts the app</p>
+</div>
+<div class="w" style="width:280px;height:360px;padding:26px;background:#A98F6C;color:#1A120A;transform:rotate(3deg)">
+<p class="mono" style="margin:0;font-size:12px;font-weight:500">src/components/counter.ts</p>
+<div><div style="font:800 128px/.82 Geist;letter-spacing:-.07em;color:#1A120A">{{count}}</div><p style="margin:12px 0 0;font-size:15px;line-height:1.4;font-weight:500">a signal and one text that follows it</p></div>
+<button onClick="{{inc}}" style="min-height:52px;border:0;border-radius:999px;background:#1A120A;color:#EFE6D8;font:600 17px/1 Geist;cursor:pointer">count is {{count}}</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:14px">
+<p class="mono" style="margin:0;font-size:13px;color:#6B6358">02 · widget · index.html · light, the same tokens</p>
+<div class="win" style="background:#F3F1EE;color:#1C1712">
+<div class="bar" style="background:#FFFFFF;color:#62584C;border-bottom:1px solid #D9D2C7"><i style="background:#D9D2C7"></i><i style="background:#D9D2C7"></i><i style="background:#D9D2C7"></i><span>localhost:5173 · widget</span><b style="width:49px"></b></div>
+<div style="padding:48px 56px 56px;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center">
+<h2 style="margin:0;font:700 clamp(36px,4.5vw,56px)/1 Geist;letter-spacing:-.05em">[project name]</h2>
+<p style="margin:0;font-size:18px;color:#62584C">Two widgets, two ideas: one adds up a price, one counts down time.</p>
+<div class="fan" style="padding:20px 0 36px">
+<div class="w" style="width:280px;height:340px;padding:26px;background:#FFFFFF;color:#1C1712;border:1px solid #D9D2C7;border-radius:30px;margin-right:-18px;transform:rotate(-4deg);text-align:left">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font:700 20px/1 Geist;letter-spacing:-.03em">Pro plan</h3><span class="mono" style="font-size:12px;color:#62584C">EUR</span></div>
+<div style="display:flex;align-items:center;justify-content:space-between"><button class="step" onClick="{{lessA}}" aria-label="Decrease quantity" style="border:1.5px solid #D9D2C7;background:transparent;color:#1C1712">−</button><span style="font:800 56px/1 Geist;letter-spacing:-.05em">{{qa}}</span><button class="step" onClick="{{moreA}}" aria-label="Increase quantity" style="border:0;background:#745F44;color:#FFF8EF">+</button></div>
+<p style="margin:0;font:700 32px/1 Geist;letter-spacing:-.04em;color:#745F44">{{ta}}</p>
+<button onClick="{{addA}}" style="min-height:50px;border:0;border-radius:999px;background:#745F44;color:#FFFFFF;font:600 16px/1 Geist;cursor:pointer">Add to cart</button>
+</div>
+<div class="w" style="width:280px;height:340px;padding:26px;background:#FFFFFF;color:#1C1712;border:2px solid #367064;border-radius:2px;box-shadow:8px 8px 0 #367064;transform:rotate(4deg) translateY(18px);text-align:left">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font:700 20px/1 Geist;letter-spacing:-.03em">Focus</h3><span class="mono" style="font-size:12px;color:#367064">focus-timer</span></div>
+<div><div class="mono" role="timer" aria-live="off" style="font:700 64px/1 'Geist Mono';letter-spacing:-.04em">{{clock}}</div><div style="margin-top:12px;height:6px;border-radius:2px;background:#36706422"><div style="{{clockBar}}"></div></div></div>
+<p class="mono" style="margin:0;font-size:12px;color:#62584C">effect() ticks every second, the cleanup stops it</p>
+<div style="display:flex;gap:10px"><button onClick="{{toggleClock}}" style="flex:2;min-height:50px;border:0;border-radius:2px;background:#367064;color:#FFFFFF;font:600 16px/1 Geist;cursor:pointer">{{clockLabel}}</button><button onClick="{{resetClock}}" style="flex:1;min-height:50px;border:1.5px solid #367064;border-radius:2px;background:transparent;color:#1C1712;font:600 16px/1 Geist;cursor:pointer">Reset</button></div>
+</div>
+</div>
+<p role="status" style="margin:0;font-size:16px;color:#62584C">{{log}}</p>
+<p style="margin:8px 0 0;font-size:16px;color:#62584C">To embed it elsewhere, build the script (<code class="mono">npm run build</code>) and add:</p>
+<div class="mono" style="white-space:pre;margin:0;padding:18px 22px;border-radius:20px;background:#1C1712;color:#EFE6D8;font-size:14px;line-height:1.7;text-align:left;max-width:100%;overflow-x:auto"><div style="min-height:1.7em"><span style="color:#C6AD88">&lt;script</span> src="widgets.js"<span style="color:#C6AD88">&gt;&lt;/script&gt;</span></div><div style="min-height:1.7em"><span style="color:#C6AD88">&lt;price-widget</span> price="49" currency="EUR" label="Pro plan"<span style="color:#C6AD88">&gt;&lt;/price-widget&gt;</span></div><div style="min-height:1.7em"><span style="color:#C6AD88">&lt;focus-timer</span> minutes="25"<span style="color:#C6AD88">&gt;&lt;/focus-timer&gt;</span></div></div>
+</div>
+</div>
+</section>
+
+<section style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+<span class="mono" style="font-size:13px;color:#5A5248;border:1px solid #D9D2C7;border-radius:999px;padding:10px 16px">same words as src/app.ts and widget/index.html</span>
+<span class="mono" style="font-size:13px;color:#5A5248;border:1px solid #D9D2C7;border-radius:999px;padding:10px 16px">tokens from src/styles.css, unchanged</span>
+<span class="mono" style="font-size:13px;color:#5A5248;border:1px solid #D9D2C7;border-radius:999px;padding:10px 16px">Geist · Geist Mono</span>
+<span class="mono" style="font-size:13px;color:#5A5248;border:1px solid #D9D2C7;border-radius:999px;padding:10px 16px">main.ts card is new: the file exists, the page did not show it</span>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2060}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { count: 0, qa: 1, sec: 1500, running: false, log: 'Press "Add to cart".' }; }
+  renderVals() {
+    const s = this.state;
+    const eur = (n) => '€' + (49 * n).toFixed(2);
+    const names = ['Documentation', 'Examples', 'Widgets', 'GitHub'];
+    return {
+      count: s.count, inc: () => this.setState({ count: s.count + 1 }),
+      links: names.map((n, i) => ({ n, style: i === 0 ? 'background:#C6AD88;color:#1A120A' : 'border:1px solid #3A3128;color:#C6AD88' })),
+      qa: s.qa, ta: eur(s.qa),
+      clock: String(Math.floor(s.sec / 60)).padStart(2, '0') + ':' + String(s.sec % 60).padStart(2, '0'),
+      clockBar: 'height:6px;border-radius:2px;background:#367064;width:' + (s.sec / 1500 * 100) + '%',
+      clockLabel: s.running ? 'Pause' : (s.sec < 1500 ? 'Resume' : 'Start'),
+      toggleClock: () => { if (s.running) { clearInterval(this.timer); this.setState({ running: false }); return; } this.timer = setInterval(() => { const n = Math.max(0, this.state.sec - 1); this.setState({ sec: n }); if (!n) { clearInterval(this.timer); this.setState({ running: false, log: 'done: focus-timer, 25 min' }); } }, 1000); this.setState({ running: true }); },
+      resetClock: () => { clearInterval(this.timer); this.setState({ sec: 1500, running: false }); },
+      lessA: () => this.setState({ qa: Math.max(1, s.qa - 1) }), moreA: () => this.setState({ qa: s.qa + 1 }),
+      addA: () => this.setState({ log: 'add: ' + s.qa + ' x, ' + eur(s.qa) }),
+      log: s.log
+    };
+  }
+}
+</script>
+</body>
+</html>
