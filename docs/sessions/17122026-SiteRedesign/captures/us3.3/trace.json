@@ -2,39 +2,21 @@
   "1280 shader": [
     {
       "hold": {
-        "frames": 302,
-        "over20": 0,
-        "p95": 16.700000000000728,
-        "longTasks": 0,
-        "longest": 0
-      },
-      "scroll": {
-        "frames": 901,
-        "over20": 0.0011098779134295228,
-        "p95": 16.799999999999272,
-        "longTasks": 0,
-        "longest": 0
-      },
-      "shift": 0.0109375,
-      "draws": 831
-    },
-    {
-      "hold": {
-        "frames": 303,
+        "frames": 304,
         "over20": 0,
         "p95": 16.799999999999955,
         "longTasks": 0,
         "longest": 0
       },
       "scroll": {
-        "frames": 901,
-        "over20": 0.0011098779134295228,
-        "p95": 16.799999999999272,
+        "frames": 900,
+        "over20": 0.0011111111111111111,
+        "p95": 16.700000000000728,
         "longTasks": 0,
         "longest": 0
       },
       "shift": 0.0109375,
-      "draws": 832
+      "draws": 873
     },
     {
       "hold": {
@@ -45,50 +27,68 @@
         "longest": 0
       },
       "scroll": {
-        "frames": 901,
-        "over20": 0.0011098779134295228,
-        "p95": 16.799999999999272,
-        "longTasks": 0,
-        "longest": 0
-      },
-      "shift": 0.0109375,
-      "draws": 836
-    },
-    {
-      "hold": {
-        "frames": 299,
-        "over20": 0.010033444816053512,
-        "p95": 16.800000000000068,
-        "longTasks": 1,
-        "longest": 71
-      },
-      "scroll": {
         "frames": 902,
-        "over20": 0.0011086474501108647,
-        "p95": 16.799999999999272,
-        "longTasks": 0,
-        "longest": 0
-      },
-      "shift": 0.0109375,
-      "draws": 834
-    },
-    {
-      "hold": {
-        "frames": 302,
-        "over20": 0,
-        "p95": 16.799999999999727,
-        "longTasks": 0,
-        "longest": 0
-      },
-      "scroll": {
-        "frames": 903,
         "over20": 0,
         "p95": 16.700000000000728,
         "longTasks": 0,
         "longest": 0
       },
       "shift": 0.0109375,
-      "draws": 837
+      "draws": 878
+    },
+    {
+      "hold": {
+        "frames": 303,
+        "over20": 0.0033003300330033004,
+        "p95": 16.700000000000728,
+        "longTasks": 0,
+        "longest": 0
+      },
+      "scroll": {
+        "frames": 901,
+        "over20": 0,
+        "p95": 16.700000000000728,
+        "longTasks": 0,
+        "longest": 0
+      },
+      "shift": 0.0109375,
+      "draws": 875
+    },
+    {
+      "hold": {
+        "frames": 304,
+        "over20": 0,
+        "p95": 16.700000000000728,
+        "longTasks": 0,
+        "longest": 0
+      },
+      "scroll": {
+        "frames": 902,
+        "over20": 0,
+        "p95": 16.700000000000728,
+        "longTasks": 0,
+        "longest": 0
+      },
+      "shift": 0.0109375,
+      "draws": 873
+    },
+    {
+      "hold": {
+        "frames": 304,
+        "over20": 0,
+        "p95": 16.700000000000728,
+        "longTasks": 0,
+        "longest": 0
+      },
+      "scroll": {
+        "frames": 902,
+        "over20": 0,
+        "p95": 16.799999999999272,
+        "longTasks": 0,
+        "longest": 0
+      },
+      "shift": 0.0109375,
+      "draws": 878
     }
   ],
   "1280 css": [
@@ -101,44 +101,8 @@
         "longest": 0
       },
       "scroll": {
-        "frames": 902,
-        "over20": 0,
-        "p95": 16.700000000000728,
-        "longTasks": 0,
-        "longest": 0
-      },
-      "shift": 0.0109375,
-      "draws": 0
-    },
-    {
-      "hold": {
-        "frames": 301,
-        "over20": 0,
-        "p95": 16.700000000000728,
-        "longTasks": 0,
-        "longest": 0
-      },
-      "scroll": {
         "frames": 901,
         "over20": 0,
-        "p95": 16.700000000000728,
-        "longTasks": 0,
-        "longest": 0
-      },
-      "shift": 0.0109375,
-      "draws": 0
-    },
-    {
-      "hold": {
-        "frames": 301,
-        "over20": 0,
-        "p95": 16.700000000000728,
-        "longTasks": 0,
-        "longest": 0
-      },
-      "scroll": {
-        "frames": 901,
-        "over20": 0.0011098779134295228,
         "p95": 16.799999999999272,
         "longTasks": 0,
         "longest": 0
@@ -155,7 +119,7 @@
         "longest": 0
       },
       "scroll": {
-        "frames": 902,
+        "frames": 901,
         "over20": 0,
         "p95": 16.700000000000728,
         "longTasks": 0,
@@ -173,8 +137,44 @@
         "longest": 0
       },
       "scroll": {
-        "frames": 901,
-        "over20": 0.0011098779134295228,
+        "frames": 902,
+        "over20": 0,
+        "p95": 16.700000000000728,
+        "longTasks": 0,
+        "longest": 0
+      },
+      "shift": 0.0109375,
+      "draws": 0
+    },
+    {
+      "hold": {
+        "frames": 301,
+        "over20": 0,
+        "p95": 16.700000000000273,
+        "longTasks": 0,
+        "longest": 0
+      },
+      "scroll": {
+        "frames": 902,
+        "over20": 0,
+        "p95": 16.700000000000728,
+        "longTasks": 0,
+        "longest": 0
+      },
+      "shift": 0.0109375,
+      "draws": 0
+    },
+    {
+      "hold": {
+        "frames": 301,
+        "over20": 0,
+        "p95": 16.799999999999727,
+        "longTasks": 0,
+        "longest": 0
+      },
+      "scroll": {
+        "frames": 902,
+        "over20": 0,
         "p95": 16.700000000000728,
         "longTasks": 0,
         "longest": 0
@@ -194,13 +194,31 @@
       },
       "scroll": {
         "frames": 901,
-        "over20": 0.0011098779134295228,
+        "over20": 0,
         "p95": 16.700000000000728,
         "longTasks": 0,
         "longest": 0
       },
       "shift": 0.018421052631578946,
-      "draws": 776
+      "draws": 815
+    },
+    {
+      "hold": {
+        "frames": 303,
+        "over20": 0,
+        "p95": 16.700000000000728,
+        "longTasks": 0,
+        "longest": 0
+      },
+      "scroll": {
+        "frames": 903,
+        "over20": 0,
+        "p95": 16.799999999999272,
+        "longTasks": 0,
+        "longest": 0
+      },
+      "shift": 0.018421052631578946,
+      "draws": 817
     },
     {
       "hold": {
@@ -211,32 +229,14 @@
         "longest": 0
       },
       "scroll": {
-        "frames": 901,
+        "frames": 903,
         "over20": 0,
         "p95": 16.700000000000728,
         "longTasks": 0,
         "longest": 0
       },
       "shift": 0.018421052631578946,
-      "draws": 781
-    },
-    {
-      "hold": {
-        "frames": 303,
-        "over20": 0,
-        "p95": 16.700000000000273,
-        "longTasks": 0,
-        "longest": 0
-      },
-      "scroll": {
-        "frames": 901,
-        "over20": 0,
-        "p95": 16.700000000000728,
-        "longTasks": 0,
-        "longest": 0
-      },
-      "shift": 0.018421052631578946,
-      "draws": 776
+      "draws": 817
     },
     {
       "hold": {
@@ -247,14 +247,14 @@
         "longest": 0
       },
       "scroll": {
-        "frames": 902,
-        "over20": 0,
-        "p95": 16.799999999999272,
+        "frames": 900,
+        "over20": 0.0044444444444444444,
+        "p95": 16.700000000000728,
         "longTasks": 0,
         "longest": 0
       },
       "shift": 0.018421052631578946,
-      "draws": 779
+      "draws": 814
     },
     {
       "hold": {
@@ -272,10 +272,46 @@
         "longest": 0
       },
       "shift": 0.018421052631578946,
-      "draws": 777
+      "draws": 813
     }
   ],
   "360-cpu4 css": [
+    {
+      "hold": {
+        "frames": 302,
+        "over20": 0,
+        "p95": 16.799999999999727,
+        "longTasks": 0,
+        "longest": 0
+      },
+      "scroll": {
+        "frames": 902,
+        "over20": 0,
+        "p95": 16.700000000000728,
+        "longTasks": 0,
+        "longest": 0
+      },
+      "shift": 0.018421052631578946,
+      "draws": 0
+    },
+    {
+      "hold": {
+        "frames": 303,
+        "over20": 0,
+        "p95": 16.700000000000273,
+        "longTasks": 0,
+        "longest": 0
+      },
+      "scroll": {
+        "frames": 901,
+        "over20": 0,
+        "p95": 16.700000000000728,
+        "longTasks": 0,
+        "longest": 0
+      },
+      "shift": 0.018421052631578946,
+      "draws": 0
+    },
     {
       "hold": {
         "frames": 302,
@@ -298,25 +334,7 @@
       "hold": {
         "frames": 302,
         "over20": 0,
-        "p95": 16.799999999999272,
-        "longTasks": 0,
-        "longest": 0
-      },
-      "scroll": {
-        "frames": 902,
-        "over20": 0,
-        "p95": 16.799999999999272,
-        "longTasks": 0,
-        "longest": 0
-      },
-      "shift": 0.018421052631578946,
-      "draws": 0
-    },
-    {
-      "hold": {
-        "frames": 302,
-        "over20": 0,
-        "p95": 16.700000000000728,
+        "p95": 16.799999999999727,
         "longTasks": 0,
         "longest": 0
       },
@@ -339,27 +357,9 @@
         "longest": 0
       },
       "scroll": {
-        "frames": 901,
-        "over20": 0,
-        "p95": 16.799999999999272,
-        "longTasks": 0,
-        "longest": 0
-      },
-      "shift": 0.018421052631578946,
-      "draws": 0
-    },
-    {
-      "hold": {
-        "frames": 302,
-        "over20": 0,
-        "p95": 16.799999999999272,
-        "longTasks": 0,
-        "longest": 0
-      },
-      "scroll": {
         "frames": 902,
         "over20": 0,
-        "p95": 16.799999999999272,
+        "p95": 16.700000000000728,
         "longTasks": 0,
         "longest": 0
       },

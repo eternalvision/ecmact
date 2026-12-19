@@ -42,6 +42,8 @@
   --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --radius: 6px;
   --header: 76px;
+  /* The colour of the page, read where `--ink` is the dark of the scopes (the cast panel veils its end with it). */
+  --page: var(--ink);
 }
 
 /* The dark set: the base, and the scope of the code card, the cast panel and the header bar over it and the stage of an example, in both themes (A07, X03). The cast tokens are the lights of the panel and its focus ring (7.1). */
@@ -451,14 +453,41 @@ pre code {
   backdrop-filter: blur(10px);
 }
 
+/* The panel has no background of its own: its back (`.cast-back`) holds the dark, the shader and the CSS lights, and the last `--fade` of the panel is covered by a veil that goes from clear to the colour of the page, so that the glow ends in the next section without an edge, in both themes. A veil, not a mask: a mask over the canvas made the engines draw it in a second pass and cost a long task now and then (record of US3.3). Nothing but the back stands in that strip: the padding keeps the code card and the pause control above it (A01). */
 .cast {
+  --fade: 160px;
   position: relative;
   isolation: isolate;
   overflow: hidden;
   margin: 14px;
-  border-radius: 28px;
-  background: var(--cast-ink);
+  padding-bottom: calc(var(--fade) + 40px);
+  border-radius: 28px 28px 0 0;
   color: var(--cast-text);
+}
+
+.cast-back {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--cast-ink);
+  pointer-events: none;
+}
+
+.cast::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: var(--fade);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--page) 15%, transparent),
+    color-mix(in srgb, var(--page) 50%, transparent),
+    color-mix(in srgb, var(--page) 85%, transparent),
+    var(--page)
+  );
+  pointer-events: none;
 }
 
 /* The shader draws on the canvas behind the content (M01). It is shown only while the script has a program that works (`has-gl`); otherwise, and when the context is lost, the CSS lights below show (M08). The canvas takes no pointer event. */
@@ -529,7 +558,7 @@ em-motion-control {
 .pause {
   position: absolute;
   right: 18px;
-  bottom: 16px;
+  bottom: calc(var(--fade) + 12px);
   display: inline-flex;
   gap: 8px;
   align-items: center;
@@ -621,7 +650,8 @@ em-motion-control {
 .float {
   width: min(36rem, 100% - 40px);
   margin: 44px auto 48px;
-  transform: perspective(1200px) rotateX(14deg);
+  /* The card lies back 14 degrees at the top of the page and stands upright as the scroll goes on: the motion sets `--tilt` from 1 to 0 (US3.2); without it, and under reduced motion, it stands upright. */
+  transform: perspective(1200px) rotateX(calc(14deg * var(--tilt, 0)));
   transform-origin: bottom;
 }
 

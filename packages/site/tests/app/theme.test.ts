@@ -366,7 +366,7 @@ describe('stylesheet themes', () => {
 
   it('uses only declared tokens', () => {
     const used = new Set([...stylesheet.matchAll(/var\((--[\w-]+)/g)].map((match) => match[1]));
-    // `--i` is the place of a card in the fan, set by the page on the card itself; `--open` is the share of the fan that is open, set by the scroll script on the cards; `--step` and `--cw` are the step and the width of a card.
+    // `--i` is the place of a card in the fan, set by the page on the card itself; `--open` is the share of the fan that is open, set by the scroll script on the cards; `--step` and `--cw` are the step and the width of a card; `--tilt` is how far the code card lies back, set by the scroll script on the card; `--page` is the colour of the page for the scopes where `--ink` is the dark; `--fade` is the height of the strip where the back of the cast panel fades out.
     const others = new Set([
       '--font',
       '--mono',
@@ -377,6 +377,9 @@ describe('stylesheet themes', () => {
       '--unlit',
       '--step',
       '--cw',
+      '--fade',
+      '--tilt',
+      '--page',
     ]);
     used.forEach((name) => {
       expect(names.includes(name!) || others.has(name!), name).toBe(true);
@@ -848,9 +851,35 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
       /@media \(prefers-reduced-motion: reduce\) \{\s*\.melt span \{\s*animation: none !important;/,
     );
     const cast = body('.cast');
-    expect(cast).toContain('border-radius: 28px');
-    expect(cast).toContain('background: var(--cast-ink)');
+    expect(cast).toContain('border-radius: 28px 28px 0 0');
+    expect(cast).not.toContain('background');
     expect(cast).toContain('isolation: isolate');
+  });
+
+  it('veils the last strip of the cast panel with a gradient to the colour of the page, so that the glow has no edge, and keeps the content above the strip (owner, D125)', () => {
+    const cast = body('.cast');
+    expect(cast).toContain('--fade: 160px');
+    expect(cast).toContain('padding-bottom: calc(var(--fade) + 40px)');
+    const back = body('.cast-back').replace(/\s+/g, ' ');
+    expect(back).toContain('background: var(--cast-ink)');
+    expect(back).toContain('z-index: -1');
+    expect(back).toContain('pointer-events: none');
+    expect(back).not.toContain('mask');
+    const veil = body('.cast::after').replace(/\s+/g, ' ');
+    expect(veil).toContain('position: absolute');
+    expect(veil).toContain('inset: auto 0 0');
+    expect(veil).toContain('height: var(--fade)');
+    expect(veil).toContain('z-index: -1');
+    expect(veil).toContain('pointer-events: none');
+    expect(veil).toMatch(/linear-gradient\( to bottom, transparent,/);
+    expect(veil).toMatch(/, var\(--page\) \)/);
+    expect(body('.pause')).toContain('bottom: calc(var(--fade) + 12px)');
+    // `--ink` is the dark inside the scope of the panel, so the page colour is read at the root, where it is the theme's.
+    expect(body(':root')).toContain('--page: var(--ink)');
+    expect(body(":root, .code, .cast, .site-header[data-home='true'], .stage")).not.toContain(
+      '--page',
+    );
+    expect(body(":root[data-theme='light']")).not.toContain('--page');
   });
 
   it('marks the focus on the cast panel and on the bar over it with the two tones of the ring (A02)', () => {
@@ -860,8 +889,10 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     );
   });
 
-  it('tilts the code card on a wide screen and lays it flat below 860 px (H01, H09)', () => {
-    expect(body('.float')).toContain('transform: perspective(1200px) rotateX(14deg)');
+  it('tilts the code card on a wide screen by the scroll (the tilt goes from 1 to 0, upright without it) and lays it flat below 860 px (H01, H09, D125)', () => {
+    expect(body('.float')).toContain(
+      'transform: perspective(1200px) rotateX(calc(14deg * var(--tilt, 0)))',
+    );
     const block = /@media \(max-width: 860px\) \{([\s\S]*?)\n\}\n/.exec(sheetText)?.[1] ?? '';
     expect(block).toMatch(/\.float \{[^}]*transform: none;/);
   });

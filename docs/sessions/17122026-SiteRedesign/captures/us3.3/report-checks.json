@@ -24,12 +24,12 @@
     {
       "name": "chromium 1280 a drawn frame is not empty",
       "ok": true,
-      "detail": "{\"colours\":8847,\"range\":229.33333333333331}"
+      "detail": "{\"colours\":7238,\"range\":229.33333333333331}"
     },
     {
       "name": "chromium 1280 two frames three seconds apart differ",
       "ok": true,
-      "detail": "0.3559"
+      "detail": "0.3228"
     },
     {
       "name": "chromium 1280 the hit test finds every control",
@@ -139,12 +139,12 @@
     {
       "name": "chromium 360 a drawn frame is not empty",
       "ok": true,
-      "detail": "{\"colours\":3552,\"range\":226.33333333333331}"
+      "detail": "{\"colours\":2550,\"range\":226}"
     },
     {
       "name": "chromium 360 two frames three seconds apart differ",
       "ok": true,
-      "detail": "0.1891"
+      "detail": "0.1357"
     },
     {
       "name": "chromium 360 the hit test finds every control",
@@ -269,12 +269,12 @@
     {
       "name": "firefox 1280 a drawn frame is not empty",
       "ok": true,
-      "detail": "{\"colours\":8966,\"range\":229.33333333333331}"
+      "detail": "{\"colours\":7363,\"range\":229.33333333333331}"
     },
     {
       "name": "firefox 1280 two frames three seconds apart differ",
       "ok": true,
-      "detail": "0.3561"
+      "detail": "0.3314"
     },
     {
       "name": "firefox 1280 the hit test finds every control",
@@ -324,7 +324,7 @@
     {
       "name": "firefox 1280 reduced motion",
       "note": true,
-      "detail": "two frames; the lines given to the program: [[0.4911609012094421,0.04481792717086835],[0.504638496149982,0.046065259117082535]]"
+      "detail": "two frames; the lines given to the program: [[0.571229996219758,0.03776553894571204],[0.5844068542578754,0.03864734299516908]]"
     },
     {
       "name": "firefox 1280 reduced motion: drawn again when the panel changes its size",
@@ -389,12 +389,12 @@
     {
       "name": "firefox 360 a drawn frame is not empty",
       "ok": true,
-      "detail": "{\"colours\":3550,\"range\":226.33333333333331}"
+      "detail": "{\"colours\":2528,\"range\":226}"
     },
     {
       "name": "firefox 360 two frames three seconds apart differ",
       "ok": true,
-      "detail": "0.1910"
+      "detail": "0.1365"
     },
     {
       "name": "firefox 360 the hit test finds every control",
@@ -504,12 +504,12 @@
     {
       "name": "webkit 1280 a drawn frame is not empty",
       "ok": true,
-      "detail": "{\"colours\":8743,\"range\":229.33333333333331}"
+      "detail": "{\"colours\":6925,\"range\":229.33333333333331}"
     },
     {
       "name": "webkit 1280 two frames three seconds apart differ",
       "ok": true,
-      "detail": "0.3568"
+      "detail": "0.3256"
     },
     {
       "name": "webkit 1280 the hit test finds every control",
@@ -619,12 +619,12 @@
     {
       "name": "webkit 360 a drawn frame is not empty",
       "ok": true,
-      "detail": "{\"colours\":3413,\"range\":226.33333333333331}"
+      "detail": "{\"colours\":2425,\"range\":226}"
     },
     {
       "name": "webkit 360 two frames three seconds apart differ",
       "ok": true,
-      "detail": "0.1910"
+      "detail": "0.1365"
     },
     {
       "name": "webkit 360 the hit test finds every control",
