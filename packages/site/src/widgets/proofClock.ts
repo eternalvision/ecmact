@@ -1,5 +1,5 @@
 import { computed, defineWidget, effect, signal, tags, untracked } from 'ecmact';
-import { widgetCss } from '@site/widgets/kit';
+import { fontFamily, useFonts, widgetCss } from '@site/widgets/kit';
 
 const { b, div, input, label, li, ol, small, span } = tags;
 
@@ -7,56 +7,82 @@ const css = `
   :host {
     display: block;
     max-width: 24rem;
-    font-family: var(--w-font, Rockwell, 'Rockwell Nova', 'Roboto Slab', 'DejaVu Serif', 'Sitka Small', serif);
+    font-family: var(--w-font, '${fontFamily('alegreya-sans')}', 'Gill Sans', 'Gill Sans MT', Calibri, sans-serif);
   }
   .dough {
-    position: relative;
+    container-type: inline-size;
+    --soft: color-mix(in srgb, var(--w-fg, #392a55) 82%, #ffffff);
     box-sizing: border-box;
-    padding: 18px 18px 20px;
-    border-radius: 32px;
-    background: var(--w-bg, #ffd9cf);
-    color: var(--w-fg, #3a0d2e);
-    overflow: hidden;
+    padding: 10px;
+    border-radius: 30px;
+    background: var(--w-bg, linear-gradient(150deg, #ffd6bd 0%, #e3dafd 55%, #cfe6ff 100%));
+    color: var(--w-fg, #392a55);
+    --hot: var(--w-accent, #6d4cf5);
+    --on: var(--w-on-accent, #ffffff);
   }
-  .yolk {
-    position: absolute; top: -24px; right: -30px; width: 150px; height: 140px;
-    border-radius: 42% 58% 60% 40% / 55% 45% 55% 45%; background: #ffc93c;
+  .plate {
+    padding: 18px 18px 16px; border-radius: 22px; background: #ffffff99;
+    box-shadow: 0 1px 0 #fff inset, 0 10px 30px -12px #5a3e9a55;
+    backdrop-filter: blur(6px);
   }
-  .name { position: relative; margin: 0 0 6px; font-size: 14px; font-weight: 700; }
-  .blob {
-    position: relative; display: grid; place-content: center; width: 86%; min-height: 150px; box-sizing: border-box;
-    margin: 4px 0 0; padding: 18px; border-radius: 62% 38% 46% 54% / 55% 48% 52% 45%;
-    background: var(--w-accent, #d81b60); color: var(--w-on-accent, #fff8ec); text-align: center;
+  .top { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; align-items: end; }
+  .name { grid-column: 1 / -1; margin: 0 0 -6px; font-size: 16px; font-weight: 700; }
+  .oven { position: relative; width: 112px; height: 150px; }
+  .oven .back, .oven .win { position: absolute; inset: 0; border-radius: 56px 56px 12px 12px; }
+  .oven .back { transform: translate(8px, 6px); background: linear-gradient(180deg, #ffd1bb, #ffb594); opacity: 0.7; }
+  .oven .win { overflow: hidden; background: linear-gradient(180deg, color-mix(in srgb, var(--hot) 12%, #ffffff) 0%, color-mix(in srgb, var(--hot) 38%, #ffffff) 100%); box-shadow: inset 0 0 0 1.5px #ffffffcc; }
+  .oven .line { position: absolute; left: 12px; right: 12px; top: 34%; border-top: 1.5px dashed var(--hot); opacity: 0.7; }
+  .oven .rise {
+    position: absolute; left: -14%; right: -14%; bottom: -6%; height: calc(40% + var(--rise, 0) * 5%);
+    border-radius: 50% 50% 18% 18% / 58% 62% 10% 10%;
+    background: radial-gradient(ellipse 30% 22% at 38% 20%, #ffffffd0, transparent), linear-gradient(180deg, #fff6e6, #ffe2bf);
+    box-shadow: inset 0 -16px 22px -6px #eaa96c, inset 0 0 0 1.5px #f3cf9f, 0 -4px 14px #fff3e080;
+    transform-origin: 50% 100%;
   }
-  .blob small { font-size: 16px; font-weight: 700; }
-  .blob b { font-size: 40px; line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
-  .blob span { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 13.5px; font-weight: 600; }
-  ol { position: relative; display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 14.5px; font-weight: 700; }
-  li { padding: 6px 12px; background: #ffffff; border-radius: 48% 52% 55% 45% / 60% 44% 56% 40%; }
-  li:nth-child(even) { border-radius: 55% 45% 42% 58% / 46% 58% 42% 54%; }
-  li.done { background: var(--w-fg, #3a0d2e); color: var(--w-on-accent, #fff8ec); }
-  li.now { background: var(--w-accent, #d81b60); color: var(--w-on-accent, #fff8ec); }
-  .temp { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 10px; margin-top: 18px; font-size: 16px; font-weight: 700; }
-  .temp b { font-size: 22px; color: var(--w-accent-text, #a3134a); }
-  input[type='range'] { grid-column: 1 / -1; appearance: none; -webkit-appearance: none; width: 100%; height: 30px; margin: 0; background: transparent; }
-  input[type='range']::-webkit-slider-runnable-track {
-    height: 14px; border-radius: 999px; background: linear-gradient(90deg, var(--w-accent, #d81b60) 0 var(--fill, 60%), #ffffff var(--fill, 60%));
+  .blob { display: grid; gap: 2px; min-width: 0; }
+  .blob small { font-size: 15px; font-weight: 700; }
+  .blob b {
+    display: block; font-size: 34px; line-height: 0.95; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums;
+    color: var(--w-fg, #392a55);
   }
-  input[type='range']::-moz-range-track {
-    height: 14px; border-radius: 999px; background: linear-gradient(90deg, var(--w-accent, #d81b60) 0 var(--fill, 60%), #ffffff var(--fill, 60%));
+  @supports (-webkit-background-clip: text) or (background-clip: text) {
+    .blob b {
+      background: linear-gradient(180deg, var(--w-fg, #392a55), var(--w-accent-text, #5a35e0));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
   }
+  .blob span { font-size: 14.5px; line-height: 1.25; color: var(--soft); }
+  @container (max-width: 22rem) {
+    .top { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; }
+    .oven { width: 84px; height: 112px; }
+    .oven .back, .oven .win { border-radius: 42px 42px 10px 10px; }
+    .blob b { font-size: 26px; }
+  }
+  ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 20px 0 0; padding: 0; list-style: none; }
+  li { position: relative; padding-top: 10px; font-size: 13px; text-align: center; color: var(--soft); }
+  li::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: 4px; background: #3a2a5520; }
+  li.done::before { background: color-mix(in srgb, var(--w-fg, #392a55) 55%, transparent); }
+  li.now { margin-top: -2px; padding-top: 12px; padding-bottom: 3px; border-radius: 4px 4px 8px 8px; background: var(--hot); color: var(--on); font-weight: 700; }
+  li.now::before { background: var(--hot); }
+  .temp {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; margin-top: 18px; padding: 10px 14px;
+    border-radius: 16px; background: #ffffffb0; font-size: 14px; color: var(--soft);
+  }
+  .temp b { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--w-accent-text, #5a35e0); }
+  input[type='range'] { appearance: none; -webkit-appearance: none; width: 100%; height: 22px; margin: 0; background: transparent; }
+  input[type='range']::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--hot) 0 var(--fill, 50%), color-mix(in srgb, var(--hot) 22%, #ffffff) var(--fill, 50%)); }
+  input[type='range']::-moz-range-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--hot) 0 var(--fill, 50%), color-mix(in srgb, var(--hot) 22%, #ffffff) var(--fill, 50%)); }
   input[type='range']::-webkit-slider-thumb {
-    -webkit-appearance: none; width: 32px; height: 30px; margin-top: -8px; box-sizing: border-box; border: 5px solid #ffffff;
-    border-radius: 58% 42% 50% 50% / 50% 46% 54% 50%; background: var(--w-fg, #3a0d2e);
+    -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: var(--w-fg, #392a55); border: 3px solid #ffffff; box-sizing: border-box;
+    box-shadow: 0 3px 8px #392a5540;
   }
-  input[type='range']::-moz-range-thumb {
-    width: 22px; height: 20px; border: 5px solid #ffffff; border-radius: 58% 42% 50% 50% / 50% 46% 54% 50%; background: var(--w-fg, #3a0d2e);
-  }
-  input:focus-visible { outline: 3px solid var(--w-fg, #3a0d2e); outline-offset: 3px; }
+  input[type='range']::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--w-fg, #392a55); border: 3px solid #ffffff; box-sizing: border-box; box-shadow: 0 3px 8px #392a5540; }
+  input:focus-visible { outline: 2px solid var(--w-fg, #392a55); outline-offset: 4px; border-radius: 8px; }
+  .hint { margin: 10px 2px 0; font-size: 13.5px; font-style: italic; color: var(--soft); }
   @media (prefers-reduced-motion: no-preference) {
-    .blob { scale: calc(1 + var(--rise, 0) * 0.015); transition: scale 0.8s ease; animation: rise 5s ease-in-out infinite alternate; }
-    @keyframes rise { to { border-radius: 48% 52% 58% 42% / 46% 58% 42% 54%; transform: scale(1.03); } }
-    li { transition: background 0.4s ease, color 0.4s ease; }
+    .oven .rise { transition: height 1.2s cubic-bezier(0.34, 1.15, 0.5, 1); animation: lift 3.2s cubic-bezier(0.34, 1.15, 0.5, 1) both 0.2s; }
+    @keyframes lift { from { transform: scale(0.82, 0.5); } }
+    li, li::before { transition: background 0.4s ease, color 0.4s ease; }
   }
 `;
 
@@ -150,6 +176,7 @@ export const defineProofClock = () =>
   defineWidget(
     'proof-clock',
     ({ host, props, emit }) => {
+      useFonts(['alegreya-sans']);
       const now = signal(Date.now());
       const fallback = Date.now() + 10 * 3600000;
       const temperature = signal(24);
@@ -219,7 +246,7 @@ export const defineProofClock = () =>
       const fill = computed(() => `${((temperature.value - 16) / 14) * 100}%`);
       const degrees = computed(() => `${temperature.value} °C`);
       /**
-       * Makes the pill of a stage: done, running or still to come.
+       * Makes the bar of a stage: done, running or still to come.
        *
        * @param stage - The stage.
        * @param index - Its place in the schedule.
@@ -238,28 +265,34 @@ export const defineProofClock = () =>
         );
 
       return div(
-        { class: 'dough' },
-        div({ class: 'yolk', 'aria-hidden': 'true' }),
-        div({ class: 'name' }, () => props.label),
+        { class: 'dough', style: { '--rise': rise } },
         div(
-          { class: 'blob', style: { '--rise': rise } },
-          small(heading),
-          b({ role: 'timer' }, timeLeft),
-          span(outText),
-        ),
-        ol({ 'aria-label': 'Stages' }, stages.map(pill)),
-        label(
-          { class: 'temp' },
-          span('Kitchen'),
-          b(degrees),
-          input({
-            type: 'range',
-            min: 16,
-            max: 30,
-            bind: temperature,
-            'aria-label': 'Kitchen temperature',
-            style: { '--fill': fill },
-          }),
+          { class: 'plate' },
+          div(
+            { class: 'top' },
+            div({ class: 'name' }, () => props.label),
+            div(
+              { class: 'oven', 'aria-hidden': 'true' },
+              span({ class: 'back' }),
+              span({ class: 'win' }, span({ class: 'line' }), span({ class: 'rise' })),
+            ),
+            div({ class: 'blob' }, small(heading), b({ role: 'timer' }, timeLeft), span(outText)),
+          ),
+          ol({ 'aria-label': 'Stages' }, stages.map(pill)),
+          label(
+            { class: 'temp' },
+            span('Kitchen'),
+            input({
+              type: 'range',
+              min: 16,
+              max: 30,
+              bind: temperature,
+              'aria-label': 'Kitchen temperature',
+              style: { '--fill': fill },
+            }),
+            b(degrees),
+          ),
+          div({ class: 'hint' }, 'A warmer kitchen proofs faster.'),
         ),
       );
     },

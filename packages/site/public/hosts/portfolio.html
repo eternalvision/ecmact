@@ -94,6 +94,13 @@
         --w-bg: #d9d2ff;
         --w-fg: #2a1f4d;
       }
+      project-card {
+        --w-bg: #fbfaff;
+        --w-fg: #1b1640;
+        --w-accent: #4b2fd6;
+        --w-font: Futura, 'Century Gothic', 'Trebuchet MS', sans-serif;
+        --w-display: Futura, 'Century Gothic', 'Trebuchet MS', sans-serif;
+      }
 
       p,
       span,
@@ -156,6 +163,18 @@
             intro="Four places to follow along."
             links='[{"label":"Code","href":"https://example.com/code","icon":"code"},{"label":"Work","href":"https://example.com/work","icon":"work"},{"label":"Music","href":"https://example.com/music","icon":"music"},{"label":"Kits","href":"https://example.com/kits","icon":"pkg"}]'
           ></link-tree>
+        </div>
+        <div>
+          <h2>Featured project</h2>
+          <p>The studio's one open source release.</p>
+          <project-card
+            heading="Build with ECMact"
+            kind="Featured project"
+            text="A reactive UI library for plain TypeScript and native Web Components."
+            tags="TypeScript, Signals, MIT licence"
+            href="https://github.com/eternalvision/ecmact"
+            cta="Explore the project"
+          ></project-card>
         </div>
         <button type="button">Start a project</button>
       </aside>

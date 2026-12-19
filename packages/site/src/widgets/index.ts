@@ -11,6 +11,9 @@ import { defineNameBadge } from '@site/widgets/nameBadge';
 import { defineNewsWire } from '@site/widgets/newsWire';
 import { definePrintQuote } from '@site/widgets/printQuote';
 import { defineProofClock } from '@site/widgets/proofClock';
+import { definePinPad } from '@site/widgets/pinPad';
+import { defineProjectCard } from '@site/widgets/projectCard';
+import { defineRateSwap } from '@site/widgets/rateSwap';
 import { defineRowCounter } from '@site/widgets/rowCounter';
 import { defineWeatherStrip } from '@site/widgets/weatherStrip';
 
@@ -32,6 +35,9 @@ export const defineAll = () => {
     ['news-wire', defineNewsWire],
     ['name-badge', defineNameBadge],
     ['link-tree', defineLinkTree],
+    ['rate-swap', defineRateSwap],
+    ['project-card', defineProjectCard],
+    ['pin-pad', definePinPad],
     ['weather-strip', defineWeatherStrip],
     ['code-sheet', defineCodeSheet],
     ['mail-slip', defineMailSlip],

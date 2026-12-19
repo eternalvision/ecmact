@@ -1,5 +1,5 @@
 import { computed, defineWidget, effect, signal, tags, untracked } from 'ecmact';
-import { plain, widgetCss } from '@site/widgets/kit';
+import { fontFamily, plain, useFonts, widgetCss } from '@site/widgets/kit';
 
 const { button, div } = tags;
 
@@ -7,75 +7,75 @@ const css = `
   :host {
     display: block;
     max-width: 22rem;
-    font-family: var(--w-font, 'Iowan Old Style', 'Palatino Linotype', Palatino, 'URW Palladio L', P052, 'Book Antiqua', serif);
+    font-family: var(--w-font, '${fontFamily('josefin-sans')}', 'Avenir Next', 'Century Gothic', system-ui, sans-serif);
   }
   .sky {
+    --dim: color-mix(in srgb, var(--w-fg, #f2ead0) 62%, var(--w-bg, #0b1236));
+    --on: var(--w-on-accent, #0b1236);
     box-sizing: border-box;
-    padding: 20px 18px 18px;
+    padding: 22px 22px 22px;
     border-radius: 36px;
     background:
-      radial-gradient(80% 60% at 20% 0, #3b1e73 0, transparent 70%),
-      radial-gradient(70% 55% at 100% 100%, #1b2a6b 0, transparent 70%),
-      radial-gradient(1.2px 1.2px at 12% 22%, #fff 99%, transparent),
-      radial-gradient(1.4px 1.4px at 84% 14%, #fff 99%, transparent),
-      radial-gradient(1px 1px at 68% 42%, #fff 99%, transparent),
-      radial-gradient(1.3px 1.3px at 24% 62%, #fff 99%, transparent),
-      radial-gradient(1px 1px at 92% 58%, #fff 99%, transparent),
-      radial-gradient(1.2px 1.2px at 42% 8%, #fff 99%, transparent),
-      var(--w-bg, #0b1030);
-    color: var(--w-fg, #e9e6ff);
+      radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--w-bg, #0b1236) 70%, #5a6fd0) 0, transparent 46%),
+      linear-gradient(180deg, var(--w-bg, #0b1236), color-mix(in srgb, var(--w-bg, #0b1236) 55%, #000000));
+    color: var(--w-fg, #f2ead0);
+    font-weight: 200;
     text-align: center;
+    box-shadow: inset 0 0 0 1px #ffffff14, 0 0 60px -10px #6f85ff55;
     overflow: clip;
   }
-  .dial { position: relative; width: min(214px, 100%); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; touch-action: none; cursor: pointer; }
+  .dial { position: relative; width: min(260px, 100%); aspect-ratio: 1; margin: 8px auto 14px; border-radius: 50%; touch-action: none; cursor: pointer; }
   .ticks, .past, .ring { position: absolute; inset: 0; border-radius: 50%; }
-  .ring { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--w-fg, #e9e6ff) 55%, transparent); }
+  .ring { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--w-fg, #f2ead0) 22%, transparent), inset 0 0 0 16px transparent, inset 0 0 0 17px color-mix(in srgb, var(--w-fg, #f2ead0) 8%, transparent); }
+  @supports (color: oklch(from red l c h)) {
+    .sky { --on: var(--w-on-accent, oklch(from var(--w-accent, #a9b8ff) clamp(0, (0.6 - l) * 1000, 1) 0 0)); }
+  }
   @supports ((mask: radial-gradient(closest-side, transparent 88%, #000 89%)) or (-webkit-mask: radial-gradient(closest-side, transparent 88%, #000 89%))) {
-    .ring { display: none; }
     .ticks {
-      background: repeating-conic-gradient(from -1.2deg, color-mix(in srgb, var(--w-fg, #e9e6ff) 70%, transparent) 0 2.4deg, transparent 2.4deg 12.4138deg);
-      -webkit-mask: radial-gradient(closest-side, transparent 88%, #000 89%);
-      mask: radial-gradient(closest-side, transparent 88%, #000 89%);
+      background: repeating-conic-gradient(from -0.7deg, color-mix(in srgb, var(--w-fg, #f2ead0) 30%, transparent) 0 1.4deg, transparent 1.4deg 12.4138deg);
+      -webkit-mask: radial-gradient(closest-side, transparent 91%, #000 92%);
+      mask: radial-gradient(closest-side, transparent 91%, #000 92%);
     }
     .past {
-      background: conic-gradient(var(--w-accent, #ffc857) 0 var(--turn, 0deg), transparent var(--turn, 0deg));
-      -webkit-mask: radial-gradient(closest-side, transparent 93%, #000 94%);
-      mask: radial-gradient(closest-side, transparent 93%, #000 94%);
+      background: conic-gradient(var(--w-accent, #a9b8ff) 0 var(--turn, 0deg), transparent var(--turn, 0deg));
+      -webkit-mask: radial-gradient(closest-side, transparent 80%, #000 81%, #000 82%, transparent 83%);
+      mask: radial-gradient(closest-side, transparent 80%, #000 81%, #000 82%, transparent 83%);
+      filter: drop-shadow(0 0 4px var(--w-accent, #a9b8ff));
     }
   }
   .hand { position: absolute; inset: 0; transform: rotate(var(--turn, 0deg)); }
   .hand::before {
-    content: ''; position: absolute; top: -5px; left: 50%; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%;
-    background: var(--w-accent, #ffc857); box-shadow: 0 0 0 4px var(--w-bg, #0b1030), 0 0 18px var(--w-accent, #ffc857);
+    content: ''; position: absolute; top: -11px; left: 50%; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%;
+    background: var(--w-accent, #a9b8ff); box-shadow: 0 0 0 5px color-mix(in srgb, var(--w-accent, #a9b8ff) 25%, transparent), 0 0 18px 2px var(--w-accent, #a9b8ff);
   }
   .disc {
-    position: absolute; inset: 16%; border-radius: 50%; overflow: hidden;
-    background: linear-gradient(90deg, var(--left, #171a45) 50%, var(--right, #fff4cf) 50%);
-    box-shadow: 0 0 44px rgba(255, 244, 207, 0.45);
+    position: absolute; inset: 24%; border-radius: 50%; overflow: hidden;
+    background: linear-gradient(90deg, var(--left, #1a2252) 50%, var(--right, #f2ead0) 50%);
+    box-shadow: 0 0 40px 6px #f2ead033, 0 0 90px 20px #6f85ff22;
   }
-  .disc::before { content: ''; position: absolute; inset: 0 var(--inset, 20%); border-radius: 50%; background: var(--ellipse, #fff4cf); }
+  .disc::before { content: ''; position: absolute; inset: 0 var(--inset, 20%); border-radius: 50%; background: var(--ellipse, #f2ead0); }
   .disc::after {
     content: ''; position: absolute; inset: 0; border-radius: 50%;
     background:
-      radial-gradient(circle at 30% 28%, rgba(170, 145, 80, 0.4) 0 7%, transparent 8%),
-      radial-gradient(circle at 48% 64%, rgba(170, 145, 80, 0.32) 0 10%, transparent 11%),
-      radial-gradient(circle at 22% 60%, rgba(170, 145, 80, 0.28) 0 5%, transparent 6%),
-      radial-gradient(circle at 56% 30%, rgba(170, 145, 80, 0.25) 0 4%, transparent 5%),
-      radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.55), transparent 55%);
+      radial-gradient(ellipse 22% 18% at 36% 36%, #d8cfb066, transparent),
+      radial-gradient(ellipse 14% 12% at 60% 28%, #dcd3b555, transparent),
+      radial-gradient(ellipse 26% 20% at 54% 64%, #d4caa855, transparent);
   }
-  .name { margin-top: 12px; font-size: 28px; font-style: italic; line-height: 1.1; }
-  .day { margin-top: 2px; font-size: 16px; font-style: italic; color: color-mix(in srgb, var(--w-fg, #e9e6ff) 86%, var(--w-bg, #0b1030)); }
-  .row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; }
+  .name { margin: 0; font-size: 38px; font-weight: 100; line-height: 1.1; letter-spacing: 0.01em; }
+  .day { margin-top: 8px; font-size: 13px; font-weight: 300; color: var(--dim); }
+  .row {
+    display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 4px; margin-top: 18px; padding: 4px; border-radius: 18px;
+    background: #ffffff0d; box-shadow: inset 0 0 0 1px #ffffff12;
+  }
   .row button {
-    min-width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
-    background: color-mix(in srgb, var(--w-fg, #e9e6ff) 16%, transparent); color: var(--w-fg, #e9e6ff);
-    font: inherit; font-size: 22px; cursor: pointer;
+    min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 14px; background: transparent;
+    color: var(--dim); font: inherit; font-size: 15px; font-weight: 300; cursor: pointer;
   }
-  .row .today { padding: 0 20px; border-radius: 999px; background: var(--w-accent, #ffc857); color: var(--w-on-accent, #0b1030); font-size: 17px; font-style: italic; font-weight: 700; }
-  .row .hemi { font-size: 15px; font-style: italic; font-weight: 700; }
-  .dial:focus-visible, button:focus-visible { outline: 3px solid var(--w-accent, #ffc857); outline-offset: 3px; }
+  .row .today { background: var(--w-accent, #a9b8ff); color: var(--on); font-weight: 400; box-shadow: 0 0 16px -4px var(--w-accent, #a9b8ff); }
+  .row .hemi { font-weight: 400; }
+  .dial:focus-visible, button:focus-visible { outline: 2px solid var(--w-accent, #a9b8ff); outline-offset: 4px; }
   @media (prefers-reduced-motion: no-preference) {
-    .disc::before { transition: inset 0.5s ease, background 0.5s ease; }
+    .disc::before { transition: inset 2.4s cubic-bezier(0.3, 0.7, 0.2, 1), background 0.5s ease; }
     .hand { transition: transform 0.3s ease; }
     .disc { transition: background 0.5s ease; }
   }
@@ -185,6 +185,7 @@ export const defineMoonDial = () =>
   defineWidget(
     'moon-dial',
     ({ props, emit }) => {
+      useFonts(['josefin-sans']);
       const moved = signal<Date | null>(null);
       const south = signal(false);
       effect(() => {
