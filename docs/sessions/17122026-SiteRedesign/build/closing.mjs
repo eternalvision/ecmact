@@ -93,8 +93,8 @@ const routes = [
     plain: true,
   })),
 ];
-const only = process.argv[3] ? new RegExp(process.argv[3]) : null;
-const wanted = routes.filter((route) => !only || only.test(route.id));
+const only = process.argv[3] ?? null;
+const wanted = routes.filter((route) => !only || route.id.includes(only));
 const modes =
   process.argv[2] && process.argv[2] !== 'all'
     ? [process.argv[2]]

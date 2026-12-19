@@ -273,7 +273,7 @@ describe('the layout of a guide (G01 to G05, G09)', () => {
    */
   const rule = (selector: string) =>
     sheet.match(
-      new RegExp(`(?:^|\\n)${selector.replace(/[.[\]()>]/g, '\\$&')} \\{([^}]*)\\}`),
+      new RegExp(`(?:^|\\n)${selector.replace(/[\\^$.*+?()[\]{}|>]/g, '\\$&')} \\{([^}]*)\\}`),
     )?.[1] ?? '';
 
   it('has three columns of 15rem, 43rem and 13rem with a 40px gap (G01)', () => {

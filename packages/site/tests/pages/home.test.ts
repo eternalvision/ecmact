@@ -479,7 +479,9 @@ describe('home light (US3.3)', () => {
   it('shows the canvas only while the program works, takes no pointer event, and hides the CSS lights behind it (A01, M01, M08)', () => {
     const css = readFileSync(resolve(import.meta.dirname, '../../src/styles/site.css')).toString();
     const rule = (selector: string) =>
-      css.match(new RegExp(`${selector.replace(/[.]/g, '\\.')} \\{([^}]*)\\}`))?.[1] ?? '';
+      css.match(
+        new RegExp(`${selector.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&')} \\{([^}]*)\\}`),
+      )?.[1] ?? '';
     expect(rule('.cast-gl')).toMatch(/pointer-events: none/);
     expect(rule('.cast-gl')).toMatch(/display: none/);
     expect(rule('.cast-gl')).toMatch(/z-index: -1/);

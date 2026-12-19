@@ -48,8 +48,13 @@ const server = http.createServer((request, response) => {
   const url = new URL(request.url, `http://127.0.0.1:${PORT}`);
   response.setHeader('content-type', 'text/html; charset=utf-8');
   if (url.pathname === '/host') {
-    const sandbox = url.searchParams.get('sandbox');
-    const scheme = url.searchParams.get('scheme');
+    const sandbox = SANDBOXES.find((value) => value === url.searchParams.get('sandbox'));
+    const scheme = FRAME_SCHEMES.find((value) => value === url.searchParams.get('scheme'));
+    if (sandbox === undefined || scheme === undefined) {
+      response.statusCode = 400;
+      response.end('unknown probe');
+      return;
+    }
     const style = scheme && scheme !== '(none)' ? `color-scheme:${scheme};` : '';
     response.end(
       `<!doctype html><meta charset="utf-8"><body style="margin:0;background:#c33">` +
