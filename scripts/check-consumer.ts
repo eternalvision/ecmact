@@ -23,7 +23,7 @@ const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 const floor = '5.4.5';
 
 /** The newest compiler the declarations are checked on. Changed on purpose, never `latest`. */
-const newest = '7.0.2';
+const newest = '7.1.2';
 
 /** The two `lib` settings every fixture is compiled with: the default one and a narrow one. */
 const libs: { name: string; lib: string[] | undefined }[] = [
