@@ -401,7 +401,7 @@ void main() { gl_Position = vec4(p, 0.0, 1.0); }`;
 export const castFragment = `#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
-precision mediump float;
+#error the cast needs highp, the CSS lights stay
 #endif
 uniform float uTime; uniform vec2 uRes; uniform vec2 uMouse; uniform float uHover; uniform vec2 uVel;
 uniform vec2 uLine;
@@ -577,6 +577,8 @@ export const startCast = (root: HTMLElement, isPaused: () => boolean) => {
     const fragment = compile(gl.FRAGMENT_SHADER, castFragment);
     if (!program || !vertex || !fragment) {
       gl.deleteProgram(program);
+      gl.deleteShader(vertex);
+      gl.deleteShader(fragment);
       return false;
     }
     gl.attachShader(program, vertex);
@@ -807,7 +809,10 @@ export const startCast = (root: HTMLElement, isPaused: () => boolean) => {
     sync();
   };
 
-  if (!build()) return idle;
+  if (!build()) {
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return idle;
+  }
   const seen = new IntersectionObserver(onSeen);
   const resized = new ResizeObserver(size);
   panel.classList.add('has-gl');

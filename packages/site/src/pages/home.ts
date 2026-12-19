@@ -97,7 +97,7 @@ const pauseIcon = () => {
  * and stops them when the page leaves.
  *
  * @param paused - Whether the motion is paused.
- * @param run - Starts the motion of the page and returns the function that stops it.
+ * @param run - Starts the motion and the light of the page and returns the function that stops them.
  * @returns The element.
  */
 const pauseControl = (paused: Signal<boolean>, run: () => () => void) =>
@@ -105,9 +105,9 @@ const pauseControl = (paused: Signal<boolean>, run: () => () => void) =>
     {
       shadow: false,
       /**
-       * Runs the scroll motion while the page is in the document.
+       * Runs the scroll motion and the light of the cast panel while the page is in the document.
        *
-       * @returns The function that stops it.
+       * @returns The function that stops them.
        */
       mounted: run,
     },
@@ -140,7 +140,7 @@ const pauseControl = (paused: Signal<boolean>, run: () => () => void) =>
  *
  * @param router - The router.
  * @param paused - Whether the motion is paused.
- * @param run - Starts the scroll motion of the page and returns the function that stops it.
+ * @param run - Starts the scroll motion and the light of the page and returns the function that stops them.
  * @returns The section.
  */
 const cast = (router: Router, paused: Signal<boolean>, run: () => () => void) =>

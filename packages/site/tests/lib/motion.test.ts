@@ -558,6 +558,28 @@ describe('the pointer of the cast panel (M02, section 7.5)', () => {
     expect(castFragment).toContain('0.0793');
     expect(castFragment).toContain('gl_FragColor = vec4(toSrgb(lin), 1.0)');
   });
+
+  it('pins the reaction constants of cast.js and the cap, so that no tuning passes the gate (M02, A01)', () => {
+    for (const piece of [
+      'exp(-dot(m, m) / 0.045) * uHover',
+      'uVel * near * 0.02',
+      'near * 0.35',
+      '* 0.82',
+      'glow * 0.3',
+      'glow * 0.35',
+      'min(col, vec3(alpha)) + (1.0 - alpha) * uBase',
+      'mix(1.0, 0.0793, smoothstep(uLine.x - uLine.y, uLine.x, uv.y))',
+      'lin *= min(1.0, cap / max(lum, 0.00001))',
+    ]) {
+      expect(castFragment).toContain(piece);
+    }
+  });
+
+  it('needs highp and says so for the compiler, so that mediump gets the CSS lights (M08)', () => {
+    expect(castFragment).toContain('precision highp float');
+    expect(castFragment).not.toContain('mediump');
+    expect(castFragment).toContain('#error');
+  });
 });
 
 /** A fake observer of size, fed by the test. */
@@ -819,6 +841,7 @@ describe('startCast (M01, M02, M04, M05, M07, M08, M09, P02, P03)', () => {
     expect(() => start()).not.toThrow();
     expect(panel.classList.contains('has-gl')).toBe(false);
     expect(fake.gl.useProgram).not.toHaveBeenCalled();
+    expect(fake.lose).toHaveBeenCalledTimes(1);
     expect(FakeObserver.all).toHaveLength(0);
     expect(logged.every((spy) => spy.mock.calls.length === 0)).toBe(true);
   });
@@ -1087,6 +1110,7 @@ describe('startCast (M01, M02, M04, M05, M07, M08, M09, P02, P03)', () => {
     mountPanel();
     const other = start();
     other.stop();
+    copy.getBoundingClientRect = () => ({ bottom: 520 }) as DOMRect;
     const total = uniformCalls(fake.gl, 'uniform2f', 'uLine').length;
     late();
     await Promise.resolve();
@@ -1115,6 +1139,7 @@ describe('startCast (M01, M02, M04, M05, M07, M08, M09, P02, P03)', () => {
     expect(frames.size).toBe(0);
     const drawn = draws();
     move(600, 450, 10);
+    expect(frames.size).toBe(0);
     document.dispatchEvent(new Event('visibilitychange'));
     expect(frames.size).toBe(0);
     expect(draws()).toBe(drawn);
@@ -1155,6 +1180,17 @@ describe('startCast (M01, M02, M04, M05, M07, M08, M09, P02, P03)', () => {
     document.dispatchEvent(new Event('visibilitychange'));
     canvas.dispatchEvent(new Event('webglcontextlost', { cancelable: true }));
     expect(frames.size).toBe(0);
+  });
+
+  it('draws the still frame on return when the pause came while the panel was outside the window (AC-03)', () => {
+    const handle = start();
+    paused = true;
+    handle.refresh();
+    expect(frames.size).toBe(0);
+    see(true);
+    expect(flush()).toBe(1);
+    expect(draws()).toBe(1);
+    expect(flush()).toBe(0);
   });
 
   it('stops without a context extension, and without a frame that was asked for', () => {

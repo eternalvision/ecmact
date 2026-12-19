@@ -13,7 +13,7 @@ The shader sources and the program count as JavaScript (D115): 211.59 kB gzip ag
 
 ## Trace by section 7.7 against D115 (five runs each; the median, and the worst run)
 
-The pointer crosses the band for the whole trace: five seconds on the panel first (the shader at its busiest), then ten seconds down and five back while the page scrolls under the pointer. Profiles: 1280 by 800, and 360 by 740 with the CPU slowed four times (it decides).
+The pointer crosses the band for the whole trace: five seconds on the panel first (the shader at its busiest), then ten seconds down and five back while the page scrolls under the pointer. Profiles: 1280 by 800, and 360 by 760 with the CPU slowed four times (it decides).
 
 | profile / mode        | frames over 20 ms: median (worst) | p95 of the frame interval: median (worst) | longest task while scrolling | layout shift, first load |
 | --------------------- | --------------------------------- | ----------------------------------------- | ---------------------------- | ------------------------ |
@@ -28,17 +28,19 @@ Limits of D115: frames over 20 ms at most 5%, p95 at most 25 ms, no task over 50
 
 The text is made transparent; a screenshot of the whole panel is taken every half second for 60 seconds (120 shots) while the pointer sweeps the panel, so the band is lifted and the light is at full strength under every text; the ratio is the lowest found behind the glyphs over all shots. English and Russian, 1280 and 360 px, with the shader and with WebGL disabled (the CSS lights, drifting).
 
-| language, width, mode | lowest of all | the lead | H1    | header links | install line | pause control | solid pill |
-| --------------------- | ------------- | -------- | ----- | ------------ | ------------ | ------------- | ---------- |
-| en 1280 shader        | 4.96          | 4.96     | 6.83  | 6.64         | 15.52        | 6.91          | 6.02       |
-| en 360 shader         | 4.74 (pause)  | 4.96     | 11.04 | -            | 15.52        | 4.74          | 6.02       |
-| ru 1280 shader        | 4.96          | 4.96     | 6.83  | 6.64         | 15.52        | 6.52          | 6.02       |
-| ru 360 shader         | 4.96          | 4.96     | 11.25 | -            | 15.52        | 4.97          | 6.02       |
-| all four, CSS lights  | 6.02 (pill)   | 12.30    | 16.91 | 6.94         | 15.52        | 9.05 to 10.18 | 6.02       |
+| language, width, mode | lowest of all | the lead | H1    | header links | install line | pause control  | solid pill |
+| --------------------- | ------------- | -------- | ----- | ------------ | ------------ | -------------- | ---------- |
+| en 1280 shader        | 4.96          | 4.96     | 6.83  | 6.64         | 15.52        | 15.39          | 6.02       |
+| en 360 shader         | 4.96          | 4.96     | 11.14 | -            | 15.52        | 14.79          | 6.02       |
+| ru 1280 shader        | 4.96          | 4.96     | 6.83  | 6.64         | 15.52        | 15.35          | 6.02       |
+| ru 360 shader         | 4.96          | 4.96     | 11.25 | -            | 15.52        | 14.60          | 6.02       |
+| all four, CSS lights  | 6.02 (pill)   | 12.30    | 16.91 | 6.94         | 15.52        | 16.16 to 16.67 | 6.02       |
 
-All at or above 4.5:1. The lowest are the lead (4.96: the cap of 0.0793 gives the secondary text 5.0:1 by the formula; the grain and the 8-bit rounding take 0.04) and the pause control at 360 px (4.74): it has a background of its own, 82% of the panel colour, over the bottom of the panel, where the band is free; that margin is thin, and a firmer background of the control would widen it.
+All at or above 4.5:1. The lowest is the lead (4.96: the cap of 0.0793 gives the secondary text 5.0:1 by the formula; the grain and the 8-bit rounding take 0.04). The measuring box of the pause control is now cut to its pill shape (the first run took a square box and counted bare band pixels at the corners, which read 4.74; the reviewer found it); behind its glyphs the ratio is 14.6 to 15.4:1.
 
 ## Browser check (`hero.mjs --checks`, 141 checks, all ok in the three engines at 1280 and 360 px)
+
+Every check and note, with its detail, is in `captures/us3.3/report-checks.json` under `results`.
 
 The program links and a drawn frame is not empty (thousands of colours and a luminance range of more than 200 of 255 on the panel); two frames three seconds apart differ; the canvas is behind the content, takes no pointer event, is `aria-hidden` and is drawn at `min(devicePixelRatio, 1.5)`; the hit test finds every control; a fine pointer reaches the shader (strength 1.0); no frame is drawn while the panel is outside the window and drawing goes on when it comes back; the pause control gives one still frame at rest and the pointer changes nothing; with reduced motion one frame is drawn and one more when the width changes; with `getContext` returning nothing the CSS lights show with no error and nothing logged; a lost context shows the CSS lights and a restored one builds the program again and draws (`WEBGL_lose_context`, in all three engines); with a touch profile (Chromium, `pointer: coarse`) taps and drags change nothing in the band. In Firefox with reduced motion the still frame is drawn twice: a late font moves the text and the line of the cap is measured again (PL5), which the script prints with the two lines it saw (0.4912 and 0.5046).
 

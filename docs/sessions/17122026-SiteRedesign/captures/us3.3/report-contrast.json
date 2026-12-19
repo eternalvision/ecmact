@@ -1,9 +1,9 @@
 {
   "contrast en 1280 shader": {
     "lowest": {
-      "ratio": 4.9643138746722375,
+      "ratio": 4.963672223952177,
       "selector": ".cast .lead",
-      "shot": 31
+      "shot": 43
     },
     "by": {
       ".site-header .nav > a": {
@@ -15,12 +15,12 @@
         "shot": 0
       },
       ".cast h1": {
-        "ratio": 6.827999230973299,
-        "shot": 109
+        "ratio": 6.82687959184286,
+        "shot": 31
       },
       ".cast .lead": {
-        "ratio": 4.9643138746722375,
-        "shot": 31
+        "ratio": 4.963672223952177,
+        "shot": 43
       },
       ".cast .acts .pill.solid": {
         "ratio": 6.020762956260711,
@@ -31,8 +31,8 @@
         "shot": 0
       },
       ".cast button.pause": {
-        "ratio": 6.906933257733866,
-        "shot": 79
+        "ratio": 15.387474129038122,
+        "shot": 78
       }
     },
     "shots": 120,
@@ -70,8 +70,8 @@
         "shot": 0
       },
       ".cast button.pause": {
-        "ratio": 10.17950287087615,
-        "shot": 37
+        "ratio": 16.67116705312644,
+        "shot": 35
       }
     },
     "shots": 120,
@@ -79,9 +79,9 @@
   },
   "contrast en 360 shader": {
     "lowest": {
-      "ratio": 4.742954551488058,
-      "selector": ".cast button.pause",
-      "shot": 2
+      "ratio": 4.962795284324827,
+      "selector": ".cast .lead",
+      "shot": 56
     },
     "by": {
       ".site-header .ib": {
@@ -89,12 +89,12 @@
         "shot": 0
       },
       ".cast h1": {
-        "ratio": 11.039930136578194,
+        "ratio": 11.144262142042912,
         "shot": 68
       },
       ".cast .lead": {
-        "ratio": 4.963672223952177,
-        "shot": 55
+        "ratio": 4.962795284324827,
+        "shot": 56
       },
       ".cast .acts .pill.solid": {
         "ratio": 6.020762956260711,
@@ -105,8 +105,8 @@
         "shot": 0
       },
       ".cast button.pause": {
-        "ratio": 4.742954551488058,
-        "shot": 2
+        "ratio": 14.790977226102862,
+        "shot": 1
       }
     },
     "shots": 120,
@@ -140,8 +140,8 @@
         "shot": 0
       },
       ".cast button.pause": {
-        "ratio": 9.149424208156917,
-        "shot": 26
+        "ratio": 16.272057506369737,
+        "shot": 24
       }
     },
     "shots": 120,
@@ -164,7 +164,7 @@
       },
       ".cast h1": {
         "ratio": 6.831615684561931,
-        "shot": 108
+        "shot": 109
       },
       ".cast .lead": {
         "ratio": 4.963672223952177,
@@ -179,8 +179,8 @@
         "shot": 0
       },
       ".cast button.pause": {
-        "ratio": 6.517207634397065,
-        "shot": 7
+        "ratio": 15.345598561116487,
+        "shot": 6
       }
     },
     "shots": 120,
@@ -218,8 +218,8 @@
         "shot": 0
       },
       ".cast button.pause": {
-        "ratio": 9.755326935606236,
-        "shot": 30
+        "ratio": 16.5474659724511,
+        "shot": 31
       }
     },
     "shots": 120,
@@ -229,7 +229,7 @@
     "lowest": {
       "ratio": 4.963604461416768,
       "selector": ".cast .lead",
-      "shot": 54
+      "shot": 69
     },
     "by": {
       ".site-header .ib": {
@@ -242,7 +242,7 @@
       },
       ".cast .lead": {
         "ratio": 4.963604461416768,
-        "shot": 54
+        "shot": 69
       },
       ".cast .acts .pill.solid": {
         "ratio": 6.020762956260711,
@@ -253,8 +253,8 @@
         "shot": 0
       },
       ".cast button.pause": {
-        "ratio": 4.9715152214362694,
-        "shot": 2
+        "ratio": 14.602791910204495,
+        "shot": 1
       }
     },
     "shots": 120,
@@ -288,11 +288,53 @@
         "shot": 0
       },
       ".cast button.pause": {
-        "ratio": 9.052751420663887,
-        "shot": 24
+        "ratio": 16.16153466512817,
+        "shot": 26
       }
     },
     "shots": 120,
     "seconds": 60
-  }
+  },
+  "results": [
+    {
+      "name": "contrast en 1280 shader: the worst text has 4.5:1",
+      "ok": true,
+      "detail": "4.96 (.cast .lead), 120 shots"
+    },
+    {
+      "name": "contrast en 1280 css: the worst text has 4.5:1",
+      "ok": true,
+      "detail": "6.02 (.cast .acts .pill.solid), 120 shots"
+    },
+    {
+      "name": "contrast en 360 shader: the worst text has 4.5:1",
+      "ok": true,
+      "detail": "4.96 (.cast .lead), 120 shots"
+    },
+    {
+      "name": "contrast en 360 css: the worst text has 4.5:1",
+      "ok": true,
+      "detail": "6.02 (.cast .acts .pill.solid), 120 shots"
+    },
+    {
+      "name": "contrast ru 1280 shader: the worst text has 4.5:1",
+      "ok": true,
+      "detail": "4.96 (.cast .lead), 120 shots"
+    },
+    {
+      "name": "contrast ru 1280 css: the worst text has 4.5:1",
+      "ok": true,
+      "detail": "6.02 (.cast .acts .pill.solid), 120 shots"
+    },
+    {
+      "name": "contrast ru 360 shader: the worst text has 4.5:1",
+      "ok": true,
+      "detail": "4.96 (.cast .lead), 120 shots"
+    },
+    {
+      "name": "contrast ru 360 css: the worst text has 4.5:1",
+      "ok": true,
+      "detail": "6.02 (.cast .acts .pill.solid), 120 shots"
+    }
+  ]
 }

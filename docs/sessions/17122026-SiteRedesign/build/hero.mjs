@@ -26,7 +26,8 @@ import { PNG } from 'pngjs';
  *   --record    the recordings of the hero for the owner, in both themes at 1280 and 360 px, beside the sketch
  *               `cast.js` with the same moves, and the captures of the still state.
  *
- * The numbers go to `captures/us3.3/`.
+ * The numbers go to `captures/us3.3/`. `--record` writes `.webm`; the committed files are `.mp4`, converted with
+ * `ffmpeg -i x.webm -c:v libx264 -pix_fmt yuv420p -movflags +faststart x.mp4`.
  */
 const root = 'packages/site/dist';
 const docs = 'docs/sessions/17122026-SiteRedesign';
@@ -67,11 +68,16 @@ const badge = (width) =>
 await mkdir(out, { recursive: true });
 let failed = false;
 const report = {};
+const results = [];
 const check = (name, ok, detail = '') => {
   if (!ok) failed = true;
+  results.push({ name, ok, detail: String(detail) });
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${name} ${detail}`);
 };
-const note = (name, detail) => console.log(`note ${name} ${detail}`);
+const note = (name, detail) => {
+  results.push({ name, note: true, detail: String(detail) });
+  console.log(`note ${name} ${detail}`);
+};
 
 const sizes = { 1280: { width: 1280, height: 800 }, 360: { width: 360, height: 760 } };
 
@@ -535,8 +541,11 @@ if (wants('--contrast')) {
                 const r = el.getBoundingClientRect();
                 // A pill is round at its ends; a square control has a border that is not its text. The box of the text
                 // leaves the corners and the border out.
-                const inset = el.classList.contains('pill') ? Math.ceil(r.height / 2) : 0;
-                const square = el.classList.contains('ib') || el.classList.contains('pause');
+                const inset =
+                  el.classList.contains('pill') || el.classList.contains('pause')
+                    ? Math.ceil(r.height / 2)
+                    : 0;
+                const square = el.classList.contains('ib');
                 const edge = inset ? 2 : square ? 4 : 0;
                 return {
                   selector,
@@ -822,6 +831,7 @@ if (wants('--record') || flags.includes('--sketch')) {
   await browser.close();
 }
 
+report.results = results;
 await writeFile(
   `${out}/report${flags.length ? `-${flags.map((f) => f.slice(2)).join('-')}` : ''}.json`,
   JSON.stringify(report, null, 2),
