@@ -42,7 +42,7 @@ Before submitting a change, run the applicable checks (the scripts are listed be
 | `npm run browsers:install` | Downloads Chromium, Firefox and WebKit for Playwright                                                                                               |
 | `npm run test:structure`   | Checks that `tests/` mirrors `src/`, the browser-only list and the known failures                                                                   |
 | `npm run test:template`    | Generates every variant of the starter and checks it with every package manager of the matrix (see below)                                           |
-| `npm run test:consumer`    | Packs the library and compiles fixtures against the declarations with TypeScript 5.4.5, 6.0.3 and 7.0.2 (needs the network, not part of `npm test`) |
+| `npm run test:consumer`    | Packs the library and compiles fixtures against the declarations with TypeScript 5.4.5, 6.0.3 and 7.1.2 (needs the network, not part of `npm test`) |
 | `npm run size`             | Measures the size of widget scripts with the library inside                                                                                         |
 | `npm run bench`            | Measures keyed lists in Chromium (needs the Chromium engine from `npm run browsers:install`, or `BENCH_HTML=<file>` writes a page for any browser)  |
 | `npm run brand:images`     | Renders the brand images from the geometry in `packages/site/src/lib/brand.ts`                                                                      |

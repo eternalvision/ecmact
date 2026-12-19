@@ -115,7 +115,7 @@ defineWidget(
       'ECMact 3.x needs TypeScript 5.4 or newer. The declarations use `NoInfer`, which TypeScript 5.4 added: TypeScript 5.0.4 fails on it.',
     ),
     ul(
-      '**How it is checked.** `npm run test:consumer` packs the library, installs the archive into a temporary project and compiles fixtures there on TypeScript 5.4.5, 6.0.3 and 7.0.2.',
+      '**How it is checked.** `npm run test:consumer` packs the library, installs the archive into a temporary project and compiles fixtures there on TypeScript 5.4.5, 6.0.3 and 7.1.2.',
       '**Check options.** The fixtures compile with `strict` on, `skipLibCheck: false` and `target` ES2022. Each fixture is compiled with the default `lib` and with `["ES2015", "DOM"]`.',
       '**Target and `skipLibCheck`.** With `skipLibCheck: false` the declarations need a compile `target` of ES2015 or newer. With the default target of TypeScript 5.x, ES5, the compiler reports `#private` and `Set` errors in the declarations (measured on 5.4.5). With `skipLibCheck: true` it reports nothing.',
       "**What the compiler decides.** The DOM typings come from your compiler, not from ECMact. They cover the events of the `on<event>` props, the element type that each tag returns and the properties of `style`. A compiler that knows more of them types more. The typed attributes of this page are ECMact's own, so they do not depend on your version.",
