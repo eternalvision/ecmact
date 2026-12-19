@@ -42,7 +42,7 @@
   --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --radius: 6px;
   --header: 76px;
-  /* The colour of the page, read where `--ink` is the dark of the scopes (the cast panel veils its end with it). */
+  /* The colour of the page, read where `--ink` is the dark of the scopes (the shader of the cast panel dissolves its end into it, and the fallback veil ends in it). */
   --page: var(--ink);
 }
 
@@ -453,8 +453,9 @@ pre code {
   backdrop-filter: blur(10px);
 }
 
-/* The panel has no background of its own: its back (`.cast-back`) holds the dark, the shader and the CSS lights, and the last `--fade` of the panel is covered by a veil that goes from clear to the colour of the page, so that the glow ends in the next section without an edge, in both themes. A veil, not a mask: a mask over the canvas made the engines draw it in a second pass and cost a long task now and then (record of US3.3). Nothing but the back stands in that strip: the padding keeps the code card and the pause control above it (A01). */
+/* The panel has no background of its own: its back (`.cast-back`) holds the dark, the shader and the CSS lights, and the last `--fade` of the panel ends in the colour of the page, so that the glow ends in the next section without an edge, in both themes. With the shader (`has-gl`) the shader dissolves its own picture into the page colour across that strip (D127); the CSS lights have no such pass, so a veil that goes from clear to the colour of the page covers the strip for them. A veil, not a mask: a mask over the canvas made the engines draw it in a second pass and cost a long task now and then (record of US3.3). Nothing but the back stands in that strip: the padding keeps the code card and the pause control above it (A01). */
 .cast {
+  /* In px only: the shader reads it as a number of pixels (D127). */
   --fade: 160px;
   position: relative;
   isolation: isolate;
@@ -488,6 +489,11 @@ pre code {
     var(--page)
   );
   pointer-events: none;
+}
+
+/* The shader draws the bottom transition itself, so the veil is only for the CSS lights (D127). */
+.cast.has-gl::after {
+  display: none;
 }
 
 /* The shader draws on the canvas behind the content (M01). It is shown only while the script has a program that works (`has-gl`); otherwise, and when the context is lost, the CSS lights below show (M08). The canvas takes no pointer event. */

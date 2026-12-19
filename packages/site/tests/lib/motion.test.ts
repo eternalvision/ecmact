@@ -629,6 +629,26 @@ describe('the pointer of the cast panel (M02, section 7.5)', () => {
     expect(castFragment).toContain('gl_FragColor = vec4(toSrgb(lin), 1.0)');
   });
 
+  it('dissolves into the page colour across the bottom strip, exactly the page at the bottom row and untouched above the strip (D127)', () => {
+    expect(castFragment).toContain('uniform float uFade');
+    expect(castFragment).toContain('uniform vec3 uPage');
+    for (const piece of [
+      'float y = clamp(uv.y / max(uFade, 0.0001), 0.0, 1.0)',
+      'vec2 s = gl_FragCoord.xy / max(uFade * uRes.y, 1.0)',
+      'float bell = 4.0 * y * (1.0 - y)',
+      'wave * bell + (hash - 0.5) * 0.05 * bell',
+      'lin = mix(toLin(uPage), lin, d)',
+    ]) {
+      expect(castFragment).toContain(piece);
+    }
+    expect(castFragment.indexOf('lin = mix(toLin(uPage), lin, d)')).toBeGreaterThan(
+      castFragment.indexOf('lin *= min(1.0, cap / max(lum, 0.00001))'),
+    );
+    expect(castFragment.indexOf('lin = mix(toLin(uPage), lin, d)')).toBeLessThan(
+      castFragment.indexOf('gl_FragColor = vec4(toSrgb(lin), 1.0)'),
+    );
+  });
+
   it('pins the reaction constants of cast.js and the cap, so that no tuning passes the gate (M02, A01)', () => {
     for (const piece of [
       'exp(-dot(m, m) / 0.045) * uHover',
@@ -651,6 +671,24 @@ describe('the pointer of the cast panel (M02, section 7.5)', () => {
     expect(castFragment).toContain('#error');
   });
 });
+
+/** A fake observer of attributes, fed by the test. */
+class FakeMutation {
+  static all: FakeMutation[] = [];
+  disconnected = false;
+  observed: { target: Node; options: MutationObserverInit | undefined }[] = [];
+  callback: () => void;
+  constructor(callback: () => void) {
+    this.callback = callback;
+    FakeMutation.all.push(this);
+  }
+  observe(target: Node, options?: MutationObserverInit) {
+    this.observed.push({ target, options });
+  }
+  disconnect() {
+    this.disconnected = true;
+  }
+}
 
 /** A fake observer of size, fed by the test. */
 class FakeResize {
@@ -732,6 +770,7 @@ const uniformCalls = (
 describe('startCast (M01, M02, M04, M05, M07, M08, M09, P02, P03)', () => {
   let reduced: FakeMedia;
   let fine: FakeMedia;
+  let scheme: FakeMedia;
   let frames: Map<number, FrameRequestCallback>;
   let nextFrame: number;
   let page: HTMLElement;
@@ -752,6 +791,7 @@ describe('startCast (M01, M02, M04, M05, M07, M08, M09, P02, P03)', () => {
     '--cast-vein': '#f2b66b',
     '--cast-light': '#c97a2c',
     '--cast-ink': '#0b0806',
+    '--page': '#0b0806',
   };
 
   const mountPanel = (withTokens = true) => {
@@ -764,6 +804,7 @@ describe('startCast (M01, M02, M04, M05, M07, M08, M09, P02, P03)', () => {
     copy = page.querySelector<HTMLElement>('.cast-copy')!;
     if (withTokens) {
       for (const [name, value] of Object.entries(tokens)) panel.style.setProperty(name, value);
+      panel.style.setProperty('--fade', '160px');
     }
     Object.defineProperty(panel, 'clientWidth', { configurable: true, value: 1000 });
     Object.defineProperty(panel, 'clientHeight', { configurable: true, value: 800 });
@@ -806,15 +847,20 @@ describe('startCast (M01, M02, M04, M05, M07, M08, M09, P02, P03)', () => {
   beforeEach(() => {
     reduced = new FakeMedia(false);
     fine = new FakeMedia(true);
+    scheme = new FakeMedia(false);
     frames = new Map();
     nextFrame = 0;
     reads = 0;
     paused = false;
     FakeObserver.all = [];
     FakeResize.all = [];
+    FakeMutation.all = [];
     fake = fakeGl();
     vi.mocked(openContext).mockReturnValue(fake.gl as unknown as WebGLRenderingContext);
-    vi.stubGlobal('matchMedia', (query: string) => (query.includes('reduced') ? reduced : fine));
+    vi.stubGlobal('matchMedia', (query: string) =>
+      query.includes('reduced') ? reduced : query.includes('color-scheme') ? scheme : fine,
+    );
+    vi.stubGlobal('MutationObserver', FakeMutation);
     vi.stubGlobal('IntersectionObserver', FakeObserver);
     vi.stubGlobal('ResizeObserver', FakeResize);
     vi.stubGlobal('devicePixelRatio', 2);
@@ -859,6 +905,7 @@ describe('startCast (M01, M02, M04, M05, M07, M08, M09, P02, P03)', () => {
     expect(uniformCalls(gl, 'uniform3f', 'uHot')).toEqual([rgb('#f2b66b')]);
     expect(uniformCalls(gl, 'uniform3f', 'uGlow')).toEqual([rgb('#c97a2c')]);
     expect(uniformCalls(gl, 'uniform3f', 'uBase')).toEqual([rgb('#0b0806')]);
+    expect(uniformCalls(gl, 'uniform3f', 'uPage')).toEqual([rgb('#0b0806')]);
     expect(gl.bufferData).toHaveBeenCalledTimes(1);
   });
 
@@ -1196,6 +1243,66 @@ describe('startCast (M01, M02, M04, M05, M07, M08, M09, P02, P03)', () => {
     const [line, ramp] = uniformCalls(fake.gl, 'uniform2f', 'uLine').at(-1) as number[];
     expect(line).toBe(-1);
     expect(Number.isFinite(ramp)).toBe(true);
+  });
+
+  it('gives the program the strip of the bottom transition as a fraction of the height, and counts it in the move of the line (D127)', () => {
+    start();
+    expect(uniformCalls(fake.gl, 'uniform1f', 'uFade').at(-1)).toEqual([160 / 800]);
+    const placed = uniformCalls(fake.gl, 'uniform2f', 'uLine').length;
+    panel.style.setProperty('--fade', '80px');
+    FakeResize.all[0]!.callback();
+    expect(uniformCalls(fake.gl, 'uniform2f', 'uLine')).toHaveLength(placed + 1);
+    expect(uniformCalls(fake.gl, 'uniform1f', 'uFade').at(-1)).toEqual([80 / 800]);
+    panel.style.setProperty('--fade', 'none');
+    FakeResize.all[0]!.callback();
+    expect(uniformCalls(fake.gl, 'uniform1f', 'uFade').at(-1)).toEqual([0]);
+  });
+
+  it('reads the colours again and draws again when the theme attribute changes or the system scheme does (D127)', () => {
+    start();
+    expect(FakeMutation.all).toHaveLength(1);
+    expect(FakeMutation.all[0]!.observed).toEqual([
+      {
+        target: document.documentElement,
+        options: { attributes: true, attributeFilter: ['data-theme'] },
+      },
+    ]);
+    see(true);
+    flush(1000);
+    flush(1100);
+    paused = true;
+    flush(1200);
+    expect(frames.size).toBe(0);
+    const page = (hex: string) => panel.style.setProperty('--page', hex);
+    page('#f4efe6');
+    FakeMutation.all[0]!.callback();
+    expect(uniformCalls(fake.gl, 'uniform3f', 'uPage').at(-1)).toEqual(parseColour('#f4efe6'));
+    expect(frames.size).toBe(1);
+    flush(1300);
+    page('#101010');
+    scheme.set(true);
+    expect(uniformCalls(fake.gl, 'uniform3f', 'uPage').at(-1)).toEqual(parseColour('#101010'));
+    expect(frames.size).toBe(1);
+  });
+
+  it('keeps the old colours where the colours cannot be read again (D127)', () => {
+    start();
+    panel.style.setProperty('--page', 'rebeccapurple');
+    const calls = uniformCalls(fake.gl, 'uniform3f', 'uPage').length;
+    FakeMutation.all[0]!.callback();
+    expect(uniformCalls(fake.gl, 'uniform3f', 'uPage')).toHaveLength(calls);
+    expect(frames.size).toBe(0);
+  });
+
+  it('lets go of the theme observer and the scheme query on stop, and shows the CSS lights where no attribute can be watched (D127)', () => {
+    const { stop } = start();
+    expect(scheme.listeners.size).toBe(1);
+    stop();
+    expect(FakeMutation.all[0]!.disconnected).toBe(true);
+    expect(scheme.listeners.size).toBe(0);
+    vi.stubGlobal('MutationObserver', undefined);
+    start();
+    expect(panel.classList.contains('has-gl')).toBe(false);
   });
 
   it('shows the CSS lights when the context is lost, and builds the program again when it is restored (M08)', () => {

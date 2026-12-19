@@ -429,7 +429,7 @@ describe('home light (US3.3)', () => {
     lose = vi.fn();
     sheet = document.createElement('style');
     sheet.textContent =
-      '.cast { --cast-deep: #6b2d12; --cast-mid: #b0651f; --cast-vein: #f2b66b; --cast-light: #c97a2c; --cast-ink: #0b0806; }';
+      '.cast { --cast-deep: #6b2d12; --cast-mid: #b0651f; --cast-vein: #f2b66b; --cast-light: #c97a2c; --cast-ink: #0b0806; --page: #0b0806; }';
     document.head.append(sheet);
     const context = new Proxy(
       { drawArrays: draws, getExtension: () => ({ loseContext: lose }) },

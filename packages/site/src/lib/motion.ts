@@ -7,6 +7,9 @@ const reducedQuery = '(prefers-reduced-motion: reduce)';
 
 const finePointerQuery = '(pointer: fine)';
 
+/** The light colour scheme of the system, which the page follows where the theme is not set by hand. */
+const lightSchemeQuery = '(prefers-color-scheme: light)';
+
 /** The share of the fan under which its cards still lie on each other, so that a covered card is not a target. */
 const stackedBelow = 0.7;
 
@@ -419,8 +422,11 @@ void main() { gl_Position = vec4(p, 0.0, 1.0); }`;
  * The fragment shader of the cast panel: the molten band, its vein, the soft light under the pointer and a grain,
  * composed over the base colour, with the luminance capped above the line of `uLine` so that the text there keeps
  * 4.5:1 (A01, PL5). The constants are those of `cast.js` at `827b5a9`; the reaction of the band to the pointer is the
- * upper bound of M02. The colours are uniforms, read from the cast tokens once. The picture is opaque: the shader
- * draws the base colour itself, so no engine composites a colour above its alpha.
+ * upper bound of M02. The colours are uniforms, read from the cast tokens when the panel starts and again when the theme changes (D127). The picture is opaque: the shader
+ * draws the base colour itself, so no engine composites a colour above its alpha. Last, across the bottom strip of
+ * `uFade` (a fraction of the height), the picture dissolves into the page colour `uPage` along a living, molten edge:
+ * a slow noise and a little dither move the edge, and both vanish at the two ends of the strip, so that the bottom row
+ * is exactly the page and the picture above the strip is untouched (D127).
  */
 export const castFragment = `#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
@@ -428,8 +434,8 @@ precision highp float;
 #error the cast needs highp, the CSS lights stay
 #endif
 uniform float uTime; uniform vec2 uRes; uniform vec2 uMouse; uniform float uHover; uniform vec2 uVel;
-uniform vec2 uLine;
-uniform vec3 uDeep; uniform vec3 uMid; uniform vec3 uHot; uniform vec3 uGlow; uniform vec3 uBase;
+uniform vec2 uLine; uniform float uFade;
+uniform vec3 uDeep; uniform vec3 uMid; uniform vec3 uHot; uniform vec3 uGlow; uniform vec3 uBase; uniform vec3 uPage;
 
 vec3 perm(vec3 x) { return mod(((x * 34.0) + 1.0) * x, 289.0); }
 float snoise(vec2 v) {
@@ -478,6 +484,15 @@ void main() {
   float lum = dot(lin, vec3(0.2126, 0.7152, 0.0722));
   float cap = mix(1.0, 0.0793, smoothstep(uLine.x - uLine.y, uLine.x, uv.y));
   lin *= min(1.0, cap / max(lum, 0.00001));
+
+  float y = clamp(uv.y / max(uFade, 0.0001), 0.0, 1.0);
+  vec2 s = gl_FragCoord.xy / max(uFade * uRes.y, 1.0);
+  float wave = snoise(vec2(s.x * 0.22 + t * 0.04, t * 0.06)) * 0.2
+             + snoise(vec2(s.x * 0.7 - t * 0.06, s.y * 0.6 - t * 0.12)) * 0.06;
+  float bell = 4.0 * y * (1.0 - y);
+  float hash = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
+  float d = smoothstep(0.0, 1.0, clamp(y + wave * bell + (hash - 0.5) * 0.05 * bell, 0.0, 1.0));
+  lin = mix(toLin(uPage), lin, d);
   gl_FragColor = vec4(toSrgb(lin), 1.0);
 }`;
 
@@ -488,6 +503,7 @@ const castTokens = [
   ['uHot', '--cast-vein'],
   ['uGlow', '--cast-light'],
   ['uBase', '--cast-ink'],
+  ['uPage', '--page'],
 ] as const;
 
 /** The uniforms of the program, looked up once after it links. */
@@ -498,18 +514,20 @@ const castUniforms = [
   'uHover',
   'uVel',
   'uLine',
+  'uFade',
   'uDeep',
   'uMid',
   'uHot',
   'uGlow',
   'uBase',
+  'uPage',
 ] as const;
 
 /** The name of a uniform of the program. */
 type CastUniform = (typeof castUniforms)[number];
 
 /**
- * Reads the colours of the cast tokens, once.
+ * Reads the colours of the cast tokens: when the panel starts, and again when the theme changes (D127).
  *
  * @param panel - The cast panel, whose stylesheet holds the tokens.
  * @returns Each uniform with its colour, or `undefined` where a token is missing or is not a six digit hex colour.
@@ -525,7 +543,7 @@ const readColours = (panel: HTMLElement) => {
 /**
  * Draws the light of the cast panel with a WebGL program on the canvas behind its content (M01 to M05, M07 to M09).
  *
- * The program is built once, with the colours read from the cast tokens. While the panel is in the window and the tab
+ * The program is built once, with the colours read from the cast tokens; the colours are read again when the theme changes, since the page colour follows it (D127). While the panel is in the window and the tab
  * is shown, a frame is asked for, the pointer is followed a little and the band moves on its noise. Under reduced
  * motion and when paused the band is one still frame with the light at rest; it is drawn again only when the panel
  * changes its size. Where WebGL, an observer or a token is missing, the context is refused, the program does not
@@ -553,13 +571,19 @@ export const startCast = (root: HTMLElement, isPaused: () => boolean) => {
       // Nothing was started.
     },
   };
-  if (typeof IntersectionObserver !== 'function' || typeof ResizeObserver !== 'function')
+  if (
+    typeof IntersectionObserver !== 'function' ||
+    typeof ResizeObserver !== 'function' ||
+    typeof MutationObserver !== 'function'
+  )
     return idle;
-  const colours = readColours(panel);
-  const gl = colours && openContext(canvas);
-  if (!colours || !gl) return idle;
+  const first = readColours(panel);
+  const gl = first && openContext(canvas);
+  if (!first || !gl) return idle;
+  let colours = first;
   const reduced = window.matchMedia(reducedQuery);
   const fine = window.matchMedia(finePointerQuery);
+  const scheme = window.matchMedia(lightSchemeQuery);
   let uniforms = {} as Record<CastUniform, WebGLUniformLocation | null>;
   let pointer = castRest;
   let sample: { x: number; y: number; time: number } | undefined;
@@ -572,6 +596,7 @@ export const startCast = (root: HTMLElement, isPaused: () => boolean) => {
   let dirty = true;
   let stopped = false;
   let ceiling: Pair = [Number.NaN, Number.NaN];
+  let fade = Number.NaN;
 
   /**
    * Compiles one shader.
@@ -588,6 +613,15 @@ export const startCast = (root: HTMLElement, isPaused: () => boolean) => {
     if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
     gl.deleteShader(shader);
     return null;
+  };
+
+  /**
+   * Gives the colours read from the tokens to the program.
+   */
+  const setColours = () => {
+    colours.forEach(([uniform, [red, green, blue]]) =>
+      gl.uniform3f(uniforms[uniform], red, green, blue),
+    );
   };
 
   /**
@@ -623,9 +657,7 @@ export const startCast = (root: HTMLElement, isPaused: () => boolean) => {
     uniforms = Object.fromEntries(
       castUniforms.map((name) => [name, gl.getUniformLocation(program, name)]),
     ) as typeof uniforms;
-    colours.forEach(([uniform, [red, green, blue]]) =>
-      gl.uniform3f(uniforms[uniform], red, green, blue),
-    );
+    setColours();
     return true;
   };
 
@@ -673,8 +705,11 @@ export const startCast = (root: HTMLElement, isPaused: () => boolean) => {
         (copy.getBoundingClientRect().bottom - panel.getBoundingClientRect().top + castMargin) /
           height
       : -1;
-    const moved = line !== ceiling[0] || castRamp / height !== ceiling[1];
+    const strip = parseFloat(getComputedStyle(panel).getPropertyValue('--fade'));
+    const share = Number.isFinite(strip) ? strip / height : 0;
+    const moved = line !== ceiling[0] || castRamp / height !== ceiling[1] || share !== fade;
     ceiling = [line, castRamp / height];
+    fade = share;
     return moved;
   };
 
@@ -685,6 +720,7 @@ export const startCast = (root: HTMLElement, isPaused: () => boolean) => {
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(uniforms.uRes, canvas.width, canvas.height);
     gl.uniform2f(uniforms.uLine, ceiling[0], ceiling[1]);
+    gl.uniform1f(uniforms.uFade, fade);
     dirty = true;
     kick();
   };
@@ -824,6 +860,19 @@ export const startCast = (root: HTMLElement, isPaused: () => boolean) => {
   };
 
   /**
+   * Reads the colours again when the theme changes, since the page colour follows it, and draws the frame again. A
+   * colour that cannot be read leaves the old ones.
+   */
+  const onTheme = () => {
+    const next = readColours(panel);
+    if (!next) return;
+    colours = next;
+    setColours();
+    dirty = true;
+    kick();
+  };
+
+  /**
    * Follows what the window and the tab show.
    *
    * @param entries - What the observer saw.
@@ -846,6 +895,9 @@ export const startCast = (root: HTMLElement, isPaused: () => boolean) => {
   panel.addEventListener('pointerleave', onLeave);
   document.addEventListener('visibilitychange', sync);
   reduced.addEventListener('change', refresh);
+  scheme.addEventListener('change', onTheme);
+  const themed = new MutationObserver(onTheme);
+  themed.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   seen.observe(panel);
   resized.observe(panel);
   const copy = panel.querySelector('.cast-copy');
@@ -866,12 +918,14 @@ export const startCast = (root: HTMLElement, isPaused: () => boolean) => {
       raf = 0;
       seen.disconnect();
       resized.disconnect();
+      themed.disconnect();
       canvas.removeEventListener('webglcontextlost', onLost);
       canvas.removeEventListener('webglcontextrestored', onRestored);
       panel.removeEventListener('pointermove', onMove);
       panel.removeEventListener('pointerleave', onLeave);
       document.removeEventListener('visibilitychange', sync);
       reduced.removeEventListener('change', refresh);
+      scheme.removeEventListener('change', onTheme);
       panel.classList.remove('has-gl');
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     },

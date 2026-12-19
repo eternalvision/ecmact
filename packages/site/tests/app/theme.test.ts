@@ -873,6 +873,7 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     expect(veil).toContain('pointer-events: none');
     expect(veil).toMatch(/linear-gradient\( to bottom, transparent,/);
     expect(veil).toMatch(/, var\(--page\) \)/);
+    expect(body('.cast.has-gl::after').replace(/\s+/g, ' ')).toContain('display: none');
     expect(body('.pause')).toContain('bottom: calc(var(--fade) + 12px)');
     // `--ink` is the dark inside the scope of the panel, so the page colour is read at the root, where it is the theme's.
     expect(body(':root')).toContain('--page: var(--ink)');
