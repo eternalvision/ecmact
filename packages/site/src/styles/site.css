@@ -63,6 +63,7 @@
   --bronze-hot: #c6ad88;
   --bronze-hover: #c6ad88;
   --hot-text: #c6ad88;
+  --wordmark: #c6ad88;
   --unlit: 0.38;
   --focus: #c6ad88;
   --on-bronze: #1a120a;
@@ -102,6 +103,7 @@
     --bronze-hot: #a98f6c;
     --bronze-hover: #574833;
     --hot-text: #745f44;
+    --wordmark: #3a2e1f;
     --unlit: 0.47;
     --focus: #745f44;
     --on-bronze: #fff8ef;
@@ -141,6 +143,7 @@
   --bronze-hot: #a98f6c;
   --bronze-hover: #574833;
   --hot-text: #745f44;
+  --wordmark: #3a2e1f;
   --unlit: 0.47;
   --focus: #745f44;
   --on-bronze: #fff8ef;
@@ -281,7 +284,7 @@ pre code {
   display: inline-flex;
   align-items: center;
   margin-right: auto;
-  color: var(--text);
+  color: var(--wordmark);
 }
 
 .logo-art {
@@ -290,9 +293,53 @@ pre code {
   width: auto;
 }
 
-/* The mark is bronze, the wordmark takes the text color (R01). */
+/* The mark is bronze, the wordmark takes its own color (R01). */
 .logo-mark {
-  fill: var(--bronze);
+  fill: var(--hot-text);
+}
+
+.logo-mark .logo-node[data-pulse='0'] {
+  fill: none;
+  stroke: var(--hot-text);
+}
+
+/* The three nodes pulse in turn while the logo is hovered or focused, and never with reduced motion. */
+@keyframes pulse {
+  0%,
+  60% {
+    opacity: 0.35;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo:focus-visible .logo-node {
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  .logo:focus-visible .logo-node[data-pulse='1'] {
+    animation-delay: 0.3s;
+  }
+  .logo:focus-visible .logo-node[data-pulse='2'] {
+    animation-delay: 0.6s;
+  }
+}
+
+/* Hover counts only where the pointer really hovers, so that a touch does not leave the pulse running. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .logo:hover .logo-node {
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  .logo:hover .logo-node[data-pulse='1'] {
+    animation-delay: 0.3s;
+  }
+  .logo:hover .logo-node[data-pulse='2'] {
+    animation-delay: 0.6s;
+  }
 }
 
 .nav {
