@@ -238,7 +238,7 @@ describe('stylesheet themes', () => {
     ) as Record<string, string>;
   };
 
-  const darkSelector = ':root, .code, .cast';
+  const darkSelector = ":root, .code, .cast, .site-header[data-home='true']";
   const lightSystemSelector = ":root:not([data-theme='dark'])";
   const lightSelector = ":root[data-theme='light']";
 
@@ -292,6 +292,15 @@ describe('stylesheet themes', () => {
     '--tok-tag',
     '--tok-attribute',
     '--tok-punctuation',
+    '--cast-ink',
+    '--cast-text',
+    '--cast-muted',
+    '--cast-deep',
+    '--cast-mid',
+    '--cast-vein',
+    '--cast-light',
+    '--cast-glow',
+    '--cast-ring',
   ];
 
   it('is dark by default and light under the system preference until a theme is chosen', () => {
@@ -350,7 +359,8 @@ describe('stylesheet themes', () => {
 
   it('uses only declared tokens', () => {
     const used = new Set([...stylesheet.matchAll(/var\((--[\w-]+)/g)].map((match) => match[1]));
-    const others = new Set(['--font', '--mono', '--radius', '--header']);
+    // `--i` is the place of a card in the fan, set by the page on the card itself.
+    const others = new Set(['--font', '--mono', '--radius', '--header', '--i']);
     used.forEach((name) => {
       expect(names.includes(name!) || others.has(name!), name).toBe(true);
     });
@@ -367,9 +377,14 @@ describe('stylesheet themes', () => {
     );
   });
 
-  it('gives the code card and the cast panel the dark set under both themes (A07)', () => {
+  it('gives the code card, the cast panel and the bar over it the dark set under both themes (A07)', () => {
     const rule = rules().find((candidate) => candidate.selector === darkSelector)!;
-    expect(rule.selector.split(', ')).toEqual([':root', '.code', '.cast']);
+    expect(rule.selector.split(', ')).toEqual([
+      ':root',
+      '.code',
+      '.cast',
+      ".site-header[data-home='true']",
+    ]);
     expect(rule.body).toContain('color-scheme: dark;');
     names.forEach((name) => expect(rule.body, name).toContain(`${name}:`));
     // No other rule declares a token, so nothing can reach the scopes from outside the three blocks.
@@ -464,6 +479,39 @@ describe('stylesheet themes', () => {
     Object.entries(table).forEach(([name, [d, l]]) => {
       expect(dark[name], `${name} dark`).toBe(d);
       expect(light[name], `${name} light`).toBe(l);
+    });
+  });
+
+  it('holds the cast tokens of section 7.1, the same in both themes', () => {
+    const { dark, light } = themes();
+    const cast = {
+      '--cast-ink': '#0b0806',
+      '--cast-text': '#f4ebde',
+      '--cast-muted': '#d8c9b4',
+      '--cast-deep': '#6b2d12',
+      '--cast-mid': '#b0651f',
+      '--cast-vein': '#f2b66b',
+      '--cast-light': '#c97a2c',
+      '--cast-glow': '#ffcf8a',
+      '--cast-ring': '#fff6e6',
+    };
+    expect(dark).toMatchObject(cast);
+    expect(light).toMatchObject(cast);
+  });
+
+  it('keeps the text of the cast panel at 4.5:1 on its base, and the two tones of the ring at 3:1 (A01, A02)', () => {
+    const { dark } = themes();
+    ['--cast-text', '--cast-muted'].forEach((ink) =>
+      expect(contrast(dark[ink]!, dark['--cast-ink']!), ink).toBeGreaterThanOrEqual(4.5),
+    );
+    expect(contrast(dark['--cast-ring']!, dark['--cast-ink']!)).toBeGreaterThanOrEqual(3);
+    // The inner tone has 3:1 against every light the panel draws; the outer tone is the base itself.
+    ['--cast-deep', '--cast-mid', '--cast-vein', '--cast-glow'].forEach((light) => {
+      const ratio = Math.max(
+        contrast(dark['--cast-ring']!, dark[light]!),
+        contrast(dark['--cast-ink']!, dark[light]!),
+      );
+      expect(ratio, light).toBeGreaterThanOrEqual(3);
     });
   });
 
@@ -726,5 +774,66 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     const footer = body('.site-footer');
     expect(footer).toContain('background: var(--panel)');
     expect(footer).toContain('border-top: 1px solid var(--line)');
+  });
+
+  it('lays the bar over the top of the cast panel on the home page, and keeps its place in the document (C01)', () => {
+    const header = body(".site-header[data-home='true']");
+    expect(header).toContain('position: absolute');
+    expect(header).toContain('background: transparent');
+    expect(body(".site-header[data-home='true'] .bar")).toContain('background: color-mix(');
+  });
+
+  it('keeps the lights of the cast panel under the text, hidden to the pointer, and fades them out above the code card (A01, M08)', () => {
+    const melt = body('.melt');
+    expect(melt).toContain('z-index: -1');
+    expect(melt).toContain('pointer-events: none');
+    expect(melt).toMatch(/mask-image: linear-gradient\(\s*to top,\s*var\(--cast-ink\) 0%,/);
+    expect(sheetText).not.toMatch(/\.melt[^{]*\{[^}]*animation/);
+    const cast = body('.cast');
+    expect(cast).toContain('border-radius: 28px');
+    expect(cast).toContain('background: var(--cast-ink)');
+    expect(cast).toContain('isolation: isolate');
+  });
+
+  it('marks the focus on the cast panel and on the bar over it with the two tones of the ring (A02)', () => {
+    expect(sheetText).toContain('outline: 2px solid var(--cast-ring)');
+    expect(sheetText).toMatch(
+      /\.cast :focus-visible,\s*\.site-header\[data-home='true'\] :focus-visible \{[^}]*box-shadow: 0 0 0 5px var\(--cast-ink\)/,
+    );
+  });
+
+  it('tilts the code card on a wide screen and lays it flat below 860 px (H01, H09)', () => {
+    expect(body('.float')).toContain('transform: perspective(1200px) rotateX(14deg)');
+    const block = /@media \(max-width: 860px\) \{([\s\S]*?)\n\}\n/.exec(sheetText)?.[1] ?? '';
+    expect(block).toMatch(/\.float \{[^}]*transform: none;/);
+  });
+
+  it('opens the fan from the middle card on a wide screen and lays it as a snap row below 860 px (H05, H09)', () => {
+    expect(body('.cd')).toContain(
+      'transform: rotate(calc(var(--i) * 7deg)) translateX(calc(var(--i) * min(128px, 11vw)))',
+    );
+    expect(body('.fan')).toContain('overflow-x: clip');
+    const block = /@media \(max-width: 860px\) \{([\s\S]*?)\n\}\n/.exec(sheetText)?.[1] ?? '';
+    expect(block).toMatch(/\.cards \{[^}]*overflow-x: auto;[^}]*scroll-snap-type: x mandatory;/);
+    expect(block).toMatch(/\.cd \{[^}]*position: static;[^}]*transform: none;/);
+  });
+
+  it('draws the marked words of the reveal with the hot token, and leaves no rule of a dropped block (H12)', () => {
+    expect(body('.reveal .hot')).toContain('color: var(--hot-text)');
+    [
+      '.hero',
+      '.flow',
+      '.facts',
+      '.card-icon',
+      '.uses',
+      '.split',
+      '.ticks',
+      '.preview',
+      '.starter',
+    ].forEach((selector) =>
+      expect(sheetText, selector).not.toMatch(
+        new RegExp(`${selector.replace('.', '\\.')}(?![\\w-])`),
+      ),
+    );
   });
 });
