@@ -8,6 +8,8 @@ Size of the row "a router app" (min / gzip kB): 19.23 / 7.72 at the start of 3.2
 
 A macOS webkit job is often not acquired (15 minutes, D83): `gh run rerun <run> --failed` until it passes, then merge.
 
+US4.8 (#211, D122): the gallery has the 22 widgets, the note of N08 and the policy blocks; the bundle is 52.59 kB gzip (limit 80, D115), record `measure/us4.8-record.md`.
+
 Questions for the owner (not done): (1) a fragment `#//host` or `#/\host` in the `hash` mode becomes the path `//host`, and `navigate(router.location.value.path)` then leaves the page (open redirect; the `browser` mode has the same shape with `http://host//evil`); the fix changes H04 (treat a fragment that starts with `//` or `/\` as "not a route"); recommended: do it as a small fix before 3.2.0. (2) `routing.ts:93` still says "Only history mode is supported"; US4.2 replaces it.
 
 Found by the reviews, not done (each needs an issue proposal): a mid-chain outlet that steps aside keeps frozen `load` data when a lazy layout above returns the same node and two layouts share a route object (`src/router/router.ts`); a component removed during its own `mounted` never disposes its owner (`src/core/component.ts`, older than 3.2); an outlet effect whose first run threw stays subscribed after the outlet is removed (older than 3.2); `memory` after an overtaken asynchronous traversal skips an entry on the next `back()` (D97, pinned by a test).

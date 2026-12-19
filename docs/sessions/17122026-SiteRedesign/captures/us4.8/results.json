@@ -1,0 +1,167 @@
+{
+  "hscroll": {
+    "gallery-light-1280": 0,
+    "cafe-light-1280": 0,
+    "terminal-light-1280": 0,
+    "zine-light-1280": 0,
+    "kids-light-1280": 0,
+    "newsroom-light-1280": 0,
+    "portfolio-light-1280": 0,
+    "travel-light-1280": 0,
+    "gallery-light-360": 0,
+    "cafe-light-360": 0,
+    "terminal-light-360": 0,
+    "zine-light-360": 0,
+    "kids-light-360": 0,
+    "newsroom-light-360": 0,
+    "portfolio-light-360": 0,
+    "travel-light-360": 0,
+    "gallery-dark-1280": 0,
+    "cafe-dark-1280": 0,
+    "terminal-dark-1280": 0,
+    "zine-dark-1280": 0,
+    "kids-dark-1280": 0,
+    "newsroom-dark-1280": 0,
+    "portfolio-dark-1280": 0,
+    "travel-dark-1280": 0,
+    "gallery-dark-360": 0,
+    "cafe-dark-360": 0,
+    "terminal-dark-360": 0,
+    "zine-dark-360": 0,
+    "kids-dark-360": 0,
+    "newsroom-dark-360": 0,
+    "portfolio-dark-360": 0,
+    "travel-dark-360": 0
+  },
+  "policy": {
+    "newsroom": {
+      "market-chart": {
+        "network": true,
+        "unavailable": true,
+        "rendered": true,
+        "text": "1W1M3MLow $95,424High $96,942Coinbase ExchangeSample dataLive data is unavailableTry again"
+      },
+      "sky-feed": {
+        "network": true,
+        "unavailable": true,
+        "rendered": true,
+        "text": "st picture until the feed answers.Sample1 of 1Sample dataLive data is unavailableTry again"
+      },
+      "mail-slip": {
+        "network": false,
+        "unavailable": false,
+        "rendered": true,
+        "text": "week in one letter, before the kettle boils.Send me the letterDemo only. No email is sent."
+      },
+      "news-wire": {
+        "network": false,
+        "unavailable": false,
+        "rendered": true,
+        "text": "ageSample note: corrections now sit under each story.OctWeekend supplementAll desk changes"
+      },
+      "blog-roll": {
+        "network": false,
+        "unavailable": false,
+        "rendered": true,
+        "text": "ine changed at midnight3 min read10NovA week inside the print shop8 min readAll blog posts"
+      }
+    },
+    "newsroom-other-origins": [],
+    "portfolio": {
+      "code-sheet": {
+        "network": false,
+        "unavailable": false,
+        "rendered": true,
+        "text": " so far: ${visits.value}, and counting every single one of them.`; TypeScript, 6 linesCopy"
+      },
+      "name-badge": {
+        "network": false,
+        "unavailable": false,
+        "rendered": true,
+        "text": "sk me aboutDesign systemsMotionAccessibilityMakes small, careful interfaces. Sample badge."
+      },
+      "link-tree": {
+        "network": false,
+        "unavailable": false,
+        "rendered": true,
+        "text": "tudio, elsewhereFour places to follow along.CodeWorkMusicKitsEach link opens in a new tab."
+      },
+      "project-card": {
+        "network": false,
+        "unavailable": false,
+        "rendered": true,
+        "text": "plain TypeScript and native Web Components.TypeScriptSignalsMIT licenceExplore the project"
+      },
+      "now-playing": {
+        "network": true,
+        "unavailable": false,
+        "rendered": true,
+        "text": "Now playingPlayer from SpotifyNot playing"
+      }
+    },
+    "portfolio-other-origins": [],
+    "travel": {
+      "weather-strip": {
+        "network": false,
+        "unavailable": false,
+        "rendered": true,
+        "text": "eels like -1°High 4°, low -1°Today2°Thu4°Fri1°Sat-2°Sun3°Sample forecast, not live weather"
+      },
+      "rate-swap": {
+        "network": false,
+        "unavailable": false,
+        "rendered": true,
+        "text": "You send€EURThey get3,645.00KčCZK1 EUR is 24.30 CZK, a sample rate"
+      },
+      "pin-pad": {
+        "network": false,
+        "unavailable": false,
+        "rendered": true,
+        "text": "Locker code0 of 41234567890Demo only. Nothing is stored."
+      },
+      "film-strip": {
+        "network": true,
+        "unavailable": true,
+        "rendered": true,
+        "text": "of 0:05Sample poster. The clip loads when you press Play.Live data is unavailableTry again"
+      }
+    },
+    "travel-other-origins": []
+  },
+  "origins": {
+    "light-1280": [
+      "http://localhost:4803",
+      "https://api.exchange.coinbase.com",
+      "https://cdn.bsky.app",
+      "https://public.api.bsky.app",
+      "https://spotify-widget.eternalvision.cc"
+    ],
+    "light-360": [
+      "http://localhost:4803",
+      "https://api.exchange.coinbase.com",
+      "https://cdn.bsky.app",
+      "https://public.api.bsky.app",
+      "https://spotify-widget.eternalvision.cc"
+    ],
+    "dark-1280": [
+      "http://localhost:4803",
+      "https://api.exchange.coinbase.com",
+      "https://cdn.bsky.app",
+      "https://public.api.bsky.app",
+      "https://spotify-widget.eternalvision.cc"
+    ],
+    "dark-360": [
+      "http://localhost:4803",
+      "https://api.exchange.coinbase.com",
+      "https://cdn.bsky.app",
+      "https://public.api.bsky.app",
+      "https://spotify-widget.eternalvision.cc"
+    ]
+  },
+  "errors": {
+    "light-1280": [],
+    "light-360": [],
+    "dark-1280": [],
+    "dark-360": []
+  }
+}

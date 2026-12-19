@@ -174,7 +174,18 @@ Taken by the session on the autonomy rule; the owner may reverse any of them.
 
 Owner decision (AC-06, option c). Chromium and WebKit fire `load` for a refused or CSP-blocked frame, so `load` cannot tell a working player from a blocked one, and a handshake would change the player (D110). `now-playing` therefore never writes "Live": after `load` the header says "Player from Spotify", the "Sample" flag goes, and its own "Not playing" panel stays in the DOM under the frame. A blocked frame in Chromium may still paint its error page over the panel; the 8 s limit still gives "unavailable" where the browser fires nothing (Firefox). The live capture of the owner's playing track stays.
 
-## D122 (2026-12-19) US3.2: the scroll motion of the home page (#202)
+## D122 (2026-12-19) US4.8: the gallery is complete, the bundle is measured (#211)
+
+The gallery shows the twenty-two widgets on seven host pages, with the note of N08 under the lead and, in the reference of each network widget, the directives a host policy must allow. The bundle of the twenty-two is 52.59 kB gzip by `npm run size` (limit of D115: 80); the owner's limit holds, so the story did not stop. Decisions inside the story that the owner may reverse:
+
+- (a) The directives live in `policies` of `widgets/net.ts`, next to the origins, not in `widgets/api.ts` as the plan says: `api.ts` is the feed loader of `feed-lamp`, and N01 wants the addresses in one file. `content/widgets.ts` reads them into `network` of the four rows, and the page draws a `.policy` block (the directives as code, then what the widget shows without them) in their reference.
+- (b) `film-strip` needs `media-src blob:` as well as `connect-src`, because the film is fetched and played from a blob address (PL21, US4.7).
+- (c) What `now-playing` shows under a policy that forbids its frame is written as it is (D121): Chromium and WebKit fire `load` for the refused frame, so the widget keeps its own "Not playing" panel and the browser may paint its error page over it. AC-04 asks for the unavailable line there; it holds for the other three and for `now-playing` where `load` never fires (the 8 s limit).
+- (d) The sentences about the policy in the descriptions of `market-chart` and `sky-feed` (with raw backticks, which the cell does not render) are removed; the policy block says them once.
+- (e) The browser evidence of AC-05 is `build/us4.8.mjs` (sideways scroll of the gallery and the seven pages in both themes at 1280 and 360, the request lists, the policy test), not `hosts.mjs` of the first redesign, which names four pages; the focus and contrast checks of V09 for the new pages are the ones of the widget stories (US4.2 to US4.7).
+- (f) The row of `scripts/size.mjs` is "the one bundle of the 22 widgets of the site gallery". Not changed, as G10 says: the sentence "eight widgets into four unrelated sites" in `content/docs/widgets.ts`; it is stale and needs the owner's word to change.
+
+## D123 (2026-12-19) US3.2: the scroll motion of the home page (#202)
 
 Decided by the session inside the plan; the owner may reverse any of them.
 
@@ -187,3 +198,4 @@ Decided by the session inside the plan; the owner may reverse any of them.
 - The pause control stops the drift of the CSS lights (15, 19 and 23 s) by removing the animation; the scroll-driven words, fan and the one-time rise are the visitor's own motion and are not paused. The pointer reaction and the shader are US3.3. No fan card "breathes": M09 names it as a possibility, and nothing in the sheets draws it.
 - Trace by section 7.7 on the CSS lights, the pointer not moved (no band yet): at 360 px with the CPU slowed four times, no long task, the 95th percentile of the frame interval 16.7 ms, no frame over 20 ms, the layout shift 0.018; at 1280 px the same with a shift of 0.011. All inside D115. Headless Chromium paces frames at 60 Hz, so the frame numbers are a floor; the traces with the shader are US3.3's.
 - Review by `sdd-reviewer` (Opus 5.5), fixes taken in: a press on the top card of a stacked fan no longer opens the fan from under the pointer (focus that comes from a press is ignored, so the click reaches the link in Chromium and Firefox); the fan counts as stacked only below an open share of 0.7, where the centres stop covering each other; one frame per burst also when a focus comes between two scrolls. The exact end point of the Russian reveal is 0.8585 (`((12/13)+0.15)/1.25`); "0.858" in the plan and the specification is that number cut down. The stacked state is the attribute `data-stacked` on the cards, beside the class and the custom property that P02 names, because it is a state of the page and not a style.
+  ||||||| e80a241

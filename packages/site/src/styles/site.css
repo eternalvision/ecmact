@@ -1884,6 +1884,53 @@ body:has(.starter-dialog[open]) {
   white-space: nowrap;
 }
 
+/* The note about the four widgets that contact a service (N08), and the policy of each in its reference. */
+.privacy {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 1.8rem;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--patina) 50%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--patina) 10%, transparent);
+  font-size: 0.875rem;
+}
+
+.privacy p,
+.privacy ul {
+  margin: 0;
+}
+
+.privacy ul {
+  display: grid;
+  gap: 0.25rem;
+  padding-left: 1.1rem;
+}
+
+.privacy b {
+  color: var(--patina);
+}
+
+.policy {
+  display: grid;
+  gap: 0.4rem;
+  padding: 10px 14px;
+  border-left: 3px solid var(--patina);
+  background: color-mix(in srgb, var(--patina) 8%, transparent);
+  border-radius: 0 10px 10px 0;
+  font-size: 0.875rem;
+}
+
+.policy p {
+  margin: 0;
+}
+
+.policy-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
+}
+
 /* A host page is a card: its head holds the title, the tags of its widgets and the pill, and the frame fills the rest (W10). */
 .host {
   margin: 0.6rem 0;

@@ -27,4 +27,4 @@ CSS lights only; the pointer is not moved because the band is the shader of US3.
 
 ## Differences from the sheets
 
-See D122. Not drawn by the sheets and decided there: the unlit marked word, the card width following the step, the drawings as shapes with no text, no breathing card.
+See D123. Not drawn by the sheets and decided there: the unlit marked word, the card width following the step, the drawings as shapes with no text, no breathing card.

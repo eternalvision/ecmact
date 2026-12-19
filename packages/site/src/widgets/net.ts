@@ -17,6 +17,18 @@ export const origins = {
   film: 'https://interactive-examples.mdn.mozilla.net',
 } as const;
 
+/**
+ * The directives that a host page with a Content Security Policy has to allow for each network widget, with their
+ * sources (N08). Without them the widget keeps its sample state. The film is fetched and then played from a `blob:`
+ * address, so it needs `media-src blob:` as well as `connect-src`.
+ */
+export const policies = {
+  'market-chart': { 'connect-src': [origins.market] },
+  'sky-feed': { 'connect-src': [origins.feed], 'img-src': [origins.pictures] },
+  'now-playing': { 'frame-src': [origins.player] },
+  'film-strip': { 'connect-src': [origins.film], 'media-src': ['blob:'] },
+} as const satisfies Record<string, Record<string, readonly string[]>>;
+
 /** How long a request may take, in milliseconds, before it is given up as a failure. */
 export const requestLimitMs = 8000;
 
