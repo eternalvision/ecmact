@@ -18,6 +18,9 @@ const tags = [
   'morse-key',
   'fret-map',
   'clue-box',
+  'weather-strip',
+  'code-sheet',
+  'mail-slip',
 ];
 
 /** The four widgets that may contact another origin, and so the only ones that may import `net.ts` (N01). */
@@ -48,6 +51,9 @@ describe('widgets content', () => {
       'morse-key',
       'fret-map',
       'clue-box',
+      'weather-strip',
+      'code-sheet',
+      'mail-slip',
     ]);
   });
 
@@ -94,6 +100,9 @@ describe('widgets content', () => {
       terminal: ['feed-lamp', 'fret-map', 'moon-dial', 'morse-key'],
       zine: ['clue-box', 'morse-key', 'print-quote', 'proof-clock'],
       kids: ['feed-lamp', 'fret-map', 'print-quote', 'row-counter'],
+      travel: ['weather-strip'],
+      portfolio: ['code-sheet'],
+      newsroom: ['mail-slip'],
     });
   });
 
@@ -178,6 +187,9 @@ describe('the looks of the widgets', () => {
         'morse-key': 'hold key',
         'fret-map': 'tap grid',
         'clue-box': 'letter cells',
+        'weather-strip': 'day strip',
+        'code-sheet': 'file tabs',
+        'mail-slip': 'inline form',
       },
     );
   });
@@ -201,7 +213,14 @@ describe('the looks of the widgets', () => {
       ),
       ...widgets.flatMap((widget) => (widget.style.palette.includes('dark') ? [widget.tag] : [])),
     ];
-    expect(dark.sort()).toEqual(['darkroom', 'feed-lamp', 'gels', 'moon-dial', 'morse-key']);
+    expect(dark.sort()).toEqual([
+      'code-sheet',
+      'darkroom',
+      'feed-lamp',
+      'gels',
+      'moon-dial',
+      'morse-key',
+    ]);
     const labels = monoLabels(sources);
     expect(overLimits(looks, dark, labels)).toEqual([]);
     expect(labels).toEqual([]);

@@ -130,35 +130,20 @@ export interface Messages {
     heroTitle: string;
     lead: string;
     start: string;
-    live: string;
-    widgetGuide: string;
+    installName: string;
+    cardNote: string;
     exampleLabel: string;
     exampleResult: string;
     exampleSample: string;
-    starterTitle: string;
-    starterNote: string;
-    installName: string;
-    flowLabel: string;
-    flow: [string, string][];
-    badgesLabel: string;
-    factsLabel: string;
-    facts: [string, string][];
-    featuresTitle: string;
-    featuresLead: string;
-    liveTitle: string;
-    liveLead: string;
-    embedTitle: string;
-    embedText: string;
-    embedTicks: string[];
-    embedGallery: string;
-    embedForeign: string;
-    embedGuide: string;
-    wholeTitle: string;
-    wholeLead: string;
-    usesTitle: string;
+    reveal: string;
+    revealHot: string[];
+    fanTitle: string;
+    fanLine: string;
+    fanLabel: string;
     closingTitle: string;
     guide: string;
     tryStarter: string;
+    badgesLabel: string;
   };
   /** The title and the description of the pages that are not documentation. */
   meta: {
@@ -309,6 +294,18 @@ const en: Messages = {
         title: "A children's museum: sky blue and sunshine",
         text: 'A row counter, a fretboard map, a status lamp and a print quote on a page of big rounded shapes that paints every span and div with !important.',
       },
+      travel: {
+        title: 'A travel desk: ocean and sand',
+        text: 'A weather strip on a page that sets its own type and colors and restyles every button and span with !important.',
+      },
+      portfolio: {
+        title: 'A portfolio: black and lime',
+        text: 'A code sheet on a page of black and lime that sets its own type on every element with !important.',
+      },
+      newsroom: {
+        title: 'A newsroom: newsprint grey',
+        text: 'A newsletter slip on a page of newsprint that restyles every input and button with !important.',
+      },
     },
     embedTitle: 'What every host page does',
     embedCaption: 'any page',
@@ -342,6 +339,12 @@ const en: Messages = {
         'A guitar fretboard that marks the notes of a key and a scale, with the root in another color, key chips and a list of scales.',
       'clue-box':
         'One crossword clue with a cell for each letter: type, move with the arrows, check without being told the answer, or reveal it.',
+      'weather-strip':
+        'A frosted pane over a dawn sky: three cities, a strip of five days and a thin numeral. The forecast is a made-up sample, and the widget says so.',
+      'code-sheet':
+        'Files as a stack of index sheets with a tab each, the open one in front. The code is shown as text, a long line scrolls inside the sheet and a button copies it.',
+      'mail-slip':
+        'A newsletter slip on an envelope whose flap folds open and shut. It checks the address and fires an event, but sends nothing: it is a demo.',
     },
     attributes: {
       'print-quote.currency':
@@ -383,6 +386,16 @@ const en: Messages = {
         'The text of the clue. The count of letters is added after it. A change clears the cells.',
       'clue-box.answer':
         'The answer: its letters only, in any script, up to eight; spaces, digits and marks are dropped. A value with no letter counts as `PEAR`. A change clears the cells.',
+      'weather-strip.city':
+        'The city: `Prague`, `Oslo` or `Lisbon`, in any case. An empty or unknown value counts as `Prague`. A change takes back the choice of the visitor.',
+      'weather-strip.units': '`c` for Celsius or `f` for Fahrenheit. Anything else counts as `c`.',
+      'code-sheet.files':
+        'The files as JSON, `[{"name":"main.ts","code":"..."}]`, at most three. The code is shown as text, never as markup. An empty or malformed value shows three sample files.',
+      'code-sheet.file':
+        'The name of the file to open first. A missing or unknown name opens the first file. A change takes back the choice of the visitor.',
+      'mail-slip.heading': 'The headline of the letter. An empty value counts as the default.',
+      'mail-slip.text': 'The line under the headline. An empty value counts as the default.',
+      'mail-slip.button': 'The words on the button. An empty value counts as `Subscribe`.',
     },
     events: {
       'print-quote.quote':
@@ -398,6 +411,12 @@ const en: Messages = {
         '`{ key, scale, tuning, notes }`, when the visitor chooses another key or scale.',
       'clue-box.solved':
         '`{ answer }`, when the typed word becomes the answer. Again only if it stops being right and becomes right again; Reveal does not fire it.',
+      'weather-strip.change': '`{ city, day, units }`, when the visitor chooses a city or a day.',
+      'code-sheet.change': '`{ file }`, when the visitor opens another file.',
+      'code-sheet.copy':
+        '`{ file }`, when the code of a file has been copied; not when the browser refuses.',
+      'mail-slip.subscribe':
+        '`{ email }`, when the visitor sends a valid address. Nothing is sent anywhere: the widget is a demo.',
     },
     properties: {
       'print-quote.--w-bg': 'The color of the ticket.',
@@ -447,6 +466,9 @@ const en: Messages = {
       'clue-box.--w-cell': 'The color of an empty or typed cell.',
       'clue-box.--w-wrong': 'A wrong letter: its text and its ring.',
       'clue-box.--w-font': 'The font family.',
+      'weather-strip.--w-font': 'The font family.',
+      'code-sheet.--w-font': 'The font family of the code and the tabs.',
+      'mail-slip.--w-font': 'The font family.',
     },
     themeTitle: 'Custom properties',
     themeLead:
@@ -522,57 +544,23 @@ const en: Messages = {
     },
   },
   home: {
-    heroTitle: 'Reactive UI on the DOM.',
-    lead: 'Build a page or embed a widget with typed elements, signals and Web Components.',
+    heroTitle: 'Reactive UI right on the DOM',
+    lead: "Typed elements, signals and Web Components in one small package. Build a page, or embed a widget in someone else's.",
     start: 'Get started',
-    live: 'See live examples',
-    widgetGuide: 'Build a widget',
+    installName: 'install command',
+    cardNote: 'runs in the page',
     exampleLabel: 'A runnable ECMact example',
     exampleResult: 'Result',
     exampleSample: 'Sample data: an illustrative $49 per hour.',
-    starterTitle: 'Run it in a starter',
-    starterNote:
-      "Paste the code into src/main.ts. The starter's index.html already has the mount target and loads that file:",
-    installName: 'install command',
-    flowLabel: 'How ECMact fits together',
-    flow: [
-      ['Build an element', '`tags` creates a real DOM node.'],
-      ['Give it state', 'A signal updates readers when its value changes.'],
-      ['Embed the result', 'Package a widget as a custom element for another page.'],
-    ],
-    badgesLabel: 'Project status',
-    factsLabel: 'Facts',
-    facts: [
-      ['0', 'runtime dependencies'],
-      ['100%', 'test coverage, every line'],
-      ['Shadow DOM', 'isolation for components and widgets'],
-      ['Typed', 'props, events and attributes per tag'],
-    ],
-    featuresTitle: 'What ECMact includes',
-    featuresLead:
-      'One package holds elements, signals, styled components, a router, a store and an HTTP client. All of it is typed and tested.',
-    liveTitle: 'See it run',
-    liveLead:
-      'Each demo is a running component, not a screenshot. Press the buttons, then read the code.',
-    embedTitle: 'Embedding in other sites',
-    embedText:
-      "ECMact targets interfaces that run inside someone else's page: a calculator on a partner site, a form in a CMS, a panel in a browser extension.",
-    embedTicks: [
-      'One IIFE script, no framework needed on the host page',
-      'Shadow DOM separates the widget styles from the page styles',
-      'Settings come in as attributes, results leave as DOM events',
-      'The page themes the widget with CSS custom properties',
-    ],
-    embedGallery: 'Open the widget gallery',
-    embedForeign: 'See it on a host page',
-    embedGuide: 'Read the guide',
-    wholeTitle: 'A whole app from one import',
-    wholeLead:
-      'The router, the store and the HTTP client come from ecmact and run on the same signals.',
-    usesTitle: 'What ECMact is for',
+    reveal: 'A signal changes. Only the text that reads it updates. Nothing else renders again.',
+    revealHot: ['Only', 'reads', 'Nothing'],
+    fanTitle: 'Widgets that keep their look on any page',
+    fanLine: 'Each one is a custom element with its own Shadow DOM.',
+    fanLabel: 'Widgets, each a link to its entry in the gallery',
     closingTitle: 'Start a project',
     guide: 'Read the guide',
     tryStarter: 'Try the starter',
+    badgesLabel: 'Project status',
   },
   meta: {
     tagline: 'Widgets for any website, in plain TypeScript',
@@ -727,6 +715,18 @@ const ru: Messages = {
         title: 'Детский музей: небесно-голубой и солнечный',
         text: 'Счётчик рядов, карта грифа, лампа состояния и расчёт тиража на странице из больших округлых форм, где каждый span и div красится через !important.',
       },
+      travel: {
+        title: 'Туристическое бюро: океан и песок',
+        text: 'Полоса погоды на странице, у которой свои шрифт и цвета и которая через !important перекрашивает каждую кнопку и span.',
+      },
+      portfolio: {
+        title: 'Портфолио: чёрный и лайм',
+        text: 'Лист с кодом на чёрно-лаймовой странице, которая через !important задаёт свой шрифт каждому элементу.',
+      },
+      newsroom: {
+        title: 'Редакция: газетная бумага',
+        text: 'Бланк подписки на странице из газетной бумаги, которая через !important перекрашивает каждое поле и кнопку.',
+      },
     },
     embedTitle: 'Что делает каждая страница-хост',
     embedCaption: 'любая страница',
@@ -757,6 +757,12 @@ const ru: Messages = {
         'Гриф гитары с нотами выбранной тональности и гаммы. Тоника выделена другим цветом, есть плашки тональностей и список гамм.',
       'clue-box':
         'Одна подсказка кроссворда с клеткой на каждую букву. Буквы набирают, между клетками переходят стрелками, ответ проверяют, не узнавая его, или открывают.',
+      'weather-strip':
+        'Матовая панель на фоне рассвета: три города, полоса из пяти дней и тонкая цифра. Прогноз выдуманный, и виджет об этом говорит.',
+      'code-sheet':
+        'Файлы стопкой листов-карточек, у каждого своя вкладка, открытый лежит сверху. Код показывается как текст, длинная строка прокручивается внутри листа, а кнопка копирует код.',
+      'mail-slip':
+        'Бланк подписки на конверте, клапан которого открывается и закрывается. Он проверяет адрес и посылает событие, но ничего не отправляет: это демонстрация.',
     },
     attributes: {
       'print-quote.currency':
@@ -800,6 +806,17 @@ const ru: Messages = {
         'Текст подсказки; после него добавляется число букв. При смене клетки очищаются.',
       'clue-box.answer':
         'Ответ: только его буквы, любого письма, до восьми; пробелы, цифры и знаки отбрасываются. Значение без букв считается `PEAR`. При смене клетки очищаются.',
+      'weather-strip.city':
+        'Город: `Prague`, `Oslo` или `Lisbon`, в любом регистре. Пустое или неизвестное значение считается `Prague`. Изменение отменяет выбор посетителя.',
+      'weather-strip.units':
+        '`c` для градусов Цельсия или `f` для Фаренгейта. Всё остальное считается `c`.',
+      'code-sheet.files':
+        'Файлы в виде JSON, `[{"name":"main.ts","code":"..."}]`, не больше трёх. Код показывается как текст, не как разметка. Пустое или неверное значение показывает три файла-образца.',
+      'code-sheet.file':
+        'Имя файла, который открыт первым. Отсутствующее или неизвестное имя открывает первый файл. Изменение отменяет выбор посетителя.',
+      'mail-slip.heading': 'Заголовок письма. Пустое значение считается значением по умолчанию.',
+      'mail-slip.text': 'Строка под заголовком. Пустое значение считается значением по умолчанию.',
+      'mail-slip.button': 'Слова на кнопке. Пустое значение считается `Subscribe`.',
     },
     events: {
       'print-quote.quote':
@@ -815,6 +832,12 @@ const ru: Messages = {
         '`{ key, scale, tuning, notes }`, когда посетитель выбирает другую тональность или гамму.',
       'clue-box.solved':
         '`{ answer }`, когда набранное слово становится ответом. Срабатывает снова, только если слово перестало быть верным и стало верным опять; кнопка «Reveal» его не вызывает.',
+      'weather-strip.change': '`{ city, day, units }`, когда посетитель выбирает город или день.',
+      'code-sheet.change': '`{ file }`, когда посетитель открывает другой файл.',
+      'code-sheet.copy':
+        '`{ file }`, когда код файла скопирован; если браузер отказал, события нет.',
+      'mail-slip.subscribe':
+        '`{ email }`, когда посетитель отправляет верный адрес. Никуда ничего не уходит: виджет - демонстрация.',
     },
     properties: {
       'print-quote.--w-bg': 'Цвет билета.',
@@ -863,6 +886,9 @@ const ru: Messages = {
       'clue-box.--w-cell': 'Цвет пустой или заполненной клетки.',
       'clue-box.--w-wrong': 'Неверная буква: её текст и кольцо.',
       'clue-box.--w-font': 'Семейство шрифтов.',
+      'weather-strip.--w-font': 'Семейство шрифтов.',
+      'code-sheet.--w-font': 'Семейство шрифтов кода и вкладок.',
+      'mail-slip.--w-font': 'Семейство шрифтов.',
     },
     themeTitle: 'Пользовательские свойства',
     themeLead:
@@ -940,57 +966,24 @@ const ru: Messages = {
     },
   },
   home: {
-    heroTitle: 'Реактивный UI на DOM.',
-    lead: 'Соберите страницу или встройте виджет с помощью типизированных элементов, сигналов и Web Components.',
+    heroTitle: 'Реактивный UI прямо на DOM',
+    lead: 'Типизированные элементы, сигналы и Web Components в одном небольшом пакете. Соберите страницу или встройте виджет в чужую.',
     start: 'Начать',
-    live: 'Живые примеры',
-    widgetGuide: 'Собрать виджет',
+    installName: 'команда установки',
+    cardNote: 'работает на этой странице',
     exampleLabel: 'Работающий пример ECMact',
     exampleResult: 'Результат',
     exampleSample: 'Пример данных: условные $49 в час.',
-    starterTitle: 'Запустите в стартере',
-    starterNote:
-      'Вставьте код в src/main.ts. В index.html стартера уже есть точка монтирования, и он загружает этот файл:',
-    installName: 'команда установки',
-    flowLabel: 'Как устроен ECMact',
-    flow: [
-      ['Соберите элемент', '`tags` создаёт настоящий DOM-узел.'],
-      ['Дайте ему состояние', 'Сигнал обновляет подписчиков, когда меняется его значение.'],
-      ['Встройте результат', 'Упакуйте виджет как кастомный элемент для другой страницы.'],
-    ],
-    badgesLabel: 'Состояние проекта',
-    factsLabel: 'Факты',
-    facts: [
-      ['0', 'runtime-зависимостей'],
-      ['100%', 'покрытие тестами по строкам'],
-      ['Shadow DOM', 'изоляция компонентов и виджетов'],
-      ['Типы', 'пропсы, события и атрибуты по тегу'],
-    ],
-    featuresTitle: 'Что входит в ECMact',
-    featuresLead:
-      'В одном пакете элементы, сигналы, styled-компоненты, роутер, стор и HTTP-клиент. Всё типизировано и покрыто тестами.',
-    liveTitle: 'Смотрите в работе',
-    liveLead:
-      'Каждое демо - работающий компонент, а не скриншот. Нажмите кнопки, затем прочитайте код.',
-    embedTitle: 'Встраивание в чужие сайты',
-    embedText:
-      'ECMact рассчитан на интерфейсы, которые работают на чужой странице: калькулятор на сайте партнёра, форма в CMS, панель в расширении браузера.',
-    embedTicks: [
-      'Один IIFE-скрипт, фреймворк на странице-хосте не нужен',
-      'Shadow DOM отделяет стили виджета от стилей страницы',
-      'Настройки приходят атрибутами, результаты уходят DOM-событиями',
-      'Страница оформляет виджет пользовательскими свойствами CSS',
-    ],
-    embedGallery: 'Открыть галерею виджетов',
-    embedForeign: 'Посмотреть на странице-хосте',
-    embedGuide: 'Читать руководство',
-    wholeTitle: 'Целое приложение из одного импорта',
-    wholeLead:
-      'Роутер, стор и HTTP-клиент берутся из ecmact и работают на одних и тех же сигналах.',
-    usesTitle: 'Для чего нужен ECMact',
+    reveal:
+      'Сигнал меняется. Обновляется только текст, который его читает. Больше ничего не рендерится заново.',
+    revealHot: ['только', 'читает', 'ничего'],
+    fanTitle: 'Виджеты, которые сохраняют свой вид на любой странице',
+    fanLine: 'Каждый из них - кастомный элемент со своим Shadow DOM.',
+    fanLabel: 'Виджеты, каждый - ссылка на свою запись в галерее',
     closingTitle: 'Начать проект',
     guide: 'Читать руководство',
     tryStarter: 'Попробовать стартер',
+    badgesLabel: 'Состояние проекта',
   },
   meta: {
     tagline: 'Виджеты для любого сайта на чистом TypeScript',
