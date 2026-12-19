@@ -42,6 +42,17 @@ export const isLit = (index: number, total: number, value: number) =>
 export const fanOpen = (value: number) => Math.min(1, Math.max(0, 1.4 * value - 0.2));
 
 /**
+ * How far the code card of the hero still lies back at a scroll position: 1 at the top of the page, 0 after the page
+ * has gone up 40% of the window height, linear between.
+ *
+ * @param scrolled - The distance the page has gone up.
+ * @param height - The height of the window.
+ * @returns A number from 0 to 1.
+ */
+export const tiltOf = (scrolled: number, height: number) =>
+  Math.min(1, Math.max(0, 1 - scrolled / (0.4 * height)));
+
+/**
  * Reads the choice of the pause control. A storage that cannot be reached reads as "not paused".
  *
  * @returns `true` when the motion was paused.
@@ -86,12 +97,14 @@ const part = (root: HTMLElement, selector: string) => {
 /**
  * Drives the scroll motion of the home page: lights the words of the reveal and opens the fan by the scroll
  * position, forward and back, and lets the closing call rise once when it first enters the window. A scroll or a
- * resize asks for one frame, and the frame reads the layout once and writes only classes and one custom property.
+ * resize asks for one frame, and the frame reads the layout once and writes only classes and two custom properties (the open share of the fan and the tilt of the code card, which stands
+ * upright as the page goes up).
  *
  * Where the browser has no `IntersectionObserver`, and while `prefers-reduced-motion: reduce` holds, nothing
- * changes: the page keeps the markup it was built with, every word lit, the fan open and the closing call in place.
+ * changes: the page keeps the markup it was built with, every word lit, the fan open, the code card upright and the
+ * closing call in place.
  *
- * @param root - The page, holding `.reveal`, `.cards` and `.closing`.
+ * @param root - The page, holding `.reveal`, `.cards`, `.closing` and the `.float` card of the hero.
  * @returns The function that stops the motion and puts the page back in its final state.
  */
 export const startMotion = (root: HTMLElement) => {
@@ -100,6 +113,8 @@ export const startMotion = (root: HTMLElement) => {
   const words = [...paragraph.querySelectorAll<HTMLElement>('span')];
   const cards = part(root, '.cards');
   const closing = part(root, '.closing');
+  const float = part(root, '.float');
+  let tilt = 0;
   let live = false;
   let pending = 0;
   let lit = words.length;
@@ -123,6 +138,11 @@ export const startMotion = (root: HTMLElement) => {
     if (count !== lit) {
       lit = count;
       words.forEach((word, index) => word.classList.toggle('on', index < count));
+    }
+    const lean = Math.round(1000 * tiltOf(window.scrollY, height)) / 1000;
+    if (lean !== tilt) {
+      tilt = lean;
+      float.style.setProperty('--tilt', String(lean));
     }
     const share = focused ? 1 : fanOpen(end ? 1 : progress(fanTop, height));
     if (share !== open) {
@@ -230,6 +250,8 @@ export const startMotion = (root: HTMLElement) => {
     delete root.dataset.motion;
     delete closing.dataset.rise;
     words.forEach((word) => word.classList.add('on'));
+    float.style.removeProperty('--tilt');
+    tilt = 0;
     cards.style.removeProperty('--open');
     cards.removeAttribute('data-stacked');
     lit = words.length;

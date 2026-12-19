@@ -244,11 +244,13 @@ describe('home', () => {
 
   it('hides the canvas of the shader and the CSS lights from assistive technology and holds no drawing that is read (A04)', () => {
     const { page } = build();
-    const canvas = page.querySelector('.cast > canvas.cast-gl')!;
+    const canvas = page.querySelector('.cast > .cast-back > canvas.cast-gl')!;
     expect(canvas.getAttribute('aria-hidden')).toBe('true');
     expect(canvas.textContent).toBe('');
     expect(page.querySelectorAll('.cast canvas')).toHaveLength(1);
-    expect(page.querySelector('.cast .melt')?.getAttribute('aria-hidden')).toBe('true');
+    expect(page.querySelector('.cast > .cast-back > .melt')?.getAttribute('aria-hidden')).toBe(
+      'true',
+    );
     expect(page.querySelectorAll('.cast .melt > span')).toHaveLength(3);
   });
 

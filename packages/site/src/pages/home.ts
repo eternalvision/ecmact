@@ -146,8 +146,11 @@ const pauseControl = (paused: Signal<boolean>, run: () => () => void) =>
 const cast = (router: Router, paused: Signal<boolean>, run: () => () => void) =>
   section(
     { class: 'cast' },
-    canvas({ class: 'cast-gl', 'aria-hidden': 'true' }),
-    div({ class: 'melt', 'aria-hidden': 'true' }, span(), span(), span()),
+    div(
+      { class: 'cast-back', 'aria-hidden': 'true' },
+      canvas({ class: 'cast-gl', 'aria-hidden': 'true' }),
+      div({ class: 'melt', 'aria-hidden': 'true' }, span(), span(), span()),
+    ),
     div(
       { class: 'cast-copy' },
       h1(m().heroTitle),

@@ -15,6 +15,7 @@ import {
   progress,
   readPaused,
   startCast,
+  tiltOf,
   startMotion,
   writePaused,
 } from '@site/lib/motion';
@@ -24,6 +25,16 @@ vi.mock('@site/lib/gl', () => ({ openContext: vi.fn() }));
 /** The number of words that are lit at a progress. */
 const litAt = (total: number, value: number) =>
   Array.from({ length: total }, (_, index) => isLit(index, total, value)).filter(Boolean).length;
+
+describe('the tilt of the code card', () => {
+  it('is 1 at the top, 0 after 40% of the window, linear between and never outside', () => {
+    expect(tiltOf(0, 800)).toBe(1);
+    expect(tiltOf(160, 800)).toBe(0.5);
+    expect(tiltOf(320, 800)).toBe(0);
+    expect(tiltOf(5000, 800)).toBe(0);
+    expect(tiltOf(-50, 800)).toBe(1);
+  });
+});
 
 describe('the progress rule (M03, section 7.5)', () => {
   it('is 0 at the bottom edge, 1 after 90% of the window, and 0.5 between', () => {
@@ -158,7 +169,7 @@ describe('startMotion (M03, M04, M08, M10, P02)', () => {
     page = document.createElement('main');
     page.innerHTML = `<section class="reveal"><p>${Array.from({ length: count }, (_, i) => `<span class="on">w${i}</span>`).join(' ')}</p></section>
       <section class="fan"><div class="cards"><a class="cd" href="#a">a</a><a class="cd" href="#b">b</a></div></section>
-      <section class="closing"><h2>x</h2></section>`;
+      <section class="closing"><h2>x</h2></section><div class="float"></div>`;
     document.body.append(page);
     words = [...page.querySelectorAll<HTMLElement>('.reveal span')];
     cards = page.querySelector<HTMLElement>('.cards')!;
@@ -215,6 +226,45 @@ describe('startMotion (M03, M04, M08, M10, P02)', () => {
     expect(() => startMotion(bare)).toThrow('.cards');
     bare.innerHTML += '<div class="cards"></div>';
     expect(() => startMotion(bare)).toThrow('.closing');
+    bare.innerHTML += '<div class="closing"></div>';
+    expect(() => startMotion(bare)).toThrow('.float');
+  });
+
+  it('stands the code card up as the page goes up, driven by the scroll and back (tilt)', () => {
+    const float = page.querySelector<HTMLElement>('.float')!;
+    expect(float.style.getPropertyValue('--tilt')).toBe('');
+    start(page);
+    expect(float.style.getPropertyValue('--tilt')).toBe('1');
+    vi.stubGlobal('scrollY', 160);
+    scroll();
+    flush();
+    expect(float.style.getPropertyValue('--tilt')).toBe('0.5');
+    vi.stubGlobal('scrollY', 400);
+    scroll();
+    flush();
+    expect(float.style.getPropertyValue('--tilt')).toBe('0');
+    vi.stubGlobal('scrollY', 0);
+    scroll();
+    flush();
+    expect(float.style.getPropertyValue('--tilt')).toBe('1');
+  });
+
+  it('writes the tilt once for the same value, and leaves the card upright under reduced motion and after stop', () => {
+    const float = page.querySelector<HTMLElement>('.float')!;
+    const write = vi.spyOn(float.style, 'setProperty');
+    const stop = start(page);
+    scroll();
+    flush();
+    expect(write.mock.calls.filter(([name]) => name === '--tilt')).toHaveLength(1);
+    stop();
+    expect(float.style.getPropertyValue('--tilt')).toBe('');
+    media.matches = true;
+    start(page);
+    expect(float.style.getPropertyValue('--tilt')).toBe('');
+    media.set(false);
+    expect(float.style.getPropertyValue('--tilt')).toBe('1');
+    media.set(true);
+    expect(float.style.getPropertyValue('--tilt')).toBe('');
   });
 
   it('lights the words by the scroll position, forward and back (M03, AC-01)', () => {

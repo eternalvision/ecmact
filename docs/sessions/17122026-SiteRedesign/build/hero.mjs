@@ -283,7 +283,8 @@ if (wants('--checks')) {
             style.pointerEvents === 'none' &&
             canvas.getAttribute('aria-hidden') === 'true' &&
             Number(style.zIndex) < 0 &&
-            canvas.parentElement.classList.contains('cast')
+            canvas.parentElement.classList.contains('cast-back') &&
+            canvas.parentElement.parentElement.classList.contains('cast')
           );
         }),
       );
@@ -618,6 +619,7 @@ if (wants('--trace')) {
   ]) {
     for (const mode of ['shader', 'css']) {
       const key = `${profile} ${mode}`;
+      if (process.env.TRACE_ONLY && process.env.TRACE_ONLY !== key) continue;
       result[key] = [];
       for (let run = 0; run < 5; run++) {
         const fresh = await browser.newContext({ viewport: sizes[width], hasTouch: false });
@@ -655,6 +657,7 @@ if (wants('--trace')) {
         await cdp.send('Emulation.setCPUThrottlingRate', { rate });
         await tab.goto(`${base}/`, { waitUntil: 'networkidle' });
         await tab.evaluate(() => document.fonts.ready);
+        if (process.env.TRACE_STYLE) await tab.addStyleTag({ content: process.env.TRACE_STYLE });
         const gl = await hasGl(tab);
         check(
           `trace ${key} run ${run}: the shader is ${mode === 'shader' ? 'on' : 'off'}`,
@@ -737,7 +740,8 @@ if (wants('--trace')) {
   }
   await browser.close();
   report.trace = result;
-  await writeFile(`${out}/trace.json`, JSON.stringify(result, null, 2));
+  if (!process.env.TRACE_ONLY)
+    await writeFile(`${out}/trace.json`, JSON.stringify(result, null, 2));
 }
 
 if (wants('--record')) {
@@ -827,6 +831,179 @@ if (wants('--record') || flags.includes('--sketch')) {
     await page.waitForTimeout(1800);
     await context.close();
     await writeFile(`${out}/sketch-dark-1280.webm`, await readFile(await page.video().path()));
+  }
+  await browser.close();
+}
+
+/*
+ * D125: the code card stands up with the scroll, and the glow of the panel fades into the next section without an
+ * edge. For each engine, theme and width, with the shader and with the CSS lights: the tilt at several scroll
+ * positions (and upright under reduced motion), and the largest jump of the luminance between two rows of a strip
+ * down the left margin across the bottom of the panel; the same jump with the fade taken away shows what the check
+ * catches.
+ */
+if (wants('--edge')) {
+  const edgeOut = `${docs}/captures/d125`;
+  await mkdir(edgeOut, { recursive: true });
+  const jump = (png) => {
+    let worst = 0;
+    let previous = null;
+    for (let y = 0; y < png.height; y++) {
+      let sum = 0;
+      for (let x = 0; x < png.width; x++) {
+        const i = (y * png.width + x) * 4;
+        sum += (png.data[i] + png.data[i + 1] + png.data[i + 2]) / 3;
+      }
+      const row = sum / png.width;
+      if (previous !== null) worst = Math.max(worst, Math.abs(row - previous));
+      previous = row;
+    }
+    return worst;
+  };
+  const strip = async (page) => {
+    const box = await page.evaluate(() => {
+      const r = document.querySelector('.cast').getBoundingClientRect();
+      return { bottom: r.bottom, height: window.innerHeight };
+    });
+    const top = Math.max(0, Math.round(box.bottom - 280));
+    const height = Math.min(box.height - top, 400);
+    return PNG.sync.read(await page.screenshot({ clip: { x: 16, y: top, width: 6, height } }));
+  };
+  const edge = [];
+  for (const [name, engine] of [
+    ['chromium', chromium],
+    ['firefox', firefox],
+    ['webkit', webkit],
+  ].filter(([name]) => !process.env.ONLY || process.env.ONLY === name)) {
+    const browser = await engine.launch();
+    for (const theme of ['dark', 'light']) {
+      for (const width of [1280, 360]) {
+        for (const mode of ['shader', 'css']) {
+          const tag = `${name} ${theme} ${width} ${mode}`;
+          const { context, page, errors } = await open(browser, {
+            width,
+            theme,
+            ...(mode === 'css' ? { init: noWebGl } : {}),
+          });
+          check(
+            `${tag} has-gl is ${mode === 'shader'}`,
+            (await hasGl(page)) === (mode === 'shader'),
+          );
+          // The tilt: 1 at the top, falling to 0 by 40% of the window, and the card follows it.
+          const tilts = [];
+          for (const share of [0, 0.1, 0.2, 0.3, 0.4, 0.8]) {
+            await page.evaluate(
+              (y) => window.scrollTo({ top: y, behavior: 'instant' }),
+              Math.round(share * sizes[width].height),
+            );
+            await page.waitForTimeout(120);
+            tilts.push(
+              await page.evaluate(() => {
+                const card = document.querySelector('.cast .float');
+                return {
+                  tilt: Number(card.style.getPropertyValue('--tilt') || 0),
+                  ratio: card.getBoundingClientRect().height / card.offsetHeight,
+                };
+              }),
+            );
+          }
+          const values = tilts.map((entry) => entry.tilt);
+          check(
+            `${tag} tilt ${values.join(' ')}`,
+            values[0] === 1 &&
+              values[4] === 0 &&
+              values[5] === 0 &&
+              values.every((v, i) => i === 0 || v <= values[i - 1]),
+          );
+          if (width === 1280) {
+            check(
+              `${tag} the card leans at the top and stands at the end (height ratio ${tilts[0].ratio.toFixed(3)} then ${tilts[4].ratio.toFixed(3)})`,
+              tilts[0].ratio < 0.995 && Math.abs(tilts[4].ratio - 1) < 0.002,
+            );
+          } else {
+            check(
+              `${tag} the card is flat on a narrow screen`,
+              tilts.every((e) => Math.abs(e.ratio - 1) < 0.002),
+            );
+          }
+          // The edge: the panel bottom in the middle of the window.
+          await page.evaluate(() => {
+            const r = document.querySelector('.cast').getBoundingClientRect();
+            window.scrollTo({
+              top: window.scrollY + r.bottom - window.innerHeight * 0.6,
+              behavior: 'instant',
+            });
+          });
+          await page.waitForTimeout(500);
+          const faded = jump(await strip(page));
+          await page.screenshot({ path: `${edgeOut}/edge-${theme}-${width}-${mode}-${name}.png` });
+          await page.addStyleTag({ content: '.cast::after { display: none !important; }' });
+          await page.waitForTimeout(200);
+          const hard = jump(await strip(page));
+          check(
+            `${tag} no edge: the largest step between rows is ${faded.toFixed(2)} (without the fade ${hard.toFixed(2)})`,
+            faded < 5 && (faded < hard / 4 || hard < 8),
+          );
+          report[`edge ${tag}`] = { faded, hard, tilts: values };
+          await context.close();
+          check(`${tag} no error`, errors.length === 0, errors.join(' | '));
+        }
+        // Reduced motion: upright, no tilt written.
+        const tag = `${name} ${theme} ${width} reduced`;
+        const { context, page } = await open(browser, { width, theme, reduced: true });
+        const state = await page.evaluate(() => {
+          const card = document.querySelector('.cast .float');
+          return {
+            tilt: card.style.getPropertyValue('--tilt'),
+            ratio: card.getBoundingClientRect().height / card.offsetHeight,
+          };
+        });
+        check(`${tag} the card is upright`, state.tilt === '' && Math.abs(state.ratio - 1) < 0.002);
+        await context.close();
+      }
+    }
+    await browser.close();
+  }
+}
+
+/* D125: the recording of the scroll: the card stands up, the glow fades into the next section, and back. */
+if (flags.includes('--scroll-record')) {
+  const edgeOut = `${docs}/captures/d125`;
+  await mkdir(edgeOut, { recursive: true });
+  const browser = await chromium.launch();
+  for (const theme of ['dark', 'light']) {
+    for (const width of [1280, 360]) {
+      const { context, page } = await open(browser, {
+        width,
+        theme,
+        recordVideo: { dir: `${edgeOut}/raw`, size: sizes[width] },
+      });
+      const total = await page.evaluate(() => document.documentElement.scrollHeight);
+      const stop = Math.min(total - sizes[width].height, Math.round(sizes[width].height * 2.2));
+      await page.mouse.move(sizes[width].width / 2, sizes[width].height * 0.6);
+      await page.waitForTimeout(1500);
+      for (let i = 1; i <= 60; i++) {
+        await page.evaluate(
+          (y) => window.scrollTo({ top: y, behavior: 'instant' }),
+          (stop * i) / 60,
+        );
+        await page.waitForTimeout(50);
+      }
+      await page.waitForTimeout(800);
+      for (let i = 59; i >= 0; i--) {
+        await page.evaluate(
+          (y) => window.scrollTo({ top: y, behavior: 'instant' }),
+          (stop * i) / 60,
+        );
+        await page.waitForTimeout(40);
+      }
+      await page.waitForTimeout(1200);
+      await context.close();
+      await writeFile(
+        `${edgeOut}/scroll-${theme}-${width}.webm`,
+        await readFile(await page.video().path()),
+      );
+    }
   }
   await browser.close();
 }

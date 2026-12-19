@@ -47,3 +47,13 @@ The program links and a drawn frame is not empty (thousands of colours and a lum
 ## Captures and recordings (`captures/us3.3/`)
 
 `hero-<theme>-<width>.mp4` (dark and light, 1280 and 360 px: the idle band for 3.5 s, the pointer across it, resting on it, back, away, settling), `sketch-dark-1280.mp4` (the sketch `cast.js` with the same moves, on the Russian hero of `screens-1.html`), `hero-<theme>-<width>-live.png` and `-still.png` (the still state of reduced motion).
+
+## D125: the card stands up, the glow has no edge
+
+Measured on the build with these changes (`hero.mjs --edge`, `--checks`, `--contrast`, `--trace`, `--scroll-record`; the files of `captures/us3.3/` are from this build, the edge and the scroll recordings are in `captures/d125/`).
+
+- **Tilt.** `--tilt` goes from 1 at the top of the page to 0 after the page has gone up 40% of the window height, linear, written by the scroll frame that already runs (no second listener). In the three engines at 1280 px the card is 0.888 of its height at the top (leaning) and 0.999 at the end (upright); at 360 px it is flat at every position. Under reduced motion the property is not written and the card is upright.
+- **Edge.** The strip down the left margin across the bottom of the panel, largest step of luminance between two rows (of 255): with the veil 4.8 at most, over 24 cases (3 engines, 2 themes, 2 widths, shader and CSS lights); with the veil taken away 37 to 232 in the light theme and up to 7 in the dark one, where the page is dark like the panel and only the glow shows an edge. The first version used a mask over the canvas: it left no edge either, but the engines drew the canvas in a second pass and the trace showed long tasks of 55, 70 and 312 ms while scrolling at 1280 px. A veil (a gradient over the last 160 px from clear to the colour of the page, `--page`, because `--ink` is the dark inside the scope of the panel) costs nothing: no long task in 20 runs.
+- **D115.** 360 px, CPU slowed four times, 5 runs: frames over 20 ms 0.00% median (worst 0.44%), p95 16.8 ms, no long task, shift 0.0184. 1280 px: 0.00% median (worst 0.11% while scrolling, 0.33% on the first hold), p95 16.8 ms, no long task, shift 0.0109. The CSS lights are the same or better.
+- **Size against `redesign`.** Site script 712.75 kB, 211.69 kB gzip (+3.64 gzip, limit 225); CSS 30.02 kB, 7.44 kB gzip (+0.14, limit 15).
+- **Contrast.** The panel is 200 px taller and the pause control moved up with `--fade`, out of the veil. The worst case is 4.96:1 (the lead) with the shader and 6.02:1 with the CSS lights, as before. 141 checks of the browser script, all ok in the three engines.
