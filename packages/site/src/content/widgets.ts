@@ -247,6 +247,8 @@ export const widgets: WidgetInfo[] = [
     attributes: [{ name: 'actor', default: 'esa.int' }],
     events: ['post-change'],
     properties: ['--w-bg', '--w-fg', '--w-accent', '--w-font'],
+  },
+  {
     tag: 'rate-swap',
     kind: 'converter',
     style: {
