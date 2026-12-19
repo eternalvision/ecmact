@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>studio / work</title>
+    <title>studio / work - selected projects</title>
     <style>
       *,
       *::before,
@@ -13,9 +13,9 @@
       body {
         margin: 0;
         background: #0f0f0f;
-        color: #f2f2ee;
+        color: #c6ff3d;
         font-family: Futura, 'Century Gothic', 'Trebuchet MS', sans-serif;
-        line-height: 1.55;
+        line-height: 1.6;
       }
       header {
         display: flex;
@@ -23,60 +23,66 @@
         align-items: baseline;
         justify-content: space-between;
         gap: 6px 24px;
-        padding: 20px 40px;
-        border-bottom: 1px solid #2a2a2a;
+        padding: 18px 40px;
+        border-bottom: 1px solid #c6ff3d;
       }
       header b {
-        color: #c6ff3d;
-        font-size: 22px;
-        letter-spacing: 0.02em;
+        font-size: 28px;
+        letter-spacing: -0.02em;
       }
       header span {
-        color: #a8a8a0;
         font-size: 14px;
+        opacity: 0.8;
       }
       .wrap {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
-        gap: 48px;
-        padding: 44px 40px 64px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+        gap: 44px;
+        padding: 36px 40px 56px;
       }
       h1 {
-        margin: 0 0 18px;
-        font-size: clamp(40px, 7vw, 88px);
-        line-height: 0.95;
+        margin: 0 0 16px;
+        font-size: clamp(34px, 5.4vw, 64px);
+        line-height: 1;
         letter-spacing: -0.03em;
       }
-      h1 em {
-        color: #c6ff3d;
-        font-style: normal;
-      }
       article p {
-        max-width: 56ch;
+        max-width: 60ch;
         margin: 0 0 16px;
-        color: #cfcfc8;
         font-size: 18px;
-      }
-      a.contact {
-        display: inline-block;
-        margin-top: 8px;
-        padding: 12px 22px;
-        border: 2px solid #c6ff3d;
-        border-radius: 999px;
-        background: transparent;
-        color: #c6ff3d;
-        font-weight: 700;
-        text-decoration: none;
       }
       aside h2 {
         margin: 0 0 4px;
-        color: #c6ff3d;
-        font-size: 18px;
+        font-size: 20px;
       }
       aside p {
         margin: 0 0 14px;
-        color: #a8a8a0;
         font-size: 15px;
+        opacity: 0.85;
+      }
+      aside > div {
+        margin-bottom: 30px;
+      }
+      button {
+        padding: 10px 18px;
+        border: 2px solid #c6ff3d;
+        border-radius: 0;
+        background: #c6ff3d;
+        color: #0f0f0f;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      input {
+        padding: 10px 12px;
+        border: 2px solid #c6ff3d;
+        border-radius: 0;
+        background: transparent;
+        color: #c6ff3d;
+        font: inherit;
+      }
+      code-sheet {
+        --w-font: initial;
       }
       project-card {
         --w-bg: #fbfaff;
@@ -85,19 +91,19 @@
         --w-font: Futura, 'Century Gothic', 'Trebuchet MS', sans-serif;
         --w-display: Futura, 'Century Gothic', 'Trebuchet MS', sans-serif;
       }
+
       p,
       span,
       div,
-      b,
-      a {
+      input,
+      button {
         font-family: Futura, 'Century Gothic', 'Trebuchet MS', sans-serif !important;
-        color: #c6ff3d;
       }
       @media (max-width: 760px) {
         .wrap {
           grid-template-columns: minmax(0, 1fr);
-          gap: 28px;
-          padding: 28px 20px 44px;
+          gap: 24px;
+          padding: 24px 20px 40px;
         }
         header {
           padding: 14px 20px;
@@ -106,27 +112,40 @@
     </style>
   </head>
   <body>
-    <header><b>studio / work</b><span>Identity, interfaces and the odd poster</span></header>
+    <header><b>studio / work</b><span>Selected projects, 2024 to 2026</span></header>
     <div class="wrap">
       <article>
-        <h1>Small studio, <em>loud</em> work.</h1>
+        <h1>Small tools, built to last</h1>
         <p>
-          Three people, one long table and a habit of finishing what we start. We build identities
-          and interfaces for people who would rather ship than present.
+          A studio of one: interfaces, tools and the odd typeface. Every project here ships with its
+          source, and every source is short enough to read in a sitting.
         </p>
-        <a class="contact" href="#">Say hello</a>
+        <p>
+          The sheet beside this text is a widget on a page that sets its own type on every element.
+          It keeps its tabs, its colours and its own code font.
+        </p>
       </article>
       <aside>
-        <h2>Featured project</h2>
-        <p>Our own library, in the studio's one open source release.</p>
-        <project-card
-          heading="Build with ECMact"
-          kind="Featured project"
-          text="A reactive UI library for plain TypeScript and native Web Components."
-          tags="TypeScript, Signals, MIT licence"
-          href="https://github.com/eternalvision/ecmact"
-          cta="Explore the project"
-        ></project-card>
+        <div>
+          <h2>Read the source</h2>
+          <p>Three files, open one by tab or by the arrow keys.</p>
+          <code-sheet
+            files='[{"name":"app.ts","code":"import { signal } from &#x27;ecmact&#x27;;\n\nexport const visits = signal(0);\n\n// A long line scrolls inside the sheet instead of widening the page.\nexport const note = () =&gt; `Visits so far: ${visits.value}, and counting every single one of them.`;"},{"name":"theme.css","code":":root {\n  --lime: #c6ff3d;\n  --ink: #0f0f0f;\n}\n\nbody {\n  background: var(--ink);\n  color: var(--lime);\n}"},{"name":"notes.json","code":"{\n  \"studio\": \"work\",\n  \"open\": true\n}"}]'
+          ></code-sheet>
+        </div>
+        <div>
+          <h2>Featured project</h2>
+          <p>The studio's one open source release.</p>
+          <project-card
+            heading="Build with ECMact"
+            kind="Featured project"
+            text="A reactive UI library for plain TypeScript and native Web Components."
+            tags="TypeScript, Signals, MIT licence"
+            href="https://github.com/eternalvision/ecmact"
+            cta="Explore the project"
+          ></project-card>
+        </div>
+        <button type="button">Start a project</button>
       </aside>
     </div>
 

@@ -289,6 +289,7 @@ for (const reduced of ['no-preference', 'reduce']) {
     );
   } else {
     // The text sits on a blurred mesh: hide the text, photograph the box behind each text and take the worst pixel.
+    await page.locator('project-card').scrollIntoViewIfNeeded();
     const items = await page.evaluate(() => {
       const root = document.querySelector('project-card').shadowRoot;
       const sheet = new globalThis.CSSStyleSheet();
