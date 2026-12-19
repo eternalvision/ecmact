@@ -1,6 +1,6 @@
 # ECMact widget set: the deck
 
-Version 1.1 · F1 · draft for comments · written on Fable 5.2
+Version 1.1 · F1 · approved by the owner on 20 December 2026 · written on Fable 5.2
 
 Changes in 1.1 (20 December 2026): the owner's answers to the fourteen questions of version 1.0 are recorded as his decisions (section 2.3) and leave section 9; the findings of the review by `sdd-reviewer` (Opus) are worked in: the code board re-read, the unit check of the QR code, an attribute for every word of a widget, the edge cases, the order of delivery, the rules of the repository kept where 1.0 asked for exceptions, and the renames `pomodoro-timer`, `EcmactWidgets` and area B. One question is open, Q15.
 
@@ -8,7 +8,7 @@ Epic: [#240](https://github.com/eternalvision/ecmact/issues/240) "Replace the wi
 
 The study changed while this text was written and was then declared settled by the owner. It is read as the files stand at the end of 19 December: the gallery board with six sections and twenty-eight widgets (four fans, the liquid section with three widgets, the editorial section with three), the code of `qr-share` drawn in the look of its card, the code board as five cards of the gallery with a Live / Code switch under each, the starter board with two different widgets on the widget page, and the logo board with the chosen mark and the drawn wordmark "ECMact".
 
-This text is a draft: the owner has answered its questions and has not approved it. D150 and the answers Q1 to Q14 are his decisions (section 2.3). The decisions of section 2.4 are proposals. Their numbers, D131 to D149 and D151 to D156, are provisional: the final numbers are assigned when the decisions are written into `docs/decisions.md`, after the owner writes "approved". One question is open, Q15 (section 9), which the owner has knowingly postponed. The plan is a separate document and is not written yet; section 7.11 is the outline it starts from.
+The owner approved this text on 20 December 2026. D150 and the answers Q1 to Q14 are his decisions (section 2.3), and with the approval the decisions of section 2.4 are his too. Their numbers, D131 to D149 and D151 to D156, are provisional: the final numbers are assigned when they are written into `docs/decisions.md`, after #242 (which adds D130) is merged. Q15 (browser checks in the gate) is knowingly postponed.
 
 ## 1. Purpose
 
