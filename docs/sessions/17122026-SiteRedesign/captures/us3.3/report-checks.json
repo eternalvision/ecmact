@@ -1,0 +1,8 @@
+{
+  "chromium 1280 has-gl": true,
+  "chromium 360 has-gl": true,
+  "firefox 1280 has-gl": true,
+  "firefox 360 has-gl": true,
+  "webkit 1280 has-gl": true,
+  "webkit 360 has-gl": true
+}
