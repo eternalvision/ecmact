@@ -93,6 +93,19 @@
         --w-fg: #222222;
         --w-accent: #7a1f1f;
       }
+      market-chart {
+        --w-bg: #0b1226;
+        --w-fg: #eef1ff;
+        --w-accent: #8ee3ff;
+        --w-down: #ff9aa9;
+        --w-font: 'Times New Roman', Times, serif;
+      }
+      sky-feed {
+        --w-bg: #2f3a8f;
+        --w-fg: #1c1c3a;
+        --w-accent: #f2c14e;
+        --w-font: 'Times New Roman', Times, serif;
+      }
 
       p,
       span,
@@ -131,6 +144,16 @@
         </p>
       </article>
       <aside>
+        <div>
+          <h2>The market, live</h2>
+          <p>The chart asks one public service, once, when you scroll to it.</p>
+          <market-chart product="BTC-USD"></market-chart>
+        </div>
+        <div>
+          <h2>From the sky desk</h2>
+          <p>The latest picture post of a space agency.</p>
+          <sky-feed actor="esa.int"></sky-feed>
+        </div>
         <div>
           <h2>The Ledger by mail</h2>
           <p>One letter when an edition goes out. A demo, no address is kept.</p>

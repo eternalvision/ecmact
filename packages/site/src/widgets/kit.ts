@@ -273,9 +273,6 @@ export const readRecords = (value: string) => {
 /** The description of an SVG element of a widget: its tag, its attributes and its children. */
 export type SvgSpec = [tag: string, attributes: Record<string, string>, children?: SvgSpec[]];
 
-/** The namespace of SVG elements. */
-const svgNamespace = 'http://www.w3.org/2000/svg';
-
 /**
  * Makes an SVG element from a description written in the source of the widget (never from text of the page). It
  * builds the nodes one by one, because `tags` makes no SVG and a parser of markup (`innerHTML`) throws on a host page
@@ -291,5 +288,39 @@ export const svgIcon = (spec: SvgSpec, root = true): SVGElement => {
   Object.entries(attributes).forEach(([name, value]) => element.setAttribute(name, value));
   children.forEach((child) => element.append(svgIcon(child, false)));
   if (root) element.setAttribute('aria-hidden', 'true');
+  return element;
+};
+
+/** The namespace that gives an element the meaning of SVG. */
+const svgNamespace = 'http://www.w3.org/2000/svg';
+
+/** The elements that `svg` refuses: each can run a script or load something by address. */
+const unsafeSvg = /^(script|foreignobject|use|image|a|style|animate|set)$/i;
+
+/**
+ * Makes an SVG element, which `tags` cannot make: an element made without the namespace of SVG is drawn as nothing.
+ * Every value is set as an attribute, so nothing here is read as markup; and for the widgets' sake it refuses what
+ * could run or load something: the elements `script`, `foreignObject`, `use`, `image`, `a`, `style`, `animate` and
+ * `set`, and the attributes that start with `on` or are `href` or `xlink:href`.
+ *
+ * @param name - The element name, such as `path`.
+ * @param attributes - Its attributes.
+ * @param children - Its children.
+ * @returns The element.
+ * @throws {Error} For an element or an attribute that is refused.
+ */
+export const svg = (
+  name: string,
+  attributes: Record<string, string> = {},
+  ...children: Element[]
+) => {
+  if (unsafeSvg.test(name)) throw new Error(`svg: the element ${name} is refused`);
+  const element = document.createElementNS(svgNamespace, name);
+  Object.entries(attributes).forEach(([key, value]) => {
+    if (/^(on|href$|xlink:href$)/i.test(key))
+      throw new Error(`svg: the attribute ${key} is refused`);
+    element.setAttribute(key, value);
+  });
+  element.append(...children);
   return element;
 };

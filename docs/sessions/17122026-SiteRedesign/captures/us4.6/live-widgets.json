@@ -1,0 +1,101 @@
+{
+  "chromium": {
+    "requestsBeforeScroll": ["api.exchange.coinbase.com"],
+    "requestsAfterScroll": [
+      "api.exchange.coinbase.com",
+      "public.api.bsky.app",
+      "cdn.bsky.app",
+      "cdn.bsky.app"
+    ],
+    "referers": [null],
+    "cookies": [null],
+    "liveText": {
+      "market": "$97,210.00",
+      "post": "A sunrise over the Atlantic, seen from o",
+      "flags": ["", ""],
+      "imageHost": ["cdn.bsky.app", "cdn.bsky.app"],
+      "referrerPolicy": ["no-referrer", "no-referrer"]
+    },
+    "pageErrorsLive": 0,
+    "unavailable": [
+      "Sample dataLive data is unavailableTry again",
+      "Sample dataLive data is unavailableTry again"
+    ],
+    "requestsBeforeRetry": 2,
+    "requestsStillBeforeRetry": 2,
+    "requestsAfterRetry": 4,
+    "afterRetry": ["", ""],
+    "pageErrorsRetry": 0,
+    "refused": [
+      "Sample dataLive data is unavailableTry again",
+      "Sample dataLive data is unavailableTry again"
+    ],
+    "pageErrorsRefused": 0
+  },
+  "firefox": {
+    "requestsBeforeScroll": ["api.exchange.coinbase.com"],
+    "requestsAfterScroll": [
+      "api.exchange.coinbase.com",
+      "public.api.bsky.app",
+      "cdn.bsky.app",
+      "cdn.bsky.app"
+    ],
+    "referers": [null],
+    "cookies": [null],
+    "liveText": {
+      "market": "$97,210.00",
+      "post": "A sunrise over the Atlantic, seen from o",
+      "flags": ["", ""],
+      "imageHost": ["cdn.bsky.app", "cdn.bsky.app"],
+      "referrerPolicy": ["no-referrer", "no-referrer"]
+    },
+    "pageErrorsLive": 0,
+    "unavailable": [
+      "Sample dataLive data is unavailableTry again",
+      "Sample dataLive data is unavailableTry again"
+    ],
+    "requestsBeforeRetry": 2,
+    "requestsStillBeforeRetry": 2,
+    "requestsAfterRetry": 4,
+    "afterRetry": ["", ""],
+    "pageErrorsRetry": 0,
+    "refused": [
+      "Sample dataLive data is unavailableTry again",
+      "Sample dataLive data is unavailableTry again"
+    ],
+    "pageErrorsRefused": 0
+  },
+  "webkit": {
+    "requestsBeforeScroll": ["api.exchange.coinbase.com"],
+    "requestsAfterScroll": [
+      "api.exchange.coinbase.com",
+      "public.api.bsky.app",
+      "cdn.bsky.app",
+      "cdn.bsky.app"
+    ],
+    "referers": [null],
+    "cookies": [null],
+    "liveText": {
+      "market": "$97,210.00",
+      "post": "A sunrise over the Atlantic, seen from o",
+      "flags": ["", ""],
+      "imageHost": ["cdn.bsky.app", "cdn.bsky.app"],
+      "referrerPolicy": ["no-referrer", "no-referrer"]
+    },
+    "pageErrorsLive": 0,
+    "unavailable": [
+      "Sample dataLive data is unavailableTry again",
+      "Sample dataLive data is unavailableTry again"
+    ],
+    "requestsBeforeRetry": 2,
+    "requestsStillBeforeRetry": 2,
+    "requestsAfterRetry": 4,
+    "afterRetry": ["", ""],
+    "pageErrorsRetry": 0,
+    "refused": [
+      "Sample dataLive data is unavailableTry again",
+      "Sample dataLive data is unavailableTry again"
+    ],
+    "pageErrorsRefused": 0
+  }
+}

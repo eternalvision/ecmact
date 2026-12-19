@@ -294,10 +294,6 @@ const en: Messages = {
         title: "A children's museum: sky blue and sunshine",
         text: 'A row counter, a fretboard map, a status lamp and a print quote on a page of big rounded shapes that paints every span and div with !important.',
       },
-      newsroom: {
-        title: 'A newsroom: newsprint grey',
-        text: 'A release-notes line, a blog list, a newsletter slip on a page that sets its own serif on every element and restyles every input, button, link and list.',
-      },
       travel: {
         title: 'A travel desk: ocean and sand',
         text: 'A weather strip, a currency converter and a code pad for the key locker on a page that sets its own type and colors and restyles every button and span with !important.',
@@ -305,6 +301,10 @@ const en: Messages = {
       portfolio: {
         title: 'A portfolio: black and lime',
         text: 'A name badge, a link tree, a code sheet and a featured project card on a dark page that sets its own type on every element and restyles every button, label, list and link with !important.',
+      },
+      newsroom: {
+        title: 'A newsroom: newsprint grey',
+        text: 'A release-notes line, a blog list, a market chart, a social feed and a newsletter slip among the headlines of a daily paper, on a page of newsprint that sets its own serif type and restyles every input, link and button with !important. The chart and the feed contact a public service when they come near the window; where that is not allowed they keep their sample data.',
       },
     },
     embedTitle: 'What every host page does',
@@ -347,6 +347,10 @@ const en: Messages = {
         'A lanyard badge that turns over: name, role and a link on the front, tags and a few words on the back.',
       'link-tree':
         'A sprig of clay leaves, each one a profile link that hops when it is pointed at.',
+      'market-chart':
+        'The price of a product over a day, a week, a month or three months, as a line on a night glass panel. It shows sample data at first and asks Coinbase Exchange once when it comes near the window, so the browser of the visitor sends that service its address. A host page with a Content Security Policy has to allow `connect-src https://api.exchange.coinbase.com`; without it the sample data stays, with a line that says so and a Try again button.',
+      'sky-feed':
+        'One post at a time from the public feed of a Bluesky account, on a flat violet frame, with arrows to the other posts. It shows a sample post at first and asks `public.api.bsky.app` once when it comes near the window, so the browser of the visitor sends that service, and the picture host `cdn.bsky.app`, its address; the pictures are fetched without a referrer. A host page with a Content Security Policy has to allow `connect-src https://public.api.bsky.app` and `img-src https://cdn.bsky.app`; without them the sample post stays, with a line that says so and a Try again button.',
       'rate-swap':
         'A currency converter: an amount, a button for each currency, a swap button, and the result rolling in digit by digit. The rates are sample data.',
       'project-card':
@@ -431,6 +435,12 @@ const en: Messages = {
       'link-tree.intro': 'The line under the title.',
       'link-tree.links':
         'The links, as JSON: `[{"label":"Code","href":"https://…","icon":"code"}]`, at most four. `label` and an `href` that is `https:` or a path of the host are required, anything else is dropped; `icon` is `code`, `work`, `music` or `pkg`, and a plain link when unknown. An empty or malformed value shows four sample leaves, `[]` shows the empty state.',
+      'market-chart.product':
+        'The product, two codes joined by a hyphen, such as `ETH-EUR`. An empty value or any other text counts as `BTC-USD`; the text of the page never reaches the address of the request.',
+      'market-chart.range':
+        'The range shown first: `1D`, `1W`, `1M` or `3M`. Any other value counts as `1D`. The visitor can pick another one; each range is asked once, when it is first shown.',
+      'sky-feed.actor':
+        'The handle or the DID of the Bluesky account, such as `esa.int`. An empty value or any other text counts as `esa.int`. Only posts with a picture are shown, ten at most.',
       'rate-swap.amount':
         'The amount to send, as text. A comma before exactly three digits is a thousands separator (`1,000` is one thousand); any other comma counts as a point. An empty value or one that is not a number counts as `100`.',
       'rate-swap.from':
@@ -476,6 +486,8 @@ const en: Messages = {
         '`{ answer }`, when the typed word becomes the answer. Again only if it stops being right and becomes right again; Reveal does not fire it.',
       'news-wire.toggle': '`{ version, open }`, when a stop is opened or closed.',
       'name-badge.flip': '`{ back }`, when the badge is turned over: `true` for the back.',
+      'market-chart.range-change': '`{ range }`, when the visitor picks another range.',
+      'sky-feed.post-change': '`{ index }`, when the visitor moves to another post.',
       'rate-swap.convert':
         '`{ from, to, amount, result, rate }`, when the visitor changes the amount or a currency; `amount` and `result` are `null` while the amount is not a number.',
       'pin-pad.check':
@@ -550,6 +562,15 @@ const en: Messages = {
       'link-tree.--w-bg': 'The color of the clay.',
       'link-tree.--w-fg': 'The text color and the line of the icons.',
       'link-tree.--w-font': 'The font family.',
+      'market-chart.--w-bg': 'The color of the panel behind the glass.',
+      'market-chart.--w-fg': 'The text color.',
+      'market-chart.--w-accent': 'The line, the pen at its end and a rise.',
+      'market-chart.--w-down': 'A fall.',
+      'market-chart.--w-font': 'The font family.',
+      'sky-feed.--w-bg': 'The color of the frame and of the arrows.',
+      'sky-feed.--w-fg': 'The text on the card.',
+      'sky-feed.--w-accent': 'The sheet behind the card, the avatar and the focus ring.',
+      'sky-feed.--w-font': 'The font family.',
       'rate-swap.--w-bg': 'The color of the plastic.',
       'rate-swap.--w-fg': 'The text color.',
       'rate-swap.--w-accent': 'The swap arrows and the focus ring.',
@@ -812,10 +833,6 @@ const ru: Messages = {
         title: 'Детский музей: небесно-голубой и солнечный',
         text: 'Счётчик рядов, карта грифа, лампа состояния и расчёт тиража на странице из больших округлых форм, где каждый span и div красится через !important.',
       },
-      newsroom: {
-        title: 'Редакция: газетная бумага',
-        text: 'Лента заметок о релизах, список записей блога и бланк подписки на странице, которая задаёт свой шрифт с засечками всем элементам и перекрашивает каждое поле, кнопку, ссылку и список.',
-      },
       travel: {
         title: 'Туристическое бюро: океан и песок',
         text: 'Полоса погоды, конвертер валют и кодовая панель для ячейки с ключом на странице, у которой свои шрифт и цвета и которая через !important перекрашивает каждую кнопку и span.',
@@ -823,6 +840,10 @@ const ru: Messages = {
       portfolio: {
         title: 'Портфолио: чёрный и лайм',
         text: 'Бейдж с именем, дерево ссылок, лист с кодом и карточка проекта на тёмной странице, которая задаёт свой шрифт каждому элементу и через !important переделывает каждую кнопку, подпись, список и ссылку.',
+      },
+      newsroom: {
+        title: 'Редакция: серая газетная бумага',
+        text: 'Лента заметок о релизах, список записей блога, график рынка, лента соцсети и бланк подписки среди заголовков ежедневной газеты, на странице из газетной бумаги со своими засечками, которая через !important перекрашивает каждое поле, ссылку и кнопку. График и лента обращаются к публичному сервису, когда оказываются у окна; если это запрещено, они остаются на примере данных.',
       },
     },
     embedTitle: 'Что делает каждая страница-хост',
@@ -862,6 +883,10 @@ const ru: Messages = {
         'Бейдж на ленте, который переворачивается: имя, должность и ссылка спереди, теги и пара слов сзади.',
       'link-tree':
         'Веточка глиняных листьев, каждый лист - ссылка на профиль, и он подпрыгивает, когда на него наводят.',
+      'market-chart':
+        'Цена инструмента за день, неделю, месяц или три месяца: линия на тёмной стеклянной панели. Сначала показываются примерные данные, а когда виджет оказывается у окна, он один раз спрашивает Coinbase Exchange, поэтому браузер посетителя сообщает этому сервису свой адрес. Странице с Content Security Policy нужно разрешить `connect-src https://api.exchange.coinbase.com`; без этого остаются примерные данные, строка об этом и кнопка «Повторить».',
+      'sky-feed':
+        'Один пост за раз из публичной ленты аккаунта Bluesky на плоской фиолетовой раме, со стрелками к другим постам. Сначала показан примерный пост; когда виджет оказывается у окна, он один раз обращается к `public.api.bsky.app`, поэтому браузер посетителя сообщает этому сервису и хосту картинок `cdn.bsky.app` свой адрес; картинки запрашиваются без реферера. Странице с Content Security Policy нужно разрешить `connect-src https://public.api.bsky.app` и `img-src https://cdn.bsky.app`; без этого остаётся примерный пост, строка об этом и кнопка «Повторить».',
       'rate-swap':
         'Конвертер валют: сумма, кнопка на каждую валюту, кнопка обмена и результат, который выкатывается по цифрам. Курсы - образцы, не живые данные.',
       'project-card':
@@ -947,6 +972,12 @@ const ru: Messages = {
       'link-tree.intro': 'Строка под заголовком.',
       'link-tree.links':
         'Ссылки в JSON: `[{"label":"Code","href":"https://…","icon":"code"}]`, не больше четырёх. Нужны `label` и `href`, который `https:` или путь на странице-хосте; остальное отбрасывается. `icon` - `code`, `work`, `music` или `pkg`, а неизвестный даёт простую ссылку. Пустое или неверное значение показывает четыре листа-образца, `[]` показывает пустое состояние.',
+      'market-chart.product':
+        'Инструмент: два кода через дефис, например `ETH-EUR`. Пустое значение и любой другой текст считаются `BTC-USD`; текст страницы никогда не попадает в адрес запроса.',
+      'market-chart.range':
+        'Диапазон, который показан первым: `1D`, `1W`, `1M` или `3M`. Любое другое значение считается `1D`. Посетитель может выбрать другой; каждый диапазон запрашивается один раз, когда его впервые показывают.',
+      'sky-feed.actor':
+        'Хэндл или DID аккаунта Bluesky, например `esa.int`. Пустое значение и любой другой текст считаются `esa.int`. Показываются только посты с картинкой, не больше десяти.',
       'rate-swap.amount':
         'Сумма к отправке, текстом. Запятая перед ровно тремя цифрами - разделитель тысяч (`1,000` - это тысяча), любая другая запятая считается точкой. Пустое значение или не число считается как `100`.',
       'rate-swap.from':
@@ -994,6 +1025,8 @@ const ru: Messages = {
         '`{ answer }`, когда набранное слово становится ответом. Срабатывает снова, только если слово перестало быть верным и стало верным опять; кнопка «Reveal» его не вызывает.',
       'news-wire.toggle': '`{ version, open }`, когда остановку открывают или закрывают.',
       'name-badge.flip': '`{ back }`, когда бейдж переворачивают: `true` для оборота.',
+      'market-chart.range-change': '`{ range }`, когда посетитель выбирает другой диапазон.',
+      'sky-feed.post-change': '`{ index }`, когда посетитель переходит к другому посту.',
       'rate-swap.convert':
         '`{ from, to, amount, result, rate }`, когда посетитель меняет сумму или валюту; пока сумма не число, `amount` и `result` равны `null`.',
       'pin-pad.check':
@@ -1067,6 +1100,15 @@ const ru: Messages = {
       'link-tree.--w-bg': 'Цвет глины.',
       'link-tree.--w-fg': 'Цвет текста и линий значков.',
       'link-tree.--w-font': 'Семейство шрифтов.',
+      'market-chart.--w-bg': 'Цвет панели под стеклом.',
+      'market-chart.--w-fg': 'Цвет текста.',
+      'market-chart.--w-accent': 'Линия, перо на её конце и рост.',
+      'market-chart.--w-down': 'Падение.',
+      'market-chart.--w-font': 'Семейство шрифтов.',
+      'sky-feed.--w-bg': 'Цвет рамы и стрелок.',
+      'sky-feed.--w-fg': 'Текст на карточке.',
+      'sky-feed.--w-accent': 'Лист за карточкой, аватар и рамка фокуса.',
+      'sky-feed.--w-font': 'Семейство шрифтов.',
       'rate-swap.--w-bg': 'Цвет пластика.',
       'rate-swap.--w-fg': 'Цвет текста.',
       'rate-swap.--w-accent': 'Стрелки обмена и рамка фокуса.',

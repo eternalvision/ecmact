@@ -4,6 +4,7 @@ import { defineCodeSheet } from '@site/widgets/codeSheet';
 import { defineFeedLamp } from '@site/widgets/feedLamp';
 import { defineFretMap } from '@site/widgets/fretMap';
 import { defineLinkTree } from '@site/widgets/linkTree';
+import { defineMarketChart } from '@site/widgets/marketChart';
 import { defineMailSlip } from '@site/widgets/mailSlip';
 import { defineMorseKey } from '@site/widgets/morseKey';
 import { defineMoonDial } from '@site/widgets/moonDial';
@@ -15,6 +16,7 @@ import { definePinPad } from '@site/widgets/pinPad';
 import { defineProjectCard } from '@site/widgets/projectCard';
 import { defineRateSwap } from '@site/widgets/rateSwap';
 import { defineRowCounter } from '@site/widgets/rowCounter';
+import { defineSkyFeed } from '@site/widgets/skyFeed';
 import { defineWeatherStrip } from '@site/widgets/weatherStrip';
 
 /**
@@ -35,6 +37,8 @@ export const defineAll = () => {
     ['news-wire', defineNewsWire],
     ['name-badge', defineNameBadge],
     ['link-tree', defineLinkTree],
+    ['market-chart', defineMarketChart],
+    ['sky-feed', defineSkyFeed],
     ['rate-swap', defineRateSwap],
     ['project-card', defineProjectCard],
     ['pin-pad', definePinPad],

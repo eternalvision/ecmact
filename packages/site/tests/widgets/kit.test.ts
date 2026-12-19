@@ -11,6 +11,7 @@ import {
   readRecords,
   safeHref,
   svgIcon,
+  svg,
   useFonts,
   type SvgSpec,
   widgetCss,
@@ -433,5 +434,29 @@ describe('svgIcon', () => {
       Object.defineProperty(Element.prototype, 'innerHTML', original!);
     }
     expect(set).not.toHaveBeenCalled();
+  });
+});
+
+describe('svg', () => {
+  it('makes an element of the SVG namespace with its attributes and children, set as attributes and never as markup', () => {
+    const path = svg('path', { d: 'M0,0L1,1' });
+    const root = svg('svg', { viewBox: '0 0 2 2', title: '<b>x</b>' }, path);
+    expect(root.namespaceURI).toBe('http://www.w3.org/2000/svg');
+    expect(root.getAttribute('viewBox')).toBe('0 0 2 2');
+    expect(root.getAttribute('title')).toBe('<b>x</b>');
+    expect(root.firstElementChild).toBe(path);
+    expect(root.querySelector('b')).toBeNull();
+    expect(svg('g').attributes).toHaveLength(0);
+  });
+
+  it.each(['script', 'foreignObject', 'use', 'image', 'a', 'style', 'animate', 'set'])(
+    'refuses the element %s',
+    (name) => {
+      expect(() => svg(name)).toThrow('refused');
+    },
+  );
+
+  it.each(['onload', 'onclick', 'href', 'xlink:href'])('refuses the attribute %s', (name) => {
+    expect(() => svg('path', { [name]: 'x' })).toThrow('refused');
   });
 });

@@ -22,6 +22,8 @@ const tags = [
   'news-wire',
   'name-badge',
   'link-tree',
+  'market-chart',
+  'sky-feed',
   'rate-swap',
   'project-card',
   'pin-pad',
@@ -29,6 +31,9 @@ const tags = [
   'code-sheet',
   'mail-slip',
 ];
+
+/** The namespace of SVG: a name, not an address that is asked for, so the scan for addresses lets it by. */
+const svgNamespace = /http:\/\/www\.w3\.org\/2000\/svg(?![\w./-])/g;
 
 /** The four widgets that may contact another origin, and so the only ones that may import `net.ts` (N01). */
 const networkTags = ['market-chart', 'sky-feed', 'now-playing', 'film-strip'];
@@ -62,6 +67,8 @@ describe('widgets content', () => {
       'news-wire',
       'name-badge',
       'link-tree',
+      'market-chart',
+      'sky-feed',
       'rate-swap',
       'project-card',
       'pin-pad',
@@ -114,7 +121,7 @@ describe('widgets content', () => {
       terminal: ['feed-lamp', 'fret-map', 'moon-dial', 'morse-key'],
       zine: ['clue-box', 'morse-key', 'print-quote', 'proof-clock'],
       kids: ['feed-lamp', 'fret-map', 'print-quote', 'row-counter'],
-      newsroom: ['blog-roll', 'mail-slip', 'news-wire'],
+      newsroom: ['blog-roll', 'mail-slip', 'market-chart', 'news-wire', 'sky-feed'],
       portfolio: ['code-sheet', 'link-tree', 'name-badge', 'project-card'],
       travel: ['pin-pad', 'rate-swap', 'weather-strip'],
     });
@@ -208,6 +215,8 @@ describe('the looks of the widgets', () => {
         'news-wire': 'timeline',
         'name-badge': 'flip card',
         'link-tree': 'icon row',
+        'market-chart': 'range tabs',
+        'sky-feed': 'carousel arrows',
         'rate-swap': 'amount field',
         'project-card': 'card link',
         'pin-pad': 'pin pad',
@@ -242,6 +251,7 @@ describe('the looks of the widgets', () => {
       'darkroom',
       'feed-lamp',
       'gels',
+      'market-chart',
       'moon-dial',
       'morse-key',
     ]);
@@ -349,7 +359,7 @@ describe('the sources of the widgets keep out the devices of the first build', (
     others
       .filter(([path]) => path !== '/src/widgets/kit.ts')
       .forEach(([path, source]) => {
-        expect(source, path).not.toMatch(/@font-face|\burl\(|\bnew FontFace\(/);
+        expect(source, path).not.toMatch(/@font-face|\burl\((?!#)|\bnew FontFace\(/);
       });
   });
 
@@ -363,9 +373,7 @@ describe('the sources of the widgets keep out the devices of the first build', (
 
   it('name no address on another origin and ask for nothing outside the site in any file but `net.ts`', () => {
     others.forEach(([path, source]) => {
-      /* The one address that a widget source may hold is the SVG namespace, which `kit.ts` names once. */
-      source = source.replaceAll("'http://www.w3.org/2000/svg'", '');
-      expect(source, path).not.toMatch(/https?:\/\//);
+      expect(source.replace(svgNamespace, ''), path).not.toMatch(/https?:\/\//);
       expect(source, path).not.toMatch(/['"`]\/\/[a-z]/i);
       expect(source, path).not.toMatch(/\bfetch\(/);
     });
@@ -377,6 +385,13 @@ describe('the sources of the widgets keep out the devices of the first build', (
         expect(match[1], path).toMatch(/^(ecmact|@site\/widgets\/[a-zA-Z]+)$/);
         if (match[1] === '@site/widgets/net') expect(networkTags, path).toContain(tagOf(path));
       }),
+    );
+  });
+
+  it('let the namespace of SVG pass the scan for addresses, and nothing that only starts like it', () => {
+    expect('x http://www.w3.org/2000/svg y'.replace(svgNamespace, '')).not.toMatch(/https?:\/\//);
+    expect('http://www.w3.org/2000/svg.example.com/x'.replace(svgNamespace, '')).toMatch(
+      /example\.com/,
     );
   });
 
