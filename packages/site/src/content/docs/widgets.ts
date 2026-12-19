@@ -161,7 +161,7 @@ export default defineConfig({
     ),
     h2('Next step'),
     p(
-      '[Tooling and testing](/docs/tooling#create-ecmact) covers the widget template and the tests of a widget. [Security](/docs/security) explains what the embedding page has to trust. The [gallery](/widgets) embeds eight widgets into four unrelated sites with hostile stylesheets and lists their attributes, events and custom properties, for example [row-counter](/widgets#row-counter).',
+      '[Tooling and testing](/docs/tooling#create-ecmact) covers the widget template and the tests of a widget. [Security](/docs/security) explains what the embedding page has to trust. The [gallery](/widgets) embeds twenty-two widgets into seven unrelated sites with hostile stylesheets and lists their attributes, events and custom properties, for example [row-counter](/widgets#row-counter).',
     ),
   ],
 };
