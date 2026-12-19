@@ -260,6 +260,7 @@ describe('sky-feed', () => {
       await settle();
       expect(fetchMock).toHaveBeenCalledTimes(1);
       retry(root)!.click();
+      expect(root.activeElement?.classList.contains('flag')).toBe(true);
       await settle();
       expect(fetchMock).toHaveBeenCalledTimes(2);
       expect(text()).toContain('Agency 1');

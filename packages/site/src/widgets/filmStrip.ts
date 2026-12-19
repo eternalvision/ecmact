@@ -371,7 +371,6 @@ export const defineFilmStrip = () =>
               type: 'button',
               class: 'mute',
               'aria-label': computed(() => (muted.value ? 'Unmute' : 'Mute')),
-              'aria-pressed': computed(() => String(muted.value)),
               onclick: flip,
             },
             soundIcon,

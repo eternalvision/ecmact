@@ -148,7 +148,7 @@ export const definePinPad = () =>
         if (event.ctrlKey || event.metaKey || event.altKey) return;
         if (/^\d$/.test(event.key)) add(event.key);
         else if (event.key === 'Backspace') del();
-        else if (event.key === 'Enter' && !(event.target as Element).matches('.fn, .ok')) check();
+        else if (event.key === 'Enter' && !(event.target as Element).matches('button')) check();
         else return;
         event.preventDefault();
       };

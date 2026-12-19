@@ -294,7 +294,9 @@ export const defineSkyFeed = () =>
         move(1);
       };
       /** Asks again, after a failure. */
-      const again = () => {
+      const again = (event: Event) => {
+        // The button is replaced by the new state, so the focus moves to the line that holds it first.
+        ((event.currentTarget as Element).closest('.flag') as HTMLElement).focus();
         feed.retry();
       };
       /**
@@ -379,7 +381,7 @@ export const defineSkyFeed = () =>
       return div(
         { class: 'frame' },
         div({ class: 'stack' }, card),
-        div({ class: 'flag', role: 'status' }, () =>
+        div({ class: 'flag', role: 'status', tabindex: '-1' }, () =>
           feed.state.value === 'live'
             ? false
             : [

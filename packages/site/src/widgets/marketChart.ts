@@ -333,7 +333,9 @@ export const defineMarketChart = () =>
       );
       const priceText = computed(() => money(last.value, codes.value[1], 2));
       /** Asks again, after a failure. */
-      const again = () => {
+      const again = (event: Event) => {
+        // The button is replaced by the new state, so the focus moves to the line that holds it first.
+        ((event.currentTarget as Element).closest('.flag') as HTMLElement).focus();
         current.value.retry();
       };
 
@@ -373,6 +375,7 @@ export const defineMarketChart = () =>
             {
               class: 'flag',
               role: 'status',
+              tabindex: '-1',
             },
             () =>
               state.value !== 'live' && [

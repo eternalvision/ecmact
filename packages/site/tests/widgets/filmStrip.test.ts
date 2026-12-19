@@ -279,13 +279,12 @@ describe('film-strip: time, scrubber and mute by keyboard (AC-03)', () => {
   it('mutes and unmutes', async () => {
     const { root } = await mountWidget('film-strip');
     expect(mute(root).getAttribute('aria-label')).toBe('Unmute');
-    expect(mute(root).getAttribute('aria-pressed')).toBe('true');
+    expect(mute(root).hasAttribute('aria-pressed')).toBe(false);
     await load(root);
     mute(root).click();
     await settle();
     expect(video(root).muted).toBe(false);
     expect(mute(root).getAttribute('aria-label')).toBe('Mute');
-    expect(mute(root).getAttribute('aria-pressed')).toBe('false');
     mute(root).click();
     await settle();
     expect(video(root).muted).toBe(true);

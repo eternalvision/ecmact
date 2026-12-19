@@ -114,7 +114,8 @@ describe('pin-pad', () => {
     const digitKey = key(root, '4');
     const enter = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
     digitKey.dispatchEvent(enter);
-    expect(enter.defaultPrevented).toBe(true);
+    expect(enter.defaultPrevented).toBe(false);
+    expect(send({ key: 'Enter' }).defaultPrevented).toBe(true);
     await vi.advanceTimersByTimeAsync(0);
     expect(text()).toContain('Code accepted.');
     expect(seen).toEqual([{ correct: true }]);
