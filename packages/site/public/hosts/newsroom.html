@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>The Morning Ledger</title>
+    <title>The Morning Ledger - edition 214</title>
     <style>
       *,
       *::before,
@@ -15,7 +15,7 @@
         background: #ecebe6;
         color: #222222;
         font-family: 'Times New Roman', Times, serif;
-        line-height: 1.55;
+        line-height: 1.6;
       }
       header {
         display: flex;
@@ -27,32 +27,29 @@
         border-bottom: 4px double #222222;
       }
       header b {
-        font-size: 36px;
+        font-size: 28px;
         letter-spacing: -0.02em;
       }
       header span {
-        color: #4a4a46;
         font-size: 14px;
+        opacity: 0.8;
       }
       .wrap {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
         gap: 44px;
-        padding: 32px 40px 56px;
+        padding: 36px 40px 56px;
       }
       h1 {
-        margin: 0 0 12px;
+        margin: 0 0 16px;
         font-size: clamp(34px, 5.4vw, 64px);
         line-height: 1;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.03em;
       }
       article p {
-        max-width: 62ch;
+        max-width: 60ch;
         margin: 0 0 16px;
-        font-size: 19px;
-      }
-      article a {
-        color: #7a1f1f;
+        font-size: 18px;
       }
       aside h2 {
         margin: 0 0 4px;
@@ -60,8 +57,8 @@
       }
       aside p {
         margin: 0 0 14px;
-        color: #4a4a46;
         font-size: 15px;
+        opacity: 0.85;
       }
       aside > div {
         margin-bottom: 30px;
@@ -76,6 +73,17 @@
         font-weight: 700;
         cursor: pointer;
       }
+      input {
+        padding: 10px 12px;
+        border: 2px solid #222222;
+        border-radius: 0;
+        background: transparent;
+        color: #222222;
+        font: inherit;
+      }
+      mail-slip {
+        --w-font: initial;
+      }
       market-chart {
         --w-bg: #0b1226;
         --w-fg: #eef1ff;
@@ -89,15 +97,13 @@
         --w-accent: #f2c14e;
         --w-font: 'Times New Roman', Times, serif;
       }
+
       p,
       span,
       div,
-      b,
-      em,
-      button,
-      input {
+      input,
+      button {
         font-family: 'Times New Roman', Times, serif !important;
-        letter-spacing: 0 !important;
       }
       @media (max-width: 760px) {
         .wrap {
@@ -112,18 +118,20 @@
     </style>
   </head>
   <body>
-    <header><b>The Morning Ledger</b><span>Markets, weather and the rest of the day</span></header>
+    <header>
+      <b>The Morning Ledger</b><span>Edition 214 · weather, markets and the city</span>
+    </header>
     <div class="wrap">
       <article>
-        <h1>Quiet trading as the week opens</h1>
+        <h1>The ferry timetable returns</h1>
         <p>
-          The floor was thin before nine, and the traders who were in kept one eye on the screen and
-          one on the coffee. Prices drifted in a narrow band, which the desk called a good sign for
-          a Monday.
+          After a winter of detours the harbour ferry is back on its old timetable, and the two
+          o'clock crossing is the one to catch. The harbour master says the quay will open an hour
+          earlier on weekends.
         </p>
         <p>
-          Elsewhere the agencies that watch the sky were busy: a launch window held, a probe turned
-          its camera back, and the pictures are in the panel beside this story.
+          Readers asked for a shorter way to follow the paper. The slip beside this story is a demo
+          of one: it checks the address and sends nothing anywhere.
         </p>
       </article>
       <aside>
@@ -137,7 +145,16 @@
           <p>The latest picture post of a space agency.</p>
           <sky-feed actor="esa.int"></sky-feed>
         </div>
-        <button type="button">Subscribe to the Ledger</button>
+        <div>
+          <h2>The Ledger by mail</h2>
+          <p>One letter when an edition goes out. A demo, no address is kept.</p>
+          <mail-slip
+            heading="The Ledger, once a week"
+            text="The week in one letter, before the kettle boils."
+            button="Send me the letter"
+          ></mail-slip>
+        </div>
+        <button type="button">Back to the front page</button>
       </aside>
     </div>
 

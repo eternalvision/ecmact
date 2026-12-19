@@ -130,35 +130,20 @@ export interface Messages {
     heroTitle: string;
     lead: string;
     start: string;
-    live: string;
-    widgetGuide: string;
+    installName: string;
+    cardNote: string;
     exampleLabel: string;
     exampleResult: string;
     exampleSample: string;
-    starterTitle: string;
-    starterNote: string;
-    installName: string;
-    flowLabel: string;
-    flow: [string, string][];
-    badgesLabel: string;
-    factsLabel: string;
-    facts: [string, string][];
-    featuresTitle: string;
-    featuresLead: string;
-    liveTitle: string;
-    liveLead: string;
-    embedTitle: string;
-    embedText: string;
-    embedTicks: string[];
-    embedGallery: string;
-    embedForeign: string;
-    embedGuide: string;
-    wholeTitle: string;
-    wholeLead: string;
-    usesTitle: string;
+    reveal: string;
+    revealHot: string[];
+    fanTitle: string;
+    fanLine: string;
+    fanLabel: string;
     closingTitle: string;
     guide: string;
     tryStarter: string;
+    badgesLabel: string;
   };
   /** The title and the description of the pages that are not documentation. */
   meta: {
@@ -309,9 +294,17 @@ const en: Messages = {
         title: "A children's museum: sky blue and sunshine",
         text: 'A row counter, a fretboard map, a status lamp and a print quote on a page of big rounded shapes that paints every span and div with !important.',
       },
+      travel: {
+        title: 'A travel desk: ocean and sand',
+        text: 'A weather strip, a currency converter and a code pad for the key locker on a page that sets its own type and colors and restyles every button and span with !important.',
+      },
+      portfolio: {
+        title: 'A portfolio: black and lime',
+        text: 'A code sheet and a featured project card on a page of black and lime that sets its own type on every element with !important.',
+      },
       newsroom: {
         title: 'A newsroom: newsprint grey',
-        text: 'A market chart and a social feed among the headlines of a daily paper, on a page that sets its own serif type, link and button styles. Both widgets contact a public service when they come near the window; where that is not allowed they keep their sample data.',
+        text: 'A market chart, a social feed and a newsletter slip among the headlines of a daily paper, on a page of newsprint that sets its own serif type and restyles every input, link and button with !important. The chart and the feed contact a public service when they come near the window; where that is not allowed they keep their sample data.',
       },
     },
     embedTitle: 'What every host page does',
@@ -350,6 +343,18 @@ const en: Messages = {
         'The price of a product over a day, a week, a month or three months, as a line on a night glass panel. It shows sample data at first and asks Coinbase Exchange once when it comes near the window, so the browser of the visitor sends that service its address. A host page with a Content Security Policy has to allow `connect-src https://api.exchange.coinbase.com`; without it the sample data stays, with a line that says so and a Try again button.',
       'sky-feed':
         'One post at a time from the public feed of a Bluesky account, on a flat violet frame, with arrows to the other posts. It shows a sample post at first and asks `public.api.bsky.app` once when it comes near the window, so the browser of the visitor sends that service, and the picture host `cdn.bsky.app`, its address; the pictures are fetched without a referrer. A host page with a Content Security Policy has to allow `connect-src https://public.api.bsky.app` and `img-src https://cdn.bsky.app`; without them the sample post stays, with a line that says so and a Try again button.',
+      'rate-swap':
+        'A currency converter: an amount, a button for each currency, a swap button, and the result rolling in digit by digit. The rates are sample data.',
+      'project-card':
+        'A leaf-shaped card for one featured project: the whole card is the link, and it tilts toward the pointer.',
+      'pin-pad':
+        'A keypad for a four-digit code: the digits fill the wells one after another, and the check key says right or wrong.',
+      'weather-strip':
+        'A frosted pane over a dawn sky: three cities, a strip of five days and a thin numeral. The forecast is a made-up sample, and the widget says so.',
+      'code-sheet':
+        'Files as a stack of index sheets with a tab each, the open one in front. The code is shown as text, a long line scrolls inside the sheet and a button copies it.',
+      'mail-slip':
+        'A newsletter slip on an envelope whose flap folds open and shut. It checks the address and fires an event, but sends nothing: it is a demo.',
     },
     attributes: {
       'print-quote.currency':
@@ -397,6 +402,34 @@ const en: Messages = {
         'The range shown first: `1D`, `1W`, `1M` or `3M`. Any other value counts as `1D`. The visitor can pick another one; each range is asked once, when it is first shown.',
       'sky-feed.actor':
         'The handle or the DID of the Bluesky account, such as `esa.int`. An empty value or any other text counts as `esa.int`. Only posts with a picture are shown, ten at most.',
+      'rate-swap.amount':
+        'The amount to send, as text. A comma before exactly three digits is a thousands separator (`1,000` is one thousand); any other comma counts as a point. An empty value or one that is not a number counts as `100`.',
+      'rate-swap.from':
+        'The currency to send: `EUR`, `USD`, `GBP`, `CZK`, `PLN` or `CHF`, in either case. Any other value counts as `EUR`.',
+      'rate-swap.to':
+        'The currency to receive, from the same list. Any other value counts as `CZK`. The rates are sample data, shown as such, and no service is asked.',
+      'project-card.heading': 'The title. An empty value counts as the default.',
+      'project-card.text':
+        'One or two sentences about the project. An empty value counts as the default.',
+      'project-card.kind': 'The small label above the title. An empty value counts as the default.',
+      'project-card.tags':
+        'A comma separated list; the first four show as pills. An empty value shows none.',
+      'project-card.href':
+        'Where the card leads. Only an `https:` address or a path of the host page, such as `/projects/ecmact`, is used; anything else leaves a card with no link.',
+      'project-card.cta': 'The words by the arrow. An empty value counts as the default.',
+      'pin-pad.code':
+        'The right code: exactly four digits. Any other value counts as `2580`. The code is only compared in the page and is never sent anywhere.',
+      'pin-pad.heading': 'The line above the wells. An empty value counts as the default.',
+      'weather-strip.city':
+        'The city: `Prague`, `Oslo` or `Lisbon`, in any case. An empty or unknown value counts as `Prague`. A change takes back the choice of the visitor.',
+      'weather-strip.units': '`c` for Celsius or `f` for Fahrenheit. Anything else counts as `c`.',
+      'code-sheet.files':
+        'The files as JSON, `[{"name":"main.ts","code":"..."}]`, at most three. The code is shown as text, never as markup. An empty or malformed value shows three sample files.',
+      'code-sheet.file':
+        'The name of the file to open first. A missing or unknown name opens the first file. A change takes back the choice of the visitor.',
+      'mail-slip.heading': 'The headline of the letter. An empty value counts as the default.',
+      'mail-slip.text': 'The line under the headline. An empty value counts as the default.',
+      'mail-slip.button': 'The words on the button. An empty value counts as `Subscribe`.',
     },
     events: {
       'print-quote.quote':
@@ -414,6 +447,16 @@ const en: Messages = {
         '`{ answer }`, when the typed word becomes the answer. Again only if it stops being right and becomes right again; Reveal does not fire it.',
       'market-chart.range-change': '`{ range }`, when the visitor picks another range.',
       'sky-feed.post-change': '`{ index }`, when the visitor moves to another post.',
+      'rate-swap.convert':
+        '`{ from, to, amount, result, rate }`, when the visitor changes the amount or a currency; `amount` and `result` are `null` while the amount is not a number.',
+      'pin-pad.check':
+        '`{ correct }`, when the visitor presses the check key with four digits typed. The digits are not in the detail.',
+      'weather-strip.change': '`{ city, day, units }`, when the visitor chooses a city or a day.',
+      'code-sheet.change': '`{ file }`, when the visitor opens another file.',
+      'code-sheet.copy':
+        '`{ file }`, when the code of a file has been copied; not when the browser refuses.',
+      'mail-slip.subscribe':
+        '`{ email }`, when the visitor sends a valid address. Nothing is sent anywhere: the widget is a demo.',
     },
     properties: {
       'print-quote.--w-bg': 'The color of the ticket.',
@@ -472,6 +515,22 @@ const en: Messages = {
       'sky-feed.--w-fg': 'The text on the card.',
       'sky-feed.--w-accent': 'The sheet behind the card, the avatar and the focus ring.',
       'sky-feed.--w-font': 'The font family.',
+      'rate-swap.--w-bg': 'The color of the plastic.',
+      'rate-swap.--w-fg': 'The text color.',
+      'rate-swap.--w-accent': 'The swap arrows and the focus ring.',
+      'rate-swap.--w-font': 'The font family.',
+      'project-card.--w-bg': 'The color of the card under its light.',
+      'project-card.--w-fg': 'The text color.',
+      'project-card.--w-accent': 'The arrow, the link text and the focus ring.',
+      'project-card.--w-font': 'The font family of the text.',
+      'project-card.--w-display': 'The font family of the title.',
+      'pin-pad.--w-bg': 'The color of the body.',
+      'pin-pad.--w-fg': 'The text color.',
+      'pin-pad.--w-accent': 'The filled wells and the check key.',
+      'pin-pad.--w-font': 'The font family.',
+      'weather-strip.--w-font': 'The font family.',
+      'code-sheet.--w-font': 'The font family of the code and the tabs.',
+      'mail-slip.--w-font': 'The font family.',
     },
     themeTitle: 'Custom properties',
     themeLead:
@@ -547,57 +606,23 @@ const en: Messages = {
     },
   },
   home: {
-    heroTitle: 'Reactive UI on the DOM.',
-    lead: 'Build a page or embed a widget with typed elements, signals and Web Components.',
+    heroTitle: 'Reactive UI right on the DOM',
+    lead: "Typed elements, signals and Web Components in one small package. Build a page, or embed a widget in someone else's.",
     start: 'Get started',
-    live: 'See live examples',
-    widgetGuide: 'Build a widget',
+    installName: 'install command',
+    cardNote: 'runs in the page',
     exampleLabel: 'A runnable ECMact example',
     exampleResult: 'Result',
     exampleSample: 'Sample data: an illustrative $49 per hour.',
-    starterTitle: 'Run it in a starter',
-    starterNote:
-      "Paste the code into src/main.ts. The starter's index.html already has the mount target and loads that file:",
-    installName: 'install command',
-    flowLabel: 'How ECMact fits together',
-    flow: [
-      ['Build an element', '`tags` creates a real DOM node.'],
-      ['Give it state', 'A signal updates readers when its value changes.'],
-      ['Embed the result', 'Package a widget as a custom element for another page.'],
-    ],
-    badgesLabel: 'Project status',
-    factsLabel: 'Facts',
-    facts: [
-      ['0', 'runtime dependencies'],
-      ['100%', 'test coverage, every line'],
-      ['Shadow DOM', 'isolation for components and widgets'],
-      ['Typed', 'props, events and attributes per tag'],
-    ],
-    featuresTitle: 'What ECMact includes',
-    featuresLead:
-      'One package holds elements, signals, styled components, a router, a store and an HTTP client. All of it is typed and tested.',
-    liveTitle: 'See it run',
-    liveLead:
-      'Each demo is a running component, not a screenshot. Press the buttons, then read the code.',
-    embedTitle: 'Embedding in other sites',
-    embedText:
-      "ECMact targets interfaces that run inside someone else's page: a calculator on a partner site, a form in a CMS, a panel in a browser extension.",
-    embedTicks: [
-      'One IIFE script, no framework needed on the host page',
-      'Shadow DOM separates the widget styles from the page styles',
-      'Settings come in as attributes, results leave as DOM events',
-      'The page themes the widget with CSS custom properties',
-    ],
-    embedGallery: 'Open the widget gallery',
-    embedForeign: 'See it on a host page',
-    embedGuide: 'Read the guide',
-    wholeTitle: 'A whole app from one import',
-    wholeLead:
-      'The router, the store and the HTTP client come from ecmact and run on the same signals.',
-    usesTitle: 'What ECMact is for',
+    reveal: 'A signal changes. Only the text that reads it updates. Nothing else renders again.',
+    revealHot: ['Only', 'reads', 'Nothing'],
+    fanTitle: 'Widgets that keep their look on any page',
+    fanLine: 'Each one is a custom element with its own Shadow DOM.',
+    fanLabel: 'Widgets, each a link to its entry in the gallery',
     closingTitle: 'Start a project',
     guide: 'Read the guide',
     tryStarter: 'Try the starter',
+    badgesLabel: 'Project status',
   },
   meta: {
     tagline: 'Widgets for any website, in plain TypeScript',
@@ -752,9 +777,17 @@ const ru: Messages = {
         title: 'Детский музей: небесно-голубой и солнечный',
         text: 'Счётчик рядов, карта грифа, лампа состояния и расчёт тиража на странице из больших округлых форм, где каждый span и div красится через !important.',
       },
+      travel: {
+        title: 'Туристическое бюро: океан и песок',
+        text: 'Полоса погоды, конвертер валют и кодовая панель для ячейки с ключом на странице, у которой свои шрифт и цвета и которая через !important перекрашивает каждую кнопку и span.',
+      },
+      portfolio: {
+        title: 'Портфолио: чёрный и лайм',
+        text: 'Лист с кодом и карточка проекта на чёрно-лаймовой странице, которая через !important задаёт свой шрифт каждому элементу.',
+      },
       newsroom: {
         title: 'Редакция: серая газетная бумага',
-        text: 'График рынка и лента соцсети среди заголовков ежедневной газеты, на странице со своими засечками, ссылками и кнопками. Оба виджета обращаются к публичному сервису, когда оказываются у окна; если это запрещено, они остаются на примере данных.',
+        text: 'График рынка, лента соцсети и бланк подписки среди заголовков ежедневной газеты, на странице из газетной бумаги со своими засечками, которая через !important перекрашивает каждое поле, ссылку и кнопку. График и лента обращаются к публичному сервису, когда оказываются у окна; если это запрещено, они остаются на примере данных.',
       },
     },
     embedTitle: 'Что делает каждая страница-хост',
@@ -790,6 +823,18 @@ const ru: Messages = {
         'Цена инструмента за день, неделю, месяц или три месяца: линия на тёмной стеклянной панели. Сначала показываются примерные данные, а когда виджет оказывается у окна, он один раз спрашивает Coinbase Exchange, поэтому браузер посетителя сообщает этому сервису свой адрес. Странице с Content Security Policy нужно разрешить `connect-src https://api.exchange.coinbase.com`; без этого остаются примерные данные, строка об этом и кнопка «Повторить».',
       'sky-feed':
         'Один пост за раз из публичной ленты аккаунта Bluesky на плоской фиолетовой раме, со стрелками к другим постам. Сначала показан примерный пост; когда виджет оказывается у окна, он один раз обращается к `public.api.bsky.app`, поэтому браузер посетителя сообщает этому сервису и хосту картинок `cdn.bsky.app` свой адрес; картинки запрашиваются без реферера. Странице с Content Security Policy нужно разрешить `connect-src https://public.api.bsky.app` и `img-src https://cdn.bsky.app`; без этого остаётся примерный пост, строка об этом и кнопка «Повторить».',
+      'rate-swap':
+        'Конвертер валют: сумма, кнопка на каждую валюту, кнопка обмена и результат, который выкатывается по цифрам. Курсы - образцы, не живые данные.',
+      'project-card':
+        'Карточка-лист для одного проекта: вся карточка - ссылка, и она наклоняется к указателю.',
+      'pin-pad':
+        'Клавиатура для четырёхзначного кода: цифры по очереди заполняют ячейки, а клавиша проверки говорит, верен ли код.',
+      'weather-strip':
+        'Матовая панель на фоне рассвета: три города, полоса из пяти дней и тонкая цифра. Прогноз выдуманный, и виджет об этом говорит.',
+      'code-sheet':
+        'Файлы стопкой листов-карточек, у каждого своя вкладка, открытый лежит сверху. Код показывается как текст, длинная строка прокручивается внутри листа, а кнопка копирует код.',
+      'mail-slip':
+        'Бланк подписки на конверте, клапан которого открывается и закрывается. Он проверяет адрес и посылает событие, но ничего не отправляет: это демонстрация.',
     },
     attributes: {
       'print-quote.currency':
@@ -839,6 +884,36 @@ const ru: Messages = {
         'Диапазон, который показан первым: `1D`, `1W`, `1M` или `3M`. Любое другое значение считается `1D`. Посетитель может выбрать другой; каждый диапазон запрашивается один раз, когда его впервые показывают.',
       'sky-feed.actor':
         'Хэндл или DID аккаунта Bluesky, например `esa.int`. Пустое значение и любой другой текст считаются `esa.int`. Показываются только посты с картинкой, не больше десяти.',
+      'rate-swap.amount':
+        'Сумма к отправке, текстом. Запятая перед ровно тремя цифрами - разделитель тысяч (`1,000` - это тысяча), любая другая запятая считается точкой. Пустое значение или не число считается как `100`.',
+      'rate-swap.from':
+        'Валюта отправки: `EUR`, `USD`, `GBP`, `CZK`, `PLN` или `CHF`, в любом регистре. Любое другое значение считается как `EUR`.',
+      'rate-swap.to':
+        'Валюта получения, из того же списка. Любое другое значение считается как `CZK`. Курсы - образцы, так и подписаны, ни один сервис не запрашивается.',
+      'project-card.heading': 'Заголовок. Пустое значение считается значением по умолчанию.',
+      'project-card.text':
+        'Одно-два предложения о проекте. Пустое значение считается значением по умолчанию.',
+      'project-card.kind':
+        'Маленькая подпись над заголовком. Пустое значение считается значением по умолчанию.',
+      'project-card.tags':
+        'Список через запятую; первые четыре показываются плашками. Пустое значение не показывает ничего.',
+      'project-card.href':
+        'Куда ведёт карточка. Используется только адрес `https:` или путь страницы-хозяина, например `/projects/ecmact`; всё остальное оставляет карточку без ссылки.',
+      'project-card.cta': 'Слова у стрелки. Пустое значение считается значением по умолчанию.',
+      'pin-pad.code':
+        'Верный код: ровно четыре цифры. Любое другое значение считается как `2580`. Код только сравнивается на странице и никуда не отправляется.',
+      'pin-pad.heading': 'Строка над ячейками. Пустое значение считается значением по умолчанию.',
+      'weather-strip.city':
+        'Город: `Prague`, `Oslo` или `Lisbon`, в любом регистре. Пустое или неизвестное значение считается `Prague`. Изменение отменяет выбор посетителя.',
+      'weather-strip.units':
+        '`c` для градусов Цельсия или `f` для Фаренгейта. Всё остальное считается `c`.',
+      'code-sheet.files':
+        'Файлы в виде JSON, `[{"name":"main.ts","code":"..."}]`, не больше трёх. Код показывается как текст, не как разметка. Пустое или неверное значение показывает три файла-образца.',
+      'code-sheet.file':
+        'Имя файла, который открыт первым. Отсутствующее или неизвестное имя открывает первый файл. Изменение отменяет выбор посетителя.',
+      'mail-slip.heading': 'Заголовок письма. Пустое значение считается значением по умолчанию.',
+      'mail-slip.text': 'Строка под заголовком. Пустое значение считается значением по умолчанию.',
+      'mail-slip.button': 'Слова на кнопке. Пустое значение считается `Subscribe`.',
     },
     events: {
       'print-quote.quote':
@@ -856,6 +931,16 @@ const ru: Messages = {
         '`{ answer }`, когда набранное слово становится ответом. Срабатывает снова, только если слово перестало быть верным и стало верным опять; кнопка «Reveal» его не вызывает.',
       'market-chart.range-change': '`{ range }`, когда посетитель выбирает другой диапазон.',
       'sky-feed.post-change': '`{ index }`, когда посетитель переходит к другому посту.',
+      'rate-swap.convert':
+        '`{ from, to, amount, result, rate }`, когда посетитель меняет сумму или валюту; пока сумма не число, `amount` и `result` равны `null`.',
+      'pin-pad.check':
+        '`{ correct }`, когда посетитель нажимает клавишу проверки при четырёх набранных цифрах. Цифр в detail нет.',
+      'weather-strip.change': '`{ city, day, units }`, когда посетитель выбирает город или день.',
+      'code-sheet.change': '`{ file }`, когда посетитель открывает другой файл.',
+      'code-sheet.copy':
+        '`{ file }`, когда код файла скопирован; если браузер отказал, события нет.',
+      'mail-slip.subscribe':
+        '`{ email }`, когда посетитель отправляет верный адрес. Никуда ничего не уходит: виджет - демонстрация.',
     },
     properties: {
       'print-quote.--w-bg': 'Цвет билета.',
@@ -913,6 +998,22 @@ const ru: Messages = {
       'sky-feed.--w-fg': 'Текст на карточке.',
       'sky-feed.--w-accent': 'Лист за карточкой, аватар и рамка фокуса.',
       'sky-feed.--w-font': 'Семейство шрифтов.',
+      'rate-swap.--w-bg': 'Цвет пластика.',
+      'rate-swap.--w-fg': 'Цвет текста.',
+      'rate-swap.--w-accent': 'Стрелки обмена и рамка фокуса.',
+      'rate-swap.--w-font': 'Семейство шрифтов.',
+      'project-card.--w-bg': 'Цвет карточки под её светом.',
+      'project-card.--w-fg': 'Цвет текста.',
+      'project-card.--w-accent': 'Стрелка, текст ссылки и рамка фокуса.',
+      'project-card.--w-font': 'Семейство шрифтов текста.',
+      'project-card.--w-display': 'Семейство шрифтов заголовка.',
+      'pin-pad.--w-bg': 'Цвет корпуса.',
+      'pin-pad.--w-fg': 'Цвет текста.',
+      'pin-pad.--w-accent': 'Заполненные ячейки и клавиша проверки.',
+      'pin-pad.--w-font': 'Семейство шрифтов.',
+      'weather-strip.--w-font': 'Семейство шрифтов.',
+      'code-sheet.--w-font': 'Семейство шрифтов кода и вкладок.',
+      'mail-slip.--w-font': 'Семейство шрифтов.',
     },
     themeTitle: 'Пользовательские свойства',
     themeLead:
@@ -990,57 +1091,24 @@ const ru: Messages = {
     },
   },
   home: {
-    heroTitle: 'Реактивный UI на DOM.',
-    lead: 'Соберите страницу или встройте виджет с помощью типизированных элементов, сигналов и Web Components.',
+    heroTitle: 'Реактивный UI прямо на DOM',
+    lead: 'Типизированные элементы, сигналы и Web Components в одном небольшом пакете. Соберите страницу или встройте виджет в чужую.',
     start: 'Начать',
-    live: 'Живые примеры',
-    widgetGuide: 'Собрать виджет',
+    installName: 'команда установки',
+    cardNote: 'работает на этой странице',
     exampleLabel: 'Работающий пример ECMact',
     exampleResult: 'Результат',
     exampleSample: 'Пример данных: условные $49 в час.',
-    starterTitle: 'Запустите в стартере',
-    starterNote:
-      'Вставьте код в src/main.ts. В index.html стартера уже есть точка монтирования, и он загружает этот файл:',
-    installName: 'команда установки',
-    flowLabel: 'Как устроен ECMact',
-    flow: [
-      ['Соберите элемент', '`tags` создаёт настоящий DOM-узел.'],
-      ['Дайте ему состояние', 'Сигнал обновляет подписчиков, когда меняется его значение.'],
-      ['Встройте результат', 'Упакуйте виджет как кастомный элемент для другой страницы.'],
-    ],
-    badgesLabel: 'Состояние проекта',
-    factsLabel: 'Факты',
-    facts: [
-      ['0', 'runtime-зависимостей'],
-      ['100%', 'покрытие тестами по строкам'],
-      ['Shadow DOM', 'изоляция компонентов и виджетов'],
-      ['Типы', 'пропсы, события и атрибуты по тегу'],
-    ],
-    featuresTitle: 'Что входит в ECMact',
-    featuresLead:
-      'В одном пакете элементы, сигналы, styled-компоненты, роутер, стор и HTTP-клиент. Всё типизировано и покрыто тестами.',
-    liveTitle: 'Смотрите в работе',
-    liveLead:
-      'Каждое демо - работающий компонент, а не скриншот. Нажмите кнопки, затем прочитайте код.',
-    embedTitle: 'Встраивание в чужие сайты',
-    embedText:
-      'ECMact рассчитан на интерфейсы, которые работают на чужой странице: калькулятор на сайте партнёра, форма в CMS, панель в расширении браузера.',
-    embedTicks: [
-      'Один IIFE-скрипт, фреймворк на странице-хосте не нужен',
-      'Shadow DOM отделяет стили виджета от стилей страницы',
-      'Настройки приходят атрибутами, результаты уходят DOM-событиями',
-      'Страница оформляет виджет пользовательскими свойствами CSS',
-    ],
-    embedGallery: 'Открыть галерею виджетов',
-    embedForeign: 'Посмотреть на странице-хосте',
-    embedGuide: 'Читать руководство',
-    wholeTitle: 'Целое приложение из одного импорта',
-    wholeLead:
-      'Роутер, стор и HTTP-клиент берутся из ecmact и работают на одних и тех же сигналах.',
-    usesTitle: 'Для чего нужен ECMact',
+    reveal:
+      'Сигнал меняется. Обновляется только текст, который его читает. Больше ничего не рендерится заново.',
+    revealHot: ['только', 'читает', 'ничего'],
+    fanTitle: 'Виджеты, которые сохраняют свой вид на любой странице',
+    fanLine: 'Каждый из них - кастомный элемент со своим Shadow DOM.',
+    fanLabel: 'Виджеты, каждый - ссылка на свою запись в галерее',
     closingTitle: 'Начать проект',
     guide: 'Читать руководство',
     tryStarter: 'Попробовать стартер',
+    badgesLabel: 'Состояние проекта',
   },
   meta: {
     tagline: 'Виджеты для любого сайта на чистом TypeScript',

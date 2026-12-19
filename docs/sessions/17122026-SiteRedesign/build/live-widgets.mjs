@@ -255,7 +255,7 @@ for (const [name, type] of [
     for (const theme of ['dark', 'light']) {
       const { context, page } = await open(browser, 'live', { width: 1280, height: 900 });
       await page.addInitScript(
-        (value) => localStorage.setItem('ecmact-theme', JSON.stringify(value)),
+        (value) => window.localStorage.setItem('ecmact-theme', JSON.stringify(value)),
         theme,
       );
       await page.emulateMedia({ colorScheme: theme });

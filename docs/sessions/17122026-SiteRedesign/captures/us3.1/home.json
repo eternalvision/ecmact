@@ -1,0 +1,34 @@
+{
+  "contrast en-dark-360": {
+    "ratio": 6.020762956260711,
+    "selector": ".cast .acts .pill.solid"
+  },
+  "contrast en-dark-1280": {
+    "ratio": 6.020762956260711,
+    "selector": ".cast .acts .pill.solid"
+  },
+  "contrast ru-dark-360": {
+    "ratio": 6.020762956260711,
+    "selector": ".cast .acts .pill.solid"
+  },
+  "contrast ru-dark-1280": {
+    "ratio": 6.020762956260711,
+    "selector": ".cast .acts .pill.solid"
+  },
+  "contrast en-light-360": {
+    "ratio": 6.020762956260711,
+    "selector": ".cast .acts .pill.solid"
+  },
+  "contrast en-light-1280": {
+    "ratio": 6.020762956260711,
+    "selector": ".cast .acts .pill.solid"
+  },
+  "contrast ru-light-360": {
+    "ratio": 6.020762956260711,
+    "selector": ".cast .acts .pill.solid"
+  },
+  "contrast ru-light-1280": {
+    "ratio": 6.020762956260711,
+    "selector": ".cast .acts .pill.solid"
+  }
+}
