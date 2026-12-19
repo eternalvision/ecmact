@@ -14,6 +14,8 @@ export interface CodeBlockProps {
   language: Language;
   /** A file name or caption above the code. */
   title?: string;
+  /** A short note beside the title, such as where the code runs. */
+  note?: string;
   /** The path of the guide that shows the block: its own names stay text, since a link to the page it is on only scrolls to the top. */
   here?: string;
 }
@@ -52,15 +54,16 @@ export const highlighted = (code: string, language: Language, here?: string) =>
 /**
  * A block of code with a title and a copy button.
  *
- * @param props - The code, the language, the title and the guide that shows it.
+ * @param props - The code, the language, the title, the note and the guide that shows it.
  * @returns The `figure` element.
  */
-export const CodeBlock = ({ code, language, title, here }: CodeBlockProps) =>
+export const CodeBlock = ({ code, language, title, note, here }: CodeBlockProps) =>
   figure(
     { class: 'code' },
     figcaption(
       { class: 'code-bar' },
       span({ class: 'code-title' }, title ?? language),
+      note === undefined ? undefined : span({ class: 'code-note' }, note),
       copyButton(code, 'code-copy', title ?? language),
     ),
     highlighted(code, language, here),

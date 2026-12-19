@@ -130,35 +130,20 @@ export interface Messages {
     heroTitle: string;
     lead: string;
     start: string;
-    live: string;
-    widgetGuide: string;
+    installName: string;
+    cardNote: string;
     exampleLabel: string;
     exampleResult: string;
     exampleSample: string;
-    starterTitle: string;
-    starterNote: string;
-    installName: string;
-    flowLabel: string;
-    flow: [string, string][];
-    badgesLabel: string;
-    factsLabel: string;
-    facts: [string, string][];
-    featuresTitle: string;
-    featuresLead: string;
-    liveTitle: string;
-    liveLead: string;
-    embedTitle: string;
-    embedText: string;
-    embedTicks: string[];
-    embedGallery: string;
-    embedForeign: string;
-    embedGuide: string;
-    wholeTitle: string;
-    wholeLead: string;
-    usesTitle: string;
+    reveal: string;
+    revealHot: string[];
+    fanTitle: string;
+    fanLine: string;
+    fanLabel: string;
     closingTitle: string;
     guide: string;
     tryStarter: string;
+    badgesLabel: string;
   };
   /** The title and the description of the pages that are not documentation. */
   meta: {
@@ -559,57 +544,23 @@ const en: Messages = {
     },
   },
   home: {
-    heroTitle: 'Reactive UI on the DOM.',
-    lead: 'Build a page or embed a widget with typed elements, signals and Web Components.',
+    heroTitle: 'Reactive UI right on the DOM',
+    lead: "Typed elements, signals and Web Components in one small package. Build a page, or embed a widget in someone else's.",
     start: 'Get started',
-    live: 'See live examples',
-    widgetGuide: 'Build a widget',
+    installName: 'install command',
+    cardNote: 'runs in the page',
     exampleLabel: 'A runnable ECMact example',
     exampleResult: 'Result',
     exampleSample: 'Sample data: an illustrative $49 per hour.',
-    starterTitle: 'Run it in a starter',
-    starterNote:
-      "Paste the code into src/main.ts. The starter's index.html already has the mount target and loads that file:",
-    installName: 'install command',
-    flowLabel: 'How ECMact fits together',
-    flow: [
-      ['Build an element', '`tags` creates a real DOM node.'],
-      ['Give it state', 'A signal updates readers when its value changes.'],
-      ['Embed the result', 'Package a widget as a custom element for another page.'],
-    ],
-    badgesLabel: 'Project status',
-    factsLabel: 'Facts',
-    facts: [
-      ['0', 'runtime dependencies'],
-      ['100%', 'test coverage, every line'],
-      ['Shadow DOM', 'isolation for components and widgets'],
-      ['Typed', 'props, events and attributes per tag'],
-    ],
-    featuresTitle: 'What ECMact includes',
-    featuresLead:
-      'One package holds elements, signals, styled components, a router, a store and an HTTP client. All of it is typed and tested.',
-    liveTitle: 'See it run',
-    liveLead:
-      'Each demo is a running component, not a screenshot. Press the buttons, then read the code.',
-    embedTitle: 'Embedding in other sites',
-    embedText:
-      "ECMact targets interfaces that run inside someone else's page: a calculator on a partner site, a form in a CMS, a panel in a browser extension.",
-    embedTicks: [
-      'One IIFE script, no framework needed on the host page',
-      'Shadow DOM separates the widget styles from the page styles',
-      'Settings come in as attributes, results leave as DOM events',
-      'The page themes the widget with CSS custom properties',
-    ],
-    embedGallery: 'Open the widget gallery',
-    embedForeign: 'See it on a host page',
-    embedGuide: 'Read the guide',
-    wholeTitle: 'A whole app from one import',
-    wholeLead:
-      'The router, the store and the HTTP client come from ecmact and run on the same signals.',
-    usesTitle: 'What ECMact is for',
+    reveal: 'A signal changes. Only the text that reads it updates. Nothing else renders again.',
+    revealHot: ['Only', 'reads', 'Nothing'],
+    fanTitle: 'Widgets that keep their look on any page',
+    fanLine: 'Each one is a custom element with its own Shadow DOM.',
+    fanLabel: 'Widgets, each a link to its entry in the gallery',
     closingTitle: 'Start a project',
     guide: 'Read the guide',
     tryStarter: 'Try the starter',
+    badgesLabel: 'Project status',
   },
   meta: {
     tagline: 'Widgets for any website, in plain TypeScript',
@@ -1015,57 +966,24 @@ const ru: Messages = {
     },
   },
   home: {
-    heroTitle: 'Реактивный UI на DOM.',
-    lead: 'Соберите страницу или встройте виджет с помощью типизированных элементов, сигналов и Web Components.',
+    heroTitle: 'Реактивный UI прямо на DOM',
+    lead: 'Типизированные элементы, сигналы и Web Components в одном небольшом пакете. Соберите страницу или встройте виджет в чужую.',
     start: 'Начать',
-    live: 'Живые примеры',
-    widgetGuide: 'Собрать виджет',
+    installName: 'команда установки',
+    cardNote: 'работает на этой странице',
     exampleLabel: 'Работающий пример ECMact',
     exampleResult: 'Результат',
     exampleSample: 'Пример данных: условные $49 в час.',
-    starterTitle: 'Запустите в стартере',
-    starterNote:
-      'Вставьте код в src/main.ts. В index.html стартера уже есть точка монтирования, и он загружает этот файл:',
-    installName: 'команда установки',
-    flowLabel: 'Как устроен ECMact',
-    flow: [
-      ['Соберите элемент', '`tags` создаёт настоящий DOM-узел.'],
-      ['Дайте ему состояние', 'Сигнал обновляет подписчиков, когда меняется его значение.'],
-      ['Встройте результат', 'Упакуйте виджет как кастомный элемент для другой страницы.'],
-    ],
-    badgesLabel: 'Состояние проекта',
-    factsLabel: 'Факты',
-    facts: [
-      ['0', 'runtime-зависимостей'],
-      ['100%', 'покрытие тестами по строкам'],
-      ['Shadow DOM', 'изоляция компонентов и виджетов'],
-      ['Типы', 'пропсы, события и атрибуты по тегу'],
-    ],
-    featuresTitle: 'Что входит в ECMact',
-    featuresLead:
-      'В одном пакете элементы, сигналы, styled-компоненты, роутер, стор и HTTP-клиент. Всё типизировано и покрыто тестами.',
-    liveTitle: 'Смотрите в работе',
-    liveLead:
-      'Каждое демо - работающий компонент, а не скриншот. Нажмите кнопки, затем прочитайте код.',
-    embedTitle: 'Встраивание в чужие сайты',
-    embedText:
-      'ECMact рассчитан на интерфейсы, которые работают на чужой странице: калькулятор на сайте партнёра, форма в CMS, панель в расширении браузера.',
-    embedTicks: [
-      'Один IIFE-скрипт, фреймворк на странице-хосте не нужен',
-      'Shadow DOM отделяет стили виджета от стилей страницы',
-      'Настройки приходят атрибутами, результаты уходят DOM-событиями',
-      'Страница оформляет виджет пользовательскими свойствами CSS',
-    ],
-    embedGallery: 'Открыть галерею виджетов',
-    embedForeign: 'Посмотреть на странице-хосте',
-    embedGuide: 'Читать руководство',
-    wholeTitle: 'Целое приложение из одного импорта',
-    wholeLead:
-      'Роутер, стор и HTTP-клиент берутся из ecmact и работают на одних и тех же сигналах.',
-    usesTitle: 'Для чего нужен ECMact',
+    reveal:
+      'Сигнал меняется. Обновляется только текст, который его читает. Больше ничего не рендерится заново.',
+    revealHot: ['только', 'читает', 'ничего'],
+    fanTitle: 'Виджеты, которые сохраняют свой вид на любой странице',
+    fanLine: 'Каждый из них - кастомный элемент со своим Shadow DOM.',
+    fanLabel: 'Виджеты, каждый - ссылка на свою запись в галерее',
     closingTitle: 'Начать проект',
     guide: 'Читать руководство',
     tryStarter: 'Попробовать стартер',
+    badgesLabel: 'Состояние проекта',
   },
   meta: {
     tagline: 'Виджеты для любого сайта на чистом TypeScript',
