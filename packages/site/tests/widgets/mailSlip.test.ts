@@ -115,4 +115,22 @@ describe('mail-slip', () => {
     expect(root.querySelector('img')).toBeNull();
     expect(root.querySelector('h4')?.textContent).toBe('<img src=x onerror=alert(1)>');
   });
+
+  it('says a repeated refusal again: the region is cleared first, so that a screen reader speaks it', async () => {
+    const { root } = await mountWidget('mail-slip');
+    subscribe(root, 'x');
+    form(root).dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    expect(status(root)).toBe('');
+    await vi.advanceTimersByTimeAsync(100);
+    expect(status(root)).toBe('Enter an address like you@example.com.');
+  });
+
+  it('stops a message that is waiting when the widget is removed', async () => {
+    const { element, root } = await mountWidget('mail-slip');
+    subscribe(root, 'x');
+    subscribe(root, 'x');
+    element.remove();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(vi.getTimerCount()).toBe(0);
+  });
 });

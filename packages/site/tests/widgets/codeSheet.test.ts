@@ -218,6 +218,74 @@ describe('code-sheet', () => {
     expect(copyButton(root).textContent).toBe('Not copied');
     expect(copied).toEqual([]);
   });
+
+  it('throws nothing when the files shrink under a choice that no longer exists', async () => {
+    const three = JSON.stringify(
+      ['a', 'b', 'c'].map((name) => ({ name: `${name}.js`, code: name })),
+    );
+    const { element, root } = await mountWidget('code-sheet', { files: three });
+    element.setAttribute('file', 'b.js');
+    tabs(root)[2]?.click();
+    expect(() =>
+      element.setAttribute('files', JSON.stringify([{ name: 'only.js', code: 'x' }])),
+    ).not.toThrow();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(tabs(root).map((tab) => tab.textContent)).toEqual(['only.js']);
+    expect(tabs(root)[0]?.getAttribute('aria-selected')).toBe('true');
+  });
+
+  it('types on the last line that holds code, after its indent, not a closing bracket', async () => {
+    const { root } = await mountWidget('code-sheet');
+    const typed = code(root).querySelector('.type')!;
+    expect(typed.parentElement?.querySelector('.ln')?.textContent).toBe('8');
+    expect(typed.textContent).toBe('() => `Clicked ${count.value}`,');
+    const empty = await mountWidget('code-sheet', {
+      files: JSON.stringify([{ name: 'a.txt', code: ');\n' }]),
+    });
+    expect(code(empty.root).querySelectorAll('.type')).toHaveLength(0);
+  });
+
+  it('names the code region, so that the label is allowed', async () => {
+    const { root } = await mountWidget('code-sheet');
+    expect(code(root).getAttribute('role')).toBe('region');
+  });
+
+  it('says a repeated copy again, and names the file that was copied even if the tab changed meanwhile', async () => {
+    let finish!: () => void;
+    const writeText = vi.fn(
+      () =>
+        new Promise<void>((resolve) => {
+          finish = resolve;
+        }),
+    );
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    const copied: unknown[] = [];
+    const { root } = await mountWidget(
+      'code-sheet',
+      { files: two },
+      { copy: (event) => copied.push(event.detail) },
+    );
+    copyButton(root).click();
+    tabs(root)[1]?.click();
+    finish();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(copied).toEqual([{ file: 'a.js' }]);
+    const status = root.querySelector('[role="status"]')!;
+    copyButton(root).click();
+    finish();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(status.textContent).toBe('Copied');
+  });
+
+  it('clears its timer when the widget is removed', async () => {
+    vi.stubGlobal('navigator', { clipboard: { writeText: vi.fn(async () => undefined) } });
+    const { element, root } = await mountWidget('code-sheet');
+    copyButton(root).click();
+    await vi.advanceTimersByTimeAsync(0);
+    element.remove();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(vi.getTimerCount()).toBe(0);
+  });
 });
 
 describe('parseFiles', () => {
@@ -268,5 +336,21 @@ describe('tokens', () => {
     expect(kinds('<!-- a -->')).toEqual([['p', '<!-- a -->']]);
     expect(kinds('"open')).toEqual([['s', '"open']]);
     expect(kinds('`t ${x}`')).toEqual([['s', '`t ${x}`']]);
+    expect(kinds('f();// note')).toEqual([
+      ['f', 'f'],
+      ['p', '();'],
+      ['p', '// note'],
+    ]);
+    expect(kinds('<div><!-- x -->')).toEqual([
+      ['p', '<'],
+      ['', 'div'],
+      ['p', '>'],
+      ['p', '<!-- x -->'],
+    ]);
+    expect(
+      tokens('a😀')
+        .map((token) => token.text)
+        .join(''),
+    ).toBe('a😀');
   });
 });

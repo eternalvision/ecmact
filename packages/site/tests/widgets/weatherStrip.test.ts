@@ -99,9 +99,18 @@ describe('weather-strip', () => {
   });
 
   it('keeps the city that the visitor chose over the attribute until the attribute changes', async () => {
-    const { root } = await mountWidget('weather-strip', { city: 'Oslo' });
+    const { element, root } = await mountWidget('weather-strip', { city: 'Oslo' });
     cities(root)[0]?.click();
     expect(deg(root)).toBe('2°');
+    element.setAttribute('units', 'f');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(pressed(cities(root))).toEqual(['true', 'false', 'false']);
+    expect(deg(root)).toBe('36°');
+  });
+
+  it('reads the whole pane when it changes', async () => {
+    const { root } = await mountWidget('weather-strip');
+    expect(root.querySelector('.pane')?.getAttribute('aria-atomic')).toBe('true');
   });
 
   it('shows Fahrenheit for units="f" and Celsius for anything else', async () => {

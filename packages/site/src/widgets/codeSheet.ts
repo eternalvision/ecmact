@@ -1,5 +1,5 @@
 import { computed, defineWidget, effect, signal, tags, untracked } from 'ecmact';
-import { fontFamily, moveIndex, useFonts, widgetCss } from '@site/widgets/kit';
+import { announcer, fontFamily, moveIndex, useFonts, widgetCss } from '@site/widgets/kit';
 
 const { button, div, i, pre, span } = tags;
 
@@ -167,7 +167,7 @@ export const parseFiles = (value: string): SheetFile[] => {
 
 /** Finds the pieces of a line: a comment, a string, a number, a word, punctuation, a run of space, or one other letter. */
 const piece =
-  /(\/\/.*|<!--.*?(?:-->|$))|('(?:[^'\\]|\\.)*'?|"(?:[^"\\]|\\.)*"?|`(?:[^`\\]|\\.)*`?)|(\d[\d_.]*)|([A-Za-z_$][\w$]*)|([{}()[\];,.:<>=+\-*/!?&|]+)|(\s+)|([\s\S])/g;
+  /(\/\/.*|<!--.*?(?:-->|$))|('(?:[^'\\]|\\.)*'?|"(?:[^"\\]|\\.)*"?|`(?:[^`\\]|\\.)*`?)|(\d[\d_.]*)|([A-Za-z_$][\w$]*)|((?:(?!\/\/|<!--)[{}()[\];,.:<>=+\-*/!?&|])+)|(\s+)|([\s\S])/gu;
 
 /**
  * Cuts a line of code into pieces to colour. It knows no language: it marks what most of them share, and it never
@@ -217,7 +217,15 @@ export const defineCodeSheet = () =>
       useFonts(['spline-sans-mono']);
       const chosen = signal<number | null>(null);
       const copyState = signal<'' | 'Copied' | 'Not copied'>('');
+      const spoken = signal('');
+      const speech = announcer(spoken);
       let timer: ReturnType<typeof setTimeout> | undefined;
+      effect(() =>
+        untracked(() => () => {
+          clearTimeout(timer);
+          speech.stop();
+        }),
+      );
       effect(() => {
         void props.files;
         void props.file;
@@ -230,12 +238,23 @@ export const defineCodeSheet = () =>
         return given.length > 0 ? given : sampleFiles;
       });
       const open = computed(() => {
-        if (chosen.value !== null) return chosen.value;
+        if (chosen.value !== null && chosen.value < files.value.length) return chosen.value;
         const named = files.value.findIndex((file) => file.name === props.file.trim());
         return Math.max(named, 0);
       });
       const current = computed(() => files.value[open.value] as SheetFile);
       const rows = computed(() => current.value.code.split('\n'));
+      const typed = computed(() => {
+        const list = rows.value;
+        for (let at = list.length - 1; at >= 0; at--)
+          if (
+            tokens(list[at] as string).some(
+              (token) => /^(k|f|s|)$/.test(token.kind) && token.text.trim() !== '',
+            )
+          )
+            return at;
+        return -1;
+      });
       const touched = signal(false);
       /**
        * Opens a file and says so, when it is not the open one.
@@ -299,20 +318,24 @@ export const defineCodeSheet = () =>
       /** Copies the code of the open file and says what happened, for a short while. */
       const copy = async () => {
         clearTimeout(timer);
+        const { name, code } = untracked(() => current.value);
         try {
-          await navigator.clipboard.writeText(current.value.code);
+          await navigator.clipboard.writeText(code);
           copyState.value = 'Copied';
-          emit('copy', { file: current.value.name });
+          speech.say('Copied');
+          emit('copy', { file: name });
         } catch {
           copyState.value = 'Not copied';
+          speech.say('Not copied');
         }
         timer = setTimeout(() => {
           copyState.value = '';
+          speech.say('');
         }, copiedMs);
       };
       /**
        * Makes a line of the code: its number and its coloured pieces. While the code has not been changed by the
-       * visitor, the last line types itself on.
+       * visitor, the last line with code in it types itself on.
        *
        * @param line - The text of the line.
        * @param index - The place of the line.
@@ -322,11 +345,14 @@ export const defineCodeSheet = () =>
         const pieces = tokens(line).map((token) =>
           token.kind === '' ? token.text : span({ class: token.kind }, token.text),
         );
-        const typing = !touched.value && index === rows.value.length - 1;
+        const typing = !touched.value && index === typed.value;
+        const indent = typing && /^\s+$/.test((tokens(line)[0] as Token).text) ? 1 : 0;
         return span(
           { class: 'line' },
           span({ class: 'ln', 'aria-hidden': 'true' }, String(index + 1)),
-          typing ? span({ class: 'type' }, ...pieces) : pieces,
+          typing
+            ? [...pieces.slice(0, indent), span({ class: 'type' }, ...pieces.slice(indent))]
+            : pieces,
           '\n',
         );
       };
@@ -350,8 +376,13 @@ export const defineCodeSheet = () =>
               role: 'tabpanel',
               'aria-labelledby': computed(() => `cs-tab-${open.value}`),
             },
-            pre({ tabindex: 0, 'aria-label': computed(() => `${current.value.name} code`) }, () =>
-              rows.value.map(row),
+            pre(
+              {
+                tabindex: 0,
+                role: 'region',
+                'aria-label': computed(() => `${current.value.name} code`),
+              },
+              () => rows.value.map(row),
             ),
             div(
               { class: 'foot' },
@@ -362,7 +393,7 @@ export const defineCodeSheet = () =>
               button({ type: 'button', class: 'copy', onclick: copy }, () =>
                 copyState.value === '' ? 'Copy' : copyState.value,
               ),
-              span({ class: 'sr', role: 'status' }, copyState),
+              span({ class: 'sr', role: 'status' }, spoken),
             ),
           ),
         ),

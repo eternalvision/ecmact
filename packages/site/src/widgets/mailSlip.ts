@@ -1,5 +1,5 @@
-import { computed, defineWidget, signal, tags } from 'ecmact';
-import { fontFamily, useFonts, widgetCss } from '@site/widgets/kit';
+import { computed, defineWidget, effect, signal, tags, untracked } from 'ecmact';
+import { announcer, fontFamily, useFonts, widgetCss } from '@site/widgets/kit';
 
 const { button, div, form, h4, i, input, p, span } = tags;
 
@@ -112,6 +112,8 @@ export const defineMailSlip = () =>
       useFonts(['besley']);
       const address = signal('');
       const message = signal('');
+      const speech = announcer(message);
+      effect(() => untracked(() => speech.stop));
       const refused = signal(false);
       const statusId = 'ms-status';
       /**
@@ -132,12 +134,12 @@ export const defineMailSlip = () =>
         const email = address.value.trim();
         if (isAddress(email)) {
           refused.value = false;
-          message.value = `Thanks. This is a demo, so nothing was sent to ${email}.`;
+          speech.say(`Thanks. This is a demo, so nothing was sent to ${email}.`);
           emit('subscribe', { email });
           return;
         }
         refused.value = true;
-        message.value = 'Enter an address like you@example.com.';
+        speech.say('Enter an address like you@example.com.');
       };
       /**
        * Drops the message when the visitor types again.
@@ -147,7 +149,7 @@ export const defineMailSlip = () =>
       const typed = (event: Event) => {
         address.value = (event.target as HTMLInputElement).value;
         refused.value = false;
-        message.value = '';
+        speech.say('');
       };
 
       return div(

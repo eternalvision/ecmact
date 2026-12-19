@@ -273,7 +273,7 @@ export const defineWeatherStrip = () =>
         div({ class: 'sky', 'aria-hidden': 'true' }, i({ class: 'drift' })),
         div({ class: 'cities', role: 'group', 'aria-label': 'City' }, ...cityNames.map(cityButton)),
         div(
-          { class: 'pane', 'aria-live': 'polite' },
+          { class: 'pane', 'aria-live': 'polite', 'aria-atomic': 'true' },
           span({ class: 'deg' }, () => temp(today.value.now), sup('°')),
           div(
             { class: 'say' },
