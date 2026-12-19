@@ -33,6 +33,17 @@ describe('CodeBlock', () => {
     expect(block.querySelector('.code-copy')).not.toBeNull();
   });
 
+  it('shows a note beside the title only when there is one', () => {
+    const note = CodeBlock({
+      code: 'a',
+      language: 'ts',
+      title: 'main.ts',
+      note: 'runs in the page',
+    });
+    expect(note.querySelector('.code-title + .code-note')?.textContent).toBe('runs in the page');
+    expect(CodeBlock({ code: 'a', language: 'ts' }).querySelector('.code-note')).toBeNull();
+  });
+
   it('uses the language as the title when there is none', () => {
     const block = CodeBlock({ code: 'a', language: 'ts' });
     expect(block.querySelector('.code-title')?.textContent).toBe('ts');
