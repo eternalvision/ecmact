@@ -332,7 +332,7 @@ const en: Messages = {
       'sky-feed':
         'Bluesky (public.api.bsky.app) for the posts and cdn.bsky.app for their pictures, when the feed comes near the window.',
       'now-playing':
-        'The player of the owner (spotify-widget.eternalvision.cc), in a sandboxed frame, when the widget comes near the window.',
+        'The player of the owner (spotify-widget.eternalvision.cc), in a sandboxed frame, when the widget comes near the window. The frame has `sandbox="allow-scripts allow-same-origin"`: without `allow-same-origin` the player page never asks its own API, and with it the page keeps the origin of the owner\'s service, not the origin of the host page.',
       'film-strip':
         'The sample film of MDN (interactive-examples.mdn.mozilla.net), only when you press Play.',
     },
@@ -901,7 +901,7 @@ const ru: Messages = {
       'sky-feed':
         'Bluesky (public.api.bsky.app): посты, и cdn.bsky.app: их картинки, когда лента подходит к окну.',
       'now-playing':
-        'Плеер владельца (spotify-widget.eternalvision.cc) во фрейме с песочницей, когда виджет подходит к окну.',
+        'Плеер владельца (spotify-widget.eternalvision.cc) во фрейме с песочницей, когда виджет подходит к окну. Фрейм получает `sandbox="allow-scripts allow-same-origin"`: без `allow-same-origin` страница плеера не обращается к своему API, а с ним она остаётся на origin сервиса владельца, а не на origin страницы хоста.',
       'film-strip':
         'Пробный фильм MDN (interactive-examples.mdn.mozilla.net), только после нажатия Play.',
     },
