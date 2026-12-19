@@ -1,5 +1,13 @@
 import { computed, defineWidget, each, tags } from 'ecmact';
-import { fontFamily, readRecords, safeHref, svgIcon, useFonts, widgetCss } from '@site/widgets/kit';
+import {
+  fontFamily,
+  readRecords,
+  safeHref,
+  svgIcon,
+  useFonts,
+  widgetCss,
+  type SvgSpec,
+} from '@site/widgets/kit';
 
 const { a, div, h3, nav, p, span } = tags;
 
@@ -56,17 +64,43 @@ const css = `
   }
 `;
 
-const vineMarkup =
-  '<svg class="vine" viewBox="0 0 280 130" preserveAspectRatio="none"><path d="M-4 58 C 20 58, 24 35, 35 35 S 60 87, 105 87 S 140 35, 175 35 S 220 87, 245 87 S 270 66, 284 66"/></svg>';
+const vineSpec: SvgSpec = [
+  'svg',
+  { class: 'vine', viewBox: '0 0 280 130', preserveAspectRatio: 'none' },
+  [
+    [
+      'path',
+      {
+        d: 'M-4 58 C 20 58, 24 35, 35 35 S 60 87, 105 87 S 140 35, 175 35 S 220 87, 245 87 S 270 66, 284 66',
+      },
+    ],
+  ],
+];
 
 /** The icons of the leaves, by name: the drawing inside the `svg`. */
-const icons: Record<string, string> = {
-  code: '<path d="M9 7 4 12l5 5M15 7l5 5-5 5"/>',
-  work: '<rect x="4" y="5" width="16" height="14" rx="3"/><path d="m4 15 5-4 4 3 3-2 4 3"/>',
-  music:
-    '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
-  pkg: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',
-  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+const icons: Record<string, SvgSpec[]> = {
+  code: [['path', { d: 'M9 7 4 12l5 5M15 7l5 5-5 5' }]],
+  work: [
+    ['rect', { x: '4', y: '5', width: '16', height: '14', rx: '3' }],
+    ['path', { d: 'm4 15 5-4 4 3 3-2 4 3' }],
+  ],
+  music: [
+    ['path', { d: 'M9 18V6l10-2v12' }],
+    ['circle', { cx: '6.5', cy: '18', r: '2.5' }],
+    ['circle', { cx: '16.5', cy: '16', r: '2.5' }],
+  ],
+  pkg: [
+    ['path', { d: 'm12 3 8 4.5v9L12 21l-8-4.5v-9z' }],
+    ['path', { d: 'm4 7.5 8 4.5 8-4.5M12 12v9' }],
+  ],
+  link: [
+    [
+      'path',
+      {
+        d: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+      },
+    ],
+  ],
 };
 
 /** The tones of the leaves, in turn. */
@@ -103,7 +137,8 @@ const toLeaf = (record: Record<string, unknown>): Leaf | undefined => {
   const label = typeof record.label === 'string' ? record.label.trim() : '';
   const href = typeof record.href === 'string' ? safeHref(record.href) : undefined;
   if (label === '' || href === undefined) return undefined;
-  const icon = typeof record.icon === 'string' && record.icon in icons ? record.icon : 'link';
+  const icon =
+    typeof record.icon === 'string' && Object.hasOwn(icons, record.icon) ? record.icon : 'link';
   return { label, href, icon };
 };
 
@@ -125,7 +160,7 @@ const byPlace = (_: Leaf, index: number) => index;
  */
 const draw = (leaf: Leaf, index: number) => {
   const inner = [
-    span({ class: 'blade' }, svgIcon(`<svg viewBox="0 0 24 24">${icons[leaf.icon]}</svg>`)),
+    span({ class: 'blade' }, svgIcon(['svg', { viewBox: '0 0 24 24' }, icons[leaf.icon]])),
     span({ class: 'name' }, leaf.label),
   ];
   const props = { class: `leaf ${tones[index % tones.length]}${index % 2 ? ' low' : ''}` };
@@ -178,7 +213,7 @@ export const defineLinkTree = () =>
                   class: computed(() => `sprig c${shown.value.length}`),
                   'aria-label': 'Profiles',
                 },
-                svgIcon(vineMarkup),
+                svgIcon(vineSpec),
                 each(shown, draw, { by: byPlace }),
               ),
         () =>

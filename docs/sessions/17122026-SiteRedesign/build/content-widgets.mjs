@@ -276,6 +276,66 @@ for (const [host, list] of Object.entries(hosts)) {
     await context.close();
   }
 }
+// The default palettes: the four widgets with no attributes and no colours of the host, on a plain page.
+{
+  const context = await chromiumBrowser.newContext({
+    viewport: sizes[1280],
+    reducedMotion: 'reduce',
+  });
+  const page = await context.newPage();
+  await page.goto(`${base}/hosts/newsroom.html`, { waitUntil: 'networkidle' });
+  await page.evaluate((names) => {
+    document.head.querySelectorAll('style').forEach((node) => node.remove());
+    document.body.replaceChildren(
+      ...names.map((name) => {
+        const holder = document.createElement('div');
+        holder.style.cssText = 'padding:20px;background:#ffffff';
+        holder.append(document.createElement(name));
+        return holder;
+      }),
+    );
+  }, tags);
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: `${out}/defaults-1280.png`, fullPage: true });
+  for (const tag of tags) {
+    const rows = await contrastOf(page, tag);
+    report.contrast.push(...rows.map((row) => ({ ...row, palette: 'default' })));
+  }
+  await context.close();
+}
+
+// The focus is visible: a focused control draws something that the same control does not draw unfocused.
+{
+  const context = await chromiumBrowser.newContext({
+    viewport: sizes[1280],
+    reducedMotion: 'reduce',
+  });
+  const page = await context.newPage();
+  report.focus = [];
+  for (const [host, list] of Object.entries(hosts)) {
+    await page.goto(`${base}/hosts/${host}.html`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(800);
+    await page.keyboard.press('Shift');
+    for (const tag of list) {
+      const controls = await page.locator(`${tag} a, ${tag} button, ${tag} input`).count();
+      for (let index = 0; index < controls; index++) {
+        const control = page.locator(`${tag} a, ${tag} button, ${tag} input`).nth(index);
+        const box = await page.locator(tag).boundingBox();
+        const clip = { x: box.x - 8, y: box.y - 8, width: box.width + 16, height: box.height + 16 };
+        await page.evaluate(() => document.activeElement?.blur?.());
+        const before = await page.screenshot({ clip });
+        await control.focus();
+        await page.keyboard.press('Shift');
+        const after = await page.screenshot({ clip });
+        const label = await control.evaluate((node) => `${node.localName}.${node.className}`);
+        const ok = !before.equals(after);
+        report.focus.push({ tag, control: label, visible: ok });
+        check(`${tag} ${label}: the focus changes what is drawn`, ok);
+      }
+    }
+  }
+  await context.close();
+}
 await chromiumBrowser.close();
 
 const low = report.contrast.filter((row) => row.ratio < row.need);

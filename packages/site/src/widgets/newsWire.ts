@@ -1,5 +1,13 @@
 import { computed, defineWidget, each, signal, tags } from 'ecmact';
-import { fontFamily, readRecords, safeHref, svgIcon, useFonts, widgetCss } from '@site/widgets/kit';
+import {
+  fontFamily,
+  readRecords,
+  safeHref,
+  svgIcon,
+  useFonts,
+  widgetCss,
+  type SvgSpec,
+} from '@site/widgets/kit';
 
 const { a, button, div, h4, li, ol, p, span, ul } = tags;
 
@@ -72,7 +80,7 @@ const css = `
     clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
   }
   .all:hover { filter: brightness(1.08); }
-  .all:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .all:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--deep); text-decoration: underline 2px; text-underline-offset: 3px; }
   @media (prefers-reduced-motion: no-preference) {
     .stop::before { transition: transform 0.2s; }
     .line button:hover .stop::before { transform: scale(1.2); }
@@ -89,8 +97,14 @@ const css = `
   }
 `;
 
-const pinMarkup =
-  '<svg class="pin" viewBox="0 0 28 36"><path d="M14 35C14 35 2 21.6 2 13.5a12 12 0 0 1 24 0C26 21.6 14 35 14 35z"/><circle cx="14" cy="13.5" r="4.6"/></svg>';
+const pinSpec: SvgSpec = [
+  'svg',
+  { class: 'pin', viewBox: '0 0 28 36' },
+  [
+    ['path', { d: 'M14 35C14 35 2 21.6 2 13.5a12 12 0 0 1 24 0C26 21.6 14 35 14 35z' }],
+    ['circle', { cx: '14', cy: '13.5', r: '4.6' }],
+  ],
+];
 
 /** One release, ready to draw. */
 interface Release {
@@ -217,7 +231,7 @@ export const defineNewsWire = () =>
       const stop = (release: Release, index: number) => {
         const id = `notes-${index}`;
         const head = [
-          span({ class: 'stop' }, index === 0 ? svgIcon(pinMarkup) : null),
+          span({ class: 'stop' }, index === 0 ? svgIcon(pinSpec) : null),
           span({ class: 'v' }, release.version),
           span({ class: 't' }, release.title),
         ];

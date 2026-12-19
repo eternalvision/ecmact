@@ -62,6 +62,19 @@ describe('name-badge', () => {
     expect(front(root).querySelector('.av')?.textContent).toBe('ABC');
   });
 
+  it('cuts the initials of the host by letters, not by halves of a surrogate pair', async () => {
+    const { root } = await mountWidget('name-badge', { name: 'A', initials: '😀😀😀😀' });
+    expect(front(root).querySelector('.av')?.textContent).toBe('😀😀😀');
+  });
+
+  it('puts the switch after both faces, so that Tab reaches the link on the front first', async () => {
+    const { root } = await mountWidget('name-badge', { name: 'A', href: '/x' });
+    const order = [...root.querySelectorAll('a, input, label.turn')].map(
+      (node) => node.localName + '.' + node.className,
+    );
+    expect(order.indexOf('a.go')).toBeLessThan(order.indexOf('input.sw'));
+  });
+
   it('makes initials from one word or from the first two words', async () => {
     const one = await mountWidget('name-badge', { name: 'Madonna' });
     expect(front(one.root).querySelector('.av')?.textContent).toBe('M');

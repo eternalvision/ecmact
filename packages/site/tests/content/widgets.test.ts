@@ -328,6 +328,8 @@ describe('the sources of the widgets keep out the devices of the first build', (
 
   it('name no address on another origin and ask for nothing outside the site in any file but `net.ts`', () => {
     others.forEach(([path, source]) => {
+      /* The one address that a widget source may hold is the SVG namespace, which `kit.ts` names once. */
+      source = source.replaceAll("'http://www.w3.org/2000/svg'", '');
       expect(source, path).not.toMatch(/https?:\/\//);
       expect(source, path).not.toMatch(/['"`]\/\/[a-z]/i);
       expect(source, path).not.toMatch(/\bfetch\(/);

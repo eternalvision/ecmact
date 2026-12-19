@@ -175,4 +175,22 @@ describe('blog-roll', () => {
     expect(root.querySelector('h4')?.textContent).toBe('Latest posts');
     expect(root.querySelector('a.all')?.textContent).toBe('Read all posts');
   });
+
+  it('marks the sample as a sample whatever the host wrote in the heading and the intro', async () => {
+    const { root } = await mountWidget('blog-roll', {
+      heading: 'Our blog',
+      intro: 'Fresh notes',
+      posts: '[{bad',
+    });
+    expect(rows(root)).toHaveLength(3);
+    expect(root.querySelector('.sample')?.textContent).toBe('Sample posts, not real ones.');
+    document.body.replaceChildren();
+    const real = await mountWidget('blog-roll', posts([{ title: 'A' }]));
+    expect(real.root.querySelector('.sample')).toBeNull();
+  });
+
+  it('never shows a reading time of zero minutes', async () => {
+    const { root } = await mountWidget('blog-roll', posts([{ title: 'A', minutes: 0.3 }]));
+    expect(root.querySelector('.txt small')?.textContent).toBe('1 min read');
+  });
 });

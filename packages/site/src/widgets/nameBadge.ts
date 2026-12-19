@@ -1,5 +1,12 @@
 import { computed, defineWidget, signal, tags } from 'ecmact';
-import { fontFamily, safeHref, svgIcon, useFonts, widgetCss } from '@site/widgets/kit';
+import {
+  fontFamily,
+  safeHref,
+  svgIcon,
+  useFonts,
+  widgetCss,
+  type SvgSpec,
+} from '@site/widgets/kit';
 
 const { a, div, h3, h4, input, label, li, p, section, span, ul } = tags;
 
@@ -67,10 +74,40 @@ const css = `
   }
 `;
 
-const turnMarkup =
-  '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const outMarkup =
-  '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 16 16 8M9 8h7v7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const turnSpec: SvgSpec = [
+  'svg',
+  { viewBox: '0 0 24 24', width: '20', height: '20' },
+  [
+    [
+      'path',
+      {
+        d: 'M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7',
+        fill: 'none',
+        stroke: 'currentColor',
+        'stroke-width': '2.2',
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+      },
+    ],
+  ],
+];
+const outSpec: SvgSpec = [
+  'svg',
+  { viewBox: '0 0 24 24', width: '16', height: '16' },
+  [
+    [
+      'path',
+      {
+        d: 'M8 16 16 8M9 8h7v7',
+        fill: 'none',
+        stroke: 'currentColor',
+        'stroke-width': '2.4',
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+      },
+    ],
+  ],
+];
 
 /** The most tags that are drawn: the back has room for three. */
 const mostTags = 3;
@@ -132,7 +169,9 @@ export const defineNameBadge = () =>
       });
       const role = computed(() => pick(props.role, sample.role));
       const initials = computed(
-        () => props.initials.trim().slice(0, 3).toUpperCase() || initialsOf(name.value),
+        () =>
+          Array.from(props.initials.trim()).slice(0, 3).join('').toUpperCase() ||
+          initialsOf(name.value),
       );
       const list = computed(() =>
         pick(props.tags, sample.tags)
@@ -159,16 +198,17 @@ export const defineNameBadge = () =>
        * @returns The label.
        */
       const turner = (title: string) =>
-        label({ class: 'turn', for: 'turn', title }, svgIcon(turnMarkup));
+        label({ class: 'turn', for: 'turn', title }, svgIcon(turnSpec));
+      /* The switch comes after the faces, so that Tab reaches the link on the front first. */
+      const flip = input({
+        class: 'sw',
+        id: 'turn',
+        type: 'checkbox',
+        'aria-label': 'Show the back of the badge',
+        onchange: turn,
+      });
       return div(
         { class: 'wg' },
-        input({
-          class: 'sw',
-          id: 'turn',
-          type: 'checkbox',
-          'aria-label': 'Show the back of the badge',
-          onchange: turn,
-        }),
         div(
           { class: computed(() => (turned.value ? 'card turned' : 'card')) },
           section(
@@ -189,7 +229,7 @@ export const defineNameBadge = () =>
                   : a(
                       { class: 'go', href: href.value, rel: 'noopener noreferrer' },
                       props.linkLabel.trim() || 'Open portfolio',
-                      svgIcon(outMarkup),
+                      svgIcon(outSpec),
                     ),
               turner('Turn over'),
             ),
@@ -217,6 +257,7 @@ export const defineNameBadge = () =>
             turner('Turn back'),
           ),
         ),
+        flip,
       );
     },
     {

@@ -15,6 +15,7 @@ import {
   widgetCss,
 } from '@site/widgets/kit';
 import type { FontFamily } from '@site/widgets/fonts';
+import type { SvgSpec } from '@site/widgets/kit';
 
 afterEach(() => {
   document.documentElement.lang = '';
@@ -402,14 +403,35 @@ describe('readRecords', () => {
 });
 
 describe('svgIcon', () => {
-  it('makes an SVG element in the right namespace from a fixed markup', () => {
-    const icon = svgIcon('<svg viewBox="0 0 2 2"><path d="M0 0h2"/></svg>');
+  const spec: SvgSpec = ['svg', { viewBox: '0 0 2 2' }, [['path', { d: 'M0 0h2' }]]];
+
+  it('makes SVG elements in the right namespace from a description, and hides the outer one', () => {
+    const icon = svgIcon(spec);
     expect(icon.namespaceURI).toBe('http://www.w3.org/2000/svg');
-    expect(icon.querySelector('path')?.namespaceURI).toBe('http://www.w3.org/2000/svg');
+    expect(icon.getAttribute('viewBox')).toBe('0 0 2 2');
     expect(icon.getAttribute('aria-hidden')).toBe('true');
+    const path = icon.querySelector('path');
+    expect(path?.namespaceURI).toBe('http://www.w3.org/2000/svg');
+    expect(path?.getAttribute('d')).toBe('M0 0h2');
+    expect(path?.hasAttribute('aria-hidden')).toBe(false);
   });
 
-  it('makes a fresh element on every call', () => {
-    expect(svgIcon('<svg></svg>')).not.toBe(svgIcon('<svg></svg>'));
+  it('makes a fresh element on every call, and one with no children', () => {
+    expect(svgIcon(spec)).not.toBe(svgIcon(spec));
+    expect(svgIcon(['svg', {}]).childElementCount).toBe(0);
+  });
+
+  it('never parses markup, so a page that enforces Trusted Types does not break it', () => {
+    const set = vi.fn(() => {
+      throw new TypeError('Trusted Types');
+    });
+    const original = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
+    Object.defineProperty(Element.prototype, 'innerHTML', { configurable: true, set });
+    try {
+      expect(() => svgIcon(spec)).not.toThrow();
+    } finally {
+      Object.defineProperty(Element.prototype, 'innerHTML', original!);
+    }
+    expect(set).not.toHaveBeenCalled();
   });
 });

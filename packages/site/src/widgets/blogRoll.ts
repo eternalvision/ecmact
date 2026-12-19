@@ -50,10 +50,11 @@ const css = `
   .row:hover .t, .row:focus-visible .t { color: var(--blue); }
   .row:hover .t span, .row:focus-visible .t span { background-size: 100% 1.5px; }
   .row:focus-visible .day b, .row:focus-visible .txt { text-decoration: underline 1.5px; text-underline-offset: 4px; }
+  .sample { margin: 6px 0 0; font-size: 13.5px; font-style: italic; color: var(--mute); }
   .empty { margin: 0; padding: 22px 0 14px; font-size: 17px; font-style: italic; color: var(--mute); }
   .all {
     display: inline-block; margin-top: 6px; padding-top: 12px; font-size: 15px; font-style: italic;
-    color: var(--blue); text-decoration: underline 1px; text-underline-offset: 4px; text-decoration-color: #2537c955;
+    color: var(--blue); text-decoration: underline 1px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--blue) 33%, transparent);
   }
   .all:hover, .all:focus-visible { text-decoration-color: var(--blue); }
   .all:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
@@ -121,7 +122,7 @@ const toPost = (record: Record<string, unknown>): Post | undefined => {
     title,
     day: known ? String(date.getUTCDate()) : '',
     month: known ? monthOf(date) : '',
-    read: minutes > 0 ? `${Math.round(minutes)} min read` : '',
+    read: minutes > 0 ? `${Math.max(1, Math.round(minutes))} min read` : '',
     href: typeof record.href === 'string' ? safeHref(record.href) : undefined,
   };
 };
@@ -197,6 +198,10 @@ export const defineBlogRoll = () =>
           shown.value.length === 0
             ? p({ class: 'empty' }, 'No posts yet.')
             : ol(each(shown, row, { by: byPlace })),
+        () =>
+          records.value === undefined
+            ? p({ class: 'sample' }, 'Sample posts, not real ones.')
+            : null,
         () =>
           all.value === undefined
             ? null

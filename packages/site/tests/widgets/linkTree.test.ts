@@ -102,12 +102,20 @@ describe('link-tree', () => {
       links([
         { label: 'A', href: '/a', icon: 'nope' },
         { label: 'B', href: '/b' },
-        { label: 'C', href: '/c', icon: 'music' },
+        { label: 'C', href: '/c', icon: 'toString' },
+        { label: 'D', href: '/d', icon: '__proto__' },
       ]),
     );
     const paths = leaves(r).map((leaf) => leaf.querySelector('.blade svg')?.innerHTML);
     expect(paths[0]).toBe(paths[1]);
-    expect(paths[2]).not.toBe(paths[0]);
+    expect(paths[2]).toBe(paths[0]);
+    expect(paths[3]).toBe(paths[0]);
+    document.body.replaceChildren();
+    const known = await mountWidget(
+      'link-tree',
+      links([{ label: 'M', href: '/m', icon: 'music' }]),
+    );
+    expect(leaves(known.root)[0]?.querySelector('.blade svg')?.innerHTML).not.toBe(paths[0]);
   });
 
   it('shows the empty state for an empty list or for nothing usable', async () => {

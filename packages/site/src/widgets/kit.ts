@@ -270,17 +270,26 @@ export const readRecords = (value: string) => {
   }
 };
 
+/** The description of an SVG element of a widget: its tag, its attributes and its children. */
+export type SvgSpec = [tag: string, attributes: Record<string, string>, children?: SvgSpec[]];
+
+/** The namespace of SVG elements. */
+const svgNamespace = 'http://www.w3.org/2000/svg';
+
 /**
- * Makes an SVG element from a fixed markup of the widget (never from text of the page): the parser of HTML puts an
- * `svg` in the right namespace, which `tags` does not.
+ * Makes an SVG element from a description written in the source of the widget (never from text of the page). It
+ * builds the nodes one by one, because `tags` makes no SVG and a parser of markup (`innerHTML`) throws on a host page
+ * that enforces Trusted Types.
  *
- * @param markup - The `<svg>` markup, written in the source of the widget.
- * @returns A new element, hidden from assistive technology.
+ * @param spec - The description.
+ * @param root - Whether this is the outermost element, which is hidden from assistive technology.
+ * @returns A new element.
  */
-export const svgIcon = (markup: string) => {
-  const holder = document.createElement('template');
-  holder.innerHTML = markup;
-  const icon = holder.content.firstElementChild as SVGElement;
-  icon.setAttribute('aria-hidden', 'true');
-  return icon;
+export const svgIcon = (spec: SvgSpec, root = true): SVGElement => {
+  const [tag, attributes, children = []] = spec;
+  const element = document.createElementNS(svgNamespace, tag) as SVGElement;
+  Object.entries(attributes).forEach(([name, value]) => element.setAttribute(name, value));
+  children.forEach((child) => element.append(svgIcon(child, false)));
+  if (root) element.setAttribute('aria-hidden', 'true');
+  return element;
 };
