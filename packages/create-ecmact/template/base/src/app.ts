@@ -35,13 +35,13 @@ const appCss = `
   }
   .panel {
     width: 100%;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    border-radius: 14px;
     overflow: hidden;
   }
   .panel-title {
     padding: 0.55rem 0.8rem;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--line);
     color: var(--muted);
     font: 0.75rem/1.5 var(--mono);
   }
@@ -51,7 +51,7 @@ const appCss = `
     align-items: center;
     gap: 0.9rem;
     padding: 1rem 0.8rem;
-    background: var(--surface);
+    background: var(--panel);
   }
   .panel-body span {
     color: var(--muted);
@@ -65,7 +65,7 @@ const appCss = `
     font-size: 0.95rem;
   }
   a {
-    color: var(--text);
+    color: var(--hot-text);
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
@@ -80,7 +80,8 @@ const appCss = `
   .cmd {
     margin-top: 1.4rem;
     padding: 0.45rem 0.65rem;
-    border: 1px solid var(--border);
+    border: 1px solid var(--line);
+    border-radius: 14px;
     color: var(--muted);
     font: 0.75rem/1.5 var(--mono);
   }

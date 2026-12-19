@@ -148,7 +148,7 @@ describe('scaffold', () => {
     expect(pkg.name).toBe('my-app');
     expect(await read('vite.config.ts')).toContain('tailwindcss()');
     expect(await read('src/setup.ts')).toContain("from './tailwind.css?inline'");
-    expect(await read('src/components/counter.ts')).toContain('bg-[var(--primary)]');
+    expect(await read('src/components/counter.ts')).toContain('bg-[var(--bronze)]');
   });
 
   it('writes the same files with and without tailwind apart from the additions', async () => {
