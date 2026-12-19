@@ -15,8 +15,10 @@ const css = `
     box-sizing: border-box;
     padding: 10px;
     border-radius: 30px;
-    background: linear-gradient(150deg, #ffd6bd 0%, #e3dafd 55%, #cfe6ff 100%);
+    background: var(--w-bg, linear-gradient(150deg, #ffd6bd 0%, #e3dafd 55%, #cfe6ff 100%));
     color: var(--w-fg, #392a55);
+    --hot: var(--w-accent, #6d4cf5);
+    --on: var(--w-on-accent, #ffffff);
   }
   .plate {
     padding: 18px 18px 16px; border-radius: 22px; background: #ffffff99;
@@ -28,8 +30,8 @@ const css = `
   .oven { position: relative; width: 112px; height: 150px; }
   .oven .back, .oven .win { position: absolute; inset: 0; border-radius: 56px 56px 12px 12px; }
   .oven .back { transform: translate(8px, 6px); background: linear-gradient(180deg, #ffd1bb, #ffb594); opacity: 0.7; }
-  .oven .win { overflow: hidden; background: linear-gradient(180deg, #e4dbff 0%, #cdbdff 100%); box-shadow: inset 0 0 0 1.5px #ffffffcc; }
-  .oven .line { position: absolute; left: 12px; right: 12px; top: 34%; border-top: 1.5px dashed var(--w-accent, #6d4cf5); opacity: 0.55; }
+  .oven .win { overflow: hidden; background: linear-gradient(180deg, color-mix(in srgb, var(--hot) 12%, #ffffff) 0%, color-mix(in srgb, var(--hot) 38%, #ffffff) 100%); box-shadow: inset 0 0 0 1.5px #ffffffcc; }
+  .oven .line { position: absolute; left: 12px; right: 12px; top: 34%; border-top: 1.5px dashed var(--hot); opacity: 0.7; }
   .oven .rise {
     position: absolute; left: -14%; right: -14%; bottom: -6%; height: calc(40% + var(--rise, 0) * 5%);
     border-radius: 50% 50% 18% 18% / 58% 62% 10% 10%;
@@ -59,23 +61,23 @@ const css = `
   ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 20px 0 0; padding: 0; list-style: none; }
   li { position: relative; padding-top: 10px; font-size: 13px; text-align: center; color: var(--soft); }
   li::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: 4px; background: #3a2a5520; }
-  li.done::before { background: #6d4cf566; }
-  li.now { color: var(--w-fg, #392a55); font-weight: 700; }
-  li.now::before { background: var(--w-accent, #6d4cf5); }
+  li.done::before { background: color-mix(in srgb, var(--w-fg, #392a55) 55%, transparent); }
+  li.now { margin-top: -2px; padding-top: 12px; padding-bottom: 3px; border-radius: 4px 4px 8px 8px; background: var(--hot); color: var(--on); font-weight: 700; }
+  li.now::before { background: var(--hot); }
   .temp {
     display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; margin-top: 18px; padding: 10px 14px;
     border-radius: 16px; background: #ffffffb0; font-size: 14px; color: var(--soft);
   }
-  .temp b { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--w-fg, #392a55); }
+  .temp b { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--w-accent-text, #5a35e0); }
   input[type='range'] { appearance: none; -webkit-appearance: none; width: 100%; height: 22px; margin: 0; background: transparent; }
-  input[type='range']::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, #8fb8ff, #c3a8ff, #ff9f7a); }
-  input[type='range']::-moz-range-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, #8fb8ff, #c3a8ff, #ff9f7a); }
+  input[type='range']::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--hot) 0 var(--fill, 50%), color-mix(in srgb, var(--hot) 22%, #ffffff) var(--fill, 50%)); }
+  input[type='range']::-moz-range-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--hot) 0 var(--fill, 50%), color-mix(in srgb, var(--hot) 22%, #ffffff) var(--fill, 50%)); }
   input[type='range']::-webkit-slider-thumb {
-    -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: #fff; border: 0;
-    box-shadow: 0 0 0 4px #6d4cf533, 0 3px 8px #392a5540;
+    -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: var(--w-fg, #392a55); border: 3px solid #ffffff; box-sizing: border-box;
+    box-shadow: 0 3px 8px #392a5540;
   }
-  input[type='range']::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 0 0 4px #6d4cf533, 0 3px 8px #392a5540; }
-  input:focus-visible { outline: 2px solid var(--w-accent, #6d4cf5); outline-offset: 4px; border-radius: 8px; }
+  input[type='range']::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--w-fg, #392a55); border: 3px solid #ffffff; box-sizing: border-box; box-shadow: 0 3px 8px #392a5540; }
+  input:focus-visible { outline: 2px solid var(--w-fg, #392a55); outline-offset: 4px; border-radius: 8px; }
   .hint { margin: 10px 2px 0; font-size: 13.5px; font-style: italic; color: var(--soft); }
   @media (prefers-reduced-motion: no-preference) {
     .oven .rise { transition: height 1.2s cubic-bezier(0.34, 1.15, 0.5, 1); animation: lift 3.2s cubic-bezier(0.34, 1.15, 0.5, 1) both 0.2s; }
@@ -244,7 +246,7 @@ export const defineProofClock = () =>
       const fill = computed(() => `${((temperature.value - 16) / 14) * 100}%`);
       const degrees = computed(() => `${temperature.value} °C`);
       /**
-       * Makes the pill of a stage: done, running or still to come.
+       * Makes the bar of a stage: done, running or still to come.
        *
        * @param stage - The stage.
        * @param index - Its place in the schedule.

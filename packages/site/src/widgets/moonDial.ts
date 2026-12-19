@@ -11,12 +11,13 @@ const css = `
   }
   .sky {
     --dim: color-mix(in srgb, var(--w-fg, #f2ead0) 62%, var(--w-bg, #0b1236));
+    --on: var(--w-on-accent, #0b1236);
     box-sizing: border-box;
     padding: 22px 22px 22px;
     border-radius: 36px;
     background:
-      radial-gradient(circle at 50% 42%, #24306e 0, transparent 46%),
-      linear-gradient(180deg, var(--w-bg, #0b1236), #060a24);
+      radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--w-bg, #0b1236) 70%, #5a6fd0) 0, transparent 46%),
+      linear-gradient(180deg, var(--w-bg, #0b1236), color-mix(in srgb, var(--w-bg, #0b1236) 55%, #000000));
     color: var(--w-fg, #f2ead0);
     font-weight: 200;
     text-align: center;
@@ -25,10 +26,13 @@ const css = `
   }
   .dial { position: relative; width: min(260px, 100%); aspect-ratio: 1; margin: 8px auto 14px; border-radius: 50%; touch-action: none; cursor: pointer; }
   .ticks, .past, .ring { position: absolute; inset: 0; border-radius: 50%; }
-  .ring { box-shadow: inset 0 0 0 1px #2b3772, inset 0 0 0 16px transparent, inset 0 0 0 17px #ffffff10; }
+  .ring { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--w-fg, #f2ead0) 22%, transparent), inset 0 0 0 16px transparent, inset 0 0 0 17px color-mix(in srgb, var(--w-fg, #f2ead0) 8%, transparent); }
+  @supports (color: oklch(from red l c h)) {
+    .sky { --on: var(--w-on-accent, oklch(from var(--w-accent, #a9b8ff) clamp(0, (0.6 - l) * 1000, 1) 0 0)); }
+  }
   @supports ((mask: radial-gradient(closest-side, transparent 88%, #000 89%)) or (-webkit-mask: radial-gradient(closest-side, transparent 88%, #000 89%))) {
     .ticks {
-      background: repeating-conic-gradient(from -0.7deg, #3a4785 0 1.4deg, transparent 1.4deg 12.4138deg);
+      background: repeating-conic-gradient(from -0.7deg, color-mix(in srgb, var(--w-fg, #f2ead0) 30%, transparent) 0 1.4deg, transparent 1.4deg 12.4138deg);
       -webkit-mask: radial-gradient(closest-side, transparent 91%, #000 92%);
       mask: radial-gradient(closest-side, transparent 91%, #000 92%);
     }
@@ -42,7 +46,7 @@ const css = `
   .hand { position: absolute; inset: 0; transform: rotate(var(--turn, 0deg)); }
   .hand::before {
     content: ''; position: absolute; top: -11px; left: 50%; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%;
-    background: var(--w-fg, #f2ead0); box-shadow: 0 0 0 5px #a9b8ff33, 0 0 18px 2px var(--w-accent, #a9b8ff);
+    background: var(--w-accent, #a9b8ff); box-shadow: 0 0 0 5px color-mix(in srgb, var(--w-accent, #a9b8ff) 25%, transparent), 0 0 18px 2px var(--w-accent, #a9b8ff);
   }
   .disc {
     position: absolute; inset: 24%; border-radius: 50%; overflow: hidden;
@@ -67,7 +71,7 @@ const css = `
     min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 14px; background: transparent;
     color: var(--dim); font: inherit; font-size: 15px; font-weight: 300; cursor: pointer;
   }
-  .row .today { background: var(--w-accent, #a9b8ff); color: var(--w-on-accent, #0b1236); font-weight: 400; box-shadow: 0 0 16px -4px var(--w-accent, #a9b8ff); }
+  .row .today { background: var(--w-accent, #a9b8ff); color: var(--on); font-weight: 400; box-shadow: 0 0 16px -4px var(--w-accent, #a9b8ff); }
   .row .hemi { font-weight: 400; }
   .dial:focus-visible, button:focus-visible { outline: 2px solid var(--w-accent, #a9b8ff); outline-offset: 4px; }
   @media (prefers-reduced-motion: no-preference) {

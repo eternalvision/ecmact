@@ -11,8 +11,9 @@ const css = `
     font-stretch: 112.5%;
   }
   .grape {
-    --dim: color-mix(in srgb, var(--w-fg, #e6e2d6) 66%, var(--w-bg, #1b1e25));
-    --hot: var(--w-accent, #f6c544);
+    --hot: var(--w-accent, #e8402a);
+    --cap: var(--w-key, #f6c544);
+    --mark: var(--w-on-key, #1b1e25);
     position: relative;
     box-sizing: border-box;
     padding: 20px 22px 18px;
@@ -22,19 +23,19 @@ const css = `
   }
   .grape::after {
     content: ''; position: absolute; top: 0; right: 0; width: 28px; height: 28px;
-    background: linear-gradient(225deg, transparent 50%, var(--hot) 50% calc(50% + 1.5px), transparent calc(50% + 1.5px));
+    background: linear-gradient(225deg, transparent 50%, var(--cap) 50% calc(50% + 1.5px), transparent calc(50% + 1.5px));
   }
   .tape {
     position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 4px; height: 34px; margin: 6px -22px 0; padding: 0 22px;
-    background: var(--w-fg, #e6e2d6); overflow: hidden;
+    background: var(--cap); overflow: hidden;
   }
-  .tape i { flex: none; width: 8px; height: 8px; background: var(--w-bg, #1b1e25); }
+  .tape i { flex: none; width: 8px; height: 8px; background: var(--mark); }
   .tape i.dash { width: 24px; }
   .tape i.first { margin-inline-start: 12px; }
-  .tape i.live { background: var(--hot); box-shadow: 0 0 0 2px var(--w-bg, #1b1e25); }
+  .tape i.live { background: var(--hot); box-shadow: 0 0 0 2px var(--mark); }
   .tape::before, .tape::after {
     content: ''; position: absolute; left: 0; right: 0; height: 3px;
-    background: radial-gradient(circle, var(--w-bg, #1b1e25) 1.2px, transparent 1.6px) 0 0 / 8px 3px;
+    background: radial-gradient(circle, var(--mark) 1.2px, transparent 1.6px) 0 0 / 8px 3px;
   }
   .tape::before { top: 3px; }
   .tape::after { bottom: 3px; }
@@ -42,20 +43,20 @@ const css = `
     display: flex; align-items: center; gap: 4px; min-height: 1em; margin: 14px 0 2px;
     font-size: 34px; font-weight: 700; letter-spacing: 0.02em; line-height: 1; color: var(--w-fg, #e6e2d6);
   }
-  .out i { width: 16px; height: 4px; align-self: flex-end; margin-bottom: 2px; background: var(--hot); }
+  .out i { width: 16px; height: 4px; align-self: flex-end; margin-bottom: 2px; background: var(--w-fg, #e6e2d6); }
   .key {
     position: relative; display: grid; place-items: center; width: 100%; height: 64px; margin-top: 18px; padding: 0; border: 0; background: none;
-    color: var(--w-on-key, #1b1e25); font-family: inherit; cursor: pointer;
+    color: var(--mark); font-family: inherit; cursor: pointer;
     touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
   }
   .key::before {
-    content: ''; position: absolute; inset: 0; background: var(--w-key, #f6c544);
+    content: ''; position: absolute; inset: 0; background: var(--cap);
     clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%, 0 14px);
   }
   .key > * { position: relative; }
   .key.down::before { transform: translateY(3px); filter: brightness(0.9); }
   .key { font-size: 13px; font-weight: 500; line-height: 1; }
-  .hint { margin-top: 12px; font-size: 10.5px; color: var(--dim); }
+  .hint { margin-top: 12px; font-size: 10.5px; color: var(--w-fg, #e6e2d6); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   button:focus-visible { outline: 2px solid var(--w-fg, #e6e2d6); outline-offset: 3px; }
   @media (prefers-reduced-motion: no-preference) {

@@ -9,12 +9,14 @@ import { chromium } from 'playwright';
  *
  *   node docs/sessions/17122026-SiteRedesign/build/looks.mjs
  *
- * It serves `packages/site/dist` under `/ecmact/`. For each of the eight widgets it takes a capture inside the host
- * page that shows it (`public/hosts/*.html`, a page with its own fonts and colours), at 1280 and 360 px, in the
- * light and the dark scheme of the visitor, and with reduced motion so the capture is still. It checks that no host
- * page scrolls sideways at 360 px, that a widget is not wider than its host, and measures the contrast of every
- * text element inside each look where the background is one flat colour (a text over a gradient or an image is
- * listed as `mixed` for the eye). The numbers go to `looks.json`.
+ * It serves `packages/site/dist` under `/ecmact/` and reads the gallery (`hosts` of `content/widgets.ts`). For every
+ * placement of a widget in a host page (16 of them: `public/hosts/*.html`, pages with their own fonts and colours) it
+ * checks, at 1280 and 360 px, with reduced motion, that the page does not scroll sideways, that the widget is not
+ * wider than its host, and measures the contrast of every text element where the background is one flat colour.
+ * The host pages have one colour scheme each (they do not follow the scheme of the visitor), so there is one pass,
+ * not a light and a dark one. A text over a gradient or an image cannot be measured this way: it is counted in
+ * `unverified` and has to be judged by the eye on the captures. The first placement of each widget is also
+ * captured (`<tag>-<host>-<width>.png`). The numbers go to `looks.json`.
  */
 const root = 'packages/site/dist';
 const out = 'docs/sessions/17122026-SiteRedesign/captures/us4.2';
@@ -42,17 +44,13 @@ const server = createServer(async (request, response) => {
 }).listen(0);
 const base = `http://localhost:${server.address().port}/ecmact`;
 
-/** The host page that each widget is captured in. */
-const where = {
-  'print-quote': 'zine',
-  'moon-dial': 'cafe',
-  'proof-clock': 'cafe',
-  'row-counter': 'kids',
-  'feed-lamp': 'terminal',
-  'morse-key': 'terminal',
-  'fret-map': 'kids',
-  'clue-box': 'cafe',
-};
+/** The placements of the gallery: `[host, tag]`, read from the registry so that the two cannot drift. */
+const registry = await readFile('packages/site/src/content/widgets.ts', 'utf8');
+const placements = [...registry.matchAll(/\{ id: '([a-z]+)', widgets: \[([^\]]+)\] \}/g)].flatMap(
+  ([, host, list]) => [...list.matchAll(/'([a-z-]+)'/g)].map(([, tag]) => [host, tag]),
+);
+if (placements.length !== 16) throw new Error(`expected 16 placements, found ${placements.length}`);
+const captured = new Set();
 
 await mkdir(out, { recursive: true });
 const report = {};
@@ -141,60 +139,64 @@ const measure = (tag) => {
 };
 
 const browser = await chromium.launch();
-for (const scheme of ['light', 'dark']) {
-  for (const [width, height] of [
-    [1280, 800],
-    [360, 760],
-  ]) {
-    const context = await browser.newContext({
-      viewport: { width, height },
-      colorScheme: scheme,
-      reducedMotion: 'reduce',
-    });
-    for (const host of new Set(Object.values(where))) {
-      const page = await context.newPage();
-      const failedFonts = [];
-      page.on('requestfailed', (request) => failedFonts.push(request.url()));
-      await page.goto(`${base}/hosts/${host}.html`);
-      await page.waitForTimeout(600);
-      await page.evaluate(() => document.fonts.ready);
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      );
-      report[`${host}-${scheme}-${width}-overflow`] = overflow;
-      check(`${host} ${scheme} ${width} no sideways overflow`, overflow <= 0, String(overflow));
-      for (const [tag, at] of Object.entries(where)) {
-        if (at !== host) continue;
-        const locator = page.locator(tag).first();
-        await locator.scrollIntoViewIfNeeded();
-        await locator.screenshot({ path: join(out, `${tag}-${scheme}-${width}.png`) });
-        const wide = await page.evaluate((name) => {
-          const el = document.querySelector(name);
-          const box = el.getBoundingClientRect();
-          const parent = el.parentElement.getBoundingClientRect();
-          return {
-            widget: Math.round(box.width),
-            host: Math.round(parent.width),
-            scroll: el.scrollWidth - el.clientWidth,
-          };
-        }, tag);
-        report[`${tag}-${scheme}-${width}-box`] = wide;
-        check(
-          `${tag} ${scheme} ${width} fits its host`,
-          wide.widget <= wide.host + 1 && wide.scroll <= 0,
-          JSON.stringify(wide),
-        );
-        if (width === 1280) {
-          const rows = await page.evaluate(measure, tag);
-          report[`${tag}-${scheme}-contrast`] = rows;
-          const low = rows.filter((row) => typeof row.ratio === 'number' && row.ratio < 4.5);
-          check(`${tag} ${scheme} text keeps 4.5:1`, low.length === 0, JSON.stringify(low));
-        }
+for (const [width, height] of [
+  [1280, 800],
+  [360, 760],
+]) {
+  const context = await browser.newContext({
+    viewport: { width, height },
+    reducedMotion: 'reduce',
+  });
+  for (const host of new Set(placements.map(([id]) => id))) {
+    const page = await context.newPage();
+    await page.goto(`${base}/hosts/${host}.html`);
+    await page.waitForTimeout(600);
+    await page.evaluate(() => document.fonts.ready);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    report[`${host}-${width}-overflow`] = overflow;
+    check(`${host} ${width} no sideways overflow`, overflow <= 0, String(overflow));
+    for (const [at, tag] of placements) {
+      if (at !== host) continue;
+      const locator = page.locator(tag).first();
+      await locator.scrollIntoViewIfNeeded();
+      if (!captured.has(`${tag}-${width}`)) {
+        captured.add(`${tag}-${width}`);
+        await locator.screenshot({ path: join(out, `${tag}-${host}-${width}.png`) });
       }
-      await page.close();
+      const wide = await page.evaluate((name) => {
+        const el = document.querySelector(name);
+        const box = el.getBoundingClientRect();
+        const parent = el.parentElement.getBoundingClientRect();
+        return {
+          widget: Math.round(box.width),
+          host: Math.round(parent.width),
+          scroll: el.scrollWidth - el.clientWidth,
+        };
+      }, tag);
+      report[`${tag}-${host}-${width}-box`] = wide;
+      check(
+        `${tag} in ${host} ${width} fits its host`,
+        wide.widget <= wide.host + 1 && wide.scroll <= 0,
+        JSON.stringify(wide),
+      );
+      if (width === 1280) {
+        const rows = await page.evaluate(measure, tag);
+        const unverified = rows.filter((row) => row.ratio === 'mixed').map((row) => row.text);
+        report[`${tag}-${host}-contrast`] = rows;
+        report[`${tag}-${host}-unverified`] = unverified;
+        const low = rows.filter((row) => typeof row.ratio === 'number' && row.ratio < 4.5);
+        check(`${tag} in ${host} text keeps 4.5:1`, low.length === 0, JSON.stringify(low));
+        if (unverified.length)
+          console.log(
+            `note ${tag} in ${host}: ${unverified.length} text(s) over a gradient, judge by eye`,
+          );
+      }
     }
-    await context.close();
+    await page.close();
   }
+  await context.close();
 }
 await browser.close();
 server.close();

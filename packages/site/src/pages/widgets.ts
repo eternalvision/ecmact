@@ -16,7 +16,7 @@ const embed = `
 <row-counter pattern="Raglan sleeve" repeat="6"></row-counter>
 
 <style>
-  print-quote { --w-bg: #0b6b4f; --w-accent: #ffe94a; }
+  print-quote { --w-bg: #0b6b4f; --w-fg: #ffffff; --w-accent: #ffe94a; }
 </style>
 `;
 

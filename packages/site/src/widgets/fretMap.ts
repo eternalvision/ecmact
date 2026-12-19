@@ -13,6 +13,10 @@ const css = `
   .card {
     --ink: var(--w-fg, #1e2fd6);
     --hot: var(--w-accent, #d6246e);
+    --root: var(--w-root, #1e2fd6);
+    --on: var(--w-on-accent, #ffffff);
+    --on-root: #ffffff;
+    font-weight: 500;
     --blush: color-mix(in srgb, var(--hot) 28%, var(--w-bg, #ffffff));
     --muted: color-mix(in srgb, var(--ink) 80%, var(--w-bg, #ffffff));
     --wire: color-mix(in srgb, var(--ink) 55%, var(--w-bg, #ffffff));
@@ -24,19 +28,22 @@ const css = `
     color: var(--ink);
     box-shadow: 0 0 0 2px var(--ink), 6px 6px 0 2px var(--hot);
   }
+  @supports (color: oklch(from red l c h)) {
+    .card { --on: var(--w-on-accent, oklch(from var(--hot) clamp(0, (0.6 - l) * 1000, 1) 0 0)); --on-root: oklch(from var(--root) clamp(0, (0.6 - l) * 1000, 1) 0 0); }
+  }
   .head { position: relative; padding: 16px 18px 22px; border-radius: 12px 12px 0 0; background: var(--blush); }
   .head::after {
     content: ''; position: absolute; left: 0; right: 0; bottom: -9px; height: 10px;
     background: conic-gradient(from -45deg at 50% 100%, var(--blush) 90deg, transparent 0) 0 0 / 18px 10px repeat-x;
   }
-  .head b { display: block; font-family: '${fontFamily('big-shoulders-display')}', 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif; font-size: 38px; font-weight: 900; line-height: 0.9; letter-spacing: -0.01em; }
+  .head b { display: block; font-family: var(--w-font, '${fontFamily('big-shoulders-display')}', 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif); font-size: 38px; font-weight: 900; line-height: 0.9; letter-spacing: -0.01em; }
   .head span { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); }
   .keys { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 22px 16px 14px; }
   .keys button {
     min-width: 34px; height: 34px; padding: 0 4px; border: 2px solid var(--ink); border-radius: 8px; background: var(--w-bg, #ffffff); color: var(--ink);
     font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
   }
-  .keys button[aria-pressed='true'] { background: var(--ink); color: var(--w-bg, #ffffff); box-shadow: 2px 2px 0 var(--hot); }
+  .keys button[aria-pressed='true'] { background: var(--hot); color: var(--on); box-shadow: 2px 2px 0 var(--ink); }
   .scale { position: relative; display: inline-flex; align-items: center; margin-inline-start: 6px; }
   .scale select {
     box-sizing: border-box; height: 34px; padding: 0 30px 0 12px; border: 2px solid var(--ink); border-radius: 8px; background: var(--w-bg, #ffffff); color: var(--ink);
@@ -56,14 +63,14 @@ const css = `
   .board > div.nut::before { content: ''; position: absolute; inset-inline: 0; top: 50%; height: 2px; background: var(--wire); }
   .board > div b {
     position: relative; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--hot);
-    color: var(--w-on-accent, #ffffff); font-size: 12px; font-weight: 800; box-shadow: 0 0 0 2px var(--w-bg, #ffffff);
+    color: var(--on); font-size: 12px; font-weight: 700; box-shadow: 0 0 0 2px var(--w-bg, #ffffff);
   }
-  .board > div b.root { background: var(--w-root, #1e2fd6); color: #ffffff; }
+  .board > div b.root { background: var(--root); color: var(--on-root); }
   .nums { display: grid; grid-template-columns: 16px repeat(9, minmax(0, 1fr)); margin: 4px 16px 0 14px; font-size: 12px; font-weight: 700; color: var(--muted); text-align: center; }
   .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 16px 0; font-size: 14px; }
   .legend i { display: inline-block; width: 12px; height: 12px; margin-inline-end: 6px; border-radius: 50%; background: var(--hot); vertical-align: -1px; }
-  .legend i.root { background: var(--w-root, #1e2fd6); }
-  button:focus-visible, select:focus-visible { outline: 3px solid var(--hot); outline-offset: 1px; }
+  .legend i.root { background: var(--root); }
+  button:focus-visible, select:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
   @media (prefers-reduced-motion: no-preference) {
     .board > div b { animation: pop 0.42s cubic-bezier(0.3, 1.6, 0.5, 1) both; animation-delay: calc(var(--i) * 28ms); }
     @keyframes pop { from { transform: scale(0); opacity: 0; } }

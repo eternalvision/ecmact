@@ -12,6 +12,8 @@ const css = `
   }
   .plate {
     --mist: color-mix(in srgb, var(--w-fg, #e9eefb) 68%, var(--w-bg, #0d1222));
+    --line: color-mix(in srgb, var(--w-fg, #e9eefb) 14%, transparent);
+    --disp: var(--w-font, '${fontFamily('barlow-semi-condensed')}', 'Barlow', 'Segoe UI', system-ui, sans-serif);
     position: relative;
     display: flex;
     flex-direction: column;
@@ -21,7 +23,7 @@ const css = `
     color: var(--w-fg, #e9eefb);
     background:
       radial-gradient(220px 160px at 64px 118px, color-mix(in srgb, var(--l) 16%, transparent), transparent 70%),
-      linear-gradient(180deg, var(--w-bg, #0d1222), color-mix(in srgb, var(--w-bg, #0d1222) 55%, #000000));
+      linear-gradient(180deg, var(--w-bg, #0d1222), color-mix(in srgb, var(--w-bg, #0d1222) 86%, #000000));
     border: 1px solid color-mix(in srgb, var(--l) 18%, #1a2238);
     box-shadow: 0 0 0 1px #000, 0 24px 60px -24px color-mix(in srgb, var(--l) 35%, transparent);
   }
@@ -30,12 +32,12 @@ const css = `
   .plate[data-lamp='fail'] { --l: #ff7a7a; }
   .plate[data-lamp='odd'] { --l: #e07bff; }
   .plate[data-lamp='idle'] { --l: #9aa6c4; }
-  .tabs { order: -1; display: flex; gap: 18px; min-height: 44px; padding-inline-end: 130px; border-bottom: 1px solid #1f2840; }
+  .tabs { display: flex; gap: 18px; min-height: 44px; padding-inline-end: 130px; border-bottom: 1px solid var(--line); }
   .tabs button {
     position: relative; min-height: 44px; padding: 12px 0 10px; border: 0; background: none; color: var(--mist);
-    font: 500 14px/1 '${fontFamily('barlow-semi-condensed')}', 'Barlow', 'Segoe UI', system-ui, sans-serif; letter-spacing: 0.02em; cursor: pointer;
+    font: 500 14px/1 var(--disp); letter-spacing: 0.02em; cursor: pointer;
   }
-  .tabs button[aria-selected='true'] { color: var(--w-fg, #e9eefb); }
+  .tabs button[aria-selected='true'] { color: var(--w-fg, #e9eefb); font-weight: 700; }
   .tabs button[aria-selected='true']::after {
     content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 1px; background: var(--l); box-shadow: 0 0 10px var(--l);
   }
@@ -45,14 +47,14 @@ const css = `
     background: repeating-linear-gradient(90deg, #ffffff1f 0 1px, transparent 1px 6px), radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--l) 18%, #ffffff) 0 12%, var(--l) 46%, color-mix(in srgb, var(--l) 45%, #000000) 100%);
     box-shadow: 0 0 0 1px #0007 inset, 0 0 22px var(--l), 0 0 64px color-mix(in srgb, var(--l) 55%, transparent);
   }
-  .state { font: 600 30px/1 '${fontFamily('barlow-semi-condensed')}', 'Barlow', 'Segoe UI', system-ui, sans-serif; letter-spacing: -0.01em; color: var(--l); text-shadow: 0 0 18px color-mix(in srgb, var(--l) 45%, transparent); }
+  .state { font: 600 30px/1 var(--disp); letter-spacing: -0.01em; color: var(--w-fg, #e9eefb); }
   .meta { margin-top: 6px; color: var(--mist); overflow-wrap: anywhere; }
   .refresh {
-    position: absolute; top: 6px; inset-inline-end: 20px; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--l);
+    position: absolute; top: 6px; inset-inline-end: 20px; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--w-fg, #e9eefb);
     font-family: inherit; font-size: 20px; font-weight: 600; line-height: 1; cursor: pointer;
   }
   .refresh:hover { text-shadow: 0 0 14px var(--l); }
-  button:focus-visible { outline: 2px solid var(--l); outline-offset: 2px; }
+  button:focus-visible { outline: 2px solid var(--w-fg, #e9eefb); outline-offset: 2px; }
   @media (prefers-reduced-motion: no-preference) {
     .plate:not([data-lamp='fail'], [data-lamp='idle']) .lamp { animation: breathe 3.4s ease-in-out infinite; }
     @keyframes breathe { 50% { filter: brightness(0.72) saturate(0.9); } }
@@ -302,18 +304,18 @@ export const defineFeedLamp = () =>
 
       return div(
         { class: 'plate', 'data-lamp': lampOf },
-        button({ type: 'button', class: 'refresh', 'aria-label': 'Refresh', onclick: reload }, '↻'),
-        div(
-          { class: 'body', id: 'panel', role: 'tabpanel' },
-          div({ class: 'lamp', role: 'img', 'aria-label': lampLabel }),
-          div(div({ class: 'state', role: 'status' }, stateText), div({ class: 'meta' }, noteText)),
-        ),
         () =>
           samples().length > 0 &&
           div(
             { class: 'tabs', role: 'tablist', 'aria-label': 'Feed', onkeydown: steer },
             samples().map(tab),
           ),
+        div(
+          { class: 'body', id: 'panel', role: 'tabpanel' },
+          div({ class: 'lamp', role: 'img', 'aria-label': lampLabel }),
+          div(div({ class: 'state', role: 'status' }, stateText), div({ class: 'meta' }, noteText)),
+        ),
+        button({ type: 'button', class: 'refresh', 'aria-label': 'Refresh', onclick: reload }, '↻'),
       );
     },
     {

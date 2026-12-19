@@ -20,12 +20,16 @@ const css = `
   .ticket {
     --ink: var(--w-fg, #3d0f5e);
     --on: var(--w-on-accent, #2a0a42);
+    --edge: var(--w-display, '${fontFamily('bodoni-moda')}', Didot, 'Bodoni MT', 'Bodoni 72', 'Noto Serif Display', Georgia, serif);
     --hot: var(--w-accent, #ff3f7f);
     box-sizing: border-box;
     padding: 22px 22px 20px;
     border-radius: var(--w-radius, 0);
     background: var(--w-bg, #ffcfe3);
     color: var(--ink);
+  }
+  @supports (color: oklch(from red l c h)) {
+    .ticket { --on: var(--w-on-accent, oklch(from var(--hot) clamp(0, (0.6 - l) * 1000, 1) 0 0)); }
   }
   .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
   .top span:first-child { font-size: 26px; font-style: italic; font-weight: 500; letter-spacing: -0.01em; line-height: 1.1; }
@@ -46,9 +50,9 @@ const css = `
     border-right: 1.5px solid var(--ink); border-radius: 0; background: transparent; color: var(--ink); font: inherit; text-align: start; cursor: pointer;
   }
   .breaks button:last-child { border-right: 0; }
-  .breaks b { font-size: 20px; font-weight: 700; line-height: 1; font-variant-numeric: lining-nums; }
+  .breaks b { font-family: var(--edge); font-size: 20px; font-weight: 700; line-height: 1; font-variant-numeric: lining-nums; }
   .breaks span { font-size: 11.5px; font-variant-numeric: lining-nums; }
-  .breaks button[aria-checked='true'] { background: var(--ink); color: var(--w-bg, #ffcfe3); }
+  .breaks button[aria-checked='true'] { background: var(--hot); color: var(--on); }
   .opts { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: center; margin: 12px 0 0; font-size: 14px; font-style: italic; }
   .dots { display: flex; align-items: center; gap: 6px; }
   .dots button {
@@ -67,8 +71,8 @@ const css = `
     width: 100%; min-height: 46px; border: 0; border-radius: 0; background: var(--hot); color: var(--on);
     font: inherit; font-size: 17px; font-style: italic; font-weight: 700; cursor: pointer;
   }
-  button:focus-visible, select:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
-  .breaks button:focus-visible { outline-offset: -4px; outline-color: var(--hot); }
+  button:focus-visible, select:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .breaks button:focus-visible { outline-offset: -4px; }
   @media (prefers-reduced-motion: no-preference) {
     .d { animation: roll 1.2s cubic-bezier(0.2, 0.9, 0.25, 1) both; animation-delay: calc(var(--i, 0) * 90ms); }
     @keyframes roll { from { transform: translateY(-0.9em); opacity: 0; } }

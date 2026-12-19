@@ -47,7 +47,7 @@ const css = `
   .cells input.wrong { color: var(--w-wrong, #b4233f); border-color: var(--w-wrong, #b4233f); box-shadow: 0 0 0 2px var(--w-wrong, #b4233f); }
   .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 18px; }
   .acts button {
-    min-height: 44px; padding: 0 22px; border: 0; border-radius: 18px 3px 18px 3px; background: var(--w-fg, #0f4633); color: var(--w-bg, #e3efd9);
+    min-height: 44px; padding: 0 22px; border: 0; border-radius: 18px 3px 18px 3px; background: var(--leaf); color: var(--w-on-accent, #f4f9ef);
     font: inherit; font-weight: 600; cursor: pointer;
   }
   .acts button.reveal {
@@ -56,7 +56,7 @@ const css = `
   }
   .line { margin: 14px 0 0; }
   .by { margin: 0; font-size: 14px; font-style: italic; color: var(--muted); }
-  input:focus-visible { outline: none; border-color: var(--leaf); box-shadow: 0 0 0 3px color-mix(in srgb, var(--leaf) 45%, transparent); }
+  .cells input:focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
   button:focus-visible { outline: 2px solid var(--leaf); outline-offset: 3px; }
   @media (prefers-reduced-motion: no-preference) {
     .cells input.good { animation: flip 0.45s ease-out both; animation-delay: calc(var(--i) * 90ms); }

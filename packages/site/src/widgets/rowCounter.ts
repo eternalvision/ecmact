@@ -10,9 +10,11 @@ const css = `
     font-family: var(--w-font, '${fontFamily('figtree')}', ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, sans-serif);
   }
   .rows {
-    --deep: color-mix(in srgb, var(--w-bg, #2d43ff) 70%, #000000);
+    --deep: color-mix(in srgb, var(--w-fg, #fff6ea) 18%, color-mix(in srgb, var(--w-bg, #2d43ff) 70%, #000000));
+    --display: var(--w-font, '${fontFamily('unbounded')}', '${fontFamily('figtree')}', ui-rounded, system-ui, sans-serif);
     --pebble: color-mix(in srgb, var(--w-bg, #2d43ff) 78%, #ffffff);
-    --hot: var(--w-accent, #ff4b2b);
+    --hot: var(--w-accent, #ffc61a);
+    --tomato: #ff4b2b;
     box-sizing: border-box;
     padding: 22px 22px 24px;
     border-radius: 42px 38px 46px 40px;
@@ -21,7 +23,7 @@ const css = `
     text-align: center;
     box-shadow: inset 0 6px 10px #ffffff33, inset 0 -10px 18px var(--deep), 0 18px 34px -16px var(--deep);
   }
-  .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; font-family: '${fontFamily('unbounded')}', inherit; font-size: 17px; font-weight: 500; line-height: 1.2; text-align: start; }
+  .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; font-family: var(--display); font-size: 17px; font-weight: 500; line-height: 1.2; text-align: start; }
   .undo {
     flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0;
     border-radius: 52% 48% 46% 54% / 56% 50% 50% 44%; background: var(--pebble); color: var(--w-fg, #fff6ea);
@@ -29,18 +31,20 @@ const css = `
   }
   .undo:disabled { opacity: 0.6; cursor: default; }
   .big {
-    display: grid; place-items: center; align-content: center; gap: 4px; width: 210px; max-width: 100%; height: 196px; margin: 18px auto 0; padding: 0; border: 0;
+    position: relative; display: grid; place-items: center; align-content: center; gap: 4px; width: 210px; max-width: 100%; height: 196px; margin: 18px auto 0; padding: 0; border: 0;
     border-radius: 54% 46% 50% 50% / 48% 52% 48% 52%; color: #2b0a00; font: inherit; cursor: pointer;
-    background: radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--hot) 70%, #ffffff) 0, var(--hot) 42%, color-mix(in srgb, var(--hot) 92%, #000000) 100%);
-    box-shadow: inset 0 10px 16px #ffffff55, inset 0 -16px 24px color-mix(in srgb, var(--hot) 70%, #000000), 0 16px 0 -4px var(--deep), 0 24px 30px -8px #0d178a99;
+    background: radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--tomato) 70%, #ffffff) 0, var(--tomato) 42%, color-mix(in srgb, var(--tomato) 92%, #000000) 100%);
+    box-shadow: inset 0 10px 16px #ffffff55, inset 0 -16px 24px color-mix(in srgb, var(--tomato) 70%, #000000), 0 16px 0 -4px var(--deep), 0 24px 30px -8px #0d178a99;
   }
-  .big b { font-family: '${fontFamily('unbounded')}', inherit; font-size: 76px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+  .big::before { content: ''; position: absolute; inset: 14px; border: 3px dashed var(--hot); border-radius: inherit; pointer-events: none; }
+  .big > * { position: relative; }
+  .big b { font-family: var(--display); font-size: 76px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
   .big span { font-size: 14px; font-weight: 700; }
   .repeat { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
   .repeat i { width: 22px; height: 22px; border-radius: 50% 46% 52% 48%; background: var(--pebble); box-shadow: inset 0 3px 3px #ffffff33, inset 0 -3px 4px var(--deep); }
-  .repeat i.on { background: #ffc61a; box-shadow: inset 0 3px 3px #ffffffaa, inset 0 -3px 4px #d99700, 0 3px 6px -2px #0d178a88; }
+  .repeat i.on { background: var(--hot); box-shadow: inset 0 3px 3px #ffffffaa, inset 0 -3px 4px color-mix(in srgb, var(--hot) 70%, #000000), 0 3px 6px -2px #0d178a88; }
   .next { margin-top: 12px; font-size: 14.5px; font-weight: 600; }
-  button:focus-visible { outline: 3px solid #ffc61a; outline-offset: 4px; }
+  button:focus-visible { outline: 3px solid var(--w-fg, #fff6ea); outline-offset: 4px; }
   @media (prefers-reduced-motion: no-preference) {
     .big { transition: transform 0.45s cubic-bezier(0.3, 1.8, 0.5, 1); animation: spring 1.1s cubic-bezier(0.3, 1.6, 0.4, 1) both 0.2s; }
     .big:active { transform: scale(0.92, 0.88); transition-duration: 0.08s; }

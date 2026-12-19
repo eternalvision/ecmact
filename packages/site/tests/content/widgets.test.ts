@@ -275,6 +275,16 @@ describe('the thirty-four looks of the sheet (PL23, V07)', () => {
   });
 });
 
+describe('the custom properties of the widgets (V03)', () => {
+  it('are all read by the stylesheet of the widget that documents them, so that no look drops one', () => {
+    widgets.forEach((widget) =>
+      widget.properties.forEach((name) =>
+        expect(sources[widget.tag], `${widget.tag} ${name}`).toContain(`var(${name}`),
+      ),
+    );
+  });
+});
+
 describe('the sources of the widgets keep out the devices of the first build', () => {
   const monospace = /monospace|Courier|Menlo|Consolas|Monaco|SF Mono|Liberation Mono/;
 
