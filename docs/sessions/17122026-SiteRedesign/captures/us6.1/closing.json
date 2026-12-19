@@ -1,0 +1,3949 @@
+{
+  "contrast": {
+    "home en light": {
+      "texts": 91,
+      "low": [],
+      "gradient": []
+    },
+    "home en dark": {
+      "texts": 91,
+      "low": [],
+      "gradient": []
+    },
+    "home ru light": {
+      "texts": 90,
+      "low": [],
+      "gradient": []
+    },
+    "home ru dark": {
+      "texts": 90,
+      "low": [],
+      "gradient": []
+    },
+    "examples en light": {
+      "texts": 219,
+      "low": [],
+      "gradient": []
+    },
+    "examples en dark": {
+      "texts": 219,
+      "low": [],
+      "gradient": []
+    },
+    "examples ru light": {
+      "texts": 219,
+      "low": [],
+      "gradient": []
+    },
+    "examples ru dark": {
+      "texts": 219,
+      "low": [],
+      "gradient": []
+    },
+    "atlas en light": {
+      "texts": 291,
+      "low": [],
+      "gradient": []
+    },
+    "atlas en dark": {
+      "texts": 291,
+      "low": [],
+      "gradient": []
+    },
+    "atlas ru light": {
+      "texts": 291,
+      "low": [],
+      "gradient": []
+    },
+    "atlas ru dark": {
+      "texts": 291,
+      "low": [],
+      "gradient": []
+    },
+    "widgets en light": {
+      "texts": 441,
+      "low": [],
+      "gradient": []
+    },
+    "widgets en dark": {
+      "texts": 443,
+      "low": [],
+      "gradient": []
+    },
+    "widgets ru light": {
+      "texts": 451,
+      "low": [],
+      "gradient": []
+    },
+    "widgets ru dark": {
+      "texts": 451,
+      "low": [],
+      "gradient": []
+    },
+    "docs-getting-started en light": {
+      "texts": 385,
+      "low": [],
+      "gradient": []
+    },
+    "docs-getting-started en dark": {
+      "texts": 385,
+      "low": [],
+      "gradient": []
+    },
+    "docs-getting-started ru light": {
+      "texts": 382,
+      "low": [],
+      "gradient": []
+    },
+    "docs-getting-started ru dark": {
+      "texts": 382,
+      "low": [],
+      "gradient": []
+    },
+    "docs-signals en light": {
+      "texts": 269,
+      "low": [],
+      "gradient": []
+    },
+    "docs-signals en dark": {
+      "texts": 269,
+      "low": [],
+      "gradient": []
+    },
+    "docs-signals ru light": {
+      "texts": 265,
+      "low": [],
+      "gradient": []
+    },
+    "docs-signals ru dark": {
+      "texts": 265,
+      "low": [],
+      "gradient": []
+    },
+    "docs-components en light": {
+      "texts": 670,
+      "low": [],
+      "gradient": []
+    },
+    "docs-components en dark": {
+      "texts": 670,
+      "low": [],
+      "gradient": []
+    },
+    "docs-components ru light": {
+      "texts": 673,
+      "low": [],
+      "gradient": []
+    },
+    "docs-components ru dark": {
+      "texts": 673,
+      "low": [],
+      "gradient": []
+    },
+    "docs-state en light": {
+      "texts": 389,
+      "low": [],
+      "gradient": []
+    },
+    "docs-state en dark": {
+      "texts": 389,
+      "low": [],
+      "gradient": []
+    },
+    "docs-state ru light": {
+      "texts": 388,
+      "low": [],
+      "gradient": []
+    },
+    "docs-state ru dark": {
+      "texts": 388,
+      "low": [],
+      "gradient": []
+    },
+    "docs-routing en light": {
+      "texts": 360,
+      "low": [],
+      "gradient": []
+    },
+    "docs-routing en dark": {
+      "texts": 360,
+      "low": [],
+      "gradient": []
+    },
+    "docs-routing ru light": {
+      "texts": 355,
+      "low": [],
+      "gradient": []
+    },
+    "docs-routing ru dark": {
+      "texts": 355,
+      "low": [],
+      "gradient": []
+    },
+    "docs-forms en light": {
+      "texts": 341,
+      "low": [],
+      "gradient": []
+    },
+    "docs-forms en dark": {
+      "texts": 341,
+      "low": [],
+      "gradient": []
+    },
+    "docs-forms ru light": {
+      "texts": 333,
+      "low": [],
+      "gradient": []
+    },
+    "docs-forms ru dark": {
+      "texts": 333,
+      "low": [],
+      "gradient": []
+    },
+    "docs-http en light": {
+      "texts": 450,
+      "low": [],
+      "gradient": []
+    },
+    "docs-http en dark": {
+      "texts": 450,
+      "low": [],
+      "gradient": []
+    },
+    "docs-http ru light": {
+      "texts": 444,
+      "low": [],
+      "gradient": []
+    },
+    "docs-http ru dark": {
+      "texts": 444,
+      "low": [],
+      "gradient": []
+    },
+    "docs-context en light": {
+      "texts": 175,
+      "low": [],
+      "gradient": []
+    },
+    "docs-context en dark": {
+      "texts": 175,
+      "low": [],
+      "gradient": []
+    },
+    "docs-context ru light": {
+      "texts": 174,
+      "low": [],
+      "gradient": []
+    },
+    "docs-context ru dark": {
+      "texts": 174,
+      "low": [],
+      "gradient": []
+    },
+    "docs-lifecycle en light": {
+      "texts": 293,
+      "low": [],
+      "gradient": []
+    },
+    "docs-lifecycle en dark": {
+      "texts": 293,
+      "low": [],
+      "gradient": []
+    },
+    "docs-lifecycle ru light": {
+      "texts": 287,
+      "low": [],
+      "gradient": []
+    },
+    "docs-lifecycle ru dark": {
+      "texts": 287,
+      "low": [],
+      "gradient": []
+    },
+    "docs-styling en light": {
+      "texts": 359,
+      "low": [],
+      "gradient": []
+    },
+    "docs-styling en dark": {
+      "texts": 359,
+      "low": [],
+      "gradient": []
+    },
+    "docs-styling ru light": {
+      "texts": 354,
+      "low": [],
+      "gradient": []
+    },
+    "docs-styling ru dark": {
+      "texts": 354,
+      "low": [],
+      "gradient": []
+    },
+    "docs-styled en light": {
+      "texts": 299,
+      "low": [],
+      "gradient": []
+    },
+    "docs-styled en dark": {
+      "texts": 299,
+      "low": [],
+      "gradient": []
+    },
+    "docs-styled ru light": {
+      "texts": 292,
+      "low": [],
+      "gradient": []
+    },
+    "docs-styled ru dark": {
+      "texts": 292,
+      "low": [],
+      "gradient": []
+    },
+    "docs-typescript en light": {
+      "texts": 453,
+      "low": [],
+      "gradient": []
+    },
+    "docs-typescript en dark": {
+      "texts": 453,
+      "low": [],
+      "gradient": []
+    },
+    "docs-typescript ru light": {
+      "texts": 449,
+      "low": [],
+      "gradient": []
+    },
+    "docs-typescript ru dark": {
+      "texts": 449,
+      "low": [],
+      "gradient": []
+    },
+    "docs-security en light": {
+      "texts": 288,
+      "low": [],
+      "gradient": []
+    },
+    "docs-security en dark": {
+      "texts": 288,
+      "low": [],
+      "gradient": []
+    },
+    "docs-security ru light": {
+      "texts": 286,
+      "low": [],
+      "gradient": []
+    },
+    "docs-security ru dark": {
+      "texts": 286,
+      "low": [],
+      "gradient": []
+    },
+    "docs-tooling en light": {
+      "texts": 315,
+      "low": [],
+      "gradient": []
+    },
+    "docs-tooling en dark": {
+      "texts": 315,
+      "low": [],
+      "gradient": []
+    },
+    "docs-tooling ru light": {
+      "texts": 317,
+      "low": [],
+      "gradient": []
+    },
+    "docs-tooling ru dark": {
+      "texts": 317,
+      "low": [],
+      "gradient": []
+    },
+    "docs-widgets en light": {
+      "texts": 312,
+      "low": [],
+      "gradient": []
+    },
+    "docs-widgets en dark": {
+      "texts": 312,
+      "low": [],
+      "gradient": []
+    },
+    "docs-widgets ru light": {
+      "texts": 308,
+      "low": [],
+      "gradient": []
+    },
+    "docs-widgets ru dark": {
+      "texts": 308,
+      "low": [],
+      "gradient": []
+    },
+    "docs-data en light": {
+      "texts": 275,
+      "low": [],
+      "gradient": []
+    },
+    "docs-data en dark": {
+      "texts": 275,
+      "low": [],
+      "gradient": []
+    },
+    "docs-data ru light": {
+      "texts": 272,
+      "low": [],
+      "gradient": []
+    },
+    "docs-data ru dark": {
+      "texts": 272,
+      "low": [],
+      "gradient": []
+    },
+    "docs-api en light": {
+      "texts": 313,
+      "low": [],
+      "gradient": []
+    },
+    "docs-api en dark": {
+      "texts": 313,
+      "low": [],
+      "gradient": []
+    },
+    "docs-api ru light": {
+      "texts": 312,
+      "low": [],
+      "gradient": []
+    },
+    "docs-api ru dark": {
+      "texts": 312,
+      "low": [],
+      "gradient": []
+    },
+    "docs-comparison en light": {
+      "texts": 262,
+      "low": [],
+      "gradient": []
+    },
+    "docs-comparison en dark": {
+      "texts": 262,
+      "low": [],
+      "gradient": []
+    },
+    "docs-comparison ru light": {
+      "texts": 259,
+      "low": [],
+      "gradient": []
+    },
+    "docs-comparison ru dark": {
+      "texts": 259,
+      "low": [],
+      "gradient": []
+    },
+    "docs-limitations en light": {
+      "texts": 294,
+      "low": [],
+      "gradient": []
+    },
+    "docs-limitations en dark": {
+      "texts": 294,
+      "low": [],
+      "gradient": []
+    },
+    "docs-limitations ru light": {
+      "texts": 288,
+      "low": [],
+      "gradient": []
+    },
+    "docs-limitations ru dark": {
+      "texts": 288,
+      "low": [],
+      "gradient": []
+    },
+    "starter-preview en light": {
+      "texts": 29,
+      "low": [],
+      "gradient": []
+    },
+    "starter-preview en dark": {
+      "texts": 29,
+      "low": [],
+      "gradient": []
+    },
+    "starter-preview ru light": {
+      "texts": 29,
+      "low": [],
+      "gradient": []
+    },
+    "starter-preview ru dark": {
+      "texts": 29,
+      "low": [],
+      "gradient": []
+    },
+    "not-found en light": {
+      "texts": 26,
+      "low": [],
+      "gradient": []
+    },
+    "not-found en dark": {
+      "texts": 26,
+      "low": [],
+      "gradient": []
+    },
+    "not-found ru light": {
+      "texts": 26,
+      "low": [],
+      "gradient": []
+    },
+    "not-found ru dark": {
+      "texts": 26,
+      "low": [],
+      "gradient": []
+    },
+    "host-cafe en light": {
+      "texts": 44,
+      "low": [],
+      "gradient": ["02:00:00"]
+    },
+    "host-cafe en dark": {
+      "texts": 44,
+      "low": [],
+      "gradient": ["02:00:00"]
+    },
+    "host-kids en light": {
+      "texts": 57,
+      "low": [
+        {
+          "text": "Plan your visit",
+          "tag": "BUTTON.",
+          "ratio": 2.91,
+          "at": [58, 367],
+          "color": "rgb(255, 255, 255)",
+          "op": 1,
+          "vy": 367,
+          "vh": 21
+        }
+      ],
+      "gradient": []
+    },
+    "host-kids en dark": {
+      "texts": 57,
+      "low": [
+        {
+          "text": "Plan your visit",
+          "tag": "BUTTON.",
+          "ratio": 2.91,
+          "at": [58, 367],
+          "color": "rgb(255, 255, 255)",
+          "op": 1,
+          "vy": 367,
+          "vh": 21
+        }
+      ],
+      "gradient": []
+    },
+    "host-newsroom en light": {
+      "texts": 61,
+      "low": [],
+      "gradient": []
+    },
+    "host-newsroom en dark": {
+      "texts": 61,
+      "low": [],
+      "gradient": []
+    },
+    "host-portfolio en light": {
+      "texts": 54,
+      "low": [],
+      "gradient": []
+    },
+    "host-portfolio en dark": {
+      "texts": 54,
+      "low": [],
+      "gradient": []
+    },
+    "host-terminal en light": {
+      "texts": 60,
+      "low": [
+        {
+          "text": "New firing",
+          "tag": "BUTTON.",
+          "ratio": 4.47,
+          "at": [1159, 30],
+          "color": "rgb(255, 255, 255)",
+          "op": 1,
+          "vy": 30,
+          "vh": 18
+        }
+      ],
+      "gradient": []
+    },
+    "host-terminal en dark": {
+      "texts": 60,
+      "low": [
+        {
+          "text": "New firing",
+          "tag": "BUTTON.",
+          "ratio": 4.47,
+          "at": [1159, 30],
+          "color": "rgb(255, 255, 255)",
+          "op": 1,
+          "vy": 30,
+          "vh": 18
+        }
+      ],
+      "gradient": []
+    },
+    "host-travel en light": {
+      "texts": 65,
+      "low": [],
+      "gradient": []
+    },
+    "host-travel en dark": {
+      "texts": 65,
+      "low": [],
+      "gradient": []
+    },
+    "host-zine en light": {
+      "texts": 52,
+      "low": [],
+      "gradient": ["02:00:00"]
+    },
+    "host-zine en dark": {
+      "texts": 52,
+      "low": [],
+      "gradient": ["02:00:00"]
+    }
+  },
+  "focus": {
+    "home en light": {
+      "stops": 46,
+      "weak": []
+    },
+    "home en dark": {
+      "stops": 46,
+      "weak": []
+    },
+    "home ru light": {
+      "stops": 46,
+      "weak": []
+    },
+    "home ru dark": {
+      "stops": 46,
+      "weak": []
+    },
+    "examples en light": {
+      "stops": 60,
+      "weak": []
+    },
+    "examples en dark": {
+      "stops": 60,
+      "weak": []
+    },
+    "examples ru light": {
+      "stops": 60,
+      "weak": []
+    },
+    "examples ru dark": {
+      "stops": 60,
+      "weak": []
+    },
+    "atlas en light": {
+      "stops": 40,
+      "weak": []
+    },
+    "atlas en dark": {
+      "stops": 40,
+      "weak": []
+    },
+    "atlas ru light": {
+      "stops": 40,
+      "weak": []
+    },
+    "atlas ru dark": {
+      "stops": 40,
+      "weak": []
+    },
+    "widgets en light": {
+      "stops": 10,
+      "weak": []
+    },
+    "widgets en dark": {
+      "stops": 10,
+      "weak": []
+    },
+    "widgets ru light": {
+      "stops": 10,
+      "weak": []
+    },
+    "widgets ru dark": {
+      "stops": 10,
+      "weak": []
+    },
+    "docs-getting-started en light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-getting-started en dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-getting-started ru light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-getting-started ru dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-signals en light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-signals en dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-signals ru light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-signals ru dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-components en light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-components en dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-components ru light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-components ru dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-state en light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-state en dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-state ru light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-state ru dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-routing en light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-routing en dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-routing ru light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-routing ru dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-forms en light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-forms en dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-forms ru light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-forms ru dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-http en light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-http en dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-http ru light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-http ru dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-context en light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-context en dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-context ru light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-context ru dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-lifecycle en light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-lifecycle en dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-lifecycle ru light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-lifecycle ru dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-styling en light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-styling en dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-styling ru light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-styling ru dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-styled en light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-styled en dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-styled ru light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-styled ru dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-typescript en light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-typescript en dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-typescript ru light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-typescript ru dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-security en light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-security en dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-security ru light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-security ru dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-tooling en light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-tooling en dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-tooling ru light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-tooling ru dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-widgets en light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-widgets en dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-widgets ru light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-widgets ru dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-data en light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-data en dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-data ru light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-data ru dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-api en light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-api en dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-api ru light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-api ru dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-comparison en light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-comparison en dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-comparison ru light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-comparison ru dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-limitations en light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-limitations en dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-limitations ru light": {
+      "stops": 9,
+      "weak": []
+    },
+    "docs-limitations ru dark": {
+      "stops": 9,
+      "weak": []
+    },
+    "starter-preview en light": {
+      "stops": 24,
+      "weak": []
+    },
+    "starter-preview en dark": {
+      "stops": 24,
+      "weak": []
+    },
+    "starter-preview ru light": {
+      "stops": 24,
+      "weak": []
+    },
+    "starter-preview ru dark": {
+      "stops": 24,
+      "weak": []
+    },
+    "not-found en light": {
+      "stops": 23,
+      "weak": []
+    },
+    "not-found en dark": {
+      "stops": 23,
+      "weak": []
+    },
+    "not-found ru light": {
+      "stops": 23,
+      "weak": []
+    },
+    "not-found ru dark": {
+      "stops": 23,
+      "weak": []
+    },
+    "host-cafe en light": {
+      "stops": 18,
+      "weak": []
+    },
+    "host-cafe en dark": {
+      "stops": 18,
+      "weak": []
+    },
+    "host-kids en light": {
+      "stops": 17,
+      "weak": []
+    },
+    "host-kids en dark": {
+      "stops": 17,
+      "weak": []
+    },
+    "host-newsroom en light": {
+      "stops": 16,
+      "weak": []
+    },
+    "host-newsroom en dark": {
+      "stops": 16,
+      "weak": []
+    },
+    "host-portfolio en light": {
+      "stops": 11,
+      "weak": []
+    },
+    "host-portfolio en dark": {
+      "stops": 11,
+      "weak": []
+    },
+    "host-terminal en light": {
+      "stops": 20,
+      "weak": []
+    },
+    "host-terminal en dark": {
+      "stops": 20,
+      "weak": []
+    },
+    "host-travel en light": {
+      "stops": 28,
+      "weak": []
+    },
+    "host-travel en dark": {
+      "stops": 28,
+      "weak": []
+    },
+    "host-zine en light": {
+      "stops": 13,
+      "weak": []
+    },
+    "host-zine en dark": {
+      "stops": 13,
+      "weak": []
+    }
+  },
+  "requests": {
+    "home en": {
+      "origins": ["localhost", "img.shields.io"],
+      "foreign": [],
+      "unknown": []
+    },
+    "home ru": {
+      "origins": ["localhost", "img.shields.io"],
+      "foreign": [],
+      "unknown": []
+    },
+    "examples en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "examples ru": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "atlas en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "atlas ru": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "widgets en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "widgets ru": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-getting-started en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-getting-started ru": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-signals en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-signals ru": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-components en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-components ru": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-state en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-state ru": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-routing en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-routing ru": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-forms en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-forms ru": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-http en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-http ru": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-context en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-context ru": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-lifecycle en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-lifecycle ru": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-styling en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-styling ru": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-styled en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-styled ru": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-typescript en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-typescript ru": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-security en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-security ru": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-tooling en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-tooling ru": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-widgets en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-widgets ru": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-data en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-data ru": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-api en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-api ru": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-comparison en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-comparison ru": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-limitations en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "docs-limitations ru": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "starter-preview en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "starter-preview ru": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "not-found en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "not-found ru": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "host-cafe en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "host-kids en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "host-newsroom en": {
+      "origins": ["localhost", "public.api.bsky.app", "api.exchange.coinbase.com", "cdn.bsky.app"],
+      "foreign": [],
+      "unknown": []
+    },
+    "host-portfolio en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "host-terminal en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "host-travel en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    },
+    "host-zine en": {
+      "origins": ["localhost"],
+      "foreign": [],
+      "unknown": []
+    }
+  },
+  "overflow": {
+    "home en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "home en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "home en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "home en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "home ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "home ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "home ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "home ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "examples en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "examples en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "examples en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "examples en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "examples ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "examples ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "examples ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "examples ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "atlas en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "atlas en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "atlas en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "atlas en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "atlas ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "atlas ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "atlas ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "atlas ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "widgets en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "widgets en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "widgets en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "widgets en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "widgets ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "widgets ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "widgets ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "widgets ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-getting-started en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-getting-started en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-getting-started en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-getting-started en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-getting-started ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-getting-started ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-getting-started ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-getting-started ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-signals en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-signals en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-signals en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-signals en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-signals ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-signals ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-signals ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-signals ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-components en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-components en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-components en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-components en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-components ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-components ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-components ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-components ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-state en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-state en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-state en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-state en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-state ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-state ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-state ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-state ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-routing en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-routing en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-routing en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-routing en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-routing ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-routing ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-routing ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-routing ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-forms en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-forms en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-forms en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-forms en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-forms ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-forms ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-forms ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-forms ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-http en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-http en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-http en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-http en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-http ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-http ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-http ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-http ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-context en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-context en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-context en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-context en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-context ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-context ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-context ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-context ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-lifecycle en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-lifecycle en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-lifecycle en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-lifecycle en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-lifecycle ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-lifecycle ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-lifecycle ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-lifecycle ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-styling en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-styling en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-styling en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-styling en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-styling ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-styling ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-styling ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-styling ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-styled en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-styled en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-styled en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-styled en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-styled ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-styled ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-styled ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-styled ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-typescript en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-typescript en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-typescript en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-typescript en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-typescript ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-typescript ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-typescript ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-typescript ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-security en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-security en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-security en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-security en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-security ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-security ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-security ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-security ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-tooling en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-tooling en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-tooling en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-tooling en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-tooling ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-tooling ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-tooling ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-tooling ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-widgets en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-widgets en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-widgets en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-widgets en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-widgets ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-widgets ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-widgets ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-widgets ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-data en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-data en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-data en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-data en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-data ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-data ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-data ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-data ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-api en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-api en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-api en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-api en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-api ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-api ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-api ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-api ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-comparison en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-comparison en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-comparison en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-comparison en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-comparison ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-comparison ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-comparison ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-comparison ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-limitations en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-limitations en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-limitations en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-limitations en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-limitations ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-limitations ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "docs-limitations ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "docs-limitations ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "starter-preview en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "starter-preview en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "starter-preview en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "starter-preview en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "starter-preview ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "starter-preview ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "starter-preview ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "starter-preview ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "not-found en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "not-found en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "not-found en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "not-found en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "not-found ru light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "not-found ru light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "not-found ru dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "not-found ru dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "host-cafe en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "host-cafe en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "host-cafe en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "host-cafe en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "host-kids en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "host-kids en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "host-kids en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "host-kids en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "host-newsroom en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "host-newsroom en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "host-newsroom en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "host-newsroom en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "host-portfolio en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "host-portfolio en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "host-portfolio en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "host-portfolio en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "host-terminal en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "host-terminal en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "host-terminal en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "host-terminal en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "host-travel en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "host-travel en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "host-travel en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "host-travel en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "host-zine en light 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "host-zine en light 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    },
+    "host-zine en dark 360": {
+      "sw": 360,
+      "cw": 360,
+      "bw": 360
+    },
+    "host-zine en dark 640": {
+      "sw": 640,
+      "cw": 640,
+      "bw": 640
+    }
+  },
+  "calm": {
+    "examples en": {
+      "running": 0,
+      "infinite": []
+    },
+    "examples ru": {
+      "running": 0,
+      "infinite": []
+    },
+    "atlas en": {
+      "running": 0,
+      "infinite": []
+    },
+    "atlas ru": {
+      "running": 0,
+      "infinite": []
+    },
+    "widgets en": {
+      "running": 0,
+      "infinite": []
+    },
+    "widgets ru": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-getting-started en": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-getting-started ru": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-signals en": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-signals ru": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-components en": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-components ru": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-state en": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-state ru": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-routing en": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-routing ru": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-forms en": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-forms ru": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-http en": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-http ru": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-context en": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-context ru": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-lifecycle en": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-lifecycle ru": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-styling en": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-styling ru": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-styled en": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-styled ru": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-typescript en": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-typescript ru": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-security en": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-security ru": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-tooling en": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-tooling ru": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-widgets en": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-widgets ru": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-data en": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-data ru": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-api en": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-api ru": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-comparison en": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-comparison ru": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-limitations en": {
+      "running": 0,
+      "infinite": []
+    },
+    "docs-limitations ru": {
+      "running": 0,
+      "infinite": []
+    },
+    "starter-preview en": {
+      "running": 0,
+      "infinite": []
+    },
+    "starter-preview ru": {
+      "running": 0,
+      "infinite": []
+    },
+    "not-found en": {
+      "running": 0,
+      "infinite": []
+    },
+    "not-found ru": {
+      "running": 0,
+      "infinite": []
+    }
+  },
+  "failing": {
+    "home en webgl-off": {
+      "text": 857,
+      "h1": "Reactive UI right on the DOM",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "home en no-observers": {
+      "text": 857,
+      "h1": "Reactive UI right on the DOM",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "home en reduced-motion": {
+      "text": 857,
+      "h1": "Reactive UI right on the DOM",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "home ru webgl-off": {
+      "text": 919,
+      "h1": "Реактивный UI прямо на DOM",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "home ru no-observers": {
+      "text": 919,
+      "h1": "Реактивный UI прямо на DOM",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "home ru reduced-motion": {
+      "text": 919,
+      "h1": "Реактивный UI прямо на DOM",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "examples en webgl-off": {
+      "text": 2871,
+      "h1": "Examples",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "examples en no-observers": {
+      "text": 2871,
+      "h1": "Examples",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "examples en reduced-motion": {
+      "text": 2871,
+      "h1": "Examples",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "examples ru webgl-off": {
+      "text": 3213,
+      "h1": "Примеры",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "examples ru no-observers": {
+      "text": 3213,
+      "h1": "Примеры",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "examples ru reduced-motion": {
+      "text": 3213,
+      "h1": "Примеры",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "atlas en webgl-off": {
+      "text": 12231,
+      "h1": "Pocket atlas",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "atlas en no-observers": {
+      "text": 12231,
+      "h1": "Pocket atlas",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "atlas en reduced-motion": {
+      "text": 12231,
+      "h1": "Pocket atlas",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "atlas ru webgl-off": {
+      "text": 12225,
+      "h1": "Карманный атлас",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "atlas ru no-observers": {
+      "text": 12225,
+      "h1": "Карманный атлас",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "atlas ru reduced-motion": {
+      "text": 12225,
+      "h1": "Карманный атлас",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "widgets en webgl-off": {
+      "text": 25270,
+      "h1": "Widgets",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "widgets en no-observers": {
+      "text": 25270,
+      "h1": "Widgets",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "widgets en reduced-motion": {
+      "text": 25270,
+      "h1": "Widgets",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "widgets ru webgl-off": {
+      "text": 25745,
+      "h1": "Виджеты",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "widgets ru no-observers": {
+      "text": 25745,
+      "h1": "Виджеты",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "widgets ru reduced-motion": {
+      "text": 25745,
+      "h1": "Виджеты",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-getting-started en webgl-off": {
+      "text": 11647,
+      "h1": "Getting started",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-getting-started en no-observers": {
+      "text": 11647,
+      "h1": "Getting started",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-getting-started en reduced-motion": {
+      "text": 11647,
+      "h1": "Getting started",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-getting-started ru webgl-off": {
+      "text": 11983,
+      "h1": "Быстрый старт",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-getting-started ru no-observers": {
+      "text": 11983,
+      "h1": "Быстрый старт",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-getting-started ru reduced-motion": {
+      "text": 11983,
+      "h1": "Быстрый старт",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-signals en webgl-off": {
+      "text": 6377,
+      "h1": "Signals",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-signals en no-observers": {
+      "text": 6377,
+      "h1": "Signals",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-signals en reduced-motion": {
+      "text": 6377,
+      "h1": "Signals",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-signals ru webgl-off": {
+      "text": 6656,
+      "h1": "Сигналы",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-signals ru no-observers": {
+      "text": 6656,
+      "h1": "Сигналы",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-signals ru reduced-motion": {
+      "text": 6656,
+      "h1": "Сигналы",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-components en webgl-off": {
+      "text": 18315,
+      "h1": "Elements and components",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-components en no-observers": {
+      "text": 18315,
+      "h1": "Elements and components",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-components en reduced-motion": {
+      "text": 18315,
+      "h1": "Elements and components",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-components ru webgl-off": {
+      "text": 18938,
+      "h1": "Элементы и компоненты",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-components ru no-observers": {
+      "text": 18938,
+      "h1": "Элементы и компоненты",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-components ru reduced-motion": {
+      "text": 18938,
+      "h1": "Элементы и компоненты",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-state en webgl-off": {
+      "text": 8946,
+      "h1": "State management",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-state en no-observers": {
+      "text": 8946,
+      "h1": "State management",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-state en reduced-motion": {
+      "text": 8946,
+      "h1": "State management",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-state ru webgl-off": {
+      "text": 9185,
+      "h1": "Управление состоянием",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-state ru no-observers": {
+      "text": 9185,
+      "h1": "Управление состоянием",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-state ru reduced-motion": {
+      "text": 9185,
+      "h1": "Управление состоянием",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-routing en webgl-off": {
+      "text": 8591,
+      "h1": "Routing",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-routing en no-observers": {
+      "text": 8591,
+      "h1": "Routing",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-routing en reduced-motion": {
+      "text": 8591,
+      "h1": "Routing",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-routing ru webgl-off": {
+      "text": 8879,
+      "h1": "Роутинг",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-routing ru no-observers": {
+      "text": 8879,
+      "h1": "Роутинг",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-routing ru reduced-motion": {
+      "text": 8879,
+      "h1": "Роутинг",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-forms en webgl-off": {
+      "text": 7639,
+      "h1": "Forms",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-forms en no-observers": {
+      "text": 7639,
+      "h1": "Forms",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-forms en reduced-motion": {
+      "text": 7639,
+      "h1": "Forms",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-forms ru webgl-off": {
+      "text": 7894,
+      "h1": "Формы",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-forms ru no-observers": {
+      "text": 7894,
+      "h1": "Формы",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-forms ru reduced-motion": {
+      "text": 7894,
+      "h1": "Формы",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-http en webgl-off": {
+      "text": 10539,
+      "h1": "HTTP client",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-http en no-observers": {
+      "text": 10539,
+      "h1": "HTTP client",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-http en reduced-motion": {
+      "text": 10539,
+      "h1": "HTTP client",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-http ru webgl-off": {
+      "text": 10695,
+      "h1": "HTTP-клиент",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-http ru no-observers": {
+      "text": 10695,
+      "h1": "HTTP-клиент",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-http ru reduced-motion": {
+      "text": 10695,
+      "h1": "HTTP-клиент",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-context en webgl-off": {
+      "text": 3496,
+      "h1": "Context",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-context en no-observers": {
+      "text": 3496,
+      "h1": "Context",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-context en reduced-motion": {
+      "text": 3496,
+      "h1": "Context",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-context ru webgl-off": {
+      "text": 3645,
+      "h1": "Контекст",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-context ru no-observers": {
+      "text": 3645,
+      "h1": "Контекст",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-context ru reduced-motion": {
+      "text": 3645,
+      "h1": "Контекст",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-lifecycle en webgl-off": {
+      "text": 7626,
+      "h1": "Lifecycle and errors",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-lifecycle en no-observers": {
+      "text": 7626,
+      "h1": "Lifecycle and errors",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-lifecycle en reduced-motion": {
+      "text": 7626,
+      "h1": "Lifecycle and errors",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-lifecycle ru webgl-off": {
+      "text": 7761,
+      "h1": "Жизненный цикл и ошибки",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-lifecycle ru no-observers": {
+      "text": 7761,
+      "h1": "Жизненный цикл и ошибки",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-lifecycle ru reduced-motion": {
+      "text": 7761,
+      "h1": "Жизненный цикл и ошибки",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-styling en webgl-off": {
+      "text": 9421,
+      "h1": "Styling",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-styling en no-observers": {
+      "text": 9421,
+      "h1": "Styling",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-styling en reduced-motion": {
+      "text": 9421,
+      "h1": "Styling",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-styling ru webgl-off": {
+      "text": 9536,
+      "h1": "Стилизация",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-styling ru no-observers": {
+      "text": 9536,
+      "h1": "Стилизация",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-styling ru reduced-motion": {
+      "text": 9536,
+      "h1": "Стилизация",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-styled en webgl-off": {
+      "text": 7850,
+      "h1": "Styled components",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-styled en no-observers": {
+      "text": 7850,
+      "h1": "Styled components",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-styled en reduced-motion": {
+      "text": 7850,
+      "h1": "Styled components",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-styled ru webgl-off": {
+      "text": 7882,
+      "h1": "Styled-компоненты",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-styled ru no-observers": {
+      "text": 7882,
+      "h1": "Styled-компоненты",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-styled ru reduced-motion": {
+      "text": 7882,
+      "h1": "Styled-компоненты",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-typescript en webgl-off": {
+      "text": 9911,
+      "h1": "TypeScript",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-typescript en no-observers": {
+      "text": 9911,
+      "h1": "TypeScript",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-typescript en reduced-motion": {
+      "text": 9911,
+      "h1": "TypeScript",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-typescript ru webgl-off": {
+      "text": 10158,
+      "h1": "TypeScript",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-typescript ru no-observers": {
+      "text": 10158,
+      "h1": "TypeScript",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-typescript ru reduced-motion": {
+      "text": 10158,
+      "h1": "TypeScript",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-security en webgl-off": {
+      "text": 7854,
+      "h1": "Security model",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-security en no-observers": {
+      "text": 7854,
+      "h1": "Security model",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-security en reduced-motion": {
+      "text": 7854,
+      "h1": "Security model",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-security ru webgl-off": {
+      "text": 8128,
+      "h1": "Модель безопасности",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-security ru no-observers": {
+      "text": 8128,
+      "h1": "Модель безопасности",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-security ru reduced-motion": {
+      "text": 8128,
+      "h1": "Модель безопасности",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-tooling en webgl-off": {
+      "text": 6689,
+      "h1": "Tooling and testing",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-tooling en no-observers": {
+      "text": 6689,
+      "h1": "Tooling and testing",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-tooling en reduced-motion": {
+      "text": 6689,
+      "h1": "Tooling and testing",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-tooling ru webgl-off": {
+      "text": 6829,
+      "h1": "Инструменты и тестирование",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-tooling ru no-observers": {
+      "text": 6829,
+      "h1": "Инструменты и тестирование",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-tooling ru reduced-motion": {
+      "text": 6829,
+      "h1": "Инструменты и тестирование",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-widgets en webgl-off": {
+      "text": 6556,
+      "h1": "Embedding as a widget",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-widgets en no-observers": {
+      "text": 6556,
+      "h1": "Embedding as a widget",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-widgets en reduced-motion": {
+      "text": 6556,
+      "h1": "Embedding as a widget",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-widgets ru webgl-off": {
+      "text": 6804,
+      "h1": "Встраивание в виде виджета",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-widgets ru no-observers": {
+      "text": 6804,
+      "h1": "Встраивание в виде виджета",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-widgets ru reduced-motion": {
+      "text": 6804,
+      "h1": "Встраивание в виде виджета",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-data en webgl-off": {
+      "text": 5529,
+      "h1": "Data fetching",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-data en no-observers": {
+      "text": 5529,
+      "h1": "Data fetching",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-data en reduced-motion": {
+      "text": 5529,
+      "h1": "Data fetching",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-data ru webgl-off": {
+      "text": 5602,
+      "h1": "Загрузка данных",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-data ru no-observers": {
+      "text": 5602,
+      "h1": "Загрузка данных",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-data ru reduced-motion": {
+      "text": 5602,
+      "h1": "Загрузка данных",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-api en webgl-off": {
+      "text": 6641,
+      "h1": "API reference",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-api en no-observers": {
+      "text": 6641,
+      "h1": "API reference",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-api en reduced-motion": {
+      "text": 6641,
+      "h1": "API reference",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-api ru webgl-off": {
+      "text": 7240,
+      "h1": "Справочник API",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-api ru no-observers": {
+      "text": 7240,
+      "h1": "Справочник API",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-api ru reduced-motion": {
+      "text": 7240,
+      "h1": "Справочник API",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-comparison en webgl-off": {
+      "text": 6287,
+      "h1": "Compared with other libraries",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-comparison en no-observers": {
+      "text": 6287,
+      "h1": "Compared with other libraries",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-comparison en reduced-motion": {
+      "text": 6287,
+      "h1": "Compared with other libraries",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-comparison ru webgl-off": {
+      "text": 6443,
+      "h1": "Сравнение с другими библиотеками",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-comparison ru no-observers": {
+      "text": 6443,
+      "h1": "Сравнение с другими библиотеками",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-comparison ru reduced-motion": {
+      "text": 6443,
+      "h1": "Сравнение с другими библиотеками",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-limitations en webgl-off": {
+      "text": 9975,
+      "h1": "Limitations",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-limitations en no-observers": {
+      "text": 9975,
+      "h1": "Limitations",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-limitations en reduced-motion": {
+      "text": 9975,
+      "h1": "Limitations",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-limitations ru webgl-off": {
+      "text": 10357,
+      "h1": "Ограничения",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-limitations ru no-observers": {
+      "text": 10357,
+      "h1": "Ограничения",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "docs-limitations ru reduced-motion": {
+      "text": 10357,
+      "h1": "Ограничения",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "starter-preview en webgl-off": {
+      "text": 119,
+      "h1": "Starter",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "starter-preview en no-observers": {
+      "text": 119,
+      "h1": "Starter",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "starter-preview en reduced-motion": {
+      "text": 119,
+      "h1": "Starter",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "starter-preview ru webgl-off": {
+      "text": 145,
+      "h1": "Стартер",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "starter-preview ru no-observers": {
+      "text": 145,
+      "h1": "Стартер",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "starter-preview ru reduced-motion": {
+      "text": 145,
+      "h1": "Стартер",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "not-found en webgl-off": {
+      "text": 90,
+      "h1": "Page not found",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "not-found en no-observers": {
+      "text": 90,
+      "h1": "Page not found",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "not-found en reduced-motion": {
+      "text": 90,
+      "h1": "Page not found",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "not-found ru webgl-off": {
+      "text": 84,
+      "h1": "Страница не найдена",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "not-found ru no-observers": {
+      "text": 84,
+      "h1": "Страница не найдена",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "not-found ru reduced-motion": {
+      "text": 84,
+      "h1": "Страница не найдена",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "host-cafe en webgl-off": {
+      "text": 589,
+      "h1": "Bread that takes its time.",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "host-cafe en no-observers": {
+      "text": 589,
+      "h1": "Bread that takes its time.",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "host-cafe en reduced-motion": {
+      "text": 589,
+      "h1": "Bread that takes its time.",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "host-kids en webgl-off": {
+      "text": 495,
+      "h1": "Touch everything!",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "host-kids en no-observers": {
+      "text": 495,
+      "h1": "Touch everything!",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "host-kids en reduced-motion": {
+      "text": 495,
+      "h1": "Touch everything!",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "host-newsroom en webgl-off": {
+      "text": 834,
+      "h1": "The ferry timetable returns",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "host-newsroom en no-observers": {
+      "text": 834,
+      "h1": "The ferry timetable returns",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "host-newsroom en reduced-motion": {
+      "text": 834,
+      "h1": "The ferry timetable returns",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "host-portfolio en webgl-off": {
+      "text": 714,
+      "h1": "Small tools, built to last",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "host-portfolio en no-observers": {
+      "text": 714,
+      "h1": "Small tools, built to last",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "host-portfolio en reduced-motion": {
+      "text": 714,
+      "h1": "Small tools, built to last",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "host-terminal en webgl-off": {
+      "text": 478,
+      "h1": "Overview",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "host-terminal en no-observers": {
+      "text": 478,
+      "h1": "Overview",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "host-terminal en reduced-motion": {
+      "text": 478,
+      "h1": "Overview",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "host-travel en webgl-off": {
+      "text": 741,
+      "h1": "Three cold cities, one warm week",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "host-travel en no-observers": {
+      "text": 741,
+      "h1": "Three cold cities, one warm week",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "host-travel en reduced-motion": {
+      "text": 741,
+      "h1": "Three cold cities, one warm week",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "host-zine en webgl-off": {
+      "text": 905,
+      "h1": "The last small press on Cobble Street",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "host-zine en no-observers": {
+      "text": 905,
+      "h1": "The last small press on Cobble Street",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    },
+    "host-zine en reduced-motion": {
+      "text": 905,
+      "h1": "The last small press on Cobble Street",
+      "flash": 0,
+      "overflow": false,
+      "errors": []
+    }
+  },
+  "fonts": {
+    "host-cafe": {
+      "refused": 3,
+      "widgets": 4,
+      "empty": 0,
+      "errors": [],
+      "logged": []
+    },
+    "host-kids": {
+      "refused": 4,
+      "widgets": 4,
+      "empty": 0,
+      "errors": [],
+      "logged": []
+    },
+    "host-newsroom": {
+      "refused": 10,
+      "widgets": 5,
+      "empty": 0,
+      "errors": [],
+      "logged": []
+    },
+    "host-portfolio": {
+      "refused": 7,
+      "widgets": 5,
+      "empty": 0,
+      "errors": [],
+      "logged": []
+    },
+    "host-terminal": {
+      "refused": 5,
+      "widgets": 4,
+      "empty": 0,
+      "errors": [],
+      "logged": []
+    },
+    "host-travel": {
+      "refused": 5,
+      "widgets": 4,
+      "empty": 0,
+      "errors": [],
+      "logged": []
+    },
+    "host-zine": {
+      "refused": 0,
+      "widgets": 4,
+      "empty": 0,
+      "errors": [],
+      "logged": []
+    }
+  }
+}

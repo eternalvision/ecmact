@@ -293,7 +293,11 @@ export const defineSkyFeed = () =>
       const forward = () => {
         move(1);
       };
-      /** Asks again, after a failure. */
+      /**
+       * Asks again, after a failure.
+       *
+       * @param event The click on the retry button.
+       */
       const again = (event: Event) => {
         // The button is replaced by the new state, so the focus moves to the line that holds it first.
         ((event.currentTarget as Element).closest('.flag') as HTMLElement).focus();
@@ -381,7 +385,7 @@ export const defineSkyFeed = () =>
       return div(
         { class: 'frame' },
         div({ class: 'stack' }, card),
-        div({ class: 'flag', role: 'status', tabindex: '-1' }, () =>
+        div({ class: 'flag', role: 'status', tabindex: -1 }, () =>
           feed.state.value === 'live'
             ? false
             : [
