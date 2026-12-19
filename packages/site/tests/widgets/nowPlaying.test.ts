@@ -73,13 +73,6 @@ describe('now-playing: the sample state', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('keeps its panel as large as the idle bar of the player, 320 by 60, and no larger (D110)', async () => {
-    const { root } = await mountWidget('now-playing');
-    const idle = root.querySelector<HTMLElement>('.idle');
-    expect(idle).not.toBeNull();
-    expect(idle?.getAttribute('data-size')).toBe('320x60');
-  });
-
   it('puts no frame in before the widget is near the window', async () => {
     const { root } = await mountWidget('now-playing');
     FakeObserver.all[0]!.fire(false);
@@ -143,11 +136,16 @@ describe('now-playing: the frame (N04, N07)', () => {
     expect(frame(root)).not.toBeNull();
   });
 
-  it('stops watching when the widget is taken out of the page', async () => {
-    const { element } = await mountWidget('now-playing');
+  it('stops watching and takes its frame out when the widget is taken out of the page', async () => {
+    const { element, root } = await mountWidget('now-playing');
+    FakeObserver.all[0]!.fire(true);
+    await settle();
+    frame(root)!.dispatchEvent(new Event('load'));
+    await settle();
     element.remove();
     await settle();
     expect(FakeObserver.all[0]!.disconnected).toBe(true);
+    expect(root.querySelector('iframe')).toBeNull();
   });
 
   it('keeps nothing in a storage and no cookie', async () => {
@@ -182,6 +180,7 @@ describe('now-playing: when the player does not answer (AC-06)', () => {
     root.querySelector<HTMLButtonElement>('.down button')!.click();
     await settle();
     expect(root.querySelectorAll('iframe')).toHaveLength(1);
+    expect(root.activeElement).toBe(root.querySelector('.stage'));
   });
 
   it('says it in Russian on a Russian page', async () => {

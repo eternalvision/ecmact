@@ -64,6 +64,7 @@ const css = `
     backdrop-filter: blur(18px) saturate(140%); box-shadow: 0 1px 0 #ffffff1f inset;
   }
   .stage { position: relative; width: 320px; max-width: 100%; height: 506px; }
+  .stage:focus { outline: none; }
   .idle {
     position: absolute; inset: 0 0 auto 0; box-sizing: border-box; height: 60px;
     display: flex; align-items: center; justify-content: space-between; padding: 0 18px;
@@ -75,7 +76,7 @@ const css = `
   .is-live iframe { visibility: visible; }
   .flag, .down { margin: 12px 4px 0; font: 500 12px/1.3 system-ui, sans-serif; }
   .flag { display: inline-block; padding: 2px 9px; border-radius: 999px; border: 1px solid currentColor; color: var(--lilac); }
-  .flag.on { background: #1f8f4e; border-color: #1f8f4e; color: #ffffff; }
+  .flag.on { background: #1a7a43; border-color: #1a7a43; color: #ffffff; }
   .down { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 8px; border-radius: 10px; background: #ffffff14; font-size: 13px; }
   .down button {
     min-height: 32px; padding: 0 12px; border: 1px solid currentColor; border-radius: 8px;
@@ -154,18 +155,19 @@ export const defineNowPlaying = () =>
       useFonts(['jost']);
       const words = netWords();
       const stage = div(
-        { class: 'stage' },
-        div(
-          { class: 'idle', 'data-size': '320x60' },
-          span('Not playing'),
-          i({ 'aria-hidden': 'true' }),
-        ),
+        { class: 'stage', tabindex: -1 },
+        div({ class: 'idle' }, span('Not playing'), i({ 'aria-hidden': 'true' })),
       );
       const feed = createFeed<true>(host, framePlayer(stage));
       effect(() => {
         untracked(feed.start);
         return feed.stop;
       });
+      /** Asks again, and keeps the focus of a keyboard visitor on the player, since the button goes away. */
+      const again = () => {
+        feed.retry();
+        stage.focus();
+      };
       const live = computed(() => feed.state.value === 'live');
       const down = computed(() => feed.state.value === 'unavailable');
       return div(
@@ -184,7 +186,7 @@ export const defineNowPlaying = () =>
             ? div(
                 { class: 'down', role: 'status' },
                 span(words.unavailable),
-                button({ type: 'button', onclick: feed.retry }, words.retry),
+                button({ type: 'button', onclick: again }, words.retry),
               )
             : span({ class: computed(() => (live.value ? 'flag on' : 'flag')) }, () =>
                 live.value ? 'Live' : words.sample,

@@ -62,7 +62,7 @@ const css = `
     box-shadow: 0 1px 0 #ffffffa0 inset, 0 -2px 0 #b8136a inset, 0 4px 10px -4px #000000a0;
     cursor: pointer;
   }
-  .big:disabled { cursor: progress; opacity: 0.75; }
+  .big[aria-disabled='true'] { cursor: progress; opacity: 0.75; }
   button:focus-visible, .scrub:focus-visible { outline: 2px solid var(--blush); outline-offset: 3px; }
   .big { position: absolute; left: 16px; bottom: 14px; width: 52px; height: 52px; }
   .big .play { margin-left: 3px; }
@@ -198,13 +198,14 @@ export const defineFilmStrip = () =>
           address = URL.createObjectURL(blob);
           film.src = address;
           phase.value = 'live';
-          playFilm();
+          if (document.visibilityState === 'visible') playFilm();
         } catch {
           if (!mine.signal.aborted) phase.value = 'unavailable';
         }
       };
       /** Plays or pauses the film, and fetches it first when it is not there yet; the button is off while it is on its way. */
       const toggle = () => {
+        if (phase.value === 'loading') return;
         if (phase.value !== 'live') {
           void fetchFilm();
         } else if (playing.value) {
@@ -314,7 +315,7 @@ export const defineFilmStrip = () =>
         'aria-label': 'Seek',
         'aria-valuemin': '0',
         'aria-valuemax': computed(() => String(Math.round(length.value))),
-        'aria-valuenow': computed(() => String(Math.round(current.value))),
+        'aria-valuenow': computed(() => String(Math.floor(current.value))),
         'aria-valuetext': computed(
           () => `${formatTime(current.value)} of ${formatTime(length.value)}`,
         ),
@@ -334,9 +335,21 @@ export const defineFilmStrip = () =>
         still.toggleAttribute('hidden', live.value);
         film.hidden = !live.value;
       });
+      const bigButton = button(
+        {
+          type: 'button',
+          class: 'big',
+          'aria-label': label,
+          'aria-disabled': computed(() => String(wait.value)),
+          onclick: toggle,
+        },
+        playIcon,
+        pauseIcon,
+      );
       /** Asks for the film again, on "Try again". */
       const retry = () => {
         void fetchFilm();
+        bigButton.focus();
       };
 
       return div(
@@ -349,22 +362,7 @@ export const defineFilmStrip = () =>
             small(() => `of ${formatTime(length.value)}`),
           ),
         ),
-        div(
-          { class: 'screen' },
-          still,
-          film,
-          button(
-            {
-              type: 'button',
-              class: 'big',
-              'aria-label': label,
-              disabled: wait,
-              onclick: toggle,
-            },
-            playIcon,
-            pauseIcon,
-          ),
-        ),
+        div({ class: 'screen' }, still, film, bigButton),
         div(
           { class: 'ctl' },
           scrub,

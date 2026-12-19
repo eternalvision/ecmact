@@ -1,0 +1,83 @@
+{
+  "np-hscroll-light-1280": 0,
+  "np-frame-light-1280": {
+    "w": 320,
+    "h": 506,
+    "sandbox": "allow-scripts allow-same-origin",
+    "ref": "no-referrer",
+    "cs": "light"
+  },
+  "film-requests-before-play-light-1280": 0,
+  "film-state-light-1280": {
+    "src": "blob:",
+    "t": 2.051828,
+    "paused": false
+  },
+  "film-hscroll-light-1280": 0,
+  "origins-light-1280": [
+    "http://localhost:4801",
+    "https://interactive-examples.mdn.mozilla.net",
+    "https://spotify-widget.eternalvision.cc"
+  ],
+  "np-hscroll-light-360": 0,
+  "np-frame-light-360": {
+    "w": 254,
+    "h": 506,
+    "sandbox": "allow-scripts allow-same-origin",
+    "ref": "no-referrer",
+    "cs": "light"
+  },
+  "film-requests-before-play-light-360": 0,
+  "film-state-light-360": {
+    "src": "blob:",
+    "t": 2.347197,
+    "paused": false
+  },
+  "film-hscroll-light-360": 0,
+  "origins-light-360": [
+    "http://localhost:4801",
+    "https://interactive-examples.mdn.mozilla.net",
+    "https://spotify-widget.eternalvision.cc"
+  ],
+  "np-hscroll-dark-1280": 0,
+  "np-frame-dark-1280": {
+    "w": 320,
+    "h": 506,
+    "sandbox": "allow-scripts allow-same-origin",
+    "ref": "no-referrer",
+    "cs": "light"
+  },
+  "film-requests-before-play-dark-1280": 0,
+  "film-state-dark-1280": {
+    "src": "blob:",
+    "t": 2.090606,
+    "paused": false
+  },
+  "film-hscroll-dark-1280": 0,
+  "origins-dark-1280": [
+    "http://localhost:4801",
+    "https://interactive-examples.mdn.mozilla.net",
+    "https://spotify-widget.eternalvision.cc"
+  ],
+  "np-hscroll-dark-360": 0,
+  "np-frame-dark-360": {
+    "w": 254,
+    "h": 506,
+    "sandbox": "allow-scripts allow-same-origin",
+    "ref": "no-referrer",
+    "cs": "light"
+  },
+  "film-requests-before-play-dark-360": 0,
+  "film-state-dark-360": {
+    "src": "blob:",
+    "t": 2.329063,
+    "paused": false
+  },
+  "film-hscroll-dark-360": 0,
+  "origins-dark-360": [
+    "http://localhost:4801",
+    "https://interactive-examples.mdn.mozilla.net",
+    "https://spotify-widget.eternalvision.cc"
+  ],
+  "origins": {}
+}

@@ -143,6 +143,28 @@ describe('film-strip: Play (N04, PL21)', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
+  it('keeps the focus on the big button while the film loads, so that the keyboard still works', async () => {
+    const { root } = await mountWidget('film-strip');
+    big(root).focus();
+    big(root).click();
+    await settle();
+    expect(root.activeElement).toBe(big(root));
+    expect(big(root).getAttribute('aria-disabled')).toBe('false');
+  });
+
+  it('does not start the film in a tab that was hidden while it arrived', async () => {
+    let arrive: (answer: Response) => void = () => undefined;
+    fetchMock.mockImplementation(() => new Promise<Response>((resolve) => (arrive = resolve)));
+    const { root } = await mountWidget('film-strip');
+    big(root).click();
+    await settle();
+    visibility = 'hidden';
+    arrive(new Response(new Blob(['film'])));
+    await settle();
+    expect(video(root).getAttribute('src')).toBe('blob:film-0');
+    expect(plays).not.toHaveBeenCalled();
+  });
+
   it('survives a browser that refuses to play by itself', async () => {
     plays.mockRejectedValue(new DOMException('no', 'NotAllowedError'));
     const { root } = await mountWidget('film-strip');
@@ -179,6 +201,17 @@ describe('film-strip: time, scrubber and mute by keyboard (AC-03)', () => {
     expect(text()).toContain('0:02');
     expect(text()).toContain('of 0:10');
     expect(scrub(root).getAttribute('aria-valuenow')).toBe('2');
+    Object.defineProperty(element, 'currentTime', {
+      value: 4.6,
+      writable: true,
+      configurable: true,
+    });
+    element.dispatchEvent(new Event('timeupdate'));
+    await settle();
+    expect(scrub(root).getAttribute('aria-valuenow')).toBe('4');
+    Object.defineProperty(element, 'currentTime', { value: 2, writable: true, configurable: true });
+    element.dispatchEvent(new Event('timeupdate'));
+    await settle();
     expect(scrub(root).getAttribute('aria-valuemax')).toBe('10');
     expect(scrub(root).getAttribute('aria-valuetext')).toBe('0:02 of 0:10');
     expect(root.querySelector<HTMLElement>('.fill')!.style.width).toBe('20%');
@@ -258,7 +291,7 @@ describe('film-strip: time, scrubber and mute by keyboard (AC-03)', () => {
     expect(video(root).muted).toBe(true);
   });
 
-  it('goes back to the start when the clip ends', async () => {
+  it('shows Play again when the clip ends', async () => {
     const { root } = await mountWidget('film-strip');
     await load(root);
     video(root).dispatchEvent(new Event('play'));
