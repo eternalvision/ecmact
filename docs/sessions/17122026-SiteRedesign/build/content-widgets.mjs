@@ -189,7 +189,13 @@ for (const [host, list] of Object.entries(hosts)) {
     });
     const other = [];
     page.on('request', (request) => {
-      if (!request.url().startsWith(`http://localhost:${server.address().port}`))
+      // The network widgets of the same host page (market-chart, sky-feed) ask their own services; my widgets must not.
+      const network =
+        /^https:\/\/(api\.exchange\.coinbase\.com|public\.api\.bsky\.app|cdn\.bsky\.app)\//;
+      if (
+        !request.url().startsWith(`http://localhost:${server.address().port}`) &&
+        !network.test(request.url())
+      )
         other.push(request.url());
     });
     await page.goto(`${base}/hosts/${host}.html`, { waitUntil: 'networkidle' });

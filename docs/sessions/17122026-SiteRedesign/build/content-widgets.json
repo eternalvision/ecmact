@@ -8,7 +8,9 @@
       "barlow-latin-500.woff2",
       "barlow-latin-700.woff2",
       "besley-latin.woff2",
-      "besley-latin-italic-400.woff2"
+      "besley-latin-italic-400.woff2",
+      "barlow-semi-condensed-latin-500.woff2",
+      "barlow-semi-condensed-latin-600.woff2"
     ],
     "newsroom-1280": [
       "newsreader-latin-italic.woff2",
@@ -18,7 +20,9 @@
       "barlow-latin-500.woff2",
       "barlow-latin-700.woff2",
       "besley-latin.woff2",
-      "besley-latin-italic-400.woff2"
+      "besley-latin-italic-400.woff2",
+      "barlow-semi-condensed-latin-500.woff2",
+      "barlow-semi-condensed-latin-600.woff2"
     ],
     "newsroom-registered": [
       "ecmact-w-newsreader:loaded",
@@ -27,9 +31,10 @@
       "ecmact-w-barlow:loaded",
       "ecmact-w-barlow:unloaded",
       "ecmact-w-barlow:loaded",
-      "ecmact-w-barlow-semi-condensed:unloaded",
-      "ecmact-w-barlow-semi-condensed:unloaded",
       "ecmact-w-barlow-semi-condensed:loaded",
+      "ecmact-w-barlow-semi-condensed:loaded",
+      "ecmact-w-barlow-semi-condensed:loaded",
+      "ecmact-w-schibsted-grotesk:unloaded",
       "ecmact-w-besley:loaded",
       "ecmact-w-besley:loaded"
     ],
@@ -130,7 +135,7 @@
     {
       "tag": "blog-roll",
       "text": "The reporters' blog",
-      "ratio": 15.37,
+      "ratio": 15.47,
       "need": 3
     },
     {
@@ -166,7 +171,7 @@
     {
       "tag": "blog-roll",
       "text": "27",
-      "ratio": 9.84,
+      "ratio": 9.9,
       "need": 3
     },
     {
