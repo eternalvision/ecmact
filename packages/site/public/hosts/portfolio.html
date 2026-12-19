@@ -84,6 +84,13 @@
       code-sheet {
         --w-font: initial;
       }
+      project-card {
+        --w-bg: #fbfaff;
+        --w-fg: #1b1640;
+        --w-accent: #4b2fd6;
+        --w-font: Futura, 'Century Gothic', 'Trebuchet MS', sans-serif;
+        --w-display: Futura, 'Century Gothic', 'Trebuchet MS', sans-serif;
+      }
 
       p,
       span,
@@ -125,6 +132,18 @@
           <code-sheet
             files='[{"name":"app.ts","code":"import { signal } from &#x27;ecmact&#x27;;\n\nexport const visits = signal(0);\n\n// A long line scrolls inside the sheet instead of widening the page.\nexport const note = () =&gt; `Visits so far: ${visits.value}, and counting every single one of them.`;"},{"name":"theme.css","code":":root {\n  --lime: #c6ff3d;\n  --ink: #0f0f0f;\n}\n\nbody {\n  background: var(--ink);\n  color: var(--lime);\n}"},{"name":"notes.json","code":"{\n  \"studio\": \"work\",\n  \"open\": true\n}"}]'
           ></code-sheet>
+        </div>
+        <div>
+          <h2>Featured project</h2>
+          <p>The studio's one open source release.</p>
+          <project-card
+            heading="Build with ECMact"
+            kind="Featured project"
+            text="A reactive UI library for plain TypeScript and native Web Components."
+            tags="TypeScript, Signals, MIT licence"
+            href="https://github.com/eternalvision/ecmact"
+            cta="Explore the project"
+          ></project-card>
         </div>
         <button type="button">Start a project</button>
       </aside>

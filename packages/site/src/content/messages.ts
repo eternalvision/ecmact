@@ -296,11 +296,11 @@ const en: Messages = {
       },
       travel: {
         title: 'A travel desk: ocean and sand',
-        text: 'A weather strip on a page that sets its own type and colors and restyles every button and span with !important.',
+        text: 'A weather strip, a currency converter and a code pad for the key locker on a page that sets its own type and colors and restyles every button and span with !important.',
       },
       portfolio: {
         title: 'A portfolio: black and lime',
-        text: 'A code sheet on a page of black and lime that sets its own type on every element with !important.',
+        text: 'A code sheet and a featured project card on a page of black and lime that sets its own type on every element with !important.',
       },
       newsroom: {
         title: 'A newsroom: newsprint grey',
@@ -339,6 +339,12 @@ const en: Messages = {
         'A guitar fretboard that marks the notes of a key and a scale, with the root in another color, key chips and a list of scales.',
       'clue-box':
         'One crossword clue with a cell for each letter: type, move with the arrows, check without being told the answer, or reveal it.',
+      'rate-swap':
+        'A currency converter: an amount, a button for each currency, a swap button, and the result rolling in digit by digit. The rates are sample data.',
+      'project-card':
+        'A leaf-shaped card for one featured project: the whole card is the link, and it tilts toward the pointer.',
+      'pin-pad':
+        'A keypad for a four-digit code: the digits fill the wells one after another, and the check key says right or wrong.',
       'weather-strip':
         'A frosted pane over a dawn sky: three cities, a strip of five days and a thin numeral. The forecast is a made-up sample, and the widget says so.',
       'code-sheet':
@@ -386,6 +392,24 @@ const en: Messages = {
         'The text of the clue. The count of letters is added after it. A change clears the cells.',
       'clue-box.answer':
         'The answer: its letters only, in any script, up to eight; spaces, digits and marks are dropped. A value with no letter counts as `PEAR`. A change clears the cells.',
+      'rate-swap.amount':
+        'The amount to send, as text. A comma before exactly three digits is a thousands separator (`1,000` is one thousand); any other comma counts as a point. An empty value or one that is not a number counts as `100`.',
+      'rate-swap.from':
+        'The currency to send: `EUR`, `USD`, `GBP`, `CZK`, `PLN` or `CHF`, in either case. Any other value counts as `EUR`.',
+      'rate-swap.to':
+        'The currency to receive, from the same list. Any other value counts as `CZK`. The rates are sample data, shown as such, and no service is asked.',
+      'project-card.heading': 'The title. An empty value counts as the default.',
+      'project-card.text':
+        'One or two sentences about the project. An empty value counts as the default.',
+      'project-card.kind': 'The small label above the title. An empty value counts as the default.',
+      'project-card.tags':
+        'A comma separated list; the first four show as pills. An empty value shows none.',
+      'project-card.href':
+        'Where the card leads. Only an `https:` address or a path of the host page, such as `/projects/ecmact`, is used; anything else leaves a card with no link.',
+      'project-card.cta': 'The words by the arrow. An empty value counts as the default.',
+      'pin-pad.code':
+        'The right code: exactly four digits. Any other value counts as `2580`. The code is only compared in the page and is never sent anywhere.',
+      'pin-pad.heading': 'The line above the wells. An empty value counts as the default.',
       'weather-strip.city':
         'The city: `Prague`, `Oslo` or `Lisbon`, in any case. An empty or unknown value counts as `Prague`. A change takes back the choice of the visitor.',
       'weather-strip.units': '`c` for Celsius or `f` for Fahrenheit. Anything else counts as `c`.',
@@ -411,6 +435,10 @@ const en: Messages = {
         '`{ key, scale, tuning, notes }`, when the visitor chooses another key or scale.',
       'clue-box.solved':
         '`{ answer }`, when the typed word becomes the answer. Again only if it stops being right and becomes right again; Reveal does not fire it.',
+      'rate-swap.convert':
+        '`{ from, to, amount, result, rate }`, when the visitor changes the amount or a currency; `amount` and `result` are `null` while the amount is not a number.',
+      'pin-pad.check':
+        '`{ correct }`, when the visitor presses the check key with four digits typed. The digits are not in the detail.',
       'weather-strip.change': '`{ city, day, units }`, when the visitor chooses a city or a day.',
       'code-sheet.change': '`{ file }`, when the visitor opens another file.',
       'code-sheet.copy':
@@ -466,6 +494,19 @@ const en: Messages = {
       'clue-box.--w-cell': 'The color of an empty or typed cell.',
       'clue-box.--w-wrong': 'A wrong letter: its text and its ring.',
       'clue-box.--w-font': 'The font family.',
+      'rate-swap.--w-bg': 'The color of the plastic.',
+      'rate-swap.--w-fg': 'The text color.',
+      'rate-swap.--w-accent': 'The swap arrows and the focus ring.',
+      'rate-swap.--w-font': 'The font family.',
+      'project-card.--w-bg': 'The color of the card under its light.',
+      'project-card.--w-fg': 'The text color.',
+      'project-card.--w-accent': 'The arrow, the link text and the focus ring.',
+      'project-card.--w-font': 'The font family of the text.',
+      'project-card.--w-display': 'The font family of the title.',
+      'pin-pad.--w-bg': 'The color of the body.',
+      'pin-pad.--w-fg': 'The text color.',
+      'pin-pad.--w-accent': 'The filled wells and the check key.',
+      'pin-pad.--w-font': 'The font family.',
       'weather-strip.--w-font': 'The font family.',
       'code-sheet.--w-font': 'The font family of the code and the tabs.',
       'mail-slip.--w-font': 'The font family.',
@@ -717,11 +758,11 @@ const ru: Messages = {
       },
       travel: {
         title: 'Туристическое бюро: океан и песок',
-        text: 'Полоса погоды на странице, у которой свои шрифт и цвета и которая через !important перекрашивает каждую кнопку и span.',
+        text: 'Полоса погоды, конвертер валют и кодовая панель для ячейки с ключом на странице, у которой свои шрифт и цвета и которая через !important перекрашивает каждую кнопку и span.',
       },
       portfolio: {
         title: 'Портфолио: чёрный и лайм',
-        text: 'Лист с кодом на чёрно-лаймовой странице, которая через !important задаёт свой шрифт каждому элементу.',
+        text: 'Лист с кодом и карточка проекта на чёрно-лаймовой странице, которая через !important задаёт свой шрифт каждому элементу.',
       },
       newsroom: {
         title: 'Редакция: газетная бумага',
@@ -757,6 +798,12 @@ const ru: Messages = {
         'Гриф гитары с нотами выбранной тональности и гаммы. Тоника выделена другим цветом, есть плашки тональностей и список гамм.',
       'clue-box':
         'Одна подсказка кроссворда с клеткой на каждую букву. Буквы набирают, между клетками переходят стрелками, ответ проверяют, не узнавая его, или открывают.',
+      'rate-swap':
+        'Конвертер валют: сумма, кнопка на каждую валюту, кнопка обмена и результат, который выкатывается по цифрам. Курсы - образцы, не живые данные.',
+      'project-card':
+        'Карточка-лист для одного проекта: вся карточка - ссылка, и она наклоняется к указателю.',
+      'pin-pad':
+        'Клавиатура для четырёхзначного кода: цифры по очереди заполняют ячейки, а клавиша проверки говорит, верен ли код.',
       'weather-strip':
         'Матовая панель на фоне рассвета: три города, полоса из пяти дней и тонкая цифра. Прогноз выдуманный, и виджет об этом говорит.',
       'code-sheet':
@@ -806,6 +853,25 @@ const ru: Messages = {
         'Текст подсказки; после него добавляется число букв. При смене клетки очищаются.',
       'clue-box.answer':
         'Ответ: только его буквы, любого письма, до восьми; пробелы, цифры и знаки отбрасываются. Значение без букв считается `PEAR`. При смене клетки очищаются.',
+      'rate-swap.amount':
+        'Сумма к отправке, текстом. Запятая перед ровно тремя цифрами - разделитель тысяч (`1,000` - это тысяча), любая другая запятая считается точкой. Пустое значение или не число считается как `100`.',
+      'rate-swap.from':
+        'Валюта отправки: `EUR`, `USD`, `GBP`, `CZK`, `PLN` или `CHF`, в любом регистре. Любое другое значение считается как `EUR`.',
+      'rate-swap.to':
+        'Валюта получения, из того же списка. Любое другое значение считается как `CZK`. Курсы - образцы, так и подписаны, ни один сервис не запрашивается.',
+      'project-card.heading': 'Заголовок. Пустое значение считается значением по умолчанию.',
+      'project-card.text':
+        'Одно-два предложения о проекте. Пустое значение считается значением по умолчанию.',
+      'project-card.kind':
+        'Маленькая подпись над заголовком. Пустое значение считается значением по умолчанию.',
+      'project-card.tags':
+        'Список через запятую; первые четыре показываются плашками. Пустое значение не показывает ничего.',
+      'project-card.href':
+        'Куда ведёт карточка. Используется только адрес `https:` или путь страницы-хозяина, например `/projects/ecmact`; всё остальное оставляет карточку без ссылки.',
+      'project-card.cta': 'Слова у стрелки. Пустое значение считается значением по умолчанию.',
+      'pin-pad.code':
+        'Верный код: ровно четыре цифры. Любое другое значение считается как `2580`. Код только сравнивается на странице и никуда не отправляется.',
+      'pin-pad.heading': 'Строка над ячейками. Пустое значение считается значением по умолчанию.',
       'weather-strip.city':
         'Город: `Prague`, `Oslo` или `Lisbon`, в любом регистре. Пустое или неизвестное значение считается `Prague`. Изменение отменяет выбор посетителя.',
       'weather-strip.units':
@@ -832,6 +898,10 @@ const ru: Messages = {
         '`{ key, scale, tuning, notes }`, когда посетитель выбирает другую тональность или гамму.',
       'clue-box.solved':
         '`{ answer }`, когда набранное слово становится ответом. Срабатывает снова, только если слово перестало быть верным и стало верным опять; кнопка «Reveal» его не вызывает.',
+      'rate-swap.convert':
+        '`{ from, to, amount, result, rate }`, когда посетитель меняет сумму или валюту; пока сумма не число, `amount` и `result` равны `null`.',
+      'pin-pad.check':
+        '`{ correct }`, когда посетитель нажимает клавишу проверки при четырёх набранных цифрах. Цифр в detail нет.',
       'weather-strip.change': '`{ city, day, units }`, когда посетитель выбирает город или день.',
       'code-sheet.change': '`{ file }`, когда посетитель открывает другой файл.',
       'code-sheet.copy':
@@ -886,6 +956,19 @@ const ru: Messages = {
       'clue-box.--w-cell': 'Цвет пустой или заполненной клетки.',
       'clue-box.--w-wrong': 'Неверная буква: её текст и кольцо.',
       'clue-box.--w-font': 'Семейство шрифтов.',
+      'rate-swap.--w-bg': 'Цвет пластика.',
+      'rate-swap.--w-fg': 'Цвет текста.',
+      'rate-swap.--w-accent': 'Стрелки обмена и рамка фокуса.',
+      'rate-swap.--w-font': 'Семейство шрифтов.',
+      'project-card.--w-bg': 'Цвет карточки под её светом.',
+      'project-card.--w-fg': 'Цвет текста.',
+      'project-card.--w-accent': 'Стрелка, текст ссылки и рамка фокуса.',
+      'project-card.--w-font': 'Семейство шрифтов текста.',
+      'project-card.--w-display': 'Семейство шрифтов заголовка.',
+      'pin-pad.--w-bg': 'Цвет корпуса.',
+      'pin-pad.--w-fg': 'Цвет текста.',
+      'pin-pad.--w-accent': 'Заполненные ячейки и клавиша проверки.',
+      'pin-pad.--w-font': 'Семейство шрифтов.',
       'weather-strip.--w-font': 'Семейство шрифтов.',
       'code-sheet.--w-font': 'Семейство шрифтов кода и вкладок.',
       'mail-slip.--w-font': 'Семейство шрифтов.',

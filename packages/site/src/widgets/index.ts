@@ -7,6 +7,9 @@ import { defineMorseKey } from '@site/widgets/morseKey';
 import { defineMoonDial } from '@site/widgets/moonDial';
 import { definePrintQuote } from '@site/widgets/printQuote';
 import { defineProofClock } from '@site/widgets/proofClock';
+import { definePinPad } from '@site/widgets/pinPad';
+import { defineProjectCard } from '@site/widgets/projectCard';
+import { defineRateSwap } from '@site/widgets/rateSwap';
 import { defineRowCounter } from '@site/widgets/rowCounter';
 import { defineWeatherStrip } from '@site/widgets/weatherStrip';
 
@@ -24,6 +27,9 @@ export const defineAll = () => {
     ['morse-key', defineMorseKey],
     ['fret-map', defineFretMap],
     ['clue-box', defineClueBox],
+    ['rate-swap', defineRateSwap],
+    ['project-card', defineProjectCard],
+    ['pin-pad', definePinPad],
     ['weather-strip', defineWeatherStrip],
     ['code-sheet', defineCodeSheet],
     ['mail-slip', defineMailSlip],
