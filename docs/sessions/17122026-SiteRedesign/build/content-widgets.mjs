@@ -320,8 +320,15 @@ for (const [host, list] of Object.entries(hosts)) {
       const controls = await page.locator(`${tag} a, ${tag} button, ${tag} input`).count();
       for (let index = 0; index < controls; index++) {
         const control = page.locator(`${tag} a, ${tag} button, ${tag} input`).nth(index);
+        await page.locator(tag).scrollIntoViewIfNeeded();
+        await page.evaluate(() => window.scrollBy(0, -80));
         const box = await page.locator(tag).boundingBox();
-        const clip = { x: box.x - 8, y: box.y - 8, width: box.width + 16, height: box.height + 16 };
+        const clip = {
+          x: box.x - 8,
+          y: box.y - 8,
+          width: box.width + 16,
+          height: Math.min(box.height + 16, 780 - Math.max(0, box.y - 8)),
+        };
         await page.evaluate(() => document.activeElement?.blur?.());
         const before = await page.screenshot({ clip });
         await control.focus();

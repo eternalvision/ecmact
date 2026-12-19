@@ -6,7 +6,9 @@
       "barlow-semi-condensed-latin-700.woff2",
       "barlow-latin-400.woff2",
       "barlow-latin-500.woff2",
-      "barlow-latin-700.woff2"
+      "barlow-latin-700.woff2",
+      "besley-latin.woff2",
+      "besley-latin-italic-400.woff2"
     ],
     "newsroom-1280": [
       "newsreader-latin-italic.woff2",
@@ -14,7 +16,9 @@
       "barlow-semi-condensed-latin-700.woff2",
       "barlow-latin-400.woff2",
       "barlow-latin-500.woff2",
-      "barlow-latin-700.woff2"
+      "barlow-latin-700.woff2",
+      "besley-latin.woff2",
+      "besley-latin-italic-400.woff2"
     ],
     "newsroom-registered": [
       "ecmact-w-newsreader:loaded",
@@ -25,28 +29,33 @@
       "ecmact-w-barlow:loaded",
       "ecmact-w-barlow-semi-condensed:unloaded",
       "ecmact-w-barlow-semi-condensed:unloaded",
-      "ecmact-w-barlow-semi-condensed:loaded"
+      "ecmact-w-barlow-semi-condensed:loaded",
+      "ecmact-w-besley:loaded",
+      "ecmact-w-besley:loaded"
     ],
     "portfolio-360": [
       "fredoka-latin-w100.woff2",
       "alfa-slab-one-latin-400.woff2",
       "zilla-slab-latin-italic-500.woff2",
       "zilla-slab-latin-700.woff2",
-      "zilla-slab-latin-500.woff2"
+      "zilla-slab-latin-500.woff2",
+      "spline-sans-mono-latin.woff2"
     ],
     "portfolio-1280": [
       "fredoka-latin-w100.woff2",
       "alfa-slab-one-latin-400.woff2",
       "zilla-slab-latin-italic-500.woff2",
       "zilla-slab-latin-700.woff2",
-      "zilla-slab-latin-500.woff2"
+      "zilla-slab-latin-500.woff2",
+      "spline-sans-mono-latin.woff2"
     ],
     "portfolio-registered": [
       "ecmact-w-alfa-slab-one:loaded",
       "ecmact-w-zilla-slab:loaded",
       "ecmact-w-zilla-slab:loaded",
       "ecmact-w-zilla-slab:loaded",
-      "ecmact-w-fredoka:loaded"
+      "ecmact-w-fredoka:loaded",
+      "ecmact-w-spline-sans-mono:loaded"
     ]
   },
   "contrast": [
@@ -119,7 +128,7 @@
     {
       "tag": "blog-roll",
       "text": "The reporters' blog",
-      "ratio": 15.47,
+      "ratio": 15.37,
       "need": 3
     },
     {
@@ -155,7 +164,7 @@
     {
       "tag": "blog-roll",
       "text": "27",
-      "ratio": 9.9,
+      "ratio": 9.84,
       "need": 3
     },
     {
@@ -251,7 +260,7 @@
     {
       "tag": "name-badge",
       "text": "Motion",
-      "ratio": 10.75,
+      "ratio": 10.68,
       "need": 4.5
     },
     {
