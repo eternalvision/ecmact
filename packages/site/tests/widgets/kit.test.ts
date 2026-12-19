@@ -12,10 +12,10 @@ import {
   safeHref,
   svgIcon,
   useFonts,
+  type SvgSpec,
   widgetCss,
 } from '@site/widgets/kit';
 import type { FontFamily } from '@site/widgets/fonts';
-import type { SvgSpec } from '@site/widgets/kit';
 
 afterEach(() => {
   document.documentElement.lang = '';
