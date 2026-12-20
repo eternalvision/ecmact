@@ -63,8 +63,9 @@ const planted = {
   '/src/widgets/brutal.ts': 'const css = `.a { color: var(--w-edge); }`;',
   '/src/widgets/hiTech.ts': '',
   '/src/widgets/alpha.ts':
-    "import { card } from '@site/widgets/card';\nimport { brutal } from '@site/widgets/brutal';\nconst css = `.a { color: var(--w-bg, red); }`;",
-  '/src/widgets/beta.ts': "import { hiTech } from '@site/widgets/hiTech';\nconst css = ``;",
+    "import { card } from '@site/widgets/card';\nimport { brutal } from '@site/widgets/brutal';\nconst css = `.a { color: var(--w-bg, red); background: #FFFFFF; font-family: 'inter tight'; }`;",
+  '/src/widgets/beta.ts':
+    "import { hiTech } from '@site/widgets/hiTech';\nimport type { card } from '@site/widgets/card';\nconst css = `.b { background: #ffffff; font-family: Inter Tight; }`;",
 };
 
 describe('the list of the new set (S01, S04)', () => {
@@ -81,6 +82,20 @@ describe('the list of the new set (S01, S04)', () => {
 
   it('has rows that name a known section and family, a tag once and a source file that exists', () => {
     expect(rowProblems(widgetSet, raw)).toEqual([]);
+  });
+
+  it('holds every property of every row to the stylesheet of its widget (AC-02)', () => {
+    widgetSet.forEach((item) =>
+      expect(propertyProblems(item.tag, item.properties, raw), item.tag).toEqual([]),
+    );
+  });
+
+  it('fails a row whose stylesheet draws neither its background nor its face, or whose background is no hex colour (L03)', () => {
+    expect(rowProblems([row('alpha'), row('beta')], planted)).toEqual([]);
+    expect(rowProblems([row('alpha', { background: '#fff', face: 'Syne' })], planted)).toEqual([
+      'alpha: background is not a #rrggbb colour',
+      'alpha: the stylesheet does not draw its background and its face',
+    ]);
   });
 
   it('fails on an unknown section, an unknown family, a tag twice and a missing source file', () => {
@@ -151,6 +166,7 @@ describe('the list of the new set (S01, S04)', () => {
 
 describe('the guards of the stylesheets (V03, L02, E01, E10, M02)', () => {
   it('reads the stylesheet of a widget as its file and the files it imports, however deep', () => {
+    expect(importsOf(planted['/src/widgets/beta.ts'])).toEqual(['/src/widgets/hiTech.ts']);
     expect(importsOf(planted['/src/widgets/alpha.ts'])).toEqual([
       '/src/widgets/card.ts',
       '/src/widgets/brutal.ts',
@@ -194,6 +210,9 @@ describe('the guards of the stylesheets (V03, L02, E01, E10, M02)', () => {
         '@media (prefers-reduced-motion: no-preference) { .a { transition: x 1s; } }',
       ),
     ).toBe(false);
+    expect(movesOutsideMotionBlock('.a { transition-duration: 1s; }')).toBe(true);
+    expect(movesOutsideMotionBlock('.a { view-transition-name: x; }')).toBe(false);
+    expect(masksOutsideSupports('.a { mask-border-source: x; }')).toBe(true);
     expect(masksOutsideSupports('.a { backdrop-filter: blur(8px); }')).toBe(true);
     expect(
       masksOutsideSupports(
@@ -227,11 +246,11 @@ describe('the guards of the stylesheets (V03, L02, E01, E10, M02)', () => {
 });
 
 describe('the list stays out of the site until the switch (V03)', () => {
-  it('is imported by no file of the pages, the interface or the widgets, the registry and the bundle included', () => {
-    const readers = Object.entries(everything).filter(([path]) =>
-      /^\/src\/(pages|ui|widgets)\//.test(path),
+  it('is imported by no file of `src`, the pages, the interface, the registry and the bundle included', () => {
+    const readers = Object.entries(everything).filter(
+      ([path]) => path !== '/src/content/widgetSet.ts',
     );
-    expect(readers.length).toBeGreaterThan(30);
+    expect(readers.length).toBeGreaterThan(100);
     expect(readers.map(([path]) => path)).toContain('/src/widgets/index.ts');
     expect(readers.map(([path]) => path)).toContain('/src/widgets/bundle.ts');
     readers.forEach(([path, source]) => expect(importsWidgetSet(source), path).toBe(false));
@@ -240,6 +259,13 @@ describe('the list stays out of the site until the switch (V03)', () => {
   it('fails on a file that imports the list, statically or by import()', () => {
     expect(importsWidgetSet("import { widgetSet } from '@site/content/widgetSet';")).toBe(true);
     expect(importsWidgetSet("const x = await import('@site/content/widgetSet');")).toBe(true);
+    expect(importsWidgetSet("export { widgetSet } from '@site/content/widgetSet';")).toBe(true);
+    expect(importsWidgetSet("import {\n  widgetSet,\n} from '@site/content/widgetSet';")).toBe(
+      true,
+    );
     expect(importsWidgetSet("import { widgets } from '@site/content/widgets';")).toBe(false);
+    expect(importsWidgetSet("import type { WidgetSetRow } from '@site/content/widgetSet';")).toBe(
+      false,
+    );
   });
 });

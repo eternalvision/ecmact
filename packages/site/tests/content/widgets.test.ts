@@ -8,6 +8,7 @@ import { axes, monoLabels, overLimits, sheetRows, tooAlike } from '@tests/looks'
 import {
   legacyBackdrop,
   masksOutsideSupports,
+  onlyMasksOutsideSupports,
   movesOutsideMotionBlock,
   propertyProblems,
   sourcePath,
@@ -459,7 +460,11 @@ describe('the sources of the widgets keep out the devices of the first build', (
     Object.entries(raw)
       .filter(([path]) => !legacyBackdrop.includes(path))
       .forEach(([path, source]) => expect(masksOutsideSupports(source), path).toBe(false));
-    legacyBackdrop.forEach((path) => expect(masksOutsideSupports(raw[path]!), path).toBe(true));
+    legacyBackdrop.forEach((path) => {
+      expect(masksOutsideSupports(raw[path]!), path).toBe(true);
+      expect(onlyMasksOutsideSupports(raw[path]!), path).toBe(false);
+    });
+    expect(onlyMasksOutsideSupports('a { -webkit-mask-image: x }')).toBe(true);
     const source = sources['moon-dial']!;
     expect(source).toContain('@supports');
     expect(source).toMatch(/\.ring \{ box-shadow: inset 0 0 0 1px/);

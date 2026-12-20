@@ -55,7 +55,7 @@ export const without = (source: string, head: string) => {
  * @returns True when it does.
  */
 export const movesOutsideMotionBlock = (source: string) =>
-  /\banimation(?:-name)?\s*:|\btransition(?:-property)?\s*:|@keyframes/.test(
+  /(?<![\w-])(?:animation|transition)(?:-[a-z-]+)?\s*:|@keyframes/.test(
     without(source, '@media (prefers-reduced-motion: no-preference) {'),
   );
 
@@ -66,16 +66,27 @@ export const movesOutsideMotionBlock = (source: string) =>
  * @returns True when it does.
  */
 export const masksOutsideSupports = (source: string) =>
-  /\b(?:mask(?:-composite|-image)?|backdrop-filter)\s*:/.test(without(source, '@supports ('));
+  /(?<![\w-])(?:-webkit-)?(?:mask(?:-[a-z-]+)?|backdrop-filter)\s*:/.test(
+    without(source, '@supports ('),
+  );
 
 /**
- * Lists the files of `src/widgets` that a source imports.
+ * Tells whether a source draws a mask outside `@supports`; the files of `legacyBackdrop` are held to this alone.
+ *
+ * @param source - The source of a file of `src/widgets`.
+ * @returns True when it does.
+ */
+export const onlyMasksOutsideSupports = (source: string) =>
+  /(?<![\w-])(?:-webkit-)?mask(?:-[a-z-]+)?\s*:/.test(without(source, '@supports ('));
+
+/**
+ * Lists the files of `src/widgets` that a source imports; a type-only import brings no CSS and is not listed.
  *
  * @param source - The source.
  * @returns The paths of the files.
  */
 export const importsOf = (source: string) =>
-  [...source.matchAll(/from '@site\/widgets\/([a-zA-Z]+)'/g)].map(
+  [...source.matchAll(/(?:^|\n)import\s+(?!type\b)[^;]*?from '@site\/widgets\/([a-zA-Z]+)'/g)].map(
     (match) => `/src/widgets/${match[1]}.ts`,
   );
 
@@ -116,8 +127,8 @@ export const propertyProblems = (tag: string, properties: string[], files: Sourc
 };
 
 /**
- * Finds what is wrong with the rows of the new set: an unknown section or family, a tag twice and a row whose source
- * file is missing.
+ * Finds what is wrong with the rows of the new set: an unknown section or family, a tag twice, a row whose source
+ * file is missing, and a background or a main face that its stylesheet does not draw (L03).
  *
  * @param rows - The rows.
  * @param files - The sources.
@@ -131,6 +142,16 @@ export const rowProblems = (rows: WidgetSetRow[], files: Sources) =>
       ? []
       : [`${row.tag}: listed twice`]),
     ...(files[sourcePath(row.tag)] === undefined ? [`${row.tag}: no source file`] : []),
+    ...(/^#[0-9a-f]{6}$/i.test(row.background)
+      ? []
+      : [`${row.tag}: background is not a #rrggbb colour`]),
+    ...(files[sourcePath(row.tag)] === undefined ||
+    (stylesheetOf(sourcePath(row.tag), files)
+      .toLowerCase()
+      .includes(row.background.toLowerCase()) &&
+      stylesheetOf(sourcePath(row.tag), files).toLowerCase().includes(row.face.toLowerCase()))
+      ? []
+      : [`${row.tag}: the stylesheet does not draw its background and its face`]),
   ]);
 
 /**
@@ -194,19 +215,23 @@ export const ownAlike = (rows: WidgetSetRow[]) => {
         ...(a.background.toLowerCase() === b.background.toLowerCase()
           ? [`${a.tag} and ${b.tag} share the background ${a.background}`]
           : []),
-        ...(a.face === b.face ? [`${a.tag} and ${b.tag} share the face ${a.face}`] : []),
+        ...(a.face.toLowerCase() === b.face.toLowerCase()
+          ? [`${a.tag} and ${b.tag} share the face ${a.face}`]
+          : []),
       ]),
   );
 };
 
 /**
- * Tells whether a source imports the list of the new set.
+ * Tells whether a source imports the list of the new set, or re-exports it. A type-only import is allowed: it bundles nothing.
  *
  * @param source - The source of a file.
  * @returns True when it does.
  */
 export const importsWidgetSet = (source: string) =>
-  /from '@site\/content\/widgetSet'|import\('@site\/content\/widgetSet'\)/.test(source);
+  /(?:^|\n)(?:import|export)\s+(?!type\b)[^;]*?from '@site\/content\/widgetSet'|import\('@site\/content\/widgetSet'\)/.test(
+    source,
+  );
 
 /**
  * The four files of the first set that draw a `backdrop-filter` outside `@supports`. They leave with the old set in

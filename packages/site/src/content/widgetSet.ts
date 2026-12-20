@@ -38,7 +38,7 @@ export interface WidgetSetRow {
   former: string[];
 }
 
-/** The most rows the set may hold by family, in the order of `families`; the set ends at exactly these (D134). */
+/** The most rows the set may hold by family, in the order of `families`; the set ends at exactly these (S01). */
 export const familyLimits: Record<Family, number> = {
   brutal: 4,
   'hi-tech': 4,
