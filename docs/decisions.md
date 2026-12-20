@@ -482,38 +482,51 @@ Set aside: (c), drawing the two routes to static HTML when the site is built.
 
 The owner's answers in the coordinating session, relayed to the session of #283: version 1 of the plugin is a skill, commands and an MCP server; the API reference of the skill is generated from the site documentation and the types, with a test in CI against drift; the same output is published on the site as `llms.txt` and `llms-full.txt`; the plugin lives in a separate repository, `eternalvision/ecmact-claude`, while the generator stays in `ecmact` beside the documentation; the templates of `create-ecmact` get an `AGENTS.md` and a `CLAUDE.md` that points to it. The registry tools of the component library (stage 3) and an in-browser sandbox are later topics. Specification: `docs/plans/2026-12-20-claude-plugin-spec.md`.
 
-## D163 (2026-12-20) The sources of the reference (proposed in spec 1.0, holds on approval)
+## D163 (2026-12-20) The sources of the reference
 
 The generator reads `docsFor('en')` (the guide `api` holds the index of exports), the demos of the registry and the declarations of the build, `dist/**/*.d.ts` reached from `dist/index.d.ts`. `src/types` alone would miss most public types, which live beside their modules.
 
 Set aside: `src/types` alone; the TypeScript compiler API over `src`; scraping the built site.
 
-## D164 (2026-12-20) The reference is committed in `llm/` (proposed in spec 1.0)
+## D164 (2026-12-20) The reference is committed in `llm/`
 
 The generator writes Markdown into `llm/` at the root; the files are committed and two checks regenerate and compare them byte for byte: everything except `types.md` in the gate, `types.md` after `npm run build` (`npm run test:llm`, outside the gate like `test:template`, and a step of CI after `build:all`), because `dist/` is not committed and CI tests before it builds.
 
 Set aside: generating only while the site builds (nothing to pin the plugin to, no diff to review).
 
-## D165 (2026-12-20) The reference is English only (proposed in spec 1.0)
+## D165 (2026-12-20) The reference is English only
 
 The Russian guides carry the same facts, code spans and links by rule, and code blocks are shared, so a Russian copy doubles the size without a new fact.
 
 Set aside: both languages; a Russian `llms-full` can be added later.
 
-## D166 (2026-12-20) The plugin's commands are skills (proposed in spec 1.0)
+## D166 (2026-12-20) The plugin's commands are skills
 
 `/ecmact:new`, `/ecmact:component`, `/ecmact:widget` and `/ecmact:review` are `skills/<name>/SKILL.md` with `disable-model-invocation: true`; the Claude Code documentation calls `commands/*.md` the older format and advises skills for new plugins.
 
 Set aside: `commands/*.md`.
 
-## D167 (2026-12-20) The MCP server works offline (proposed in spec 1.0)
+## D167 (2026-12-20) The MCP server works offline
 
 The server always reads the installed version from `$CLAUDE_PROJECT_DIR/node_modules/ecmact/package.json`, quotes the guides of that version when the package ships `llm/` (spec Q1), and takes `since` and newer exports from its own copy, which is never older than the newest release. It makes no network request. It does not rely on its working directory, which the documentation does not define.
 
 Set aside: fetching `llms-full.txt` from the site at runtime.
 
-## D168 (2026-12-20) The eval runs on demand (proposed in spec 1.0)
+## D168 (2026-12-20) The eval runs on demand
 
 `claude plugin eval` runs by hand and before a release of the plugin, because every run is a paid model call; `claude plugin validate --strict` and the tests of the server and of the copied reference run on every push.
 
 Set aside: the eval on every pull request.
+
+## D169 (2026-12-20) The owner approves the plugin spec 1.1 and answers Q1 to Q6
+
+The owner's answer, relayed by the coordinating session: "Все (a), approved (Recommended)". `docs/plans/2026-12-20-claude-plugin-spec.md` 1.1 is approved, D163 to D168 are in effect, and every question of its section 9 takes option (a):
+
+- Q1: the npm package ships `llm/` without `llms-full.txt`; the first release that carries it is a release the owner makes.
+- Q2: the plugin pins its source in a file and pulls `llm/` from that `ecmact` tarball, from a full commit SHA of `main` until a release carries `llm/`; a workflow of the plugin repository opens the pull request, its CI checks the copy. No secret crosses repositories.
+- Q3: the MCP server is TypeScript built into one ESM file with the official MCP SDK bundled, committed in the plugin as `mcp/server.mjs` and started with `node ${CLAUDE_PLUGIN_ROOT}/mcp/server.mjs`.
+- Q4: `/ecmact:review` checks R01 to R06, the rules the guides back, all advisory; a rule enters only when a guide says it.
+- Q5: with the plugin every eval case passes at least two runs of three, the suite passes at least 20 percentage points more runs than without it, and E7, E8 and E10 must pass; the bar is set again after the baseline run.
+- Q6: `since` lives in a JSDoc tag `@since` on every export added after 3.0, in `src`, checked against the "Available in" sentences of `content/api.ts`.
+
+Set aside: the options (b) to (d) of section 9 of the specification. Next: the plan (F2) in a new session; the repository `eternalvision/ecmact-claude` and the issues of F3 wait for the owner.

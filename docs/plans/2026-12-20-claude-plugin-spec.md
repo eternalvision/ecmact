@@ -1,6 +1,8 @@
 # ECMact for Claude Code: the plugin
 
-Version 1.1 · F1 · draft for comments · written on Opus 5.5
+Version 1.1 · F1 · approved by the owner on 20 December 2026 · written on Opus 5.5
+
+The owner approved this text on 20 December 2026 and answered every question of section 9 with its recommendation, option (a), in his words "Все (a), approved (Recommended)", relayed by the coordinating session. D163 to D168 are his decisions with the approval, D169 records the answers to Q1 to Q6, and section 9 keeps the options as the record of what was set aside.
 
 Changes in 1.1 (20 December 2026): the findings of the review by `sdd-reviewer` (Opus 5.5) are worked in. Among them: the check of `types.md` runs after the build, outside `npm test`; the API index is the guide `api` and no second `api.md`; `llms.txt` and `llms-full.txt` link with absolute addresses; the version logic rests on a lasting `since` (new question Q6); the sizes are estimated again from the measured sources; the review rules are only those the guides back; every acceptance criterion of the command skills maps to an eval case or a manual check; the scaffolder never prompts. The coordinating session added the domain `ecmact.dev` (2.1).
 
@@ -61,9 +63,9 @@ Relayed by the coordinating session; not reopened here.
 5. The templates of `create-ecmact` get an `AGENTS.md`, and a `CLAUDE.md` that points to it.
 6. The parts proposed with it: the skill `ecmact` (a `SKILL.md` with the mental model and the anti-patterns, reference files loaded on demand), the commands `/ecmact:new`, `/ecmact:component`, `/ecmact:widget`, `/ecmact:review`, the MCP tools `search_docs`, `get_api(symbol)`, `list_examples`, and an eval set that compares with and without the plugin. The registry tools `list_components` and `add_component` belong to the component library of stage 3 and are out of scope. An in-browser sandbox (an editor and a preview) is a later topic.
 
-### 2.4 Decisions of this specification (proposed, D163 to D168)
+### 2.4 Decisions of this specification (D163 to D168)
 
-They hold when the owner approves this text.
+In effect since the owner approved this text on 20 December 2026.
 
 - **D163, the sources of the reference.** The generator reads (1) `docsFor('en')`, the pages as the site renders them, the guide `api` among them, (2) the sources of the demos of the registry with their group, and (3) the declaration files of the build, `dist/**/*.d.ts`, reached from `dist/index.d.ts`. Set aside: `src/types` alone (most public types live elsewhere, 2.1); the TypeScript compiler API over `src` (more code, and it would document internals that the build does not publish); the HTML of the built site (the block model is cleaner than scraping).
 - **D164, the reference is committed.** The generator writes Markdown into `llm/` at the root of the repository; the files are committed, and checks regenerate them and fail on any difference (G06). Set aside: generating only during the build of the site (nothing to pin a plugin to, and no diff in review to read).
@@ -313,7 +315,7 @@ claude plugin marketplace add eternalvision/ecmact-claude
 claude plugin install ecmact@ecmact
 ```
 
-### 7.5 The eval cases (proposed, Q5 decides the bar)
+### 7.5 The eval cases (the bar is Q5 (a), D169)
 
 "check" means the project's `check` script, graded as E02 says.
 
@@ -342,7 +344,9 @@ claude plugin install ecmact@ecmact
 8. A review rule flags correct code. Mitigation: only rules the guides back (Q4), the fixture `review-rules` with a true and a false case each (C04), findings are advice and never automatic edits.
 9. The site has not moved to `ecmact.dev` when the links go live. Mitigation: US8 AC-02; the absolute links of `llm/` point to the domain from the start, and the move is a separate issue.
 
-## 9. To decide
+## 9. To decide (answered on 20 December 2026, D169)
+
+The owner chose (a) for each of Q1 to Q6. The options below stay as the record of what was set aside.
 
 **Q1. Does the package ship the reference?**
 

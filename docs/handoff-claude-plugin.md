@@ -1,12 +1,12 @@
-# Handoff: the Claude Code plugin, F1 (2026-12-20)
+# Handoff: the Claude Code plugin, F1 done (2026-12-20)
 
-State: F1 of #283, branch `feature/283-claude-plugin-spec`, spec 1.1 waits for the owner's "approved". Written on Opus 5.5; review by `sdd-reviewer` (Opus 5.5), its 18 findings worked into 1.1.
+State: F1 of #283 is done. Spec 1.1 approved by the owner on 20 December 2026 ("Все (a), approved (Recommended)"), merged with PR #287. Written on Opus 5.5; review by `sdd-reviewer` (Opus 5.5), its 18 findings worked into 1.1.
 
-Done: `docs/plans/2026-12-20-claude-plugin-spec.md` (US1 to US9, G/L/P/S/C/M/T/E requirements), `docs/sessions/20122026-ClaudePlugin/plugin.html` (diagrams D-A to D-E), D162 to D168 in `docs/decisions.md` (D162 is the owner's scope; D163 to D168 are proposed and hold on approval).
+Done: `docs/plans/2026-12-20-claude-plugin-spec.md` (US1 to US9, G/L/P/S/C/M/T/E requirements), `docs/sessions/20122026-ClaudePlugin/plugin.html` (diagrams D-A to D-E), D162 to D169 in `docs/decisions.md`.
 
-Next step: the owner answers Q1 to Q6 of section 9 and approves; then F2, the plan, in a new session on Fable. Creating `eternalvision/ecmact-claude` and its issues waits for the owner.
+Next step: F2, the plan, in a new session on Fable; the coordinating session starts it. Creating `eternalvision/ecmact-claude` and the issues of F3 wait for the owner.
 
-Open questions (recommendation in brackets): Q1 `llm/` in the npm package (yes, without `llms-full.txt`), Q2 pin and pull (the plugin pulls a pinned tarball, a SHA of `main` until a release carries `llm/`), Q3 server runtime (bundled Node ESM with the MCP SDK), Q4 review rules (R01 to R06, only what the guides back), Q5 eval bar (2 of 3 per case, +20 points, E7, E8, E10 must pass), Q6 where `since` lives (`@since` JSDoc in `src`).
+Decisions (do not reopen): D162 the scope; D163 sources (`docsFor('en')`, demos, `dist/**/*.d.ts`); D164 `llm/` committed, two drift checks; D165 English only; D166 commands are skills; D167 the server is offline and reads the installed version through `CLAUDE_PROJECT_DIR`; D168 eval on demand; D169 Q1 to Q6 all (a): `llm/` in the package without `llms-full.txt`, the plugin pulls a pinned tarball or a SHA of `main`, a bundled Node ESM server with the MCP SDK, review rules R01 to R06, the eval bar of Q5 (a), `@since` JSDoc in `src`.
 
 Found, outside the task: `README.md` and the site have no word on AI tools yet (covered by US2 and US8); the site moves to `ecmact.dev` in a separate issue (the spec links there already).
 
