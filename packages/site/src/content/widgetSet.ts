@@ -1,0 +1,65 @@
+import type { AttributeInfo } from '@site/content/widgets';
+
+/** The six sections of the gallery, in its order: the four of the cards, then the liquid and the editorial scenes. */
+export const sections = ['show', 'ask', 'sell', 'build', 'liquid', 'editorial'] as const;
+
+/** A section of the gallery. */
+export type Section = (typeof sections)[number];
+
+/** The six families of looks: five that share devices by design, and `own`, where each widget has a look of its own. */
+export const families = ['brutal', 'hi-tech', 'organic', 'liquid', 'editorial', 'own'] as const;
+
+/** A family of looks. */
+export type Family = (typeof families)[number];
+
+/** A widget of the new set, as the reference will list it. */
+export interface WidgetSetRow {
+  /** The tag; its source is `src/widgets/<tag in camel case>.ts`. */
+  tag: string;
+  /** The section of the gallery the widget stands in. */
+  section: Section;
+  /** The family of its look. */
+  family: Family;
+  /** The background colour of the widget, as a hex colour; two `own` widgets never share it (L03). */
+  background: string;
+  /** The main face of the widget; two `own` widgets never share it (L03). */
+  face: string;
+  /** The attributes it reads, in the order the element observes them. */
+  attributes: AttributeInfo[];
+  /** The attributes that hold a visible word, with the English default of each (S08). */
+  words: AttributeInfo[];
+  /** The events it fires. */
+  events: string[];
+  /** The custom properties it reads. */
+  properties: string[];
+  /** The origins of a service widget, and none for the others. */
+  origins: string[];
+  /** The tags of the widgets of the first gallery and the anchors of the first set that this one succeeds. */
+  former: string[];
+}
+
+/** The most rows the set may hold by family, in the order of `families`; the set ends at exactly these (D134). */
+export const familyLimits: Record<Family, number> = {
+  brutal: 4,
+  'hi-tech': 4,
+  organic: 4,
+  liquid: 3,
+  editorial: 3,
+  own: 10,
+};
+
+/** The most rows the set may hold by section, in the order of `sections`; the set ends at exactly these. */
+export const sectionLimits: Record<Section, number> = {
+  show: 6,
+  ask: 5,
+  sell: 6,
+  build: 5,
+  liquid: 3,
+  editorial: 3,
+};
+
+/**
+ * The widgets of the new set. Each widget story adds its row; nothing but the tests reads the list before the switch
+ * (V03).
+ */
+export const widgetSet: WidgetSetRow[] = [];
