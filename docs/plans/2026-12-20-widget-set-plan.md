@@ -1,7 +1,7 @@
 # Plan: ECMact widget set, "the deck"
 
 - Version: 1.1 (2026-12-20)
-- State: draft for comments. Not approved; nothing of it is implemented before the owner writes "approved"
+- State: approved by the owner on 20 December 2026 (#242 merged the same day)
 - Phase: F2. Written on Fable 5.2 (`claude-fable-5-2`) by the subagent `sdd-architect` of the coordinating session. No code is written in this phase
 - Specification: [2026-12-19-widget-set-spec.md](2026-12-19-widget-set-spec.md), version 1.1, approved by the owner on 20 December 2026
 - Tracker: GitHub Issues of `eternalvision/ecmact`. Epic [#240](https://github.com/eternalvision/ecmact/issues/240). No milestone and no story issue exists for this work. Section 7 proposes them; nothing is created before the owner's "create"
