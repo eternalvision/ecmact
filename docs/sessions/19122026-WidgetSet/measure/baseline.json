@@ -1,8 +1,8 @@
 {
   "script": "baseline",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "144fb5b",
-  "at": "2026-12-20T11:10:42.702Z",
+  "commit": "c408aa9",
+  "at": "2026-12-20T11:24:26.582Z",
   "size": "\n> ecmact@3.1.2 size\n> node scripts/size.mjs\n\nSize of a script that a page loads, with ECMact inside, minified by Vite, kB\n\n| script | minified | gzip | brotli |\n| ------ | -------- | ---- | ------ |\n| a counter widget | 10.82 | 4.54 | 4.09 |\n| the widget of the starter template | 13.36 | 5.46 | 4.89 |\n| the one bundle of the 22 widgets of the site gallery | 178.94 | 52.65 | 44.36 |\n| the whole library | 44.85 | 17.28 | 15.68 |\n| a router app | 24.56 | 9.72 | 8.80 |\n| conditions | 8.52 | 3.63 | 3.28 |\n| a virtual list | 10.08 | 4.29 | 3.88 |\n",
   "builtSite": {
     "scripts": {

@@ -41,6 +41,14 @@ const leaves = (value) =>
     : value && typeof value === 'object'
       ? Object.values(value).flatMap(leaves)
       : [];
+/**
+ * Escapes a text as it stands inside a literal with a given quote: the backslashes first, then the quote.
+ *
+ * @param {string} text - The text.
+ * @param {string} quote - The quote character of the literal.
+ * @returns {string} The escaped text.
+ */
+const escaped = (text, quote) => text.replaceAll('\\', '\\\\').replaceAll(quote, `\\${quote}`);
 const share = {};
 for (const locale of ['en', 'ru']) {
   const strings = leaves(messages[locale].widgets);
@@ -50,8 +58,8 @@ for (const locale of ['en', 'ru']) {
     for (const form of [
       JSON.stringify(text).slice(1, -1),
       text,
-      text.replace(/'/g, "\\'"),
-      text.replace(/`/g, '\\`'),
+      escaped(text, "'"),
+      escaped(text, '`'),
     ]) {
       if (form.length > 3 && blanked.includes(form)) {
         blanked = blanked.split(form).join('');
