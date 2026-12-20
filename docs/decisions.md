@@ -608,3 +608,13 @@ The owner's answers, relayed by the coordinating session: QP1 "Сессии в �
 - QP3: one measuring run first; the ceiling of a full run is its cost times sixty plus half, recorded with the measurement. A run that would go over it is a question to the owner.
 
 Set aside: the other options of section 8 of the plan. Next: F3; the issues, the milestone, the label and the repository `eternalvision/ecmact-claude` wait for the owner's "create".
+
+## D182 (2026-12-20) The owner approves the playground plan 1.1 and answers Q-A to Q-C
+
+The owner's answers in the coordinating session: Q-A "Сессии, кроме деплоя (Recommended)"; Q-B "#288 + майлстоун (Recommended)"; Q-C "При рендере блока (Recommended)"; the plan "Да, approved (Recommended)". `docs/plans/2026-12-20-playground-plan.md` 1.1 is approved, PG1 to PG17 are in effect.
+
+- Q-A: a session merges the pull request of a story of the epic #288 into `main` once CI is green and the review the story requires is done with its "Agree" findings fixed, as for #240; US4.2, which publishes the playground on `play.ecmact.dev`, waits for the owner's merge. `AGENTS.md` carries the line.
+- Q-B: the parent of the story issues is #288, retitled "Playground at play.ecmact.dev", with a milestone "Playground".
+- Q-C: the guide link "open in playground" is computed when the code block renders (PG16), not at build time.
+
+Set aside: the other options of section 8 of the plan. Next: F3; the issues, the milestone and the label wait for the owner's "create".

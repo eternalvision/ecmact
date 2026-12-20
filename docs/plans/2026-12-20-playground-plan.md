@@ -1,7 +1,7 @@
 # Plan: ECMact playground at `play.ecmact.dev`
 
 - Version: 1.1 (2026-12-20)
-- State: draft, waiting for the owner's approval
+- State: approved by the owner on 20 December 2026 (D182); Q-A to Q-C answered (section 8)
 - Phase: F2. Written on Opus 5.5 (`claude-opus-5-5`) in a session started by the coordinating session. No code is written in this phase
 - Specification: [2026-12-20-playground-spec.md](2026-12-20-playground-spec.md), version 1.1, approved by the owner on 20 December 2026 (D180)
 - Tracker: GitHub Issues of `eternalvision/ecmact`, issue [#288](https://github.com/eternalvision/ecmact/issues/288). The story issues are proposed in section 7 and are not created before the owner's "create"
@@ -281,6 +281,8 @@ Nothing is created before the owner's "create". Proposed: a milestone "Playgroun
 Two S, five M, four L. `<n>` is the issue number, written back into this table and the branch names after creation.
 
 ## 8. To decide
+
+Answered by the owner on 20 December 2026 (D182): Q-A (a), Q-B (a), Q-C (a).
 
 - **Q-A. Who merges the story pull requests?** `AGENTS.md` lets sessions commit and push; the right to merge was given for the widget set epic #240 only. (a) The same rule as #240: the session merges each story once CI is green and the required review is done with its "Agree" findings fixed, except US4.2, which publishes the playground and waits for the owner; (b) the owner merges every story. Recommendation: (a). Nothing is public before US4.2, and the reviews of US1.1, US1.3 and US2.2 cover the risky parts.
 - **Q-B. The parent of the issues.** (a) A milestone "Playground" and #288 retitled "Playground at play.ecmact.dev" as the parent; (b) a new epic issue, #288 closed with this plan. Recommendation: (a), one issue that already holds the spec, the plan and their discussion.
