@@ -1,0 +1,71 @@
+{
+  "script": "boards",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "144fb5b",
+  "at": "2026-12-20T11:10:32.641Z",
+  "width": 1440,
+  "boards": {
+    "gallery": {
+      "source": "canvas/Main.dc.html",
+      "ok": true,
+      "pictures": [
+        "gallery-full.png",
+        "gallery-01-header.png",
+        "gallery-02-fan.png",
+        "gallery-03-fan.png",
+        "gallery-04-fan.png",
+        "gallery-05-fan.png",
+        "gallery-06-stage.png",
+        "gallery-07-pair.png",
+        "gallery-08-ed.png"
+      ],
+      "notes": [
+        "gallery-01-header.png: header. \"ecmact / widgets\"",
+        "gallery-02-fan.png: div.fan \"UPTIME-BAR // API\"",
+        "gallery-03-fan.png: div.fan \"slot-picker\"",
+        "gallery-04-fan.png: div.fan \"cart-chip\"",
+        "gallery-05-fan.png: div.fan \"COPY-COMMAND\"",
+        "gallery-06-stage.png: div.stage \"ask-dock\"",
+        "gallery-07-pair.png: div.pair \"toast-stack\"",
+        "gallery-08-ed.png: div.ed \"SCROLL TO EXPLORE · SCROLL TO \"",
+        "1 requests failed (fonts?): "
+      ]
+    },
+    "code": {
+      "source": "canvas/Code.dc.html",
+      "ok": true,
+      "pictures": ["code-full.png", "code-01-header.png", "code-02-fan.png"],
+      "notes": [
+        "code-01-header.png: header. \"ecmact / code\"",
+        "code-02-fan.png: div.fan \"price-toggle\"",
+        "1 requests failed (fonts?): "
+      ]
+    },
+    "mark": {
+      "source": "canvas/Logo.dc.html",
+      "ok": true,
+      "pictures": ["mark-full.png", "mark-01-header.png", "mark-02-div.png"],
+      "notes": [
+        "mark-01-header.png: header. \"ecmact / mark\"",
+        "mark-02-div.png: div. \"recommended · signal fanon ink\"",
+        "1 requests failed (fonts?): "
+      ]
+    },
+    "starter": {
+      "source": "canvas/Starter.dc.html",
+      "ok": true,
+      "pictures": [
+        "starter-full.png",
+        "starter-01-header.png",
+        "starter-02-section.png",
+        "starter-03-section.png"
+      ],
+      "notes": [
+        "starter-01-header.png: header. \"ecmact / starter\"",
+        "starter-02-section.png: section. \"01 · base · src/app.ts · dark,\"",
+        "starter-03-section.png: section. \"02 · widget · index.html · lig\"",
+        "1 requests failed (fonts?): "
+      ]
+    }
+  }
+}

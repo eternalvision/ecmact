@@ -1,0 +1,28 @@
+{
+  "script": "hostile",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "144fb5b",
+  "at": "2026-12-20T11:19:34.588Z",
+  "status": "skeleton",
+  "makesItWork": "US1.1",
+  "measures": "every widget on a page with hostile CSS and a dark ground",
+  "args": {},
+  "engines": {
+    "chromium": {
+      "opened": true,
+      "title": "ECMact - Widgets for any website, in plain TypeScript",
+      "requests": 9
+    },
+    "firefox": {
+      "opened": true,
+      "title": "ECMact - Widgets for any website, in plain TypeScript",
+      "requests": 7
+    },
+    "webkit": {
+      "opened": true,
+      "title": "ECMact - Widgets for any website, in plain TypeScript",
+      "requests": 9
+    }
+  },
+  "results": []
+}

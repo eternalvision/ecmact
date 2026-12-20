@@ -1,0 +1,752 @@
+{
+  "script": "requests",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "144fb5b",
+  "at": "2026-12-20T11:17:32.312Z",
+  "target": "site",
+  "refuse": false,
+  "engines": {
+    "chromium": {
+      "/": {
+        "before": {
+          "total": 9,
+          "byOrigin": {
+            "http://localhost:64351": 5,
+            "https://img.shields.io": 4
+          },
+          "fonts": 2,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 9,
+          "byOrigin": {
+            "http://localhost:64351": 5,
+            "https://img.shields.io": 4
+          },
+          "fonts": 2,
+          "fontsAskedTwice": []
+        },
+        "left": [
+          {
+            "url": "https://img.shields.io/npm/v/ecmact?logo=npm&color=CB3837&label=npm",
+            "outcome": "refused"
+          },
+          {
+            "url": "https://img.shields.io/npm/dm/ecmact?logo=npm&color=CB3837",
+            "outcome": "refused"
+          },
+          {
+            "url": "https://img.shields.io/github/actions/workflow/status/eternalvision/ecmact/ci.yml?branch=main&logo=github&label=CI",
+            "outcome": "refused"
+          },
+          {
+            "url": "https://img.shields.io/npm/l/ecmact",
+            "outcome": "refused"
+          }
+        ],
+        "failures": [
+          "https://img.shields.io/npm/v/ecmact?logo=npm&color=CB3837&label=npm",
+          "https://img.shields.io/npm/dm/ecmact?logo=npm&color=CB3837",
+          "https://img.shields.io/github/actions/workflow/status/eternalvision/ecmact/ci.yml?branch=main&logo=github&label=CI",
+          "https://img.shields.io/npm/l/ecmact"
+        ]
+      },
+      "/widgets": {
+        "before": {
+          "total": 39,
+          "byOrigin": {
+            "http://localhost:64351": 39
+          },
+          "fonts": 24,
+          "fontsAskedTwice": [
+            "http://localhost:64351/ecmact/embed/fonts/unbounded-latin.woff2",
+            "http://localhost:64351/ecmact/embed/fonts/figtree-latin.woff2",
+            "http://localhost:64351/ecmact/embed/fonts/barlow-latin-400.woff2",
+            "http://localhost:64351/ecmact/embed/fonts/barlow-semi-condensed-latin-600.woff2"
+          ]
+        },
+        "after": {
+          "total": 58,
+          "byOrigin": {
+            "http://localhost:64351": 55,
+            "https://api.exchange.coinbase.com": 1,
+            "https://public.api.bsky.app": 1,
+            "https://spotify-widget.eternalvision.cc": 1
+          },
+          "fonts": 36,
+          "fontsAskedTwice": [
+            "http://localhost:64351/ecmact/embed/fonts/unbounded-latin.woff2",
+            "http://localhost:64351/ecmact/embed/fonts/figtree-latin.woff2",
+            "http://localhost:64351/ecmact/embed/fonts/barlow-latin-400.woff2",
+            "http://localhost:64351/ecmact/embed/fonts/barlow-semi-condensed-latin-600.woff2"
+          ]
+        },
+        "left": [
+          {
+            "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=900",
+            "outcome": "fixture"
+          },
+          {
+            "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=esa.int&limit=10&filter=posts_with_media",
+            "outcome": "fixture"
+          },
+          {
+            "url": "https://spotify-widget.eternalvision.cc/embed",
+            "outcome": "refused"
+          }
+        ],
+        "failures": ["https://spotify-widget.eternalvision.cc/embed"]
+      },
+      "/hosts/cafe.html": {
+        "before": {
+          "total": 5,
+          "byOrigin": {
+            "http://localhost:64351": 5
+          },
+          "fonts": 3,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 5,
+          "byOrigin": {
+            "http://localhost:64351": 5
+          },
+          "fonts": 3,
+          "fontsAskedTwice": []
+        },
+        "left": [],
+        "failures": []
+      },
+      "/hosts/terminal.html": {
+        "before": {
+          "total": 8,
+          "byOrigin": {
+            "http://localhost:64351": 8
+          },
+          "fonts": 5,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 8,
+          "byOrigin": {
+            "http://localhost:64351": 8
+          },
+          "fonts": 5,
+          "fontsAskedTwice": []
+        },
+        "left": [],
+        "failures": []
+      },
+      "/hosts/zine.html": {
+        "before": {
+          "total": 2,
+          "byOrigin": {
+            "http://localhost:64351": 2
+          },
+          "fonts": 0,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 2,
+          "byOrigin": {
+            "http://localhost:64351": 2
+          },
+          "fonts": 0,
+          "fontsAskedTwice": []
+        },
+        "left": [],
+        "failures": []
+      },
+      "/hosts/kids.html": {
+        "before": {
+          "total": 7,
+          "byOrigin": {
+            "http://localhost:64351": 7
+          },
+          "fonts": 4,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 7,
+          "byOrigin": {
+            "http://localhost:64351": 7
+          },
+          "fonts": 4,
+          "fontsAskedTwice": []
+        },
+        "left": [],
+        "failures": []
+      },
+      "/hosts/newsroom.html": {
+        "before": {
+          "total": 14,
+          "byOrigin": {
+            "http://localhost:64351": 12,
+            "https://public.api.bsky.app": 1,
+            "https://api.exchange.coinbase.com": 1
+          },
+          "fonts": 10,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 14,
+          "byOrigin": {
+            "http://localhost:64351": 12,
+            "https://public.api.bsky.app": 1,
+            "https://api.exchange.coinbase.com": 1
+          },
+          "fonts": 10,
+          "fontsAskedTwice": []
+        },
+        "left": [
+          {
+            "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=esa.int&limit=10&filter=posts_with_media",
+            "outcome": "fixture"
+          },
+          {
+            "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=900",
+            "outcome": "fixture"
+          }
+        ],
+        "failures": []
+      },
+      "/hosts/portfolio.html": {
+        "before": {
+          "total": 9,
+          "byOrigin": {
+            "http://localhost:64351": 9
+          },
+          "fonts": 7,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 10,
+          "byOrigin": {
+            "http://localhost:64351": 9,
+            "https://spotify-widget.eternalvision.cc": 1
+          },
+          "fonts": 7,
+          "fontsAskedTwice": []
+        },
+        "left": [
+          {
+            "url": "https://spotify-widget.eternalvision.cc/embed",
+            "outcome": "refused"
+          }
+        ],
+        "failures": ["https://spotify-widget.eternalvision.cc/embed"]
+      },
+      "/hosts/travel.html": {
+        "before": {
+          "total": 7,
+          "byOrigin": {
+            "http://localhost:64351": 7
+          },
+          "fonts": 5,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 7,
+          "byOrigin": {
+            "http://localhost:64351": 7
+          },
+          "fonts": 5,
+          "fontsAskedTwice": []
+        },
+        "left": [],
+        "failures": []
+      }
+    },
+    "firefox": {
+      "/": {
+        "before": {
+          "total": 7,
+          "byOrigin": {
+            "http://localhost:64351": 7
+          },
+          "fonts": 2,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 11,
+          "byOrigin": {
+            "http://localhost:64351": 7,
+            "https://img.shields.io": 4
+          },
+          "fonts": 2,
+          "fontsAskedTwice": []
+        },
+        "left": [
+          {
+            "url": "https://img.shields.io/npm/v/ecmact?logo=npm&color=CB3837&label=npm",
+            "outcome": "refused"
+          },
+          {
+            "url": "https://img.shields.io/npm/dm/ecmact?logo=npm&color=CB3837",
+            "outcome": "refused"
+          },
+          {
+            "url": "https://img.shields.io/github/actions/workflow/status/eternalvision/ecmact/ci.yml?branch=main&logo=github&label=CI",
+            "outcome": "refused"
+          },
+          {
+            "url": "https://img.shields.io/npm/l/ecmact",
+            "outcome": "refused"
+          }
+        ],
+        "failures": [
+          "https://img.shields.io/npm/v/ecmact?logo=npm&color=CB3837&label=npm",
+          "https://img.shields.io/npm/dm/ecmact?logo=npm&color=CB3837",
+          "https://img.shields.io/github/actions/workflow/status/eternalvision/ecmact/ci.yml?branch=main&logo=github&label=CI",
+          "https://img.shields.io/npm/l/ecmact"
+        ]
+      },
+      "/widgets": {
+        "before": {
+          "total": 12,
+          "byOrigin": {
+            "http://localhost:64351": 12
+          },
+          "fonts": 5,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 60,
+          "byOrigin": {
+            "http://localhost:64351": 57,
+            "https://api.exchange.coinbase.com": 1,
+            "https://public.api.bsky.app": 1,
+            "https://spotify-widget.eternalvision.cc": 1
+          },
+          "fonts": 36,
+          "fontsAskedTwice": [
+            "http://localhost:64351/ecmact/embed/fonts/figtree-latin.woff2",
+            "http://localhost:64351/ecmact/embed/fonts/unbounded-latin.woff2",
+            "http://localhost:64351/ecmact/embed/fonts/barlow-semi-condensed-latin-600.woff2",
+            "http://localhost:64351/ecmact/embed/fonts/barlow-latin-400.woff2"
+          ]
+        },
+        "left": [
+          {
+            "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=900",
+            "outcome": "fixture"
+          },
+          {
+            "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=esa.int&limit=10&filter=posts_with_media",
+            "outcome": "fixture"
+          },
+          {
+            "url": "https://spotify-widget.eternalvision.cc/embed",
+            "outcome": "refused"
+          }
+        ],
+        "failures": ["https://spotify-widget.eternalvision.cc/embed"]
+      },
+      "/hosts/cafe.html": {
+        "before": {
+          "total": 5,
+          "byOrigin": {
+            "http://localhost:64351": 5
+          },
+          "fonts": 3,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 5,
+          "byOrigin": {
+            "http://localhost:64351": 5
+          },
+          "fonts": 3,
+          "fontsAskedTwice": []
+        },
+        "left": [],
+        "failures": []
+      },
+      "/hosts/terminal.html": {
+        "before": {
+          "total": 8,
+          "byOrigin": {
+            "http://localhost:64351": 8
+          },
+          "fonts": 5,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 8,
+          "byOrigin": {
+            "http://localhost:64351": 8
+          },
+          "fonts": 5,
+          "fontsAskedTwice": []
+        },
+        "left": [],
+        "failures": []
+      },
+      "/hosts/zine.html": {
+        "before": {
+          "total": 2,
+          "byOrigin": {
+            "http://localhost:64351": 2
+          },
+          "fonts": 0,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 2,
+          "byOrigin": {
+            "http://localhost:64351": 2
+          },
+          "fonts": 0,
+          "fontsAskedTwice": []
+        },
+        "left": [],
+        "failures": []
+      },
+      "/hosts/kids.html": {
+        "before": {
+          "total": 7,
+          "byOrigin": {
+            "http://localhost:64351": 7
+          },
+          "fonts": 4,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 7,
+          "byOrigin": {
+            "http://localhost:64351": 7
+          },
+          "fonts": 4,
+          "fontsAskedTwice": []
+        },
+        "left": [],
+        "failures": []
+      },
+      "/hosts/newsroom.html": {
+        "before": {
+          "total": 14,
+          "byOrigin": {
+            "http://localhost:64351": 12,
+            "https://api.exchange.coinbase.com": 1,
+            "https://public.api.bsky.app": 1
+          },
+          "fonts": 10,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 14,
+          "byOrigin": {
+            "http://localhost:64351": 12,
+            "https://api.exchange.coinbase.com": 1,
+            "https://public.api.bsky.app": 1
+          },
+          "fonts": 10,
+          "fontsAskedTwice": []
+        },
+        "left": [
+          {
+            "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=900",
+            "outcome": "fixture"
+          },
+          {
+            "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=esa.int&limit=10&filter=posts_with_media",
+            "outcome": "fixture"
+          }
+        ],
+        "failures": []
+      },
+      "/hosts/portfolio.html": {
+        "before": {
+          "total": 9,
+          "byOrigin": {
+            "http://localhost:64351": 9
+          },
+          "fonts": 7,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 10,
+          "byOrigin": {
+            "http://localhost:64351": 9,
+            "https://spotify-widget.eternalvision.cc": 1
+          },
+          "fonts": 7,
+          "fontsAskedTwice": []
+        },
+        "left": [
+          {
+            "url": "https://spotify-widget.eternalvision.cc/embed",
+            "outcome": "refused"
+          }
+        ],
+        "failures": ["https://spotify-widget.eternalvision.cc/embed"]
+      },
+      "/hosts/travel.html": {
+        "before": {
+          "total": 7,
+          "byOrigin": {
+            "http://localhost:64351": 7
+          },
+          "fonts": 5,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 7,
+          "byOrigin": {
+            "http://localhost:64351": 7
+          },
+          "fonts": 5,
+          "fontsAskedTwice": []
+        },
+        "left": [],
+        "failures": []
+      }
+    },
+    "webkit": {
+      "/": {
+        "before": {
+          "total": 9,
+          "byOrigin": {
+            "http://localhost:64351": 5,
+            "https://img.shields.io": 4
+          },
+          "fonts": 2,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 9,
+          "byOrigin": {
+            "http://localhost:64351": 5,
+            "https://img.shields.io": 4
+          },
+          "fonts": 2,
+          "fontsAskedTwice": []
+        },
+        "left": [
+          {
+            "url": "https://img.shields.io/npm/v/ecmact?logo=npm&color=CB3837&label=npm",
+            "outcome": "refused"
+          },
+          {
+            "url": "https://img.shields.io/npm/dm/ecmact?logo=npm&color=CB3837",
+            "outcome": "refused"
+          },
+          {
+            "url": "https://img.shields.io/github/actions/workflow/status/eternalvision/ecmact/ci.yml?branch=main&logo=github&label=CI",
+            "outcome": "refused"
+          },
+          {
+            "url": "https://img.shields.io/npm/l/ecmact",
+            "outcome": "refused"
+          }
+        ],
+        "failures": [
+          "https://img.shields.io/npm/v/ecmact?logo=npm&color=CB3837&label=npm",
+          "https://img.shields.io/npm/dm/ecmact?logo=npm&color=CB3837",
+          "https://img.shields.io/github/actions/workflow/status/eternalvision/ecmact/ci.yml?branch=main&logo=github&label=CI",
+          "https://img.shields.io/npm/l/ecmact"
+        ]
+      },
+      "/widgets": {
+        "before": {
+          "total": 18,
+          "byOrigin": {
+            "http://localhost:64351": 18
+          },
+          "fonts": 10,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 58,
+          "byOrigin": {
+            "http://localhost:64351": 55,
+            "https://api.exchange.coinbase.com": 1,
+            "https://public.api.bsky.app": 1,
+            "https://spotify-widget.eternalvision.cc": 1
+          },
+          "fonts": 36,
+          "fontsAskedTwice": [
+            "http://localhost:64351/ecmact/embed/fonts/unbounded-latin.woff2",
+            "http://localhost:64351/ecmact/embed/fonts/figtree-latin.woff2",
+            "http://localhost:64351/ecmact/embed/fonts/barlow-latin-400.woff2",
+            "http://localhost:64351/ecmact/embed/fonts/barlow-semi-condensed-latin-600.woff2"
+          ]
+        },
+        "left": [
+          {
+            "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=900",
+            "outcome": "fixture"
+          },
+          {
+            "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=esa.int&limit=10&filter=posts_with_media",
+            "outcome": "fixture"
+          },
+          {
+            "url": "https://spotify-widget.eternalvision.cc/embed",
+            "outcome": "refused"
+          }
+        ],
+        "failures": ["https://spotify-widget.eternalvision.cc/embed"]
+      },
+      "/hosts/cafe.html": {
+        "before": {
+          "total": 5,
+          "byOrigin": {
+            "http://localhost:64351": 5
+          },
+          "fonts": 3,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 5,
+          "byOrigin": {
+            "http://localhost:64351": 5
+          },
+          "fonts": 3,
+          "fontsAskedTwice": []
+        },
+        "left": [],
+        "failures": []
+      },
+      "/hosts/terminal.html": {
+        "before": {
+          "total": 8,
+          "byOrigin": {
+            "http://localhost:64351": 8
+          },
+          "fonts": 5,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 8,
+          "byOrigin": {
+            "http://localhost:64351": 8
+          },
+          "fonts": 5,
+          "fontsAskedTwice": []
+        },
+        "left": [],
+        "failures": []
+      },
+      "/hosts/zine.html": {
+        "before": {
+          "total": 2,
+          "byOrigin": {
+            "http://localhost:64351": 2
+          },
+          "fonts": 0,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 2,
+          "byOrigin": {
+            "http://localhost:64351": 2
+          },
+          "fonts": 0,
+          "fontsAskedTwice": []
+        },
+        "left": [],
+        "failures": []
+      },
+      "/hosts/kids.html": {
+        "before": {
+          "total": 7,
+          "byOrigin": {
+            "http://localhost:64351": 7
+          },
+          "fonts": 4,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 7,
+          "byOrigin": {
+            "http://localhost:64351": 7
+          },
+          "fonts": 4,
+          "fontsAskedTwice": []
+        },
+        "left": [],
+        "failures": []
+      },
+      "/hosts/newsroom.html": {
+        "before": {
+          "total": 14,
+          "byOrigin": {
+            "http://localhost:64351": 12,
+            "https://api.exchange.coinbase.com": 1,
+            "https://public.api.bsky.app": 1
+          },
+          "fonts": 10,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 14,
+          "byOrigin": {
+            "http://localhost:64351": 12,
+            "https://api.exchange.coinbase.com": 1,
+            "https://public.api.bsky.app": 1
+          },
+          "fonts": 10,
+          "fontsAskedTwice": []
+        },
+        "left": [
+          {
+            "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=900",
+            "outcome": "fixture"
+          },
+          {
+            "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=esa.int&limit=10&filter=posts_with_media",
+            "outcome": "fixture"
+          }
+        ],
+        "failures": []
+      },
+      "/hosts/portfolio.html": {
+        "before": {
+          "total": 9,
+          "byOrigin": {
+            "http://localhost:64351": 9
+          },
+          "fonts": 7,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 10,
+          "byOrigin": {
+            "http://localhost:64351": 9,
+            "https://spotify-widget.eternalvision.cc": 1
+          },
+          "fonts": 7,
+          "fontsAskedTwice": []
+        },
+        "left": [
+          {
+            "url": "https://spotify-widget.eternalvision.cc/embed",
+            "outcome": "refused"
+          }
+        ],
+        "failures": ["https://spotify-widget.eternalvision.cc/embed"]
+      },
+      "/hosts/travel.html": {
+        "before": {
+          "total": 7,
+          "byOrigin": {
+            "http://localhost:64351": 7
+          },
+          "fonts": 5,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 7,
+          "byOrigin": {
+            "http://localhost:64351": 7
+          },
+          "fonts": 5,
+          "fontsAskedTwice": []
+        },
+        "left": [],
+        "failures": []
+      }
+    }
+  }
+}

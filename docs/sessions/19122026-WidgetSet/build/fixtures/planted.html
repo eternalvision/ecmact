@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>planted cases</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #ffffff;
+        font: 16px/1.4 system-ui;
+      }
+      .pair {
+        color: #999999;
+        background: #ffffff;
+      }
+      .box {
+        width: 120px;
+        height: 24px;
+        overflow: hidden;
+        white-space: nowrap;
+        background: #eee;
+        color: #111;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- a pair under 4.5:1: #999999 on white is 2.85:1 -->
+    <p class="pair">Grey text on white, under the limit.</p>
+    <!-- a text cut by its box -->
+    <div class="box">A sentence that is far longer than the box that holds it</div>
+    <!-- a request to another origin -->
+    <script>
+      fetch('https://planted.invalid/leak').catch(function () {});
+    </script>
+  </body>
+</html>

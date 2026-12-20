@@ -1,0 +1,28 @@
+{
+  "script": "glass",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "144fb5b",
+  "at": "2026-12-20T11:17:51.648Z",
+  "status": "skeleton",
+  "makesItWork": "US4.1",
+  "measures": "the three liquid widgets over a white, a black and a grey page, in both tones, with and without the filter",
+  "args": {},
+  "engines": {
+    "chromium": {
+      "opened": true,
+      "title": "ECMact - Widgets for any website, in plain TypeScript",
+      "requests": 9
+    },
+    "firefox": {
+      "opened": true,
+      "title": "ECMact - Widgets for any website, in plain TypeScript",
+      "requests": 7
+    },
+    "webkit": {
+      "opened": true,
+      "title": "ECMact - Widgets for any website, in plain TypeScript",
+      "requests": 9
+    }
+  },
+  "results": []
+}

@@ -1,0 +1,28 @@
+{
+  "script": "controls",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "144fb5b",
+  "at": "2026-12-20T11:17:47.483Z",
+  "status": "skeleton",
+  "makesItWork": "US1.2",
+  "measures": "every control: keys, pointer and touch drag, paste, a refused clipboard, the size of every target",
+  "args": {},
+  "engines": {
+    "chromium": {
+      "opened": true,
+      "title": "ECMact - Widgets for any website, in plain TypeScript",
+      "requests": 9
+    },
+    "firefox": {
+      "opened": true,
+      "title": "ECMact - Widgets for any website, in plain TypeScript",
+      "requests": 7
+    },
+    "webkit": {
+      "opened": true,
+      "title": "ECMact - Widgets for any website, in plain TypeScript",
+      "requests": 9
+    }
+  },
+  "results": []
+}

@@ -1,0 +1,28 @@
+{
+  "script": "deck",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "144fb5b",
+  "at": "2026-12-20T11:19:32.424Z",
+  "status": "skeleton",
+  "makesItWork": "US1.1",
+  "measures": "the deck pages: captures at the widths of G03 in both languages and both themes, the Tab walk, the fans against the edges, the code deck switches, reduced motion",
+  "args": {},
+  "engines": {
+    "chromium": {
+      "opened": true,
+      "title": "ECMact - Widgets for any website, in plain TypeScript",
+      "requests": 9
+    },
+    "firefox": {
+      "opened": true,
+      "title": "ECMact - Widgets for any website, in plain TypeScript",
+      "requests": 7
+    },
+    "webkit": {
+      "opened": true,
+      "title": "ECMact - Widgets for any website, in plain TypeScript",
+      "requests": 9
+    }
+  },
+  "results": []
+}

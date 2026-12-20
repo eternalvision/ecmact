@@ -1,0 +1,28 @@
+{
+  "script": "starter",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "144fb5b",
+  "at": "2026-12-20T11:17:53.760Z",
+  "status": "skeleton",
+  "makesItWork": "US8.1",
+  "measures": "the two pages of the starter in the three variants",
+  "args": {},
+  "engines": {
+    "chromium": {
+      "opened": true,
+      "title": "ECMact - Widgets for any website, in plain TypeScript",
+      "requests": 9
+    },
+    "firefox": {
+      "opened": true,
+      "title": "ECMact - Widgets for any website, in plain TypeScript",
+      "requests": 7
+    },
+    "webkit": {
+      "opened": true,
+      "title": "ECMact - Widgets for any website, in plain TypeScript",
+      "requests": 9
+    }
+  },
+  "results": []
+}

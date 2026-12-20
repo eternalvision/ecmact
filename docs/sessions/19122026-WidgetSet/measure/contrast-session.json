@@ -1,0 +1,1040 @@
+{
+  "script": "contrast",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "144fb5b",
+  "at": "2026-12-20T11:13:32.202Z",
+  "target": "session",
+  "limits": "text 4.5:1 (3:1 large), control border 3:1",
+  "engines": {
+    "chromium": {
+      "/session.html": {
+        "checked": 299,
+        "failing": [
+          {
+            "kind": "text",
+            "widget": "print-quote",
+            "element": "span.d",
+            "text": "1",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "print-quote",
+            "element": "span.d",
+            "text": "8",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "print-quote",
+            "element": "span.d",
+            "text": "4",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "print-quote",
+            "element": "span.sr",
+            "text": "€184.00",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "print-quote",
+            "element": "button.on",
+            "text": "",
+            "ratio": 2.44,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "proof-clock",
+            "element": "b",
+            "text": "01:59:59",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "row-counter",
+            "element": "button.undo",
+            "text": "↩",
+            "ratio": 4.2,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "row-counter",
+            "element": "b",
+            "text": "0",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "fret-map",
+            "element": "span",
+            "text": "standard tuning · frets 0 to 8",
+            "ratio": 3.58,
+            "limit": 4.5
+          },
+          {
+            "kind": "control border",
+            "widget": "fret-map",
+            "element": "button",
+            "text": "C",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "news-wire",
+            "element": "p",
+            "text": "Sample release notes, newest first",
+            "ratio": 2.98,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "news-wire",
+            "element": "li",
+            "text": "A sample note about the dashboard",
+            "ratio": 4.41,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "news-wire",
+            "element": "li",
+            "text": "A sample note about themes",
+            "ratio": 4.41,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "news-wire",
+            "element": "span.t",
+            "text": "Small sample fixes",
+            "ratio": 3.26,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "news-wire",
+            "element": "span.t",
+            "text": "A sample search",
+            "ratio": 3.32,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "span",
+            "text": "Sample",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "span",
+            "text": "Name",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "h4",
+            "text": "Ask me about",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "li.t1",
+            "text": "Design systems",
+            "ratio": 1,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "li.t2",
+            "text": "Web components",
+            "ratio": 1,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "li.t3",
+            "text": "Accessibility",
+            "ratio": 1,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "p.bio",
+            "text": "Builds calm, fast interfaces for small t",
+            "ratio": 1,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "rate-swap",
+            "element": "span.p",
+            "text": ".",
+            "ratio": 1.13,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.24,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.25,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.25,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.26,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.26,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "main.ts",
+            "ratio": 1.6,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "app.ts",
+            "ratio": 1.6,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "index.html",
+            "ratio": 1.53,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "mail-slip",
+            "element": "button",
+            "text": "Subscribe",
+            "ratio": 1,
+            "limit": 3
+          }
+        ],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "li.t1",
+            "text": "Design systems",
+            "ratio": 1,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "li.t2",
+            "text": "Web components",
+            "ratio": 1,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "li.t3",
+            "text": "Accessibility",
+            "ratio": 1,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "p.bio",
+            "text": "Builds calm, fast interfaces for small t",
+            "ratio": 1,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "print-quote",
+            "element": "span.d",
+            "text": "1",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "print-quote",
+            "element": "span.d",
+            "text": "8",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "print-quote",
+            "element": "span.d",
+            "text": "4",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "print-quote",
+            "element": "span.sr",
+            "text": "€184.00",
+            "ratio": 1,
+            "limit": 3
+          }
+        ]
+      },
+      "leaks": ["https://spotify-widget.eternalvision.cc/embed"]
+    },
+    "firefox": {
+      "/session.html": {
+        "checked": 300,
+        "failing": [
+          {
+            "kind": "text",
+            "widget": "print-quote",
+            "element": "span.d",
+            "text": "1",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "print-quote",
+            "element": "span.d",
+            "text": "8",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "print-quote",
+            "element": "span.d",
+            "text": "4",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "print-quote",
+            "element": "span.sr",
+            "text": "€184.00",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "print-quote",
+            "element": "button.on",
+            "text": "",
+            "ratio": 2.44,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "proof-clock",
+            "element": "b",
+            "text": "01:59:59",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "row-counter",
+            "element": "button.undo",
+            "text": "↩",
+            "ratio": 4.19,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "row-counter",
+            "element": "b",
+            "text": "0",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "fret-map",
+            "element": "span",
+            "text": "standard tuning · frets 0 to 8",
+            "ratio": 3.58,
+            "limit": 4.5
+          },
+          {
+            "kind": "control border",
+            "widget": "fret-map",
+            "element": "button",
+            "text": "C",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "news-wire",
+            "element": "p",
+            "text": "Sample release notes, newest first",
+            "ratio": 2.98,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "news-wire",
+            "element": "li",
+            "text": "A sample note about the dashboard",
+            "ratio": 4.41,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "news-wire",
+            "element": "li",
+            "text": "A sample note about themes",
+            "ratio": 4.43,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "news-wire",
+            "element": "span.t",
+            "text": "Small sample fixes",
+            "ratio": 3.3,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "news-wire",
+            "element": "span.t",
+            "text": "A sample search",
+            "ratio": 3.36,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "span",
+            "text": "Sample",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "span",
+            "text": "Name",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "h4",
+            "text": "Ask me about",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "li.t1",
+            "text": "Design systems",
+            "ratio": 1,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "li.t2",
+            "text": "Web components",
+            "ratio": 1,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "li.t3",
+            "text": "Accessibility",
+            "ratio": 1,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "p.bio",
+            "text": "Builds calm, fast interfaces for small t",
+            "ratio": 1,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "sky-feed",
+            "element": "span",
+            "text": "@sample.space",
+            "ratio": 1.33,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "rate-swap",
+            "element": "span.d",
+            "text": "3",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "rate-swap",
+            "element": "span.p",
+            "text": ".",
+            "ratio": 1.13,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "rate-swap",
+            "element": "span.d",
+            "text": "0",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.25,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.25,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.25,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.26,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.26,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "main.ts",
+            "ratio": 1.62,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "app.ts",
+            "ratio": 1.6,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "index.html",
+            "ratio": 1.53,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "code-sheet",
+            "element": "span.p",
+            "text": ":",
+            "ratio": 4.36,
+            "limit": 4.5
+          },
+          {
+            "kind": "control border",
+            "widget": "mail-slip",
+            "element": "button",
+            "text": "Subscribe",
+            "ratio": 1,
+            "limit": 3
+          }
+        ],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "li.t1",
+            "text": "Design systems",
+            "ratio": 1,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "li.t2",
+            "text": "Web components",
+            "ratio": 1,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "li.t3",
+            "text": "Accessibility",
+            "ratio": 1,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "p.bio",
+            "text": "Builds calm, fast interfaces for small t",
+            "ratio": 1,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "sky-feed",
+            "element": "span",
+            "text": "@sample.space",
+            "ratio": 1.33,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "print-quote",
+            "element": "span.d",
+            "text": "1",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "print-quote",
+            "element": "span.d",
+            "text": "8",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "print-quote",
+            "element": "span.d",
+            "text": "4",
+            "ratio": 1,
+            "limit": 3
+          }
+        ]
+      },
+      "leaks": ["https://spotify-widget.eternalvision.cc/embed"]
+    },
+    "webkit": {
+      "/session.html": {
+        "checked": 300,
+        "failing": [
+          {
+            "kind": "text",
+            "widget": "print-quote",
+            "element": "span.d",
+            "text": "1",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "print-quote",
+            "element": "span.d",
+            "text": "8",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "print-quote",
+            "element": "span.d",
+            "text": "4",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "print-quote",
+            "element": "span.sr",
+            "text": "€184.00",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "print-quote",
+            "element": "button.on",
+            "text": "",
+            "ratio": 2.44,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "proof-clock",
+            "element": "b",
+            "text": "01:59:59",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "row-counter",
+            "element": "button.undo",
+            "text": "↩",
+            "ratio": 4.23,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "row-counter",
+            "element": "b",
+            "text": "0",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "fret-map",
+            "element": "span",
+            "text": "standard tuning · frets 0 to 8",
+            "ratio": 3.58,
+            "limit": 4.5
+          },
+          {
+            "kind": "control border",
+            "widget": "fret-map",
+            "element": "button",
+            "text": "C",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "news-wire",
+            "element": "p",
+            "text": "Sample release notes, newest first",
+            "ratio": 3.01,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "news-wire",
+            "element": "li",
+            "text": "A sample note about the dashboard",
+            "ratio": 4.35,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "news-wire",
+            "element": "li",
+            "text": "A sample note about themes",
+            "ratio": 4.41,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "news-wire",
+            "element": "span.t",
+            "text": "Small sample fixes",
+            "ratio": 3.25,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "news-wire",
+            "element": "span.t",
+            "text": "A sample search",
+            "ratio": 3.37,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "span.av",
+            "text": "SN",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "span",
+            "text": "Sample",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "span",
+            "text": "Name",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "rate-swap",
+            "element": "span.d",
+            "text": "3",
+            "ratio": 1.66,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "rate-swap",
+            "element": "span.p",
+            "text": ".",
+            "ratio": 1.05,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "rate-swap",
+            "element": "span.d",
+            "text": "0",
+            "ratio": 1.61,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.24,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.25,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.25,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.25,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.26,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "main.ts",
+            "ratio": 1.62,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "app.ts",
+            "ratio": 1.63,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "index.html",
+            "ratio": 1.57,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "code-sheet",
+            "element": "span.p",
+            "text": "(",
+            "ratio": 3.03,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "code-sheet",
+            "element": "span.p",
+            "text": "(",
+            "ratio": 3.85,
+            "limit": 4.5
+          },
+          {
+            "kind": "text",
+            "widget": "code-sheet",
+            "element": "span.p",
+            "text": "++",
+            "ratio": 3.79,
+            "limit": 4.5
+          },
+          {
+            "kind": "control border",
+            "widget": "mail-slip",
+            "element": "button",
+            "text": "Subscribe",
+            "ratio": 1,
+            "limit": 3
+          }
+        ],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "print-quote",
+            "element": "span.d",
+            "text": "1",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "print-quote",
+            "element": "span.d",
+            "text": "8",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "print-quote",
+            "element": "span.d",
+            "text": "4",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "print-quote",
+            "element": "span.sr",
+            "text": "€184.00",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "proof-clock",
+            "element": "b",
+            "text": "01:59:59",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "row-counter",
+            "element": "b",
+            "text": "0",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "control border",
+            "widget": "fret-map",
+            "element": "button",
+            "text": "C",
+            "ratio": 1,
+            "limit": 3
+          },
+          {
+            "kind": "text",
+            "widget": "name-badge",
+            "element": "span.av",
+            "text": "SN",
+            "ratio": 1,
+            "limit": 3
+          }
+        ]
+      },
+      "leaks": ["https://spotify-widget.eternalvision.cc/embed"]
+    }
+  }
+}

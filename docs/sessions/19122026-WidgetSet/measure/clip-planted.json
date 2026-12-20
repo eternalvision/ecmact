@@ -1,0 +1,377 @@
+{
+  "script": "clip",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "144fb5b",
+  "at": "2026-12-20T11:20:25.984Z",
+  "target": "planted",
+  "widths": [240, 300, 360],
+  "variants": ["plain", "long word", "long sentence", "right to left", "raised spacing"],
+  "engines": {
+    "chromium": {
+      "240px plain": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 268
+        }
+      ],
+      "240px long word": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 268
+        }
+      ],
+      "240px long sentence": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 268
+        }
+      ],
+      "240px right to left": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 268
+        }
+      ],
+      "240px raised spacing": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 404
+        }
+      ],
+      "300px plain": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 268
+        }
+      ],
+      "300px long word": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 268
+        }
+      ],
+      "300px long sentence": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 268
+        }
+      ],
+      "300px right to left": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 268
+        }
+      ],
+      "300px raised spacing": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 404
+        }
+      ],
+      "360px plain": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 268
+        }
+      ],
+      "360px long word": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 268
+        }
+      ],
+      "360px long sentence": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 268
+        }
+      ],
+      "360px right to left": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 268
+        }
+      ],
+      "360px raised spacing": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 404
+        }
+      ]
+    },
+    "firefox": {
+      "240px plain": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 271
+        }
+      ],
+      "240px long word": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 271
+        }
+      ],
+      "240px long sentence": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 271
+        }
+      ],
+      "240px right to left": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 271
+        }
+      ],
+      "240px raised spacing": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 407
+        }
+      ],
+      "300px plain": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 271
+        }
+      ],
+      "300px long word": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 271
+        }
+      ],
+      "300px long sentence": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 271
+        }
+      ],
+      "300px right to left": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 271
+        }
+      ],
+      "300px raised spacing": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 407
+        }
+      ],
+      "360px plain": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 271
+        }
+      ],
+      "360px long word": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 271
+        }
+      ],
+      "360px long sentence": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 271
+        }
+      ],
+      "360px right to left": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 271
+        }
+      ],
+      "360px raised spacing": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 407
+        }
+      ]
+    },
+    "webkit": {
+      "240px plain": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 268
+        }
+      ],
+      "240px long word": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 268
+        }
+      ],
+      "240px long sentence": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 268
+        }
+      ],
+      "240px right to left": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 268
+        }
+      ],
+      "240px raised spacing": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 404
+        }
+      ],
+      "300px plain": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 268
+        }
+      ],
+      "300px long word": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 268
+        }
+      ],
+      "300px long sentence": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 268
+        }
+      ],
+      "300px right to left": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 268
+        }
+      ],
+      "300px raised spacing": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 404
+        }
+      ],
+      "360px plain": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 268
+        }
+      ],
+      "360px long word": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 268
+        }
+      ],
+      "360px long sentence": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 268
+        }
+      ],
+      "360px right to left": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 268
+        }
+      ],
+      "360px raised spacing": [
+        {
+          "text": "A sentence that is far longer than the b",
+          "element": "div.box",
+          "by": "div.box",
+          "over": 404
+        }
+      ]
+    }
+  }
+}

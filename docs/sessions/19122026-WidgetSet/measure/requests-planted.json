@@ -1,0 +1,97 @@
+{
+  "script": "requests",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "144fb5b",
+  "at": "2026-12-20T11:08:42.298Z",
+  "target": "planted",
+  "refuse": false,
+  "engines": {
+    "chromium": {
+      "/planted.html": {
+        "before": {
+          "total": 2,
+          "byOrigin": {
+            "http://localhost:63681": 1,
+            "https://planted.invalid": 1
+          },
+          "fonts": 0,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 2,
+          "byOrigin": {
+            "http://localhost:63681": 1,
+            "https://planted.invalid": 1
+          },
+          "fonts": 0,
+          "fontsAskedTwice": []
+        },
+        "left": [
+          {
+            "url": "https://planted.invalid/leak",
+            "outcome": "refused"
+          }
+        ],
+        "failures": ["https://planted.invalid/leak"]
+      }
+    },
+    "firefox": {
+      "/planted.html": {
+        "before": {
+          "total": 2,
+          "byOrigin": {
+            "http://localhost:63681": 1,
+            "https://planted.invalid": 1
+          },
+          "fonts": 0,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 2,
+          "byOrigin": {
+            "http://localhost:63681": 1,
+            "https://planted.invalid": 1
+          },
+          "fonts": 0,
+          "fontsAskedTwice": []
+        },
+        "left": [
+          {
+            "url": "https://planted.invalid/leak",
+            "outcome": "refused"
+          }
+        ],
+        "failures": ["https://planted.invalid/leak"]
+      }
+    },
+    "webkit": {
+      "/planted.html": {
+        "before": {
+          "total": 2,
+          "byOrigin": {
+            "http://localhost:63681": 1,
+            "https://planted.invalid": 1
+          },
+          "fonts": 0,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 2,
+          "byOrigin": {
+            "http://localhost:63681": 1,
+            "https://planted.invalid": 1
+          },
+          "fonts": 0,
+          "fontsAskedTwice": []
+        },
+        "left": [
+          {
+            "url": "https://planted.invalid/leak",
+            "outcome": "refused"
+          }
+        ],
+        "failures": ["https://planted.invalid/leak"]
+      }
+    }
+  }
+}
