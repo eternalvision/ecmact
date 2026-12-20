@@ -13,7 +13,44 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Decides whether the change touches more than documentation. Documentation is `docs/**` and the markdown files that
+  # no test reads (`AGENTS.md`, `CLAUDE.md`, `SECURITY.md`, `SUPPORT.md`, `.github/**/*.md`); the other markdown files
+  # (the READMEs, `CONTRIBUTING.md`, the template) are read by tests, so they count as code. A push to main is always a
+  # code change. The jobs below keep their names, because the ruleset of `main` requires `check (22)`, `check (24)`
+  # and the three `browsers` jobs by name: a docs-only pull request runs them, with the heavy steps skipped.
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@v7
+        if: github.event_name == 'pull_request'
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$EVENT" != "pull_request" ]; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            echo "decision: code (not a pull request)"
+            exit 0
+          fi
+          files=$(git -c core.quotePath=false diff --name-only --no-renames "$BASE...$HEAD")
+          echo "changed files:"
+          echo "$files"
+          if echo "$files" | grep -qvE '^docs/|^(AGENTS|CLAUDE|SECURITY|SUPPORT)\.md$|^\.github/.*\.md$'; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            echo "decision: code (a file outside the documentation changed)"
+          else
+            echo "code=false" >> "$GITHUB_OUTPUT"
+            echo "decision: docs only"
+          fi
+
   check:
+    needs: changes
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -29,13 +66,18 @@ jobs:
       - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
+        if: needs.changes.outputs.code == 'true'
       - run: npm run test:ci
+        if: needs.changes.outputs.code == 'true'
       - run: npm run build:all
+        if: needs.changes.outputs.code == 'true'
       - run: npm run test:consumer
-        if: matrix.node == 22
+        if: needs.changes.outputs.code == 'true' && matrix.node == 22
       - run: npm audit --omit=dev
+        if: needs.changes.outputs.code == 'true'
 
   template:
+    needs: changes
     name: template (${{ matrix.manager }} ${{ matrix.range }}, node ${{ matrix.node }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -53,13 +95,18 @@ jobs:
       ECMACT_TEMPLATE_RANGES: ${{ matrix.range }}
     steps:
       - uses: actions/checkout@v7
+        if: needs.changes.outputs.code == 'true'
       - uses: actions/setup-node@v7
+        if: needs.changes.outputs.code == 'true'
         with:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
+        if: needs.changes.outputs.code == 'true'
       - run: npm run build:all
+        if: needs.changes.outputs.code == 'true'
       - run: npm run test:template
+        if: needs.changes.outputs.code == 'true'
 
   template-result:
     name: template-result
@@ -72,4 +119,7 @@ jobs:
           test "${{ needs.template.result }}" = success
 
   browsers:
+    needs: changes
     uses: ./.github/workflows/browsers.yml
+    with:
+      run: ${{ needs.changes.outputs.code == 'true' }}

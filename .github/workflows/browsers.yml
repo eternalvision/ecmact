@@ -2,6 +2,11 @@ name: Browsers
 
 on:
   workflow_call:
+    inputs:
+      run:
+        description: Run the engines. A documentation-only pull request skips them and keeps the names of the jobs.
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -23,23 +28,30 @@ jobs:
             os: macos-latest
     steps:
       - uses: actions/checkout@v7
+        if: inputs.run
       - uses: actions/setup-node@v7
+        if: inputs.run
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+        if: inputs.run
       - name: Read the Playwright version
+        if: inputs.run
         id: playwright
         run: |
           version=$(node -p "require('playwright/package.json').version")
           test -n "$version" && test "$version" != undefined
           echo "version=$version" >> "$GITHUB_OUTPUT"
       - name: Cache the engine
+        if: inputs.run
         id: cache
         uses: actions/cache@v6
         with:
           path: ${{ runner.os == 'macOS' && '~/Library/Caches/ms-playwright' || '~/.cache/ms-playwright' }}
           key: playwright-${{ runner.os }}-${{ matrix.engine }}-${{ steps.playwright.outputs.version }}
       - name: Install the engine and its system dependencies
+        if: inputs.run
         run: npx playwright install --with-deps ${{ matrix.engine }}
       - run: npm run test:${{ matrix.engine }}
+        if: inputs.run
