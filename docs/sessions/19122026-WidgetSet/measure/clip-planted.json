@@ -1,0 +1,656 @@
+{
+  "script": "clip",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "543de83",
+  "at": "2026-12-20T11:31:08.550Z",
+  "target": "planted",
+  "widths": [240, 300, 360],
+  "variants": ["plain", "long word", "long sentence", "right to left", "raised spacing"],
+  "engines": {
+    "chromium": {
+      "cases": {
+        "240px plain": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 268
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 219
+          }
+        ],
+        "240px long word": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 268
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 219
+          }
+        ],
+        "240px long sentence": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 268
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 219
+          }
+        ],
+        "240px right to left": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 268
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 219
+          }
+        ],
+        "240px raised spacing": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 404
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 335
+          }
+        ],
+        "300px plain": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 268
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 219
+          }
+        ],
+        "300px long word": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 268
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 219
+          }
+        ],
+        "300px long sentence": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 268
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 219
+          }
+        ],
+        "300px right to left": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 268
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 219
+          }
+        ],
+        "300px raised spacing": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 404
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 335
+          }
+        ],
+        "360px plain": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 268
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 219
+          }
+        ],
+        "360px long word": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 268
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 219
+          }
+        ],
+        "360px long sentence": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 268
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 219
+          }
+        ],
+        "360px right to left": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 268
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 219
+          }
+        ],
+        "360px raised spacing": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 404
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 335
+          }
+        ]
+      },
+      "left": ["https://planted.invalid/leak"]
+    },
+    "firefox": {
+      "cases": {
+        "240px plain": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 271
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 222
+          }
+        ],
+        "240px long word": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 271
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 222
+          }
+        ],
+        "240px long sentence": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 271
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 222
+          }
+        ],
+        "240px right to left": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 271
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 222
+          }
+        ],
+        "240px raised spacing": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 407
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 337
+          }
+        ],
+        "300px plain": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 271
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 222
+          }
+        ],
+        "300px long word": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 271
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 222
+          }
+        ],
+        "300px long sentence": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 271
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 222
+          }
+        ],
+        "300px right to left": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 271
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 222
+          }
+        ],
+        "300px raised spacing": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 407
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 337
+          }
+        ],
+        "360px plain": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 271
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 222
+          }
+        ],
+        "360px long word": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 271
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 222
+          }
+        ],
+        "360px long sentence": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 271
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 222
+          }
+        ],
+        "360px right to left": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 271
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 222
+          }
+        ],
+        "360px raised spacing": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 407
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 337
+          }
+        ]
+      },
+      "left": ["https://planted.invalid/leak"]
+    },
+    "webkit": {
+      "cases": {
+        "240px plain": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 268
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 219
+          }
+        ],
+        "240px long word": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 268
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 219
+          }
+        ],
+        "240px long sentence": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 268
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 219
+          }
+        ],
+        "240px right to left": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 268
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 219
+          }
+        ],
+        "240px raised spacing": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 404
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 335
+          }
+        ],
+        "300px plain": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 268
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 219
+          }
+        ],
+        "300px long word": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 268
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 219
+          }
+        ],
+        "300px long sentence": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 268
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 219
+          }
+        ],
+        "300px right to left": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 268
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 219
+          }
+        ],
+        "300px raised spacing": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 404
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 335
+          }
+        ],
+        "360px plain": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 268
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 219
+          }
+        ],
+        "360px long word": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 268
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 219
+          }
+        ],
+        "360px long sentence": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 268
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 219
+          }
+        ],
+        "360px right to left": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 268
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 219
+          }
+        ],
+        "360px raised spacing": [
+          {
+            "text": "A sentence that is far longer than the b",
+            "element": "div.box",
+            "by": "div.box",
+            "over": 404
+          },
+          {
+            "text": "A sentence far longer than the box that ",
+            "element": "div",
+            "by": "div",
+            "over": 335
+          }
+        ]
+      },
+      "left": ["https://planted.invalid/leak"]
+    }
+  }
+}

@@ -1,0 +1,103 @@
+/*
+ * The lists that the scripts of this session read: the widgets of today, the host pages, the widgets of the new set,
+ * the widths and the cases with long values. A story that adds a widget or a page adds it here, nowhere else.
+ */
+
+/** The twenty-two widgets of the first gallery, in its order. They stay until the switch (US6.2). */
+export const todayTags = [
+  'print-quote',
+  'moon-dial',
+  'proof-clock',
+  'row-counter',
+  'feed-lamp',
+  'morse-key',
+  'fret-map',
+  'clue-box',
+  'blog-roll',
+  'news-wire',
+  'name-badge',
+  'link-tree',
+  'market-chart',
+  'sky-feed',
+  'rate-swap',
+  'project-card',
+  'pin-pad',
+  'weather-strip',
+  'code-sheet',
+  'mail-slip',
+  'now-playing',
+  'film-strip',
+];
+
+/** The twenty-eight widgets of the new set, in the order of section 7.1 of the specification. */
+export const setTags = [
+  'uptime-bar',
+  'team-clock',
+  'repo-pulse',
+  'read-meter',
+  'local-price',
+  'price-toggle',
+  'slot-picker',
+  'waitlist',
+  'otp-input',
+  'poll',
+  'consent-card',
+  'cart-chip',
+  'launch-countdown',
+  'before-after',
+  'audio-clip',
+  'testimonial',
+  'qr-share',
+  'copy-command',
+  'whats-new',
+  'contrast-check',
+  'pomodoro-timer',
+  'recipe-scale',
+  'ask-dock',
+  'toast-stack',
+  'reader-controls',
+  'scroll-badge',
+  'big-stat',
+  'photo-stack',
+];
+
+/** The seven host pages of today, under `/hosts/`. */
+export const hostPages = ['cafe', 'terminal', 'zine', 'kids', 'newsroom', 'portfolio', 'travel'];
+
+/** The widths of a deck page and of a card, in CSS pixels (G03). */
+export const pageWidths = [1440, 900, 640, 360, 320];
+export const cardWidths = [240, 300, 360];
+
+/** The values that make a text long: no break, a long word, a long sentence, and a right-to-left run. */
+export const longValues = {
+  word: 'Pneumonoultramicroscopicsilicovolcanoconiosis'.repeat(2),
+  sentence:
+    'A very long sentence that keeps going well past the end of any line a card could hold for it',
+  rtl: 'نص طويل جدا يستمر إلى ما بعد نهاية أي سطر يمكن أن تحمله البطاقة',
+};
+
+/** Attributes that may carry a visible text; a script sets those that a widget observes and leaves the others. */
+export const textAttributes = [
+  'heading',
+  'title',
+  'name',
+  'label',
+  'caption',
+  'text',
+  'quote',
+  'author',
+];
+
+/** The three engines. */
+export const engineNames = ['chromium', 'firefox', 'webkit'];
+
+/**
+ * Finds the file and the define function of a widget.
+ *
+ * @param {string} tag - The tag.
+ * @returns {{file: string, define: string}} The name of the file in `src/widgets` and of its `define` function.
+ */
+export const names = (tag) => {
+  const camel = tag.replace(/-(\w)/g, (_, letter) => letter.toUpperCase());
+  return { file: camel, define: `define${camel[0].toUpperCase()}${camel.slice(1)}` };
+};

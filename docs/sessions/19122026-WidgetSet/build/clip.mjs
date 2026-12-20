@@ -1,0 +1,158 @@
+import { readFile } from 'node:fs/promises';
+import {
+  args,
+  base,
+  eachEngine,
+  installFixtures,
+  serve,
+  serveSession,
+  serveSite,
+  sessionPage,
+  stamp,
+  writeRecord,
+} from './lib.mjs';
+import { cardWidths, hostPages, longValues, setTags, textAttributes, todayTags } from './lists.mjs';
+import { findClipped } from './pageTools.mjs';
+
+/*
+ * Clipped text: every text node of every widget against the clipping ancestors of its box, at the widths it is
+ * given, with the long values it is given and with raised text spacing (WCAG 1.4.12). A text is reported when a
+ * clipping ancestor cuts its box, or an ellipsis or a line clamp cuts it.
+ *
+ *   node docs/sessions/19122026-WidgetSet/build/clip.mjs [--target session|site|planted|set] [--widths 240,300,360] [--engines chromium]
+ *
+ * `session` builds the widgets of today from their source, `set` those of the new set (once a story has written
+ * them), `planted` reads `fixtures/planted.html`, which holds a text cut by its box (AC-04). The record goes to
+ * `measure/clip-<target>.json`.
+ */
+const options = args();
+const target = options.target ?? 'session';
+const widths =
+  typeof options.widths === 'string' ? options.widths.split(',').map(Number) : cardWidths;
+const only = typeof options.engines === 'string' ? options.engines.split(',') : undefined;
+
+/** The raised spacing of WCAG 1.4.12. */
+const spacing =
+  '*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}';
+
+/**
+ * Finds which text attributes a widget observes.
+ *
+ * @param {import('playwright').Page} page - A page with the widget defined.
+ * @param {string} tag - The tag.
+ * @returns {Promise<string[]>} The attributes of the list of text attributes that it observes.
+ */
+const observed = (page, tag) =>
+  page.evaluate(
+    ([name, list]) =>
+      (window.customElements.get(name)?.observedAttributes ?? []).filter((a) => list.includes(a)),
+    [tag, textAttributes],
+  );
+
+const run = async (origin, paths, tags) => {
+  return async (_name, browser) => {
+    const out = { cases: {}, left: [] };
+    for (const path of paths) {
+      for (const width of widths) {
+        for (const variant of [
+          'plain',
+          'long word',
+          'long sentence',
+          'right to left',
+          'raised spacing',
+        ]) {
+          const context = await browser.newContext({
+            viewport: { width: width + 80, height: 900 },
+            reducedMotion: 'reduce',
+          });
+          const log = await installFixtures(context);
+          const page = await context.newPage();
+          await page.goto(`${origin}${base}${path}${path.includes('?') ? '&' : '?'}w=${width}`);
+          await page.evaluate(() => document.fonts.ready);
+          if (tags.length) {
+            for (const tag of tags) {
+              const attrs = await observed(page, tag);
+              const value = {
+                'long word': longValues.word,
+                'long sentence': longValues.sentence,
+                'right to left': longValues.rtl,
+              }[variant];
+              if (value)
+                for (const a of attrs)
+                  await page.evaluate(
+                    ([t, k, v]) => document.querySelector(t).setAttribute(k, v),
+                    [tag, a, value],
+                  );
+            }
+          }
+          if (variant === 'right to left')
+            await page.evaluate(() => {
+              document.documentElement.dir = 'rtl';
+            });
+          if (variant === 'raised spacing') await page.addStyleTag({ content: spacing });
+          await page.waitForTimeout(700);
+          out.cases[`${paths.length > 1 ? path + ' ' : ''}${width}px ${variant}`] =
+            await page.evaluate(`(${findClipped.toString()})()`);
+          out.left = [
+            ...new Set([
+              ...out.left,
+              ...log.requests.filter((r) => !r.local && r.outcome === 'refused').map((r) => r.url),
+            ]),
+          ];
+          await context.close();
+        }
+      }
+    }
+    return out;
+  };
+};
+
+let server;
+let path;
+let tags = [];
+if (target === 'planted') {
+  const html = await readFile(new URL('./fixtures/planted.html', import.meta.url), 'utf8');
+  server = await serve({ memory: { [`${base}/planted.html`]: html }, folders: [] });
+  path = ['/planted.html'];
+} else if (target === 'site') {
+  server = await serveSite();
+  path = ['/widgets', ...hostPages.map((id) => `/hosts/${id}.html`)];
+} else {
+  tags = target === 'set' ? setTags : todayTags;
+  server = await serveSession(tags, [
+    {
+      path: '/session.html',
+      html: sessionPage(
+        tags.map((tag) => ({ tag })),
+        { width: 0 },
+      )
+        .replace('width:0px', 'width:var(--w,360px)')
+        .replace(
+          '<body>',
+          '<body><script>document.documentElement.style.setProperty("--w", new URLSearchParams(location.search).get("w") + "px")</script>',
+        ),
+    },
+  ]);
+  path = ['/session.html'];
+}
+try {
+  const engines = await eachEngine(await run(server.origin, path, tags), only);
+  const record = {
+    ...(await stamp('clip')),
+    target,
+    widths,
+    variants: ['plain', 'long word', 'long sentence', 'right to left', 'raised spacing'],
+    engines,
+  };
+  console.log(await writeRecord(`clip-${target}`, record));
+  for (const [name, byCase] of Object.entries(engines)) {
+    const total = Object.values(byCase.cases).reduce((n, list) => n + list.length, 0);
+    console.log(
+      name,
+      `${total} cut texts in ${Object.keys(byCase.cases).length} cases`,
+      byCase.left.length ? `LEFT: ${byCase.left}` : '',
+    );
+  }
+} finally {
+  server.close();
+}

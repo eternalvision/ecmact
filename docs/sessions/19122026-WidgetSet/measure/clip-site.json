@@ -1,0 +1,5093 @@
+{
+  "script": "clip",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "543de83",
+  "at": "2026-12-20T11:37:21.842Z",
+  "target": "site",
+  "widths": [240, 300, 360],
+  "variants": ["plain", "long word", "long sentence", "right to left", "raised spacing"],
+  "engines": {
+    "chromium": {
+      "cases": {
+        "/widgets 240px plain": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 145
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 227
+          },
+          {
+            "text": "\"1.84\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 47
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 113
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 121
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 186
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 308
+          },
+          {
+            "text": "\"Raglan sleeve\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 23
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 80
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 88
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 113
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 235
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 317
+          }
+        ],
+        "/widgets 240px long word": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 145
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 227
+          },
+          {
+            "text": "\"1.84\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 47
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 113
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 121
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 186
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 308
+          },
+          {
+            "text": "\"Raglan sleeve\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 23
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 80
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 88
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 113
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 235
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 317
+          }
+        ],
+        "/widgets 240px long sentence": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 145
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 227
+          },
+          {
+            "text": "\"1.84\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 47
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 113
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 121
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 186
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 308
+          },
+          {
+            "text": "\"Raglan sleeve\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 23
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 80
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 88
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 113
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 235
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 317
+          }
+        ],
+        "/widgets 240px right to left": [
+          {
+            "text": "<script",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 219
+          },
+          {
+            "text": "src",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 162
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 137
+          },
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 129
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 227
+          },
+          {
+            "text": "<print-quote",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 300
+          },
+          {
+            "text": "currency",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 202
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 137
+          },
+          {
+            "text": "\"EUR\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 129
+          },
+          {
+            "text": "base",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 80
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 47
+          },
+          {
+            "text": "\"1.84\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 39
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 309
+          },
+          {
+            "text": "<row-counter",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 227
+          },
+          {
+            "text": "pattern",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 129
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 72
+          },
+          {
+            "text": "\"Raglan sleeve\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 64
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 235
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 317
+          }
+        ],
+        "/widgets 240px raised spacing": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 231
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 329
+          },
+          {
+            "text": "base",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 47
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 57
+          },
+          {
+            "text": "\"1.84\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 115
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 196
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 206
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 284
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 431
+          },
+          {
+            "text": "\"Raglan sleeve\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 86
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 157
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 166
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 196
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 343
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 456
+          }
+        ],
+        "/widgets 300px plain": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 85
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 167
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 53
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 61
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 126
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 248
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 20
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 28
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 53
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 175
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 257
+          }
+        ],
+        "/widgets 300px long word": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 85
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 167
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 53
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 61
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 126
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 248
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 20
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 28
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 53
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 175
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 257
+          }
+        ],
+        "/widgets 300px long sentence": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 85
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 167
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 53
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 61
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 126
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 248
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 20
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 28
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 53
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 175
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 257
+          }
+        ],
+        "/widgets 300px right to left": [
+          {
+            "text": "<script",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 159
+          },
+          {
+            "text": "src",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 102
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 77
+          },
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 69
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 167
+          },
+          {
+            "text": "<print-quote",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 240
+          },
+          {
+            "text": "currency",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 142
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 77
+          },
+          {
+            "text": "\"EUR\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 69
+          },
+          {
+            "text": "base",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 20
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 249
+          },
+          {
+            "text": "<row-counter",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 167
+          },
+          {
+            "text": "pattern",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 69
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 12
+          },
+          {
+            "text": "\"Raglan sleeve\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 4
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 175
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 257
+          }
+        ],
+        "/widgets 300px raised spacing": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 171
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 269
+          },
+          {
+            "text": "\"1.84\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 55
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 136
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 146
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 224
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 371
+          },
+          {
+            "text": "\"Raglan sleeve\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 26
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 97
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 106
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 136
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 283
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 396
+          }
+        ],
+        "/widgets 360px plain": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 25
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 107
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 66
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 188
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 115
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 197
+          }
+        ],
+        "/widgets 360px long word": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 25
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 107
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 66
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 188
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 115
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 197
+          }
+        ],
+        "/widgets 360px long sentence": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 25
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 107
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 66
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 188
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 115
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 197
+          }
+        ],
+        "/widgets 360px right to left": [
+          {
+            "text": "<script",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 99
+          },
+          {
+            "text": "src",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 42
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 17
+          },
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 9
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 107
+          },
+          {
+            "text": "<print-quote",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 180
+          },
+          {
+            "text": "currency",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 82
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 17
+          },
+          {
+            "text": "\"EUR\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 9
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 189
+          },
+          {
+            "text": "<row-counter",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 107
+          },
+          {
+            "text": "pattern",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 9
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 115
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 197
+          }
+        ],
+        "/widgets 360px raised spacing": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 111
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 209
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 76
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 86
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 164
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 311
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 37
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 46
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 76
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 223
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 336
+          }
+        ],
+        "/hosts/cafe.html 240px plain": [],
+        "/hosts/cafe.html 240px long word": [],
+        "/hosts/cafe.html 240px long sentence": [],
+        "/hosts/cafe.html 240px right to left": [],
+        "/hosts/cafe.html 240px raised spacing": [],
+        "/hosts/cafe.html 300px plain": [],
+        "/hosts/cafe.html 300px long word": [],
+        "/hosts/cafe.html 300px long sentence": [],
+        "/hosts/cafe.html 300px right to left": [],
+        "/hosts/cafe.html 300px raised spacing": [],
+        "/hosts/cafe.html 360px plain": [],
+        "/hosts/cafe.html 360px long word": [],
+        "/hosts/cafe.html 360px long sentence": [],
+        "/hosts/cafe.html 360px right to left": [],
+        "/hosts/cafe.html 360px raised spacing": [],
+        "/hosts/terminal.html 240px plain": [],
+        "/hosts/terminal.html 240px long word": [],
+        "/hosts/terminal.html 240px long sentence": [],
+        "/hosts/terminal.html 240px right to left": [],
+        "/hosts/terminal.html 240px raised spacing": [],
+        "/hosts/terminal.html 300px plain": [],
+        "/hosts/terminal.html 300px long word": [],
+        "/hosts/terminal.html 300px long sentence": [],
+        "/hosts/terminal.html 300px right to left": [],
+        "/hosts/terminal.html 300px raised spacing": [],
+        "/hosts/terminal.html 360px plain": [],
+        "/hosts/terminal.html 360px long word": [],
+        "/hosts/terminal.html 360px long sentence": [],
+        "/hosts/terminal.html 360px right to left": [],
+        "/hosts/terminal.html 360px raised spacing": [],
+        "/hosts/zine.html 240px plain": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 240px long word": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 240px long sentence": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 240px right to left": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 240px raised spacing": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 300px plain": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 300px long word": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 300px long sentence": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 300px right to left": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 300px raised spacing": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 360px plain": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 360px long word": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 360px long sentence": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 360px right to left": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 360px raised spacing": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/kids.html 240px plain": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 240px long word": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 240px long sentence": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 240px right to left": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 240px raised spacing": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 300px plain": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 300px long word": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 300px long sentence": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 300px right to left": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 300px raised spacing": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 360px plain": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 360px long word": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 360px long sentence": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 360px right to left": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 360px raised spacing": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/newsroom.html 240px plain": [],
+        "/hosts/newsroom.html 240px long word": [],
+        "/hosts/newsroom.html 240px long sentence": [],
+        "/hosts/newsroom.html 240px right to left": [],
+        "/hosts/newsroom.html 240px raised spacing": [],
+        "/hosts/newsroom.html 300px plain": [],
+        "/hosts/newsroom.html 300px long word": [],
+        "/hosts/newsroom.html 300px long sentence": [],
+        "/hosts/newsroom.html 300px right to left": [],
+        "/hosts/newsroom.html 300px raised spacing": [],
+        "/hosts/newsroom.html 360px plain": [],
+        "/hosts/newsroom.html 360px long word": [],
+        "/hosts/newsroom.html 360px long sentence": [],
+        "/hosts/newsroom.html 360px right to left": [],
+        "/hosts/newsroom.html 360px raised spacing": [],
+        "/hosts/portfolio.html 240px plain": [],
+        "/hosts/portfolio.html 240px long word": [],
+        "/hosts/portfolio.html 240px long sentence": [],
+        "/hosts/portfolio.html 240px right to left": [],
+        "/hosts/portfolio.html 240px raised spacing": [],
+        "/hosts/portfolio.html 300px plain": [],
+        "/hosts/portfolio.html 300px long word": [],
+        "/hosts/portfolio.html 300px long sentence": [],
+        "/hosts/portfolio.html 300px right to left": [],
+        "/hosts/portfolio.html 300px raised spacing": [],
+        "/hosts/portfolio.html 360px plain": [],
+        "/hosts/portfolio.html 360px long word": [],
+        "/hosts/portfolio.html 360px long sentence": [],
+        "/hosts/portfolio.html 360px right to left": [],
+        "/hosts/portfolio.html 360px raised spacing": [],
+        "/hosts/travel.html 240px plain": [],
+        "/hosts/travel.html 240px long word": [],
+        "/hosts/travel.html 240px long sentence": [],
+        "/hosts/travel.html 240px right to left": [],
+        "/hosts/travel.html 240px raised spacing": [],
+        "/hosts/travel.html 300px plain": [],
+        "/hosts/travel.html 300px long word": [],
+        "/hosts/travel.html 300px long sentence": [],
+        "/hosts/travel.html 300px right to left": [],
+        "/hosts/travel.html 300px raised spacing": [],
+        "/hosts/travel.html 360px plain": [],
+        "/hosts/travel.html 360px long word": [],
+        "/hosts/travel.html 360px long sentence": [],
+        "/hosts/travel.html 360px right to left": [],
+        "/hosts/travel.html 360px raised spacing": []
+      },
+      "left": []
+    },
+    "firefox": {
+      "cases": {
+        "/widgets 240px plain": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 146
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 227
+          },
+          {
+            "text": "\"1.84\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 48
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 113
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 121
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 186
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 309
+          },
+          {
+            "text": "\"Raglan sleeve\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 23
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 80
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 88
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 113
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 235
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 317
+          }
+        ],
+        "/widgets 240px long word": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 146
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 227
+          },
+          {
+            "text": "\"1.84\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 48
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 113
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 121
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 186
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 309
+          },
+          {
+            "text": "\"Raglan sleeve\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 23
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 80
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 88
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 113
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 235
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 317
+          }
+        ],
+        "/widgets 240px long sentence": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 146
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 227
+          },
+          {
+            "text": "\"1.84\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 48
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 113
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 121
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 186
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 309
+          },
+          {
+            "text": "\"Raglan sleeve\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 23
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 80
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 88
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 113
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 235
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 317
+          }
+        ],
+        "/widgets 240px right to left": [
+          {
+            "text": "<script",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 219
+          },
+          {
+            "text": "src",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 162
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 137
+          },
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 129
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 227
+          },
+          {
+            "text": "<print-quote",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 301
+          },
+          {
+            "text": "currency",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 203
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 137
+          },
+          {
+            "text": "\"EUR\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 129
+          },
+          {
+            "text": "base",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 80
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 48
+          },
+          {
+            "text": "\"1.84\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 39
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 309
+          },
+          {
+            "text": "<row-counter",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 227
+          },
+          {
+            "text": "pattern",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 129
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 72
+          },
+          {
+            "text": "\"Raglan sleeve\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 64
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 235
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 317
+          }
+        ],
+        "/widgets 240px raised spacing": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 231
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 329
+          },
+          {
+            "text": "base",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 47
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 57
+          },
+          {
+            "text": "\"1.84\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 116
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 196
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 206
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 284
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 431
+          },
+          {
+            "text": "\"Raglan sleeve\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 86
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 157
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 167
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 196
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 343
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 456
+          }
+        ],
+        "/widgets 300px plain": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 86
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 167
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 53
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 61
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 126
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 249
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 20
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 28
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 53
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 175
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 257
+          }
+        ],
+        "/widgets 300px long word": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 86
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 167
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 53
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 61
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 126
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 249
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 20
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 28
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 53
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 175
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 257
+          }
+        ],
+        "/widgets 300px long sentence": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 86
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 167
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 53
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 61
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 126
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 249
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 20
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 28
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 53
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 175
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 257
+          }
+        ],
+        "/widgets 300px right to left": [
+          {
+            "text": "<script",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 159
+          },
+          {
+            "text": "src",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 102
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 77
+          },
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 69
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 167
+          },
+          {
+            "text": "<print-quote",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 241
+          },
+          {
+            "text": "currency",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 143
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 77
+          },
+          {
+            "text": "\"EUR\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 69
+          },
+          {
+            "text": "base",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 20
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 249
+          },
+          {
+            "text": "<row-counter",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 167
+          },
+          {
+            "text": "pattern",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 69
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 12
+          },
+          {
+            "text": "\"Raglan sleeve\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 4
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 175
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 257
+          }
+        ],
+        "/widgets 300px raised spacing": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 171
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 269
+          },
+          {
+            "text": "\"1.84\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 56
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 136
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 146
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 224
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 371
+          },
+          {
+            "text": "\"Raglan sleeve\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 26
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 97
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 107
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 136
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 283
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 396
+          }
+        ],
+        "/widgets 360px plain": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 26
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 107
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 66
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 189
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 115
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 197
+          }
+        ],
+        "/widgets 360px long word": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 26
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 107
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 66
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 189
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 115
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 197
+          }
+        ],
+        "/widgets 360px long sentence": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 26
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 107
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 66
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 189
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 115
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 197
+          }
+        ],
+        "/widgets 360px right to left": [
+          {
+            "text": "<script",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 99
+          },
+          {
+            "text": "src",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 42
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 17
+          },
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 9
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 107
+          },
+          {
+            "text": "<print-quote",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 181
+          },
+          {
+            "text": "currency",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 83
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 17
+          },
+          {
+            "text": "\"EUR\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 9
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 189
+          },
+          {
+            "text": "<row-counter",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 107
+          },
+          {
+            "text": "pattern",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 9
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 115
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 197
+          }
+        ],
+        "/widgets 360px raised spacing": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 111
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 209
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 76
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 86
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 164
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 311
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 37
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 47
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 76
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 223
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 336
+          }
+        ],
+        "/hosts/cafe.html 240px plain": [],
+        "/hosts/cafe.html 240px long word": [],
+        "/hosts/cafe.html 240px long sentence": [],
+        "/hosts/cafe.html 240px right to left": [],
+        "/hosts/cafe.html 240px raised spacing": [],
+        "/hosts/cafe.html 300px plain": [],
+        "/hosts/cafe.html 300px long word": [],
+        "/hosts/cafe.html 300px long sentence": [],
+        "/hosts/cafe.html 300px right to left": [],
+        "/hosts/cafe.html 300px raised spacing": [],
+        "/hosts/cafe.html 360px plain": [],
+        "/hosts/cafe.html 360px long word": [],
+        "/hosts/cafe.html 360px long sentence": [],
+        "/hosts/cafe.html 360px right to left": [],
+        "/hosts/cafe.html 360px raised spacing": [],
+        "/hosts/terminal.html 240px plain": [],
+        "/hosts/terminal.html 240px long word": [],
+        "/hosts/terminal.html 240px long sentence": [],
+        "/hosts/terminal.html 240px right to left": [],
+        "/hosts/terminal.html 240px raised spacing": [],
+        "/hosts/terminal.html 300px plain": [],
+        "/hosts/terminal.html 300px long word": [],
+        "/hosts/terminal.html 300px long sentence": [],
+        "/hosts/terminal.html 300px right to left": [],
+        "/hosts/terminal.html 300px raised spacing": [],
+        "/hosts/terminal.html 360px plain": [],
+        "/hosts/terminal.html 360px long word": [],
+        "/hosts/terminal.html 360px long sentence": [],
+        "/hosts/terminal.html 360px right to left": [],
+        "/hosts/terminal.html 360px raised spacing": [],
+        "/hosts/zine.html 240px plain": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 240px long word": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 240px long sentence": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 240px right to left": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 240px raised spacing": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 300px plain": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 300px long word": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 300px long sentence": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 300px right to left": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 300px raised spacing": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 360px plain": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 360px long word": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 360px long sentence": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 360px right to left": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/zine.html 360px raised spacing": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 6
+          }
+        ],
+        "/hosts/kids.html 240px plain": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          }
+        ],
+        "/hosts/kids.html 240px long word": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          }
+        ],
+        "/hosts/kids.html 240px long sentence": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          }
+        ],
+        "/hosts/kids.html 240px right to left": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          }
+        ],
+        "/hosts/kids.html 240px raised spacing": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          }
+        ],
+        "/hosts/kids.html 300px plain": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          }
+        ],
+        "/hosts/kids.html 300px long word": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          }
+        ],
+        "/hosts/kids.html 300px long sentence": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          }
+        ],
+        "/hosts/kids.html 300px right to left": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          }
+        ],
+        "/hosts/kids.html 300px raised spacing": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          }
+        ],
+        "/hosts/kids.html 360px plain": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          }
+        ],
+        "/hosts/kids.html 360px long word": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          }
+        ],
+        "/hosts/kids.html 360px long sentence": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          }
+        ],
+        "/hosts/kids.html 360px right to left": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          }
+        ],
+        "/hosts/kids.html 360px raised spacing": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          }
+        ],
+        "/hosts/newsroom.html 240px plain": [],
+        "/hosts/newsroom.html 240px long word": [],
+        "/hosts/newsroom.html 240px long sentence": [],
+        "/hosts/newsroom.html 240px right to left": [],
+        "/hosts/newsroom.html 240px raised spacing": [],
+        "/hosts/newsroom.html 300px plain": [],
+        "/hosts/newsroom.html 300px long word": [],
+        "/hosts/newsroom.html 300px long sentence": [],
+        "/hosts/newsroom.html 300px right to left": [],
+        "/hosts/newsroom.html 300px raised spacing": [],
+        "/hosts/newsroom.html 360px plain": [],
+        "/hosts/newsroom.html 360px long word": [],
+        "/hosts/newsroom.html 360px long sentence": [],
+        "/hosts/newsroom.html 360px right to left": [],
+        "/hosts/newsroom.html 360px raised spacing": [],
+        "/hosts/portfolio.html 240px plain": [],
+        "/hosts/portfolio.html 240px long word": [],
+        "/hosts/portfolio.html 240px long sentence": [],
+        "/hosts/portfolio.html 240px right to left": [],
+        "/hosts/portfolio.html 240px raised spacing": [],
+        "/hosts/portfolio.html 300px plain": [],
+        "/hosts/portfolio.html 300px long word": [],
+        "/hosts/portfolio.html 300px long sentence": [],
+        "/hosts/portfolio.html 300px right to left": [],
+        "/hosts/portfolio.html 300px raised spacing": [],
+        "/hosts/portfolio.html 360px plain": [],
+        "/hosts/portfolio.html 360px long word": [],
+        "/hosts/portfolio.html 360px long sentence": [],
+        "/hosts/portfolio.html 360px right to left": [],
+        "/hosts/portfolio.html 360px raised spacing": [],
+        "/hosts/travel.html 240px plain": [],
+        "/hosts/travel.html 240px long word": [],
+        "/hosts/travel.html 240px long sentence": [],
+        "/hosts/travel.html 240px right to left": [],
+        "/hosts/travel.html 240px raised spacing": [],
+        "/hosts/travel.html 300px plain": [],
+        "/hosts/travel.html 300px long word": [],
+        "/hosts/travel.html 300px long sentence": [],
+        "/hosts/travel.html 300px right to left": [],
+        "/hosts/travel.html 300px raised spacing": [],
+        "/hosts/travel.html 360px plain": [],
+        "/hosts/travel.html 360px long word": [],
+        "/hosts/travel.html 360px long sentence": [],
+        "/hosts/travel.html 360px right to left": [],
+        "/hosts/travel.html 360px raised spacing": []
+      },
+      "left": []
+    },
+    "webkit": {
+      "cases": {
+        "/widgets 240px plain": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 145
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 227
+          },
+          {
+            "text": "\"1.84\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 47
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 113
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 121
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 186
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 308
+          },
+          {
+            "text": "\"Raglan sleeve\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 23
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 80
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 88
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 113
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 235
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 317
+          }
+        ],
+        "/widgets 240px long word": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 145
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 227
+          },
+          {
+            "text": "\"1.84\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 47
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 113
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 121
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 186
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 308
+          },
+          {
+            "text": "\"Raglan sleeve\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 23
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 80
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 88
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 113
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 235
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 317
+          }
+        ],
+        "/widgets 240px long sentence": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 145
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 227
+          },
+          {
+            "text": "\"1.84\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 47
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 113
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 121
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 186
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 308
+          },
+          {
+            "text": "\"Raglan sleeve\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 23
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 80
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 88
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 113
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 235
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 317
+          }
+        ],
+        "/widgets 240px right to left": [
+          {
+            "text": "<script",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 219
+          },
+          {
+            "text": "src",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 161
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 137
+          },
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 129
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 227
+          },
+          {
+            "text": "<print-quote",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 300
+          },
+          {
+            "text": "currency",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 202
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 137
+          },
+          {
+            "text": "\"EUR\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 129
+          },
+          {
+            "text": "base",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 80
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 47
+          },
+          {
+            "text": "\"1.84\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 39
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 308
+          },
+          {
+            "text": "<row-counter",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 227
+          },
+          {
+            "text": "pattern",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 129
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 72
+          },
+          {
+            "text": "\"Raglan sleeve\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 64
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 235
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 317
+          }
+        ],
+        "/widgets 240px raised spacing": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 231
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 328
+          },
+          {
+            "text": "base",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 47
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 56
+          },
+          {
+            "text": "\"1.84\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 115
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 196
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 206
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 284
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 431
+          },
+          {
+            "text": "\"Raglan sleeve\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 86
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 157
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 166
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 196
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 343
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 456
+          }
+        ],
+        "/widgets 300px plain": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 85
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 167
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 53
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 61
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 126
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 248
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 20
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 28
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 53
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 175
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 257
+          }
+        ],
+        "/widgets 300px long word": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 85
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 167
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 53
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 61
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 126
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 248
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 20
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 28
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 53
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 175
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 257
+          }
+        ],
+        "/widgets 300px long sentence": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 85
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 167
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 53
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 61
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 126
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 248
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 20
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 28
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 53
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 175
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 257
+          }
+        ],
+        "/widgets 300px right to left": [
+          {
+            "text": "<script",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 159
+          },
+          {
+            "text": "src",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 101
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 77
+          },
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 69
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 167
+          },
+          {
+            "text": "<print-quote",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 240
+          },
+          {
+            "text": "currency",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 142
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 77
+          },
+          {
+            "text": "\"EUR\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 69
+          },
+          {
+            "text": "base",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 20
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 248
+          },
+          {
+            "text": "<row-counter",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 167
+          },
+          {
+            "text": "pattern",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 69
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 12
+          },
+          {
+            "text": "\"Raglan sleeve\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 4
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 175
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 257
+          }
+        ],
+        "/widgets 300px raised spacing": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 171
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 268
+          },
+          {
+            "text": "\"1.84\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 55
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 136
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 146
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 224
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 371
+          },
+          {
+            "text": "\"Raglan sleeve\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 26
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 97
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 106
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 136
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 283
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 396
+          }
+        ],
+        "/widgets 360px plain": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 25
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 107
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 66
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 188
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 115
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 197
+          }
+        ],
+        "/widgets 360px long word": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 25
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 107
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 66
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 188
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 115
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 197
+          }
+        ],
+        "/widgets 360px long sentence": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 25
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 107
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 66
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 188
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 115
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 197
+          }
+        ],
+        "/widgets 360px right to left": [
+          {
+            "text": "<script",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 99
+          },
+          {
+            "text": "src",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 41
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 17
+          },
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 9
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 107
+          },
+          {
+            "text": "<print-quote",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 180
+          },
+          {
+            "text": "currency",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 82
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 17
+          },
+          {
+            "text": "\"EUR\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 9
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 188
+          },
+          {
+            "text": "<row-counter",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 107
+          },
+          {
+            "text": "pattern",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 9
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 115
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 197
+          }
+        ],
+        "/widgets 360px raised spacing": [
+          {
+            "text": "\"https://example.com/ecmact-widgets.js\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 111
+          },
+          {
+            "text": "></script>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 208
+          },
+          {
+            "text": "heading",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 76
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 86
+          },
+          {
+            "text": "\"Flyers\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 164
+          },
+          {
+            "text": "></print-quote>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 311
+          },
+          {
+            "text": "repeat",
+            "element": "span.tok-attribute",
+            "by": "figure.code",
+            "over": 37
+          },
+          {
+            "text": "=",
+            "element": "span.tok-punctuation",
+            "by": "figure.code",
+            "over": 46
+          },
+          {
+            "text": "\"6\"",
+            "element": "span.tok-string",
+            "by": "figure.code",
+            "over": 76
+          },
+          {
+            "text": "></row-counter>",
+            "element": "span.tok-tag",
+            "by": "figure.code",
+            "over": 223
+          },
+          {
+            "text": "print-quote { --w-bg: #0b6b4f; --w-fg: #",
+            "element": "code.language-html",
+            "by": "figure.code",
+            "over": 336
+          }
+        ],
+        "/hosts/cafe.html 240px plain": [],
+        "/hosts/cafe.html 240px long word": [],
+        "/hosts/cafe.html 240px long sentence": [],
+        "/hosts/cafe.html 240px right to left": [],
+        "/hosts/cafe.html 240px raised spacing": [],
+        "/hosts/cafe.html 300px plain": [],
+        "/hosts/cafe.html 300px long word": [],
+        "/hosts/cafe.html 300px long sentence": [],
+        "/hosts/cafe.html 300px right to left": [],
+        "/hosts/cafe.html 300px raised spacing": [],
+        "/hosts/cafe.html 360px plain": [],
+        "/hosts/cafe.html 360px long word": [],
+        "/hosts/cafe.html 360px long sentence": [],
+        "/hosts/cafe.html 360px right to left": [],
+        "/hosts/cafe.html 360px raised spacing": [],
+        "/hosts/terminal.html 240px plain": [],
+        "/hosts/terminal.html 240px long word": [],
+        "/hosts/terminal.html 240px long sentence": [],
+        "/hosts/terminal.html 240px right to left": [],
+        "/hosts/terminal.html 240px raised spacing": [],
+        "/hosts/terminal.html 300px plain": [],
+        "/hosts/terminal.html 300px long word": [],
+        "/hosts/terminal.html 300px long sentence": [],
+        "/hosts/terminal.html 300px right to left": [],
+        "/hosts/terminal.html 300px raised spacing": [],
+        "/hosts/terminal.html 360px plain": [],
+        "/hosts/terminal.html 360px long word": [],
+        "/hosts/terminal.html 360px long sentence": [],
+        "/hosts/terminal.html 360px right to left": [],
+        "/hosts/terminal.html 360px raised spacing": [],
+        "/hosts/zine.html 240px plain": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          }
+        ],
+        "/hosts/zine.html 240px long word": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          }
+        ],
+        "/hosts/zine.html 240px long sentence": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          }
+        ],
+        "/hosts/zine.html 240px right to left": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          }
+        ],
+        "/hosts/zine.html 240px raised spacing": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          }
+        ],
+        "/hosts/zine.html 300px plain": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          }
+        ],
+        "/hosts/zine.html 300px long word": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          }
+        ],
+        "/hosts/zine.html 300px long sentence": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          }
+        ],
+        "/hosts/zine.html 300px right to left": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          }
+        ],
+        "/hosts/zine.html 300px raised spacing": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          }
+        ],
+        "/hosts/zine.html 360px plain": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          }
+        ],
+        "/hosts/zine.html 360px long word": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          }
+        ],
+        "/hosts/zine.html 360px long sentence": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          }
+        ],
+        "/hosts/zine.html 360px right to left": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          }
+        ],
+        "/hosts/zine.html 360px raised spacing": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "2",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 5
+          }
+        ],
+        "/hosts/kids.html 240px plain": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 240px long word": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 240px long sentence": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 240px right to left": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 240px raised spacing": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 300px plain": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 300px long word": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 300px long sentence": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 300px right to left": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 300px raised spacing": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 360px plain": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 360px long word": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 360px long sentence": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 360px right to left": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/kids.html 360px raised spacing": [
+          {
+            "text": "9",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "0",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "/hosts/newsroom.html 240px plain": [],
+        "/hosts/newsroom.html 240px long word": [],
+        "/hosts/newsroom.html 240px long sentence": [],
+        "/hosts/newsroom.html 240px right to left": [],
+        "/hosts/newsroom.html 240px raised spacing": [],
+        "/hosts/newsroom.html 300px plain": [],
+        "/hosts/newsroom.html 300px long word": [],
+        "/hosts/newsroom.html 300px long sentence": [],
+        "/hosts/newsroom.html 300px right to left": [],
+        "/hosts/newsroom.html 300px raised spacing": [],
+        "/hosts/newsroom.html 360px plain": [],
+        "/hosts/newsroom.html 360px long word": [],
+        "/hosts/newsroom.html 360px long sentence": [],
+        "/hosts/newsroom.html 360px right to left": [],
+        "/hosts/newsroom.html 360px raised spacing": [],
+        "/hosts/portfolio.html 240px plain": [],
+        "/hosts/portfolio.html 240px long word": [],
+        "/hosts/portfolio.html 240px long sentence": [],
+        "/hosts/portfolio.html 240px right to left": [],
+        "/hosts/portfolio.html 240px raised spacing": [],
+        "/hosts/portfolio.html 300px plain": [],
+        "/hosts/portfolio.html 300px long word": [],
+        "/hosts/portfolio.html 300px long sentence": [],
+        "/hosts/portfolio.html 300px right to left": [],
+        "/hosts/portfolio.html 300px raised spacing": [],
+        "/hosts/portfolio.html 360px plain": [],
+        "/hosts/portfolio.html 360px long word": [],
+        "/hosts/portfolio.html 360px long sentence": [],
+        "/hosts/portfolio.html 360px right to left": [],
+        "/hosts/portfolio.html 360px raised spacing": [],
+        "/hosts/travel.html 240px plain": [],
+        "/hosts/travel.html 240px long word": [],
+        "/hosts/travel.html 240px long sentence": [],
+        "/hosts/travel.html 240px right to left": [],
+        "/hosts/travel.html 240px raised spacing": [],
+        "/hosts/travel.html 300px plain": [],
+        "/hosts/travel.html 300px long word": [],
+        "/hosts/travel.html 300px long sentence": [],
+        "/hosts/travel.html 300px right to left": [],
+        "/hosts/travel.html 300px raised spacing": [],
+        "/hosts/travel.html 360px plain": [],
+        "/hosts/travel.html 360px long word": [],
+        "/hosts/travel.html 360px long sentence": [],
+        "/hosts/travel.html 360px right to left": [],
+        "/hosts/travel.html 360px raised spacing": []
+      },
+      "left": []
+    }
+  }
+}

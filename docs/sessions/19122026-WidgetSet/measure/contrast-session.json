@@ -1,0 +1,601 @@
+{
+  "script": "contrast",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "543de83",
+  "at": "2026-12-20T11:29:59.277Z",
+  "target": "session",
+  "limits": "text 4.5:1 (3:1 large), control border 3:1",
+  "engines": {
+    "chromium": {
+      "/session.html": {
+        "checked": 301,
+        "failing": [
+          {
+            "kind": "control border",
+            "widget": "print-quote",
+            "element": "button.on",
+            "text": "",
+            "ratio": 2.44,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "row-counter",
+            "element": "button.undo",
+            "text": "↩",
+            "ratio": 3.31,
+            "limit": 4.5,
+            "opacity": 0.8
+          },
+          {
+            "kind": "text",
+            "widget": "fret-map",
+            "element": "span",
+            "text": "standard tuning · frets 0 to 8",
+            "ratio": 3.58,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.24,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.12,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.12,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.12,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.12,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "main.ts",
+            "ratio": 1.18,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "app.ts",
+            "ratio": 1.1,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "index.html",
+            "ratio": 1.1,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "mail-slip",
+            "element": "button",
+            "text": "Subscribe",
+            "ratio": 2.5,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "app.ts",
+            "ratio": 1.1,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "index.html",
+            "ratio": 1.1,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.12,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.12,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.12,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.12,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "main.ts",
+            "ratio": 1.18,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.24,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": [
+          {
+            "widget": "proof-clock",
+            "element": "b",
+            "text": "01:59:59"
+          }
+        ]
+      },
+      "leaks": []
+    },
+    "firefox": {
+      "/session.html": {
+        "checked": 301,
+        "failing": [
+          {
+            "kind": "control border",
+            "widget": "print-quote",
+            "element": "button.on",
+            "text": "",
+            "ratio": 2.44,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "row-counter",
+            "element": "button.undo",
+            "text": "↩",
+            "ratio": 3.31,
+            "limit": 4.5,
+            "opacity": 0.8
+          },
+          {
+            "kind": "text",
+            "widget": "fret-map",
+            "element": "span",
+            "text": "standard tuning · frets 0 to 8",
+            "ratio": 3.58,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.25,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.12,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.12,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.13,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.13,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "main.ts",
+            "ratio": 1.18,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "app.ts",
+            "ratio": 1.1,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "index.html",
+            "ratio": 1.1,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "mail-slip",
+            "element": "button",
+            "text": "Subscribe",
+            "ratio": 2.5,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "app.ts",
+            "ratio": 1.1,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "index.html",
+            "ratio": 1.1,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.12,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.12,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.13,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.13,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "main.ts",
+            "ratio": 1.18,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.25,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": [
+          {
+            "widget": "proof-clock",
+            "element": "b",
+            "text": "01:59:59"
+          }
+        ]
+      },
+      "leaks": []
+    },
+    "webkit": {
+      "/session.html": {
+        "checked": 301,
+        "failing": [
+          {
+            "kind": "control border",
+            "widget": "print-quote",
+            "element": "button.on",
+            "text": "",
+            "ratio": 2.44,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "row-counter",
+            "element": "button.undo",
+            "text": "↩",
+            "ratio": 3.31,
+            "limit": 4.5,
+            "opacity": 0.8
+          },
+          {
+            "kind": "text",
+            "widget": "fret-map",
+            "element": "span",
+            "text": "standard tuning · frets 0 to 8",
+            "ratio": 3.58,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.24,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.12,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.12,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.12,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.12,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "main.ts",
+            "ratio": 1.18,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "app.ts",
+            "ratio": 1.1,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "index.html",
+            "ratio": 1.1,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "mail-slip",
+            "element": "button",
+            "text": "Subscribe",
+            "ratio": 2.5,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "app.ts",
+            "ratio": 1.1,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "index.html",
+            "ratio": 1.1,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.12,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.12,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.12,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.12,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "code-sheet",
+            "element": "button.tab",
+            "text": "main.ts",
+            "ratio": 1.18,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "weather-strip",
+            "element": "button",
+            "text": "",
+            "ratio": 1.24,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": [
+          {
+            "widget": "proof-clock",
+            "element": "b",
+            "text": "01:59:59"
+          }
+        ]
+      },
+      "leaks": []
+    }
+  }
+}

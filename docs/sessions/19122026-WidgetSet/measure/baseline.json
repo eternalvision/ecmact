@@ -1,0 +1,34 @@
+{
+  "script": "baseline",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "c408aa9",
+  "at": "2026-12-20T11:24:26.582Z",
+  "size": "\n> ecmact@3.1.2 size\n> node scripts/size.mjs\n\nSize of a script that a page loads, with ECMact inside, minified by Vite, kB\n\n| script | minified | gzip | brotli |\n| ------ | -------- | ---- | ------ |\n| a counter widget | 10.82 | 4.54 | 4.09 |\n| the widget of the starter template | 13.36 | 5.46 | 4.89 |\n| the one bundle of the 22 widgets of the site gallery | 178.94 | 52.65 | 44.36 |\n| the whole library | 44.85 | 17.28 | 15.68 |\n| a router app | 24.56 | 9.72 | 8.80 |\n| conditions | 8.52 | 3.63 | 3.28 |\n| a virtual list | 10.08 | 4.29 | 3.88 |\n",
+  "builtSite": {
+    "scripts": {
+      "index-BNmAMp7O.js": 212429
+    },
+    "scriptGzipTotal": 212429,
+    "stylesheets": {
+      "index-CGI00EdQ.css": 7877
+    },
+    "stylesheetGzipTotal": 7877
+  },
+  "widgetsNamespace": {
+    "en": {
+      "strings": 231,
+      "foundInScript": 182,
+      "textAloneGzip": 6593,
+      "scriptGzipWithout": 206316,
+      "differenceGzip": 6113
+    },
+    "ru": {
+      "strings": 231,
+      "foundInScript": 196,
+      "textAloneGzip": 8843,
+      "scriptGzipWithout": 203897,
+      "differenceGzip": 8532
+    }
+  },
+  "method": "text alone: gzip of the strings of messages.<locale>.widgets joined; difference: gzip(script) minus gzip(script with those strings blanked), so a lower bound: strings that the bundler split or escaped differently are not found"
+}
