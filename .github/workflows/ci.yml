@@ -13,14 +13,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Decides whether the change touches more than documentation: `docs/**` and `**/*.md` count as documentation.
-  # A push to main is always a code change, so the full CI runs there.
+  # Decides whether the change touches more than documentation. Documentation is `docs/**` and the markdown files that
+  # no test reads (`AGENTS.md`, `CLAUDE.md`, `SECURITY.md`, `SUPPORT.md`, `.github/**/*.md`); the other markdown files
+  # (the READMEs, `CONTRIBUTING.md`, the template) are read by tests, so they count as code. A push to main is always a
+  # code change. The jobs below keep their names, because the ruleset of `main` requires `check (22)`, `check (24)`
+  # and the three `browsers` jobs by name: a docs-only pull request runs them, with the heavy steps skipped.
   changes:
     runs-on: ubuntu-latest
     outputs:
       code: ${{ steps.diff.outputs.code }}
     steps:
       - uses: actions/checkout@v7
+        if: github.event_name == 'pull_request'
         with:
           fetch-depth: 0
       - id: diff
@@ -34,33 +38,19 @@ jobs:
             echo "decision: code (not a pull request)"
             exit 0
           fi
-          files=$(git diff --name-only "$BASE...$HEAD")
+          files=$(git -c core.quotePath=false diff --name-only --no-renames "$BASE...$HEAD")
           echo "changed files:"
           echo "$files"
-          if echo "$files" | grep -qvE '^docs/|\.md$'; then
+          if echo "$files" | grep -qvE '^docs/|^(AGENTS|CLAUDE|SECURITY|SUPPORT)\.md$|^\.github/.*\.md$'; then
             echo "code=true" >> "$GITHUB_OUTPUT"
-            echo "decision: code (a file outside docs/ and *.md changed)"
+            echo "decision: code (a file outside the documentation changed)"
           else
             echo "code=false" >> "$GITHUB_OUTPUT"
             echo "decision: docs only"
           fi
 
-  docs:
-    needs: changes
-    if: needs.changes.outputs.code == 'false'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run format:check
-
   check:
     needs: changes
-    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -76,15 +66,18 @@ jobs:
       - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
+        if: needs.changes.outputs.code == 'true'
       - run: npm run test:ci
+        if: needs.changes.outputs.code == 'true'
       - run: npm run build:all
+        if: needs.changes.outputs.code == 'true'
       - run: npm run test:consumer
-        if: matrix.node == 22
+        if: needs.changes.outputs.code == 'true' && matrix.node == 22
       - run: npm audit --omit=dev
+        if: needs.changes.outputs.code == 'true'
 
   template:
     needs: changes
-    if: needs.changes.outputs.code == 'true'
     name: template (${{ matrix.manager }} ${{ matrix.range }}, node ${{ matrix.node }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -102,31 +95,31 @@ jobs:
       ECMACT_TEMPLATE_RANGES: ${{ matrix.range }}
     steps:
       - uses: actions/checkout@v7
+        if: needs.changes.outputs.code == 'true'
       - uses: actions/setup-node@v7
+        if: needs.changes.outputs.code == 'true'
         with:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
+        if: needs.changes.outputs.code == 'true'
       - run: npm run build:all
+        if: needs.changes.outputs.code == 'true'
       - run: npm run test:template
+        if: needs.changes.outputs.code == 'true'
 
   template-result:
     name: template-result
-    needs: [changes, template]
+    needs: template
     if: always()
     runs-on: ubuntu-latest
     steps:
       - run: |
-          echo "changes: ${{ needs.changes.result }}, code: ${{ needs.changes.outputs.code }}"
           echo "template: ${{ needs.template.result }}"
-          test "${{ needs.changes.result }}" = success
-          if [ "${{ needs.changes.outputs.code }}" = "true" ]; then
-            test "${{ needs.template.result }}" = success
-          else
-            test "${{ needs.template.result }}" = skipped
-          fi
+          test "${{ needs.template.result }}" = success
 
   browsers:
     needs: changes
-    if: needs.changes.outputs.code == 'true'
     uses: ./.github/workflows/browsers.yml
+    with:
+      run: ${{ needs.changes.outputs.code == 'true' }}
