@@ -5,6 +5,15 @@ import { demos, styleAxes, type DemoStyle } from '@site/demos/index';
 import { policies } from '@site/widgets/net';
 import { inventory } from '@tests/inventory';
 import { axes, monoLabels, overLimits, sheetRows, tooAlike } from '@tests/looks';
+import {
+  legacyBackdrop,
+  masksOutsideSupports,
+  onlyMasksOutsideSupports,
+  movesOutsideMotionBlock,
+  propertyProblems,
+  sourcePath,
+  without,
+} from '@tests/widgetGuards';
 
 /**
  * The tags of the widgets, in the order of the gallery: the twenty-two of V01, closed by US4.8.
@@ -37,8 +46,16 @@ const tags = [
 /** The namespace of SVG: a name, not an address that is asked for, so the scan for addresses lets it by. */
 const svgNamespace = /http:\/\/www\.w3\.org\/2000\/svg(?![\w./-])/g;
 
-/** The four widgets that may contact another origin, and so the only ones that may import `net.ts` (N01). */
+/** The four widgets of today that contact another origin, and so the four whose texts name a service (N08). */
 const networkTags = ['market-chart', 'sky-feed', 'now-playing', 'film-strip'];
+
+/** The files of `src/widgets` that may import `net.ts` (N01). The stories of the new set add their files here. */
+const netImporters = [
+  '/src/widgets/marketChart.ts',
+  '/src/widgets/skyFeed.ts',
+  '/src/widgets/nowPlaying.ts',
+  '/src/widgets/filmStrip.ts',
+];
 
 describe('widgets content', () => {
   it('uses only known widgets in the hosts, and puts every widget in at least one host (V08)', () => {
@@ -201,12 +218,7 @@ const raw = import.meta.glob<string>('/src/widgets/*.ts', {
   eager: true,
 });
 const sources = Object.fromEntries(
-  widgets.map((widget) => [
-    widget.tag,
-    raw[
-      `/src/widgets/${widget.tag.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase())}.ts`
-    ]!,
-  ]),
+  widgets.map((widget) => [widget.tag, raw[sourcePath(widget.tag)]!]),
 );
 
 /** The look of every piece of the gallery, widgets and examples together. */
@@ -217,29 +229,6 @@ const looks = {
 
 /* Every registry row is the row of the sheet now (US4.2 retired the old rows of the eight), so none is swapped in. */
 const settled: Record<string, DemoStyle> = { ...looks };
-
-/**
- * Cuts the balanced blocks that start with a head out of a source.
- *
- * @param source - The source.
- * @param head - The opening of the block: its start, up to or including its brace.
- * @returns The source without the blocks.
- */
-const without = (source: string, head: string) => {
-  let text = source;
-  for (let at = text.indexOf(head); at !== -1; at = text.indexOf(head)) {
-    let depth = 0;
-    let end = text.indexOf('{', at);
-    if (end === -1) throw new Error(`no block after head: ${head}`);
-    do {
-      const char = text[end++];
-      if (char === '{') depth++;
-      if (char === '}') depth--;
-    } while (depth > 0 && end < text.length);
-    text = text.slice(0, at) + text.slice(end);
-  }
-  return text;
-};
 
 describe('the looks of the widgets', () => {
   it('give every widget one value on each of the six axes, from the closed sets', () => {
@@ -387,9 +376,7 @@ describe('the thirty-four looks of the sheet (PL23, V07)', () => {
 describe('the custom properties of the widgets (V03)', () => {
   it('are all read by the stylesheet of the widget that documents them, so that no look drops one', () => {
     widgets.forEach((widget) =>
-      widget.properties.forEach((name) =>
-        expect(sources[widget.tag], `${widget.tag} ${name}`).toContain(`var(${name}`),
-      ),
+      expect(propertyProblems(widget.tag, widget.properties, raw), widget.tag).toEqual([]),
     );
   });
 });
@@ -399,17 +386,6 @@ describe('the sources of the widgets keep out the devices of the first build', (
 
   /** Every file of `src/widgets` but the module that lists the origins, by its path. */
   const others = Object.entries(raw).filter(([path]) => path !== '/src/widgets/net.ts');
-
-  /**
-   * Finds the tag of the widget that a file holds.
-   *
-   * @param path - The path of the file.
-   * @returns The tag, or the name of the file when it is not a widget.
-   */
-  const tagOf = (path: string) =>
-    path
-      .slice(path.lastIndexOf('/') + 1, -3)
-      .replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 
   it('register no font and take no image by address in any file but `kit.ts`, which alone builds a font address (D108, V06)', () => {
     others
@@ -435,11 +411,11 @@ describe('the sources of the widgets keep out the devices of the first build', (
     });
   });
 
-  it('import only from ecmact and the site, and `net.ts` only in the four network widgets', () => {
+  it('import only from ecmact and the site, and `net.ts` only in the files of the list of importers', () => {
     others.forEach(([path, source]) =>
       [...source.matchAll(/from '([^']+)'/g)].forEach((match) => {
         expect(match[1], path).toMatch(/^(ecmact|@site\/widgets\/[a-zA-Z]+)$/);
-        if (match[1] === '@site/widgets/net') expect(networkTags, path).toContain(tagOf(path));
+        if (match[1] === '@site/widgets/net') expect(netImporters, path).toContain(path);
       }),
     );
   });
@@ -452,13 +428,13 @@ describe('the sources of the widgets keep out the devices of the first build', (
   });
 
   it('move only inside a block for no-preference: no animation, transition or keyframes outside it', () => {
-    Object.entries(sources).forEach(([tag, source]) => {
-      const outside = without(source, '@media (prefers-reduced-motion: no-preference) {');
-      expect(outside, tag).not.toMatch(
-        /\banimation(?:-name)?\s*:|\btransition(?:-property)?\s*:|@keyframes/,
-      );
-    });
+    Object.entries(raw).forEach(([path, source]) =>
+      expect(movesOutsideMotionBlock(source), path).toBe(false),
+    );
     expect(sources['feed-lamp']).toContain('@media (prefers-reduced-motion: no-preference)');
+    expect(movesOutsideMotionBlock('a { transition: x 1s; }')).toBe(true);
+    expect(movesOutsideMotionBlock('b { animation-name: x; }')).toBe(true);
+    expect(movesOutsideMotionBlock('@keyframes x { to { top: 0 } }')).toBe(true);
     expect(
       without('a { transition: x 1s; }', '@media (prefers-reduced-motion: no-preference) {'),
     ).toContain('transition');
@@ -480,11 +456,20 @@ describe('the sources of the widgets keep out the devices of the first build', (
     );
   });
 
-  it('draw masks only inside @supports, so that a browser without them shows a plain ring', () => {
+  it('draw masks and a backdrop-filter only inside @supports in every file, so that a browser without them shows a plain surface', () => {
+    Object.entries(raw)
+      .filter(([path]) => !legacyBackdrop.includes(path))
+      .forEach(([path, source]) => expect(masksOutsideSupports(source), path).toBe(false));
+    legacyBackdrop.forEach((path) => {
+      expect(masksOutsideSupports(raw[path]!), path).toBe(true);
+      expect(onlyMasksOutsideSupports(raw[path]!), path).toBe(false);
+    });
+    expect(onlyMasksOutsideSupports('a { -webkit-mask-image: x }')).toBe(true);
     const source = sources['moon-dial']!;
     expect(source).toContain('@supports');
-    expect(without(source, '@supports ('), 'moon-dial').not.toMatch(/\bmask(?:-composite)?\s*:/);
     expect(source).toMatch(/\.ring \{ box-shadow: inset 0 0 0 1px/);
-    expect(sources['print-quote']).not.toMatch(/\bmask(?:-composite)?\s*:/);
+    expect(masksOutsideSupports('a { mask: x }')).toBe(true);
+    expect(masksOutsideSupports('a { -webkit-backdrop-filter: blur(4px) }')).toBe(true);
+    expect(masksOutsideSupports('@supports (mask: x) { a { mask: x } } b { top: 0 }')).toBe(false);
   });
 });
