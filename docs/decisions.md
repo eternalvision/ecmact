@@ -477,3 +477,43 @@ Set aside: holding the limit in US6.1 too, which would need a split of the scrip
 The owner's answer: "noscript + ссылка", options (a) and (b). G09 and X07 are read as "the gallery script did not run"; the `noscript` line of the site stays and gets one sentence with a link to the README of the repository (US6.2 AC-12 and AC-13, US7.1 AC-06).
 
 Set aside: (c), drawing the two routes to static HTML when the site is built.
+
+## D162 (2026-12-20) The scope of the Claude Code plugin
+
+The owner's answers in the coordinating session, relayed to the session of #283: version 1 of the plugin is a skill, commands and an MCP server; the API reference of the skill is generated from the site documentation and the types, with a test in CI against drift; the same output is published on the site as `llms.txt` and `llms-full.txt`; the plugin lives in a separate repository, `eternalvision/ecmact-claude`, while the generator stays in `ecmact` beside the documentation; the templates of `create-ecmact` get an `AGENTS.md` and a `CLAUDE.md` that points to it. The registry tools of the component library (stage 3) and an in-browser sandbox are later topics. Specification: `docs/plans/2026-12-20-claude-plugin-spec.md`.
+
+## D163 (2026-12-20) The sources of the reference (proposed in spec 1.0, holds on approval)
+
+The generator reads `docsFor('en')` (the guide `api` holds the index of exports), the demos of the registry and the declarations of the build, `dist/**/*.d.ts` reached from `dist/index.d.ts`. `src/types` alone would miss most public types, which live beside their modules.
+
+Set aside: `src/types` alone; the TypeScript compiler API over `src`; scraping the built site.
+
+## D164 (2026-12-20) The reference is committed in `llm/` (proposed in spec 1.0)
+
+The generator writes Markdown into `llm/` at the root; the files are committed and two checks regenerate and compare them byte for byte: everything except `types.md` in the gate, `types.md` after `npm run build` (`npm run test:llm`, outside the gate like `test:template`, and a step of CI after `build:all`), because `dist/` is not committed and CI tests before it builds.
+
+Set aside: generating only while the site builds (nothing to pin the plugin to, no diff to review).
+
+## D165 (2026-12-20) The reference is English only (proposed in spec 1.0)
+
+The Russian guides carry the same facts, code spans and links by rule, and code blocks are shared, so a Russian copy doubles the size without a new fact.
+
+Set aside: both languages; a Russian `llms-full` can be added later.
+
+## D166 (2026-12-20) The plugin's commands are skills (proposed in spec 1.0)
+
+`/ecmact:new`, `/ecmact:component`, `/ecmact:widget` and `/ecmact:review` are `skills/<name>/SKILL.md` with `disable-model-invocation: true`; the Claude Code documentation calls `commands/*.md` the older format and advises skills for new plugins.
+
+Set aside: `commands/*.md`.
+
+## D167 (2026-12-20) The MCP server works offline (proposed in spec 1.0)
+
+The server always reads the installed version from `$CLAUDE_PROJECT_DIR/node_modules/ecmact/package.json`, quotes the guides of that version when the package ships `llm/` (spec Q1), and takes `since` and newer exports from its own copy, which is never older than the newest release. It makes no network request. It does not rely on its working directory, which the documentation does not define.
+
+Set aside: fetching `llms-full.txt` from the site at runtime.
+
+## D168 (2026-12-20) The eval runs on demand (proposed in spec 1.0)
+
+`claude plugin eval` runs by hand and before a release of the plugin, because every run is a paid model call; `claude plugin validate --strict` and the tests of the server and of the copied reference run on every push.
+
+Set aside: the eval on every pull request.

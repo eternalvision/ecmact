@@ -1,5 +1,7 @@
 # Handoff: the widget set, phase 0 (2026-12-20)
 
+Parallel topic: the Claude Code plugin (#283), spec 1.1 waits for the owner; its state is in `docs/handoff-claude-plugin.md`.
+
 State: epic #240 "the deck", F4 started. Spec 1.1 and plan 1.1 are approved: `docs/plans/2026-12-19-widget-set-spec.md`, `docs/plans/2026-12-20-widget-set-plan.md`. Done and merged into `main`: #243 (the decisions D131 to D161 in `docs/decisions.md`, numbers final, no mapping table needed), #246 (US0.4: `content/widgetSet.ts`, `tests/widgetGuards.ts`, the guards pointed at every file of `src/widgets`), #245 (US0.3, PR 281: the fifteen fonts, 38 families in `widget-public/fonts/`, record `measure/fonts.json`, `node scripts/widget-fonts.mjs --manifest`, record `measure/us0.3-record.md`), #244 (US0.2: `docs/sessions/19122026-WidgetSet/{boards,build,measure}`, record `measure/us0.2-record.md`, with the exceptions below).
 
 Next: #247 (US1.1) on (plan section 7 names the branches); #273, #264 and #247 were waiting for #245. Each story: own branch from `main`, one PR with a title only, gate on Node 22, `sdd-reviewer`, merge when CI is green.

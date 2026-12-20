@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ECMact for Claude Code: the plugin (spec 1.1, diagrams)</title>
+    <style>
+      :root {
+        --ink: #1b1b1b;
+        --muted: #666;
+        --line: #c9c9c9;
+        --paper: #fbfaf7;
+        --box: #ffffff;
+        --accent: #2f5bd3;
+        --warm: #b4591f;
+        --ok: #2f7d4a;
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+      }
+      body {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 2.5rem 1.5rem 4rem;
+        line-height: 1.5;
+      }
+      h1 {
+        font-size: 1.9rem;
+        letter-spacing: -0.02em;
+        margin: 0 0 0.3rem;
+      }
+      h2 {
+        margin: 2.8rem 0 0.4rem;
+        font-size: 1.25rem;
+      }
+      p.lead,
+      p.note {
+        color: var(--muted);
+        max-width: 70ch;
+      }
+      code {
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 0.92em;
+      }
+      figure {
+        margin: 1rem 0;
+        background: var(--box);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 1rem;
+        overflow-x: auto;
+      }
+      svg {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      svg text {
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        font-size: 13px;
+        fill: var(--ink);
+      }
+      svg .mono {
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 12px;
+      }
+      svg .small {
+        font-size: 11px;
+        fill: var(--muted);
+      }
+      svg .title {
+        font-weight: 650;
+      }
+      svg rect.b {
+        fill: #fff;
+        stroke: var(--line);
+        stroke-width: 1.2;
+      }
+      svg rect.src {
+        fill: #eef2fc;
+        stroke: var(--accent);
+      }
+      svg rect.gen {
+        fill: #fdf1e8;
+        stroke: var(--warm);
+      }
+      svg rect.out {
+        fill: #eaf5ee;
+        stroke: var(--ok);
+      }
+      svg rect.group {
+        fill: none;
+        stroke: var(--line);
+        stroke-dasharray: 5 4;
+      }
+      svg .arrow {
+        stroke: var(--ink);
+        stroke-width: 1.3;
+        fill: none;
+        marker-end: url(#tip);
+      }
+      svg .dashed {
+        stroke-dasharray: 5 4;
+      }
+      table {
+        border-collapse: collapse;
+        margin: 0.8rem 0;
+        font-size: 0.93rem;
+      }
+      th,
+      td {
+        border: 1px solid var(--line);
+        padding: 0.35rem 0.6rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #f1efea;
+      }
+      .rec {
+        color: var(--ok);
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>ECMact for Claude Code: the plugin</h1>
+    <p class="lead">
+      Diagrams of the specification
+      <code>docs/plans/2026-12-20-claude-plugin-spec.md</code>, version 1.1, issue #283. Sizes and
+      versions are the state of 20 December 2026 (<code>ecmact</code> 3.1.2); the budgets are
+      estimates, not measurements. Choices still open are drawn dashed and named by their question
+      (Q1 to Q5).
+    </p>
+
+    <svg width="0" height="0" aria-hidden="true">
+      <defs>
+        <marker
+          id="tip"
+          viewBox="0 0 10 10"
+          refX="9"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
+          <path d="M0,0 L10,5 L0,10 z" fill="#1b1b1b" />
+        </marker>
+      </defs>
+    </svg>
+
+    <h2>D-A. Anatomy of the plugin repository</h2>
+    <p class="note">
+      <code>eternalvision/ecmact-claude</code> is its own marketplace. The plugin sits in a
+      subfolder, so the marketplace entry is a relative path. Commands are written as skills (D166).
+    </p>
+    <figure>
+      <svg viewBox="0 0 980 470" role="img" aria-label="Plugin repository layout">
+        <rect class="group" x="10" y="10" width="960" height="450" rx="10" />
+        <text x="26" y="34" class="title">ecmact-claude/</text>
+        <rect class="b" x="30" y="50" width="300" height="56" rx="6" />
+        <text x="44" y="72" class="mono">.claude-plugin/marketplace.json</text>
+        <text x="44" y="92" class="small">marketplace "ecmact" → source ./plugins/ecmact</text>
+
+        <rect class="group" x="30" y="122" width="620" height="322" rx="8" />
+        <text x="44" y="144" class="title mono">plugins/ecmact/</text>
+        <rect class="b" x="50" y="156" width="270" height="44" rx="6" />
+        <text x="62" y="176" class="mono">.claude-plugin/plugin.json</text>
+        <text x="62" y="192" class="small">name, version, description, author, license …</text>
+        <rect class="b" x="340" y="156" width="290" height="44" rx="6" />
+        <text x="352" y="176" class="mono">.mcp.json</text>
+        <text x="352" y="192" class="small">node ${CLAUDE_PLUGIN_ROOT}/mcp/server.mjs (Q3)</text>
+
+        <rect class="src" x="50" y="214" width="270" height="110" rx="6" />
+        <text x="62" y="234" class="mono">skills/ecmact/SKILL.md</text>
+        <text x="62" y="252" class="small">model-invoked · ≤ 300 lines</text>
+        <text x="62" y="270" class="small">mental model, anti-patterns,</text>
+        <text x="62" y="286" class="small">rule of the installed version,</text>
+        <text x="62" y="302" class="small">map of the reference</text>
+        <rect class="out" x="50" y="336" width="270" height="94" rx="6" />
+        <text x="62" y="356" class="mono">skills/ecmact/reference/</text>
+        <text x="62" y="374" class="small">copy of llm/ at the pinned version (Q2)</text>
+        <text x="62" y="392" class="small">types.md · examples.md · llms.txt</text>
+        <text x="62" y="408" class="small">&lt;slug&gt;.md × 19 (api.md too) · manifest</text>
+
+        <rect class="b" x="340" y="214" width="290" height="110" rx="6" />
+        <text x="352" y="234" class="title">command skills</text>
+        <text x="352" y="254" class="mono">skills/new /ecmact:new</text>
+        <text x="352" y="272" class="mono">skills/component /ecmact:component</text>
+        <text x="352" y="290" class="mono">skills/widget /ecmact:widget</text>
+        <text x="352" y="308" class="mono">skills/review /ecmact:review</text>
+        <rect class="gen" x="340" y="336" width="290" height="94" rx="6" />
+        <text x="352" y="356" class="mono">mcp/server.mjs</text>
+        <text x="352" y="374" class="small">search_docs · get_api · list_examples</text>
+        <text x="352" y="392" class="small">reads the installed llm/ or the copy</text>
+        <text x="352" y="408" class="small">no network (D167)</text>
+        <path class="arrow" d="M340 383 L322 383" />
+
+        <rect class="b" x="680" y="122" width="270" height="70" rx="6" />
+        <text x="694" y="144" class="mono">server/</text>
+        <text x="694" y="164" class="small">source and tests of the server,</text>
+        <text x="694" y="180" class="small">built into mcp/server.mjs</text>
+        <rect class="b" x="680" y="206" width="270" height="90" rx="6" />
+        <text x="694" y="228" class="mono">evals/&lt;case&gt;/</text>
+        <text x="694" y="248" class="small">prompt.md + graders/*.md</text>
+        <text x="694" y="264" class="small">claude plugin eval, both arms</text>
+        <text x="694" y="280" class="small">on demand, not on every push (D168)</text>
+        <rect class="b" x="680" y="310" width="270" height="56" rx="6" />
+        <text x="694" y="332" class="mono">fixtures/</text>
+        <text x="694" y="350" class="small">projects for evals and review rules</text>
+        <rect class="b" x="680" y="380" width="270" height="50" rx="6" />
+        <text x="694" y="402" class="mono">.github/workflows/</text>
+        <text x="694" y="420" class="small">validate --strict · tests · copy check</text>
+        <path class="arrow" d="M680 157 L632 340" />
+      </svg>
+    </figure>
+
+    <h2>D-B. From the guides and the types to <code>llm/</code></h2>
+    <p class="note">
+      The generator runs inside Vite or Vitest because the content imports through
+      <code>@site/…</code>. Two drift checks compare byte for byte (G06): everything but
+      <code>types.md</code> in the gate, <code>types.md</code> after the build, outside the gate.
+      Links between files of <code>llm/</code> are relative, the two index files link absolutely to
+      <code>https://ecmact.dev/</code>. English only (D165).
+    </p>
+    <figure>
+      <svg viewBox="0 0 980 420" role="img" aria-label="Data flow of the reference">
+        <rect class="src" x="20" y="20" width="250" height="62" rx="6" />
+        <text x="32" y="42" class="mono">docsFor('en')</text>
+        <text x="32" y="60" class="small">19 guides, typed blocks</text>
+        <text x="32" y="74" class="small">content/docs/*.ts (ru = overlays)</text>
+        <rect class="src" x="20" y="96" width="250" height="56" rx="6" />
+        <text x="32" y="118" class="mono">guide api (content/api.ts)</text>
+        <text x="32" y="136" class="small">the index of exports, part of docsFor</text>
+        <rect class="src" x="20" y="166" width="250" height="56" rx="6" />
+        <text x="32" y="188" class="mono">demos/*.ts (registry)</text>
+        <text x="32" y="206" class="small">12 examples, 4 groups, 107.6 kB source</text>
+        <rect class="src" x="20" y="236" width="250" height="62" rx="6" />
+        <text x="32" y="258" class="mono">dist/**/*.d.ts</text>
+        <text x="32" y="276" class="small">58 files, 145.7 kB, JSDoc, @since (Q6)</text>
+        <text x="32" y="290" class="small">from dist/index.d.ts (not src/types)</text>
+
+        <rect class="gen" x="340" y="120" width="190" height="90" rx="8" />
+        <text x="354" y="146" class="title">generator</text>
+        <text x="354" y="166" class="mono">npm run llm</text>
+        <text x="354" y="186" class="small">deterministic, budgets</text>
+        <text x="354" y="200" class="small">(G01–G07)</text>
+        <path class="arrow" d="M270 51 L340 140" />
+        <path class="arrow" d="M270 124 L340 155" />
+        <path class="arrow" d="M270 194 L340 175" />
+        <path class="arrow" d="M270 267 L340 195" />
+
+        <rect class="out" x="600" y="70" width="190" height="190" rx="8" />
+        <text x="614" y="94" class="title mono">llm/ (committed)</text>
+        <text x="614" y="116" class="mono">manifest.json</text>
+        <text x="614" y="134" class="mono">llms.txt</text>
+        <text x="614" y="152" class="mono">llms-full.txt</text>
+        <text x="614" y="170" class="mono">api.md (a guide)</text>
+        <text x="614" y="188" class="mono">types.md</text>
+        <text x="614" y="206" class="mono">examples.md</text>
+        <text x="614" y="224" class="mono">&lt;slug&gt;.md × 19</text>
+        <text x="614" y="246" class="small">≈ 900 kB, full ≈ 440 (estimate)</text>
+        <path class="arrow" d="M530 165 L600 165" />
+
+        <rect class="b" x="340" y="300" width="190" height="70" rx="8" />
+        <text x="354" y="324" class="title">drift checks (G06)</text>
+        <text x="354" y="344" class="small">npm test: all but types.md</text>
+        <text x="354" y="360" class="small">test:llm after build: types.md</text>
+        <path class="arrow dashed" d="M435 210 L435 300" />
+        <path class="arrow dashed" d="M530 335 L690 262" />
+
+        <rect class="b" x="840" y="30" width="125" height="70" rx="6" />
+        <text x="852" y="52" class="title">site</text>
+        <text x="852" y="70" class="small">/llms.txt, /llms-full.txt</text>
+        <text x="852" y="86" class="small">/llm/*.md</text>
+        <rect class="b" x="840" y="130" width="125" height="70" rx="6" />
+        <text x="852" y="152" class="title">npm package</text>
+        <text x="852" y="170" class="small">llm/ without llms-full</text>
+        <text x="852" y="186" class="small">only if Q1 (a)</text>
+        <rect class="b" x="840" y="230" width="125" height="70" rx="6" />
+        <text x="852" y="252" class="title">plugin copy</text>
+        <text x="852" y="270" class="small">reference/</text>
+        <text x="852" y="286" class="small">pinned (Q2)</text>
+        <path class="arrow" d="M790 120 L840 70" />
+        <path class="arrow dashed" d="M790 165 L840 165" />
+        <path class="arrow dashed" d="M790 215 L840 262" />
+        <text x="600" y="320" class="small">
+          later consumer: the in-browser sandbox (out of scope)
+        </text>
+      </svg>
+    </figure>
+
+    <h2>D-C. How the plugin pins and pulls the reference (Q2)</h2>
+    <figure>
+      <svg viewBox="0 0 980 300" role="img" aria-label="Options for pinning the reference">
+        <rect class="b" x="20" y="30" width="200" height="70" rx="6" />
+        <text x="34" y="54" class="title">ecmact release</text>
+        <text x="34" y="74" class="small">tag v3.x.y → npm publish</text>
+        <text x="34" y="90" class="small">(owner's word)</text>
+        <rect class="b" x="300" y="30" width="200" height="70" rx="6" />
+        <text x="314" y="54" class="title">npm tarball</text>
+        <text x="314" y="74" class="small">ecmact-3.x.y.tgz</text>
+        <text x="314" y="90" class="small">package/llm/ (Q1 a)</text>
+        <path class="arrow" d="M220 65 L300 65" />
+
+        <rect class="out" x="600" y="20" width="360" height="100" rx="8" />
+        <text x="614" y="44" class="title">(a) recommended · plugin pulls</text>
+        <text x="614" y="64" class="small">reference.version = 3.x.y in the plugin repository</text>
+        <text x="614" y="80" class="small">
+          workflow (manual or weekly) unpacks llm/, opens a PR
+        </text>
+        <text x="614" y="96" class="small">CI compares the copy with the tarball · no secret</text>
+        <text x="614" y="112" class="small">before Q1 (a) ships: a git tag of ecmact instead</text>
+        <path class="arrow" d="M500 65 L600 65" />
+
+        <rect class="b" x="600" y="140" width="360" height="56" rx="8" />
+        <text x="614" y="162" class="title">(b) ecmact pushes</text>
+        <text x="614" y="180" class="small">
+          release job opens a PR in the plugin · needs a cross-repo token
+        </text>
+        <path class="arrow dashed" d="M120 100 L600 168" />
+        <rect class="b" x="600" y="206" width="360" height="40" rx="8" />
+        <text x="614" y="231" class="small">
+          (c) git submodule at a tag · marketplace clones the whole repo
+        </text>
+        <rect class="b" x="600" y="254" width="360" height="40" rx="8" />
+        <text x="614" y="279" class="small">(d) fetch the site at runtime · rejected by D167</text>
+      </svg>
+    </figure>
+
+    <h2>D-D. A call of <code>get_api</code></h2>
+    <p class="note">
+      The server finds the project through <code>CLAUDE_PROJECT_DIR</code> (documented); its working
+      directory is not documented and is not used. Every answer names the version it came from.
+    </p>
+    <figure>
+      <svg viewBox="0 0 980 330" role="img" aria-label="Sequence of a get_api call">
+        <text x="70" y="26" class="title">Claude</text>
+        <text x="330" y="26" class="title">server (stdio)</text>
+        <text x="590" y="26" class="title">project node_modules</text>
+        <text x="830" y="26" class="title">plugin copy</text>
+        <path
+          d="M90 36 V320 M370 36 V320 M650 36 V320 M870 36 V320"
+          stroke="#c9c9c9"
+          stroke-dasharray="4 4"
+        />
+        <path class="arrow" d="M90 70 L370 70" />
+        <text x="110" y="62" class="mono">get_api("show")</text>
+        <path class="arrow" d="M370 110 L650 110" />
+        <text x="390" y="102" class="mono">$CLAUDE_PROJECT_DIR/node_modules/ecmact</text>
+        <path class="arrow dashed" d="M650 145 L370 145" />
+        <text x="395" y="138" class="small">package.json 3.1.2 · no llm/ (3.1.2 predates it)</text>
+        <path class="arrow dashed" d="M370 185 L870 185" />
+        <text x="470" y="178" class="small">
+          own copy, never older than the newest release: since of show = 3.2
+        </text>
+        <path class="arrow" d="M370 245 L90 245" />
+        <text x="104" y="226" class="mono">
+          { found, declaration, since: "3.2", guide: components.md,
+        </text>
+        <text x="104" y="240" class="mono">installed: "3.1.2", reference: "main@sha" }</text>
+        <text x="104" y="280" class="small">
+          → the skill writes the 3.1 way and tells the user that show arrives in 3.2 (S03, M04)
+        </text>
+      </svg>
+    </figure>
+
+    <h2>D-E. A new project and what an agent reads</h2>
+    <figure>
+      <svg viewBox="0 0 980 250" role="img" aria-label="Template files for agents">
+        <rect class="b" x="20" y="60" width="220" height="80" rx="6" />
+        <text x="34" y="84" class="mono">npm create ecmact</text>
+        <text x="34" y="104" class="small">app (base, + tailwind)</text>
+        <text x="34" y="120" class="small">or widget (overlay on base)</text>
+        <rect class="out" x="300" y="30" width="260" height="70" rx="6" />
+        <text x="314" y="54" class="mono">AGENTS.md</text>
+        <text x="314" y="72" class="small">scripts, npm run check, model,</text>
+        <text x="314" y="88" class="small">5 mistakes, links (T01, T03)</text>
+        <rect class="out" x="300" y="116" width="260" height="50" rx="6" />
+        <text x="314" y="140" class="mono">CLAUDE.md → @AGENTS.md</text>
+        <text x="314" y="156" class="small">one line (T02)</text>
+        <path class="arrow" d="M240 90 L300 65" />
+        <path class="arrow" d="M240 110 L300 140" />
+        <rect class="b" x="640" y="20" width="320" height="56" rx="6" />
+        <text x="654" y="44" class="title">any agent (Codex, Cursor …)</text>
+        <text x="654" y="62" class="small">AGENTS.md → site /llms.txt</text>
+        <rect class="b" x="640" y="96" width="320" height="56" rx="6" />
+        <text x="654" y="120" class="title">Claude Code without the plugin</text>
+        <text x="654" y="138" class="small">CLAUDE.md → AGENTS.md → /llms.txt</text>
+        <rect class="src" x="640" y="172" width="320" height="56" rx="6" />
+        <text x="654" y="196" class="title">Claude Code with the plugin</text>
+        <text x="654" y="214" class="small">+ skill, commands, server (installed version)</text>
+        <path class="arrow" d="M560 60 L640 48" />
+        <path class="arrow" d="M560 140 L640 124" />
+        <path class="arrow" d="M560 150 L640 200" />
+      </svg>
+    </figure>
+
+    <h2>Open questions</h2>
+    <table>
+      <tr>
+        <th>Question</th>
+        <th>Options</th>
+        <th>Recommendation</th>
+      </tr>
+      <tr>
+        <td>Q1 reference in the npm package</td>
+        <td>
+          (a) <code>llm/</code> without <code>llms-full.txt</code> in the package · (b) site and
+          plugin copy only
+        </td>
+        <td class="rec">(a)</td>
+      </tr>
+      <tr>
+        <td>Q2 pin and pull</td>
+        <td>
+          (a) plugin pulls a pinned tarball, a SHA of main until then · (b) ecmact pushes · (c)
+          submodule · (d) runtime fetch
+        </td>
+        <td class="rec">(a)</td>
+      </tr>
+      <tr>
+        <td>Q3 server runtime</td>
+        <td>(a) bundled Node ESM with the SDK · (b) npx package · (c) hand-written JSON-RPC</td>
+        <td class="rec">(a)</td>
+      </tr>
+      <tr>
+        <td>Q4 review rules</td>
+        <td>
+          (a) R01–R06, only rules the guides back · (b) more after the guides say them · (c) plus
+          repository conventions
+        </td>
+        <td class="rec">(a)</td>
+      </tr>
+      <tr>
+        <td>Q5 eval bar</td>
+        <td>
+          (a) 2 of 3 per case and +20 points, E7, E8 and E10 must pass · (b) difference only · (c)
+          threshold 1.0
+        </td>
+        <td class="rec">(a)</td>
+      </tr>
+      <tr>
+        <td>Q6 where <code>since</code> lives</td>
+        <td>
+          (a) <code>@since</code> JSDoc in <code>src</code> · (b) a field of <code>ApiEntry</code> ·
+          (c) the "Available in" sentence only
+        </td>
+        <td class="rec">(a)</td>
+      </tr>
+    </table>
+  </body>
+</html>
