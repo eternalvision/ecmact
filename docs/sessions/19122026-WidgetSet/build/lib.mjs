@@ -207,25 +207,18 @@ export const installFixtures = async (context, { refuse = false, status = {} } =
 };
 
 /**
- * Builds the temporary script of a session page (PL4): the `define` functions of the widgets that the list names,
- * bundled as a classic script with the aliases of the site, the fonts beside it as for the public script.
+ * Bundles the source of an entry as a classic script (PL4), with the aliases of the site. The stylesheets that the
+ * entry imports come out as a file of the same name beside the script.
  *
- * @param {string[]} tags - The tags.
+ * @param {string} source - The source of the entry, a module of TypeScript; `/src/...` reads the sources of the site.
  * @param {string} [name] - The name of the script, without the extension.
- * @returns {Promise<{dir: string, file: string}>} The folder of the build and the file name of the script.
+ * @returns {Promise<{dir: string, file: string, css: string}>} The folder of the build and the file names.
  */
-export const buildSession = async (tags, name = 'session') => {
+export const buildEntry = async (source, name = 'session') => {
   const { build } = await import(require.resolve('vite', { paths: [siteRoot] }));
   const dir = await mkdtemp(join(tmpdir(), 'widget-session-'));
   const entry = join(dir, 'entry.ts');
-  const lines = tags.map((tag) => {
-    const { file, define } = names(tag);
-    return `import { ${define} } from '/src/widgets/${file}.ts';`;
-  });
-  await writeFile(
-    entry,
-    `${lines.join('\n')}\n${tags.map((tag) => `${names(tag).define}();`).join('\n')}\n`,
-  );
+  await writeFile(entry, source);
   await build({
     configFile: false,
     root: siteRoot,
@@ -240,10 +233,35 @@ export const buildSession = async (tags, name = 'session') => {
     build: {
       outDir: join(dir, 'out'),
       emptyOutDir: true,
-      lib: { entry, formats: ['iife'], name: 'EcmactSession', fileName: () => `${name}.js` },
+      lib: {
+        entry,
+        formats: ['iife'],
+        name: 'EcmactSession',
+        fileName: () => `${name}.js`,
+        cssFileName: name,
+      },
     },
   });
-  return { dir: join(dir, 'out'), file: `${name}.js` };
+  return { dir: join(dir, 'out'), file: `${name}.js`, css: `${name}.css` };
+};
+
+/**
+ * Builds the temporary script of a session page (PL4): the `define` functions of the widgets that the list names,
+ * bundled as a classic script with the aliases of the site, the fonts beside it as for the public script.
+ *
+ * @param {string[]} tags - The tags.
+ * @param {string} [name] - The name of the script, without the extension.
+ * @returns {Promise<{dir: string, file: string}>} The folder of the build and the file name of the script.
+ */
+export const buildSession = async (tags, name = 'session') => {
+  const lines = tags.map((tag) => {
+    const { file, define } = names(tag);
+    return `import { ${define} } from '/src/widgets/${file}.ts';`;
+  });
+  return buildEntry(
+    `${lines.join('\n')}\n${tags.map((tag) => `${names(tag).define}();`).join('\n')}\n`,
+    name,
+  );
 };
 
 /**
@@ -277,8 +295,17 @@ export const sessionPage = (
  * @param {(origin: string) => {path: string, html: string}[]} pages - The pages to serve, by path under the base.
  * @returns {Promise<{origin: string, close: () => void}>} The server.
  */
-export const serveSession = async (tags, pages) => {
-  const built = await buildSession(tags);
+export const serveSession = async (tags, pages) => serveBuilt(await buildSession(tags), pages);
+
+/**
+ * Serves the pages and a build that is already made, with the fonts of the widgets beside it as the public script
+ * serves them and the fonts of the site under `/fonts/`.
+ *
+ * @param {{dir: string}} built - The build.
+ * @param {{path: string, html: string}[]} pages - The pages to serve, by path under the base.
+ * @returns {Promise<{origin: string, close: () => void}>} The server.
+ */
+export const serveBuilt = (built, pages) => {
   const memory = {};
   pages.forEach(({ path, html }) => (memory[`${base}${path}`] = html));
   return serve({
@@ -286,6 +313,7 @@ export const serveSession = async (tags, pages) => {
     folders: [
       { prefix: `${base}/embed/fonts/`, root: `${siteRoot}/widget-public/fonts` },
       { prefix: `${base}/embed/`, root: built.dir },
+      { prefix: `${base}/fonts/`, root: `${siteRoot}/public/fonts` },
     ],
   });
 };

@@ -1,41 +1,1198 @@
 {
   "script": "deck",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "543de83",
-  "at": "2026-12-20T11:39:34.060Z",
-  "status": "skeleton",
-  "makesItWork": "US1.1",
-  "measures": "the deck pages: captures at the widths of G03 in both languages and both themes, the Tab walk, the fans against the edges, the code deck switches, reduced motion",
+  "commit": "dea0f2a",
+  "at": "2026-12-20T20:50:16.291Z",
+  "status": "measured",
+  "story": "US1.1",
   "args": {},
+  "widths": [2560, 1440, 1400, 1399, 1280, 1024, 1000, 999, 820, 760, 640, 360, 320],
   "engines": {
     "chromium": {
-      "opened": true,
-      "title": "ECMact - Widgets for any website, in plain TypeScript",
-      "requests": 9,
-      "left": [
-        "https://img.shields.io/npm/v/ecmact?logo=npm&color=CB3837&label=npm",
-        "https://img.shields.io/npm/dm/ecmact?logo=npm&color=CB3837",
-        "https://img.shields.io/github/actions/workflow/status/eternalvision/ecmact/ci.yml?branch=main&logo=github&label=CI",
-        "https://img.shields.io/npm/l/ecmact"
-      ]
+      "widths": {
+        "6 cards at 2560": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 582.8,
+          "rightMargin": 582.8,
+          "leastShown": 80.2,
+          "problems": []
+        },
+        "6 cards at 1440": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 22.8,
+          "rightMargin": 22.8,
+          "leastShown": 80.2,
+          "problems": []
+        },
+        "6 cards at 1400": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 2.8,
+          "rightMargin": 2.8,
+          "leastShown": 80.2,
+          "problems": []
+        },
+        "6 cards at 1399": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 2.3,
+          "rightMargin": 2.3,
+          "leastShown": 80.9,
+          "problems": []
+        },
+        "6 cards at 1280": {
+          "overlap": 71.2,
+          "row": false,
+          "leftMargin": 0.8,
+          "rightMargin": 0.8,
+          "leastShown": 71.8,
+          "problems": []
+        },
+        "6 cards at 1024": {
+          "overlap": 122.4,
+          "row": false,
+          "leftMargin": 0.8,
+          "rightMargin": 0.8,
+          "leastShown": 51.9,
+          "problems": []
+        },
+        "6 cards at 1000": {
+          "overlap": 127.2,
+          "row": false,
+          "leftMargin": 0.8,
+          "rightMargin": 0.8,
+          "leastShown": 50.4,
+          "problems": []
+        },
+        "6 cards at 999": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -681,
+          "leastShown": 0,
+          "problems": []
+        },
+        "6 cards at 820": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -860,
+          "leastShown": 0,
+          "problems": []
+        },
+        "6 cards at 760": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -920,
+          "leastShown": 0,
+          "problems": []
+        },
+        "6 cards at 640": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -1040,
+          "leastShown": 0,
+          "problems": []
+        },
+        "6 cards at 360": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -1320,
+          "leastShown": 0,
+          "problems": []
+        },
+        "6 cards at 320": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -1360,
+          "leastShown": 0,
+          "problems": []
+        },
+        "5 cards at 2560": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 695.6,
+          "rightMargin": 695.6,
+          "leastShown": 80.8,
+          "problems": []
+        },
+        "5 cards at 1440": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 135.6,
+          "rightMargin": 135.6,
+          "leastShown": 80.8,
+          "problems": []
+        },
+        "5 cards at 1400": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 115.6,
+          "rightMargin": 115.6,
+          "leastShown": 80.8,
+          "problems": []
+        },
+        "5 cards at 1399": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 115.1,
+          "rightMargin": 115.1,
+          "leastShown": 81.1,
+          "problems": []
+        },
+        "5 cards at 1280": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 55.6,
+          "rightMargin": 55.6,
+          "leastShown": 80.8,
+          "problems": []
+        },
+        "5 cards at 1024": {
+          "overlap": 88,
+          "row": false,
+          "leftMargin": 7.6,
+          "rightMargin": 7.6,
+          "leastShown": 65.4,
+          "problems": []
+        },
+        "5 cards at 1000": {
+          "overlap": 94,
+          "row": false,
+          "leftMargin": 7.6,
+          "rightMargin": 7.6,
+          "leastShown": 63.1,
+          "problems": []
+        },
+        "5 cards at 999": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -401,
+          "leastShown": 0,
+          "problems": []
+        },
+        "5 cards at 820": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -580,
+          "leastShown": 0,
+          "problems": []
+        },
+        "5 cards at 760": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -640,
+          "leastShown": 0,
+          "problems": []
+        },
+        "5 cards at 640": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -760,
+          "leastShown": 0,
+          "problems": []
+        },
+        "5 cards at 360": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -1040,
+          "leastShown": 0,
+          "problems": []
+        },
+        "5 cards at 320": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -1080,
+          "leastShown": 0,
+          "problems": []
+        }
+      },
+      "walks": {
+        "640": {
+          "stops": 9,
+          "kinds": "a button a a button a a button a",
+          "problems": []
+        },
+        "1440": {
+          "stops": 9,
+          "kinds": "a button a a button a a button a",
+          "problems": []
+        }
+      },
+      "motion": {
+        "no-preference": {
+          "property": "transform",
+          "duration": "0.28s",
+          "upright": true,
+          "upRightAtOnce": false,
+          "problems": []
+        },
+        "reduced": {
+          "property": "none",
+          "duration": "0s",
+          "upright": true,
+          "upRightAtOnce": true,
+          "problems": []
+        }
+      },
+      "targets": {
+        "1024": {
+          "small": [],
+          "overlaps": [],
+          "hidden": [],
+          "count": 6,
+          "problems": []
+        },
+        "1440": {
+          "small": [],
+          "overlaps": [],
+          "hidden": [],
+          "count": 6,
+          "problems": []
+        }
+      },
+      "covered": {
+        "pointer 1440": {
+          "controls": [
+            {
+              "tag": "launch-countdown",
+              "coveredBefore": false,
+              "reachableAfterLift": true,
+              "clicks": 1
+            },
+            {
+              "tag": "read-meter",
+              "coveredBefore": false,
+              "reachableAfterLift": true,
+              "clicks": 1
+            },
+            {
+              "tag": "slot-picker",
+              "coveredBefore": false,
+              "reachableAfterLift": true,
+              "clicks": 1
+            }
+          ],
+          "problems": []
+        },
+        "pointer 1024": {
+          "controls": [
+            {
+              "tag": "launch-countdown",
+              "coveredBefore": true,
+              "reachableAfterLift": true,
+              "clicks": 1
+            },
+            {
+              "tag": "read-meter",
+              "coveredBefore": true,
+              "reachableAfterLift": true,
+              "clicks": 1
+            },
+            {
+              "tag": "slot-picker",
+              "coveredBefore": false,
+              "reachableAfterLift": true,
+              "clicks": 1
+            }
+          ],
+          "problems": []
+        },
+        "touch 1024": {
+          "controls": [
+            {
+              "tag": "launch-countdown",
+              "coveredBefore": true,
+              "reachableAfterLift": true,
+              "clicks": 1
+            },
+            {
+              "tag": "read-meter",
+              "coveredBefore": true,
+              "reachableAfterLift": true,
+              "clicks": 1
+            },
+            {
+              "tag": "slot-picker",
+              "coveredBefore": false,
+              "reachableAfterLift": true,
+              "clicks": 1
+            }
+          ],
+          "problems": []
+        }
+      },
+      "undefinedBox": {
+        "before": [
+          "260x360 \"uptime-bar\"",
+          "260x360 \"launch-countdown\"",
+          "260x360 \"repo-pulse\"",
+          "260x360 \"read-meter\"",
+          "260x360 \"price-toggle\""
+        ],
+        "shifted": [false, false, false, false, false],
+        "problems": []
+      },
+      "row": {
+        "320": {
+          "pageOverflow": false,
+          "wheelScrolled": true,
+          "keyboardScrolled": true,
+          "arrowKeysScrolled": true,
+          "pageScrollX": 0,
+          "allStopsInView": true,
+          "problems": []
+        },
+        "360": {
+          "pageOverflow": false,
+          "wheelScrolled": true,
+          "keyboardScrolled": true,
+          "arrowKeysScrolled": true,
+          "pageScrollX": 0,
+          "allStopsInView": true,
+          "problems": []
+        },
+        "640": {
+          "pageOverflow": false,
+          "wheelScrolled": true,
+          "keyboardScrolled": true,
+          "arrowKeysScrolled": true,
+          "pageScrollX": 0,
+          "allStopsInView": true,
+          "problems": []
+        },
+        "touch360": {
+          "row": 197,
+          "page": 0,
+          "problems": []
+        }
+      },
+      "themes": {
+        "dark": {
+          "background": "rgb(241, 240, 236)",
+          "color": "rgb(24, 20, 15)",
+          "link": "rgb(24, 20, 15)"
+        },
+        "light": {
+          "background": "rgb(241, 240, 236)",
+          "color": "rgb(24, 20, 15)",
+          "link": "rgb(24, 20, 15)"
+        },
+        "problems": []
+      },
+      "steady": {
+        "no-preference": {
+          "samples": {
+            "bottom-middle": [true],
+            "bottom-outer": [true],
+            "bottom-corner": [true]
+          },
+          "problems": []
+        },
+        "reduced": {
+          "samples": {
+            "bottom-middle": [true],
+            "bottom-outer": [true],
+            "bottom-corner": [true]
+          },
+          "problems": []
+        }
+      }
     },
     "firefox": {
-      "opened": true,
-      "title": "ECMact - Widgets for any website, in plain TypeScript",
-      "requests": 7,
-      "left": []
+      "widths": {
+        "6 cards at 2560": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 582.8,
+          "rightMargin": 582.8,
+          "leastShown": 80.9,
+          "problems": []
+        },
+        "6 cards at 1440": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 22.8,
+          "rightMargin": 22.8,
+          "leastShown": 80.9,
+          "problems": []
+        },
+        "6 cards at 1400": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 2.8,
+          "rightMargin": 2.8,
+          "leastShown": 80.9,
+          "problems": []
+        },
+        "6 cards at 1399": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 2.3,
+          "rightMargin": 2.3,
+          "leastShown": 80.9,
+          "problems": []
+        },
+        "6 cards at 1280": {
+          "overlap": 71.2,
+          "row": false,
+          "leftMargin": 0.8,
+          "rightMargin": 0.9,
+          "leastShown": 71.8,
+          "problems": []
+        },
+        "6 cards at 1024": {
+          "overlap": 122.4,
+          "row": false,
+          "leftMargin": 0.8,
+          "rightMargin": 0.9,
+          "leastShown": 52.3,
+          "problems": []
+        },
+        "6 cards at 1000": {
+          "overlap": 127.2,
+          "row": false,
+          "leftMargin": 0.8,
+          "rightMargin": 0.9,
+          "leastShown": 50.4,
+          "problems": []
+        },
+        "6 cards at 999": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -681,
+          "leastShown": 0,
+          "problems": []
+        },
+        "6 cards at 820": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -860,
+          "leastShown": 0,
+          "problems": []
+        },
+        "6 cards at 760": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -920,
+          "leastShown": 0,
+          "problems": []
+        },
+        "6 cards at 640": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -1040,
+          "leastShown": 0,
+          "problems": []
+        },
+        "6 cards at 360": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -1320,
+          "leastShown": 0,
+          "problems": []
+        },
+        "6 cards at 320": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -1360,
+          "leastShown": 0,
+          "problems": []
+        },
+        "5 cards at 2560": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 695.7,
+          "rightMargin": 695.6,
+          "leastShown": 81.1,
+          "problems": []
+        },
+        "5 cards at 1440": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 135.6,
+          "rightMargin": 135.6,
+          "leastShown": 81.1,
+          "problems": []
+        },
+        "5 cards at 1400": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 115.6,
+          "rightMargin": 115.6,
+          "leastShown": 81.1,
+          "problems": []
+        },
+        "5 cards at 1399": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 115.1,
+          "rightMargin": 115.1,
+          "leastShown": 81.1,
+          "problems": []
+        },
+        "5 cards at 1280": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 55.6,
+          "rightMargin": 55.6,
+          "leastShown": 81.1,
+          "problems": []
+        },
+        "5 cards at 1024": {
+          "overlap": 88,
+          "row": false,
+          "leftMargin": 7.6,
+          "rightMargin": 7.6,
+          "leastShown": 65.9,
+          "problems": []
+        },
+        "5 cards at 1000": {
+          "overlap": 94,
+          "row": false,
+          "leftMargin": 7.6,
+          "rightMargin": 7.6,
+          "leastShown": 63.6,
+          "problems": []
+        },
+        "5 cards at 999": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -401,
+          "leastShown": 0,
+          "problems": []
+        },
+        "5 cards at 820": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -580,
+          "leastShown": 0,
+          "problems": []
+        },
+        "5 cards at 760": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -640,
+          "leastShown": 0,
+          "problems": []
+        },
+        "5 cards at 640": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -760,
+          "leastShown": 0,
+          "problems": []
+        },
+        "5 cards at 360": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -1040,
+          "leastShown": 0,
+          "problems": []
+        },
+        "5 cards at 320": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -1080,
+          "leastShown": 0,
+          "problems": []
+        }
+      },
+      "walks": {
+        "640": {
+          "stops": 9,
+          "kinds": "a button a a button a a button a",
+          "problems": []
+        },
+        "1440": {
+          "stops": 9,
+          "kinds": "a button a a button a a button a",
+          "problems": []
+        }
+      },
+      "motion": {
+        "no-preference": {
+          "property": "transform",
+          "duration": "0.28s",
+          "upright": true,
+          "upRightAtOnce": false,
+          "problems": []
+        },
+        "reduced": {
+          "property": "none",
+          "duration": "0s",
+          "upright": true,
+          "upRightAtOnce": true,
+          "problems": []
+        }
+      },
+      "targets": {
+        "1024": {
+          "small": [],
+          "overlaps": [],
+          "hidden": [],
+          "count": 6,
+          "problems": []
+        },
+        "1440": {
+          "small": [],
+          "overlaps": [],
+          "hidden": [],
+          "count": 6,
+          "problems": []
+        }
+      },
+      "covered": {
+        "pointer 1440": {
+          "controls": [
+            {
+              "tag": "launch-countdown",
+              "coveredBefore": false,
+              "reachableAfterLift": true,
+              "clicks": 1
+            },
+            {
+              "tag": "read-meter",
+              "coveredBefore": false,
+              "reachableAfterLift": true,
+              "clicks": 1
+            },
+            {
+              "tag": "slot-picker",
+              "coveredBefore": false,
+              "reachableAfterLift": true,
+              "clicks": 1
+            }
+          ],
+          "problems": []
+        },
+        "pointer 1024": {
+          "controls": [
+            {
+              "tag": "launch-countdown",
+              "coveredBefore": true,
+              "reachableAfterLift": true,
+              "clicks": 1
+            },
+            {
+              "tag": "read-meter",
+              "coveredBefore": true,
+              "reachableAfterLift": true,
+              "clicks": 1
+            },
+            {
+              "tag": "slot-picker",
+              "coveredBefore": false,
+              "reachableAfterLift": true,
+              "clicks": 1
+            }
+          ],
+          "problems": []
+        },
+        "touch 1024": {
+          "skipped": "firefox has no touch screen in playwright"
+        }
+      },
+      "undefinedBox": {
+        "before": [
+          "260x360 \"uptime-bar\"",
+          "260x360 \"launch-countdown\"",
+          "260x360 \"repo-pulse\"",
+          "260x360 \"read-meter\"",
+          "260x360 \"price-toggle\""
+        ],
+        "shifted": [false, false, false, false, false],
+        "problems": []
+      },
+      "row": {
+        "320": {
+          "pageOverflow": false,
+          "wheelScrolled": true,
+          "keyboardScrolled": true,
+          "arrowKeysScrolled": true,
+          "pageScrollX": 0,
+          "allStopsInView": true,
+          "problems": []
+        },
+        "360": {
+          "pageOverflow": false,
+          "wheelScrolled": true,
+          "keyboardScrolled": true,
+          "arrowKeysScrolled": true,
+          "pageScrollX": 0,
+          "allStopsInView": true,
+          "problems": []
+        },
+        "640": {
+          "pageOverflow": false,
+          "wheelScrolled": true,
+          "keyboardScrolled": true,
+          "arrowKeysScrolled": true,
+          "pageScrollX": 0,
+          "allStopsInView": true,
+          "problems": []
+        },
+        "touch360": {
+          "skipped": "firefox: a touch scroll cannot be scripted; the row uses plain overflow, which the touch scroll of the engine drives"
+        }
+      },
+      "themes": {
+        "dark": {
+          "background": "rgb(241, 240, 236)",
+          "color": "rgb(24, 20, 15)",
+          "link": "rgb(24, 20, 15)"
+        },
+        "light": {
+          "background": "rgb(241, 240, 236)",
+          "color": "rgb(24, 20, 15)",
+          "link": "rgb(24, 20, 15)"
+        },
+        "problems": []
+      },
+      "steady": {
+        "no-preference": {
+          "samples": {
+            "bottom-middle": [true],
+            "bottom-outer": [true],
+            "bottom-corner": [true]
+          },
+          "problems": []
+        },
+        "reduced": {
+          "samples": {
+            "bottom-middle": [true],
+            "bottom-outer": [true],
+            "bottom-corner": [true]
+          },
+          "problems": []
+        }
+      }
     },
     "webkit": {
-      "opened": true,
-      "title": "ECMact - Widgets for any website, in plain TypeScript",
-      "requests": 9,
-      "left": [
-        "https://img.shields.io/npm/v/ecmact?logo=npm&color=CB3837&label=npm",
-        "https://img.shields.io/npm/dm/ecmact?logo=npm&color=CB3837",
-        "https://img.shields.io/github/actions/workflow/status/eternalvision/ecmact/ci.yml?branch=main&logo=github&label=CI",
-        "https://img.shields.io/npm/l/ecmact"
-      ]
+      "widths": {
+        "6 cards at 2560": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 582.8,
+          "rightMargin": 582.8,
+          "leastShown": 80.2,
+          "problems": []
+        },
+        "6 cards at 1440": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 22.8,
+          "rightMargin": 22.8,
+          "leastShown": 80.2,
+          "problems": []
+        },
+        "6 cards at 1400": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 2.8,
+          "rightMargin": 2.8,
+          "leastShown": 80.2,
+          "problems": []
+        },
+        "6 cards at 1399": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 2.3,
+          "rightMargin": 2.3,
+          "leastShown": 80.2,
+          "problems": []
+        },
+        "6 cards at 1280": {
+          "overlap": 71.2,
+          "row": false,
+          "leftMargin": 0.8,
+          "rightMargin": 0.8,
+          "leastShown": 71.8,
+          "problems": []
+        },
+        "6 cards at 1024": {
+          "overlap": 122.4,
+          "row": false,
+          "leftMargin": 0.8,
+          "rightMargin": 0.8,
+          "leastShown": 51.9,
+          "problems": []
+        },
+        "6 cards at 1000": {
+          "overlap": 127.2,
+          "row": false,
+          "leftMargin": 0.8,
+          "rightMargin": 0.8,
+          "leastShown": 50.4,
+          "problems": []
+        },
+        "6 cards at 999": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -681,
+          "leastShown": 0,
+          "problems": []
+        },
+        "6 cards at 820": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -860,
+          "leastShown": 0,
+          "problems": []
+        },
+        "6 cards at 760": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -920,
+          "leastShown": 0,
+          "problems": []
+        },
+        "6 cards at 640": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -1040,
+          "leastShown": 0,
+          "problems": []
+        },
+        "6 cards at 360": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -1320,
+          "leastShown": 0,
+          "problems": []
+        },
+        "6 cards at 320": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -1360,
+          "leastShown": 0,
+          "problems": []
+        },
+        "5 cards at 2560": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 695.6,
+          "rightMargin": 695.6,
+          "leastShown": 80.8,
+          "problems": []
+        },
+        "5 cards at 1440": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 135.6,
+          "rightMargin": 135.6,
+          "leastShown": 80.8,
+          "problems": []
+        },
+        "5 cards at 1400": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 115.6,
+          "rightMargin": 115.6,
+          "leastShown": 80.8,
+          "problems": []
+        },
+        "5 cards at 1399": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 115.1,
+          "rightMargin": 115.1,
+          "leastShown": 80.8,
+          "problems": []
+        },
+        "5 cards at 1280": {
+          "overlap": 48,
+          "row": false,
+          "leftMargin": 55.6,
+          "rightMargin": 55.6,
+          "leastShown": 80.8,
+          "problems": []
+        },
+        "5 cards at 1024": {
+          "overlap": 88,
+          "row": false,
+          "leftMargin": 7.6,
+          "rightMargin": 7.6,
+          "leastShown": 65.4,
+          "problems": []
+        },
+        "5 cards at 1000": {
+          "overlap": 94,
+          "row": false,
+          "leftMargin": 7.6,
+          "rightMargin": 7.6,
+          "leastShown": 63.1,
+          "problems": []
+        },
+        "5 cards at 999": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -401,
+          "leastShown": 0,
+          "problems": []
+        },
+        "5 cards at 820": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -580,
+          "leastShown": 0,
+          "problems": []
+        },
+        "5 cards at 760": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -640,
+          "leastShown": 0,
+          "problems": []
+        },
+        "5 cards at 640": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -760,
+          "leastShown": 0,
+          "problems": []
+        },
+        "5 cards at 360": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -1040,
+          "leastShown": 0,
+          "problems": []
+        },
+        "5 cards at 320": {
+          "overlap": -20,
+          "row": true,
+          "leftMargin": 20,
+          "rightMargin": -1080,
+          "leastShown": 0,
+          "problems": []
+        }
+      },
+      "walks": {
+        "640": {
+          "stops": 9,
+          "kinds": "a button a a button a a button a",
+          "problems": []
+        },
+        "1440": {
+          "stops": 9,
+          "kinds": "a button a a button a a button a",
+          "problems": []
+        }
+      },
+      "motion": {
+        "no-preference": {
+          "property": "transform",
+          "duration": "0.28s",
+          "upright": true,
+          "upRightAtOnce": false,
+          "problems": []
+        },
+        "reduced": {
+          "property": "none",
+          "duration": "0s",
+          "upright": true,
+          "upRightAtOnce": true,
+          "problems": []
+        }
+      },
+      "targets": {
+        "1024": {
+          "small": [],
+          "overlaps": [],
+          "hidden": [],
+          "count": 6,
+          "problems": []
+        },
+        "1440": {
+          "small": [],
+          "overlaps": [],
+          "hidden": [],
+          "count": 6,
+          "problems": []
+        }
+      },
+      "covered": {
+        "pointer 1440": {
+          "controls": [
+            {
+              "tag": "launch-countdown",
+              "coveredBefore": false,
+              "reachableAfterLift": true,
+              "clicks": 1
+            },
+            {
+              "tag": "read-meter",
+              "coveredBefore": false,
+              "reachableAfterLift": true,
+              "clicks": 1
+            },
+            {
+              "tag": "slot-picker",
+              "coveredBefore": false,
+              "reachableAfterLift": true,
+              "clicks": 1
+            }
+          ],
+          "problems": []
+        },
+        "pointer 1024": {
+          "controls": [
+            {
+              "tag": "launch-countdown",
+              "coveredBefore": true,
+              "reachableAfterLift": true,
+              "clicks": 1
+            },
+            {
+              "tag": "read-meter",
+              "coveredBefore": true,
+              "reachableAfterLift": true,
+              "clicks": 1
+            },
+            {
+              "tag": "slot-picker",
+              "coveredBefore": false,
+              "reachableAfterLift": true,
+              "clicks": 1
+            }
+          ],
+          "problems": []
+        },
+        "touch 1024": {
+          "controls": [
+            {
+              "tag": "launch-countdown",
+              "coveredBefore": true,
+              "reachableAfterLift": true,
+              "clicks": 1
+            },
+            {
+              "tag": "read-meter",
+              "coveredBefore": true,
+              "reachableAfterLift": true,
+              "clicks": 1
+            },
+            {
+              "tag": "slot-picker",
+              "coveredBefore": false,
+              "reachableAfterLift": true,
+              "clicks": 1
+            }
+          ],
+          "problems": []
+        }
+      },
+      "undefinedBox": {
+        "before": [
+          "260x360 \"uptime-bar\"",
+          "260x360 \"launch-countdown\"",
+          "260x360 \"repo-pulse\"",
+          "260x360 \"read-meter\"",
+          "260x360 \"price-toggle\""
+        ],
+        "shifted": [false, false, false, false, false],
+        "problems": []
+      },
+      "row": {
+        "320": {
+          "pageOverflow": false,
+          "wheelScrolled": true,
+          "keyboardScrolled": true,
+          "arrowKeysScrolled": false,
+          "pageScrollX": 0,
+          "allStopsInView": true,
+          "problems": []
+        },
+        "360": {
+          "pageOverflow": false,
+          "wheelScrolled": true,
+          "keyboardScrolled": true,
+          "arrowKeysScrolled": true,
+          "pageScrollX": 0,
+          "allStopsInView": true,
+          "problems": []
+        },
+        "640": {
+          "pageOverflow": false,
+          "wheelScrolled": true,
+          "keyboardScrolled": true,
+          "arrowKeysScrolled": false,
+          "pageScrollX": 0,
+          "allStopsInView": true,
+          "problems": []
+        },
+        "touch360": {
+          "skipped": "webkit: a touch scroll cannot be scripted; the row uses plain overflow, which the touch scroll of the engine drives"
+        }
+      },
+      "themes": {
+        "dark": {
+          "background": "rgb(241, 240, 236)",
+          "color": "rgb(24, 20, 15)",
+          "link": "rgb(24, 20, 15)"
+        },
+        "light": {
+          "background": "rgb(241, 240, 236)",
+          "color": "rgb(24, 20, 15)",
+          "link": "rgb(24, 20, 15)"
+        },
+        "problems": []
+      },
+      "steady": {
+        "no-preference": {
+          "samples": {
+            "bottom-middle": [true],
+            "bottom-outer": [true],
+            "bottom-corner": [true]
+          },
+          "problems": []
+        },
+        "reduced": {
+          "samples": {
+            "bottom-middle": [true],
+            "bottom-outer": [true],
+            "bottom-corner": [true]
+          },
+          "problems": []
+        }
+      }
     }
   },
-  "results": []
+  "problems": []
 }
