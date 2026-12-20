@@ -14,3 +14,5 @@ Models: reviews on Opus 5.5, this phase on Sonnet 5.5.
 
 Prompt for the new session:
 We continue ECMact. Read docs/handoff.md and the plan docs/plans/2026-12-20-widget-set-plan.md. I work on #245 (US0.3) and the stories after it.
+
+probe
