@@ -6,7 +6,7 @@ Done: F1 (spec 1.1, PR #287, D162 to D169); F2 plan 1.1: ten stories in five pha
 
 Owner's answers (D181): sessions push and merge story PRs in both repositories once CI is green and the review is done (QP1); the eval pins `claude-sonnet-5-5` (QP2); the eval ceiling is the measured cost of one run times sixty plus half, going over it is a question to the owner (QP3).
 
-Next step: F3. The owner says "create" for the issues, the milestone "Claude plugin" and the label `claude-plugin` in `ecmact`; he creates `eternalvision/ecmact-claude` before its issues. Open: the line in `AGENTS.md` of `ecmact` that extends merge autonomy to #283 (QP1) is not written yet; it needs the owner's direct word. F4 starts with US0 in a new session.
+Next step: F4. F3 is done (2026-12-20): issues #293 to #297 in `ecmact`, eternalvision/ecmact-claude#1 to #5 in the new public repository `eternalvision/ecmact-claude`, milestone "Claude plugin" in both, label `claude-plugin`, all sub-issues of #283; the keys are in section 7 of the plan. The `AGENTS.md` line for #283 is in `main` (D181). Start with US0 (#293) in a new session on Sonnet through `sdd-implementer`.
 
 Depends on #285 (the site on `ecmact.dev`): US2 and US8 may be built before it but merge only after #285 is deployed (PL26); US8 also waits for the first install record of US4 AC-01.
 

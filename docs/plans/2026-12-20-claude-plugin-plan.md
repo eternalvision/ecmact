@@ -296,18 +296,18 @@ Nothing is created before the owner's "create". The issues of `ecmact-claude` ca
 - Type: `eternalvision` is a user account, so GitHub issue types are not available, and the issues of the repository have none. The type of the table is the first line of the description ("Story" or "Task") and chooses the template of the skill; no label is added for it, as in the epics before.
 - Each description follows that template, with the story number, the requirement ids, the acceptance criteria as a checklist and "is blocked by" links; a dependency in the other repository is a line of the description. The issue numbers and the branch names are written back into this table in F3.
 
-| Story | Repository      | Type  | Title                                                            | Labels                               | Estimate | Depends on    | Branch                             |
-| ----- | --------------- | ----- | ---------------------------------------------------------------- | ------------------------------------ | -------- | ------------- | ---------------------------------- |
-| US0   | `ecmact`        | Task  | Mark the exports added after 3.0 with `@since`                   | `P0`, `claude-plugin`                | S        | -             | `feature/<n>-since-tags`           |
-| US1   | `ecmact`        | Story | Generate the reference for AI tools into `llm/` and guard it     | `P1`, `claude-plugin`, `enhancement` | L        | US0           | `feature/<n>-llm-reference`        |
-| US3   | `ecmact`        | Story | Ship the reference with the npm package                          | `P1`, `claude-plugin`, `enhancement` | S        | US1           | `feature/<n>-reference-in-package` |
-| US2   | `ecmact`        | Story | Serve `llms.txt` and `llms-full.txt` from the site               | `P1`, `claude-plugin`, `site`        | M        | US1, #285     | `feature/<n>-llms-txt`             |
-| US8   | `ecmact`        | Story | Add `AGENTS.md` and `CLAUDE.md` to the starter templates         | `P2`, `claude-plugin`, `enhancement` | M        | #285, US4     | `feature/<n>-template-agents`      |
-| US4   | `ecmact-claude` | Story | Set up the plugin, its marketplace and the copy of the reference | `P3`, `reference`                    | L        | US1           | `feature/<n>-plugin-and-reference` |
-| US7   | `ecmact-claude` | Story | Build the MCP server with the three lookup tools                 | `P3`, `server`                       | L        | US4           | `feature/<n>-mcp-server`           |
-| US5   | `ecmact-claude` | Story | Write the skill that teaches ECMact                              | `P3`, `skills`                       | M        | US4, US7      | `feature/<n>-ecmact-skill`         |
-| US6   | `ecmact-claude` | Story | Add the commands new, component, widget and review               | `P3`, `skills`                       | M        | US5, US7      | `feature/<n>-command-skills`       |
-| US9   | `ecmact-claude` | Story | Measure the plugin with an eval suite and close the epic         | `P4`, `eval`                         | L        | US5, US6, US7 | `feature/<n>-eval-suite`           |
+| Story                 | Repository      | Type  | Title                                                            | Labels                               | Estimate | Depends on    | Branch                             |
+| --------------------- | --------------- | ----- | ---------------------------------------------------------------- | ------------------------------------ | -------- | ------------- | ---------------------------------- |
+| US0 (#293)            | `ecmact`        | Task  | Mark the exports added after 3.0 with `@since`                   | `P0`, `claude-plugin`                | S        | -             | `feature/293-since-tags`           |
+| US1 (#294)            | `ecmact`        | Story | Generate the reference for AI tools into `llm/` and guard it     | `P1`, `claude-plugin`, `enhancement` | L        | US0           | `feature/294-llm-reference`        |
+| US3 (#295)            | `ecmact`        | Story | Ship the reference with the npm package                          | `P1`, `claude-plugin`, `enhancement` | S        | US1           | `feature/295-reference-in-package` |
+| US2 (#296)            | `ecmact`        | Story | Serve `llms.txt` and `llms-full.txt` from the site               | `P1`, `claude-plugin`, `site`        | M        | US1, #285     | `feature/296-llms-txt`             |
+| US8 (#297)            | `ecmact`        | Story | Add `AGENTS.md` and `CLAUDE.md` to the starter templates         | `P2`, `claude-plugin`, `enhancement` | M        | #285, US4     | `feature/297-template-agents`      |
+| US4 (ecmact-claude#1) | `ecmact-claude` | Story | Set up the plugin, its marketplace and the copy of the reference | `P3`, `reference`                    | L        | US1           | `feature/1-plugin-and-reference`   |
+| US7 (ecmact-claude#2) | `ecmact-claude` | Story | Build the MCP server with the three lookup tools                 | `P3`, `server`                       | L        | US4           | `feature/2-mcp-server`             |
+| US5 (ecmact-claude#3) | `ecmact-claude` | Story | Write the skill that teaches ECMact                              | `P3`, `skills`                       | M        | US4, US7      | `feature/3-ecmact-skill`           |
+| US6 (ecmact-claude#4) | `ecmact-claude` | Story | Add the commands new, component, widget and review               | `P3`, `skills`                       | M        | US5, US7      | `feature/4-command-skills`         |
+| US9 (ecmact-claude#5) | `ecmact-claude` | Story | Measure the plugin with an eval suite and close the epic         | `P4`, `eval`                         | L        | US5, US6, US7 | `feature/5-eval-suite`             |
 
 Two stories S, four M, four L. The dependencies on #285, and of US8 on US4, are the merge order of PL26.
 
