@@ -1,0 +1,38 @@
+{
+  "q5-paper-stage-dark": {
+    "loaded": [
+      "Geist 400 700 normal",
+      "Instrument Serif 400 italic",
+      "Instrument Serif 400 normal",
+      "Inter Tight 400 800 normal",
+      "JetBrains Mono 400 600 normal"
+    ],
+    "outside": []
+  },
+  "q6-russian-headline": {
+    "loaded": [
+      "Geist 400 700 normal",
+      "Instrument Serif 400 italic",
+      "Instrument Serif 400 normal",
+      "Playfair Display 400 700 italic",
+      "Playfair Display 400 700 italic",
+      "Playfair Display 400 700 normal",
+      "Playfair Display 400 700 normal",
+      "Inter Tight 400 800 normal",
+      "Inter Tight 400 800 normal",
+      "JetBrains Mono 400 600 normal"
+    ],
+    "outside": []
+  },
+  "q12-editorial-russian": {
+    "loaded": [
+      "Geist 400 700 normal",
+      "JetBrains Mono 400 600 normal",
+      "Italiana 400 normal",
+      "Forum 400 normal",
+      "Syne 500 800 normal",
+      "Unbounded 500 800 normal"
+    ],
+    "outside": []
+  }
+}
