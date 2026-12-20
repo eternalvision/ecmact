@@ -1,0 +1,1247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Widget set: wireframes W05 to W22</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 32px;
+        background: #fff;
+        color: #18140f;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+      }
+      h1 {
+        font-size: 22px;
+        margin: 0 0 4px;
+      }
+      h2 {
+        font-size: 17px;
+        margin: 48px 0 8px;
+        padding-top: 16px;
+        border-top: 2px solid #18140f;
+      }
+      h3 {
+        font-size: 14px;
+        margin: 16px 0 4px;
+      }
+      p {
+        margin: 0 0 12px;
+        max-width: 84ch;
+      }
+      ul {
+        margin: 0 0 12px;
+        padding-left: 20px;
+        max-width: 84ch;
+      }
+      li {
+        margin: 0 0 4px;
+      }
+      code {
+        font:
+          13px/1.4 ui-monospace,
+          monospace;
+      }
+      table {
+        max-width: 100%;
+        border-collapse: collapse;
+        margin: 0 0 12px;
+        font-size: 13px;
+      }
+      th,
+      td {
+        border: 1px solid #6b6358;
+        padding: 4px 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .note {
+        color: #5a5248;
+      }
+      .frame {
+        border: 2px solid #18140f;
+        max-width: 960px;
+      }
+      .narrow {
+        max-width: 300px;
+      }
+      .chrome {
+        background: #1d1a17;
+        color: #f1f0ec;
+        padding: 10px 16px;
+        font-size: 13px;
+      }
+      .paper {
+        background: #f1f0ec;
+        padding: 20px 16px;
+      }
+      .ink {
+        background: #14110e;
+        color: #efe6d8;
+        padding: 20px 16px;
+      }
+      .ink .box,
+      .ink .pill {
+        border-color: #a89c8c;
+      }
+      .ink .card {
+        color: #18140f;
+      }
+      .box {
+        border: 1.5px dashed #6b6358;
+        padding: 10px 12px;
+        margin: 0 0 12px;
+        font-size: 13px;
+      }
+      .solid {
+        border-style: solid;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: flex-start;
+      }
+      .grow {
+        flex: 1 1 200px;
+        min-width: 0;
+      }
+      .card {
+        width: 64px;
+        height: 88px;
+        border: 1.5px solid #18140f;
+        border-radius: 10px;
+        background: #fff;
+        font-size: 10px;
+        padding: 4px;
+        box-sizing: border-box;
+        flex: none;
+        overflow-wrap: anywhere;
+      }
+      .big {
+        width: 190px;
+        height: 262px;
+        font-size: 12px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .fan {
+        display: flex;
+        justify-content: center;
+        padding: 14px 0 22px;
+      }
+      .fan .card {
+        margin: 0 -8px;
+      }
+      .t1 {
+        transform: rotate(-13deg) translateY(14px);
+      }
+      .t2 {
+        transform: rotate(-7deg) translateY(4px);
+      }
+      .t3 {
+        transform: rotate(-2deg);
+      }
+      .t4 {
+        transform: rotate(3deg);
+      }
+      .t5 {
+        transform: rotate(8deg) translateY(6px);
+      }
+      .t6 {
+        transform: rotate(13deg) translateY(16px);
+      }
+      .scroll {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 10px 0;
+      }
+      .pill {
+        display: inline-block;
+        border: 1.5px solid #18140f;
+        border-radius: 999px;
+        padding: 2px 10px;
+        font-size: 12px;
+      }
+      .sq {
+        border-radius: 0;
+      }
+      .dash {
+        border-style: dashed;
+      }
+      .fill {
+        background: #18140f;
+        color: #fff;
+      }
+      .ink .fill {
+        background: #efe6d8;
+        color: #14110e;
+      }
+      .ink .card .fill {
+        background: #18140f;
+        color: #fff;
+      }
+      .qr {
+        display: grid;
+        grid-template-columns: repeat(3, 62px);
+        grid-template-rows: repeat(3, 62px);
+        gap: 6px;
+        padding: 22px;
+        border: 3px solid #18140f;
+        width: max-content;
+        font-size: 10px;
+      }
+      .qr span {
+        border: 1.5px dashed #6b6358;
+        display: grid;
+        place-items: center;
+        text-align: center;
+      }
+      .qr .f {
+        border: 5px solid #18140f;
+      }
+      .qr .p {
+        background: #18140f;
+        color: #fff;
+        border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Widget set: wireframes W05 to W22</h1>
+    <p class="note">
+      Specification:
+      <a href="../../plans/2026-12-19-widget-set-spec.md"
+        >docs/plans/2026-12-19-widget-set-spec.md</a
+      >. W01 to W04 are the four boards of the design study in
+      <code>canvas/</code> (<code>Main.dc.html</code>, <code>Code.dc.html</code>,
+      <code>Starter.dc.html</code>, <code>Logo.dc.html</code>) and are binding for the look and the
+      copy. The drawings below are schematic: they show the order of the blocks, the parts of a
+      widget, its states and its behaviour, not its look. Every wireframe ends with notes on reduced
+      motion, on the state without scripts, on the narrow width, and with the requirements it
+      belongs to.
+    </p>
+    <p class="note">
+      Version 1.1, with the specification: the owner's answers Q1 to Q14 are decided and named by
+      their ids; W17 is redrawn for the current code board; the cards have a name link under them;
+      the orbs are still; the gallery timer is <code>pomodoro-timer</code>; the data requirements
+      are B01 to B12.
+    </p>
+
+    <h2 id="W05">W05. The page <code>/widgets</code> inside the site</h2>
+    <div class="frame">
+      <div class="chrome">Header of the site: follows the theme. The logo is the mark of D130.</div>
+      <div class="paper">
+        <div class="box">
+          Hero: label "ecmact / widgets", headline, lead, six pills (brutal, hi-tech, organic,
+          liquid, editorial, the rest)
+        </div>
+        <div class="box">
+          01 · show: "Numbers people check"
+          <div class="fan">
+            <div class="card t1">uptime-bar</div>
+            <div class="card t2">team-clock</div>
+            <div class="card t3">repo-pulse</div>
+            <div class="card t4">read-meter</div>
+            <div class="card t5">local-price</div>
+            <div class="card t6">price-toggle</div>
+          </div>
+          <div style="text-align: center">
+            under every card, drawn by the page: the name of its tag, a link to its entry in the
+            reference
+          </div>
+        </div>
+        <div class="box">
+          02 · ask: "Forms people finish". Fan of five: slot-picker, waitlist, otp-input, poll,
+          consent-card
+        </div>
+        <div class="box">
+          03 · sell: fan of six: cart-chip, launch-countdown, before-after, audio-clip, testimonial,
+          qr-share
+        </div>
+        <div class="box">
+          04 · build: "For the work itself". Fan of five: copy-command, whats-new, contrast-check,
+          pomodoro-timer, recipe-scale
+        </div>
+        <div class="box">
+          05 · liquid: "Glass over your page". One wide dark scene with ask-dock, then a pair of
+          scenes: toast-stack, reader-controls (W22). The name link of each stands beside it
+        </div>
+        <div class="box">
+          06 · editorial: "Big type, tilted pictures". One dark grainy block: scroll-badge, a
+          display line of the page, big-stat, photo-stack (W22)
+        </div>
+        <div class="box">
+          Note on services: which widgets contact which service (once, both languages)
+        </div>
+        <div class="box">
+          Embed block, as today: how to load the script, how to theme a widget, with tags of the new
+          set
+        </div>
+        <div class="box">Reference: twenty-eight entries (W08)</div>
+      </div>
+      <div class="chrome">Footer of the site: follows the theme</div>
+    </div>
+    <ul>
+      <li>
+        The stage is paper in both themes (decided, Q5; judged on a capture of the dark theme). The
+        code deck is not on this page: it stands at the head of <code>/examples</code> (decided, Q2,
+        W17).
+      </li>
+      <li>
+        The page loads the public script <code>embed/ecmact-widgets.js</code> once, when the route
+        is entered. Every card and scene has its final size before the script runs.
+      </li>
+      <li>
+        A widget has no link to the reference in it and no attribute for one; an embedded widget
+        links nowhere (D156). The label on the gallery board says <code>focus-timer</code>; the
+        widget is <code>pomodoro-timer</code> (Q11).
+      </li>
+      <li>Reduced motion: cards stand upright at once; nothing moves by itself in either mode.</li>
+      <li>
+        No scripts, or the script refused: the hero, every widget as a plain box with its name, and
+        the whole reference.
+      </li>
+      <li>
+        Narrow: fans become rows (W07), scenes stack (W22), the page itself never scrolls sideways.
+      </li>
+      <li>Requirements: G01 to G10, T01, T02, N07.</li>
+    </ul>
+
+    <h2 id="W06">W06. The slot, the card frame and the looks</h2>
+    <div class="row">
+      <div>
+        <div class="card big">
+          <span>label: the tag, small, on top</span>
+          <span>the one big element: a number, a control, a chart</span>
+          <span>caption or the one action, at the bottom</span>
+        </div>
+        <div style="text-align: center; margin-top: 10px">
+          <u>cart-chip</u><br />name link, the page's
+        </div>
+      </div>
+      <div class="grow">
+        <p>
+          A card is 260 by 360 by default and holds its layout from 240 to 360 wide and from 360 to
+          470 tall. The surface, radius, padding and shadow are the widget's; the tilt, overlap and
+          lift are the page's. A slot is the card and what the page draws under it: the name link on
+          the gallery, the Live / Code switch on the code deck (W17).
+        </p>
+        <table>
+          <tr>
+            <th>Look</th>
+            <th>Frame</th>
+            <th>Widgets</th>
+          </tr>
+          <tr>
+            <td>brutal</td>
+            <td>
+              black border 3 px, no radius, hard black shadow, white and black with one loud colour
+            </td>
+            <td>repo-pulse, waitlist, qr-share, contrast-check</td>
+          </tr>
+          <tr>
+            <td>hi-tech</td>
+            <td>near-black ground, one neon hue, corner brackets, scan lines</td>
+            <td>uptime-bar, otp-input, copy-command, whats-new</td>
+          </tr>
+          <tr>
+            <td>organic</td>
+            <td>uneven round shapes, serif with italic, earth colours</td>
+            <td>read-meter, poll, pomodoro-timer, recipe-scale</td>
+          </tr>
+          <tr>
+            <td>own</td>
+            <td>each its own ground and face; no two share a ground colour or a main face</td>
+            <td>
+              team-clock, local-price, price-toggle, slot-picker, consent-card, cart-chip,
+              launch-countdown, before-after, audio-clip, testimonial
+            </td>
+          </tr>
+          <tr>
+            <td>liquid</td>
+            <td>not a card: glass with a tint, no ground of its own (W10 to W12, W22)</td>
+            <td>ask-dock, toast-stack, reader-controls</td>
+          </tr>
+          <tr>
+            <td>editorial</td>
+            <td>not a card: display capitals on a dark ground (W13 to W15, W22)</td>
+            <td>scroll-badge, big-stat, photo-stack</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+    <ul>
+      <li>
+        States of every card: with data, template (bracketed words) or sample (the word "sample" is
+        visible), unavailable with a retry where it asks for data, a focus mark on each control.
+      </li>
+      <li>
+        Every word on a card comes from an attribute with an English default; a text with a number
+        is written with <code>{n}</code> and plural forms (S08, section 7.2).
+      </li>
+      <li>
+        No control looks native; every pointer target is 44 by 44, by a larger hit area where the
+        drawing is smaller.
+      </li>
+      <li>
+        Reduced motion: no animation inside a card; timers and countdowns still change their
+        numbers.
+      </li>
+      <li>
+        No scripts: the plain box of W05. Narrow: the card keeps its size; the fan changes, not the
+        card.
+      </li>
+      <li>Requirements: L01 to L06, C01 to C10, C15, C16, B03, B04, S06, S08, G02.</li>
+    </ul>
+
+    <h2 id="W07">W07. A fan at three widths</h2>
+    <h3>
+      1400 px and wider: the overlap of the study (48 px) and its tilt; the slot under the pointer
+      or with the focus is upright and on top
+    </h3>
+    <div class="frame">
+      <div class="paper">
+        <div class="fan">
+          <div class="card t1">1</div>
+          <div class="card t2">2</div>
+          <div class="card" style="transform: translateY(-10px)">3 lifted</div>
+          <div class="card t4">4</div>
+          <div class="card t5">5</div>
+          <div class="card t6">6</div>
+        </div>
+      </div>
+    </div>
+    <h3>1000 to 1399 px: the overlap grows evenly, at most to half a card</h3>
+    <div class="frame" style="max-width: 420px">
+      <div class="paper">
+        <div class="fan">
+          <div class="card t1" style="margin: 0 -18px">1</div>
+          <div class="card t2" style="margin: 0 -18px">2</div>
+          <div class="card t3" style="margin: 0 -18px">3</div>
+          <div class="card t4" style="margin: 0 -18px">4</div>
+          <div class="card t5" style="margin: 0 -18px">5</div>
+          <div class="card t6" style="margin: 0 -18px">6</div>
+        </div>
+      </div>
+    </div>
+    <h3>Under 1000 px and every phone: one row, cards upright, the row scrolls sideways</h3>
+    <div class="frame narrow">
+      <div class="paper">
+        <div class="scroll">
+          <div class="card">1</div>
+          <div class="card">2</div>
+          <div class="card">3</div>
+          <div class="card">4</div>
+          <div class="card">5</div>
+          <div class="card">6</div>
+        </div>
+      </div>
+    </div>
+    <ul>
+      <li>
+        A fan of five is symmetric (the board reuses the six positions; corrected). Under every card
+        stands its name link, which moves with the card. Tab goes through the controls of a widget
+        and then to its name link, in the order of the fan; a card is not a stop of its own, so a
+        card without a control is reached through its link.
+      </li>
+      <li>
+        Checked in Chromium, Firefox and WebKit at 2560, 1440, 1400, 1399, 1280, 1024, 1000, 999,
+        820, 760, 640, 360 and 320 px: no card is cut by the stage, none shows less than half of its
+        width. The two thresholds are computed from the board and confirmed or moved in phase 1.
+      </li>
+      <li>
+        Reduced motion: the lift happens at once. No scripts: the same layout, it is CSS. The row
+        scrolls by touch, wheel and keyboard (the focus brings a card into view).
+      </li>
+      <li>Requirements: G02, G03, G10, M01, M03.</li>
+    </ul>
+
+    <h2 id="W08">W08. One entry of the reference</h2>
+    <div class="frame">
+      <div class="paper">
+        <div class="box solid">
+          <strong>#cart-chip</strong> · family: own · section 03 sell
+          <p>One sentence: what it is for.</p>
+          <div class="box">
+            <code>&lt;cart-chip qty="2" free-at="4"&gt;&lt;/cart-chip&gt;</code> with a copy button
+          </div>
+          <div class="box">Attributes: name, default, what it does</div>
+          <div class="box">Events: name, detail</div>
+          <div class="box">Custom properties: name, what it changes</div>
+          <div class="box">
+            Only for a widget that asks for data: the origin, the directives a host policy needs,
+            what it shows without them. Which gallery instance is a sample.
+          </div>
+        </div>
+      </div>
+    </div>
+    <ul>
+      <li>
+        The name link under a card, or beside a widget of a scene, leads here (D156). An old anchor
+        lands on the entry of its successor.
+      </li>
+      <li>
+        Plain text and tables: nothing depends on scripts or motion. Narrow: the tables scroll
+        inside themselves.
+      </li>
+      <li>Requirements: G06, G07, T01, N07, B03.</li>
+    </ul>
+
+    <h2 id="W09">W09. The page at an old host address</h2>
+    <div class="frame narrow">
+      <div class="paper">
+        <div class="box solid">
+          <strong>This page moved.</strong>
+          <p>The gallery of widgets is now one page.</p>
+          <span class="pill">Open the gallery</span>
+          <hr />
+          <strong lang="ru">[the same heading in Russian]</strong>
+          <p>[the same sentence in Russian]</p>
+          <span class="pill">[link to the Russian gallery]</span>
+        </div>
+      </div>
+    </div>
+    <ul>
+      <li>
+        A static page at each of the seven addresses under <code>/hosts/</code>, with its text in
+        English and in Russian (T01), each part marked with its language and with one link to the
+        gallery in that language. No script, no motion. The Russian words are written with the
+        messages of the switch, by the rules of the contributor guide.
+      </li>
+      <li>Requirements: decision D147 of the specification, T01, V04.</li>
+    </ul>
+
+    <h2 id="W10">W10. <code>ask-dock</code></h2>
+    <div class="frame">
+      <div class="ink">
+        <div class="box">
+          results, above the field, only while there are some: title on the left, short hint on the
+          right; one is active
+        </div>
+        <div class="row">
+          <span class="pill">+ clear</span><span class="pill">chip: a search</span
+          ><span class="pill">chip</span><span class="pill">chip</span>
+        </div>
+        <div class="box solid" style="margin-top: 12px">
+          <div class="row">
+            <span class="grow">field: "Search the docs"</span
+            ><span class="pill sq">⌘K or Ctrl K</span>
+          </div>
+          <div class="row" style="margin-top: 10px">
+            <span class="grow"
+              >line: "3 in Docs" · "Nothing found" · with <code>ask</code>: "press Enter to
+              ask"</span
+            >
+            <span class="pill">Docs ▼</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ul>
+      <li>
+        Data: an index that the host page gives (<code>items</code> or <code>src</code>): title,
+        hint, address, scope. The gallery instance searches a curated index built with the site: the
+        guides and their second-level headings, the widgets of the registry, the examples. It is not
+        a search of the site: deeper headings and the text of the guides are not in it. No request
+        while typing.
+      </li>
+      <li>
+        States: empty field (chips only), results, no result, no index, index unavailable with a
+        retry, scope list open.
+      </li>
+      <li>
+        Keys: the shortcut focuses the field (only with <code>hotkey</code>, never while the visitor
+        types elsewhere); Down and Up move in the results; Enter opens the active one; Escape closes
+        the list, then clears. Scope picker: Enter, Space or Down open; arrows; Enter chooses;
+        Escape closes and returns the focus.
+      </li>
+      <li>
+        It promises no assistant: the word "ask" appears only when the host page sets
+        <code>ask</code> (decided, Q9).
+      </li>
+      <li>
+        Glass: a tint and two tones (W22). Reduced motion: nothing in the widget moves. No scripts:
+        the plain box; a host page should give its own search link there.
+      </li>
+      <li>
+        Narrow: the chips scroll sideways inside the widget; the hint of a result wraps under its
+        title.
+      </li>
+      <li>Requirements: E01 to E07, E15, C11, C12, B02, B05, B07.</li>
+    </ul>
+
+    <h2 id="W11">W11. <code>toast-stack</code></h2>
+    <div class="frame" style="max-width: 420px">
+      <div class="ink">
+        <div class="box solid">● title · one line of text <span class="pill">× dismiss</span></div>
+        <div class="box solid" style="margin: 0 6px 12px">
+          ● title · one line of text <span class="pill">×</span>
+        </div>
+        <div class="box solid" style="margin: 0 12px 12px">
+          ● title · one line of text <span class="pill">×</span>
+        </div>
+        <div class="box">
+          of the gallery scene, not of the widget: "3 new" and a button that adds a sample notice
+        </div>
+      </div>
+    </div>
+    <ul>
+      <li>
+        Data: the list <code>items</code> of the host page (id, title, text, kind). At most
+        <code>max</code> rows show, the newest on top. A dismissal sends <code>dismiss</code> and
+        hides that id.
+      </li>
+      <li>
+        The stack is a log: a new notice is announced once, politely. The dot is colour; the kind is
+        also a word for assistive technology. After the last dismissal the focus stays in the stack.
+      </li>
+      <li>
+        Nothing disappears by itself unless the host page sets <code>duration</code> (at least five
+        seconds); a row under the pointer or the focus does not run out.
+      </li>
+      <li>
+        Reduced motion: rows appear and leave at once. No scripts: nothing to show; notices are a
+        script feature. Narrow: rows take the full width, the text wraps.
+      </li>
+      <li>Requirements: E01 to E04, E08, E15, C13, B03.</li>
+    </ul>
+
+    <h2 id="W12">W12. <code>reader-controls</code></h2>
+    <div class="frame" style="max-width: 420px">
+      <div class="paper">
+        <div class="box">the article of the host page (the gallery shows a sample paragraph)</div>
+        <div class="box solid">
+          <div class="box" style="padding: 2px">▬▬▬▬▬▬▬ line: how much is read</div>
+          <div class="row">
+            <span class="pill">A−</span><span>100%</span><span class="pill">A+</span>
+            <span class="pill fill">Night</span><span class="pill">Paper</span
+            ><span class="pill">Sepia</span>
+          </div>
+          <p style="margin: 8px 0 0">7 min left · 38% read (computed)</p>
+        </div>
+      </div>
+    </div>
+    <ul>
+      <li>
+        It sets the font size of the element that <code>target</code> names in percent (five steps,
+        limits announced) and marks it with the theme (<code>data-reader-theme</code>); the colours
+        of a theme are rules of the host page. The choice is stored only with
+        <code>storage-key</code>.
+      </li>
+      <li>
+        Without <code>target</code>, or when nothing matches it, the bar changes nothing on the page
+        and shows no numbers. It never falls back to <code>main</code> or to the first article.
+      </li>
+      <li>
+        The themes are a radio group: one Tab stop, arrows move and choose. The size is a stepper
+        with a live value.
+      </li>
+      <li>
+        The bar takes the tone of the theme: dark glass on Night and Sepia, light glass with dark
+        text on Paper. As drawn, the bar on Paper is light text on light: corrected.
+      </li>
+      <li>
+        Reduced motion: the line and the numbers still change, without a transition. No scripts: the
+        plain box, the article is untouched. Narrow: the two groups wrap onto two lines.
+      </li>
+      <li>Requirements: E01 to E04, E09, E15, C02, C04, B06, B08.</li>
+    </ul>
+
+    <h2 id="W13">W13. <code>scroll-badge</code></h2>
+    <div class="row">
+      <div
+        class="ink"
+        style="
+          width: 150px;
+          height: 150px;
+          border-radius: 50%;
+          display: grid;
+          place-items: center;
+          text-align: center;
+          box-sizing: border-box;
+        "
+      >
+        ring of text<br />↓<br />one link
+      </div>
+      <ul class="grow">
+        <li>
+          One link with the text as its name, once; the ring of letters is hidden from assistive
+          technology. It goes to
+          <code>href</code>, or one window height down.
+        </li>
+        <li>
+          The ring turns with the scroll of the page and while the pointer or the focus is on the
+          link; otherwise it stands still. The endless spin of the board is not built.
+        </li>
+        <li>
+          Reduced motion: it never turns. No scripts: a plain link with its text. Narrow: the same
+          size.
+        </li>
+        <li>Requirements: E10, E11, E16, M01 to M03.</li>
+      </ul>
+    </div>
+
+    <h2 id="W14">W14. <code>big-stat</code></h2>
+    <div class="frame" style="max-width: 420px">
+      <div class="ink">
+        <div class="box">before: "ALONG"</div>
+        <div class="box solid">
+          <strong>value and unit, stressed: "6226KM"</strong>: counts up once when half of the
+          widget is in view
+        </div>
+        <div class="box">after: "OF COASTLINE"</div>
+        <div class="box">note: says "sample number" on the gallery</div>
+        <span class="pill sq">ghost button (optional)</span>
+      </div>
+    </div>
+    <ul>
+      <li>
+        Assistive technology gets the whole sentence with the final number from the start; the
+        changing digits are hidden from it and keep their width.
+      </li>
+      <li>
+        Without a value: the template state, and nothing counts. The count lasts at most two
+        seconds.
+      </li>
+      <li>
+        Reduced motion: the final number at once. No scripts: the plain box. Narrow: the type gets
+        smaller, the sentence keeps its three lines.
+      </li>
+      <li>Requirements: E10, E12, E16, B04, A05.</li>
+    </ul>
+
+    <h2 id="W15">W15. <code>photo-stack</code></h2>
+    <div class="frame" style="max-width: 420px">
+      <div class="ink">
+        <div class="fan">
+          <div class="card t2" style="width: 110px; height: 80px">photo 2</div>
+          <div class="card" style="width: 110px; height: 80px">photo 1 (top)</div>
+          <div class="card t5" style="width: 110px; height: 80px">photo 3</div>
+        </div>
+        <div class="row">
+          <span class="grow">title of the top photo · "1 / 3"</span><span class="pill sq">←</span
+          ><span class="pill sq">→</span>
+        </div>
+      </div>
+    </div>
+    <ul>
+      <li>
+        The photos are elements of the host page in the slot <code>photo</code>; the title is
+        <code>data-title</code> or the alternative text. Without photos: three colour fields and the
+        words that they are placeholders.
+      </li>
+      <li>
+        The two buttons are named "Previous photo" and "Next photo" and wrap around; Left and Right
+        do the same while the focus is inside. The new title is announced politely.
+      </li>
+      <li>
+        Reduced motion: the photos change place at once. No scripts: the photos of the host page,
+        one under another. Narrow: the stack is narrower, the photos keep their ratio.
+      </li>
+      <li>Requirements: E10, E13, E16, C14, B05.</li>
+    </ul>
+
+    <h2 id="W16">W16. <code>qr-share</code> with a real code</h2>
+    <div class="row">
+      <div>
+        <div class="box solid sq fill" style="margin: 0">QR-SHARE (yellow header)</div>
+        <div class="qr">
+          <span class="f">finder</span><span>timing, data</span><span class="f">finder</span
+          ><span>data</span><span class="p">plate and mark</span><span>data</span
+          ><span class="f">finder</span><span>data</span><span>alignment, data</span>
+        </div>
+        <div class="box solid sq" style="margin: 0">
+          site.com/p/42 <span class="pill sq fill">COPY</span>
+        </div>
+      </div>
+      <ul class="grow">
+        <li>
+          A real code of the address, made by an encoder of the site: three square finder patterns
+          of seven modules, separators, timing and alignment patterns, format information, all black
+          and whole. The white ground inside the frame is at least four modules wide.
+        </li>
+        <li>
+          The plate: a black square with a white outline in the middle, at most five modules of
+          twenty-one wide, with the signal fan in yellow, at least 16 px. Only where the correction
+          level restores twice what the plate hides, and over no function pattern.
+        </li>
+        <li>
+          The code grows with the address: more and smaller modules than on the board. A module is
+          never smaller than the size that the scan check proved.
+        </li>
+        <li>
+          States: code with plate; code without plate (the plate would cover a function pattern, the
+          mark would be under 16 px, or <code>mark="none"</code>); no code (address too long: the
+          address and the copy button stay, one line says so); copied; clipboard refused (the
+          address is selected and one line says to copy it by hand).
+        </li>
+        <li>
+          A relative <code>href</code> is resolved against the base address of the document; the
+          code, the text on the card and the event hold the resolved address (R09).
+        </li>
+        <li>
+          Verified as scannable in two steps (R04). The unit test paints the module matrix itself
+          and takes the modules under the plate as unknown (all dark, all light, inverted);
+          <code>jsqr</code> must decode each (decided, Q8). The rendered card with its plate and
+          mark is decoded from captures in three engines by <code>scan.mjs</code>, and by two phones
+          by hand.
+        </li>
+        <li>
+          Reduced motion: nothing moves. No scripts: the plain box; the address should be on the
+          host page as text. Narrow: at 240 px the code keeps its ground.
+        </li>
+        <li>Requirements: R01 to R09, C16.</li>
+      </ul>
+    </div>
+
+    <h2 id="W17">W17. The code deck</h2>
+    <div class="frame">
+      <div class="chrome">Header of the site · route <code>/examples</code> (decided, Q2)</div>
+      <div class="paper">
+        <div class="box">
+          Label "ecmact / code", headline "The gallery, <i>with the source.</i>", lead of the board
+        </div>
+        <div class="fan">
+          <div class="card t1">price-toggle</div>
+          <div class="card t2">copy-command</div>
+          <div class="card" style="position: relative; z-index: 1">poll</div>
+          <div class="card t5">contrast-check</div>
+          <div class="card t6">cart-chip</div>
+        </div>
+        <div style="text-align: center">
+          under every card: a pill with <span class="pill fill">Live</span
+          ><span class="pill">Code</span>
+        </div>
+      </div>
+      <div class="box" style="margin: 16px">
+        The twelve examples of today, unchanged (decided, Q3)
+      </div>
+    </div>
+    <h3>One slot, both states</h3>
+    <div class="row">
+      <div>
+        <div class="card big">
+          <span>label of the widget</span>
+          <span>the real widget of the gallery script, in its gallery look</span>
+          <span>caption</span>
+        </div>
+        <div style="text-align: center; margin-top: 10px">
+          <span class="pill fill">Live</span><span class="pill">Code</span>
+        </div>
+      </div>
+      <div>
+        <div class="card big" style="background: #18140f; color: #f1f0ec">
+          <span>region "Source of poll"</span>
+          <span
+            >the render function of the real source file, cut at build time; 12 px or more; lines do
+            not wrap; scrolls both ways inside the card</span
+          >
+          <span><u>the whole file on GitHub</u>, at the commit of the build</span>
+        </div>
+        <div style="text-align: center; margin-top: 10px">
+          <span class="pill">Live</span><span class="pill fill">Code</span>
+        </div>
+      </div>
+    </div>
+    <ul>
+      <li>
+        Five slots: the same five cards as on the gallery, 260 by 360, each with its switch under
+        it. The fan leans as the fans of the gallery do; a fan of five is symmetric.
+      </li>
+      <li>
+        The switch is a neutral pill, the same under all five cards, drawn by the page with tokens
+        of the stage: a group named after the widget ("poll view") with two buttons, Live and Code,
+        each with <code>aria-pressed</code>. It is drawn 36 px high and is a 44 px target. It moves
+        with its card when the slot lifts. It is not in the public script.
+      </li>
+      <li>
+        The Code side is a surface of the page in the size and the place of the card, drawn with the
+        code tokens the site already has (<code>--code</code>, <code>--code-text</code>,
+        <code>--tok-*</code>), which keep 4.5:1 in both themes. The board draws the code at 9.5 px
+        on the ground of each card, with five pairs under 4.5:1: corrected.
+      </li>
+      <li>
+        The code is never typed by hand: it is read from the widget's file when the site is built,
+        between two marks that the story of the widget writes; a test fails when a mark is missing.
+        The link under it opens the file on GitHub at the commit the site was built from.
+      </li>
+      <li>
+        A press of the switch keeps the size and the place of the card, the focus on the switch, and
+        the state of the widget (a vote, a quantity). The hidden side is out of the tab order and of
+        the accessibility tree.
+      </li>
+      <li>
+        Reduced motion: the change is an instant swap. No scripts or script refused: the Live side
+        says that the widget did not load; the Code side shows the source.
+      </li>
+      <li>
+        Narrow: a row of upright slots; a long line of code scrolls inside its card, by touch and by
+        keys.
+      </li>
+      <li>Requirements: X01 to X07, C10.</li>
+    </ul>
+
+    <h2 id="W18">
+      W18. The starter: the welcome page (<code>plain</code> and <code>tailwind</code>), dark
+    </h2>
+    <div class="frame">
+      <div class="ink">
+        <div class="box" style="width: max-content">
+          logo: the signal fan and the drawn wordmark "ECMact" (D130, #241)
+        </div>
+        <div class="row">
+          <div class="grow">
+            <div class="box solid"><strong>Your app is running.</strong> (large heading)</div>
+            <div class="box">Edit <code>src/app.ts</code> and save to see your changes.</div>
+            <div class="row" style="margin-bottom: 12px">
+              <span class="pill fill">Documentation ↗</span><span class="pill">Examples ↗</span
+              ><span class="pill">Widgets ↗</span><span class="pill">GitHub ↗</span>
+            </div>
+            <div class="row">
+              <span class="pill sq dash">npm test</span
+              ><span class="pill sq dash">npm run check</span
+              ><span class="pill sq dash">npm run build</span>
+            </div>
+          </div>
+          <div class="fan" style="padding: 14px 24px 22px">
+            <div class="card big t2" style="width: 150px; height: 200px">
+              <span>src/main.ts</span><span>the text of the real file, six lines</span
+              ><span>mounts the app</span>
+            </div>
+            <div class="card big t4" style="width: 150px; height: 230px">
+              <span>src/components/counter.ts</span
+              ><span
+                ><strong style="font-size: 40px">0</strong><br />a signal and one text that follows
+                it</span
+              ><span class="pill fill">count is 0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h3>Under 900 px: one column, the cards upright</h3>
+    <div class="frame narrow">
+      <div class="ink">
+        <div class="box">logo</div>
+        <div class="box solid">heading</div>
+        <div class="box">hint · chips · commands</div>
+        <div class="box">counter card</div>
+        <div class="box">main.ts card</div>
+      </div>
+    </div>
+    <ul>
+      <li>
+        The words of today, the tokens of <code>src/styles.css</code> and no font file (decided,
+        Q13): the page is verified in Geist and in the system stack. The only new words are on the
+        second card.
+      </li>
+      <li>
+        The numeral and the button are one counter component with one signal; the numeral is hidden
+        from assistive technology. The second card shows the file itself, read by the bundler.
+      </li>
+      <li>
+        The <code>tailwind</code> variant is the same page; only its counter is written with utility
+        classes.
+      </li>
+      <li>
+        Light scheme: the same page from the same tokens (not drawn on the board; shown on a
+        capture).
+      </li>
+      <li>
+        Reduced motion: the cards do not lift with a transition; the nodes of the logo do not pulse.
+        No scripts: the app does not mount, as today.
+      </li>
+      <li>Requirements: K01 to K07, K13, K15.</li>
+    </ul>
+
+    <h2 id="W19">W19. The starter: the widget page (<code>widget</code>), light</h2>
+    <div class="frame">
+      <div class="paper" style="text-align: center">
+        <div class="box solid"><strong>[project name]</strong></div>
+        <div class="box">Two widgets, two ideas: one adds up a price, one counts down time.</div>
+        <div class="fan">
+          <div class="card big t3" style="text-align: left">
+            <span>Pro plan · EUR</span
+            ><span
+              ><span class="pill">−</span> <strong>1</strong> <span class="pill fill">+</span
+              ><br />€49.00</span
+            ><span class="pill fill">Add to cart</span>
+          </div>
+          <div
+            class="card big t4"
+            style="text-align: left; border-radius: 0; box-shadow: 5px 5px 0 #18140f"
+          >
+            <span>Focus · the timer</span
+            ><span><strong>25:00</strong><br />▬▬▬▬ bar of what is left</span
+            ><span><span class="pill sq fill">Start</span> <span class="pill sq">Reset</span></span>
+          </div>
+        </div>
+        <div class="box">log line (a status): "add: 2 x, €98.00" · "done: focus-timer, 25 min"</div>
+        <div class="box solid" style="text-align: left">
+          <code>&lt;script src="widgets.js"&gt;&lt;/script&gt;</code><br /><code
+            >&lt;price-widget price="49" currency="EUR" label="Pro plan"&gt;</code
+          ><br /><code>&lt;focus-timer minutes="25"&gt;</code>
+        </div>
+      </div>
+    </div>
+    <ul>
+      <li>
+        <code>price-widget</code> keeps its attributes, its event <code>add</code> and its
+        properties; only its look changes. The round card is the default look; the second card is
+        the <code>.themed</code> look of the page: patina, a radius of 2 px, a hard offset shadow.
+      </li>
+      <li>
+        The timer: the attribute <code>minutes</code>; one effect that ticks every second and stops
+        with its cleanup; Start, then Pause, then Resume; Reset; the event <code>done</code> once at
+        zero. The time is not announced every second; the log line announces the end. Its tag is
+        <code>focus-timer</code> (decided, Q11); the timer of the gallery is
+        <code>pomodoro-timer</code>.
+      </li>
+      <li>
+        One script, <code>widgets.js</code>, with the global <code>EcmactWidgets</code> in place of
+        <code>PriceWidget</code> (W20).
+      </li>
+      <li>
+        Dark scheme: the same page from the same tokens (not drawn on the board; shown on a
+        capture).
+      </li>
+      <li>
+        Reduced motion: no lift transition; the timer still counts. No scripts: the heading, the
+        texts and the snippet; the two tags stay empty.
+      </li>
+      <li>
+        Narrow: the two cards stand upright under each other; the snippet scrolls inside its block.
+      </li>
+      <li>Requirements: K08 to K16.</li>
+    </ul>
+
+    <h2 id="W20">
+      W20. The script of the widget template: <code>widgets.js</code> and
+      <code>EcmactWidgets</code>
+    </h2>
+    <table>
+      <tr>
+        <th>Who names the file today</th>
+        <th>What it says</th>
+      </tr>
+      <tr>
+        <td><code>template/widget/vite.widget.config.ts</code></td>
+        <td>
+          builds <code>src/widget.ts</code> to <code>dist/widget/price-widget.js</code>, with the
+          global name <code>PriceWidget</code>
+        </td>
+      </tr>
+      <tr>
+        <td><code>template/widget/index.html</code>, <code>README.md</code></td>
+        <td>the snippet to copy, the build table</td>
+      </tr>
+      <tr>
+        <td><code>scripts/check-template.mjs</code></td>
+        <td>fails when the file is missing</td>
+      </tr>
+      <tr>
+        <td><code>.github/workflows/pages.yml</code></td>
+        <td>moves it to <code>/widget/price-widget.js</code> on the site</td>
+      </tr>
+      <tr>
+        <td><code>.github/pages/embed.html</code></td>
+        <td>loads it, and prints its public address as the snippet for other sites</td>
+      </tr>
+      <tr>
+        <td>
+          Guides <code>widgets</code>, <code>tooling</code>, <code>getting-started</code>, English
+          and Russian
+        </td>
+        <td>quote the config, with the global name, and the file name</td>
+      </tr>
+      <tr>
+        <td><code>packages/site/tests/inventory.ts</code></td>
+        <td>lists the public address</td>
+      </tr>
+    </table>
+    <table>
+      <tr>
+        <th>Decided (Q10)</th>
+        <th>What changes</th>
+      </tr>
+      <tr>
+        <td>The file is <code>widgets.js</code> everywhere</td>
+        <td>every row above, in one story</td>
+      </tr>
+      <tr>
+        <td>The global is <code>EcmactWidgets</code></td>
+        <td>
+          the config of the template and its quote in the guide <code>widgets</code>; nothing in the
+          repository reads the global
+        </td>
+      </tr>
+      <tr>
+        <td>The old public address still answers</td>
+        <td>
+          the site serves the same script at <code>/widget/widgets.js</code> and at
+          <code>/widget/price-widget.js</code>
+        </td>
+      </tr>
+      <tr>
+        <td>Until a release of <code>create-ecmact</code></td>
+        <td>
+          the guides name both files: <code>widgets.js</code> for the template in the repository,
+          <code>price-widget.js</code> for a project made by the published version. The release is
+          the owner's word
+        </td>
+      </tr>
+    </table>
+    <p>
+      Set aside: keeping <code>price-widget.js</code>; renaming with nothing at the old address; two
+      scripts, one a widget.
+    </p>
+    <ul>
+      <li>
+        The script defines a tag only where the name is free, so it can be on a page twice, or
+        beside its copy at the old address.
+      </li>
+      <li>Requirements: K11, K12, K16, T03, T05.</li>
+    </ul>
+
+    <h2 id="W21">W21. The mark (D130, issue #241): reference only</h2>
+    <p>
+      The mark is decided and in implementation on its own branch. Nothing here is a requirement of
+      the widget set; it shows where the set meets the mark.
+    </p>
+    <table>
+      <tr>
+        <th>Where the mark appears</th>
+        <th>Whose work</th>
+      </tr>
+      <tr>
+        <td>
+          Header of the site, favicons, <code>og:image</code>, the images of the READMEs,
+          <code>lib/brand.ts</code>
+        </td>
+        <td>#241</td>
+      </tr>
+      <tr>
+        <td>Logo component and favicon of the starter</td>
+        <td>#241; the welcome page of W18 shows it</td>
+      </tr>
+      <tr>
+        <td>The plate of <code>qr-share</code> (W16)</td>
+        <td>this set, drawn from the geometry of <code>lib/brand.ts</code></td>
+      </tr>
+    </table>
+    <table>
+      <tr>
+        <th>Size of the mark</th>
+        <td>64 px and more</td>
+        <td>30 px, the starter</td>
+        <td>24 px, the header</td>
+        <td>16 px and more, the tile</td>
+      </tr>
+      <tr>
+        <th>
+          Stroke of the ring, in units of the 64 grid, as <code>lib/brand.ts</code> holds it
+          (<code>large</code>, <code>starter</code>, <code>header</code>, <code>tile</code>)
+        </th>
+        <td>3.5</td>
+        <td>4.5</td>
+        <td>5</td>
+        <td>6</td>
+      </tr>
+    </table>
+    <ul>
+      <li>
+        Pulse: the ring first, the bottom node 0.3 s later, the top node 0.6 s later, in 2.4 s, only
+        while the pointer or the focus is on the logo. The logo board pulses without end; the site
+        does not.
+      </li>
+      <li>
+        The wordmark is the drawn "ECMact" of today, not a font (the owner's word, section 2.3 of
+        the specification).
+      </li>
+      <li>
+        Reduced motion: no pulse. No scripts: the mark is inline SVG or an image and shows as it is.
+        Narrow: the same lockup.
+      </li>
+    </ul>
+
+    <h2 id="W22">W22. The liquid and the editorial section</h2>
+    <h3>Wide</h3>
+    <div class="frame">
+      <div class="paper">
+        <div class="box">05 · liquid · heading · lead</div>
+        <div class="ink" style="margin-bottom: 12px">
+          scene, about 920 by 460: still orbs behind; ask-dock at the bottom, its results above
+          (W10)
+        </div>
+        <div class="row" style="margin-bottom: 12px">
+          <div class="ink grow">scene: toast-stack (W11), with the scene's own button</div>
+          <div class="ink grow">
+            scene: a sample article and reader-controls (W12); the scene takes the theme
+          </div>
+        </div>
+        <div class="box">06 · editorial · heading · lead</div>
+        <div class="ink">
+          <div style="text-align: center">scroll-badge (W13)</div>
+          <div class="box" style="margin-top: 12px">
+            display line of the page: "We make small tools for people who build on the web"
+          </div>
+          <div class="row">
+            <div class="box grow">big-stat (W14)</div>
+            <div class="box grow">photo-stack (W15)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h3>Narrow: everything in one column</h3>
+    <div class="frame narrow">
+      <div class="paper">
+        <div class="ink" style="margin-bottom: 8px">ask-dock scene</div>
+        <div class="ink" style="margin-bottom: 8px">toast-stack scene</div>
+        <div class="ink" style="margin-bottom: 8px">reader-controls scene</div>
+        <div class="ink">badge · line · big-stat · photo-stack</div>
+      </div>
+    </div>
+    <h3>The glass: two tones and the fallback</h3>
+    <div class="row">
+      <div class="ink grow">
+        dark tone (as drawn): light text; a dark tint under the glass keeps 4.5:1 even over a white
+        page
+      </div>
+      <div class="paper grow" style="border: 1.5px solid #18140f">
+        light tone: dark text on light glass, for light pages
+      </div>
+      <div class="box solid grow">
+        no <code>backdrop-filter</code>, or less transparency asked for: an opaque tint, same
+        layout, same contrast
+      </div>
+    </div>
+    <ul>
+      <li>
+        The scenes (the orbs, the grain, the display line, the sample button) are drawn by the page.
+        The orbs do not move at all: still, blurred light. The board lets them drift without end:
+        corrected.
+      </li>
+      <li>
+        A liquid widget has no ground of its own; an editorial widget draws the dark ground unless
+        the page gives it one (<code>--w-bg</code>).
+      </li>
+      <li>
+        Reduced motion: the badge stands still, the number of big-stat is final at once. The orbs
+        stand still in every mode.
+      </li>
+      <li>
+        The name of each widget stands beside it as a link to its entry in the reference, drawn by
+        the page (G02).
+      </li>
+      <li>No scripts: every widget as a plain box on its scene; the scene itself is CSS.</li>
+      <li>Requirements: G04, E01 to E04, E10, E14, F04, M01 to M03.</li>
+    </ul>
+  </body>
+</html>

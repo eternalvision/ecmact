@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ECMact widget gallery</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Italiana&family=Syne:wght@500;700;800&family=Instrument+Serif:ital@0;1&family=Familjen+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&family=Space+Mono:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Unbounded:wght@500;800&family=Bebas+Neue&family=Space+Grotesk:wght@500;700&family=Marcellus&family=Courier+Prime:wght@400;700&family=Archivo+Black&family=Chakra+Petch:wght@500;700&display=swap">
+<style>
+body{margin:0;background:#F1F0EC}
+a{color:#2533D9}a:hover{color:#121C8F}
+.fan{display:flex;justify-content:center;align-items:center;padding:44px 40px 76px}
+.w{width:260px;height:360px;flex:none;margin:0 -24px;border-radius:34px;padding:26px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:0 34px 60px -24px #3a2a1a66,0 10px 20px -10px #0000002e;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.fan>:nth-child(1){transform:rotate(-13deg) translateY(56px)}.fan>:nth-child(2){transform:rotate(-7deg) translateY(14px)}.fan>:nth-child(3){transform:rotate(-2deg) translateY(-6px)}
+.fan>:nth-child(4){transform:rotate(3deg) translateY(-2px)}.fan>:nth-child(5){transform:rotate(8deg) translateY(22px)}.fan>:nth-child(6){transform:rotate(13deg) translateY(62px)}
+.fan>:hover,.fan>:focus-within{transform:translateY(-22px) rotate(0);z-index:9}
+.lb{font-size:15px;margin:0}.cap{font-size:14px;margin:0}
+.brut{border:3px solid #000;border-radius:0;box-shadow:10px 10px 0 #000}
+.hud::before{content:"";position:absolute;inset:12px;pointer-events:none;background:linear-gradient(var(--c),var(--c)) 0 0/18px 2px no-repeat,linear-gradient(var(--c),var(--c)) 0 0/2px 18px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/18px 2px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/2px 18px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/18px 2px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/2px 18px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/18px 2px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/2px 18px no-repeat}
+.hud::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#ffffff07 0 1px,transparent 1px 3px)}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 16px;font:500 14px/1 'JetBrains Mono',monospace}
+.sec{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;padding:0 24px}
+@media (max-width:760px){.fan{justify-content:flex-start;overflow-x:auto;padding:24px 20px 40px;gap:16px}.fan>*{transform:none!important;margin:0}}
+.ghost{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}.cmp:focus-within{outline:3px solid #3D5AFE;outline-offset:3px}
+.stage{position:relative;width:min(920px,100%);height:460px;margin:24px auto 0;border-radius:44px;overflow:hidden;background:#071016;box-shadow:0 40px 80px -30px #3a2a1a88,0 12px 24px -12px #0000004d;isolation:isolate}
+.orb{position:absolute;border-radius:50%;filter:blur(64px);opacity:.42;z-index:-1;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,-24px) scale(1.12)}}
+.glass{background:linear-gradient(160deg,#ffffff1c,#ffffff10 70%);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid #ffffff3d;box-shadow:inset 0 1px 0 #ffffff66,inset 0 -1px 0 #ffffff14,0 12px 32px -8px #0000005e;color:#F2FBFF}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:999px;cursor:pointer;font:500 16px/1 'Inter Tight',sans-serif;padding:0 20px;white-space:nowrap}
+.gbtn:hover{background:#ffffff26}
+.gbtn:focus-visible,.ask:focus-visible{outline:2px solid #5FE3FF;outline-offset:3px}
+.ask{flex:1;min-width:0;appearance:none;border:0;background:transparent;color:#F2FBFF;caret-color:#5FE3FF;font:400 20px/1.2 'Inter Tight',sans-serif;padding:0;outline:none}
+.ask::placeholder{color:#D6EEF5B3}
+.chips{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.pair{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;margin-top:28px}
+.pair>.stage{width:446px;height:440px;margin:0}
+.ed{position:relative;width:min(1080px,100%);margin:24px auto 0;border-radius:40px;overflow:hidden;background:#0C0B0A;color:#EDE6DA;box-shadow:0 40px 80px -30px #3a2a1a88;padding:64px 56px 72px;box-sizing:border-box}
+.ed::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+.disp{font-family:Italiana,serif;font-weight:400;letter-spacing:.02em;text-transform:uppercase;line-height:1}
+.disp b{font-family:Syne,sans-serif;font-weight:800;letter-spacing:.01em}
+.ghost-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid #EDE6DA88;background:transparent;color:#EDE6DA;font:500 12px/1 Syne,sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
+.ghost-btn:hover{background:#EDE6DA;color:#0C0B0A}.ghost-btn:focus-visible{outline:2px solid #EDE6DA;outline-offset:3px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo{position:absolute;width:220px;height:160px;border:6px solid #F4EFE6;box-shadow:0 24px 40px -16px #000c;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s}
+@keyframes glow{from{box-shadow:0 0 30px 4px var(--g)}to{box-shadow:0 0 56px 14px var(--g)}}
+@media (prefers-reduced-motion:reduce){.w{transition:none}*{animation:none!important}}
+</style>
+</helmet>
+<div style="background:#F1F0EC;color:#18140F;font-family:'Inter Tight',sans-serif;min-height:100vh;box-sizing:border-box;padding:72px 0 96px;overflow-x:hidden">
+<div style="max-width:1360px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+
+<header style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding:0 24px">
+<span style="font:500 13px/1 'JetBrains Mono',monospace;color:#6B6358">ecmact / widgets</span>
+<h1 style="margin:0;font:400 clamp(52px,7.5vw,112px)/.95 'Instrument Serif',serif;letter-spacing:-.02em">Widgets your site<br><i>actually needs.</i></h1>
+<p style="margin:0;max-width:640px;font-size:18px;line-height:1.5;color:#5A5248">Status, pricing, booking, checkout, consent, install. Twenty-two custom elements on ECMact signals, each one tag, each with its own face. Hover a card to pull it from the deck.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+<span class="pill" style="background:#fff;border:2px solid #000;border-radius:0;box-shadow:4px 4px 0 #000;font-family:'Archivo Black';text-transform:uppercase">Brutal</span>
+<span class="pill" style="background:#05080A;color:#3CF0FF;border-radius:4px;font-family:'Chakra Petch'">HI-TECH //</span>
+<span class="pill" style="background:#DDE5CF;color:#2F4A2A;border-radius:60% 40% 55% 45% / 55% 45% 55% 45%;font:italic 400 16px/1 Fraunces">organic</span>
+<span class="pill" style="background:#E9513A;color:#fff">and the rest, each its own</span>
+</div>
+</header>
+
+<section class="sec"><span style="font:500 13px/1 'JetBrains Mono',monospace;color:#6B6358">01 · show</span><h2 style="margin:0;font:400 44px/1 'Instrument Serif',serif">Numbers people check</h2></section>
+<div class="fan">
+<div class="w hud" style="--c:#3CF0FF;background:#05080A;color:#3CF0FF;font-family:'Chakra Petch',sans-serif;border-radius:6px">
+<p class="lb" style="font-weight:700;letter-spacing:.08em">UPTIME-BAR // API</p>
+<div><div style="font:700 30px/1 'Chakra Petch';letter-spacing:.02em;color:#E8FCFF">ALL SYSTEMS GO</div>
+<div style="display:flex;gap:2px;margin-top:16px;height:46px;align-items:stretch"><sc-for list="{{uptime}}" as="u" hint-placeholder-count="30"><span style="{{u}}"></span></sc-for></div>
+<div style="display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:#8FD9E2"><span>90 DAYS AGO</span><span>TODAY</span></div></div>
+<p class="cap" style="font-weight:500">SAMPLE DATA · 2 INCIDENTS</p>
+</div>
+<div class="w" style="background:radial-gradient(circle at 20% 70%,#F6E3A8 0 1px,transparent 2px),radial-gradient(circle at 70% 88%,#F6E3A8 0 1px,transparent 2px),radial-gradient(circle at 86% 40%,#F6E3A880 0 1px,transparent 2px),linear-gradient(160deg,#16205A,#070B24);color:#F6E3A8;font-family:'Instrument Serif',serif">
+<p class="lb" style="font-size:18px">team-clock</p>
+<div style="font:400 46px/.92 'Instrument Serif'"><i>2 of 3</i><br>awake now</div>
+<div style="display:flex;flex-direction:column;gap:8px;font:400 19px/1 'Instrument Serif'"><sc-for list="{{zones}}" as="z" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:10px"><span style="{{z.dot}}"></span><span style="flex:1">{{z.c}}</span><span style="font-family:'JetBrains Mono';font-size:14px">{{z.t}}</span></div></sc-for></div>
+<p class="cap" style="font-size:16px;opacity:.85"><i>overlap 15:00–17:00 CET</i></p>
+</div>
+<div class="w brut" style="background:#FFFFFF;color:#000;font-family:'Space Mono',monospace">
+<p class="lb" style="font:400 15px/1 'Archivo Black'">REPO-PULSE</p>
+<div style="display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px"><sc-for list="{{heat}}" as="h" hint-placeholder-count="98"><span style="{{h}}"></span></sc-for></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><div style="font:400 40px/1 'Archivo Black'">★ [N]</div><span style="font-size:12px;font-weight:700">14 WEEKS</span></div>
+<p class="cap" style="background:#000;color:#fff;margin:0 -26px -26px;padding:10px 26px;font-size:12px">OWNER/REPO · SAMPLE</p>
+</div>
+<div class="w" style="background:#DDE5CF;color:#2F4A2A;font-family:Fraunces,serif;border-radius:55% 45% 48% 52% / 40% 46% 40% 46%;padding:40px 32px">
+<p class="lb" style="font-style:italic;text-align:center">read-meter</p>
+<svg viewBox="0 0 120 120" width="150" height="150" style="align-self:center" aria-hidden="true"><path d="M60 8C92 6 114 30 112 60S90 114 60 112 6 92 8 60 28 10 60 8Z" fill="none" stroke="#C3CFB2" stroke-width="10"></path><path d="M60 8C92 6 114 30 112 60S90 114 60 112" fill="none" stroke="#2F4A2A" stroke-width="10" stroke-linecap="round"></path><text x="60" y="66" text-anchor="middle" font-family="Fraunces" font-size="24" font-weight="600" fill="#2F4A2A">62%</text></svg>
+<div style="text-align:center"><div style="font:600 30px/1 Fraunces">4 min left</div><p class="cap" style="font-size:15px;margin-top:4px"><i>of an 11 min read</i></p></div>
+</div>
+<div class="w" style="background:#DCD6FF;color:#1B1442;font-family:'Bricolage Grotesque',sans-serif;border-radius:48px">
+<p class="lb" style="font-weight:500">local-price</p>
+<div style="display:flex;align-items:center"><span style="width:92px;height:92px;border-radius:50%;background:#1B1442;color:#DCD6FF;display:grid;place-items:center;font:800 38px/1 'Bricolage Grotesque'">€</span><span style="width:92px;height:92px;margin-left:-26px;border-radius:50%;background:#FF8A5C;color:#1B1442;display:grid;place-items:center;font:800 30px/1 'Bricolage Grotesque';box-shadow:-6px 0 0 #DCD6FF">Kč</span></div>
+<div><div style="font:800 60px/.9 'Bricolage Grotesque';letter-spacing:-.05em">€49</div><div style="font:500 17px/1.25 'Bricolage Grotesque';margin-top:8px">≈ [AMOUNT] Kč where you are</div></div>
+<p class="cap">rate of the day, cached</p>
+</div>
+<div class="w" style="background:#F2EFE6;color:#2533D9;font-family:'Familjen Grotesk',sans-serif;border-radius:28px 28px 28px 44px">
+<p class="lb" style="font-weight:500">price-toggle</p>
+<div style="display:flex;background:#E2DFF2;border-radius:999px;padding:4px"><sc-for list="{{plans}}" as="p" hint-placeholder-count="2"><button onClick="{{p.pick}}" style="{{p.style}}">{{p.n}}</button></sc-for></div>
+<div><div style="font:700 48px/1 'Familjen Grotesk';letter-spacing:-.05em">[PRICE]</div><div style="font:500 16px/1.3 'Familjen Grotesk';margin-top:6px">{{planNote}}</div></div>
+<button style="border:0;border-radius:999px;min-height:46px;background:#2533D9;color:#F2EFE6;font:700 15px/1 'Familjen Grotesk';cursor:pointer">Start the trial</button>
+</div>
+</div>
+
+<section class="sec"><span style="font:500 13px/1 'JetBrains Mono',monospace;color:#6B6358">02 · ask</span><h2 style="margin:0;font:400 44px/1 'Instrument Serif',serif">Forms people finish</h2></section>
+<div class="fan">
+<div class="w" style="background:#1C1C1C;color:#F2C230;font-family:'Space Mono',monospace;border-radius:40px">
+<p class="lb" style="font-weight:700">slot-picker</p>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px"><sc-for list="{{days}}" as="d" hint-placeholder-count="4"><button onClick="{{d.pick}}" style="{{d.style}}">{{d.n}}</button></sc-for></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px"><sc-for list="{{slots}}" as="s" hint-placeholder-count="4"><button onClick="{{s.pick}}" style="{{s.style}}">{{s.t}}</button></sc-for></div>
+<p class="cap" style="color:#E6DDC2">{{slotNote}}</p>
+</div>
+<div class="w brut" style="background:#FFE500;color:#000;font-family:'Space Mono',monospace">
+<p class="lb" style="font-weight:700">WAITLIST</p>
+<div style="font:400 40px/.95 'Archivo Black';text-transform:uppercase;letter-spacing:-.02em">Join the line.</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700">EMAIL</span><input placeholder="you@domain.com" style="all:unset;background:#fff;border:3px solid #000;padding:10px 12px;font:400 15px/1.2 'Space Mono'"></label>
+<button style="border:3px solid #000;border-radius:0;min-height:46px;background:#000;color:#FFE500;font:400 15px/1 'Archivo Black';cursor:pointer">GET MY SPOT →</button>
+<span style="font-size:12px;font-weight:700">YOU'LL BE #[N] IN LINE</span></div>
+</div>
+<div class="w hud" style="--c:#9DFF6A;background:#0B0F0C;color:#9DFF6A;font-family:'Chakra Petch',sans-serif;border-radius:10px">
+<p class="lb" style="font-weight:700;letter-spacing:.1em">OTP-INPUT // VERIFY</p>
+<div><p style="margin:0 0 12px;font:500 14px/1.4 'Chakra Petch';color:#CFEFC0">Code sent to +420 ••• •• 21</p>
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px"><sc-for list="{{otp}}" as="o" hint-placeholder-count="6"><span style="{{o.style}}">{{o.d}}</span></sc-for></div></div>
+<div style="display:flex;flex-direction:column;gap:8px"><button style="min-height:46px;border:1px solid #9DFF6A;background:#9DFF6A14;color:#9DFF6A;font:700 14px/1 'Chakra Petch';letter-spacing:.2em;border-radius:2px;cursor:pointer">[ CONFIRM ]</button>
+<span style="font-size:12px;letter-spacing:.08em;color:#BFE8AE">RESEND IN 0:24 · PASTE WORKS</span></div>
+</div>
+<div class="w" style="background:#EADFC3;color:#3A2E14;font-family:Fraunces,serif;border-radius:44% 56% 50% 50% / 28% 30% 32% 34%;padding:44px 30px 32px">
+<p class="lb" style="font-style:italic;text-align:center">poll</p>
+<div style="font:400 28px/1.05 Fraunces;text-align:center"><i>Tabs or spaces?</i></div>
+<div style="display:flex;flex-direction:column;gap:8px"><sc-for list="{{poll}}" as="p" hint-placeholder-count="3"><button onClick="{{p.vote}}" style="position:relative;overflow:hidden;min-height:44px;border:0;background:#F6F0DE;color:#3A2E14;cursor:pointer;text-align:left;padding:0 16px;font:400 16px/1 Fraunces;border-radius:{{p.r}}"><span style="{{p.bar}}"></span><span style="position:relative;display:flex;justify-content:space-between"><span>{{p.n}}</span><span>{{p.pct}}</span></span></button></sc-for></div>
+<p class="cap" style="text-align:center;font-style:italic">{{pollNote}}</p>
+</div>
+<div class="w" style="background:#D9B98B;color:#3B2410;font-family:'Courier Prime',monospace;border-radius:10px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><p class="lb">consent-card</p><span style="width:40px;height:40px;flex:none;border:2px dashed #3B2410;border-radius:4px;display:grid;place-items:center;font-size:10px;box-sizing:border-box;transform:rotate(6deg)">GDPR</span></div>
+<div style="font:700 21px/1.15 'Courier Prime'">Only the cookies<br>we really need.</div>
+<div style="display:flex;flex-direction:column;gap:6px"><sc-for list="{{cookies}}" as="c" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;align-items:center;min-height:36px;border-bottom:1px dashed #3B241066;font-size:14px"><span>{{c.n}}</span><button role="switch" aria-checked="{{c.aria}}" aria-label="{{c.n}}" disabled="{{c.lock}}" onClick="{{c.flip}}" style="{{c.track}}"><span style="{{c.knob}}"></span></button></div></sc-for></div>
+<button style="border:0;border-radius:999px;min-height:44px;background:#3B2410;color:#F4E7D2;font:700 15px/1 'Courier Prime';cursor:pointer">Save my choice</button>
+</div>
+</div>
+
+<section class="sec"><span style="font:500 13px/1 'JetBrains Mono',monospace;color:#6B6358">03 · sell</span><h2 style="margin:0;font:400 44px/1 'Instrument Serif',serif">Shop, launch, show off</h2></section>
+<div class="fan">
+<div class="w" style="background:#E9513A;color:#2A0B05;border-radius:130px 130px 34px 34px;padding-top:54px;font-family:'Inter Tight',sans-serif">
+<p class="lb" style="font-weight:700;text-align:center">cart-chip</p>
+<div style="display:flex;align-items:center;justify-content:space-between"><button onClick="{{less}}" aria-label="One less" style="width:48px;height:48px;border-radius:50%;border:2px solid #2A0B05;background:transparent;color:#2A0B05;font:700 22px/1 'Inter Tight';cursor:pointer">−</button><span style="font:800 96px/.9 'Inter Tight';letter-spacing:-.06em;color:#FFFFFF">{{qty}}</span><button onClick="{{more}}" aria-label="One more" style="width:48px;height:48px;border-radius:50%;border:0;background:#2A0B05;color:#FFFFFF;font:700 22px/1 'Inter Tight';cursor:pointer">+</button></div>
+<div><div style="height:8px;border-radius:9px;background:#2A0B0533"><div style="{{shipBar}}"></div></div><p class="cap" style="font-weight:700;margin-top:10px">{{shipNote}}</p></div>
+</div>
+<div class="w" style="background:#0B0B0B;color:#FFFFFF;font-family:'Bebas Neue',sans-serif;padding:52px 26px;border-radius:20px">
+<div style="position:absolute;inset:14px 0 auto;height:14px;background:repeating-linear-gradient(90deg,transparent 0 10px,#F1F0EC 10px 22px);opacity:.85"></div>
+<div style="position:absolute;inset:auto 0 14px;height:14px;background:repeating-linear-gradient(90deg,transparent 0 10px,#F1F0EC 10px 22px);opacity:.85"></div>
+<p class="lb" style="font-size:20px;line-height:1;letter-spacing:.06em">launch-countdown</p>
+<div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:start;text-align:center"><div><div style="font:400 56px/.9 'Bebas Neue'">04</div><div style="font-size:16px;letter-spacing:.1em;color:#D4D4D4;margin-top:8px">DAYS</div></div><span style="font:400 56px/.9 'Bebas Neue';color:#FF4D2E">:</span><div><div style="font:400 56px/.9 'Bebas Neue'">12</div><div style="font-size:16px;letter-spacing:.1em;color:#D4D4D4;margin-top:8px">HRS</div></div><span style="font:400 56px/.9 'Bebas Neue';color:#FF4D2E">:</span><div><div style="font:400 56px/.9 'Bebas Neue'">33</div><div style="font-size:16px;letter-spacing:.1em;color:#D4D4D4;margin-top:8px">MIN</div></div></div>
+<p class="cap" style="font-size:20px;line-height:1;letter-spacing:.06em">TO LAUNCH · [DATE]</p>
+</div>
+<div class="w" style="background:#FFFFFF;color:#101426;font-family:Unbounded,sans-serif">
+<p class="lb" style="font-weight:500">before-after</p>
+<div class="cmp" style="position:relative;height:200px;border-radius:20px;overflow:hidden;background:repeating-linear-gradient(135deg,#D9DCE6 0 10px,#C9CEDB 10px 20px)">
+<div style="{{afterStyle}}"></div>
+<span style="{{handleStyle}}" aria-hidden="true">‹ ›</span>
+<input class="ghost" type="range" min="10" max="90" value="{{split}}" onInput="{{setSplit}}" aria-label="Move the divider">
+<span style="position:absolute;left:10px;bottom:10px;font:500 10px/1 Unbounded;background:#fff;padding:5px 8px;border-radius:9px">BEFORE</span><span style="position:absolute;right:10px;bottom:10px;font:500 10px/1 Unbounded;background:#101426;color:#fff;padding:5px 8px;border-radius:9px">AFTER</span></div>
+<p class="cap" style="font-weight:500">drag to compare</p>
+</div>
+<div class="w" style="background:#3B0A45;color:#FFB8E0;font-family:'Space Grotesk',sans-serif">
+<p class="lb" style="font-weight:700">audio-clip</p>
+<div style="display:flex;align-items:center;gap:3px;height:90px"><sc-for list="{{wave}}" as="b" hint-placeholder-count="32"><span style="{{b}}"></span></sc-for></div>
+<div style="display:flex;align-items:center;gap:14px"><button aria-label="Play the clip" style="width:52px;height:52px;flex:none;border-radius:50%;border:0;background:#FFB8E0;cursor:pointer;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#3B0A45"></path></svg></button><div><p class="cap" style="font-weight:700">[EPISODE]</p><p class="cap" style="opacity:.85">0:42 clip · 1x</p></div></div>
+</div>
+<div class="w" style="background:#ECE7DF;color:#2E2A24;font-family:Marcellus,serif;border-radius:18px">
+<span style="position:absolute;left:-14px;top:236px;width:28px;height:28px;border-radius:50%;background:#F1F0EC"></span><span style="position:absolute;right:-14px;top:236px;width:28px;height:28px;border-radius:50%;background:#F1F0EC"></span>
+<p class="lb">testimonial</p>
+<div><div style="font:400 72px/.6 Marcellus;height:34px">“</div><div style="font:400 24px/1.2 Marcellus">[A sentence your customer really said]</div></div>
+<div style="border-top:2px dashed #2E2A2466;padding-top:14px"><p class="cap" style="font-size:15px">[NAME], [ROLE]</p><p class="cap" style="letter-spacing:.2em;margin-top:4px">★★★★★</p></div>
+</div>
+<div class="w brut" style="background:#FFFFFF;color:#000;font-family:'Space Mono',monospace;padding:0">
+<p class="lb" style="background:#FFE500;color:#000;border-bottom:3px solid #000;padding:14px 22px;font:400 16px/1 'Archivo Black'">QR-SHARE</p>
+<div role="img" aria-label="QR code of the link, with the ECMact mark in the middle" style="position:relative;display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:0;width:176px;align-self:center;border:3px solid #000;padding:10px;background:#FFFFFF;box-shadow:6px 6px 0 #000"><sc-for list="{{qr}}" as="q" hint-placeholder-count="441"><span style="{{q}}"></span></sc-for>
+<span aria-hidden="true" style="position:absolute;top:50%;left:50%;width:calc((100% - 20px) * 5 / 21);aspect-ratio:1;transform:translate(-50%,-50%);background:#000;outline:3px solid #FFFFFF;display:grid;place-items:center"><svg viewBox="0 0 64 64" width="76%" style="display:block"><g fill="#FFE500"><rect x="8" y="8" width="12" height="48" rx="6"></rect><rect x="8" y="8" width="32" height="12" rx="6" transform="rotate(-12 14 14)"></rect><rect x="8" y="26" width="26" height="12" rx="6"></rect><rect x="8" y="44" width="32" height="12" rx="6" transform="rotate(12 14 50)"></rect><circle cx="46" cy="8" r="6"></circle><circle cx="46" cy="56" r="6"></circle></g><circle cx="44" cy="32" r="6" fill="none" stroke="#FFE500" stroke-width="5"></circle></svg></span></div>
+<div style="display:flex;border-top:3px solid #000"><span style="flex:1;padding:14px 12px;font-size:12px;font-weight:700;overflow:hidden;white-space:nowrap">site.com/p/42</span><button style="border:0;border-left:3px solid #000;background:#000;color:#fff;font:400 13px/1 'Archivo Black';padding:0 14px;cursor:pointer">COPY</button></div>
+</div>
+</div>
+
+<section class="sec"><span style="font:500 13px/1 'JetBrains Mono',monospace;color:#6B6358">04 · build</span><h2 style="margin:0;font:400 44px/1 'Instrument Serif',serif">For the work itself</h2></section>
+<div class="fan">
+<div class="w hud" style="--c:#3CF0FF;background:#05080A;color:#CFEFF3;font-family:'Chakra Petch',sans-serif;border-radius:6px">
+<p class="lb" style="font-weight:700;letter-spacing:.1em;color:#3CF0FF">COPY-COMMAND</p>
+<div style="display:flex;gap:4px"><sc-for list="{{pms}}" as="m" hint-placeholder-count="3"><button onClick="{{m.pick}}" style="{{m.style}}">{{m.n}}</button></sc-for></div>
+<div style="border:1px solid #3CF0FF55;background:#3CF0FF0A;padding:14px;font:400 14px/1.4 'JetBrains Mono',monospace"><span style="color:#3CF0FF">❯</span> {{cmd}}</div>
+<button onClick="{{copy}}" style="min-height:44px;border:1px solid #3CF0FF;background:#3CF0FF;color:#05080A;font:700 14px/1 'Chakra Petch';letter-spacing:.2em;border-radius:2px;cursor:pointer">{{copyLabel}}</button>
+</div>
+<div class="w hud" style="--c:#9FE3C1;background:linear-gradient(170deg,#1D2420,#0D0F0E);color:#9FE3C1;font-family:'Chakra Petch',sans-serif;border-radius:8px">
+<p class="lb" style="font-weight:700;letter-spacing:.1em">WHATS-NEW</p>
+<div style="display:flex;align-items:center;gap:16px"><span style="{{newDot}}">{{unread}}</span><span style="font:700 18px/1.15 'Chakra Petch';color:#E4F7EC">{{newTitle}}</span></div>
+<div style="display:flex;flex-direction:column;gap:6px;font:500 14px/1.3 'Chakra Petch';color:#C5E9D5"><span>› Dark theme for the docs</span><span>› Paste a whole code at once</span><span>› Faster first paint</span></div>
+<button onClick="{{markRead}}" style="min-height:44px;border:1px solid #9FE3C1;background:transparent;color:#9FE3C1;font:700 13px/1 'Chakra Petch';letter-spacing:.18em;border-radius:2px;cursor:pointer">MARK AS READ</button>
+</div>
+<div class="w brut" style="background:#FFE500;color:#000;font-family:'Space Mono',monospace;padding:0">
+<p class="lb" style="background:#fff;border-bottom:3px solid #000;padding:14px 22px;font:400 16px/1 'Archivo Black'">CONTRAST-CHECK</p>
+<div style="padding:0 22px"><div style="font:400 42px/.9 'Archivo Black';letter-spacing:-.04em">16.5:1</div><p style="margin:6px 0 0;font-size:12px;font-weight:700">#000000 ON #FFE500</p></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:3px solid #000"><span style="padding:14px 22px;border-right:3px solid #000;font:400 16px/1 'Archivo Black'">AA ✓</span><span style="padding:14px 22px;font:400 16px/1 'Archivo Black';background:#000;color:#FFE500">AAA ✓</span></div>
+</div>
+<div class="w" style="background:#F3C9B4;color:#5A2412;font-family:Fraunces,serif;border-radius:50% 50% 46% 54% / 42% 40% 60% 58%;padding:44px 34px 36px">
+<svg viewBox="0 0 40 30" width="40" style="align-self:center" aria-hidden="true"><path d="M20 28C20 18 22 8 34 2C34 16 28 24 20 28Z" fill="#5E7A4D"></path><path d="M20 28C18 20 12 14 4 12C6 22 12 26 20 28Z" fill="#8FA77A"></path></svg>
+<p class="lb" style="font-style:italic;text-align:center">focus-timer</p>
+<div style="text-align:center;font:600 64px/1 Fraunces;letter-spacing:-.03em">{{focus}}</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><button onClick="{{toggleFocus}}" style="min-height:44px;padding:0 26px;border:0;background:#5A2412;color:#FBE7DC;font:italic 400 17px/1 Fraunces;border-radius:46% 54% 52% 48% / 60% 50% 50% 40%;cursor:pointer">{{focusLabel}}</button><p class="cap" style="font-style:italic">round 2 of 4</p></div>
+</div>
+<div class="w" style="background:#E3DCC6;color:#3B3218;font-family:Fraunces,serif;border-radius:56px 88px 64px 44px / 48px 72px 56px 40px;padding:34px 26px 28px">
+<p class="lb" style="font-style:italic;text-align:center">recipe-scale</p>
+<div style="display:flex;align-items:center;justify-content:center;gap:14px"><button onClick="{{fewer}}" aria-label="Fewer servings" style="width:44px;height:44px;border-radius:50%;border:2px solid #3B3218;background:transparent;color:#3B3218;font:600 20px/1 Fraunces;cursor:pointer">−</button><div style="text-align:center"><div style="font:600 44px/1 Fraunces">{{serves}}</div><div style="font:italic 400 14px/1 Fraunces">servings</div></div><button onClick="{{moreServes}}" aria-label="More servings" style="width:44px;height:44px;border-radius:50%;border:0;background:#3B3218;color:#F3EEDD;font:600 20px/1 Fraunces;cursor:pointer">+</button></div>
+<div style="display:flex;flex-direction:column;gap:6px;font:400 16px/1.2 Fraunces"><sc-for list="{{ingredients}}" as="g" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;border-bottom:1px solid #3B321833;padding-bottom:5px"><span>{{g.n}}</span><span style="font-weight:600">{{g.q}}</span></div></sc-for></div>
+</div>
+</div>
+
+<section class="sec"><span style="font:500 13px/1 'JetBrains Mono',monospace;color:#6B6358">05 · liquid</span><h2 style="margin:0;font:400 44px/1 'Instrument Serif',serif">Glass over your page</h2><p style="margin:0;max-width:560px;font-size:16px;line-height:1.5;color:#5A5248">ask-dock: a docs search that floats over whatever the page shows. The glass takes its colour from what is under it.</p></section>
+<div class="stage">
+<span class="orb" style="width:420px;height:420px;left:-80px;top:-120px;background:#0E6B7A"></span>
+<span class="orb" style="width:300px;height:300px;right:60px;top:20px;background:#C9813F;animation-delay:-5s"></span>
+<span class="orb" style="width:360px;height:360px;left:300px;bottom:-200px;background:#1B3E8F;animation-delay:-9s"></span>
+<span class="orb" style="width:160px;height:160px;left:180px;top:120px;background:#5FE3FF;opacity:.2;animation-delay:-2s"></span>
+<p style="position:absolute;left:40px;top:34px;margin:0;font:500 13px/1 'JetBrains Mono',monospace;color:#D6EEF5B3">ask-dock</p>
+<div style="position:absolute;left:50%;top:30px;transform:translateX(-50%);width:60px;height:5px;border-radius:9px;background:#5FE3FF;box-shadow:0 0 16px #5FE3FF"></div>
+<sc-if value="{{dockHasResults}}"><div class="glass" role="listbox" aria-label="Results" style="position:absolute;left:40px;right:40px;top:66px;border-radius:28px;padding:10px;display:flex;flex-direction:column;gap:4px"><sc-for list="{{dockResults}}" as="r" hint-placeholder-count="3"><button role="option" class="gbtn" onClick="{{r.pick}}" style="justify-content:space-between;border:0;background:transparent;color:#F2FBFF;border-radius:18px"><span>{{r.t}}</span><span style="font:500 12px/1 'JetBrains Mono',monospace;color:#5FE3FF">{{r.k}}</span></button></sc-for></div></sc-if>
+<div style="position:absolute;left:40px;right:40px;bottom:40px;display:flex;flex-direction:column;gap:14px">
+<div class="chips"><button class="gbtn glass" aria-label="New question" onClick="{{dockClear}}" style="width:56px;min-height:56px;padding:0;flex:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button><sc-for list="{{dockChips}}" as="c" hint-placeholder-count="3"><button class="gbtn glass" onClick="{{c.pick}}" style="min-height:56px;flex:none">{{c.icon}} {{c.t}}</button></sc-for></div>
+<div class="glass" style="border-radius:32px;padding:20px 22px 16px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:14px"><input class="ask" type="text" value="{{dockQuery}}" onInput="{{dockType}}" placeholder="Search the docs or ask anything" aria-label="Search the docs"><span style="flex:none;font:500 12px/1 'JetBrains Mono',monospace;color:#D6EEF5B3;border:1px solid #ffffff3d;border-radius:8px;padding:6px 8px">⌘K</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+<span style="font:500 13px/1 'JetBrains Mono',monospace;color:#D6EEF5B3">{{dockHint}}</span>
+<div style="position:relative"><button class="gbtn glass" aria-haspopup="listbox" aria-expanded="{{dockOpenAria}}" onClick="{{dockToggle}}" style="min-width:132px;justify-content:space-between">{{dockScope}} <span aria-hidden="true" style="font-size:12px">{{dockCaret}}</span></button>
+<sc-if value="{{dockOpen}}"><div class="glass" role="listbox" aria-label="Search in" style="position:absolute;right:0;bottom:58px;border-radius:22px;padding:6px;display:flex;flex-direction:column;min-width:150px"><sc-for list="{{dockScopes}}" as="o" hint-placeholder-count="3"><button role="option" aria-selected="{{o.sel}}" class="gbtn" onClick="{{o.pick}}" style="{{o.style}}">{{o.t}}</button></sc-for></div></sc-if></div>
+</div></div></div>
+</div>
+
+<div class="pair">
+<div class="stage">
+<span class="orb" style="width:340px;height:340px;left:-90px;top:-60px;background:#7A2E6B"></span>
+<span class="orb" style="width:300px;height:300px;right:-80px;bottom:-60px;background:#0E6B7A;animation-delay:-6s"></span>
+<span class="orb" style="width:180px;height:180px;left:160px;top:180px;background:#E7A34A;opacity:.3;animation-delay:-3s"></span>
+<p style="position:absolute;left:32px;top:30px;margin:0;font:500 13px/1 'JetBrains Mono',monospace;color:#D6EEF5B3">toast-stack</p>
+<div role="log" aria-live="polite" style="position:absolute;left:28px;right:28px;top:72px;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{toasts}}" as="t" hint-placeholder-count="3"><div class="glass" style="{{t.style}}"><span style="{{t.dot}}"></span><div style="flex:1;min-width:0"><p style="margin:0;font:600 15px/1.25 'Inter Tight'">{{t.title}}</p><p style="margin:4px 0 0;font:400 13px/1.3 'Inter Tight';color:#D6EEF5CC">{{t.body}}</p></div><button class="gbtn" aria-label="Dismiss" onClick="{{t.close}}" style="width:40px;min-height:40px;padding:0;border:0;background:transparent;color:#F2FBFF"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></sc-for>
+</div>
+<div style="position:absolute;left:28px;right:28px;bottom:28px;display:flex;justify-content:space-between;align-items:center"><span style="font:500 13px/1 'JetBrains Mono',monospace;color:#D6EEF5B3">{{toastNote}}</span><button class="gbtn glass" onClick="{{toastAdd}}">Notify me</button></div>
+</div>
+<div class="stage" style="background:{{readerBg}}">
+<span class="orb" style="width:320px;height:320px;right:-60px;top:-90px;background:#2F5BD3"></span>
+<span class="orb" style="width:260px;height:260px;left:-60px;bottom:40px;background:#C9813F;animation-delay:-7s"></span>
+<p style="position:absolute;left:32px;top:30px;margin:0;font:500 13px/1 'JetBrains Mono',monospace;color:{{readerMuted}}">reader-controls</p>
+<p style="position:absolute;left:32px;right:32px;top:66px;margin:0;font-family:Fraunces,serif;line-height:1.5;color:{{readerFg}};font-size:{{readerSize}}">Signals hold a value and tell whoever read it when it changes. That is the whole trick: the page updates the one text that depends on the value, and nothing else. <span style="opacity:.6">(sample article)</span></p>
+<div class="glass" style="position:absolute;left:24px;right:24px;bottom:24px;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px">
+<div style="height:4px;border-radius:9px;background:#ffffff26"><div style="width:38%;height:4px;border-radius:9px;background:#5FE3FF;box-shadow:0 0 10px #5FE3FF"></div></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+<div style="display:flex;align-items:center;gap:6px"><button class="gbtn" aria-label="Smaller text" onClick="{{readerSmaller}}" style="width:46px;padding:0;border:0;background:#ffffff14;color:#F2FBFF;font-size:14px">A−</button><span style="min-width:44px;text-align:center;font:600 13px/1 'JetBrains Mono',monospace">{{readerPct}}</span><button class="gbtn" aria-label="Larger text" onClick="{{readerLarger}}" style="width:46px;padding:0;border:0;background:#ffffff14;color:#F2FBFF;font-size:18px">A+</button></div>
+<div role="radiogroup" aria-label="Page theme" style="display:flex;padding:4px;border-radius:999px;background:#00000033"><sc-for list="{{readerThemes}}" as="m" hint-placeholder-count="3"><button role="radio" aria-checked="{{m.on}}" class="gbtn" onClick="{{m.pick}}" style="{{m.style}}">{{m.t}}</button></sc-for></div>
+</div>
+<p style="margin:0;font:500 12px/1 'JetBrains Mono',monospace;color:#D6EEF5B3">7 min left · 38% read</p>
+</div>
+</div>
+</div>
+
+<section class="sec"><span style="font:500 13px/1 'JetBrains Mono',monospace;color:#6B6358">06 · editorial</span><h2 style="margin:0;font:400 44px/1 'Instrument Serif',serif">Big type, tilted pictures</h2><p style="margin:0;max-width:560px;font-size:16px;line-height:1.5;color:#5A5248">For travel, food and studio sites: wide display caps with one bold word, film grain, photos thrown on the table, a badge that turns.</p></section>
+<div class="ed">
+<div style="position:relative;display:flex;justify-content:center;margin-bottom:18px">
+<div style="position:relative;width:124px;height:124px"><svg viewBox="0 0 120 120" width="124" height="124" style="animation:spin 22s linear infinite" aria-hidden="true"><defs><path id="ring" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"></path></defs><text style="font:500 10.5px Syne,sans-serif;letter-spacing:3.2px;fill:#EDE6DA"><textPath href="#ring">SCROLL TO EXPLORE · SCROLL TO EXPLORE ·</textPath></text></svg><a href="#" aria-label="Scroll to explore" style="position:absolute;inset:38px;border-radius:50%;border:1px solid #EDE6DA66;display:grid;place-items:center;color:#EDE6DA;text-decoration:none;font:400 20px/1 Syne">↓</a></div>
+<span style="position:absolute;right:0;top:0;font:500 12px/1 'JetBrains Mono',monospace;color:#8C857A">scroll-badge</span>
+</div>
+<p class="disp" style="margin:0 auto;max-width:15ch;text-align:center;font-size:clamp(34px,4.4vw,54px)">We make <b>small</b> tools for people who <b>build</b> on the web</p>
+<div style="display:flex;flex-wrap:wrap;gap:56px;align-items:center;justify-content:space-between;margin-top:72px">
+<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:22px">
+<span style="font:500 12px/1 'JetBrains Mono',monospace;color:#8C857A">big-stat</span>
+<p class="disp" style="margin:0;font-size:clamp(40px,4.6vw,60px);line-height:1.02">Along<br><b>{{statValue}}km</b><br>of coastline</p>
+<p style="margin:0;font:400 13px/1.5 Syne;color:#8C857A;max-width:30ch">the number counts up when the block scrolls in · sample number</p>
+<div><button class="ghost-btn" onClick="{{statReplay}}">See the route</button></div>
+</div>
+<div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px">
+<span style="font:500 12px/1 'JetBrains Mono',monospace;color:#8C857A;align-self:flex-end">photo-stack</span>
+<div style="position:relative;height:300px">
+<sc-for list="{{photos}}" as="ph" hint-placeholder-count="3"><div class="photo" role="img" aria-label="{{ph.n}}" style="{{ph.style}}"></div></sc-for>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center"><p class="disp" style="margin:0;font-size:24px">{{photoTitle}}</p><div style="display:flex;gap:10px"><button class="ghost-btn" aria-label="Previous photo" onClick="{{photoPrev}}">←</button><button class="ghost-btn" aria-label="Next photo" onClick="{{photoNext}}">→</button></div></div>
+<p style="margin:0;font:400 13px/1.5 Syne;color:#8C857A">{{photoCount}} · photos are colour placeholders</p>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5000}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { yearly: false, day: 1, slot: 2, votes: [14, 9, 3], voted: -1, cookies: [true, false, false], qty: 2, split: 50, pm: 0, copied: false, unread: 3, running: false, serves: 4, dq: '', dScope: 0, dOpen: false, toastsGone: [], rSize: 2, rTheme: 0, stat: 6226, ph: 0 }; }
+  renderVals() {
+    const s = this.state;
+    const uptime = Array.from({ length: 30 }, (_, i) => 'flex:1;border-radius:1px;background:' + (i === 9 ? '#FFC24B' : i === 21 ? '#FF6B6B' : '#3CF0FF') + ';opacity:' + (i === 9 || i === 21 ? 1 : .85));
+    const zones = [['Prague', '22:14', '#F6E3A8', false], ['New York', '16:14', '#FFB347', true], ['Tokyo', '06:14', '#F6E3A8', true]].map(([c, t, col, sun]) => ({ c, t, dot: 'width:12px;height:12px;border-radius:50%;' + (sun ? 'background:' + col + ';box-shadow:0 0 10px ' + col : 'border:1.5px solid ' + col) }));
+    const heat = Array.from({ length: 98 }, (_, i) => { const v = (Math.sin(i * 2.3) + Math.cos(i * 0.7)) * 1.4 + 1.5; return 'aspect-ratio:1;border:1.5px solid #000;background:' + (v > 2.6 ? '#000' : v > 1.7 ? '#FF3B1F' : v > 0.9 ? '#FFE500' : '#fff'); });
+    const pill = (on, bg, fg) => 'flex:1;min-height:40px;border:0;border-radius:999px;cursor:pointer;font:700 14px/1 Familjen Grotesk;background:' + (on ? bg : 'transparent') + ';color:' + fg;
+    const plans = [['Monthly', false], ['Yearly', true]].map(([n, y]) => ({ n, style: pill(s.yearly === y, '#2533D9', s.yearly === y ? '#F2EFE6' : '#2533D9'), pick: () => this.setState({ yearly: y }) }));
+    const days = ['Mon 12', 'Tue 13', 'Wed 14', 'Thu 15'].map((n, i) => ({ n, pick: () => this.setState({ day: i }), style: 'min-height:44px;padding:0;border-radius:12px;cursor:pointer;font:700 11px/1.2 Space Mono;word-spacing:-.4em;border:1.5px solid #8A6E1C;' + (s.day === i ? 'background:#F2C230;color:#1C1C1C' : 'background:transparent;color:#F2C230') }));
+    const times = ['09:30', '11:00', '14:00', '16:30'];
+    const slots = times.map((t, i) => ({ t, pick: () => this.setState({ slot: i }), style: 'min-height:44px;border-radius:12px;cursor:pointer;font:700 14px/1 Space Mono;border:1.5px dashed #8A6E1C;' + (s.slot === i ? 'background:#F2C230;color:#1C1C1C;border-style:solid' : 'background:transparent;color:#F2C230') }));
+    const otp = ['4', '1', '7', '', '', ''].map((d, i) => ({ d, style: 'height:44px;display:grid;place-items:center;font:700 22px/1 Chakra Petch;border:1px solid ' + (i === 3 ? '#9DFF6A' : '#9DFF6A55') + ';background:' + (i === 3 ? '#9DFF6A1A' : 'transparent') }));
+    const total = s.votes.reduce((a, b) => a + b, 0);
+    const shapes = ['18px 26px 16px 22px / 16px 22px 14px 18px', '24px 16px 22px 14px / 20px 14px 18px 12px', '16px 22px 26px 18px / 14px 18px 22px 16px'];
+    const poll = ['Tabs', 'Spaces', 'Whatever the linter says'].map((n, i) => { const pct = Math.round(s.votes[i] / total * 100); return { n: i === 2 ? 'Linter decides' : n, pct: pct + '%', r: shapes[i], bar: 'position:absolute;left:0;top:0;bottom:0;width:' + pct + '%;background:' + (s.voted === i ? '#C9A66B' : '#E3D3AC'), vote: () => { if (s.voted >= 0) return; const v = s.votes.slice(); v[i]++; this.setState({ votes: v, voted: i }); } }; });
+    const cookies = ['Essential', 'Analytics', 'Marketing'].map((n, i) => ({ n: i === 0 ? n + ' (always on)' : n, on: s.cookies[i], lock: i === 0, aria: s.cookies[i] ? 'true' : 'false', track: 'flex:none;position:relative;width:48px;height:28px;padding:0;border-radius:999px;border:2px solid #3B2410;cursor:' + (i === 0 ? 'not-allowed;opacity:.6' : 'pointer') + ';background:' + (s.cookies[i] ? '#3B2410' : 'transparent'), knob: 'position:absolute;top:3px;left:' + (s.cookies[i] ? '23px' : '3px') + ';width:18px;height:18px;border-radius:50%;background:' + (s.cookies[i] ? '#D9B98B' : '#3B2410') + ';transition:left .2s', flip: () => { if (i === 0) return; const c = s.cookies.slice(); c[i] = !c[i]; this.setState({ cookies: c }); } }));
+    const freeAt = 4, left = Math.max(0, freeAt - s.qty);
+    const wave = Array.from({ length: 32 }, (_, i) => 'flex:1;border-radius:3px;height:' + Math.round(18 + Math.abs(Math.sin(i * 0.8) * 50 + Math.cos(i * 1.9) * 18)) + 'px;background:' + (i < 13 ? '#FFB8E0' : '#FFB8E055'));
+    const qr = Array.from({ length: 441 }, (_, i) => { const x = i % 21, y = Math.floor(i / 21); const finder = (ox, oy) => { const dx = x - ox, dy = y - oy; if (dx < -1 || dy < -1 || dx > 7 || dy > 7) return null; if (dx < 0 || dy < 0 || dx > 6 || dy > 6) return false; const r = Math.max(Math.abs(dx - 3), Math.abs(dy - 3)); return r !== 2; }; const f = [finder(0, 0), finder(14, 0), finder(0, 14)].find((v) => v !== null); const middle = x >= 8 && x <= 12 && y >= 8 && y <= 12; const timing = (x === 6 || y === 6) && !middle; const on = f !== undefined ? f : middle ? false : timing ? (x + y) % 2 === 0 : ((x * 31 + y * 17 + x * y * 7) % 11 < 5); return 'aspect-ratio:1;background:' + (on ? '#000' : 'transparent'); });
+    const cmds = ['npm i ecmact', 'pnpm add ecmact', 'bun add ecmact'];
+    const pms = ['npm', 'pnpm', 'bun'].map((n, i) => ({ n, pick: () => this.setState({ pm: i, copied: false }), style: 'flex:1;min-height:36px;border:1px solid #3CF0FF;border-radius:2px;cursor:pointer;font:700 13px/1 Chakra Petch;' + (s.pm === i ? 'background:#3CF0FF;color:#05080A' : 'background:transparent;color:#3CF0FF') }));
+    const base = [['Flour', 500, 'g'], ['Water', 350, 'ml'], ['Salt', 10, 'g']];
+    const docsIndex = [['Signals', 'signal()'], ['Computed values', 'computed()'], ['Effects', 'effect()'], ['Define a widget', 'defineWidget()'], ['Theme a widget', '--w-*'], ['Routing', 'router'], ['Embed on any page', '<script>']];
+    const scopes = ['Docs', 'Widgets', 'Examples'];
+    const q = s.dq.trim().toLowerCase();
+    const found = q ? docsIndex.filter(([t, k]) => (t + ' ' + k).toLowerCase().includes(q)).slice(0, 3) : [];
+    const dock = {
+      dockQuery: s.dq, dockType: (e) => this.setState({ dq: e.target.value, dOpen: false }), dockClear: () => this.setState({ dq: '' }),
+      dockHasResults: found.length > 0, dockResults: found.map(([t, k]) => ({ t, k, pick: () => this.setState({ dq: t }) })),
+      dockHint: q ? (found.length ? found.length + ' in ' + scopes[s.dScope] + ' · sample' : 'Nothing yet, press Enter to ask') : 'Try "signal" or "theme"',
+      dockChips: [['◎', 'Explain signals', 'signal'], ['▦', 'Build a widget', 'widget'], ['◐', 'Theme with --w-*', 'theme']].map(([icon, t, v]) => ({ icon, t, pick: () => this.setState({ dq: v }) })),
+      dockScope: scopes[s.dScope], dockOpen: s.dOpen, dockOpenAria: s.dOpen ? 'true' : 'false', dockCaret: s.dOpen ? '▲' : '▼', dockToggle: () => this.setState({ dOpen: !s.dOpen }),
+      dockScopes: scopes.map((t, i) => ({ t, sel: i === s.dScope ? 'true' : 'false', pick: () => this.setState({ dScope: i, dOpen: false }), style: 'border:0;justify-content:flex-start;color:#F2FBFF;border-radius:16px;background:' + (i === s.dScope ? '#5FE3FF33' : 'transparent') }))
+    };
+    const toastData = [['Saved', 'Your draft is safe in this browser.', '#9DFF6A'], ['Deployed', 'Pages finished the build in 41 s · sample', '#5FE3FF'], ['New comment', '"Ship it" on the pricing page · sample', '#FFB347']];
+    const shown = toastData.map((t, i) => [t, i]).filter(([, i]) => !s.toastsGone.includes(i));
+    const themes = [['Night', '#071016', '#EAF6FA', '#D6EEF5B3'], ['Paper', '#F1ECE2', '#2A241B', '#5A5248'], ['Sepia', '#3A2A1C', '#F3E3CC', '#D9C3A3']];
+    const sizes = [15, 16, 17, 19, 21];
+    const ph = [['linear-gradient(180deg,#9FB7C9 0%,#D9E2E6 38%,#3E5C4C 39%,#5F7A52 70%,#8A9A6A 100%)','Cottage'],['linear-gradient(180deg,#B9C7D1 0%,#E7DCC6 45%,#2E4A5C 46%,#1D3442 100%)','Coast'],['linear-gradient(180deg,#C9D3DA 0%,#8FA3B0 40%,#4B5A3E 41%,#6B5B3E 100%)','Cliffs']];
+    const order = [0, 1, 2].map((k) => (s.ph + k) % 3);
+    const extra = {
+      toasts: shown.map(([[title, body, c], i], k) => ({ title, body, dot: 'flex:none;width:10px;height:10px;border-radius:50%;background:' + c + ';box-shadow:0 0 12px ' + c, close: () => this.setState({ toastsGone: s.toastsGone.concat(i) }), style: 'display:flex;align-items:center;gap:14px;border-radius:24px;padding:12px 8px 12px 18px;transform:scale(' + (1 - k * 0.03) + ')' })),
+      toastNote: shown.length ? shown.length + ' new' : 'All caught up',
+      toastAdd: () => this.setState({ toastsGone: [] }),
+      readerBg: themes[s.rTheme][1], readerFg: themes[s.rTheme][2], readerMuted: themes[s.rTheme][3],
+      readerSize: sizes[s.rSize] + 'px', readerPct: Math.round(sizes[s.rSize] / 17 * 100) + '%',
+      readerSmaller: () => this.setState({ rSize: Math.max(0, s.rSize - 1) }), readerLarger: () => this.setState({ rSize: Math.min(4, s.rSize + 1) }),
+      readerThemes: themes.map(([t], i) => ({ t, on: i === s.rTheme ? 'true' : 'false', pick: () => this.setState({ rTheme: i }), style: 'min-height:40px;padding:0 14px;border:0;font-size:13px;color:#F2FBFF;background:' + (i === s.rTheme ? '#ffffff33;box-shadow:inset 0 1px 0 #ffffff55' : 'transparent') })),
+      statValue: String(s.stat), statReplay: () => this.setState({ stat: s.stat }),
+      photos: order.map((idx, k) => ({ n: ph[idx][1] + ' · colour placeholder', style: 'background:' + ph[idx][0] + ';left:' + [120, 30, 220][k] + 'px;top:' + [40, 90, 110][k] + 'px;z-index:' + (3 - k) + ';transform:rotate(' + [-4, -11, 8][k] + 'deg)' + (k ? ' scale(.92)' : '') })),
+      photoTitle: ph[s.ph][1], photoCount: (s.ph + 1) + ' / 3',
+      photoNext: () => this.setState({ ph: (s.ph + 1) % 3 }), photoPrev: () => this.setState({ ph: (s.ph + 2) % 3 })
+    };
+    return Object.assign(dock, extra, {
+      uptime, zones, heat, plans,
+      planNote: s.yearly ? 'a year, two months free' : 'a month, cancel any time',
+      days, slots, slotNote: '30 min call · ' + days[s.day].n + ', ' + times[s.slot] + ' CET',
+      otp, poll, pollNote: s.voted >= 0 ? (total) + ' votes · thanks' : total + ' votes · sample',
+      cookies,
+      qty: s.qty, less: () => this.setState({ qty: Math.max(0, s.qty - 1) }), more: () => this.setState({ qty: s.qty + 1 }),
+      shipBar: 'height:8px;border-radius:9px;background:#FFFFFF;width:' + Math.min(100, s.qty / freeAt * 100) + '%',
+      shipNote: left ? left + ' more for free shipping' : 'Free shipping unlocked',
+      split: s.split, setSplit: (e) => this.setState({ split: Number(e.target.value) }),
+      afterStyle: 'position:absolute;top:0;bottom:0;right:0;width:' + (100 - s.split) + '%;background:#3D5AFE;border-left:3px solid #fff',
+      handleStyle: 'position:absolute;top:50%;left:calc(' + s.split + '% - 20px);width:40px;height:40px;margin-top:-20px;border-radius:50%;background:#fff;color:#101426;box-shadow:0 6px 16px #10142655;display:grid;place-items:center;font:700 13px/1 Unbounded;pointer-events:none',
+      wave, qr, pms, cmd: cmds[s.pm],
+      copy: () => this.setState({ copied: true }), copyLabel: s.copied ? 'COPIED ✓' : 'COPY',
+      unread: s.unread, markRead: () => this.setState({ unread: 0 }),
+      newTitle: s.unread ? s.unread + ' updates since your last visit' : 'You are up to date',
+      newDot: '--g:#9FE3C166;flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 22px/1 Chakra Petch;' + (s.unread ? 'background:#9FE3C1;color:#0D0F0E;animation:glow 2s ease-in-out infinite alternate' : 'border:1px solid #9FE3C1;color:#9FE3C1'),
+      focus: s.running ? '24:59' : '25:00', focusLabel: s.running ? 'pause' : 'start focus', toggleFocus: () => this.setState({ running: !s.running }),
+      serves: s.serves, fewer: () => this.setState({ serves: Math.max(1, s.serves - 1) }), moreServes: () => this.setState({ serves: Math.min(12, s.serves + 1) }),
+      ingredients: base.map(([n, qq, u]) => ({ n, q: Math.round(qq * s.serves / 4) + ' ' + u }))
+    });
+  }
+}
+</script>
+</body>
+</html>

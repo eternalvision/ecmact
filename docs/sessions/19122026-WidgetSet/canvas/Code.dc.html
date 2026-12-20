@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ECMact code examples</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Instrument+Serif:ital@0;1&family=Familjen+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&family=Space+Mono:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Unbounded:wght@500;800&family=Bebas+Neue&family=Space+Grotesk:wght@500;700&family=Marcellus&family=Courier+Prime:wght@400;700&family=Archivo+Black&family=Chakra+Petch:wght@500;700&display=swap">
+<style>
+body{margin:0;background:#F1F0EC}
+a{color:#2533D9}a:hover{color:#121C8F}
+.fan{display:flex;justify-content:center;align-items:center;padding:44px 40px 76px}
+.w{width:260px;height:360px;flex:none;margin:0 -24px;border-radius:34px;padding:26px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:0 34px 60px -24px #3a2a1a66,0 10px 20px -10px #0000002e;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.fan>:nth-child(1){transform:rotate(-13deg) translateY(56px)}.fan>:nth-child(2){transform:rotate(-7deg) translateY(14px)}.fan>:nth-child(3){transform:rotate(-2deg) translateY(-6px)}
+.fan>:nth-child(4){transform:rotate(3deg) translateY(-2px)}.fan>:nth-child(5){transform:rotate(8deg) translateY(22px)}.fan>:nth-child(6){transform:rotate(13deg) translateY(62px)}
+.fan>:hover,.fan>:focus-within{transform:translateY(-22px) rotate(0);z-index:9}
+.lb{font-size:15px;margin:0}.cap{font-size:14px;margin:0}
+.brut{border:3px solid #000;border-radius:0;box-shadow:10px 10px 0 #000}
+.hud::before{content:"";position:absolute;inset:12px;pointer-events:none;background:linear-gradient(var(--c),var(--c)) 0 0/18px 2px no-repeat,linear-gradient(var(--c),var(--c)) 0 0/2px 18px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/18px 2px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/2px 18px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/18px 2px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/2px 18px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/18px 2px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/2px 18px no-repeat}
+.hud::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#ffffff07 0 1px,transparent 1px 3px)}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 16px;font:500 14px/1 'JetBrains Mono',monospace}
+.sec{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;padding:0 24px}
+@media (max-width:760px){.fan{justify-content:flex-start;overflow-x:auto;padding:24px 20px 40px;gap:16px}.fan>*{transform:none!important;margin:0}}
+.ghost{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}.cmp:focus-within{outline:3px solid #3D5AFE;outline-offset:3px}
+@keyframes glow{from{box-shadow:0 0 30px 4px var(--g)}to{box-shadow:0 0 56px 14px var(--g)}}
+@media (prefers-reduced-motion:reduce){.w{transition:none}*{animation:none!important}}
+.slot{flex:none;display:flex;flex-direction:column;align-items:center;gap:18px;margin:0 -18px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.slot>.w{margin:0}
+.w pre{margin:0;font:400 9.5px/1.6 'JetBrains Mono',monospace;white-space:pre;overflow:hidden;color:inherit}
+pre .k{color:var(--k)}pre .f{color:var(--f);font-weight:500}pre .s{color:var(--s)}
+.seg{display:flex;padding:4px;border-radius:999px;background:#FFFFFF;box-shadow:0 10px 24px -12px #3a2a1a66}
+.seg button{border:0;margin:0;min-height:36px;min-width:64px;padding:0 14px;border-radius:999px;background:transparent;color:#18140F;font:700 13px/1 'Inter Tight',sans-serif;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#18140F;color:#F1F0EC}
+.seg button:focus-visible{outline:3px solid #2533D9;outline-offset:2px}
+</style>
+</helmet>
+<div style="background:#F1F0EC;color:#18140F;font-family:'Inter Tight',sans-serif;min-height:100vh;box-sizing:border-box;padding:72px 0 96px;overflow-x:hidden">
+<div style="max-width:1360px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+<header style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding:0 24px">
+<span style="font:500 13px/1 'JetBrains Mono',monospace;color:#6B6358">ecmact / code</span>
+<h1 style="margin:0;font:400 clamp(52px,7.5vw,112px)/.95 'Instrument Serif',serif;letter-spacing:-.02em">The gallery,<br><i>with the source.</i></h1>
+<p style="margin:0;max-width:620px;font-size:18px;line-height:1.5;color:#5A5248">Five cards straight from the widget gallery, live. Switch any of them to Code to read how it is built: signals for state, tag functions for markup, attributes for input.</p>
+</header>
+<div class="fan">
+<div class="slot">
+<div class="w" style="background:#F2EFE6;color:#2533D9;font-family:'Familjen Grotesk',sans-serif;border-radius:28px 28px 28px 44px">
+
+<p class="lb" style="font-weight:500">price-toggle</p>
+<sc-if value="{{price.live}}">
+<div style="display:flex;background:#E2DFF2;border-radius:999px;padding:4px"><sc-for list="{{plans}}" as="p" hint-placeholder-count="2"><button onClick="{{p.pick}}" style="{{p.style}}">{{p.n}}</button></sc-for></div>
+<div><div style="font:700 48px/1 'Familjen Grotesk';letter-spacing:-.05em">[PRICE]</div><div style="font:500 16px/1.3 'Familjen Grotesk';margin-top:6px">{{planNote}}</div></div>
+<button style="border:0;border-radius:999px;min-height:46px;background:#2533D9;color:#F2EFE6;font:700 15px/1 'Familjen Grotesk';cursor:pointer">Start the trial</button>
+</sc-if>
+<sc-if value="{{price.code}}"><pre style="--f:#2533D9;--s:#B4442A;--k:#7C7AA8"><span class="f">defineWidget</span>(<span class="s">'price-toggle'</span>,
+  ({ props }) =&gt; {
+  <span class="k">const</span> yearly = <span class="f">signal</span>(
+    props.plan === <span class="s">'yearly'</span>);
+  <span class="k">const</span> note = <span class="f">computed</span>(() =&gt;
+    yearly.value
+      ? <span class="s">'a year, two months free'</span>
+      : <span class="s">'a month, cancel any time'</span>);
+  <span class="k">return</span> <span class="f">div</span>(
+    <span class="f">segmented</span>(yearly,
+      [<span class="s">'Monthly'</span>, <span class="s">'Yearly'</span>]),
+    <span class="f">output</span>(props.price),
+    <span class="f">p</span>(note),
+    <span class="f">button</span>(<span class="s">'Start the trial'</span>));
+});</pre></sc-if>
+</div>
+<div class="seg" role="group" aria-label="price-toggle view"><button aria-pressed="{{price.liveOn}}" onClick="{{price.showLive}}">Live</button><button aria-pressed="{{price.codeOn}}" onClick="{{price.showCode}}">Code</button></div>
+</div>
+<div class="slot">
+<div class="w hud" style="--c:#3CF0FF;background:#05080A;color:#CFEFF3;font-family:'Chakra Petch',sans-serif;border-radius:6px">
+
+<p class="lb" style="font-weight:700;letter-spacing:.1em;color:#3CF0FF">COPY-COMMAND</p>
+<sc-if value="{{copy.live}}">
+<div style="display:flex;gap:4px"><sc-for list="{{pms}}" as="m" hint-placeholder-count="3"><button onClick="{{m.pick}}" style="{{m.style}}">{{m.n}}</button></sc-for></div>
+<div style="border:1px solid #3CF0FF55;background:#3CF0FF0A;padding:14px;font:400 14px/1.4 'JetBrains Mono',monospace"><span style="color:#3CF0FF">❯</span> {{cmd}}</div>
+<button onClick="{{copyIt}}" style="min-height:44px;border:1px solid #3CF0FF;background:#3CF0FF;color:#05080A;font:700 14px/1 'Chakra Petch';letter-spacing:.2em;border-radius:2px;cursor:pointer">{{copyLabel}}</button>
+</sc-if>
+<sc-if value="{{copy.code}}"><pre style="--f:#3CF0FF;--s:#9DFF6A;--k:#5E8A90"><span class="f">defineWidget</span>(<span class="s">'copy-command'</span>,
+  ({ props }) =&gt; {
+  <span class="k">const</span> pm = <span class="f">signal</span>(<span class="s">'npm'</span>);
+  <span class="k">const</span> done = <span class="f">signal</span>(<span class="k">false</span>);
+  <span class="k">const</span> line = <span class="f">computed</span>(() =&gt;
+    commands[pm.value]);
+  <span class="k">return</span> <span class="f">div</span>(
+    <span class="f">tabs</span>(pm, managers),
+    <span class="f">code</span>(<span class="s">'❯ '</span>, line),
+    <span class="f">button</span>({ onclick: <span class="k">async</span> () =&gt; {
+      <span class="k">await</span> <span class="f">copyText</span>(line.value);
+      done.value = <span class="k">true</span>;
+    } }, <span class="f">computed</span>(() =&gt; done.value
+      ? <span class="s">'COPIED ✓'</span> : <span class="s">'COPY'</span>)));
+});</pre></sc-if>
+</div>
+<div class="seg" role="group" aria-label="copy-command view"><button aria-pressed="{{copy.liveOn}}" onClick="{{copy.showLive}}">Live</button><button aria-pressed="{{copy.codeOn}}" onClick="{{copy.showCode}}">Code</button></div>
+</div>
+<div class="slot">
+<div class="w" style="background:#EADFC3;color:#3A2E14;font-family:Fraunces,serif;border-radius:44% 56% 50% 50% / 28% 30% 32% 34%;padding:44px 30px 32px">
+
+<p class="lb" style="font-style:italic;text-align:center">poll</p>
+<sc-if value="{{poll.live}}">
+<div style="font:400 28px/1.05 Fraunces;text-align:center"><i>Tabs or spaces?</i></div>
+<div style="display:flex;flex-direction:column;gap:8px"><sc-for list="{{poll_}}" as="p" hint-placeholder-count="3"><button onClick="{{p.vote}}" style="position:relative;overflow:hidden;min-height:44px;border:0;background:#F6F0DE;color:#3A2E14;cursor:pointer;text-align:left;padding:0 16px;font:400 16px/1 Fraunces;border-radius:{{p.r}}"><span style="{{p.bar}}"></span><span style="position:relative;display:flex;justify-content:space-between"><span>{{p.n}}</span><span>{{p.pct}}</span></span></button></sc-for></div>
+<p class="cap" style="text-align:center;font-style:italic">{{pollNote}}</p>
+</sc-if>
+<sc-if value="{{poll.code}}"><pre style="--f:#3A2E14;--s:#8A3B12;--k:#8C7B55"><span class="f">defineWidget</span>(<span class="s">'poll'</span>,
+  ({ props, emit }) =&gt; {
+  <span class="k">const</span> votes = <span class="f">signal</span>(props.votes
+    .split(<span class="s">','</span>).map(Number));
+  <span class="k">const</span> mine = <span class="f">signal</span>(-1);
+  <span class="k">const</span> total = <span class="f">computed</span>(() =&gt;
+    votes.value.reduce((a, b) =&gt;
+      a + b, 0));
+  <span class="k">const</span> vote = (i) =&gt; {
+    <span class="k">if</span> (mine.value &gt;= 0) <span class="k">return</span>;
+    mine.value = i;
+    votes.value = votes.value
+      .with(i, votes.value[i]+1);
+    <span class="f">emit</span>(<span class="s">'vote'</span>, { option: i });
+  };</pre></sc-if>
+</div>
+<div class="seg" role="group" aria-label="poll view"><button aria-pressed="{{poll.liveOn}}" onClick="{{poll.showLive}}">Live</button><button aria-pressed="{{poll.codeOn}}" onClick="{{poll.showCode}}">Code</button></div>
+</div>
+<div class="slot">
+<div class="w brut" style="background:#FFE500;color:#000;font-family:'Space Mono',monospace;padding:0">
+
+<p class="lb" style="background:#fff;border-bottom:3px solid #000;padding:14px 22px;font:400 16px/1 'Archivo Black'">CONTRAST-CHECK</p>
+<sc-if value="{{contrast.live}}">
+<div style="padding:0 22px"><div style="font:400 42px/.9 'Archivo Black';letter-spacing:-.04em">16.5:1</div><p style="margin:6px 0 0;font-size:12px;font-weight:700">#000000 ON #FFE500</p></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:3px solid #000"><span style="padding:14px 22px;border-right:3px solid #000;font:400 16px/1 'Archivo Black'">AA ✓</span><span style="padding:14px 22px;font:400 16px/1 'Archivo Black';background:#000;color:#FFE500">AAA ✓</span></div>
+</sc-if>
+<sc-if value="{{contrast.code}}"><pre style="--f:#000;--s:#7A1FA2;--k:#555;padding:0 22px 20px"><span class="f">defineWidget</span>(<span class="s">'contrast-check'</span>,
+  ({ props }) =&gt; {
+  <span class="k">const</span> ratio = <span class="f">computed</span>(() =&gt; {
+    <span class="k">const</span> [a, b] = [props.fg,
+      props.bg].map(luminance)
+      .sort((x, y) =&gt; y - x);
+    <span class="k">return</span> (a + .05) / (b + .05);
+  });
+  <span class="k">return</span> <span class="f">div</span>(
+    <span class="f">output</span>(<span class="f">computed</span>(() =&gt;
+      ratio.value.toFixed(1)
+        + <span class="s">':1'</span>)),
+    <span class="f">badge</span>(<span class="s">'AA'</span>, () =&gt;
+      ratio.value &gt;= 4.5),
+    <span class="f">badge</span>(<span class="s">'AAA'</span>, () =&gt;
+      ratio.value &gt;= 7));
+});</pre></sc-if>
+</div>
+<div class="seg" role="group" aria-label="contrast-check view"><button aria-pressed="{{contrast.liveOn}}" onClick="{{contrast.showLive}}">Live</button><button aria-pressed="{{contrast.codeOn}}" onClick="{{contrast.showCode}}">Code</button></div>
+</div>
+<div class="slot">
+<div class="w" style="background:#E9513A;color:#2A0B05;border-radius:130px 130px 34px 34px;padding-top:54px;font-family:'Inter Tight',sans-serif">
+
+<p class="lb" style="font-weight:700;text-align:center">cart-chip</p>
+<sc-if value="{{cart.live}}">
+<div style="display:flex;align-items:center;justify-content:space-between"><button onClick="{{less}}" aria-label="One less" style="width:48px;height:48px;border-radius:50%;border:2px solid #2A0B05;background:transparent;color:#2A0B05;font:700 22px/1 'Inter Tight';cursor:pointer">−</button><span style="font:800 96px/.9 'Inter Tight';letter-spacing:-.06em;color:#FFFFFF">{{qty}}</span><button onClick="{{more}}" aria-label="One more" style="width:48px;height:48px;border-radius:50%;border:0;background:#2A0B05;color:#FFFFFF;font:700 22px/1 'Inter Tight';cursor:pointer">+</button></div>
+<div><div style="height:8px;border-radius:9px;background:#2A0B0533"><div style="{{shipBar}}"></div></div><p class="cap" style="font-weight:700;margin-top:10px">{{shipNote}}</p></div>
+</sc-if>
+<sc-if value="{{cart.code}}"><pre style="--f:#FFFFFF;--s:#FFE0D6;--k:#5A1608"><span class="f">defineWidget</span>(<span class="s">'cart-chip'</span>,
+  ({ props }) =&gt; {
+  <span class="k">const</span> qty = <span class="f">signal</span>(
+    Number(props.qty));
+  <span class="k">const</span> left = <span class="f">computed</span>(() =&gt;
+    Math.max(0, 4 - qty.value));
+  <span class="k">return</span> <span class="f">div</span>(
+    <span class="f">button</span>({ onclick: () =&gt;
+      qty.value-- }, <span class="s">'−'</span>),
+    <span class="f">output</span>(qty),
+    <span class="f">button</span>({ onclick: () =&gt;
+      qty.value++ }, <span class="s">'+'</span>),
+    <span class="f">bar</span>(() =&gt; qty.value / 4),
+    <span class="f">p</span>(<span class="f">computed</span>(() =&gt; left.value
+      ? left.value +
+        <span class="s">' more for free shipping'</span>
+      : <span class="s">'Free shipping unlocked'</span>)));
+});</pre></sc-if>
+</div>
+<div class="seg" role="group" aria-label="cart-chip view"><button aria-pressed="{{cart.liveOn}}" onClick="{{cart.showLive}}">Live</button><button aria-pressed="{{cart.codeOn}}" onClick="{{cart.showCode}}">Code</button></div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { views: { price: 'live', copy: 'live', poll: 'live', contrast: 'live', cart: 'live' }, yearly: false, votes: [14, 9, 3], voted: -1, qty: 2, pm: 0, copied: false }; }
+  view(name) {
+    const v = this.state.views[name];
+    const set = (to) => () => this.setState({ views: Object.assign({}, this.state.views, { [name]: to }) });
+    return { live: v === 'live', code: v === 'code', liveOn: v === 'live' ? 'true' : 'false', codeOn: v === 'code' ? 'true' : 'false', showLive: set('live'), showCode: set('code') };
+  }
+  renderVals() {
+    const s = this.state;
+    const pill = (on, bg, fg) => 'flex:1;min-height:40px;border:0;border-radius:999px;cursor:pointer;font:700 14px/1 Familjen Grotesk;background:' + (on ? bg : 'transparent') + ';color:' + fg;
+    const plans = [['Monthly', false], ['Yearly', true]].map(([n, y]) => ({ n, style: pill(s.yearly === y, '#2533D9', s.yearly === y ? '#F2EFE6' : '#2533D9'), pick: () => this.setState({ yearly: y }) }));
+    const total = s.votes.reduce((a, b) => a + b, 0);
+    const shapes = ['18px 26px 16px 22px / 16px 22px 14px 18px', '24px 16px 22px 14px / 20px 14px 18px 12px', '16px 22px 26px 18px / 14px 18px 22px 16px'];
+    const poll = ['Tabs', 'Spaces', 'Linter decides'].map((n, i) => { const pct = Math.round(s.votes[i] / total * 100); return { n, pct: pct + '%', r: shapes[i], bar: 'position:absolute;left:0;top:0;bottom:0;width:' + pct + '%;background:' + (s.voted === i ? '#C9A66B' : '#E3D3AC'), vote: () => { if (s.voted >= 0) return; const v = s.votes.slice(); v[i]++; this.setState({ votes: v, voted: i }); } }; });
+    const freeAt = 4, left = Math.max(0, freeAt - s.qty);
+    const cmds = ['npm i ecmact', 'pnpm add ecmact', 'bun add ecmact'];
+    const pms = ['npm', 'pnpm', 'bun'].map((n, i) => ({ n, pick: () => this.setState({ pm: i, copied: false }), style: 'flex:1;min-height:36px;border:1px solid #3CF0FF;border-radius:2px;cursor:pointer;font:700 13px/1 Chakra Petch;' + (s.pm === i ? 'background:#3CF0FF;color:#05080A' : 'background:transparent;color:#3CF0FF') }));
+    return {
+      price: this.view('price'), copy: this.view('copy'), poll: this.view('poll'), contrast: this.view('contrast'), cart: this.view('cart'),
+      plans, planNote: s.yearly ? 'a year, two months free' : 'a month, cancel any time',
+      poll_: poll, pollNote: s.voted >= 0 ? total + ' votes · thanks' : total + ' votes · sample',
+      qty: s.qty, less: () => this.setState({ qty: Math.max(0, s.qty - 1) }), more: () => this.setState({ qty: s.qty + 1 }),
+      shipBar: 'height:8px;border-radius:9px;background:#FFFFFF;width:' + Math.min(100, s.qty / freeAt * 100) + '%',
+      shipNote: left ? left + ' more for free shipping' : 'Free shipping unlocked',
+      pms, cmd: cmds[s.pm], copyIt: () => this.setState({ copied: true }), copyLabel: s.copied ? 'COPIED ✓' : 'COPY'
+    };
+  }
+}
+</script>
+</body>
+</html>
