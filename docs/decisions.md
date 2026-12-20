@@ -540,7 +540,7 @@ Set aside by the owner: CodeMirror 6 (completion from the types by hand), StackB
 
 ## D171 (2026-12-20) Monaco is bundled with the playground
 
-`monaco-editor` (the owner's choice, D170) is a dependency of the workspace `packages/playground`; Vite bundles its ESM build and workers into the assets of the Worker, so the playground runs from one origin. Proposed in spec 1.1 like D172 to D179; in effect when the owner approves it.
+`monaco-editor` (the owner's choice, D170) is a dependency of the workspace `packages/playground`; Vite bundles its ESM build and workers into the assets of the Worker, so the playground runs from one origin. In effect, like D172 to D179, since the owner approved spec 1.1 (D180).
 
 Set aside: the AMD loader from a CDN (deprecated since Monaco 0.53, a third party at run time); wrappers for React.
 
@@ -552,7 +552,7 @@ Set aside: `typescript` 6.0.3 as a second copy (version 7 has no JavaScript comp
 
 ## D173 (2026-12-20) The preview is a static page that sandboxes itself
 
-`/preview.html` on the play origin, framed with `sandbox="allow-scripts"` (plus `allow-forms` if the owner says so, Q7 of the spec) and no `allow-same-origin`. Its response header repeats the sandbox as a policy directive and allows only the shell as its framer (`frame-ancestors https://play.ecmact.dev`), so it is opaque even when opened alone or framed elsewhere. A static importmap and an inline bridge allowed by their hashes; the code arrives by `postMessage` and is imported from a `blob:` address; the bridge runs it only when its origin is `null`, it is framed and the message comes from `parent`; a new frame per run.
+`/preview.html` on the play origin, framed with `sandbox="allow-scripts"` and `allow-forms` (Q7 of the spec, D180) and no `allow-same-origin`. Its response header repeats the sandbox as a policy directive and allows only the shell as its framer (`frame-ancestors https://play.ecmact.dev`), so it is opaque even when opened alone or framed elsewhere. A static importmap and an inline bridge allowed by their hashes; the code arrives by `postMessage` and is imported from a `blob:` address; the bridge runs it only when its origin is `null`, it is framed and the message comes from `parent`; a new frame per run.
 
 Set aside: a `srcdoc` frame (it takes the policy of the shell); a separate host `run.ecmact.dev` (same site, no isolation gained).
 
@@ -570,7 +570,7 @@ Set aside: an npm CDN at run time; a path by version string; `embed.ecmact.dev` 
 
 ## D176 (2026-12-20) The export opens a project on stackblitz.com
 
-A four-file Vite project reduced from the template `base` of `create-ecmact`, with its compiler options, sent to stackblitz.com in a new tab (by `@stackblitz/sdk` or a form of our own, Q9 of the spec); no WebContainer runs on the play origin; `ecmact` is `^<version>` of the root `package.json`; "Copy code" sits beside it, because a blocked tab cannot be detected.
+A four-file Vite project reduced from the template `base` of `create-ecmact`, with its compiler options, sent to stackblitz.com in a new tab by `@stackblitz/sdk` (Q9 of the spec, D180); no WebContainer runs on the play origin; `ecmact` is `^<version>` of the root `package.json`; "Copy code" sits beside it, because a blocked tab cannot be detected.
 
 Set aside: embedding.
 
@@ -591,3 +591,11 @@ Set aside: a link on every TypeScript block; a separate list of runnable snippet
 The share format is one module of `packages/playground`, which the site imports when it builds its links. The playground imports from the site only data (the sources of the demos as text, ids, groups, old ids, titles in both languages) through one module that holds no `create` and no library code. The plan names the files and aliases.
 
 Set aside: a shared third package; a copy of the format in the site.
+
+## D180 (2026-12-20) The owner approves the playground spec 1.1 and answers Q1 to Q10
+
+The owner's answers, relayed by the coordinating session: Q7 "Да, allow-forms (Recommended)"; Q8 "Свой браузерный проект (Recommended)", the option "packages/playground со своим закрытым списком, 3 движка в browsers.yml на локальном сервере с _headers. исключение из D145/D158 для этого пакета"; the rest "Да, approved (Recommended)": every other question takes its recommendation, #290 is merged, F2 runs in a new session.
+
+So: Q1 "песочница" is the Russian name of the playground, the three descriptions of widgets name the attribute by its code and the two guides say "изоляция" for the security sense; Q2 an example is its source plus `import { mount } from 'ecmact';` and `mount('#app', create());`; Q3 runs on `Ctrl/⌘ + Enter` and Run, "run as I type" is a switch, off by default, no loop guard; Q4 the playground runs the build of its own commit and shows version and commit, the export names `^<version>` of `package.json`; Q5 the shell is English and Russian, chosen by `?lang`, then the browser, then English; Q6 Monaco on every screen; Q7 `sandbox="allow-scripts allow-forms"`; Q8 `packages/playground` has its own browser project with a closed list, run in Chromium, Firefox and WebKit by `browsers.yml` against a local server that applies `_headers`, an exception to D145 and D158 and to the rule that a new browser-only area needs the owner (`AGENTS.md` carries the line); Q9 `@stackblitz/sdk` is a dependency of the playground; Q10 code from `#code` waits for a click, examples from `?example` run at once. D171 to D179 are in effect.
+
+Set aside: the other options of section 9 of the spec.
