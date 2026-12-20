@@ -1,7 +1,7 @@
 # Plan: ECMact for Claude Code, the plugin
 
 - Version: 1.1 (2026-12-20)
-- State: draft for the owner's approval
+- State: approved by the owner on 20 December 2026 ("Да, approved (Recommended)"); QP1 to QP3 answered, D181
 - Phase: F2. Written on Fable 5.2 (`claude-fable-5-2`) by the subagent `sdd-architect` of the F2 session for #283. No code is written in this phase
 - Specification: [2026-12-20-claude-plugin-spec.md](2026-12-20-claude-plugin-spec.md), version 1.1, approved by the owner on 20 December 2026 (D169)
 - Tracker: GitHub Issues. The epic is [#283](https://github.com/eternalvision/ecmact/issues/283) in `eternalvision/ecmact`. The stories of the plugin go to `eternalvision/ecmact-claude`, which does not exist yet. Nothing is created before the owner's "create" (section 7)
@@ -37,7 +37,7 @@ release of ecmact with llm/ (the owner) ──► the plugin pins a version inst
 - The order inside P3 is US4, US7, US5, US6: the skill names the tools of the server, and the command skills quote the skill.
 - US9 ends the epic: its last task is the review of the whole epic in both repositories and the handoffs.
 - Reviews by `sdd-reviewer` (Opus): one of the whole epic in US9; one right after US7, because the server reads files of the user's project; one inside US4 after the sync workflow, because it writes fetched files into the repository. This plan is read by `sdd-reviewer` before the owner approves it.
-- Merges: until the owner answers QP1 no session merges a story of this epic. `AGENTS.md` lets sessions merge for the widget set epic #240 only, and the plugin repository has no rule file yet.
+- Merges (QP1, D181): a session merges the pull request of every story into `main` of its repository once CI is green and the review the story requires is done with its "Agree" findings fixed. US4 writes the same autonomy lines into the `AGENTS.md` of the plugin repository; the line for `ecmact` is added to its `AGENTS.md` by the owner or with his direct word.
 
 ## 2. Common rules for every story
 
@@ -313,7 +313,7 @@ Two stories S, four M, four L. The dependencies on #285, and of US8 on US4, are 
 
 ## 8. To decide
 
-Q1 to Q6 of the specification are answered (D169). Planning leaves three questions to the owner. The F2 session writes the answers into `docs/decisions.md`.
+Q1 to Q6 of the specification are answered (D169). Planning left three questions to the owner. He answered them on 20 December 2026 with the recommendations, (a) each, recorded in D181: QP1 "Сессии в обоих (Recommended)", QP2 "Sonnet 5.5 (Recommended)", QP3 "По замеру (Recommended)"; a run over the ceiling of QP3 is a question to him. The options below stay as the record of what was set aside.
 
 ### QP1. Who pushes and merges in this epic, in both repositories?
 

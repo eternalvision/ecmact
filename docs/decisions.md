@@ -530,7 +530,6 @@ The owner's answer, relayed by the coordinating session: "Все (a), approved (
 - Q6: `since` lives in a JSDoc tag `@since` on every export added after 3.0, in `src`, checked against the "Available in" sentences of `content/api.ts`.
 
 Set aside: the options (b) to (d) of section 9 of the specification. Next: the plan (F2) in a new session; the repository `eternalvision/ecmact-claude` and the issues of F3 wait for the owner.
-||||||| parent of 2675164 (docs: specify the playground at play.ecmact.dev)
 
 ## D170 (2026-12-20) The scope of the playground at `play.ecmact.dev`
 
@@ -599,3 +598,13 @@ The owner's answers, relayed by the coordinating session: Q7 "Да, allow-forms 
 So: Q1 "песочница" is the Russian name of the playground, the three descriptions of widgets name the attribute by its code and the two guides say "изоляция" for the security sense; Q2 an example is its source plus `import { mount } from 'ecmact';` and `mount('#app', create());`; Q3 runs on `Ctrl/⌘ + Enter` and Run, "run as I type" is a switch, off by default, no loop guard; Q4 the playground runs the build of its own commit and shows version and commit, the export names `^<version>` of `package.json`; Q5 the shell is English and Russian, chosen by `?lang`, then the browser, then English; Q6 Monaco on every screen; Q7 `sandbox="allow-scripts allow-forms"`; Q8 `packages/playground` has its own browser project with a closed list, run in Chromium, Firefox and WebKit by `browsers.yml` against a local server that applies `_headers`, an exception to D145 and D158 and to the rule that a new browser-only area needs the owner (`AGENTS.md` carries the line); Q9 `@stackblitz/sdk` is a dependency of the playground; Q10 code from `#code` waits for a click, examples from `?example` run at once. D171 to D179 are in effect.
 
 Set aside: the other options of section 9 of the spec.
+
+## D181 (2026-12-20) The owner approves the plugin plan 1.1 and answers QP1 to QP3
+
+The owner's answers, relayed by the coordinating session: QP1 "Сессии в обоих (Recommended)"; QP2 "Sonnet 5.5 (Recommended)"; QP3 "По замеру (Recommended)"; the plan "Да, approved (Recommended)". `docs/plans/2026-12-20-claude-plugin-plan.md` 1.1 is approved, PL1 to PL27 are in effect, and the pre-release rule of US7 AC-09 (an installed `3.2.0-beta.1` counts as 3.2.0) stays as the plan says.
+
+- QP1: in both repositories a session pushes, and merges the pull request of a story of the epic #283 into `main` once CI is green and the review the story requires is done with its "Agree" findings fixed, as for #240. US4 writes the same autonomy lines into the `AGENTS.md` of `ecmact-claude`.
+- QP2: the eval pins `claude-sonnet-5-5`.
+- QP3: one measuring run first; the ceiling of a full run is its cost times sixty plus half, recorded with the measurement. A run that would go over it is a question to the owner.
+
+Set aside: the other options of section 8 of the plan. Next: F3; the issues, the milestone, the label and the repository `eternalvision/ecmact-claude` wait for the owner's "create".
