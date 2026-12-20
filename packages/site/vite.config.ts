@@ -5,11 +5,16 @@ import { defineConfig } from 'vitest/config';
 
 const library = fileURLToPath(new URL('../../src/index.ts', import.meta.url));
 const widgetsConfig = fileURLToPath(new URL('./vite.widgets.config.ts', import.meta.url));
+const widgetFonts = fileURLToPath(new URL('./widget-public/fonts/', import.meta.url));
 
 /**
  * Keeps the widgets bundle that the host pages in `public/hosts` load, `embed/ecmact-widgets.js`, in step with the
  * site: every production build also builds it, so a plain `vite build` cannot ship a site without it, and the dev
  * server answers that address with a script that loads the widgets from source, so the gallery works while developing.
+ * The dev server also answers the font addresses `.../embed/fonts/<file>` from `widget-public/fonts/` (PL6): the
+ * stylesheet of the site names a face with a url relative to the built stylesheet, `../embed/fonts/<file>`, which a
+ * build leaves as written and which then reaches `<base>embed/fonts/` beside the script, and which the dev server
+ * resolves against the page, so it answers any path that ends in `embed/fonts/<file>`.
  *
  * @returns The plugin.
  */
@@ -25,6 +30,20 @@ const widgetsBundle = (): Plugin => {
       server.middlewares.use(`${base}embed/ecmact-widgets.js`, (_request, response) => {
         response.setHeader('Content-Type', 'text/javascript');
         response.end(`import('${base}src/widgets/bundle.ts');`);
+      });
+      server.middlewares.use(async (request, response, next) => {
+        const file = /\/embed\/fonts\/([\w-]+\.(?:woff2|txt))$/.exec(
+          new URL(request.url ?? '/', 'http://localhost').pathname,
+        )?.[1];
+        if (file === undefined) return next();
+        try {
+          const body = await readFile(`${widgetFonts}${file}`);
+          response.setHeader('Content-Type', file.endsWith('.woff2') ? 'font/woff2' : 'text/plain');
+          response.end(body);
+        } catch {
+          response.statusCode = 404;
+          response.end();
+        }
       });
     },
     closeBundle: async () => {
