@@ -61,10 +61,10 @@ for (const [name, file] of boards) {
       entry.pictures.push(picture);
       entry.notes.push(`${picture}: ${part.tag}.${part.cls} "${part.text}"`);
     }
-    entry.ok = true;
+    entry.ok = failed.length === 0;
     if (failed.length)
       entry.notes.push(
-        `${failed.length} requests failed (fonts?): ${[...new Set(failed.map((u) => new URL(u).host))].join(', ')}`,
+        `${failed.length} request failed: ${[...new Set(failed.map((u) => (u.startsWith('file:') ? u.slice(u.lastIndexOf('/') + 1) : new URL(u).host)))].join(', ')}; the pictures are partial (AC-07)`,
       );
   } catch (error) {
     entry.notes.push(`not captured: ${error.message}`);

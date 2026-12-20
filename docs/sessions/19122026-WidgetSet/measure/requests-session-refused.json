@@ -1,31 +1,52 @@
 {
   "script": "requests",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "144fb5b",
-  "at": "2026-12-20T11:18:00.824Z",
+  "commit": "543de83",
+  "at": "2026-12-20T11:39:32.101Z",
   "target": "session",
   "refuse": true,
+  "scroll": true,
   "engines": {
     "chromium": {
       "/session.html": {
         "before": {
           "total": 41,
           "byOrigin": {
-            "http://localhost:64635": 41
+            "http://localhost:51762": 41
           },
           "fonts": 39,
           "fontsAskedTwice": []
         },
         "after": {
-          "total": 41,
+          "total": 44,
           "byOrigin": {
-            "http://localhost:64635": 41
+            "http://localhost:51762": 41,
+            "https://api.exchange.coinbase.com": 1,
+            "https://public.api.bsky.app": 1,
+            "https://spotify-widget.eternalvision.cc": 1
           },
           "fonts": 39,
           "fontsAskedTwice": []
         },
-        "left": [],
-        "failures": []
+        "left": [
+          {
+            "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=900",
+            "outcome": "refused"
+          },
+          {
+            "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=esa.int&limit=10&filter=posts_with_media",
+            "outcome": "refused"
+          },
+          {
+            "url": "https://spotify-widget.eternalvision.cc/embed",
+            "outcome": "refused"
+          }
+        ],
+        "failures": [
+          "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=900",
+          "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=esa.int&limit=10&filter=posts_with_media",
+          "https://spotify-widget.eternalvision.cc/embed"
+        ]
       }
     },
     "firefox": {
@@ -33,21 +54,41 @@
         "before": {
           "total": 41,
           "byOrigin": {
-            "http://localhost:64635": 41
+            "http://localhost:51762": 41
           },
           "fonts": 39,
           "fontsAskedTwice": []
         },
         "after": {
-          "total": 41,
+          "total": 44,
           "byOrigin": {
-            "http://localhost:64635": 41
+            "http://localhost:51762": 41,
+            "https://api.exchange.coinbase.com": 1,
+            "https://public.api.bsky.app": 1,
+            "https://spotify-widget.eternalvision.cc": 1
           },
           "fonts": 39,
           "fontsAskedTwice": []
         },
-        "left": [],
-        "failures": []
+        "left": [
+          {
+            "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=900",
+            "outcome": "refused"
+          },
+          {
+            "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=esa.int&limit=10&filter=posts_with_media",
+            "outcome": "refused"
+          },
+          {
+            "url": "https://spotify-widget.eternalvision.cc/embed",
+            "outcome": "refused"
+          }
+        ],
+        "failures": [
+          "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=900",
+          "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=esa.int&limit=10&filter=posts_with_media",
+          "https://spotify-widget.eternalvision.cc/embed"
+        ]
       }
     },
     "webkit": {
@@ -55,21 +96,41 @@
         "before": {
           "total": 41,
           "byOrigin": {
-            "http://localhost:64635": 41
+            "http://localhost:51762": 41
           },
           "fonts": 39,
           "fontsAskedTwice": []
         },
         "after": {
-          "total": 41,
+          "total": 44,
           "byOrigin": {
-            "http://localhost:64635": 41
+            "http://localhost:51762": 41,
+            "https://api.exchange.coinbase.com": 1,
+            "https://public.api.bsky.app": 1,
+            "https://spotify-widget.eternalvision.cc": 1
           },
           "fonts": 39,
           "fontsAskedTwice": []
         },
-        "left": [],
-        "failures": []
+        "left": [
+          {
+            "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=900",
+            "outcome": "refused"
+          },
+          {
+            "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=esa.int&limit=10&filter=posts_with_media",
+            "outcome": "refused"
+          },
+          {
+            "url": "https://spotify-widget.eternalvision.cc/embed",
+            "outcome": "refused"
+          }
+        ],
+        "failures": [
+          "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=900",
+          "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=esa.int&limit=10&filter=posts_with_media",
+          "https://spotify-widget.eternalvision.cc/embed"
+        ]
       }
     }
   }

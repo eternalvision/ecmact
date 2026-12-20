@@ -1,1781 +1,1520 @@
 {
   "script": "clip",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "144fb5b",
-  "at": "2026-12-20T11:15:44.440Z",
+  "commit": "543de83",
+  "at": "2026-12-20T11:31:55.672Z",
   "target": "session",
   "widths": [240, 300, 360],
   "variants": ["plain", "long word", "long sentence", "right to left", "raised spacing"],
   "engines": {
     "chromium": {
-      "240px plain": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "Portfolio",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 4
-        },
-        {
-          "text": "Playlists",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 2
-        },
-        {
-          "text": "Packages",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 9
-        },
-        {
-          "text": "Sample Space Agency",
-          "element": "b",
-          "by": "b",
-          "over": 48
-        }
-      ],
-      "240px long word": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "Pneumonoultramicroscopicsilicovolcanocon",
-          "element": "span",
-          "by": "section.face",
-          "over": 265
-        },
-        {
-          "text": "Portfolio",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 4
-        },
-        {
-          "text": "Playlists",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 2
-        },
-        {
-          "text": "Packages",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 9
-        },
-        {
-          "text": "Sample Space Agency",
-          "element": "b",
-          "by": "b",
-          "over": 48
-        }
-      ],
-      "240px long sentence": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "very long sentence that keeps going well",
-          "element": "span",
-          "by": "section.face",
-          "over": 340
-        },
-        {
-          "text": "Portfolio",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 4
-        },
-        {
-          "text": "Playlists",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 2
-        },
-        {
-          "text": "Packages",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 9
-        },
-        {
-          "text": "Sample Space Agency",
-          "element": "b",
-          "by": "b",
-          "over": 48
-        }
-      ],
-      "240px right to left": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "طويل جدا يستمر إلى ما بعد نهاية أي سطر ي",
-          "element": "span",
-          "by": "section.face",
-          "over": 77
-        },
-        {
-          "text": "Portfolio",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 4
-        },
-        {
-          "text": "Playlists",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 2
-        },
-        {
-          "text": "Packages",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 9
-        },
-        {
-          "text": "Sample Space Agency",
-          "element": "b",
-          "by": "b",
-          "over": 48
-        }
-      ],
-      "240px raised spacing": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "Builds calm, fast interfaces for small t",
-          "element": "p.bio",
-          "by": "section.face",
-          "over": 51
-        },
-        {
-          "text": "Portfolio",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 22
-        },
-        {
-          "text": "Playlists",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 19
-        },
-        {
-          "text": "Packages",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 24
-        },
-        {
-          "text": "Sample Space Agency",
-          "element": "b",
-          "by": "b",
-          "over": 53
-        },
-        {
-          "text": "@sample.space",
-          "element": "span",
-          "by": "span",
-          "over": 8
-        }
-      ],
-      "300px plain": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        }
-      ],
-      "300px long word": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "Pneumonoultramicroscopicsilicovolcanocon",
-          "element": "span",
-          "by": "section.face",
-          "over": 152
-        }
-      ],
-      "300px long sentence": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "very long sentence that keeps going well",
-          "element": "span",
-          "by": "section.face",
-          "over": 152
-        }
-      ],
-      "300px right to left": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        }
-      ],
-      "300px raised spacing": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "Portfolio",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 7
-        },
-        {
-          "text": "Playlists",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 4
-        },
-        {
-          "text": "Packages",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 9
-        }
-      ],
-      "360px plain": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        }
-      ],
-      "360px long word": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "Pneumonoultramicroscopicsilicovolcanocon",
-          "element": "span",
-          "by": "section.face",
-          "over": 152
-        }
-      ],
-      "360px long sentence": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "very long sentence that keeps going well",
-          "element": "span",
-          "by": "section.face",
-          "over": 152
-        }
-      ],
-      "360px right to left": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        }
-      ],
-      "360px raised spacing": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "Packages",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 2
-        }
-      ]
+      "cases": {
+        "240px plain": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "Portfolio",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 4
+          },
+          {
+            "text": "Playlists",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 2
+          },
+          {
+            "text": "Packages",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 9
+          },
+          {
+            "text": "Sample Space Agency",
+            "element": "b",
+            "by": "b",
+            "over": 48
+          }
+        ],
+        "240px long word": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "Pneumonoultramicroscopicsilicovolcanocon",
+            "element": "span",
+            "by": "section.face",
+            "over": 265
+          },
+          {
+            "text": "Portfolio",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 4
+          },
+          {
+            "text": "Playlists",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 2
+          },
+          {
+            "text": "Packages",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 9
+          },
+          {
+            "text": "Sample Space Agency",
+            "element": "b",
+            "by": "b",
+            "over": 48
+          }
+        ],
+        "240px long sentence": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "very long sentence that keeps going well",
+            "element": "span",
+            "by": "section.face",
+            "over": 340
+          },
+          {
+            "text": "Portfolio",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 4
+          },
+          {
+            "text": "Playlists",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 2
+          },
+          {
+            "text": "Packages",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 9
+          },
+          {
+            "text": "Sample Space Agency",
+            "element": "b",
+            "by": "b",
+            "over": 48
+          }
+        ],
+        "240px right to left": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "طويل جدا يستمر إلى ما بعد نهاية أي سطر ي",
+            "element": "span",
+            "by": "section.face",
+            "over": 77
+          },
+          {
+            "text": "Portfolio",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 4
+          },
+          {
+            "text": "Playlists",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 2
+          },
+          {
+            "text": "Packages",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 9
+          },
+          {
+            "text": "Sample Space Agency",
+            "element": "b",
+            "by": "b",
+            "over": 48
+          }
+        ],
+        "240px raised spacing": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "Builds calm, fast interfaces for small t",
+            "element": "p.bio",
+            "by": "section.face",
+            "over": 51
+          },
+          {
+            "text": "Portfolio",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 22
+          },
+          {
+            "text": "Playlists",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 19
+          },
+          {
+            "text": "Packages",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 24
+          },
+          {
+            "text": "Sample Space Agency",
+            "element": "b",
+            "by": "b",
+            "over": 53
+          },
+          {
+            "text": "@sample.space",
+            "element": "span",
+            "by": "span",
+            "over": 8
+          }
+        ],
+        "300px plain": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "300px long word": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "Pneumonoultramicroscopicsilicovolcanocon",
+            "element": "span",
+            "by": "section.face",
+            "over": 152
+          }
+        ],
+        "300px long sentence": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "very long sentence that keeps going well",
+            "element": "span",
+            "by": "section.face",
+            "over": 152
+          }
+        ],
+        "300px right to left": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "300px raised spacing": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "Portfolio",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 7
+          },
+          {
+            "text": "Playlists",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 4
+          },
+          {
+            "text": "Packages",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 9
+          }
+        ],
+        "360px plain": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "360px long word": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "Pneumonoultramicroscopicsilicovolcanocon",
+            "element": "span",
+            "by": "section.face",
+            "over": 152
+          }
+        ],
+        "360px long sentence": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "very long sentence that keeps going well",
+            "element": "span",
+            "by": "section.face",
+            "over": 152
+          }
+        ],
+        "360px right to left": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "360px raised spacing": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "Packages",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 2
+          }
+        ]
+      },
+      "left": []
     },
     "firefox": {
-      "240px plain": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "Portfolio",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 4
-        },
-        {
-          "text": "Playlists",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 2
-        },
-        {
-          "text": "Packages",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 9
-        },
-        {
-          "text": "Sample Space Agency",
-          "element": "b",
-          "by": "b",
-          "over": 48
-        }
-      ],
-      "240px long word": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "Pneumonoultramicroscopicsilicovolcanocon",
-          "element": "span",
-          "by": "section.face",
-          "over": 267
-        },
-        {
-          "text": "Portfolio",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 4
-        },
-        {
-          "text": "Playlists",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 2
-        },
-        {
-          "text": "Packages",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 9
-        },
-        {
-          "text": "Sample Space Agency",
-          "element": "b",
-          "by": "b",
-          "over": 48
-        }
-      ],
-      "240px long sentence": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "very long sentence that keeps going well",
-          "element": "span",
-          "by": "section.face",
-          "over": 342
-        },
-        {
-          "text": "Portfolio",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 4
-        },
-        {
-          "text": "Playlists",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 2
-        },
-        {
-          "text": "Packages",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 9
-        },
-        {
-          "text": "Sample Space Agency",
-          "element": "b",
-          "by": "b",
-          "over": 48
-        }
-      ],
-      "240px right to left": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "طويل جدا يستمر إلى ما بعد نهاية أي سطر ي",
-          "element": "span",
-          "by": "section.face",
-          "over": 41
-        },
-        {
-          "text": "Portfolio",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 4
-        },
-        {
-          "text": "Playlists",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 2
-        },
-        {
-          "text": "Packages",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 9
-        },
-        {
-          "text": "Sample Space Agency",
-          "element": "b",
-          "by": "b",
-          "over": 48
-        }
-      ],
-      "240px raised spacing": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "Builds calm, fast interfaces for small t",
-          "element": "p.bio",
-          "by": "section.face",
-          "over": 51
-        },
-        {
-          "text": "Portfolio",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 22
-        },
-        {
-          "text": "Playlists",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 19
-        },
-        {
-          "text": "Packages",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 24
-        },
-        {
-          "text": "Sample Space Agency",
-          "element": "b",
-          "by": "b",
-          "over": 53
-        },
-        {
-          "text": "@sample.space",
-          "element": "span",
-          "by": "span",
-          "over": 8
-        }
-      ],
-      "300px plain": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        }
-      ],
-      "300px long word": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "Pneumonoultramicroscopicsilicovolcanocon",
-          "element": "span",
-          "by": "section.face",
-          "over": 154
-        }
-      ],
-      "300px long sentence": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "very long sentence that keeps going well",
-          "element": "span",
-          "by": "section.face",
-          "over": 154
-        }
-      ],
-      "300px right to left": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        }
-      ],
-      "300px raised spacing": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "Portfolio",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 7
-        },
-        {
-          "text": "Playlists",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 4
-        },
-        {
-          "text": "Packages",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 9
-        }
-      ],
-      "360px plain": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        }
-      ],
-      "360px long word": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "Pneumonoultramicroscopicsilicovolcanocon",
-          "element": "span",
-          "by": "section.face",
-          "over": 154
-        }
-      ],
-      "360px long sentence": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "very long sentence that keeps going well",
-          "element": "span",
-          "by": "section.face",
-          "over": 154
-        }
-      ],
-      "360px right to left": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        }
-      ],
-      "360px raised spacing": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 21
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "Packages",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 2
-        }
-      ]
+      "cases": {
+        "240px plain": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "Portfolio",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 4
+          },
+          {
+            "text": "Playlists",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 2
+          },
+          {
+            "text": "Packages",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 9
+          },
+          {
+            "text": "Sample Space Agency",
+            "element": "b",
+            "by": "b",
+            "over": 48
+          }
+        ],
+        "240px long word": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "Pneumonoultramicroscopicsilicovolcanocon",
+            "element": "span",
+            "by": "section.face",
+            "over": 267
+          },
+          {
+            "text": "Portfolio",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 4
+          },
+          {
+            "text": "Playlists",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 2
+          },
+          {
+            "text": "Packages",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 9
+          },
+          {
+            "text": "Sample Space Agency",
+            "element": "b",
+            "by": "b",
+            "over": 48
+          }
+        ],
+        "240px long sentence": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "very long sentence that keeps going well",
+            "element": "span",
+            "by": "section.face",
+            "over": 342
+          },
+          {
+            "text": "Portfolio",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 4
+          },
+          {
+            "text": "Playlists",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 2
+          },
+          {
+            "text": "Packages",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 9
+          },
+          {
+            "text": "Sample Space Agency",
+            "element": "b",
+            "by": "b",
+            "over": 48
+          }
+        ],
+        "240px right to left": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "طويل جدا يستمر إلى ما بعد نهاية أي سطر ي",
+            "element": "span",
+            "by": "section.face",
+            "over": 41
+          },
+          {
+            "text": "Portfolio",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 4
+          },
+          {
+            "text": "Playlists",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 2
+          },
+          {
+            "text": "Packages",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 9
+          },
+          {
+            "text": "Sample Space Agency",
+            "element": "b",
+            "by": "b",
+            "over": 48
+          }
+        ],
+        "240px raised spacing": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "Builds calm, fast interfaces for small t",
+            "element": "p.bio",
+            "by": "section.face",
+            "over": 51
+          },
+          {
+            "text": "Portfolio",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 22
+          },
+          {
+            "text": "Playlists",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 19
+          },
+          {
+            "text": "Packages",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 24
+          },
+          {
+            "text": "Sample Space Agency",
+            "element": "b",
+            "by": "b",
+            "over": 53
+          },
+          {
+            "text": "@sample.space",
+            "element": "span",
+            "by": "span",
+            "over": 8
+          }
+        ],
+        "300px plain": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          }
+        ],
+        "300px long word": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "Pneumonoultramicroscopicsilicovolcanocon",
+            "element": "span",
+            "by": "section.face",
+            "over": 154
+          }
+        ],
+        "300px long sentence": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "very long sentence that keeps going well",
+            "element": "span",
+            "by": "section.face",
+            "over": 154
+          }
+        ],
+        "300px right to left": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          }
+        ],
+        "300px raised spacing": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "Portfolio",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 7
+          },
+          {
+            "text": "Playlists",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 4
+          },
+          {
+            "text": "Packages",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 9
+          }
+        ],
+        "360px plain": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          }
+        ],
+        "360px long word": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "Pneumonoultramicroscopicsilicovolcanocon",
+            "element": "span",
+            "by": "section.face",
+            "over": 154
+          }
+        ],
+        "360px long sentence": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "very long sentence that keeps going well",
+            "element": "span",
+            "by": "section.face",
+            "over": 154
+          }
+        ],
+        "360px right to left": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          }
+        ],
+        "360px raised spacing": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 21
+          },
+          {
+            "text": "Packages",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 2
+          }
+        ]
+      },
+      "left": []
     },
     "webkit": {
-      "240px plain": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "Portfolio",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 4
-        },
-        {
-          "text": "Playlists",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 2
-        },
-        {
-          "text": "Packages",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 9
-        },
-        {
-          "text": "Sample Space Agency",
-          "element": "b",
-          "by": "b",
-          "over": 48
-        }
-      ],
-      "240px long word": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "Pneumonoultramicroscopicsilicovolcanocon",
-          "element": "span",
-          "by": "section.face",
-          "over": 266
-        },
-        {
-          "text": "Portfolio",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 4
-        },
-        {
-          "text": "Playlists",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 2
-        },
-        {
-          "text": "Packages",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 9
-        },
-        {
-          "text": "Sample Space Agency",
-          "element": "b",
-          "by": "b",
-          "over": 48
-        }
-      ],
-      "240px long sentence": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "very long sentence that keeps going well",
-          "element": "span",
-          "by": "section.face",
-          "over": 341
-        },
-        {
-          "text": "Portfolio",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 4
-        },
-        {
-          "text": "Playlists",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 2
-        },
-        {
-          "text": "Packages",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 9
-        },
-        {
-          "text": "Sample Space Agency",
-          "element": "b",
-          "by": "b",
-          "over": 48
-        }
-      ],
-      "240px right to left": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "طويل جدا يستمر إلى ما بعد نهاية أي سطر ي",
-          "element": "span",
-          "by": "section.face",
-          "over": 78
-        },
-        {
-          "text": "Portfolio",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 4
-        },
-        {
-          "text": "Playlists",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 2
-        },
-        {
-          "text": "Packages",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 9
-        },
-        {
-          "text": "Sample Space Agency",
-          "element": "b",
-          "by": "b",
-          "over": 48
-        }
-      ],
-      "240px raised spacing": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "Builds calm, fast interfaces for small t",
-          "element": "p.bio",
-          "by": "section.face",
-          "over": 51
-        },
-        {
-          "text": "Portfolio",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 22
-        },
-        {
-          "text": "Playlists",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 19
-        },
-        {
-          "text": "Packages",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 24
-        },
-        {
-          "text": "Sample Space Agency",
-          "element": "b",
-          "by": "b",
-          "over": 53
-        },
-        {
-          "text": "@sample.space",
-          "element": "span",
-          "by": "span",
-          "over": 8
-        }
-      ],
-      "300px plain": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        }
-      ],
-      "300px long word": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "Pneumonoultramicroscopicsilicovolcanocon",
-          "element": "span",
-          "by": "section.face",
-          "over": 154
-        }
-      ],
-      "300px long sentence": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "very long sentence that keeps going well",
-          "element": "span",
-          "by": "section.face",
-          "over": 154
-        }
-      ],
-      "300px right to left": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        }
-      ],
-      "300px raised spacing": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "Portfolio",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 7
-        },
-        {
-          "text": "Playlists",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 4
-        },
-        {
-          "text": "Packages",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 9
-        }
-      ],
-      "360px plain": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        }
-      ],
-      "360px long word": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "Pneumonoultramicroscopicsilicovolcanocon",
-          "element": "span",
-          "by": "section.face",
-          "over": 154
-        }
-      ],
-      "360px long sentence": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "very long sentence that keeps going well",
-          "element": "span",
-          "by": "section.face",
-          "over": 154
-        }
-      ],
-      "360px right to left": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        }
-      ],
-      "360px raised spacing": [
-        {
-          "text": "1",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "8",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "4",
-          "element": "span.d",
-          "by": "span.digits",
-          "over": 20
-        },
-        {
-          "text": "€184.00",
-          "element": "span.sr",
-          "by": "span.sr",
-          "over": 278
-        },
-        {
-          "text": "Packages",
-          "element": "span.name",
-          "by": "span.name",
-          "over": 2
-        }
-      ]
+      "cases": {
+        "240px plain": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "Portfolio",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 4
+          },
+          {
+            "text": "Playlists",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 2
+          },
+          {
+            "text": "Packages",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 9
+          },
+          {
+            "text": "Sample Space Agency",
+            "element": "b",
+            "by": "b",
+            "over": 48
+          }
+        ],
+        "240px long word": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "Pneumonoultramicroscopicsilicovolcanocon",
+            "element": "span",
+            "by": "section.face",
+            "over": 266
+          },
+          {
+            "text": "Portfolio",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 4
+          },
+          {
+            "text": "Playlists",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 2
+          },
+          {
+            "text": "Packages",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 9
+          },
+          {
+            "text": "Sample Space Agency",
+            "element": "b",
+            "by": "b",
+            "over": 48
+          }
+        ],
+        "240px long sentence": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "very long sentence that keeps going well",
+            "element": "span",
+            "by": "section.face",
+            "over": 341
+          },
+          {
+            "text": "Portfolio",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 4
+          },
+          {
+            "text": "Playlists",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 2
+          },
+          {
+            "text": "Packages",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 9
+          },
+          {
+            "text": "Sample Space Agency",
+            "element": "b",
+            "by": "b",
+            "over": 48
+          }
+        ],
+        "240px right to left": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "طويل جدا يستمر إلى ما بعد نهاية أي سطر ي",
+            "element": "span",
+            "by": "section.face",
+            "over": 78
+          },
+          {
+            "text": "Portfolio",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 4
+          },
+          {
+            "text": "Playlists",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 2
+          },
+          {
+            "text": "Packages",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 9
+          },
+          {
+            "text": "Sample Space Agency",
+            "element": "b",
+            "by": "b",
+            "over": 48
+          }
+        ],
+        "240px raised spacing": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "Builds calm, fast interfaces for small t",
+            "element": "p.bio",
+            "by": "section.face",
+            "over": 51
+          },
+          {
+            "text": "Portfolio",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 22
+          },
+          {
+            "text": "Playlists",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 19
+          },
+          {
+            "text": "Packages",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 24
+          },
+          {
+            "text": "Sample Space Agency",
+            "element": "b",
+            "by": "b",
+            "over": 53
+          },
+          {
+            "text": "@sample.space",
+            "element": "span",
+            "by": "span",
+            "over": 8
+          }
+        ],
+        "300px plain": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "300px long word": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "Pneumonoultramicroscopicsilicovolcanocon",
+            "element": "span",
+            "by": "section.face",
+            "over": 154
+          }
+        ],
+        "300px long sentence": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "very long sentence that keeps going well",
+            "element": "span",
+            "by": "section.face",
+            "over": 154
+          }
+        ],
+        "300px right to left": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "300px raised spacing": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "Portfolio",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 7
+          },
+          {
+            "text": "Playlists",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 4
+          },
+          {
+            "text": "Packages",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 9
+          }
+        ],
+        "360px plain": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "360px long word": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "Pneumonoultramicroscopicsilicovolcanocon",
+            "element": "span",
+            "by": "section.face",
+            "over": 154
+          }
+        ],
+        "360px long sentence": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "very long sentence that keeps going well",
+            "element": "span",
+            "by": "section.face",
+            "over": 154
+          }
+        ],
+        "360px right to left": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          }
+        ],
+        "360px raised spacing": [
+          {
+            "text": "1",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "8",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "4",
+            "element": "span.d",
+            "by": "span.digits",
+            "over": 20
+          },
+          {
+            "text": "Packages",
+            "element": "span.name",
+            "by": "span.name",
+            "over": 2
+          }
+        ]
+      },
+      "left": []
     }
   }
 }

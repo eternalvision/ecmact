@@ -76,7 +76,7 @@ export const longValues = {
   rtl: 'نص طويل جدا يستمر إلى ما بعد نهاية أي سطر يمكن أن تحمله البطاقة',
 };
 
-/** The attributes that carry a visible text in the widgets of today and, as a rule, in the set. */
+/** Attributes that may carry a visible text; a script sets those that a widget observes and leaves the others. */
 export const textAttributes = [
   'heading',
   'title',

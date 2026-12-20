@@ -1,17 +1,18 @@
 {
   "script": "requests",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "144fb5b",
-  "at": "2026-12-20T11:08:42.298Z",
+  "commit": "543de83",
+  "at": "2026-12-20T11:37:28.764Z",
   "target": "planted",
   "refuse": false,
+  "scroll": false,
   "engines": {
     "chromium": {
       "/planted.html": {
         "before": {
           "total": 2,
           "byOrigin": {
-            "http://localhost:63681": 1,
+            "http://localhost:51546": 1,
             "https://planted.invalid": 1
           },
           "fonts": 0,
@@ -20,7 +21,7 @@
         "after": {
           "total": 2,
           "byOrigin": {
-            "http://localhost:63681": 1,
+            "http://localhost:51546": 1,
             "https://planted.invalid": 1
           },
           "fonts": 0,
@@ -40,7 +41,7 @@
         "before": {
           "total": 2,
           "byOrigin": {
-            "http://localhost:63681": 1,
+            "http://localhost:51546": 1,
             "https://planted.invalid": 1
           },
           "fonts": 0,
@@ -49,7 +50,7 @@
         "after": {
           "total": 2,
           "byOrigin": {
-            "http://localhost:63681": 1,
+            "http://localhost:51546": 1,
             "https://planted.invalid": 1
           },
           "fonts": 0,
@@ -69,7 +70,7 @@
         "before": {
           "total": 2,
           "byOrigin": {
-            "http://localhost:63681": 1,
+            "http://localhost:51546": 1,
             "https://planted.invalid": 1
           },
           "fonts": 0,
@@ -78,7 +79,7 @@
         "after": {
           "total": 2,
           "byOrigin": {
-            "http://localhost:63681": 1,
+            "http://localhost:51546": 1,
             "https://planted.invalid": 1
           },
           "fonts": 0,

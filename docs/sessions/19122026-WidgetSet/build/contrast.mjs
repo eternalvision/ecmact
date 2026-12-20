@@ -13,14 +13,18 @@ import {
   writeRecord,
 } from './lib.mjs';
 import { todayTags } from './lists.mjs';
-import { collectText } from './pageTools.mjs';
+import { collectText, hideText, showText } from './pageTools.mjs';
 
 /*
- * Contrast of every text and of every meaningful part of a control against what is painted behind it, by the
- * transparent-text method of the redesign (ported from `docs/sessions/17122026-SiteRedesign/build/live-contrast.mjs`).
- * For a text the pixels of the box with the text made transparent are the ground; the worst ratio of the text colour
- * against them is the measure, against 4.5:1 (3:1 for large text). For a control with a border the ring of pixels
- * just outside the box is the ground and the limit is 3:1.
+ * Contrast of every text and of every bordered control against what is painted behind it, by the transparent-text
+ * method of the redesign (`live-contrast.mjs` and `closing.mjs` of `docs/sessions/17122026-SiteRedesign/build/`): all
+ * text of the page is made transparent at once, in every shadow root, with the box shadows turned off, and one capture
+ * of the page is the ground. For a text the 20th percentile of the ratios of the text colour, mixed with its alpha
+ * and with the opacity of the element and its ancestors, against the pixels inside its line boxes is the measure,
+ * against 4.5:1 (3:1 for large text). A text with a transparent fill (a gradient or a clip) is listed apart, not
+ * scored. For a control with a border the worst ratio of the border, mixed with its alpha, against the ring of pixels
+ * just outside the box is the measure, against 3:1. Not measured: the fill of a control that has no border (a
+ * switch track, a filled button), which a story that draws such a control adds when it needs it.
  *
  *   node docs/sessions/19122026-WidgetSet/build/contrast.mjs [--target session|site|planted] [--engines chromium,firefox]
  *
@@ -31,134 +35,102 @@ import { collectText } from './pageTools.mjs';
 const options = args();
 const target = options.target ?? 'session';
 const only = typeof options.engines === 'string' ? options.engines.split(',') : undefined;
-const sitePages = ['/', '/hosts/cafe.html', '/hosts/newsroom.html', '/hosts/travel.html'];
+const sitePages = [
+  '/',
+  '/widgets',
+  '/hosts/cafe.html',
+  '/hosts/newsroom.html',
+  '/hosts/travel.html',
+];
 
 const limitOf = (item) => (item.size >= 24 || (item.size >= 18.66 && item.weight >= 700) ? 3 : 4.5);
 
+/** The 20th percentile of a list, so that one stray pixel of an edge does not decide a measure. */
+const lowPercentile = (values) =>
+  [...values].sort((x, y) => x - y)[Math.floor(values.length * 0.2)];
+
 /**
- * Measures one page: every text and every bordered control.
+ * Measures one page: every text and every bordered control. All text is hidden at once in every root, so that the
+ * pixels are the ground, and the boxes are read from one capture of the page (the method of `closing.mjs`).
  *
  * @param {import('playwright').Page} page - The page, loaded and settled.
- * @returns {Promise<{checked: number, failing: object[], worst: object[]}>} The result.
+ * @returns {Promise<{checked: number, failing: object[], worst: object[], transparentFill: object[]}>} The result.
  */
 const measure = async (page) => {
   const items = await page.evaluate(`(${collectText.toString()})()`);
+  await page.evaluate(`(${hideText.toString()})()`);
+  await page.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+  );
+  const shot = PNG.sync.read(await page.screenshot({ fullPage: true }));
+  await page.evaluate(`(${showText.toString()})()`);
+  const dpr = shot.width / (await page.evaluate(() => document.documentElement.scrollWidth));
+  const px = (x, y) => {
+    const i =
+      (Math.min(shot.height - 1, Math.max(0, Math.round(y * dpr))) * shot.width +
+        Math.min(shot.width - 1, Math.max(0, Math.round(x * dpr)))) *
+      4;
+    return [shot.data[i], shot.data[i + 1], shot.data[i + 2]];
+  };
   const results = [];
+  const transparentFill = [];
   for (const item of items) {
-    const locator = page.locator(`[data-m="${item.id}"]`).first();
-    const box = await locator.boundingBox().catch(() => null);
-    if (!box || box.width < 1 || box.height < 1) continue;
-    await locator.scrollIntoViewIfNeeded().catch(() => {});
-    const viewBox = await locator.boundingBox().catch(() => null);
-    if (!viewBox) continue;
-    // `clip` of a full-page capture is in document coordinates, so the scroll offset is added to the box.
-    const [sx, sy] = await page.evaluate(() => [window.scrollX, window.scrollY]);
-    const live = {
-      x: viewBox.x + sx,
-      y: viewBox.y + sy,
-      width: viewBox.width,
-      height: viewBox.height,
-    };
-    if (item.text) {
+    const name = `${item.tag}${item.cls ? '.' + item.cls.split(' ')[0] : ''}`;
+    if (item.text && item.transparentFill) {
+      transparentFill.push({ widget: item.widget, element: name, text: item.text });
+    } else if (item.text && item.lines.length) {
       const fg = item.color;
-      await locator.evaluate((e) => {
-        e.dataset.keep = e.style.cssText;
-        e.style.setProperty('color', 'transparent', 'important');
-        e.style.setProperty('text-shadow', 'none', 'important');
-        e.style.setProperty('-webkit-text-fill-color', 'transparent', 'important');
-        e.style.setProperty('transition', 'none', 'important');
-        e.querySelectorAll('*').forEach((c) => {
-          c.style.setProperty('color', 'transparent', 'important');
-          c.style.setProperty('-webkit-text-fill-color', 'transparent', 'important');
-          c.style.setProperty('transition', 'none', 'important');
-        });
-      });
-      await page.evaluate(
-        () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
-      );
-      // The ground is read inside the line boxes of the text only: the corners of a rounded box show the page behind it.
-      const lines = await locator.evaluate((e) => {
-        const rects = [];
-        for (const node of e.childNodes) {
-          if (node.nodeType !== 3 || !node.textContent.trim()) continue;
-          const range = document.createRange();
-          range.selectNodeContents(node);
-          for (const r of range.getClientRects()) rects.push([r.left, r.top, r.right, r.bottom]);
-        }
-        return rects;
-      });
-      const area = lines.length
-        ? {
-            x: Math.max(0, Math.min(...lines.map((r) => r[0])) + sx),
-            y: Math.max(0, Math.min(...lines.map((r) => r[1])) + sy),
-            width: Math.max(
-              1,
-              Math.max(...lines.map((r) => r[2])) - Math.min(...lines.map((r) => r[0])),
-            ),
-            height: Math.max(
-              1,
-              Math.max(...lines.map((r) => r[3])) - Math.min(...lines.map((r) => r[1])),
-            ),
+      const alpha = fg[3] * item.opacity;
+      const ratios = [];
+      for (const [x, y, w, h] of item.lines)
+        for (let yy = y; yy < y + h; yy += Math.max(1, 1 / dpr))
+          for (let xx = x; xx < x + w; xx += Math.max(1, 1 / dpr)) {
+            const ground = px(xx, yy);
+            ratios.push(
+              ratio(
+                [0, 1, 2].map((i) => fg[i] * alpha + ground[i] * (1 - alpha)),
+                ground,
+              ),
+            );
           }
-        : live;
-      const shot = PNG.sync.read(await page.screenshot({ fullPage: true, clip: area }));
-      await locator.evaluate((e) => {
-        e.style.cssText = e.dataset.keep ?? '';
-        e.querySelectorAll('*').forEach((c) => {
-          c.style.removeProperty('color');
-          c.style.removeProperty('-webkit-text-fill-color');
-          c.style.removeProperty('transition');
+      if (ratios.length)
+        results.push({
+          kind: 'text',
+          widget: item.widget,
+          element: name,
+          text: item.text,
+          ratio: Math.round(lowPercentile(ratios) * 100) / 100,
+          limit: limitOf(item),
+          opacity: Math.round(item.opacity * 100) / 100,
         });
-      });
-      let worst = Infinity;
-      for (let p = 0; p < shot.data.length; p += 4) {
-        const alpha = fg[3];
-        const px = [shot.data[p], shot.data[p + 1], shot.data[p + 2]];
-        const mixed = [0, 1, 2].map((i) => fg[i] * alpha + px[i] * (1 - alpha));
-        worst = Math.min(worst, ratio(mixed, px));
-      }
+    }
+    if (item.control && item.border && item.border[3] > 0) {
+      const [x, y, w, h] = item.box;
+      const ring = [];
+      for (let xx = x - 3; xx <= x + w + 3; xx += 1)
+        for (const yy of [y - 3, y + h + 3]) ring.push(px(xx, yy));
+      for (let yy = y - 3; yy <= y + h + 3; yy += 1)
+        for (const xx of [x - 3, x + w + 3]) ring.push(px(xx, yy));
+      const bc = item.border;
+      const worst = Math.min(
+        ...ring.map((ground) =>
+          ratio(
+            [0, 1, 2].map(
+              (i) => bc[i] * bc[3] * item.opacity + ground[i] * (1 - bc[3] * item.opacity),
+            ),
+            ground,
+          ),
+        ),
+      );
       results.push({
-        kind: 'text',
+        kind: 'control border',
         widget: item.widget,
-        element: `${item.tag}${item.cls ? '.' + item.cls.split(' ')[0] : ''}`,
+        element: name,
         text: item.text,
         ratio: Math.round(worst * 100) / 100,
-        limit: limitOf(item),
+        limit: 3,
+        opacity: Math.round(item.opacity * 100) / 100,
       });
-    }
-    if (item.control && item.border) {
-      const bc = item.border;
-      if (bc[3] > 0) {
-        const pad = 3;
-        const clip = {
-          x: Math.max(0, live.x - pad),
-          y: Math.max(0, live.y - pad),
-          width: live.width + 2 * pad,
-          height: live.height + 2 * pad,
-        };
-        const shot = PNG.sync.read(await page.screenshot({ fullPage: true, clip }));
-        let worst = Infinity;
-        const ox = live.x - clip.x;
-        const oy = live.y - clip.y;
-        for (let y = 0; y < shot.height; y++) {
-          for (let x = 0; x < shot.width; x++) {
-            const outside =
-              x < ox - 1 || x > ox + live.width + 1 || y < oy - 1 || y > oy + live.height + 1;
-            if (!outside) continue;
-            const p = (y * shot.width + x) * 4;
-            worst = Math.min(worst, ratio(bc, [shot.data[p], shot.data[p + 1], shot.data[p + 2]]));
-          }
-        }
-        if (worst !== Infinity)
-          results.push({
-            kind: 'control border',
-            widget: item.widget,
-            element: `${item.tag}${item.cls ? '.' + item.cls.split(' ')[0] : ''}`,
-            text: item.text,
-            ratio: Math.round(worst * 100) / 100,
-            limit: 3,
-          });
-      }
     }
   }
   const failing = results.filter((r) => r.ratio < r.limit);
@@ -166,6 +138,7 @@ const measure = async (page) => {
     checked: results.length,
     failing,
     worst: [...results].sort((a, b) => a.ratio / a.limit - b.ratio / b.limit).slice(0, 8),
+    transparentFill,
   };
 };
 

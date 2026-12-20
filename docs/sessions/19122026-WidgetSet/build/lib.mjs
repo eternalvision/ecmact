@@ -363,7 +363,12 @@ export const skeleton = async ({ script, story, measures }) => {
       const response = await page.goto(`${server.origin}${base}/`);
       const title = await page.title();
       await context.close();
-      return { opened: response?.status() === 200, title, requests: log.requests.length };
+      return {
+        opened: response?.status() === 200,
+        title,
+        requests: log.requests.length,
+        left: log.requests.filter((r) => !r.local && r.outcome === 'refused').map((r) => r.url),
+      };
     });
     const record = {
       ...(await stamp(script)),

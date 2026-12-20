@@ -13,7 +13,7 @@ import { dist, gz, repo, siteRoot, stamp, writeRecord } from './lib.mjs';
  * The share is measured two ways, and the record names both: (1) the gzip of the text alone (the strings of the
  * namespace joined, per language), and (2) the difference of two gzips of the built script, with and without the
  * strings of the namespace blanked out where they appear in it. (2) counts only the strings that were found in the script as
- * written (the bundler splits or escapes some), so it is a lower bound of the share; US6.2 measures the real saving
+ * written (the bundler splits or escapes some), so it is an approximation, not a bound (a string that occurs elsewhere in the script is blanked there too, a string the bundler split is missed); US6.2 measures the real saving
  * with a second build.
  */
 const size = execSync('npm run size', { cwd: repo, encoding: 'utf8' });
@@ -87,7 +87,7 @@ const record = {
   },
   widgetsNamespace: share,
   method:
-    'text alone: gzip of the strings of messages.<locale>.widgets joined; difference: gzip(script) minus gzip(script with those strings blanked), so a lower bound: strings that the bundler split or escaped differently are not found',
+    'text alone: gzip of the strings of messages.<locale>.widgets joined; difference: gzip(script) minus gzip(script with those strings blanked), so an approximation: strings that the bundler split or escaped differently are not found, and a string that occurs elsewhere is blanked there too',
 };
 console.log(await writeRecord('baseline', record));
 console.log(size);

@@ -64,7 +64,7 @@ const measure = async (origin, paths, browser) => {
       before,
       after,
       left: left.map((r) => ({ url: r.url, outcome: r.outcome })),
-      failures: left.filter((r) => r.outcome === 'refused' && !refuse).map((r) => r.url),
+      failures: left.filter((r) => r.outcome === 'refused').map((r) => r.url),
     };
     await context.close();
   }
@@ -87,7 +87,13 @@ if (target === 'planted') {
 }
 try {
   const engines = await eachEngine((name, browser) => measure(server.origin, paths, browser), only);
-  const record = { ...(await stamp('requests')), target, refuse, engines };
+  const record = {
+    ...(await stamp('requests')),
+    target,
+    refuse,
+    scroll: options.scroll === true,
+    engines,
+  };
   console.log(await writeRecord(`requests-${target}${refuse ? '-refused' : ''}`, record));
   for (const [name, byPath] of Object.entries(engines))
     for (const [path, r] of Object.entries(byPath))

@@ -29,6 +29,14 @@
     <p class="pair">Grey text on white, under the limit.</p>
     <!-- a text cut by its box -->
     <div class="box">A sentence that is far longer than the box that holds it</div>
+    <!-- the same two inside an open shadow root, where the widgets live -->
+    <div id="host"></div>
+    <script>
+      var root = document.getElementById('host').attachShadow({ mode: 'open' });
+      root.innerHTML =
+        '<p style="color:#999999;background:#ffffff;margin:0">Grey text in a shadow root.</p>' +
+        '<div style="width:120px;height:24px;overflow:hidden;white-space:nowrap;background:#eeeeee;color:#111111">A sentence far longer than the box that holds it</div>';
+    </script>
     <!-- a request to another origin -->
     <script>
       fetch('https://planted.invalid/leak').catch(function () {});

@@ -3,7 +3,12 @@
  * shadow roots, as a reader of the page would see them.
  */
 
-/** Marks every visible element that has text of its own, and returns what the script needs to measure it. */
+/**
+ * Lists every visible element that has text of its own, or is a bordered control, with what the script needs to
+ * measure it: the colour as rgba, the opacity of the element and of every ancestor together, whether the fill of
+ * the text is transparent (a gradient or a clip, listed apart), and the line boxes of the text in document
+ * coordinates. Shadow roots are walked, so the widgets are seen as a reader of the page sees them.
+ */
 export const collectText = () => {
   const out = [];
   let n = 0;
@@ -19,48 +24,91 @@ export const collectText = () => {
     const [r, gr, b, a] = g.getImageData(0, 0, 1, 1).data;
     return [r, gr, b, a / 255];
   };
+  const parentOf = (el) =>
+    el.parentElement ??
+    (el.getRootNode() instanceof window.ShadowRoot ? el.getRootNode().host : null);
+  const effective = (el) => {
+    let o = 1;
+    for (let a = el; a; a = parentOf(a)) o *= Number(getComputedStyle(a).opacity);
+    return o;
+  };
   const walk = (root, host) => {
     for (const el of root.querySelectorAll('*')) {
       if (el.shadowRoot) walk(el.shadowRoot, el);
       if (['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'OPTION'].includes(el.tagName)) continue;
-      const own = [...el.childNodes]
-        .filter((c) => c.nodeType === 3 && c.textContent.trim())
-        .map((c) => c.textContent.trim())
-        .join(' ');
       const cs = getComputedStyle(el);
       const r = el.getBoundingClientRect();
+      const nodes = [...el.childNodes].filter((c) => c.nodeType === 3 && c.textContent.trim());
+      const own = nodes.map((c) => c.textContent.trim()).join(' ');
       const hidden =
-        cs.visibility === 'hidden' ||
-        cs.display === 'none' ||
-        r.width < 1 ||
-        r.height < 1 ||
-        Number(cs.opacity) === 0;
+        cs.visibility === 'hidden' || cs.display === 'none' || r.width < 1 || r.height < 1;
       const control = el.matches(
         'button, a[href], input, select, textarea, [role="button"], [role="switch"], [role="tab"], [role="slider"], [role="radio"], [role="checkbox"]',
       );
       const bw = parseFloat(cs.borderTopWidth) || 0;
-      const border = bw > 0 && cs.borderTopStyle !== 'none' ? cs.borderTopColor : null;
+      const border = bw > 0 && cs.borderTopStyle !== 'none' ? rgba(cs.borderTopColor) : null;
       if (hidden || (!own && !(control && border))) continue;
+      const lines = [];
+      for (const node of nodes) {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        for (const q of range.getClientRects())
+          lines.push([q.left + window.scrollX, q.top + window.scrollY, q.width, q.height]);
+      }
+      const fill = rgba(cs.webkitTextFillColor || cs.color);
+      const clipped = cs.backgroundClip === 'text' || cs.webkitBackgroundClip === 'text';
       el.setAttribute('data-m', String(n));
-      let owner = host ?? el;
-      while (owner.getRootNode() instanceof window.ShadowRoot) owner = owner.getRootNode().host;
       out.push({
         id: n++,
         tag: el.tagName.toLowerCase(),
         cls: String(el.className || '').slice(0, 40),
-        widget: (host ?? el).localName,
+        widget: host ? host.localName : 'page',
         text: own.slice(0, 40),
         color: rgba(cs.color),
+        opacity: effective(el),
+        transparentFill: fill[3] === 0 || clipped,
         size: parseFloat(cs.fontSize),
         weight: Number(cs.fontWeight) || 400,
         control,
-        border: border ? rgba(border) : null,
-        borderWidth: bw,
+        border,
+        lines,
+        box: [r.left + window.scrollX, r.top + window.scrollY, r.width, r.height],
       });
     }
   };
   walk(document, null);
   return out;
+};
+
+/** Hides every text of the page, in every shadow root, and every box shadow, so that the pixels are the ground. */
+export const hideText = () => {
+  const css =
+    '*,*::before,*::after{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;box-shadow:none!important;transition:none!important;caret-color:transparent!important}';
+  const roots = [document];
+  const walk = (root) => {
+    for (const el of root.querySelectorAll('*')) {
+      if (el.shadowRoot) {
+        roots.push(el.shadowRoot);
+        walk(el.shadowRoot);
+      }
+    }
+  };
+  walk(document);
+  for (const root of roots) {
+    const style = document.createElement('style');
+    style.setAttribute('data-hide', '');
+    style.textContent = css;
+    (root === document ? document.head : root).appendChild(style);
+  }
+};
+
+/** Takes the style of `hideText` away again. */
+export const showText = () => {
+  const walk = (root) => {
+    root.querySelectorAll('style[data-hide]').forEach((s) => s.remove());
+    for (const el of root.querySelectorAll('*')) if (el.shadowRoot) walk(el.shadowRoot);
+  };
+  walk(document);
 };
 
 /** Lists the texts whose box is cut by a clipping ancestor, or that an ellipsis or a line clamp cuts. */
@@ -72,6 +120,9 @@ export const findClipped = () => {
       if (!node.textContent.trim()) continue;
       const el = node.parentElement;
       if (!el || ['SCRIPT', 'STYLE'].includes(el.tagName)) continue;
+      // A visually hidden text (a box of a pixel or two, as `sr-only` makes) is not drawn, so nothing is cut.
+      const own = el.getBoundingClientRect();
+      if (own.width <= 2 || own.height <= 2) continue;
       const cs = getComputedStyle(el);
       if (cs.display === 'none' || cs.visibility === 'hidden') continue;
       const range = document.createRange();

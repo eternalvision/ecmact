@@ -1,110 +1,203 @@
 {
   "script": "contrast",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "144fb5b",
-  "at": "2026-12-20T11:20:32.211Z",
+  "commit": "543de83",
+  "at": "2026-12-20T11:29:51.443Z",
   "target": "planted",
   "limits": "text 4.5:1 (3:1 large), control border 3:1",
   "engines": {
     "chromium": {
       "/planted.html": {
-        "checked": 2,
+        "checked": 4,
         "failing": [
           {
             "kind": "text",
-            "widget": "p",
+            "widget": "page",
             "element": "p.pair",
             "text": "Grey text on white, under the limit.",
             "ratio": 2.85,
-            "limit": 4.5
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "div",
+            "element": "p",
+            "text": "Grey text in a shadow root.",
+            "ratio": 2.85,
+            "limit": 4.5,
+            "opacity": 1
           }
         ],
         "worst": [
           {
             "kind": "text",
-            "widget": "p",
+            "widget": "page",
             "element": "p.pair",
             "text": "Grey text on white, under the limit.",
             "ratio": 2.85,
-            "limit": 4.5
+            "limit": 4.5,
+            "opacity": 1
           },
           {
             "kind": "text",
             "widget": "div",
+            "element": "p",
+            "text": "Grey text in a shadow root.",
+            "ratio": 2.85,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "page",
             "element": "div.box",
             "text": "A sentence that is far longer than the b",
             "ratio": 16.28,
-            "limit": 4.5
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "div",
+            "element": "div",
+            "text": "A sentence far longer than the box that ",
+            "ratio": 16.28,
+            "limit": 4.5,
+            "opacity": 1
           }
-        ]
+        ],
+        "transparentFill": []
       },
       "leaks": ["https://planted.invalid/leak"]
     },
     "firefox": {
       "/planted.html": {
-        "checked": 2,
+        "checked": 4,
         "failing": [
           {
             "kind": "text",
-            "widget": "p",
+            "widget": "page",
             "element": "p.pair",
             "text": "Grey text on white, under the limit.",
             "ratio": 2.85,
-            "limit": 4.5
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "div",
+            "element": "p",
+            "text": "Grey text in a shadow root.",
+            "ratio": 2.85,
+            "limit": 4.5,
+            "opacity": 1
           }
         ],
         "worst": [
           {
             "kind": "text",
-            "widget": "p",
+            "widget": "page",
             "element": "p.pair",
             "text": "Grey text on white, under the limit.",
             "ratio": 2.85,
-            "limit": 4.5
+            "limit": 4.5,
+            "opacity": 1
           },
           {
             "kind": "text",
             "widget": "div",
+            "element": "p",
+            "text": "Grey text in a shadow root.",
+            "ratio": 2.85,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "page",
             "element": "div.box",
             "text": "A sentence that is far longer than the b",
             "ratio": 16.28,
-            "limit": 4.5
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "div",
+            "element": "div",
+            "text": "A sentence far longer than the box that ",
+            "ratio": 16.28,
+            "limit": 4.5,
+            "opacity": 1
           }
-        ]
+        ],
+        "transparentFill": []
       },
       "leaks": ["https://planted.invalid/leak"]
     },
     "webkit": {
       "/planted.html": {
-        "checked": 2,
+        "checked": 4,
         "failing": [
           {
             "kind": "text",
-            "widget": "p",
+            "widget": "page",
             "element": "p.pair",
             "text": "Grey text on white, under the limit.",
             "ratio": 2.85,
-            "limit": 4.5
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "div",
+            "element": "p",
+            "text": "Grey text in a shadow root.",
+            "ratio": 2.85,
+            "limit": 4.5,
+            "opacity": 1
           }
         ],
         "worst": [
           {
             "kind": "text",
-            "widget": "p",
+            "widget": "page",
             "element": "p.pair",
             "text": "Grey text on white, under the limit.",
             "ratio": 2.85,
-            "limit": 4.5
+            "limit": 4.5,
+            "opacity": 1
           },
           {
             "kind": "text",
             "widget": "div",
+            "element": "p",
+            "text": "Grey text in a shadow root.",
+            "ratio": 2.85,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "page",
             "element": "div.box",
             "text": "A sentence that is far longer than the b",
             "ratio": 16.28,
-            "limit": 4.5
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "div",
+            "element": "div",
+            "text": "A sentence far longer than the box that ",
+            "ratio": 16.28,
+            "limit": 4.5,
+            "opacity": 1
           }
-        ]
+        ],
+        "transparentFill": []
       },
       "leaks": ["https://planted.invalid/leak"]
     }
