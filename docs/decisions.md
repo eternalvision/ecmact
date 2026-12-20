@@ -270,3 +270,208 @@ The owner chose the "signal fan" from the design study `docs/sessions/19122026-W
 - (c) The favicon and the app icon are a bronze `#745f44` tile with a corner radius of 28% and the mark in cream `#fff8ee`, the same in both browser themes, replacing the colour switch of `favicon.svg`. The mark is drawn at a scale of 0.62 and centred on its own edges. The edge of the tile is about 2.1:1 on the dark tab of Chrome (`#35363a`); this is accepted, because the cream mark on the tile carries the contrast (above 3:1, tested).
 - (d) The ring is stroked by the size of the mark, as the study's table does: 3.5 in the large lockups, 4.5 in the starter (30 px), 5 in the header (24 px), 6 in the tile (16 px and up).
 - (e) Exception to M06 of D103 and of the redesign specification: the three nodes of the header logo pulse in turn (opacity 0.35 to 1, 2.4 s, delays 0, 0.3 s, 0.6 s) while the logo is hovered (only where the pointer hovers) or focused, and never under `prefers-reduced-motion: reduce`. "The mark of G03 aside" in M06 means the bronze marker of the table of contents, not the logo, so this is an explicit exception. The calm-view scan in `tests/pages/notFound.test.ts` cuts out only these media blocks, and `tests/lib/brand.test.ts` holds that they are the only rules that animate a node.
+
+## D131 (2026-12-20) The twenty-eight widgets replace the twenty-two of today
+
+The twenty-eight widgets of the study replace the twenty-two of today, as the epic says. The old files and the public host pages are removed in the switch (Q1).
+
+Alternatives set aside: Both sets in one bundle: 52.65 kB gzip today plus a second set breaks the 80 kB of D115, and the page would show two unrelated looks. A second bundle and an archive page: two things to keep alive for widgets the owner called an idea only.
+
+## D132 (2026-12-20) The gallery runs the widgets on the page itself, from one public script
+
+The gallery runs the widgets on the page itself, in four fans and two scene sections, with no frame. A page that shows running widgets (`/widgets`, and the page of the code deck) loads the public script `embed/ecmact-widgets.js` with one script element, as a host page does, when its route is entered. The home page still loads neither the script nor a widget.
+
+Alternatives set aside: A frame per card: twenty-eight documents, and a card cannot lift out of a frame. Importing the widget modules into the app: no font is registered for a module, and the app chunk of every route grows.
+
+## D133 (2026-12-20) The stage of the gallery is paper in both themes
+
+The stage of the gallery is the paper of the study in both themes, drawn with tokens of its own (`--paper` and its inks) that do not change with the theme. The header and the footer follow the theme. Decided by Q5 and judged on a capture of the dark theme in phase 0.
+
+Alternatives set aside: A dark stage in the dark theme: the study draws no such state, and the shadows of the cards are drawn against paper.
+
+## D134 (2026-12-20) The look of a widget is a family, and the matrix covers the examples only
+
+The look of a widget is described by its family: `brutal`, `hi-tech`, `organic`, `liquid`, `editorial` or `own`; four, four, four, three, three and ten. The six-axis matrix with its pairwise rule and its caps (D60, D104, V07 of the redesign) no longer covers widgets; it keeps covering the twelve examples. Two widgets of one family share its devices by design; two `own` widgets share neither the background colour nor the main face.
+
+Alternatives set aside: Keeping the matrix: the study breaks it on purpose (four sharp brutal cards against a cap of three across all pieces, six monospace main faces against three), because the owner asked for families.
+
+## D135 (2026-12-20) Twenty-two widgets are cards; the liquid and the editorial six are not
+
+Twenty-two widgets are cards: 260 by 360 CSS pixels by default, holding their layout from 240 to 360 pixels of width and from 360 to 470 of height. The surface, the radius, the padding and the shadow of a card belong to the widget; the tilt, the overlap and the lift belong to the page. The six widgets of the liquid and the editorial family are not cards: they take the width they are given, a liquid widget has no ground of its own, and an editorial widget draws its dark ground unless the page gives it one. The scenes behind them on the gallery (the still orbs, the grain, the display line) belong to the page.
+
+Alternatives set aside: Every widget as a card: glass has nothing to show on a card, and the editorial type needs width. The card drawn by the page: an embedded widget would lose the look the owner approved.
+
+## D136 (2026-12-20) No widget shows a control drawn by the browser
+
+No widget shows a control drawn by the browser. Twelve control patterns cover the set (section 7.4). Each follows one ARIA pattern and works by keyboard. A pointer target is at least 44 by 44 CSS pixels; where the study draws a smaller control, its hit area grows and its drawing stays.
+
+Alternatives set aside: Native controls restyled with `accent-color` and `appearance`: they still read as native in two of three engines. Drawing every control of the study at 44 pixels: several cards would lose their composition.
+
+## D137 (2026-12-20) Four data classes and two public services
+
+Four data classes. Twenty-two widgets take everything from attributes, slots, the clock or the page they are on. Three read data that the host page gives, inline or at a JSON address (`uptime-bar`, `whats-new`, `ask-dock`). Two contact a public service that needs no key (`repo-pulse`: GitHub; `local-price`: Frankfurter). One plays a file that the host page gives (`audio-clip`). The origins stay in `net.ts`. The two services are the owner's answer Q4.
+
+Alternatives set aside: A status service for `uptime-bar`, a changelog service for `whats-new`, a search service for `ask-dock`: none is common to sites, and naming one would invent a dependency. Geolocation or an address lookup for `local-price`: a permission prompt or a third service.
+
+## D138 (2026-12-20) A card says "sample" wherever it shows what reads as a measured fact
+
+A card says "sample" in visible words wherever it shows something that reads as a measured fact: an uptime history, stars and activity, vote counts, unread updates, free slots, a launch date, a notice, a distance. A widget without its data shows the template state of the study, with the bracketed words as drawn. No instance shows an invented review, name, price claim or queue position. `local-price` shows no sample rate: a wrong price is worse than no price.
+
+Alternatives set aside: The rule of the redesign for all (always a sample first): right for a chart, wrong for a price and a review.
+
+## D139 (2026-12-20) The words inside a widget are English and every one has an attribute
+
+The words inside a widget are English by default, and every visible word, and every name that only assistive technology reads, has an attribute, so that a host page can translate its instance (section 7.2). A text that holds a number is written with the placeholder `{n}` and, where the language needs them, with its plural forms, chosen by the plural rule of the language of the page. The three shared state words (sample, unavailable, retry) follow the language of the page as today. The Russian gallery shows the widgets in English, as rule R11 of the contributor guide asks for labels inside a running example.
+
+Alternatives set aside: Russian widgets in the Russian gallery: thirteen of sixteen families have no Cyrillic (section 2.2), so most looks would fall into their system stack. Words fixed in the source: a host page in another language could not finish its translation. A placeholder syntax per widget: one more thing to document twenty-eight times.
+
+## D140 (2026-12-20) Eighteen font families are files of the site, in one folder
+
+Eighteen families are files of the site, in one folder, `widget-public/fonts/`, served beside the script: the sixteen of the study, Forum (the second face behind Italiana, Q12) and Playfair Display (the Russian headline of the deck pages, Q6). Three are there already (Familjen Grotesk, Unbounded, Marcellus); fifteen are fetched once with `scripts/widget-fonts.mjs`, each with its licence, after the list of files and bytes was shown to the owner (Q7); the twenty families that no widget uses any more are removed with the old set. The headline, the text and the labels of the deck pages take Instrument Serif (Playfair Display in Russian), Inter Tight and JetBrains Mono from that same folder, so a face that a page and a widget share is downloaded once.
+
+Alternatives set aside: The deck pages in Geist and Geist Mono: fewer files, but the headline of the study is its serif. A second copy of the shared faces in `public/fonts/`: a visitor of the gallery would download three faces twice. Fonts from another origin: refused by D108.
+
+## D141 (2026-12-20) The code deck is five running widgets with a Live / Code switch
+
+The code deck is five running widgets of the set, each the real element of the gallery script, in a fan of its own at the head of `/examples` (Q2). Under each card the page draws a neutral pill with the Live / Code switch, the same for all five. The Code side is a surface of the page in the size and the place of the card. Its code is cut from the source file of the widget when the site is built, never typed a second time, and is drawn at 12 px or more with the code tokens the site already has (`--code`, `--code-text`, `--tok-*`). Neither the switch nor a source text is in the public script.
+
+Alternatives set aside: A `view` attribute by which every widget shows its own source: the text of the files inside a script limited to 80 kB. The code as the board types it: fifteen lines a card, with helpers that do not exist, drifting at the first change. The Code side on the ground of its card in colours of its own, as the board draws it: five of its pairs are under 4.5:1 (section 2.2), and fifteen colours written by the page break the token rule of the site. New tokens for the deck: the site has code tokens, tested at 4.5:1 in both themes.
+
+## D142 (2026-12-20) A widget reports through events and takes no part in a form
+
+A widget that asks for input reports through events and takes no part in a form of the host page. The library is not changed.
+
+Alternatives set aside: A `formAssociated` option for `defineWidget`: a new API of the library, which belongs to the 3.2 line and to the owner.
+
+## D143 (2026-12-20) `qr-share` draws a real code that a phone scans
+
+`qr-share` draws a real code that a phone scans, made by an encoder written in the site, with no dependency at run time, neither of the library nor of the site. The look is the one of the study: black on white, square finder patterns, the signal fan on a black plate in the middle. That the drawn code scans is a requirement with its own checks (area R), and a look that fails them is corrected. The unit test proves the correction, not the picture: it paints the module matrix itself, takes every module under the plate as unknown, and decodes the result with `jsqr` (Q8). The rendered card with its mark is decoded by `scan.mjs`.
+
+Alternatives set aside: A QR package in the bundle: a new dependency. A drawn pattern that looks like a code, as the mock has it: the card would show a picture of a code. A unit test that renders the card: happy-dom draws nothing, and an image library would be a second new dependency.
+
+## D144 (2026-12-20) Two widgets write to a storage, only under a key the host names
+
+Two widgets write to a storage, and only when the host page names a key: `whats-new` keeps the id of the newest item the visitor has read, `reader-controls` keeps the chosen text size and theme. No other widget stores anything, and no answer of a service is stored.
+
+Alternatives set aside: `poll` and `consent-card` remembering the choice themselves: the host page owns that record, and a consent record is a legal one. Storing with no key: two instances on one site would share a value nobody chose.
+
+## D145 (2026-12-20) The unit tests stay in happy-dom; the engine checks are session scripts
+
+The unit tests of the widgets stay in happy-dom at 100% coverage, as the site's tests are today. What needs an engine (pointer drag, paste, focus, clipboard, layout, contrast, the glass) is checked by scripts of this session in Chromium, Firefox and WebKit (section 7.9). The scripts are not part of the gate or of CI. Whether that is enough is Q15, which the owner has knowingly postponed.
+
+Alternatives set aside: A browser project for the tests of the site: new test infrastructure for the whole package, outside this epic; the closed list of browser tests is a rule of the library.
+
+## D146 (2026-12-20) Stories merge one by one from `main`; the switch is two stories
+
+Stories branch from `main` and merge one by one (D129), by section of the gallery, not by family. The gallery of today stays whole and public until the switch. Before it the new widgets are source and tests only, and their registry rows live in a list of their own that nothing registers, bundles or shows. The switch is two stories: the first merges the reference content and the messages in both languages, unrouted; the second flips the page, the registry and the bundle to the new set and removes the old one. The starter is a line of stories of its own and waits for nothing but the merge of #241.
+
+Alternatives set aside: An epic branch merged once, like `redesign`: it needs the exceptions D129 just ended. Merging widgets into the public bundle as they are built: the page would show half a set and the bundle would pass its limit. One switch story with all the texts in it: too large to review, and the texts can be read before the flip. Stories by family: a fan could not be shown whole until three families were done.
+
+## D147 (2026-12-20) No address disappears without an answer
+
+No address disappears without an answer. `/widgets` and `/embed/ecmact-widgets.js` keep their addresses. The anchor of every old tag, the five of the first gallery included, lands on its successor or on the top of the reference (section 7.7). An old host address shows a short page, in English and Russian, that links to the gallery (W09).
+
+Alternatives set aside: Removing the host pages with no page left: a link from outside would meet the not-found view of the app.
+
+## D148 (2026-12-20) The deck pages stay calm, and so does a page that embeds a widget
+
+The deck pages stay calm, and so does a page that embeds a widget. A card lifts with a transition; nothing on the page moves by itself. The orbs of the liquid scenes do not move at all: they are still, blurred light. The badge of `scroll-badge` turns with the scroll of the page and while the pointer or the focus is on it, and stands still otherwise. Inside any widget, motion that starts by itself ends within five seconds or stops with a control of the widget, and none runs under reduced motion.
+
+Alternatives set aside: The endless drift, spin and glow of the study: the pages are calm by rule (`CONTRIBUTING.md`), `closing.mjs` reports it, and WCAG 2.2.2 asks for a way to stop motion that lasts longer than five seconds. Orbs that drift under the pointer: motion that says nothing, and an exception to the rule that nothing needs. A pause button on the badge: the badge is one link.
+
+## D149 (2026-12-20) The fan of the home page shows the five successors of its cards
+
+The fan of the home page shows the five successors of its cards: `team-clock`, `price-toggle`, `whats-new`, `cart-chip`, `slot-picker`, redrawn from the study and linked to their entries.
+
+Alternatives set aside: Keeping the five drawings: they would link to widgets that no longer exist.
+
+## D150 (2026-12-19) The redesign of the starter of `create-ecmact` is part of this epic
+
+The owner's decision, step 10 of section 2.3 of the specification: "сделай новый пейдж справа с нашим стартер пейджем и перерисуй пожалуйста, но ты именно возьми из того как прямо сейчас выглядит наш стартер", and, to the question whether the starter belongs to this specification: "Да, включить". The redesign of the starter is part of this epic, as the board `docs/sessions/19122026-WidgetSet/canvas/Starter.dc.html` draws it. The starter keeps its words, its tokens (`src/styles.css`) and its fonts (Geist, Geist Mono); its look changes. The welcome page gets the signal fan with the wordmark, a large heading, the links as chips, the three commands as dashed chips, the counter as a bronze card with a big numeral, and behind it a card that shows `src/main.ts`. The widget page shows two widgets with different logic as fanned cards, the log line and the snippet. A release of `create-ecmact` stays the owner's word.
+
+Alternatives he set aside: the starter as it is; the same widget twice on the widget page.
+
+## D151 (2026-12-20) The glass is one shared rule of the liquid family
+
+The glass is one shared rule of the liquid family: the translucent gradient, the blur and the saturation of what is behind, the light border and the inner highlight, written inside `@supports`. Under it lies a tint that is strong enough for the text to keep 4.5:1 over any page, a white one included. A liquid widget has two tones, light text on dark glass (as drawn) and dark text on light glass, chosen by the attribute `tone`. Where the browser has no `backdrop-filter`, and where the visitor asks for less transparency, the surface is an opaque tint with the same layout.
+
+Alternatives set aside: The glass exactly as drawn, with no tint: over a white page the text is 1.05:1 (section 2.2). One tone only: over a light page the glass would have to be nearly black. Letting the widget read the page behind it: a widget cannot see what is under it.
+
+## D152 (2026-12-20) `ask-dock` is a search over an index that the host page gives
+
+`ask-dock` is a search over an index that the host page gives. It asks no service and no assistant, and its words promise none: the gallery instance says "Search the docs", its chips are searches, and an empty result says that nothing was found. A host page that has something to answer questions with sets the attribute `ask`; only then does the dock offer to ask, and Enter on an empty result sends the event `ask` (Q9). The gallery instance searches a curated index that is built with the site: the widgets of the registry, the titles of the guides with their second-level headings, and the titles of the examples. It is a widget on a page, not a search of the site.
+
+Alternatives set aside: The copy of the study ("or ask anything", "press Enter to ask") on the site: there is nothing behind it. An answering service of the site: a new service and its cost. An index of every heading and every paragraph: that is a site search, which nobody asked for and the page would then have to keep true.
+
+## D153 (2026-12-20) The starter is redrawn inside what it has
+
+The starter is redrawn inside what it has: only tokens of `src/styles.css`, no new dependency, no font file, the same words. The counter component draws the numeral and the button from its one signal. The card of `src/main.ts` shows the text of the real file, read by the bundler. The `tailwind` variant gets the same page: its counter is redrawn with utility classes, everything else comes from the base. The logo is the one of D130 and is not specified here. The starter ships no font file (Q13).
+
+Alternatives set aside: A typed copy of `main.ts` on the card, as the board has it: it already differs from the file by one line. A numeral drawn by the page: the count lives inside the counter.
+
+## D154 (2026-12-20) The widget template builds one script, `widgets.js`
+
+The widget template builds one script with both widgets, named `widgets.js`, with the global name `EcmactWidgets` in place of `PriceWidget`. Every place that names the file or the global follows in the same story: the template, its README, `check-template.mjs`, `pages.yml`, the page `embed.html`, three guides in both languages and the inventory test. The site keeps answering the old public address `/widget/price-widget.js` with the same script (Q10). Until a release of `create-ecmact` carries the template, the guides name both files (K12).
+
+Alternatives set aside: Keeping the name `price-widget.js` for a script that holds two widgets: nothing to change, and a name that is no longer true. Keeping the global `PriceWidget`: the same untrue name once more. Two scripts, one a widget: two builds and two script tags where the board shows one. Renaming with nothing left at the old address: a page outside that loads it would break.
+
+## D155 (2026-12-20) The editorial family gets a Cyrillic face behind each of its two
+
+The editorial family is set in Italiana and Syne, as drawn, where the text is Latin. Both lack Cyrillic, and an editorial widget is mostly text that the host page writes, so each face has a second face with Cyrillic behind it in the stack of the widget: Forum behind Italiana, Unbounded behind Syne (Q12), confirmed on a capture before a file is committed.
+
+Alternatives set aside: No second face: a Russian line would fall into the system serif of the visitor. Another pair for all text: it changes the look the owner took from his reference.
+
+## D156 (2026-12-20) The page, not the widget, links a widget to its reference entry
+
+The page, not the widget, links a widget to its entry in the reference: under every card of a fan, and beside every widget of a scene, the page draws the name of the tag as a link. A widget has no attribute for such a link, and an embedded widget links nowhere. A card is not a Tab stop of its own: a card with no control is reached through its name link.
+
+Alternatives set aside: The label inside the card as the link: the label belongs to the widget, and an embedded widget would carry a link to this site. A `href` attribute on every widget: twenty-eight attributes for one page. The card itself as a Tab stop: a stop that does nothing.
+
+## D157 (2026-12-20) The owner's answers Q1 to Q14 on the widget set
+
+On 19 December 2026 the owner commented on the design study in fifteen steps (section 2.3 of the specification, `docs/plans/2026-12-19-widget-set-spec.md`): all widgets and code examples get a 2026 look; every widget in its own style on fanned cards; more variety with brutal, hi-tech and organic cards; practical and unique widgets; "все инпуты и другие элементы, они в основном выглядят нативно, но я так не хочу, я вообще хочу отказаться от нативных элементов"; the mark is the signal fan (D130) and the wordmark stays the drawn one ("оставляем пути ECMact"); the code board shows running widgets, not just code; the starter belongs to the epic (D150); a liquid family and an editorial family; "2 не похожих по логике лучше" on the widget page of the starter. On the fourteen questions of version 1.0 of the specification he wrote "согласен со всеми рекомендациями, оставляем пути ECMact": every recommendation is taken, option (a) each. The approval of the specification (version 1.1) on 20 December 2026 made the decisions D131 to D156 his as well; the owner may reverse each. The ids Q1 to Q14 name these answers.
+
+- Q1, The old set and its public pages: Replace. The twenty-two old widgets, their tests, the seven host pages with `/hosts/data/` and the twenty unused font families are removed in the switch. The old anchors land on successors, the old host addresses show the page of W09, the script keeps its address. Set aside: One host page kept public with four new widgets. The old set kept beside, in a second script and on an archive page.
+- Q2, Where the code deck lives: At the head of `/examples`, above the twelve examples, on a band of the stage. Set aside: Under the six sections of `/widgets`. A route of its own.
+- Q3, The twelve examples of `/examples`: They keep their frames and their looks in this epic. A 2026 look for them is proposed as an epic of its own after this one closes. Set aside: Redrawing them in this epic.
+- Q4, Two widgets that contact a public service: Yes: `repo-pulse` asks GitHub and `local-price` asks Frankfurter, under the rules of area N, with the note on the page. Set aside: GitHub only. Neither.
+- Q5, The stage in the dark theme: Paper in both themes, judged on a capture of the dark theme in phase 0. Set aside: A dark stage.
+- Q6, The headline face of the Russian deck pages: Playfair Display, for the Russian headlines only, confirmed on a capture before a file is committed. Set aside: Cormorant. Noto Serif Display. One face with Cyrillic for both languages.
+- Q7, The font list: Yes: fifteen families are fetched once from Google Fonts with their licences and committed, twenty are removed (section 7.6), with the list of files and bytes shown first. Set aside: -
+- Q8, A decoder that proves the code of `qr-share` scans: `jsqr` (1.4.0, Apache-2.0) as a development dependency of the repository, used by one unit test and by `scan.mjs`. It never enters the bundle, the site or the library. Set aside: No dependency. Phone scans by hand only.
+- Q9, Does `ask-dock` ask?: It searches. The attribute `ask` and the event `ask` are there for a host page that has something to answer with. The tag keeps its name. The copy of the gallery instance changes in three places and is shown to him. Set aside: The tag `search-dock` with no `ask`. A service of the site that answers.
+- Q10, The script of the widget template: `widgets.js` everywhere, in one story, and the site keeps answering `/widget/price-widget.js` with the same script. Set aside: Keeping the old name. Renaming with nothing at the old address. Two scripts.
+- Q11, Two widgets named `focus-timer`: The starter keeps `focus-timer`. The widget of the gallery is `pomodoro-timer`. Set aside: The other way round. Both keep the name.
+- Q12, Cyrillic behind the editorial faces: Forum behind Italiana, Unbounded behind Syne, confirmed on a capture before a file is committed. Set aside: Tenor Sans. Prata. No second faces. Another pair for all text.
+- Q13, Does the starter ship Geist?: No font file, as today. The redrawn pages are verified in the system stack too, and a capture of it goes to him. Set aside: Geist and Geist Mono as files of the template.
+- Q14, The main face of the site: Geist stays, for text and headings, in both languages. Bricolage Grotesque is used by one card, `local-price`. The wordmark is not set in a font: it stays the drawn "ECMact" (step 7). Set aside: Bricolage Grotesque for the large headings, or as the main face of the English pages.
+
+## D158 (2026-12-20) Q15: the checks that need a real browser stay outside the gate, knowingly (postponed)
+
+The review of the specification found that the checks which need a real browser (that the rendered code of `qr-share` scans, the drag of `before-after`, the paste into `otp-input`, the clipboard, the contrast of the glass, the focus marks) are left to scripts of the session (D145). Neither the gate nor CI runs those scripts, so a break after the epic goes unnoticed (risk 23 of the specification). `AGENTS.md` keeps the files of `tests/browser/` as a closed list and gives a new browser-only area to the owner.
+
+The options of section 9 of the specification:
+
+- (a) As it is: the unit tests in happy-dom, the scripts of the session, the phones by hand. Nothing is added to the gate.
+- (b) A browser project for the site: a closed list of browser tests in `packages/site`, as the library has one, for the decoding of the rendered code of `qr-share` and the twelve control patterns (keys, drag, paste, clipboard, focus), run in Chromium, Firefox and WebKit through the reusable `browsers.yml` and locally. The contrast of the glass and the captures stay scripts. This is the recommendation of the specification.
+- (c) Only the scan of the code in a browser: one browser test that renders `qr-share` and decodes it, in the three engines. The control patterns stay scripts.
+
+The owner's answer on 19 December 2026 was "подумаем о тестах потом", and on 20 December the question stays postponed. D145 holds until he answers. The plan is written for D145 as it holds; its section 6 lists the stories that change under (b) and under (c).
+
+## D159 (2026-12-20) The sessions merge every story of the epic
+
+The owner's answer on the plan, "Все сливают сессии": the session merges every story of epic #240 into `main` once CI is green and the required review is done, the flip US6.2 included. Recorded as his decision for this epic; `AGENTS.md` names commits and pushes only, so its autonomy section carries the line. Tags and a publish stay his word.
+
+Set aside: waiting for his word before each merge, as the redesign did.
+
+## D160 (2026-12-20) Q16, the overlap: the limit of the site script is checked in US6.2
+
+The owner's answer: "Проверка в US6.2". In US6.1 the new texts lie beside the old ones in a namespace of their own (`deck`), and the script of the site may pass 225 kB gzip for that one story; US6.1 only records the size. The binding check of H02 (the limit of the home page) is in US6.2, after the old texts are removed, and the public site may be heavier for one story. US0.2 records the gzip share of the old texts. The open part of Q16, what gives if a limit is still passed where it binds, is not answered: no story takes a separate part for the deck pages or a second script by itself, a breach stops the story with the measured numbers.
+
+Set aside: holding the limit in US6.1 too, which would need a split of the script before the flip.
+
+## D161 (2026-12-20) Q17: `/widgets` and `/examples` with every script off
+
+The owner's answer: "noscript + ссылка", options (a) and (b). G09 and X07 are read as "the gallery script did not run"; the `noscript` line of the site stays and gets one sentence with a link to the README of the repository (US6.2 AC-12 and AC-13, US7.1 AC-06).
+
+Set aside: (c), drawing the two routes to static HTML when the site is built.
