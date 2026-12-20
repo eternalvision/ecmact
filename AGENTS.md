@@ -11,6 +11,7 @@ This project is an explicit exception to the global rules "commit and push only 
 - When a phase ends, write the handoff, commit, push, and start the next phase in a new session without asking.
 - Decide every question yourself except the critical ones: a breaking change of the 3.x API, a tag or npm publish, a new runtime dependency, deleting data.
 - Widget set epic #240 (owner decision 2026-12-20): sessions merge each story PR into `main` themselves once CI is green and the required review is done, the flip of US6.2 included.
+- Claude Code plugin epic #283 (owner decision 2026-12-20, D181): sessions merge each story PR into `main` of `eternalvision/ecmact` and `eternalvision/ecmact-claude` themselves once CI is green and the required review is done.
 - Commits stay one-line Conventional Commits with no attribution. Tags still need the owner's explicit request (see Boundaries).
 
 ## Gate before a commit
