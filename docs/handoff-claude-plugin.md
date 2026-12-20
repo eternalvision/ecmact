@@ -1,16 +1,18 @@
-# Handoff: the Claude Code plugin, F1 done (2026-12-20)
+# Handoff: the Claude Code plugin, F2 written (2026-12-20)
 
-State: F1 of #283 is done. Spec 1.1 approved by the owner on 20 December 2026 ("Все (a), approved (Recommended)"), merged with PR #287. Written on Opus 5.5; review by `sdd-reviewer` (Opus 5.5), its 18 findings worked into 1.1.
+State: F2 of #283. Plan 1.1 `docs/plans/2026-12-20-claude-plugin-plan.md` is written and waits for the owner's approval. Written on Fable 5.2 (`sdd-architect`); version 1.0 reviewed by `sdd-reviewer` (Opus 5.5), its 17 findings worked into 1.1. Branch `feature/283-claude-plugin-plan`, PR with a title only, not merged.
 
-Done: `docs/plans/2026-12-20-claude-plugin-spec.md` (US1 to US9, G/L/P/S/C/M/T/E requirements), `docs/sessions/20122026-ClaudePlugin/plugin.html` (diagrams D-A to D-E), D162 to D169 in `docs/decisions.md`.
+Done: F1 (spec 1.1, PR #287, D162 to D169); F2 plan 1.1: ten stories in five phases. In `eternalvision/ecmact`: US0 `@since 3.2.0` tags (S), US1 the generator and `llm/` (L), US3 `llm/` in the package (S), US2 `llms.txt` on the site (M), US8 `AGENTS.md` in the templates (M). In `eternalvision/ecmact-claude`: US4 the repository, marketplace and reference sync with the env probe first (L), US7 the MCP server (L), US5 the skill (M), US6 the command skills (M), US9 the eval and the closing review (L). Plan decisions PL1 to PL27; section 7 proposes the issues, section 10 covers all 39 requirements.
 
-Next step: F2, the plan, in a new session on Fable; the coordinating session starts it. Creating `eternalvision/ecmact-claude` and the issues of F3 wait for the owner.
+Next step: the owner approves the plan and answers QP1 (who merges in this epic, both repositories), QP2 (the eval model), later QP3 (the cost ceiling after the measuring run). Then F3: the owner's "create" for the issues of `ecmact`; he creates `eternalvision/ecmact-claude` before its issues. F4 starts with US0 in a new session.
 
-Decisions (do not reopen): D162 the scope; D163 sources (`docsFor('en')`, demos, `dist/**/*.d.ts`); D164 `llm/` committed, two drift checks; D165 English only; D166 commands are skills; D167 the server is offline and reads the installed version through `CLAUDE_PROJECT_DIR`; D168 eval on demand; D169 Q1 to Q6 all (a): `llm/` in the package without `llms-full.txt`, the plugin pulls a pinned tarball or a SHA of `main`, a bundled Node ESM server with the MCP SDK, review rules R01 to R06, the eval bar of Q5 (a), `@since` JSDoc in `src`.
+Depends on #285 (the site on `ecmact.dev`): US2 and US8 may be built before it but merge only after #285 is deployed (PL26); US8 also waits for the first install record of US4 AC-01.
 
-Found, outside the task: `README.md` and the site have no word on AI tools yet (covered by US2 and US8); the site moves to `ecmact.dev` in a separate issue (the spec links there already).
+Found, outside the task: none beyond the spec's notes; the plan's section 4 lists what is not verified and the story that checks each.
 
-Risks: no published version carries `llm/` until the owner releases one; `CLAUDE_PROJECT_DIR` in the MCP environment is documented but not tested; some eval graders cannot see a command's result (spec E02).
+Risks: no published version carries `llm/` until the owner releases one; `CLAUDE_PROJECT_DIR` is proven only by the probe of US4; a pull request opened by the sync workflow may not start CI without a token (owner step in section 6); paid eval runs need the owner's yes.
+
+Decisions (do not reopen): D162 to D169 (spec), PL1 to PL27 (plan). New decisions in `docs/decisions.md` number from D181 (D170 to D180 are the playground spec).
 
 Prompt for the new session:
-We continue ECMact. Read docs/handoff-claude-plugin.md and the spec docs/plans/2026-12-20-claude-plugin-spec.md. I write the plan (F2) for #283.
+We continue ECMact. Read docs/handoff-claude-plugin.md and the plan docs/plans/2026-12-20-claude-plugin-plan.md. I work on US0 of #283.
