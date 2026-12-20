@@ -44,6 +44,12 @@
   --header: 76px;
   /* The colour of the page, read where `--ink` is the dark of the scopes (the shader of the cast panel dissolves its end into it, and the fallback veil ends in it). */
   --page: var(--ink);
+  /* The stage of the deck pages (G08, D133): warm paper with its inks. They are declared here and nowhere else, so they are the same in both themes, while the header and the footer follow the theme. Nothing reads them before the gallery is switched (US6.2). */
+  --paper: #f1f0ec;
+  --paper-ink: #18140f;
+  --paper-muted: #5e564a;
+  --paper-line: #e2dfd6;
+  --paper-focus: #18140f;
 }
 
 /* The dark set: the base, and the scope of the code card, the cast panel and the header bar over it and the stage of an example, in both themes (A07, X03). The cast tokens are the lights of the panel and its focus ring (7.1). */
