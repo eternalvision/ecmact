@@ -355,10 +355,15 @@ describe('stylesheet themes', () => {
   });
 
   it('leaves no colour value outside the token blocks (T01)', () => {
+    // `:root` holds the five tokens of the stage, which no theme changes (G08); any other declaration of it is scanned.
     const blocks = [darkSelector, lightSystemSelector, lightSelector];
     const rest = rules()
       .filter((rule) => !blocks.includes(rule.selector))
-      .map((rule) => rule.body)
+      .map((rule) =>
+        rule.selector === ':root'
+          ? rule.body.replace(/--paper[\w-]*:\s*#[0-9a-f]{6};/g, '')
+          : rule.body,
+      )
       .join('\n');
     expect(rest).not.toMatch(
       /#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(|\boklch\(|(?<![\w-])(?:white|black)(?![\w-])/,
@@ -581,6 +586,34 @@ describe('stylesheet themes', () => {
     expect(stylesheet).toMatch(/\.theme-toggle svg \{\s*display: none;/);
     (['system', 'light', 'dark'] as const).forEach((mode) => {
       expect(stylesheet).toContain(`.theme-toggle[data-mode='${mode}'] .icon-${mode}`);
+    });
+  });
+
+  describe('the tokens of the stage (G08)', () => {
+    const stage = () => tokens(':root');
+    const names = ['--paper', '--paper-ink', '--paper-muted', '--paper-line', '--paper-focus'];
+
+    it('declares the paper of the study and its inks once, in the rule that holds no theme', () => {
+      expect(Object.keys(stage()).sort()).toEqual([...names].sort());
+      expect(stage()['--paper']).toBe('#f1f0ec');
+    });
+
+    it('declares them nowhere else, so that they are the same in both themes', () => {
+      const { dark, light, system } = themes();
+      names.forEach((name) => {
+        expect(dark[name], name).toBeUndefined();
+        expect(light[name], name).toBeUndefined();
+        expect(system[name], name).toBeUndefined();
+        expect(stylesheet.match(new RegExp(`${name}:`, 'g')), name).toHaveLength(1);
+      });
+    });
+
+    it('keeps the inks readable on the paper, and the focus ring and the dashed box visible (A02)', () => {
+      const { '--paper': paper, '--paper-ink': ink, '--paper-muted': muted } = stage();
+      expect(contrast(ink!, paper!)).toBeGreaterThanOrEqual(7);
+      expect(contrast(muted!, paper!)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(stage()['--paper-focus']!, paper!)).toBeGreaterThanOrEqual(3);
+      expect(contrast(muted!, stage()['--paper-line']!)).toBeGreaterThanOrEqual(4.5);
     });
   });
 });

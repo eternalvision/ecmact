@@ -1,41 +1,376 @@
 {
   "script": "hostile",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "543de83",
-  "at": "2026-12-20T11:39:35.920Z",
-  "status": "skeleton",
-  "makesItWork": "US1.1",
-  "measures": "every widget on a page with hostile CSS and a dark ground",
+  "commit": "dea0f2a",
+  "at": "2026-12-20T20:47:22.295Z",
+  "status": "measured",
+  "story": "US1.1",
   "args": {},
+  "tags": ["shell-probe (the shell of a card with a placeholder body)"],
   "engines": {
     "chromium": {
-      "opened": true,
-      "title": "ECMact - Widgets for any website, in plain TypeScript",
-      "requests": 9,
-      "left": [
-        "https://img.shields.io/npm/v/ecmact?logo=npm&color=CB3837&label=npm",
-        "https://img.shields.io/npm/dm/ecmact?logo=npm&color=CB3837",
-        "https://img.shields.io/github/actions/workflow/status/eternalvision/ecmact/ci.yml?branch=main&logo=github&label=CI",
-        "https://img.shields.io/npm/l/ecmact"
-      ]
+      "cases": {
+        "240x360": {
+          "clean": {
+            "background": "rgb(255, 255, 255)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(24, 20, 15, 0.4) 0px 18px 40px -16px, rgba(24, 20, 15, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+            "width": 240,
+            "height": 360,
+            "label": "uppercase",
+            "caption": "normal|400|normal|0px|none|none|start|0px|18.2px",
+            "body": "normal|400|normal|0px|none|none|start|0px",
+            "hostPadding": "0px"
+          },
+          "hostile": {
+            "background": "rgb(255, 255, 255)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(24, 20, 15, 0.4) 0px 18px 40px -16px, rgba(24, 20, 15, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+            "width": 240,
+            "height": 360,
+            "label": "uppercase",
+            "caption": "normal|400|normal|0px|none|none|start|0px|18.2px",
+            "body": "normal|400|normal|0px|none|none|start|0px",
+            "hostPadding": "17px"
+          },
+          "problems": []
+        },
+        "260x360": {
+          "clean": {
+            "background": "rgb(255, 255, 255)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(24, 20, 15, 0.4) 0px 18px 40px -16px, rgba(24, 20, 15, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+            "width": 260,
+            "height": 360,
+            "label": "uppercase",
+            "caption": "normal|400|normal|0px|none|none|start|0px|18.2px",
+            "body": "normal|400|normal|0px|none|none|start|0px",
+            "hostPadding": "0px"
+          },
+          "hostile": {
+            "background": "rgb(255, 255, 255)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(24, 20, 15, 0.4) 0px 18px 40px -16px, rgba(24, 20, 15, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+            "width": 260,
+            "height": 360,
+            "label": "uppercase",
+            "caption": "normal|400|normal|0px|none|none|start|0px|18.2px",
+            "body": "normal|400|normal|0px|none|none|start|0px",
+            "hostPadding": "17px"
+          },
+          "problems": []
+        },
+        "300x470": {
+          "clean": {
+            "background": "rgb(255, 255, 255)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(24, 20, 15, 0.4) 0px 18px 40px -16px, rgba(24, 20, 15, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+            "width": 300,
+            "height": 470,
+            "label": "uppercase",
+            "caption": "normal|400|normal|0px|none|none|start|0px|18.2px",
+            "body": "normal|400|normal|0px|none|none|start|0px",
+            "hostPadding": "0px"
+          },
+          "hostile": {
+            "background": "rgb(255, 255, 255)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(24, 20, 15, 0.4) 0px 18px 40px -16px, rgba(24, 20, 15, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+            "width": 300,
+            "height": 470,
+            "label": "uppercase",
+            "caption": "normal|400|normal|0px|none|none|start|0px|18.2px",
+            "body": "normal|400|normal|0px|none|none|start|0px",
+            "hostPadding": "17px"
+          },
+          "problems": []
+        },
+        "360x360": {
+          "clean": {
+            "background": "rgb(255, 255, 255)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(24, 20, 15, 0.4) 0px 18px 40px -16px, rgba(24, 20, 15, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+            "width": 360,
+            "height": 360,
+            "label": "uppercase",
+            "caption": "normal|400|normal|0px|none|none|start|0px|18.2px",
+            "body": "normal|400|normal|0px|none|none|start|0px",
+            "hostPadding": "0px"
+          },
+          "hostile": {
+            "background": "rgb(255, 255, 255)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(24, 20, 15, 0.4) 0px 18px 40px -16px, rgba(24, 20, 15, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+            "width": 360,
+            "height": 360,
+            "label": "uppercase",
+            "caption": "normal|400|normal|0px|none|none|start|0px|18.2px",
+            "body": "normal|400|normal|0px|none|none|start|0px",
+            "hostPadding": "17px"
+          },
+          "problems": []
+        }
+      },
+      "problems": []
     },
     "firefox": {
-      "opened": true,
-      "title": "ECMact - Widgets for any website, in plain TypeScript",
-      "requests": 7,
-      "left": []
+      "cases": {
+        "240x360": {
+          "clean": {
+            "background": "rgb(255, 255, 255)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(24, 20, 15, 0.4) 0px 18px 40px -16px, rgba(24, 20, 15, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+            "width": 240,
+            "height": 360,
+            "label": "uppercase",
+            "caption": "normal|400|normal|0px|none|none|start|0px|18.2px",
+            "body": "normal|400|normal|0px|none|none|start|0px",
+            "hostPadding": "0px"
+          },
+          "hostile": {
+            "background": "rgb(255, 255, 255)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(24, 20, 15, 0.4) 0px 18px 40px -16px, rgba(24, 20, 15, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+            "width": 240,
+            "height": 360,
+            "label": "uppercase",
+            "caption": "normal|400|normal|0px|none|none|start|0px|18.2px",
+            "body": "normal|400|normal|0px|none|none|start|0px",
+            "hostPadding": "17px"
+          },
+          "problems": []
+        },
+        "260x360": {
+          "clean": {
+            "background": "rgb(255, 255, 255)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(24, 20, 15, 0.4) 0px 18px 40px -16px, rgba(24, 20, 15, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+            "width": 260,
+            "height": 360,
+            "label": "uppercase",
+            "caption": "normal|400|normal|0px|none|none|start|0px|18.2px",
+            "body": "normal|400|normal|0px|none|none|start|0px",
+            "hostPadding": "0px"
+          },
+          "hostile": {
+            "background": "rgb(255, 255, 255)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(24, 20, 15, 0.4) 0px 18px 40px -16px, rgba(24, 20, 15, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+            "width": 260,
+            "height": 360,
+            "label": "uppercase",
+            "caption": "normal|400|normal|0px|none|none|start|0px|18.2px",
+            "body": "normal|400|normal|0px|none|none|start|0px",
+            "hostPadding": "17px"
+          },
+          "problems": []
+        },
+        "300x470": {
+          "clean": {
+            "background": "rgb(255, 255, 255)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(24, 20, 15, 0.4) 0px 18px 40px -16px, rgba(24, 20, 15, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+            "width": 300,
+            "height": 470,
+            "label": "uppercase",
+            "caption": "normal|400|normal|0px|none|none|start|0px|18.2px",
+            "body": "normal|400|normal|0px|none|none|start|0px",
+            "hostPadding": "0px"
+          },
+          "hostile": {
+            "background": "rgb(255, 255, 255)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(24, 20, 15, 0.4) 0px 18px 40px -16px, rgba(24, 20, 15, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+            "width": 300,
+            "height": 470,
+            "label": "uppercase",
+            "caption": "normal|400|normal|0px|none|none|start|0px|18.2px",
+            "body": "normal|400|normal|0px|none|none|start|0px",
+            "hostPadding": "17px"
+          },
+          "problems": []
+        },
+        "360x360": {
+          "clean": {
+            "background": "rgb(255, 255, 255)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(24, 20, 15, 0.4) 0px 18px 40px -16px, rgba(24, 20, 15, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+            "width": 360,
+            "height": 360,
+            "label": "uppercase",
+            "caption": "normal|400|normal|0px|none|none|start|0px|18.2px",
+            "body": "normal|400|normal|0px|none|none|start|0px",
+            "hostPadding": "0px"
+          },
+          "hostile": {
+            "background": "rgb(255, 255, 255)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(24, 20, 15, 0.4) 0px 18px 40px -16px, rgba(24, 20, 15, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+            "width": 360,
+            "height": 360,
+            "label": "uppercase",
+            "caption": "normal|400|normal|0px|none|none|start|0px|18.2px",
+            "body": "normal|400|normal|0px|none|none|start|0px",
+            "hostPadding": "17px"
+          },
+          "problems": []
+        }
+      },
+      "problems": []
     },
     "webkit": {
-      "opened": true,
-      "title": "ECMact - Widgets for any website, in plain TypeScript",
-      "requests": 9,
-      "left": [
-        "https://img.shields.io/npm/v/ecmact?logo=npm&color=CB3837&label=npm",
-        "https://img.shields.io/npm/dm/ecmact?logo=npm&color=CB3837",
-        "https://img.shields.io/github/actions/workflow/status/eternalvision/ecmact/ci.yml?branch=main&logo=github&label=CI",
-        "https://img.shields.io/npm/l/ecmact"
-      ]
+      "cases": {
+        "240x360": {
+          "clean": {
+            "background": "rgb(255, 255, 255)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(24, 20, 15, 0.4) 0px 18px 40px -16px, rgba(24, 20, 15, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+            "width": 240,
+            "height": 360,
+            "label": "uppercase",
+            "caption": "normal|400|normal|0px|none|none|start|0px|18.199999px",
+            "body": "normal|400|normal|0px|none|none|start|0px",
+            "hostPadding": "0px"
+          },
+          "hostile": {
+            "background": "rgb(255, 255, 255)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(24, 20, 15, 0.4) 0px 18px 40px -16px, rgba(24, 20, 15, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+            "width": 240,
+            "height": 360,
+            "label": "uppercase",
+            "caption": "normal|400|normal|0px|none|none|start|0px|18.199999px",
+            "body": "normal|400|normal|0px|none|none|start|0px",
+            "hostPadding": "17px"
+          },
+          "problems": []
+        },
+        "260x360": {
+          "clean": {
+            "background": "rgb(255, 255, 255)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(24, 20, 15, 0.4) 0px 18px 40px -16px, rgba(24, 20, 15, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+            "width": 260,
+            "height": 360,
+            "label": "uppercase",
+            "caption": "normal|400|normal|0px|none|none|start|0px|18.199999px",
+            "body": "normal|400|normal|0px|none|none|start|0px",
+            "hostPadding": "0px"
+          },
+          "hostile": {
+            "background": "rgb(255, 255, 255)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(24, 20, 15, 0.4) 0px 18px 40px -16px, rgba(24, 20, 15, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+            "width": 260,
+            "height": 360,
+            "label": "uppercase",
+            "caption": "normal|400|normal|0px|none|none|start|0px|18.199999px",
+            "body": "normal|400|normal|0px|none|none|start|0px",
+            "hostPadding": "17px"
+          },
+          "problems": []
+        },
+        "300x470": {
+          "clean": {
+            "background": "rgb(255, 255, 255)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(24, 20, 15, 0.4) 0px 18px 40px -16px, rgba(24, 20, 15, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+            "width": 300,
+            "height": 470,
+            "label": "uppercase",
+            "caption": "normal|400|normal|0px|none|none|start|0px|18.199999px",
+            "body": "normal|400|normal|0px|none|none|start|0px",
+            "hostPadding": "0px"
+          },
+          "hostile": {
+            "background": "rgb(255, 255, 255)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(24, 20, 15, 0.4) 0px 18px 40px -16px, rgba(24, 20, 15, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+            "width": 300,
+            "height": 470,
+            "label": "uppercase",
+            "caption": "normal|400|normal|0px|none|none|start|0px|18.199999px",
+            "body": "normal|400|normal|0px|none|none|start|0px",
+            "hostPadding": "17px"
+          },
+          "problems": []
+        },
+        "360x360": {
+          "clean": {
+            "background": "rgb(255, 255, 255)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(24, 20, 15, 0.4) 0px 18px 40px -16px, rgba(24, 20, 15, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+            "width": 360,
+            "height": 360,
+            "label": "uppercase",
+            "caption": "normal|400|normal|0px|none|none|start|0px|18.199999px",
+            "body": "normal|400|normal|0px|none|none|start|0px",
+            "hostPadding": "0px"
+          },
+          "hostile": {
+            "background": "rgb(255, 255, 255)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(24, 20, 15, 0.4) 0px 18px 40px -16px, rgba(24, 20, 15, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+            "width": 360,
+            "height": 360,
+            "label": "uppercase",
+            "caption": "normal|400|normal|0px|none|none|start|0px|18.199999px",
+            "body": "normal|400|normal|0px|none|none|start|0px",
+            "hostPadding": "17px"
+          },
+          "problems": []
+        }
+      },
+      "problems": []
     }
   },
-  "results": []
+  "problems": []
 }
