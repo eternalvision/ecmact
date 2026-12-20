@@ -264,19 +264,19 @@ Estimate: S. Depends on: US4.1, #285 merged and its Workers Builds set up.
 
 Nothing is created before the owner's "create". Proposed: a milestone "Playground" (new, #8), the topic label `playground` (new), the phase labels `P0` to `P4` (exist). Parent: #288, which holds the specification and this plan; its title would change to "Playground at play.ecmact.dev" when the stories are created (Q-B). Each description follows the templates of the skill (Story or Task, with scope, paths and requirement ids, wireframes, the criteria as a checklist, tests, estimate and dependencies, materials: the specification and this plan with the story id). Dependencies are "is blocked by" links and a line in the description.
 
-| Story | Type  | Title                                                            | Labels                                             | Estimate | Depends on     | Branch                              |
-| ----- | ----- | ---------------------------------------------------------------- | -------------------------------------------------- | -------- | -------------- | ----------------------------------- |
-| US0.1 | Task  | Prove the transpile and the sandboxed run in a spike             | `P0`, `playground`                                 | M        | -              | `feature/<n>-playground-spike`      |
-| US0.2 | Story | Set up the playground workspace, its build and its browser tests | `P0`, `playground`, `browser-tests`, `enhancement` | L        | US0.1          | `feature/<n>-playground-workspace`  |
-| US1.1 | Story | Serve the sandboxed preview page with the runtime of the build   | `P1`, `playground`, `enhancement`                  | L        | US0.2          | `feature/<n>-playground-preview`    |
-| US1.2 | Story | Edit TypeScript with the types of ECMact                         | `P1`, `playground`, `enhancement`                  | L        | US1.1          | `feature/<n>-playground-editor`     |
-| US1.3 | Story | Run the code and show its console                                | `P1`, `playground`, `enhancement`                  | L        | US1.2          | `feature/<n>-playground-run`        |
-| US2.1 | Story | Open the examples of the gallery in the playground               | `P2`, `playground`, `site`, `enhancement`          | M        | US1.3          | `feature/<n>-playground-examples`   |
-| US2.2 | Story | Share code through a link and keep a draft                       | `P2`, `playground`, `enhancement`                  | M        | US2.1          | `feature/<n>-playground-share`      |
-| US2.3 | Story | Export the code to a project on StackBlitz                       | `P2`, `playground`, `enhancement`                  | S        | US2.2          | `feature/<n>-playground-export`     |
-| US3.1 | Story | Link the guides and the demos to the playground                  | `P3`, `playground`, `site`, `enhancement`          | M        | US2.1, US2.2   | `feature/<n>-playground-site-links` |
-| US4.1 | Task  | Check sizes and accessibility and review the playground          | `P4`, `playground`                                 | M        | US1.1 to US3.1 | `feature/<n>-playground-closing`    |
-| US4.2 | Story | Deploy the playground to play.ecmact.dev                         | `P4`, `playground`, `enhancement`                  | S        | US4.1, #285    | `feature/<n>-playground-deploy`     |
+| Story        | Type  | Title                                                            | Labels                                             | Estimate | Depends on     | Branch                              |
+| ------------ | ----- | ---------------------------------------------------------------- | -------------------------------------------------- | -------- | -------------- | ----------------------------------- |
+| US0.1 (#298) | Task  | Prove the transpile and the sandboxed run in a spike             | `P0`, `playground`                                 | M        | -              | `feature/298-playground-spike`      |
+| US0.2 (#299) | Story | Set up the playground workspace, its build and its browser tests | `P0`, `playground`, `browser-tests`, `enhancement` | L        | US0.1          | `feature/299-playground-workspace`  |
+| US1.1 (#300) | Story | Serve the sandboxed preview page with the runtime of the build   | `P1`, `playground`, `enhancement`                  | L        | US0.2          | `feature/300-playground-preview`    |
+| US1.2 (#301) | Story | Edit TypeScript with the types of ECMact                         | `P1`, `playground`, `enhancement`                  | L        | US1.1          | `feature/301-playground-editor`     |
+| US1.3 (#302) | Story | Run the code and show its console                                | `P1`, `playground`, `enhancement`                  | L        | US1.2          | `feature/302-playground-run`        |
+| US2.1 (#303) | Story | Open the examples of the gallery in the playground               | `P2`, `playground`, `site`, `enhancement`          | M        | US1.3          | `feature/303-playground-examples`   |
+| US2.2 (#304) | Story | Share code through a link and keep a draft                       | `P2`, `playground`, `enhancement`                  | M        | US2.1          | `feature/304-playground-share`      |
+| US2.3 (#305) | Story | Export the code to a project on StackBlitz                       | `P2`, `playground`, `enhancement`                  | S        | US2.2          | `feature/305-playground-export`     |
+| US3.1 (#306) | Story | Link the guides and the demos to the playground                  | `P3`, `playground`, `site`, `enhancement`          | M        | US2.1, US2.2   | `feature/306-playground-site-links` |
+| US4.1 (#307) | Task  | Check sizes and accessibility and review the playground          | `P4`, `playground`                                 | M        | US1.1 to US3.1 | `feature/307-playground-closing`    |
+| US4.2 (#308) | Story | Deploy the playground to play.ecmact.dev                         | `P4`, `playground`, `enhancement`                  | S        | US4.1, #285    | `feature/308-playground-deploy`     |
 
 Two S, five M, four L. `<n>` is the issue number, written back into this table and the branch names after creation.
 
