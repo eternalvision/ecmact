@@ -1,0 +1,158 @@
+/* The rules of the deck pages (PL7): the stage, the slot, the fan and the row. They use tokens only: the stage tokens `--paper` and its inks are declared once in `site.css` and are the same in both themes (G08). A card is drawn by its widget, and the page tilts, overlaps and lifts it (D135). */
+
+/* The paper area between the header and the footer. Its width is the container of the fan, so the fan reads the room that it has, not the width of the window. */
+.deck-stage {
+  container-type: inline-size;
+  box-sizing: border-box;
+  padding: 48px 0 56px;
+  background: var(--paper);
+  color: var(--paper-ink);
+  color-scheme: light;
+}
+
+/* The fan. The tilt of a slot grows from the middle of the fan outwards, so a fan of five and a fan of six are symmetric. The overlap is 48 pixels where the fan fits, and grows evenly with the width it lacks, up to half a card (G03): the fan of six is 1320 pixels wide at 48 and the outer cards lean out by 37 pixels each, and 38 are kept for them. */
+.deck-fan {
+  --card-w: 260px;
+  --card-h: 360px;
+  --lean: 38px;
+  --room: calc(var(--count) * var(--card-w) + 2 * var(--lean) - 100cqw);
+  --overlap: clamp(48px, calc(var(--room) / (var(--count) - 1)), 130px);
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 0 0 24px;
+  list-style: none;
+}
+
+.deck-slot {
+  --offset: calc(var(--i) - (var(--count) - 1) / 2);
+  --tilt: calc(var(--offset) * 5.2deg);
+  --sink: calc(var(--offset) * var(--offset) * 2.6px);
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  margin-inline: calc(var(--overlap) / -2);
+  /* The box of a slot is wider than what it draws, and the boxes of neighbours overlap: only the card and the link take the pointer, so that an empty corner of a slot never covers a link or a control of its neighbour. */
+  pointer-events: none;
+}
+
+.deck-card,
+.deck-name {
+  pointer-events: auto;
+}
+
+/* The card tilts and sits lower towards the ends of the fan; the name link keeps its place under it. This box never moves when the slot lifts, so it is a steady target for the pointer: the lift is drawn by its child. */
+.deck-card {
+  box-sizing: border-box;
+  width: var(--card-w);
+  height: var(--card-h);
+  transform: translateY(var(--sink)) rotate(var(--tilt));
+}
+
+/* A widget that is not defined yet, or never will be, is a plain box of the final size with the name of its tag, which the page writes. Nothing shifts when the element is defined. */
+.deck-card > :not(:defined) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--card-w);
+  height: var(--card-h);
+  border: 1px dashed var(--paper-muted);
+  border-radius: 20px;
+  background: var(--paper-line);
+  color: var(--paper-muted);
+  font: 13px/1.4 var(--mono);
+}
+
+.deck-card > :not(:defined)::before {
+  content: attr(data-tag);
+}
+
+.deck-card > :defined {
+  display: block;
+  width: var(--card-w);
+  height: var(--card-h);
+}
+
+/* A slot under the pointer, holding the focus or pressed by a touch stands upright, above its neighbours. The name link under the card counts as part of the slot. */
+.deck-slot:hover,
+.deck-slot:focus-within,
+.deck-slot[data-lifted] {
+  z-index: 1;
+}
+
+/* The widget undoes the tilt and the sink of its box and rises 18 pixels, so it stands upright. The box under it stays, and a hovered card keeps the pointer when its lower edge leaves the pointer. */
+.deck-slot:hover .deck-card > *,
+.deck-slot:focus-within .deck-card > *,
+.deck-slot[data-lifted] .deck-card > * {
+  transform: rotate(calc(var(--tilt) * -1)) translateY(calc(var(--sink) * -1 - 18px));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .deck-card > * {
+    transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+/* The name link: a pointer target of 44 by 44 pixels at least. Its width never passes the distance between two cards, so two links never overlap. */
+.deck-name {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: calc(var(--card-w) - var(--overlap) - 4px);
+  margin-top: calc(28px + var(--offset) * var(--offset) * 2.6px);
+  padding: 4px 8px;
+  color: var(--paper-ink);
+  font: 13px/1.3 var(--mono);
+  text-align: center;
+  text-decoration: underline;
+  text-decoration-color: var(--paper-muted);
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+.deck-name:hover {
+  text-decoration-color: var(--paper-ink);
+}
+
+.deck-name:focus-visible,
+.deck-fan:focus-visible,
+.deck-card :focus-visible {
+  outline: 2px solid var(--paper-focus);
+  outline-offset: 2px;
+}
+
+/* Under 1000 pixels the fan is one row that scrolls sideways, with the cards upright and their name links under them (W07). Only the row scrolls: the page never does. */
+@container (max-width: 999px) {
+  .deck-fan {
+    justify-content: flex-start;
+    gap: 20px;
+    padding: 24px 20px 24px;
+    overflow-x: auto;
+    scroll-padding-inline: 20px;
+  }
+
+  .deck-slot {
+    margin-inline: 0;
+  }
+
+  .deck-card {
+    transform: none;
+  }
+
+  .deck-slot:hover .deck-card > *,
+  .deck-slot:focus-within .deck-card > *,
+  .deck-slot[data-lifted] .deck-card > * {
+    transform: translateY(-8px);
+  }
+
+  .deck-name {
+    margin-top: 12px;
+    max-width: var(--card-w);
+  }
+}
