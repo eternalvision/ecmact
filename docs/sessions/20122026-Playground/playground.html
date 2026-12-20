@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ECMact playground at play.ecmact.dev (spec 1.1, diagrams and wireframes)</title>
+    <style>
+      :root {
+        --ink: #1b1b1b;
+        --muted: #666;
+        --line: #c9c9c9;
+        --paper: #fbfaf7;
+        --box: #ffffff;
+        --accent: #2f5bd3;
+        --warm: #b4591f;
+        --ok: #2f7d4a;
+        --bad: #b42318;
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+      }
+      body {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 2.5rem 1.5rem 4rem;
+        line-height: 1.5;
+      }
+      h1 {
+        font-size: 1.9rem;
+        letter-spacing: -0.02em;
+        margin: 0 0 0.3rem;
+      }
+      h2 {
+        margin: 2.8rem 0 0.4rem;
+        font-size: 1.25rem;
+      }
+      p.lead,
+      p.note {
+        color: var(--muted);
+        max-width: 72ch;
+      }
+      code {
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 0.92em;
+      }
+      figure {
+        margin: 1rem 0;
+        background: var(--box);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 1rem;
+        overflow-x: auto;
+      }
+      svg {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      svg text {
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        font-size: 13px;
+        fill: var(--ink);
+      }
+      svg .mono {
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 12px;
+      }
+      svg .small {
+        font-size: 11px;
+        fill: var(--muted);
+      }
+      svg .title {
+        font-weight: 650;
+      }
+      svg .bad {
+        fill: var(--bad);
+      }
+      svg rect.b {
+        fill: #fff;
+        stroke: var(--line);
+        stroke-width: 1.2;
+      }
+      svg rect.src {
+        fill: #eef2fc;
+        stroke: var(--accent);
+      }
+      svg rect.gen {
+        fill: #fdf1e8;
+        stroke: var(--warm);
+      }
+      svg rect.out {
+        fill: #eaf5ee;
+        stroke: var(--ok);
+      }
+      svg rect.group {
+        fill: none;
+        stroke: var(--line);
+        stroke-dasharray: 5 4;
+      }
+      svg rect.sand {
+        fill: #fff7f6;
+        stroke: var(--bad);
+        stroke-dasharray: 6 3;
+      }
+      svg rect.ui {
+        fill: #f4f3ef;
+        stroke: var(--line);
+      }
+      svg rect.code {
+        fill: #1e1f24;
+        stroke: #1e1f24;
+      }
+      svg text.light {
+        fill: #e8e8ea;
+      }
+      svg text.dim {
+        fill: #8b8d96;
+      }
+      svg .arrow {
+        stroke: var(--ink);
+        stroke-width: 1.3;
+        fill: none;
+        marker-end: url(#tip);
+      }
+      svg .dashed {
+        stroke-dasharray: 5 4;
+      }
+      table {
+        border-collapse: collapse;
+        margin: 0.8rem 0;
+        font-size: 0.93rem;
+      }
+      th,
+      td {
+        border: 1px solid var(--line);
+        padding: 0.35rem 0.6rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #f1efea;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>ECMact playground at <code>play.ecmact.dev</code></h1>
+    <p class="lead">
+      Diagrams and wireframes of the specification
+      <code>docs/plans/2026-12-20-playground-spec.md</code>, version 1.1, issue #288. Code, labels
+      and sizes in the wireframes are sample content unless the specification gives them as
+      measured. Choices still open are drawn dashed and named by their question (Q1 to Q10).
+    </p>
+
+    <svg width="0" height="0" aria-hidden="true">
+      <defs>
+        <marker
+          id="tip"
+          viewBox="0 0 10 10"
+          refX="9"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
+          <path d="M0,0 L10,5 L0,10 z" fill="#1b1b1b" />
+        </marker>
+      </defs>
+    </svg>
+
+    <h2>D-A. Architecture</h2>
+    <p class="note">
+      One assets-only Worker serves the shell, the preview page and the runtime of the library. The
+      shell transpiles in the TypeScript worker that Monaco already has (D172) and sends plain
+      JavaScript to the preview frame. The frame has an opaque origin (no
+      <code>allow-same-origin</code>), so the code in it reaches neither the storage of the shell
+      nor the cookies of any <code>ecmact.dev</code> host. Nothing is sent to a server: the code
+      travels in the fragment of the address.
+    </p>
+    <figure>
+      <svg viewBox="0 0 1000 560" role="img" aria-label="Architecture of the playground">
+        <rect class="group" x="10" y="10" width="980" height="540" rx="10" />
+        <text x="26" y="34" class="title">
+          Worker "playground" · play.ecmact.dev · static assets only (D170)
+        </text>
+
+        <rect class="group" x="30" y="50" width="560" height="350" rx="8" />
+        <text x="44" y="72" class="title">
+          Shell · /index.html · origin https://play.ecmact.dev
+        </text>
+
+        <rect class="b" x="50" y="86" width="520" height="40" rx="6" />
+        <text x="62" y="111">
+          Toolbar: examples · Run · Share · Reset · Open in StackBlitz · version
+        </text>
+
+        <rect class="src" x="50" y="140" width="250" height="120" rx="6" />
+        <text x="62" y="160" class="title">Monaco editor (D171)</text>
+        <text x="62" y="180" class="small">model file:///main.ts</text>
+        <text x="62" y="198" class="small">extra libs: file:///node_modules/ecmact/…</text>
+        <text x="62" y="216" class="small">completion, hover, errors</text>
+        <text x="62" y="234" class="small">from the .d.ts of the build</text>
+
+        <rect class="gen" x="320" y="140" width="250" height="120" rx="6" />
+        <text x="332" y="160" class="title">TS worker of Monaco</text>
+        <text x="332" y="180" class="small">diagnostics for the editor</text>
+        <text x="332" y="198" class="small">getEmitOutput(main.ts) → main.js</text>
+        <text x="332" y="216" class="small">one compiler, no second download</text>
+        <text x="332" y="234" class="small">(D172, proved by a spike in F4)</text>
+
+        <rect class="b" x="50" y="274" width="250" height="110" rx="6" />
+        <text x="62" y="294" class="title">Address</text>
+        <text x="62" y="314" class="mono">#code=v1.&lt;deflate-raw, base64url&gt;</text>
+        <text x="62" y="332" class="mono">?example=gels</text>
+        <text x="62" y="350" class="small">fragment never reaches a server (D174)</text>
+        <text x="62" y="368" class="small">draft kept in localStorage of the shell</text>
+
+        <rect class="b" x="320" y="274" width="250" height="110" rx="6" />
+        <text x="332" y="294" class="title">Open in StackBlitz (D176)</text>
+        <text x="332" y="314" class="small">@stackblitz/sdk openProject</text>
+        <text x="332" y="332" class="small">index.html · src/main.ts · package.json</text>
+        <text x="332" y="350" class="small">tsconfig.json · ecmact from npm</text>
+        <text x="332" y="368" class="small">opens stackblitz.com in a new tab</text>
+
+        <rect class="sand" x="620" y="50" width="350" height="350" rx="8" />
+        <text x="634" y="72" class="title">Preview frame · /preview.html</text>
+        <text x="634" y="90" class="mono">sandbox="allow-scripts" (+ allow-forms, Q7)</text>
+        <text x="634" y="108" class="small">
+          opaque origin "null" · CSP sandbox + frame-ancestors (H03)
+        </text>
+        <rect class="b" x="640" y="124" width="310" height="76" rx="6" />
+        <text x="652" y="144" class="mono">&lt;script type="importmap"&gt;</text>
+        <text x="652" y="162" class="mono">"ecmact": "/runtime/&lt;hash&gt;/index.js"</text>
+        <text x="652" y="182" class="small">static, allowed by its hash</text>
+        <rect class="b" x="640" y="212" width="310" height="60" rx="6" />
+        <text x="652" y="232" class="title">inline bridge (hashed)</text>
+        <text x="652" y="252" class="small">runs only if origin null, framed, from parent</text>
+        <rect class="b" x="640" y="284" width="310" height="60" rx="6" />
+        <text x="652" y="304" class="title">user module</text>
+        <text x="652" y="324" class="small">import(blob: URL of main.js)</text>
+        <text x="634" y="380" class="small">
+          a new frame for every run: fresh globals, no leftovers
+        </text>
+
+        <path class="arrow" d="M300 200 L320 200" />
+        <path class="arrow" d="M570 200 C600 200 600 300 640 310" />
+        <text x="584" y="232" class="small">postMessage</text>
+        <text x="584" y="246" class="small">{ run, js }</text>
+        <path class="arrow dashed" d="M640 240 C600 250 600 270 572 280" />
+        <text x="520" y="270" class="small" transform="rotate(0)"></text>
+
+        <rect class="out" x="30" y="420" width="300" height="114" rx="6" />
+        <text x="44" y="440" class="title">/runtime/&lt;hash&gt;/</text>
+        <text x="44" y="460" class="mono">index.js</text>
+        <text x="44" y="478" class="small">dist/index.js of the same commit (main: 91.6 kB,</text>
+        <text x="44" y="494" class="small">25.8 kB gzip), no imports of its own</text>
+        <text x="44" y="512" class="mono">types.json</text>
+        <text x="44" y="528" class="small">the .d.ts files (main: 58, 145.7 kB), D175</text>
+
+        <rect class="b" x="350" y="420" width="300" height="114" rx="6" />
+        <text x="364" y="440" class="title">_headers</text>
+        <text x="364" y="460" class="mono">/runtime/*</text>
+        <text x="364" y="476" class="mono">Access-Control-Allow-Origin: *</text>
+        <text x="364" y="496" class="mono">/preview.html</text>
+        <text x="364" y="512" class="mono">CSP: sandbox …; frame-ancestors play</text>
+        <text x="364" y="528" class="small">the frame asks with Origin: null</text>
+
+        <rect class="src" x="670" y="420" width="300" height="114" rx="6" />
+        <text x="684" y="440" class="title">ecmact.dev (docs, gallery)</text>
+        <text x="684" y="460" class="small">code block with play: true</text>
+        <text x="684" y="478" class="small">→ play.ecmact.dev/#code=v1.…</text>
+        <text x="684" y="496" class="small">demo frame of the registry</text>
+        <text x="684" y="514" class="small">→ play.ecmact.dev/?example=gels</text>
+
+        <path class="arrow" d="M330 470 C520 470 560 380 720 330" />
+        <text x="520" y="410" class="small">module request, Origin: null</text>
+        <path class="arrow" d="M200 420 L200 262" />
+        <text x="206" y="410" class="small">types.json</text>
+        <path class="arrow" d="M820 420 L820 404" />
+      </svg>
+    </figure>
+
+    <h2>D-B. One run</h2>
+    <p class="note">
+      A run starts on <code>Ctrl/⌘ + Enter</code> or Run, and after a pause of 600 ms only if the
+      switch of Q3 is on. The shell drops the old frame and makes a new one, so an endless loop or a
+      leaked timer of the last run dies with its frame. Messages from the frame are accepted only
+      when <code>event.source</code> is the current frame and the run id matches.
+    </p>
+    <figure>
+      <svg viewBox="0 0 1000 330" role="img" aria-label="Sequence of one run">
+        <text x="90" y="24" class="title">Editor</text>
+        <text x="300" y="24" class="title">Shell</text>
+        <text x="520" y="24" class="title">TS worker</text>
+        <text x="780" y="24" class="title">Preview frame (new)</text>
+        <path
+          d="M110 34 L110 320 M320 34 L320 320 M545 34 L545 320 M830 34 L830 320"
+          stroke="#c9c9c9"
+          stroke-dasharray="3 3"
+        />
+        <path class="arrow" d="M110 60 L318 60" />
+        <text x="130" y="54" class="small">Ctrl/⌘ + Enter (draft saved)</text>
+        <path class="arrow" d="M320 92 L543 92" />
+        <text x="340" y="86" class="small">getEmitOutput("file:///main.ts")</text>
+        <path class="arrow" d="M545 122 L322 122" />
+        <text x="380" y="116" class="small">main.js (types erased)</text>
+        <path class="arrow" d="M320 154 L828 154" />
+        <text x="420" y="148" class="small">replace iframe, src=/preview.html?run=7</text>
+        <path class="arrow" d="M830 186 L322 186" />
+        <text x="520" y="180" class="small">{ type: "ready", run: 7 }</text>
+        <path class="arrow" d="M320 218 L828 218" />
+        <text x="460" y="212" class="small">{ type: "run", run: 7, js } (targetOrigin "*")</text>
+        <text x="842" y="250" class="small">import(blob:…) → mount("#app", …)</text>
+        <path class="arrow" d="M830 282 L322 282" />
+        <text x="430" y="276" class="small">
+          { type: "console" | "error", run: 7, … } → console panel
+        </text>
+        <text x="130" y="312" class="small bad">
+          A type error does not stop the run: it is underlined in the editor and counted in the
+          status bar (P07); a syntax error stops it (P06).
+        </text>
+      </svg>
+    </figure>
+
+    <h2>D-C. Sharing and entry points</h2>
+    <figure>
+      <svg viewBox="0 0 1000 250" role="img" aria-label="Addresses of the playground">
+        <rect class="b" x="20" y="20" width="300" height="90" rx="6" />
+        <text x="34" y="42" class="title">Share</text>
+        <text x="34" y="62" class="small">UTF-8 → CompressionStream("deflate-raw")</text>
+        <text x="34" y="80" class="small">→ base64url → #code=v1.&lt;data&gt;</text>
+        <text x="34" y="98" class="small">copied to the clipboard</text>
+        <rect class="b" x="350" y="20" width="300" height="90" rx="6" />
+        <text x="364" y="42" class="title">Open</text>
+        <text x="364" y="62" class="small">#code=v1.… wins over ?example= ,</text>
+        <text x="364" y="80" class="small">then the local draft, then the default</text>
+        <text x="364" y="98" class="small">example (estimate)</text>
+        <rect class="b" x="680" y="20" width="300" height="90" rx="6" />
+        <text x="694" y="42" class="title">Broken address</text>
+        <text x="694" y="62" class="small">unknown version, bad base64, inflate</text>
+        <text x="694" y="80" class="small">error → message bar, default example,</text>
+        <text x="694" y="98" class="small">the address is left as it was (S05)</text>
+        <path class="arrow" d="M320 65 L348 65" />
+        <path class="arrow" d="M650 65 L678 65" />
+
+        <rect class="src" x="20" y="140" width="470" height="90" rx="6" />
+        <text x="34" y="162" class="title">From a guide (ecmact.dev/docs/…, en and ru)</text>
+        <text x="34" y="182" class="small">
+          a code block marked play opens its own text: #code=v1.…
+        </text>
+        <text x="34" y="200" class="small">
+          a test runs every marked block through the TS compiler with the
+        </text>
+        <text x="34" y="218" class="small">
+          library types and allows only imports of "ecmact" (L05, D178)
+        </text>
+        <rect class="src" x="510" y="140" width="470" height="90" rx="6" />
+        <text x="524" y="162" class="title">From the gallery and a demo block</text>
+        <text x="524" y="182" class="small">every demo of the registry: ?example=&lt;id&gt;</text>
+        <text x="524" y="200" class="small">the playground has the same sources, read from</text>
+        <text x="524" y="218" class="small">packages/site/src/demos at build time (D177)</text>
+      </svg>
+    </figure>
+
+    <h2>W1. Desktop, 1280 px and wider</h2>
+    <p class="note">
+      Editor on the left, preview on the right, console under the preview. The split is draggable
+      (sample position 50%). The version shows the version string and the commit of the runtime
+      (D175, Q4).
+    </p>
+    <figure>
+      <svg viewBox="0 0 1000 560" role="img" aria-label="Wireframe, desktop">
+        <rect class="ui" x="10" y="10" width="980" height="540" rx="10" />
+        <rect class="b" x="10" y="10" width="980" height="48" rx="10" />
+        <text x="28" y="40" class="title">ECMact playground</text>
+        <rect class="b" x="190" y="20" width="170" height="28" rx="6" />
+        <text x="200" y="39">Example: Gels ▾</text>
+        <rect class="src" x="372" y="20" width="70" height="28" rx="6" />
+        <text x="386" y="39">▶ Run</text>
+        <rect class="b" x="452" y="20" width="76" height="28" rx="6" />
+        <text x="466" y="39">Share</text>
+        <rect class="b" x="538" y="20" width="70" height="28" rx="6" />
+        <text x="551" y="39">Reset</text>
+        <rect class="b" x="618" y="20" width="170" height="28" rx="6" />
+        <text x="630" y="39">Open in StackBlitz ↗</text>
+        <text x="806" y="39" class="small">ecmact 3.1.2 · abc1234 · Docs ↗ · EN/RU</text>
+
+        <rect class="code" x="10" y="58" width="500" height="470" />
+        <text x="24" y="80" class="small dim">main.ts</text>
+        <text x="24" y="108" class="mono light">import { em, signal, tags } from 'ecmact';</text>
+        <text x="24" y="128" class="mono light">const { button, div, span } = tags;</text>
+        <text x="24" y="156" class="mono light">export const create = () =&gt; {</text>
+        <text x="24" y="176" class="mono light">const house = signal(2);</text>
+        <text x="24" y="196" class="mono light">const stage = signal(-1);</text>
+        <rect x="130" y="204" width="120" height="22" fill="#2b2f3a" stroke="#5a6070" />
+        <text x="24" y="216" class="mono light">house.</text>
+        <text x="138" y="220" class="mono light">value peek()</text>
+        <text x="24" y="248" class="mono dim">…</text>
+        <text x="24" y="460" class="mono light">import { mount } from 'ecmact';</text>
+        <text x="24" y="480" class="mono light">mount('#app', create());</text>
+        <rect x="10" y="508" width="500" height="20" fill="#2b2f3a" />
+        <text x="24" y="522" class="small dim">TypeScript · 0 errors · draft saved (S06)</text>
+
+        <rect class="sand" x="510" y="58" width="480" height="330" />
+        <text x="524" y="80" class="small">Preview</text>
+        <rect class="b" x="560" y="110" width="380" height="230" rx="14" />
+        <text x="600" y="150" class="title">House · Stage · Spot</text>
+        <text x="600" y="176" class="small">the running example (sample)</text>
+        <path d="M750 58 L750 388" stroke="none" />
+
+        <rect class="b" x="510" y="388" width="480" height="140" />
+        <text x="524" y="408" class="small">Console · 2 · Clear</text>
+        <text x="524" y="432" class="mono">› gel changed: Bastard Amber</text>
+        <text x="524" y="452" class="mono bad">✕ TypeError: x is undefined main.ts:12</text>
+        <text x="524" y="472" class="small">
+          the line is a link that moves the cursor in the editor
+        </text>
+      </svg>
+    </figure>
+
+    <h2>W2. Narrow screens, below 768 px</h2>
+    <p class="note">
+      One pane at a time behind two tabs, Code and Result; the toolbar folds into a menu. The
+      breakpoint is a sample; the plan fixes it.
+    </p>
+    <figure>
+      <svg viewBox="0 0 760 520" role="img" aria-label="Wireframe, narrow">
+        <rect class="ui" x="20" y="10" width="320" height="500" rx="18" />
+        <rect class="b" x="20" y="10" width="320" height="44" rx="18" />
+        <text x="36" y="38" class="title">Playground</text>
+        <rect class="src" x="196" y="20" width="60" height="26" rx="6" />
+        <text x="210" y="38">▶ Run</text>
+        <text x="300" y="38" class="title">☰</text>
+        <rect class="b" x="20" y="54" width="160" height="34" />
+        <text x="76" y="76" class="title">Code</text>
+        <rect class="ui" x="180" y="54" width="160" height="34" />
+        <text x="232" y="76">Result</text>
+        <rect class="code" x="20" y="88" width="320" height="422" />
+        <text x="34" y="114" class="mono light">import { mount, signal,</text>
+        <text x="34" y="132" class="mono light">tags } from 'ecmact';</text>
+        <text x="34" y="160" class="mono light">const hours = signal(1);</text>
+        <text x="34" y="188" class="mono dim">…</text>
+
+        <rect class="ui" x="420" y="10" width="320" height="500" rx="18" />
+        <rect class="b" x="420" y="10" width="320" height="44" rx="18" />
+        <text x="436" y="38" class="title">Playground</text>
+        <text x="700" y="38" class="title">☰</text>
+        <rect class="b" x="420" y="54" width="320" height="250" />
+        <text x="436" y="72" class="small">menu (open)</text>
+        <text x="436" y="100">Examples ▸</text>
+        <text x="436" y="130">Share</text>
+        <text x="436" y="160">Reset</text>
+        <text x="436" y="190">Open in StackBlitz ↗</text>
+        <text x="436" y="220">Docs ↗</text>
+        <text x="436" y="250" class="small">ecmact 3.1.2 · EN/RU</text>
+        <rect class="sand" x="420" y="304" width="320" height="140" />
+        <text x="436" y="324" class="small">Result tab behind the menu</text>
+        <rect class="b" x="420" y="444" width="320" height="66" />
+        <text x="436" y="466" class="small">Console · 0</text>
+      </svg>
+    </figure>
+
+    <h2>W3. Entry points on ecmact.dev</h2>
+    <p class="note">
+      Left: a code block of a guide that is marked to play; the link sits beside Copy. Right: the
+      frame of a demo, in a guide and in the gallery; the link sits beside the existing link to the
+      guide. Both open a new tab. Labels: "Open in playground" and, in Russian, by Q1.
+    </p>
+    <figure>
+      <svg viewBox="0 0 1000 300" role="img" aria-label="Wireframe, entry points">
+        <rect class="code" x="20" y="20" width="460" height="250" rx="10" />
+        <text x="36" y="44" class="small dim">main.ts</text>
+        <rect x="266" y="28" width="64" height="24" rx="5" fill="#2b2f3a" />
+        <text x="278" y="45" class="small light">Copy</text>
+        <rect x="340" y="28" width="128" height="24" rx="5" fill="#2f5bd3" />
+        <text x="348" y="45" class="small light">Open in playground ↗</text>
+        <text x="36" y="84" class="mono light">import { mount, signal, tags } from 'ecmact';</text>
+        <text x="36" y="112" class="mono light">const hours = signal(1);</text>
+        <text x="36" y="132" class="mono light">
+          const estimate = () =&gt; `$${hours.value * 49}`;
+        </text>
+        <text x="36" y="160" class="mono light">mount('#app',</text>
+        <text x="36" y="180" class="mono light">
+          tags.button({ onclick: () =&gt; hours.value++ }, …),
+        </text>
+        <text x="36" y="200" class="mono light">tags.output(estimate),</text>
+        <text x="36" y="220" class="mono light">);</text>
+        <text x="36" y="256" class="small dim">
+          only blocks marked play get the link; a fragment never does
+        </text>
+
+        <rect class="b" x="520" y="20" width="460" height="250" rx="10" />
+        <text x="536" y="44" class="title">Gels</text>
+        <text x="536" y="64" class="small">
+          A lighting plot: three zones, a context carries the colour.
+        </text>
+        <rect class="ui" x="536" y="78" width="428" height="130" rx="8" />
+        <text x="680" y="148" class="small">the running demo (sample)</text>
+        <rect class="b" x="536" y="222" width="70" height="30" rx="6" />
+        <text x="548" y="242">Code</text>
+        <rect class="b" x="614" y="222" width="70" height="30" rx="6" />
+        <text x="626" y="242">Guide</text>
+        <rect class="src" x="692" y="222" width="150" height="30" rx="6" />
+        <text x="704" y="242">Open in playground ↗</text>
+      </svg>
+    </figure>
+
+    <h2>Error and edge states</h2>
+    <table>
+      <tr>
+        <th>State</th>
+        <th>What the user sees</th>
+        <th>Requirement</th>
+      </tr>
+      <tr>
+        <td>Syntax error</td>
+        <td>No run; the old preview stays, dimmed, with "Fix the error on line N to run".</td>
+        <td>P06</td>
+      </tr>
+      <tr>
+        <td>Type error</td>
+        <td>The run goes on; the error is underlined and counted in the status bar.</td>
+        <td>P07</td>
+      </tr>
+      <tr>
+        <td>Exception or rejected promise in the frame</td>
+        <td>
+          A red line in the console with the message and, where known, the line of
+          <code>main.ts</code>.
+        </td>
+        <td>P08</td>
+      </tr>
+      <tr>
+        <td>Endless loop</td>
+        <td>
+          The next run or Reset replaces the frame. Whether the shell itself stays responsive
+          depends on whether the browser puts the opaque frame in its own process (not verified,
+          risk R2).
+        </td>
+        <td>P09</td>
+      </tr>
+      <tr>
+        <td>Code too long for an address</td>
+        <td>Share says the code is too long to share as a link and offers Open in StackBlitz.</td>
+        <td>S03</td>
+      </tr>
+      <tr>
+        <td>Broken or unknown address</td>
+        <td>A message bar, the default example, the address untouched.</td>
+        <td>S05</td>
+      </tr>
+      <tr>
+        <td>Code from a link</td>
+        <td>
+          By Q10 (recommended): the code shows in the editor and the preview waits with "Run the
+          code of this link".
+        </td>
+        <td>S02, Q10</td>
+      </tr>
+      <tr>
+        <td>Runtime missing (old tab after a deployment)</td>
+        <td>"The playground was updated or is offline. Reload to run."</td>
+        <td>P11</td>
+      </tr>
+      <tr>
+        <td><code>alert</code>, <code>window.open</code></td>
+        <td>A console warning; nothing opens.</td>
+        <td>H07</td>
+      </tr>
+      <tr>
+        <td>Unknown <code>?example=</code></td>
+        <td>"There is no example x" and the list of examples.</td>
+        <td>X03</td>
+      </tr>
+      <tr>
+        <td><code>localStorage</code> in the user code</td>
+        <td>
+          Throws <code>SecurityError</code> in the opaque frame; the console shows it. The demo
+          <code>fieldbook</code> catches it and keeps its tally in memory.
+        </td>
+        <td>P10</td>
+      </tr>
+    </table>
+  </body>
+</html>
