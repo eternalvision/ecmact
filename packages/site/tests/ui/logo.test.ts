@@ -9,24 +9,43 @@ afterEach(() => {
 });
 
 describe('lockup', () => {
-  it('draws the mark (in bronze, by its class) and the wordmark from the shared geometry in the text color', () => {
+  it('draws the signal fan (bars, nodes, ring) and the wordmark from the shared geometry', () => {
     const svg = lockup();
     expect(svg.namespaceURI).toBe('http://www.w3.org/2000/svg');
     expect(svg.getAttribute('viewBox')).toBe(`0 0 ${brand.lockupWidth} ${brand.height}`);
     expect(svg.getAttribute('fill')).toBe('currentColor');
     expect(svg.getAttribute('aria-hidden')).toBe('true');
-    const paths = [...svg.querySelectorAll('path')];
-    expect(paths.map((path) => path.getAttribute('d'))).toEqual([
-      `${brand.block} ${brand.glyph}`,
-      brand.wordFill,
-      brand.wordStroke,
+    const mark = svg.querySelector('g.logo-mark');
+    expect(mark?.getAttribute('transform')).toBe(`translate(${-brand.markLeft} 0)`);
+    const rects = [...(mark?.querySelectorAll('rect') ?? [])];
+    expect(rects.map((rect) => rect.getAttribute('transform'))).toEqual([
+      null,
+      'rotate(-12 14 14)',
+      null,
+      'rotate(12 14 50)',
     ]);
-    expect(paths[0]?.getAttribute('fill-rule')).toBe('evenodd');
-    expect(paths[0]?.getAttribute('class')).toBe('logo-mark');
-    expect(paths[2]?.getAttribute('stroke')).toBe('currentColor');
-    expect(svg.querySelector('g')?.getAttribute('transform')).toBe(
+    expect(rects.map((rect) => rect.getAttribute('width'))).toEqual(['12', '32', '26', '32']);
+    const circles = [...(mark?.querySelectorAll('circle') ?? [])];
+    expect(circles.map((circle) => [circle.getAttribute('cx'), circle.getAttribute('cy')])).toEqual(
+      [
+        ['46', '8'],
+        ['46', '56'],
+        ['44', '32'],
+      ],
+    );
+    expect(circles[2]?.getAttribute('fill')).toBe('none');
+    expect(circles[2]?.getAttribute('stroke-width')).toBe(String(brand.ringStroke.header));
+    const paths = [...svg.querySelectorAll('path')];
+    expect(paths.map((path) => path.getAttribute('d'))).toEqual([brand.wordFill, brand.wordStroke]);
+    expect(paths[1]?.getAttribute('stroke')).toBe('currentColor');
+    expect(svg.querySelector('g:not(.logo-mark)')?.getAttribute('transform')).toBe(
       `translate(${brand.wordOffset} 0)`,
     );
+  });
+
+  it('numbers the nodes in the order they pulse: the ring, the bottom node, the top node', () => {
+    const nodes = [...lockup().querySelectorAll('.logo-node')];
+    expect(nodes.map((node) => node.getAttribute('data-pulse'))).toEqual(['2', '1', '0']);
   });
 });
 

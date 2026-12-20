@@ -18,8 +18,53 @@ export const svg = (name: string, attributes: Record<string, string>) => {
 };
 
 /**
- * Draws the lockup: the mark in bronze (`--bronze`, by the class `logo-mark`) and the wordmark in the current text
- * color, so that both follow the theme. The letters of the mark are cut out of the block and show the page behind it.
+ * Turns the numbers of a shape into svg attributes.
+ *
+ * @param shape - The shape, as it is kept in `brand.ts`.
+ * @returns The attributes, all as strings.
+ */
+const toAttributes = (shape: Record<string, string | number>) =>
+  Object.fromEntries(Object.entries(shape).map(([key, value]) => [key, String(value)]));
+
+/**
+ * Draws one node of the mark.
+ *
+ * @param shape - The circle, as it is kept in `brand.ts`.
+ * @param pulse - The place of the node in the order of the pulse, from 0.
+ * @param extra - More attributes.
+ * @returns The circle element.
+ */
+const node = (
+  shape: Record<string, string | number>,
+  pulse: number,
+  extra: Record<string, string> = {},
+) =>
+  svg('circle', {
+    ...toAttributes(shape),
+    class: 'logo-node',
+    'data-pulse': String(pulse),
+    ...extra,
+  });
+
+/**
+ * Draws the mark, the signal fan: the spine and the three arms, the two filled nodes and the ring. The three nodes carry
+ * the class `logo-node` and their place in the order of the pulse in `data-pulse`; the style sheet pulses them in turn.
+ *
+ * @returns The group of the mark, drawn on a grid where it is 64 units tall and starts at `brand.markLeft`.
+ */
+const mark = () => {
+  const group = svg('g', { class: 'logo-mark' });
+  brand.bars.forEach((bar) => group.append(svg('rect', toAttributes(bar))));
+  group.append(
+    ...brand.nodes.map((shape, at) => node(shape, 2 - at)),
+    node(brand.ring, 0, { fill: 'none', 'stroke-width': String(brand.ringStroke.header) }),
+  );
+  return group;
+};
+
+/**
+ * Draws the lockup: the mark in `--hot-text` (the class `logo-mark`) and the wordmark in `--wordmark` (the link color),
+ * so that both follow the theme. The mark is shifted left so that its spine sits flush with the left edge.
  *
  * @returns The svg element, hidden from assistive technology.
  */
@@ -43,14 +88,9 @@ export const lockup = () => {
       'stroke-width': String(brand.strokeWidth),
     }),
   );
-  root.append(
-    svg('path', {
-      class: 'logo-mark',
-      d: `${brand.block} ${brand.glyph}`,
-      'fill-rule': 'evenodd',
-    }),
-    word,
-  );
+  const shape = mark();
+  shape.setAttribute('transform', `translate(${-brand.markLeft} 0)`);
+  root.append(shape, word);
   return root;
 };
 

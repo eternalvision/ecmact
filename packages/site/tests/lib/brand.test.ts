@@ -19,19 +19,61 @@ const pngSize = (path: string) => {
 };
 
 describe('brand geometry', () => {
-  it('draws the mark on a 64 unit grid and the lockup with the same height', () => {
-    expect(brand.block).toBe('M0 0H64V64H0Z');
+  it('draws the signal fan on a 64 unit grid and the lockup with the same height', () => {
+    expect(brand.bars).toHaveLength(4);
+    expect(brand.nodes).toHaveLength(2);
     expect(brand.height).toBe(64);
     expect(brand.lockupWidth).toBeGreaterThan(brand.wordOffset);
   });
 
-  it('is the geometry of the favicon file, knocked out of a bronze block for each scheme', () => {
+  it('is the signal fan of the design study, to the unit', () => {
+    // Taken from `docs/sessions/19122026-WidgetSet/canvas/Logo.dc.html`, the panel "recommended - signal fan".
+    expect({ bars: brand.bars, nodes: brand.nodes, ring: brand.ring }).toEqual({
+      bars: [
+        { x: 8, y: 8, width: 12, height: 48, rx: 6 },
+        { x: 8, y: 8, width: 32, height: 12, rx: 6, transform: 'rotate(-12 14 14)' },
+        { x: 8, y: 26, width: 26, height: 12, rx: 6 },
+        { x: 8, y: 44, width: 32, height: 12, rx: 6, transform: 'rotate(12 14 50)' },
+      ],
+      nodes: [
+        { cx: 46, cy: 8, r: 6 },
+        { cx: 46, cy: 56, r: 6 },
+      ],
+      ring: { cx: 44, cy: 32, r: 6 },
+    });
+    expect(brand.colors.tile).toBe('#745f44');
+    expect(brand.colors.tileMark).toBe('#fff8ee');
+  });
+
+  it('thickens the ring as the mark gets smaller, by the sizes of the study (64, 30, 24, 16)', () => {
+    expect(brand.ringStroke).toEqual({ large: 3.5, starter: 4.5, header: 5, tile: 6 });
+  });
+
+  it('keeps the mark inside its grid, nodes and ring included', () => {
+    expect(brand.markLeft).toBe(Math.min(...brand.bars.map((bar) => bar.x)));
+    expect(brand.markRight).toBe(Math.max(...brand.nodes.map((node) => node.cx + node.r)));
+    brand.nodes.forEach((node) => {
+      expect(node.cy - node.r).toBeGreaterThanOrEqual(0);
+      expect(node.cy + node.r).toBeLessThanOrEqual(64);
+    });
+  });
+
+  it('puts the wordmark one gap after the mark and ends the lockup after the wordmark', () => {
+    expect(brand.wordOffset).toBe(brand.markRight - brand.markLeft + 18);
+    expect(brand.lockupWidth).toBe(brand.wordOffset + 185);
+  });
+
+  it('is the geometry of the favicon file: the mark in cream on a rounded bronze tile in every scheme', () => {
     const favicon = read('../../public/favicon.svg').toString();
-    expect(favicon).toContain(`d="${brand.block} ${brand.glyph}"`);
-    expect(favicon).toContain('fill-rule="evenodd"');
-    expect(favicon).toContain(`fill:${brand.colors.bronzeLight}`);
-    expect(favicon).toContain(`fill:${brand.colors.bronzeDark}`);
-    expect(favicon).toContain('prefers-color-scheme:dark');
+    brand.bars.forEach((bar) => expect(favicon).toContain(`<rect x="${bar.x}" y="${bar.y}"`));
+    brand.nodes.forEach((node) =>
+      expect(favicon).toContain(`<circle cx="${node.cx}" cy="${node.cy}"`),
+    );
+    expect(favicon).toContain(`stroke-width="${brand.ringStroke.tile}"`);
+    expect(favicon).toContain(`rx="${64 * brand.tileRadius}"`);
+    expect(favicon).toContain(`fill="${brand.colors.tile}"`);
+    expect(favicon).toContain(`fill="${brand.colors.tileMark}"`);
+    expect(favicon).not.toContain('prefers-color-scheme');
   });
 });
 
@@ -62,16 +104,16 @@ const contrast = (a: string, b: string) => {
 };
 
 describe('the colors of the README images (R03)', () => {
-  const { pages, tabs, colors } = brand;
+  const { pages, colors } = brand;
 
   it('gives the light lockup at least 3:1 on the light page of GitHub and npm', () => {
-    [colors.bronzeLight, colors.textLight].forEach((color) =>
+    [colors.markLight, colors.wordLight].forEach((color) =>
       expect(contrast(color, pages.light)).toBeGreaterThanOrEqual(3),
     );
   });
 
   it('gives the dark lockup at least 3:1 on the dark page of GitHub', () => {
-    [colors.bronzeDark, colors.textDark].forEach((color) =>
+    [colors.markDark, colors.wordDark].forEach((color) =>
       expect(contrast(color, pages.dark)).toBeGreaterThanOrEqual(3),
     );
   });
@@ -82,23 +124,56 @@ describe('the colors of the README images (R03)', () => {
     );
   });
 
-  it('shows the favicon on the light and the dark browser tab (R05)', () => {
-    expect(contrast(colors.bronzeLight, tabs.light)).toBeGreaterThanOrEqual(3);
-    expect(contrast(colors.bronzeDark, tabs.dark)).toBeGreaterThanOrEqual(3);
+  it('shows the cream mark on the bronze tile of the favicon with at least 3:1 (R05)', () => {
+    expect(contrast(colors.tileMark, colors.tile)).toBeGreaterThanOrEqual(3);
+    expect(contrast(colors.tileMark, colors.tile)).toBeGreaterThanOrEqual(3);
+    expect(contrast(colors.tileMark, brand.tabs.dark)).toBeGreaterThanOrEqual(3);
+    expect(contrast(colors.tile, brand.tabs.light)).toBeGreaterThanOrEqual(3);
   });
 
   it('takes the colors from the tokens of the site, in the order of the style sheet', () => {
     const css = read('../../src/styles/site.css').toString();
     const values = (token: string) =>
       [...css.matchAll(new RegExp(`^\\s*--${token}:\\s*(#[0-9a-f]{6});`, 'gm'))].map((m) => m[1]);
-    expect(values('bronze')).toEqual([colors.bronzeDark, colors.bronzeLight, colors.bronzeLight]);
-    expect(values('text')).toEqual([colors.textDark, colors.textLight, colors.textLight]);
+    expect(values('hot-text')).toEqual([colors.markDark, colors.markLight, colors.markLight]);
+    expect(values('wordmark')).toEqual([colors.wordDark, colors.wordLight, colors.wordLight]);
   });
 
-  it('paints the mark of the header in bronze', () => {
-    expect(read('../../src/styles/site.css').toString()).toMatch(
-      /\.logo-mark\s*\{\s*fill:\s*var\(--bronze\);\s*\}/,
-    );
+  it('paints the mark of the header in the hot bronze and the wordmark in its own color', () => {
+    const css = read('../../src/styles/site.css').toString();
+    expect(css).toMatch(/\.logo-mark\s*\{\s*fill:\s*var\(--hot-text\);\s*\}/);
+    expect(css).toMatch(/\.logo\s*\{[^}]*color:\s*var\(--wordmark\);/);
+  });
+
+  it('animates a node only inside the no-preference block, from a hover or a focus on the logo (D130)', () => {
+    const css = read('../../src/styles/site.css')
+      .toString()
+      .replace(/\/\*[\s\S]*?\*\//g, '');
+    const blocks = [...css.matchAll(/@media ([^{]*)\{((?:[^{}]*\{[^{}]*\})*)[^{}]*\}/g)];
+    const inside = new Set<string>();
+    blocks.forEach(([, query, body]) => {
+      if (!body?.includes('.logo-node')) return;
+      expect(query).toMatch(/^\(prefers-reduced-motion: no-preference\)( and \(hover: hover\))? $/);
+      [...body.matchAll(/([^{}]+)\{([^{}]*)\}/g)].forEach(([, selector, rule]) => {
+        const hover = (query ?? '').includes('hover: hover');
+        expect(selector?.trim().startsWith(hover ? '.logo:hover ' : '.logo:focus-visible ')).toBe(
+          true,
+        );
+        expect(selector).toContain('.logo-node');
+        inside.add(`${selector?.trim()}|${rule?.trim()}`);
+      });
+    });
+    // Outside every media block no rule of a node animates, and no rule of the logo does.
+    const outside = css.replace(/@media [^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '');
+    [...outside.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+      .filter(([, selector]) => /\.logo/.test(selector ?? ''))
+      .forEach(([, selector, rule]) => expect(rule, selector).not.toMatch(/animation/));
+    for (const from of ['.logo:focus-visible', '.logo:hover']) {
+      expect(inside).toContain(`${from} .logo-node|animation: pulse 2.4s ease-in-out infinite;`);
+      expect(inside).toContain(`${from} .logo-node[data-pulse='1']|animation-delay: 0.3s;`);
+      expect(inside).toContain(`${from} .logo-node[data-pulse='2']|animation-delay: 0.6s;`);
+    }
+    expect(inside.size).toBe(6);
   });
 });
 
@@ -120,20 +195,30 @@ describe('the rendered images carry the colors of brand.ts', () => {
   const { colors } = brand;
   const publicDir = '../../../../public';
 
-  it('draws the block of the mark in the one color and the letters of the wordmark in the text color', () => {
-    expect(pixel(`${publicDir}/ecmact-logo.png`, 4, 4)).toBe(colors.mono);
-    expect(pixel(`${publicDir}/ecmact-mark.png`, 4, 4)).toBe(colors.mono);
-    expect(pixel(`${publicDir}/ecmact-logo-light.png`, 4, 4)).toBe(colors.bronzeLight);
-    expect(pixel(`${publicDir}/ecmact-logo-dark.png`, 4, 4)).toBe(colors.bronzeDark);
-    expect(pixel('../../public/favicon.png', 4, 4)).toBe(colors.mono);
+  it('draws the spine of the mark in the one color, the light color and the dark color', () => {
+    // The spine spans x 8..20 of the grid and the lockup shifts it left by 8, at 4 pixels per unit; its middle is y 32.
+    const spine = [(14 - brand.markLeft) * 4, 128] as const;
+    expect(pixel(`${publicDir}/ecmact-logo.png`, ...spine)).toBe(colors.mono);
+    expect(pixel(`${publicDir}/ecmact-mark.png`, 14 * 4, 128)).toBe(colors.mono);
+    expect(pixel(`${publicDir}/ecmact-logo-light.png`, ...spine)).toBe(colors.markLight);
+    expect(pixel(`${publicDir}/ecmact-logo-dark.png`, ...spine)).toBe(colors.markDark);
+  });
+
+  it('draws the favicon as a bronze tile with the cream spine and transparent corners', () => {
+    expect(pixel('../../public/favicon.png', 128, 8)).toBe(colors.tile);
+    expect(pixel('../../public/favicon.png', 88, 128)).toBe(colors.tileMark);
+    const png = PNG.sync.read(read('../../public/favicon.png'));
+    expect(png.data[3]).toBe(0);
   });
 
   it('draws the stem of the letter M in the text color of the lockup', () => {
-    // The first stem of M spans x 64..71 of 267 units wide at 4 units per unit, y 14..50 of 64.
-    expect(pixel(`${publicDir}/ecmact-logo-light.png`, (82 + 67) * 4, 32 * 4)).toBe(
-      colors.textLight,
+    // The first stem of M spans x 64..71 of the word at 4 units per unit, y 14..50 of 64.
+    expect(pixel(`${publicDir}/ecmact-logo-light.png`, (brand.wordOffset + 67) * 4, 32 * 4)).toBe(
+      colors.wordLight,
     );
-    expect(pixel(`${publicDir}/ecmact-logo-dark.png`, (82 + 67) * 4, 32 * 4)).toBe(colors.textDark);
+    expect(pixel(`${publicDir}/ecmact-logo-dark.png`, (brand.wordOffset + 67) * 4, 32 * 4)).toBe(
+      colors.wordDark,
+    );
   });
 });
 
@@ -153,7 +238,7 @@ describe('the README head (R01, R04; the anchors are held by the docs index test
 
   it('colors the website badge in the bronze of the light scheme', () => {
     expect(readme).toContain(
-      `img.shields.io/badge/website-docs%20and%20demos-${brand.colors.bronzeLight.slice(1)}`,
+      `img.shields.io/badge/website-docs%20and%20demos-${brand.colors.markLight.slice(1)}`,
     );
   });
 });
@@ -161,23 +246,34 @@ describe('the README head (R01, R04; the anchors are held by the docs index test
 describe('the starter', () => {
   const template = '../../../create-ecmact/template/base';
 
-  it('draws its mark from the same path data as the site, so the two cannot drift apart', () => {
+  it('draws its mark from the same shapes as the site, so the two cannot drift apart', () => {
     const logo = read(`${template}/src/components/logo.ts`)
       .toString()
       .replace(/'\s*\+\s*'/g, '');
-    [brand.block, brand.glyph, brand.wordFill, brand.wordStroke].forEach((path) =>
-      expect(logo).toContain(path.trim()),
+    const literal = (shape: Record<string, string | number>) =>
+      Object.entries(shape)
+        .map(([key, value]) => `${key}: ${typeof value === 'string' ? `'${value}'` : value}`)
+        .join(', ');
+    [...brand.bars, ...brand.nodes, brand.ring].forEach((shape) =>
+      expect(logo).toContain(`{ ${literal(shape)} }`),
     );
+    [brand.wordFill, brand.wordStroke].forEach((path) => expect(logo).toContain(path.trim()));
+    expect(logo).toContain(`translate(${-brand.markLeft} 0)`);
     expect(logo).toContain(`translate(${brand.wordOffset} 0)`);
-    expect(logo).toContain(`d: \`\${brand.block} \${brand.glyph}\`, 'fill-rule': 'evenodd'`);
-    expect(logo).toMatch(
-      /word\.append\(\s*svg\('path', \{ d: brand\.wordFill \}\),\s*svg\('path', \{\s*d: brand\.wordStroke,\s*fill: 'none',\s*stroke: 'currentColor',/,
-    );
     expect(logo).toContain(`'0 0 ${brand.lockupWidth} ${brand.height}'`);
     expect(logo).toContain(`'stroke-width': '${brand.strokeWidth}'`);
+    expect(logo).toContain(`stroke-width: ${brand.ringStroke.starter};`);
+    expect(logo).toContain('fill: var(--hot-text);');
+    expect(logo).toContain('color: var(--wordmark);');
   });
 
-  it('ships the mark as its favicon, rendered by npm run brand:images', () => {
+  it('defines its wordmark color in both schemes, like the site', () => {
+    const css = read(`${template}/src/styles.css`).toString();
+    const values = [...css.matchAll(/--wordmark:\s*(#[0-9a-f]{6});/g)].map((m) => m[1]);
+    expect(values).toEqual([brand.colors.wordDark, brand.colors.wordLight]);
+  });
+
+  it('ships the app icon as its favicon, rendered by npm run brand:images', () => {
     expect(pngSize(`${template}/public/favicon.png`)).toEqual([256, 256]);
     expect(read(`${template}/public/favicon.png`)).toEqual(read('../../public/favicon.png'));
   });
@@ -185,16 +281,16 @@ describe('the starter', () => {
 
 describe('public brand images', () => {
   it('keeps every address that README files, npm and the site already use', () => {
-    expect(pngSize('../../public/ecmact-logo.png')).toEqual([1068, 256]);
-    expect(pngSize('../../../../public/ecmact-logo.png')).toEqual([1068, 256]);
+    expect(pngSize('../../public/ecmact-logo.png')).toEqual([988, 256]);
+    expect(pngSize('../../../../public/ecmact-logo.png')).toEqual([988, 256]);
     expect(pngSize('../../../../public/ecmact-mark.png')).toEqual([256, 256]);
     expect(pngSize('../../../../public/ecmact.png')).toEqual([1200, 630]);
     expect(pngSize('../../public/favicon.png')).toEqual([256, 256]);
   });
 
   it('adds the light and the dark lockup beside the one-color lockup', () => {
-    expect(pngSize('../../../../public/ecmact-logo-light.png')).toEqual([1068, 256]);
-    expect(pngSize('../../../../public/ecmact-logo-dark.png')).toEqual([1068, 256]);
+    expect(pngSize('../../../../public/ecmact-logo-light.png')).toEqual([988, 256]);
+    expect(pngSize('../../../../public/ecmact-logo-dark.png')).toEqual([988, 256]);
   });
 
   it('shares the lockup between the README image and the site', () => {
