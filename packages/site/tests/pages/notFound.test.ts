@@ -74,10 +74,17 @@ describe('the calm views (M06)', () => {
     'src/pages/starterPreview.ts',
     'src/ui/starterDialog.ts',
   ];
-  const sheet = readFileSync(resolve(root, 'src/styles/site.css'), 'utf8').replace(
-    /\/\*[\s\S]*?\*\//g,
-    '',
-  );
+  // D130: the pulse of the nodes of the logo is the one motion of the bar. Its media blocks are cut out of the sheet
+  // here, and nothing else is; `tests/lib/brand.test.ts` holds that they are the only rules that animate a node.
+  const sheet = readFileSync(resolve(root, 'src/styles/site.css'), 'utf8')
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/@media [^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, (block) =>
+      /^@media \(prefers-reduced-motion: no-preference\)[^{]*\{\s*\.logo:(hover|focus-visible) \.logo-node\s*\{\s*animation: pulse/.test(
+        block,
+      )
+        ? ''
+        : block,
+    );
 
   it.each(views)('%s has no animation and no scroll listener', (view) => {
     const source = readFileSync(resolve(root, view), 'utf8');
