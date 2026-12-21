@@ -1,0 +1,1570 @@
+{
+  "script": "deck",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "440b66e",
+  "at": "2026-12-21T13:06:12.966Z",
+  "status": "measured",
+  "story": "US1.4",
+  "args": {},
+  "gzip": {
+    "stageMath.ts": 2434,
+    "stage.ts with stageMath.ts and what it imports": 11321,
+    "deck.css": 2614
+  },
+  "engines": {
+    "chromium": {
+      "layout": {
+        "28": {
+          "gapAtRest": {
+            "least": 44.8,
+            "pair": [24, 25]
+          },
+          "gapRisen": {
+            "least": 58.9,
+            "pair": [16, 23]
+          },
+          "stage": 824,
+          "pan": ["-862.5px", "-663px"],
+          "list": [0, 0]
+        },
+        "problems": [],
+        "17 with switches": {
+          "gapAtRest": {
+            "least": 8.8,
+            "pair": [4, 10]
+          },
+          "gapRisen": {
+            "least": 16.6,
+            "pair": [4, 10]
+          },
+          "stage": 824,
+          "pan": ["-667.5px", "-423px"],
+          "list": [0, 0]
+        }
+      },
+      "pan": {
+        "problems": [],
+        "paper": {
+          "x": 500,
+          "y": 90
+        },
+        "atLimit": {
+          "x": -802.5,
+          "y": -1486,
+          "zoom": 1,
+          "scrollY": 1400,
+          "percent": "100%"
+        },
+        "controlWheelCancelled": false,
+        "dotGrid": "33.6px 33.6px"
+      },
+      "press": {
+        "problems": [],
+        "column": false,
+        "touchRegion": {
+          "before": 0,
+          "after": 132
+        }
+      },
+      "walk": {
+        "problems": [],
+        "sizes": {
+          "1440x900 at 100%": {
+            "stops": 32,
+            "first": [
+              "Hold still",
+              "Tidy up",
+              "Replay",
+              "Zoom out",
+              "Zoom in",
+              "fx-controls Move fx-controls with the arrow keys",
+              "fx-controls Name"
+            ],
+            "last": "a link after the stage",
+            "failures": 0,
+            "covered": [],
+            "leftAtStart": true
+          },
+          "1440x900 at 120%": {
+            "stops": 32,
+            "first": [
+              "Hold still",
+              "Tidy up",
+              "Replay",
+              "Zoom out",
+              "Zoom in",
+              "fx-controls Move fx-controls with the arrow keys",
+              "fx-controls Name"
+            ],
+            "last": "a link after the stage",
+            "failures": 0,
+            "covered": [],
+            "leftAtStart": true
+          },
+          "1280x600 at 100%": {
+            "stops": 32,
+            "first": [
+              "Hold still",
+              "Tidy up",
+              "Replay",
+              "Zoom out",
+              "Zoom in",
+              "fx-controls Move fx-controls with the arrow keys",
+              "fx-controls Name"
+            ],
+            "last": "a link after the stage",
+            "failures": 0,
+            "covered": [],
+            "leftAtStart": true
+          },
+          "1280x600 at 120%": {
+            "stops": 32,
+            "first": [
+              "Hold still",
+              "Tidy up",
+              "Replay",
+              "Zoom out",
+              "Zoom in",
+              "fx-controls Move fx-controls with the arrow keys",
+              "fx-controls Name"
+            ],
+            "last": "a link after the stage",
+            "failures": 0,
+            "covered": [],
+            "leftAtStart": true
+          },
+          "960x470 at 100%": {
+            "stops": 32,
+            "first": [
+              "Hold still",
+              "Tidy up",
+              "Replay",
+              "Zoom out",
+              "Zoom in",
+              "fx-controls Move fx-controls with the arrow keys",
+              "fx-controls Name"
+            ],
+            "last": "a link after the stage",
+            "failures": 0,
+            "covered": [
+              "fx-controls Name: something lies over it",
+              "fx-controls Name: under a panel",
+              "fx-controls Press: something lies over it",
+              "fx-controls Press: under a panel",
+              "fx-controls Live: something lies over it",
+              "fx-controls Live: under a panel"
+            ],
+            "leftAtStart": true
+          },
+          "960x470 at 120%": {
+            "stops": 32,
+            "first": [
+              "Hold still",
+              "Tidy up",
+              "Replay",
+              "Zoom out",
+              "Zoom in",
+              "fx-controls Move fx-controls with the arrow keys",
+              "fx-controls Name"
+            ],
+            "last": "a link after the stage",
+            "failures": 0,
+            "covered": [
+              "fx-controls Name: something lies over it",
+              "fx-controls Name: under a panel",
+              "fx-controls Press: something lies over it",
+              "fx-controls Press: under a panel"
+            ],
+            "leftAtStart": true
+          }
+        },
+        "halfScrolled": [0, 76],
+        "PageDown": 768,
+        "Space": 768
+      },
+      "column": {
+        "320": {
+          "column": true,
+          "sideways": 0,
+          "centres": 1,
+          "ordered": true,
+          "tilts": [
+            "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+            "matrix(0.99863, 0.052336, -0.052336, 0.99863, 0, 0)"
+          ],
+          "gap": 36,
+          "grip": false,
+          "tools": false,
+          "map": false,
+          "lead": "block",
+          "chipBeforeCards": true,
+          "below": [false, "0"],
+          "seen": [true, "1"],
+          "away": [true, "1"],
+          "firstStop": "deck-chip"
+        },
+        "360": {
+          "column": true,
+          "sideways": 0,
+          "centres": 1,
+          "ordered": true,
+          "tilts": [
+            "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+            "matrix(0.99863, 0.052336, -0.052336, 0.99863, 0, 0)"
+          ],
+          "gap": 36,
+          "grip": false,
+          "tools": false,
+          "map": false,
+          "lead": "block",
+          "chipBeforeCards": true,
+          "below": [false, "0"],
+          "seen": [true, "1"],
+          "away": [true, "1"],
+          "firstStop": "deck-chip"
+        },
+        "390": {
+          "column": true,
+          "sideways": 0,
+          "centres": 1,
+          "ordered": true,
+          "tilts": [
+            "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+            "matrix(0.99863, 0.052336, -0.052336, 0.99863, 0, 0)"
+          ],
+          "gap": 36,
+          "grip": false,
+          "tools": false,
+          "map": false,
+          "lead": "block",
+          "chipBeforeCards": true,
+          "below": [false, "0"],
+          "seen": [true, "1"],
+          "away": [true, "1"],
+          "firstStop": "deck-chip",
+          "afterChip": "list"
+        },
+        "640": {
+          "column": true,
+          "sideways": 0,
+          "centres": 1,
+          "ordered": true,
+          "tilts": [
+            "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+            "matrix(0.99863, 0.052336, -0.052336, 0.99863, 0, 0)"
+          ],
+          "gap": 36,
+          "grip": false,
+          "tools": false,
+          "map": false,
+          "lead": "block",
+          "chipBeforeCards": true,
+          "below": [false, "0"],
+          "seen": [true, "1"],
+          "away": [true, "1"],
+          "firstStop": "deck-chip"
+        },
+        "759": {
+          "column": true,
+          "sideways": 0,
+          "centres": 1,
+          "ordered": true,
+          "tilts": [
+            "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+            "matrix(0.99863, 0.052336, -0.052336, 0.99863, 0, 0)"
+          ],
+          "gap": 36,
+          "grip": false,
+          "tools": false,
+          "map": false,
+          "lead": "block",
+          "chipBeforeCards": true,
+          "below": [false, "0"],
+          "seen": [true, "1"],
+          "away": [true, "1"],
+          "firstStop": "deck-chip"
+        },
+        "problems": [],
+        "1024 coarse": {
+          "column": true,
+          "sideways": 0,
+          "centres": 1,
+          "ordered": true,
+          "tilts": [
+            "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+            "matrix(0.99863, 0.052336, -0.052336, 0.99863, 0, 0)"
+          ],
+          "gap": 36,
+          "grip": false,
+          "tools": false,
+          "map": false,
+          "lead": "block",
+          "chipBeforeCards": true,
+          "below": [false, "0"],
+          "seen": [true, "1"],
+          "away": [true, "1"],
+          "firstStop": "deck-chip"
+        },
+        "touchScrolled": 301
+      },
+      "motion": {
+        "problems": [],
+        "wave": {
+          "count": 28,
+          "last": 2565
+        },
+        "atRest": {
+          "names": ["deck-bob", "deck-floor"],
+          "props": ["opacity", "transform"],
+          "running": 9,
+          "inView": 9
+        },
+        "lowerEdge": ["11 true"],
+        "upperEdge": ["11 true"],
+        "stopJump": 0,
+        "reduced": {
+          "animations": 0,
+          "transitions": 0,
+          "hold": "none",
+          "replay": "none"
+        }
+      },
+      "sizes": {
+        "problems": [],
+        "2560x900": {
+          "height": 824,
+          "width": 2560,
+          "hero": [420, 253.1875],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "1440x900": {
+          "height": 824,
+          "width": 1440,
+          "hero": [420, 253.1875],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "1280x900": {
+          "height": 824,
+          "width": 1280,
+          "hero": [420, 253.1875],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "1024x900": {
+          "height": 824,
+          "width": 1024,
+          "hero": [420, 253.1875],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "1000x900": {
+          "height": 824,
+          "width": 1000,
+          "hero": [420, 253.1875],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "820x900": {
+          "height": 824,
+          "width": 820,
+          "hero": [420, 253.1875],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "760x900": {
+          "height": 824,
+          "width": 760,
+          "hero": [420, 253.1875],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "1366x657": {
+          "height": 581,
+          "width": 1366,
+          "hero": [420, 253.1875],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "1280x600": {
+          "height": 524,
+          "width": 1280,
+          "hero": [420, 253.1875],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "1440x556": {
+          "height": 480,
+          "width": 1440,
+          "hero": [420, 253.1875],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "760x556": {
+          "height": 480,
+          "width": 760,
+          "hero": [420, 253.1875],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "960x470": {
+          "height": 480,
+          "width": 960,
+          "hero": [420, 253.1875],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "low": {
+          "scrolled": 200,
+          "under": 0,
+          "byGrip": true,
+          "byTidy": "100%"
+        },
+        "across": {
+          "kept": [true, "typed before"],
+          "back": [false, "typed before", "160px", "160px"]
+        }
+      },
+      "tiles": {
+        "problems": [],
+        "tiles": [
+          {
+            "w": 260,
+            "h": 360,
+            "animations": 0,
+            "tagLeftOfGrip": true,
+            "tag": "x-box-5"
+          },
+          {
+            "w": 260,
+            "h": 360,
+            "animations": 0,
+            "tagLeftOfGrip": true,
+            "tag": "x-box-6"
+          }
+        ],
+        "together": {
+          "still": [0, 46.199981689453125],
+          "dragged": [0, 46.199981689453125]
+        },
+        "atHome": {
+          "inCard": true,
+          "front": true
+        },
+        "atEdge": {
+          "inCard": true,
+          "front": true
+        }
+      },
+      "late": {
+        "problems": [],
+        "boxBobs": true,
+        "before": [
+          {
+            "w": 260,
+            "h": 360,
+            "name": "\"fx-controls\""
+          },
+          {
+            "w": 260,
+            "h": 360,
+            "name": "\"fx-follow\""
+          },
+          {
+            "w": 260,
+            "h": 360,
+            "name": "\"fx-list\""
+          },
+          {
+            "w": 260,
+            "h": 360,
+            "name": "\"fx-scroll\""
+          }
+        ],
+        "defined": [
+          {
+            "w": 260,
+            "h": 360
+          },
+          {
+            "w": 260,
+            "h": 360
+          },
+          {
+            "w": 260,
+            "h": 360
+          },
+          {
+            "w": 260,
+            "h": 360
+          }
+        ]
+      },
+      "keys": {
+        "problems": [],
+        "chip": "list",
+        "minimap": {
+          "before": "-472.5px,-423px",
+          "after": "160px,119.9591836734694px"
+        }
+      },
+      "trace": {
+        "problems": ["entrance: a task of 76 ms"],
+        "entrance": {
+          "frames": 209,
+          "missedShare": 0,
+          "longestTask": 76,
+          "longTasks": 0,
+          "longestTaskWhileBuilt": 76
+        },
+        "pan": {
+          "frames": 369,
+          "missedShare": 0.005,
+          "longestTask": 0,
+          "longTasks": 0
+        },
+        "zoom": {
+          "frames": 257,
+          "missedShare": 0,
+          "longestTask": 0,
+          "longTasks": 0
+        },
+        "drag": {
+          "frames": 122,
+          "missedShare": 0,
+          "longestTask": 0,
+          "longTasks": 0
+        },
+        "column": {
+          "frames": 1071,
+          "missedShare": 0.001,
+          "longestTask": 0,
+          "longTasks": 0,
+          "scrolledTo": 12046
+        }
+      }
+    },
+    "firefox": {
+      "layout": {
+        "28": {
+          "gapAtRest": {
+            "least": 44.8,
+            "pair": [24, 25]
+          },
+          "gapRisen": {
+            "least": 58.9,
+            "pair": [16, 23]
+          },
+          "stage": 824,
+          "pan": ["-862.5px", "-663px"],
+          "list": [0, 0]
+        },
+        "problems": [],
+        "17 with switches": {
+          "gapAtRest": {
+            "least": 8.8,
+            "pair": [4, 10]
+          },
+          "gapRisen": {
+            "least": 16.6,
+            "pair": [4, 10]
+          },
+          "stage": 824,
+          "pan": ["-667.5px", "-423px"],
+          "list": [0, 0]
+        }
+      },
+      "pan": {
+        "problems": [],
+        "paper": {
+          "x": 500,
+          "y": 90
+        },
+        "atLimit": {
+          "x": -802.5,
+          "y": -1486,
+          "zoom": 1,
+          "scrollY": 1400,
+          "percent": "100%"
+        },
+        "controlWheelCancelled": false,
+        "dotGrid": "33.6px 33.6px"
+      },
+      "press": {
+        "problems": []
+      },
+      "walk": {
+        "problems": [],
+        "sizes": {
+          "1440x900 at 100%": {
+            "stops": 32,
+            "first": [
+              "Hold still",
+              "Tidy up",
+              "Replay",
+              "Zoom out",
+              "Zoom in",
+              "fx-controls Move fx-controls with the arrow keys",
+              "fx-controls Name"
+            ],
+            "last": "a link after the stage",
+            "failures": 0,
+            "covered": [],
+            "leftAtStart": true
+          },
+          "1440x900 at 120%": {
+            "stops": 32,
+            "first": [
+              "Hold still",
+              "Tidy up",
+              "Replay",
+              "Zoom out",
+              "Zoom in",
+              "fx-controls Move fx-controls with the arrow keys",
+              "fx-controls Name"
+            ],
+            "last": "a link after the stage",
+            "failures": 0,
+            "covered": [],
+            "leftAtStart": true
+          },
+          "1280x600 at 100%": {
+            "stops": 32,
+            "first": [
+              "Hold still",
+              "Tidy up",
+              "Replay",
+              "Zoom out",
+              "Zoom in",
+              "fx-controls Move fx-controls with the arrow keys",
+              "fx-controls Name"
+            ],
+            "last": "a link after the stage",
+            "failures": 0,
+            "covered": [],
+            "leftAtStart": true
+          },
+          "1280x600 at 120%": {
+            "stops": 32,
+            "first": [
+              "Hold still",
+              "Tidy up",
+              "Replay",
+              "Zoom out",
+              "Zoom in",
+              "fx-controls Move fx-controls with the arrow keys",
+              "fx-controls Name"
+            ],
+            "last": "a link after the stage",
+            "failures": 0,
+            "covered": [],
+            "leftAtStart": true
+          },
+          "960x470 at 100%": {
+            "stops": 32,
+            "first": [
+              "Hold still",
+              "Tidy up",
+              "Replay",
+              "Zoom out",
+              "Zoom in",
+              "fx-controls Move fx-controls with the arrow keys",
+              "fx-controls Name"
+            ],
+            "last": "a link after the stage",
+            "failures": 0,
+            "covered": [
+              "fx-controls Name: something lies over it",
+              "fx-controls Name: under a panel",
+              "fx-controls Press: something lies over it",
+              "fx-controls Press: under a panel",
+              "fx-controls Live: something lies over it",
+              "fx-controls Live: under a panel"
+            ],
+            "leftAtStart": true
+          },
+          "960x470 at 120%": {
+            "stops": 32,
+            "first": [
+              "Hold still",
+              "Tidy up",
+              "Replay",
+              "Zoom out",
+              "Zoom in",
+              "fx-controls Move fx-controls with the arrow keys",
+              "fx-controls Name"
+            ],
+            "last": "a link after the stage",
+            "failures": 0,
+            "covered": [
+              "fx-controls Name: something lies over it",
+              "fx-controls Name: under a panel",
+              "fx-controls Press: something lies over it",
+              "fx-controls Press: under a panel"
+            ],
+            "leftAtStart": true
+          }
+        },
+        "halfScrolled": [0, 76],
+        "PageDown": 776,
+        "Space": 776
+      },
+      "column": {
+        "320": {
+          "column": true,
+          "sideways": 0,
+          "centres": 1,
+          "ordered": true,
+          "tilts": [
+            "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+            "matrix(0.99863, 0.052336, -0.052336, 0.99863, 0, 0)"
+          ],
+          "gap": 36,
+          "grip": false,
+          "tools": false,
+          "map": false,
+          "lead": "block",
+          "chipBeforeCards": true,
+          "below": [false, "0"],
+          "seen": [true, "1"],
+          "away": [true, "1"],
+          "firstStop": "deck-chip"
+        },
+        "360": {
+          "column": true,
+          "sideways": 0,
+          "centres": 1,
+          "ordered": true,
+          "tilts": [
+            "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+            "matrix(0.99863, 0.052336, -0.052336, 0.99863, 0, 0)"
+          ],
+          "gap": 36,
+          "grip": false,
+          "tools": false,
+          "map": false,
+          "lead": "block",
+          "chipBeforeCards": true,
+          "below": [false, "0"],
+          "seen": [true, "1"],
+          "away": [true, "1"],
+          "firstStop": "deck-chip"
+        },
+        "390": {
+          "column": true,
+          "sideways": 0,
+          "centres": 1,
+          "ordered": true,
+          "tilts": [
+            "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+            "matrix(0.99863, 0.052336, -0.052336, 0.99863, 0, 0)"
+          ],
+          "gap": 36,
+          "grip": false,
+          "tools": false,
+          "map": false,
+          "lead": "block",
+          "chipBeforeCards": true,
+          "below": [false, "0"],
+          "seen": [true, "1"],
+          "away": [true, "1"],
+          "firstStop": "deck-chip",
+          "afterChip": "list"
+        },
+        "640": {
+          "column": true,
+          "sideways": 0,
+          "centres": 1,
+          "ordered": true,
+          "tilts": [
+            "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+            "matrix(0.99863, 0.052336, -0.052336, 0.99863, 0, 0)"
+          ],
+          "gap": 36,
+          "grip": false,
+          "tools": false,
+          "map": false,
+          "lead": "block",
+          "chipBeforeCards": true,
+          "below": [false, "0"],
+          "seen": [true, "1"],
+          "away": [true, "1"],
+          "firstStop": "deck-chip"
+        },
+        "759": {
+          "column": true,
+          "sideways": 0,
+          "centres": 1,
+          "ordered": true,
+          "tilts": [
+            "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+            "matrix(0.99863, 0.052336, -0.052336, 0.99863, 0, 0)"
+          ],
+          "gap": 36,
+          "grip": false,
+          "tools": false,
+          "map": false,
+          "lead": "block",
+          "chipBeforeCards": true,
+          "below": [false, "0"],
+          "seen": [true, "1"],
+          "away": [true, "1"],
+          "firstStop": "deck-chip"
+        },
+        "problems": [],
+        "1024 coarse": {
+          "column": true,
+          "sideways": 0,
+          "centres": 1,
+          "ordered": true,
+          "tilts": [
+            "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+            "matrix(0.99863, 0.052336, -0.052336, 0.99863, 0, 0)"
+          ],
+          "gap": 36,
+          "grip": false,
+          "tools": false,
+          "map": false,
+          "lead": "block",
+          "chipBeforeCards": true,
+          "below": [false, "0"],
+          "seen": [true, "1"],
+          "away": [true, "1"],
+          "firstStop": "deck-chip"
+        }
+      },
+      "motion": {
+        "problems": [],
+        "wave": {
+          "count": 28,
+          "last": 2565
+        },
+        "atRest": {
+          "names": ["deck-bob", "deck-floor"],
+          "props": ["opacity", "transform"],
+          "running": 9,
+          "inView": 9
+        },
+        "lowerEdge": ["11 true"],
+        "upperEdge": ["11 true"],
+        "stopJump": 0.01666259765625,
+        "reduced": {
+          "animations": 0,
+          "transitions": 0,
+          "hold": "none",
+          "replay": "none"
+        }
+      },
+      "sizes": {
+        "problems": [],
+        "2560x900": {
+          "height": 824,
+          "width": 2560,
+          "hero": [420, 253.1999969482422],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "1440x900": {
+          "height": 824,
+          "width": 1440,
+          "hero": [420, 253.1999969482422],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "1280x900": {
+          "height": 824,
+          "width": 1280,
+          "hero": [420, 253.1999969482422],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "1024x900": {
+          "height": 824,
+          "width": 1024,
+          "hero": [420, 253.1999969482422],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "1000x900": {
+          "height": 824,
+          "width": 1000,
+          "hero": [420, 253.1999969482422],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "820x900": {
+          "height": 824,
+          "width": 820,
+          "hero": [420, 253.1999969482422],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "760x900": {
+          "height": 824,
+          "width": 760,
+          "hero": [420, 253.1999969482422],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "1366x657": {
+          "height": 581,
+          "width": 1366,
+          "hero": [420, 253.1999969482422],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "1280x600": {
+          "height": 524,
+          "width": 1280,
+          "hero": [420, 253.1999969482422],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "1440x556": {
+          "height": 480,
+          "width": 1440,
+          "hero": [420, 253.1999969482422],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "760x556": {
+          "height": 480,
+          "width": 760,
+          "hero": [420, 253.1999969482422],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "960x470": {
+          "height": 480,
+          "width": 960,
+          "hero": [420, 253.1999969482422],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "low": {
+          "scrolled": 200,
+          "under": 18,
+          "byGrip": true,
+          "byTidy": "100%"
+        },
+        "across": {
+          "kept": [true, "typed before"],
+          "back": [false, "typed before", "160px", "160px"]
+        }
+      },
+      "tiles": {
+        "problems": [],
+        "tiles": [
+          {
+            "w": 260,
+            "h": 360,
+            "animations": 0,
+            "tagLeftOfGrip": true,
+            "tag": "x-box-5"
+          },
+          {
+            "w": 260,
+            "h": 360,
+            "animations": 0,
+            "tagLeftOfGrip": true,
+            "tag": "x-box-6"
+          }
+        ],
+        "together": {
+          "still": [0, 46.19999694824219],
+          "dragged": [0, 46.19999694824219]
+        },
+        "atHome": {
+          "inCard": true,
+          "front": true
+        },
+        "atEdge": {
+          "inCard": true,
+          "front": true
+        }
+      },
+      "late": {
+        "problems": [],
+        "boxBobs": true,
+        "before": [
+          {
+            "w": 260,
+            "h": 360,
+            "name": "\"fx-controls\""
+          },
+          {
+            "w": 260,
+            "h": 360,
+            "name": "\"fx-follow\""
+          },
+          {
+            "w": 260,
+            "h": 360,
+            "name": "\"fx-list\""
+          },
+          {
+            "w": 260,
+            "h": 360,
+            "name": "\"fx-scroll\""
+          }
+        ],
+        "defined": [
+          {
+            "w": 260,
+            "h": 360
+          },
+          {
+            "w": 260,
+            "h": 360
+          },
+          {
+            "w": 260,
+            "h": 360
+          },
+          {
+            "w": 260,
+            "h": 360
+          }
+        ]
+      },
+      "keys": {
+        "problems": [],
+        "chip": "list",
+        "minimap": {
+          "before": "-472.5px,-423px",
+          "after": "160px,119.9591836734694px"
+        }
+      }
+    },
+    "webkit": {
+      "layout": {
+        "28": {
+          "gapAtRest": {
+            "least": 44.8,
+            "pair": [24, 25]
+          },
+          "gapRisen": {
+            "least": 58.9,
+            "pair": [16, 23]
+          },
+          "stage": 824,
+          "pan": ["-862.5px", "-663px"],
+          "list": [0, 0]
+        },
+        "problems": [],
+        "17 with switches": {
+          "gapAtRest": {
+            "least": 8.8,
+            "pair": [4, 10]
+          },
+          "gapRisen": {
+            "least": 16.6,
+            "pair": [4, 10]
+          },
+          "stage": 824,
+          "pan": ["-667.5px", "-423px"],
+          "list": [0, 0]
+        }
+      },
+      "pan": {
+        "problems": [],
+        "paper": {
+          "x": 500,
+          "y": 90
+        },
+        "atLimit": {
+          "x": -802.5,
+          "y": -1486,
+          "zoom": 1,
+          "scrollY": 1400,
+          "percent": "100%"
+        },
+        "controlWheelCancelled": false,
+        "dotGrid": "33.599998px 33.599998px"
+      },
+      "press": {
+        "problems": []
+      },
+      "walk": {
+        "problems": [],
+        "sizes": {
+          "1440x900 at 100%": {
+            "stops": 32,
+            "first": [
+              "Hold still",
+              "Tidy up",
+              "Replay",
+              "Zoom out",
+              "Zoom in",
+              "fx-controls Move fx-controls with the arrow keys",
+              "fx-controls Name"
+            ],
+            "last": "a link after the stage",
+            "failures": 0,
+            "covered": [],
+            "leftAtStart": true
+          },
+          "1440x900 at 120%": {
+            "stops": 32,
+            "first": [
+              "Hold still",
+              "Tidy up",
+              "Replay",
+              "Zoom out",
+              "Zoom in",
+              "fx-controls Move fx-controls with the arrow keys",
+              "fx-controls Name"
+            ],
+            "last": "a link after the stage",
+            "failures": 0,
+            "covered": [],
+            "leftAtStart": true
+          },
+          "1280x600 at 100%": {
+            "stops": 32,
+            "first": [
+              "Hold still",
+              "Tidy up",
+              "Replay",
+              "Zoom out",
+              "Zoom in",
+              "fx-controls Move fx-controls with the arrow keys",
+              "fx-controls Name"
+            ],
+            "last": "a link after the stage",
+            "failures": 0,
+            "covered": [],
+            "leftAtStart": true
+          },
+          "1280x600 at 120%": {
+            "stops": 32,
+            "first": [
+              "Hold still",
+              "Tidy up",
+              "Replay",
+              "Zoom out",
+              "Zoom in",
+              "fx-controls Move fx-controls with the arrow keys",
+              "fx-controls Name"
+            ],
+            "last": "a link after the stage",
+            "failures": 0,
+            "covered": [],
+            "leftAtStart": true
+          },
+          "960x470 at 100%": {
+            "stops": 32,
+            "first": [
+              "Hold still",
+              "Tidy up",
+              "Replay",
+              "Zoom out",
+              "Zoom in",
+              "fx-controls Move fx-controls with the arrow keys",
+              "fx-controls Name"
+            ],
+            "last": "a link after the stage",
+            "failures": 0,
+            "covered": [
+              "fx-controls Name: something lies over it",
+              "fx-controls Name: under a panel",
+              "fx-controls Press: something lies over it",
+              "fx-controls Press: under a panel",
+              "fx-controls Live: something lies over it",
+              "fx-controls Live: under a panel"
+            ],
+            "leftAtStart": true
+          },
+          "960x470 at 120%": {
+            "stops": 32,
+            "first": [
+              "Hold still",
+              "Tidy up",
+              "Replay",
+              "Zoom out",
+              "Zoom in",
+              "fx-controls Move fx-controls with the arrow keys",
+              "fx-controls Name"
+            ],
+            "last": "a link after the stage",
+            "failures": 0,
+            "covered": [
+              "fx-controls Name: something lies over it",
+              "fx-controls Name: under a panel",
+              "fx-controls Press: something lies over it",
+              "fx-controls Press: under a panel"
+            ],
+            "leftAtStart": true
+          }
+        },
+        "halfScrolled": [0, 76],
+        "PageDown": 768,
+        "Space": 768
+      },
+      "column": {
+        "320": {
+          "column": true,
+          "sideways": 0,
+          "centres": 1,
+          "ordered": true,
+          "tilts": [
+            "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+            "matrix(0.99863, 0.052336, -0.052336, 0.99863, 0, 0)"
+          ],
+          "gap": 36,
+          "grip": false,
+          "tools": false,
+          "map": false,
+          "lead": "block",
+          "chipBeforeCards": true,
+          "below": [false, "0"],
+          "seen": [true, "1"],
+          "away": [true, "1"],
+          "firstStop": "deck-chip"
+        },
+        "360": {
+          "column": true,
+          "sideways": 0,
+          "centres": 1,
+          "ordered": true,
+          "tilts": [
+            "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+            "matrix(0.99863, 0.052336, -0.052336, 0.99863, 0, 0)"
+          ],
+          "gap": 36,
+          "grip": false,
+          "tools": false,
+          "map": false,
+          "lead": "block",
+          "chipBeforeCards": true,
+          "below": [false, "0"],
+          "seen": [true, "1"],
+          "away": [true, "1"],
+          "firstStop": "deck-chip"
+        },
+        "390": {
+          "column": true,
+          "sideways": 0,
+          "centres": 1,
+          "ordered": true,
+          "tilts": [
+            "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+            "matrix(0.99863, 0.052336, -0.052336, 0.99863, 0, 0)"
+          ],
+          "gap": 36,
+          "grip": false,
+          "tools": false,
+          "map": false,
+          "lead": "block",
+          "chipBeforeCards": true,
+          "below": [false, "0"],
+          "seen": [true, "1"],
+          "away": [true, "1"],
+          "firstStop": "deck-chip",
+          "afterChip": "list"
+        },
+        "640": {
+          "column": true,
+          "sideways": 0,
+          "centres": 1,
+          "ordered": true,
+          "tilts": [
+            "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+            "matrix(0.99863, 0.052336, -0.052336, 0.99863, 0, 0)"
+          ],
+          "gap": 36,
+          "grip": false,
+          "tools": false,
+          "map": false,
+          "lead": "block",
+          "chipBeforeCards": true,
+          "below": [false, "0"],
+          "seen": [true, "1"],
+          "away": [true, "1"],
+          "firstStop": "deck-chip"
+        },
+        "759": {
+          "column": true,
+          "sideways": 0,
+          "centres": 1,
+          "ordered": true,
+          "tilts": [
+            "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+            "matrix(0.99863, 0.052336, -0.052336, 0.99863, 0, 0)"
+          ],
+          "gap": 36,
+          "grip": false,
+          "tools": false,
+          "map": false,
+          "lead": "block",
+          "chipBeforeCards": true,
+          "below": [false, "0"],
+          "seen": [true, "1"],
+          "away": [true, "1"],
+          "firstStop": "deck-chip"
+        },
+        "problems": [],
+        "1024 coarse": {
+          "column": true,
+          "sideways": 0,
+          "centres": 1,
+          "ordered": true,
+          "tilts": [
+            "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+            "matrix(0.99863, 0.052336, -0.052336, 0.99863, 0, 0)"
+          ],
+          "gap": 36,
+          "grip": false,
+          "tools": false,
+          "map": false,
+          "lead": "block",
+          "chipBeforeCards": true,
+          "below": [false, "0"],
+          "seen": [true, "1"],
+          "away": [true, "1"],
+          "firstStop": "deck-chip"
+        }
+      },
+      "motion": {
+        "problems": [],
+        "wave": {
+          "count": 28,
+          "last": 2565
+        },
+        "atRest": {
+          "names": ["deck-bob", "deck-floor"],
+          "props": ["opacity", "transform"],
+          "running": 9,
+          "inView": 9
+        },
+        "lowerEdge": ["11 true"],
+        "upperEdge": ["11 true"],
+        "stopJump": 0,
+        "reduced": {
+          "animations": 0,
+          "transitions": 0,
+          "hold": "none",
+          "replay": "none"
+        }
+      },
+      "sizes": {
+        "problems": [],
+        "2560x900": {
+          "height": 824,
+          "width": 2560,
+          "hero": [420, 253.1875],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "1440x900": {
+          "height": 824,
+          "width": 1440,
+          "hero": [420, 253.1875],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "1280x900": {
+          "height": 824,
+          "width": 1280,
+          "hero": [420, 253.1875],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "1024x900": {
+          "height": 824,
+          "width": 1024,
+          "hero": [420, 253.1875],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "1000x900": {
+          "height": 824,
+          "width": 1000,
+          "hero": [420, 253.1875],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "820x900": {
+          "height": 824,
+          "width": 820,
+          "hero": [420, 253.1875],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "760x900": {
+          "height": 824,
+          "width": 760,
+          "hero": [420, 253.1875],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "1366x657": {
+          "height": 581,
+          "width": 1366,
+          "hero": [420, 253.1875],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "1280x600": {
+          "height": 524,
+          "width": 1280,
+          "hero": [420, 253.1875],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "1440x556": {
+          "height": 480,
+          "width": 1440,
+          "hero": [420, 253.1875],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "760x556": {
+          "height": 480,
+          "width": 760,
+          "hero": [420, 253.1875],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "960x470": {
+          "height": 480,
+          "width": 960,
+          "hero": [420, 253.1875],
+          "problems": [],
+          "holdInWindow": true,
+          "chipInWindow": true
+        },
+        "low": {
+          "scrolled": 200,
+          "under": 0,
+          "byGrip": true,
+          "byTidy": "100%"
+        },
+        "across": {
+          "kept": [true, "typed before"],
+          "back": [false, "typed before", "160px", "160px"]
+        }
+      },
+      "tiles": {
+        "problems": [],
+        "tiles": [
+          {
+            "w": 260,
+            "h": 360,
+            "animations": 0,
+            "tagLeftOfGrip": true,
+            "tag": "x-box-5"
+          },
+          {
+            "w": 260,
+            "h": 360,
+            "animations": 0,
+            "tagLeftOfGrip": true,
+            "tag": "x-box-6"
+          }
+        ],
+        "together": {
+          "still": [0, 46.19999694824219],
+          "dragged": [0, 46.19999694824219]
+        },
+        "atHome": {
+          "inCard": true,
+          "front": true
+        },
+        "atEdge": {
+          "inCard": true,
+          "front": true
+        }
+      },
+      "late": {
+        "problems": [],
+        "boxBobs": true,
+        "before": [
+          {
+            "w": 260,
+            "h": 360,
+            "name": "\"fx-controls\""
+          },
+          {
+            "w": 260,
+            "h": 360,
+            "name": "\"fx-follow\""
+          },
+          {
+            "w": 260,
+            "h": 360,
+            "name": "\"fx-list\""
+          },
+          {
+            "w": 260,
+            "h": 360,
+            "name": "\"fx-scroll\""
+          }
+        ],
+        "defined": [
+          {
+            "w": 260,
+            "h": 360
+          },
+          {
+            "w": 260,
+            "h": 360
+          },
+          {
+            "w": 260,
+            "h": 360
+          },
+          {
+            "w": 260,
+            "h": 360
+          }
+        ]
+      },
+      "keys": {
+        "problems": [],
+        "chip": "list",
+        "minimap": {
+          "before": "-472.5px,-423px",
+          "after": "160px,119.9591836734694px"
+        }
+      }
+    }
+  },
+  "problems": ["chromium / trace: entrance: a task of 76 ms"]
+}

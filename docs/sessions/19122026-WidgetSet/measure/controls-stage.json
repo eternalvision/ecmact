@@ -1,0 +1,77 @@
+{
+  "script": "controls",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "440b66e",
+  "at": "2026-12-21T12:48:20.628Z",
+  "status": "measured",
+  "story": "US1.4",
+  "engines": {
+    "chromium": {
+      "targets": 18,
+      "buttons": 18,
+      "used": [
+        "fx-controls input",
+        "fx-controls button",
+        "switch",
+        "switch",
+        "fx-follow area",
+        "switch",
+        "switch",
+        "fx-list button",
+        "switch",
+        "switch",
+        "fx-scroll region",
+        "switch",
+        "switch",
+        "switch",
+        "switch"
+      ],
+      "problems": []
+    },
+    "firefox": {
+      "targets": 18,
+      "buttons": 18,
+      "used": [
+        "fx-controls input",
+        "fx-controls button",
+        "switch",
+        "switch",
+        "fx-follow area",
+        "switch",
+        "switch",
+        "fx-list button",
+        "switch",
+        "switch",
+        "fx-scroll region",
+        "switch",
+        "switch",
+        "switch",
+        "switch"
+      ],
+      "problems": []
+    },
+    "webkit": {
+      "targets": 18,
+      "buttons": 18,
+      "used": [
+        "fx-controls input",
+        "fx-controls button",
+        "switch",
+        "switch",
+        "fx-follow area",
+        "switch",
+        "switch",
+        "fx-list button",
+        "switch",
+        "switch",
+        "fx-scroll region",
+        "switch",
+        "switch",
+        "switch",
+        "switch"
+      ],
+      "problems": []
+    }
+  },
+  "problems": []
+}

@@ -21,6 +21,7 @@ import { buildControls, controlsPage } from './controlsPage.mjs';
  * on a clean page and on a page with hostile CSS.
  *
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs [--engines chromium,firefox,webkit]
+ *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target stage   (the stage of US1.4)
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --serve   (only serves the page, for the screen reader pass)
  *
  * Run from the repository root, on Node 22. The record goes to `measure/controls.json`.
@@ -560,6 +561,164 @@ const copy = async (browser, origin, mode) => {
   await context.close();
   return out;
 };
+
+/**
+ * The stage of US1.4 (`--target stage`): at 100% with every card at home, every grip, toolbar button and the chip is
+ * a target of 44 by 44 with a focus mark met by Tab; the target of a grip ends at the top and the right edge of its
+ * card with no text and no control of a fixture under it; every control of the fixtures is reached by Tab and used by
+ * the keyboard with no card moved.
+ */
+const stage = async () => {
+  const { buildDeck, deckPage } = await import('./deckPage.mjs');
+  const local = await serveBuilt(await buildDeck(), [{ path: '/stage.html', html: deckPage() }]);
+  try {
+    const engines = await eachEngine(async (name, browser) => {
+      const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const page = await context.newPage();
+      await page.goto(`${local.origin}${base}/stage.html?n=12&fixtures=1&tiles=1&switch=5`);
+      await page.evaluate(() => document.fonts.ready);
+      // past the entrance, so that every button shows and every card is at home.
+      await page.waitForTimeout(3100);
+      // measured upright: the tilt and the bob move the card and its grip together.
+      const upright = await page.addStyleTag({
+        content:
+          '.deck-rise{transform:none!important;transition:none!important}.deck-bob{animation:none!important}',
+      });
+      const found = await page.evaluate(() => {
+        const problems = [];
+        const all = [...document.querySelectorAll('.deck-grip, .deck-tool, .deck-chip')];
+        for (const el of all) {
+          const box = el.getBoundingClientRect();
+          if (box.width < 43.5 || box.height < 43.5)
+            problems.push(`${el.className}: ${box.width} by ${box.height}`);
+        }
+        const overlap = (a, b) =>
+          a.left < b.right - 0.5 &&
+          b.left < a.right - 0.5 &&
+          a.top < b.bottom - 0.5 &&
+          b.top < a.bottom - 0.5;
+        document.querySelectorAll('.deck-slot').forEach((slot) => {
+          const grip = slot.querySelector('.deck-grip').getBoundingClientRect();
+          const card = slot.querySelector('.deck-card, .deck-tile');
+          const box = card.getBoundingClientRect();
+          const tag = card.querySelector('[data-tag]').localName;
+          const off = [box.right - grip.right, grip.top - box.top];
+          if (off.some((d) => Math.abs(d) > 1))
+            problems.push(`grip of ${tag} ends ${off} from the corner`);
+          const root = card.querySelector('[data-tag]').shadowRoot;
+          if (!root) return;
+          const marks = [
+            ...root.querySelectorAll('button, input, textarea, select, a[href], [tabindex]'),
+          ].map((e) => e.getBoundingClientRect());
+          const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          while (walker.nextNode()) {
+            const range = document.createRange();
+            range.selectNodeContents(walker.currentNode);
+            if (
+              walker.currentNode.textContent.trim() &&
+              walker.currentNode.parentElement.localName !== 'style'
+            )
+              marks.push(...range.getClientRects());
+          }
+          if (marks.some((m) => m.width && overlap(m, grip)))
+            problems.push(`something of ${tag} stands under the grip`);
+        });
+        return { count: all.length, problems };
+      });
+      const problems = [...found.problems];
+      await upright.evaluate((node) => node.remove());
+      const tab = name === 'webkit' ? 'Alt+Tab' : 'Tab';
+      const places = () =>
+        page.evaluate(() =>
+          [...document.querySelectorAll('.deck-slot')]
+            .map((s) => `${s.style.getPropertyValue('--x')} ${s.style.getPropertyValue('--y')}`)
+            .join(),
+        );
+      const before = await places();
+      // one walk by Tab alone: the marks of the panels and of every grip, and the controls of the fixtures.
+      const keys = {
+        input: ['a', 'ArrowLeft', 'ArrowRight', 'b'],
+        button: ['Enter'],
+        area: ['ArrowLeft', 'Enter'],
+        region: ['ArrowDown', 'ArrowDown'],
+      };
+      const marks = [];
+      const used = [];
+      await page.locator('.deck-chip').focus();
+      await page.keyboard.press(`Shift+${tab}`);
+      for (let i = 0; i < 90; i++) {
+        await page.keyboard.press(tab);
+        await page.waitForTimeout(150);
+        const stop = await page.evaluate(() => {
+          let el = document.activeElement;
+          while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
+          const root = el.getRootNode();
+          const host = root === document ? el : root.host;
+          if (!document.querySelector('.deck-stage').contains(host)) return null;
+          const style = getComputedStyle(el);
+          return {
+            name: el.className || el.id || el.localName,
+            panel: root === document && /deck-(chip|tool|grip)/.test(el.className),
+            fixture: root === document ? '' : `${host.localName} ${el.id || el.localName}`,
+            kind: el.id || el.localName,
+            inSwitch: !!el.closest?.('.deck-switch'),
+            mark: style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) > 0,
+          };
+        });
+        if (!stop) {
+          if (i > 0) break;
+          continue;
+        }
+        if (stop.panel) marks.push(stop);
+        if (stop.fixture || stop.inSwitch) {
+          used.push(stop.fixture || 'switch');
+          for (const key of keys[stop.kind] ?? ['Enter']) await page.keyboard.press(key);
+        }
+      }
+      const panels = await page.locator('.deck-grip, .deck-tool, .deck-chip').count();
+      if (marks.length !== panels)
+        problems.push(`Tab met ${marks.length} of ${panels} buttons, grips and the chip`);
+      for (const mark of marks) if (!mark.mark) problems.push(`${mark.name} shows no focus mark`);
+      const typed = await page.evaluate(
+        () => document.querySelector('fx-controls').shadowRoot.querySelector('input').value,
+      );
+      if (typed !== 'ab') problems.push(`the field holds "${typed}"`);
+      for (const fixture of [
+        'fx-controls input',
+        'fx-controls button',
+        'fx-follow area',
+        'fx-list button',
+        'fx-scroll region',
+        'switch',
+      ])
+        if (!used.includes(fixture)) problems.push(`Tab never reached ${fixture}`);
+      if ((await places()) !== before) problems.push('a card moved while its controls were used');
+      await context.close();
+      return { targets: found.count, buttons: marks.length, used, problems };
+    }, only);
+    const problems = Object.entries(engines).flatMap(([e, r]) =>
+      r.problems.map((p) => `${e} / ${p}`),
+    );
+    const record = {
+      ...(await stamp('controls')),
+      status: 'measured',
+      story: 'US1.4',
+      engines,
+      problems,
+    };
+    console.log(`controls of the stage: ${problems.length} problems`);
+    problems.forEach((p) => console.log(`  ${p}`));
+    console.log(await writeRecord('controls-stage', record));
+    process.exitCode = problems.length ? 1 : 0;
+  } finally {
+    local.close();
+  }
+};
+
+if (options.target === 'stage') {
+  await stage();
+  process.exit();
+}
 
 const built = await buildControls();
 const server = await serveBuilt(built, pages);
