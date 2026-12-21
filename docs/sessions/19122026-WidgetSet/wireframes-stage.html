@@ -1,0 +1,2206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Widget set: wireframes of the stage, W23 to W29</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 32px;
+        background: #fff;
+        color: #18140f;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+      }
+      h1 {
+        font-size: 22px;
+        margin: 0 0 4px;
+      }
+      h2 {
+        font-size: 17px;
+        margin: 48px 0 8px;
+        padding-top: 16px;
+        border-top: 2px solid #18140f;
+      }
+      h3 {
+        font-size: 14px;
+        margin: 16px 0 4px;
+      }
+      p {
+        margin: 0 0 12px;
+        max-width: 84ch;
+      }
+      ul,
+      ol {
+        margin: 0 0 12px;
+        padding-left: 20px;
+        max-width: 84ch;
+      }
+      li {
+        margin: 0 0 4px;
+      }
+      code {
+        font:
+          13px/1.4 ui-monospace,
+          monospace;
+      }
+      table {
+        max-width: 100%;
+        border-collapse: collapse;
+        margin: 0 0 12px;
+        font-size: 13px;
+      }
+      th,
+      td {
+        border: 1px solid #6b6358;
+        padding: 4px 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .note {
+        color: #5a5248;
+      }
+      .sample {
+        color: #8a4b12;
+        font-style: italic;
+      }
+      .frame {
+        border: 2px solid #18140f;
+        max-width: 960px;
+      }
+      .narrow {
+        max-width: 300px;
+      }
+      .chromebar {
+        background: #1d1a17;
+        color: #f1f0ec;
+        padding: 10px 16px;
+        font-size: 13px;
+      }
+      .paperbox {
+        background: #f1f0ec;
+        padding: 20px 16px;
+      }
+      .box {
+        border: 1.5px dashed #6b6358;
+        padding: 10px 12px;
+        margin: 0 0 10px;
+        background: #fff;
+      }
+      .row {
+        display: flex;
+        gap: 24px;
+        flex-wrap: wrap;
+        align-items: flex-start;
+      }
+      .mini {
+        width: 150px;
+        height: 208px;
+        border: 1.5px solid #18140f;
+        border-radius: 10px;
+        background: #fff;
+        margin: 0 auto 26px;
+        padding: 10px;
+        box-sizing: border-box;
+        font-size: 12px;
+        position: relative;
+      }
+      .mini.l {
+        transform: rotate(-3deg);
+      }
+      .mini.r {
+        transform: rotate(3deg);
+      }
+      .mini .under {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -24px;
+        text-align: center;
+        text-decoration: underline;
+        font:
+          12px ui-monospace,
+          monospace;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        max-width: 960px;
+        height: auto;
+        border: 0;
+        font-family: system-ui, sans-serif;
+      }
+      svg .paper {
+        fill: #f1f0ec;
+      }
+      svg .chrome {
+        fill: #1d1a17;
+      }
+      svg .edge {
+        fill: none;
+        stroke: #18140f;
+        stroke-width: 2;
+      }
+      svg .face {
+        fill: #fff;
+        stroke: #18140f;
+        stroke-width: 2;
+      }
+      svg .tile {
+        fill: #14110e;
+        stroke: #18140f;
+        stroke-width: 2;
+      }
+      svg .code {
+        fill: #1d1a17;
+        stroke: #18140f;
+        stroke-width: 2;
+      }
+      svg .lift {
+        fill: #18140f;
+        opacity: 0.22;
+      }
+      svg .orb {
+        fill: #5fe3ff;
+        opacity: 0.35;
+      }
+      svg .glass {
+        fill: #fff;
+        opacity: 0.18;
+        stroke: #fff;
+        stroke-width: 1.5;
+      }
+      svg .bar {
+        fill: #a89c8c;
+      }
+      svg .part {
+        fill: none;
+        stroke: #6b6358;
+        stroke-width: 1.5;
+        stroke-dasharray: 5 4;
+      }
+      svg .floor {
+        fill: #18140f;
+        opacity: 0.16;
+      }
+      svg .grip {
+        fill: #fff;
+        stroke: #18140f;
+        stroke-width: 1.5;
+      }
+      svg .grip.on {
+        fill: none;
+        stroke: #f1f0ec;
+      }
+      svg .pill {
+        fill: #fff;
+        stroke: #18140f;
+        stroke-width: 1.5;
+      }
+      svg .pill.on,
+      svg .btn.on {
+        fill: #18140f;
+      }
+      svg .panel {
+        fill: #fff;
+        fill-opacity: 0.9;
+        stroke: #18140f;
+        stroke-width: 1.5;
+      }
+      svg .btn {
+        fill: #fff;
+        stroke: #6b6358;
+        stroke-width: 1.5;
+      }
+      svg .rule {
+        stroke: #6b6358;
+        stroke-width: 1.5;
+      }
+      svg .dot {
+        fill: #6b6358;
+      }
+      svg .dot.held {
+        fill: #c2410c;
+      }
+      svg .view {
+        fill: none;
+        stroke: #c2410c;
+        stroke-width: 2;
+      }
+      svg .num {
+        fill: #c2410c;
+      }
+      svg .arrow {
+        fill: none;
+        stroke: #c2410c;
+        stroke-width: 2.5;
+        stroke-dasharray: 7 5;
+      }
+      svg .focus {
+        fill: none;
+        stroke: #c2410c;
+        stroke-width: 4;
+      }
+      svg .hatch {
+        fill: #c2410c;
+        opacity: 0.14;
+      }
+      svg .t {
+        font-size: 19px;
+        fill: #18140f;
+      }
+      svg .t.s {
+        font-size: 16px;
+      }
+      svg .t.h {
+        font-size: 40px;
+        font-family: Georgia, serif;
+      }
+      svg .t.i {
+        font-style: italic;
+      }
+      svg .t.big {
+        font-size: 40px;
+        font-family: Georgia, serif;
+      }
+      svg .t.on {
+        fill: #f1f0ec;
+      }
+      svg .t.link {
+        text-decoration: underline;
+        font-family: ui-monospace, monospace;
+        font-size: 17px;
+      }
+      svg .t.on.link {
+        fill: #f1f0ec;
+      }
+      svg .t.numt {
+        fill: #fff;
+        font-size: 17px;
+        font-weight: 700;
+        text-anchor: middle;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Widget set: wireframes of the stage, W23 to W29</h1>
+    <p>
+      Version 1.2 of the specification, approved by the owner on 21 December 2026, with the findings
+      of its review and his answers of that day worked in. These drawings belong to
+      <code>docs/plans/2026-12-19-widget-set-spec.md</code>, area J and sections 6 and 7.13, and
+      stand beside <code>wireframes.html</code> (W05 to W22). They are schematic: the look and the
+      motion of a stage are those of the prototype the owner accepted,
+      <code>canvas/Float.dc.html</code> and <code>canvas/FloatPhone.dc.html</code> (D185). Where a
+      drawing and the prototype differ, the prototype holds for the look and the specification for
+      the behaviour.
+    </p>
+    <p>
+      <strong>What is sample here.</strong> Every face of a card (the dashed parts, the bars of
+      code, the words "glass widget", "DISPLAY", "face, sample"), every place and tilt of a card (a
+      sketch of the rule of section 7.13, not the function of the prototype), every sentence of a
+      list item and every line marked <span class="sample">sample</span>. Real are: the twenty-eight
+      tags and their order, the names of the twelve examples, the copy of the hero panel of
+      <code>/widgets</code> and of the controls of the stage, and the numbers in the notes.
+      Proposals for the owner, each marked as one: the lead of <code>/examples</code>, the lead of
+      the column of <code>/widgets</code>, the chip of <code>/examples</code>, and what a stage
+      announces after a card was moved.
+    </p>
+    <p class="note">
+      The questions Q18 to Q31 of the specification were answered on 21 December 2026. The owner's
+      own answers: nothing stands under a card, the grip is inside it and the cell of the prototype
+      stays (D186); Control with the wheel is left to the browser (D187); "Hold still" is one
+      setting with the pause of the home page, and a stage that opens with the pause on shows no
+      entrance (D188). By the recommendation of the specification, which he can reverse (D190):
+      seventeen slots on <code>/examples</code> (Q18), tiles of the size of a card (Q19), a list of
+      names and sentences (Q20), the column for a narrow stage and a coarse pointer (Q23), the
+      minimap as in the prototype (Q25), the six sections as the heads of the list (Q27), a stage of
+      at least 480 px (Q30). Asked again whether the name of a card returns under it as the
+      prototype draws it (Q32), he kept it away. What departs from the prototype by a decision, for
+      the owner's look at the first capture: no name under a card, the grip in a token of the paper
+      over the corner of the card, the lower least height, and "Hold still" as the first button of
+      the toolbar.
+    </p>
+
+    <h2 id="W23">W23. The stage of <code>/widgets</code> at 1440 by 900</h2>
+    <svg
+      viewBox="0 0 1440 900"
+      role="img"
+      aria-label="Wireframe of a stage in a window of 1440 by 900"
+      style="max-width: 960px"
+    >
+      <defs>
+        <pattern id="dots1" width="28" height="28" patternUnits="userSpaceOnUse">
+          <circle cx="14" cy="14" r="1.6" fill="#18140f" opacity=".22" />
+        </pattern>
+        <clipPath id="clip1"><rect x="0" y="76" width="1440" height="824" /></clipPath>
+      </defs>
+      <rect class="paper" x="0" y="76" width="1440" height="824" />
+      <rect x="0" y="76" width="1440" height="824" fill="url(#dots1)" />
+      <g clip-path="url(#clip1)">
+        <ellipse class="floor" cx="50.5" cy="446.0" rx="104" ry="11" />
+        <g transform="rotate(3.6 50.5 242.0)">
+          <rect class="face" x="-79.5" y="62.0" width="260" height="360" rx="14" />
+          <text class="t s" x="-59.5" y="96.0">otp-input</text>
+          <rect class="part" x="-61.5" y="182.0" width="224" height="96" rx="10" />
+          <rect class="part" x="-61.5" y="362.0" width="110" height="40" rx="20" />
+          <rect class="part" x="70.5" y="374.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="142.5" y="68.0" width="32" height="32" rx="9" />
+          <text class="t s" x="151.5" y="90.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="396.5" cy="428.0" rx="104" ry="11" />
+        <g transform="rotate(6.5 396.5 224.0)">
+          <rect class="face" x="266.5" y="44.0" width="260" height="360" rx="14" />
+          <text class="t s" x="286.5" y="78.0">poll</text>
+          <rect class="part" x="284.5" y="164.0" width="224" height="96" rx="10" />
+          <rect class="part" x="284.5" y="344.0" width="110" height="40" rx="20" />
+          <rect class="part" x="416.5" y="356.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="488.5" y="50.0" width="32" height="32" rx="9" />
+          <text class="t s" x="497.5" y="72.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="823.5" cy="418.0" rx="118" ry="14" opacity=".28" />
+        <g transform="translate(823.5 206.0) scale(1.05) translate(-823.5 -206.0)">
+          <rect class="lift" x="703.5" y="52.0" width="260" height="360" rx="14" />
+          <rect class="face" x="693.5" y="26.0" width="260" height="360" rx="14" />
+          <text class="t s" x="713.5" y="60.0">consent-card</text>
+          <rect class="part" x="711.5" y="146.0" width="224" height="96" rx="10" />
+          <rect class="part" x="711.5" y="326.0" width="110" height="40" rx="20" />
+          <rect class="part" x="843.5" y="338.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="915.5" y="32.0" width="32" height="32" rx="9" />
+          <text class="t s" x="924.5" y="54.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="1169.5" cy="392.0" rx="104" ry="11" />
+        <g transform="rotate(-0.8 1169.5 188.0)">
+          <rect class="face" x="1039.5" y="8.0" width="260" height="360" rx="14" />
+          <text class="t s" x="1059.5" y="42.0">cart-chip</text>
+          <rect class="part" x="1057.5" y="128.0" width="224" height="96" rx="10" />
+          <rect class="part" x="1057.5" y="308.0" width="110" height="40" rx="20" />
+          <rect class="part" x="1189.5" y="320.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="1261.5" y="14.0" width="32" height="32" rx="9" />
+          <text class="t s" x="1270.5" y="36.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="1596.5" cy="445.0" rx="104" ry="11" />
+        <g transform="rotate(2.1 1596.5 241.0)">
+          <rect class="face" x="1466.5" y="61.0" width="260" height="360" rx="14" />
+          <text class="t s" x="1486.5" y="95.0">launch-countdown</text>
+          <rect class="part" x="1484.5" y="181.0" width="224" height="96" rx="10" />
+          <rect class="part" x="1484.5" y="361.0" width="110" height="40" rx="20" />
+          <rect class="part" x="1616.5" y="373.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="1688.5" y="67.0" width="32" height="32" rx="9" />
+          <text class="t s" x="1697.5" y="89.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="-128.5" cy="871.0" rx="104" ry="11" />
+        <g transform="rotate(-2.3 -128.5 667.0)">
+          <rect class="face" x="-258.5" y="487.0" width="260" height="360" rx="14" />
+          <text class="t s" x="-238.5" y="521.0">testimonial</text>
+          <rect class="part" x="-240.5" y="607.0" width="224" height="96" rx="10" />
+          <rect class="part" x="-240.5" y="787.0" width="110" height="40" rx="20" />
+          <rect class="part" x="-108.5" y="799.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="-36.5" y="493.0" width="32" height="32" rx="9" />
+          <text class="t s" x="-27.5" y="515.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="217.5" cy="924.0" rx="104" ry="11" />
+        <g transform="rotate(0.6 217.5 720.0)">
+          <rect class="face" x="87.5" y="540.0" width="260" height="360" rx="14" />
+          <text class="t s" x="107.5" y="574.0">qr-share</text>
+          <rect class="part" x="105.5" y="660.0" width="224" height="96" rx="10" />
+          <rect class="part" x="105.5" y="840.0" width="110" height="40" rx="20" />
+          <rect class="part" x="237.5" y="852.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="309.5" y="546.0" width="32" height="32" rx="9" />
+          <text class="t s" x="318.5" y="568.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="644.5" cy="906.0" rx="104" ry="11" />
+        <g transform="rotate(3.5 644.5 702.0)">
+          <rect class="face" x="514.5" y="522.0" width="260" height="360" rx="14" />
+          <text class="t s" x="534.5" y="556.0">copy-command</text>
+          <rect class="part" x="532.5" y="642.0" width="224" height="96" rx="10" />
+          <rect class="part" x="532.5" y="822.0" width="110" height="40" rx="20" />
+          <rect class="part" x="664.5" y="834.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="736.5" y="528.0" width="32" height="32" rx="9" />
+          <text class="t s" x="745.5" y="550.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="990.5" cy="888.0" rx="104" ry="11" />
+        <g transform="rotate(6.4 990.5 684.0)">
+          <rect class="face" x="860.5" y="504.0" width="260" height="360" rx="14" />
+          <text class="t s" x="880.5" y="538.0">whats-new</text>
+          <rect class="part" x="878.5" y="624.0" width="224" height="96" rx="10" />
+          <rect class="part" x="878.5" y="804.0" width="110" height="40" rx="20" />
+          <rect class="part" x="1010.5" y="816.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="1082.5" y="510.0" width="32" height="32" rx="9" />
+          <text class="t s" x="1091.5" y="532.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="1417.5" cy="870.0" rx="104" ry="11" />
+        <g transform="rotate(-3.8 1417.5 666.0)">
+          <rect class="face" x="1287.5" y="486.0" width="260" height="360" rx="14" />
+          <text class="t s" x="1307.5" y="520.0">contrast-check</text>
+          <rect class="part" x="1305.5" y="606.0" width="224" height="96" rx="10" />
+          <rect class="part" x="1305.5" y="786.0" width="110" height="40" rx="20" />
+          <rect class="part" x="1437.5" y="798.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="1509.5" y="492.0" width="32" height="32" rx="9" />
+          <text class="t s" x="1518.5" y="514.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="823.5" cy="418.0" rx="118" ry="14" opacity=".28" />
+        <g transform="translate(823.5 206.0) scale(1.05) translate(-823.5 -206.0)">
+          <rect class="lift" x="703.5" y="52.0" width="260" height="360" rx="14" />
+          <rect class="face" x="693.5" y="26.0" width="260" height="360" rx="14" />
+          <text class="t s" x="713.5" y="60.0">consent-card</text>
+          <rect class="part" x="711.5" y="146.0" width="224" height="96" rx="10" />
+          <rect class="part" x="711.5" y="326.0" width="110" height="40" rx="20" />
+          <rect class="part" x="843.5" y="338.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="915.5" y="32.0" width="32" height="32" rx="9" />
+          <text class="t s" x="924.5" y="54.0">⠿</text>
+        </g>
+      </g>
+      <rect class="chrome" x="0" y="0" width="1440" height="76" />
+      <text class="t on" x="48" y="46">header of the site, as today: sticky, opaque, 76 px</text>
+      <rect class="panel" x="32" y="104" width="470" height="236" rx="18" />
+      <text class="t s" x="56" y="142">ecmact / widgets</text>
+      <text class="t h" x="56" y="192">Twenty-eight widgets.</text>
+      <text class="t h i" x="56" y="236">Pick one up.</text>
+      <text class="t s" x="56" y="276">
+        Every card is live. Pick one up and put it where you like,
+      </text>
+      <text class="t s" x="56" y="300">drag the paper to look around.</text>
+      <rect class="panel" x="32" y="816" width="474" height="56" rx="28" />
+      <rect class="btn" x="42" y="824" width="104" height="40" rx="20" />
+      <text class="t" x="56" y="850">Hold still</text>
+      <rect class="btn" x="154" y="824" width="86" height="40" rx="20" />
+      <text class="t" x="168" y="850">Tidy up</text>
+      <rect class="btn" x="248" y="824" width="80" height="40" rx="20" />
+      <text class="t" x="262" y="850">Replay</text>
+      <line class="rule" x1="340" y1="830" x2="340" y2="858" />
+      <rect class="btn" x="352" y="824" width="40" height="40" rx="20" />
+      <text class="t" x="366" y="850">−</text>
+      <text class="t" x="398" y="850">100%</text>
+      <rect class="btn" x="452" y="824" width="40" height="40" rx="20" />
+      <text class="t" x="465" y="850">+</text>
+      <rect class="panel" x="526.4" y="824" width="387.2" height="48" rx="24" />
+      <text class="t link" x="548.4" y="854">↓ the same twenty-eight as a list</text>
+      <g transform="translate(0 739)">
+        <rect class="panel" x="1212" y="0" width="196" height="133" rx="10" />
+        <rect class="dot" x="1221.0" y="6.2" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1247.4" y="9.5" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1273.9" y="8.4" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1295.3" y="7.2" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1321.7" y="10.5" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1343.2" y="9.4" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1369.6" y="8.3" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1234.0" y="36.9" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1260.5" y="40.2" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1281.9" y="39.1" width="16.1" height="22.3" rx="2" />
+        <rect class="dot held" x="1308.4" y="38.0" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1329.8" y="36.8" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1356.2" y="40.1" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1382.7" y="39.0" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1223.0" y="67.6" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1249.4" y="66.5" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1270.8" y="69.8" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1297.3" y="68.7" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1318.7" y="67.6" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1345.1" y="66.4" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1366.6" y="69.7" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1236.0" y="98.3" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1257.5" y="97.2" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1283.9" y="96.1" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1310.3" y="99.4" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1331.8" y="98.3" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1358.2" y="97.2" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1379.6" y="96.0" width="16.1" height="22.3" rx="2" />
+        <rect class="view" x="1265.4" y="41.1" width="89.2" height="51.0" />
+      </g>
+      <circle class="num" cx="20" cy="38" r="17" />
+      <text class="t numt" x="20" y="45">1</text>
+      <circle class="num" cx="470" cy="122" r="17" />
+      <text class="t numt" x="470" y="129">2</text>
+      <circle class="num" cx="486" cy="796" r="17" />
+      <text class="t numt" x="486" y="803">3</text>
+      <circle class="num" cx="893.5999999999999" cy="804" r="17" />
+      <text class="t numt" x="893.5999999999999" y="811">4</text>
+      <circle class="num" cx="1190" cy="755" r="17" />
+      <text class="t numt" x="1190" y="762">5</text>
+      <circle class="num" cx="760.0" cy="106" r="17" />
+      <text class="t numt" x="760.0" y="113">6</text>
+      <rect class="edge" x="1" y="1" width="1438" height="898" />
+    </svg>
+    <ol>
+      <li>
+        The header of the site, unchanged. The stage begins under it and ends at the lower edge of
+        the window: 1440 by 824 here, never lower than 480 px (640 in the prototype; Q30).
+      </li>
+      <li>
+        The hero panel: the crumb, the headline in two lines (the only first-level heading of the
+        page) and the lead. No tabs: <code>/widgets</code> and <code>/examples</code> are two
+        routes.
+      </li>
+      <li>
+        The toolbar, a named group: "Hold still" (a button with <code>aria-pressed</code>, first, so
+        that it is the first stop after the chip; third in the prototype), "Tidy up", "Replay", then
+        − and + around the percentage, 40% to 120% in steps of 10%. Each button is drawn 40 px high
+        and is a target of 44.
+      </li>
+      <li>The chip, a link to <code>#list</code> under the stage (W25).</li>
+      <li>
+        The minimap: the whole field, a mark for every card where it stands now, the held card in
+        the accent, a frame for the part in view. A press centres the stage there. Hidden from
+        assistive technology, no Tab stop.
+      </li>
+      <li>
+        The field: paper with a dot grid of 28 px, 3165 by 2150 px for twenty-eight cards in seven
+        columns, the centre of the field in the centre of the stage at the start. It is dragged by
+        its paper and moved by the wheel; it stops 160 px past an edge. The stage takes the wheel
+        only while the whole stage is inside the window; otherwise the wheel scrolls the page.
+      </li>
+    </ol>
+    <ul>
+      <li>
+        Behaviour: every card stands at full size, 260 by 360, at its home place: staggered rows of
+        cells of 390 by 480, as in the prototype, nudged and tilted by one fixed rule, the same at
+        every visit. Nothing stands under a card (D186), and no two home places overlap (computed:
+        the least gap between two tilted cards is 45 px). One card is drawn held: upright, 5%
+        larger, over a deeper shadow, in front of the others, and it does not bob.
+      </li>
+      <li>
+        The entrance: the cards rise from a blur in a wave from the centre of the field, 0.9 s each,
+        55 ms apart; the wave of twenty-eight has ended within three seconds. The stage answers from
+        the first frame.
+      </li>
+      <li>
+        At rest every card bobs by 14 px with a period of its own, and its floor shadow breathes. A
+        card does not bob outside the part in view, under the pointer, with the focus inside its
+        slot, or while a press inside it lasts (W24).
+      </li>
+      <li>
+        The six widgets that are not cards (<code>ask-dock</code>, <code>toast-stack</code>,
+        <code>reader-controls</code>; <code>scroll-badge</code>, <code>big-stat</code>,
+        <code>photo-stack</code>) stand on dark tiles of the size of a card (W24).
+      </li>
+      <li>Reduced motion: W27. Without the gallery script: W25. Narrow: W26. Keyboard: W28.</li>
+    </ul>
+    <h3>The same stage in a window of 1280 by 600</h3>
+    <svg
+      viewBox="0 0 1280 600"
+      role="img"
+      aria-label="Wireframe of a stage in a window of 1280 by 600"
+      style="max-width: 853px"
+    >
+      <defs>
+        <pattern id="dots2" width="28" height="28" patternUnits="userSpaceOnUse">
+          <circle cx="14" cy="14" r="1.6" fill="#18140f" opacity=".22" />
+        </pattern>
+        <clipPath id="clip2"><rect x="0" y="76" width="1280" height="524" /></clipPath>
+      </defs>
+      <rect class="paper" x="0" y="76" width="1280" height="524" />
+      <rect x="0" y="76" width="1280" height="524" fill="url(#dots2)" />
+      <g clip-path="url(#clip2)">
+        <ellipse class="floor" cx="-29.5" cy="296.0" rx="104" ry="11" />
+        <g transform="rotate(3.6 -29.5 92.0)">
+          <rect class="face" x="-159.5" y="-88.0" width="260" height="360" rx="14" />
+          <text class="t s" x="-139.5" y="-54.0">otp-input</text>
+          <rect class="part" x="-141.5" y="32.0" width="224" height="96" rx="10" />
+          <rect class="part" x="-141.5" y="212.0" width="110" height="40" rx="20" />
+          <rect class="part" x="-9.5" y="224.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="62.5" y="-82.0" width="32" height="32" rx="9" />
+          <text class="t s" x="71.5" y="-60.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="316.5" cy="278.0" rx="104" ry="11" />
+        <g transform="rotate(6.5 316.5 74.0)">
+          <rect class="face" x="186.5" y="-106.0" width="260" height="360" rx="14" />
+          <text class="t s" x="206.5" y="-72.0">poll</text>
+          <rect class="part" x="204.5" y="14.0" width="224" height="96" rx="10" />
+          <rect class="part" x="204.5" y="194.0" width="110" height="40" rx="20" />
+          <rect class="part" x="336.5" y="206.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="408.5" y="-100.0" width="32" height="32" rx="9" />
+          <text class="t s" x="417.5" y="-78.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="743.5" cy="260.0" rx="104" ry="11" />
+        <g transform="rotate(-3.7 743.5 56.0)">
+          <rect class="face" x="613.5" y="-124.0" width="260" height="360" rx="14" />
+          <text class="t s" x="633.5" y="-90.0">consent-card</text>
+          <rect class="part" x="631.5" y="-4.0" width="224" height="96" rx="10" />
+          <rect class="part" x="631.5" y="176.0" width="110" height="40" rx="20" />
+          <rect class="part" x="763.5" y="188.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="835.5" y="-118.0" width="32" height="32" rx="9" />
+          <text class="t s" x="844.5" y="-96.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="1089.5" cy="242.0" rx="104" ry="11" />
+        <g transform="rotate(-0.8 1089.5 38.0)">
+          <rect class="face" x="959.5" y="-142.0" width="260" height="360" rx="14" />
+          <text class="t s" x="979.5" y="-108.0">cart-chip</text>
+          <rect class="part" x="977.5" y="-22.0" width="224" height="96" rx="10" />
+          <rect class="part" x="977.5" y="158.0" width="110" height="40" rx="20" />
+          <rect class="part" x="1109.5" y="170.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="1181.5" y="-136.0" width="32" height="32" rx="9" />
+          <text class="t s" x="1190.5" y="-114.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="137.5" cy="774.0" rx="104" ry="11" />
+        <g transform="rotate(0.6 137.5 570.0)">
+          <rect class="face" x="7.5" y="390.0" width="260" height="360" rx="14" />
+          <text class="t s" x="27.5" y="424.0">qr-share</text>
+          <rect class="part" x="25.5" y="510.0" width="224" height="96" rx="10" />
+          <rect class="part" x="25.5" y="690.0" width="110" height="40" rx="20" />
+          <rect class="part" x="157.5" y="702.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="229.5" y="396.0" width="32" height="32" rx="9" />
+          <text class="t s" x="238.5" y="418.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="564.5" cy="756.0" rx="104" ry="11" />
+        <g transform="rotate(3.5 564.5 552.0)">
+          <rect class="face" x="434.5" y="372.0" width="260" height="360" rx="14" />
+          <text class="t s" x="454.5" y="406.0">copy-command</text>
+          <rect class="part" x="452.5" y="492.0" width="224" height="96" rx="10" />
+          <rect class="part" x="452.5" y="672.0" width="110" height="40" rx="20" />
+          <rect class="part" x="584.5" y="684.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="656.5" y="378.0" width="32" height="32" rx="9" />
+          <text class="t s" x="665.5" y="400.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="910.5" cy="738.0" rx="104" ry="11" />
+        <g transform="rotate(6.4 910.5 534.0)">
+          <rect class="face" x="780.5" y="354.0" width="260" height="360" rx="14" />
+          <text class="t s" x="800.5" y="388.0">whats-new</text>
+          <rect class="part" x="798.5" y="474.0" width="224" height="96" rx="10" />
+          <rect class="part" x="798.5" y="654.0" width="110" height="40" rx="20" />
+          <rect class="part" x="930.5" y="666.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="1002.5" y="360.0" width="32" height="32" rx="9" />
+          <text class="t s" x="1011.5" y="382.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="1337.5" cy="720.0" rx="104" ry="11" />
+        <g transform="rotate(-3.8 1337.5 516.0)">
+          <rect class="face" x="1207.5" y="336.0" width="260" height="360" rx="14" />
+          <text class="t s" x="1227.5" y="370.0">contrast-check</text>
+          <rect class="part" x="1225.5" y="456.0" width="224" height="96" rx="10" />
+          <rect class="part" x="1225.5" y="636.0" width="110" height="40" rx="20" />
+          <rect class="part" x="1357.5" y="648.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="1429.5" y="342.0" width="32" height="32" rx="9" />
+          <text class="t s" x="1438.5" y="364.0">⠿</text>
+        </g>
+      </g>
+      <rect class="chrome" x="0" y="0" width="1280" height="76" />
+      <text class="t on" x="48" y="46">header of the site, as today: sticky, opaque, 76 px</text>
+      <rect class="panel" x="32" y="104" width="470" height="236" rx="18" />
+      <text class="t s" x="56" y="142">ecmact / widgets</text>
+      <text class="t h" x="56" y="192">Twenty-eight widgets.</text>
+      <text class="t h i" x="56" y="236">Pick one up.</text>
+      <text class="t s" x="56" y="276">
+        Every card is live. Pick one up and put it where you like,
+      </text>
+      <text class="t s" x="56" y="300">drag the paper to look around.</text>
+      <rect class="panel" x="32" y="516" width="474" height="56" rx="28" />
+      <rect class="btn" x="42" y="524" width="104" height="40" rx="20" />
+      <text class="t" x="56" y="550">Hold still</text>
+      <rect class="btn" x="154" y="524" width="86" height="40" rx="20" />
+      <text class="t" x="168" y="550">Tidy up</text>
+      <rect class="btn" x="248" y="524" width="80" height="40" rx="20" />
+      <text class="t" x="262" y="550">Replay</text>
+      <line class="rule" x1="340" y1="530" x2="340" y2="558" />
+      <rect class="btn" x="352" y="524" width="40" height="40" rx="20" />
+      <text class="t" x="366" y="550">−</text>
+      <text class="t" x="398" y="550">100%</text>
+      <rect class="btn" x="452" y="524" width="40" height="40" rx="20" />
+      <text class="t" x="465" y="550">+</text>
+      <rect class="panel" x="520" y="524" width="387.2" height="48" rx="24" />
+      <text class="t link" x="542" y="554">↓ the same twenty-eight as a list</text>
+      <g transform="translate(0 439)">
+        <rect class="panel" x="1052" y="0" width="196" height="133" rx="10" />
+        <rect class="dot" x="1061.0" y="6.2" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1087.4" y="9.5" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1113.9" y="8.4" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1135.3" y="7.2" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1161.7" y="10.5" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1183.2" y="9.4" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1209.6" y="8.3" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1074.0" y="36.9" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1100.5" y="40.2" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1121.9" y="39.1" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1148.4" y="38.0" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1169.8" y="36.8" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1196.2" y="40.1" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1222.7" y="39.0" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1063.0" y="67.6" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1089.4" y="66.5" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1110.8" y="69.8" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1137.3" y="68.7" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1158.7" y="67.6" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1185.1" y="66.4" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1206.6" y="69.7" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1076.0" y="98.3" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1097.5" y="97.2" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1123.9" y="96.1" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1150.3" y="99.4" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1171.8" y="98.3" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1198.2" y="97.2" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1219.6" y="96.0" width="16.1" height="22.3" rx="2" />
+        <rect class="view" x="1110.4" y="50.3" width="79.3" height="32.4" />
+      </g>
+      <rect class="edge" x="1" y="1" width="1278" height="598" />
+    </svg>
+    <ul>
+      <li>
+        Under the header the stage is 524 px high here, and 581 px in a window of 1366 by 657: both
+        show the whole stage, with every panel and none over another.
+      </li>
+      <li>
+        The toolbar, the chip and the minimap stand at the lower edge of the part of the stage that
+        the window shows, never lower than the stage and never over the hero panel. In a window
+        lower than the least stage (about 960 by 470 at a browser zoom of 200% on a screen of 1920
+        by 1080) "Hold still" and the chip still show before any scroll, and the wheel scrolls the
+        page.
+      </li>
+      <li>
+        The chip is centred where that leaves it clear of the toolbar, as at 1440; in a narrower
+        window it stands in the room between the toolbar and the minimap, as drawn here; where the
+        three do not fit one row, on a stage near 760 px in width, it stands above the toolbar. The
+        widths of this sketch are not those of the page, and the widths at which each begins are not
+        measured.
+      </li>
+    </ul>
+    <h3>The least stage: a window of 760 by 556</h3>
+    <svg
+      viewBox="0 0 760 556"
+      role="img"
+      aria-label="Wireframe of a stage in a window of 760 by 556"
+      style="max-width: 507px"
+    >
+      <defs>
+        <pattern id="dots3" width="28" height="28" patternUnits="userSpaceOnUse">
+          <circle cx="14" cy="14" r="1.6" fill="#18140f" opacity=".22" />
+        </pattern>
+        <clipPath id="clip3"><rect x="0" y="76" width="760" height="480" /></clipPath>
+      </defs>
+      <rect class="paper" x="0" y="76" width="760" height="480" />
+      <rect x="0" y="76" width="760" height="480" fill="url(#dots3)" />
+      <g clip-path="url(#clip3)">
+        <ellipse class="floor" cx="56.5" cy="256.0" rx="104" ry="11" />
+        <g transform="rotate(6.5 56.5 52.0)">
+          <rect class="face" x="-73.5" y="-128.0" width="260" height="360" rx="14" />
+          <text class="t s" x="-53.5" y="-94.0">poll</text>
+          <rect class="part" x="-55.5" y="-8.0" width="224" height="96" rx="10" />
+          <rect class="part" x="-55.5" y="172.0" width="110" height="40" rx="20" />
+          <rect class="part" x="76.5" y="184.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="148.5" y="-122.0" width="32" height="32" rx="9" />
+          <text class="t s" x="157.5" y="-100.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="483.5" cy="238.0" rx="104" ry="11" />
+        <g transform="rotate(-3.7 483.5 34.0)">
+          <rect class="face" x="353.5" y="-146.0" width="260" height="360" rx="14" />
+          <text class="t s" x="373.5" y="-112.0">consent-card</text>
+          <rect class="part" x="371.5" y="-26.0" width="224" height="96" rx="10" />
+          <rect class="part" x="371.5" y="154.0" width="110" height="40" rx="20" />
+          <rect class="part" x="503.5" y="166.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="575.5" y="-140.0" width="32" height="32" rx="9" />
+          <text class="t s" x="584.5" y="-118.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="829.5" cy="220.0" rx="104" ry="11" />
+        <g transform="rotate(-0.8 829.5 16.0)">
+          <rect class="face" x="699.5" y="-164.0" width="260" height="360" rx="14" />
+          <text class="t s" x="719.5" y="-130.0">cart-chip</text>
+          <rect class="part" x="717.5" y="-44.0" width="224" height="96" rx="10" />
+          <rect class="part" x="717.5" y="136.0" width="110" height="40" rx="20" />
+          <rect class="part" x="849.5" y="148.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="921.5" y="-158.0" width="32" height="32" rx="9" />
+          <text class="t s" x="930.5" y="-136.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="-122.5" cy="752.0" rx="104" ry="11" />
+        <g transform="rotate(0.6 -122.5 548.0)">
+          <rect class="face" x="-252.5" y="368.0" width="260" height="360" rx="14" />
+          <text class="t s" x="-232.5" y="402.0">qr-share</text>
+          <rect class="part" x="-234.5" y="488.0" width="224" height="96" rx="10" />
+          <rect class="part" x="-234.5" y="668.0" width="110" height="40" rx="20" />
+          <rect class="part" x="-102.5" y="680.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="-30.5" y="374.0" width="32" height="32" rx="9" />
+          <text class="t s" x="-21.5" y="396.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="304.5" cy="734.0" rx="104" ry="11" />
+        <g transform="rotate(3.5 304.5 530.0)">
+          <rect class="face" x="174.5" y="350.0" width="260" height="360" rx="14" />
+          <text class="t s" x="194.5" y="384.0">copy-command</text>
+          <rect class="part" x="192.5" y="470.0" width="224" height="96" rx="10" />
+          <rect class="part" x="192.5" y="650.0" width="110" height="40" rx="20" />
+          <rect class="part" x="324.5" y="662.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="396.5" y="356.0" width="32" height="32" rx="9" />
+          <text class="t s" x="405.5" y="378.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="650.5" cy="716.0" rx="104" ry="11" />
+        <g transform="rotate(6.4 650.5 512.0)">
+          <rect class="face" x="520.5" y="332.0" width="260" height="360" rx="14" />
+          <text class="t s" x="540.5" y="366.0">whats-new</text>
+          <rect class="part" x="538.5" y="452.0" width="224" height="96" rx="10" />
+          <rect class="part" x="538.5" y="632.0" width="110" height="40" rx="20" />
+          <rect class="part" x="670.5" y="644.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="742.5" y="338.0" width="32" height="32" rx="9" />
+          <text class="t s" x="751.5" y="360.0">⠿</text>
+        </g>
+      </g>
+      <rect class="chrome" x="0" y="0" width="760" height="76" />
+      <text class="t on" x="48" y="46">header of the site, as today: sticky, opaque, 76 px</text>
+      <rect class="panel" x="32" y="104" width="470" height="236" rx="18" />
+      <text class="t s" x="56" y="142">ecmact / widgets</text>
+      <text class="t h" x="56" y="192">Twenty-eight widgets.</text>
+      <text class="t h i" x="56" y="236">Pick one up.</text>
+      <text class="t s" x="56" y="276">
+        Every card is live. Pick one up and put it where you like,
+      </text>
+      <text class="t s" x="56" y="300">drag the paper to look around.</text>
+      <rect class="panel" x="32" y="472" width="474" height="56" rx="28" />
+      <rect class="btn" x="42" y="480" width="104" height="40" rx="20" />
+      <text class="t" x="56" y="506">Hold still</text>
+      <rect class="btn" x="154" y="480" width="86" height="40" rx="20" />
+      <text class="t" x="168" y="506">Tidy up</text>
+      <rect class="btn" x="248" y="480" width="80" height="40" rx="20" />
+      <text class="t" x="262" y="506">Replay</text>
+      <line class="rule" x1="340" y1="486" x2="340" y2="514" />
+      <rect class="btn" x="352" y="480" width="40" height="40" rx="20" />
+      <text class="t" x="366" y="506">−</text>
+      <text class="t" x="398" y="506">100%</text>
+      <rect class="btn" x="452" y="480" width="40" height="40" rx="20" />
+      <text class="t" x="465" y="506">+</text>
+      <rect class="panel" x="32" y="414" width="387.2" height="48" rx="24" />
+      <text class="t link" x="54" y="444">↓ the same twenty-eight as a list</text>
+      <g transform="translate(0 395)">
+        <rect class="panel" x="532" y="0" width="196" height="133" rx="10" />
+        <rect class="dot" x="541.0" y="6.2" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="567.4" y="9.5" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="593.9" y="8.4" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="615.3" y="7.2" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="641.7" y="10.5" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="663.2" y="9.4" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="689.6" y="8.3" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="554.0" y="36.9" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="580.5" y="40.2" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="601.9" y="39.1" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="628.4" y="38.0" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="649.8" y="36.8" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="676.2" y="40.1" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="702.7" y="39.0" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="543.0" y="67.6" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="569.4" y="66.5" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="590.8" y="69.8" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="617.3" y="68.7" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="638.7" y="67.6" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="665.1" y="66.4" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="686.6" y="69.7" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="556.0" y="98.3" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="577.5" y="97.2" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="603.9" y="96.1" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="630.3" y="99.4" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="651.8" y="98.3" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="678.2" y="97.2" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="699.6" y="96.0" width="16.1" height="22.3" rx="2" />
+        <rect class="view" x="606.5" y="51.7" width="47.1" height="29.7" />
+      </g>
+      <rect class="edge" x="1" y="1" width="758" height="554" />
+    </svg>
+    <ul>
+      <li>
+        The narrowest and lowest stage, 760 by 480: the hero panel, the toolbar with the chip above
+        it, and the minimap, none over another. Below 760 px the page shows the column (W26).
+      </li>
+    </ul>
+
+    <h2 id="W24">W24. One slot</h2>
+    <svg viewBox="0 0 1330 520" role="img" aria-label="Wireframe of a slot in four states">
+      <ellipse class="floor" cx="170" cy="454" rx="104" ry="11" />
+      <g transform="rotate(-5.2 170 250)">
+        <rect class="face" x="40" y="70" width="260" height="360" rx="14" />
+        <text class="t s" x="60" y="104">poll</text>
+        <rect class="part" x="58" y="190" width="224" height="96" rx="10" />
+        <rect class="part" x="58" y="370" width="110" height="40" rx="20" />
+        <rect class="part" x="190" y="382" width="92" height="12" rx="6" />
+        <rect class="grip" x="262" y="76" width="32" height="32" rx="9" />
+        <text class="t s" x="271" y="98">⠿</text>
+      </g>
+      <ellipse class="floor" cx="500" cy="446" rx="104" ry="11" />
+      <g transform="rotate(0 500 242)">
+        <rect class="face" x="370" y="62" width="260" height="360" rx="14" />
+        <text class="t s" x="390" y="96">poll</text>
+        <rect class="part" x="388" y="182" width="224" height="96" rx="10" />
+        <rect class="part" x="388" y="362" width="110" height="40" rx="20" />
+        <rect class="part" x="520" y="374" width="92" height="12" rx="6" />
+        <rect class="grip" x="592" y="68" width="32" height="32" rx="9" />
+        <text class="t s" x="601" y="90">⠿</text>
+      </g>
+      <rect class="focus" x="384" y="358" width="118" height="48" rx="24" />
+      <ellipse class="floor" cx="830" cy="462" rx="118" ry="14" opacity=".28" />
+      <g transform="translate(830 250) scale(1.05) translate(-830 -250)">
+        <rect class="lift" x="710" y="96" width="260" height="360" rx="14" />
+        <rect class="face" x="700" y="70" width="260" height="360" rx="14" />
+        <text class="t s" x="720" y="104">poll</text>
+        <rect class="part" x="718" y="190" width="224" height="96" rx="10" />
+        <rect class="part" x="718" y="370" width="110" height="40" rx="20" />
+        <rect class="part" x="850" y="382" width="92" height="12" rx="6" />
+        <rect class="grip" x="922" y="76" width="32" height="32" rx="9" />
+        <text class="t s" x="931" y="98">⠿</text>
+      </g>
+      <rect class="hatch" x="1030" y="70" width="260" height="360" rx="14" />
+      <ellipse class="floor" cx="1160" cy="454" rx="104" ry="11" />
+      <g transform="rotate(0 1160 250)">
+        <rect class="face" x="1030" y="70" width="260" height="360" rx="14" />
+        <text class="t s" x="1050" y="104">poll</text>
+        <rect class="part" x="1048" y="190" width="224" height="96" rx="10" />
+        <rect class="part" x="1048" y="370" width="110" height="40" rx="20" />
+        <rect class="part" x="1180" y="382" width="92" height="12" rx="6" />
+        <rect class="grip" x="1252" y="76" width="32" height="32" rx="9" />
+        <text class="t s" x="1261" y="98">⠿</text>
+      </g>
+      <rect class="face" x="1044" y="366" width="118" height="48" rx="24" />
+      <text class="t s" x="1064" y="396">control</text>
+      <text class="t s" x="40" y="40">at rest: tilted, bobbing</text>
+      <text class="t s" x="370" y="40">pointer or focus: upright, up, no bob</text>
+      <text class="t s" x="700" y="40">held: upright, 5% larger, in front</text>
+      <text class="t s" x="1030" y="40">a press: shaded = picks up</text></svg
+    ><svg
+      viewBox="0 0 1330 520"
+      role="img"
+      aria-label="Wireframe of a tile, a plain box and a slot of the code deck"
+    >
+      <ellipse class="floor" cx="170" cy="454" rx="104" ry="11" />
+      <g transform="rotate(4.1 170 250)">
+        <rect class="tile" x="40" y="70" width="260" height="360" rx="14" />
+        <circle class="orb" cx="110" cy="180" r="56" />
+        <circle class="orb" cx="240" cy="320" r="70" />
+        <text class="t on s" x="60" y="104">ask-dock</text>
+        <rect class="glass" x="62" y="260" width="216" height="112" rx="16" />
+        <text class="t on" x="76" y="320">glass widget</text>
+        <rect class="grip on" x="262" y="76" width="32" height="32" rx="9" />
+        <text class="t s on" x="271" y="98">⠿</text>
+      </g>
+      <ellipse class="floor" cx="500" cy="454" rx="104" ry="11" />
+      <g transform="rotate(-3.3 500 250)">
+        <rect class="tile grain" x="370" y="70" width="260" height="360" rx="14" />
+        <text class="t on s" x="390" y="104">big-stat</text>
+        <text class="t on big" x="392" y="260">DISPLAY</text>
+        <text class="t on" x="392" y="292">type, sample</text>
+        <rect class="grip on" x="592" y="76" width="32" height="32" rx="9" />
+        <text class="t s on" x="601" y="98">⠿</text>
+      </g>
+      <ellipse class="floor" cx="830" cy="454" rx="104" ry="11" />
+      <g transform="rotate(2.4 830 250)">
+        <rect class="part" x="700" y="70" width="260" height="360" rx="14" />
+        <text class="t" x="786" y="258">qr-share</text>
+        <rect class="grip" x="922" y="76" width="32" height="32" rx="9" />
+        <text class="t s" x="931" y="98">⠿</text>
+      </g>
+      <ellipse class="floor" cx="1160" cy="454" rx="104" ry="11" />
+      <g transform="rotate(-2.0 1160 250)">
+        <rect class="face" x="1030" y="70" width="260" height="360" rx="14" />
+        <text class="t s" x="1050" y="104">poll</text>
+        <rect class="part" x="1048" y="190" width="224" height="96" rx="10" />
+        <rect class="part" x="1048" y="370" width="110" height="40" rx="20" />
+        <rect class="part" x="1180" y="382" width="92" height="12" rx="6" />
+        <rect class="grip" x="1252" y="76" width="32" height="32" rx="9" />
+        <text class="t s" x="1261" y="98">⠿</text>
+        <rect class="pill" x="1075" y="450" width="170" height="38" rx="19" />
+        <rect class="pill on" x="1079" y="454" width="80" height="30" rx="15" />
+        <text class="t on" x="1101" y="475">Live</text>
+        <text class="t" x="1181" y="475">Code</text>
+      </g>
+      <text class="t s" x="40" y="40">tile, liquid: the tag, still orbs, glass</text>
+      <text class="t s" x="370" y="40">tile, editorial: the tag, dark, grain</text>
+      <text class="t s" x="700" y="40">plain box: the script has not run</text>
+      <text class="t s" x="1030" y="40">code deck: the switch under it</text>
+    </svg>
+    <ul>
+      <li>
+        A slot is drawn by the page: the floor shadow, the card or the tile, and the grip. Nothing
+        stands under a card (D186); the one exception is the Live / Code switch under a card of the
+        code deck on <code>/examples</code>. The name of a widget is read on its card: the label on
+        top is its tag by default, and on a tile the page writes the tag in the same place. The one
+        link from a widget to its entry is its item in the list (W25). The widget draws only its own
+        face, inside its shadow root. In the prototype the name also stands under the card; the
+        owner took it away (D186, kept under Q32).
+      </li>
+      <li>
+        The grip is a button, "Move poll with the arrow keys", drawn 32 px with a target of 44. It
+        stands inside the card, over its top right corner, as in the prototype (D186), and moves
+        with the card. The page draws it, in front of the widget, in <code>--paper-ink</code> or
+        <code>--paper</code>, whichever stands out more against the background of the widget, at 3:1
+        or more. The grip corner, the top right 44 by 44 px of a card or a tile, holds no text and
+        no control of the widget.
+      </li>
+      <li>
+        A press on the body of a slot picks the card up; a press on a control never does. A control
+        is every element that takes the focus, drawn by the widget or by the page, and everything
+        inside one. The grip always picks the card up.
+      </li>
+      <li>
+        The card is not a Tab stop. The stops of a slot: the grip, then the controls of the widget.
+        A card with no control is reached through its grip.
+      </li>
+      <li>
+        A slot is three boxes, one in another: the place, the bob, the rise. What the pointer meets
+        is the place, which neither bobs nor rises, so a card that rises under the pointer does not
+        slip from under it. The bob stops where it is while the pointer is over the slot, while the
+        focus is inside it and while a press inside it lasts: what a visitor aims at, the divider of
+        <code>before-after</code> or a field of <code>otp-input</code>, stands still.
+      </li>
+      <li>
+        A tile is a ground of 260 by 360 that the page draws: dark with still orbs under a liquid
+        widget, dark and grainy under an editorial one. The bob and a drag move the ground and the
+        widget together. What a widget opens, the results of <code>ask-dock</code>, stays inside the
+        tile or lies over it, in front of the neighbours.
+      </li>
+      <li>
+        A slot whose widget is not defined yet is a plain box of the final size with the name of its
+        tag. It rises, bobs and is dragged like a card, and becomes the widget without a shift.
+      </li>
+      <li>
+        Reduced motion: a slot stands upright at once, a held card follows the pointer, nothing
+        eases.
+      </li>
+    </ul>
+
+    <h2 id="W25">W25. The list under the stage, and the page without the gallery script</h2>
+    <div class="row">
+      <div class="frame" style="flex: 1 1 520px">
+        <div class="chromebar">under the stage, on the paper, in the flow of the page</div>
+        <div class="paperbox">
+          <div class="box">
+            <strong>#list</strong> · the head of the list
+            <span class="sample">(wording: a proposal)</span>
+            <h3>
+              01 show
+              <span class="note"
+                >label and heading of the section, from the gallery board (Q27)</span
+              >
+            </h3>
+            <ul>
+              <li>
+                <code><u>uptime-bar</u></code> ·
+                <span class="sample">one sentence, the one of its entry (sample)</span>
+              </li>
+              <li>
+                <code><u>team-clock</u></code> · <span class="sample">one sentence (sample)</span>
+              </li>
+              <li class="note">… four more, in the order of the stage</li>
+            </ul>
+            <h3>02 ask</h3>
+            <ul>
+              <li>
+                <code><u>slot-picker</u></code> · <span class="sample">one sentence (sample)</span>
+              </li>
+              <li class="note">… four more</li>
+            </ul>
+            <p class="note">
+              03 sell, 04 build, 05 liquid, 06 editorial: the same. Twenty-eight items, each once.
+            </p>
+          </div>
+          <div class="box">The note on services (N07)</div>
+          <div class="box">The embed block, with tags of the new set</div>
+          <div class="box">
+            The reference: one entry per widget, with its anchor <code>#&lt;tag&gt;</code> (W08). An
+            item of the list leads here; a slot of the stage carries no link.
+          </div>
+        </div>
+      </div>
+      <div class="frame" style="flex: 1 1 300px">
+        <div class="chromebar">the gallery script refused, failed or slow</div>
+        <div class="paperbox">
+          <div class="box">
+            The stage as in W23: the hero panel, the toolbar, the chip, the minimap.
+          </div>
+          <div class="box">
+            Twenty-eight plain boxes of the final size, each with the name of its tag and its grip.
+            They rise, bob and can be moved.
+          </div>
+          <div class="box">The list and the whole reference, as on the left.</div>
+          <p class="note">
+            With every script off the site shows its <code>noscript</code> line (Q17): the site is
+            drawn by its own script.
+          </p>
+        </div>
+      </div>
+    </div>
+    <ul>
+      <li>
+        The list holds every card of the stage once, in the same order, as plain text and links. No
+        second widget runs (Q20, by recommendation). An item is the one link from a widget to its
+        entry in the reference.
+      </li>
+      <li>
+        It is the way past the stage for a keyboard and a screen reader: the chip is the first Tab
+        stop of the stage, and of the column, and moves the focus here.
+      </li>
+      <li>
+        Nothing under the stage moves: the list, the note, the embed block and the reference stay
+        calm.
+      </li>
+      <li>Narrow: the same blocks in one column, under the column of cards (W26).</li>
+    </ul>
+
+    <h2 id="W26">W26. The column at 390</h2>
+    <div class="row">
+      <div class="frame narrow" style="flex: 0 0 300px">
+        <div class="chromebar">header of the site · menu</div>
+        <div class="paperbox">
+          <p class="note" style="margin-bottom: 4px">ecmact / widgets</p>
+          <p
+            style="
+              font:
+                26px/1.1 Georgia,
+                serif;
+              margin-bottom: 8px;
+            "
+          >
+            Twenty-eight widgets.<br /><em>Scroll through.</em>
+          </p>
+          <p class="sample" style="font-size: 13px">
+            Every card is live. Here they stand in one column, and the page scrolls as usual. (a
+            proposal)
+          </p>
+          <p style="margin-bottom: 20px"><u>↓ the same twenty-eight as a list</u></p>
+          <div class="mini l">uptime-bar<br /><span class="sample">face, sample</span></div>
+          <div class="mini r">team-clock<br /><span class="sample">face, sample</span></div>
+          <div class="mini l">repo-pulse<br /><span class="sample">face, sample</span></div>
+          <div class="mini r">read-meter<br /><span class="sample">face, sample</span></div>
+          <p class="note">
+            … all twenty-eight, in the order of the registry, 36 px apart. Then the list, the note,
+            the embed block, the reference.
+          </p>
+        </div>
+      </div>
+      <div style="flex: 1 1 360px">
+        <ul>
+          <li>
+            Where: the stage is narrower than 760 px, or the main pointer of the device is coarse,
+            whatever its width (Q23, by recommendation; 760 is not measured).
+          </li>
+          <li>
+            The same slots as on the stage, in the same order, at full size, tilted by 3 degrees to
+            the left and to the right in turn. Nothing stands under a card here either, but the
+            switch of a card of the code deck (the phone board draws the name of each card under
+            it).
+          </li>
+          <li>
+            Not there: the field, the pan, the zoom, the drag, the grip, the toolbar, the minimap.
+          </li>
+          <li>
+            The chip stays, as a plain link under the hero text and before the first card: the first
+            Tab stop after the header. The column of <code>/widgets</code> is more than eleven
+            thousand pixels of live widgets, and the chip is the way past it to <code>#list</code>.
+          </li>
+          <li>
+            A touch that starts on a card scrolls the page. Nothing scrolls sideways at 640, 390,
+            360 and 320 px.
+          </li>
+          <li>A card rises once, in 0.8 s, when it comes into view. No card bobs.</li>
+          <li>Reduced motion: the cards are simply there.</li>
+          <li>
+            When the window crosses the threshold, the page changes between the stage and the column
+            with the same elements: a vote cast in <code>poll</code> is still cast.
+          </li>
+          <li>
+            The headline is the one of the phone board of the prototype. Its lead explains the board
+            ("On a phone the stage turns into a column...") and is not copy for a visitor; the lead
+            drawn here is a proposal. The lead of the stage, which speaks of picking a card up and
+            of dragging the paper, is not shown in the column.
+          </li>
+          <li>
+            On <code>/examples</code> the column shows the headline and the lead of its stage, which
+            name no drag, and the chip "↓ the twelve examples as a list".
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 id="W27">W27. Reduced motion, and "Hold still"</h2>
+    <svg
+      viewBox="0 0 720 340"
+      role="img"
+      aria-label="The toolbar in three states"
+      style="max-width: 480px"
+    >
+      <text class="t s" x="20" y="30">default: the cards bob</text>
+      <rect class="panel" x="20" y="46" width="474" height="56" rx="28" />
+      <rect class="btn" x="30" y="54" width="104" height="40" rx="20" />
+      <text class="t" x="44" y="80">Hold still</text>
+      <rect class="btn" x="142" y="54" width="86" height="40" rx="20" />
+      <text class="t" x="156" y="80">Tidy up</text>
+      <rect class="btn" x="236" y="54" width="80" height="40" rx="20" />
+      <text class="t" x="250" y="80">Replay</text>
+      <line class="rule" x1="328" y1="60" x2="328" y2="88" />
+      <rect class="btn" x="340" y="54" width="40" height="40" rx="20" />
+      <text class="t" x="354" y="80">−</text>
+      <text class="t" x="386" y="80">100%</text>
+      <rect class="btn" x="440" y="54" width="40" height="40" rx="20" />
+      <text class="t" x="453" y="80">+</text>
+      <text class="t s" x="20" y="140">"Hold still" pressed: aria-pressed true, nothing bobs</text>
+      <rect class="panel" x="20" y="156" width="474" height="56" rx="28" />
+      <rect class="btn on" x="30" y="164" width="104" height="40" rx="20" />
+      <text class="t on" x="44" y="190">Hold still</text>
+      <rect class="btn" x="142" y="164" width="86" height="40" rx="20" />
+      <text class="t" x="156" y="190">Tidy up</text>
+      <rect class="btn" x="236" y="164" width="80" height="40" rx="20" />
+      <text class="t" x="250" y="190">Replay</text>
+      <line class="rule" x1="328" y1="170" x2="328" y2="198" />
+      <rect class="btn" x="340" y="164" width="40" height="40" rx="20" />
+      <text class="t" x="354" y="190">−</text>
+      <text class="t" x="386" y="190">100%</text>
+      <rect class="btn" x="440" y="164" width="40" height="40" rx="20" />
+      <text class="t" x="453" y="190">+</text>
+      <text class="t s" x="20" y="250">reduced motion: nothing to replay or to hold</text>
+      <rect class="panel" x="20" y="266" width="274" height="56" rx="28" />
+      <rect class="btn" x="30" y="274" width="86" height="40" rx="20" />
+      <text class="t" x="44" y="300">Tidy up</text>
+      <line class="rule" x1="128" y1="280" x2="128" y2="308" />
+      <rect class="btn" x="140" y="274" width="40" height="40" rx="20" />
+      <text class="t" x="154" y="300">−</text>
+      <text class="t" x="186" y="300">100%</text>
+      <rect class="btn" x="240" y="274" width="40" height="40" rx="20" />
+      <text class="t" x="253" y="300">+</text>
+    </svg>
+    <table>
+      <tr>
+        <th>What</th>
+        <th>Default</th>
+        <th>"Hold still" pressed</th>
+        <th><code>prefers-reduced-motion: reduce</code></th>
+        <th>The column</th>
+      </tr>
+      <tr>
+        <td>The entrance</td>
+        <td>a wave from the centre, under 3 s</td>
+        <td>
+          "Replay" runs it again; a stage that opens with the pause on shows no wave until "Replay"
+          (D188)
+        </td>
+        <td>none: every card is in its place in the first frame</td>
+        <td>a card rises when it comes into view</td>
+      </tr>
+      <tr>
+        <td>The bob and the floor shadow</td>
+        <td>
+          without end, for the cards in view; stopped in place for a slot under the pointer, with
+          the focus inside or with a press inside
+        </td>
+        <td>stopped</td>
+        <td>none</td>
+        <td>none</td>
+      </tr>
+      <tr>
+        <td>A slot under the pointer or the focus</td>
+        <td>eases upright, 8 px up, does not bob</td>
+        <td>as default</td>
+        <td>upright at once</td>
+        <td>no rise</td>
+      </tr>
+      <tr>
+        <td>A held card</td>
+        <td>eases to upright and 5% larger, follows the pointer</td>
+        <td>as default</td>
+        <td>follows the pointer, nothing eases</td>
+        <td>nothing is held</td>
+      </tr>
+      <tr>
+        <td>
+          "Tidy up" (restores what leaving restores: the places, the layers, the zoom, the pan), and
+          the pan that follows the focus
+        </td>
+        <td>ease</td>
+        <td>ease</td>
+        <td>at once</td>
+        <td>not there</td>
+      </tr>
+      <tr>
+        <td>"Replay", "Hold still"</td>
+        <td>shown</td>
+        <td>shown, "Hold still" pressed</td>
+        <td>not shown</td>
+        <td>not there</td>
+      </tr>
+      <tr>
+        <td>The widgets themselves</td>
+        <td colspan="4">
+          unchanged by the stage: a countdown and a timer change their numbers, and under reduced
+          motion each widget follows its own rule (M02, M03)
+        </td>
+      </tr>
+    </table>
+    <ul>
+      <li>
+        "Hold still" is the control that stops the motion the page starts (WCAG 2.2.2). It is the
+        first button of the toolbar: the first stop after the chip, before every card.
+      </li>
+      <li>
+        It is one setting with the pause of the home page (D188, the owner): pressed here, the home
+        page is paused too, and the pause of the home page stills the stage and takes its entrance
+        away until "Replay". No code of the home page changes.
+      </li>
+      <li>
+        The orbs of the tiles never move; nothing on a stage flashes; the paper under the stage is
+        calm.
+      </li>
+    </ul>
+
+    <h2 id="W28">W28. The keyboard path</h2>
+    <svg
+      viewBox="0 0 1440 900"
+      role="img"
+      aria-label="Wireframe of a stage in a window of 1440 by 900"
+      style="max-width: 960px"
+    >
+      <defs>
+        <pattern id="dots4" width="28" height="28" patternUnits="userSpaceOnUse">
+          <circle cx="14" cy="14" r="1.6" fill="#18140f" opacity=".22" />
+        </pattern>
+        <clipPath id="clip4"><rect x="0" y="76" width="1440" height="824" /></clipPath>
+      </defs>
+      <rect class="paper" x="0" y="76" width="1440" height="824" />
+      <rect x="0" y="76" width="1440" height="824" fill="url(#dots4)" />
+      <g clip-path="url(#clip4)">
+        <ellipse class="floor" cx="-160.5" cy="195.0" rx="104" ry="11" />
+        <g transform="rotate(-3.6 -160.5 -9.0)">
+          <rect class="face" x="-290.5" y="-189.0" width="260" height="360" rx="14" />
+          <text class="t s" x="-270.5" y="-155.0">team-clock</text>
+          <rect class="part" x="-272.5" y="-69.0" width="224" height="96" rx="10" />
+          <rect class="part" x="-272.5" y="111.0" width="110" height="40" rx="20" />
+          <rect class="part" x="-140.5" y="123.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="-68.5" y="-183.0" width="32" height="32" rx="9" />
+          <text class="t s" x="-59.5" y="-161.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="266.5" cy="177.0" rx="104" ry="11" />
+        <g transform="rotate(-0.7 266.5 -27.0)">
+          <rect class="face" x="136.5" y="-207.0" width="260" height="360" rx="14" />
+          <text class="t s" x="156.5" y="-173.0">repo-pulse</text>
+          <rect class="part" x="154.5" y="-87.0" width="224" height="96" rx="10" />
+          <rect class="part" x="154.5" y="93.0" width="110" height="40" rx="20" />
+          <rect class="part" x="286.5" y="105.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="358.5" y="-201.0" width="32" height="32" rx="9" />
+          <text class="t s" x="367.5" y="-179.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="612.5" cy="159.0" rx="104" ry="11" />
+        <g transform="rotate(2.2 612.5 -45.0)">
+          <rect class="face" x="482.5" y="-225.0" width="260" height="360" rx="14" />
+          <text class="t s" x="502.5" y="-191.0">read-meter</text>
+          <rect class="part" x="500.5" y="-105.0" width="224" height="96" rx="10" />
+          <rect class="part" x="500.5" y="75.0" width="110" height="40" rx="20" />
+          <rect class="part" x="632.5" y="87.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="704.5" y="-219.0" width="32" height="32" rx="9" />
+          <text class="t s" x="713.5" y="-197.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="1039.5" cy="212.0" rx="104" ry="11" />
+        <g transform="rotate(5.1 1039.5 8.0)">
+          <rect class="face" x="909.5" y="-172.0" width="260" height="360" rx="14" />
+          <text class="t s" x="929.5" y="-138.0">local-price</text>
+          <rect class="part" x="927.5" y="-52.0" width="224" height="96" rx="10" />
+          <rect class="part" x="927.5" y="128.0" width="110" height="40" rx="20" />
+          <rect class="part" x="1059.5" y="140.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="1131.5" y="-166.0" width="32" height="32" rx="9" />
+          <text class="t s" x="1140.5" y="-144.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="1385.5" cy="194.0" rx="104" ry="11" />
+        <g transform="rotate(-5.1 1385.5 -10.0)">
+          <rect class="face" x="1255.5" y="-190.0" width="260" height="360" rx="14" />
+          <text class="t s" x="1275.5" y="-156.0">price-toggle</text>
+          <rect class="part" x="1273.5" y="-70.0" width="224" height="96" rx="10" />
+          <rect class="part" x="1273.5" y="110.0" width="110" height="40" rx="20" />
+          <rect class="part" x="1405.5" y="122.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="1477.5" y="-184.0" width="32" height="32" rx="9" />
+          <text class="t s" x="1486.5" y="-162.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="50.5" cy="691.0" rx="104" ry="11" />
+        <g transform="rotate(3.6 50.5 487.0)">
+          <rect class="face" x="-79.5" y="307.0" width="260" height="360" rx="14" />
+          <text class="t s" x="-59.5" y="341.0">otp-input</text>
+          <rect class="part" x="-61.5" y="427.0" width="224" height="96" rx="10" />
+          <rect class="part" x="-61.5" y="607.0" width="110" height="40" rx="20" />
+          <rect class="part" x="70.5" y="619.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="142.5" y="313.0" width="32" height="32" rx="9" />
+          <text class="t s" x="151.5" y="335.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="396.5" cy="673.0" rx="104" ry="11" />
+        <g transform="rotate(6.5 396.5 469.0)">
+          <rect class="face" x="266.5" y="289.0" width="260" height="360" rx="14" />
+          <text class="t s" x="286.5" y="323.0">poll</text>
+          <rect class="part" x="284.5" y="409.0" width="224" height="96" rx="10" />
+          <rect class="part" x="284.5" y="589.0" width="110" height="40" rx="20" />
+          <rect class="part" x="416.5" y="601.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="488.5" y="295.0" width="32" height="32" rx="9" />
+          <text class="t s" x="497.5" y="317.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="823.5" cy="655.0" rx="104" ry="11" />
+        <g transform="rotate(-3.7 823.5 451.0)">
+          <rect class="face" x="693.5" y="271.0" width="260" height="360" rx="14" />
+          <text class="t s" x="713.5" y="305.0">consent-card</text>
+          <rect class="part" x="711.5" y="391.0" width="224" height="96" rx="10" />
+          <rect class="part" x="711.5" y="571.0" width="110" height="40" rx="20" />
+          <rect class="part" x="843.5" y="583.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="915.5" y="277.0" width="32" height="32" rx="9" />
+          <text class="t s" x="924.5" y="299.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="1169.5" cy="637.0" rx="104" ry="11" />
+        <g transform="rotate(-0.8 1169.5 433.0)">
+          <rect class="face" x="1039.5" y="253.0" width="260" height="360" rx="14" />
+          <text class="t s" x="1059.5" y="287.0">cart-chip</text>
+          <rect class="part" x="1057.5" y="373.0" width="224" height="96" rx="10" />
+          <rect class="part" x="1057.5" y="553.0" width="110" height="40" rx="20" />
+          <rect class="part" x="1189.5" y="565.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="1261.5" y="259.0" width="32" height="32" rx="9" />
+          <text class="t s" x="1270.5" y="281.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="1596.5" cy="690.0" rx="104" ry="11" />
+        <g transform="rotate(2.1 1596.5 486.0)">
+          <rect class="face" x="1466.5" y="306.0" width="260" height="360" rx="14" />
+          <text class="t s" x="1486.5" y="340.0">launch-countdown</text>
+          <rect class="part" x="1484.5" y="426.0" width="224" height="96" rx="10" />
+          <rect class="part" x="1484.5" y="606.0" width="110" height="40" rx="20" />
+          <rect class="part" x="1616.5" y="618.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="1688.5" y="312.0" width="32" height="32" rx="9" />
+          <text class="t s" x="1697.5" y="334.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="-128.5" cy="1116.0" rx="104" ry="11" />
+        <g transform="rotate(-2.3 -128.5 912.0)">
+          <rect class="face" x="-258.5" y="732.0" width="260" height="360" rx="14" />
+          <text class="t s" x="-238.5" y="766.0">testimonial</text>
+          <rect class="part" x="-240.5" y="852.0" width="224" height="96" rx="10" />
+          <rect class="part" x="-240.5" y="1032.0" width="110" height="40" rx="20" />
+          <rect class="part" x="-108.5" y="1044.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="-36.5" y="738.0" width="32" height="32" rx="9" />
+          <text class="t s" x="-27.5" y="760.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="217.5" cy="1169.0" rx="104" ry="11" />
+        <g transform="rotate(0.6 217.5 965.0)">
+          <rect class="face" x="87.5" y="785.0" width="260" height="360" rx="14" />
+          <text class="t s" x="107.5" y="819.0">qr-share</text>
+          <rect class="part" x="105.5" y="905.0" width="224" height="96" rx="10" />
+          <rect class="part" x="105.5" y="1085.0" width="110" height="40" rx="20" />
+          <rect class="part" x="237.5" y="1097.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="309.5" y="791.0" width="32" height="32" rx="9" />
+          <text class="t s" x="318.5" y="813.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="644.5" cy="1151.0" rx="104" ry="11" />
+        <g transform="rotate(3.5 644.5 947.0)">
+          <rect class="face" x="514.5" y="767.0" width="260" height="360" rx="14" />
+          <text class="t s" x="534.5" y="801.0">copy-command</text>
+          <rect class="part" x="532.5" y="887.0" width="224" height="96" rx="10" />
+          <rect class="part" x="532.5" y="1067.0" width="110" height="40" rx="20" />
+          <rect class="part" x="664.5" y="1079.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="736.5" y="773.0" width="32" height="32" rx="9" />
+          <text class="t s" x="745.5" y="795.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="990.5" cy="1133.0" rx="104" ry="11" />
+        <g transform="rotate(6.4 990.5 929.0)">
+          <rect class="face" x="860.5" y="749.0" width="260" height="360" rx="14" />
+          <text class="t s" x="880.5" y="783.0">whats-new</text>
+          <rect class="part" x="878.5" y="869.0" width="224" height="96" rx="10" />
+          <rect class="part" x="878.5" y="1049.0" width="110" height="40" rx="20" />
+          <rect class="part" x="1010.5" y="1061.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="1082.5" y="755.0" width="32" height="32" rx="9" />
+          <text class="t s" x="1091.5" y="777.0">⠿</text>
+        </g>
+        <ellipse class="floor" cx="1417.5" cy="1115.0" rx="104" ry="11" />
+        <g transform="rotate(-3.8 1417.5 911.0)">
+          <rect class="face" x="1287.5" y="731.0" width="260" height="360" rx="14" />
+          <text class="t s" x="1307.5" y="765.0">contrast-check</text>
+          <rect class="part" x="1305.5" y="851.0" width="224" height="96" rx="10" />
+          <rect class="part" x="1305.5" y="1031.0" width="110" height="40" rx="20" />
+          <rect class="part" x="1437.5" y="1043.0" width="92" height="12" rx="6" />
+          <rect class="grip" x="1509.5" y="737.0" width="32" height="32" rx="9" />
+          <text class="t s" x="1518.5" y="759.0">⠿</text>
+        </g>
+      </g>
+      <rect class="chrome" x="0" y="0" width="1440" height="76" />
+      <text class="t on" x="48" y="46">header of the site, as today: sticky, opaque, 76 px</text>
+      <rect class="panel" x="32" y="104" width="470" height="236" rx="18" />
+      <text class="t s" x="56" y="142">ecmact / widgets</text>
+      <text class="t h" x="56" y="192">Twenty-eight widgets.</text>
+      <text class="t h i" x="56" y="236">Pick one up.</text>
+      <text class="t s" x="56" y="276">
+        Every card is live. Pick one up and put it where you like,
+      </text>
+      <text class="t s" x="56" y="300">drag the paper to look around.</text>
+      <rect class="panel" x="32" y="816" width="474" height="56" rx="28" />
+      <rect class="btn" x="42" y="824" width="104" height="40" rx="20" />
+      <text class="t" x="56" y="850">Hold still</text>
+      <rect class="btn" x="154" y="824" width="86" height="40" rx="20" />
+      <text class="t" x="168" y="850">Tidy up</text>
+      <rect class="btn" x="248" y="824" width="80" height="40" rx="20" />
+      <text class="t" x="262" y="850">Replay</text>
+      <line class="rule" x1="340" y1="830" x2="340" y2="858" />
+      <rect class="btn" x="352" y="824" width="40" height="40" rx="20" />
+      <text class="t" x="366" y="850">−</text>
+      <text class="t" x="398" y="850">100%</text>
+      <rect class="btn" x="452" y="824" width="40" height="40" rx="20" />
+      <text class="t" x="465" y="850">+</text>
+      <rect class="panel" x="526.4" y="824" width="387.2" height="48" rx="24" />
+      <text class="t link" x="548.4" y="854">↓ the same twenty-eight as a list</text>
+      <g transform="translate(0 739)">
+        <rect class="panel" x="1212" y="0" width="196" height="133" rx="10" />
+        <rect class="dot" x="1221.0" y="6.2" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1247.4" y="9.5" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1273.9" y="8.4" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1295.3" y="7.2" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1321.7" y="10.5" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1343.2" y="9.4" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1369.6" y="8.3" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1234.0" y="36.9" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1260.5" y="40.2" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1281.9" y="39.1" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1308.4" y="38.0" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1329.8" y="36.8" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1356.2" y="40.1" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1382.7" y="39.0" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1223.0" y="67.6" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1249.4" y="66.5" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1270.8" y="69.8" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1297.3" y="68.7" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1318.7" y="67.6" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1345.1" y="66.4" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1366.6" y="69.7" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1236.0" y="98.3" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1257.5" y="97.2" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1283.9" y="96.1" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1310.3" y="99.4" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1331.8" y="98.3" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1358.2" y="97.2" width="16.1" height="22.3" rx="2" />
+        <rect class="dot" x="1379.6" y="96.0" width="16.1" height="22.3" rx="2" />
+        <rect class="view" x="1265.4" y="25.9" width="89.2" height="51.0" />
+      </g>
+      <circle class="num" cx="550.4" cy="804" r="17" />
+      <text class="t numt" x="550.4" y="811">1</text>
+      <circle class="num" cx="269.0" cy="796" r="17" />
+      <text class="t numt" x="269.0" y="803">2–6</text>
+      <circle class="num" cx="542.5" cy="293.0" r="17" />
+      <text class="t numt" x="542.5" y="300.0">7</text>
+      <circle class="num" cx="416.5" cy="489.0" r="17" />
+      <text class="t numt" x="416.5" y="496.0">8…</text>
+      <path class="arrow" d="M 456.5 489.0 C 546.5 489.0, 893.5 211.0, 955.5 253.0" />
+      <circle class="num" cx="969.5" cy="275.0" r="17" />
+      <text class="t numt" x="969.5" y="282.0">10</text>
+      <circle class="num" cx="843.5" cy="471.0" r="17" />
+      <text class="t numt" x="843.5" y="478.0">11…</text>
+      <path class="arrow" d="M 883.5 471.0 C 973.5 471.0, 1239.5 193.0, 1301.5 235.0" />
+      <circle class="num" cx="1315.5" cy="257.0" r="17" />
+      <text class="t numt" x="1315.5" y="264.0">13</text>
+      <circle class="num" cx="1189.5" cy="453.0" r="17" />
+      <text class="t numt" x="1189.5" y="460.0">14…</text>
+      <rect class="edge" x="1" y="1" width="1438" height="898" />
+    </svg>
+    <p class="note">
+      The numbers are Tab stops. The field is drawn panned to its second row, and three slots of
+      that row are marked; the walk itself begins at the first slot of the registry,
+      <code>uptime-bar</code>, which the field pans to when it takes the focus.
+    </p>
+    <ol>
+      <li>The chip: the way past the stage. Enter moves the focus to the list (W25).</li>
+      <li>
+        Stops 2 to 6, the toolbar: "Hold still", "Tidy up", "Replay", −, +. Under reduced motion the
+        toolbar has three buttons, "Tidy up", − and +, and the slots begin at stop 5.
+      </li>
+      <li>
+        Then slot by slot, in the order of the registry whatever was moved: the grip, then the
+        controls of the widget. A card with no control has one stop, its grip.
+      </li>
+      <li>
+        After the last slot Tab leaves the stage for the list. Shift with Tab goes back the same
+        way. The minimap is no stop.
+      </li>
+    </ol>
+    <svg
+      viewBox="0 0 1330 640"
+      role="img"
+      aria-label="The keys of the grip and the pan that follows the focus"
+    >
+      <rect class="paper" x="0" y="0" width="1330" height="640" />
+      <rect class="edge" x="1" y="1" width="1328" height="638" />
+      <rect class="part" x="40" y="90" width="1150" height="500" />
+      <text class="t s" x="48" y="40">
+        the free rectangle (dashed): the largest rectangle of the stage that no panel covers;
+      </text>
+      <text class="t s" x="48" y="66">
+        the free part is the stage less the rectangles of the panels
+      </text>
+      <ellipse class="floor" cx="1190" cy="534" rx="104" ry="11" />
+      <g transform="rotate(3.0 1190 330)">
+        <rect class="face" x="1060" y="150" width="260" height="360" rx="14" />
+        <text class="t s" x="1080" y="184">recipe-scale</text>
+        <rect class="part" x="1078" y="270" width="224" height="96" rx="10" />
+        <rect class="part" x="1078" y="450" width="110" height="40" rx="20" />
+        <rect class="part" x="1210" y="462" width="92" height="12" rx="6" />
+        <rect class="grip" x="1282" y="156" width="32" height="32" rx="9" />
+        <text class="t s" x="1291" y="178">⠿</text>
+        <rect class="focus" x="1278" y="152" width="40" height="40" rx="12" />
+      </g>
+      <path class="arrow" d="M 1040 330 L 800 330" />
+      <text class="t s" x="700" y="300">its grip takes the focus: the field pans</text>
+      <text class="t s" x="700" y="372">until the whole slot is inside, if it fits</text>
+      <ellipse class="floor" cx="250" cy="514" rx="104" ry="11" />
+      <g transform="rotate(0 250 310)">
+        <rect class="face" x="120" y="130" width="260" height="360" rx="14" />
+        <text class="t s" x="140" y="164">poll</text>
+        <rect class="part" x="138" y="250" width="224" height="96" rx="10" />
+        <rect class="part" x="138" y="430" width="110" height="40" rx="20" />
+        <rect class="part" x="270" y="442" width="92" height="12" rx="6" />
+        <rect class="grip" x="342" y="136" width="32" height="32" rx="9" />
+        <text class="t s" x="351" y="158">⠿</text>
+        <rect class="focus" x="338" y="132" width="40" height="40" rx="12" />
+      </g>
+      <path class="arrow" d="M 400 200 L 424 200" />
+      <text class="t s" x="440" y="206">→ 24 px</text>
+      <path class="arrow" d="M 400 240 L 496 240" />
+      <text class="t s" x="512" y="246">Shift + → 96 px</text>
+      <text class="t s" x="400" y="424">↑ ↓ ← the same; the card comes to the front</text>
+      <text class="t s" x="400" y="450">and stops at the edge of the field</text>
+      <text class="t s" x="400" y="490">announced politely: "poll moved right",</text>
+      <text class="t s" x="400" y="516">"poll is at the edge of the field"</text>
+    </svg>
+    <table>
+      <tr>
+        <th>Key</th>
+        <th>Where</th>
+        <th>What</th>
+      </tr>
+      <tr>
+        <td>Tab, Shift + Tab</td>
+        <td>anywhere</td>
+        <td>the order above; the stage is never a trap</td>
+      </tr>
+      <tr>
+        <td>Arrow keys</td>
+        <td>on a grip</td>
+        <td>
+          the card moves by 24 px, comes to the front and stops at the edge of the field; the stage
+          says so politely: "poll moved right", "poll is at the edge of the field"
+          <span class="sample">(wording: a proposal)</span>
+        </td>
+      </tr>
+      <tr>
+        <td>Shift + arrow keys</td>
+        <td>on a grip</td>
+        <td>the card moves by 96 px</td>
+      </tr>
+      <tr>
+        <td>Enter, Space</td>
+        <td>on a button of the toolbar, on the chip</td>
+        <td>as on any button or link</td>
+      </tr>
+      <tr>
+        <td>Escape</td>
+        <td>while the pointer holds a card</td>
+        <td>the card goes back to where the drag began</td>
+      </tr>
+      <tr>
+        <td>Page Down, Space, Home, End</td>
+        <td>outside a control</td>
+        <td>scroll the page; the stage does not take them</td>
+      </tr>
+      <tr>
+        <td>Arrow keys</td>
+        <td>inside a widget</td>
+        <td>belong to the widget (<code>photo-stack</code>, a listbox, a slider)</td>
+      </tr>
+    </table>
+    <ul>
+      <li>
+        When the focus enters a slot, the card comes to the front and the field pans by the least
+        distance until the focused element lies in the free part of the stage, the stage less the
+        rectangles of the panels. The whole slot is brought into the free rectangle if it fits at
+        the zoom in use; if not, as on a low stage at 120%, the top of the card is set to the top of
+        the free rectangle. The focus never rests on something out of view, under a panel or under
+        the header.
+      </li>
+      <li>
+        The pan is the only thing that moves: along the whole Tab walk the page does not scroll and
+        the stage gets no scroll offset of its own, also where a browser tries to scroll the focused
+        element into view. If the stage is not wholly in the window when the focus enters a slot,
+        the page first scrolls so that the top of the stage stands at the header.
+      </li>
+      <li>
+        A screen reader in its reading mode keeps the arrow keys, so the grip moves a card there
+        only once the reader passes the keys on. Accepted: moving a card is never needed, and the
+        list is the way to read the page.
+      </li>
+      <li>
+        Nothing needs a drag, two fingers or a wheel: the zoom has two buttons, the pan follows the
+        focus, a card moves by its grip. Moving a card is never needed to use a widget.
+      </li>
+      <li>Reduced motion: the pan that follows the focus places the field at once.</li>
+      <li>
+        Narrow: no grip and no toolbar exist in the column, so the first stop is the chip and the
+        stops of a slot are its controls.
+      </li>
+    </ul>
+
+    <h2 id="W29">W29. The stage of <code>/examples</code></h2>
+    <svg
+      viewBox="0 0 1440 900"
+      role="img"
+      aria-label="Wireframe of a stage in a window of 1440 by 900"
+      style="max-width: 960px"
+    >
+      <defs>
+        <pattern id="dots5" width="28" height="28" patternUnits="userSpaceOnUse">
+          <circle cx="14" cy="14" r="1.6" fill="#18140f" opacity=".22" />
+        </pattern>
+        <clipPath id="clip5"><rect x="0" y="76" width="1440" height="824" /></clipPath>
+      </defs>
+      <rect class="paper" x="0" y="76" width="1440" height="824" />
+      <rect x="0" y="76" width="1440" height="824" fill="url(#dots5)" />
+      <g clip-path="url(#clip5)">
+        <g transform="translate(26.25 70.5) scale(0.5)">
+          <ellipse class="floor" cx="275" cy="484" rx="104" ry="11" />
+          <g transform="rotate(-6.5 275 280)">
+            <rect class="face" x="145" y="100" width="260" height="360" rx="14" />
+            <text class="t s" x="165" y="134">price-toggle</text>
+            <rect class="part" x="163" y="220" width="224" height="96" rx="10" />
+            <rect class="part" x="163" y="400" width="110" height="40" rx="20" />
+            <rect class="part" x="295" y="412" width="92" height="12" rx="6" />
+            <rect class="grip" x="367" y="106" width="32" height="32" rx="9" />
+            <text class="t s" x="376" y="128">⠿</text>
+            <rect class="pill" x="190" y="480" width="170" height="38" rx="19" />
+            <rect class="pill on" x="194" y="484" width="80" height="30" rx="15" />
+            <text class="t on" x="216" y="505">Live</text>
+            <text class="t" x="296" y="505">Code</text>
+          </g>
+          <ellipse class="floor" cx="702" cy="537" rx="104" ry="11" />
+          <g transform="rotate(-3.6 702 333)">
+            <rect class="face" x="572" y="153" width="260" height="360" rx="14" />
+            <text class="t s" x="592" y="187">copy-command</text>
+            <rect class="part" x="590" y="273" width="224" height="96" rx="10" />
+            <rect class="part" x="590" y="453" width="110" height="40" rx="20" />
+            <rect class="part" x="722" y="465" width="92" height="12" rx="6" />
+            <rect class="grip" x="794" y="159" width="32" height="32" rx="9" />
+            <text class="t s" x="803" y="181">⠿</text>
+            <rect class="pill" x="617" y="533" width="170" height="38" rx="19" />
+            <rect class="pill on" x="621" y="537" width="80" height="30" rx="15" />
+            <text class="t on" x="643" y="558">Live</text>
+            <text class="t" x="723" y="558">Code</text>
+          </g>
+          <ellipse class="floor" cx="1129" cy="519" rx="104" ry="11" />
+          <g transform="rotate(-0.7 1129 315)">
+            <rect class="face" x="999" y="135" width="260" height="360" rx="14" />
+            <text class="t s" x="1019" y="169">poll</text>
+            <rect class="part" x="1017" y="255" width="224" height="96" rx="10" />
+            <rect class="part" x="1017" y="435" width="110" height="40" rx="20" />
+            <rect class="part" x="1149" y="447" width="92" height="12" rx="6" />
+            <rect class="grip" x="1221" y="141" width="32" height="32" rx="9" />
+            <text class="t s" x="1230" y="163">⠿</text>
+            <rect class="pill" x="1044" y="515" width="170" height="38" rx="19" />
+            <rect class="pill on" x="1048" y="519" width="80" height="30" rx="15" />
+            <text class="t on" x="1070" y="540">Live</text>
+            <text class="t" x="1150" y="540">Code</text>
+          </g>
+          <ellipse class="floor" cx="1475" cy="501" rx="104" ry="11" />
+          <g transform="rotate(2.2 1475 297)">
+            <rect class="code" x="1345" y="117" width="260" height="360" rx="14" />
+            <text class="t on s" x="1365" y="151">contrast-check</text>
+            <rect class="bar" x="1365" y="179" width="170" height="9" rx="4" />
+            <rect class="bar" x="1381" y="203" width="120" height="9" rx="4" />
+            <rect class="bar" x="1381" y="227" width="200" height="9" rx="4" />
+            <rect class="bar" x="1365" y="251" width="150" height="9" rx="4" />
+            <rect class="bar" x="1381" y="275" width="190" height="9" rx="4" />
+            <rect class="bar" x="1381" y="299" width="90" height="9" rx="4" />
+            <rect class="bar" x="1365" y="323" width="160" height="9" rx="4" />
+            <rect class="bar" x="1381" y="347" width="130" height="9" rx="4" />
+            <rect class="bar" x="1381" y="371" width="180" height="9" rx="4" />
+            <text class="t on s" x="1365" y="417">source of the widget, sample</text>
+            <text class="t on link" x="1365" y="451">the whole file</text>
+            <rect class="grip on" x="1567" y="123" width="32" height="32" rx="9" />
+            <text class="t s on" x="1576" y="145">⠿</text>
+            <rect class="pill" x="1390" y="497" width="170" height="38" rx="19" />
+            <rect class="pill on" x="1476" y="501" width="80" height="30" rx="15" />
+            <text class="t" x="1416" y="522">Live</text>
+            <text class="t on" x="1496" y="522">Code</text>
+          </g>
+          <ellipse class="floor" cx="1902" cy="554" rx="104" ry="11" />
+          <g transform="rotate(5.1 1902 350)">
+            <rect class="face" x="1772" y="170" width="260" height="360" rx="14" />
+            <text class="t s" x="1792" y="204">cart-chip</text>
+            <rect class="part" x="1790" y="290" width="224" height="96" rx="10" />
+            <rect class="part" x="1790" y="470" width="110" height="40" rx="20" />
+            <rect class="part" x="1922" y="482" width="92" height="12" rx="6" />
+            <rect class="grip" x="1994" y="176" width="32" height="32" rx="9" />
+            <text class="t s" x="2003" y="198">⠿</text>
+            <rect class="pill" x="1817" y="550" width="170" height="38" rx="19" />
+            <rect class="pill on" x="1821" y="554" width="80" height="30" rx="15" />
+            <text class="t on" x="1843" y="575">Live</text>
+            <text class="t" x="1923" y="575">Code</text>
+          </g>
+          <ellipse class="floor" cx="2248" cy="536" rx="104" ry="11" />
+          <g transform="rotate(-5.1 2248 332)">
+            <rect class="code" x="2118" y="152" width="260" height="360" rx="14" />
+            <text class="t on s" x="2138" y="186">exposure.ts</text>
+            <rect class="bar" x="2138" y="214" width="170" height="9" rx="4" />
+            <rect class="bar" x="2154" y="238" width="120" height="9" rx="4" />
+            <rect class="bar" x="2154" y="262" width="200" height="9" rx="4" />
+            <rect class="bar" x="2138" y="286" width="150" height="9" rx="4" />
+            <rect class="bar" x="2154" y="310" width="190" height="9" rx="4" />
+            <rect class="bar" x="2154" y="334" width="90" height="9" rx="4" />
+            <rect class="bar" x="2138" y="358" width="160" height="9" rx="4" />
+            <rect class="bar" x="2154" y="382" width="130" height="9" rx="4" />
+            <text class="t on s" x="2138" y="438">one line, sample</text>
+            <rect class="btn on" x="2138" y="456" width="92" height="38" rx="19" />
+            <text class="t on" x="2162" y="481">open</text>
+            <rect class="grip on" x="2340" y="158" width="32" height="32" rx="9" />
+            <text class="t s on" x="2349" y="180">⠿</text>
+          </g>
+          <ellipse class="floor" cx="530" cy="998" rx="104" ry="11" />
+          <g transform="rotate(-2.2 530 794)">
+            <rect class="code" x="400" y="614" width="260" height="360" rx="14" />
+            <text class="t on s" x="420" y="648">setlist.ts</text>
+            <rect class="bar" x="420" y="676" width="170" height="9" rx="4" />
+            <rect class="bar" x="436" y="700" width="120" height="9" rx="4" />
+            <rect class="bar" x="436" y="724" width="200" height="9" rx="4" />
+            <rect class="bar" x="420" y="748" width="150" height="9" rx="4" />
+            <rect class="bar" x="436" y="772" width="190" height="9" rx="4" />
+            <rect class="bar" x="436" y="796" width="90" height="9" rx="4" />
+            <rect class="bar" x="420" y="820" width="160" height="9" rx="4" />
+            <rect class="bar" x="436" y="844" width="130" height="9" rx="4" />
+            <text class="t on s" x="420" y="900">one line, sample</text>
+            <rect class="btn on" x="420" y="918" width="92" height="38" rx="19" />
+            <text class="t on" x="444" y="943">open</text>
+            <rect class="grip on" x="622" y="620" width="32" height="32" rx="9" />
+            <text class="t s on" x="631" y="642">⠿</text>
+          </g>
+          <ellipse class="floor" cx="876" cy="980" rx="104" ry="11" />
+          <g transform="rotate(0.7 876 776)">
+            <rect class="code" x="746" y="596" width="260" height="360" rx="14" />
+            <text class="t on s" x="766" y="630">fieldbook.ts</text>
+            <rect class="bar" x="766" y="658" width="170" height="9" rx="4" />
+            <rect class="bar" x="782" y="682" width="120" height="9" rx="4" />
+            <rect class="bar" x="782" y="706" width="200" height="9" rx="4" />
+            <rect class="bar" x="766" y="730" width="150" height="9" rx="4" />
+            <rect class="bar" x="782" y="754" width="190" height="9" rx="4" />
+            <rect class="bar" x="782" y="778" width="90" height="9" rx="4" />
+            <rect class="bar" x="766" y="802" width="160" height="9" rx="4" />
+            <rect class="bar" x="782" y="826" width="130" height="9" rx="4" />
+            <text class="t on s" x="766" y="882">one line, sample</text>
+            <rect class="btn on" x="766" y="900" width="92" height="38" rx="19" />
+            <text class="t on" x="790" y="925">open</text>
+            <rect class="grip on" x="968" y="602" width="32" height="32" rx="9" />
+            <text class="t s on" x="977" y="624">⠿</text>
+          </g>
+          <ellipse class="floor" cx="1303" cy="1033" rx="104" ry="11" />
+          <g transform="rotate(3.6 1303 829)">
+            <rect class="code" x="1173" y="649" width="260" height="360" rx="14" />
+            <text class="t on s" x="1193" y="683">typecase.ts</text>
+            <rect class="bar" x="1193" y="711" width="170" height="9" rx="4" />
+            <rect class="bar" x="1209" y="735" width="120" height="9" rx="4" />
+            <rect class="bar" x="1209" y="759" width="200" height="9" rx="4" />
+            <rect class="bar" x="1193" y="783" width="150" height="9" rx="4" />
+            <rect class="bar" x="1209" y="807" width="190" height="9" rx="4" />
+            <rect class="bar" x="1209" y="831" width="90" height="9" rx="4" />
+            <rect class="bar" x="1193" y="855" width="160" height="9" rx="4" />
+            <rect class="bar" x="1209" y="879" width="130" height="9" rx="4" />
+            <text class="t on s" x="1193" y="935">one line, sample</text>
+            <rect class="btn on" x="1193" y="953" width="92" height="38" rx="19" />
+            <text class="t on" x="1217" y="978">open</text>
+            <rect class="grip on" x="1395" y="655" width="32" height="32" rx="9" />
+            <text class="t s on" x="1404" y="677">⠿</text>
+          </g>
+          <ellipse class="floor" cx="1649" cy="1015" rx="104" ry="11" />
+          <g transform="rotate(6.5 1649 811)">
+            <rect class="code" x="1519" y="631" width="260" height="360" rx="14" />
+            <text class="t on s" x="1539" y="665">customs.ts</text>
+            <rect class="bar" x="1539" y="693" width="170" height="9" rx="4" />
+            <rect class="bar" x="1555" y="717" width="120" height="9" rx="4" />
+            <rect class="bar" x="1555" y="741" width="200" height="9" rx="4" />
+            <rect class="bar" x="1539" y="765" width="150" height="9" rx="4" />
+            <rect class="bar" x="1555" y="789" width="190" height="9" rx="4" />
+            <rect class="bar" x="1555" y="813" width="90" height="9" rx="4" />
+            <rect class="bar" x="1539" y="837" width="160" height="9" rx="4" />
+            <rect class="bar" x="1555" y="861" width="130" height="9" rx="4" />
+            <text class="t on s" x="1539" y="917">one line, sample</text>
+            <rect class="btn on" x="1539" y="935" width="92" height="38" rx="19" />
+            <text class="t on" x="1563" y="960">open</text>
+            <rect class="grip on" x="1741" y="637" width="32" height="32" rx="9" />
+            <text class="t s on" x="1750" y="659">⠿</text>
+          </g>
+          <ellipse class="floor" cx="2076" cy="997" rx="104" ry="11" />
+          <g transform="rotate(-3.7 2076 793)">
+            <rect class="code" x="1946" y="613" width="260" height="360" rx="14" />
+            <text class="t on s" x="1966" y="647">gels.ts</text>
+            <rect class="bar" x="1966" y="675" width="170" height="9" rx="4" />
+            <rect class="bar" x="1982" y="699" width="120" height="9" rx="4" />
+            <rect class="bar" x="1982" y="723" width="200" height="9" rx="4" />
+            <rect class="bar" x="1966" y="747" width="150" height="9" rx="4" />
+            <rect class="bar" x="1982" y="771" width="190" height="9" rx="4" />
+            <rect class="bar" x="1982" y="795" width="90" height="9" rx="4" />
+            <rect class="bar" x="1966" y="819" width="160" height="9" rx="4" />
+            <rect class="bar" x="1982" y="843" width="130" height="9" rx="4" />
+            <text class="t on s" x="1966" y="899">one line, sample</text>
+            <rect class="btn on" x="1966" y="917" width="92" height="38" rx="19" />
+            <text class="t on" x="1990" y="942">open</text>
+            <rect class="grip on" x="2168" y="619" width="32" height="32" rx="9" />
+            <text class="t s on" x="2177" y="641">⠿</text>
+          </g>
+          <ellipse class="floor" cx="2422" cy="979" rx="104" ry="11" />
+          <g transform="rotate(-0.8 2422 775)">
+            <rect class="code" x="2292" y="595" width="260" height="360" rx="14" />
+            <text class="t on s" x="2312" y="629">switchboard.ts</text>
+            <rect class="bar" x="2312" y="657" width="170" height="9" rx="4" />
+            <rect class="bar" x="2328" y="681" width="120" height="9" rx="4" />
+            <rect class="bar" x="2328" y="705" width="200" height="9" rx="4" />
+            <rect class="bar" x="2312" y="729" width="150" height="9" rx="4" />
+            <rect class="bar" x="2328" y="753" width="190" height="9" rx="4" />
+            <rect class="bar" x="2328" y="777" width="90" height="9" rx="4" />
+            <rect class="bar" x="2312" y="801" width="160" height="9" rx="4" />
+            <rect class="bar" x="2328" y="825" width="130" height="9" rx="4" />
+            <text class="t on s" x="2312" y="881">one line, sample</text>
+            <rect class="btn on" x="2312" y="899" width="92" height="38" rx="19" />
+            <text class="t on" x="2336" y="924">open</text>
+            <rect class="grip on" x="2514" y="601" width="32" height="32" rx="9" />
+            <text class="t s on" x="2523" y="623">⠿</text>
+          </g>
+          <ellipse class="floor" cx="314" cy="1512" rx="104" ry="11" />
+          <g transform="rotate(2.1 314 1308)">
+            <rect class="code" x="184" y="1128" width="260" height="360" rx="14" />
+            <text class="t on s" x="204" y="1162">catalog.ts</text>
+            <rect class="bar" x="204" y="1190" width="170" height="9" rx="4" />
+            <rect class="bar" x="220" y="1214" width="120" height="9" rx="4" />
+            <rect class="bar" x="220" y="1238" width="200" height="9" rx="4" />
+            <rect class="bar" x="204" y="1262" width="150" height="9" rx="4" />
+            <rect class="bar" x="220" y="1286" width="190" height="9" rx="4" />
+            <rect class="bar" x="220" y="1310" width="90" height="9" rx="4" />
+            <rect class="bar" x="204" y="1334" width="160" height="9" rx="4" />
+            <rect class="bar" x="220" y="1358" width="130" height="9" rx="4" />
+            <text class="t on s" x="204" y="1414">one line, sample</text>
+            <rect class="btn on" x="204" y="1432" width="92" height="38" rx="19" />
+            <text class="t on" x="228" y="1457">open</text>
+            <rect class="grip on" x="406" y="1134" width="32" height="32" rx="9" />
+            <text class="t s on" x="415" y="1156">⠿</text>
+          </g>
+          <ellipse class="floor" cx="741" cy="1494" rx="104" ry="11" />
+          <g transform="rotate(5.0 741 1290)">
+            <rect class="code" x="611" y="1110" width="260" height="360" rx="14" />
+            <text class="t on s" x="631" y="1144">departures.ts</text>
+            <rect class="bar" x="631" y="1172" width="170" height="9" rx="4" />
+            <rect class="bar" x="647" y="1196" width="120" height="9" rx="4" />
+            <rect class="bar" x="647" y="1220" width="200" height="9" rx="4" />
+            <rect class="bar" x="631" y="1244" width="150" height="9" rx="4" />
+            <rect class="bar" x="647" y="1268" width="190" height="9" rx="4" />
+            <rect class="bar" x="647" y="1292" width="90" height="9" rx="4" />
+            <rect class="bar" x="631" y="1316" width="160" height="9" rx="4" />
+            <rect class="bar" x="647" y="1340" width="130" height="9" rx="4" />
+            <text class="t on s" x="631" y="1396">one line, sample</text>
+            <rect class="btn on" x="631" y="1414" width="92" height="38" rx="19" />
+            <text class="t on" x="655" y="1439">open</text>
+            <rect class="grip on" x="833" y="1116" width="32" height="32" rx="9" />
+            <text class="t s on" x="842" y="1138">⠿</text>
+          </g>
+          <ellipse class="floor" cx="1087" cy="1476" rx="104" ry="11" />
+          <g transform="rotate(-5.2 1087 1272)">
+            <rect class="code" x="957" y="1092" width="260" height="360" rx="14" />
+            <text class="t on s" x="977" y="1126">darkroom.ts</text>
+            <rect class="bar" x="977" y="1154" width="170" height="9" rx="4" />
+            <rect class="bar" x="993" y="1178" width="120" height="9" rx="4" />
+            <rect class="bar" x="993" y="1202" width="200" height="9" rx="4" />
+            <rect class="bar" x="977" y="1226" width="150" height="9" rx="4" />
+            <rect class="bar" x="993" y="1250" width="190" height="9" rx="4" />
+            <rect class="bar" x="993" y="1274" width="90" height="9" rx="4" />
+            <rect class="bar" x="977" y="1298" width="160" height="9" rx="4" />
+            <rect class="bar" x="993" y="1322" width="130" height="9" rx="4" />
+            <text class="t on s" x="977" y="1378">one line, sample</text>
+            <rect class="btn on" x="977" y="1396" width="92" height="38" rx="19" />
+            <text class="t on" x="1001" y="1421">open</text>
+            <rect class="grip on" x="1179" y="1098" width="32" height="32" rx="9" />
+            <text class="t s on" x="1188" y="1120">⠿</text>
+          </g>
+          <ellipse class="floor" cx="1514" cy="1458" rx="104" ry="11" />
+          <g transform="rotate(-2.3 1514 1254)">
+            <rect class="code" x="1384" y="1074" width="260" height="360" rx="14" />
+            <text class="t on s" x="1404" y="1108">seedpacket.ts</text>
+            <rect class="bar" x="1404" y="1136" width="170" height="9" rx="4" />
+            <rect class="bar" x="1420" y="1160" width="120" height="9" rx="4" />
+            <rect class="bar" x="1420" y="1184" width="200" height="9" rx="4" />
+            <rect class="bar" x="1404" y="1208" width="150" height="9" rx="4" />
+            <rect class="bar" x="1420" y="1232" width="190" height="9" rx="4" />
+            <rect class="bar" x="1420" y="1256" width="90" height="9" rx="4" />
+            <rect class="bar" x="1404" y="1280" width="160" height="9" rx="4" />
+            <rect class="bar" x="1420" y="1304" width="130" height="9" rx="4" />
+            <text class="t on s" x="1404" y="1360">one line, sample</text>
+            <rect class="btn on" x="1404" y="1378" width="92" height="38" rx="19" />
+            <text class="t on" x="1428" y="1403">open</text>
+            <rect class="grip on" x="1606" y="1080" width="32" height="32" rx="9" />
+            <text class="t s on" x="1615" y="1102">⠿</text>
+          </g>
+          <ellipse class="floor" cx="1860" cy="1511" rx="104" ry="11" />
+          <g transform="rotate(0.6 1860 1307)">
+            <rect class="code" x="1730" y="1127" width="260" height="360" rx="14" />
+            <text class="t on s" x="1750" y="1161">atlas.ts</text>
+            <rect class="bar" x="1750" y="1189" width="170" height="9" rx="4" />
+            <rect class="bar" x="1766" y="1213" width="120" height="9" rx="4" />
+            <rect class="bar" x="1766" y="1237" width="200" height="9" rx="4" />
+            <rect class="bar" x="1750" y="1261" width="150" height="9" rx="4" />
+            <rect class="bar" x="1766" y="1285" width="190" height="9" rx="4" />
+            <rect class="bar" x="1766" y="1309" width="90" height="9" rx="4" />
+            <rect class="bar" x="1750" y="1333" width="160" height="9" rx="4" />
+            <rect class="bar" x="1766" y="1357" width="130" height="9" rx="4" />
+            <text class="t on s" x="1750" y="1413">one line, sample</text>
+            <rect class="btn on" x="1750" y="1431" width="92" height="38" rx="19" />
+            <text class="t on" x="1774" y="1456">open</text>
+            <rect class="grip on" x="1952" y="1133" width="32" height="32" rx="9" />
+            <text class="t s on" x="1961" y="1155">⠿</text>
+          </g>
+        </g>
+      </g>
+      <rect class="chrome" x="0" y="0" width="1440" height="76" />
+      <text class="t on" x="48" y="46">header of the site, as today: sticky, opaque, 76 px</text>
+      <rect class="panel" x="32" y="104" width="470" height="236" rx="18" />
+      <text class="t s" x="56" y="142">ecmact / examples</text>
+      <text class="t h" x="56" y="192">Twelve small apps.</text>
+      <text class="t h i" x="56" y="236">Read one, open one.</text>
+      <text class="t s" x="56" y="276">Five widgets with their source and twelve</text>
+      <text class="t s" x="56" y="300">examples. Read a card, then open it below.</text>
+      <rect class="panel" x="32" y="816" width="474" height="56" rx="28" />
+      <rect class="btn" x="42" y="824" width="104" height="40" rx="20" />
+      <text class="t" x="56" y="850">Hold still</text>
+      <rect class="btn" x="154" y="824" width="86" height="40" rx="20" />
+      <text class="t" x="168" y="850">Tidy up</text>
+      <rect class="btn" x="248" y="824" width="80" height="40" rx="20" />
+      <text class="t" x="262" y="850">Replay</text>
+      <line class="rule" x1="340" y1="830" x2="340" y2="858" />
+      <rect class="btn" x="352" y="824" width="40" height="40" rx="20" />
+      <text class="t" x="366" y="850">−</text>
+      <text class="t" x="398" y="850">50%</text>
+      <rect class="btn" x="452" y="824" width="40" height="40" rx="20" />
+      <text class="t" x="465" y="850">+</text>
+      <rect class="panel" x="536.8" y="824" width="366.40000000000003" height="48" rx="24" />
+      <text class="t link" x="558.8" y="854">↓ the twelve examples as a list</text>
+      <g transform="translate(0 754)">
+        <rect class="panel" x="1212" y="0" width="196" height="118" rx="10" />
+        <rect class="dot" x="1222.2" y="7.1" width="18.4" height="25.4" rx="2" />
+        <rect class="dot" x="1252.4" y="10.8" width="18.4" height="25.4" rx="2" />
+        <rect class="dot" x="1282.6" y="9.5" width="18.4" height="25.4" rx="2" />
+        <rect class="dot" x="1307.0" y="8.3" width="18.4" height="25.4" rx="2" />
+        <rect class="dot" x="1337.2" y="12.0" width="18.4" height="25.4" rx="2" />
+        <rect class="dot" x="1361.6" y="10.7" width="18.4" height="25.4" rx="2" />
+        <rect class="dot" x="1240.3" y="43.4" width="18.4" height="25.4" rx="2" />
+        <rect class="dot" x="1264.7" y="42.1" width="18.4" height="25.4" rx="2" />
+        <rect class="dot" x="1294.8" y="45.8" width="18.4" height="25.4" rx="2" />
+        <rect class="dot" x="1319.3" y="44.6" width="18.4" height="25.4" rx="2" />
+        <rect class="dot" x="1349.4" y="43.3" width="18.4" height="25.4" rx="2" />
+        <rect class="dot" x="1373.9" y="42.0" width="18.4" height="25.4" rx="2" />
+        <rect class="dot" x="1225.0" y="79.7" width="18.4" height="25.4" rx="2" />
+        <rect class="dot" x="1255.2" y="78.4" width="18.4" height="25.4" rx="2" />
+        <rect class="dot" x="1279.6" y="77.1" width="18.4" height="25.4" rx="2" />
+        <rect class="dot" x="1309.8" y="75.9" width="18.4" height="25.4" rx="2" />
+        <rect class="dot" x="1334.2" y="79.6" width="18.4" height="25.4" rx="2" />
+        <rect class="view" x="1208.3" y="0.8" width="203.4" height="116.4" />
+      </g>
+      <rect class="edge" x="1" y="1" width="1438" height="898" />
+    </svg>
+    <p class="note">
+      Drawn at a zoom of 50%, at which the whole field of seventeen shows; a stage starts at 100%.
+      The hero panel lies over the first cards, as it does on the page until the field is panned.
+      The lead of the hero panel and the chip are proposals for the owner: the headline counts the
+      twelve examples, the lead names the five widgets too, and the chip says "the twelve examples",
+      because the stage holds seventeen cards and the list twelve.
+    </p>
+    <svg
+      viewBox="0 0 1000 520"
+      role="img"
+      aria-label="Three slots of the stage of the examples page"
+      style="max-width: 720px"
+    >
+      <ellipse class="floor" cx="170" cy="454" rx="104" ry="11" />
+      <g transform="rotate(-3.1 170 250)">
+        <rect class="face" x="40" y="70" width="260" height="360" rx="14" />
+        <text class="t s" x="60" y="104">poll</text>
+        <rect class="part" x="58" y="190" width="224" height="96" rx="10" />
+        <rect class="part" x="58" y="370" width="110" height="40" rx="20" />
+        <rect class="part" x="190" y="382" width="92" height="12" rx="6" />
+        <rect class="grip" x="262" y="76" width="32" height="32" rx="9" />
+        <text class="t s" x="271" y="98">⠿</text>
+        <rect class="pill" x="85" y="450" width="170" height="38" rx="19" />
+        <rect class="pill on" x="89" y="454" width="80" height="30" rx="15" />
+        <text class="t on" x="111" y="475">Live</text>
+        <text class="t" x="191" y="475">Code</text>
+      </g>
+      <ellipse class="floor" cx="500" cy="454" rx="104" ry="11" />
+      <g transform="rotate(2.6 500 250)">
+        <rect class="code" x="370" y="70" width="260" height="360" rx="14" />
+        <text class="t on s" x="390" y="104">contrast-check</text>
+        <rect class="bar" x="390" y="132" width="170" height="9" rx="4" />
+        <rect class="bar" x="406" y="156" width="120" height="9" rx="4" />
+        <rect class="bar" x="406" y="180" width="200" height="9" rx="4" />
+        <rect class="bar" x="390" y="204" width="150" height="9" rx="4" />
+        <rect class="bar" x="406" y="228" width="190" height="9" rx="4" />
+        <rect class="bar" x="406" y="252" width="90" height="9" rx="4" />
+        <rect class="bar" x="390" y="276" width="160" height="9" rx="4" />
+        <rect class="bar" x="406" y="300" width="130" height="9" rx="4" />
+        <rect class="bar" x="406" y="324" width="180" height="9" rx="4" />
+        <text class="t on s" x="390" y="370">source of the widget, sample</text>
+        <text class="t on link" x="390" y="404">the whole file</text>
+        <rect class="grip on" x="592" y="76" width="32" height="32" rx="9" />
+        <text class="t s on" x="601" y="98">⠿</text>
+        <rect class="pill" x="415" y="450" width="170" height="38" rx="19" />
+        <rect class="pill on" x="501" y="454" width="80" height="30" rx="15" />
+        <text class="t" x="441" y="475">Live</text>
+        <text class="t on" x="521" y="475">Code</text>
+      </g>
+      <ellipse class="floor" cx="830" cy="454" rx="104" ry="11" />
+      <g transform="rotate(-1.8 830 250)">
+        <rect class="code" x="700" y="70" width="260" height="360" rx="14" />
+        <text class="t on s" x="720" y="104">exposure.ts</text>
+        <rect class="bar" x="720" y="132" width="170" height="9" rx="4" />
+        <rect class="bar" x="736" y="156" width="120" height="9" rx="4" />
+        <rect class="bar" x="736" y="180" width="200" height="9" rx="4" />
+        <rect class="bar" x="720" y="204" width="150" height="9" rx="4" />
+        <rect class="bar" x="736" y="228" width="190" height="9" rx="4" />
+        <rect class="bar" x="736" y="252" width="90" height="9" rx="4" />
+        <rect class="bar" x="720" y="276" width="160" height="9" rx="4" />
+        <rect class="bar" x="736" y="300" width="130" height="9" rx="4" />
+        <text class="t on s" x="720" y="356">one line, sample</text>
+        <rect class="btn on" x="720" y="374" width="92" height="38" rx="19" />
+        <text class="t on" x="744" y="399">open</text>
+        <rect class="grip on" x="922" y="76" width="32" height="32" rx="9" />
+        <text class="t s on" x="931" y="98">⠿</text>
+      </g>
+      <text class="t s" x="40" y="40">code deck, Live: the running widget</text>
+      <text class="t s" x="370" y="40">code deck, Code: its real source</text>
+      <text class="t s" x="700" y="40">example card: a cut, a line, "open"</text>
+    </svg>
+    <div class="frame" style="margin-top: 12px">
+      <div class="chromebar">
+        under the stage: <code>#list</code>, the twelve examples as the page has them today
+      </div>
+      <div class="paperbox">
+        <div class="box">
+          One line: the five widgets of the code deck are listed on <code>/widgets</code>
+          <span class="sample">(wording: a proposal)</span>
+        </div>
+        <div class="box">
+          <strong>#exposure</strong> · the frame of the example, with its tabs and its look,
+          unchanged (Q3). "open" on its card is a link to <code>/examples#exposure</code>: it leads
+          here, and the focus moves to the frame.
+        </div>
+        <div class="box">
+          <strong>#setlist</strong> · the next frame … twelve in their three groups, as today
+        </div>
+      </div>
+    </div>
+    <ul>
+      <li>
+        Seventeen slots, six to a row, on a field of 2775 by 1670 px (Q18, by recommendation; the
+        prototype draws eight example cards).
+      </li>
+      <li>
+        The first five are the code deck: <code>price-toggle</code>, <code>copy-command</code>,
+        <code>poll</code>, <code>contrast-check</code>, <code>cart-chip</code>, each the running
+        widget with a Live / Code switch on a pill 20 px under it, the one thing that the page draws
+        under a card. One is drawn on its Code side (the fourth in the overview, the second in the
+        close-up; in the close-up the label of a Code side and its bars stand for the source and are
+        sample): the real source of the widget, cut between two marks, with a link to the file (W17
+        holds for the two sides).
+      </li>
+      <li>
+        The other twelve are example cards, drawn by the page: the name of the entry file, a cut of
+        at most eight lines of the source that the frame shows, one line that says what the example
+        is, and "open": a link, drawn as the button of the prototype, a target of 44 px. Its grip
+        stands in the row of its label, and nothing stands under it. The bars stand for code and are
+        sample.
+      </li>
+      <li>
+        The switch moves with its card and never picks it up; a drag inside a Code side selects
+        text, and a touch inside it scrolls its lines and moves neither the card nor the field.
+      </li>
+      <li>
+        Without the gallery script the five Live sides say that the widget did not load, the switch
+        and the Code sides work, and the twelve example cards are as drawn.
+      </li>
+      <li>
+        Reduced motion and "Hold still": as W27. Narrow: the seventeen in one column under the same
+        headline, lead and chip, as W26; a long line scrolls inside its card.
+      </li>
+    </ul>
+  </body>
+</html>

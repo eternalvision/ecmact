@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ECMact widgets, floating stage on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Archivo+Black&family=Chakra+Petch:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Italiana&family=Syne:wght@500;800&display=swap">
+<style>
+body{margin:0;background:#F1F0EC}
+a{color:#745F44}a:hover{color:#574833}
+.ph{min-height:100vh;background:#F1F0EC;color:#18140F;font-family:'Inter Tight',sans-serif;padding:20px 0 48px;box-sizing:border-box;background-image:radial-gradient(#18140F24 1.2px,transparent 1.7px);background-size:28px 28px}
+.stack{display:flex;flex-direction:column;align-items:center;gap:36px;padding:8px 0 24px}
+.enter{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.card{width:260px;height:360px;box-sizing:border-box;padding:24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 34px 60px -24px #3a2a1a66,0 10px 20px -10px #0000002e}
+.chip{align-self:flex-start;min-height:44px;padding:0 18px;appearance:none;cursor:pointer}
+.tag{font:500 13px/1 'JetBrains Mono',monospace;color:#18140F;text-underline-offset:4px;text-align:center;display:block;margin-top:14px}
+@keyframes rise{from{opacity:0;transform:translateY(50px) scale(.92);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){.enter{animation:none}}
+</style>
+</helmet>
+<div class="ph">
+<header style="margin:0 16px;display:flex;justify-content:space-between;align-items:center;height:52px;padding:0 16px;border-radius:16px;background:#17120C;color:#C6AD88">
+<svg viewBox="-4 10 193 44" role="img" aria-label="ECMact" style="height:17px;width:auto;overflow:visible"><path d="M0 14H20V21H7V28.5H17V35.5H7V43H20V50H0Z M64 50V14H72L83.5 32L95 14H103V50H96V25.5L83.5 43.5L71 25.5V50Z M172 17H179V26H185V33H179V50H172V33H167V26H172Z M126 26H133V50H126Z" fill="currentColor"></path><path d="M55.11 22.68A14.5 14.5 0 1 0 55.11 41.32 M129.5 38A8.5 8.5 0 1 1 112.5 38A8.5 8.5 0 1 1 129.5 38 M157.51 32.53A8.5 8.5 0 1 0 157.51 43.47" fill="none" stroke="currentColor" stroke-width="7"></path></svg>
+<span style="font:500 14px/1 'JetBrains Mono',monospace">menu</span>
+</header>
+<div style="padding:28px 20px 20px;display:flex;flex-direction:column;gap:12px">
+<span style="font:500 12px/1 'JetBrains Mono',monospace;color:#6B6358">ecmact / widgets</span>
+<h1 style="margin:0;font:400 44px/.95 'Instrument Serif',serif;letter-spacing:-.02em">Twenty-eight widgets.<br><i>Scroll through.</i></h1>
+<p style="margin:0;font-size:15px;line-height:1.45;color:#5A5248">On a phone the stage turns into a column: no dragging, so the page scrolls as usual. Cards rise in as they come into view and lean a little, left and right.</p>
+</div>
+<div class="stack">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="5">
+<div class="enter" style="{{c.enter}}">
+<div class="card" style="{{c.card}}">
+<span style="{{c.labS}}">{{c.n}}</span>
+<div style="{{c.bigS}}">{{c.big}}</div>
+<div style="display:flex;flex-direction:column;gap:14px"><span style="{{c.subS}}">{{c.sub}}</span><button class="chip" style="{{c.chipS}}">{{c.chip}}</button></div>
+</div>
+<a class="tag" href="#list">{{c.n}}</a>
+</div>
+</sc-for>
+</div>
+<p style="margin:0 20px;text-align:center;font:500 12px/1.5 'JetBrains Mono',monospace;color:#6B6358">… and twenty-three more</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1900}}'>
+const SOFT = ';box-shadow:0 34px 60px -24px #3a2a1a66,0 10px 20px -10px #0000002e';
+const C = [
+  ['uptime-bar', "background:#05080A;color:#3CF0FF;font-family:'Chakra Petch';border-radius:6px" + SOFT, "font:700 13px/1 'Chakra Petch';letter-spacing:.1em;text-transform:uppercase", '99.98%', "font:700 52px/1 'Chakra Petch';color:#E8FCFF", 'ALL SYSTEMS GO · SAMPLE', "font:500 14px/1.3 'Chakra Petch';color:#8FD9E2", '90 DAYS', "background:transparent;color:#3CF0FF;border:1px solid #3CF0FF;border-radius:2px;font:700 13px/1 'Chakra Petch';letter-spacing:.12em"],
+  ['read-meter', 'background:#DDE5CF;color:#2F4A2A;font-family:Fraunces;border-radius:46px 64px 52px 70px / 60px 48px 66px 50px' + SOFT, 'font:italic 400 16px/1 Fraunces', '4 min', 'font:400 66px/.95 Fraunces', 'left of 11, at this pace', 'font:400 16px/1.3 Fraunces', 'keep reading', 'background:#2F4A2A;color:#DDE5CF;border:0;border-radius:999px;font:italic 400 16px/1 Fraunces'],
+  ['repo-pulse', "background:#fff;color:#000;font-family:'Archivo Black';border:3px solid #000;border-radius:0;box-shadow:10px 10px 0 #000", "font:400 13px/1 'Archivo Black';text-transform:uppercase", '1,284★', "font:400 54px/1 'Archivo Black'", '+32 stars this week · sample', 'font:700 15px/1.3 Inter Tight', 'STAR IT', "background:#000;color:#FFE600;border:0;border-radius:0;font:400 14px/1 'Archivo Black'"],
+  ['local-price', "background:#E9513A;color:#FFF4EC;font-family:'Bricolage Grotesque';border-radius:28px" + SOFT, "font:500 13px/1 'JetBrains Mono';opacity:.75", '€24', "font:800 80px/.9 'Bricolage Grotesque'", '≈ 612 Kč where you are', 'font:400 15px/1.35 Inter Tight', 'convert', "background:#FFF4EC;color:#E9513A;border:0;border-radius:999px;font:600 15px/1 'Inter Tight'"],
+  ['big-stat', 'background:#0C0B0A;color:#EDE6DA;font-family:Italiana;border-radius:18px' + SOFT, 'font:500 11px/1 Syne;letter-spacing:.24em;text-transform:uppercase;color:#EDE6DA99', '6226km', 'font:800 60px/1 Syne', 'along the coastline · sample', "font:400 16px/1.3 'Instrument Serif';color:#EDE6DAcc", 'see the route', 'background:transparent;color:#EDE6DA;border:1px solid #EDE6DA88;border-radius:0;font:500 11px/1 Syne;letter-spacing:.24em;text-transform:uppercase']
+];
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      cards: C.map((c, i) => ({ n: c[0], card: c[1] + ';transform:rotate(' + (i % 2 ? 3 : -3) + 'deg)', labS: c[2], big: c[3], bigS: c[4], sub: c[5], subS: c[6], chip: c[7], chipS: c[8], enter: 'animation-delay:' + (150 + i * 90) + 'ms' }))
+    };
+  }
+}
+</script>
+</body>
+</html>
