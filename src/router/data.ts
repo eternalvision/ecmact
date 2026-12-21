@@ -21,6 +21,7 @@ export interface RouteData {
  * @template T - The type that `load` returns, or resolves to.
  * @param route - The route: its `load` is required, and the view receives `data` of the type `load` returns.
  * @returns The same route, as a `Route`.
+ * @since 3.2.0
  */
 export const defineRoute = <T>(route: DataRoute<T>): Route => route as Route;
 

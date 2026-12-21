@@ -10,6 +10,7 @@ import { warn } from '@em/utils/warn';
  * what to show when there are none.
  *
  * @template T - The type of an item.
+ * @since 3.2.0
  */
 export interface VirtualListOptions<T> {
   /** The height of every row in CSS pixels. The library does not measure rows and does not set their height. */
@@ -119,6 +120,7 @@ const makeSpacer = (tag: string | undefined) => {
  * the row is rendered.
  * @param options - `rowHeight` (required), `overscan`, `by` and `empty`.
  * @returns A fragment to use as a child.
+ * @since 3.2.0
  */
 export const virtualList = <T>(
   items: readonly T[] | Getter<readonly T[]>,
