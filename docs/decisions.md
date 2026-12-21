@@ -477,3 +477,13 @@ Set aside: holding the limit in US6.1 too, which would need a split of the scrip
 The owner's answer: "noscript + ссылка", options (a) and (b). G09 and X07 are read as "the gallery script did not run"; the `noscript` line of the site stays and gets one sentence with a link to the README of the repository (US6.2 AC-12 and AC-13, US7.1 AC-06).
 
 Set aside: (c), drawing the two routes to static HTML when the site is built.
+
+## D162 (2026-12-21) The slider of the control patterns is a native range input that draws nothing
+
+The owner's answer: "Как в спеке: скрытый range". C06 is followed: the divider pattern uses a native `input type="range"` that is visually empty (`appearance: none`, a transparent track and thumb); the page draws the track and the thumb beside it, and the keys, the drag and the value come from the browser. The scan of C01 allows exactly this one input, in `src/widgets/controls.ts`, and forbids every other range.
+
+Set aside: `role="slider"` on a drawn element, which the first version of US1.2 used.
+
+## D163 (2026-12-21) AC-07 of US1.2 stands on the accessibility tree; the speech pass moves to US9.1
+
+The owner's answer: "Принять, речь в US9.1". The tree that the three engines build (name, role, state, value, live text) was read for all twelve patterns by `build/a11y.mjs` and kept in `measure/a11y.json`; no real screen reader was used. The pass with VoiceOver, NVDA and TalkBack, and the reading order, move to US9.1 and cover the twelve patterns. The plan carries the matching change in its next version.

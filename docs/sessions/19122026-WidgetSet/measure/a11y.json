@@ -1,0 +1,609 @@
+{
+  "script": "a11y",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "43d2603",
+  "at": "2026-12-21T08:43:46.845Z",
+  "status": "measured",
+  "story": "US1.2",
+  "args": {},
+  "engines": {
+    "chromium": {
+      "patterns": {
+        "segmented": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"segmented\" [level=3]\n- radiogroup \"Billing\":\n  - radio \"Monthly\" [checked]\n  - radio \"Yearly\"",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "ArrowRight",
+            "tree": "- heading \"segmented\" [level=3]\n- radiogroup \"Billing\":\n  - radio \"Monthly\"\n  - radio \"Yearly\" [checked]",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "tabs": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"tabs\" [level=3]\n- tablist \"Package manager\":\n  - tab \"npm\" [selected]\n  - tab \"pnpm\"\n  - tab \"yarn\"\n- tabpanel \"npm\": npm i ecmact",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "ArrowRight",
+            "tree": "- heading \"tabs\" [level=3]\n- tablist \"Package manager\":\n  - tab \"npm\"\n  - tab \"pnpm\" [selected]\n  - tab \"yarn\"\n- tabpanel \"pnpm\": pnpm add ecmact",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "stepper": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"stepper\" [level=3]\n- group \"Servings\":\n  - button \"Fewer servings\": −\n  - status: 2 servings\n  - button \"More servings\": +",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "press More twice (to the limit)",
+            "tree": "- heading \"stepper\" [level=3]\n- group \"Servings\":\n  - button \"Fewer servings\": −\n  - status: 4 servings\n  - button \"More servings\" [disabled]: +",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "switch": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"switch\" [level=3]\n- switch \"Analytics\"\n- switch \"Necessary, always on\" [checked] [disabled]: Necessary",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "Space on Analytics",
+            "tree": "- heading \"switch\" [level=3]\n- switch \"Analytics\" [checked]\n- switch \"Necessary, always on\" [checked] [disabled]: Necessary",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "Space on the locked one",
+            "tree": "- heading \"switch\" [level=3]\n- switch \"Analytics\" [checked]\n- switch \"Necessary, always on\" [checked] [disabled]: Necessary",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "slider": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"slider\" [level=3]\n- slider \"Divider\": \"50\"\nnow=50 text=Before 50 percent min=0 max=100",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "ArrowRight",
+            "tree": "- heading \"slider\" [level=3]\n- slider \"Divider\": \"55\"\nnow=55 text=Before 55 percent min=0 max=100",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "code cells": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"code cells\" [level=3]\n- textbox \"Code\"",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "type 123",
+            "tree": "- heading \"code cells\" [level=3]\n- textbox \"Code\": \"123\"",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "text field": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"text field\" [level=3]\n- text: Your email\n- textbox \"Your email\"\n- alert",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "submit a wrong value",
+            "tree": "- heading \"text field\" [level=3]\n- text: Your email\n- textbox \"Your email\" [invalid]: nobody\n- alert: Enter an email like name@site.com",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "search field": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"search field\" [level=3]\n- paragraph: ⌘ K\n- combobox \"Search the docs\": s\n- status",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "focus, then ArrowDown",
+            "tree": "- heading \"search field\" [level=3]\n- paragraph: ⌘ K\n- combobox \"Search the docs\" [expanded]: s\n- listbox \"Results\":\n  - option \"Signals\" [selected]\n  - option \"Stores\"\n  - option \"Styled\"\n- status: 3 found",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "Escape closes the list",
+            "tree": "- heading \"search field\" [level=3]\n- paragraph: ⌘ K\n- combobox \"Search the docs\": s\n- status",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "picker": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"picker\" [level=3]\n- 'button \"Search in: Everywhere\"': Everywhere",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "open by Enter, ArrowDown",
+            "tree": "- heading \"picker\" [level=3]\n- 'button \"Search in: Everywhere\" [expanded]': Everywhere\n- listbox \"Search in\":\n  - option \"Everywhere\"\n  - option \"Guides\" [selected]\n  - option \"Widgets\"",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "Enter chooses",
+            "tree": "- heading \"picker\" [level=3]\n- 'button \"Search in: Guides\"': Guides",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "notice list": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"notice list\" [level=3]\n- log \"Notifications\":\n  - text: \"Done: Saved\"\n  - button \"Dismiss Saved\": ×\n  - text: \"Note: Sent\"\n  - button \"Dismiss Sent\": ×",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "dismiss Saved",
+            "tree": "- heading \"notice list\" [level=3]\n- log \"Notifications\":\n  - text: \"Note: Sent\"\n  - button \"Dismiss Sent\": ×",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "previous and next": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"previous and next\" [level=3]\n- group \"Photos\":\n  - button \"Previous photo\": ‹\n  - button \"Next photo\": ›\n  - status",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "Next",
+            "tree": "- heading \"previous and next\" [level=3]\n- group \"Photos\":\n  - button \"Previous photo\": ‹\n  - button \"Next photo\": ›\n  - status: Photo 2 of 3",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "action": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"action\" [level=3]\n- button \"Join\"\n- link \"Docs\":\n  - /url: https://example.com/docs",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "copy": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"copy\" [level=3]\n- textbox \"Command\": npm i ecmact\n- button \"Copy\"\n- status",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "press Copy (no clipboard permission: by hand)",
+            "tree": "- heading \"copy\" [level=3]\n- textbox \"Command\": npm i ecmact\n- button \"Copy\"\n- status: Copy it by hand",
+            "missing": [],
+            "present": []
+          }
+        ]
+      },
+      "problems": []
+    },
+    "firefox": {
+      "patterns": {
+        "segmented": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"segmented\" [level=3]\n- radiogroup \"Billing\":\n  - radio \"Monthly\" [checked]\n  - radio \"Yearly\"",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "ArrowRight",
+            "tree": "- heading \"segmented\" [level=3]\n- radiogroup \"Billing\":\n  - radio \"Monthly\"\n  - radio \"Yearly\" [checked]",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "tabs": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"tabs\" [level=3]\n- tablist \"Package manager\":\n  - tab \"npm\" [selected]\n  - tab \"pnpm\"\n  - tab \"yarn\"\n- tabpanel \"npm\": npm i ecmact",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "ArrowRight",
+            "tree": "- heading \"tabs\" [level=3]\n- tablist \"Package manager\":\n  - tab \"npm\"\n  - tab \"pnpm\" [selected]\n  - tab \"yarn\"\n- tabpanel \"pnpm\": pnpm add ecmact",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "stepper": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"stepper\" [level=3]\n- group \"Servings\":\n  - button \"Fewer servings\": −\n  - status: 2 servings\n  - button \"More servings\": +",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "press More twice (to the limit)",
+            "tree": "- heading \"stepper\" [level=3]\n- group \"Servings\":\n  - button \"Fewer servings\": −\n  - status: 4 servings\n  - button \"More servings\" [disabled]: +",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "switch": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"switch\" [level=3]\n- switch \"Analytics\"\n- switch \"Necessary, always on\" [checked] [disabled]: Necessary",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "Space on Analytics",
+            "tree": "- heading \"switch\" [level=3]\n- switch \"Analytics\" [checked]\n- switch \"Necessary, always on\" [checked] [disabled]: Necessary",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "Space on the locked one",
+            "tree": "- heading \"switch\" [level=3]\n- switch \"Analytics\" [checked]\n- switch \"Necessary, always on\" [checked] [disabled]: Necessary",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "slider": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"slider\" [level=3]\n- slider \"Divider\": \"50\"\nnow=50 text=Before 50 percent min=0 max=100",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "ArrowRight",
+            "tree": "- heading \"slider\" [level=3]\n- slider \"Divider\": \"55\"\nnow=55 text=Before 55 percent min=0 max=100",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "code cells": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"code cells\" [level=3]\n- textbox \"Code\"",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "type 123",
+            "tree": "- heading \"code cells\" [level=3]\n- textbox \"Code\": \"123\"",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "text field": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"text field\" [level=3]\n- text: Your email\n- textbox \"Your email\"\n- alert",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "submit a wrong value",
+            "tree": "- heading \"text field\" [level=3]\n- text: Your email\n- textbox \"Your email\" [invalid]: nobody\n- alert: Enter an email like name@site.com",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "search field": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"search field\" [level=3]\n- paragraph: ⌘ K\n- combobox \"Search the docs\": s\n- status",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "focus, then ArrowDown",
+            "tree": "- heading \"search field\" [level=3]\n- paragraph: ⌘ K\n- combobox \"Search the docs\" [expanded]: s\n- listbox \"Results\":\n  - option \"Signals\" [selected]\n  - option \"Stores\"\n  - option \"Styled\"\n- status: 3 found",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "Escape closes the list",
+            "tree": "- heading \"search field\" [level=3]\n- paragraph: ⌘ K\n- combobox \"Search the docs\": s\n- status",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "picker": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"picker\" [level=3]\n- 'button \"Search in: Everywhere\"': Everywhere",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "open by Enter, ArrowDown",
+            "tree": "- heading \"picker\" [level=3]\n- 'button \"Search in: Everywhere\" [expanded]': Everywhere\n- listbox \"Search in\":\n  - option \"Everywhere\"\n  - option \"Guides\" [selected]\n  - option \"Widgets\"",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "Enter chooses",
+            "tree": "- heading \"picker\" [level=3]\n- 'button \"Search in: Guides\"': Guides",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "notice list": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"notice list\" [level=3]\n- log \"Notifications\":\n  - text: \"Done: Saved\"\n  - button \"Dismiss Saved\": ×\n  - text: \"Note: Sent\"\n  - button \"Dismiss Sent\": ×",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "dismiss Saved",
+            "tree": "- heading \"notice list\" [level=3]\n- log \"Notifications\":\n  - text: \"Note: Sent\"\n  - button \"Dismiss Sent\": ×",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "previous and next": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"previous and next\" [level=3]\n- group \"Photos\":\n  - button \"Previous photo\": ‹\n  - button \"Next photo\": ›\n  - status",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "Next",
+            "tree": "- heading \"previous and next\" [level=3]\n- group \"Photos\":\n  - button \"Previous photo\": ‹\n  - button \"Next photo\": ›\n  - status: Photo 2 of 3",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "action": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"action\" [level=3]\n- button \"Join\"\n- link \"Docs\":\n  - /url: https://example.com/docs",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "copy": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"copy\" [level=3]\n- textbox \"Command\": npm i ecmact\n- button \"Copy\"\n- status",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "press Copy (no clipboard permission: by hand)",
+            "tree": "- heading \"copy\" [level=3]\n- textbox \"Command\": npm i ecmact\n- button \"Copied\"\n- status: Copied",
+            "missing": [],
+            "present": []
+          }
+        ]
+      },
+      "problems": []
+    },
+    "webkit": {
+      "patterns": {
+        "segmented": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"segmented\" [level=3]\n- radiogroup \"Billing\":\n  - radio \"Monthly\" [checked]\n  - radio \"Yearly\"",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "ArrowRight",
+            "tree": "- heading \"segmented\" [level=3]\n- radiogroup \"Billing\":\n  - radio \"Monthly\"\n  - radio \"Yearly\" [checked]",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "tabs": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"tabs\" [level=3]\n- tablist \"Package manager\":\n  - tab \"npm\" [selected]\n  - tab \"pnpm\"\n  - tab \"yarn\"\n- tabpanel \"npm\": npm i ecmact",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "ArrowRight",
+            "tree": "- heading \"tabs\" [level=3]\n- tablist \"Package manager\":\n  - tab \"npm\"\n  - tab \"pnpm\" [selected]\n  - tab \"yarn\"\n- tabpanel \"pnpm\": pnpm add ecmact",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "stepper": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"stepper\" [level=3]\n- group \"Servings\":\n  - button \"Fewer servings\": −\n  - status: 2 servings\n  - button \"More servings\": +",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "press More twice (to the limit)",
+            "tree": "- heading \"stepper\" [level=3]\n- group \"Servings\":\n  - button \"Fewer servings\": −\n  - status: 4 servings\n  - button \"More servings\" [disabled]: +",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "switch": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"switch\" [level=3]\n- switch \"Analytics\"\n- switch \"Necessary, always on\" [checked] [disabled]: Necessary",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "Space on Analytics",
+            "tree": "- heading \"switch\" [level=3]\n- switch \"Analytics\" [checked]\n- switch \"Necessary, always on\" [checked] [disabled]: Necessary",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "Space on the locked one",
+            "tree": "- heading \"switch\" [level=3]\n- switch \"Analytics\" [checked]\n- switch \"Necessary, always on\" [checked] [disabled]: Necessary",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "slider": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"slider\" [level=3]\n- slider \"Divider\": \"50\"\nnow=50 text=Before 50 percent min=0 max=100",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "ArrowRight",
+            "tree": "- heading \"slider\" [level=3]\n- slider \"Divider\": \"55\"\nnow=55 text=Before 55 percent min=0 max=100",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "code cells": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"code cells\" [level=3]\n- textbox \"Code\"",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "type 123",
+            "tree": "- heading \"code cells\" [level=3]\n- textbox \"Code\": \"123\"",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "text field": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"text field\" [level=3]\n- text: Your email\n- textbox \"Your email\"\n- alert",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "submit a wrong value",
+            "tree": "- heading \"text field\" [level=3]\n- text: Your email\n- textbox \"Your email\" [invalid]: nobody\n- alert: Enter an email like name@site.com",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "search field": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"search field\" [level=3]\n- paragraph: ⌘ K\n- combobox \"Search the docs\": s\n- status",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "focus, then ArrowDown",
+            "tree": "- heading \"search field\" [level=3]\n- paragraph: ⌘ K\n- combobox \"Search the docs\" [expanded]: s\n- listbox \"Results\":\n  - option \"Signals\" [selected]\n  - option \"Stores\"\n  - option \"Styled\"\n- status: 3 found",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "Escape closes the list",
+            "tree": "- heading \"search field\" [level=3]\n- paragraph: ⌘ K\n- combobox \"Search the docs\": s\n- status",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "picker": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"picker\" [level=3]\n- 'button \"Search in: Everywhere\"': Everywhere",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "open by Enter, ArrowDown",
+            "tree": "- heading \"picker\" [level=3]\n- 'button \"Search in: Everywhere\" [expanded]': Everywhere\n- listbox \"Search in\":\n  - option \"Everywhere\"\n  - option \"Guides\" [selected]\n  - option \"Widgets\"",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "Enter chooses",
+            "tree": "- heading \"picker\" [level=3]\n- 'button \"Search in: Guides\"': Guides",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "notice list": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"notice list\" [level=3]\n- log \"Notifications\":\n  - text: \"Done: Saved\"\n  - button \"Dismiss Saved\": ×\n  - text: \"Note: Sent\"\n  - button \"Dismiss Sent\": ×",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "dismiss Saved",
+            "tree": "- heading \"notice list\" [level=3]\n- log \"Notifications\":\n  - text: \"Note: Sent\"\n  - button \"Dismiss Sent\": ×",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "previous and next": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"previous and next\" [level=3]\n- group \"Photos\":\n  - button \"Previous photo\": ‹\n  - button \"Next photo\": ›\n  - status",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "Next",
+            "tree": "- heading \"previous and next\" [level=3]\n- group \"Photos\":\n  - button \"Previous photo\": ‹\n  - button \"Next photo\": ›\n  - status: Photo 2 of 3",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "action": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"action\" [level=3]\n- button \"Join\"\n- link \"Docs\":\n  - /url: https://example.com/docs",
+            "missing": [],
+            "present": []
+          }
+        ],
+        "copy": [
+          {
+            "step": "at rest",
+            "tree": "- heading \"copy\" [level=3]\n- textbox \"Command\": npm i ecmact\n- button \"Copy\"\n- status",
+            "missing": [],
+            "present": []
+          },
+          {
+            "step": "press Copy (no clipboard permission: by hand)",
+            "tree": "- heading \"copy\" [level=3]\n- textbox \"Command\": npm i ecmact\n- button \"Copied\"\n- status: Copied",
+            "missing": [],
+            "present": []
+          }
+        ]
+      },
+      "problems": []
+    }
+  },
+  "problems": []
+}
