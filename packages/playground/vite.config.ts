@@ -1,0 +1,100 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import type { Plugin } from 'vite';
+import { defineConfig } from 'vitest/config';
+import type { Engine } from '@tests/knownFailures';
+import { headers } from './src/build/headers.ts';
+import { inlineScriptHashes, previewPage } from './src/build/preview.ts';
+import { readDeclarations, runtimeHash, typesJson } from './src/build/runtime.ts';
+
+const library = fileURLToPath(new URL('../../dist/', import.meta.url));
+const entry = (name: string): string => fileURLToPath(new URL(name, import.meta.url));
+
+/**
+ * Adds to a build what the playground is served with (D175, PG3): the runtime and the declarations of the build of
+ * the library under a hash of their content, the importmap of the preview page, and `_headers` with the hashes of
+ * its inline scripts. The library must be built first; `PLAY_ORIGIN` names the origin of the policies (PG7).
+ *
+ * @returns The plugin.
+ */
+const playgroundAssets = (): Plugin => {
+  let runtime = '';
+  let types = '';
+  let folder = '';
+  return {
+    name: 'ecmact-playground-assets',
+    apply: 'build',
+    buildStart: () => {
+      runtime = readFileSync(`${library}index.js`, 'utf8');
+      types = typesJson(readDeclarations(library));
+      folder = `runtime/${runtimeHash(runtime, types)}`;
+    },
+    transformIndexHtml: {
+      order: 'post',
+      handler: (html, { filename }) =>
+        filename === entry('preview.html') ? previewPage(html, `/${folder}/index.js`) : html,
+    },
+    generateBundle: {
+      order: 'post',
+      handler(_options, bundle) {
+        const page = bundle['preview.html'];
+        if (page?.type !== 'asset') throw new Error('the build wrote no preview.html');
+        const previewHashes = inlineScriptHashes(String(page.source));
+        if (previewHashes.length === 0) throw new Error('the built preview.html has no importmap');
+        const asset = (fileName: string, source: string): void => {
+          this.emitFile({ type: 'asset', fileName, source });
+        };
+        asset(`${folder}/index.js`, runtime);
+        // `index.js` names its map, so a missing one would be a cached 404 for a year.
+        if (existsSync(`${library}index.js.map`))
+          asset(`${folder}/index.js.map`, readFileSync(`${library}index.js.map`, 'utf8'));
+        asset(`${folder}/types.json`, types);
+        asset(
+          '_headers',
+          headers({
+            origin: process.env.PLAY_ORIGIN ?? 'https://play.ecmact.dev',
+            previewHashes,
+          }),
+        );
+      },
+    },
+  };
+};
+
+export default defineConfig({
+  plugins: [playgroundAssets()],
+  resolve: { tsconfigPaths: true },
+  build: {
+    target: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
+    rolldownOptions: { input: { index: entry('index.html'), preview: entry('preview.html') } },
+  },
+  test: {
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: 'unit',
+          environment: 'happy-dom',
+          include: ['tests/**/*.test.ts'],
+          exclude: ['tests/browser/**'],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: 'browser',
+          include: ['tests/browser/**/*.test.ts'],
+          globalSetup: 'tests/browser/setup.ts',
+          provide: { engine: process.env.ENGINE as Engine | undefined },
+          testTimeout: 30_000,
+        },
+      },
+    ],
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.ts'],
+      reporter: ['text', 'lcov'],
+      thresholds: { statements: 100, branches: 100, functions: 100, lines: 100 },
+    },
+  },
+});

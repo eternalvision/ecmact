@@ -35,9 +35,9 @@ Before submitting a change, run the applicable checks (the scripts are listed be
 | `npm test`                 | Structure check, happy-dom, the three engines, then every package (needs the engines)                                                               |
 | `npm run test:ci`          | `npm test` without the engines                                                                                                                      |
 | `npm run test:dom`         | The library tests in happy-dom, with V8 coverage                                                                                                    |
-| `npm run test:chromium`    | The library tests in headless Chromium, coverage in `coverage/chromium`                                                                             |
-| `npm run test:firefox`     | The library tests in headless Firefox                                                                                                               |
-| `npm run test:webkit`      | The library tests in headless WebKit                                                                                                                |
+| `npm run test:chromium`    | The library tests in headless Chromium, coverage in `coverage/chromium`, then the playground's browser tests                                        |
+| `npm run test:firefox`     | The library tests in headless Firefox, then the playground's browser tests                                                                          |
+| `npm run test:webkit`      | The library tests in headless WebKit, then the playground's browser tests                                                                           |
 | `npm run test:browsers`    | The three engines one after another, fails if any fails                                                                                             |
 | `npm run browsers:install` | Downloads Chromium, Firefox and WebKit for Playwright                                                                                               |
 | `npm run test:structure`   | Checks that `tests/` mirrors `src/`, the browser-only list and the known failures                                                                   |
@@ -56,11 +56,12 @@ Before submitting a change, run the applicable checks (the scripts are listed be
 
 The repository is an npm workspace. The library is the root package; tools live under `packages/`:
 
-| Path                      | Package         | What it is                                                                                                                             |
-| ------------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `.` (`src/`, `tests/`)    | `ecmact`        | The library                                                                                                                            |
-| `packages/create-ecmact/` | `create-ecmact` | The `npm create ecmact` scaffolder and its template                                                                                    |
-| `packages/site/`          | `ecmact-site`   | The public website: documentation and live demos in English and Russian, written with ECMact itself. Private, deployed to GitHub Pages |
+| Path                      | Package             | What it is                                                                                                                             |
+| ------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `.` (`src/`, `tests/`)    | `ecmact`            | The library                                                                                                                            |
+| `packages/create-ecmact/` | `create-ecmact`     | The `npm create ecmact` scaffolder and its template                                                                                    |
+| `packages/site/`          | `ecmact-site`       | The public website: documentation and live demos in English and Russian, written with ECMact itself. Private, deployed to GitHub Pages |
+| `packages/playground/`    | `ecmact-playground` | The playground at `play.ecmact.dev`: an editor with the types of the library and a sandboxed preview. Private                          |
 
 Every package follows the same rules: aliases, tests that mirror `src/`, 100% coverage.
 
@@ -176,6 +177,7 @@ export const mergeJson = (base: Json, overlay: Json): Json => {
 - **`tests/` mirrors `src/`, one test file per source file.** The one exception is `tests/browser/`: browser-only tests with no source file, a closed list checked by `test:structure` (see [Browser tests](#browser-tests)). `src/render/props.ts` is tested by `tests/render/props.test.ts`, `src/signals/signals.ts` by `tests/signals/signals.test.ts`, and so on, including `index.ts` files and files that contain only types (their tests are type-level, checked by `npm run typecheck`).
 - **100% coverage** of statements, branches, functions and lines. The run fails if coverage drops.
 - Both are enforced: `npm test` first runs `npm run test:structure`, which fails on a source file without a test and on a test without a source file, except the closed list of `tests/browser/`. Adding a file to `src/` means adding its test in the same change.
+- `packages/playground/tests/browser/` is the one other browser-only folder, with its own closed list: its tests build the playground, serve it with its `_headers` and drive each engine with Playwright.
 - Shared test helpers live in `tests/helpers.ts`; it is not a test file and is not mirrored.
 
 ### The starter and the package managers

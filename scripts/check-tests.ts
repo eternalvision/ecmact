@@ -28,6 +28,10 @@ const browserOnly = [
   'virtual-list.test.ts',
 ];
 
+/** The workspace with its own browser project and closed list (D180), and that list (PG5). */
+const playgroundDir = join(repository, 'packages', 'playground');
+const playgroundBrowser = ['isolation.test.ts', 'server.ts', 'setup.ts', 'shell.ts'];
+
 /**
  * Lists all files below a directory, recursively.
  *
@@ -79,7 +83,7 @@ const fail = (message: string): void => {
   failed = true;
 };
 
-/** Tests mirror src in every package; the browser-only folder of the library and the template folder of `create-ecmact` have no sources. */
+/** Tests mirror src in every package; the browser-only folders and the template folder of `create-ecmact` have no sources. */
 let total = 0;
 for (const root of roots) {
   const label = relative(repository, root) || '.';
@@ -89,7 +93,7 @@ for (const root of roots) {
   const actual = new Set(
     files(root, 'tests', '.test.ts').filter(
       (file) =>
-        (root !== repository || !file.startsWith(`${browserDir}/`)) &&
+        ((root !== repository && root !== playgroundDir) || !file.startsWith(`${browserDir}/`)) &&
         (root !== join(repository, 'packages', 'create-ecmact') ||
           !templateTests.map((name) => `${templateDir}/${name}`).includes(file)),
     ),
@@ -104,14 +108,21 @@ for (const root of roots) {
   }
 }
 
-/** Every file in the browser-only folder is on the closed list (B07). */
+/** Every file in a browser-only folder is on the closed list of that folder (B07, PG5). */
 const testsDir = join(repository, 'tests');
-const browserFiles = files(repository, join('tests', browserDir), '');
-for (const file of browserFiles) {
-  if (!browserOnly.includes(file)) {
-    fail(`browser-only test not on the closed list: ${join('tests', browserDir, file)}`);
+const closedLists = [
+  { root: repository, list: browserOnly },
+  { root: playgroundDir, list: playgroundBrowser },
+].map(({ root, list }) => {
+  const found = files(root, join('tests', browserDir), '');
+  for (const file of found) {
+    if (!list.includes(file)) {
+      const path = join(relative(repository, root), 'tests', browserDir, file);
+      fail(`browser-only test not on the closed list: ${path}`);
+    }
   }
-}
+  return `${found.length} of ${list.length}`;
+});
 
 /** Every registry entry is used by exactly one test of its file, and every use has an entry (K03). */
 const registryFile = join(testsDir, 'knownFailures.ts');
@@ -119,12 +130,25 @@ const { knownFailures } = (await import(pathToFileURL(registryFile).href)) as {
   knownFailures: KnownFailure[];
 };
 const uses = new Map<number, string[]>();
-for (const file of files(repository, 'tests', '.ts')) {
-  if (join(testsDir, file) === registryFile) continue;
-  const source = readFileSync(join(testsDir, file), 'utf8');
+/** A file of the registry and of its uses: of the library relative to `tests/`, of the playground to the repository. */
+const testFiles = [
+  ...files(repository, 'tests', '.ts').map((file) => join(testsDir, file)),
+  ...files(playgroundDir, 'tests', '.ts').map((file) => join(playgroundDir, 'tests', file)),
+];
+/**
+ * Names a test file the way the registry does.
+ *
+ * @param path - The full path of the file.
+ * @returns The name.
+ */
+const registryName = (path: string): string =>
+  relative(path.startsWith(`${testsDir}/`) ? testsDir : repository, path);
+for (const path of testFiles) {
+  if (path === registryFile) continue;
+  const source = readFileSync(path, 'utf8');
   for (const match of source.matchAll(/\bknownFailure\(\s*(\d+)\s*\)/g)) {
     const issue = Number(match[1]);
-    uses.set(issue, [...(uses.get(issue) ?? []), file]);
+    uses.set(issue, [...(uses.get(issue) ?? []), registryName(path)]);
   }
 }
 
@@ -136,23 +160,20 @@ for (const entry of knownFailures) {
   }
   entries.set(entry.issue, entry);
   const found = uses.get(entry.issue) ?? [];
+  const path = join(entry.file.startsWith('packages/') ? repository : testsDir, entry.file);
   if (found.length === 0) {
-    fail(`known failure #${entry.issue} is not used by any test (tests/${entry.file})`);
+    fail(`known failure #${entry.issue} is not used by any test (${entry.file})`);
   } else if (found.length > 1) {
     fail(`known failure #${entry.issue} is used by ${found.length} tests: ${found.join(', ')}`);
   } else if (found[0] !== entry.file) {
-    fail(
-      `known failure #${entry.issue} is listed for tests/${entry.file} but used in tests/${found[0]}`,
-    );
-  } else if (!readFileSync(join(testsDir, entry.file), 'utf8').includes(entry.test)) {
-    fail(`known failure #${entry.issue}: no test "${entry.test}" in tests/${entry.file}`);
+    fail(`known failure #${entry.issue} is listed for ${entry.file} but used in ${found[0]}`);
+  } else if (!readFileSync(path, 'utf8').includes(entry.test)) {
+    fail(`known failure #${entry.issue}: no test "${entry.test}" in ${entry.file}`);
   }
 }
 for (const [issue, found] of uses) {
   if (!entries.has(issue)) {
-    fail(
-      `knownFailure(${issue}) has no entry in tests/knownFailures.ts: ${found.map((file) => `tests/${file}`).join(', ')}`,
-    );
+    fail(`knownFailure(${issue}) has no entry in tests/knownFailures.ts: ${found.join(', ')}`);
   }
 }
 
@@ -160,5 +181,5 @@ if (failed) process.exit(1);
 
 console.log(`tests mirror src: ${total} files in ${roots.length} packages`);
 console.log(
-  `browser-only tests: ${browserFiles.length} of ${browserOnly.length}, known failures: ${knownFailures.length}`,
+  `browser-only files: ${closedLists.join(', ')}, known failures: ${knownFailures.length}`,
 );

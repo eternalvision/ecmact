@@ -5,7 +5,8 @@ import { chromium, firefox, webkit, type BrowserType } from 'playwright';
 const engines: Record<string, BrowserType> = { chromium, firefox, webkit };
 
 /**
- * Checks that the Playwright build of an engine can start headless, the way the browser tests start it.
+ * Checks that the Playwright build of an engine can start headless, the way the browser tests start it. Chromium is
+ * checked as the headless shell of the library's tests and as the full browser of the playground's.
  * A missing engine ends the process with a non-zero code and names the command that installs it.
  *
  * @param name - The engine: `chromium`, `firefox` or `webkit`.
@@ -18,8 +19,10 @@ const checkBrowser = async (name: string): Promise<void> => {
     process.exit(1);
   }
   try {
-    const browser = await engine.launch({ headless: true });
-    await browser.close();
+    for (const channel of name === 'chromium' ? [undefined, 'chromium'] : [undefined]) {
+      const browser = await engine.launch({ headless: true, channel });
+      await browser.close();
+    }
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     if (message.includes("Executable doesn't exist")) {

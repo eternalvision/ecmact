@@ -16,7 +16,7 @@ export interface KnownFailure {
   issue: number;
   /** The engine in which the test fails. */
   engine: Engine;
-  /** The test file, relative to `tests/`. */
+  /** The test file, relative to `tests/`; a test of the playground is named from the repository, `packages/…`. */
   file: string;
   /** The name of the test, as written in `it`. */
   test: string;

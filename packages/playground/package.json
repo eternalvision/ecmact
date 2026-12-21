@@ -1,0 +1,22 @@
+{
+  "name": "ecmact-playground",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The playground of ECMact at play.ecmact.dev: an editor with the types of the library and a sandboxed preview",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc",
+    "test": "vitest run --project unit --coverage",
+    "test:chromium": "ENGINE=chromium vitest run --project browser",
+    "test:firefox": "ENGINE=firefox vitest run --project browser",
+    "test:webkit": "ENGINE=webkit vitest run --project browser"
+  },
+  "author": "Alexandr Priadchenko",
+  "license": "MIT",
+  "dependencies": {
+    "@stackblitz/sdk": "1.11.1",
+    "monaco-editor": "0.58.0"
+  }
+}

@@ -1,0 +1,32 @@
+import { describe, expect, it } from 'vitest';
+import { inlineScriptHashes, previewPage } from '@play/build/preview';
+
+const template = '<head><!-- importmap --></head><body><div id="app"></div></body>';
+
+describe('previewPage', () => {
+  it('writes the importmap of the runtime where the template marks it', () => {
+    expect(previewPage(template, '/runtime/abc/index.js')).toBe(
+      '<head><script type="importmap">{"imports":{"ecmact":"/runtime/abc/index.js"}}</script></head>' +
+        '<body><div id="app"></div></body>',
+    );
+  });
+
+  it('refuses a template without the mark', () => {
+    expect(() => previewPage('<head></head>', '/runtime/abc/index.js')).toThrow('importmap');
+  });
+});
+
+describe('inlineScriptHashes', () => {
+  it('names each inline script the way a policy does', () => {
+    // printf 'alert(1)' | openssl dgst -sha256 -binary | base64
+    expect(inlineScriptHashes('<SCRIPT type="importmap">alert(1)</Script >')).toEqual([
+      "'sha256-bhHHL3z2vDgxUt0W3dWQOrprscmda2Y5pLsLg4GF+pI='",
+    ]);
+  });
+
+  it('takes every inline script and leaves out those with an address', () => {
+    const html = '<script>a</script><script type="module" src="/a.js"></script><script>b</script>';
+
+    expect(inlineScriptHashes(html)).toHaveLength(2);
+  });
+});
