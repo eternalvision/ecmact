@@ -72,7 +72,7 @@ const hashOf = (text) => `'sha256-${createHash('sha256').update(text).digest('ba
 
 /** Every inline script of a page, as the browser hashes it. */
 const inlineScripts = (html) =>
-  [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((match) => match[1]);
+  [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script[^>]*>/gi)].map((match) => match[1]);
 
 /** Bundles the shell with Vite in the temporary folder and returns how long the cold build took. */
 const bundle = async () => {
