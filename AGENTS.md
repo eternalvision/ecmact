@@ -11,6 +11,8 @@ This project is an explicit exception to the global rules "commit and push only 
 - When a phase ends, write the handoff, commit, push, and start the next phase in a new session without asking.
 - Decide every question yourself except the critical ones: a breaking change of the 3.x API, a tag or npm publish, a new runtime dependency, deleting data.
 - Widget set epic #240 (owner decision 2026-12-20): sessions merge each story PR into `main` themselves once CI is green and the required review is done, the flip of US6.2 included.
+- Claude Code plugin epic #283 (owner decision 2026-12-20, D181): sessions merge each story PR into `main` of `eternalvision/ecmact` and `eternalvision/ecmact-claude` themselves once CI is green and the required review is done.
+- Playground epic #288 (owner decision 2026-12-20, D182): sessions merge each story PR into `main` themselves once CI is green and the required review is done, except US4.2, which publishes the playground and waits for the owner.
 - Commits stay one-line Conventional Commits with no attribution. Tags still need the owner's explicit request (see Boundaries).
 
 ## Gate before a commit
@@ -36,7 +38,7 @@ When a file under `src/types` changes, also `npm run build && npm run test:consu
 
 - Imports only through the aliases (`@em/...`, `@site/...`, `@tests/...`, `ecmact`), never relative.
 - Every function, interface and interface member in `src` has a JSDoc block; tests are exempt.
-- Tests pass in every engine. In a browser run replace a replaceable global with `vi.stubGlobal` inside the test and restore it with `vi.unstubAllGlobals`; hide a missing element method for one test with `vi.spyOn(..., 'attachInternals', 'get')` or a shadowing subclass, never delete the real one; read `document`, `location`, `HTMLElement` and `trustedTypes` through `src/utils/env.ts` and replace them with `vi.mock('@em/utils/env', ...)`. The files of `tests/browser/` are a closed list checked by `test:structure`; a new browser-only area needs the owner's decision.
+- Tests pass in every engine. In a browser run replace a replaceable global with `vi.stubGlobal` inside the test and restore it with `vi.unstubAllGlobals`; hide a missing element method for one test with `vi.spyOn(..., 'attachInternals', 'get')` or a shadowing subclass, never delete the real one; read `document`, `location`, `HTMLElement` and `trustedTypes` through `src/utils/env.ts` and replace them with `vi.mock('@em/utils/env', ...)`. The files of `tests/browser/` are a closed list checked by `test:structure`; a new browser-only area needs the owner's decision. The owner's one exception so far (D180): `packages/playground` gets its own browser project with its own closed list, run in the three engines by `browsers.yml` against a local server that applies its `_headers`.
 - A test that fails in one engine because of a library defect: propose the issue to the owner and open it after the owner's yes, then add `{ issue, engine, file, test }` to `tests/knownFailures.ts`, then write the test as `it('name', knownFailure(issue), ...)`. While the defect exists the run is green; once the test passes, the run fails on purpose until you remove the mark and the entry. Do not fix the defect in the same change and do not skip the test.
 - Every `src/**/x.ts` has `tests/**/x.test.ts`; coverage is 100% in the library and in the site.
 - Named arrow function exports, no default exports.

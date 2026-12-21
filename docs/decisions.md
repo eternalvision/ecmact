@@ -478,12 +478,154 @@ The owner's answer: "noscript + ссылка", options (a) and (b). G09 and X07 
 
 Set aside: (c), drawing the two routes to static HTML when the site is built.
 
-## D162 (2026-12-21) The slider of the control patterns is a native range input that draws nothing
+## D162 (2026-12-20) The scope of the Claude Code plugin
+
+The owner's answers in the coordinating session, relayed to the session of #283: version 1 of the plugin is a skill, commands and an MCP server; the API reference of the skill is generated from the site documentation and the types, with a test in CI against drift; the same output is published on the site as `llms.txt` and `llms-full.txt`; the plugin lives in a separate repository, `eternalvision/ecmact-claude`, while the generator stays in `ecmact` beside the documentation; the templates of `create-ecmact` get an `AGENTS.md` and a `CLAUDE.md` that points to it. The registry tools of the component library (stage 3) and an in-browser sandbox are later topics. Specification: `docs/plans/2026-12-20-claude-plugin-spec.md`.
+
+## D163 (2026-12-20) The sources of the reference
+
+The generator reads `docsFor('en')` (the guide `api` holds the index of exports), the demos of the registry and the declarations of the build, `dist/**/*.d.ts` reached from `dist/index.d.ts`. `src/types` alone would miss most public types, which live beside their modules.
+
+Set aside: `src/types` alone; the TypeScript compiler API over `src`; scraping the built site.
+
+## D164 (2026-12-20) The reference is committed in `llm/`
+
+The generator writes Markdown into `llm/` at the root; the files are committed and two checks regenerate and compare them byte for byte: everything except `types.md` in the gate, `types.md` after `npm run build` (`npm run test:llm`, outside the gate like `test:template`, and a step of CI after `build:all`), because `dist/` is not committed and CI tests before it builds.
+
+Set aside: generating only while the site builds (nothing to pin the plugin to, no diff to review).
+
+## D165 (2026-12-20) The reference is English only
+
+The Russian guides carry the same facts, code spans and links by rule, and code blocks are shared, so a Russian copy doubles the size without a new fact.
+
+Set aside: both languages; a Russian `llms-full` can be added later.
+
+## D166 (2026-12-20) The plugin's commands are skills
+
+`/ecmact:new`, `/ecmact:component`, `/ecmact:widget` and `/ecmact:review` are `skills/<name>/SKILL.md` with `disable-model-invocation: true`; the Claude Code documentation calls `commands/*.md` the older format and advises skills for new plugins.
+
+Set aside: `commands/*.md`.
+
+## D167 (2026-12-20) The MCP server works offline
+
+The server always reads the installed version from `$CLAUDE_PROJECT_DIR/node_modules/ecmact/package.json`, quotes the guides of that version when the package ships `llm/` (spec Q1), and takes `since` and newer exports from its own copy, which is never older than the newest release. It makes no network request. It does not rely on its working directory, which the documentation does not define.
+
+Set aside: fetching `llms-full.txt` from the site at runtime.
+
+## D168 (2026-12-20) The eval runs on demand
+
+`claude plugin eval` runs by hand and before a release of the plugin, because every run is a paid model call; `claude plugin validate --strict` and the tests of the server and of the copied reference run on every push.
+
+Set aside: the eval on every pull request.
+
+## D169 (2026-12-20) The owner approves the plugin spec 1.1 and answers Q1 to Q6
+
+The owner's answer, relayed by the coordinating session: "Все (a), approved (Recommended)". `docs/plans/2026-12-20-claude-plugin-spec.md` 1.1 is approved, D163 to D168 are in effect, and every question of its section 9 takes option (a):
+
+- Q1: the npm package ships `llm/` without `llms-full.txt`; the first release that carries it is a release the owner makes.
+- Q2: the plugin pins its source in a file and pulls `llm/` from that `ecmact` tarball, from a full commit SHA of `main` until a release carries `llm/`; a workflow of the plugin repository opens the pull request, its CI checks the copy. No secret crosses repositories.
+- Q3: the MCP server is TypeScript built into one ESM file with the official MCP SDK bundled, committed in the plugin as `mcp/server.mjs` and started with `node ${CLAUDE_PLUGIN_ROOT}/mcp/server.mjs`.
+- Q4: `/ecmact:review` checks R01 to R06, the rules the guides back, all advisory; a rule enters only when a guide says it.
+- Q5: with the plugin every eval case passes at least two runs of three, the suite passes at least 20 percentage points more runs than without it, and E7, E8 and E10 must pass; the bar is set again after the baseline run.
+- Q6: `since` lives in a JSDoc tag `@since` on every export added after 3.0, in `src`, checked against the "Available in" sentences of `content/api.ts`.
+
+Set aside: the options (b) to (d) of section 9 of the specification. Next: the plan (F2) in a new session; the repository `eternalvision/ecmact-claude` and the issues of F3 wait for the owner.
+
+## D170 (2026-12-20) The scope of the playground at `play.ecmact.dev`
+
+The owner's answers in the coordinating session, relayed to the session of #288: the playground lives on its own origin, `play.ecmact.dev`, an assets-only Cloudflare Worker like the other hosts of #285, because it runs code that a link brings; the editor is Monaco with the declarations of `ecmact`; TypeScript is transpiled in the browser, with no bundler, and an importmap maps `ecmact`; the preview is an `iframe` with `sandbox="allow-scripts"` and an opaque origin; code is shared through the address, with no backend; "Open in StackBlitz" exports a full npm and Vite project; the docs examples and the gallery link into the playground. Specification: `docs/plans/2026-12-20-playground-spec.md`.
+
+Set aside by the owner: CodeMirror 6 (completion from the types by hand), StackBlitz WebContainers embedded (a third party, COOP and COEP, licence not verified), vscode.dev (no preview).
+
+## D171 (2026-12-20) Monaco is bundled with the playground
+
+`monaco-editor` (the owner's choice, D170) is a dependency of the workspace `packages/playground`; Vite bundles its ESM build and workers into the assets of the Worker, so the playground runs from one origin. In effect, like D172 to D179, since the owner approved spec 1.1 (D180).
+
+Set aside: the AMD loader from a CDN (deprecated since Monaco 0.53, a third party at run time); wrappers for React.
+
+## D172 (2026-12-20) One compiler: the TypeScript worker of Monaco transpiles
+
+The shell asks Monaco's TypeScript worker for the syntactic diagnostics and then the emit output of the model and runs that JavaScript; no second compiler is downloaded. A spike at the start of F4 proves the call and the untried points of the frame (`blob:` import, the policy of an opaque document). If it fails, the work returns to the owner before another compiler is added.
+
+Set aside: `typescript` 6.0.3 as a second copy (version 7 has no JavaScript compiler), `esbuild-wasm`, `sucrase`.
+
+## D173 (2026-12-20) The preview is a static page that sandboxes itself
+
+`/preview.html` on the play origin, framed with `sandbox="allow-scripts"` and `allow-forms` (Q7 of the spec, D180) and no `allow-same-origin`. Its response header repeats the sandbox as a policy directive and allows only the shell as its framer (`frame-ancestors https://play.ecmact.dev`), so it is opaque even when opened alone or framed elsewhere. A static importmap and an inline bridge allowed by their hashes; the code arrives by `postMessage` and is imported from a `blob:` address; the bridge runs it only when its origin is `null`, it is framed and the message comes from `parent`; a new frame per run.
+
+Set aside: a `srcdoc` frame (it takes the policy of the shell); a separate host `run.ecmact.dev` (same site, no isolation gained).
+
+## D174 (2026-12-20) Shared code travels in the fragment
+
+`#code=v1.<base64url of deflate-raw of UTF-8>`, at most 1 MiB inflated; the fragment never reaches a server, `v1` names the format. The shell keeps a draft in its own `localStorage`, written on each pause and before each run, and the first edit after opening a link drops `#code` and `?example` from the address.
+
+Set aside: a query string; a paste service or KV (a backend); `lz-string`.
+
+## D175 (2026-12-20) Runtime and types come from the same commit, under a path of their content
+
+The build copies `dist/index.js` to `/runtime/<hash>/index.js` and the declaration files into `/runtime/<hash>/types.json`, `<hash>` a short hash of both; the importmap maps `ecmact` to the first, Monaco gets the second as extra libraries; `/runtime/*` answers with `Access-Control-Allow-Origin: *` and an immutable cache. The shell shows the version of `package.json` and the short commit, because on `main` one version string covers different builds.
+
+Set aside: an npm CDN at run time; a path by version string; `embed.ecmact.dev` as the host of the runtime.
+
+## D176 (2026-12-20) The export opens a project on stackblitz.com
+
+A four-file Vite project reduced from the template `base` of `create-ecmact`, with its compiler options, sent to stackblitz.com in a new tab by `@stackblitz/sdk` (Q9 of the spec, D180); no WebContainer runs on the play origin; `ecmact` is `^<version>` of the root `package.json`; "Copy code" sits beside it, because a blocked tab cannot be detected.
+
+Set aside: embedding.
+
+## D177 (2026-12-20) The playground's examples are the gallery's
+
+The build reads the sources, ids, groups, old ids and titles from the site; `?example=<id>` opens a demo, an old id from `answers` too, `estimate` is the default, `atlas` opens its teaser.
+
+Set aside: a second copy of the examples; fetching them from `ecmact.dev` at run time.
+
+## D178 (2026-12-20) A guide marks the code blocks that open in the playground
+
+A `CodeBlock` gets an optional `play` mark; only marked blocks get the link, and a site test checks each one: a complete module, imports only from `ecmact`, no compiler error against the declarations of the library with the options of the starter.
+
+Set aside: a link on every TypeScript block; a separate list of runnable snippets.
+
+## D179 (2026-12-20) The boundaries between the site and the playground
+
+The share format is one module of `packages/playground`, which the site imports when it builds its links. The playground imports from the site only data (the sources of the demos as text, ids, groups, old ids, titles in both languages) through one module that holds no `create` and no library code. The plan names the files and aliases.
+
+Set aside: a shared third package; a copy of the format in the site.
+
+## D180 (2026-12-20) The owner approves the playground spec 1.1 and answers Q1 to Q10
+
+The owner's answers, relayed by the coordinating session: Q7 "Да, allow-forms (Recommended)"; Q8 "Свой браузерный проект (Recommended)", the option "packages/playground со своим закрытым списком, 3 движка в browsers.yml на локальном сервере с _headers. исключение из D145/D158 для этого пакета"; the rest "Да, approved (Recommended)": every other question takes its recommendation, #290 is merged, F2 runs in a new session.
+
+So: Q1 "песочница" is the Russian name of the playground, the three descriptions of widgets name the attribute by its code and the two guides say "изоляция" for the security sense; Q2 an example is its source plus `import { mount } from 'ecmact';` and `mount('#app', create());`; Q3 runs on `Ctrl/⌘ + Enter` and Run, "run as I type" is a switch, off by default, no loop guard; Q4 the playground runs the build of its own commit and shows version and commit, the export names `^<version>` of `package.json`; Q5 the shell is English and Russian, chosen by `?lang`, then the browser, then English; Q6 Monaco on every screen; Q7 `sandbox="allow-scripts allow-forms"`; Q8 `packages/playground` has its own browser project with a closed list, run in Chromium, Firefox and WebKit by `browsers.yml` against a local server that applies `_headers`, an exception to D145 and D158 and to the rule that a new browser-only area needs the owner (`AGENTS.md` carries the line); Q9 `@stackblitz/sdk` is a dependency of the playground; Q10 code from `#code` waits for a click, examples from `?example` run at once. D171 to D179 are in effect.
+
+Set aside: the other options of section 9 of the spec.
+
+## D181 (2026-12-20) The owner approves the plugin plan 1.1 and answers QP1 to QP3
+
+The owner's answers, relayed by the coordinating session: QP1 "Сессии в обоих (Recommended)"; QP2 "Sonnet 5.5 (Recommended)"; QP3 "По замеру (Recommended)"; the plan "Да, approved (Recommended)". `docs/plans/2026-12-20-claude-plugin-plan.md` 1.1 is approved, PL1 to PL27 are in effect, and the pre-release rule of US7 AC-09 (an installed `3.2.0-beta.1` counts as 3.2.0) stays as the plan says.
+
+- QP1: in both repositories a session pushes, and merges the pull request of a story of the epic #283 into `main` once CI is green and the review the story requires is done with its "Agree" findings fixed, as for #240. US4 writes the same autonomy lines into the `AGENTS.md` of `ecmact-claude`.
+- QP2: the eval pins `claude-sonnet-5-5`.
+- QP3: one measuring run first; the ceiling of a full run is its cost times sixty plus half, recorded with the measurement. A run that would go over it is a question to the owner.
+
+Set aside: the other options of section 8 of the plan. Next: F3; the issues, the milestone, the label and the repository `eternalvision/ecmact-claude` wait for the owner's "create".
+
+## D182 (2026-12-20) The owner approves the playground plan 1.1 and answers Q-A to Q-C
+
+The owner's answers in the coordinating session: Q-A "Сессии, кроме деплоя (Recommended)"; Q-B "#288 + майлстоун (Recommended)"; Q-C "При рендере блока (Recommended)"; the plan "Да, approved (Recommended)". `docs/plans/2026-12-20-playground-plan.md` 1.1 is approved, PG1 to PG17 are in effect.
+
+- Q-A: a session merges the pull request of a story of the epic #288 into `main` once CI is green and the review the story requires is done with its "Agree" findings fixed, as for #240; US4.2, which publishes the playground on `play.ecmact.dev`, waits for the owner's merge. `AGENTS.md` carries the line.
+- Q-B: the parent of the story issues is #288, retitled "Playground at play.ecmact.dev", with a milestone "Playground".
+- Q-C: the guide link "open in playground" is computed when the code block renders (PG16), not at build time.
+
+Set aside: the other options of section 8 of the plan. Next: F3; the issues, the milestone and the label wait for the owner's "create".
+
+## D183 (2026-12-21) The slider of the control patterns is a native range input that draws nothing
 
 The owner's answer: "Как в спеке: скрытый range". C06 is followed: the divider pattern uses a native `input type="range"` that is visually empty (`appearance: none`, a transparent track and thumb); the page draws the track and the thumb beside it, and the keys, the drag and the value come from the browser. The scan of C01 allows exactly this one input, in `src/widgets/controls.ts`, and forbids every other range.
 
 Set aside: `role="slider"` on a drawn element, which the first version of US1.2 used.
 
-## D163 (2026-12-21) AC-07 of US1.2 stands on the accessibility tree; the speech pass moves to US9.1
+## D184 (2026-12-21) AC-07 of US1.2 stands on the accessibility tree; the speech pass moves to US9.1
 
 The owner's answer: "Принять, речь в US9.1". The tree that the three engines build (name, role, state, value, live text) was read for all twelve patterns by `build/a11y.mjs` and kept in `measure/a11y.json`; no real screen reader was used. The pass with VoiceOver, NVDA and TalkBack, and the reading order, move to US9.1 and cover the twelve patterns. The plan carries the matching change in its next version.
+||||||| 5e18d5f
