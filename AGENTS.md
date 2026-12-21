@@ -21,7 +21,7 @@ This project is an explicit exception to the global rules "commit and push only 
 npm run lint && npm run format:check && npm run typecheck && npm test
 ```
 
-`npm test` runs the structure check, happy-dom, then the library tests in Chromium, Firefox and WebKit (headless), then the workspaces. It needs the engines: install them once with `npm run browsers:install` (a missing engine stops its script with that command in the message). Single runs: `test:dom`, `test:chromium`, `test:firefox`, `test:webkit`, `test:browsers`. `npm run test:ci` is `npm test` without the engines; CI runs it in `check` and runs the engines in the reusable `browsers.yml`.
+`npm test` runs the structure check, happy-dom, then the library tests and the browser tests of `packages/playground` in Chromium, Firefox and WebKit (headless), then the workspaces. It needs the engines: install them once with `npm run browsers:install` (a missing engine stops its script with that command in the message). Single runs: `test:dom`, `test:chromium`, `test:firefox`, `test:webkit`, `test:browsers`. `npm run test:ci` is `npm test` without the engines; CI runs it in `check` and runs the engines in the reusable `browsers.yml`.
 
 When a file under `packages/create-ecmact/template` changes, also `npm run build:all && npm run test:template`.
 

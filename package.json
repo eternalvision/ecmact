@@ -23,9 +23,9 @@
     "test": "npm run test:structure && npm run test:dom && npm run test:browsers && npm run test --workspaces --if-present",
     "test:ci": "npm run test:structure && npm run test:dom && npm run test --workspaces --if-present",
     "test:dom": "vitest run --project dom --coverage",
-    "test:chromium": "node scripts/check-browsers.ts chromium && vitest run --project chromium --coverage --coverage.reportsDirectory=coverage/chromium --coverage.reportOnFailure",
-    "test:firefox": "node scripts/check-browsers.ts firefox && vitest run --project firefox",
-    "test:webkit": "node scripts/check-browsers.ts webkit && vitest run --project webkit",
+    "test:chromium": "node scripts/check-browsers.ts chromium && vitest run --project chromium --coverage --coverage.reportsDirectory=coverage/chromium --coverage.reportOnFailure && npm run test:chromium --workspace packages/playground",
+    "test:firefox": "node scripts/check-browsers.ts firefox && vitest run --project firefox && npm run test:firefox --workspace packages/playground",
+    "test:webkit": "node scripts/check-browsers.ts webkit && vitest run --project webkit && npm run test:webkit --workspace packages/playground",
     "test:browsers": "npm run test:chromium; c=$?; npm run test:firefox; f=$?; npm run test:webkit; w=$?; exit $((c | f | w))",
     "browsers:install": "playwright install chromium firefox webkit",
     "lint": "eslint .",
@@ -90,7 +90,8 @@
     "provenance": true
   },
   "overrides": {
-    "minimatch": "^11.0.1"
+    "minimatch": "^11.0.1",
+    "dompurify": "^3.5.2"
   },
   "workspaces": [
     "packages/*"
