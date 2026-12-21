@@ -1,6 +1,8 @@
 # ECMact playground at `play.ecmact.dev`
 
-Version 1.1 · F1 · approved by the owner on 20 December 2026 · written on Opus 5.5
+Version 1.2 · F1 · version 1.1 approved by the owner on 20 December 2026, 1.2 by his decision D194 of 21 December · written on Opus 5.5
+
+Changes in 1.2 (21 December 2026, D194, the owner's decision after the spike): AC-16 is narrowed to the browsers where the frame is isolated; P09 and R2 say where an endless loop freezes the shell.
 
 The owner approved this text on 20 December 2026 and answered every question of section 9 with its recommendation, in his words, relayed by the coordinating session: Q7 "Да, allow-forms (Recommended)"; Q8 "Свой браузерный проект (Recommended)", the option "packages/playground со своим закрытым списком, 3 движка в browsers.yml на локальном сервере с _headers. исключение из D145/D158 для этого пакета"; and for the rest "Да, approved (Recommended)", the option "все рекомендации + ответы Q7/Q8 выше записываются в спеку и decisions, мержим #290, F2 в новой сессии". D171 to D179 are in effect with the approval, D180 records the answers to Q1 to Q10, and section 9 keeps the options as the record of what was set aside.
 
@@ -159,7 +161,7 @@ As a reader I want to see the result of my change, so that I learn by trying.
 - P06. A syntax error stops the run: the old preview stays, dimmed, with the message and the line.
 - P07. A type error does not stop the run.
 - P08. A runtime error names the line of `main.ts` where the browser gives one (the emit keeps the lines of the source, or the plan adds a source map).
-- P09. Reset and a new run remove the old frame, which ends its timers and loops.
+- P09. Reset and a new run remove the old frame, which ends its timers and loops. An endless loop can be ended this way only where the frame runs apart from the shell (D194).
 - P10. A run that uses `localStorage`, `sessionStorage`, `indexedDB` or cookies gets the browser's error; the console shows it.
 - P11. If the runtime cannot be loaded in the frame (an old tab after a deployment, or a network error), the shell says "The playground was updated or is offline. Reload to run." instead of a list of module errors.
 - AC-11. `?example=gels` shows the running demo once the page has loaded. [P01, P03]
@@ -167,7 +169,7 @@ As a reader I want to see the result of my change, so that I learn by trying.
 - AC-13. `console.log({ a: 1 })` shows `{"a":1}`; a loop of 1 000 `console.log` calls shows 500 lines and "and 500 more", and the shell stays responsive. [P04, P05]
 - AC-14 (edge). `const x = ;` keeps the old preview, dimmed, with the message on line 1; `const n: number = 'a'; console.log(n)` runs and logs `a`. [P06, P07]
 - AC-15 (edge). `throw new Error('x')` on line 3 shows `Error: x` and line 3; a message posted by the frame of an older run is not shown. [P04, P08]
-- AC-16 (edge). `while (true) {}`, then Reset: in each of the three engines the editor accepts typing within 5 s and the preview is empty. If an engine fails, the story stops and returns to the owner with the measured behaviour (Q3). [P09]
+- AC-16 (edge). `while (true) {}`, then Reset: where the frame is isolated (the full Chromium), the editor accepts typing within 5 s and the preview is empty. In Firefox, WebKit and the headless shell of Chromium the loop freezes the shell; the owner accepts this for version 1, because a draft and code from a link never run on their own (Q10, D194). [P09]
 - AC-17 (edge). With `/runtime/<hash>/index.js` answering 404, a run shows the message of P11 and no other error. [P11]
 - AC-18. The demo `fieldbook` runs and keeps its tally in memory; `localStorage.setItem('a', '1')` shows a `SecurityError` in the console. [P10]
 
@@ -275,7 +277,7 @@ The shell posts with `targetOrigin` `'*'`, because the frame's origin is `null`,
 ## 8. Risks
 
 - R1. Size. Monaco with its TypeScript worker is large: about 1.2 MB gzip on the main thread and 1.55 MB for the TypeScript worker in the `min` build (2.2). The site links into the playground and never loads it, so the guides stay as fast as today. N02 records the size; the plan may delay the worker until the editor is idle.
-- R2. An endless loop in the frame may freeze the shell where the browser runs the opaque frame in the process of the shell (not verified; AC-16 measures it). No guard can run on a frozen thread; a guard would have to change the emitted code (Q3).
+- R2. An endless loop in the frame freezes the shell in Firefox, WebKit and the headless shell of Chromium (measured in US0.1; the likely reason, the frame running in the process of the shell, is not verified). No guard can run on a frozen thread; a guard would have to change the emitted code (Q3). Accepted for version 1 (D194).
 - R3. Monaco 0.58.0 carries TypeScript 5.9.3, older than the `~6.0.3` that writes the declarations (2.2). A declaration that the editor's compiler cannot read breaks completion. The plan adds a test that loads `types.json` into the TypeScript of Monaco and expects no error.
 - R4. The guides describe the API of `main`, which can be ahead of npm (the 3.2 work today). The playground runs `main`; the export names the version of `package.json`. Code that uses an unreleased export runs in the playground and fails in StackBlitz until the release; the shell shows the version and the commit (D175, Q4).
 - R5. Monaco on touch screens was not checked (not verified); Q6.

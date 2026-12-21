@@ -35,14 +35,16 @@ Before submitting a change, run the applicable checks (the scripts are listed be
 | `npm test`                 | Structure check, happy-dom, the three engines, then every package (needs the engines)                                                               |
 | `npm run test:ci`          | `npm test` without the engines                                                                                                                      |
 | `npm run test:dom`         | The library tests in happy-dom, with V8 coverage                                                                                                    |
-| `npm run test:chromium`    | The library tests in headless Chromium, coverage in `coverage/chromium`                                                                             |
-| `npm run test:firefox`     | The library tests in headless Firefox                                                                                                               |
-| `npm run test:webkit`      | The library tests in headless WebKit                                                                                                                |
+| `npm run test:chromium`    | The library tests in headless Chromium, coverage in `coverage/chromium`, then the playground's browser tests                                        |
+| `npm run test:firefox`     | The library tests in headless Firefox, then the playground's browser tests                                                                          |
+| `npm run test:webkit`      | The library tests in headless WebKit, then the playground's browser tests                                                                           |
 | `npm run test:browsers`    | The three engines one after another, fails if any fails                                                                                             |
 | `npm run browsers:install` | Downloads Chromium, Firefox and WebKit for Playwright                                                                                               |
 | `npm run test:structure`   | Checks that `tests/` mirrors `src/`, the browser-only list and the known failures                                                                   |
 | `npm run test:template`    | Generates every variant of the starter and checks it with every package manager of the matrix (see below)                                           |
 | `npm run test:consumer`    | Packs the library and compiles fixtures against the declarations with TypeScript 5.4.5, 6.0.3 and 7.1.2 (needs the network, not part of `npm test`) |
+| `npm run llm`              | Writes the reference for AI tools into `llm/` (needs `npm run build`)                                                                               |
+| `npm run test:llm`         | Compares `llm/` with a fresh output, the declarations included (needs `npm run build`; CI runs it)                                                  |
 | `npm run size`             | Measures the size of widget scripts with the library inside                                                                                         |
 | `npm run bench`            | Measures keyed lists in Chromium (needs the Chromium engine from `npm run browsers:install`, or `BENCH_HTML=<file>` writes a page for any browser)  |
 | `npm run brand:images`     | Renders the brand images from the geometry in `packages/site/src/lib/brand.ts`                                                                      |
@@ -56,11 +58,12 @@ Before submitting a change, run the applicable checks (the scripts are listed be
 
 The repository is an npm workspace. The library is the root package; tools live under `packages/`:
 
-| Path                      | Package         | What it is                                                                                                                             |
-| ------------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `.` (`src/`, `tests/`)    | `ecmact`        | The library                                                                                                                            |
-| `packages/create-ecmact/` | `create-ecmact` | The `npm create ecmact` scaffolder and its template                                                                                    |
-| `packages/site/`          | `ecmact-site`   | The public website: documentation and live demos in English and Russian, written with ECMact itself. Private, deployed to GitHub Pages |
+| Path                      | Package             | What it is                                                                                                                             |
+| ------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `.` (`src/`, `tests/`)    | `ecmact`            | The library                                                                                                                            |
+| `packages/create-ecmact/` | `create-ecmact`     | The `npm create ecmact` scaffolder and its template                                                                                    |
+| `packages/site/`          | `ecmact-site`       | The public website: documentation and live demos in English and Russian, written with ECMact itself. Private, deployed to GitHub Pages |
+| `packages/playground/`    | `ecmact-playground` | The playground at `play.ecmact.dev`: an editor with the types of the library and a sandboxed preview. Private                          |
 
 Every package follows the same rules: aliases, tests that mirror `src/`, 100% coverage.
 
@@ -122,7 +125,8 @@ src/
     warn.ts               development warnings
     env.ts                document, location and HTMLElement, read through here so tests can replace them
 tests/                    mirrors src/, plus helpers.ts, knownFailures.ts and the closed list in browser/
-scripts/                  check-tests.ts, check-browsers.ts, check-template.mjs, template-matrix.mjs, size.mjs, benchmark.mjs, brand-images.mjs, github-package.mjs
+llm/                      the generated reference for AI tools (see below)
+scripts/                  check-tests.ts, check-browsers.ts, check-dist.ts, check-template.mjs, template-matrix.mjs, size.mjs, benchmark.mjs, brand-images.mjs, github-package.mjs
 packages/create-ecmact/
   src/
     index.ts              run: the questions and the flow
@@ -134,6 +138,12 @@ packages/create-ecmact/
   template/widget/        the widget template: files added to the base, and the ones it removes (_remove)
   tests/                  mirrors src/
 ```
+
+## The reference for AI tools
+
+`llm/` holds the documentation as Markdown for AI tools: one file per guide, `examples.md` (the demos of the registry), `types.md` (the public declarations of the build), `llms.txt`, `llms-full.txt` and `manifest.json`. It is generated and committed: never edit it by hand. The logic is in `packages/site/src/llm/`.
+
+After a change under `src`, `packages/site/src/content` or `packages/site/src/demos`, or of the `version` or `description` of the root `package.json`, run `npm run build && npm run llm` and commit the result. `npm test` fails when a file that needs no build is stale, `npm run test:llm` when any file is; both name the files. Each file has a size budget in `packages/site/src/llm/manifest.ts`; raise one only with the reason written in `docs/decisions.md`.
 
 ## Imports
 
@@ -176,6 +186,7 @@ export const mergeJson = (base: Json, overlay: Json): Json => {
 - **`tests/` mirrors `src/`, one test file per source file.** The one exception is `tests/browser/`: browser-only tests with no source file, a closed list checked by `test:structure` (see [Browser tests](#browser-tests)). `src/render/props.ts` is tested by `tests/render/props.test.ts`, `src/signals/signals.ts` by `tests/signals/signals.test.ts`, and so on, including `index.ts` files and files that contain only types (their tests are type-level, checked by `npm run typecheck`).
 - **100% coverage** of statements, branches, functions and lines. The run fails if coverage drops.
 - Both are enforced: `npm test` first runs `npm run test:structure`, which fails on a source file without a test and on a test without a source file, except the closed list of `tests/browser/`. Adding a file to `src/` means adding its test in the same change.
+- `packages/playground/tests/browser/` is the one other browser-only folder, with its own closed list: its tests build the playground, serve it with its `_headers` and drive each engine with Playwright.
 - Shared test helpers live in `tests/helpers.ts`; it is not a test file and is not mirrored.
 
 ### The starter and the package managers
@@ -403,11 +414,14 @@ Releases are published from CI with npm trusted publishing and provenance. Each 
 
 ```bash
 npm version <patch|minor|major> --no-git-tag-version
+npm run build && npm run llm
 git commit -am "bump version to <version>"
 git push
 git tag v<version>
 git push origin v<version>
 ```
+
+The `ecmact` package ships the reference for AI tools from `llm/` (without `llms-full.txt`), and its manifest names the version, so `npm run llm` runs after `npm version`; `release.yml` builds and runs `npm run test:llm` before it publishes. After a release of `ecmact`, start the sync of the reference in [`eternalvision/ecmact-claude`](https://github.com/eternalvision/ecmact-claude).
 
 For `create-ecmact`, bump `packages/create-ecmact/package.json` and push the tag `create-ecmact-v<version>`. The scaffolder pins the `ecmact` dependency of generated projects to the version of the root package at the time it is built, so release `ecmact` first.
 

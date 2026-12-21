@@ -694,3 +694,38 @@ Set aside: an exemption of `rowCounter.ts` in the closed list itself, which a st
 The owner's decision, in his words "Правило по языку текста". The plural rule of a word attribute is the one of the language of the words themselves: a default of a widget is English and takes the English forms on a page in any language, and a text that the host page set takes the rule of the language of that page. It narrows S08 of the specification and PL8 of the plan, which name the language of the page: by them a Russian page read "21 vote" with the English default. `wordAttributes` keeps the defaults it was given, and `say` reads them as English. A host page that sets English words of its own on a page in another language gets the rule of the page.
 
 Set aside: the language of the page for every text; a guess of the language from the letters or from the number of forms.
+
+## D194 (2026-12-21) An endless loop may freeze the shell where the frame is not isolated
+
+The owner's decision of 21 December 2026 on item 6 of the spike (US0.1), relayed to the session of US0.2 by the coordinating session, which wrote it as: "an infinite loop in the preview frame hangs the shell in Firefox, WebKit and Chromium headless shell (spike item 6). The owner accepts this for v1: foreign code and drafts never run on their own (Q10, PG13), and AC-16 is narrowed to the browsers where the frame is isolated. No loop guard and no separate preview domain in v1." His words in the original were not passed on.
+
+So AC-16 holds where the frame is isolated, which the spike found in the full Chromium only; its case is written `it.runIf(inject('engine') === 'chromium')`, and the `chromium` run of the browser project starts that browser (`channel: 'chromium'`). It answers the return to the owner that AC-16, R2 and R-P4 asked for, so US1.3 no longer waits. Stock Firefox and Safari were not tried by hand. Not covered by the reason given: with "Run as I type" switched on (off by default, Q3), a loop the user types runs on its own and freezes such a browser too; the draft is written before the run and does not run on reopening (PG13), so a new tab recovers.
+
+Set aside: a loop guard that changes the emitted code; a preview on a domain of its own.
+
+## D195 (2026-12-21) The DOMPurify that `monaco-editor` declares is raised by an override
+
+`monaco-editor` 0.58.0 declares `dompurify` 3.4.17, which has two advisories on `SAFE_FOR_TEMPLATES` (GHSA-qm7q-q8h9-jg8q, medium; GHSA-hrxw-jjj6-2g2j, high), and `npm audit --omit=dev` of `ci.yml` fails on them. The root `package.json` overrides it with `^3.5.2`. This changes what `npm audit` reads, not what the playground ships: the ESM build of Monaco imports its own copy (`esm/vs/base/browser/dompurify/dompurify.js`, 3.4.17) and never the npm package, and it does not set `SAFE_FOR_TEMPLATES`. The override goes when a release of Monaco declares a fixed version. `npm ls` marks the raised version as `invalid`; `npm ci` and `npm audit` pass on npm 10 and 11.
+
+Set aside: `monaco-editor` 0.53.0 (what `npm audit fix` proposes, a step back past the API the plan uses); Monaco as a development dependency, which `npm audit --omit=dev` does not read (the plan and D171 name it a dependency); a weaker audit step.
+
+## D196 (2026-12-21) Where US0.2 differs from the playground plan
+
+- H03, H04: the `script-src` of the preview names `<origin>/runtime/`, not the whole origin, so the policy itself keeps any other script of the playground out of the frame.
+- PG3: `vite.config.ts` imports the modules of `src/build/` statically, with their `.ts` extension, not by file URL; Vite 8.4.2 loads them so.
+- PG2, PG15: `npm run size` of the workspace comes with its script in US4.1.
+- R-P1: nothing imports Monaco yet, so the time of its build in the browser jobs is measured in US1.2.
+
+## D197 (2026-12-21) A block of types.md shows what its declarations refer to
+
+Settled by the session of US1 (#294) after its review; reversible. G04 of the plugin specification says that `types.md` holds the declarations reachable from `dist/index.d.ts` and nothing that it does not export. "Holds" is read as the entries: there is one `###` entry per export and no other. Inside its block stand, after the declarations of the export, the declarations of the build that they refer to and that have no entry of their own, so `createContext`, `em` or the methods of a store can be read without the build. A test of `npm run test:llm` fails on a name of the build that a block refers to and does not show.
+
+Set aside: only the statements of the export, which names some thirty types that the file never defines; a separate section for them, which the format of the server does not have.
+
+## D198 (2026-12-21) The preview is served at `/preview`
+
+PG17 of the approved playground plan (D182), recorded by US1.1 (#300). Workers static assets answer `/preview.html` with a `307` to `/preview`, and a rule of `_headers` applies to the path that is served. So the shell frames `/preview?run=<id>`, `frame-src` names `/preview`, and the policy of the preview is on `/preview` and on `/preview.html` for the redirect. This changes one address of section 7.1 of the specification (`/preview.html?run=<id>`).
+
+## D199 (2026-12-21) Where US1.1 differs from the playground plan and specification
+
+Settled by the session of US1.1 (#300); reversible. The `console` and `error` messages of 7.2 carry `column` beside `line`, because PG10 has the bridge report both. Both are positions in the emitted module of the run; the shell maps them with the source map (US1.3), and `console.error` names the line of a written error, else of the call. The bridge writes a value as text itself (JSON for plain objects and arrays, else `String`), because a message cannot carry a function or a cycle for the shell to write; the cut at 2 000 characters and the 500 messages stay with the console of US1.3. Before it runs the code, the bridge imports `ecmact` once: a failure there is `runtime-missing` (P11), so a missing runtime is not told apart by the texts of the engines, and code that imports nothing also needs the runtime. "One `run`, one `ready`" of H06 holds for a document, not for a frame: code that reloads its frame gets a new bridge with the same run id, and an opaque frame has no storage to remember the first. So the shell sends `run` only on the first `ready` of a frame, or a share link could make it run the code without end.

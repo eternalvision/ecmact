@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>US0.1 spike preview</title>
+    <script type="importmap">
+      { "imports": { "ecmact": "__RUNTIME__" } }
+    </script>
+    <script>
+      (() => {
+        const run = new URLSearchParams(location.search).get('run');
+        if (self.origin !== 'null' || parent === self) return;
+        const post = (message) => parent.postMessage({ run, ...message }, '*');
+        for (const level of ['log', 'warn', 'error']) {
+          console[level] = (...args) =>
+            post({
+              type: 'console',
+              level,
+              text: args.map(String).join(' '),
+              stack: level === 'error' ? new Error().stack : undefined,
+            });
+        }
+        addEventListener('error', (event) =>
+          post({
+            type: 'error',
+            kind: 'error-event',
+            text: event.message,
+            filename: event.filename,
+            line: event.lineno,
+            column: event.colno,
+            stack: event.error?.stack,
+          }),
+        );
+        addEventListener('unhandledrejection', (event) =>
+          post({
+            type: 'error',
+            kind: 'unhandledrejection',
+            text: String(event.reason),
+            stack: event.reason?.stack,
+          }),
+        );
+        addEventListener('securitypolicyviolation', (event) =>
+          post({ type: 'csp', text: `${event.violatedDirective} ${event.blockedURI}` }),
+        );
+        let done = false;
+        addEventListener('message', async (event) => {
+          if (done || event.source !== parent || event.data?.type !== 'run') return;
+          if (event.data.run !== run) return;
+          done = true;
+          const url = URL.createObjectURL(new Blob([event.data.js], { type: 'text/javascript' }));
+          post({ type: 'blob', url });
+          try {
+            await import(url);
+            post({ type: 'done' });
+          } catch (error) {
+            post({
+              type: 'error',
+              kind: 'import-rejected',
+              text: String(error),
+              stack: error?.stack,
+              line: error?.lineNumber ?? error?.line,
+              column: error?.columnNumber ?? error?.column,
+            });
+          }
+        });
+        post({ type: 'ready' });
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -8,6 +8,7 @@ export default defineConfig([
   globalIgnores([
     '**/dist',
     '**/coverage',
+    '**/.test-dist',
     'packages/*/template',
     '.claude/worktrees',
     '.shuriken',
@@ -72,7 +73,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['scripts/**/*.mjs', 'packages/*/bin/*.mjs'],
+    files: ['scripts/**/*.mjs', 'packages/*/bin/*.mjs', 'packages/*/scripts/*.mjs'],
     extends: [jsdoc.configs['flat/recommended-error']],
     rules: {
       'jsdoc/tag-lines': ['error', 'never', { startLines: 1, tags: { example: { lines: 'any' } } }],
@@ -86,7 +87,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['scripts/**/*.mjs', 'packages/*/bin/*.mjs'],
+    files: ['scripts/**/*.mjs', 'packages/*/bin/*.mjs', 'packages/*/scripts/*.mjs'],
     languageOptions: { globals: { console: 'readonly', process: 'readonly', URL: 'readonly' } },
   },
   {
@@ -151,7 +152,7 @@ export default defineConfig([
           patterns: [
             {
               group: ['./*', '../*', '.', '..'],
-              message: 'Import through the @em, @create or @tests alias.',
+              message: 'Import through an alias of the package: @em, @create, @play or @tests.',
             },
           ],
         },
