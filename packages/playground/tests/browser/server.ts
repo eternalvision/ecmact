@@ -70,15 +70,32 @@ export const serveAssets = (dir: string): Promise<() => Promise<void>> => {
 };
 
 /**
- * Serves "the other site" at `otherOrigin`, from which the pages that try to use the playground come.
+ * A page of another site that frames the preview and posts a run to it until the test reads what came back. The
+ * run would post a marker, so a marker in `received` means that the preview ran the code of a stranger (H03).
+ */
+const framing = `<!doctype html>
+<title>Another site</title>
+<iframe src="${playOrigin}/preview?run=1"></iframe>
+<script>
+  const received = [];
+  addEventListener('message', (event) => received.push(event.data));
+  const js = "parent.postMessage('marker', '*')";
+  setInterval(() => frames[0].postMessage({ type: 'run', run: '1', js }, '*'), 100);
+</script>`;
+
+/**
+ * Serves "the other site" at `otherOrigin`, from which the pages that try to use the playground come: `/frame`
+ * frames the preview, every other path is an empty page.
  *
- * @returns The function that stops the server.
+ * @returns The function that stops it.
  */
 export const serveOtherSite = (): Promise<() => Promise<void>> =>
   listen(
-    createServer((_request, response) => {
+    createServer((request, response) => {
       response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-      response.end('<!doctype html><title>Another site</title>');
+      response.end(
+        request.url === '/frame' ? framing : '<!doctype html><title>Another site</title>',
+      );
     }),
     otherOrigin,
   );
