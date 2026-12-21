@@ -226,7 +226,7 @@ As a maintainer I want the first version of a new export written beside its code
 - AC-04 (plan, error) The sync writes nothing and exits with an error when a fetched file does not match the manifest, when a listed path is not a plain file name of the reference, or when the source line is neither of the two forms.
 - AC-05 (plan, edge) A copy older than the newest release of `ecmact` fails `npm run check:reference` with both versions in the message; so does a commit source that does not contain the tag of that release.
 - AC-06 (plan) The record of the probe exists and says which of the three sources of PL16 a server can rely on.
-- AC-07 (plan) The pull request that the sync workflow opens gets a CI run before it can merge. A pull request opened with the default `GITHUB_TOKEN` likely does not start `pull_request` workflows (not verified; task 5 checks the current documentation and one real run). The story then takes one of two ways and records which: the sync workflow starts CI on its branch itself (a `workflow_dispatch` of the CI workflow, whose result the pull request must show), or the workflow opens the pull request with a token of a GitHub App or a personal token stored as a secret of the plugin repository. The second needs the owner: no session creates or sets a secret (section 6).
+- AC-07 (plan) The pull request that the sync workflow opens gets a CI run before it can merge. A pull request opened with the default `GITHUB_TOKEN` likely does not start `pull_request` workflows (not verified; task 5 checks the current documentation and one real run). The story then takes one of two ways and records which: the sync workflow starts CI on its branch itself (a `workflow_dispatch` of the CI workflow, whose result the pull request must show), or the workflow opens the pull request with a token of a GitHub App or a personal token stored as a secret of the plugin repository. The second needs the owner: no session creates or sets a secret (section 6). US4 took neither (section 11): the run is approved by hand.
 - Tests: `tests/plugin/*.test.ts` and the tests of the shared functions, offline; `check:reference` in CI; the manual check in `docs/records/`.
 - Estimate L (the proposal of the F2 session said M; the probe, the F0 of a new project and the reviewed sync make it L). Depends on: US1 merged; the repository exists; QP1 answered.
 
@@ -424,6 +424,7 @@ Every story has a criterion for an error or an edge case: US0 AC-02 and AC-03; U
 
 ## 11. Changes
 
+- US4 (2026-12-21): AC-07 is met a third way. The dispatched run passed on the head of the sync pull request and the pull request showed no check; after "Approve workflows to run" it showed all three. The sync no longer dispatches, and no secret is needed (decision C1 of the plugin repository).
 - 1.1 (2026-12-20): the 17 findings of the review of 1.0 by `sdd-reviewer` (Opus 5.5), all accepted.
   1. `@since 3.2.0`, the form the lint accepts, everywhere (PL12, US0, US1 AC-09, section 4.2, US7 AC-09).
   2. US5 has an edge criterion that is checked inside the story (AC-05).
