@@ -1,0 +1,121 @@
+{
+  "package": "ecmact",
+  "version": "3.1.2",
+  "files": [
+    {
+      "path": "api.md",
+      "bytes": 7900,
+      "sha256": "49c5201b26d536edb6b191afa3be088da840cd3e276c27e6d0edda81f6b112bc"
+    },
+    {
+      "path": "comparison.md",
+      "bytes": 6201,
+      "sha256": "0064c066dbe79cd1afbe59ffc3c5610977e2ced735f00cab01568b0e5e728aaf"
+    },
+    {
+      "path": "components.md",
+      "bytes": 19155,
+      "sha256": "5ae71989698534a189c494f620754fa2cac616b5b8cd75038a6ac7550b29cca7"
+    },
+    {
+      "path": "context.md",
+      "bytes": 3279,
+      "sha256": "a837aa05930be335b9c34f01b8b2e674cbb28a3d206d3fb8eb69ee18b71734b4"
+    },
+    {
+      "path": "data.md",
+      "bytes": 5522,
+      "sha256": "a3753fe0312f3c7b069228dbf566000cb55e9c1dd0fd2ee36ecc70b171633c69"
+    },
+    {
+      "path": "examples.md",
+      "bytes": 94511,
+      "sha256": "41d8d63312529eef4f29946294a91e0f54182292ae1732859774410f43a935e6"
+    },
+    {
+      "path": "forms.md",
+      "bytes": 7446,
+      "sha256": "748681a0f8a3ef756395db5f850bb42fe283c5a3b2a7fe95b882a077bc99ddc8"
+    },
+    {
+      "path": "getting-started.md",
+      "bytes": 12344,
+      "sha256": "d4afba46081e3e60fbc636e45f3d346dd3730fd7fb64e9fa925e0c9647d69c80"
+    },
+    {
+      "path": "http.md",
+      "bytes": 10846,
+      "sha256": "cb046b05f4e86725e5098b7a36d7a7d41355bd622c8d184390de03f8f479358e"
+    },
+    {
+      "path": "lifecycle.md",
+      "bytes": 7684,
+      "sha256": "2bb918b1ddba5af6c8f4fb103634102ba494f0199d521a235401112685f3c990"
+    },
+    {
+      "path": "limitations.md",
+      "bytes": 10911,
+      "sha256": "2960f82c228ecd793d2f1333e9f27152de3f6f40b951dd2e42b3b8214c893973"
+    },
+    {
+      "path": "llms-full.txt",
+      "bytes": 370029,
+      "sha256": "dac8235c9958bfabb70f830712c17f2bf72c484e7d5e892e973fbd1bba1b79fd"
+    },
+    {
+      "path": "llms.txt",
+      "bytes": 3577,
+      "sha256": "e8fed3454266a26d3d28ac61c3cee6929a30c965552e08de88cad3be323eef90"
+    },
+    {
+      "path": "routing.md",
+      "bytes": 8653,
+      "sha256": "dfcf5a4b080fc926475d77cdc7ee864498e75c546fbaeb66e9dede285c0ab541"
+    },
+    {
+      "path": "security.md",
+      "bytes": 7898,
+      "sha256": "b088cc6a851f57b5c25fdc1990ec9bc37be3c5d8d6a3131b3ed975ececcf9a1f"
+    },
+    {
+      "path": "signals.md",
+      "bytes": 6195,
+      "sha256": "3093d749225b6e79b02b216e1a6a1f08453c5d91b87c2da399b38e643f9efd5b"
+    },
+    {
+      "path": "state.md",
+      "bytes": 9037,
+      "sha256": "0991fb40a903548ebb443c1301103568bc355c8aa2a2d52823b0825727c95fe0"
+    },
+    {
+      "path": "styled.md",
+      "bytes": 7725,
+      "sha256": "3b2c4b4d4ee5496c0fd0af7fe611632cdfbaa0d744e74964e22df073d8b036ff"
+    },
+    {
+      "path": "styling.md",
+      "bytes": 9702,
+      "sha256": "b894542ae70c0b5af17eac2e6ec085e9a32dfd6a9b97041e3f490bba9002e72d"
+    },
+    {
+      "path": "tooling.md",
+      "bytes": 6851,
+      "sha256": "f7529cb4751626012d1a16bf5f4d619785283090b519f7dc98ec91e7cad38fdb"
+    },
+    {
+      "path": "types.md",
+      "bytes": 106274,
+      "sha256": "3120a666fafffd794e0835b03a0743dabd674e7c4c3e8e12471d7bfc27926f31"
+    },
+    {
+      "path": "typescript.md",
+      "bytes": 10174,
+      "sha256": "9bc039a75fa0b7e1754781f2265cfe10b13005e7d27ec654223d1a28d4b22b3d"
+    },
+    {
+      "path": "widgets.md",
+      "bytes": 6799,
+      "sha256": "49b10c6db2288921454071c1251e89b149c9eb773b6f5333b8a76dbbdb3a93fc"
+    }
+  ]
+}

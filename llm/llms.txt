@@ -1,0 +1,44 @@
+# ECMact
+
+> Build embeddable widgets in plain TypeScript: isolated styles, typed attributes, one script tag. No dependencies, no compiler.
+
+This is the reference of ecmact 3.1.2.
+
+## Start
+
+- [Getting started](https://ecmact.dev/llm/getting-started.md): Create a project, change its welcome page, run its checks and write your first reactive elements.
+- [Compared with other libraries](https://ecmact.dev/llm/comparison.md): How ECMact, VanJS, Lit and Solid compare for an interface embedded in someone else's page: one widget, its build size, when each fits.
+
+## Core
+
+- [Elements and components](https://ecmact.dev/llm/components.md): Put elements on a page with tags, update them with signals, wrap them in em components, render lists and mount.
+- [Signals](https://ecmact.dev/llm/signals.md): A signal holds a value, and only the text, attribute or style that reads it updates when the value changes.
+- [Styling](https://ecmact.dev/llm/styling.md): Style elements from signals with the style and class props, give a component its own stylesheet and use Tailwind CSS inside shadow roots.
+- [Styled components](https://ecmact.dev/llm/styled.md): Write CSS in a tagged template and get an element with a generated class, with props, signals, themes and animations.
+- [Lifecycle and errors](https://ecmact.dev/llm/lifecycle.md): Run code when a component joins or leaves the page, let effects clean up themselves, and route errors to a handler.
+- [Context](https://ecmact.dev/llm/context.md): Offer a value to everything below an element without passing it through every level.
+- [Forms](https://ecmact.dev/llm/forms.md): Bind form controls to signals, set their live values and make fields inside components take part in a native form.
+
+## Application
+
+- [Routing](https://ecmact.dev/llm/routing.md): History API routing with an outlet, links, nested routes, guards and lazy views.
+- [State management](https://ecmact.dev/llm/state.md): Keep the state of an interface in one store whose fields and actions are plain properties, and make it survive a reload.
+- [HTTP client](https://ecmact.dev/llm/http.md): Send requests with an axios-style client on fetch, and handle interceptors, cancellation, timeouts, retries and typed errors.
+- [Data fetching](https://ecmact.dev/llm/data.md): Show the result of a request in the markup with resource(): data, error and loading update the page, and a stale answer never wins.
+
+## Delivery
+
+- [Embedding as a widget](https://ecmact.dev/llm/widgets.md): Ship an interface as a custom element that any page loads with one script tag, configures with attributes and hears through events.
+- [Tooling and testing](https://ecmact.dev/llm/tooling.md): Create a working project with the scaffolder, then test its components with Vitest, and build it with Vite.
+
+## Reference
+
+- [TypeScript](https://ecmact.dev/llm/typescript.md): Elements, attributes and events typed per tag, so most mistakes are compile errors.
+- [Security model](https://ecmact.dev/llm/security.md): What is safe by default, the one raw-HTML entry point, and where checking the input is your job.
+- [Limitations](https://ecmact.dev/llm/limitations.md): Where ECMact fits, what it does not do, and the known issues with their fix versions.
+- [API reference](https://ecmact.dev/llm/api.md): Every export of the package, each with a link to the page that explains it.
+
+## Types and examples
+
+- [Types](https://ecmact.dev/llm/types.md): The public declarations with their documentation comments.
+- [Examples](https://ecmact.dev/llm/examples.md): The source of the live examples.

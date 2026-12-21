@@ -2,6 +2,7 @@ dist
 coverage
 package-lock.json
 packages/*/template
+/llm
 docs/sessions/*/hosts-mock.html
 docs/sessions/*/canvas
 .claude/worktrees

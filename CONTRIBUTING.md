@@ -43,6 +43,8 @@ Before submitting a change, run the applicable checks (the scripts are listed be
 | `npm run test:structure`   | Checks that `tests/` mirrors `src/`, the browser-only list and the known failures                                                                   |
 | `npm run test:template`    | Generates every variant of the starter and checks it with every package manager of the matrix (see below)                                           |
 | `npm run test:consumer`    | Packs the library and compiles fixtures against the declarations with TypeScript 5.4.5, 6.0.3 and 7.1.2 (needs the network, not part of `npm test`) |
+| `npm run llm`              | Writes the reference for AI tools into `llm/` (needs `npm run build`)                                                                               |
+| `npm run test:llm`         | Compares `llm/` with a fresh output, the declarations included (needs `npm run build`; CI runs it)                                                  |
 | `npm run size`             | Measures the size of widget scripts with the library inside                                                                                         |
 | `npm run bench`            | Measures keyed lists in Chromium (needs the Chromium engine from `npm run browsers:install`, or `BENCH_HTML=<file>` writes a page for any browser)  |
 | `npm run brand:images`     | Renders the brand images from the geometry in `packages/site/src/lib/brand.ts`                                                                      |
@@ -123,7 +125,8 @@ src/
     warn.ts               development warnings
     env.ts                document, location and HTMLElement, read through here so tests can replace them
 tests/                    mirrors src/, plus helpers.ts, knownFailures.ts and the closed list in browser/
-scripts/                  check-tests.ts, check-browsers.ts, check-template.mjs, template-matrix.mjs, size.mjs, benchmark.mjs, brand-images.mjs, github-package.mjs
+llm/                      the generated reference for AI tools (see below)
+scripts/                  check-tests.ts, check-browsers.ts, check-dist.ts, check-template.mjs, template-matrix.mjs, size.mjs, benchmark.mjs, brand-images.mjs, github-package.mjs
 packages/create-ecmact/
   src/
     index.ts              run: the questions and the flow
@@ -135,6 +138,12 @@ packages/create-ecmact/
   template/widget/        the widget template: files added to the base, and the ones it removes (_remove)
   tests/                  mirrors src/
 ```
+
+## The reference for AI tools
+
+`llm/` holds the documentation as Markdown for AI tools: one file per guide, `examples.md` (the demos of the registry), `types.md` (the public declarations of the build), `llms.txt`, `llms-full.txt` and `manifest.json`. It is generated and committed: never edit it by hand. The logic is in `packages/site/src/llm/`.
+
+After a change under `src`, `packages/site/src/content` or `packages/site/src/demos`, or of the `version` or `description` of the root `package.json`, run `npm run build && npm run llm` and commit the result. `npm test` fails when a file that needs no build is stale, `npm run test:llm` when any file is; both name the files. Each file has a size budget in `packages/site/src/llm/manifest.ts`; raise one only with the reason written in `docs/decisions.md`.
 
 ## Imports
 
