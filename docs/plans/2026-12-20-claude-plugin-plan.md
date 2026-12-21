@@ -147,6 +147,8 @@ Four numbers that the specification expects from the plan need code which does n
 
 Sizes measured in US1 (21 December 2026, version 3.1.2), in bytes, all within the budgets of 7.1 of the specification (1 kB = 1024 bytes): guides 3279 (`context.md`) to 19155 (`components.md`) of 40960; `types.md` 106274 of 204800; `examples.md` 94511 of 153600; `llms-full.txt` 370029 of 614400; `llms.txt` 3577 of 12288; `manifest.json` 3419 of 8192; `llm/` 742132 in all.
 
+The package measured in US3 (21 December 2026, version 3.1.2, `npm pack --dry-run --json`, after `npm run build`), in bytes: before 276202 packed and 1052696 unpacked in 65 files; with `llm/` 385708 packed and 1424860 unpacked in 88 files. npm 11.11.0 and 12.2.3 gave the same numbers.
+
 ## 5. Stories
 
 Every story also passes the gate of its repository and keeps the rules of section 2; that is not repeated as a criterion. A file marked "new" does not exist today. The acceptance criteria of US1 to US9 are the specification's and are named here in short; its text binds.

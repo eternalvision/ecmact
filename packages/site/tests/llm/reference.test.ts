@@ -9,6 +9,7 @@ import { overBudget } from '@site/llm/manifest';
 import { exportedNames, references } from '@site/llm/types';
 import {
   describeText,
+  readPackList,
   readDeclarations,
   readReference,
   referenceInput,
@@ -127,6 +128,23 @@ describe('the reference in llm/', () => {
     const changed = differences(textFiles(referenceInput()), readReference(), builtFiles);
     expect(changed, stale(changed)).toEqual([]);
     expect(overBudget(sizes(readReference()))).toEqual([]);
+  });
+
+  it.runIf(mode !== 'write')('has the version of the package', () => {
+    const manifest = JSON.parse(readReference().get('manifest.json')!) as { version: string };
+    expect(manifest.version, `Run: ${command}`).toBe(referenceInput().version);
+  });
+
+  it.runIf(mode === 'full')('ships with the package, without the full text', () => {
+    const paths = readPackList();
+    const shipped = [...readReference().keys()].filter((name) => name !== 'llms-full.txt');
+    expect(paths.filter((path) => path.startsWith('llm/')).sort()).toEqual(
+      shipped.map((name) => `llm/${name}`).sort(),
+    );
+    const other = paths.filter(
+      (path) => !/^(llm\/|dist\/|(package\.json|README\.md|LICENSE)$)/.test(path),
+    );
+    expect(other).toEqual([]);
   });
 
   it.runIf(mode === 'full')('matches the sources and the build', () => {
