@@ -46,9 +46,10 @@ export const fence = (language: string, code: string, title?: string): string =>
 const escapeCell = (text: string): string =>
   text
     .split(/(`[^`]*`)/)
-    .map((part) => (part.startsWith('`') ? part : part.replace(/\\/g, '\\\\')))
-    .join('')
-    .replace(/\|/g, '\\|');
+    .map((part) =>
+      part.startsWith('`') ? part.split('|').join('\\|') : part.replace(/[\\|]/g, '\\$&'),
+    )
+    .join('');
 
 /**
  * Writes the rows of a Markdown table.
