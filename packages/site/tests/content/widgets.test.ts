@@ -7,7 +7,9 @@ import { inventory } from '@tests/inventory';
 import { axes, monoLabels, overLimits, sheetRows, tooAlike } from '@tests/looks';
 import {
   legacyBackdrop,
+  legacyNativeControls,
   masksOutsideSupports,
+  nativeControls,
   onlyMasksOutsideSupports,
   movesOutsideMotionBlock,
   propertyProblems,
@@ -471,5 +473,56 @@ describe('the sources of the widgets keep out the devices of the first build', (
     expect(masksOutsideSupports('a { mask: x }')).toBe(true);
     expect(masksOutsideSupports('a { -webkit-backdrop-filter: blur(4px) }')).toBe(true);
     expect(masksOutsideSupports('@supports (mask: x) { a { mask: x } } b { top: 0 }')).toBe(false);
+  });
+  it('draw no control that the browser draws: no checkbox, radio, select, range track, spinner, picker, file button, progress or meter, no controls attribute (C01)', () => {
+    Object.entries(raw)
+      .filter(([path]) => !legacyNativeControls.includes(path))
+      .forEach(([path, source]) => expect(nativeControls(source, path), path).toEqual([]));
+    legacyNativeControls.forEach((path) =>
+      expect(nativeControls(raw[path]!, path), path).not.toEqual([]),
+    );
+    expect(nativeControls("input({ type: 'checkbox' })")).toEqual(['input of type checkbox']);
+    [
+      'radio',
+      'range',
+      'number',
+      'date',
+      'datetime-local',
+      'month',
+      'week',
+      'time',
+      'color',
+      'file',
+      'search',
+    ].forEach((name) => expect(nativeControls(`<input type="${name}">`), name).toHaveLength(1));
+    expect(nativeControls("input.setAttribute('type', 'checkbox')")).toEqual([
+      'input of type checkbox',
+    ]);
+    expect(nativeControls('input({ type: `range` })')).toEqual(['input of type range']);
+    expect(nativeControls('`<input type=range>`')).toEqual(['input of type range']);
+    expect(nativeControls("document.createElement('select')")).toEqual(['select element']);
+    const own = '/src/widgets/controls.ts';
+    const empty = '.c-range { appearance: none; background: transparent; }';
+    const made = "input({ class: 'c-range', type: 'range' })";
+    expect(nativeControls(`${empty} ${made}`, own)).toEqual([]);
+    expect(nativeControls(`${empty} ${made}`)).toHaveLength(1);
+    expect(nativeControls(`${empty} ${made} ${made}`, own)).toHaveLength(1);
+    expect(nativeControls(`${empty} input({ type: 'range' })`, own)).toHaveLength(1);
+    expect(
+      nativeControls(`${empty} ${made} input({ type: 'range', class: 'mine' })`, own),
+    ).toHaveLength(1);
+    expect(nativeControls(`${empty} input({ type: 'number' })`, own)).toHaveLength(1);
+    expect(nativeControls(`.c-range { appearance: none; } ${made}`, own)).toHaveLength(1);
+    expect(nativeControls('const { div, select } = tags;')).toEqual(['select element']);
+    expect(nativeControls('tags.progress({})')).toEqual(['progress element']);
+    expect(nativeControls('`<meter value=1>`')).toEqual(['meter element']);
+    expect(nativeControls('video({ controls: true })')).toEqual(['controls attribute']);
+    expect(nativeControls("video.setAttribute('controls', '')")).toEqual(['controls attribute']);
+    expect(nativeControls('video.controls = true')).toEqual(['controls attribute']);
+    expect(nativeControls('`<audio controls src="x">`')).toEqual(['controls attribute']);
+    expect(nativeControls("input({ type: 'text', inputmode: 'numeric' })")).toEqual([]);
+    expect(
+      nativeControls("// a type: 'checkbox' in a comment\n/* <select> */ const x = 1;"),
+    ).toEqual([]);
   });
 });

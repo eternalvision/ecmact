@@ -244,3 +244,93 @@ export const legacyBackdrop = [
   '/src/widgets/proofClock.ts',
   '/src/widgets/weatherStrip.ts',
 ];
+
+/**
+ * The four files of today that still draw a control the browser draws: `select` in `fretMap.ts` and `printQuote.ts`,
+ * a checkbox in `nameBadge.ts`, range inputs in `proofClock.ts`. They leave with the flip of US6.2, and the list goes
+ * with them; the scan of C01 holds for every other file, and a file that stops drawing one must leave this list.
+ */
+export const legacyNativeControls = [
+  '/src/widgets/fretMap.ts',
+  '/src/widgets/nameBadge.ts',
+  '/src/widgets/printQuote.ts',
+  '/src/widgets/proofClock.ts',
+];
+
+/** The input types that the browser draws a control for (C01): a box, a track, a spinner, a picker or a file button. */
+const drawnInputTypes = [
+  'checkbox',
+  'radio',
+  'range',
+  'number',
+  'date',
+  'datetime-local',
+  'month',
+  'week',
+  'time',
+  'color',
+  'file',
+  'search',
+];
+
+/** The one file that may draw a range input, and only the one that draws nothing (C06). */
+export const emptyRangeFiles = ['/src/widgets/controls.ts'];
+
+/**
+ * Cuts the comments out of a source, so that a sentence that names a control is not read as one.
+ *
+ * @param source - The source.
+ * @returns The source without block comments and line comments.
+ */
+const withoutComments = (source: string) =>
+  source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1');
+
+/**
+ * Finds the controls that the browser draws in a source of `src/widgets` (C01): an input of a type with its own
+ * drawing, a `select`, a `progress` or a `meter` element, and the `controls` attribute of a media element. One range
+ * input is allowed, in the files of `emptyRangeFiles` only, when it is made with `class: 'c-range'` and the same
+ * source styles `.c-range` with `appearance: none` and a transparent background: the one that draws nothing (C06).
+ *
+ * @param source - The source of a file of `src/widgets`.
+ * @param path - The path of the file, such as `/src/widgets/controls.ts`.
+ * @returns One sentence for each control found.
+ */
+export const nativeControls = (source: string, path = '') => {
+  const text = withoutComments(source);
+  const found: string[] = [];
+  const kinds = drawnInputTypes.join('|');
+  const quoted = new RegExp(`\\btype['"]?\\s*[:=,]\\s*['"\`](${kinds})['"\`]`, 'g');
+  const bare = new RegExp(`<input\\b[^>]*\\btype=(${kinds})\\b`, 'g');
+  // the one range input of the one file that draws it: it must carry the class that the stylesheet makes transparent
+  const marked =
+    emptyRangeFiles.includes(path) &&
+    /input\(\{\s*class:\s*'c-range',\s*type:\s*'range'/.test(text) &&
+    /\.c-range\s*\{[^}]*appearance:\s*none[^}]*background:\s*transparent/.test(text);
+  let spared = !marked;
+  [...text.matchAll(quoted), ...text.matchAll(bare)]
+    .filter((match) => {
+      if (match[1] !== 'range' || spared) return true;
+      spared = true;
+      return false;
+    })
+    .forEach((match) => found.push(`input of type ${match[1]}`));
+  [...text.matchAll(/createElement\(\s*['"`](select|progress|meter|datalist)['"`]/g)].forEach(
+    (match) => found.push(`${match[1]} element`),
+  );
+  [...text.matchAll(/<(select|progress|meter|datalist)\b/g)].forEach((match) =>
+    found.push(`${match[1]} element`),
+  );
+  [...text.matchAll(/\{[^{}]*\b(select|progress|meter|datalist)\b[^{}]*\}\s*=\s*tags\b/g)].forEach(
+    (match) => found.push(`${match[1]} element`),
+  );
+  [...text.matchAll(/\btags\.(select|progress|meter|datalist)\b/g)].forEach((match) =>
+    found.push(`${match[1]} element`),
+  );
+  if (
+    /(?<![\w-])controls\s*[:=]|['"]controls['"]|\.controls\b|<(?:audio|video)\b[^>]*\bcontrols\b/.test(
+      text,
+    )
+  )
+    found.push('controls attribute');
+  return found;
+};
