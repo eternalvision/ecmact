@@ -282,7 +282,7 @@ export const emptyRangeFiles = ['/src/widgets/controls.ts'];
  * @param source - The source.
  * @returns The source without block comments and line comments.
  */
-const withoutComments = (source: string) =>
+export const withoutComments = (source: string) =>
   source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1');
 
 /**
@@ -334,3 +334,29 @@ export const nativeControls = (source: string, path = '') => {
     found.push('controls attribute');
   return found;
 };
+
+/** The files of `src/widgets` that may write to a storage (B06): none yet; a story of the set adds its own file. */
+export const storageFiles: string[] = [];
+
+/**
+ * Finds the calls of a storage in a source (B06): the local and the session storage, the database, a cookie and the
+ * cache storage.
+ *
+ * @param source - The source of a file of `src/widgets`.
+ * @returns The names found, once each.
+ */
+export const storageCalls = (source: string) => [
+  ...new Set(
+    [
+      ...withoutComments(source).matchAll(
+        /\b(localStorage|sessionStorage|indexedDB|cookieStore|caches|navigator\.storage)\b|\.(cookie)\b|['"](cookie)['"]/g,
+      ),
+    ].map((match) => (match[1] ?? match[2] ?? match[3])!),
+  ),
+];
+
+/**
+ * The one file of the first set that keeps a value in a storage: the count of `rowCounter.ts`. It leaves with the old
+ * set in the switch (US6.2), and the list goes with it.
+ */
+export const legacyStorage = ['/src/widgets/rowCounter.ts'];
