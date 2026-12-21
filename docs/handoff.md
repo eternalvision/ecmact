@@ -7,7 +7,7 @@ State: epic #240 "the deck", F4 running. The owner approved spec 1.2 and plan 1.
 Next:
 
 1. #312 (US1.4, the stage), branch `feature/312-floating-stage`. Its merge waits for the owner's look at the first capture and recording (D189). US2.7, P4, P5, US6.1 and US7.1 wait for it.
-2. #249 (US1.3, pull request #316) is done: the words, the host data loader, the scans, the reading maths (D192). The widgets of P2 can start.
+2. #249 (US1.3, pull request #316) is done: the words, the host data loader, the scans, the reading maths (D192, D193). The widgets of P2 can start.
 
 Each story: own branch from `main`, one PR with a title only, gate on Node 22, `sdd-reviewer`, merge when CI is green (D159).
 
@@ -15,7 +15,6 @@ Carry over:
 
 - US1.4 removes `ui/fan.ts` and the name link of the slot; `card.ts` stays. Nothing stands under a card (D186). The grip corner, the top right 44 by 44 px of a card, stays free in every widget (plan, section 2).
 - D192, for the first widget stories: a widget keeps its default words in `wordDefaults` and passes `wordAttributes` of it. Sample and template data has no record the word scan skips yet, and a widget that may not import `net.ts` has no path to `sample-text`, `unavailable-text` and `retry-label`: decide both in US2.1.
-- For the owner: on a Russian page the English default words take the Russian plural rule (PL8), so "{n} vote|{n} votes" gives "21 vote". Ask before US2.x.
 - D184: the speech pass on the twelve patterns is US9.1 AC-07.
 - PL6: US6.2 declares the faces of the deck pages in `site.css` with `url('../embed/fonts/<file>')`.
 - The fixture photograph has no confirmed licence (the owner, before US4.1). The boards are partial, so the owner confirms first captures by eye (V07).

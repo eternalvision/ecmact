@@ -57,6 +57,20 @@ describe('the words of a widget (S08, PL8)', () => {
     ]);
   });
 
+  it('gives the English default words their English forms on a page in another language (D193)', () => {
+    const { votesText } = wordAttributes({ 'votes-text': '{n} ballot|{n} ballots' });
+    language('ru');
+    expect([1, 2, 5, 21].map((n) => say(votesText, { n }))).toEqual([
+      '1 ballot',
+      '2 ballots',
+      '5 ballots',
+      '21 ballots',
+    ]);
+    expect(say('{n} голос|{n} голоса|{n} голосов|{n} голоса', { n: 21 })).toBe('21 голос');
+    language('fr');
+    expect(say(votesText, { n: 0 })).toBe('0 ballots');
+  });
+
   it('serves every number with a text of one form, and the last form where forms are too few', () => {
     language('ru');
     expect([1, 2, 5].map((n) => say('{n} min left', { n }))).toEqual([

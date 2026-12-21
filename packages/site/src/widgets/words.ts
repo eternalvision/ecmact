@@ -11,6 +11,9 @@ type PropName<S extends string> = S extends `${infer Head}-${infer Tail}`
   ? `${Head}${Capitalize<PropName<Tail>>}`
   : S;
 
+/** The default words that the widgets declared. They are written in English. */
+const englishTexts = new Set<string>();
+
 /**
  * Reads the language of the page around the widget.
  *
@@ -39,7 +42,7 @@ const rulesOf = (language: string) => {
  *
  * @param text - The forms.
  * @param count - The number.
- * @param language - The language of the page.
+ * @param language - The language of the words.
  * @returns The form.
  */
 export const pluralForm = (text: string, count: number, language: string) => {
@@ -64,7 +67,9 @@ export const fillText = (text: string, values: WordValues) =>
 
 /**
  * Says a word attribute: chooses the plural form for `{n}`, when `n` is a number, and fills the placeholders, with
- * each number written the way the language of the page writes it.
+ * each number written the way the language of the page writes it. The plural rule is the one of the language of the
+ * words (D193): a default of a widget is English wherever it stands, and a text that the host page set is in the
+ * language of that page.
  *
  * @param text - The value of the attribute.
  * @param values - The values of the placeholders.
@@ -72,7 +77,8 @@ export const fillText = (text: string, values: WordValues) =>
  */
 export const say = (text: string, values: WordValues = {}) => {
   const count = values.n;
-  const form = typeof count === 'number' ? pluralForm(text, count, pageLanguage()) : text;
+  const language = englishTexts.has(text) ? 'en' : pageLanguage();
+  const form = typeof count === 'number' ? pluralForm(text, count, language) : text;
   const written = Object.fromEntries(
     Object.entries(values).map(([name, value]) => [
       name,
@@ -87,15 +93,17 @@ export const say = (text: string, values: WordValues = {}) => {
 /**
  * Makes the `attributes` of `defineWidget` from the record of the default words of a widget, so that a word attribute
  * on the element replaces its default and a change of it is followed. The key `from-text` of the record is the
- * attribute `from-text`, read as `props.fromText`.
+ * attribute `from-text`, read as `props.fromText`. The defaults are kept as English words for `say`.
  *
  * @param defaults - The defaults, by the name of the attribute.
  * @returns The defaults by the name of the prop.
  */
-export const wordAttributes = <R extends Record<string, string>>(defaults: R) =>
-  Object.fromEntries(
+export const wordAttributes = <R extends Record<string, string>>(defaults: R) => {
+  Object.values(defaults).forEach((text) => englishTexts.add(text));
+  return Object.fromEntries(
     Object.entries(defaults).map(([name, text]) => [
       name.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase()),
       text,
     ]),
   ) as { [K in keyof R & string as PropName<K>]: string };
+};
