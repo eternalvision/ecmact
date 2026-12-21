@@ -7,6 +7,7 @@ import {
   origins,
   policies,
   requestBlob,
+  requestHostJson,
   setFrame,
   setPicture,
   requestJson,
@@ -624,5 +625,73 @@ describe('setFrame (N04, N07)', () => {
     expect(setFrame(frame, 'https://evil.example/embed', 'allow-scripts')).toBe(false);
     expect(frame.getAttribute('src')).toBeNull();
     expect(frame.getAttribute('sandbox')).toBeNull();
+  });
+});
+
+describe('a request of an address of the host page (B02)', () => {
+  const any = (raw: unknown) => raw;
+
+  it('asks an `https:` address and a path of the page with the options of the widgets, and no list', async () => {
+    const fetched = vi.fn(async (_: string, _init: RequestInit) => json({ a: 1 }));
+    vi.stubGlobal('fetch', fetched);
+    await expect(requestHostJson('https://data.example/x.json', any)).resolves.toEqual({ a: 1 });
+    await requestHostJson('data/x.json', any);
+    expect(fetched.mock.calls.map((call) => call[0])).toEqual([
+      'https://data.example/x.json',
+      new URL('data/x.json', document.baseURI).href,
+    ]);
+    expect(fetched.mock.calls[0]![1]).toMatchObject({
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      redirect: 'error',
+      signal: expect.any(AbortSignal),
+    });
+    expect(Object.values(origins)).not.toContain('https://data.example');
+    expect(isListed('https://data.example/x.json')).toBe(false);
+  });
+
+  it.each([
+    'http://data.example/x.json',
+    'data:application/json,[]',
+    'javascript:alert(1)',
+    'blob:http://localhost:3000/abc',
+    'ftp://data.example/x.json',
+    'https://user:pass@data.example/x.json',
+    'https://[',
+    '',
+    '   ',
+  ])('refuses %s before a request', async (address) => {
+    const fetched = vi.fn();
+    vi.stubGlobal('fetch', fetched);
+    await expect(requestHostJson(address, any)).rejects.toThrow('unlisted');
+    expect(fetched).not.toHaveBeenCalled();
+  });
+
+  it('gives each failure: an abort, a status, a wrong shape and a time out', async () => {
+    const gone = new AbortController();
+    gone.abort();
+    await expect(requestHostJson('/x', any, gone.signal)).rejects.toThrow('aborted');
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => json({}, 429)),
+    );
+    await expect(requestHostJson('/x', any)).rejects.toThrow('status');
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => json({})),
+    );
+    await expect(requestHostJson('/x', () => undefined)).rejects.toThrow('shape');
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        (_: string, init: RequestInit) =>
+          new Promise((_resolve, reject) =>
+            init.signal!.addEventListener('abort', () => reject(new Error('aborted'))),
+          ),
+      ),
+    );
+    const late = expect(requestHostJson('/x', any)).rejects.toThrow('timeout');
+    await vi.advanceTimersByTimeAsync(requestLimitMs);
+    await late;
   });
 });

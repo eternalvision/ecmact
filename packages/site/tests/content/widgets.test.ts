@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { messages } from '@site/content/messages';
 import { hosts, widgets } from '@site/content/widgets';
+import { widgetSet, type WidgetSetRow } from '@site/content/widgetSet';
 import { demos, styleAxes, type DemoStyle } from '@site/demos/index';
 import { policies } from '@site/widgets/net';
 import { inventory } from '@tests/inventory';
@@ -8,14 +9,18 @@ import { axes, monoLabels, overLimits, sheetRows, tooAlike } from '@tests/looks'
 import {
   legacyBackdrop,
   legacyNativeControls,
+  legacyStorage,
   masksOutsideSupports,
   nativeControls,
   onlyMasksOutsideSupports,
   movesOutsideMotionBlock,
   propertyProblems,
   sourcePath,
+  storageCalls,
+  storageFiles,
   without,
 } from '@tests/widgetGuards';
+import { wordProblems } from '@tests/wordScan';
 
 /**
  * The tags of the widgets, in the order of the gallery: the twenty-two of V01, closed by US4.8.
@@ -57,6 +62,7 @@ const netImporters = [
   '/src/widgets/skyFeed.ts',
   '/src/widgets/nowPlaying.ts',
   '/src/widgets/filmStrip.ts',
+  '/src/widgets/hostData.ts',
 ];
 
 describe('widgets content', () => {
@@ -524,5 +530,118 @@ describe('the sources of the widgets keep out the devices of the first build', (
     expect(
       nativeControls("// a type: 'checkbox' in a comment\n/* <select> */ const x = 1;"),
     ).toEqual([]);
+  });
+});
+
+/** A row and a source that agree: the fixture of the scan of words, while the set has no rows. */
+const fixtureRow: WidgetSetRow = {
+  tag: 'x-note',
+  section: 'show',
+  family: 'own',
+  background: '#ffffff',
+  face: 'Inter Tight',
+  attributes: [],
+  words: [
+    { name: 'top-label', default: 'x-note' },
+    { name: 'left-text', default: '{n} min left' },
+  ],
+  events: [],
+  properties: [],
+  origins: [],
+  former: [],
+};
+
+const fixtureSource = `
+import { defineWidget, tags } from 'ecmact';
+import { say, wordAttributes } from '@site/widgets/words';
+const { div, p, button } = tags;
+const wordDefaults = { 'top-label': 'x-note', 'left-text': '{n} min left' } as const;
+const css = \`.card { font-family: 'Inter Tight', system-ui; }\`;
+export const defineXNote = () =>
+  defineWidget('x-note', ({ props }) =>
+    div({ class: 'card', role: 'group' }, p(props.topLabel), p(() => say(props.leftText, { n: 2 }))),
+    { attributes: wordAttributes(wordDefaults), css },
+  );
+`;
+
+describe('the words of the widgets of the set (S08)', () => {
+  const path = '/src/widgets/xNote.ts';
+  const check = (source: string, row = fixtureRow) => wordProblems([row], { [path]: source });
+
+  it('are the defaults of the rows and nothing else, for every row', () => {
+    expect(wordProblems(widgetSet, raw)).toEqual([]);
+  });
+
+  it('pass on a source and a row that agree', () => {
+    expect(check(fixtureSource)).toEqual([]);
+  });
+
+  it('fail on a default that differs, on a key the row lacks and on a key the record lacks', () => {
+    expect(check(fixtureSource.replace("'{n} min left'", "'{n} minutes'"))).toEqual([
+      'x-note: left-text differs from the row',
+    ]);
+    expect(check(fixtureSource, { ...fixtureRow, words: fixtureRow.words.slice(0, 1) })).toEqual([
+      'x-note: left-text is not in the row',
+    ]);
+    expect(check(fixtureSource.replace(", 'left-text': '{n} min left'", ''))).toEqual([
+      'x-note: left-text is not in the record',
+    ]);
+    expect(check('const a = 1;', fixtureRow)).toHaveLength(2);
+  });
+
+  it('lets the options of `Intl` by', () => {
+    expect(
+      check(`${fixtureSource}\nconst zone = { hour: '2-digit', timeZoneName: 'short' };`),
+    ).toEqual([]);
+  });
+
+  it.each([
+    ["p('thanks')", 'thanks'],
+    ["p(() => (x ? 'yes' : props.no))", 'yes'],
+    ['p(() => { return `${n} left`; })', ' left'],
+    ["button({ 'aria-label': 'close' })", 'close'],
+    ["button({ title: ready && 'go' })", 'go'],
+    ["stepper({ lessName: 'fewer' })", 'fewer'],
+    ["(node.textContent = 'done')", 'done'],
+    ["node.setAttribute('aria-valuetext', `${n} percent`)", ' percent'],
+    ["node.append('more')", 'more'],
+    ["tags.span('new')", 'new'],
+    ["svg('text', {}, 'spin')", 'spin'],
+    ["announce('Press Enter to ask')", 'Press Enter to ask'],
+    ["set('<b>bold</b>')", '<b>bold</b>'],
+  ])('fail on a planted label outside the record: %s', (planted, word) => {
+    expect(check(`${fixtureSource}\nconst z = () => ${planted};`)).toContain(
+      `x-note: "${word}" is written outside the record`,
+    );
+  });
+});
+
+describe('the storage of the widgets (B06)', () => {
+  it('is touched by no file but those of the closed list, which is empty, and one of the first set', () => {
+    expect(storageFiles).toEqual([]);
+    const allowed = [...storageFiles, ...legacyStorage];
+    Object.entries(raw)
+      .filter(([path]) => !allowed.includes(path))
+      .forEach(([path, source]) => expect(storageCalls(source), path).toEqual([]));
+    legacyStorage.forEach((path) => expect(storageCalls(raw[path]!), path).not.toEqual([]));
+  });
+
+  it.each([
+    ["localStorage.setItem('a', 'b')", 'localStorage'],
+    ['window.sessionStorage.clear()', 'sessionStorage'],
+    ["indexedDB.open('a')", 'indexedDB'],
+    ["document.cookie = 'a=b'", 'cookie'],
+    ["document['cookie'] = 'a=b'", 'cookie'],
+    ["cookieStore.set('a', 'b')", 'cookieStore'],
+    ["caches.open('a')", 'caches'],
+    ['navigator.storage.getDirectory()', 'navigator.storage'],
+  ])('fails on a planted call: %s', (call, name) => {
+    expect(storageCalls(`const x = () => ${call};`)).toEqual([name]);
+  });
+
+  it('lets a comment that names a storage by', () => {
+    expect(storageCalls('// keeps nothing in localStorage\n/** no cookie */ const x = 1;')).toEqual(
+      [],
+    );
   });
 });

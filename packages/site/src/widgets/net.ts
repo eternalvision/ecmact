@@ -95,6 +95,7 @@ export class NetError extends Error {
  * @param address - The address, on a listed origin.
  * @param read - Reads the answer; it runs inside the time limit.
  * @param outer - Cancels the request, when the widget leaves the page.
+ * @param allowed - Tells whether the address may be asked; only a listed one unless said otherwise.
  * @returns What `read` made of the answer.
  * @throws {NetError} For any failure: an address that is not listed, an abort, a time out, a request that fails (the
  * policy of the host forbidding it included), an error status such as 429, or an answer that `read` cannot use.
@@ -103,8 +104,9 @@ const guarded = async <T>(
   address: string,
   read: (answer: Response) => Promise<T>,
   outer?: AbortSignal,
+  allowed: (address: string) => boolean = isListed,
 ): Promise<T> => {
-  if (!isListed(address)) throw new NetError('unlisted');
+  if (!allowed(address)) throw new NetError('unlisted');
   if (outer?.aborted) throw new NetError('aborted');
   const inner = new AbortController();
   let timedOut = false;
@@ -140,6 +142,20 @@ const guarded = async <T>(
 };
 
 /**
+ * Reads an answer as JSON and checks it.
+ *
+ * @param parse - Checks the shape.
+ * @returns The reader of an answer.
+ */
+const readJson =
+  <T>(parse: (raw: unknown) => T | undefined) =>
+  async (answer: Response) => {
+    const parsed = parse(await answer.json());
+    if (parsed === undefined) throw new NetError('shape');
+    return parsed;
+  };
+
+/**
  * Asks for an address and returns its JSON, checked by a parser.
  *
  * @param address - The address, on a listed origin.
@@ -152,16 +168,52 @@ export const requestJson = <T>(
   address: string,
   parse: (raw: unknown) => T | undefined,
   signal?: AbortSignal,
-) =>
-  guarded(
-    address,
-    async (answer) => {
-      const parsed = parse(await answer.json());
-      if (parsed === undefined) throw new NetError('shape');
-      return parsed;
-    },
-    signal,
-  );
+) => guarded(address, readJson(parse), signal);
+
+/**
+ * Tells whether an address of the host page may be asked (B02): `https:`, or `http:` of the origin of the page
+ * itself, and no user name or password.
+ *
+ * @param address - The absolute address.
+ * @returns Whether it may be asked.
+ */
+const isOfHost = (address: string) => {
+  try {
+    const url = new URL(address);
+    return (
+      url.username === '' &&
+      url.password === '' &&
+      (url.protocol === 'https:' || (url.protocol === 'http:' && url.origin === location.origin))
+    );
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * Asks for the JSON of an address that the host page gave, under the same rules as the services of the widgets: no
+ * credentials, no referrer, no redirect, the time limit and the abort. The list of origins is neither read nor
+ * changed (N01). A path is resolved against the page.
+ *
+ * @param address - The address or the path, from an attribute.
+ * @param parse - Checks the shape of the JSON and returns what the widget uses, or `undefined` for another shape.
+ * @param signal - Cancels the request.
+ * @returns What the parser returned.
+ */
+export const requestHostJson = async <T>(
+  address: string,
+  parse: (raw: unknown) => T | undefined,
+  signal?: AbortSignal,
+) => {
+  let absolute = '';
+  try {
+    // An empty address would resolve to the page itself.
+    if (address.trim() !== '') absolute = new URL(address, document.baseURI).href;
+  } catch {
+    // An address that does not parse stays empty and is refused below.
+  }
+  return guarded(absolute, readJson(parse), signal, isOfHost);
+};
 
 /**
  * Asks for an address and returns its body as a blob, for a media element that cannot drop the referrer itself (PL21):

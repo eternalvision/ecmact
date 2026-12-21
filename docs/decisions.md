@@ -682,3 +682,15 @@ Set aside: for each question, the other options of section 2.4 of the specificat
 Five things that "nothing under a card" left open; the owner may reverse each, and each is marked on the first capture of the stage. The page draws the grip as an element of the slot over the top right corner of the card or the tile, in front of the widget; nothing is put into a shadow root and `card.ts` is not changed; the grip takes `--paper-ink` or `--paper` by the background of the widget in the registry and reaches 3:1 against it. The grip corner, the top right 44 by 44 px of a card or a tile, holds no text and no control of a widget in the gallery, and every widget is checked for it. On a tile the page writes the tag in the top row. In the column no name stands under a card either. The Live / Code switch of the code deck stays under its five cards, 20 px under.
 
 Set aside: a ground of its own under the grip; a property of the shell that makes room for it; a tab above the card; the name kept in the column; the switch inside the card.
+
+## D192 (2026-12-21) The scans of US1.3 and what they leave open
+
+The storage scan has a second list, `legacyStorage`, with `rowCounter.ts` of the first set, which keeps its count in `localStorage`; it leaves with the old set in US6.2, and the closed list of the new set stays empty. The word scan reads the syntax tree and finds words where they are drawn and anywhere a literal reads as a sentence; a single lowercase word that reaches the screen through a variable is not found, so the review and the capture of a widget story still read the source. Left to the first story that meets each: where the sample and template data of a widget stand so that the scan lets them by; how a widget that may not import `net.ts` gets the three shared words of the language of the page.
+
+Set aside: an exemption of `rowCounter.ts` in the closed list itself, which a story of the set would then extend beside an old file; a scan of the text by patterns, which cannot tell a class name from a word.
+
+## D193 (2026-12-21) A plural form follows the language of the words
+
+The owner's decision, in his words "Правило по языку текста". The plural rule of a word attribute is the one of the language of the words themselves: a default of a widget is English and takes the English forms on a page in any language, and a text that the host page set takes the rule of the language of that page. It narrows S08 of the specification and PL8 of the plan, which name the language of the page: by them a Russian page read "21 vote" with the English default. `wordAttributes` keeps the defaults it was given, and `say` reads them as English. A host page that sets English words of its own on a page in another language gets the rule of the page.
+
+Set aside: the language of the page for every text; a guess of the language from the letters or from the number of forms.
