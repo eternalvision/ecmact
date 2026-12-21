@@ -29,6 +29,7 @@ const off = {};
  * returns the last truthy one.
  * @param fallback - Makes the content to show while the condition is falsy.
  * @returns A fragment to use as a child.
+ * @since 3.2.0
  */
 export const show = <T>(
   when: Getter<T>,

@@ -42,7 +42,11 @@ export interface RouteContext extends RouterLocation {
  */
 type View = (context: RouteContext) => Node | Promise<Node>;
 
-/** What the `load` of a route receives: the context of the navigation and a signal of this run. */
+/**
+ * What the `load` of a route receives: the context of the navigation and a signal of this run.
+ *
+ * @since 3.2.0
+ */
 export interface LoadContext extends RouteContext {
   /** Aborted when the rendered route is left or the load runs again. */
   signal: AbortSignal;
@@ -52,6 +56,7 @@ export interface LoadContext extends RouteContext {
  * What the view of a route made with `defineRoute` receives: the context and the resource of the route's `load`.
  *
  * @template T - The type the `load` returns.
+ * @since 3.2.0
  */
 export interface DataContext<T> extends RouteContext {
   /** The resource of the route's `load`. */
@@ -93,6 +98,7 @@ export interface Route {
  * A route whose `load` is required and whose view receives the typed data.
  *
  * @template T - The type the `load` returns.
+ * @since 3.2.0
  */
 export interface DataRoute<T> extends Omit<Route, 'view' | 'load'> {
   /** Starts the data of the route; its result is `data.data` in the view. */

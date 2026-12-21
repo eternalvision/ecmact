@@ -22,6 +22,7 @@ const other = {};
  * fallback.
  * @param fallback - Makes the content for a value that has no case.
  * @returns A fragment to use as a child.
+ * @since 3.2.0
  */
 export const match: {
   <K extends string | number>(

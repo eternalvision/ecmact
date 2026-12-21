@@ -166,6 +166,7 @@ Every function, interface, type alias and interface member in `src/` of every pa
 export const mergeJson = (base: Json, overlay: Json): Json => {
 ```
 
+- An export added after 3.0 carries `@since` with the full version of the release that first has it, such as `@since 3.2.0` (the lint rejects `3.2`); `packages/site/tests/content/api.test.ts` checks it.
 - It is enforced: `eslint-plugin-jsdoc` (`jsdoc/require-jsdoc`, `require-param`, `require-returns` and the rest of its recommended TypeScript rules) fails `npm run lint` for a function, interface, type alias or interface member without a proper comment. Types are never repeated in the comment, TypeScript has them.
 - The comments end up in the published `.d.ts` files, so editors show them when you hover over `signal`, `createRouter` and the rest of the API. They are stripped from the JavaScript bundles (annotations such as `/* @__PURE__ */` stay), so they do not add to the code size.
 - Tests and the generated template are not linted for this, but the template's `Counter` has one as an example.
