@@ -1,12 +1,14 @@
-# Handoff: the playground at play.ecmact.dev, F2 approved (2026-12-20)
+# Handoff: the playground at play.ecmact.dev, US0.1 done (2026-12-21)
 
-State: F2 of #288. Plan 1.1 `docs/plans/2026-12-20-playground-plan.md` is approved by the owner (D182): sessions merge story PRs except US4.2, parent #288 with a milestone "Playground", the guide link is computed at render. Written on Opus 5.5 (the session was started on it, not on Fable); reviewed by `sdd-reviewer` (Opus 5.5): sixteen findings, all accepted and worked into plan 1.1 (section 11). Spec 1.1 approved (D180).
+State: F4 of #288. Plan 1.1 `docs/plans/2026-12-20-playground-plan.md` approved (D182), spec 1.1 (D180); F3 done (#298 to #308, milestone "Playground").
 
-Done: eleven stories in five phases (P0 spike and workspace; P1 preview, editor, run; P2 examples, share, export; P3 links from the site; P4 closing and deployment), the plan's decisions PG1 to PG17, the coverage table of the 47 requirements, the F3 table of eleven issues (not created).
+Done: US0.1 (#298), the spike: the three gates pass in the three engines. Record `docs/sessions/20122026-Playground/measure/us0.1-record.md`, source map fixture `us0.1-emit.json`. Written on Sonnet 5.5, reviewed on Opus 5.5.
 
-Next step: F4, US0.1 (#298, the spike) in a new session on Sonnet through `sdd-implementer`. F3 is done (2026-12-20): issues #298 to #308, milestone "Playground", label `playground`, all sub-issues of #288 (retitled "Playground at play.ecmact.dev"); the keys are in section 7 of the plan.
+Next step: US0.2 (#299), the workspace, on Sonnet through `sdd-implementer`; review by `sdd-reviewer` after it.
 
-Open questions: none.
+Take into US0.2 and later (from the record): the shell's policy needs `style-src 'unsafe-inline'` and `img-src data:`; Chromium runs as `channel: 'chromium'` (check that executable in `scripts/check-browsers.ts`); the worker options need `outDir`; `getTypeScriptWorker()` rejects until the TypeScript mode has loaded; a top-level throw of a run arrives as a rejection of `import()`.
+
+Open, the owner's, before US1.3: an endless loop in the frame freezes the shell in Firefox, WebKit and headless-shell Chromium, not in full Chromium (R2, AC-16).
 
 Depends on #285: only US4.2 (the Worker `play.ecmact.dev`, the deployed headers). Everything else builds and tests on a local server that applies `_headers` (PG4, PG6).
 
@@ -19,4 +21,4 @@ Decisions (do not reopen): D170 to D180; PG1 to PG17 are the plan's and stand un
 Materials: the spec, the plan, `docs/sessions/20122026-Playground/`, PR of `feature/288-playground-plan`.
 
 Prompt for the new session:
-We continue ECMact. Read docs/handoff-playground.md and the plan docs/plans/2026-12-20-playground-plan.md. I work on US0.1, the spike of D172.
+We continue ECMact. Read docs/handoff-playground.md and the plan docs/plans/2026-12-20-playground-plan.md. I work on US0.2 (#299).
