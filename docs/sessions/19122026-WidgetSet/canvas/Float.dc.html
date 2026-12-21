@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ECMact widgets, floating stage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Italiana&family=Syne:wght@500;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Mono:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Bebas+Neue&family=Space+Grotesk:wght@500;700&family=Courier+Prime:wght@400;700&family=Archivo+Black&family=Chakra+Petch:wght@500;700&family=Geist:wght@500;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0;background:#F1F0EC}
+a{color:#745F44}a:hover{color:#574833}
+.fl{position:relative;height:100vh;min-height:640px;overflow:hidden;background:#F1F0EC;color:#18140F;font-family:'Inter Tight',sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+.bg{position:absolute;inset:0;cursor:grab}
+.fl.panning .bg{cursor:grabbing}
+.field{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+.slot{position:absolute;width:260px;height:360px;pointer-events:auto}
+.floor{position:absolute;left:28px;right:28px;top:368px;height:28px;border-radius:50%;background:radial-gradient(closest-side,#3a2a1a55,transparent);animation:floor 6s ease-in-out infinite}
+.bob{animation:bob 6s ease-in-out infinite}
+.enter{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.card{width:260px;height:360px;box-sizing:border-box;padding:24px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;cursor:grab;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover{transform:rotate(0deg) translateY(-8px) !important}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.grip{appearance:none;border:0;background:transparent;color:inherit;opacity:.55;font:700 18px/1 'JetBrains Mono',monospace;width:32px;height:32px;border-radius:10px;cursor:grab;padding:0}
+.grip:hover{opacity:1}
+.grip:focus-visible{outline:2px solid currentColor;outline-offset:2px;opacity:1}
+.chip{align-self:flex-start;appearance:none;min-height:44px;padding:0 18px;cursor:pointer}
+.chip:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.tag{position:absolute;left:0;right:0;top:396px;text-align:center;font:500 13px/1 'JetBrains Mono',monospace;color:#18140F;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#18140F55}
+.code{display:flex;flex-direction:column;gap:3px;font:400 12.5px/1.45 'Geist Mono',monospace;white-space:pre}
+.panel{position:absolute;background:#F1F0ECd9;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid #18140F14;box-shadow:0 24px 48px -28px #3a2a1a66}
+.tab{appearance:none;border:1px solid #18140F2e;background:transparent;color:#18140F;border-radius:999px;min-height:40px;padding:0 16px;font:500 14px/1 'Inter Tight';cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.tab.on{background:#18140F;color:#F1F0EC;border-color:#18140F}
+.tab:focus-visible,.tool:focus-visible{outline:2px solid #745F44;outline-offset:3px}
+.tool{appearance:none;border:0;background:transparent;color:#18140F;border-radius:999px;min-height:40px;min-width:40px;padding:0 14px;font:500 14px/1 'Inter Tight';cursor:pointer}
+.tool:hover{background:#18140F12}
+.tool.on{background:#745F44;color:#FFF8EE}
+.mono{font:500 12px/1 'JetBrains Mono',monospace;color:#6B6358}
+.mm{position:absolute;right:24px;bottom:24px;border-radius:16px;overflow:hidden;cursor:pointer}
+.mm i{position:absolute;display:block;border-radius:2px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes floor{0%,100%{transform:scaleX(1);opacity:.6}50%{transform:scaleX(.84);opacity:.3}}
+@keyframes rise{from{opacity:0;transform:translateY(70px) scale(.88);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.calm .bob,.calm .floor{animation:none}
+@media (prefers-reduced-motion:reduce){.bob,.floor{animation:none}.enter{animation-duration:.01s}.card{transition:none}}
+</style>
+</helmet>
+<div class="{{rootCls}}" ref="{{setRoot}}" onWheel="{{wheel}}">
+<div class="bg" style="{{bgS}}" onPointerDown="{{panDown}}" onPointerMove="{{panMove}}" onPointerUp="{{panUp}}" onPointerCancel="{{panUp}}"></div>
+
+<sc-if value="{{showW}}" hint-placeholder-val="{{ true }}">
+<div class="field" style="{{fieldS}}">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="28">
+<div class="slot" style="{{c.slot}}">
+<div class="floor" style="{{c.bob}}"></div>
+<div class="bob" style="{{c.bob}}"><div class="enter" style="{{c.enter}}">
+<div class="card" style="{{c.card}}" onPointerDown="{{c.down}}" onPointerMove="{{c.move}}" onPointerUp="{{c.up}}" onPointerCancel="{{c.up}}">
+<div class="row"><span style="{{c.labS}}">{{c.n}}</span><button class="grip" aria-label="Move {{c.n}} with the arrow keys" onKeyDown="{{c.key}}" onFocus="{{c.focus}}">⠿</button></div>
+<div style="{{c.bigS}}">{{c.big}}</div>
+<div style="display:flex;flex-direction:column;gap:14px"><span style="{{c.subS}}">{{c.sub}}</span><button class="chip" data-ctl="1" style="{{c.chipS}}">{{c.chip}}</button></div>
+</div>
+</div></div>
+<a class="tag" href="#list">{{c.n}}</a>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{showE}}" hint-placeholder-val="{{ false }}">
+<div class="field" style="{{fieldS}}">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="8">
+<div class="slot" style="{{c.slot}}">
+<div class="floor" style="{{c.bob}}"></div>
+<div class="bob" style="{{c.bob}}"><div class="enter" style="{{c.enter}}">
+<div class="card" style="{{c.card}}" onPointerDown="{{c.down}}" onPointerMove="{{c.move}}" onPointerUp="{{c.up}}" onPointerCancel="{{c.up}}">
+<div class="row"><span style="font:500 13px/1 'Geist Mono',monospace;color:#C6AD88">{{c.n}}.ts</span><button class="grip" aria-label="Move the {{c.n}} example with the arrow keys" onKeyDown="{{c.key}}" onFocus="{{c.focus}}">⠿</button></div>
+<div class="code"><sc-for list="{{c.lines}}" as="l" hint-placeholder-count="8"><div style="{{l.s}}">{{l.t}}</div></sc-for></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font:400 14px/1.3 'Inter Tight';color:#B8A288">{{c.sub}}</span><button class="chip" data-ctl="1" style="background:#C6AD88;color:#17120C;border:0;border-radius:999px;font:600 14px/1 'Inter Tight';align-self:auto">open</button></div>
+</div>
+</div></div>
+<a class="tag" href="#list">{{c.n}}</a>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<header style="position:absolute;top:20px;left:50%;transform:translateX(-50%);width:min(1024px,calc(100% - 48px));box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;padding:0 14px 0 20px;height:56px;border-radius:18px;background:#17120Ce6;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffff14;color:#C6AD88;pointer-events:auto">
+<span style="display:flex;align-items:center;gap:8px"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><g fill="#C6AD88"><rect x="8" y="8" width="12" height="48" rx="6"></rect><rect x="8" y="8" width="32" height="12" rx="6" transform="rotate(-12 14 14)"></rect><rect x="8" y="26" width="26" height="12" rx="6"></rect><rect x="8" y="44" width="32" height="12" rx="6" transform="rotate(12 14 50)"></rect><circle cx="46" cy="8" r="6"></circle><circle cx="46" cy="56" r="6"></circle></g><circle cx="44" cy="32" r="6" fill="none" stroke="#C6AD88" stroke-width="5"></circle></svg><svg viewBox="-4 10 193 44" role="img" aria-label="ECMact" style="height:19px;width:auto;overflow:visible"><path d="M0 14H20V21H7V28.5H17V35.5H7V43H20V50H0Z M64 50V14H72L83.5 32L95 14H103V50H96V25.5L83.5 43.5L71 25.5V50Z M172 17H179V26H185V33H179V50H172V33H167V26H172Z M126 26H133V50H126Z" fill="currentColor"></path><path d="M55.11 22.68A14.5 14.5 0 1 0 55.11 41.32 M129.5 38A8.5 8.5 0 1 1 112.5 38A8.5 8.5 0 1 1 129.5 38 M157.51 32.53A8.5 8.5 0 1 0 157.51 43.47" fill="none" stroke="currentColor" stroke-width="7"></path></svg></span>
+<nav style="display:flex;gap:24px;font:500 15px/1 'Geist',sans-serif;color:#D9CDBA"><span>Docs</span><span style="color:#fff">Widgets</span><span>Examples</span><span>Starter</span><span>GitHub</span></nav>
+</header>
+
+<div class="panel" style="left:24px;top:96px;border-radius:28px;padding:22px 26px 22px;display:flex;flex-direction:column;gap:14px;max-width:420px">
+<span class="mono">ecmact / {{crumb}}</span>
+<h1 style="margin:0;font:400 50px/.95 'Instrument Serif',serif;letter-spacing:-.02em">{{headA}}<br><i>{{headB}}</i></h1>
+<p style="margin:0;font-size:15px;line-height:1.45;color:#5A5248">Every card is live. Pick one up and put it where you like, drag the paper to look around.</p>
+<div style="display:flex;gap:8px"><button class="{{tabW}}" onClick="{{toW}}">Widgets <span class="mono" style="color:inherit;opacity:.7">28</span></button><button class="{{tabE}}" onClick="{{toE}}">Examples <span class="mono" style="color:inherit;opacity:.7">8</span></button></div>
+</div>
+
+<div class="panel" style="left:24px;bottom:24px;border-radius:999px;padding:6px;display:flex;align-items:center;gap:2px">
+<button class="tool" onClick="{{arrange}}">Tidy up</button>
+<button class="tool" onClick="{{replay}}">Replay</button>
+<button class="{{calmCls}}" onClick="{{toggleCalm}}" aria-pressed="{{calmPressed}}">Hold still</button>
+<span style="width:1px;height:22px;background:#18140F22;margin:0 6px"></span>
+<button class="tool" onClick="{{zoomOut}}" aria-label="Zoom out">−</button>
+<span class="mono" style="min-width:44px;text-align:center">{{zoomPct}}</span>
+<button class="tool" onClick="{{zoomIn}}" aria-label="Zoom in">+</button>
+</div>
+
+<a href="#list" class="panel" style="left:50%;bottom:24px;transform:translateX(-50%);border-radius:999px;padding:12px 18px;font:500 13px/1 'JetBrains Mono',monospace;color:#18140F;text-decoration:none">↓ the same {{count}} as a list</a>
+
+<div class="panel mm" style="{{mmS}}" onPointerDown="{{mmDown}}" aria-hidden="true">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="28"><i style="{{d}}"></i></sc-for>
+<i style="{{viewS}}"></i>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+function rnd(i, k) { const s = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return s - Math.floor(s); }
+const SOFT = ';box-shadow:0 34px 60px -24px #3a2a1a66,0 10px 20px -10px #0000002e';
+const LIFT = ';box-shadow:0 70px 90px -34px #3a2a1a88,0 22px 32px -16px #00000040';
+const F = {
+  brutal: { card: "background:#FFE600;color:#000;font-family:'Archivo Black',sans-serif;border:3px solid #000;border-radius:0;box-shadow:10px 10px 0 #000", lab: "font:400 13px/1 'Archivo Black';text-transform:uppercase;letter-spacing:.04em", chip: "background:#000;color:#FFE600;border:0;border-radius:0;font:400 14px/1 'Archivo Black';text-transform:uppercase", sub: "font:700 15px/1.3 'Space Grotesk'", hard: true },
+  hitech: { card: "background:#05080A;color:#3CF0FF;font-family:'Chakra Petch',sans-serif;border-radius:6px;border:1px solid #3CF0FF33", lab: "font:700 13px/1 'Chakra Petch';letter-spacing:.1em;text-transform:uppercase", chip: "background:transparent;color:#3CF0FF;border:1px solid #3CF0FF;border-radius:2px;font:700 13px/1 'Chakra Petch';letter-spacing:.12em", sub: "font:500 14px/1.3 'Chakra Petch';color:#8FD9E2;letter-spacing:.06em" },
+  organic: { card: "background:#DDE5CF;color:#2F4A2A;font-family:Fraunces,serif;border-radius:46px 64px 52px 70px / 60px 48px 66px 50px", lab: "font:italic 400 16px/1 Fraunces", chip: "background:#2F4A2A;color:#DDE5CF;border:0;border-radius:999px;font:italic 400 16px/1 Fraunces", sub: "font:400 16px/1.3 Fraunces" },
+  glass: { card: "background:radial-gradient(circle at 20% 15%,#5FE3FF44,transparent 45%),radial-gradient(circle at 85% 80%,#B07CFF44,transparent 50%),linear-gradient(160deg,#10303d,#071016);color:#F2FBFF;font-family:'Inter Tight',sans-serif;border-radius:30px;border:1px solid #ffffff2e", lab: "font:500 13px/1 'JetBrains Mono';color:#D6EEF5", chip: "background:#ffffff1f;color:#F2FBFF;border:1px solid #ffffff4d;border-radius:999px;font:500 15px/1 'Inter Tight'", sub: "font:400 15px/1.3 'Inter Tight';color:#D6EEF5" },
+  editorial: { card: "background:#0C0B0A;color:#EDE6DA;font-family:Italiana,serif;border-radius:18px", lab: "font:500 11px/1 Syne;letter-spacing:.24em;text-transform:uppercase;color:#EDE6DA99", chip: "background:transparent;color:#EDE6DA;border:1px solid #EDE6DA88;border-radius:0;font:500 11px/1 Syne;letter-spacing:.24em;text-transform:uppercase", sub: "font:400 16px/1.3 'Instrument Serif';color:#EDE6DAcc" }
+};
+function own(bg, fg, ff, rad, cb, cf, cr, extra) {
+  return { card: 'background:' + bg + ';color:' + fg + ';font-family:' + ff + ';border-radius:' + rad + (extra || ''), lab: "font:500 13px/1 'JetBrains Mono';opacity:.75", chip: 'background:' + cb + ';color:' + cf + ';border:0;border-radius:' + cr + ';font:600 15px/1 ' + ff, sub: 'font:400 15px/1.35 ' + ff + ';opacity:.85' };
+}
+const QR = "width:116px;height:116px;border:8px solid #FFFDF8;outline:2px solid #3A2E1F;background:linear-gradient(#3A2E1F,#3A2E1F) 0 0/30px 30px no-repeat,linear-gradient(#3A2E1F,#3A2E1F) 100% 0/30px 30px no-repeat,linear-gradient(#3A2E1F,#3A2E1F) 0 100%/30px 30px no-repeat,repeating-conic-gradient(#3A2E1F 0 25%,#FFFDF8 0 50%) 0 0/14px 14px";
+const W = [
+  ['uptime-bar', 'hitech', '99.98%', "font:700 52px/1 'Chakra Petch';color:#E8FCFF", 'ALL SYSTEMS GO · SAMPLE', '90 DAYS'],
+  ['read-meter', 'organic', '4 min', 'font:400 66px/.95 Fraunces', 'left of 11, at this pace', 'keep reading'],
+  ['repo-pulse', 'brutal', '1,284★', "font:400 54px/1 'Archivo Black'", '+32 stars this week · sample', 'STAR IT', ';background:#fff'],
+  ['local-price', own('#E9513A', '#FFF4EC', "'Bricolage Grotesque',sans-serif", '28px', '#FFF4EC', '#E9513A', '999px'), '€24', "font:800 80px/.9 'Bricolage Grotesque'", '≈ 612 Kč where you are', 'convert'],
+  ['team-clock', own('linear-gradient(160deg,#16205A,#070B24)', '#F6E3A8', "'Instrument Serif',serif", '34px', '#F6E3A8', '#16205A', '999px'), '2 of 3', "font:italic 400 66px/.9 'Instrument Serif'", 'awake now · Prague 14:05', 'who is up'],
+  ['price-toggle', own('#2533D9', '#fff', "'Space Grotesk',sans-serif", '26px', '#fff', '#2533D9', '10px'), '$12/mo', "font:700 54px/1 'Space Grotesk'", 'billed yearly, save 20%', 'monthly · yearly'],
+  ['slot-picker', own('#F6F1E7', '#18140F', "'Instrument Serif',serif", '30px', '#18140F', '#F6F1E7', '999px'), 'Thu 14:30', "font:400 54px/1 'Instrument Serif'", '3 slots left this week', 'book it'],
+  ['waitlist', 'brutal', '#418', "font:400 80px/1 'Archivo Black'", 'people ahead of you', 'JOIN'],
+  ['poll', own('#FFDCE6', '#4A0E25', 'Syne,sans-serif', '34px', '#4A0E25', '#FFDCE6', '999px'), '62%', 'font:800 86px/.9 Syne', 'say tabs over spaces', 'vote'],
+  ['consent-card', own('#FFFDF8', '#2A2118', "'Courier Prime',monospace", '8px', '#2A2118', '#FFFDF8', '4px', ';border:2px dashed #2A211866'), 'OK?', "font:700 66px/1 'Courier Prime'", 'only the cookies we need', 'accept'],
+  ['otp-input', 'hitech', '4 8 1 _', "font:700 44px/1 'Space Mono';letter-spacing:.08em;color:#E8FCFF", 'ENTER THE 4-DIGIT CODE', 'VERIFY'],
+  ['cart-chip', 'brutal', '3', "font:400 96px/1 'Archivo Black'", 'items · €58.00', 'CHECKOUT', ';background:#fff'],
+  ['launch-countdown', own('#111', '#FFE600', "'Bebas Neue',sans-serif", '22px', '#FFE600', '#111', '4px'), '02:14:09', "font:400 72px/1 'Bebas Neue';letter-spacing:.02em", 'until the launch · sample', 'notify me'],
+  ['testimonial', 'organic', '“Shipped in a day.”', 'font:italic 400 40px/1.05 Fraunces', 'Jana, Brno · sample', 'more', ';background:#EFE6D2;color:#4B3A1E'],
+  ['before-after', own('linear-gradient(90deg,#B9A58C 0 50%,#3B2F24 50% 100%)', '#fff', "'Inter Tight',sans-serif", '32px', '#fff', '#18140F', '999px'), 'before | after', "font:800 34px/1 'Inter Tight';text-shadow:0 2px 10px #0006", 'drag the line to compare', 'compare'],
+  ['audio-clip', own('#18140F', '#F1C27D', "'JetBrains Mono',monospace", '30px', '#F1C27D', '#18140F', '999px'), '0:42', "font:500 72px/1 'JetBrains Mono'", 'voice note · 1:30', '▶ play'],
+  ['copy-command', own('#101114', '#E8E3D9', "'Geist Mono',monospace", '16px', '#E8E3D9', '#101114', '8px'), '$ npm create ecmact', "font:500 22px/1.3 'Geist Mono';color:#9BE37B", 'one line and you are in', 'copy'],
+  ['contrast-check', own('linear-gradient(180deg,#1D1A16 0 58%,#F4D35E 58% 100%)', '#F4D35E', "'Inter Tight',sans-serif", '28px', '#1D1A16', '#F4D35E', '999px'), '7.4 : 1', "font:800 58px/1 'Inter Tight'", 'AAA for body text', 'check', '', ';color:#1D1A16;opacity:1'],
+  ['recipe-scale', own('#F3E3C3', '#4B2E12', 'Fraunces,serif', '40px', '#4B2E12', '#F3E3C3', '999px'), '×2', 'font:600 96px/.9 Fraunces', 'serves 8 · 400 g flour', 'scale'],
+  ['whats-new', own('#ECE7FF', '#2B1A6B', "'Space Grotesk',sans-serif", '26px', '#2B1A6B', '#ECE7FF', '999px'), 'v3.2', "font:700 72px/1 'Space Grotesk'", '4 new things since your visit', 'see what'],
+  ['pomodoro-timer', own('#C8342B', '#FFF3E6', "'Space Mono',monospace", '36px', '#FFF3E6', '#C8342B', '999px'), '25:00', "font:700 72px/1 'Space Mono'", 'focus, then 5 off', 'start'],
+  ['qr-share', own('#FFFDF8', '#3A2E1F', "'Geist',sans-serif", '30px', '#745F44', '#FFF8EE', '999px'), '', QR, 'scan to open this page', 'share'],
+  ['ask-dock', 'glass', 'Ask anything…', "font:400 32px/1.1 'Inter Tight'", 'about the docs, in plain words', '↵ ask'],
+  ['toast-stack', 'glass', 'Saved ✓', "font:600 46px/1 'Inter Tight'", '3 notices, newest on top', 'notify me'],
+  ['reader-controls', 'glass', 'A− A+', "font:500 54px/1 'Inter Tight'", 'night · paper · sepia', 'read'],
+  ['scroll-badge', 'editorial', 'SCROLL · TO · EXPLORE', 'font:400 32px/1.05 Italiana;letter-spacing:.08em', 'a badge that turns as you read', 'try it'],
+  ['big-stat', 'editorial', '6226km', 'font:800 60px/1 Syne', 'along the coastline · sample', 'see the route'],
+  ['photo-stack', 'editorial', '3 / 12', 'font:400 66px/1 Italiana', 'tilted pictures, one by one', '← →', ';background:linear-gradient(160deg,#2a2622,#0C0B0A)']
+];
+const K = 'color:#D99A6C', S = 'color:#A8C686', P = 'color:#E9DFCF', C = 'color:#7D6B55';
+const E = [
+  ['counter', 'a signal and a button', [["import { signal } from 'ecmact'", K], ['', P], ['const count = signal(0)', P], ['', P], ['html`<button', S], ['  @click=${() => count.value++}>', S], ['  clicked ${count} times', S], ['</button>`', S]]],
+  ['todo-list', 'a list that keeps itself', [["import { list } from 'ecmact'", K], ['', P], ['const todos = list([])', P], ['todos.push({ text, done })', P], ['', P], ['// renders only the row', C], ['// that changed', C]]],
+  ['router', 'pages without a reload', [["import { route } from 'ecmact'", K], ['', P], ["route('/', Home)", P], ["route('/docs/:page', Docs)", P], ["route('*', NotFound)", P]]],
+  ['store', 'one state for the app', [["import { store } from 'ecmact'", K], ['', P], ['const cart = store({', P], ['  items: [],', P], ['  get total() {', P], ['    return sum(this.items)', P], ['  }', P], ['})', P]]],
+  ['fetch-json', 'data with a loading state', [["import { http } from 'ecmact'", K], ['', P], ["const repo = http.get(", P], ["  '/api/repo'", S], [')', P], ['repo.loading // true', C], ['repo.data    // {...}', C]]],
+  ['form', 'checks as you type', [["import { form } from 'ecmact'", K], ['', P], ['const f = form({', P], ['  email: [required, email],', P], ['  name: [required]', P], ['})', P], ['f.valid // false', C]]],
+  ['theme-toggle', 'dark and light, remembered', [["import { persist } from 'ecmact'", K], ['', P], ["const theme = persist(", P], ["  'theme', 'dark'", S], [')', P], ["theme.value = 'light'", P]]],
+  ['infinite-list', 'rows that load on scroll', [["import { visible } from 'ecmact'", K], ['', P], ['visible(sentinel, () => {', P], ['  page.value++', P], ['})', P], ['', P], ['// 20 rows at a time', C]]]
+];
+const CODE_CARD = "background:#17120C;color:#E9DFCF;border-radius:28px;border:1px solid #C6AD8826";
+function layout(n, cols) {
+  const rows = Math.ceil(n / cols), out = [];
+  for (let i = 0; i < n; i++) {
+    const r = Math.floor(i / cols), c = i % cols;
+    out.push({ x: 120 + c * 390 + (r % 2) * 195 + (rnd(i, 1) - 0.5) * 80, y: 170 + r * 480 + (rnd(i, 2) - 0.5) * 70, r: (rnd(i, 3) - 0.5) * 13 });
+  }
+  const fw = 240 + cols * 390 + 195, fh = 170 + rows * 480 + 60;
+  const cx = fw / 2, cy = fh / 2;
+  const order = out.map((p, i) => [i, Math.hypot(p.x + 130 - cx, p.y + 180 - cy)]).sort((a, b) => a[1] - b[1]);
+  order.forEach(([i], k) => { out[i].d = 180 + k * 55; });
+  return { home: out, fw, fh };
+}
+const LW = layout(W.length, 7), LE = layout(E.length, 4);
+
+class Component extends DCLogic {
+  state = { tab: 'w', pos: { w: {}, e: {} }, zs: {}, top: 1, dragId: null, pan: null, zoom: 1, calm: false, vw: 1440, vh: 900, panning: false, hidden: false };
+  setRoot = (el) => { this.root = el; };
+  componentDidMount() { this.onR = () => this.measure(); window.addEventListener('resize', this.onR); this.measure(); }
+  componentWillUnmount() { window.removeEventListener('resize', this.onR); }
+  measure() { if (!this.root) return; const r = this.root.getBoundingClientRect(); this.setState({ vw: r.width, vh: r.height }); }
+  L() { return this.state.tab === 'w' ? LW : LE; }
+  center(z) { const s = this.state, L = this.L(); return { x: (s.vw - L.fw * z) / 2, y: (s.vh - L.fh * z) / 2 + 30 }; }
+  clamp(p, z) {
+    const s = this.state, L = this.L(), fw = L.fw * z, fh = L.fh * z, m = 160;
+    const x = fw + 2 * m < s.vw ? (s.vw - fw) / 2 : Math.min(m, Math.max(s.vw - fw - m, p.x));
+    const y = fh + 2 * m < s.vh ? (s.vh - fh) / 2 : Math.min(m, Math.max(s.vh - fh - m, p.y));
+    return { x, y };
+  }
+  pan() { return this.state.pan || this.center(this.state.zoom); }
+  cur(id, i) { const o = this.state.pos[this.state.tab][id]; const h = this.L().home[i]; return o ? { x: o.x, y: o.y } : { x: h.x, y: h.y }; }
+  setPos(id, x, y) { const L = this.L(); x = Math.max(0, Math.min(L.fw - 260, x)); y = Math.max(40, Math.min(L.fh - 400, y)); this.setState((s) => ({ pos: { ...s.pos, [s.tab]: { ...s.pos[s.tab], [id]: { x, y } } } })); }
+  front(id) { this.setState((s) => ({ top: s.top + 1, zs: { ...s.zs, [id]: s.top + 1 } })); }
+  zoomTo(nz) {
+    nz = Math.max(0.4, Math.min(1.2, Math.round(nz * 10) / 10));
+    const s = this.state, z = s.zoom, p = this.pan(), cx = s.vw / 2, cy = s.vh / 2;
+    this.setState({ zoom: nz, pan: this.clamp({ x: cx - (cx - p.x) * nz / z, y: cy - (cy - p.y) * nz / z }, nz) });
+  }
+  handlers(id, i) {
+    return {
+      down: (e) => {
+        if (e.button > 0 || e.target.closest('[data-ctl]')) return;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        const p = this.cur(id, i);
+        this.drag = { id, sx: e.clientX, sy: e.clientY, ox: p.x, oy: p.y };
+        this.front(id); this.setState({ dragId: id });
+      },
+      move: (e) => { const d = this.drag; if (!d || d.id !== id) return; const z = this.state.zoom; this.setPos(id, d.ox + (e.clientX - d.sx) / z, d.oy + (e.clientY - d.sy) / z); },
+      up: () => { if (this.drag && this.drag.id === id) { this.drag = null; this.setState({ dragId: null }); } },
+      key: (e) => {
+        const step = e.shiftKey ? 96 : 24, m = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+        if (!m) return; e.preventDefault(); const p = this.cur(id, i); this.front(id); this.setPos(id, p.x + m[0], p.y + m[1]);
+      },
+      focus: () => {
+        const s = this.state, z = s.zoom, p = this.pan(), c = this.cur(id, i), sx = p.x + c.x * z, sy = p.y + c.y * z;
+        if (sx < 40 || sy < 90 || sx + 260 * z > s.vw - 40 || sy + 400 * z > s.vh - 40) this.setState({ pan: this.clamp({ x: s.vw / 2 - (c.x + 130) * z, y: s.vh / 2 - (c.y + 180) * z }, z) });
+        this.front(id);
+      }
+    };
+  }
+  renderVals() {
+    const s = this.state, L = this.L(), z = s.zoom, p = this.pan(), isW = s.tab === 'w';
+    const list = isW ? W : E;
+    const cards = list.map((w, i) => {
+      const id = w[0], h = L.home[i], c = this.cur(id, i), dragging = s.dragId === id;
+      const dur = (5.2 + rnd(i, 5) * 3).toFixed(2), del = (rnd(i, 6) * 6).toFixed(2);
+      const base = {
+        n: id,
+        slot: 'left:' + c.x + 'px;top:' + c.y + 'px;z-index:' + (s.zs[id] || 0) + ';transition:' + (dragging || s.pos[s.tab][id] && this.drag ? 'none' : 'left .7s cubic-bezier(.2,.8,.2,1),top .7s cubic-bezier(.2,.8,.2,1)'),
+        bob: 'animation-duration:' + dur + 's;animation-delay:-' + del + 's' + (dragging ? ';animation-play-state:paused' : ''),
+        enter: 'animation-delay:' + h.d + 'ms',
+        ...this.handlers(id, i)
+      };
+      const tf = ';transform:rotate(' + (dragging ? 0 : h.r.toFixed(2)) + 'deg) scale(' + (dragging ? 1.05 : 1) + ')' + (dragging ? ';cursor:grabbing' : '');
+      if (!isW) return { ...base, card: CODE_CARD + (dragging ? LIFT : SOFT) + tf, sub: w[1], lines: w[2].map(([t, st]) => ({ t: t || ' ', s: st })) };
+      const f = typeof w[1] === 'string' ? F[w[1]] : w[1];
+      return { ...base, card: f.card + (w[6] || '') + (f.hard ? '' : dragging ? LIFT : SOFT) + tf, labS: f.lab, big: w[2], bigS: w[3], sub: w[4], subS: f.sub + (w[7] || ''), chip: w[5], chipS: f.chip };
+    });
+    const mw = 196, ms = mw / L.fw, mh = Math.round(L.fh * ms);
+    const dots = list.map((w, i) => { const c = this.cur(w[0], i); return 'left:' + (c.x * ms).toFixed(1) + 'px;top:' + (c.y * ms).toFixed(1) + 'px;width:' + (260 * ms).toFixed(1) + 'px;height:' + (360 * ms).toFixed(1) + 'px;background:' + (s.dragId === w[0] ? '#745F44' : '#18140F40'); });
+    const vx = Math.max(0, -p.x / z * ms), vy = Math.max(0, -p.y / z * ms);
+    return {
+      rootCls: 'fl' + (s.calm ? ' calm' : '') + (s.panning ? ' panning' : ''),
+      setRoot: this.setRoot,
+      showW: isW && !s.hidden, showE: !isW && !s.hidden,
+      cards, count: isW ? 'twenty-eight' : 'eight',
+      crumb: isW ? 'widgets' : 'examples',
+      headA: isW ? 'Twenty-eight widgets.' : 'Eight small apps.', headB: isW ? 'Pick one up.' : 'Read one, open one.',
+      tabW: 'tab' + (isW ? ' on' : ''), tabE: 'tab' + (isW ? '' : ' on'),
+      toW: () => { if (!isW) this.setState({ tab: 'w', pan: null, zoom: 1, dragId: null }); },
+      toE: () => { if (isW) this.setState({ tab: 'e', pan: null, zoom: 1, dragId: null }); },
+      fieldS: 'width:' + L.fw + 'px;height:' + L.fh + 'px;transform:translate(' + p.x + 'px,' + p.y + 'px) scale(' + z + ');transition:' + (s.panning ? 'none' : 'transform .35s cubic-bezier(.2,.8,.2,1)'),
+      bgS: 'background-image:radial-gradient(#18140F24 1.2px,transparent 1.7px);background-size:' + 28 * z + 'px ' + 28 * z + 'px;background-position:' + p.x + 'px ' + p.y + 'px',
+      wheel: (e) => { if (e.ctrlKey) { this.zoomTo(z - e.deltaY * 0.01); return; } this.setState({ pan: this.clamp({ x: p.x - e.deltaX, y: p.y - e.deltaY }, z) }); },
+      panDown: (e) => { if (e.button > 0) return; e.currentTarget.setPointerCapture(e.pointerId); this.pd = { sx: e.clientX, sy: e.clientY, ox: p.x, oy: p.y }; this.setState({ panning: true }); },
+      panMove: (e) => { const d = this.pd; if (!d) return; this.setState({ pan: this.clamp({ x: d.ox + e.clientX - d.sx, y: d.oy + e.clientY - d.sy }, z) }); },
+      panUp: () => { this.pd = null; this.setState({ panning: false }); },
+      arrange: () => this.setState((st) => ({ pos: { ...st.pos, [st.tab]: {} }, pan: null, zoom: 1 })),
+      replay: () => { this.setState({ hidden: true }); setTimeout(() => this.setState({ hidden: false }), 60); },
+      toggleCalm: () => this.setState({ calm: !s.calm }),
+      calmCls: 'tool' + (s.calm ? ' on' : ''), calmPressed: s.calm ? 'true' : 'false',
+      zoomIn: () => this.zoomTo(z + 0.1), zoomOut: () => this.zoomTo(z - 0.1), zoomPct: Math.round(z * 100) + '%',
+      mmS: 'width:' + mw + 'px;height:' + mh + 'px',
+      dots,
+      viewS: 'left:' + vx.toFixed(1) + 'px;top:' + vy.toFixed(1) + 'px;width:' + Math.min(mw, s.vw / z * ms).toFixed(1) + 'px;height:' + Math.min(mh, s.vh / z * ms).toFixed(1) + 'px;border:1.5px solid #745F44;border-radius:4px;background:#745F4414',
+      mmDown: (e) => { const r = e.currentTarget.getBoundingClientRect(); const fx = (e.clientX - r.left) / ms, fy = (e.clientY - r.top) / ms; this.setState({ pan: this.clamp({ x: s.vw / 2 - fx * z, y: s.vh / 2 - fy * z }, z) }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ECMact dev overlay, states</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;800&family=Geist+Mono:wght@400;500;600&display=swap">
+<style>
+body{margin:0;background:#0d0b09}
+a{color:#c6ad88}a:hover{color:#efe6d8}
+.mono{font-family:'Geist Mono',monospace}
+.lbl{font:600 11px/1 Geist;letter-spacing:.08em;text-transform:uppercase;color:#a89c8c}
+.fab{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid #2e261d;background:#18140f;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -10px #000}
+.fab:focus-visible,.btn:focus-visible{outline:2px solid #c6ad88;outline-offset:3px}
+.btn{appearance:none;border:1px solid #3A3128;background:transparent;color:#C6AD88;font:500 13px/1 Geist;height:38px;padding:0 16px;border-radius:999px;cursor:pointer}
+.btn.pri{background:#a98f6c;border-color:#a98f6c;color:#1a120a;font-weight:600}
+.spin{animation:sp 1s linear infinite;transform-origin:50% 50%}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</helmet>
+<div style="width:1440px;height:1400px;box-sizing:border-box;padding:56px 64px;background:#0d0b09;color:#efe6d8;font-family:Geist,sans-serif;display:flex;flex-direction:column;gap:48px">
+
+<section style="display:flex;flex-direction:column;gap:20px">
+<h1 style="margin:0;font:700 30px/1.1 Geist;letter-spacing:-.02em">The collapsed indicator</h1>
+<p style="margin:0;max-width:760px;font-size:15px;line-height:1.55;color:#a89c8c">One 44px button in a corner of the dev page. The state shows by shape and a word in its label, never by colour alone. Alt+Shift+E opens the panel; Esc closes it and gives focus back.</p>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px">
+<sc-for list="{{states}}" as="s" hint-placeholder-count="5">
+<div style="border:1px solid #2e261d;border-radius:14px;background:#18140f;padding:20px;display:flex;flex-direction:column;gap:16px;min-height:210px">
+<span class="lbl">{{s.name}}</span>
+<div style="flex:1;display:grid;place-items:center;background:#0d0b09;border-radius:10px;min-height:96px">
+<sc-if value="{{s.isHidden}}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size:12px;color:#a89c8c;border:1px dashed #2e261d;border-radius:8px;padding:8px 10px">nothing drawn</span></sc-if>
+<sc-if value="{{s.isFab}}" hint-placeholder-val="{{ true }}">
+<button class="fab" aria-label="{{s.aria}}" style="{{s.ring}}">
+<svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><g fill="#c6ad88"><rect x="8" y="8" width="12" height="48" rx="6"></rect><rect x="8" y="8" width="32" height="12" rx="6" transform="rotate(-12 14 14)"></rect><rect x="8" y="26" width="26" height="12" rx="6"></rect><rect x="8" y="44" width="32" height="12" rx="6" transform="rotate(12 14 50)"></rect><circle cx="46" cy="8" r="6"></circle><circle cx="46" cy="56" r="6"></circle></g><circle cx="44" cy="32" r="6" fill="none" stroke="#c6ad88" stroke-width="5"></circle></svg>
+<sc-if value="{{s.hasBadge}}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-8px;right:-8px;display:flex;align-items:center;gap:3px;height:20px;padding:0 6px;border-radius:6px;background:#c6ad88;color:#1a120a;font:700 11px/1 'Geist Mono'"><svg width="9" height="9" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l11 20H1z" fill="#1a120a"></path></svg>{{s.badge}}</span></sc-if>
+<sc-if value="{{s.hasHmr}}" hint-placeholder-val="{{ false }}"><span style="position:absolute;bottom:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:#5f9c8f;display:grid;place-items:center"><svg class="spin" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0d0b09" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"></path></svg></span></sc-if>
+</button>
+</sc-if>
+</div>
+<p class="mono" style="margin:0;font-size:12px;line-height:1.5;color:#a89c8c">{{s.note}}</p>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;gap:28px;align-items:center;flex-wrap:wrap">
+<span class="lbl">Corner</span>
+<div style="display:flex;gap:10px"><sc-for list="{{corners}}" as="c" hint-placeholder-count="4"><button class="btn" aria-pressed="{{c.on}}" onClick="{{c.go}}" style="{{c.st}}">{{c.n}}</button></sc-for></div>
+<div style="position:relative;width:220px;height:130px;border:1px solid #2e261d;border-radius:10px;background:#18140f" aria-hidden="true"><div style="{{dot}}"></div></div>
+<p style="margin:0;max-width:420px;font-size:13px;line-height:1.5;color:#a89c8c">Drag the button and it snaps to the nearest corner; the corner is kept in localStorage. Right-click or the panel menu: "Hide until reload".</p>
+</div>
+</section>
+
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;flex:1;min-height:0">
+
+<section style="display:flex;flex-direction:column;gap:16px;min-width:0">
+<h2 style="margin:0;font:700 24px/1.1 Geist;letter-spacing:-.02em">When mount fails</h2>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#a89c8c">Nothing rendered, so the page would be empty. The overlay takes the whole page until the next save.</p>
+<div role="alertdialog" aria-labelledby="mf-t" aria-describedby="mf-d" style="flex:1;border-radius:28px;background:#0d0b09ee;border:1px solid #2e261d;padding:40px 44px;display:flex;flex-direction:column;gap:18px;box-shadow:inset 0 3px 0 #c6ad88">
+<div style="display:flex;align-items:center;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l11 20H1z" fill="#c6ad88"></path><path d="M12 9v6M12 18v.5" stroke="#1a120a" stroke-width="2.4" stroke-linecap="round"></path></svg><span class="lbl" style="color:#c6ad88">The app could not mount</span></div>
+<h3 id="mf-t" class="mono" style="margin:0;font-size:22px;line-height:1.35;font-weight:600">TypeError: Counter is not a function</h3>
+<p id="mf-d" style="margin:0;font-size:15px;color:#a89c8c">in <span class="mono" style="color:#efe6d8">mount(App(), '#app')</span> · <span class="mono">src/main.ts:6:1</span></p>
+<div class="mono" style="background:#18140f;border:1px solid #2e261d;border-radius:20px;overflow:hidden;font-size:13px;line-height:1.75">
+<div style="padding:8px 14px;border-bottom:1px solid #2e261d;color:#a89c8c;font-size:12px">src/app.ts</div>
+<div style="padding:10px 0">
+<div style="padding:0 14px;color:#a89c8c"><span style="display:inline-block;width:32px">10</span>import { Counter } from '@/components/counter';</div>
+<div style="padding:0 14px;color:#a89c8c"><span style="display:inline-block;width:32px">11</span></div>
+<div style="padding:0 14px;background:#c6ad8822;box-shadow:inset 3px 0 0 #c6ad88"><span style="display:inline-block;width:32px">12</span>const panel = div(<span style="text-decoration:underline wavy #c6ad88">Counter()</span>, span('a signal'));</div>
+<div style="padding:0 14px;color:#a89c8c"><span style="display:inline-block;width:32px">13</span></div>
+</div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto"><button class="btn pri">Open in editor</button><button class="btn">Search the docs</button><button class="btn">Copy error</button><button class="btn" style="margin-left:auto">Dismiss (Esc)</button></div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font:700 24px/1.1 Geist;letter-spacing:-.02em">Phone, 360</h2>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#a89c8c">A bottom sheet over the half of the page. Tabs scroll sideways.</p>
+<div style="width:360px;height:640px;border:1px solid #2e261d;border-radius:28px;background:#0d0b09;position:relative;overflow:hidden">
+<div style="padding:28px 22px;display:flex;flex-direction:column;gap:14px;opacity:.55"><div style="font:700 44px/.94 Geist;letter-spacing:-.06em">Your app is running.</div><div style="font-size:14px;color:#a89c8c">Edit <span class="mono">src/app.ts</span> and save.</div><div style="align-self:flex-end;width:170px;height:150px;border-radius:24px;background:#A98F6C;color:#1A120A;transform:rotate(3deg);padding:14px;box-sizing:border-box;font:800 64px/.9 Geist;letter-spacing:-.07em">3</div></div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:380px;background:#18140f;border-top:1px solid #2e261d;border-radius:28px 28px 0 0;display:flex;flex-direction:column;box-shadow:0 -20px 40px -10px #000">
+<div style="display:grid;place-items:center;padding:8px"><span style="width:40px;height:4px;border-radius:2px;background:#3A3128"></span></div>
+<div style="display:flex;gap:6px;padding:2px 14px 12px;overflow:hidden;white-space:nowrap;font:500 12.5px/1 Geist">
+<span style="padding:9px 11px;border-radius:999px;background:#C6AD88;color:#1A120A">Components</span><span style="padding:8px 11px;border-radius:999px;border:1px solid #3A3128;color:#C6AD88">Signals</span><span style="padding:8px 11px;border-radius:999px;border:1px solid #3A3128;color:#C6AD88">Store</span><span style="padding:8px 11px;border-radius:999px;border:1px solid #3A3128;color:#C6AD88">Router</span></div>
+<div style="border-top:1px solid #2e261d"></div>
+<div class="mono" style="padding:10px 14px;font-size:13px;line-height:2.1">
+<div><span style="color:#a89c8c">▾</span> &lt;em-app&gt;</div>
+<div style="padding-left:18px">&lt;em-logo&gt;</div>
+<div style="padding-left:18px;margin:0 -8px;padding-right:8px;border-radius:999px;background:#c6ad882e">&lt;em-counter&gt; <span style="float:right;color:#a89c8c;font-size:11.5px">count 3</span></div>
+<div style="padding-left:18px;color:#c6ad88">&lt;em-todo-list&gt; <span style="float:right;font-size:11.5px">⚠ error</span></div>
+</div>
+<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-top:1px solid #2e261d;font-size:12px;color:#a89c8c"><span class="mono">ecmact 3.x</span><a href="#">Playground ↗</a></div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  state = { corner: 'br' };
+  renderVals() {
+    const s = this.state;
+    const pos = { tl: 'left:10px;top:10px', tr: 'right:10px;top:10px', bl: 'left:10px;bottom:10px', br: 'right:10px;bottom:10px' };
+    return {
+      states: [
+        { name: 'Rest', isFab: true, isHidden: false, aria: 'Open ECMact dev tools', ring: '', hasBadge: false, hasHmr: false, note: 'Quiet: bronze mark, line border.' },
+        { name: 'Errors', isFab: true, isHidden: false, aria: 'Open ECMact dev tools, 2 errors', ring: 'border:2px solid #c6ad88', hasBadge: true, badge: '2', hasHmr: false, note: 'Triangle and count, thicker ring. Label says "2 errors".' },
+        { name: 'Updating', isFab: true, isHidden: false, aria: 'Open ECMact dev tools, updating', ring: '', hasBadge: false, hasHmr: true, note: 'HMR in flight: a turning arrow. Still with reduced motion.' },
+        { name: 'Updated', isFab: true, isHidden: false, aria: 'Open ECMact dev tools, updated 3 modules', ring: 'border:1px solid #5f9c8f', hasBadge: false, hasHmr: false, note: 'A patina ring for 1.5 s, then rest. Polite live region: "Updated".' },
+        { name: 'Hidden', isFab: false, isHidden: true, note: 'Hidden until reload. Alt+Shift+E still opens it.' }
+      ],
+      corners: [['tl', 'Top left'], ['tr', 'Top right'], ['bl', 'Bottom left'], ['br', 'Bottom right']].map(([id, n]) => ({ n, on: s.corner === id ? 'true' : 'false', go: () => this.setState({ corner: id }), st: s.corner === id ? 'border-color:#c6ad88' : '' })),
+      dot: 'position:absolute;width:22px;height:22px;border-radius:6px;background:#c6ad88;transition:all .2s;' + pos[s.corner]
+    };
+  }
+}
+</script>
+</body>
+</html>

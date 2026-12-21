@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ECMact dev overlay over the redrawn starter</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#0D0B09}
+a{color:#C6AD88}a:hover{color:#EFE6D8}
+.dv{--ink:#0D0B09;--panel:#18140F;--panel-2:#211B15;--line:#2E261D;--line-2:#3A3128;--text:#EFE6D8;--muted:#A89C8C;--bronze:#A98F6C;--hot:#C6AD88;--patina:#5F9C8F;--on:#1A120A}
+.dv.light{--ink:#F3F1EE;--panel:#FFFFFF;--panel-2:#EBE7E1;--line:#D9D2C7;--line-2:#D9D2C7;--text:#1C1712;--muted:#62584C;--bronze:#745F44;--hot:#745F44;--patina:#326A60;--on:#FFF8EF}
+.mono{font-family:'Geist Mono',monospace}
+.cap{font:500 11.5px/1 'Geist Mono',monospace;color:var(--muted)}
+.pill{appearance:none;flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--hot);font:500 12.5px/1 Geist;cursor:pointer;white-space:nowrap}
+.pill[aria-selected=true]{background:var(--hot);border-color:var(--hot);color:var(--on)}
+.ib{appearance:none;border:1px solid transparent;background:transparent;color:var(--muted);width:34px;height:34px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.ib:hover,.ib.on{color:var(--text);border-color:var(--line-2)}
+.pill:focus-visible,.ib:focus-visible,.lnk:focus-visible,.seg button:focus-visible,.tr:focus-visible,.fi:focus-visible,.act:focus-visible,.fab:focus-visible{outline:2px solid #C6AD88;outline-offset:3px}
+.tr{display:flex;align-items:center;gap:6px;height:28px;padding-right:10px;border-radius:999px;font:500 12.5px/1 'Geist Mono',monospace;color:var(--text);outline:none;cursor:default}
+.tr:hover{background:var(--panel-2)}
+.tr.sel{background:color-mix(in srgb,var(--hot) 20%,transparent)}
+.k{color:var(--muted)}.v{color:var(--hot)}
+.row{display:grid;align-items:center;gap:10px;min-height:34px;padding:0 16px;border-bottom:1px solid var(--line);font:400 12px/1.3 'Geist Mono',monospace}
+.fi{width:100%;box-sizing:border-box;height:36px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);border-radius:999px;padding:0 12px 0 34px;font:400 12.5px/1 'Geist Mono',monospace}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;padding:2px}
+.seg button{appearance:none;border:0;background:transparent;color:var(--muted);font:500 11.5px/1 Geist;height:26px;padding:0 10px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--hot);color:var(--on)}
+.act{appearance:none;border:1px solid var(--line-2);background:transparent;color:var(--hot);font:500 12.5px/1 Geist;height:34px;padding:0 14px;border-radius:999px;cursor:pointer}
+.act.pri{background:var(--hot);border-color:var(--hot);color:var(--on)}
+.w{position:absolute;border-radius:30px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 56px -24px #00000099,0 10px 20px -10px #00000055}
+.flashA{animation:fa .9s ease-out}.flashB{animation:fb .9s ease-out}
+@keyframes fa{from{background:color-mix(in srgb,var(--hot) 50%,transparent)}to{background:transparent}}
+@keyframes fb{from{background:color-mix(in srgb,var(--hot) 50%,transparent)}to{background:transparent}}
+.pop{animation:pop .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.hl{position:absolute;border:1.5px solid #5F9C8F;background:#5F9C8F1A;pointer-events:none;z-index:3}
+.picking .pk{cursor:crosshair}
+@media (prefers-reduced-motion:reduce){.flashA,.flashB{animation:none;box-shadow:inset 3px 0 0 var(--hot)}.pop{animation:none}}
+</style>
+</helmet>
+<div class="{{rootCls}}" style="position:relative;width:1440px;height:900px;overflow:hidden;background:#0D0B09;color:#EFE6D8;font-family:Geist,sans-serif">
+
+<main aria-label="The redrawn starter, src/app.ts (the app under the overlay)" style="position:absolute;inset:0">
+<div class="pk" onMouseEnter="{{pLogo}}" onClick="{{cLogo}}" style="position:absolute;left:100px;top:64px;display:flex;align-items:center;gap:14px;color:#C6AD88">
+<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><g fill="#C6AD88"><rect x="8" y="8" width="12" height="48" rx="6"></rect><rect x="8" y="8" width="32" height="12" rx="6" transform="rotate(-12 14 14)"></rect><rect x="8" y="26" width="26" height="12" rx="6"></rect><rect x="8" y="44" width="32" height="12" rx="6" transform="rotate(12 14 50)"></rect><circle cx="46" cy="8" r="6"></circle><circle cx="46" cy="56" r="6"></circle></g><circle cx="44" cy="32" r="6" fill="none" stroke="#C6AD88" stroke-width="4"></circle></svg>
+<svg viewBox="-4 10 193 44" role="img" aria-label="ECMact" style="height:19px;width:auto;overflow:visible"><path d="M0 14H20V21H7V28.5H17V35.5H7V43H20V50H0Z M64 50V14H72L83.5 32L95 14H103V50H96V25.5L83.5 43.5L71 25.5V50Z M172 17H179V26H185V33H179V50H172V33H167V26H172Z M126 26H133V50H126Z" fill="currentColor"></path><path d="M55.11 22.68A14.5 14.5 0 1 0 55.11 41.32 M129.5 38A8.5 8.5 0 1 1 112.5 38A8.5 8.5 0 1 1 129.5 38 M157.51 32.53A8.5 8.5 0 1 0 157.51 43.47" fill="none" stroke="currentColor" stroke-width="7"></path></svg>
+</div>
+<div style="position:absolute;left:100px;top:250px;width:620px;display:flex;flex-direction:column;gap:22px">
+<h1 style="margin:0;font:700 84px/.94 Geist;letter-spacing:-.06em;max-width:9ch">Your app is running.</h1>
+<p style="margin:0;max-width:36ch;font-size:18px;line-height:1.55;color:#A89C8C">Edit <code class="mono" style="color:#EFE6D8;background:#211B15;border:1px solid #2E261D;border-radius:8px;padding:2px 8px;font-size:15px">src/app.ts</code> and save to see your changes.</p>
+<nav aria-label="Where to go next" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px"><a href="#" style="display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#C6AD88;color:#1A120A;text-decoration:none;font:500 15px/1 Geist">Documentation ↗</a><a href="#" style="display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #3A3128;text-decoration:none;font:500 15px/1 Geist">Examples ↗</a><a href="#" style="display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #3A3128;text-decoration:none;font:500 15px/1 Geist">Widgets ↗</a><a href="#" style="display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #3A3128;text-decoration:none;font:500 15px/1 Geist">GitHub ↗</a></nav>
+<div class="mono" style="display:flex;gap:8px;font-size:13px;color:#A89C8C"><span style="border:1px dashed #3A3128;border-radius:10px;padding:8px 12px">npm test</span><span style="border:1px dashed #3A3128;border-radius:10px;padding:8px 12px">npm run check</span><span style="border:1px dashed #3A3128;border-radius:10px;padding:8px 12px">npm run build</span></div>
+</div>
+<div class="w" style="left:800px;top:250px;width:300px;height:300px;padding:24px;background:#211B15;color:#A89C8C;border:1px solid #2E261D;transform:rotate(-8deg)">
+<p class="mono" style="margin:0;font-size:12px">src/main.ts</p>
+<div class="mono" style="font-size:11px;line-height:1.75;color:#EFE6D8"><div><span style="color:#C6AD88">import</span> { mount } <span style="color:#C6AD88">from</span> 'ecmact';</div><div><span style="color:#C6AD88">import</span> { App } <span style="color:#C6AD88">from</span> './app';</div><div><span style="color:#C6AD88">import</span> { setup } <span style="color:#C6AD88">from</span> './setup';</div><div>&nbsp;</div><div><span style="color:#C6AD88">setup</span>();</div><div><span style="color:#C6AD88">mount</span>('#app', <span style="color:#C6AD88">App</span>());</div></div>
+<p class="mono" style="margin:0;font-size:12px">mounts the app</p>
+</div>
+<div class="w pk" onMouseEnter="{{pCounter}}" onClick="{{cCounter}}" style="left:1040px;top:200px;width:280px;height:360px;padding:26px;background:#A98F6C;color:#1A120A;transform:rotate(3deg)">
+<p class="mono" style="margin:0;font-size:12px;font-weight:500">src/components/counter.ts</p>
+<div><div style="font:800 128px/.82 Geist;letter-spacing:-.07em">{{count}}</div><p style="margin:12px 0 0;font-size:15px;line-height:1.4;font-weight:500">a signal and one text that follows it</p></div>
+<button onClick="{{inc}}" style="min-height:52px;border:0;border-radius:999px;background:#1A120A;color:#EFE6D8;font:600 17px/1 Geist;cursor:pointer">count is {{count}}</button>
+</div>
+</main>
+
+<sc-if value="{{hlOn}}" hint-placeholder-val="{{ false }}">
+<div class="hl" style="{{hlS}}"><span class="mono" style="position:absolute;left:-1.5px;top:-26px;background:#5F9C8F;color:#0D0B09;font-size:11.5px;font-weight:600;padding:5px 9px;border-radius:999px;white-space:nowrap">{{hlLabel}}</span></div>
+</sc-if>
+
+<sc-if value="{{picking}}" hint-placeholder-val="{{ false }}">
+<div role="status" class="pop" style="position:absolute;left:84px;bottom:28px;display:flex;align-items:center;gap:12px;height:44px;padding:0 8px 0 18px;border-radius:999px;background:#18140F;border:1px solid #3A3128;color:#EFE6D8;font:500 13.5px/1 Geist;box-shadow:0 20px 40px -16px #000;z-index:4">Click an element on the page<span class="mono" style="font-size:11.5px;color:#A89C8C;border:1px solid #3A3128;border-radius:6px;padding:4px 6px">Esc</span><button class="act" onClick="{{togglePick}}">Cancel</button></div>
+</sc-if>
+
+<sc-if value="{{panelOn}}" hint-placeholder-val="{{ true }}">
+<section class="pop" aria-label="ECMact dev tools" style="position:absolute;left:24px;bottom:84px;width:452px;height:596px;display:flex;flex-direction:column;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:28px;box-shadow:0 40px 80px -30px #000000cc,0 12px 24px -12px #00000066;overflow:hidden;z-index:2">
+<header style="display:flex;align-items:center;gap:10px;padding:14px 12px 10px 20px">
+<span class="mono" style="flex:1;font-size:12px;color:var(--muted)">ecmact / dev tools</span>
+<button class="{{pickCls}}" onClick="{{togglePick}}" aria-pressed="{{pickPressed}}" aria-label="Pick an element on the page" title="Pick an element"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l7 17 2.5-7.5L21 11z"></path></svg></button>
+<button class="ib" onClick="{{toggleOpen}}" aria-label="Close dev tools (Esc)" title="Close (Esc)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</header>
+<div role="tablist" aria-label="Dev tools sections" style="display:flex;gap:4px;padding:0 16px 14px;overflow-x:auto">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="6"><button class="pill" role="tab" aria-selected="{{t.sel}}" onClick="{{t.go}}">{{t.n}}<sc-if value="{{t.hasBadge}}" hint-placeholder-val="{{ false }}"><span class="mono" style="{{t.badgeS}}">▲ {{t.badge}}</span></sc-if></button></sc-for>
+</div>
+
+<div role="tabpanel" style="flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;border-top:1px solid var(--line)">
+
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:32px;text-align:center">
+<p style="margin:0;font:700 22px/1.1 Geist;letter-spacing:-.04em">{{emptyTitle}}</p>
+<p style="margin:0;max-width:300px;font-size:13.5px;line-height:1.5;color:var(--muted)">{{emptyText}}</p>
+<code class="mono" style="font-size:12.5px;color:var(--muted);border:1px dashed var(--line-2);padding:8px 12px;border-radius:10px">{{emptyCode}}</code>
+</div>
+</sc-if>
+
+<sc-if value="{{showComp}}" hint-placeholder-val="{{ true }}">
+<div style="padding:12px 16px 6px;position:relative"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" style="position:absolute;left:29px;top:23px" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input class="fi" aria-label="Filter components" placeholder="Filter by tag, prop or signal"></div>
+<div role="tree" aria-label="Mounted components" onKeyDown="{{treeKey}}" style="padding:0 12px 10px">
+<sc-for list="{{nodes}}" as="n" hint-placeholder-count="5"><div class="{{n.cls}}" role="treeitem" aria-level="{{n.level}}" aria-expanded="{{n.exp}}" aria-selected="{{n.sel}}" tabindex="{{n.ti}}" onClick="{{n.pick}}" onMouseEnter="{{n.hover}}" onMouseLeave="{{unhover}}" style="{{n.pad}}"><span style="width:12px;color:var(--muted);font-size:10px">{{n.caret}}</span><span><span class="k">&lt;</span>{{n.tag}}<span class="k">&gt;</span></span><span class="k" style="margin-left:auto;font-size:11px">{{n.meta}}</span></div></sc-for>
+</div>
+<div style="{{selCardS}}">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="mono" style="font-size:12px;font-weight:500">{{selFile}}</span><a class="lnk mono" href="#" style="font-size:11.5px;color:inherit;opacity:.8">open ↗</a></div>
+<sc-if value="{{selHasSig}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:flex-end;gap:16px"><div class="{{flash}}" style="font:800 64px/.82 Geist;letter-spacing:-.07em;border-radius:10px;padding:0 4px;margin:0 -4px">{{count}}</div><div class="mono" style="font-size:12px;line-height:1.7"><div>count <span style="opacity:.7">signal</span></div><div>label = "count is {{count}}"</div></div></div>
+</sc-if>
+<div class="mono" style="font-size:12px;line-height:1.6;opacity:.85">&lt;{{selTag}}&gt; · props: {{selProps}}</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showSig}}" hint-placeholder-val="{{ false }}">
+<div class="row" style="grid-template-columns:1.1fr 1fr .45fr 1.3fr;color:var(--muted)"><span>signal</span><span>value</span><span>×</span><span>read by</span></div>
+<sc-for list="{{signals}}" as="g" hint-placeholder-count="4"><div class="row" style="grid-template-columns:1.1fr 1fr .45fr 1.3fr"><span>{{g.n}}<span class="k" style="font-size:10.5px"> {{g.kind}}</span></span><span class="{{g.flash}}" style="border-radius:6px;padding:3px 5px;margin:0 -5px"><span class="v">{{g.v}}</span></span><span>{{g.c}}</span><span class="k" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{g.deps}}</span></div></sc-for>
+<p style="margin:0;padding:14px 16px;font-size:12.5px;line-height:1.5;color:var(--muted)">Press "count is" on the page: the value flashes where it changed. With reduced motion the row gets a bar instead.</p>
+</sc-if>
+
+<sc-if value="{{showStore}}" hint-placeholder-val="{{ false }}">
+<div style="margin:14px 16px 4px;border:1px solid var(--line);border-radius:20px;padding:14px 16px;font:400 12.5px/1.8 'Geist Mono',monospace;background:var(--panel-2)"><div style="display:flex;justify-content:space-between"><span>prefs <span class="k">createStore</span></span><span class="k" style="font-size:11px">3 keys</span></div>theme<span class="k">:</span> <span class="v">"dark"</span><br>visits<span class="k">:</span> <span class="v">12</span><br><span class="k">▸</span> recent<span class="k">: Array(4)</span></div>
+<p class="cap" style="margin:14px 16px 6px">last changes</p>
+<sc-for list="{{storeLog}}" as="r" hint-placeholder-count="3"><div class="row" style="grid-template-columns:64px 1fr"><span class="k">{{r.t}}</span><span>{{r.a}}</span></div></sc-for>
+<p style="margin:0;padding:14px 16px;font-size:12.5px;color:var(--muted)">Full history and time travel: <a class="lnk" href="#">Redux DevTools ↗</a>, through the store's devtools bridge.</p>
+</sc-if>
+
+<sc-if value="{{showRouter}}" hint-placeholder-val="{{ false }}">
+<div style="padding:16px;display:flex;flex-direction:column;gap:14px;font:400 12.5px/1.5 'Geist Mono',monospace">
+<div><p class="cap" style="margin:0 0 8px">current route · createRouter</p><div style="font:700 30px/1 Geist;letter-spacing:-.04em">/docs/<span class="v">signals</span></div><div class="k" style="margin-top:6px">pattern /docs/:page</div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div style="background:var(--panel-2);border-radius:18px;padding:12px 14px"><p class="cap" style="margin:0 0 6px">params</p>page<span class="k">:</span> <span class="v">"signals"</span></div><div style="background:var(--panel-2);border-radius:18px;padding:12px 14px"><p class="cap" style="margin:0 0 6px">query</p>ref<span class="k">:</span> <span class="v">"readme"</span></div></div>
+<div><p class="cap" style="margin:0 0 6px">history</p><div>14:02:11 <span class="k">push</span> /docs/signals</div><div>14:01:40 <span class="k">push</span> /docs</div><div>14:01:02 <span class="k">load</span> /</div></div>
+</div>
+</sc-if>
+
+<sc-if value="{{showNet}}" hint-placeholder-val="{{ false }}">
+<div class="row" style="grid-template-columns:44px 1fr 78px 52px;color:var(--muted)"><span>method</span><span>url</span><span>status</span><span>time</span></div>
+<sc-for list="{{net}}" as="r" hint-placeholder-count="4"><div class="row" style="grid-template-columns:44px 1fr 78px 52px"><span class="k">{{r.m}}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{r.u}}</span><span style="{{r.sS}}">{{r.s}}</span><span class="k">{{r.t}}</span></div></sc-for>
+<p style="margin:0;padding:14px 16px;font-size:12.5px;line-height:1.5;color:var(--muted)">createHttp and resource requests. A cancel reads <span class="mono">CanceledError</span>, a failed status <span class="mono">HttpError</span>.</p>
+</sc-if>
+
+<sc-if value="{{showErr}}" hint-placeholder-val="{{ false }}">
+<div style="padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="border-radius:22px;background:var(--hot);color:var(--on);padding:16px 18px;display:flex;flex-direction:column;gap:8px"><span class="mono" style="font-size:12px;font-weight:500">▲ src/components/todo-list.ts:24 · 2 times</span><p class="mono" style="margin:0;font-size:13.5px;font-weight:700;line-height:1.4">TypeError: Cannot read properties of undefined (reading 'map')</p><span style="font-size:12.5px">in &lt;em-todo-list&gt;, mounted · 14:02:19</span></div>
+<div class="mono" style="background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:11.5px;line-height:1.75;color:var(--muted)"><div>at render <span style="color:var(--text)">src/components/todo-list.ts:24:18</span></div><div>at mounted src/components/todo-list.ts:41:5</div><div>at connectedCallback ecmact/core/em.ts</div></div>
+<div style="display:flex;gap:8px"><button class="act pri">Open in editor</button><button class="act">Search the docs</button><button class="act" style="margin-left:auto">Clear</button></div>
+<div class="mono" style="font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px">▲ HttpError 500 · POST /api/subscribe · &lt;em-signup&gt;</div>
+</div>
+</sc-if>
+
+</div>
+
+<footer style="display:flex;align-items:center;gap:14px;padding:10px 14px 10px 20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)">
+<span class="mono">ecmact 3.x</span>
+<a class="lnk" href="#">Docs</a>
+<a class="lnk" href="#">Open in playground ↗</a>
+<div class="seg" role="group" aria-label="Panel theme" style="margin-left:auto"><sc-for list="{{themes}}" as="t" hint-placeholder-count="3"><button aria-pressed="{{t.on}}" onClick="{{t.go}}">{{t.n}}</button></sc-for></div>
+</footer>
+</section>
+</sc-if>
+
+<button class="fab" aria-label="ECMact dev tools, 2 errors (Alt+Shift+E)" aria-expanded="{{panelOnStr}}" onClick="{{toggleOpen}}" style="position:absolute;left:24px;bottom:24px;width:44px;height:44px;border-radius:50%;border:2px solid #C6AD88;background:#18140F;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -10px #000;z-index:4"><svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><g fill="#C6AD88"><rect x="8" y="8" width="12" height="48" rx="6"></rect><rect x="8" y="8" width="32" height="12" rx="6" transform="rotate(-12 14 14)"></rect><rect x="8" y="26" width="26" height="12" rx="6"></rect><rect x="8" y="44" width="32" height="12" rx="6" transform="rotate(12 14 50)"></rect><circle cx="46" cy="8" r="6"></circle><circle cx="46" cy="56" r="6"></circle></g><circle cx="44" cy="32" r="6" fill="none" stroke="#C6AD88" stroke-width="5"></circle></svg><span class="mono" style="position:absolute;top:-8px;right:-10px;height:20px;padding:0 7px;border-radius:999px;background:#C6AD88;color:#1A120A;font-size:11px;font-weight:700;line-height:20px">▲2</span></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"empty":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":900}}'>
+const NODES = [
+  { id: 'mount', tag: 'mount #app', p: null, file: 'src/main.ts', props: 'target #app', rect: null, level: 1 },
+  { id: 'app', tag: 'em-app', p: 'mount', file: 'src/app.ts', props: 'none', rect: [90, 54, 1250, 540], level: 2 },
+  { id: 'logo', tag: 'em-logo', p: 'app', file: 'src/components/logo.ts', props: 'none', rect: [96, 60, 230, 52], level: 3 },
+  { id: 'counter', tag: 'em-counter', p: 'app', file: 'src/components/counter.ts', props: 'none', rect: [1028, 192, 306, 382], level: 3, sig: true },
+  { id: 'todo', tag: 'em-todo-list', p: 'app', file: 'src/components/todo-list.ts', props: 'items: undefined', rect: null, level: 3, err: true }
+];
+const CARD = 'margin:auto 12px 12px;border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;';
+class Component extends DCLogic {
+  state = { tab: 'comp', sel: 'counter', hover: null, open: { mount: true, app: true }, count: 3, flips: 0, theme: 'auto', picking: false, panel: true };
+  renderVals() {
+    const s = this.state, empty = this.props.empty ?? false;
+    const visible = NODES.filter((n) => { let q = n.p; while (q) { if (!s.open[q]) return false; q = NODES.find((m) => m.id === q).p; } return true; });
+    const kids = (id) => NODES.some((m) => m.p === id);
+    const flash = s.flips ? (s.flips % 2 ? 'flashA' : 'flashB') : '';
+    const node = NODES.find((n) => n.id === s.sel);
+    const hov = NODES.find((n) => n.id === (s.hover || (s.panel && s.tab === 'comp' ? s.sel : null)));
+    const tabsDef = [['comp', 'Components', ''], ['sig', 'Signals', ''], ['store', 'Store', ''], ['router', 'Router', ''], ['net', 'Network', ''], ['err', 'Errors', '2']];
+    const EMPTY = { comp: ['Nothing mounted yet', 'Components show here once mount() runs.', "mount('#app', App())"], sig: ['No signals yet', 'A signal shows here once a component reads it.', 'const count = signal(0)'], store: ['No stores', 'Create one and it shows up here, with its changes.', "createStore({ theme: 'dark' })"], router: ['No router', 'Add a router to see the route, params and history.', "createRouter({ '/': Home })"], net: ['No requests', 'Requests made with createHttp or resource show here.', "createHttp({ baseURL: '/api' })"], err: ['No errors', 'Errors caught by error, mounted and cleanup show here.', 'all good'] };
+    const e = EMPTY[s.tab];
+    const on = (t) => !empty && s.tab === t;
+    const move = (d) => { const i = visible.findIndex((n) => n.id === s.sel); const n = visible[Math.max(0, Math.min(visible.length - 1, i + d))]; this.setState({ sel: n.id }); };
+    const pickDone = (id) => this.setState({ picking: false, panel: true, sel: id, tab: 'comp', hover: null });
+    return {
+      rootCls: 'dv' + (s.theme === 'light' ? ' light' : '') + (s.picking ? ' picking' : ''),
+      count: s.count, flash,
+      inc: () => this.setState({ count: s.count + 1, flips: s.flips + 1 }),
+      panelOn: s.panel && !s.picking, panelOnStr: s.panel ? 'true' : 'false', picking: s.picking,
+      toggleOpen: () => this.setState({ panel: !s.panel, picking: false }),
+      tabs: tabsDef.map(([id, n, b]) => ({ n, sel: s.tab === id ? 'true' : 'false', go: () => this.setState({ tab: id }), hasBadge: !!b && !empty, badge: b, badgeS: 'font-size:10.5px;font-weight:700' })),
+      empty, emptyTitle: e[0], emptyText: e[1], emptyCode: e[2],
+      showComp: on('comp'), showSig: on('sig'), showStore: on('store'), showRouter: on('router'), showNet: on('net'), showErr: on('err'),
+      nodes: visible.map((n) => ({
+        tag: n.tag, level: n.level, cls: 'tr' + (s.sel === n.id ? ' sel' : ''), sel: s.sel === n.id ? 'true' : 'false', ti: s.sel === n.id ? '0' : '-1',
+        exp: kids(n.id) ? (s.open[n.id] ? 'true' : 'false') : undefined, caret: kids(n.id) ? (s.open[n.id] ? '▾' : '▸') : '',
+        meta: n.err ? '▲ error' : n.sig ? 'count ' + s.count : '', pad: 'padding-left:' + (8 + (n.level - 1) * 16) + 'px' + (n.err ? ';color:var(--hot)' : ''),
+        pick: () => this.setState({ sel: n.id, open: kids(n.id) ? { ...s.open, [n.id]: !s.open[n.id] } : s.open }),
+        hover: () => this.setState({ hover: n.id })
+      })),
+      unhover: () => this.setState({ hover: null }),
+      treeKey: (ev) => {
+        if (ev.key === 'ArrowDown') { ev.preventDefault(); move(1); }
+        if (ev.key === 'ArrowUp') { ev.preventDefault(); move(-1); }
+        if (ev.key === 'ArrowRight' && kids(s.sel)) this.setState({ open: { ...s.open, [s.sel]: true } });
+        if (ev.key === 'ArrowLeft') { if (s.open[s.sel] && kids(s.sel)) this.setState({ open: { ...s.open, [s.sel]: false } }); else if (node.p) this.setState({ sel: node.p }); }
+      },
+      selTag: node.tag, selFile: node.file, selProps: node.props, selHasSig: !!node.sig,
+      selCardS: CARD + (node.sig ? 'background:var(--bronze);color:var(--on)' : 'background:var(--panel-2);color:var(--text);border:1px solid var(--line)'),
+      hlOn: !!(hov && hov.rect), hlS: hov && hov.rect ? 'left:' + hov.rect[0] + 'px;top:' + hov.rect[1] + 'px;width:' + hov.rect[2] + 'px;height:' + hov.rect[3] + 'px;border-radius:' + (hov.id === 'counter' ? '32px' : '14px') : '',
+      hlLabel: hov && hov.rect ? hov.tag + '  ' + hov.rect[2] + '×' + hov.rect[3] : '',
+      signals: [
+        { n: 'count', kind: 'signal', v: s.count, c: s.count, deps: 'label, em-counter', flash },
+        { n: 'label', kind: 'computed', v: '"count is ' + s.count + '"', c: s.count, deps: 'em-counter button', flash },
+        { n: 'theme', kind: 'signal', v: '"dark"', c: 0, deps: 'em-app', flash: '' },
+        { n: 'route', kind: 'router', v: '"/"', c: 1, deps: 'em-app', flash: '' }
+      ],
+      storeLog: [{ t: '14:02:31', a: 'prefs.visits  11 → 12' }, { t: '14:01:05', a: 'prefs.recent  push "/docs"' }, { t: '14:00:58', a: 'prefs.theme  "light" → "dark"' }],
+      net: [
+        { m: 'GET', u: '/api/repo', s: '200', t: '84 ms', sS: 'color:var(--patina)' },
+        { m: 'GET', u: '/api/stars?page=2', s: 'canceled', t: '—', sS: 'color:var(--muted);font-style:italic' },
+        { m: 'POST', u: '/api/subscribe', s: '▲ 500', t: '212 ms', sS: 'color:var(--hot);font-weight:700' },
+        { m: 'GET', u: '/api/changelog?since=3.1', s: '304', t: '19 ms', sS: 'color:var(--patina)' }
+      ],
+      themes: [['auto', 'Auto'], ['dark', 'Dark'], ['light', 'Light']].map(([id, n]) => ({ n, on: s.theme === id ? 'true' : 'false', go: () => this.setState({ theme: id }) })),
+      pickCls: 'ib' + (s.picking ? ' on' : ''), pickPressed: s.picking ? 'true' : 'false',
+      togglePick: () => this.setState({ picking: !s.picking, hover: null }),
+      pLogo: () => { if (s.picking) this.setState({ hover: 'logo' }); },
+      cLogo: () => { if (s.picking) pickDone('logo'); },
+      pCounter: () => { if (s.picking) this.setState({ hover: 'counter' }); },
+      cCounter: () => { if (s.picking) pickDone('counter'); }
+    };
+  }
+}
+</script>
+</body>
+</html>
