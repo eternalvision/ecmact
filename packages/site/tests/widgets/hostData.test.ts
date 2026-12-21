@@ -256,7 +256,10 @@ describe('the data of the host page (B02, B08)', () => {
     const first = vi.fn(
       (_: string, init: RequestInit) =>
         new Promise((_resolve, reject) =>
-          init.signal!.addEventListener('abort', () => reject(new Error('aborted'))),
+          // The old request is rejected late, after the new one has failed.
+          init.signal!.addEventListener('abort', () =>
+            setTimeout(() => reject(new Error('aborted')), 50),
+          ),
         ),
     );
     vi.stubGlobal('fetch', first);
@@ -267,6 +270,7 @@ describe('the data of the host page (B02, B08)', () => {
     src.value = '/two.json';
     near();
     await settle();
+    await vi.advanceTimersByTimeAsync(100);
     expect(data.failure.value).toBe('status');
   });
 
