@@ -285,6 +285,8 @@ The gallery runs the widgets on the page itself, in four fans and two scene sect
 
 Alternatives set aside: A frame per card: twenty-eight documents, and a card cannot lift out of a frame. Importing the widget modules into the app: no font is registered for a module, and the app chunk of every route grows.
 
+Amended by D185 (2026-12-20): the layout is one floating stage in place of "four fans and two scene sections". One script element, no frame and the home page without the script hold.
+
 ## D133 (2026-12-20) The stage of the gallery is paper in both themes
 
 The stage of the gallery is the paper of the study in both themes, drawn with tokens of its own (`--paper` and its inks) that do not change with the theme. The header and the footer follow the theme. Decided by Q5 and judged on a capture of the dark theme in phase 0.
@@ -302,6 +304,8 @@ Alternatives set aside: Keeping the matrix: the study breaks it on purpose (four
 Twenty-two widgets are cards: 260 by 360 CSS pixels by default, holding their layout from 240 to 360 pixels of width and from 360 to 470 of height. The surface, the radius, the padding and the shadow of a card belong to the widget; the tilt, the overlap and the lift belong to the page. The six widgets of the liquid and the editorial family are not cards: they take the width they are given, a liquid widget has no ground of its own, and an editorial widget draws its dark ground unless the page gives it one. The scenes behind them on the gallery (the still orbs, the grain, the display line) belong to the page.
 
 Alternatives set aside: Every widget as a card: glass has nothing to show on a card, and the editorial type needs width. The card drawn by the page: an embedded widget would lose the look the owner approved.
+
+Amended by D185 (2026-12-20): what the page does with a card is the home place, the tilt, the bob, the lift and the drag of a stage, and the six widgets that are not cards stand on tiles of the size of a card in place of the wide scenes.
 
 ## D136 (2026-12-20) No widget shows a control drawn by the browser
 
@@ -338,6 +342,8 @@ Alternatives set aside: The deck pages in Geist and Geist Mono: fewer files, but
 The code deck is five running widgets of the set, each the real element of the gallery script, in a fan of its own at the head of `/examples` (Q2). Under each card the page draws a neutral pill with the Live / Code switch, the same for all five. The Code side is a surface of the page in the size and the place of the card. Its code is cut from the source file of the widget when the site is built, never typed a second time, and is drawn at 12 px or more with the code tokens the site already has (`--code`, `--code-text`, `--tok-*`). Neither the switch nor a source text is in the public script.
 
 Alternatives set aside: A `view` attribute by which every widget shows its own source: the text of the files inside a script limited to 80 kB. The code as the board types it: fifteen lines a card, with helpers that do not exist, drifting at the first change. The Code side on the ground of its card in colours of its own, as the board draws it: five of its pairs are under 4.5:1 (section 2.2), and fifteen colours written by the page break the token rule of the site. New tokens for the deck: the site has code tokens, tested at 4.5:1 in both themes.
+
+Amended by D185 (2026-12-20): the code deck has no fan of its own; its five cards stand on the stage of `/examples`, with the switch under each, beside twelve example cards (D190).
 
 ## D142 (2026-12-20) A widget reports through events and takes no part in a form
 
@@ -380,6 +386,8 @@ Alternatives set aside: Removing the host pages with no page left: a link from o
 The deck pages stay calm, and so does a page that embeds a widget. A card lifts with a transition; nothing on the page moves by itself. The orbs of the liquid scenes do not move at all: they are still, blurred light. The badge of `scroll-badge` turns with the scroll of the page and while the pointer or the focus is on it, and stands still otherwise. Inside any widget, motion that starts by itself ends within five seconds or stops with a control of the widget, and none runs under reduced motion.
 
 Alternatives set aside: The endless drift, spin and glow of the study: the pages are calm by rule (`CONTRIBUTING.md`), `closing.mjs` reports it, and WCAG 2.2.2 asks for a way to stop motion that lasts longer than five seconds. Orbs that drift under the pointer: motion that says nothing, and an exception to the rule that nothing needs. A pause button on the badge: the badge is one link.
+
+Amended by D185 (2026-12-20), for the stage alone: on a stage the entrance, the bob and the floor shadow move by themselves, and "Hold still" stops them. Everything else of this entry holds.
 
 ## D149 (2026-12-20) The fan of the home page shows the five successors of its cards
 
@@ -429,6 +437,8 @@ The page, not the widget, links a widget to its entry in the reference: under ev
 
 Alternatives set aside: The label inside the card as the link: the label belongs to the widget, and an embedded widget would carry a link to this site. A `href` attribute on every widget: twenty-eight attributes for one page. The card itself as a Tab stop: a stop that does nothing.
 
+Amended by D185 (2026-12-20) and D186 (2026-12-21): the page links every widget to its entry once, in the list under the stage, and no longer under each card; a card with no control is reached through the grip of its slot.
+
 ## D157 (2026-12-20) The owner's answers Q1 to Q14 on the widget set
 
 On 19 December 2026 the owner decided and commented in the fifteen steps of section 2.3 of the specification (`docs/plans/2026-12-19-widget-set-spec.md`, where all of them are written with his words); in short: all widgets and code examples get a 2026 look; every widget in its own style on fanned cards; more variety with brutal, hi-tech and organic cards; practical and unique widgets; "все инпуты и другие элементы, они в основном выглядят нативно, но я так не хочу, я вообще хочу отказаться от нативных элементов"; the mark is the signal fan (D130) and the wordmark stays the drawn one ("оставляем пути ECMact"); the code board shows running widgets, not just code; the starter belongs to the epic (D150); a liquid family and an editorial family; "2 не похожих по логике лучше" on the widget page of the starter. On the fourteen questions of version 1.0 of the specification he wrote "согласен со всеми рекомендациями, оставляем пути ECMact": every recommendation is taken, option (a) each. The approval of the specification (version 1.1) on 20 December 2026 made the decisions D131 to D156 his as well; the owner may reverse each. The ids Q1 to Q14 name these answers.
@@ -465,6 +475,8 @@ The options of section 9 of the specification:
 The owner's answer on the plan, "Все сливают сессии": the session merges every story of epic #240 into `main` once CI is green and the review that the story requires (V05) is done with its "Agree" findings fixed (section 2 of the plan), the flip US6.2 included. Recorded as his decision for this epic; the autonomy section of `AGENTS.md` carries the line. Tags and a publish stay his word.
 
 Set aside: waiting for his word before each merge, as the redesign did.
+
+Amended by D189 (2026-12-21): one exception, the story that builds the stage (US1.4) is merged only after the owner's look at its first capture and recording.
 
 ## D160 (2026-12-20) Q16, the overlap: the limit of the site script is checked in US6.2
 
@@ -628,4 +640,45 @@ Set aside: `role="slider"` on a drawn element, which the first version of US1.2 
 ## D184 (2026-12-21) AC-07 of US1.2 stands on the accessibility tree; the speech pass moves to US9.1
 
 The owner's answer: "Принять, речь в US9.1". The tree that the three engines build (name, role, state, value, live text) was read for all twelve patterns by `build/a11y.mjs` and kept in `measure/a11y.json`; no real screen reader was used. The pass with VoiceOver, NVDA and TalkBack, and the reading order, move to US9.1 and cover the twelve patterns. The plan carries the matching change in its next version.
-||||||| 5e18d5f
+
+## D185 (2026-12-20) The deck pages show their cards on one floating stage each, and the fans go
+
+The owner's words: "меняем на сцену". `/widgets` shows all twenty-eight widgets on one stage and `/examples` shows its cards on one stage: full size, on a field larger than the window that is dragged by its paper, with an entrance, a bob and cards that can be picked up; on a phone the cards stand in one column and the page scrolls. The prototype he accepted, `Float.dc.html` and `FloatPhone.dc.html` in `docs/sessions/19122026-WidgetSet/canvas/`, binds the look and the behaviour of the stage, as the four boards bind the cards. The card shell of US1.1 stays; `ui/fan.ts` and the fan rules of `deck.css` are replaced. It amends D132, D135, D141, D148 and D156. Version 1.2 of the specification and of the plan carries it (sections 2.3 and 2.5 of the specification; US1.4 of the plan).
+
+Set aside: the fans by section of version 1.1, as built in US1.1; the cards shrunk until all fit one screen; a heap of overlapping cards; a stage beside the fans.
+
+## D186 (2026-12-21) Nothing stands under a card on a stage; the grip is inside the card
+
+The owner's answer to Q29: "Убрать подпись под карточкой". On a stage, and in the column, a slot is the floor shadow, the card or the tile, and the grip; the page draws no name of the tag under a card. The grip stands inside the card, in its top right corner, where the prototype has it (Q26). The name of a widget is read on the card and is a link once, in the list under the stage. The cell of the prototype, 390 by 480 px, and its fields stay. It amends D156. He answered on a count of six overlapping pairs that came from a row of 80 px which the draft had put under every card, not from the prototype as drawn; shown the corrected count the same day (Q32: with the name as the prototype draws it nothing overlaps, computed), he kept the answer: "Оставить без подписи".
+
+Set aside: a cell of 520 px in height for every card; a smaller nudge; corrections pair by pair; the name under every card as the prototype draws it, which the specification recommended under Q32; the name in the column only.
+
+## D187 (2026-12-21) Control with the wheel and a pinch stay with the browser
+
+The owner's answer to Q24: "Браузеру, зум кнопками". On a stage the wheel pans the field to its limit and from there scrolls the page; the field is zoomed by the buttons − and + of the toolbar and by nothing else, and the stage does not cancel a wheel event with Control held.
+
+Set aside: Control with the wheel zooming the field, as the prototype has it; the wheel always scrolling the page.
+
+## D188 (2026-12-21) One pause for the site, and no entrance while it is on
+
+The owner's answer to Q22: "Общая пауза, без появления". "Hold still" of a stage and the pause of the home page are one setting, the key `ecmact-site-motion` of `lib/motion.ts`. A stage that opens while the pause is on shows its cards at their home places with no entrance, and "Replay" runs it. A press of "Hold still" on a deck page leaves the home page paused, and the pause of the home page stills a stage; no file of the home page changes for it.
+
+Set aside: a setting of its own for the stages; no memory of the choice; an entrance in spite of the pause.
+
+## D189 (2026-12-21) The story of the stage is merged only after the owner's look
+
+The owner's answer: "Ждать моего взгляда". The pull request of US1.4, the story that builds the stage, waits until he has seen its first capture and its recording beside the prototype and has said yes (V08 of the specification). It is an exception to D159 and amends it; every other story of the epic is merged as D159 has it.
+
+Set aside: no exception.
+
+## D190 (2026-12-21) Ten questions of the stage are answered by recommendation
+
+Taken by the recommendation of the specification, so that the owner can reverse each; he did not choose these himself. Q18: the stage of `/examples` holds seventeen slots, the five cards of the code deck and a card for each of the twelve examples that opens its frame. Q19: each of the six widgets that are not cards stands on a tile of 260 by 360 px; a wider tile for a single widget only on his word after its first capture. Q20: the list under the stage is an index of names and sentences, and no second widget runs. Q21: a stage mounts all its widgets, measured in US1.4 and at the flip; mounting on approach only if a trace breaks P04, with the trace before him. Q22, the places: nothing is remembered beyond the open page. Q23: the column begins under 760 px and on every device with a coarse main pointer. Q25: the minimap as the prototype draws it, for the pointer only. Q27: the hero panels take the copy of the prototype, and the six sections head the six groups of the list. Q28: the fan of the home page stays a fan. Q30: a stage is at least 480 px high, with its panels kept in the part that the window shows. Q31: the pages at the old host addresses are built as D147 has it, on the host of the day. The numbers 760 and 480 are not measured; US1.4 confirms or moves them.
+
+Set aside: for each question, the other options of section 2.4 of the specification; section 8 of the plan says which stories change if an answer is reversed.
+
+## D191 (2026-12-21) What follows from D186, settled by the session
+
+Five things that "nothing under a card" left open; the owner may reverse each, and each is marked on the first capture of the stage. The page draws the grip as an element of the slot over the top right corner of the card or the tile, in front of the widget; nothing is put into a shadow root and `card.ts` is not changed; the grip takes `--paper-ink` or `--paper` by the background of the widget in the registry and reaches 3:1 against it. The grip corner, the top right 44 by 44 px of a card or a tile, holds no text and no control of a widget in the gallery, and every widget is checked for it. On a tile the page writes the tag in the top row. In the column no name stands under a card either. The Live / Code switch of the code deck stays under its five cards, 20 px under.
+
+Set aside: a ground of its own under the grip; a property of the shell that makes room for it; a tab above the card; the name kept in the column; the switch inside the card.
