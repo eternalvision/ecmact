@@ -26,12 +26,13 @@ describe('bridgeScript', () => {
     expect(script).not.toMatch(/<\/script/i);
   });
 
-  it('takes in what the source imports', async () => {
+  it('takes in what the source imports by an alias', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'ecmact-bridge-'));
     writeFileSync(join(dir, 'mark.ts'), "export const mark = 'from another module';");
+    writeFileSync(join(dir, 'tsconfig.json'), '{"compilerOptions":{"paths":{"@x/*":["./*"]}}}');
     writeFileSync(
       join(dir, 'bridge.ts'),
-      "import { mark } from './mark.ts';\nexport const installBridge = (win: any) => { win.mark = mark; };",
+      "import { mark } from '@x/mark';\nexport const installBridge = (win: any) => { win.mark = mark; };",
     );
     const window: { mark?: string } = {};
 

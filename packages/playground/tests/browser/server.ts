@@ -47,11 +47,12 @@ export const serveAssets = (dir: string): Promise<() => Promise<void>> => {
     .filter((file) => file !== '_headers');
 
   const server = createServer((request, response) => {
-    const path = new URL(request.url ?? '/', playOrigin).pathname;
+    const { pathname: path, search } = new URL(request.url ?? '/', playOrigin);
     const answer = resolveAsset(path, files);
     const headers = headersOf(rules, path);
     if (answer.status === 307) {
-      response.writeHead(307, { ...headers, location: answer.location }).end();
+      // Cloudflare keeps the query on its redirect.
+      response.writeHead(307, { ...headers, location: `${answer.location}${search}` }).end();
       return;
     }
     if (answer.status === 404) {

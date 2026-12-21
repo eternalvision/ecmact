@@ -47,6 +47,8 @@ export const bridgeScript = async (source: string, target: string[]): Promise<st
     envDir: false,
     publicDir: false,
     logLevel: 'silent',
+    // the aliases of the project, for what the bridge may import later
+    resolve: { tsconfigPaths: true },
     plugins: [entryPlugin(source)],
     build: {
       write: false,

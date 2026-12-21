@@ -80,30 +80,6 @@ const marking = {
   js: "document.title = 'marker'; parent.postMessage('marker', '*');",
 };
 
-describe('the preview runs nothing for a stranger (AC-02)', () => {
-  it.each(['/preview', '/preview.html'])('at the top level of %s', async (path) => {
-    const { page, errors } = await openPage(browser, `${playOrigin}${path}?run=1`);
-
-    // at the top level the page is its own parent
-    await page.evaluate((message) => window.postMessage(message, '*'), marking);
-    await page.waitForTimeout(1000);
-
-    expect(await page.title()).toBe('ECMact preview');
-    expect(errors).toEqual([]);
-    await page.close();
-  });
-
-  it('in a frame of another origin that posts a run', async () => {
-    const page = await browser.newPage();
-
-    await page.goto(`${otherOrigin}/frame`);
-    await page.waitForTimeout(1500);
-
-    expect(await page.evaluate('received')).toEqual([]);
-    await page.close();
-  });
-});
-
 /** A message of the frame as the shell receives it. */
 interface Posted {
   /** The kind of the message. */
@@ -128,11 +104,15 @@ const frameRun = (page: Page, js: string): Promise<void> =>
     Object.assign(window, { received });
     const frame = document.createElement('iframe');
     frame.setAttribute('sandbox', 'allow-scripts allow-forms');
+    let sent = false;
     addEventListener('message', (event) => {
       if (event.source !== frame.contentWindow) return;
       received.push(event.data);
-      if ((event.data as { type: string }).type === 'ready')
+      // the bridge takes one run a document; the shell sends one a frame (D199)
+      if (!sent && (event.data as { type?: string }).type === 'ready') {
+        sent = true;
         frame.contentWindow?.postMessage({ type: 'run', run: '1', js: code }, '*');
+      }
     });
     frame.src = '/preview?run=1';
     document.body.append(frame);
@@ -198,6 +178,22 @@ describe('the bridge in the frame of the shell (H06, H07, P04)', () => {
     await page.close();
   });
 
+  it('does not run a run again that reloads its frame', async () => {
+    const { page } = await openPage(browser, `${playOrigin}/`);
+
+    await frameRun(page, "console.log('ran'); location.href = '/preview?run=1';");
+
+    // the reloaded page says that it is ready, and is sent nothing
+    await expect.poll(async () => (await posted(page)).length).toBe(3);
+    await page.waitForTimeout(500);
+    expect((await posted(page)).map((message) => message.type)).toEqual([
+      'ready',
+      'console',
+      'ready',
+    ]);
+    await page.close();
+  });
+
   it('says that the runtime is missing and runs nothing (P11)', async () => {
     const { page } = await openPage(browser, `${playOrigin}/`);
     await page.route('**/runtime/*/index.js', (route) =>
@@ -211,6 +207,43 @@ describe('the bridge in the frame of the shell (H06, H07, P04)', () => {
       'ready',
       'runtime-missing',
     ]);
+    await page.close();
+  });
+});
+
+/**
+ * Waits until a frame of the shell has run the same module, so that a stranger has had the time a run takes and a
+ * silence of its own page means a refusal and not a slow load.
+ */
+const controlRun = async (): Promise<void> => {
+  const { page } = await openPage(browser, `${playOrigin}/`);
+  await frameRun(page, marking.js);
+  await expect.poll(async () => await posted(page)).toContain('marker');
+  await page.close();
+};
+
+describe('the preview runs nothing for a stranger (AC-02)', () => {
+  it.each(['/preview', '/preview.html'])('at the top level of %s', async (path) => {
+    const { page, errors } = await openPage(browser, `${playOrigin}${path}?run=1`);
+
+    // the run id is there, so what refuses the message is that the page is not framed
+    expect(new URL(page.url()).search).toBe('?run=1');
+    // at the top level the page is its own parent
+    await page.evaluate((message) => window.postMessage(message, '*'), marking);
+    await controlRun();
+
+    expect(await page.title()).toBe('ECMact preview');
+    expect(errors).toEqual([]);
+    await page.close();
+  });
+
+  it('in a frame of another origin that posts a run', async () => {
+    const page = await browser.newPage();
+
+    await page.goto(`${otherOrigin}/frame`);
+    await controlRun();
+
+    expect(await page.evaluate('received')).toEqual([]);
     await page.close();
   });
 });
