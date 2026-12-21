@@ -27,7 +27,7 @@ import { collectText, hideText, showText } from './pageTools.mjs';
  * just outside the box is the measure, against 3:1. Not measured: the fill of a control that has no border (a
  * switch track, a filled button), which a story that draws such a control adds when it needs it.
  *
- *   node docs/sessions/19122026-WidgetSet/build/contrast.mjs [--target session|site|planted|controls] [--engines chromium,firefox]
+ *   node docs/sessions/19122026-WidgetSet/build/contrast.mjs [--target session|site|planted|controls|stage] [--engines chromium,firefox]
  *
  * `controls` shows the page of the twelve control patterns (US1.2) at 360 and 240 pixels, `session` shows the widgets of today from their source with their fonts, `site` reads pages of the built site
  * (run `npm run build --workspace packages/site` first), `planted` reads `fixtures/planted.html`, which holds a pair
@@ -161,6 +161,111 @@ const run = async (origin, paths, browser) => {
   out.leaks = log.requests.filter((r) => !r.local && r.outcome === 'refused').map((r) => r.url);
   return out;
 };
+
+/**
+ * The stage of US1.4: the grip as drawn over the darkest and the lightest card and over both tiles, and the text of
+ * the four panels over each of the two grounds. A panel over a card shows the card blurred, and a blur of one
+ * colour is that colour, so the ground of the stage itself is painted in the colour for the panels.
+ */
+const stage = async () => {
+  const { buildDeck, deckPage } = await import('./deckPage.mjs');
+  const local = await serveBuilt(await buildDeck(), [{ path: '/stage.html', html: deckPage() }]);
+  try {
+    const engines = await eachEngine(async (name, browser) => {
+      const context = await browser.newContext({
+        viewport: { width: 1440, height: 900 },
+        reducedMotion: 'reduce',
+      });
+      const page = await context.newPage();
+      await page.goto(`${local.origin}${base}/stage.html?n=8&grounds=1&tiles=1`);
+      await page.evaluate(() => document.fonts.ready);
+      const results = [];
+      const grips = await page.evaluate(() =>
+        [...document.querySelectorAll('.deck-slot')].map((slot, index) => {
+          const grip = slot.querySelector('.deck-grip');
+          const style = getComputedStyle(grip);
+          return {
+            index,
+            tag: slot.querySelector('[data-tag]').localName,
+            tile: slot.querySelector('.deck-tile')?.className.split(' ')[1],
+            color: style.color.match(/[\d.]+/g).map(Number),
+            opacity: Number(style.opacity),
+          };
+        }),
+      );
+      for (const grip of grips.filter((g) => g.tag.startsWith('fx-') || g.tile)) {
+        const el = page.locator('.deck-grip').nth(grip.index);
+        // the focus pans the stage to the card, so that nothing lies over it.
+        await el.focus();
+        await el.evaluate((node) => node.blur());
+        await el.evaluate((node) => (node.style.visibility = 'hidden'));
+        const box = await page
+          .locator('.deck-slot')
+          .nth(grip.index)
+          .locator('.deck-grip')
+          .boundingBox();
+        const shot = PNG.sync.read(
+          await page.screenshot({ clip: { x: box.x + 12, y: box.y + 12, width: 20, height: 20 } }),
+        );
+        await el.evaluate((node) => (node.style.visibility = ''));
+        const ratios = [];
+        for (let i = 0; i < shot.data.length; i += 4) {
+          const ground = [shot.data[i], shot.data[i + 1], shot.data[i + 2]];
+          ratios.push(
+            ratio(
+              [0, 1, 2].map((c) => grip.color[c] * grip.opacity + ground[c] * (1 - grip.opacity)),
+              ground,
+            ),
+          );
+        }
+        results.push({
+          kind: 'grip',
+          widget: grip.tile ?? grip.tag,
+          element: 'button.deck-grip',
+          ratio: Math.round(lowPercentile(ratios) * 100) / 100,
+          limit: 3,
+          opacity: grip.opacity,
+        });
+      }
+      for (const [tag, color] of Object.entries({ 'fx-dark': '#05080a', 'fx-light': '#ffffff' })) {
+        const style = await page.addStyleTag({
+          content: `.deck-stage{background:${color}!important}.deck-field{visibility:hidden}`,
+        });
+        // the text of the panels; the hair line round a panel names no control.
+        const all = await measure(page);
+        const text = (list) => list.filter((item) => item.kind === 'text');
+        const found = { failing: text(all.failing), worst: text(all.worst) };
+        results.push(
+          ...found.failing.map((item) => ({ ...item, widget: `panels over ${tag}` })),
+          ...found.worst.slice(0, 3).map((item) => ({ ...item, widget: `panels over ${tag}` })),
+        );
+        await style.evaluate((node) => node.remove());
+      }
+      await context.close();
+      return { results, failing: results.filter((r) => r.ratio < r.limit) };
+    }, only);
+    const failing = Object.entries(engines).flatMap(([e, r]) =>
+      r.failing.map((f) => `${e} / ${f.widget} / ${f.element}: ${f.ratio} under ${f.limit}`),
+    );
+    const record = {
+      ...(await stamp('contrast')),
+      target: 'stage',
+      limits: 'text 4.5:1 (3:1 large), grip 3:1',
+      engines,
+    };
+    console.log(await writeRecord('contrast-stage', record));
+    console.log(`contrast of the stage: ${failing.length} under the limit`);
+    failing.forEach((f) => console.log(`  ${f}`));
+    process.exitCode = failing.length ? 1 : 0;
+  } finally {
+    local.close();
+  }
+};
+
+if (target === 'stage') {
+  await stage();
+  process.exit();
+}
 
 let server;
 let paths;

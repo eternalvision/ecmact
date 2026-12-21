@@ -1,680 +1,1450 @@
-import { mkdir } from 'node:fs/promises';
-import { args, base, eachEngine, serveBuilt, session, stamp, writeRecord } from './lib.mjs';
-import { buildDeck, deckPage, sixTags, withControl } from './deckPage.mjs';
+import { mkdir, readFile, rename, rm } from 'node:fs/promises';
+import {
+  args,
+  base,
+  eachEngine,
+  gz,
+  require,
+  serveBuilt,
+  session,
+  buildEntry,
+  stamp,
+  writeRecord,
+} from './lib.mjs';
+import { buildDeck, deckPage } from './deckPage.mjs';
 import { engineNames } from './lists.mjs';
 
 /*
- * The deck pages (US1.1): a fan of six and a fan of five, on the real stylesheets and the real shell of a card,
- * at the widths of G03 in the three engines. It measures the box of every card against the stage and against its
- * neighbours (AC-02), the overlap and its two thresholds, the Tab walk with the lifted slot and the focus mark
- * (AC-01), the sideways scroll of the page and of the row (AC-05), the targets of the name links (AC-06), a card
- * that a neighbour covers (AC-06), reduced motion (M03), the box of an element that is not defined (AC-07) and the
- * stage in both themes (G08). Captures of the first fan go to `captures/us1.1/` for the owner.
+ * The stage (US1.4, PL30), on the real `ui/stage.ts` and `deck.css`: the layout of 28 and of 17 slots, the pan, the
+ * wheel and the zoom, the pick up of a card by mouse and touch, the Tab walk, the column, the states that stop the
+ * bob, reduced motion, the sizes of the window, a slot whose element comes late, the chip, the cost of the stage and
+ * of the column (Chromium, processor slowed four times), and the captures and the recording for the owner (V08).
  *
- *   node docs/sessions/19122026-WidgetSet/build/deck.mjs [--engines chromium,firefox,webkit] [--no-captures]
+ *   node docs/sessions/19122026-WidgetSet/build/deck.mjs [--engines chromium,firefox,webkit] [--only layout,walk]
+ *   [--no-captures]
  *
- * Run from the repository root, on Node 22. The record goes to `measure/deck.json`.
+ * Run from the repository root, on Node 22. The record goes to `measure/stage.json`.
  */
 const options = args();
-const only = typeof options.engines === 'string' ? options.engines.split(',') : engineNames;
-const widths = [2560, 1440, 1400, 1399, 1280, 1024, 1000, 999, 820, 760, 640, 360, 320];
-const heightFor = 900;
-const captureFolder = `${session}/captures/us1.1`;
+const engines = typeof options.engines === 'string' ? options.engines.split(',') : engineNames;
+const wanted = typeof options.only === 'string' ? options.only.split(',') : null;
+const captureFolder = `${session}/captures/us1.4`;
 
-/** The query of a fan of `n` cards. */
-const query = (n, extra = '') => `?tags=${sixTags.slice(0, n).join(',')}${extra}`;
+const built = await buildDeck();
+const server = await serveBuilt(built, [{ path: '/stage.html', html: deckPage() }]);
+const url = (query = '') => `${server.origin}${base}/stage.html${query}`;
 
-/** Measures a loaded fan: the boxes of the cards and of the slots, the overflow of the page and of the row. */
-const measure = () => {
-  const stage = document.querySelector('.deck-stage').getBoundingClientRect();
-  const fan = document.querySelector('.deck-fan');
-  const slots = [...document.querySelectorAll('.deck-slot')];
-  const cards = slots.map((slot) => slot.querySelector('.deck-card'));
-  const tilt = (el) => {
-    const m = new window.DOMMatrix(getComputedStyle(el).transform);
-    return (Math.atan2(m.b, m.a) * 180) / Math.PI;
-  };
-  const boxes = cards.map((el) => {
-    const r = el.getBoundingClientRect();
-    return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, tilt: tilt(el) };
-  });
-  const slotBoxes = slots.map((el) => el.getBoundingClientRect());
-  const row = getComputedStyle(fan).overflowX === 'auto';
-  // The share of each card that shows: samples on the line through its centre, along the chord of the tilted card,
-  // that hit this slot and not a neighbour.
-  const shown = cards.map((el, index) => {
-    const r = el.getBoundingClientRect();
-    const half = 130 / Math.cos((boxes[index].tilt * Math.PI) / 180);
-    const cx = (r.left + r.right) / 2;
-    const cy = (r.top + r.bottom) / 2;
-    let own = 0;
-    let all = 0;
-    for (let x = cx - half + 1; x < cx + half - 1; x += 2) {
-      all++;
-      if (document.elementFromPoint(x, cy)?.closest('.deck-slot') === slots[index]) own++;
-    }
-    return own / all;
-  });
-  return {
-    stage: { left: stage.left, right: stage.right },
-    row,
-    boxes,
-    slotLefts: slotBoxes.map((b) => b.left),
-    overlap: slotBoxes.length > 1 ? 260 - (slotBoxes[1].left - slotBoxes[0].left) : null,
-    shown,
-    page: { scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth },
-    fan: { scrollWidth: fan.scrollWidth, clientWidth: fan.clientWidth },
-  };
+/** Opens a stage page in a fresh context. */
+const open = async (browser, { width = 1440, height = 900, query = '', context = {} } = {}) => {
+  const ctx = await browser.newContext({ viewport: { width, height }, ...context });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(String(error)));
+  await page.route('**/*', (route) =>
+    new URL(route.request().url()).hostname === 'localhost' ? route.continue() : route.abort(),
+  );
+  await page.goto(url(query));
+  await page.evaluate(() => document.fonts.ready);
+  return { ctx, page, errors };
 };
 
-/** Judges a measurement against the rule of G03; returns the problems. */
-const judge = (m, n, width) => {
-  const problems = [];
-  const { stage, boxes, shown } = m;
-  if (m.page.scrollWidth > m.page.innerWidth)
-    problems.push(`the page scrolls sideways: ${m.page.scrollWidth} > ${m.page.innerWidth}`);
-  if (width >= 1000 && m.row) problems.push('a row at 1000 pixels or more');
-  if (width < 1000 && !m.row) problems.push('a fan under 1000 pixels');
-  if (!m.row) {
-    boxes.forEach((b, i) => {
-      if (b.left < stage.left - 0.5)
-        problems.push(`card ${i + 1} cut on the left by ${(stage.left - b.left).toFixed(1)}`);
-      if (b.right > stage.right + 0.5)
-        problems.push(`card ${i + 1} cut on the right by ${(b.right - stage.right).toFixed(1)}`);
-      if (shown[i] < 0.5)
-        problems.push(`card ${i + 1} shows ${(shown[i] * 100).toFixed(0)}% of its width`);
-    });
-    // Symmetry: the margin of card i on the left is the margin of card n-1-i on the right.
-    boxes.forEach((b, i) => {
-      const mirror = boxes[n - 1 - i];
-      const a = b.left - stage.left;
-      const c = stage.right - mirror.right;
-      if (Math.abs(a - c) > 1)
-        problems.push(
-          `the fan of ${n} is not symmetric at card ${i + 1}: ${a.toFixed(1)} against ${c.toFixed(1)}`,
-        );
-    });
-    if (width >= 1400 && Math.abs(m.overlap - 48) > 0.5)
-      problems.push(`overlap ${m.overlap} at ${width}, not 48`);
-    if (m.overlap > 130.5) problems.push(`overlap ${m.overlap} passes half a card`);
-    if (m.overlap < 47.5) problems.push(`overlap ${m.overlap} under 48`);
-  } else {
-    if (m.fan.scrollWidth <= m.fan.clientWidth) problems.push('the row does not scroll');
-    if (boxes.some((b) => Math.abs(b.tilt) > 0.01)) problems.push('a card is tilted in the row');
-  }
-  return problems;
+/** Waits for the entrance to end. */
+const settle = (page) => page.waitForTimeout(3100);
+
+/** Makes a page answer that its main pointer is not coarse. */
+const fine = () => {
+  const real = window.matchMedia.bind(window);
+  window.matchMedia = (query) =>
+    query === '(pointer: coarse)'
+      ? { matches: false, addEventListener() {}, removeEventListener() {} }
+      : real(query);
 };
 
-/** Runs the Tab walk and reports each stop: what has the focus, whether its slot is lifted, whether a mark shows. */
-const tabWalk = async (page, n, key = 'Tab') => {
-  const stops = [];
-  await page.evaluate(() => document.activeElement?.blur());
-  await page.keyboard.press(key);
-  for (let guard = 0; guard < 40; guard++) {
-    await page.waitForTimeout(380);
-    const stop = await page.evaluate(() => {
-      let el = document.activeElement;
-      while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
-      if (!el || el === document.body) return null;
-      const slot =
-        el.getRootNode() instanceof window.ShadowRoot
-          ? el.getRootNode().host.closest('.deck-slot')
-          : el.closest('.deck-slot');
-      if (el.classList?.contains('deck-fan')) {
-        const o = getComputedStyle(el);
-        return {
-          scroller: true,
-          mark: o.outlineStyle !== 'none' && parseFloat(o.outlineWidth) >= 2,
-        };
-      }
-      if (!slot) return { outside: true };
-      const card = slot.querySelector('.deck-card');
-      const widget = card.firstElementChild;
-      const m = new window.DOMMatrix(getComputedStyle(card).transform).multiply(
-        new window.DOMMatrix(getComputedStyle(widget).transform),
+/** The least gap between two boxes of the slots as the browser draws them; a negative gap is an overlap. */
+const gapOf = (boxes) => {
+  let least = Infinity;
+  let pair = null;
+  boxes.forEach((a, i) =>
+    boxes.slice(i + 1).forEach((b, j) => {
+      const gap = Math.max(
+        Math.max(a.l, b.l) - Math.min(a.r, b.r),
+        Math.max(a.t, b.t) - Math.min(a.b, b.b),
       );
-      const fanBox = slot.closest('.deck-fan').getBoundingClientRect();
-      const cardBox = widget.getBoundingClientRect();
-      const css = getComputedStyle(el);
-      const rect = el.getBoundingClientRect();
-      const stage = document.querySelector('.deck-stage').getBoundingClientRect();
-      return {
-        kind: el.localName,
-        text: el.textContent.trim().slice(0, 24),
-        index: [...document.querySelectorAll('.deck-slot')].indexOf(slot),
-        upright: Math.abs(Math.atan2(m.b, m.a)) < 1e-6,
-        lifted: m.f < 0,
-        z: getComputedStyle(slot).zIndex,
-        mark: css.outlineStyle !== 'none' && parseFloat(css.outlineWidth) >= 2,
-        inView: rect.left >= stage.left - 1 && rect.right <= stage.right + 1,
-        slotInRow:
-          getComputedStyle(slot.closest('.deck-fan')).overflowX !== 'auto' ||
-          (cardBox.left >= fanBox.left - 1 && cardBox.right <= fanBox.right + 1),
-        rect: [Math.round(rect.left), Math.round(rect.right), Math.round(stage.right)],
-      };
-    });
-    if (!stop || stop.outside) break;
-    if (!stop.scroller) stops.push(stop);
-    else if (!stop.mark)
-      stops.push({
-        kind: 'scroller',
-        mark: false,
-        lifted: true,
-        upright: true,
-        z: '1',
-        inView: true,
-        slotInRow: true,
-      });
-    await page.keyboard.press(key);
-  }
-  return stops;
+      if (gap < least) [least, pair] = [gap, [i, i + 1 + j]];
+    }),
+  );
+  return { least: Math.round(least * 10) / 10, pair };
 };
 
-/** Judges a Tab walk: the controls of a card, then its name link, in the order of the page; the card is no stop. */
-const judgeWalk = (stops, n) => {
-  const problems = [];
-  const expected = [];
-  sixTags.slice(0, n).forEach((tag) => {
-    if (withControl.includes(tag)) expected.push('button');
-    expected.push('a');
+/** The boxes of the slots: the card and the switch under it. */
+const slotBoxes = () =>
+  [...document.querySelectorAll('.deck-slot')].map((slot) => {
+    const parts = [slot.querySelector('.deck-card, .deck-tile'), slot.querySelector('.deck-switch')]
+      .filter(Boolean)
+      .map((el) => el.getBoundingClientRect());
+    return {
+      l: Math.min(...parts.map((r) => r.left)),
+      t: Math.min(...parts.map((r) => r.top)),
+      r: Math.max(...parts.map((r) => r.right)),
+      b: Math.max(...parts.map((r) => r.bottom)),
+    };
   });
-  if (stops.map((s) => s.kind).join() !== expected.join())
-    problems.push(`stops ${stops.map((s) => s.kind).join(' ')} instead of ${expected.join(' ')}`);
-  stops.forEach((s, i) => {
-    if (!s.lifted || !s.upright) problems.push(`stop ${i + 1} (${s.kind}) is not lifted upright`);
-    if (s.z !== '1') problems.push(`stop ${i + 1} is not above its neighbours (z-index ${s.z})`);
-    if (!s.mark) problems.push(`stop ${i + 1} (${s.kind}) shows no focus mark`);
-    if (!s.slotInRow) problems.push(`stop ${i + 1} (${s.kind}) leaves its card out of the row`);
-    if (!s.inView)
-      problems.push(`stop ${i + 1} (${s.kind}) is out of the stage: ${JSON.stringify(s.rect)}`);
-  });
-  return problems;
-};
 
-const run = async (server) => async (engine, browser) => {
-  // WebKit on macOS leaves links out of Tab, as Safari does by default; Option and Tab walks through them.
-  const key = engine === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
-  const out = {
-    widths: {},
-    walks: {},
-    motion: {},
-    targets: {},
-    covered: {},
-    undefinedBox: {},
-    row: {},
-    themes: {},
-  };
-  const open = async (width, { n = 6, extra = '', context: contextOptions = {}, theme } = {}) => {
-    const context = await browser.newContext({
-      viewport: { width, height: heightFor },
-      ...contextOptions,
-    });
-    const page = await context.newPage();
-    await page.route('**/*', (route) =>
-      new URL(route.request().url()).hostname === 'localhost' ? route.continue() : route.abort(),
-    );
-    await page.goto(
-      `${server.origin}${base}/deck.html${query(n, extra)}${theme ? `&theme=${theme}` : ''}`,
-    );
-    await page.evaluate(() => document.fonts.ready);
-    await page.waitForTimeout(150);
-    return { context, page };
-  };
+/* ---------------- the checks of one engine ---------------- */
 
-  // AC-02: the widths, a fan of six and a fan of five.
-  for (const n of [6, 5]) {
-    for (const width of widths) {
-      const { context, page } = await open(width, { n, context: { reducedMotion: 'reduce' } });
-      const m = await page.evaluate(measure);
-      out.widths[`${n} cards at ${width}`] = {
-        overlap: m.overlap === null ? null : Math.round(m.overlap * 10) / 10,
-        row: m.row,
-        leftMargin: Math.round((m.boxes[0].left - m.stage.left) * 10) / 10,
-        rightMargin: Math.round((m.stage.right - m.boxes.at(-1).right) * 10) / 10,
-        leastShown: Math.round(Math.min(...m.shown) * 1000) / 10,
-        problems: judge(m, n, width),
-      };
-      await context.close();
-    }
-  }
-
-  // AC-01 and AC-06: the Tab walk, in the fan at 1440 and in the row at 640.
-  for (const width of [1440, 640]) {
-    const { context, page } = await open(width, {
-      n: 6,
-      context: { reducedMotion: 'no-preference' },
-    });
-    const stops = await tabWalk(page, 6, key);
-    out.walks[`${width}`] = {
-      stops: stops.length,
-      kinds: stops.map((s) => s.kind).join(' '),
-      problems: judgeWalk(stops, 6),
-    };
-    await context.close();
-  }
-
-  // M01 and M03: the lift is a transition of the transform, and it is immediate under reduced motion.
-  for (const reduce of [false, true]) {
-    const { context, page } = await open(1440, {
-      n: 6,
-      context: { reducedMotion: reduce ? 'reduce' : 'no-preference' },
-    });
-    const card = page.locator('.deck-slot').nth(2).locator('.deck-card');
-    const widget = card.locator('> *');
-    // The pose that the eye sees: the box of the card and the widget in it, multiplied.
-    const pose = () =>
-      card.evaluate((el) => {
-        const m = new window.DOMMatrix(getComputedStyle(el).transform).multiply(
-          new window.DOMMatrix(getComputedStyle(el.firstElementChild).transform),
-        );
-        return { b: m.b, f: m.f };
-      });
-    const before = await widget.evaluate((el) => ({
-      property: getComputedStyle(el).transitionProperty,
-      duration: getComputedStyle(el).transitionDuration,
-    }));
-    await page.mouse.move(0, 0);
-    const box = await card.boundingBox();
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    const right = await pose();
-    await page.waitForTimeout(450);
-    const after = await pose();
-    const m = (t) => ({ b: t.b, f: t.f });
-    out.motion[reduce ? 'reduced' : 'no-preference'] = {
-      property: before.property,
-      duration: before.duration,
-      upright: Math.abs(m(after).b) < 1e-6 && m(after).f < 0,
-      upRightAtOnce: Math.abs(m(right).b) < 1e-6 && m(right).f < 0,
-      problems: [
-        ...(reduce
-          ? before.duration.split(',').some((d) => parseFloat(d) > 0)
-            ? ['a transition runs under reduced motion']
-            : []
-          : before.property.includes('transform') &&
-              before.duration.split(',').some((d) => parseFloat(d) > 0)
-            ? []
-            : ['no transition of the transform']),
-        ...(Math.abs(m(after).b) < 1e-6 && m(after).f < 0
-          ? []
-          : ['the slot does not stand upright under the pointer']),
-        ...(reduce && !(Math.abs(m(right).b) < 1e-6 && m(right).f < 0)
-          ? ['the slot is not upright at once']
-          : []),
-      ],
-    };
-    await context.close();
-  }
-
-  // AC-06: the targets of the name links, and the controls that a neighbour covers.
-  for (const width of [1440, 1024]) {
-    const { context, page } = await open(width, { n: 6, context: { reducedMotion: 'reduce' } });
-    const targets = await page.evaluate(() => {
-      const rects = [...document.querySelectorAll('.deck-name')].map((el) => {
-        const r = el.getBoundingClientRect();
-        return {
-          text: el.textContent,
-          w: r.width,
-          h: r.height,
-          l: r.left,
-          r: r.right,
-          t: r.top,
-          b: r.bottom,
-        };
-      });
-      const small = rects
-        .filter((r) => r.w < 44 || r.h < 44)
-        .map((r) => `${r.text} ${r.w.toFixed(0)}x${r.h.toFixed(0)}`);
-      const overlaps = [];
-      rects.forEach((a, i) =>
-        rects.slice(i + 1).forEach((b) => {
-          if (a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b)
-            overlaps.push(`${a.text} with ${b.text}`);
-        }),
-      );
-      // The link must be the thing under its own centre and corners: no card of a neighbour covers it.
-      const hidden = [...document.querySelectorAll('.deck-name')]
-        .filter((el) => {
-          const r = el.getBoundingClientRect();
-          return [
-            [r.left + 2, r.top + 2],
-            [r.right - 2, r.bottom - 2],
-            [(r.left + r.right) / 2, (r.top + r.bottom) / 2],
-          ].some(([x, y]) => document.elementFromPoint(x, y) !== el);
-        })
-        .map((el) => el.textContent);
-      return { small, overlaps, hidden, count: rects.length };
-    });
-    out.targets[`${width}`] = {
-      ...targets,
-      problems: [
-        ...targets.small.map((s) => `under 44 by 44: ${s}`),
-        ...targets.overlaps.map((s) => `overlap: ${s}`),
-        ...targets.hidden.map((s) => `covered: ${s}`),
-      ],
-    };
-    await context.close();
-  }
-  for (const [label, width, touch] of [
-    ['pointer 1440', 1440, false],
-    ['pointer 1024', 1024, false],
-    ['touch 1024', 1024, true],
-  ]) {
-    if (touch && engine === 'firefox') {
-      out.covered[label] = { skipped: 'firefox has no touch screen in playwright' };
-      continue;
-    }
-    const { context, page } = await open(width, {
-      n: 6,
-      context: { reducedMotion: 'reduce', ...(touch ? { hasTouch: true } : {}) },
-    });
-    const result = [];
-    for (const tag of withControl) {
-      const index = sixTags.indexOf(tag);
-      const info = await page.evaluate((i) => {
-        const slot = document.querySelectorAll('.deck-slot')[i];
-        const host = slot.querySelector('.deck-card > *');
-        const button = host.shadowRoot.querySelector('button');
-        const r = button.getBoundingClientRect();
-        const c = slot.querySelector('.deck-card').getBoundingClientRect();
-        const centre = [r.left + r.width / 2, r.top + r.height / 2];
-        const covered = document.elementFromPoint(...centre)?.closest('.deck-slot') !== slot;
-        // The left part of the card, which no neighbour covers: the lifted slot is reached there first.
-        const first = [c.left + 40, c.top + c.height / 2];
-        return { centre, covered, first };
-      }, index);
-      if (touch) await page.touchscreen.tap(...info.first);
-      else await page.mouse.move(...info.first);
-      await page.waitForTimeout(200);
-      const lifted = await page.evaluate(
-        ([, , i]) => {
-          const slot = document.querySelectorAll('.deck-slot')[i];
-          const host = slot.querySelector('.deck-card > *');
-          const r = host.shadowRoot.querySelector('button').getBoundingClientRect();
-          const at = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-          return at?.closest('.deck-slot') === slot;
-        },
-        [...info.first, index],
-      );
-      const centre = await page.evaluate((i) => {
-        const r = document
-          .querySelectorAll('.deck-slot')
-          [i].querySelector('.deck-card > *')
-          .shadowRoot.querySelector('button')
-          .getBoundingClientRect();
-        return [r.left + r.width / 2, r.top + r.height / 2];
-      }, index);
-      const before = await page.evaluate(() => window.__clicks.length);
-      if (touch) await page.touchscreen.tap(...centre);
-      else await page.mouse.click(...centre);
-      const clicked = (await page.evaluate(() => window.__clicks.length)) - before;
-      result.push({
-        tag,
-        coveredBefore: info.covered,
-        reachableAfterLift: lifted,
-        clicks: clicked,
-      });
-      if (!touch) await page.mouse.move(0, 0);
-    }
-    out.covered[label] = {
-      controls: result,
-      problems: result.flatMap((r) => [
-        ...(r.reachableAfterLift ? [] : [`${r.tag}: not reachable after the lift`]),
-        ...(r.clicks === 1 ? [] : [`${r.tag}: ${r.clicks} clicks`]),
-      ]),
-    };
-    await context.close();
-  }
-  // By focus: a control of a covered card is reached by Tab, and the slot lifts (the Tab walk above).
-
-  // AC-01: a hovered card keeps the pointer. At the lower band and at a lower corner the hover must be steady for a
-  // second, with a one pixel jiggle, with motion and without it (the box that takes the pointer does not move).
-  out.steady = {};
-  for (const reduce of [false, true]) {
-    const { context, page } = await open(1440, {
-      n: 6,
-      context: { reducedMotion: reduce ? 'reduce' : 'no-preference' },
-    });
-    const results = {};
-    for (const [name, index, dx, dy] of [
-      ['bottom-middle', 2, 130, 352],
-      ['bottom-outer', 0, 130, 352],
-      ['bottom-corner', 5, 40, 340],
+const checks = {
+  /** AC-01: the layout as the browser draws it, at rest and risen, for 28 and for 17 with switches. */
+  async layout(browser) {
+    const out = { problems: [] };
+    for (const [name, query] of [
+      ['28', '?n=28'],
+      ['17 with switches', '?n=17&switch=5'],
     ]) {
-      await page.mouse.move(0, 0);
-      const box = await page.locator('.deck-slot').nth(index).locator('.deck-card').boundingBox();
-      const x = box.x + dx;
-      const y = box.y + dy;
+      const { ctx, page, errors } = await open(browser, {
+        query,
+        context: { reducedMotion: 'reduce' },
+      });
+      const rest = gapOf(await page.evaluate(slotBoxes));
+      await page.addStyleTag({
+        content:
+          '.deck-rise{transform:translateY(-8px)!important}.deck-bob{transform:translateY(-14px)!important}',
+      });
+      const risen = gapOf(await page.evaluate(slotBoxes));
+      const field = await page.evaluate(() => {
+        const list = document.querySelector('.deck-field').getBoundingClientRect();
+        const style = document.querySelector('.deck-stage').style;
+        return {
+          stage: document.querySelector('.deck-stage').getBoundingClientRect().height,
+          pan: [style.getPropertyValue('--pan-x'), style.getPropertyValue('--pan-y')],
+          list: [list.width, list.height],
+        };
+      });
+      out[name] = { gapAtRest: rest, gapRisen: risen, ...field };
+      if (rest.least <= 0) out.problems.push(`${name}: slots ${rest.pair} meet at rest`);
+      if (risen.least <= 0) out.problems.push(`${name}: slots ${risen.pair} meet risen`);
+      if (field.stage !== 824) out.problems.push(`${name}: the stage is ${field.stage} high`);
+      out.problems.push(...errors);
+      await ctx.close();
+    }
+    return out;
+  },
+
+  /** AC-02: a drag of the paper, the wheel and its limits, a wheel with the stage half out, Control, the zoom. */
+  async pan(browser) {
+    const out = { problems: [] };
+    const expect = (ok, text) => ok || out.problems.push(text);
+    const { ctx, page } = await open(browser, { query: '?n=28' });
+    await settle(page);
+    const read = () =>
+      page.evaluate(() => {
+        const s = document.querySelector('.deck-stage').style;
+        return {
+          x: parseFloat(s.getPropertyValue('--pan-x')),
+          y: parseFloat(s.getPropertyValue('--pan-y')),
+          zoom: Number(s.getPropertyValue('--zoom')),
+          scrollY: window.scrollY,
+          percent: document.querySelector('.deck-percent').textContent,
+        };
+      });
+    // a point of the paper: above the field's first row, right of the hero.
+    const paper = await page.evaluate(() => {
+      for (let y = 90; y < 850; y += 20)
+        for (let x = 480; x < 1400; x += 20) {
+          const el = document.elementFromPoint(x, y);
+          if (el?.matches('.deck-stage')) return { x, y };
+        }
+      return null;
+    });
+    out.paper = paper;
+    const start = await read();
+    await page.mouse.move(paper.x, paper.y);
+    await page.mouse.down();
+    await page.mouse.move(paper.x + 90, paper.y + 40, { steps: 6 });
+    await page.mouse.up();
+    const dragged = await read();
+    expect(dragged.x === start.x + 90 && dragged.y === start.y + 40, 'the drag of the paper');
+    await page.mouse.move(paper.x, paper.y);
+    await page.mouse.wheel(30, 60);
+    await page.waitForTimeout(150);
+    const wheeled = await read();
+    expect(wheeled.y < dragged.y && wheeled.scrollY === 0, 'the wheel moves the field');
+    for (let i = 0; i < 40; i++) await page.mouse.wheel(0, 400);
+    await page.waitForTimeout(400);
+    const bottom = await read();
+    out.atLimit = bottom;
+    expect(bottom.scrollY > 0, 'the page scrolls from the limit of the field');
+    await page.evaluate(() => window.scrollTo({ top: 100, behavior: 'instant' }));
+    await page.waitForTimeout(100);
+    const half = await read();
+    await page.mouse.wheel(0, -40);
+    await page.waitForTimeout(300);
+    const after = await read();
+    expect(
+      after.y === half.y && after.scrollY < half.scrollY,
+      'a half shown stage scrolls the page',
+    );
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    out.controlWheelCancelled = await page.evaluate(() => {
+      const event = new window.WheelEvent('wheel', {
+        deltaY: 10,
+        ctrlKey: true,
+        cancelable: true,
+        bubbles: true,
+      });
+      document.querySelector('.deck-stage').dispatchEvent(event);
+      return event.defaultPrevented;
+    });
+    expect(!out.controlWheelCancelled, 'a wheel with Control is cancelled');
+    for (let i = 0; i < 8; i++) await page.locator('.deck-out').click({ force: true });
+    const min = await read();
+    expect(min.percent === '40%' && min.zoom === 0.4, 'zoom stops at 40');
+    expect(
+      (await page.locator('.deck-out').getAttribute('aria-disabled')) === 'true',
+      'minus says unavailable',
+    );
+    for (let i = 0; i < 10; i++) await page.locator('.deck-in').click({ force: true });
+    const max = await read();
+    expect(max.percent === '120%', 'zoom stops at 120');
+    out.dotGrid = await page.evaluate(
+      () => getComputedStyle(document.querySelector('.deck-stage')).backgroundSize,
+    );
+    expect(Math.abs(parseFloat(out.dotGrid) - 33.6) < 0.1, 'the dot grid scales');
+    await ctx.close();
+    return out;
+  },
+
+  /** AC-03, AC-11: what picks a card up, at 100% and 60%, the drag that leaves the window, no selection. */
+  async press(browser, engine) {
+    const out = { problems: [] };
+    const expect = (ok, text) => ok || out.problems.push(text);
+    for (const zoom of [100, 60]) {
+      const { ctx, page } = await open(browser, { query: '?n=8&fixtures=1&switch=8' });
+      await settle(page);
+      for (let i = 0; i < (100 - zoom) / 10; i++) await page.locator('.deck-out').click();
+      // this check is about what picks a card up; at 60% a small field stands centred, partly behind the panels.
+      await page.addStyleTag({
+        content: '.deck-hero,.deck-chip,.deck-tools,.deck-map{visibility:hidden}',
+      });
+      const held = () =>
+        page.evaluate(() =>
+          [...document.querySelectorAll('.deck-slot')].findIndex((s) =>
+            s.hasAttribute('data-held'),
+          ),
+        );
+      const place = (i) =>
+        page.evaluate((n) => {
+          const s = document.querySelectorAll('.deck-slot')[n].style;
+          return [parseFloat(s.getPropertyValue('--x')), parseFloat(s.getPropertyValue('--y'))];
+        }, i);
+      /** Brings the slot to the middle of the stage and gives the centre of a part of it. */
+      const at = async (i, selector, fx = 0.5, fy = 0.5) => {
+        await page.locator('.deck-grip').nth(i).focus();
+        await page.waitForTimeout(400);
+        await page.evaluate(() => document.activeElement.blur());
+        await page.waitForTimeout(400);
+        const slot = page.locator('.deck-slot').nth(i);
+        const box = await slot.locator(selector).first().boundingBox();
+        return { x: box.x + box.width * fx, y: box.y + box.height * fy };
+      };
+      const press = async (point) => {
+        await page.mouse.move(point.x, point.y);
+        await page.mouse.down();
+      };
+      const cases = [
+        [0, 'fx-controls button', false, 'a button inside a shadow root'],
+        [0, 'fx-controls input', false, 'a field inside a shadow root'],
+        [1, '#area', false, 'the box that follows the pointer'],
+        [3, '#region', false, 'the scrolling region'],
+        [0, '.deck-switch button', false, 'the switch under a card'],
+        [0, 'fx-controls', true, 'the body of a card', 0.5, 0.15],
+        [0, '.deck-grip', true, 'the grip'],
+      ];
+      for (const [index, selector, picks, label, fx, fy] of cases) {
+        const point = await at(index, selector, fx, fy);
+        await press(point);
+        const got = await held();
+        await page.mouse.up();
+        expect(
+          (got === index) === picks,
+          `${zoom}%: ${label} ${picks ? 'does not pick up' : 'picks up'}`,
+        );
+      }
+      if (engine === 'chromium') {
+        const point = await at(0, 'fx-controls', 0.5, 0.15);
+        const cdp = await ctx.newCDPSession(page);
+        const pen = (type) =>
+          cdp.send('Input.dispatchMouseEvent', {
+            type,
+            ...point,
+            button: 'left',
+            buttons: type === 'mouseReleased' ? 0 : 1,
+            clickCount: 1,
+            pointerType: 'pen',
+          });
+        await pen('mousePressed');
+        expect((await held()) === 0, `${zoom}%: a pen does not pick up`);
+        await pen('mouseReleased');
+      }
+      // a drag moves by the distance on the field.
+      const before = await place(0);
+      const point = await at(0, 'fx-controls', 0.5, 0.15);
+      await press(point);
+      await page.mouse.move(point.x + 60, point.y + 30, { steps: 5 });
+      await page.mouse.up();
+      const after = await place(0);
+      expect(
+        Math.abs(after[0] - before[0] - 6000 / zoom) < 1.5 &&
+          Math.abs(after[1] - before[1] - 3000 / zoom) < 1.5,
+        `${zoom}%: the drag moves ${after[0] - before[0]} for 60`,
+      );
+      // the box that follows the pointer keeps its press.
+      const area = await at(1, '#area');
+      const boxBefore = await place(1);
+      await press(area);
+      await page.mouse.move(area.x + 40, area.y, { steps: 4 });
+      const follows = await page.evaluate(
+        () => document.querySelector('fx-follow').shadowRoot.getElementById('area').textContent,
+      );
+      await page.mouse.up();
+      expect(follows !== '0', `${zoom}%: the follow box lost its drag`);
+      expect((await place(1)).join() === boxBefore.join(), `${zoom}%: its card moved`);
+      // a drag that leaves the window and comes back ends where the card was last drawn.
+      const start = await place(2);
+      const lip = await at(2, '.deck-card', 0.5, 0.6);
+      await press(lip);
+      await page.mouse.move(lip.x + 40, -40, { steps: 4 });
+      await page.mouse.move(lip.x + 40, lip.y + 20, { steps: 4 });
+      await page.mouse.up();
+      const end = await place(2);
+      expect((await held()) === -1, `${zoom}%: a card stayed held after leaving the window`);
+      expect(
+        Math.abs(end[0] - start[0] - 4000 / zoom) < 1.5,
+        `${zoom}%: the card ended ${end[0] - start[0]} from the start`,
+      );
+      // a drag selects nothing on the stage.
+      await press(lip);
+      await page.mouse.move(lip.x + 300, lip.y + 100, { steps: 6 });
+      const selected = await page.evaluate(() => String(window.getSelection()));
+      await page.mouse.up();
+      expect(selected === '', `${zoom}%: a drag selected "${selected.slice(0, 40)}"`);
+      // the order of the nodes is the same.
+      const order = await page.evaluate(() =>
+        [...document.querySelectorAll('.deck-slot [data-tag]')].map((e) => e.localName).join(),
+      );
+      expect(
+        order.startsWith('fx-controls,fx-follow,fx-list,fx-scroll'),
+        `${zoom}%: the order changed`,
+      );
+      await ctx.close();
+    }
+    // AC-11: touch, on a stage of 1024 with a fine main pointer; a real touch is emulated by Chromium only.
+    if (engine === 'chromium') {
+      const { ctx, page } = await open(browser, {
+        width: 1024,
+        query: '?n=8&fixtures=1',
+        context: { hasTouch: true },
+      });
+      // a touch screen with a fine main pointer: the emulation of touch also answers a coarse pointer, so say no.
+      await page.addInitScript(fine);
+      await page.reload();
+      await settle(page);
+      const cdp = await ctx.newCDPSession(page);
+      const touch = async (from, dx, dy) => {
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] });
+        for (let i = 1; i <= 8; i++) {
+          await cdp.send('Input.dispatchTouchEvent', {
+            type: 'touchMove',
+            touchPoints: [{ x: from.x + (dx * i) / 8, y: from.y + (dy * i) / 8 }],
+          });
+          await page.waitForTimeout(16);
+        }
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        await page.waitForTimeout(300);
+      };
+      const state = () =>
+        page.evaluate(() => ({
+          pan: [
+            document.querySelector('.deck-stage').style.getPropertyValue('--pan-x'),
+            document.querySelector('.deck-stage').style.getPropertyValue('--pan-y'),
+          ].join(),
+          place: [...document.querySelectorAll('.deck-slot')]
+            .map((s) => s.style.getPropertyValue('--x'))
+            .join(),
+          region: document.querySelector('fx-scroll').shadowRoot.getElementById('region').scrollTop,
+          scrollY: window.scrollY,
+        }));
+      out.column = await page.evaluate(() =>
+        document.querySelector('.deck-stage').hasAttribute('data-column'),
+      );
+      expect(!out.column, 'touch on 1024 with a fine pointer gave the column');
+      let s = await state();
+      // a point with paper all round it: a touch is taken to a control that stands near.
+      const paper = await page.evaluate(() => {
+        const clear = (x, y) => document.elementFromPoint(x, y)?.matches('.deck-stage');
+        for (let y = 120; y < 800; y += 10)
+          for (let x = 500; x < 980; x += 10)
+            if (
+              [
+                [0, 0],
+                [-32, 0],
+                [32, 0],
+                [0, -32],
+                [0, 32],
+              ].every(([dx, dy]) => clear(x + dx, y + dy))
+            )
+              return { x, y };
+      });
+      await touch(paper, -60, -30);
+      let t = await state();
+      expect(t.pan !== s.pan && t.place === s.place, 'a touch on the paper does not pan');
+      await page.locator('.deck-grip').nth(0).focus();
+      await page.waitForTimeout(300);
+      await page.evaluate(() => document.activeElement.blur());
+      await page.waitForTimeout(400);
+      const card = await page.locator('.deck-slot').nth(0).locator('fx-controls').boundingBox();
+      s = await state();
+      await touch({ x: card.x + 130, y: card.y + 60 }, 50, 30);
+      t = await state();
+      expect(t.place !== s.place && t.pan === s.pan, 'a touch on a card does not pick it up');
+      await page.locator('.deck-grip').nth(3).focus();
+      await page.waitForTimeout(300);
+      await page.evaluate(() => document.activeElement.blur());
+      await page.waitForTimeout(400);
+      const region = await page.locator('fx-scroll #region').boundingBox();
+      s = await state();
+      await touch({ x: region.x + 100, y: region.y + 150 }, 0, -100);
+      t = await state();
+      out.touchRegion = { before: s.region, after: t.region };
+      expect(
+        t.region > s.region && t.place === s.place && t.pan === s.pan,
+        'a touch in the region moved the card or field, or did not scroll',
+      );
+      await ctx.close();
+    }
+    return out;
+  },
+
+  /** AC-04: every Tab stop of the stage, at 100% and 120%, in two windows. */
+  async walk(browser, engine) {
+    const out = { problems: [], sizes: {} };
+    const tab = engine === 'webkit' ? 'Alt+Tab' : 'Tab';
+    for (const [width, height] of [
+      [1440, 900],
+      [1280, 600],
+      [960, 470],
+    ])
+      for (const zoom of [100, 120]) {
+        const name = `${width}x${height} at ${zoom}%`;
+        const { ctx, page } = await open(browser, {
+          width,
+          height,
+          query: '?n=12&fixtures=1&switch=5',
+        });
+        await settle(page);
+        for (let i = 0; i < (zoom - 100) / 10; i++) await page.locator('.deck-in').click();
+        await page.locator('.deck-chip').focus();
+        const stops = [];
+        const failures = [];
+        const covered = [];
+        const started = await page.evaluate(() => [window.scrollX, window.scrollY]);
+        for (let i = 0; i < 90; i++) {
+          await page.keyboard.press(tab);
+          await page.waitForTimeout(450);
+          const stop = await page.evaluate(() => {
+            let el = document.activeElement;
+            while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
+            const stage = document.querySelector('.deck-stage');
+            const host = el.getRootNode() === document ? el : el.getRootNode().host;
+            if (!stage.contains(host))
+              return { left: true, what: el.textContent.trim().slice(0, 30) };
+            const s = stage.getBoundingClientRect();
+            const r = el.getBoundingClientRect();
+            let hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+            while (hit?.shadowRoot) {
+              const inner = hit.shadowRoot.elementFromPoint(
+                r.left + r.width / 2,
+                r.top + r.height / 2,
+              );
+              if (!inner || inner === hit) break;
+              hit = inner;
+            }
+            const slot = host.closest('.deck-slot');
+            const panels = [
+              ...stage.querySelectorAll('.deck-hero, .deck-chip, .deck-tools, .deck-map'),
+            ];
+            const meets = (a, b) =>
+              a.left < b.right - 0.5 &&
+              b.left < a.right - 0.5 &&
+              a.top < b.bottom - 0.5 &&
+              b.top < a.bottom - 0.5;
+            const inPanel = !!el.closest('.deck-tools, .deck-chip');
+            // the slot is its place, which neither the rise nor the bob moves.
+            const box = slot?.getBoundingClientRect();
+            return {
+              what: `${slot ? slot.querySelector('[data-tag]').localName + ' ' : ''}${el.getAttribute('aria-label') || el.textContent.trim().slice(0, 20) || el.localName}`,
+              inside:
+                r.left >= s.left - 0.5 &&
+                r.right <= s.right + 0.5 &&
+                r.top >= s.top - 0.5 &&
+                r.bottom <= s.bottom + 0.5,
+              inWindow: r.top >= -0.5 && r.bottom <= innerHeight + 0.5,
+              self: hit === el || el.contains(hit),
+              under: !inPanel && panels.some((p) => meets(r, p.getBoundingClientRect())),
+              slotUnder: box
+                ? panels
+                    .filter((p) => meets(box, p.getBoundingClientRect()))
+                    .map((p) => p.className)
+                : [],
+              slotInside: box
+                ? box.left >= s.left &&
+                  box.right <= s.right &&
+                  box.top >= s.top &&
+                  box.bottom <= s.bottom
+                : true,
+              scroll: [window.scrollX, window.scrollY, stage.scrollLeft, stage.scrollTop],
+            };
+          });
+          if (stop.left) break;
+          stops.push(stop.what);
+          if (!stop.inside) failures.push(`${stop.what}: the focus is not inside the stage`);
+          if (!stop.inWindow) failures.push(`${stop.what}: outside the window`);
+          // lower than the least stage the limit of the pan (J02) does not let every card out from under the hero
+          // (J06), and AC-04 does not ask for that window: it is recorded for the owner and not failed.
+          const panel = height < 556 ? covered : failures;
+          if (!stop.self) panel.push(`${stop.what}: something lies over it`);
+          if (stop.under) panel.push(`${stop.what}: under a panel`);
+          if (stop.scroll.join() !== [...started, 0, 0].join())
+            failures.push(`${stop.what}: scrolled to ${stop.scroll}`);
+          if (zoom === 100 && height === 900 && (stop.slotUnder.length || !stop.slotInside))
+            failures.push(
+              `${stop.what}: the slot is ${stop.slotInside ? 'under ' + stop.slotUnder : 'outside'}`,
+            );
+        }
+        const last = await page.evaluate(() =>
+          document.activeElement.textContent.trim().slice(0, 30),
+        );
+        out.sizes[name] = {
+          stops: stops.length,
+          first: stops.slice(0, 7),
+          last,
+          failures: failures.length,
+          covered,
+        };
+        out.problems.push(...failures.slice(0, 8).map((f) => `${name}: ${f}`));
+        const order = ['Hold still', 'Tidy up', 'Replay', 'Zoom out', 'Zoom in'];
+        if (stops.slice(0, 5).join() !== order.join())
+          out.problems.push(`${name}: the toolbar is walked as ${stops.slice(0, 5)}`);
+        if (!/^fx-controls Move /.test(stops[5] ?? ''))
+          out.problems.push(`${name}: the first slot is entered at ${stops[5]}`);
+        if (stops.length >= 90) out.problems.push(`${name}: Tab never leaves the stage`);
+        // Shift+Tab leaves at the start.
+        await page.locator('.deck-chip').focus();
+        await page.keyboard.press(`Shift+${tab}`);
+        out.sizes[name].leftAtStart = await page.evaluate(
+          () => !document.querySelector('.deck-stage').contains(document.activeElement),
+        );
+        if (!out.sizes[name].leftAtStart)
+          out.problems.push(`${name}: Shift+Tab does not leave the stage`);
+        await ctx.close();
+      }
+    // a walk that starts with the stage scrolled half out brings the top to the header.
+    const { ctx, page } = await open(browser, { query: '?n=12' });
+    await settle(page);
+    await page.evaluate(() => window.scrollTo({ top: 300, behavior: 'instant' }));
+    await page.waitForTimeout(150);
+    await page.locator('.deck-grip').nth(0).focus();
+    await page.waitForTimeout(300);
+    const top = await page.evaluate(() => [
+      window.scrollY,
+      document.querySelector('.deck-stage').getBoundingClientRect().top,
+    ]);
+    out.halfScrolled = top;
+    if (Math.abs(top[1] - 76) > 1)
+      out.problems.push(`half scrolled: the stage top stands at ${top[1]}`);
+    await page.evaluate(
+      () => (document.activeElement.blur(), window.scrollTo({ top: 0, behavior: 'instant' })),
+    );
+    for (const key of ['PageDown', 'Space']) {
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+      await page.waitForTimeout(100);
+      await page.keyboard.press(key);
+      await page.waitForTimeout(500);
+      const y = await page.evaluate(() => window.scrollY);
+      out[key] = y;
+      if (y === 0) out.problems.push(`${key} does not scroll the page`);
+    }
+    await ctx.close();
+    return out;
+  },
+
+  /** AC-07: the column. */
+  async column(browser) {
+    const out = { problems: [] };
+    for (const [width, coarse] of [
+      [759, false],
+      [640, false],
+      [390, false],
+      [360, false],
+      [320, false],
+      [1024, true],
+    ]) {
+      const name = `${width}${coarse ? ' coarse' : ''}`;
+      const ctx = await browser.newContext({ viewport: { width, height: 800 }, hasTouch: coarse });
+      const page = await ctx.newPage();
+      if (coarse)
+        await page.addInitScript(() => {
+          const real = window.matchMedia.bind(window);
+          window.matchMedia = (q) =>
+            q === '(pointer: coarse)'
+              ? { matches: true, addEventListener() {}, removeEventListener() {} }
+              : real(q);
+        });
+      await page.goto(url('?n=8&fixtures=1&switch=2'));
+      await page.waitForTimeout(500);
+      const m = await page.evaluate(() => {
+        const stage = document.querySelector('.deck-stage');
+        const slots = [...document.querySelectorAll('.deck-slot')];
+        const boxes = slots.map((s) => s.getBoundingClientRect());
+        const shown = (sel) =>
+          [...stage.querySelectorAll(sel)].some((e) => getComputedStyle(e).display !== 'none');
+        return {
+          column: stage.hasAttribute('data-column'),
+          sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          centres: new Set(boxes.map((b) => Math.round((b.left + b.right) / 2))).size,
+          ordered: boxes.every((b, i) => i === 0 || b.top > boxes[i - 1].top),
+          tilts: [...stage.querySelectorAll('.deck-rise')]
+            .slice(0, 2)
+            .map((e) => getComputedStyle(e).transform),
+          gap: Math.round(
+            slots[1].getBoundingClientRect().top - slots[0].getBoundingClientRect().bottom,
+          ),
+          grip: shown('.deck-grip'),
+          tools: shown('.deck-tools'),
+          map: shown('.deck-map'),
+          lead: getComputedStyle(stage.querySelector('.deck-lead-column')).display,
+          chipBeforeCards:
+            stage.querySelector('.deck-chip').getBoundingClientRect().bottom <=
+            stage.querySelector('.deck-card').getBoundingClientRect().top,
+        };
+      });
+      // a card rises when it comes into view, and only once.
+      const last = page.locator('.deck-slot').nth(7);
+      const state = () =>
+        last.evaluate((slot) => [
+          slot.hasAttribute('data-seen'),
+          getComputedStyle(slot.querySelector('.deck-rise')).opacity,
+        ]);
+      m.below = await state();
+      await last.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(1200);
+      m.seen = await state();
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+      await page.waitForTimeout(300);
+      m.away = await state();
+      const tab = browser.browserType().name() === 'webkit' ? 'Alt+Tab' : 'Tab';
+      await page.keyboard.press(tab);
+      m.firstStop = await page.evaluate(() => document.activeElement.className);
+      if (name === '390') {
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(600);
+        m.afterChip = await page.evaluate(() => document.activeElement.id);
+        if (m.afterChip !== 'list') out.problems.push(`${name}: the chip does not focus the list`);
+      }
+      if (m.below[0] || !m.seen[0] || m.seen[1] !== '1' || !m.away[0] || m.away[1] !== '1')
+        out.problems.push(
+          `${name}: the rise once in view: ${[m.below, m.seen, m.away].join(' / ')}`,
+        );
+      if (m.lead === 'none') out.problems.push(`${name}: the text of the column does not show`);
+      if (m.tilts.includes('none') || m.tilts[0] === m.tilts[1])
+        out.problems.push(`${name}: the cards are not tilted in turn: ${m.tilts}`);
+      out[name] = m;
+      if (!m.column) out.problems.push(`${name}: no column`);
+      if (m.sideways > 0) out.problems.push(`${name}: scrolls sideways by ${m.sideways}`);
+      if (m.centres !== 1 || !m.ordered) out.problems.push(`${name}: not one column in order`);
+      if (m.grip || m.tools || m.map)
+        out.problems.push(`${name}: a grip, toolbar or minimap shows`);
+      if (!m.chipBeforeCards || !String(m.firstStop).includes('deck-chip'))
+        out.problems.push(`${name}: the chip is not first (${m.firstStop})`);
+      await ctx.close();
+    }
+    // a touch that starts on a card scrolls the page (Chromium emulates a touch).
+    if (browser.browserType().name() === 'chromium') {
+      const ctx = await browser.newContext({
+        viewport: { width: 390, height: 800 },
+        hasTouch: true,
+        isMobile: true,
+      });
+      const page = await ctx.newPage();
+      await page.goto(url('?n=8'));
+      const cdp = await ctx.newCDPSession(page);
+      const box = await page.locator('.deck-card').nth(0).boundingBox();
+      await cdp.send('Input.synthesizeScrollGesture', {
+        x: Math.round(box.x + 100),
+        y: Math.round(box.y + 150),
+        yDistance: -300,
+        gestureSourceType: 'touch',
+      });
+      await page.waitForTimeout(400);
+      out.touchScrolled = await page.evaluate(() => window.scrollY);
+      if (out.touchScrolled === 0) out.problems.push('a touch on a card does not scroll the page');
+      await ctx.close();
+    }
+    return out;
+  },
+
+  /** AC-06, AC-09: the running animations in each state, the wave, the bob that stops in place, reduced motion. */
+  async motion(browser) {
+    const out = { problems: [] };
+    const expect = (ok, text) => ok || out.problems.push(text);
+    const running = (page) =>
+      page.evaluate(() => {
+        const list = document
+          .getAnimations()
+          .filter((a) => a.animationName && a.playState === 'running');
+        const slots = [...document.querySelectorAll('.deck-slot')];
+        return {
+          names: [...new Set(list.map((a) => a.animationName))].sort(),
+          slots: [
+            ...new Set(list.map((a) => slots.indexOf(a.effect.target.closest('.deck-slot')))),
+          ].sort((a, b) => a - b),
+          props: [
+            ...new Set(list.flatMap((a) => a.effect.getKeyframes().flatMap((k) => Object.keys(k)))),
+          ]
+            .filter((k) => !['offset', 'easing', 'composite', 'computedOffset'].includes(k))
+            .sort(),
+          view: slots.map((s, i) => (s.hasAttribute('data-view') ? i : -1)).filter((i) => i >= 0),
+        };
+      });
+    const { ctx, page } = await open(browser, { query: '?n=28&fixtures=1' });
+    // the end of the wave.
+    out.wave = await page.evaluate(async () => {
+      const list = document.getAnimations().filter((a) => a.animationName === 'deck-rise');
+      const ends = list.map((a) => a.effect.getComputedTiming().endTime);
+      await Promise.all(list.map((a) => a.finished));
+      return { count: list.length, last: Math.max(...ends) };
+    });
+    expect(out.wave.count === 28 && out.wave.last <= 3000, `the wave ends at ${out.wave.last}`);
+    const rest = await running(page);
+    out.atRest = {
+      names: rest.names,
+      props: rest.props,
+      running: rest.slots.length,
+      inView: rest.view.length,
+    };
+    expect(rest.names.join() === 'deck-bob,deck-floor', `at rest: ${rest.names}`);
+    expect(rest.props.join() === 'opacity,transform', `at rest animates ${rest.props}`);
+    expect(rest.slots.join() === rest.view.join(), 'the running slots are not those in view');
+    expect(rest.slots.length < 28, 'every card is in view; a card out of view is not tried');
+    const bobbing = async (i) => (await running(page)).slots.includes(i);
+    // a slot in view that stands wholly in the window and under no panel.
+    const index = await page.evaluate(
+      (list) =>
+        list.find((i) => {
+          const slot = document.querySelectorAll('.deck-slot')[i];
+          const box = slot.getBoundingClientRect();
+          return [2, box.height - 2].every(
+            (dy) =>
+              document.elementFromPoint(box.left + 130, box.top + dy)?.closest('.deck-slot') ===
+              slot,
+          );
+        }),
+      rest.slots,
+    );
+    const slot = page.locator('.deck-slot').nth(index);
+    const card = await slot.boundingBox();
+    // pointer over the slot.
+    await page.mouse.move(card.x + 130, card.y + 60);
+    await page.waitForTimeout(100);
+    expect(!(await bobbing(index)), 'bobs under the pointer');
+    // pointer resting on the lower edge and the upper edge for ten seconds meets the same slot.
+    for (const [edge, y] of [
+      ['lower', card.y + 358],
+      ['upper', card.y + 2],
+    ]) {
+      await page.mouse.move(card.x + 130, y);
       const seen = new Set();
-      for (let i = 0; i < 16; i++) {
-        await page.mouse.move(x + (i % 2), y);
-        await page.waitForTimeout(60);
+      for (let i = 0; i < 40; i++) {
+        await page.waitForTimeout(250);
         seen.add(
           await page.evaluate(
-            (n) => document.querySelectorAll('.deck-slot')[n].matches(':hover'),
-            index,
+            ([x, at, n]) => {
+              const hit = document.elementFromPoint(x, at)?.closest('.deck-slot');
+              const slots = [...document.querySelectorAll('.deck-slot')];
+              return `${slots.indexOf(hit)} ${slots[n].matches(':hover')}`;
+            },
+            [card.x + 130, y, index],
           ),
         );
       }
-      results[name] = [...seen];
+      out[`${edge}Edge`] = [...seen];
+      expect(
+        seen.size === 1 && [...seen][0] === `${index} true`,
+        `the ${edge} edge meets ${[...seen]}`,
+      );
     }
-    out.steady[reduce ? 'reduced' : 'no-preference'] = {
-      samples: results,
-      problems: Object.entries(results)
-        .filter(([, seen]) => seen.length !== 1 || seen[0] !== true)
-        .map(([name]) => `the hover flickers at ${name}`),
-    };
-    await context.close();
-  }
-
-  // AC-05: the row at 360, 640 and 320: the page does not scroll, the row does, by wheel and by keyboard.
-  for (const width of [640, 360, 320]) {
-    const { context, page } = await open(width, { n: 6, context: { reducedMotion: 'reduce' } });
-    const before = await page.evaluate(() => ({
-      page: document.documentElement.scrollWidth,
-      fan: document.querySelector('.deck-fan').scrollLeft,
-    }));
-    const box = await page.locator('.deck-fan').boundingBox();
-    await page.mouse.move(box.x + box.width / 2, box.y + 60);
-    await page.mouse.wheel(300, 0);
-    await page.waitForTimeout(250);
-    const wheel = await page.evaluate(() => document.querySelector('.deck-fan').scrollLeft);
-    await page.evaluate(() => {
-      document.querySelector('.deck-fan').scrollLeft = 0;
-      document.activeElement?.blur();
-    });
-    const walk = await tabWalk(page, 6, key);
-    const afterWalk = await page.evaluate(() => {
-      document.querySelector('.deck-fan').scrollLeft = 0;
-      return document.activeElement?.blur();
-    });
-    void afterWalk;
-    await page.locator('.deck-name').first().focus();
-    await page.evaluate(() => (document.querySelector('.deck-fan').scrollLeft = 0));
-    for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight');
-    await page.waitForTimeout(250);
-    const arrows = await page.evaluate(() => document.querySelector('.deck-fan').scrollLeft);
-    await page.evaluate(() => {
-      document.querySelector('.deck-fan').scrollLeft = 0;
-      document.activeElement?.blur();
-    });
-    await tabWalk(page, 6, key);
-    const end = await page.evaluate(() => ({
-      left: document.querySelector('.deck-fan').scrollLeft,
-      page: document.documentElement.scrollWidth,
-      innerWidth: window.innerWidth,
-      bodyScroll: window.scrollX,
-    }));
-    out.row[`${width}`] = {
-      pageOverflow: before.page > width,
-      wheelScrolled: wheel > before.fan,
-      keyboardScrolled: end.left > 0,
-      arrowKeysScrolled: arrows > 0,
-      pageScrollX: end.bodyScroll,
-      allStopsInView: walk.every((s) => s.inView),
-      problems: [
-        ...(before.page > width ? [`the page is ${before.page} wide at ${width}`] : []),
-        ...(wheel > before.fan ? [] : ['the wheel does not scroll the row']),
-        ...(end.left > 0 ? [] : ['the focus does not scroll the row']),
-        // Arrow keys move the row in Chromium and Firefox; WebKit moves it by the focus only (the record says so).
-        ...(arrows > 0 || engine === 'webkit' ? [] : ['the arrow keys do not scroll the row']),
-        ...(end.page > width || end.bodyScroll !== 0 ? ['the page scrolled sideways'] : []),
-        ...walk
-          .filter((s) => !s.inView)
-          .map((s) => `a focus stop was out of view: ${s.kind} ${JSON.stringify(s.rect)}`),
-      ],
-    };
-    await context.close();
-  }
-  if (engine === 'chromium') {
-    // By touch: a swipe on the row, through the protocol of Chromium, which is the one engine that scripts a touch scroll.
-    const { context, page } = await open(360, {
-      n: 6,
-      context: { hasTouch: true, isMobile: true },
-    });
-    const cdp = await context.newCDPSession(page);
-    await cdp.send('Input.synthesizeScrollGesture', {
-      x: 180,
-      y: 300,
-      xDistance: -200,
-      yDistance: 0,
-      gestureSourceType: 'touch',
-    });
+    await page.mouse.move(5, 500);
+    // the focus inside.
+    await page.locator('.deck-grip').nth(index).focus();
+    await page.waitForTimeout(150);
+    expect(!(await bobbing(index)), 'bobs with the focus inside');
+    await page.evaluate(() => document.activeElement.blur());
+    // a card held.
+    const held = await page.locator('.deck-slot').nth(index).boundingBox();
+    await page.mouse.move(held.x + 130, held.y + 60);
+    await page.mouse.down();
+    await page.waitForTimeout(100);
+    expect(!(await bobbing(index)), 'bobs while held');
+    await page.mouse.up();
+    // a press on the box that follows the pointer itself.
+    await page.locator('.deck-grip').nth(1).focus();
     await page.waitForTimeout(400);
-    const moved = await page.evaluate(() => ({
-      row: document.querySelector('.deck-fan').scrollLeft,
-      page: window.scrollX,
-    }));
-    out.row.touch360 = {
-      ...moved,
-      problems: [
-        ...(moved.row > 0 ? [] : ['the touch does not scroll the row']),
-        ...(moved.page === 0 ? [] : ['the touch scrolled the page']),
-      ],
-    };
-    await context.close();
-  } else {
-    out.row.touch360 = {
-      skipped: `${engine}: a touch scroll cannot be scripted; the row uses plain overflow, which the touch scroll of the engine drives`,
-    };
-  }
+    await page.evaluate(() => document.activeElement.blur());
+    const area = await page.locator('fx-follow #area').boundingBox();
+    await page.mouse.move(area.x + 100, area.y + 100);
+    await page.mouse.down();
+    // out of the card, but inside the window: a driver delivers no release from outside it.
+    await page.mouse.move(area.x + 120, Math.max(area.y - 300, 90));
+    await page.waitForTimeout(100);
+    expect(!(await bobbing(1)), 'bobs during a press inside');
+    await page.mouse.up();
+    // the bob stops where it is.
+    await page.mouse.move(5, 500);
+    await page.locator('.deck-hold').click();
+    await page.evaluate(() => document.activeElement.blur());
+    await page.mouse.move(5, 500);
+    const held1 = await running(page);
+    expect(held1.names.length === 0, `"Hold still" leaves ${held1.names}`);
+    await page.locator('.deck-hold').click();
+    await page.evaluate(() => document.activeElement.blur());
+    const jump = await page.evaluate(
+      () =>
+        new Promise((done) => {
+          const el = document.querySelector('.deck-slot[data-view] .deck-card');
+          const button = document.querySelector('.deck-hold');
+          requestAnimationFrame(() => {
+            const before = el.getBoundingClientRect().top;
+            button.click();
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() => done(Math.abs(el.getBoundingClientRect().top - before))),
+            );
+          });
+        }),
+    );
+    out.stopJump = jump;
+    expect(jump < 1.5, `the bob jumps ${jump} px when it stops`);
+    await page.evaluate(() => window.localStorage.clear());
+    // a press during the wave picks its card up.
+    await page.reload();
+    await page.waitForTimeout(400);
+    const early = await page.evaluate(() => {
+      // where a card of the wave stands now, away from the panels.
+      for (const card of document.querySelectorAll('.deck-slot[data-view] .deck-card')) {
+        const box = card.getBoundingClientRect();
+        const x = box.left + box.width / 2;
+        const y = box.top + box.height / 2;
+        if (card.closest('.deck-slot').contains(document.elementFromPoint(x, y))) return { x, y };
+      }
+    });
+    await page.mouse.move(early.x, early.y);
+    await page.mouse.down();
+    const took = await page.evaluate(() => !!document.querySelector('.deck-slot[data-held]'));
+    await page.mouse.up();
+    expect(took, 'a press during the wave picks nothing up');
+    // a stage that opens with the pause on shows no wave.
+    await page.evaluate(() => window.localStorage.setItem('ecmact-site-motion', 'paused'));
+    await page.reload();
+    await page.waitForTimeout(100);
+    const quiet = await page.evaluate(
+      () =>
+        document.getAnimations().filter((a) => a.animationName && a.playState === 'running').length,
+    );
+    expect(quiet === 0, `${quiet} animations run with the pause on`);
+    await ctx.close();
 
-  // AC-07: an element that is not defined is a plain box of the final size with the name of its tag.
-  {
-    const { context, page } = await open(1440, {
-      n: 5,
-      extra: '&defined=0',
+    // AC-09: reduced motion.
+    const reduced = await open(browser, {
+      query: '?n=12&fixtures=1',
       context: { reducedMotion: 'reduce' },
     });
-    const read = () =>
-      page.evaluate(() =>
-        [...document.querySelectorAll('.deck-card > *')].map((el) => {
-          const r = el.getBoundingClientRect();
-          return {
-            w: el.offsetWidth,
-            h: el.offsetHeight,
-            x: Math.round(r.left * 10) / 10,
-            y: Math.round(r.top * 10) / 10,
-            name: getComputedStyle(el, '::before').content,
-            defined: !!window.customElements.get(el.localName),
+    const r = await reduced.page.evaluate(() => ({
+      animations: document.getAnimations().length,
+      transitions: [...document.querySelectorAll('.deck-stage *')].filter((e) =>
+        getComputedStyle(e)
+          .transitionDuration.split(',')
+          .some((d) => parseFloat(d) > 0),
+      ).length,
+      hold: getComputedStyle(document.querySelector('.deck-hold')).display,
+      replay: getComputedStyle(document.querySelector('.deck-replay')).display,
+    }));
+    out.reduced = r;
+    expect(r.animations === 0 && r.transitions === 0, `reduced motion: ${JSON.stringify(r)}`);
+    expect(
+      r.hold === 'none' && r.replay === 'none',
+      'Hold still or Replay show under reduced motion',
+    );
+    await reduced.ctx.close();
+    return out;
+  },
+
+  /** AC-13: the windows, and the change of width across 760 with a value typed before it. */
+  async sizes(browser) {
+    const out = { problems: [] };
+    const heights = {
+      '2560x900': 824,
+      '1440x900': 824,
+      '1280x900': 824,
+      '1024x900': 824,
+      '1000x900': 824,
+      '820x900': 824,
+      '760x900': 824,
+      '1366x657': 581,
+      '1280x600': 524,
+      '1440x556': 480,
+      '760x556': 480,
+      '960x470': 480,
+    };
+    for (const [name, high] of Object.entries(heights)) {
+      const [width, height] = name.split('x').map(Number);
+      const { ctx, page } = await open(browser, {
+        width,
+        height,
+        query: '?n=28',
+      });
+      await settle(page);
+      const m = await page.evaluate(() => {
+        const stage = document.querySelector('.deck-stage');
+        const s = stage.getBoundingClientRect();
+        const panels = ['hero', 'chip', 'tools', 'map'].map((n) => [
+          n,
+          stage.querySelector(`.deck-${n}`).getBoundingClientRect(),
+        ]);
+        const problems = [];
+        panels.forEach(([a, x], i) => {
+          if (x.width === 0) problems.push(`${a} does not show`);
+          if (
+            x.left < s.left - 0.5 ||
+            x.right > s.right + 0.5 ||
+            x.top < s.top - 0.5 ||
+            x.bottom > s.bottom + 0.5
+          )
+            problems.push(`${a} leaves the stage`);
+          panels.slice(i + 1).forEach(([b, y]) => {
+            if (
+              x.left < y.right - 0.5 &&
+              y.left < x.right - 0.5 &&
+              x.top < y.bottom - 0.5 &&
+              y.top < x.bottom - 0.5
+            )
+              problems.push(`${a} lies over ${b}`);
+          });
+        });
+        const shown = (n) => {
+          const r = stage.querySelector(`.deck-${n}`).getBoundingClientRect();
+          return r.height > 0 && r.bottom <= innerHeight + 0.5;
+        };
+        return {
+          height: s.height,
+          width: s.width,
+          hero: [panels[0][1].width, panels[0][1].height],
+          problems,
+          holdInWindow: shown('hold'),
+          chipInWindow: shown('chip'),
+        };
+      });
+      out[name] = m;
+      out.problems.push(...m.problems.map((p) => `${name}: ${p}`));
+      if (Math.abs(m.height - high) > 0.5)
+        out.problems.push(`${name}: the stage is ${m.height} high, not ${high}`);
+      if (!m.holdInWindow || !m.chipInWindow)
+        out.problems.push(`${name}: Hold still or the chip is out of the window`);
+      if (name === '960x470') {
+        // the wheel scrolls the page, and a card under a panel is taken out by its grip and by "Tidy up".
+        await page.mouse.move(700, 300);
+        await page.mouse.wheel(0, 200);
+        await page.waitForTimeout(400);
+        const scrolled = await page.evaluate(() => window.scrollY);
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+        const covered = () =>
+          page.evaluate(() => {
+            const grips = [...document.querySelectorAll('.deck-grip')];
+            return grips.findIndex((grip) => {
+              const box = grip.getBoundingClientRect();
+              const hit = document.elementFromPoint(box.left + 22, box.top + 22);
+              return !!hit?.closest('.deck-hero');
+            });
+          });
+        // the paper is dragged by what brings the first grip to the middle of the hero panel.
+        const move = await page.evaluate(() => {
+          const hero = document.querySelector('.deck-hero').getBoundingClientRect();
+          const grip = document.querySelector('.deck-grip').getBoundingClientRect();
+          const by = {
+            x: hero.left + hero.width / 2 - grip.left - 22,
+            y: hero.top + hero.height / 2 - grip.top - 22,
           };
+          for (let y = 90; y < 460; y += 10)
+            for (let x = 460; x < 950; x += 10)
+              if (document.elementFromPoint(x, y)?.matches('.deck-stage')) return { x, y, by };
+        });
+        await page.mouse.move(move.x, move.y);
+        await page.mouse.down();
+        await page.mouse.move(move.x + move.by.x, move.y + move.by.y, { steps: 6 });
+        await page.mouse.up();
+        await page.waitForTimeout(300);
+        const under = await covered();
+        const out960 = { scrolled, under };
+        if (under >= 0) {
+          await page.locator('.deck-grip').nth(under).focus();
+          await page.waitForTimeout(400);
+          out960.byGrip = (await covered()) !== under;
+          await page.locator('.deck-tidy').click();
+          await page.waitForTimeout(900);
+          out960.byTidy = await page.evaluate(
+            () => document.querySelector('.deck-percent').textContent,
+          );
+        }
+        out.low = out960;
+        if (scrolled === 0) out.problems.push('960x470: the wheel does not scroll the page');
+        if (under < 0) out.problems.push('960x470: no card could be put under the hero panel');
+        if (under >= 0 && !out960.byGrip)
+          out.problems.push('960x470: the grip does not bring its card out from under the panel');
+      }
+      await ctx.close();
+    }
+    const { ctx, page } = await open(browser, { query: '?n=8&fixtures=1' });
+    await settle(page);
+    await page.locator('fx-controls input').fill('typed before');
+    await page.setViewportSize({ width: 700, height: 900 });
+    await page.waitForTimeout(300);
+    const kept = await page.evaluate(() => [
+      document.querySelector('.deck-stage').hasAttribute('data-column'),
+      document.querySelector('fx-controls').shadowRoot.querySelector('input').value,
+    ]);
+    await page.setViewportSize({ width: 1100, height: 700 });
+    await page.waitForTimeout(300);
+    const back = await page.evaluate(() => {
+      const stage = document.querySelector('.deck-stage');
+      return [
+        stage.hasAttribute('data-column'),
+        document.querySelector('fx-controls').shadowRoot.querySelector('input').value,
+        stage.style.getPropertyValue('--pan-x'),
+        stage.style.getPropertyValue('--pan-y'),
+      ];
+    });
+    out.across = { kept, back };
+    if (!kept[0] || kept[1] !== 'typed before' || back[0] || back[1] !== 'typed before')
+      out.problems.push(`across 760: ${JSON.stringify(out.across)}`);
+    await ctx.close();
+    return out;
+  },
+
+  /** AC-08: the tiles and the list that a fixture opens. */
+  async tiles(browser) {
+    const out = { problems: [] };
+    const { ctx, page } = await open(browser, { query: '?n=8&fixtures=1&tiles=1' });
+    await settle(page);
+    const m = await page.evaluate(() => {
+      const tile = [...document.querySelectorAll('.deck-tile')];
+      return tile.map((t) => {
+        const tag = t.querySelector('.deck-tile-tag').getBoundingClientRect();
+        const grip = t.closest('.deck-slot').querySelector('.deck-grip').getBoundingClientRect();
+        return {
+          w: t.offsetWidth,
+          h: t.offsetHeight,
+          animations: t.getAnimations({ subtree: true }).length,
+          tagLeftOfGrip: tag.left < grip.left,
+          tag: t.querySelector('.deck-tile-tag').textContent,
+        };
+      });
+    });
+    out.tiles = m;
+    if (
+      m.length !== 2 ||
+      m.some((t) => t.w !== 260 || t.h !== 360 || t.animations || !t.tagLeftOfGrip)
+    )
+      out.problems.push(`tiles: ${JSON.stringify(m)}`);
+    await page.goto(url('?n=8&fixtures=1&tiles=list'));
+    await settle(page);
+    // the ground and what stands on it move together.
+    const offset = () =>
+      page.evaluate(() => {
+        const host = document.querySelector('fx-list');
+        const tile = host.closest('.deck-tile').getBoundingClientRect();
+        const box = host.getBoundingClientRect();
+        return [box.left - tile.left, box.top - tile.top];
+      });
+    const ground = await page.locator('.deck-tile').boundingBox();
+    await page.mouse.move(ground.x + 130, ground.y + 90);
+    await page.mouse.down();
+    await page.waitForTimeout(400);
+    const still = await offset();
+    await page.mouse.move(ground.x + 170, ground.y + 130, { steps: 4 });
+    await page.waitForTimeout(400);
+    const dragged = await offset();
+    await page.mouse.up();
+    out.together = { still, dragged };
+    if (Math.abs(still[0] - dragged[0]) > 1 || Math.abs(still[1] - dragged[1]) > 1)
+      out.problems.push(`the tile and its widget part in a drag: ${JSON.stringify(out.together)}`);
+    // the list opens upward over the tile and in front of the neighbours, at home and at an edge.
+    const tryList = async (name) => {
+      await page.locator('.deck-grip').nth(2).focus();
+      await page.waitForTimeout(400);
+      await page.locator('fx-list button').click();
+      await page.waitForTimeout(400);
+      const hit = await page.evaluate(() => {
+        const host = document.querySelector('fx-list');
+        const list = host.shadowRoot.querySelector('ul').getBoundingClientRect();
+        const card = host.getBoundingClientRect();
+        const points = [
+          [list.left + 10, list.top + 10],
+          [list.right - 10, list.top + 10],
+          [list.left + 10, list.bottom - 10],
+        ];
+        return {
+          inCard:
+            list.top >= card.top && list.left >= card.left - 1 && list.right <= card.right + 1,
+          front: points.every(([x, y]) => document.elementFromPoint(x, y) === host),
+        };
+      });
+      out[name] = hit;
+      if (!hit.front) out.problems.push(`${name}: the list lies under something`);
+      await page.locator('fx-list button').click();
+    };
+    await tryList('atHome');
+    for (let i = 0; i < 40; i++) await page.keyboard.press('Shift+ArrowUp');
+    await page.locator('.deck-grip').nth(2).focus();
+    for (let i = 0; i < 40; i++) await page.keyboard.press('Shift+ArrowUp');
+    await tryList('atEdge');
+    await ctx.close();
+    return out;
+  },
+
+  /** AC-12: a slot whose element comes late. */
+  async late(browser) {
+    const out = { problems: [] };
+    const { ctx, page } = await open(browser, { query: '?n=8&fixtures=1&defined=0' });
+    await settle(page);
+    const before = await page.evaluate(() =>
+      [...document.querySelectorAll('.deck-card > *')].slice(0, 4).map((el) => ({
+        w: el.offsetWidth,
+        h: el.offsetHeight,
+        name: getComputedStyle(el, '::before').content,
+      })),
+    );
+    const grip = await page.locator('.deck-slot').nth(0).locator('.deck-card').boundingBox();
+    await page.mouse.move(grip.x + 130, grip.y + 180);
+    await page.mouse.down();
+    await page.mouse.move(grip.x + 200, grip.y + 200, { steps: 4 });
+    await page.mouse.up();
+    await page.mouse.move(5, 500);
+    await page.waitForTimeout(400);
+    const places = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('.deck-card')].slice(0, 4).map((c) => {
+          const s = c.closest('.deck-slot');
+          return [
+            s.style.getPropertyValue('--x'),
+            s.style.getPropertyValue('--y'),
+            c.offsetWidth,
+            c.offsetHeight,
+          ];
         }),
       );
-    const before = await read();
-    await page.evaluate(() =>
-      [...document.querySelectorAll('.deck-card > *')].forEach((el) =>
-        window.__define(el.localName),
+    const atBox = await places();
+    out.boxBobs = await page.evaluate(() =>
+      [...document.querySelectorAll('.deck-slot[data-view] .deck-bob')].some((bob) =>
+        bob
+          .getAnimations()
+          .some((a) => a.animationName === 'deck-bob' && a.playState === 'running'),
       ),
     );
-    await page.waitForTimeout(150);
-    const after = await read();
-    out.undefinedBox = {
-      before: before.map((b) => `${b.w}x${b.h} ${b.name}`),
-      shifted: before.map(
-        (b, i) =>
-          Math.abs(b.x - after[i].x) > 0.5 ||
-          Math.abs(b.y - after[i].y) > 0.5 ||
-          b.w !== after[i].w ||
-          b.h !== after[i].h,
-      ),
-      problems: [
-        ...before.flatMap((b, i) => [
-          ...(b.w === 260 && b.h === 360 ? [] : [`card ${i + 1} is ${b.w}x${b.h} before`]),
-          ...(b.name === `"${sixTags[i]}"` ? [] : [`card ${i + 1} names ${b.name}`]),
-        ]),
-        ...before.flatMap((b, i) =>
-          Math.abs(b.x - after[i].x) > 0.5 ||
-          Math.abs(b.y - after[i].y) > 0.5 ||
-          b.w !== after[i].w ||
-          b.h !== after[i].h
-            ? [`card ${i + 1} shifted when defined`]
-            : [],
-        ),
-      ],
-    };
-    await context.close();
-  }
+    if (!out.boxBobs) out.problems.push('the box of an element that is not defined does not bob');
+    await page.waitForTimeout(6000);
+    await page.evaluate(() => window.__define());
+    await page.waitForTimeout(400);
+    const after = await places();
+    const defined = await page.evaluate(() =>
+      [...document.querySelectorAll('.deck-card > *')]
+        .slice(0, 4)
+        .map((el) => ({ w: el.offsetWidth, h: el.offsetHeight })),
+    );
+    out.before = before;
+    out.defined = defined;
+    if (before.some((b) => b.w !== 260 || b.h !== 360 || !b.name.startsWith('"fx-')))
+      out.problems.push('a box of an element that is not defined is wrong');
+    if (JSON.stringify(atBox) !== JSON.stringify(after))
+      out.problems.push('a slot moved or changed size when defined');
+    if (defined.some((d) => d.w !== 260 || d.h !== 360))
+      out.problems.push('a defined card is not 260 by 360');
+    await ctx.close();
+    return out;
+  },
 
-  // G08: the stage is the same in both themes.
-  const colours = {};
-  for (const theme of ['dark', 'light']) {
-    const context = await browser.newContext({
-      viewport: { width: 1440, height: heightFor },
-      reducedMotion: 'reduce',
-      colorScheme: theme,
-    });
-    const page = await context.newPage();
-    await page.route('**/*', (route) =>
-      new URL(route.request().url()).hostname === 'localhost' ? route.continue() : route.abort(),
-    );
-    await page.goto(`${server.origin}${base}/deck-${theme}.html${query(6)}`);
-    await page.evaluate(() => document.fonts.ready);
-    colours[theme] = await page.evaluate(() => {
-      const s = getComputedStyle(document.querySelector('.deck-stage'));
-      const l = getComputedStyle(document.querySelector('.deck-name'));
-      return { background: s.backgroundColor, color: s.color, link: l.color };
-    });
+  /** J05, J10: the arrows and the edge, the chip on the stage, and the minimap. */
+  async keys(browser, engine) {
+    const out = { problems: [] };
+    const { ctx, page } = await open(browser, { query: '?n=12' });
+    await settle(page);
+    const chip = page.locator('.deck-chip');
+    await chip.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(800);
+    out.chip = await page.evaluate(() => document.activeElement.id);
+    if (out.chip !== 'list') out.problems.push('the chip does not move the focus to the list');
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await page.waitForTimeout(200);
+    const map = await page.locator('.deck-map').boundingBox();
+    const pan = () =>
+      page.evaluate(() =>
+        [
+          document.querySelector('.deck-stage').style.getPropertyValue('--pan-x'),
+          document.querySelector('.deck-stage').style.getPropertyValue('--pan-y'),
+        ].join(),
+      );
+    const before = await pan();
+    // inside the rounded corner of the panel.
+    await page.mouse.click(map.x + 24, map.y + 24);
+    out.minimap = { before, after: await pan() };
+    if (out.minimap.before === out.minimap.after)
+      out.problems.push('a press on the minimap does nothing');
     if (engine === 'chromium' && !options['no-captures']) {
       await mkdir(captureFolder, { recursive: true });
-      await page.screenshot({ path: `${captureFolder}/fan-six-1440-${theme}.png` });
-      const slot = page.locator('.deck-slot').nth(2);
-      const box = await slot.locator('.deck-card').boundingBox();
-      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-      await page.waitForTimeout(200);
-      await page.screenshot({ path: `${captureFolder}/fan-six-1440-${theme}-lifted.png` });
+      const box = await page.locator('.deck-slot').nth(5).locator('.deck-card').boundingBox();
+      await page.mouse.move(box.x + 130, box.y + 180);
+      await page.mouse.down();
+      await page.mouse.move(box.x + 330, box.y + 280, { steps: 5 });
+      await page.mouse.up();
+      await page.waitForTimeout(400);
+      await page.screenshot({ path: `${captureFolder}/stage-minimap-after-drag.png` });
     }
-    await context.close();
-  }
-  out.themes = {
-    ...colours,
-    problems:
-      JSON.stringify(colours.dark) === JSON.stringify(colours.light)
-        ? []
-        : ['the stage differs between the themes'],
-  };
+    await ctx.close();
+    return out;
+  },
+};
 
-  if (engine === 'chromium' && !options['no-captures']) {
-    for (const [name, width, n] of [
-      ['fan-five-1440', 1440, 5],
-      ['fan-six-1200', 1200, 6],
-      ['fan-six-1000', 1000, 6],
-      ['row-820', 820, 6],
-      ['row-360', 360, 6],
+/* ---------------- the cost (AC-14) ---------------- */
+
+const trace = async (browser) => {
+  const out = { problems: [] };
+  const watch = () => {
+    window.__long = [];
+    new PerformanceObserver((list) =>
+      window.__long.push(...list.getEntries().map((e) => Math.round(e.duration))),
+    ).observe({ type: 'longtask', buffered: true });
+  };
+  const frames = (page, label) =>
+    page.evaluate((l) => {
+      window.__frames = [];
+      window.__stop = false;
+      let last = performance.now();
+      const tick = (now) => {
+        window.__frames.push(now - last);
+        last = now;
+        if (!window.__stop) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      window.__label = l;
+      window.__long.length = 0;
+    }, label);
+  const report = (page) =>
+    page.evaluate(() => {
+      window.__stop = true;
+      const list = window.__frames.slice(1);
+      return {
+        frames: list.length,
+        missedShare: list.length
+          ? Math.round((list.filter((d) => d > (1000 / 60) * 1.5).length / list.length) * 1000) /
+            1000
+          : 0,
+        longestTask: Math.max(0, ...window.__long),
+        longTasks: window.__long.length,
+      };
+    });
+  // the stage at 1440 by 900 with the processor slowed four times.
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    await ctx.addInitScript(watch);
+    const page = await ctx.newPage();
+    const cdp = await ctx.newCDPSession(page);
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    await page.goto(url('?n=28'), { waitUntil: 'commit' });
+    await page.waitForSelector('.deck-slot');
+    await page.waitForTimeout(100);
+    const building = await page.evaluate(() => Math.max(0, ...window.__long));
+    await frames(page, 'entrance');
+    await page.waitForTimeout(3500);
+    out.entrance = await report(page);
+    out.entrance.longestTaskWhileBuilt = building;
+    out.entrance.longestTask = Math.max(out.entrance.longestTask, building);
+    const paper = await page.evaluate(() => {
+      for (let y = 90; y < 850; y += 20)
+        for (let x = 480; x < 1400; x += 20)
+          if (document.elementFromPoint(x, y)?.matches('.deck-stage')) return { x, y };
+    });
+    await frames(page, 'pan');
+    await page.mouse.move(paper.x, paper.y);
+    await page.mouse.down();
+    for (let i = 0; i < 40; i++)
+      await page.mouse.move(paper.x + (i % 2 ? 200 : -200), paper.y + i * 4, { steps: 4 });
+    await page.mouse.up();
+    out.pan = await report(page);
+    await frames(page, 'zoom');
+    for (const button of [
+      '.deck-out',
+      '.deck-out',
+      '.deck-out',
+      '.deck-in',
+      '.deck-in',
+      '.deck-in',
+      '.deck-in',
     ]) {
-      const { context, page } = await open(width, { n, context: { reducedMotion: 'reduce' } });
-      await page.screenshot({ path: `${captureFolder}/${name}.png` });
-      await context.close();
+      await page.locator(button).click();
+      await page.waitForTimeout(150);
     }
-    // A Tab stop of each kind: the control of a card, and a name link, with the lifted slot and the focus mark.
-    const { context, page } = await open(1440, { n: 6, context: { reducedMotion: 'reduce' } });
-    // The first stops of the walk are the link of the first card, the control of the second, then its link.
-    await page.keyboard.press(key);
-    await page.keyboard.press(key);
+    out.zoom = await report(page);
+    await page.locator('.deck-tidy').click();
+    await page.waitForTimeout(900);
+    const card = await page.locator('.deck-slot[data-view] .deck-card').nth(3).boundingBox();
+    await frames(page, 'drag');
+    await page.mouse.move(card.x + 130, card.y + 80);
+    await page.mouse.down();
+    for (let i = 0; i < 30; i++)
+      await page.mouse.move(card.x + 130 + (i % 2 ? 250 : -100), card.y + 80 + i * 3, { steps: 4 });
+    await page.mouse.up();
+    out.drag = await report(page);
+    await ctx.close();
+  }
+  // the column on the phone profile at 390 pixels, scrolled from its head to its end.
+  {
+    const { devices } = require('playwright');
+    const ctx = await browser.newContext({
+      ...devices['Pixel 5'],
+      viewport: { width: 390, height: 844 },
+    });
+    await ctx.addInitScript(watch);
+    const page = await ctx.newPage();
+    const cdp = await ctx.newCDPSession(page);
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    await page.goto(url('?n=28'));
+    await page.waitForTimeout(800);
+    await frames(page, 'column');
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y < height; y += 300) {
+      await cdp.send('Input.synthesizeScrollGesture', {
+        x: 200,
+        y: 600,
+        yDistance: -300,
+        speed: 1200,
+        gestureSourceType: 'touch',
+      });
+    }
+    out.column = await report(page);
+    out.column.scrolledTo = await page.evaluate(() => window.scrollY);
+    await ctx.close();
+  }
+  for (const [name, value] of Object.entries(out))
+    if (name !== 'problems' && value.longestTask > 50)
+      out.problems.push(`${name}: a task of ${value.longestTask} ms`);
+  return out;
+};
+
+/* ---------------- the captures and the recording (V08) ---------------- */
+
+const capture = async (browser) => {
+  await mkdir(captureFolder, { recursive: true });
+  const shot = async (name, opts, act) => {
+    const { ctx, page } = await open(browser, opts);
+    await settle(page);
+    await act?.(page);
+    await page.screenshot({ path: `${captureFolder}/${name}.png` });
+    await ctx.close();
+  };
+  const query = '?n=28&fixtures=1&tiles=1&switch=0';
+  await shot('stage-1440', { query });
+  await shot('stage-card-held-1440', { query }, async (page) => {
+    const box = await page.locator('.deck-slot[data-view] .deck-card').nth(3).boundingBox();
+    await page.mouse.move(box.x + 130, box.y + 100);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 190, box.y + 120, { steps: 4 });
+    await page.waitForTimeout(500);
+  });
+  await shot('stage-reduced-motion-1440', { query, context: { reducedMotion: 'reduce' } });
+  await shot('stage-zoom-60', { query }, async (page) => {
+    for (let i = 0; i < 4; i++) await page.locator('.deck-out').click();
     await page.waitForTimeout(400);
-    await page.screenshot({ path: `${captureFolder}/tab-stop-control-1440.png` });
-    await page.keyboard.press(key);
-    await page.waitForTimeout(400);
-    await page.screenshot({ path: `${captureFolder}/tab-stop-link-1440.png` });
-    await context.close();
+  });
+  await shot('stage-tab-grip-1440', { query }, async (page) => {
+    await page.locator('.deck-chip').focus();
+    for (let i = 0; i < 6; i++) await page.keyboard.press('Tab');
+    await page.waitForTimeout(500);
+  });
+  await shot('stage-tab-control-1440', { query }, async (page) => {
+    await page.locator('fx-controls input').focus();
+    await page.waitForTimeout(500);
+  });
+  await shot('stage-1280x600', { width: 1280, height: 600, query });
+  await shot('stage-760x556', { width: 760, height: 556, query });
+  await shot('tile-liquid', { query: '?n=8&fixtures=1&tiles=1' }, async (page) => {
+    await page.locator('.deck-grip').nth(4).focus();
+    await page.waitForTimeout(500);
+  });
+  await shot('tile-editorial', { query: '?n=8&fixtures=1&tiles=1' }, async (page) => {
+    await page.locator('.deck-grip').nth(5).focus();
+    await page.waitForTimeout(500);
+  });
+  await shot('column-390', { width: 390, height: 844, query });
+  await shot('column-390-scrolled', { width: 390, height: 844, query }, async (page) => {
+    await page.evaluate(() => window.scrollTo({ top: 1100, behavior: 'instant' }));
+    await page.waitForTimeout(1200);
+  });
+  // the Tab walk, frame by frame.
+  {
+    const { ctx, page } = await open(browser, { query });
+    await settle(page);
+    await page.locator('.deck-chip').focus();
+    for (let i = 1; i <= 10; i++) {
+      await page.keyboard.press('Tab');
+      await page.waitForTimeout(450);
+      await page.screenshot({
+        path: `${captureFolder}/tab-walk-${String(i).padStart(2, '0')}.png`,
+        scale: 'css',
+      });
+    }
+    await ctx.close();
+  }
+  // the recording: the entrance and ten seconds of the bob.
+  const dir = `${captureFolder}/video`;
+  const ctx = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    recordVideo: { dir, size: { width: 1440, height: 900 } },
+  });
+  const page = await ctx.newPage();
+  await page.goto(url(query));
+  await page.waitForTimeout(13500);
+  const video = page.video();
+  await ctx.close();
+  await rename(await video.path(), `${captureFolder}/stage-entrance-and-bob.webm`);
+  await rm(dir, { recursive: true, force: true });
+};
+
+/* ---------------- run ---------------- */
+
+/** The gzip sizes of the stage as a build of the helper carries it (PL4): each entry with all that it imports. */
+const sizes = async () => {
+  const out = {};
+  for (const [name, source] of [
+    [
+      'stageMath.ts',
+      `import * as m from '/src/lib/stageMath.ts';\nObject.assign(window, { m });\n`,
+    ],
+    [
+      'stage.ts with stageMath.ts and what it imports',
+      `import { Stage } from '/src/ui/stage.ts';\nObject.assign(window, { Stage });\n`,
+    ],
+    ['deck.css', `import '/src/styles/deck.css';\n`],
+  ]) {
+    const made = await buildEntry(source, 'size');
+    const file = name === 'deck.css' ? made.css : made.file;
+    out[name] = gz(await readFile(`${made.dir}/${file}`));
   }
   return out;
 };
@@ -688,27 +1458,43 @@ const collect = (value, path = '') =>
       )
     : [];
 
-const built = await buildDeck();
-const server = await serveBuilt(built, [
-  { path: '/deck.html', html: deckPage() },
-  { path: '/deck-dark.html', html: deckPage({ theme: 'dark' }) },
-  { path: '/deck-light.html', html: deckPage({ theme: 'light' }) },
-]);
 try {
-  const engines = await eachEngine(await run(server), only);
-  const problems = Object.entries(engines).flatMap(([engine, result]) => collect(result, engine));
+  const results = await eachEngine(async (engine, browser) => {
+    const out = {};
+    for (const [name, check] of Object.entries(checks)) {
+      if (wanted && !wanted.includes(name)) continue;
+      console.log(`${engine}: ${name}`);
+      try {
+        out[name] = await check(browser, engine);
+      } catch (error) {
+        out[name] = { problems: [`threw: ${String(error.message).split('\n')[0]}`] };
+      }
+    }
+    if (engine === 'chromium') {
+      if (!wanted || wanted.includes('trace')) {
+        console.log(`${engine}: trace`);
+        out.trace = await trace(browser);
+      }
+      if (!options['no-captures'] && (!wanted || wanted.includes('capture'))) {
+        console.log(`${engine}: capture`);
+        await capture(browser);
+      }
+    }
+    return out;
+  }, engines);
+  const problems = Object.entries(results).flatMap(([engine, result]) => collect(result, engine));
   const record = {
     ...(await stamp('deck')),
     status: 'measured',
-    story: 'US1.1',
+    story: 'US1.4',
     args: options,
-    widths,
-    engines,
+    gzip: await sizes(),
+    engines: results,
     problems,
   };
   console.log(`deck: ${problems.length} problems`);
-  problems.slice(0, 60).forEach((p) => console.log(`  ${p}`));
-  console.log(await writeRecord('deck', record));
+  problems.slice(0, 80).forEach((p) => console.log(`  ${p}`));
+  console.log(await writeRecord(wanted ? 'stage-partial' : 'stage', record));
   process.exitCode = problems.length ? 1 : 0;
 } finally {
   server.close();
