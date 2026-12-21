@@ -6,9 +6,9 @@ State: epic #240 "the deck", F4 running. The owner approved spec 1.2 and plan 1.
 
 Next:
 
-1. F3 of 1.2 waits for the owner's "create" (plan, section 7): one new issue for US1.4, new descriptions for twelve issues, "blocked by" on five, comments on #247 and #240. Nothing is created or edited before it.
+1. F3 of 1.2 is done (2026-12-21): US1.4 is #312, branch `feature/312-floating-stage`; twelve issues rewritten, "blocked by #312" on #256, #261, #264, #266, #269 and #273; the body of #240 updated.
 2. #249 (US1.3, unchanged) can start now.
-3. US1.4, the stage, after F3. Its merge waits for the owner's look at the first capture and recording (D189). US2.7, P4, P5, US6.1 and US7.1 wait for US1.4.
+3. #312 (US1.4, the stage) after #248, which is merged. Its merge waits for the owner's look at the first capture and recording (D189). US2.7, P4, P5, US6.1 and US7.1 wait for it.
 
 Each story: own branch from `main`, one PR with a title only, gate on Node 22, `sdd-reviewer`, merge when CI is green (D159).
 
