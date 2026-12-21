@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>US0.1 spike shell</title>
+  </head>
+  <body>
+    <button id="reset" type="button">Reset</button>
+    <textarea id="probe" aria-label="probe"></textarea>
+    <div id="editor" style="width: 800px; height: 360px"></div>
+    <div id="frames"></div>
+    <script type="module">
+      import * as monaco from 'monaco-editor/editor';
+      import 'monaco-editor/features/register.all';
+      import 'monaco-editor/languages/definitions/typescript/register';
+      import * as ts from 'monaco-editor/languages/features/typescript/register';
+      import EditorWorker from 'monaco-editor/editor/editor.worker?worker';
+      import TsWorker from 'monaco-editor/languages/features/typescript/ts.worker?worker';
+      import sdk from '@stackblitz/sdk';
+
+      self.MonacoEnvironment = {
+        getWorker: (_id, label) =>
+          label === 'typescript' || label === 'javascript' ? new TsWorker() : new EditorWorker(),
+      };
+
+      const main = monaco.Uri.parse('file:///main.ts');
+      const root = 'file:///node_modules/ecmact/';
+      let model;
+      let editor;
+      let runs = 0;
+      const messages = [];
+
+      addEventListener('message', (event) => {
+        const frame = document.querySelector('iframe');
+        if (!frame || event.source !== frame.contentWindow) return;
+        messages.push({ ...event.data, origin: event.origin });
+        if (event.data.type === 'ready') {
+          const { run, js } = frame.dataset.job ? JSON.parse(frame.dataset.job) : {};
+          event.source.postMessage({ type: 'run', run, js }, '*');
+        }
+      });
+      document.querySelector('#reset').addEventListener('click', () => {
+        document.querySelector('#frames').replaceChildren();
+      });
+
+      let early = 0;
+      // The TypeScript mode loads lazily after the first model: until then the call rejects.
+      const client = async () => {
+        for (;;) {
+          try {
+            return await (
+              await ts.getTypeScriptWorker()
+            )(main);
+          } catch (error) {
+            if (!String(error).includes('TypeScript not registered') || ++early > 50) throw error;
+            await new Promise((resolve) => setTimeout(resolve, 100));
+          }
+        }
+      };
+
+      window.spike = {
+        sdk: typeof sdk.openProject,
+        tsVersion: ts.typescriptVersion,
+        early: () => early,
+        messages,
+        async init(skipLibCheck, { outDir = true, extra = {} } = {}) {
+          const { hash } = await (await fetch('/runtime.json')).json();
+          const types = {
+            ...(await (await fetch(`/runtime/${hash}/types.json`)).json()),
+            ...extra,
+          };
+          ts.typescriptDefaults.setCompilerOptions({
+            target: 9,
+            lib: ['lib.es2022.d.ts', 'lib.dom.d.ts', 'lib.dom.iterable.d.ts'],
+            module: 200,
+            moduleResolution: 100,
+            allowNonTsExtensions: true,
+            strict: true,
+            noUnusedLocals: true,
+            noUnusedParameters: true,
+            isolatedModules: true,
+            verbatimModuleSyntax: true,
+            skipLibCheck,
+            inlineSourceMap: true,
+            ...(outDir ? { outDir: 'file:///out' } : {}),
+          });
+          ts.typescriptDefaults.setExtraLibs([
+            {
+              filePath: `${root}package.json`,
+              content: JSON.stringify({ name: 'ecmact', types: './dist/index.d.ts' }),
+            },
+            ...Object.entries(types).map(([path, content]) => ({
+              filePath: `${root}dist/${path}`,
+              content,
+            })),
+          ]);
+          model = monaco.editor.createModel('', 'typescript', main);
+          editor = monaco.editor.create(document.querySelector('#editor'), {
+            model,
+            minimap: { enabled: false },
+          });
+          return Object.keys(types).map((path) => `${root}dist/${path}`);
+        },
+        async compile(code) {
+          model.setValue(code);
+          const worker = await client();
+          const file = main.toString();
+          const syntactic = await worker.getSyntacticDiagnostics(file);
+          const semantic = await worker.getSemanticDiagnostics(file);
+          const options = await worker.getCompilerOptionsDiagnostics(file);
+          const output = syntactic.length ? null : await worker.getEmitOutput(file);
+          const flat = (list) =>
+            list.map((item) => `${item.code}: ${JSON.stringify(item.messageText)}`);
+          return {
+            syntactic: flat(syntactic),
+            semantic: flat(semantic),
+            options: flat(options),
+            js: output?.outputFiles[0]?.text ?? null,
+          };
+        },
+        markers: () =>
+          monaco.editor.getModelMarkers({}).map((marker) => `${marker.code}: ${marker.message}`),
+        async libDiagnostics(files) {
+          const worker = await client();
+          const found = [];
+          for (const file of files) {
+            const list = [
+              ...(await worker.getSyntacticDiagnostics(file)),
+              ...(await worker.getSemanticDiagnostics(file)),
+            ];
+            found.push(...list.map((item) => `${file}: ${JSON.stringify(item.messageText)}`));
+          }
+          return found;
+        },
+        async complete(code) {
+          model.setValue(code);
+          const worker = await client();
+          const info = await worker.getCompletionsAtPosition(main.toString(), code.length);
+          return info?.entries.map((entry) => entry.name) ?? [];
+        },
+        async hover(code, offset) {
+          model.setValue(code);
+          const worker = await client();
+          const info = await worker.getQuickInfoAtPosition(main.toString(), offset);
+          return info?.documentation?.map((part) => part.text).join('') ?? '';
+        },
+        suggest(code) {
+          model.setValue(code);
+          editor.setPosition(model.getPositionAt(code.length));
+          editor.focus();
+          editor.trigger('spike', 'editor.action.triggerSuggest', {});
+        },
+        run(js, query = '') {
+          messages.length = 0;
+          const run = String(++runs);
+          const frame = document.createElement('iframe');
+          frame.setAttribute('sandbox', 'allow-scripts allow-forms');
+          frame.title = 'preview';
+          frame.dataset.job = JSON.stringify({ run, js });
+          frame.src = `/preview?run=${run}${query}`;
+          document.querySelector('#frames').replaceChildren(frame);
+        },
+      };
+    </script>
+  </body>
+</html>

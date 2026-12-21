@@ -1,0 +1,14 @@
+{
+  "top-level throw": {
+    "source": "const a: number = 1;\n\nthrow new Error('top ' + a);\nexport {};\n",
+    "js": "const a = 1;\nthrow new Error('top ' + a);\nexport {};\n//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoibWFpbi5qcyIsInNvdXJjZVJvb3QiOiIiLCJzb3VyY2VzIjpbIi4uL21haW4udHMiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUEsTUFBTSxDQUFDLEdBQVcsQ0FBQyxDQUFDO0FBRXBCLE1BQU0sSUFBSSxLQUFLLENBQUMsTUFBTSxHQUFHLENBQUMsQ0FBQyxDQUFDO0FBQzVCLE9BQU8sRUFBRSxDQUFDIn0="
+  },
+  "throw in a timer": {
+    "source": "interface A {\n  b: string;\n}\n\nsetTimeout(() => {\n  throw new Error('later');\n}, 0);\nexport type { A };\n",
+    "js": "setTimeout(() => {\n    throw new Error('later');\n}, 0);\n//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoibWFpbi5qcyIsInNvdXJjZVJvb3QiOiIiLCJzb3VyY2VzIjpbIi4uL21haW4udHMiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBSUEsVUFBVSxDQUFDLEdBQUcsRUFBRTtJQUNkLE1BQU0sSUFBSSxLQUFLLENBQUMsT0FBTyxDQUFDLENBQUM7QUFDM0IsQ0FBQyxFQUFFLENBQUMsQ0FBQyxDQUFDIn0="
+  },
+  "throw through the runtime": {
+    "source": "import { computed } from 'ecmact';\n\ncomputed(() => {\n  throw new Error('inside');\n}).value;\n",
+    "js": "import { computed } from 'ecmact';\ncomputed(() => {\n    throw new Error('inside');\n}).value;\n//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoibWFpbi5qcyIsInNvdXJjZVJvb3QiOiIiLCJzb3VyY2VzIjpbIi4uL21haW4udHMiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUEsT0FBTyxFQUFFLFFBQVEsRUFBRSxNQUFNLFFBQVEsQ0FBQztBQUVsQyxRQUFRLENBQUMsR0FBRyxFQUFFO0lBQ1osTUFBTSxJQUFJLEtBQUssQ0FBQyxRQUFRLENBQUMsQ0FBQztBQUM1QixDQUFDLENBQUMsQ0FBQyxLQUFLLENBQUMifQ=="
+  }
+}
