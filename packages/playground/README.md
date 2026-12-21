@@ -10,6 +10,12 @@ The playground at `play.ecmact.dev`: the specification is `docs/plans/2026-12-20
 and the declarations under `runtime/<hash>/`, and `_headers`. `PLAY_ORIGIN` (default `https://play.ecmact.dev`) is the
 origin of the policies.
 
+## The preview
+
+`preview.html` is served at `/preview` (D198). It carries the importmap and, inline, the bridge of `src/bridge.ts`,
+which the build bundles; `_headers` allows both by their hashes. The bridge runs one `run` message of the page that
+frames it and posts the console and the errors back.
+
 ## Tests
 
 - `npm test --workspace packages/playground`: the unit tests, 100% coverage of `src`.

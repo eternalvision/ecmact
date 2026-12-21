@@ -3,19 +3,25 @@ import { createHash } from 'node:crypto';
 /** The comment of `preview.html` that the build replaces with the importmap. */
 const importmapMark = '<!-- importmap -->';
 
+/** The comment of `preview.html` that the build replaces with the inline bridge. */
+const bridgeMark = '<!-- bridge -->';
+
 /**
- * Writes the importmap of the preview page, which maps `ecmact` to the runtime of this build.
+ * Writes the preview page: the importmap, which maps `ecmact` to the runtime of this build, and the bridge.
  *
  * @param template - The text of `preview.html`.
  * @param runtimePath - The address of `index.js` on the playground.
- * @returns The page with the importmap in place of its mark.
- * @throws {Error} When the page has no mark, so a page without an importmap is never built.
+ * @param bridge - The text of the bridge.
+ * @returns The page with both scripts in place of their marks.
+ * @throws {Error} When the page lacks a mark, so a page without an importmap or a bridge is never built.
  */
-export const previewPage = (template: string, runtimePath: string): string => {
-  if (!template.includes(importmapMark))
-    throw new Error(`preview.html has no ${importmapMark} mark for the importmap`);
+export const previewPage = (template: string, runtimePath: string, bridge: string): string => {
+  for (const mark of [importmapMark, bridgeMark])
+    if (!template.includes(mark)) throw new Error(`preview.html has no ${mark} mark`);
   const map = JSON.stringify({ imports: { ecmact: runtimePath } });
-  return template.replace(importmapMark, () => `<script type="importmap">${map}</script>`);
+  return template
+    .replace(importmapMark, () => `<script type="importmap">${map}</script>`)
+    .replace(bridgeMark, () => `<script>${bridge}</script>`);
 };
 
 /**
