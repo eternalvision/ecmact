@@ -126,7 +126,9 @@ Not verified, and checked in the story named: whether a pull request opened by a
 - A guide `<slug>.md`: `# <title>`, the summary as a blockquote, then the blocks. Every `h2` and `h3` has the line `<a id="<id>"></a>` before it, with the id of `anchorIds`. A section is a heading and the blocks up to the next heading of the same or a higher level.
 - `api.md`, the guide `api` as section 4.1 describes it. The server reads two things from it. The area tables: every `##` section before `Exported types` whose table has the head `Export`, `What it is`, `Read`; the first cell is the name in backticks, the second the summary, the third `[docs](<slug>.md)`. The table of `## Exported types` (`Area`, `Types`, `Read`): every name in backticks in the second cell is a type of that area, and the third cell is its guide; a type has no summary. The server skips the paragraphs and the code block before the first area and the section `Next step`.
 - `types.md`: `## <Area>` in the order of `content/api.ts`, then `## Types`. Per export: `### <name in backticks>` and one fenced `ts` block. `since` is the `@since` tag inside that block, a full version such as `3.2.0`.
+- A block of `types.md` holds the declarations of the export and, after them, those of the build that they refer to and that have no entry of their own (D197); a path written as `import('...').Name` is shortened to `Name`.
 - `examples.md`: `## <group>` in the order of the registry. Per example: `<a id="<id>"></a>`, `### <title>`, one line with the description, the guide and the address of the running example, then one fenced block per file.
+- In a table cell a `|` is written `\|`. A code block with a title has the info string `<language> title="<title>"`. A `demo` block is `[Example: <title>](examples.md#<id>)`.
 - `manifest.json`: `{ "package", "version", "files": [{ "path", "bytes", "sha256" }] }`, the files sorted by path.
 - No file of a reference that the server reads is larger than 1 048 576 bytes (PL18). The largest budget of a shipped file is 200 kB (`types.md`).
 
@@ -136,12 +138,14 @@ US1 may adjust a detail and then updates this block in the same pull request.
 
 Four numbers that the specification expects from the plan need code which does not exist yet. Each is written back into this section by the story that measures it.
 
-| Number                                                         | Asked by         | Measured in |
-| -------------------------------------------------------------- | ---------------- | ----------- |
-| The size of every file of `llm/` against its budget            | G07, section 7.1 | US1         |
-| The packed and unpacked size that `npm pack --dry-run` reports | US3 AC-01        | US3         |
-| The start time of the server and the size of `server.mjs`      | M05              | US7         |
-| The cost of one eval run, and from it the ceiling              | E03              | US9         |
+| Number                                                         | Asked by         | Measured in    |
+| -------------------------------------------------------------- | ---------------- | -------------- |
+| The size of every file of `llm/` against its budget            | G07, section 7.1 | US1: see below |
+| The packed and unpacked size that `npm pack --dry-run` reports | US3 AC-01        | US3            |
+| The start time of the server and the size of `server.mjs`      | M05              | US7            |
+| The cost of one eval run, and from it the ceiling              | E03              | US9            |
+
+Sizes measured in US1 (21 December 2026, version 3.1.2), in bytes, all within the budgets of 7.1 of the specification (1 kB = 1024 bytes): guides 3279 (`context.md`) to 19155 (`components.md`) of 40960; `types.md` 106274 of 204800; `examples.md` 94511 of 153600; `llms-full.txt` 370029 of 614400; `llms.txt` 3577 of 12288; `manifest.json` 3419 of 8192; `llm/` 742132 in all.
 
 ## 5. Stories
 

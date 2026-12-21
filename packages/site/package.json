@@ -10,7 +10,9 @@
     "build:widgets": "vite build --config vite.widgets.config.ts",
     "preview": "vite preview",
     "typecheck": "tsc",
-    "test": "vitest run --coverage"
+    "test": "vitest run --coverage",
+    "llm": "ECMACT_LLM=write vitest run tests/llm/reference.test.ts",
+    "test:llm": "ECMACT_LLM=full vitest run tests/llm/reference.test.ts"
   },
   "author": "Alexandr Priadchenko",
   "license": "MIT"
