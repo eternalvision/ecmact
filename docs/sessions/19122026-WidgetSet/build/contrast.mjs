@@ -7,6 +7,7 @@ import {
   installFixtures,
   ratio,
   serve,
+  serveBuilt,
   serveSession,
   serveSite,
   stamp,
@@ -26,9 +27,9 @@ import { collectText, hideText, showText } from './pageTools.mjs';
  * just outside the box is the measure, against 3:1. Not measured: the fill of a control that has no border (a
  * switch track, a filled button), which a story that draws such a control adds when it needs it.
  *
- *   node docs/sessions/19122026-WidgetSet/build/contrast.mjs [--target session|site|planted] [--engines chromium,firefox]
+ *   node docs/sessions/19122026-WidgetSet/build/contrast.mjs [--target session|site|planted|controls] [--engines chromium,firefox]
  *
- * `session` shows the widgets of today from their source with their fonts, `site` reads pages of the built site
+ * `controls` shows the page of the twelve control patterns (US1.2) at 360 and 240 pixels, `session` shows the widgets of today from their source with their fonts, `site` reads pages of the built site
  * (run `npm run build --workspace packages/site` first), `planted` reads `fixtures/planted.html`, which holds a pair
  * under 4.5:1 that the script has to report (AC-04). The record goes to `measure/contrast-<target>.json`.
  */
@@ -168,6 +169,13 @@ if (target === 'session') {
   const { sessionPage } = await import('./lib.mjs');
   server = await serveSession(todayTags, [{ path: '/session.html', html: sessionPage(items) }]);
   paths = ['/session.html'];
+} else if (target === 'controls') {
+  const { buildControls, controlsPage } = await import('./controlsPage.mjs');
+  server = await serveBuilt(await buildControls(), [
+    { path: '/controls.html', html: controlsPage({}) },
+    { path: '/controls-240.html', html: controlsPage({ width: 240 }) },
+  ]);
+  paths = ['/controls.html', '/controls-240.html'];
 } else if (target === 'planted') {
   const html = await readFile(new URL('./fixtures/planted.html', import.meta.url), 'utf8');
   server = await serve({ memory: { [`${base}/planted.html`]: html }, folders: [] });

@@ -1,12 +1,15 @@
 {
   "script": "hostile",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "dea0f2a",
-  "at": "2026-12-20T20:47:22.295Z",
+  "commit": "43d2603",
+  "at": "2026-12-21T08:43:43.718Z",
   "status": "measured",
-  "story": "US1.1",
+  "story": "US1.1, US1.2",
   "args": {},
-  "tags": ["shell-probe (the shell of a card with a placeholder body)"],
+  "tags": [
+    "shell-probe (the shell of a card with a placeholder body)",
+    "controls-probe (the twelve control patterns, US1.2)"
+  ],
   "engines": {
     "chromium": {
       "cases": {
@@ -127,7 +130,21 @@
           "problems": []
         }
       },
-      "problems": []
+      "problems": [],
+      "controls": {
+        "240": {
+          "targets": 22,
+          "differ": []
+        },
+        "260": {
+          "targets": 22,
+          "differ": []
+        },
+        "360": {
+          "targets": 22,
+          "differ": []
+        }
+      }
     },
     "firefox": {
       "cases": {
@@ -248,7 +265,21 @@
           "problems": []
         }
       },
-      "problems": []
+      "problems": [],
+      "controls": {
+        "240": {
+          "targets": 22,
+          "differ": []
+        },
+        "260": {
+          "targets": 22,
+          "differ": []
+        },
+        "360": {
+          "targets": 22,
+          "differ": []
+        }
+      }
     },
     "webkit": {
       "cases": {
@@ -369,7 +400,21 @@
           "problems": []
         }
       },
-      "problems": []
+      "problems": [],
+      "controls": {
+        "240": {
+          "targets": 22,
+          "differ": []
+        },
+        "260": {
+          "targets": 22,
+          "differ": []
+        },
+        "360": {
+          "targets": 22,
+          "differ": []
+        }
+      }
     }
   },
   "problems": []

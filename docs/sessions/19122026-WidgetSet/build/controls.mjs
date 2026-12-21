@@ -1,13 +1,652 @@
-import { skeleton } from './lib.mjs';
+import { mkdir } from 'node:fs/promises';
+import {
+  args,
+  base,
+  eachEngine,
+  parseColor,
+  ratio,
+  serveBuilt,
+  session,
+  stamp,
+  writeRecord,
+} from './lib.mjs';
+import { engineNames } from './lists.mjs';
+import { buildControls, controlsPage } from './controlsPage.mjs';
 
 /*
- * Skeleton of `controls.mjs` (US0.2): it opens the built site in the three engines and writes an empty record.
- * US1.2 makes it work. Measures, when it does: every control: keys, pointer and touch drag, paste, a refused clipboard, the size of every target.
- * Run from the repository root: node docs/sessions/19122026-WidgetSet/build/controls.mjs
+ * The twelve control patterns in the three engines (US1.2): one session page with one instance of each. It checks the
+ * keys of every pattern, a drag on the slider by mouse and by touch, a paste into the code cells, a clipboard that
+ * is refused and one that is missing, the scroll into view of a focused control, the box of every target at 240, 260
+ * and 360 pixels (at least 44 by 44, no two overlapping), and the focus mark of every control against the ground,
+ * on a clean page and on a page with hostile CSS.
+ *
+ *   node docs/sessions/19122026-WidgetSet/build/controls.mjs [--engines chromium,firefox,webkit]
+ *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --serve   (only serves the page, for the screen reader pass)
+ *
+ * Run from the repository root, on Node 22. The record goes to `measure/controls.json`.
  */
-await skeleton({
-  script: 'controls',
-  story: 'US1.2',
-  measures:
-    'every control: keys, pointer and touch drag, paste, a refused clipboard, the size of every target',
+const options = args();
+const only = typeof options.engines === 'string' ? options.engines.split(',') : engineNames;
+
+/** What a page can do to a host (the same family of rules as `hostile.mjs`): none of it can enter the shadow root. */
+const hostile = `
+  * { box-sizing: content-box !important; padding: 17px !important; margin: 9px !important; border: 3px dotted red !important;
+      background: lime !important; color: red !important; font: italic 900 31px/3 fantasy !important; letter-spacing: 5px !important;
+      text-transform: uppercase !important; border-radius: 0 !important; filter: contrast(3) !important; outline: 5px solid lime !important;
+      word-spacing: 20px !important; text-align: right !important; }
+`;
+
+const copyModes = {
+  ok: `Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.resolve() }, configurable: true });`,
+  denied: `Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new DOMException('denied', 'NotAllowedError')) }, configurable: true });`,
+  missing: `Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true });`,
+};
+
+const pages = [];
+[240, 260, 360].forEach((w) => {
+  pages.push({ path: `/clean-${w}.html`, html: controlsPage({ width: w }) });
+  pages.push({ path: `/hostile-${w}.html`, html: controlsPage({ width: w, css: hostile }) });
 });
+pages.push({
+  path: '/rtl-360.html',
+  html: controlsPage({ width: 360, css: 'html{direction:rtl}' }),
+});
+pages.push({ path: '/low.html', html: controlsPage({ width: 360, spacer: 1400 }) });
+
+/** A function to run in the page: the boxes of every visible pointer target, with the problems they have. */
+const targets = () => {
+  const root = document.querySelector('controls-probe').shadowRoot;
+  const list = [
+    ...root.querySelectorAll('button, a[href], input, [role=radio], [role=tab], [role=switch]'),
+  ].filter((el) => !el.closest('[hidden]'));
+  const boxes = list.map((el) => {
+    const r = el.getBoundingClientRect();
+    return {
+      name: el.getAttribute('aria-label') || el.textContent.trim().slice(0, 24) || el.localName,
+      x: r.left,
+      y: r.top,
+      w: r.width,
+      h: r.height,
+    };
+  });
+  const problems = [];
+  boxes.forEach((b) => {
+    if (b.w < 43.5 || b.h < 43.5) problems.push(`${b.name}: ${b.w.toFixed(1)} x ${b.h.toFixed(1)}`);
+  });
+  for (let i = 0; i < boxes.length; i++)
+    for (let j = i + 1; j < boxes.length; j++) {
+      const a = boxes[i],
+        b = boxes[j];
+      const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+      const oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+      if (ox > 0.5 && oy > 0.5) problems.push(`${a.name} overlaps ${b.name}`);
+    }
+  return { count: boxes.length, problems };
+};
+
+/** Reads the focus mark of the element that has the focus: the outline and the ground behind it. */
+const focusMark = () => {
+  const root = document.querySelector('controls-probe').shadowRoot;
+  let el = root.activeElement;
+  if (!el) return null;
+  if (el.matches('.c-code input')) el = el.parentElement.querySelector('span.on');
+  const s = getComputedStyle(el);
+  const ground = getComputedStyle(root.querySelector('.panel')).backgroundColor;
+  return {
+    tag: el.getAttribute('role') || el.localName,
+    color: s.outlineColor,
+    width: s.outlineWidth,
+    style: s.outlineStyle,
+    ground,
+  };
+};
+
+/** Runs every check of one engine on one page and returns the checks. */
+const exercise = async (page, engine, kind) => {
+  const checks = [];
+  const check = (name, ok, detail = '') =>
+    checks.push({ name, ok: Boolean(ok), detail: String(detail) });
+  const $ = (selector) => page.locator(`controls-probe ${selector}`);
+  const state = (key) =>
+    page.evaluate((k) => {
+      const v = window.__state[k];
+      return v !== null && typeof v === 'object' && 'value' in v ? v.value : v;
+    }, key);
+  await page.waitForFunction(() =>
+    document.querySelector('controls-probe')?.shadowRoot?.querySelector('.panel'),
+  );
+
+  // segmented choice: one Tab stop, arrows, Home, End
+  const radios = $('[data-pattern=segmented] [role=radio]');
+  await radios.first().focus();
+  await page.keyboard.press('ArrowRight');
+  check('segmented: ArrowRight chooses the next', (await state('seg')) === 1);
+  await page.keyboard.press('ArrowRight');
+  check('segmented: wraps around', (await state('seg')) === 0);
+  await page.keyboard.press('End');
+  check('segmented: End', (await state('seg')) === 1);
+  await page.keyboard.press('Home');
+  check('segmented: Home', (await state('seg')) === 0);
+  check(
+    'segmented: one Tab stop',
+    (await radios.evaluateAll((l) => l.map((e) => e.tabIndex))).join() === '0,-1',
+  );
+
+  // tabs
+  const tabs = $('[data-pattern=tabs] [role=tab]');
+  await tabs.first().focus();
+  await page.keyboard.press('ArrowRight');
+  check('tabs: ArrowRight moves and chooses', (await state('tab')) === 1);
+  check(
+    'tabs: the panel shows the tab',
+    (await $('[role=tabpanel]').textContent()) === 'pnpm add ecmact',
+  );
+  await page.keyboard.press('End');
+  check('tabs: End', (await state('tab')) === 2);
+  check(
+    'tabs: the panel names its tab',
+    (await $('[role=tabpanel]').getAttribute('aria-labelledby')) ===
+      (await tabs.nth(2).getAttribute('id')),
+  );
+
+  // stepper
+  const step = $('[data-pattern=stepper] button');
+  await step.nth(1).focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Space');
+  await page.keyboard.press('Space');
+  check('stepper: Enter and Space step and stop at the limit', (await state('step')) === 4);
+  check(
+    'stepper: the limit is announced',
+    (await step.nth(1).getAttribute('aria-disabled')) === 'true',
+  );
+  check(
+    'stepper: the value is an output that is announced',
+    (await $('[data-pattern=stepper] output').textContent()) === '4 servings',
+  );
+
+  // switches
+  const switches = $('[data-pattern=switch] [role=switch]');
+  await switches.first().focus();
+  await page.keyboard.press('Space');
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Space');
+  check('switch: Space and Enter turn it', (await state('on')) === true);
+  await switches.nth(1).focus();
+  await page.keyboard.press('Space');
+  check(
+    'switch: the locked one is reachable and stays on',
+    (await state('locked')) === true &&
+      (await switches.nth(1).getAttribute('aria-disabled')) === 'true',
+  );
+  check(
+    'switch: the locked one says it is always on',
+    (await switches.nth(1).getAttribute('aria-label')) === 'Necessary, always on',
+  );
+
+  // slider: keys
+  const slide = $('[data-pattern=slider] input[type=range]');
+  await slide.focus();
+  await page.keyboard.press('ArrowRight');
+  check('slider: ArrowRight', (await state('slide')) === 55);
+  await page.keyboard.press('Home');
+  check('slider: Home', (await state('slide')) === 0);
+  await page.keyboard.press('End');
+  check('slider: End', (await state('slide')) === 100);
+  check(
+    'slider: spoken value',
+    (await slide.getAttribute('aria-valuetext')) === 'Before 100 percent',
+  );
+  check(
+    'slider: touch-action keeps the vertical scroll',
+    (await slide.evaluate((e) => getComputedStyle(e).touchAction)) === 'pan-y',
+  );
+
+  // slider: drag by mouse
+  await slide.scrollIntoViewIfNeeded();
+  let box = await slide.boundingBox();
+  await page.mouse.move(box.x + 4, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.25, box.y + box.height / 2, { steps: 4 });
+  await page.mouse.move(box.x + box.width * 0.75, box.y + box.height / 2 + 30, { steps: 4 });
+  const mid = await state('slide');
+  await page.mouse.up();
+  await page.mouse.move(box.x + box.width * 0.1, box.y + box.height / 2);
+  check(
+    'slider: a drag by mouse follows the pointer, also off the track',
+    mid >= 70 && mid <= 80,
+    mid,
+  );
+  check('slider: a drag ends at the release', (await state('slide')) === mid);
+
+  // slider: drag by a real touch (Chromium only: Playwright has no touch drag in the other two)
+  if (engine === 'chromium') {
+    const cdp = await page.context().newCDPSession(page);
+    await slide.scrollIntoViewIfNeeded();
+    box = await slide.boundingBox();
+    const y = box.y + box.height / 2;
+    const touch = (type, x) =>
+      cdp.send('Input.dispatchTouchEvent', {
+        type,
+        touchPoints: type === 'touchEnd' ? [] : [{ x, y }],
+      });
+    await touch('touchStart', box.x + box.width * 0.8);
+    await touch('touchMove', box.x + box.width * 0.55);
+    await touch('touchMove', box.x + box.width * 0.3);
+    await touch('touchEnd');
+    check(
+      'slider: a real touch drag (Chromium, through the protocol)',
+      Math.abs((await state('slide')) - 30) <= 5,
+      await state('slide'),
+    );
+  }
+
+  // code cells: typing, Backspace, paste
+  const field = $('[data-pattern="code cells"] input');
+  await field.focus();
+  await page.keyboard.type('12a3');
+  check('code cells: typing fills from the left, digits only', (await state('code')) === '123');
+  await page.keyboard.press('Backspace');
+  check('code cells: Backspace clears', (await state('code')) === '12');
+  await page.evaluate(() => {
+    const f = document
+      .querySelector('controls-probe')
+      .shadowRoot.querySelector('[data-pattern="code cells"] input');
+    f.select();
+  });
+  await page.evaluate(() => document.execCommand('insertText', false, '987 654 321'));
+  check(
+    'code cells: a pasted code fills every cell',
+    (await state('code')) === '987654',
+    await state('code'),
+  );
+  check(
+    'code cells: complete once',
+    (await page.evaluate(() => window.__state.done)).join() === '987654',
+  );
+  check(
+    'code cells: the field is numeric and offers the code',
+    (await field.getAttribute('inputmode')) === 'numeric' &&
+      (await field.getAttribute('autocomplete')) === 'one-time-code',
+  );
+
+  // text field
+  const mail = $('[data-pattern="text field"] input');
+  await mail.focus();
+  await page.keyboard.type('nobody');
+  await page.keyboard.press('Enter');
+  check(
+    'text field: Enter submits and the error is tied to the field',
+    (await mail.getAttribute('aria-invalid')) === 'true' &&
+      Boolean(await mail.getAttribute('aria-describedby')),
+  );
+
+  // search field and shortcut
+  const search = $('[data-pattern="search field"] [role=combobox]');
+  await page.locator('body').click({ position: { x: 2, y: 2 } });
+  await page.keyboard.press(`${process.platform === 'darwin' ? 'Meta' : 'Control'}+k`);
+  check(
+    'search: the shortcut focuses the field from anywhere',
+    (await state('hotkeyed')) >= 1 &&
+      (await page.evaluate(() =>
+        document.querySelector('controls-probe').shadowRoot.activeElement?.getAttribute('role'),
+      )) === 'combobox',
+    await state('hotkeyed'),
+  );
+  await search.focus();
+  await page.keyboard.type('t');
+  check(
+    'search: typing opens the list and the count is said',
+    (await search.getAttribute('aria-expanded')) === 'true' &&
+      (await $('[data-pattern="search field"] [role=status]').textContent()) === '3 found',
+  );
+  const optionBoxes = await page.evaluate(() =>
+    [
+      ...document
+        .querySelector('controls-probe')
+        .shadowRoot.querySelectorAll('[data-pattern="search field"] [role=option]'),
+    ].map((el) => el.getBoundingClientRect().height),
+  );
+  check(
+    'search: every result is a target of 44 pixels',
+    optionBoxes.length === 3 && optionBoxes.every((h) => h >= 43.5),
+    optionBoxes.join(),
+  );
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  const active = await search.getAttribute('aria-activedescendant');
+  check(
+    'search: the field names the active result',
+    active && (await $(`#${active}`).textContent()) === 'Stores',
+  );
+  await page.keyboard.press('Enter');
+  check(
+    'search: Enter opens the active result',
+    (await page.evaluate(() => window.__state.chosen)).join() === '1',
+  );
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Escape');
+  check('search: Escape closes the list', (await search.getAttribute('aria-expanded')) === 'false');
+  await page.keyboard.press('Escape');
+  check('search: a second Escape clears the field', (await state('query')) === '');
+
+  // picker
+  const pick = $('[data-pattern=picker] > div > button');
+  await pick.focus();
+  await page.keyboard.press('ArrowDown');
+  const pickBoxes = await page.evaluate(() =>
+    [
+      ...document
+        .querySelector('controls-probe')
+        .shadowRoot.querySelectorAll('[data-pattern=picker] [role=option]'),
+    ].map((el) => el.getBoundingClientRect().height),
+  );
+  check(
+    'picker: every option is a target of 44 pixels',
+    pickBoxes.length === 3 && pickBoxes.every((h) => h >= 43.5),
+    pickBoxes.join(),
+  );
+  check(
+    'picker: Down opens it and the focus goes into the list',
+    (await pick.getAttribute('aria-expanded')) === 'true' &&
+      (await page.evaluate(() =>
+        document.querySelector('controls-probe').shadowRoot.activeElement.getAttribute('role'),
+      )) === 'listbox',
+  );
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  check('picker: the arrows move and Enter chooses', (await state('pick')) === 1);
+  check(
+    'picker: the focus returns to the button',
+    (await page.evaluate(() =>
+      document
+        .querySelector('controls-probe')
+        .shadowRoot.activeElement.getAttribute('aria-haspopup'),
+    )) === 'listbox',
+  );
+  await page.keyboard.press('Space');
+  await page.keyboard.press('Escape');
+  check(
+    'picker: Space opens and Escape closes',
+    (await pick.getAttribute('aria-expanded')) === 'false',
+  );
+  await page.keyboard.press('Enter');
+  await page.mouse.click(2, 2);
+  check(
+    'picker: a press outside closes it',
+    (await pick.getAttribute('aria-expanded')) === 'false',
+  );
+
+  // notice list
+  const dismiss = $('[data-pattern="notice list"] button');
+  check(
+    'notice list: a log with a button named after each notice',
+    (await $('[role=log]').count()) === 1 &&
+      (await dismiss.first().getAttribute('aria-label')) === 'Dismiss Saved',
+  );
+  await dismiss.first().focus();
+  await page.keyboard.press('Enter');
+  check(
+    'notice list: Enter dismisses',
+    (await page.evaluate(() => window.__state.dismissed)).join() === 'a',
+  );
+  await page.keyboard.press('Enter');
+  const region = await page.evaluate(() => {
+    const el = document.querySelector('controls-probe').shadowRoot.activeElement;
+    const css = el && getComputedStyle(el);
+    return {
+      role: el && el.getAttribute('role'),
+      width: css && parseFloat(css.outlineWidth),
+      style: css && css.outlineStyle,
+    };
+  });
+  check(
+    'notice list: the focus lands on the region when the last notice goes, with the mark of the rule',
+    region.role === 'log' && region.width >= 3 && region.style === 'solid',
+    JSON.stringify(region),
+  );
+
+  // previous and next
+  const prev = $('[data-pattern="previous and next"] button');
+  await prev.nth(1).focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('ArrowLeft');
+  check('previous and next: Enter, Left and wrap-around', (await state('photo')) === 2);
+  check(
+    'previous and next: the title is said politely',
+    (await $('[data-pattern="previous and next"] [role=status]').textContent()) === 'Photo 3 of 3',
+  );
+
+  // action
+  const act = $('[data-pattern=action] button');
+  await act.focus();
+  await page.keyboard.press('Space');
+  check(
+    'action: Space presses',
+    (await page.evaluate(() => window.__state.pressed)).join() === 'join',
+  );
+  check(
+    'action: a link has a checked address',
+    (await $('[data-pattern=action] a').getAttribute('href')) === 'https://example.com/docs',
+  );
+
+  // scroll into view (only on the tall page)
+  if (kind === 'low') {
+    await page.evaluate(() => {
+      document.querySelector('controls-probe').shadowRoot.activeElement?.blur();
+      window.scrollTo(0, 0);
+    });
+    await $('[data-pattern=action] button').focus();
+    const inView = await page.evaluate(() => {
+      const r = document
+        .querySelector('controls-probe')
+        .shadowRoot.activeElement.getBoundingClientRect();
+      return r.top >= 0 && r.bottom <= innerHeight;
+    });
+    check(
+      'scroll: a focused control far below is brought into view',
+      inView,
+      await page.evaluate(() => {
+        const r = document
+          .querySelector('controls-probe')
+          .shadowRoot.activeElement?.getBoundingClientRect();
+        return JSON.stringify([r?.top, r?.bottom, innerHeight, window.scrollY]);
+      }),
+    );
+  }
+
+  // the boxes of the targets
+  const t = await page.evaluate(targets);
+  check(
+    `targets: ${t.count} boxes of at least 44 by 44, none overlapping`,
+    t.problems.length === 0,
+    t.problems.join('; '),
+  );
+
+  // the focus mark of every control
+  const marks = [];
+  const stops = await page.evaluate(() =>
+    [
+      ...document
+        .querySelector('controls-probe')
+        .shadowRoot.querySelectorAll('button, a[href], input, [tabindex="0"]'),
+    ]
+      .filter((e) => !e.closest('[hidden]'))
+      .map((e, i) => (e.setAttribute('data-stop', i), i)),
+  );
+  for (const i of stops) {
+    await page.evaluate(
+      (n) =>
+        document
+          .querySelector('controls-probe')
+          .shadowRoot.querySelector(`[data-stop="${n}"]`)
+          .focus(),
+      i,
+    );
+    await page.keyboard.press('Shift');
+    await page.evaluate(
+      (n) =>
+        document
+          .querySelector('controls-probe')
+          .shadowRoot.querySelector(`[data-stop="${n}"]`)
+          .focus(),
+      i,
+    );
+    const m = await page.evaluate(focusMark);
+    if (m) marks.push(m);
+  }
+  const weak = marks.filter((m) => {
+    const c = parseColor(m.color);
+    const g = parseColor(m.ground);
+    return !(
+      m.style === 'solid' &&
+      parseFloat(m.width) >= 3 &&
+      c &&
+      g &&
+      ratio([c[0], c[1], c[2]], [g[0], g[1], g[2]]) >= 3
+    );
+  });
+  check(
+    `focus: ${marks.length} controls show a mark of 3 pixels at 3:1 or more`,
+    marks.length >= 20 && weak.length === 0,
+    JSON.stringify(weak.slice(0, 3)),
+  );
+  return checks;
+};
+
+/** The drawn thumb of the slider under the pointer, on a left to right page and on a right to left one. */
+const alignment = async (browser, origin, dir) => {
+  const context = await browser.newContext({ viewport: { width: 700, height: 900 } });
+  const page = await context.newPage();
+  await page.goto(`${origin}${base}/${dir}-360.html`);
+  const range = page.locator('controls-probe [data-pattern=slider] input');
+  const box = await range.boundingBox();
+  const gaps = [];
+  for (const at of [0.2, 0.5, 0.8]) {
+    const x = box.x + box.width * at;
+    await page.mouse.click(x, box.y + box.height / 2);
+    gaps.push(
+      await page.evaluate((px) => {
+        const thumb = document
+          .querySelector('controls-probe')
+          .shadowRoot.querySelector('[data-pattern=slider] i')
+          .getBoundingClientRect();
+        return Math.abs(thumb.left + thumb.width / 2 - px);
+      }, x),
+    );
+  }
+  await context.close();
+  return gaps;
+};
+
+/** The copy pattern with a clipboard that works, that refuses and that is missing. */
+const copy = async (browser, origin, mode) => {
+  const context = await browser.newContext({ viewport: { width: 700, height: 900 } });
+  await context.addInitScript(copyModes[mode]);
+  const page = await context.newPage();
+  await page.goto(`${origin}${base}/clean-360.html`);
+  const button = page.locator('controls-probe [data-pattern=copy] button');
+  await button.click();
+  await page.waitForTimeout(100);
+  const out = {
+    button: await button.textContent(),
+    hint: await page.locator('controls-probe [data-pattern=copy] [role=status]').textContent(),
+    selection: await page.evaluate(() => {
+      const el = document.querySelector('controls-probe').shadowRoot.activeElement;
+      return el && el.matches('.c-line') ? el.value.slice(el.selectionStart, el.selectionEnd) : '';
+    }),
+  };
+  await context.close();
+  return out;
+};
+
+const built = await buildControls();
+const server = await serveBuilt(built, pages);
+if (options.serve) {
+  console.log(
+    `the page of the patterns: ${server.origin}${base}/clean-360.html (Control C stops it)`,
+  );
+  await new Promise(() => {});
+}
+try {
+  const engines = await eachEngine(async (name, browser) => {
+    const out = { pages: {}, copy: {}, problems: [] };
+    for (const [kind, path, width, height] of [
+      ['clean-360', 'clean-360', 700, 900],
+      ['clean-260', 'clean-260', 700, 900],
+      ['clean-240', 'clean-240', 700, 900],
+      ['hostile-360', 'hostile-360', 700, 900],
+      ['hostile-240', 'hostile-240', 700, 900],
+      ['low', 'low', 700, 500],
+    ]) {
+      const context = await browser.newContext({
+        viewport: { width, height },
+        hasTouch: true,
+        colorScheme: 'dark',
+      });
+      const page = await context.newPage();
+      await page.goto(`${server.origin}${base}/${path}.html`);
+      await page.evaluate(() => document.fonts.ready);
+      const checks = await exercise(page, name, kind);
+      out.pages[kind] = checks;
+      if (kind === 'clean-360' || kind === 'hostile-360') {
+        await mkdir(`${session}/captures/us1.2`, { recursive: true });
+        await page.evaluate(() =>
+          document.querySelector('controls-probe').shadowRoot.activeElement?.blur(),
+        );
+        await page.screenshot({
+          path: `${session}/captures/us1.2/${kind}-${name}.png`,
+          fullPage: true,
+        });
+      }
+      out.problems.push(
+        ...checks
+          .filter((c) => !c.ok)
+          .map((c) => `${kind}: ${c.name}${c.detail ? ` (${c.detail})` : ''}`),
+      );
+      await context.close();
+    }
+    for (const dir of ['clean', 'rtl']) {
+      // the step of the probe is 5 of 100, so a click is rounded by up to 7.3 pixels
+      const gaps = await alignment(browser, server.origin, dir);
+      out.alignment = { ...out.alignment, [dir]: gaps };
+      if (gaps.some((g) => g > 8))
+        out.problems.push(`slider thumb is off the pointer on a ${dir} page: ${gaps.join()}`);
+    }
+    for (const mode of ['ok', 'denied', 'missing'])
+      out.copy[mode] = await copy(browser, server.origin, mode);
+    const { ok, denied, missing } = out.copy;
+    if (ok.button !== 'Copied' || ok.hint !== 'Copied')
+      out.problems.push(`copy ok: ${JSON.stringify(ok)}`);
+    for (const [mode, c] of [
+      ['denied', denied],
+      ['missing', missing],
+    ]) {
+      if (c.button !== 'Copy')
+        out.problems.push(`copy ${mode}: the button claims a copy: ${c.button}`);
+      if (c.hint !== 'Copy it by hand') out.problems.push(`copy ${mode}: the hint is "${c.hint}"`);
+      if (c.selection !== 'npm i ecmact')
+        out.problems.push(`copy ${mode}: the selection is "${c.selection}"`);
+    }
+    return out;
+  }, only);
+  const problems = Object.entries(engines).flatMap(([e, r]) =>
+    r.problems.map((p) => `${e} / ${p}`),
+  );
+  const record = {
+    ...(await stamp('controls')),
+    status: 'measured',
+    story: 'US1.2',
+    args: options,
+    patterns: 12,
+    engines,
+    problems,
+  };
+  console.log(`controls: ${problems.length} problems`);
+  problems.slice(0, 60).forEach((p) => console.log(`  ${p}`));
+  console.log(await writeRecord('controls', record));
+  process.exitCode = problems.length ? 1 : 0;
+} finally {
+  server.close();
+}

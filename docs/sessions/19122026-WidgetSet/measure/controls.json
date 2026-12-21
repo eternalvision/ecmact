@@ -1,41 +1,4672 @@
 {
   "script": "controls",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "543de83",
-  "at": "2026-12-20T11:39:37.766Z",
-  "status": "skeleton",
-  "makesItWork": "US1.2",
-  "measures": "every control: keys, pointer and touch drag, paste, a refused clipboard, the size of every target",
+  "commit": "43d2603",
+  "at": "2026-12-21T08:44:16.784Z",
+  "status": "measured",
+  "story": "US1.2",
   "args": {},
+  "patterns": 12,
   "engines": {
     "chromium": {
-      "opened": true,
-      "title": "ECMact - Widgets for any website, in plain TypeScript",
-      "requests": 9,
-      "left": [
-        "https://img.shields.io/npm/v/ecmact?logo=npm&color=CB3837&label=npm",
-        "https://img.shields.io/npm/dm/ecmact?logo=npm&color=CB3837",
-        "https://img.shields.io/github/actions/workflow/status/eternalvision/ecmact/ci.yml?branch=main&logo=github&label=CI",
-        "https://img.shields.io/npm/l/ecmact"
-      ]
+      "pages": {
+        "clean-360": [
+          {
+            "name": "segmented: ArrowRight chooses the next",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: wraps around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: one Tab stop",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: ArrowRight moves and chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel shows the tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel names its tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: Enter and Space step and stop at the limit",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the limit is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the value is an output that is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: Space and Enter turn it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one is reachable and stays on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one says it is always on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: ArrowRight",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: spoken value",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: touch-action keeps the vertical scroll",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: a drag by mouse follows the pointer, also off the track",
+            "ok": true,
+            "detail": "75"
+          },
+          {
+            "name": "slider: a drag ends at the release",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: a real touch drag (Chromium, through the protocol)",
+            "ok": true,
+            "detail": "30"
+          },
+          {
+            "name": "code cells: typing fills from the left, digits only",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: Backspace clears",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: a pasted code fills every cell",
+            "ok": true,
+            "detail": "987654"
+          },
+          {
+            "name": "code cells: complete once",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: the field is numeric and offers the code",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "text field: Enter submits and the error is tied to the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: the shortcut focuses the field from anywhere",
+            "ok": true,
+            "detail": "1"
+          },
+          {
+            "name": "search: typing opens the list and the count is said",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: every result is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "search: the field names the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Enter opens the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Escape closes the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: a second Escape clears the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: every option is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "picker: Down opens it and the focus goes into the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the arrows move and Enter chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the focus returns to the button",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: Space opens and Escape closes",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: a press outside closes it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: a log with a button named after each notice",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: Enter dismisses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: the focus lands on the region when the last notice goes, with the mark of the rule",
+            "ok": true,
+            "detail": "{\"role\":\"log\",\"width\":3,\"style\":\"solid\"}"
+          },
+          {
+            "name": "previous and next: Enter, Left and wrap-around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "previous and next: the title is said politely",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: Space presses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: a link has a checked address",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "targets: 20 boxes of at least 44 by 44, none overlapping",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "focus: 21 controls show a mark of 3 pixels at 3:1 or more",
+            "ok": true,
+            "detail": "[]"
+          }
+        ],
+        "clean-260": [
+          {
+            "name": "segmented: ArrowRight chooses the next",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: wraps around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: one Tab stop",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: ArrowRight moves and chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel shows the tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel names its tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: Enter and Space step and stop at the limit",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the limit is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the value is an output that is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: Space and Enter turn it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one is reachable and stays on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one says it is always on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: ArrowRight",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: spoken value",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: touch-action keeps the vertical scroll",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: a drag by mouse follows the pointer, also off the track",
+            "ok": true,
+            "detail": "80"
+          },
+          {
+            "name": "slider: a drag ends at the release",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: a real touch drag (Chromium, through the protocol)",
+            "ok": true,
+            "detail": "25"
+          },
+          {
+            "name": "code cells: typing fills from the left, digits only",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: Backspace clears",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: a pasted code fills every cell",
+            "ok": true,
+            "detail": "987654"
+          },
+          {
+            "name": "code cells: complete once",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: the field is numeric and offers the code",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "text field: Enter submits and the error is tied to the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: the shortcut focuses the field from anywhere",
+            "ok": true,
+            "detail": "1"
+          },
+          {
+            "name": "search: typing opens the list and the count is said",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: every result is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "search: the field names the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Enter opens the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Escape closes the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: a second Escape clears the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: every option is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "picker: Down opens it and the focus goes into the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the arrows move and Enter chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the focus returns to the button",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: Space opens and Escape closes",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: a press outside closes it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: a log with a button named after each notice",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: Enter dismisses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: the focus lands on the region when the last notice goes, with the mark of the rule",
+            "ok": true,
+            "detail": "{\"role\":\"log\",\"width\":3,\"style\":\"solid\"}"
+          },
+          {
+            "name": "previous and next: Enter, Left and wrap-around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "previous and next: the title is said politely",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: Space presses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: a link has a checked address",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "targets: 20 boxes of at least 44 by 44, none overlapping",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "focus: 21 controls show a mark of 3 pixels at 3:1 or more",
+            "ok": true,
+            "detail": "[]"
+          }
+        ],
+        "clean-240": [
+          {
+            "name": "segmented: ArrowRight chooses the next",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: wraps around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: one Tab stop",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: ArrowRight moves and chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel shows the tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel names its tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: Enter and Space step and stop at the limit",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the limit is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the value is an output that is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: Space and Enter turn it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one is reachable and stays on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one says it is always on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: ArrowRight",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: spoken value",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: touch-action keeps the vertical scroll",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: a drag by mouse follows the pointer, also off the track",
+            "ok": true,
+            "detail": "80"
+          },
+          {
+            "name": "slider: a drag ends at the release",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: a real touch drag (Chromium, through the protocol)",
+            "ok": true,
+            "detail": "25"
+          },
+          {
+            "name": "code cells: typing fills from the left, digits only",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: Backspace clears",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: a pasted code fills every cell",
+            "ok": true,
+            "detail": "987654"
+          },
+          {
+            "name": "code cells: complete once",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: the field is numeric and offers the code",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "text field: Enter submits and the error is tied to the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: the shortcut focuses the field from anywhere",
+            "ok": true,
+            "detail": "1"
+          },
+          {
+            "name": "search: typing opens the list and the count is said",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: every result is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "search: the field names the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Enter opens the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Escape closes the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: a second Escape clears the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: every option is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "picker: Down opens it and the focus goes into the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the arrows move and Enter chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the focus returns to the button",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: Space opens and Escape closes",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: a press outside closes it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: a log with a button named after each notice",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: Enter dismisses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: the focus lands on the region when the last notice goes, with the mark of the rule",
+            "ok": true,
+            "detail": "{\"role\":\"log\",\"width\":3,\"style\":\"solid\"}"
+          },
+          {
+            "name": "previous and next: Enter, Left and wrap-around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "previous and next: the title is said politely",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: Space presses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: a link has a checked address",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "targets: 20 boxes of at least 44 by 44, none overlapping",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "focus: 21 controls show a mark of 3 pixels at 3:1 or more",
+            "ok": true,
+            "detail": "[]"
+          }
+        ],
+        "hostile-360": [
+          {
+            "name": "segmented: ArrowRight chooses the next",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: wraps around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: one Tab stop",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: ArrowRight moves and chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel shows the tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel names its tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: Enter and Space step and stop at the limit",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the limit is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the value is an output that is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: Space and Enter turn it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one is reachable and stays on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one says it is always on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: ArrowRight",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: spoken value",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: touch-action keeps the vertical scroll",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: a drag by mouse follows the pointer, also off the track",
+            "ok": true,
+            "detail": "75"
+          },
+          {
+            "name": "slider: a drag ends at the release",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: a real touch drag (Chromium, through the protocol)",
+            "ok": true,
+            "detail": "30"
+          },
+          {
+            "name": "code cells: typing fills from the left, digits only",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: Backspace clears",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: a pasted code fills every cell",
+            "ok": true,
+            "detail": "987654"
+          },
+          {
+            "name": "code cells: complete once",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: the field is numeric and offers the code",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "text field: Enter submits and the error is tied to the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: the shortcut focuses the field from anywhere",
+            "ok": true,
+            "detail": "1"
+          },
+          {
+            "name": "search: typing opens the list and the count is said",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: every result is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "search: the field names the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Enter opens the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Escape closes the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: a second Escape clears the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: every option is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "picker: Down opens it and the focus goes into the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the arrows move and Enter chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the focus returns to the button",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: Space opens and Escape closes",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: a press outside closes it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: a log with a button named after each notice",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: Enter dismisses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: the focus lands on the region when the last notice goes, with the mark of the rule",
+            "ok": true,
+            "detail": "{\"role\":\"log\",\"width\":3,\"style\":\"solid\"}"
+          },
+          {
+            "name": "previous and next: Enter, Left and wrap-around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "previous and next: the title is said politely",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: Space presses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: a link has a checked address",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "targets: 20 boxes of at least 44 by 44, none overlapping",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "focus: 21 controls show a mark of 3 pixels at 3:1 or more",
+            "ok": true,
+            "detail": "[]"
+          }
+        ],
+        "hostile-240": [
+          {
+            "name": "segmented: ArrowRight chooses the next",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: wraps around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: one Tab stop",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: ArrowRight moves and chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel shows the tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel names its tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: Enter and Space step and stop at the limit",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the limit is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the value is an output that is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: Space and Enter turn it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one is reachable and stays on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one says it is always on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: ArrowRight",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: spoken value",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: touch-action keeps the vertical scroll",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: a drag by mouse follows the pointer, also off the track",
+            "ok": true,
+            "detail": "80"
+          },
+          {
+            "name": "slider: a drag ends at the release",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: a real touch drag (Chromium, through the protocol)",
+            "ok": true,
+            "detail": "25"
+          },
+          {
+            "name": "code cells: typing fills from the left, digits only",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: Backspace clears",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: a pasted code fills every cell",
+            "ok": true,
+            "detail": "987654"
+          },
+          {
+            "name": "code cells: complete once",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: the field is numeric and offers the code",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "text field: Enter submits and the error is tied to the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: the shortcut focuses the field from anywhere",
+            "ok": true,
+            "detail": "1"
+          },
+          {
+            "name": "search: typing opens the list and the count is said",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: every result is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "search: the field names the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Enter opens the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Escape closes the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: a second Escape clears the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: every option is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "picker: Down opens it and the focus goes into the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the arrows move and Enter chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the focus returns to the button",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: Space opens and Escape closes",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: a press outside closes it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: a log with a button named after each notice",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: Enter dismisses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: the focus lands on the region when the last notice goes, with the mark of the rule",
+            "ok": true,
+            "detail": "{\"role\":\"log\",\"width\":3,\"style\":\"solid\"}"
+          },
+          {
+            "name": "previous and next: Enter, Left and wrap-around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "previous and next: the title is said politely",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: Space presses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: a link has a checked address",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "targets: 20 boxes of at least 44 by 44, none overlapping",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "focus: 21 controls show a mark of 3 pixels at 3:1 or more",
+            "ok": true,
+            "detail": "[]"
+          }
+        ],
+        "low": [
+          {
+            "name": "segmented: ArrowRight chooses the next",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: wraps around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: one Tab stop",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: ArrowRight moves and chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel shows the tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel names its tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: Enter and Space step and stop at the limit",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the limit is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the value is an output that is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: Space and Enter turn it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one is reachable and stays on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one says it is always on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: ArrowRight",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: spoken value",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: touch-action keeps the vertical scroll",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: a drag by mouse follows the pointer, also off the track",
+            "ok": true,
+            "detail": "75"
+          },
+          {
+            "name": "slider: a drag ends at the release",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: a real touch drag (Chromium, through the protocol)",
+            "ok": true,
+            "detail": "30"
+          },
+          {
+            "name": "code cells: typing fills from the left, digits only",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: Backspace clears",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: a pasted code fills every cell",
+            "ok": true,
+            "detail": "987654"
+          },
+          {
+            "name": "code cells: complete once",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: the field is numeric and offers the code",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "text field: Enter submits and the error is tied to the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: the shortcut focuses the field from anywhere",
+            "ok": true,
+            "detail": "1"
+          },
+          {
+            "name": "search: typing opens the list and the count is said",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: every result is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "search: the field names the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Enter opens the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Escape closes the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: a second Escape clears the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: every option is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "picker: Down opens it and the focus goes into the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the arrows move and Enter chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the focus returns to the button",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: Space opens and Escape closes",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: a press outside closes it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: a log with a button named after each notice",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: Enter dismisses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: the focus lands on the region when the last notice goes, with the mark of the rule",
+            "ok": true,
+            "detail": "{\"role\":\"log\",\"width\":3,\"style\":\"solid\"}"
+          },
+          {
+            "name": "previous and next: Enter, Left and wrap-around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "previous and next: the title is said politely",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: Space presses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: a link has a checked address",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "scroll: a focused control far below is brought into view",
+            "ok": true,
+            "detail": "[278.9375,322.9375,500,2199]"
+          },
+          {
+            "name": "targets: 20 boxes of at least 44 by 44, none overlapping",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "focus: 21 controls show a mark of 3 pixels at 3:1 or more",
+            "ok": true,
+            "detail": "[]"
+          }
+        ]
+      },
+      "copy": {
+        "ok": {
+          "button": "Copied",
+          "hint": "Copied",
+          "selection": ""
+        },
+        "denied": {
+          "button": "Copy",
+          "hint": "Copy it by hand",
+          "selection": "npm i ecmact"
+        },
+        "missing": {
+          "button": "Copy",
+          "hint": "Copy it by hand",
+          "selection": "npm i ecmact"
+        }
+      },
+      "problems": [],
+      "alignment": {
+        "clean": [6.203125, 0, 6.1875],
+        "rtl": [6.1875, 0, 6.203125]
+      }
     },
     "firefox": {
-      "opened": true,
-      "title": "ECMact - Widgets for any website, in plain TypeScript",
-      "requests": 7,
-      "left": []
+      "pages": {
+        "clean-360": [
+          {
+            "name": "segmented: ArrowRight chooses the next",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: wraps around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: one Tab stop",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: ArrowRight moves and chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel shows the tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel names its tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: Enter and Space step and stop at the limit",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the limit is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the value is an output that is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: Space and Enter turn it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one is reachable and stays on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one says it is always on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: ArrowRight",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: spoken value",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: touch-action keeps the vertical scroll",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: a drag by mouse follows the pointer, also off the track",
+            "ok": true,
+            "detail": "75"
+          },
+          {
+            "name": "slider: a drag ends at the release",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: typing fills from the left, digits only",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: Backspace clears",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: a pasted code fills every cell",
+            "ok": true,
+            "detail": "987654"
+          },
+          {
+            "name": "code cells: complete once",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: the field is numeric and offers the code",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "text field: Enter submits and the error is tied to the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: the shortcut focuses the field from anywhere",
+            "ok": true,
+            "detail": "1"
+          },
+          {
+            "name": "search: typing opens the list and the count is said",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: every result is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "search: the field names the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Enter opens the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Escape closes the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: a second Escape clears the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: every option is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "picker: Down opens it and the focus goes into the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the arrows move and Enter chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the focus returns to the button",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: Space opens and Escape closes",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: a press outside closes it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: a log with a button named after each notice",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: Enter dismisses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: the focus lands on the region when the last notice goes, with the mark of the rule",
+            "ok": true,
+            "detail": "{\"role\":\"log\",\"width\":3,\"style\":\"solid\"}"
+          },
+          {
+            "name": "previous and next: Enter, Left and wrap-around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "previous and next: the title is said politely",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: Space presses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: a link has a checked address",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "targets: 20 boxes of at least 44 by 44, none overlapping",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "focus: 21 controls show a mark of 3 pixels at 3:1 or more",
+            "ok": true,
+            "detail": "[]"
+          }
+        ],
+        "clean-260": [
+          {
+            "name": "segmented: ArrowRight chooses the next",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: wraps around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: one Tab stop",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: ArrowRight moves and chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel shows the tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel names its tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: Enter and Space step and stop at the limit",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the limit is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the value is an output that is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: Space and Enter turn it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one is reachable and stays on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one says it is always on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: ArrowRight",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: spoken value",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: touch-action keeps the vertical scroll",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: a drag by mouse follows the pointer, also off the track",
+            "ok": true,
+            "detail": "80"
+          },
+          {
+            "name": "slider: a drag ends at the release",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: typing fills from the left, digits only",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: Backspace clears",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: a pasted code fills every cell",
+            "ok": true,
+            "detail": "987654"
+          },
+          {
+            "name": "code cells: complete once",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: the field is numeric and offers the code",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "text field: Enter submits and the error is tied to the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: the shortcut focuses the field from anywhere",
+            "ok": true,
+            "detail": "1"
+          },
+          {
+            "name": "search: typing opens the list and the count is said",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: every result is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "search: the field names the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Enter opens the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Escape closes the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: a second Escape clears the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: every option is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "picker: Down opens it and the focus goes into the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the arrows move and Enter chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the focus returns to the button",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: Space opens and Escape closes",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: a press outside closes it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: a log with a button named after each notice",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: Enter dismisses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: the focus lands on the region when the last notice goes, with the mark of the rule",
+            "ok": true,
+            "detail": "{\"role\":\"log\",\"width\":3,\"style\":\"solid\"}"
+          },
+          {
+            "name": "previous and next: Enter, Left and wrap-around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "previous and next: the title is said politely",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: Space presses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: a link has a checked address",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "targets: 20 boxes of at least 44 by 44, none overlapping",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "focus: 21 controls show a mark of 3 pixels at 3:1 or more",
+            "ok": true,
+            "detail": "[]"
+          }
+        ],
+        "clean-240": [
+          {
+            "name": "segmented: ArrowRight chooses the next",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: wraps around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: one Tab stop",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: ArrowRight moves and chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel shows the tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel names its tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: Enter and Space step and stop at the limit",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the limit is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the value is an output that is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: Space and Enter turn it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one is reachable and stays on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one says it is always on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: ArrowRight",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: spoken value",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: touch-action keeps the vertical scroll",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: a drag by mouse follows the pointer, also off the track",
+            "ok": true,
+            "detail": "80"
+          },
+          {
+            "name": "slider: a drag ends at the release",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: typing fills from the left, digits only",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: Backspace clears",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: a pasted code fills every cell",
+            "ok": true,
+            "detail": "987654"
+          },
+          {
+            "name": "code cells: complete once",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: the field is numeric and offers the code",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "text field: Enter submits and the error is tied to the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: the shortcut focuses the field from anywhere",
+            "ok": true,
+            "detail": "1"
+          },
+          {
+            "name": "search: typing opens the list and the count is said",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: every result is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "search: the field names the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Enter opens the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Escape closes the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: a second Escape clears the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: every option is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "picker: Down opens it and the focus goes into the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the arrows move and Enter chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the focus returns to the button",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: Space opens and Escape closes",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: a press outside closes it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: a log with a button named after each notice",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: Enter dismisses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: the focus lands on the region when the last notice goes, with the mark of the rule",
+            "ok": true,
+            "detail": "{\"role\":\"log\",\"width\":3,\"style\":\"solid\"}"
+          },
+          {
+            "name": "previous and next: Enter, Left and wrap-around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "previous and next: the title is said politely",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: Space presses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: a link has a checked address",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "targets: 20 boxes of at least 44 by 44, none overlapping",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "focus: 21 controls show a mark of 3 pixels at 3:1 or more",
+            "ok": true,
+            "detail": "[]"
+          }
+        ],
+        "hostile-360": [
+          {
+            "name": "segmented: ArrowRight chooses the next",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: wraps around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: one Tab stop",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: ArrowRight moves and chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel shows the tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel names its tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: Enter and Space step and stop at the limit",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the limit is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the value is an output that is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: Space and Enter turn it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one is reachable and stays on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one says it is always on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: ArrowRight",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: spoken value",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: touch-action keeps the vertical scroll",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: a drag by mouse follows the pointer, also off the track",
+            "ok": true,
+            "detail": "75"
+          },
+          {
+            "name": "slider: a drag ends at the release",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: typing fills from the left, digits only",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: Backspace clears",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: a pasted code fills every cell",
+            "ok": true,
+            "detail": "987654"
+          },
+          {
+            "name": "code cells: complete once",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: the field is numeric and offers the code",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "text field: Enter submits and the error is tied to the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: the shortcut focuses the field from anywhere",
+            "ok": true,
+            "detail": "1"
+          },
+          {
+            "name": "search: typing opens the list and the count is said",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: every result is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "search: the field names the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Enter opens the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Escape closes the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: a second Escape clears the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: every option is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "picker: Down opens it and the focus goes into the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the arrows move and Enter chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the focus returns to the button",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: Space opens and Escape closes",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: a press outside closes it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: a log with a button named after each notice",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: Enter dismisses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: the focus lands on the region when the last notice goes, with the mark of the rule",
+            "ok": true,
+            "detail": "{\"role\":\"log\",\"width\":3,\"style\":\"solid\"}"
+          },
+          {
+            "name": "previous and next: Enter, Left and wrap-around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "previous and next: the title is said politely",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: Space presses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: a link has a checked address",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "targets: 20 boxes of at least 44 by 44, none overlapping",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "focus: 21 controls show a mark of 3 pixels at 3:1 or more",
+            "ok": true,
+            "detail": "[]"
+          }
+        ],
+        "hostile-240": [
+          {
+            "name": "segmented: ArrowRight chooses the next",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: wraps around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: one Tab stop",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: ArrowRight moves and chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel shows the tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel names its tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: Enter and Space step and stop at the limit",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the limit is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the value is an output that is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: Space and Enter turn it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one is reachable and stays on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one says it is always on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: ArrowRight",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: spoken value",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: touch-action keeps the vertical scroll",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: a drag by mouse follows the pointer, also off the track",
+            "ok": true,
+            "detail": "80"
+          },
+          {
+            "name": "slider: a drag ends at the release",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: typing fills from the left, digits only",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: Backspace clears",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: a pasted code fills every cell",
+            "ok": true,
+            "detail": "987654"
+          },
+          {
+            "name": "code cells: complete once",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: the field is numeric and offers the code",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "text field: Enter submits and the error is tied to the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: the shortcut focuses the field from anywhere",
+            "ok": true,
+            "detail": "1"
+          },
+          {
+            "name": "search: typing opens the list and the count is said",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: every result is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "search: the field names the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Enter opens the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Escape closes the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: a second Escape clears the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: every option is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "picker: Down opens it and the focus goes into the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the arrows move and Enter chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the focus returns to the button",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: Space opens and Escape closes",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: a press outside closes it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: a log with a button named after each notice",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: Enter dismisses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: the focus lands on the region when the last notice goes, with the mark of the rule",
+            "ok": true,
+            "detail": "{\"role\":\"log\",\"width\":3,\"style\":\"solid\"}"
+          },
+          {
+            "name": "previous and next: Enter, Left and wrap-around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "previous and next: the title is said politely",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: Space presses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: a link has a checked address",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "targets: 20 boxes of at least 44 by 44, none overlapping",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "focus: 21 controls show a mark of 3 pixels at 3:1 or more",
+            "ok": true,
+            "detail": "[]"
+          }
+        ],
+        "low": [
+          {
+            "name": "segmented: ArrowRight chooses the next",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: wraps around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: one Tab stop",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: ArrowRight moves and chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel shows the tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel names its tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: Enter and Space step and stop at the limit",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the limit is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the value is an output that is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: Space and Enter turn it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one is reachable and stays on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one says it is always on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: ArrowRight",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: spoken value",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: touch-action keeps the vertical scroll",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: a drag by mouse follows the pointer, also off the track",
+            "ok": true,
+            "detail": "75"
+          },
+          {
+            "name": "slider: a drag ends at the release",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: typing fills from the left, digits only",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: Backspace clears",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: a pasted code fills every cell",
+            "ok": true,
+            "detail": "987654"
+          },
+          {
+            "name": "code cells: complete once",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: the field is numeric and offers the code",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "text field: Enter submits and the error is tied to the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: the shortcut focuses the field from anywhere",
+            "ok": true,
+            "detail": "1"
+          },
+          {
+            "name": "search: typing opens the list and the count is said",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: every result is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "search: the field names the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Enter opens the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Escape closes the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: a second Escape clears the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: every option is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "picker: Down opens it and the focus goes into the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the arrows move and Enter chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the focus returns to the button",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: Space opens and Escape closes",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: a press outside closes it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: a log with a button named after each notice",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: Enter dismisses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: the focus lands on the region when the last notice goes, with the mark of the rule",
+            "ok": true,
+            "detail": "{\"role\":\"log\",\"width\":3,\"style\":\"solid\"}"
+          },
+          {
+            "name": "previous and next: Enter, Left and wrap-around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "previous and next: the title is said politely",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: Space presses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: a link has a checked address",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "scroll: a focused control far below is brought into view",
+            "ok": true,
+            "detail": "[279.20001220703125,323.20001220703125,500,2198.800048828125]"
+          },
+          {
+            "name": "targets: 20 boxes of at least 44 by 44, none overlapping",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "focus: 21 controls show a mark of 3 pixels at 3:1 or more",
+            "ok": true,
+            "detail": "[]"
+          }
+        ]
+      },
+      "copy": {
+        "ok": {
+          "button": "Copied",
+          "hint": "Copied",
+          "selection": ""
+        },
+        "denied": {
+          "button": "Copy",
+          "hint": "Copy it by hand",
+          "selection": "npm i ecmact"
+        },
+        "missing": {
+          "button": "Copy",
+          "hint": "Copy it by hand",
+          "selection": "npm i ecmact"
+        }
+      },
+      "problems": [],
+      "alignment": {
+        "clean": [6.1999969482421875, 0, 6.20001220703125],
+        "rtl": [6.20001220703125, 0, 6.20001220703125]
+      }
     },
     "webkit": {
-      "opened": true,
-      "title": "ECMact - Widgets for any website, in plain TypeScript",
-      "requests": 9,
-      "left": [
-        "https://img.shields.io/npm/v/ecmact?logo=npm&color=CB3837&label=npm",
-        "https://img.shields.io/npm/dm/ecmact?logo=npm&color=CB3837",
-        "https://img.shields.io/github/actions/workflow/status/eternalvision/ecmact/ci.yml?branch=main&logo=github&label=CI",
-        "https://img.shields.io/npm/l/ecmact"
-      ]
+      "pages": {
+        "clean-360": [
+          {
+            "name": "segmented: ArrowRight chooses the next",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: wraps around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: one Tab stop",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: ArrowRight moves and chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel shows the tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel names its tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: Enter and Space step and stop at the limit",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the limit is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the value is an output that is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: Space and Enter turn it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one is reachable and stays on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one says it is always on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: ArrowRight",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: spoken value",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: touch-action keeps the vertical scroll",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: a drag by mouse follows the pointer, also off the track",
+            "ok": true,
+            "detail": "75"
+          },
+          {
+            "name": "slider: a drag ends at the release",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: typing fills from the left, digits only",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: Backspace clears",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: a pasted code fills every cell",
+            "ok": true,
+            "detail": "987654"
+          },
+          {
+            "name": "code cells: complete once",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: the field is numeric and offers the code",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "text field: Enter submits and the error is tied to the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: the shortcut focuses the field from anywhere",
+            "ok": true,
+            "detail": "1"
+          },
+          {
+            "name": "search: typing opens the list and the count is said",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: every result is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "search: the field names the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Enter opens the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Escape closes the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: a second Escape clears the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: every option is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "picker: Down opens it and the focus goes into the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the arrows move and Enter chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the focus returns to the button",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: Space opens and Escape closes",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: a press outside closes it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: a log with a button named after each notice",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: Enter dismisses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: the focus lands on the region when the last notice goes, with the mark of the rule",
+            "ok": true,
+            "detail": "{\"role\":\"log\",\"width\":3,\"style\":\"solid\"}"
+          },
+          {
+            "name": "previous and next: Enter, Left and wrap-around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "previous and next: the title is said politely",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: Space presses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: a link has a checked address",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "targets: 20 boxes of at least 44 by 44, none overlapping",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "focus: 21 controls show a mark of 3 pixels at 3:1 or more",
+            "ok": true,
+            "detail": "[]"
+          }
+        ],
+        "clean-260": [
+          {
+            "name": "segmented: ArrowRight chooses the next",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: wraps around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: one Tab stop",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: ArrowRight moves and chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel shows the tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel names its tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: Enter and Space step and stop at the limit",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the limit is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the value is an output that is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: Space and Enter turn it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one is reachable and stays on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one says it is always on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: ArrowRight",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: spoken value",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: touch-action keeps the vertical scroll",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: a drag by mouse follows the pointer, also off the track",
+            "ok": true,
+            "detail": "80"
+          },
+          {
+            "name": "slider: a drag ends at the release",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: typing fills from the left, digits only",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: Backspace clears",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: a pasted code fills every cell",
+            "ok": true,
+            "detail": "987654"
+          },
+          {
+            "name": "code cells: complete once",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: the field is numeric and offers the code",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "text field: Enter submits and the error is tied to the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: the shortcut focuses the field from anywhere",
+            "ok": true,
+            "detail": "1"
+          },
+          {
+            "name": "search: typing opens the list and the count is said",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: every result is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "search: the field names the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Enter opens the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Escape closes the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: a second Escape clears the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: every option is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "picker: Down opens it and the focus goes into the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the arrows move and Enter chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the focus returns to the button",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: Space opens and Escape closes",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: a press outside closes it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: a log with a button named after each notice",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: Enter dismisses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: the focus lands on the region when the last notice goes, with the mark of the rule",
+            "ok": true,
+            "detail": "{\"role\":\"log\",\"width\":3,\"style\":\"solid\"}"
+          },
+          {
+            "name": "previous and next: Enter, Left and wrap-around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "previous and next: the title is said politely",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: Space presses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: a link has a checked address",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "targets: 20 boxes of at least 44 by 44, none overlapping",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "focus: 21 controls show a mark of 3 pixels at 3:1 or more",
+            "ok": true,
+            "detail": "[]"
+          }
+        ],
+        "clean-240": [
+          {
+            "name": "segmented: ArrowRight chooses the next",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: wraps around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: one Tab stop",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: ArrowRight moves and chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel shows the tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel names its tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: Enter and Space step and stop at the limit",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the limit is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the value is an output that is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: Space and Enter turn it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one is reachable and stays on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one says it is always on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: ArrowRight",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: spoken value",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: touch-action keeps the vertical scroll",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: a drag by mouse follows the pointer, also off the track",
+            "ok": true,
+            "detail": "80"
+          },
+          {
+            "name": "slider: a drag ends at the release",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: typing fills from the left, digits only",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: Backspace clears",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: a pasted code fills every cell",
+            "ok": true,
+            "detail": "987654"
+          },
+          {
+            "name": "code cells: complete once",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: the field is numeric and offers the code",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "text field: Enter submits and the error is tied to the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: the shortcut focuses the field from anywhere",
+            "ok": true,
+            "detail": "1"
+          },
+          {
+            "name": "search: typing opens the list and the count is said",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: every result is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "search: the field names the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Enter opens the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Escape closes the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: a second Escape clears the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: every option is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "picker: Down opens it and the focus goes into the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the arrows move and Enter chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the focus returns to the button",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: Space opens and Escape closes",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: a press outside closes it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: a log with a button named after each notice",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: Enter dismisses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: the focus lands on the region when the last notice goes, with the mark of the rule",
+            "ok": true,
+            "detail": "{\"role\":\"log\",\"width\":3,\"style\":\"solid\"}"
+          },
+          {
+            "name": "previous and next: Enter, Left and wrap-around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "previous and next: the title is said politely",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: Space presses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: a link has a checked address",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "targets: 20 boxes of at least 44 by 44, none overlapping",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "focus: 21 controls show a mark of 3 pixels at 3:1 or more",
+            "ok": true,
+            "detail": "[]"
+          }
+        ],
+        "hostile-360": [
+          {
+            "name": "segmented: ArrowRight chooses the next",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: wraps around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: one Tab stop",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: ArrowRight moves and chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel shows the tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel names its tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: Enter and Space step and stop at the limit",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the limit is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the value is an output that is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: Space and Enter turn it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one is reachable and stays on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one says it is always on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: ArrowRight",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: spoken value",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: touch-action keeps the vertical scroll",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: a drag by mouse follows the pointer, also off the track",
+            "ok": true,
+            "detail": "75"
+          },
+          {
+            "name": "slider: a drag ends at the release",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: typing fills from the left, digits only",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: Backspace clears",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: a pasted code fills every cell",
+            "ok": true,
+            "detail": "987654"
+          },
+          {
+            "name": "code cells: complete once",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: the field is numeric and offers the code",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "text field: Enter submits and the error is tied to the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: the shortcut focuses the field from anywhere",
+            "ok": true,
+            "detail": "1"
+          },
+          {
+            "name": "search: typing opens the list and the count is said",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: every result is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "search: the field names the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Enter opens the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Escape closes the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: a second Escape clears the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: every option is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "picker: Down opens it and the focus goes into the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the arrows move and Enter chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the focus returns to the button",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: Space opens and Escape closes",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: a press outside closes it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: a log with a button named after each notice",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: Enter dismisses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: the focus lands on the region when the last notice goes, with the mark of the rule",
+            "ok": true,
+            "detail": "{\"role\":\"log\",\"width\":3,\"style\":\"solid\"}"
+          },
+          {
+            "name": "previous and next: Enter, Left and wrap-around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "previous and next: the title is said politely",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: Space presses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: a link has a checked address",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "targets: 20 boxes of at least 44 by 44, none overlapping",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "focus: 21 controls show a mark of 3 pixels at 3:1 or more",
+            "ok": true,
+            "detail": "[]"
+          }
+        ],
+        "hostile-240": [
+          {
+            "name": "segmented: ArrowRight chooses the next",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: wraps around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: one Tab stop",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: ArrowRight moves and chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel shows the tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel names its tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: Enter and Space step and stop at the limit",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the limit is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the value is an output that is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: Space and Enter turn it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one is reachable and stays on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one says it is always on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: ArrowRight",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: spoken value",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: touch-action keeps the vertical scroll",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: a drag by mouse follows the pointer, also off the track",
+            "ok": true,
+            "detail": "80"
+          },
+          {
+            "name": "slider: a drag ends at the release",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: typing fills from the left, digits only",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: Backspace clears",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: a pasted code fills every cell",
+            "ok": true,
+            "detail": "987654"
+          },
+          {
+            "name": "code cells: complete once",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: the field is numeric and offers the code",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "text field: Enter submits and the error is tied to the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: the shortcut focuses the field from anywhere",
+            "ok": true,
+            "detail": "1"
+          },
+          {
+            "name": "search: typing opens the list and the count is said",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: every result is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "search: the field names the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Enter opens the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Escape closes the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: a second Escape clears the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: every option is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "picker: Down opens it and the focus goes into the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the arrows move and Enter chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the focus returns to the button",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: Space opens and Escape closes",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: a press outside closes it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: a log with a button named after each notice",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: Enter dismisses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: the focus lands on the region when the last notice goes, with the mark of the rule",
+            "ok": true,
+            "detail": "{\"role\":\"log\",\"width\":3,\"style\":\"solid\"}"
+          },
+          {
+            "name": "previous and next: Enter, Left and wrap-around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "previous and next: the title is said politely",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: Space presses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: a link has a checked address",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "targets: 20 boxes of at least 44 by 44, none overlapping",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "focus: 21 controls show a mark of 3 pixels at 3:1 or more",
+            "ok": true,
+            "detail": "[]"
+          }
+        ],
+        "low": [
+          {
+            "name": "segmented: ArrowRight chooses the next",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: wraps around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "segmented: one Tab stop",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: ArrowRight moves and chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel shows the tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tabs: the panel names its tab",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: Enter and Space step and stop at the limit",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the limit is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stepper: the value is an output that is announced",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: Space and Enter turn it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one is reachable and stays on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "switch: the locked one says it is always on",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: ArrowRight",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: Home",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: End",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: spoken value",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: touch-action keeps the vertical scroll",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "slider: a drag by mouse follows the pointer, also off the track",
+            "ok": true,
+            "detail": "75"
+          },
+          {
+            "name": "slider: a drag ends at the release",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: typing fills from the left, digits only",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: Backspace clears",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: a pasted code fills every cell",
+            "ok": true,
+            "detail": "987654"
+          },
+          {
+            "name": "code cells: complete once",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "code cells: the field is numeric and offers the code",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "text field: Enter submits and the error is tied to the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: the shortcut focuses the field from anywhere",
+            "ok": true,
+            "detail": "1"
+          },
+          {
+            "name": "search: typing opens the list and the count is said",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: every result is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "search: the field names the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Enter opens the active result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: Escape closes the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "search: a second Escape clears the field",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: every option is a target of 44 pixels",
+            "ok": true,
+            "detail": "44,44,44"
+          },
+          {
+            "name": "picker: Down opens it and the focus goes into the list",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the arrows move and Enter chooses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: the focus returns to the button",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: Space opens and Escape closes",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "picker: a press outside closes it",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: a log with a button named after each notice",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: Enter dismisses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "notice list: the focus lands on the region when the last notice goes, with the mark of the rule",
+            "ok": true,
+            "detail": "{\"role\":\"log\",\"width\":3,\"style\":\"solid\"}"
+          },
+          {
+            "name": "previous and next: Enter, Left and wrap-around",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "previous and next: the title is said politely",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: Space presses",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "action: a link has a checked address",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "scroll: a focused control far below is brought into view",
+            "ok": true,
+            "detail": "[278.9375,322.9375,500,2199]"
+          },
+          {
+            "name": "targets: 20 boxes of at least 44 by 44, none overlapping",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "focus: 21 controls show a mark of 3 pixels at 3:1 or more",
+            "ok": true,
+            "detail": "[]"
+          }
+        ]
+      },
+      "copy": {
+        "ok": {
+          "button": "Copied",
+          "hint": "Copied",
+          "selection": ""
+        },
+        "denied": {
+          "button": "Copy",
+          "hint": "Copy it by hand",
+          "selection": "npm i ecmact"
+        },
+        "missing": {
+          "button": "Copy",
+          "hint": "Copy it by hand",
+          "selection": "npm i ecmact"
+        }
+      },
+      "problems": [],
+      "alignment": {
+        "clean": [6.203125, 0, 6.1875],
+        "rtl": [6.1875, 0, 6.203125]
+      }
     }
   },
-  "results": []
+  "problems": []
 }

@@ -1,5 +1,15 @@
-import { args, base, buildEntry, eachEngine, serveBuilt, stamp, writeRecord } from './lib.mjs';
+import {
+  args,
+  base,
+  buildEntry,
+  eachEngine,
+  playwright,
+  serveBuilt,
+  stamp,
+  writeRecord,
+} from './lib.mjs';
 import { engineNames } from './lists.mjs';
+import { buildControls, controlsPage } from './controlsPage.mjs';
 
 /*
  * The shell of a card on a page with hostile CSS and a dark ground (US1.1, L04): a placeholder body in the real shell,
@@ -141,15 +151,86 @@ try {
     }
     return out;
   }, only);
+  const controlWidths = [240, 260, 360];
+  const controlsServer = await serveBuilt(
+    await buildControls(),
+    controlWidths.flatMap((w) => [
+      { path: `/controls-clean-${w}.html`, html: controlsPage({ width: w }) },
+      { path: `/controls-hostile-${w}.html`, html: controlsPage({ width: w, css: hostile }) },
+    ]),
+  );
+  /** Reads what a page could change of the controls: box, font, colours and focus mark of every target. */
+  const readControls = () => {
+    const root = document.querySelector('controls-probe').shadowRoot;
+    return [...root.querySelectorAll('button, a[href], input')]
+      .filter((el) => !el.closest('[hidden]'))
+      .map((el) => {
+        const r = el.getBoundingClientRect();
+        el.focus();
+        const s = getComputedStyle(el);
+        return [
+          el.getAttribute('aria-label') || el.textContent.trim().slice(0, 16) || el.localName,
+          Math.round(r.width),
+          Math.round(r.height),
+          s.fontFamily,
+          s.fontStyle,
+          s.fontWeight,
+          s.letterSpacing,
+          s.textTransform,
+          s.color,
+          s.backgroundColor,
+          s.borderTopWidth,
+          s.borderTopStyle,
+          s.borderTopLeftRadius,
+          s.outlineWidth,
+          s.outlineStyle,
+          s.outlineColor,
+        ].join('|');
+      });
+  };
+  try {
+    for (const [name, record] of Object.entries(engines)) {
+      const browser = await playwright[name].launch();
+      record.controls = {};
+      for (const w of controlWidths) {
+        const read = {};
+        for (const kind of ['clean', 'hostile']) {
+          const context = await browser.newContext({
+            viewport: { width: 700, height: 900 },
+            colorScheme: 'dark',
+          });
+          const tab = await context.newPage();
+          await tab.goto(`${controlsServer.origin}${base}/controls-${kind}-${w}.html`);
+          await tab.evaluate(() => document.fonts.ready);
+          await tab.keyboard.press('Shift');
+          read[kind] = await tab.evaluate(readControls);
+          await context.close();
+        }
+        const differ = read.clean.filter((row, i) => row !== read.hostile[i]);
+        record.controls[w] = { targets: read.clean.length, differ };
+        if (read.clean.length < 18)
+          record.problems.push(`controls ${w}: only ${read.clean.length} targets found`);
+        differ.forEach((row) =>
+          record.problems.push(`controls ${w}: a hostile page changed ${row.split('|')[0]}`),
+        );
+      }
+      await browser.close();
+    }
+  } finally {
+    controlsServer.close();
+  }
   const problems = Object.entries(engines).flatMap(([e, r]) =>
     r.problems.map((p) => `${e} / ${p}`),
   );
   const record = {
     ...(await stamp('hostile')),
     status: 'measured',
-    story: 'US1.1',
+    story: 'US1.1, US1.2',
     args: options,
-    tags: ['shell-probe (the shell of a card with a placeholder body)'],
+    tags: [
+      'shell-probe (the shell of a card with a placeholder body)',
+      'controls-probe (the twelve control patterns, US1.2)',
+    ],
     engines,
     problems,
   };
