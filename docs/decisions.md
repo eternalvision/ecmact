@@ -715,3 +715,15 @@ Set aside: `monaco-editor` 0.53.0 (what `npm audit fix` proposes, a step back pa
 - PG3: `vite.config.ts` imports the modules of `src/build/` statically, with their `.ts` extension, not by file URL; Vite 8.4.2 loads them so.
 - PG2, PG15: `npm run size` of the workspace comes with its script in US4.1.
 - R-P1: nothing imports Monaco yet, so the time of its build in the browser jobs is measured in US1.2.
+
+## D197 (2026-12-21) WebKit runs on ubuntu as the required check and on macOS as a non-blocking one
+
+The owner's decision of 21 December 2026, in the words of the chosen option: "Оба: ubuntu обяз., macOS нет". It replaces D12 of `docs/plans/2026-11-13-browser-tests-spec.md` (WebKit on `macos-latest` only). The reason: GitHub sometimes never assigns a macOS runner, the job ends after its 15 minutes with no step started, and as a required check it held the merge of a pull request.
+
+`browsers.yml` runs the three engines on `ubuntu-latest`, and `browsers / webkit (ubuntu-latest)` is required. The new workflow `webkit-macos.yml` calls it with `macos: true` for WebKit on `macos-latest`, on a pull request, a push to `main` and a tag `v*`; a documentation-only pull request skips it. Its check is `optional / webkit (macos-latest)`. Both run `npm run test:webkit`, so the library tests and the browser tests of the playground.
+
+macOS is a workflow of its own, not a job with `continue-on-error` in `browsers.yml`: a job that got no runner ends as `cancelled`, the documentation of `continue-on-error` speaks only of a failed job, and `publish` of `release.yml` needs the whole `browsers` call. A failure on macOS shows as a red run of its own workflow and blocks nothing.
+
+The owner changes the ruleset "Require CI on main" before the merge: remove `browsers / webkit (macos-latest)`, add `browsers / webkit (ubuntu-latest)`. A pull request that was open before needs its branch updated to report the new check.
+
+Set aside: WebKit on ubuntu only; macOS as the required check with reruns by hand; `continue-on-error` in one matrix.
