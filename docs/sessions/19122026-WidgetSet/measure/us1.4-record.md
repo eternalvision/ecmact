@@ -2,21 +2,19 @@
 
 Model: Sonnet 5.5; review: Opus 5.5 (`sdd-reviewer`). Node 22.21.1, darwin arm64. Branch `feature/312-floating-stage`.
 
-The story merges only after the owner's look at the captures and the recording (D189).
+The merge waited for the owner's look (D189); he gave his answers on 21 December 2026.
 
-## For the owner
+## The owner's answers (2026-12-21)
 
-1. **A task over 50 ms (AC-14).** In Chromium with the processor slowed four times, the script task that builds the
-   stage and makes its first layout takes 76 ms in the recorded run (68 ms in the run before it, 54 to 65 ms in six single runs of the same page).
-   The pan, the zoom, the drag and the column have no task over 50 ms. A page with the same 28 names and no stage has
-   a first task of 37 to 61 ms, so most of the time is the first layout. AC-14 sends this to the owner with the
-   options of Q21. Recommendation: keep Q21 (all widgets mounted) and measure again with the widgets in US6.1; the
-   fallback of Q21 (mount on approach) does not shorten this task, which holds plain boxes only.
-2. **960 by 470, a window lower than the least stage.** The limit of the pan (J02, 160 px) does not let a card of
-   the left column out from under the hero panel, so its focused field and buttons lie under that panel (J06). AC-04
-   asks the walk at 1440 by 900 and 1280 by 600, where it passes. The grip and "Tidy up" still take a card out.
-   Options: accept it (recommended: the window is below the least stage and the list holds every card); let the
-   focus pan go past the limit (changes J02 and J15); hide the hero panel in such a window.
+1. **A task over 50 ms (AC-14): measure again in US6.1 (D200).** In Chromium with the processor slowed four times, the
+   script task that builds the stage and makes its first layout takes 76 ms in the recorded run (68 ms in the run
+   before it, 54 to 65 ms in six single runs of the same page). The pan, the zoom, the drag and the column have no task
+   over 50 ms. A page with the same 28 names and no stage has a first task of 37 to 61 ms, so most of the time is the
+   first layout.
+2. **960 by 470, a window lower than the least stage: accepted (D201).** The limit of the pan (J02, 160 px) does not
+   let a card of the left column out from under the hero panel, so its focused field and buttons lie under that panel
+   (J06). AC-04 asks the walk at 1440 by 900 and 1280 by 600, where it passes. The grip and "Tidy up" still take a
+   card out.
 
 ## Departures from the prototype, to look at in the captures
 
@@ -50,9 +48,9 @@ Evidence: `stage.test.ts`, `stageMath.test.ts` (100% statements, branches, funct
 | AC-11 | Unit for every ending of J14, and a widget that captures the pointer itself (a mouse; for a finger or a pen the target is captured by the browser, so only an ancestor's capture is seen). `deck.mjs`: a drag out of the window and back; touch on paper, card and scrolling region, Chromium only.                                                                                                                                                                 |
 | AC-12 | `deck.mjs` late: boxes 260 by 360 with the tag name, bob and drag, defined after 6 s plus the steps before, no shift. The elements are defined by the script, not by a timer of exactly 10 s.                                                                                                                                                                                                                                                                       |
 | AC-13 | `deck.mjs` sizes, three engines: heights 824, 581, 524, 480; no panel over another; 960 by 470: chip and "Hold still" in the window, the wheel scrolls, a card under the hero panel taken out by grip and "Tidy up"; a typed value survives the change to the column and back. 480 px is kept. No storage call besides `lib/motion.ts`.                                                                                                                             |
-| AC-14 | `deck.mjs` trace, Chromium: longest task 76 ms at the entrance (see "For the owner"), 0 tasks over 50 ms in pan, zoom, drag and column; missed frames 0, 0.005, 0, 0 and 0.001. Gzip: `stageMath.ts` 2434, `stage.ts` with what it imports 11321, `deck.css` 2614. 28 plain boxes; the set has no cards yet.                                                                                                                                                        |
+| AC-14 | `deck.mjs` trace, Chromium: longest task 76 ms at the entrance (D200), 0 tasks over 50 ms in pan, zoom, drag and column; missed frames 0, 0.005, 0, 0 and 0.001. Gzip: `stageMath.ts` 2434, `stage.ts` with what it imports 11321, `deck.css` 2614. 28 plain boxes; the set has no cards yet.                                                                                                                                                                       |
 | AC-15 | No file outside the two sources and their tests imports them; no entry of the site imports `deck.css`; structure check and coverage pass.                                                                                                                                                                                                                                                                                                                           |
-| AC-16 | Open: the owner's look. `captures/us1.4/`: `stage-1440.png`, `stage-card-held-1440.png`, `column-390.png`, `stage-reduced-motion-1440.png`, `tab-walk-01..10.png`, `tile-liquid.png`, `tile-editorial.png`, `stage-entrance-and-bob.webm`.                                                                                                                                                                                                                          |
+| AC-16 | The owner answered "Мержить после CI" (D200). `captures/us1.4/`: `stage-1440.png`, `stage-card-held-1440.png`, `column-390.png`, `stage-reduced-motion-1440.png`, `tab-walk-01..10.png`, `tile-liquid.png`, `tile-editorial.png`, `stage-entrance-and-bob.webm`.                                                                                                                                                                                                    |
 
 ## Found and fixed
 
