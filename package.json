@@ -15,7 +15,10 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "llm/*.md",
+    "llm/llms.txt",
+    "llm/manifest.json"
   ],
   "scripts": {
     "build": "vite build",
