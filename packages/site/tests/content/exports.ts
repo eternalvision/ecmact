@@ -57,21 +57,22 @@ const tagsOf = (module: string, name: string): DocTag[] => {
 /**
  * Reads the JSDoc tags of every export of `src/index.ts`, values and types.
  *
+ * @param index - The text of the entry point.
  * @returns The tags by the exported name.
+ * @throws If a statement is not a named re-export, whose names the checks would not see.
  */
-export const exportTags = (): Map<string, DocTag[]> => {
-  const { statements } = ts.createSourceFile(
-    'index.ts',
-    sources.index!,
-    ts.ScriptTarget.Latest,
-    true,
-  );
-  const names = statements.flatMap((statement) =>
-    ts.isExportDeclaration(statement) &&
-    statement.exportClause &&
-    ts.isNamedExports(statement.exportClause)
-      ? statement.exportClause.elements.map((item) => item.name.text)
-      : [],
-  );
+export const exportTags = (index: string = sources.index!): Map<string, DocTag[]> => {
+  const { statements } = ts.createSourceFile('index.ts', index, ts.ScriptTarget.Latest, true);
+  const names = statements.flatMap((statement) => {
+    if (
+      !ts.isExportDeclaration(statement) ||
+      !statement.moduleSpecifier ||
+      !statement.exportClause ||
+      !ts.isNamedExports(statement.exportClause)
+    ) {
+      throw new Error(`Not a named re-export in src/index.ts: ${statement.getText()}`);
+    }
+    return statement.exportClause.elements.map((item) => item.name.text);
+  });
   return new Map(names.map((name) => [name, tagsOf('index', name)]));
 };

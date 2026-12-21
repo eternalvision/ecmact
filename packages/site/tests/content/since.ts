@@ -14,7 +14,7 @@ const sinceOf = (tags: DocTag[] | undefined): string | undefined =>
 export const unmarkedSentences = (entries: ApiEntry[], exports: Map<string, DocTag[]>): string[] =>
   entries
     .filter((entry) => {
-      const version = /Available in (\d+\.\d+)/.exec(entry.summary)?.[1];
+      const version = /available\s+in\s+(\d+\.\d+)/i.exec(entry.summary)?.[1];
       return version !== undefined && sinceOf(exports.get(entry.name)) !== `${version}.0`;
     })
     .map((entry) => entry.name);

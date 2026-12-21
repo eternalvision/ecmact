@@ -89,4 +89,10 @@ describe('since', () => {
     expect(unmarkedExports(['signal'], made)).toEqual(['show']);
     expect(malformedVersions(made)).toEqual(['match']);
   });
+
+  it('stops at an export whose names it cannot read', () => {
+    ["export * from '@em/core/show';", 'export interface Made {}'].forEach((statement) => {
+      expect(() => exportTags(statement)).toThrow('Not a named re-export');
+    });
+  });
 });
