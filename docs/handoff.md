@@ -1,26 +1,30 @@
-# Handoff: the widget set, phase 0 (2026-12-20)
+# Handoff: the widget set, version 1.2 approved (2026-12-21)
 
-Parallel topic: the Claude Code plugin (#283), spec 1.1 approved, F2 next; its state is in `docs/handoff-claude-plugin.md`.
+Parallel topics: the Claude Code plugin (#283), `docs/handoff-claude-plugin.md`; the playground (#288), `docs/handoff-playground.md`.
 
-Parallel topic: the playground at `play.ecmact.dev` (#288), spec 1.1 and plan 1.1 approved (D182), issues #298 to #308 created, F4 next; its state is in `docs/handoff-playground.md`.
+State: epic #240 "the deck", F4 running. The owner approved spec 1.2 and plan 1.2 on 21 December 2026: `docs/plans/2026-12-19-widget-set-spec.md`, `docs/plans/2026-12-20-widget-set-plan.md`. Each deck page is one floating stage and the fans go (D185 to D191 in `docs/decisions.md`). Wireframes W23 to W29: `docs/sessions/19122026-WidgetSet/wireframes-stage.html`; the prototype: `canvas/Float.dc.html`, `FloatPhone.dc.html`. Merged: #243 to #248 (US0.1 to US1.2); their records are `measure/us*-record.md` of that folder.
 
-State: epic #240 "the deck", F4 started. Spec 1.1 and plan 1.1 are approved: `docs/plans/2026-12-19-widget-set-spec.md`, `docs/plans/2026-12-20-widget-set-plan.md`. Done and merged into `main`: #243 (the decisions D131 to D161 in `docs/decisions.md`, numbers final, no mapping table needed), #246 (US0.4: `content/widgetSet.ts`, `tests/widgetGuards.ts`, the guards pointed at every file of `src/widgets`), #245 (US0.3, PR 281: the fifteen fonts, 38 families in `widget-public/fonts/`, record `measure/fonts.json`, `node scripts/widget-fonts.mjs --manifest`, record `measure/us0.3-record.md`), #244 (US0.2: `docs/sessions/19122026-WidgetSet/{boards,build,measure}`, record `measure/us0.2-record.md`, with the exceptions below).
+Next:
 
-Next: #249 (US1.3, after #247); #273 and #264 follow the plan (section 7 names the branches). Each story: own branch from `main`, one PR with a title only, gate on Node 22, `sdd-reviewer`, merge when CI is green.
+1. F3 of 1.2 waits for the owner's "create" (plan, section 7): one new issue for US1.4, new descriptions for twelve issues, "blocked by" on five, comments on #247 and #240. Nothing is created or edited before it.
+2. #249 (US1.3, unchanged) can start now.
+3. US1.4, the stage, after F3. Its merge waits for the owner's look at the first capture and recording (D189). US2.7, P4, P5, US6.1 and US7.1 wait for US1.4.
 
-From #248 (US1.2, the twelve control patterns, PR 310): `src/widgets/controls.ts` (functions, not elements: `segmented`, `tabs`, `stepper`, `switchControl`, `slider`, `codeCells`, `textField`, `searchField`, `picker`, `noticeList`, `prevNext`, `action`, `copyAction`, the hotkey helpers and `controlsCss`; every name and text comes from the caller), the scan `nativeControls` and the closed lists `legacyNativeControls` (four old files, leave in US6.2) and `emptyRangeFiles` in `tests/widgetGuards.ts`. The slider is a native range input that draws nothing (D183, C06). AC-07 stands on the accessibility tree of three engines (`build/a11y.mjs`, `measure/a11y.json`); no real screen reader was used, and the speech pass with VoiceOver, NVDA and TalkBack moves to US9.1 for the twelve patterns (D184; the plan gets it in its next version). Record `measure/us1.2-record.md`, captures `captures/us1.2/`. Not verified: a touch on a native range in iOS Safari (a real device, in the before-after story); the picker's press-outside listener stays on `document` if it is removed while open.
+Each story: own branch from `main`, one PR with a title only, gate on Node 22, `sdd-reviewer`, merge when CI is green (D159).
 
-From #247 (US1.1, the card shell, the slot and the fan, merged): `src/widgets/card.ts` (`cardCss`, `card()`, `cardSize`, the eight `--w-*` properties; `.card` starts with `all: initial`), `src/ui/fan.ts` (`Slot`, `Fan`), `src/styles/deck.css` (tokens only, loaded by the session pages until US6.2), the five `--paper*` tokens in the first plain `:root` of `site.css`. A slot lifts by its child: `.deck-card` keeps its rest pose as the steady pointer target and `.deck-card > *` draws the lift. `deck.mjs` and `hostile.mjs` work in three engines (record `measure/us1.1-record.md`, captures `captures/us1.1/`); the owner accepted the first fan, symmetric angles included. The thresholds 1400 and 1000 hold as widths of the stage, not of the window; the row is no Tab stop, WebKit does not scroll it by the arrow keys (decision for the owner if it must). Found, outside the story: `baseCss` of `kit.ts` does not reset inherited text for the older widgets, which a hostile page can restyle; an issue or a drop is the owner's call.
+Carry over:
 
-From #245: the owner said yes to the list (Playfair Display italic added) and to the three captures (Q5 paper stage in dark, Q6 Playfair for the Russian headline, Q12 Forum and Unbounded). PL6 is settled: the faces of the deck pages are declared in `site.css` with a relative `url('../embed/fonts/<file>')`, because a build leaves an absolute `/embed/fonts/...` without the base path; US6.2 writes them and adds the test. The dev server answers any path ending in `embed/fonts/<file>` (an already running dev server needs a restart). Forum and Playfair Display also reserve their font names. The public script grew by 6.06 kB minified, 0.38 gzip, 0.23 brotli. The real fetch never triggered AC-06.
+- US1.4 removes `ui/fan.ts` and the name link of the slot; `card.ts` stays. Nothing stands under a card (D186). The grip corner, the top right 44 by 44 px of a card, stays free in every widget (plan, section 2).
+- D183: the slider is a native range input. D184: the speech pass (VoiceOver, NVDA, TalkBack) on the twelve patterns is US9.1 AC-07.
+- PL6: US6.2 declares the faces of the deck pages in `site.css` with `url('../embed/fonts/<file>')`.
+- The fixture photograph has no confirmed licence (the owner, before US4.1). The boards are partial, so the owner confirms first captures by eye (V07).
+- `/widgets` of today asks four font addresses twice; the new set must not. `legacyBackdrop` and `legacyNativeControls` in `tests/widgetGuards.ts` leave in US6.2. `baseCss` of `kit.ts` does not reset inherited text for the older widgets.
+- #285 may move the site to `ecmact.dev` first: read its state before US6.1, US6.2, US7.1 and US8.2 (PL34).
+- Not verified in 1.2: the gaps of the stage layout are computed, the thresholds 760 and 480 and the cost of a stage are not measured; the fixes after the review of 1.2 were not read again by `sdd-reviewer`.
 
-Open from #244: AC-06 and AC-09, the fixture photograph. None is committed because its licence is not confirmed; the owner must confirm one (plan section 6), then US4.1 adds `build/fixtures/photo.jpg` and its `.LICENSE.txt`. AC-07: the boards are partial, the runtime `support.js` of the study is missing, so bindings show as text; the owner confirms the first capture of every fan and scene by eye (V07).
+Open: Q15 postponed (D158); Q16 only if a limit is breached in US6.2. The `create-ecmact` release before #272 and every tag stay the owner's word. The 3.2 line (#172, #173, #231) and the redesign follow-ups #233 to #236 are open; #172 and #270 both change `template/base/src/app.ts`.
 
-Found, outside the task: on `/widgets` of today four font addresses are asked twice (`requests.mjs`, in the record): the new set must not repeat it. Guard exception: `legacyBackdrop` in `tests/widgetGuards.ts` lists four old files that draw `backdrop-filter` outside `@supports`; they leave in US6.2 and the list must go with them. `WidgetSetRow` also carries `background` and `face` (L03 needs them), which the list of AC-01 did not name. Two lint warnings in `docs/sessions/17122026-SiteRedesign/build` and an untracked `.claude/launch.json` (fails `format:check` locally) are older.
-
-Open questions: Q15 stays postponed (D158); Q16 applies in US6.2 only if a limit is breached. The `create-ecmact` release before #272 and every tag stay the owner's word. The 3.2 line (#172, #173, #231) and the redesign follow-ups #233 to #236 are still open; #172 and #270 both change `template/base/src/app.ts`.
-
-Models: reviews on Opus 5.5, this phase on Sonnet 5.5.
+Models: version 1.2 on Fable 5.2; stories on Sonnet 5.5, reviews on Opus 5.5.
 
 Prompt for the new session:
-We continue ECMact. Read docs/handoff.md and the plan docs/plans/2026-12-20-widget-set-plan.md. I work on #245 (US0.3) and the stories after it.
+We continue ECMact. Read docs/handoff.md and the plan docs/plans/2026-12-20-widget-set-plan.md. I work on #249 (US1.3).
