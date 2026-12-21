@@ -254,7 +254,7 @@ As a maintainer I want the engines in the local gate and as required checks, so 
 - Affected: `package.json` (`test`, and a script for the happy-dom part used by CI), `.github/workflows/ci.yml`, a reusable workflow `.github/workflows/browsers.yml` shared with US4.2.
 - Acceptance criteria:
   - AC-01 `npm test` runs `test:structure`, `test:dom`, `test:browsers` and the workspaces, and fails if any part fails (L01).
-  - AC-02 `ci.yml` keeps the Node 22 and 24 jobs, which now run the happy-dom part only (C05), and calls `browsers.yml`, which runs Chromium and Firefox on `ubuntu-latest` and WebKit on `macos-latest`, all on Node 22, on a PR and on a push to `main` (C01). The runners are replaced by D197 of `docs/decisions.md`.
+  - AC-02 `ci.yml` keeps the Node 22 and 24 jobs, which now run the happy-dom part only (C05), and calls `browsers.yml`, which runs Chromium and Firefox on `ubuntu-latest` and WebKit on `macos-latest`, all on Node 22, on a PR and on a push to `main` (C01). The runners are replaced by D198 of `docs/decisions.md`.
   - AC-03 The Playwright engines are cached by system and Playwright version; a second run of the same commit reports a cache hit (C03).
   - AC-04 (error) A deliberately failing test on a throwaway branch fails the workflow and the log names the engine, the test and the assertion (C04); the branch is deleted afterwards.
   - AC-05 (edge) After a Dependabot update of `playwright` the cache key changes and the new engines are downloaded.

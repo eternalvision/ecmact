@@ -1,7 +1,7 @@
 name: WebKit on macOS
 
 # GitHub does not always assign a macOS runner, so this check is not required, and it is a workflow of its own: nothing
-# needs it, so it holds neither a merge nor a release (D197).
+# needs it, so it holds neither a merge nor a release (D198).
 on:
   push:
     branches: [main]

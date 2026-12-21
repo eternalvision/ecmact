@@ -716,7 +716,13 @@ Set aside: `monaco-editor` 0.53.0 (what `npm audit fix` proposes, a step back pa
 - PG2, PG15: `npm run size` of the workspace comes with its script in US4.1.
 - R-P1: nothing imports Monaco yet, so the time of its build in the browser jobs is measured in US1.2.
 
-## D197 (2026-12-21) WebKit runs on ubuntu as the required check and on macOS as a non-blocking one
+## D197 (2026-12-21) A block of types.md shows what its declarations refer to
+
+Settled by the session of US1 (#294) after its review; reversible. G04 of the plugin specification says that `types.md` holds the declarations reachable from `dist/index.d.ts` and nothing that it does not export. "Holds" is read as the entries: there is one `###` entry per export and no other. Inside its block stand, after the declarations of the export, the declarations of the build that they refer to and that have no entry of their own, so `createContext`, `em` or the methods of a store can be read without the build. A test of `npm run test:llm` fails on a name of the build that a block refers to and does not show.
+
+Set aside: only the statements of the export, which names some thirty types that the file never defines; a separate section for them, which the format of the server does not have.
+
+## D198 (2026-12-21) WebKit runs on ubuntu as the required check and on macOS as a non-blocking one
 
 The owner's decision of 21 December 2026, in the words of the chosen option: "Оба: ubuntu обяз., macOS нет". It replaces D12 of `docs/plans/2026-11-13-browser-tests-spec.md` (WebKit on `macos-latest` only). The reason: GitHub sometimes never assigns a macOS runner, the job ends after its 15 minutes with no step started, and as a required check it held the merge of a pull request.
 

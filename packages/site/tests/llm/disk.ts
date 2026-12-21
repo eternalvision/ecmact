@@ -1,0 +1,86 @@
+/// <reference types="node" />
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { api } from '@site/content/api';
+import { docsFor, groups } from '@site/content/docs/index';
+import { demos, groups as exampleGroups } from '@site/demos/index';
+import type { ReferenceInput } from '@site/llm/reference';
+
+const repository = join(dirname(fileURLToPath(import.meta.url)), '../../../..');
+const output = join(repository, 'llm');
+const dist = join(repository, 'dist');
+
+/**
+ * Collects what the reference is made from: the content of the site and the facts of the root `package.json`.
+ *
+ * @returns The input of the generator.
+ */
+export const referenceInput = (): ReferenceInput => {
+  const { version, description } = JSON.parse(
+    readFileSync(join(repository, 'package.json'), 'utf8'),
+  ) as { version: string; description: string };
+  return {
+    version,
+    description,
+    pages: docsFor('en'),
+    groups,
+    examples: demos,
+    exampleGroups,
+    areas: api,
+  };
+};
+
+/**
+ * Reads the declaration files of the build.
+ *
+ * @returns The text of each file by its path inside `dist`.
+ */
+export const readDeclarations = (): Map<string, string> =>
+  new Map(
+    readdirSync(dist, { recursive: true, encoding: 'utf8' })
+      .filter((path) => path.endsWith('.d.ts'))
+      .map((path) => [relative(dist, join(dist, path)), readFileSync(join(dist, path), 'utf8')]),
+  );
+
+/**
+ * Reads the committed reference.
+ *
+ * @param folder - The folder of the reference.
+ * @returns The text of each file by its name, without hidden files.
+ */
+export const readReference = (folder = output): Map<string, string> =>
+  new Map(
+    (existsSync(folder) ? readdirSync(folder, { withFileTypes: true }) : [])
+      .filter((entry) => !entry.name.startsWith('.'))
+      .map((entry) => [
+        entry.name,
+        entry.isFile() ? readFileSync(join(folder, entry.name), 'utf8') : '',
+      ]),
+  );
+
+/**
+ * Writes the reference and removes the files of `llm/` that it does not have.
+ *
+ * @param files - The text of each file by its name.
+ * @param folder - The folder of the reference.
+ */
+export const writeReference = (files: ReadonlyMap<string, string>, folder = output): void => {
+  mkdirSync(folder, { recursive: true });
+  for (const name of readdirSync(folder)) {
+    if (!files.has(name)) rmSync(join(folder, name), { recursive: true });
+  }
+  for (const [name, text] of files) writeFileSync(join(folder, name), text);
+};
+
+/**
+ * Tells the size and the hash of a text as it is written.
+ *
+ * @param text - The text.
+ * @returns The size in bytes and the SHA-256 in hex.
+ */
+export const describeText = (text: string): { bytes: number; sha256: string } => ({
+  bytes: Buffer.byteLength(text),
+  sha256: createHash('sha256').update(text).digest('hex'),
+});

@@ -13,7 +13,7 @@ This project is an explicit exception to the global rules "commit and push only 
 - Widget set epic #240 (owner decision 2026-12-20): sessions merge each story PR into `main` themselves once CI is green and the required review is done, the flip of US6.2 included.
 - Claude Code plugin epic #283 (owner decision 2026-12-20, D181): sessions merge each story PR into `main` of `eternalvision/ecmact` and `eternalvision/ecmact-claude` themselves once CI is green and the required review is done.
 - Playground epic #288 (owner decision 2026-12-20, D182): sessions merge each story PR into `main` themselves once CI is green and the required review is done, except US4.2, which publishes the playground and waits for the owner.
-- The check `optional / webkit (macos-latest)` of `webkit-macos.yml` is not required: do not wait for it and do not rerun it when macOS gave no runner. Read its log when it ran and failed (D197).
+- The check `optional / webkit (macos-latest)` of `webkit-macos.yml` is not required: do not wait for it and do not rerun it when macOS gave no runner. Read its log when it ran and failed (D198).
 - Commits stay one-line Conventional Commits with no attribution. Tags still need the owner's explicit request (see Boundaries).
 
 ## Gate before a commit
@@ -25,6 +25,8 @@ npm run lint && npm run format:check && npm run typecheck && npm test
 `npm test` runs the structure check, happy-dom, then the library tests and the browser tests of `packages/playground` in Chromium, Firefox and WebKit (headless), then the workspaces. It needs the engines: install them once with `npm run browsers:install` (a missing engine stops its script with that command in the message). Single runs: `test:dom`, `test:chromium`, `test:firefox`, `test:webkit`, `test:browsers`. `npm run test:ci` is `npm test` without the engines; CI runs it in `check` and runs the engines in the reusable `browsers.yml`.
 
 When a file under `packages/create-ecmact/template` changes, also `npm run build:all && npm run test:template`.
+
+When a file under `src`, `packages/site/src/content` or `packages/site/src/demos`, or the `version` or `description` of the root `package.json`, changes, also `npm run build && npm run llm` and commit `llm/`. `npm run test:llm` (after the build; CI runs it) checks all of `llm/`; `npm test` checks the files that need no build. A conflict in `llm/` is never solved by hand: take `main` in and run the pair again.
 
 When a file under `src/types` changes, also `npm run build && npm run test:consumer` (it needs the network and is outside the gate).
 
