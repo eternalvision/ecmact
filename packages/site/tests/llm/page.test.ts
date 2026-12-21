@@ -71,6 +71,16 @@ Example: \`nothing\`
   });
 });
 
+describe('a table cell', () => {
+  it('keeps a backslash and a pipe of the text', () => {
+    const made: DocPage = {
+      ...page,
+      blocks: [{ type: 'table', head: ['Key'], rows: [['a \\ b | c `\\n`']] }],
+    };
+    expect(renderPage(made, demos)).toContain('| a \\\\ b \\| c `\\n` |');
+  });
+});
+
 describe('fence', () => {
   it('is longer than the backticks inside', () => {
     expect(fence('text', '```\ncode\n```')).toBe('````text\n```\ncode\n```\n````');

@@ -37,6 +37,20 @@ export const fence = (language: string, code: string, title?: string): string =>
 };
 
 /**
+ * Writes the text of a table cell so that Markdown reads it as the site does: a backslash outside a code span stands
+ * for itself, and a pipe does not end the cell.
+ *
+ * @param text - The text of the cell.
+ * @returns The text to put into the row.
+ */
+const escapeCell = (text: string): string =>
+  text
+    .split(/(`[^`]*`)/)
+    .map((part) => (part.startsWith('`') ? part : part.replace(/\\/g, '\\\\')))
+    .join('')
+    .replace(/\|/g, '\\|');
+
+/**
  * Writes the rows of a Markdown table.
  *
  * @param rows - The head, then the rows.
@@ -45,7 +59,7 @@ export const fence = (language: string, code: string, title?: string): string =>
  */
 const table = (rows: string[][], base: string): string => {
   const lines = rows.map(
-    (cells) => `| ${cells.map((cell) => linkText(cell, base).replace(/\|/g, '\\|')).join(' | ')} |`,
+    (cells) => `| ${cells.map((cell) => escapeCell(linkText(cell, base))).join(' | ')} |`,
   );
   lines.splice(1, 0, `|${' --- |'.repeat((rows[0] as string[]).length)}`);
   return lines.join('\n');
