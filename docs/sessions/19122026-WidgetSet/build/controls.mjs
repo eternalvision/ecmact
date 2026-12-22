@@ -22,6 +22,7 @@ import { buildControls, controlsPage } from './controlsPage.mjs';
  *
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs [--engines chromium,firefox,webkit]
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target stage   (the stage of US1.4)
+ *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target set     (the segments of `price-toggle`, US2.3)
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --serve   (only serves the page, for the screen reader pass)
  *
  * Run from the repository root, on Node 22. The record goes to `measure/controls.json`.
@@ -715,8 +716,137 @@ const stage = async () => {
   }
 };
 
+/**
+ * The segments of `price-toggle` (US2.3, `--target set`) at 240, 260 and 360 pixels, in each engine: each of the two
+ * is a radio of 44 by 44 pixels to hit and drawn 40 high (D136); Tab meets one of them, the arrows, Home and End move
+ * and choose, the chosen one is announced by `aria-checked`, the action is a target of 44 pixels, and a press on the
+ * action sends `start`.
+ */
+const segments = async () => {
+  const { buildSession, sessionPage } = await import('./lib.mjs');
+  const local = await serveBuilt(
+    await buildSession(['price-toggle']),
+    [240, 260, 360].map((w) => ({
+      path: `/segments-${w}.html`,
+      html: sessionPage([{ tag: 'price-toggle', attributes: { monthly: '19', yearly: '190' } }], {
+        width: w,
+      }),
+    })),
+  );
+  try {
+    const engines = await eachEngine(async (name, browser) => {
+      const problems = [];
+      for (const w of [240, 260, 360]) {
+        const context = await browser.newContext({ viewport: { width: w + 80, height: 800 } });
+        const page = await context.newPage();
+        await page.goto(`${local.origin}${base}/segments-${w}.html`);
+        await page.waitForFunction(() => document.querySelector('price-toggle')?.shadowRoot);
+        await page.evaluate(() => document.fonts.ready);
+        const read = () =>
+          page.evaluate(() => {
+            const root = document.querySelector('price-toggle').shadowRoot;
+            return [...root.querySelectorAll('[role="radio"]')].map((el) => {
+              const box = el.getBoundingClientRect();
+              const style = getComputedStyle(el);
+              return {
+                checked: el.getAttribute('aria-checked'),
+                tabindex: el.tabIndex,
+                width: Math.round(box.width * 10) / 10,
+                height: Math.round(box.height * 10) / 10,
+                drawn:
+                  Math.round(
+                    (box.height -
+                      parseFloat(style.borderTopWidth) -
+                      parseFloat(style.borderBottomWidth)) *
+                      10,
+                  ) / 10,
+                focused: root.activeElement === el,
+              };
+            });
+          });
+        const first = await read();
+        first.forEach((r, i) => {
+          if (r.width < 43.5 || r.height < 43.5)
+            problems.push(`${w}px segment ${i}: ${r.width} by ${r.height}`);
+          if (r.drawn > 40.5) problems.push(`${w}px segment ${i}: drawn ${r.drawn}, not 40`);
+        });
+        if (first.filter((r) => r.tabindex === 0).length !== 1)
+          problems.push(`${w}px: the segments are not one Tab stop`);
+        // Tab from the start of the page reaches the chosen segment, then the action; Shift+Tab goes back.
+        await page.keyboard.press('Tab');
+        let now = await read();
+        if (!now[0].focused) problems.push(`${w}px: Tab did not reach the chosen segment`);
+        for (const [key, want] of [
+          ['ArrowRight', 1],
+          ['ArrowRight', 0],
+          ['ArrowLeft', 1],
+          ['Home', 0],
+          ['End', 1],
+        ]) {
+          await page.keyboard.press(key);
+          now = await read();
+          if (now[want].checked !== 'true' || !now[want].focused)
+            problems.push(`${w}px: ${key} did not choose and focus segment ${want}`);
+          if (now.filter((r) => r.checked === 'true').length !== 1)
+            problems.push(`${w}px: ${key} left more than one chosen`);
+        }
+        await page.keyboard.press('Tab');
+        // WebKit on macOS skips a button in the Tab order unless the system asks for it; there the focus is put by hand.
+        if (name === 'webkit')
+          await page.evaluate(() =>
+            document.querySelector('price-toggle').shadowRoot.querySelector('.cta .c-btn').focus(),
+          );
+        const action = await page.evaluate(() => {
+          const el = document.querySelector('price-toggle').shadowRoot.querySelector('.cta .c-btn');
+          const box = el.getBoundingClientRect();
+          return {
+            focused: document.querySelector('price-toggle').shadowRoot.activeElement === el,
+            width: box.width,
+            height: box.height,
+          };
+        });
+        if (!action.focused) problems.push(`${w}px: Tab did not reach the action`);
+        if (action.height < 43.5 || action.width < 43.5)
+          problems.push(`${w}px: the action is ${action.width} by ${action.height}`);
+        await page.evaluate(() => {
+          window.__started = [];
+          document
+            .querySelector('price-toggle')
+            .addEventListener('start', (e) => window.__started.push(e.detail));
+        });
+        await page.keyboard.press('Enter');
+        const started = await page.evaluate(() => window.__started);
+        if (started.length !== 1 || started[0].plan !== 'yearly' || started[0].price !== 190)
+          problems.push(`${w}px: Enter on the action sent ${JSON.stringify(started)}`);
+        await context.close();
+      }
+      return { problems };
+    }, only);
+    const problems = Object.entries(engines).flatMap(([e, r]) =>
+      r.problems.map((p) => `${e} / ${p}`),
+    );
+    const record = {
+      ...(await stamp('controls')),
+      status: 'measured',
+      story: 'US2.3',
+      engines,
+      problems,
+    };
+    console.log(`controls of the segments: ${problems.length} problems`);
+    problems.forEach((p) => console.log(`  ${p}`));
+    console.log(await writeRecord('controls-set', record));
+    process.exitCode = problems.length ? 1 : 0;
+  } finally {
+    local.close();
+  }
+};
+
 if (options.target === 'stage') {
   await stage();
+  process.exit();
+}
+if (options.target === 'set') {
+  await segments();
   process.exit();
 }
 

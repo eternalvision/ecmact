@@ -6,10 +6,10 @@ State: epic #240 "the deck", F4 running. The owner approved spec 1.2 and plan 1.
 
 Next:
 
-1. #312 (US1.4, the stage): pull request #326, merged by the coordinating session once CI is green (D200). US6.1 AC-12 measures its cost again with the widgets (D200: 76 ms against 50). D201 accepts the 960 by 470 window.
-2. US2.1 (#250, `uptime-bar` and `read-meter`, the hi-tech and organic rules): built on `feature/250-uptime-read-meter`, record `measure/us2.1-record.md`, D202 to D206. Later widgets reuse `sharedWords`, `sampleData` and the `.clamp` of `card.ts` (D206).
-3. US2.2 (#251, `repo-pulse`, `local-price`): on `feature/251-repo-pulse-local-price`, record `measure/us2.2-record.md`, D209. `net.ts` holds the new origins (PL18); the services loop of `widgets.test.ts` is narrowed until US6.2 (AC-10).
-4. US1.3 is merged (D192, D193). US2.7, P4, P5, US6.1, US7.1 follow #326; the widgets of P2 can start.
+1. US1.4 (the stage) is merged (D200, D201). US6.1 AC-12 measures its cost again with the widgets (D200: 76 ms against 50).
+2. US2.1 and US2.2 are merged (D202 to D206, D209): later widgets reuse `sharedWords`, `sampleData` and the `.clamp` of `card.ts`; `net.ts` holds the origins (PL18); the services loop of `widgets.test.ts` is narrowed until US6.2.
+3. US2.3 (#252, `team-clock`, `price-toggle`): on `feature/252-team-clock-price-toggle`, record `measure/us2.3-record.md`, D214. `clip.mjs` now checks the overlaps of every card; `press.mjs` pans by the grip.
+4. US2.4 to US2.9, US2.7, P4, P5, US6.1, US7.1 follow; one at a time (all touch `content/widgetSet.ts`).
 
 Each story: own branch from `main`, one PR (title only), Node 22 gate, `sdd-reviewer`, merge when CI is green (D159).
 

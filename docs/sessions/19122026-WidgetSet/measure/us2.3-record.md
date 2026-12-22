@@ -1,0 +1,49 @@
+# US2.3 record: team-clock and price-toggle (2026-12-22)
+
+Model: Sonnet 5.5; review: Opus (`sdd-reviewer`). Node 22.21.1, darwin arm64. Branch `feature/252-team-clock-price-toggle`.
+
+## Departures and decisions
+
+- D214 holds them. In short:
+  - `team-clock` adds the words `away-text` and `zones-name` (section 7.2 lists neither); a `zones` list that is not whole and known shows the sample of three cities; the shared hours come from one minute scan of a day back and a day ahead, written in the zone of the first place.
+  - `price-toggle` adds the word `group-name`; a price over a billion is no price; `plan` is sent only by the visitor; a refused `href` makes the unavailable button; the two marks of PL9 stand inside the call of `defineWidget`, around the render function.
+- Defects of earlier cards found by the wider check, fixed in the first commit of this change: the retry button of `uptime-bar` (now one line with an ellipsis) grew to 114 px in WebKit (the label overlapped the heading by 19 px with a long word, 10 with a long sentence at 240 px; the cause is that WebKit does not apply `-webkit-line-clamp` to a `button`); the ring of `read-meter` did not shrink with raised spacing (label over ring by 5 px, 23 at the end). `clip.mjs` now reads the overlaps of every card and puts the raised spacing into the shadow of every widget of the set.
+- `press.mjs` brings a card in by the focus of its grip (the stage pans to the focus) because six cards no longer all stand inside the window; its message now names the element under a press that holds nothing.
+
+## Acceptance criteria
+
+| AC    | How it was verified                                                                                                                                                                                                                                                                                                                                                                               |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AC-01 | `teamClock.test.ts`: with the clock at 12:00 UTC on 15 January 2027 the sample shows London 12:00, Prague 13:00, Tokyo 21:00, "3 of 3" and "overlap 08:00–13:00 GMT"; at 13:30 "2 of 3" and the next shared hours; the time moves at the turn of each minute; no `aria-live`, `role="status"` or `role="alert"` in the card. The board's "2 of 3 awake" and "15:00–17:00 CET" are not reproduced. |
+| AC-02 | `priceToggle.test.ts`: roles `radiogroup` and `radio`, one Tab stop (`tabindex` 0 and -1), ArrowRight, ArrowLeft, Home and End choose, `plan` and `start` carry `{ plan, price }`, `start` cancels the link, an address that `safeHref` refuses gives the unavailable button. `controls.mjs --target set`: the same with the real keyboard in three engines at 240, 260 and 360 px.               |
+| AC-03 | `priceToggle.test.ts` (PL9): one `// deck:code` and one `// deck:end`, the cut holds the render function and not `defineWidget`, and is under 80 lines.                                                                                                                                                                                                                                           |
+| AC-04 | `ownAlike` of `tests/content/widgetSet.test.ts` over the registry: `#16205A` with Instrument Serif and `#F2EFE6` with Familjen Grotesk, against `#C73E28` with Bricolage Grotesque; `rowProblems` checks that each stylesheet draws its colour and its face.                                                                                                                                      |
+| AC-05 | Unit tests: an unknown zone, a nameless place, `5`, markup, `[]`, nine places and two thousand places give the sample; `hours` of `late`, `08:00-08:00`, `08:60-22:00` give `08:00-22:00`; `monthly` of `free`, `<b>9</b>`, a negative number and `1e12` give `[PRICE]`; a currency that is not three letters gives EUR; no `console.error` or `console.warn`.                                    |
+| AC-06 | Unit tests: Kiritimati (+14) and Pago Pago (-11) read 02:00 and 01:00 with the shared hours 09:00–22:00; 23:59 turns to 00:00; `22:00-06:00` is awake at 23:30 and away at noon; `00:00-24:00` reads "00:00–24:00"; London, Tokyo and New York share nothing ("no shared hours"; the ranges only touch at 13:00 UTC); a team of eight places is in `clip-set.json` (see below).                   |
+| AC-07 | Unit tests with a fake observer: no timer while the card is out of view, `fire(true)` draws the time of that moment at once (12:10 after ten silent minutes) and sets one timer; `fire(false)` clears it; a hidden tab runs none and `visibilitychange` draws at once; removal disconnects the observer and leaves no timer.                                                                      |
+| W-1   | `defineWidget`, the stylesheet in the shadow root, JSDoc on every function (lint), 100% coverage of the site (6094 statements and the branches, `npx vitest run --coverage` in `packages/site`), two rows in `content/widgetSet.ts`; the family guard and `rowProblems` pass; nothing of `src` registers them.                                                                                    |
+| W-2   | A test for every word attribute of both, for `zones`, `hours`, `monthly`, `yearly`, `currency`, `plan` and `href` changed on the page, and for every custom property in the stylesheet; the word scan of US1.3 passes (the defaults are literals in `wordDefaults`, the sample zones and the template are in `sampleData`).                                                                       |
+| W-3   | Hostile values in the unit tests; both files run with `fetch` replaced by a function that fails the test; no timer after removal; `team-clock` draws nothing out of view.                                                                                                                                                                                                                         |
+| W-4   | `clip-set.json`: 0 cut texts and 0 overlaps in 84 cases per engine (240, 260, 300 and 360 px; the long word, the long sentence, right to left, raised spacing, failed services; the story at three places), with a team of eight places, a 45-letter city and the largest price in CZK; `contrast-set.json`: 42 texts per engine, 0 under the limit. Captures: `captures/us2.3/`.                 |
+
+## Session checks (Chromium, Firefox, WebKit)
+
+| Check                       | Result                                                                                                                                                                                                                     |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `clip.mjs --target set`     | 0 cut texts and 0 overlaps in 84 cases in each engine, every card of the set.                                                                                                                                              |
+| `contrast.mjs --target set` | 42 texts checked, 0 under the limit in each engine.                                                                                                                                                                        |
+| `hostile.mjs`               | 0 problems.                                                                                                                                                                                                                |
+| `controls.mjs --target set` | 0 problems: both segments are 44 by 44 px and drawn 40 high at 240, 260 and 360 px; one Tab stop; the keys choose and move the focus; the action is 44 px; Enter on the action sends `start` with the plan and the price.  |
+| `press.mjs` (press check)   | 0 problems in 3 engines on the real stage with six cards at 1440 by 900: the segments and the action hold no card, the chart, the meter and the bare card hold it, and the grip corner is free; no card moved by the keys. |
+
+## Not verified
+
+- No screen reader pass; no device; touch outside Chromium. The cost of the stage with the widgets is US6.1.
+- WebKit on macOS does not Tab to a button unless the system asks for it, so `controls.mjs` puts the focus on the action by hand there; the segments are reached by Tab in all three.
+- The short name of a zone ("GMT+0", "CET", "SEČ") is the browser's own and differs between engines and languages.
+- Captures: `captures/us2.3/` (240, 260 and 360 px, start, middle and end, Chromium, and the stage). The owner confirms the looks by eye (V07).
+- W-4 "beside the board" is not captured (US2.1 and US2.2 have the same gap).
+- `controls.mjs` checks the segments are at least 44 by 44 and drawn about 40 high, not exact sizes; the stylesheet tests of the segment drawing check the rule text, not the pixels (the pixels are read by `controls.mjs`).
+- The minute scan costs about 12.5 ms for eight places on the first call (Intl formatters are cached after); US6.1 measures it with the stage.
+- Forced colours: the dot and the chosen segment are given system colours in the stylesheet; not seen in a forced-colours browser.
+- The caption shows one shared run of the day even when there are two; the rule and the limit are in D214.

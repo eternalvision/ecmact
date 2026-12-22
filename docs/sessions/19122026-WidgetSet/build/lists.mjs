@@ -73,6 +73,28 @@ export const setAttributes = {
   // the longest repository name that GitHub allows (39 and 100 characters), and a long amount in a long currency.
   'repo-pulse': { repo: `${'a'.repeat(39)}/${'b'.repeat(100)}` },
   'local-price': { amount: '1234567890', currency: 'CZK', to: 'USD' },
+  // a team of eight places, which is the most the card holds, with names that are long (US2.3).
+  'team-clock': {
+    zones: JSON.stringify(
+      ['Kolkata', 'Lisbon', 'Prague', 'Istanbul', 'Dubai', 'Reykjavik', 'Tokyo', 'Auckland'].map(
+        (city, at) => ({
+          city: at === 4 ? 'Pneumonoultramicroscopicsilicovolcanoconiosis' : city,
+          zone: [
+            'Asia/Kolkata',
+            'Europe/Lisbon',
+            'Europe/Prague',
+            'Europe/Istanbul',
+            'Asia/Dubai',
+            'Atlantic/Reykjavik',
+            'Asia/Tokyo',
+            'Pacific/Auckland',
+          ][at],
+        }),
+      ),
+    ),
+  },
+  // the largest price that the card shows, in a currency whose code is long to write.
+  'price-toggle': { monthly: '999999999.99', yearly: '999999999.99', currency: 'CZK' },
 };
 
 /** The seven host pages of today, under `/hosts/`. */
@@ -80,7 +102,7 @@ export const hostPages = ['cafe', 'terminal', 'zine', 'kids', 'newsroom', 'portf
 
 /** The widths of a deck page and of a card, in CSS pixels (G03). */
 export const pageWidths = [1440, 900, 640, 360, 320];
-export const cardWidths = [240, 300, 360];
+export const cardWidths = [240, 260, 300, 360];
 
 /** The values that make a text long: no break, a long word, a long sentence, and a right-to-left run. */
 export const longValues = {
