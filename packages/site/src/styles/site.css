@@ -417,6 +417,7 @@ pre code {
 }
 
 .code-copy,
+.code-play,
 .tab {
   font: inherit;
   font-size: 0.85rem;
@@ -436,6 +437,7 @@ pre code {
 }
 
 .code-copy:hover,
+.code-play:hover,
 .tab:hover {
   border-color: var(--bronze);
 }
@@ -1144,11 +1146,21 @@ em-motion-control {
   font-size: 0.8rem;
 }
 
-.code .code-copy {
+.code .code-copy,
+.code .code-play {
   background: transparent;
   color: var(--code-text);
   border-color: var(--muted);
   padding: 0.15rem 0.6rem;
+}
+
+.code-play {
+  margin-left: auto;
+  text-decoration: none;
+}
+
+.code-play[hidden] {
+  display: none;
 }
 
 .code pre {
@@ -2130,7 +2142,8 @@ body:has(.starter-dialog[open]) {
 }
 
 .demo-guide a,
-.demo-open a {
+.demo-open a,
+.demo-play a {
   color: var(--hot-text);
 }
 

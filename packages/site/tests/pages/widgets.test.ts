@@ -20,6 +20,17 @@ afterEach(async () => {
 const directory = join(import.meta.dirname, '../../public/hosts');
 
 describe('widgets page', () => {
+  it('draws the backticks of a description as code, in Russian too', async () => {
+    await useLocale('ru');
+    const page = widgetsPage();
+    expect(page.textContent).not.toContain('`');
+    expect(
+      [...page.querySelectorAll('.widget-reference > p > code')].some(
+        (node) => node.textContent === 'sandbox',
+      ),
+    ).toBe(true);
+  });
+
   it('shows a frame for every host page, with a link to open it alone', () => {
     const page = widgetsPage();
     mount(document.body, page);
@@ -83,12 +94,9 @@ describe('widgets page', () => {
     expect(note.previousElementSibling?.classList.contains('lead')).toBe(true);
     expect(page.querySelectorAll('.privacy')).toHaveLength(1);
     expect(note.querySelector('b')?.textContent).toBe('Four widgets read live data.');
-    expect([...note.querySelectorAll('li code')].map((tag) => tag.textContent)).toEqual([
-      '<market-chart>',
-      '<sky-feed>',
-      '<now-playing>',
-      '<film-strip>',
-    ]);
+    expect(
+      [...note.querySelectorAll('li > code:first-child')].map((tag) => tag.textContent),
+    ).toEqual(['<market-chart>', '<sky-feed>', '<now-playing>', '<film-strip>']);
     expect(note.textContent).toContain('Coinbase');
     expect(note.textContent).toContain('address');
   });

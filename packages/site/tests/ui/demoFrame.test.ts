@@ -1,6 +1,7 @@
 import { mount } from 'ecmact';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { demos, findDemo, type Demo } from '@site/demos/index';
+import { playLinks } from '@site/content/play';
 import { DemoFrame } from '@site/ui/demoFrame';
 import { resetLocale, useLocale } from '@tests/helpers';
 
@@ -174,5 +175,44 @@ describe('DemoFrame texts', () => {
     expect(frame.querySelector('h3')?.textContent).toBe('Own');
     expect(frame.querySelector('.demo-note')?.textContent).toBe('Own text.');
     expect(frame.querySelector('.stage-bar')?.textContent).toBe('Live example');
+  });
+});
+
+describe('DemoFrame playground link', () => {
+  beforeEach(() => {
+    playLinks.enabled = true;
+  });
+
+  afterEach(() => {
+    playLinks.enabled = false;
+  });
+
+  it('shows no link while the links are off (D219)', () => {
+    playLinks.enabled = false;
+    expect(DemoFrame(exposure).querySelector('.demo-play')).toBeNull();
+  });
+
+  it('links every demo of the registry to its example, in both languages (AC-31)', async () => {
+    for (const locale of ['en', 'ru'] as const) {
+      await useLocale(locale);
+      for (const demo of demos) {
+        const link = DemoFrame(demo).querySelector<HTMLAnchorElement>('.demo-play a')!;
+        expect(link.getAttribute('href')).toBe(
+          `https://play.ecmact.dev/?example=${demo.id}&lang=${locale}`,
+        );
+        expect(link.target).toBe('_blank');
+        expect(link.rel).toBe('noopener');
+        expect(link.getAttribute('aria-label')?.startsWith(`${link.textContent}: `)).toBe(true);
+        expect(link.textContent).toBe(
+          locale === 'en' ? 'Open in playground' : 'Открыть в песочнице',
+        );
+      }
+    }
+    await resetLocale();
+  });
+
+  it('puts the link beside the guide link', () => {
+    const notes = DemoFrame(exposure).querySelector('.demo-notes')!;
+    expect(notes.querySelector('.demo-guide + .demo-play')).not.toBeNull();
   });
 });

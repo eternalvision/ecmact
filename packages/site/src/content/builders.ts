@@ -57,13 +57,20 @@ export const ol = (...items: string[]): Block => ({ type: 'ol', items });
  * @param language - The language.
  * @param code - The source.
  * @param title - A file name or caption.
+ * @param options - `{ play: true }` opts the block in to the link "Open in playground" (D178).
  * @returns The block.
  */
-export const code = (language: Language, code: string, title?: string): CodeBlock => ({
+export const code = (
+  language: Language,
+  code: string,
+  title?: string,
+  options?: { play?: true },
+): CodeBlock => ({
   type: 'code',
   language,
   code: code.replace(/^\n+/, '').trimEnd(),
   ...(title === undefined ? {} : { title }),
+  ...(options?.play === true ? { play: true as const } : {}),
 });
 
 /**

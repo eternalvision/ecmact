@@ -1,6 +1,7 @@
 import { signal, tags } from 'ecmact';
 import { findDoc } from '@site/content/docs/index';
 import { text } from '@site/content/messages';
+import { exampleLink, playLinks } from '@site/content/play';
 import type { Demo } from '@site/demos/index';
 import { currentLocale } from '@site/lib/i18n';
 import { withBase } from '@site/lib/paths';
@@ -97,6 +98,19 @@ export const DemoFrame = (demo: Demo) => {
           findDoc(demo.page, currentLocale())?.title ?? demo.page,
         ),
       ),
+      playLinks.enabled &&
+        p(
+          { class: 'demo-note demo-play' },
+          a(
+            {
+              href: exampleLink(demo.id, currentLocale()),
+              target: '_blank',
+              rel: 'noopener',
+              'aria-label': `${m.code.play}: ${copy.title}`,
+            },
+            m.code.play,
+          ),
+        ),
       demo.open &&
         p(
           { class: 'demo-note demo-open' },

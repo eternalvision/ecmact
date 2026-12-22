@@ -1,10 +1,12 @@
-# Handoff: the playground at play.ecmact.dev, US2.3 done (2026-12-22)
+# Handoff: the playground at play.ecmact.dev, US2.3 and US3.1 done (2026-12-22)
 
 State: F4 of #288. Plan 1.2 `docs/plans/2026-12-20-playground-plan.md`, spec 1.2; F3 done (#298 to #308).
 
-Done: US0.1, US0.2, US1.1 to US1.3, US2.1 (#303, D213), US2.2 (#304, D215), US2.3 (#305, D218). Records: `docs/sessions/20122026-Playground/measure/us*-record.md`. Written on Sonnet 5.5, reviewed on Opus.
+Done: US0.1, US0.2, US1.1 to US1.3, US2.1 (#303, D213), US2.2 (#304, D215), US2.3 (#305, D218), US3.1 (#306, D219). Records: `docs/sessions/20122026-Playground/measure/us*-record.md`. Written on Sonnet 5.5, reviewed on Opus.
 
-Next step: US3.1 (links from the guides). Open on #305: AC-28, the exported `gels` run on stackblitz.com (`npm run dev`, `npm run build`), by hand, recorded with the date (D218); `tsc && vite build` of all thirteen exports passes locally.
+US3.1 (#306, `measure/us3.1-record.md`, D219): the `play` mark of a code block (`code(lang, src, title, { play: true })`), the link "Open in playground" beside Copy and on every demo frame (`src/content/play.ts`: `playOrigin`, `exampleLink`, `codeLink`), the glossary row and Q1 ("песочница" is the playground only). `checkPlayable` is in `packages/site/tests/content/` (it imports `typescript`); a new marked block must pass it. The links are off (`playLinks.enabled = false` in `content/play.ts`) because `play.ecmact.dev` answers only after US4.2: that story sets it to `true` and checks the links by eye.
+
+Next step: US4.1. Open on #305: AC-28, the exported `gels` run on stackblitz.com (`npm run dev`, `npm run build`), by hand, recorded with the date (D218); `tsc && vite build` of all thirteen exports passes locally.
 
 For US3.x and later:
 
@@ -15,7 +17,7 @@ For US3.x and later:
 
 Carry over: the link limit of 8 000 characters is measured only in a local `<a>` (US4.1 or the owner); `npm run size` is US4.1's; the `dompurify` override (D195) goes with a fixed Monaco; not verified: stock Firefox and Safari with an endless loop, touch use, Cloudflare, the look of the toolbar buttons (no capture yet).
 
-Decisions (do not reopen): D170 to D182, D194 to D196, D198, D199, D205, D210, D213, D215, D218; PG1 to PG17 stand unless the owner reverses one. Depends on #285: only US4.2.
+Decisions (do not reopen): D170 to D182, D194 to D196, D198, D199, D205, D210, D213, D215, D218, D219; PG1 to PG17 stand unless the owner reverses one. Depends on #285: only US4.2.
 
 Prompt for the new session:
 We continue ECMact. Read docs/handoff-playground.md and the plan docs/plans/2026-12-20-playground-plan.md. I work on US3.1.
