@@ -87,6 +87,8 @@ export interface PlayMessages {
   resetAsk: (title: string) => string;
   /** Asks whether opening an example may replace the code (D213). */
   replaceAsk: (title: string) => string;
+  /** Asks whether a link opened in the open page may replace the code. */
+  replaceLinkAsk: string;
   /** The button that confirms Reset. */
   resetYes: string;
   /** The button that confirms the replacement. */
@@ -222,6 +224,7 @@ export const messages: Record<Locale, PlayMessages> = {
      * @returns The question.
      */
     replaceAsk: (title) => `Replace your code with the example "${title}"?`,
+    replaceLinkAsk: 'Replace your code with the code of this link?',
     resetYes: 'Reset',
     replaceYes: 'Replace',
     keep: 'Keep my code',
@@ -289,6 +292,7 @@ export const messages: Record<Locale, PlayMessages> = {
      * @returns The question.
      */
     replaceAsk: (title) => `Заменить ваш код примером «${title}»?`,
+    replaceLinkAsk: 'Заменить ваш код кодом этой ссылки?',
     resetYes: 'Сбросить',
     replaceYes: 'Заменить',
     keep: 'Оставить мой код',

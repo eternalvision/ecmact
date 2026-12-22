@@ -236,13 +236,15 @@ describe('Reset (P09, AC-16)', () => {
 
 describe('"Run as I type" (Q3)', () => {
   it('is off by default, does not run a half-typed loop, and runs after a pause once it is on and remembered', async () => {
-    const { page } = await openShell(browser);
+    const { page } = await openShell(browser, '/?lang=en', null);
     const toggle = page.getByRole('switch', { name: 'Run as I type' });
 
     expect(await toggle.isChecked()).toBe(false);
+    await waitCount(page.locator('.preview iframe'), 1);
+    const before = await consoleLines(page);
     await setCode(page, 'let i = 0;\nwhile (i < 10) {');
     await page.waitForTimeout(1500);
-    await waitCount(page.locator('.preview iframe'), 0);
+    expect(await consoleLines(page)).toEqual(before);
 
     await toggle.check();
     expect(await page.evaluate((key) => localStorage.getItem(key), runAsITypeKey)).toBe('1');
@@ -252,6 +254,17 @@ describe('"Run as I type" (Q3)', () => {
     await page.reload();
     await page.waitForSelector('.monaco-editor .view-lines');
     expect(await page.getByRole('switch', { name: 'Run as I type' }).isChecked()).toBe(true);
+    await page.close();
+  });
+
+  it('does not run the code of a draft by typing, only by a click (Q10, PG13)', async () => {
+    const { page } = await openShell(browser);
+    await page.getByRole('switch', { name: 'Run as I type' }).check();
+    await setCode(page, "console.log('typed over a draft');");
+    await page.waitForTimeout(1500);
+    await waitCount(page.locator('.preview iframe'), 0);
+    await page.getByRole('button', { name: 'Run', exact: true }).first().click();
+    await expect.poll(() => consoleLines(page), { timeout: slow }).toEqual(['typed over a draft']);
     await page.close();
   });
 });

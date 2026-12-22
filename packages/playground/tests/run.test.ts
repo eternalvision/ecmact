@@ -386,6 +386,25 @@ describe('the hooks of the session (S06, PG11)', () => {
   });
 });
 
+describe('hold (Q10, PG13)', () => {
+  it('keeps "Run as I type" from running while code that was not run by a click is shown, and not an explicit run', async () => {
+    setup();
+    (parts.shell.slots.run.querySelector('input') as HTMLInputElement).click();
+    runner.hold(true);
+
+    for (const listener of changed) listener();
+    vi.advanceTimersByTime(typingPause * 2);
+    expect(compile).not.toHaveBeenCalled();
+
+    await runner.run();
+    expect(compile).toHaveBeenCalledOnce();
+    runner.hold(false);
+    for (const listener of changed) listener();
+    vi.advanceTimersByTime(typingPause);
+    expect(compile).toHaveBeenCalledTimes(2);
+  });
+});
+
 describe('run as I type (Q3)', () => {
   it('is off by default and does not run a half-typed loop', () => {
     setup();

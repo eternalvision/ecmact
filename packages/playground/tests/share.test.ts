@@ -125,7 +125,7 @@ describe('decode: the bound on work (H09, AC-06, PG8)', () => {
     expect(await decode(value)).toEqual({ ok: false, reason: 'size' });
   });
 
-  it('stops reading the inflate at the cap: the stream is cancelled, not drained', async () => {
+  it('stops reading the inflate at the cap, a chunk or two over it', async () => {
     const sizes: number[] = [];
     const read = ReadableStreamDefaultReader.prototype.read;
     vi.spyOn(ReadableStreamDefaultReader.prototype, 'read').mockImplementation(async function (

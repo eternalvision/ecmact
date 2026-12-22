@@ -77,8 +77,9 @@ const open = async (path = '/', draft?: string) => {
   let changed: () => void = () => undefined;
   const editor = {
     getCode: () => code,
+    // Monaco keeps no byte order mark and writes every line ending as one of the two it knows
     setCode: vi.fn((next: string) => {
-      code = next;
+      code = next.replace(/^\ufeff/, '').replaceAll('\r\n', '\n');
     }),
     focus: vi.fn(),
     onChange: (listener: () => void) => {
@@ -89,6 +90,8 @@ const open = async (path = '/', draft?: string) => {
   const resets: (() => void)[] = [];
   const runner = {
     run: vi.fn(() => Promise.resolve()),
+    reset: vi.fn(),
+    hold: vi.fn(),
     onRun: (listener: (code: string) => void) => {
       runs.push(listener);
     },
@@ -430,17 +433,40 @@ describe('choosing an example (D213)', () => {
   });
 
   it('drops a question that is open when an untouched example is chosen', async () => {
-    const { select, type, bar, code } = await open('/?example=gels');
+    const { select, type, bar, code } = await open('/?lang=en');
+    pick(select, 'gels');
     type('my own code');
     pick(select, 'exposure');
     expect(bar('replace')).not.toBeNull();
-    // the person undoes back to the example, so there is nothing to lose any more
+    // the person undoes back to the example, and an example that no address dropped can be had again
     type(gels);
 
     pick(select, 'estimate');
 
     expect(bar('replace')).toBeNull();
     expect(code()).toBe(estimate);
+  });
+
+  it('asks even after an undo when the address that named the example is gone', async () => {
+    const { select, type, bar } = await open('/?example=gels');
+    type('x');
+    type(gels);
+
+    pick(select, 'exposure');
+
+    expect(bar('replace')).not.toBeNull();
+  });
+
+  it('puts the menu back on the open example when a second question takes the first one’s place', async () => {
+    const { select, type, pressReset } = await open('/');
+    pick(select, 'gels');
+    type('my own code');
+    pick(select, 'exposure');
+    expect(select.value).toBe('exposure');
+
+    pressReset();
+
+    expect(select.value).toBe('gels');
   });
 });
 
@@ -582,6 +608,7 @@ describe('Share (S01, S03, AC-20, AC-22)', () => {
     const field = bar('share-field')?.querySelector('input') as HTMLInputElement;
     expect(field.value).toBe(window.location.href);
     expect(field.readOnly).toBe(true);
+    expect([field.selectionStart, field.selectionEnd]).toEqual([0, field.value.length]);
     expect(field.getAttribute('aria-label')).toBe(
       'The clipboard refused. Copy the link from here:',
     );
@@ -685,5 +712,170 @@ describe('Share (S01, S03, AC-20, AC-22)', () => {
     shell.hooks.share();
     await vi.waitFor(() => expect(bar('share-long')).not.toBeNull());
     expect(window.location.hash).toBe('');
+  });
+});
+
+describe('what the review found (Q10, PG11, D174)', () => {
+  it('holds typing while code that has not been run is shown, and lets go at the first run', async () => {
+    const value = await encode('hostile()');
+    const { runner, started } = await open(`/#code=${value}`);
+    expect(runner.hold).toHaveBeenLastCalledWith(true);
+
+    started();
+
+    expect(runner.hold).toHaveBeenLastCalledWith(false);
+    const draft = await open('/', 'let mine = 1;');
+    expect(draft.runner.hold).toHaveBeenLastCalledWith(true);
+  });
+
+  it('stops a run that was under way before it shows the code of a link', async () => {
+    const value = await encode('hostile()');
+    const { runner } = await open(`/#code=${value}`);
+
+    expect(runner.reset).toHaveBeenCalled();
+  });
+
+  it('still knows an unedited link after the editor wrote it differently (a BOM, CRLF), so the draft is not wiped', async () => {
+    const value = await encode('\ufeffa\r\nb');
+    const { started, draft, code } = await open(`/#code=${value}`, 'MY DRAFT');
+
+    expect(code()).toBe('a\nb');
+    started();
+
+    expect(draft()).toBe('MY DRAFT');
+  });
+
+  it('opens a link pasted into the open page when the code can be had again, and does not run it', async () => {
+    const { code, runner, select, prompt } = await open('/');
+    runner.run.mockClear();
+    window.history.replaceState(null, '', `/#code=${await encode('from the bar')}`);
+
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+
+    await vi.waitFor(() => expect(code()).toBe('from the bar'));
+    expect(runner.run).not.toHaveBeenCalled();
+    expect(select.value).toBe('');
+    expect(prompt().hidden).toBe(false);
+  });
+
+  it('asks before a pasted link replaces the person’s code, and keeps the code on no', async () => {
+    const { code, type, bar } = await open('/');
+    type('my own code');
+    window.history.replaceState(null, '', `/#code=${await encode('from the bar')}`);
+
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    await vi.waitFor(() => expect(bar('replace')).not.toBeNull());
+    expect(code()).toBe('my own code');
+    expect(bar('replace')?.textContent).toContain('Replace your code with the code of this link?');
+    click(bar('replace') as HTMLElement, 'Keep my code');
+    expect(code()).toBe('my own code');
+
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    await vi.waitFor(() => expect(bar('replace')).not.toBeNull());
+    click(bar('replace') as HTMLElement, 'Replace');
+    expect(code()).toBe('from the bar');
+  });
+
+  it('tells a pasted link that cannot be read, and ignores a change of the fragment that is no link', async () => {
+    const { code, bar } = await open('/');
+    window.history.replaceState(null, '', '/#other');
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    window.history.replaceState(null, '', '/#code=v2.x');
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+
+    await vi.waitFor(() => expect(bar('unreadable')).not.toBeNull());
+    expect(code()).toBe(estimate);
+  });
+
+  it('ends a run that started while Reset was being asked, when the answer is yes', async () => {
+    const { pressReset, bar, runner } = await open('/');
+    pressReset();
+    runner.reset.mockClear();
+
+    click(bar('reset') as HTMLElement, 'Reset');
+
+    expect(runner.reset).toHaveBeenCalledOnce();
+  });
+
+  it('does not write a pending draft over the example Reset put back', async () => {
+    const { type, pressReset, bar, draft } = await open('/');
+    type('my own code');
+    pressReset();
+    click(bar('reset') as HTMLElement, 'Reset');
+    vi.advanceTimersByTime(draftPause * 2);
+
+    expect(draft()).toBeNull();
+  });
+
+  it('drops #code and ?example when Reset puts an example back, even if nothing was typed', async () => {
+    const named = await open('/?lang=en&example=gels');
+    named.pressReset();
+    click(named.bar('reset') as HTMLElement, 'Reset');
+    expect(window.location.search).toBe('?lang=en');
+
+    const value = await encode('x');
+    const linked = await open(`/#code=${value}`);
+    linked.pressReset();
+    click(linked.bar('reset') as HTMLElement, 'Reset');
+    expect(window.location.hash).toBe('');
+  });
+
+  it('writes the draft of a run that follows an undo, because the address that named the link is gone', async () => {
+    const value = await encode('link()');
+    const { type, started, draft } = await open(`/#code=${value}`, 'older');
+
+    type('link()x');
+    type('link()');
+    started();
+
+    expect(draft()).toBe('link()');
+  });
+
+  it('shares the code that is in the editor when the typing went on while it was compressed', async () => {
+    Object.defineProperty(window.navigator, 'clipboard', {
+      value: { writeText: vi.fn(() => Promise.resolve()) },
+      configurable: true,
+    });
+    const { shell, type, bar } = await open('/');
+    type('one');
+
+    shell.hooks.share();
+    type('two');
+    await vi.waitFor(() => expect(bar('share')).not.toBeNull());
+
+    const value = window.location.hash.slice('#code='.length);
+    const { decode } = await import('@play/share');
+    expect(await decode(value)).toEqual({ ok: true, code: 'two' });
+  });
+
+  it('takes the message of a share away once the edit makes the address untrue', async () => {
+    Object.defineProperty(window.navigator, 'clipboard', {
+      value: { writeText: vi.fn(() => Promise.resolve()) },
+      configurable: true,
+    });
+    const { shell, type, bar } = await open('/');
+    type('one');
+    shell.hooks.share();
+    await vi.waitFor(() => expect(bar('share')).not.toBeNull());
+
+    type('two');
+
+    expect(bar('share')).toBeNull();
+  });
+
+  it('puts the focus back in the editor after an answer and after the prompt', async () => {
+    const { select, type, bar, editor, prompt } = await open('/');
+    type('mine');
+    pick(select, 'gels');
+    click(bar('replace') as HTMLElement, 'Keep my code');
+    expect(editor.focus).toHaveBeenCalledTimes(1);
+    pick(select, 'gels');
+    click(bar('replace') as HTMLElement, 'Replace');
+    expect(editor.focus).toHaveBeenCalledTimes(2);
+
+    const draft = await open('/', 'let a;');
+    click(draft.prompt(), 'Run');
+    expect(draft.editor.focus).toHaveBeenCalledOnce();
+    void prompt;
   });
 });

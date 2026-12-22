@@ -37,7 +37,7 @@ export interface SessionOptions {
   /** The editor. */
   editor: Pick<EditorHandle, 'getCode' | 'setCode' | 'onChange' | 'focus'>;
   /** The run of US1.3. */
-  runner: Pick<Runner, 'run' | 'onRun' | 'onReset'>;
+  runner: Pick<Runner, 'run' | 'reset' | 'hold' | 'onRun' | 'onReset'>;
   /** The examples. */
   data: ExamplesData;
 }
@@ -70,6 +70,7 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
   let recoverable: string | undefined;
   let pause: ReturnType<typeof setTimeout> | undefined;
   let confirmBar: Handle | undefined;
+  let declineConfirm: (() => void) | undefined;
   let shareBar: Handle | undefined;
 
   /**
@@ -163,6 +164,7 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
   });
   promptButton.addEventListener('click', () => {
     shell.showResult();
+    editor.focus();
     void runner.run();
   });
   /**
@@ -173,6 +175,8 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
   const setPrompt = (kind: 'link' | 'draft' | undefined): void => {
     promptKind = kind;
     prompt.hidden = kind === undefined;
+    // typing must not run code that has not been run by a click (Q10, PG13)
+    runner.hold(kind !== undefined);
     relabels.get(prompt)?.();
   };
 
@@ -185,7 +189,8 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
   const put = (code: string, again: string | undefined): void => {
     clearTimeout(pause);
     editor.setCode(code);
-    recoverable = again;
+    // the editor may write the text a little differently (a byte order mark, line endings): compare with what it holds
+    recoverable = again === undefined ? undefined : editor.getCode();
   };
 
   /**
@@ -203,33 +208,41 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
     if (run) void runner.run();
   };
 
-  /** Removes the question that is open, if any. */
-  const closeConfirm = (): void => {
+  /**
+   * Removes the question that is open, if any.
+   *
+   * @param decline - Whether the question counts as answered no, as when another question takes its place.
+   */
+  const closeConfirm = (decline = false): void => {
+    const no = declineConfirm;
+    declineConfirm = undefined;
     confirmBar?.remove();
     confirmBar = undefined;
+    if (decline) no?.();
   };
 
   /**
    * Asks whether the code of the editor may be replaced, in a bar that stays until it is answered. The focus goes to
    * the button that keeps the code, so a stray Enter loses nothing.
    *
-   * @param kind - `reset` for the Reset button, `replace` for the menu.
-   * @param example - The example that would come in.
+   * @param kind - `reset` for the Reset button, `replace` for the menu and for a link opened in the open page.
+   * @param question - Reads the question.
    * @param yes - What to do on yes.
    * @param no - What to do on no.
    */
   const ask = (
     kind: 'reset' | 'replace',
-    example: Playable,
+    question: (m: PlayMessages) => string,
     yes: () => void,
     no: () => void,
   ): void => {
-    closeConfirm();
+    closeConfirm(true);
     const keep = button(
       (m) => m.keep,
       () => {
         closeConfirm();
         no();
+        editor.focus();
       },
     );
     const accept = button(
@@ -237,23 +250,18 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
       () => {
         closeConfirm();
         yes();
+        editor.focus();
       },
     );
-    const handle = addBar(
-      kind,
-      'alert',
-      (m) => {
-        const title = example.title[shell.locale()];
-        return kind === 'reset' ? m.resetAsk(title) : m.replaceAsk(title);
-      },
-      [accept, keep],
-    );
+    const handle = addBar(kind, 'alert', question, [accept, keep]);
     handle.bar.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape') return;
       closeConfirm();
       no();
+      editor.focus();
     });
     confirmBar = handle;
+    declineConfirm = no;
     keep.focus();
   };
 
@@ -276,7 +284,12 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
       replace();
       return;
     }
-    ask('replace', example, replace, () => menu.show(current?.id));
+    ask(
+      'replace',
+      (m) => m.replaceAsk(example.title[shell.locale()]),
+      replace,
+      () => menu.show(current?.id),
+    );
   };
 
   runner.onReset(() => {
@@ -284,15 +297,16 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
     setPrompt(undefined);
     ask(
       'reset',
-      current ?? fallback,
+      (m) => m.resetAsk((current ?? fallback).title[shell.locale()]),
       () => {
+        // a run that started while the question was open must not outlive the answer (PG11)
+        runner.reset();
         draft.clear();
         dropSource(win);
         menu.missing(undefined);
         open(current ?? fallback, false);
-        editor.focus();
       },
-      () => editor.focus(),
+      () => menu.show(current?.id),
     );
   });
 
@@ -304,8 +318,11 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
   });
 
   editor.onChange(() => {
-    // the first edit makes the address untrue (S06)
-    dropSource(win);
+    // the first edit makes the address untrue (S06), and a link that is gone from it cannot be had again
+    if (dropSource(win)) {
+      recoverable = undefined;
+      shareBar?.remove();
+    }
     clearTimeout(pause);
     pause = setTimeout(() => draft.write(editor.getCode()), draftPause);
   });
@@ -336,7 +353,14 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
   const share = async (): Promise<void> => {
     let link: string;
     try {
-      link = shareLink(win, await encode(editor.getCode()));
+      let code = editor.getCode();
+      let value = await encode(code);
+      // typing while the code is compressed would leave a link of the older text in the address
+      while (editor.getCode() !== code) {
+        code = editor.getCode();
+        value = await encode(code);
+      }
+      link = shareLink(win, value);
     } catch {
       say('share-long', (m) => m.shareTooLong);
       return;
@@ -375,23 +399,62 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
     }
   });
 
-  // what opens (S02): #code, then ?example, then the draft, then the default example
-  const address = readAddress(win);
-  if (address.code !== undefined) {
-    const result = await decode(address.code);
-    if (result.ok) {
-      current = undefined;
-      menu.show(undefined);
-      put(result.code, result.code);
-      setPrompt('link');
-      return;
-    }
+  /** Shows the bar for an address that cannot be read (S05). */
+  const showUnreadable = (): void => {
     const unreadable = addBar('unreadable', 'alert', (m) => m.linkUnreadable, [
       button(
         (m) => m.dismiss,
         () => unreadable.remove(),
       ),
     ]);
+  };
+
+  /**
+   * Shows the code of a link and waits for the click; whatever ran before is stopped, so that no run that was under
+   * way compiles the link's code on its own (Q10).
+   *
+   * @param code - The decoded code.
+   */
+  const openLink = (code: string): void => {
+    runner.reset();
+    current = undefined;
+    menu.show(undefined);
+    put(code, code);
+    setPrompt('link');
+  };
+
+  // a link pasted into the address bar of the open page changes only the fragment, and the page does not reload (S02)
+  win.addEventListener('hashchange', () => {
+    const { code } = readAddress(win);
+    if (code === undefined) return;
+    void decode(code).then((result) => {
+      if (!result.ok) {
+        showUnreadable();
+        return;
+      }
+      if (editor.getCode() === recoverable) {
+        closeConfirm();
+        openLink(result.code);
+      } else {
+        ask(
+          'replace',
+          (m) => m.replaceLinkAsk,
+          () => openLink(result.code),
+          () => undefined,
+        );
+      }
+    });
+  });
+
+  // what opens (S02): #code, then ?example, then the draft, then the default example
+  const address = readAddress(win);
+  if (address.code !== undefined) {
+    const result = await decode(address.code);
+    if (result.ok) {
+      openLink(result.code);
+      return;
+    }
+    showUnreadable();
     open(fallback, true);
     return;
   }

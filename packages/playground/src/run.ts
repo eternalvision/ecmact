@@ -45,6 +45,8 @@ export interface Runner {
   run: () => Promise<void>;
   /** Removes the frame, the message and the console of the run (P09). */
   reset: () => void;
+  /** Stops "Run as I type" from running while it is on, for code that has not been run by a click (Q10); an explicit run is not held. */
+  hold: (on: boolean) => void;
   /** Calls a function at the start of each run, with the code of the editor (S06: the draft is written before a run). */
   onRun: (listener: (code: string) => void) => void;
   /** Calls a function after the Reset button removed the frame (PG11: US2.2 asks for the confirmation there). */
@@ -121,6 +123,7 @@ export const setupRun = (options: RunOptions): Runner => {
   let failure: { message: string; line: number } | undefined;
   const runListeners: ((code: string) => void)[] = [];
   const resetListeners: (() => void)[] = [];
+  let held = false;
 
   const failureBar = doc.createElement('p');
   failureBar.className = 'run-error';
@@ -267,7 +270,7 @@ export const setupRun = (options: RunOptions): Runner => {
   shell.slots.reset.append(resetButton);
 
   editor.onChange(() => {
-    if (!toggle.checked) return;
+    if (!toggle.checked || held) return;
     clearTimeout(pause);
     pause = setTimeout(() => void run(), typingPause);
   });
@@ -286,6 +289,10 @@ export const setupRun = (options: RunOptions): Runner => {
   return {
     run,
     reset,
+    /** @param on - Whether typing is held. */
+    hold: (on) => {
+      held = on;
+    },
     /** @param listener - The function to call at the start of a run. */
     onRun: (listener) => {
       runListeners.push(listener);

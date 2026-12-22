@@ -34,7 +34,7 @@ https://play.ecmact.dev/#code=v1.<base64url of deflate-raw of the UTF-8 code>
 
 - `v1.` names the format. Anything else after `#code=` is refused.
 - The value is base64url without padding (`A-Z a-z 0-9 - _`) of the raw deflate (RFC 1951, no zlib or gzip header) of
-  the UTF-8 bytes of the code. A byte order mark is part of the code and is kept.
+  the UTF-8 bytes of the code. `decode` keeps a byte order mark; the editor does not, so a link that starts with one opens without it.
 - At most 1 MiB (1 048 576 bytes) once inflated (`maxCodeBytes`). `decode` reads the output chunk by chunk and stops
   at the cap, and refuses an encoded value longer than 16 000 characters (`maxEncodedLength`) before it decodes it, so a
   deflate of zeros costs no more than a few kilobytes of work.
