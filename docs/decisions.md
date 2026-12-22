@@ -911,8 +911,6 @@ The hue is the board's, not the family's: green `#9DFF6A` on `#0B0F0C`, with the
 Set aside: a `resend` event with the code; a countdown that is read out every second; ten cells; clearing the code after a `resend` (the selection does the work and nothing is lost if the old code was right).
 
 Board match (owner rule of 22 December 2026): padding 26, label 15 px, brackets and scan lines of the board, the card laid out in two groups with the free space between, and `[ CONFIRM ]` kept solid while the code is not whole. Open for the owner: the fourth bracket in the grip corner (D186), and the dashed cue of C15 for the unavailable action.
-||||||| 67da276
-||||||| f0d004d
 
 ## D218 (2026-12-22) Where US2.3 differs from the playground plan
 
