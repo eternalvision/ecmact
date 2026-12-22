@@ -5,6 +5,7 @@
   --line: #d4d4d8;
   --muted: #55555c;
   --warn: #fff3cd;
+  --button: #f0f0f3;
   font-family: system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
@@ -14,6 +15,7 @@
     --line: #3a3a3d;
     --muted: #a0a0a8;
     --warn: #4a3b0a;
+    --button: #2d2d30;
   }
 }
 html,
@@ -68,12 +70,17 @@ body {
   padding: 0.4rem 0.75rem;
   background: var(--warn);
 }
+.tools button,
+.menu,
+.tabs button,
+.link-prompt button,
+.console-bar button,
 .bars .message button {
   font: inherit;
   padding: 0.15rem 0.6rem;
   border: 1px solid var(--muted);
   border-radius: 4px;
-  background: var(--bg);
+  background: var(--button);
   color: var(--fg);
   cursor: pointer;
 }

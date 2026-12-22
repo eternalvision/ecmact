@@ -30,7 +30,7 @@ axe on `.editor` with nothing left out finds no violation in Chromium, Firefox o
 ## Found by the captures, the review and the checks, and fixed
 
 - An empty, hidden notice was drawn as a 13 px yellow strip under the toolbar (`.bars .message { display: flex }` beat `hidden`). Fixed in `shell.css`, with a browser case that fails without it.
-- axe: the tabs of the narrow layout stood outside every landmark (`region`); they sit in a `nav` now. The notice of an unknown `?example` had 4.21:1 in the dark scheme; it uses `--fg`. The buttons of a message bar failed contrast in WebKit's dark scheme; they are styled.
+- axe: the tabs of the narrow layout stood outside every landmark (`region`); they sit in a `nav` now. The notice of an unknown `?example` had 4.21:1 in the dark scheme; it uses `--fg`. The native buttons of the shell failed contrast in the dark scheme of WebKit on Linux (CI found it; macOS WebKit passed); the toolbar, tab, prompt, console and message buttons are styled with `--button` and `--fg`.
 - The "Open in playground" link of a code block wrapped to two lines at 375 px (checked by eye at 375 px with the links on locally; the flag stays `false`). The bar wraps now and a button keeps one line. The link was 135 by 50 px, it is 168 by 29 px.
 - Review finding 4: Reset answered with "Keep my code" released the click-to-run hold of a link or a draft. The prompt is restored, also after two Resets (the security review of the commit found the double press).
 - Review finding 7: dragging the split to the right over a running preview lost the pointer (a frame in another process takes the moves). The pointer is captured, the frame lets pointers through during the drag, `pointercancel` ends it. The browser case fails without it.
