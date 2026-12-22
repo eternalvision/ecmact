@@ -13,7 +13,7 @@ import {
   stamp,
   writeRecord,
 } from './lib.mjs';
-import { todayTags } from './lists.mjs';
+import { builtSetTags, setAttributes, todayTags } from './lists.mjs';
 import { collectText, hideText, showText } from './pageTools.mjs';
 
 /*
@@ -27,7 +27,7 @@ import { collectText, hideText, showText } from './pageTools.mjs';
  * just outside the box is the measure, against 3:1. Not measured: the fill of a control that has no border (a
  * switch track, a filled button), which a story that draws such a control adds when it needs it.
  *
- *   node docs/sessions/19122026-WidgetSet/build/contrast.mjs [--target session|site|planted|controls|stage] [--engines chromium,firefox]
+ *   node docs/sessions/19122026-WidgetSet/build/contrast.mjs [--target session|site|planted|controls|stage|set] [--engines chromium,firefox]
  *
  * `controls` shows the page of the twelve control patterns (US1.2) at 360 and 240 pixels, `session` shows the widgets of today from their source with their fonts, `site` reads pages of the built site
  * (run `npm run build --workspace packages/site` first), `planted` reads `fixtures/planted.html`, which holds a pair
@@ -273,6 +273,11 @@ if (target === 'session') {
   const items = todayTags.map((tag) => ({ tag }));
   const { sessionPage } = await import('./lib.mjs');
   server = await serveSession(todayTags, [{ path: '/session.html', html: sessionPage(items) }]);
+  paths = ['/session.html'];
+} else if (target === 'set') {
+  const { sessionPage } = await import('./lib.mjs');
+  const items = builtSetTags.map((tag) => ({ tag, attributes: setAttributes[tag] }));
+  server = await serveSession(builtSetTags, [{ path: '/session.html', html: sessionPage(items) }]);
   paths = ['/session.html'];
 } else if (target === 'controls') {
   const { buildControls, controlsPage } = await import('./controlsPage.mjs');

@@ -756,3 +756,28 @@ Settled by the session of US1.2 (#301); reversible.
 - W1's draggable split is built here: a focusable `role="separator"` between the panes (arrows, Home, End and the pointer; 20 to 80 percent), hidden in the narrow layout. The share of the width is not remembered.
 - `Shell.onLocale(listener)` lets a story write its own labels again after a language switch; `previewTitle` is for the frame of US1.3.
 - The toolbar has the slots of PG11 as empty elements that CSS hides, so no button ships dead. The editor font is the stack of the site (`Geist Mono` first); the playground does not ship that font file, so a machine without it shows the next monospace of the stack.
+
+## D202 (2026-12-22) Sample and template data stand in a record called `sampleData`, which the word scan skips
+
+Decided in US2.1, as D192 asked. A widget that shows invented facts (D138) or a template keeps them in one `const sampleData` of its own source, an object or an array literal. The scan of the words (`tests/wordScan.ts`) does not read that record, so a sample title, a sample name or a sample number in it is not a word "written outside the record"; every other literal of the source is still read. `uptime-bar` uses it for the places of its two sample incidents. The sample must still say "sample" in visible words (PL19), and that word is the widget's, in `wordDefaults`, or the shared `sample-text` (D203). A test plants the record and a literal beside it. The scan remains a syntax scan: what reaches the screen from `sampleData` is read by the review and on the capture of the widget.
+
+Set aside: a second file of sample data (the widget stops being one file, S02); a marker comment above a literal (it hides a word without a record); an exemption by the name of the key (`title`, `name` are the keys that carry words).
+
+## D203 (2026-12-22) A widget that may not import `net.ts` gets the three shared words from `hostData.ts`
+
+Decided in US2.1, as D192 asked. `hostData.ts` already imports `net.ts` and is on the list of its importers, so it exports `sharedWordAttributes` (`sampleText`, `unavailableText` and `retryLabel`, each empty) and `sharedWords(props)`, which says the text that the host page set or else the word of `netWords()` in the language of the page. A widget spreads the attributes into its own and calls `sharedWords`; it never imports `net.ts` and the list of importers does not grow. The three attributes are in the `attributes` of the row with the default empty, not in its `words`: their default is the language of the page and not an English literal, so it has no place in `wordDefaults`. A test of the widget sets each and removes it (S08).
+
+Set aside: moving `netWords` out of `net.ts` (it is tested and used by the first set, and moving it changes nothing a widget can see); importing `net.ts` in every widget that shows a state (N01 grows with every story).
+
+## D204 (2026-12-22) Where US2.1 adds to the specification
+
+Words added to `uptime-bar`, which section 7.2 does not list: `top-label` and `label` are in the record of words because the scan reads a `label` key and "API" is visible; `chart-name` (†) is the text that tells assistive technology the uptime and the incidents (A03) and has the placeholders `{uptime}`, `{n}` (days) and `{incidents}`. The window of days ends today in UTC, and a day the data does not name is `unknown`; a bar that holds an unknown day shows `unknown` unless a day of it is worse (degraded, down), so no good is claimed for a group that is partly unknown. An unknown day today gives the headline "–". An incident has a shape: a lower bar (66 and 33 percent); an unknown day is a dashed outline. A retry is offered for an address, not for an inline text that cannot be read (the same text would fail again). `read-meter` sends `done` with no detail when the share reaches 1 and its text has words, once for each time it is reached; it announces only that end politely, because the minutes change with every scroll. `card.ts` gives the label a padding at the grip corner and `overflow-wrap`, so a long label does not reach the top right 44 by 44 pixels.
+
+Set aside: a retry for an unusable inline text; announcing the minutes at every scroll.
+
+## D206 (2026-12-22) A long label or caption is cut at two lines, with the full text in `title`
+
+L06 asks that no text of a card is cut at 240, 260 and 360 px with a value of 90 characters (a word with no space, a sentence, a right-to-left text). `card.ts` gives the label and the caption one shared rule: two lines (`line-clamp`), `overflow-wrap: anywhere`, and the full text in `title`, so a reader who sees the end of the line can still read the rest. The same rule is on the headline, the ends and the retry button of `uptime-bar` and on the two lines of `read-meter`. The check `clip.mjs` (the session script `findClipped`) treats a text as not cut when its own element shortens it with an ellipsis or a line clamp and holds that text in `title`; any other cut is still a problem. The check of contrast skips a text that is visually hidden (a box of 2 px or less), as the clip check does.
+
+Set aside: a scroll inside the body of a card (the card would hold a control that a press on it could mistake for the card, and the clip check still saw the geometry as cut); a smaller font for a long value (the size would change with the text); no limit (a long word pushes the grip corner).
+||||||| 270b3fc

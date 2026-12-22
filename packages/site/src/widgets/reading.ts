@@ -26,6 +26,7 @@ export const reading = (element: Element | null, wpm: number): Reading => {
   const speed = Number.isFinite(wpm) && wpm > 0 ? wpm : usualWpm;
   const { top, height } = element.getBoundingClientRect();
   const room = height - window.innerHeight;
-  const share = room > 0 ? Math.min(1, Math.max(0, -top / room)) : 1;
+  // less than a pixel left to scroll is the end: a fractional height never reaches 1 by itself.
+  const share = room > 0 && room + top >= 1 ? Math.min(1, Math.max(0, -top / room)) : 1;
   return { share, left: Math.ceil((words * (1 - share)) / speed), total: Math.ceil(words / speed) };
 };

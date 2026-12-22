@@ -62,4 +62,80 @@ export const sectionLimits: Record<Section, number> = {
  * The widgets of the new set. Each widget story adds its row; nothing but the tests reads the list before the switch
  * (V03).
  */
-export const widgetSet: WidgetSetRow[] = [];
+export const widgetSet: WidgetSetRow[] = [
+  {
+    tag: 'uptime-bar',
+    section: 'show',
+    family: 'hi-tech',
+    background: '#05080A',
+    face: 'Chakra Petch',
+    attributes: [
+      { name: 'days', default: '90' },
+      { name: 'src', default: '' },
+      { name: 'data', default: '' },
+      { name: 'sample-text', default: '' },
+      { name: 'unavailable-text', default: '' },
+      { name: 'retry-label', default: '' },
+    ],
+    words: [
+      { name: 'top-label', default: 'UPTIME-BAR' },
+      { name: 'label', default: 'API' },
+      { name: 'ok-text', default: 'ALL SYSTEMS GO' },
+      { name: 'degraded-text', default: 'DEGRADED' },
+      { name: 'down-text', default: 'DOWN' },
+      { name: 'from-text', default: '{n} DAY AGO|{n} DAYS AGO' },
+      { name: 'to-text', default: 'TODAY' },
+      { name: 'incidents-text', default: '{n} INCIDENT|{n} INCIDENTS' },
+      {
+        name: 'chart-name',
+        default:
+          'Uptime {uptime} in the last {n} day, {incidents}|Uptime {uptime} in the last {n} days, {incidents}',
+      },
+    ],
+    events: [],
+    properties: [
+      '--w-bg',
+      '--w-fg',
+      '--w-accent',
+      '--w-font',
+      '--w-display',
+      '--w-radius',
+      '--w-shadow',
+      '--w-focus',
+      '--w-ok',
+      '--w-warn',
+      '--w-down',
+    ],
+    origins: [],
+    former: ['feed-lamp'],
+  },
+  {
+    tag: 'read-meter',
+    section: 'show',
+    family: 'organic',
+    background: '#DDE5CF',
+    face: 'Fraunces',
+    attributes: [
+      { name: 'target', default: '' },
+      { name: 'wpm', default: '200' },
+    ],
+    words: [
+      { name: 'top-label', default: 'read-meter' },
+      { name: 'left-text', default: '{n} min left' },
+      { name: 'total-text', default: 'of {n} min in all' },
+      { name: 'done-text', default: 'read to the end' },
+    ],
+    events: ['done'],
+    properties: [
+      '--w-bg',
+      '--w-fg',
+      '--w-accent',
+      '--w-font',
+      '--w-display',
+      '--w-radius',
+      '--w-shadow',
+    ],
+    origins: [],
+    former: [],
+  },
+];
