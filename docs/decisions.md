@@ -741,3 +741,14 @@ Set aside: the fallback of Q21 now (mount on approach), which does not shorten a
 The owner's answer, relayed by the coordinating session, in his words "Принять". In a window lower than the least stage the limit of the pan (J02, 160 px) does not let a card of the left column out from under the hero panel, so its focused control lies under that panel although J06 asks otherwise. The grip and "Tidy up" still take a card out, and the list holds every card.
 
 Set aside: a focus pan past the limit (changes J02 and J15); no hero panel in such a window.
+
+## D202 (2026-12-22) Where US1.2 differs from the playground plan
+
+Settled by the session of US1.2 (#301); reversible.
+
+- The build writes its facts into the head of `index.html` as `<meta name="play-…">` elements (`types`, `version`, `commit`, `docs`), and `main.ts` reads them. A `<meta>` is no script, so the policy of the shell stays as it is. The commit is `git rev-parse --short HEAD`, else `GITHUB_SHA`, else `unknown`; the version is that of the root `package.json` (Q4).
+- The link "Docs" points at `https://eternalvision.github.io/ecmact/` (`PLAY_DOCS` overrides it at build time), because the site has no other address until #285 moves it. It is one constant of the build, so the move changes one value.
+- `Ctrl/⌘ + S` and `Ctrl/⌘ + Enter` are taken by one capture listener on the document in `shell.ts`, not by Monaco commands, so they work wherever the focus is and the browser's save dialog never opens. They call `shell.hooks.share` and `shell.hooks.run`, which do nothing until US2.2 and US1.3 assign them; AC-09 therefore checks `defaultPrevented` in the browser and the call of the hook in a unit test.
+- The editor starts with a short program that has no error (`signal`, `console.log`), so the count of AC-08 begins at zero; US2.1 replaces it with the starting example.
+- A worker whose script fails to load is reported by two signs: the `error` event of the worker, and the `error` event that Monaco rethrows on the window with the worker as its target (it would otherwise be an unhandled error of the page, AC-10). Both show the same bar once.
+- The toolbar has the slots of PG11 as empty elements that CSS hides, so no button ships dead. The editor font is the stack of the site (`Geist Mono` first); the playground does not ship that font file, so a machine without it shows the next monospace of the stack.
