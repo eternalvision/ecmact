@@ -1,0 +1,122 @@
+{
+  "script": "requests",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "19b6990",
+  "at": "2026-12-22T14:19:57.569Z",
+  "target": "set",
+  "refuse": false,
+  "scroll": true,
+  "engines": {
+    "chromium": {
+      "/session.html": {
+        "before": {
+          "total": 10,
+          "byOrigin": {
+            "http://localhost:53465": 10
+          },
+          "fonts": 7,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 13,
+          "byOrigin": {
+            "http://localhost:53465": 10,
+            "https://api.github.com": 2,
+            "https://api.frankfurter.dev": 1
+          },
+          "fonts": 7,
+          "fontsAskedTwice": []
+        },
+        "left": [
+          {
+            "url": "https://api.github.com/repos/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "outcome": "fixture"
+          },
+          {
+            "url": "https://api.github.com/repos/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/stats/commit_activity",
+            "outcome": "fixture"
+          },
+          {
+            "url": "https://api.frankfurter.dev/v1/latest?base=CZK&symbols=USD",
+            "outcome": "fixture"
+          }
+        ],
+        "failures": []
+      }
+    },
+    "firefox": {
+      "/session.html": {
+        "before": {
+          "total": 10,
+          "byOrigin": {
+            "http://localhost:53465": 10
+          },
+          "fonts": 7,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 13,
+          "byOrigin": {
+            "http://localhost:53465": 10,
+            "https://api.github.com": 2,
+            "https://api.frankfurter.dev": 1
+          },
+          "fonts": 7,
+          "fontsAskedTwice": []
+        },
+        "left": [
+          {
+            "url": "https://api.github.com/repos/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "outcome": "fixture"
+          },
+          {
+            "url": "https://api.github.com/repos/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/stats/commit_activity",
+            "outcome": "fixture"
+          },
+          {
+            "url": "https://api.frankfurter.dev/v1/latest?base=CZK&symbols=USD",
+            "outcome": "fixture"
+          }
+        ],
+        "failures": []
+      }
+    },
+    "webkit": {
+      "/session.html": {
+        "before": {
+          "total": 10,
+          "byOrigin": {
+            "http://localhost:53465": 10
+          },
+          "fonts": 7,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 13,
+          "byOrigin": {
+            "http://localhost:53465": 10,
+            "https://api.github.com": 2,
+            "https://api.frankfurter.dev": 1
+          },
+          "fonts": 7,
+          "fontsAskedTwice": []
+        },
+        "left": [
+          {
+            "url": "https://api.github.com/repos/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "outcome": "fixture"
+          },
+          {
+            "url": "https://api.github.com/repos/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/stats/commit_activity",
+            "outcome": "fixture"
+          },
+          {
+            "url": "https://api.frankfurter.dev/v1/latest?base=CZK&symbols=USD",
+            "outcome": "fixture"
+          }
+        ],
+        "failures": []
+      }
+    }
+  }
+}

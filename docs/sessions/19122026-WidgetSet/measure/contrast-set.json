@@ -1,16 +1,34 @@
 {
   "script": "contrast",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "def0c988",
-  "at": "2026-12-22T12:08:55.190Z",
+  "commit": "19b6990",
+  "at": "2026-12-22T14:19:45.009Z",
   "target": "set",
   "limits": "text 4.5:1 (3:1 large), control border 3:1",
   "engines": {
     "chromium": {
       "/session.html": {
-        "checked": 10,
+        "checked": 15,
         "failing": [],
         "worst": [
+          {
+            "kind": "text",
+            "widget": "local-price",
+            "element": "span.label",
+            "text": "local-price",
+            "ratio": 4.68,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "local-price",
+            "element": "div.price",
+            "text": "CZK 1,234,567,890",
+            "ratio": 4.68,
+            "limit": 3,
+            "opacity": 1
+          },
           {
             "kind": "text",
             "widget": "read-meter",
@@ -61,24 +79,6 @@
             "widget": "uptime-bar",
             "element": "span.label",
             "text": "UPTIME-BAR // API",
-            "ratio": 13.52,
-            "limit": 4.5,
-            "opacity": 1
-          },
-          {
-            "kind": "text",
-            "widget": "uptime-bar",
-            "element": "button.c-btn",
-            "text": "Try again",
-            "ratio": 13.52,
-            "limit": 4.5,
-            "opacity": 1
-          },
-          {
-            "kind": "text",
-            "widget": "uptime-bar",
-            "element": "p.caption",
-            "text": "Sample data · Live data is unavailable",
             "ratio": 13.52,
             "limit": 4.5,
             "opacity": 1
@@ -90,9 +90,27 @@
     },
     "firefox": {
       "/session.html": {
-        "checked": 10,
+        "checked": 15,
         "failing": [],
         "worst": [
+          {
+            "kind": "text",
+            "widget": "local-price",
+            "element": "span.label",
+            "text": "local-price",
+            "ratio": 4.68,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "local-price",
+            "element": "div.price",
+            "text": "CZK 1,234,567,890",
+            "ratio": 4.68,
+            "limit": 3,
+            "opacity": 1
+          },
           {
             "kind": "text",
             "widget": "read-meter",
@@ -143,24 +161,6 @@
             "widget": "uptime-bar",
             "element": "span.label",
             "text": "UPTIME-BAR // API",
-            "ratio": 13.52,
-            "limit": 4.5,
-            "opacity": 1
-          },
-          {
-            "kind": "text",
-            "widget": "uptime-bar",
-            "element": "button.c-btn",
-            "text": "Try again",
-            "ratio": 13.52,
-            "limit": 4.5,
-            "opacity": 1
-          },
-          {
-            "kind": "text",
-            "widget": "uptime-bar",
-            "element": "p.caption",
-            "text": "Sample data · Live data is unavailable",
             "ratio": 13.52,
             "limit": 4.5,
             "opacity": 1
@@ -172,9 +172,27 @@
     },
     "webkit": {
       "/session.html": {
-        "checked": 10,
+        "checked": 15,
         "failing": [],
         "worst": [
+          {
+            "kind": "text",
+            "widget": "local-price",
+            "element": "span.label",
+            "text": "local-price",
+            "ratio": 4.68,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "local-price",
+            "element": "div.price",
+            "text": "CZK 1,234,567,890",
+            "ratio": 4.68,
+            "limit": 3,
+            "opacity": 1
+          },
           {
             "kind": "text",
             "widget": "read-meter",
@@ -225,24 +243,6 @@
             "widget": "uptime-bar",
             "element": "span.label",
             "text": "UPTIME-BAR // API",
-            "ratio": 13.52,
-            "limit": 4.5,
-            "opacity": 1
-          },
-          {
-            "kind": "text",
-            "widget": "uptime-bar",
-            "element": "button.c-btn",
-            "text": "Try again",
-            "ratio": 13.52,
-            "limit": 4.5,
-            "opacity": 1
-          },
-          {
-            "kind": "text",
-            "widget": "uptime-bar",
-            "element": "p.caption",
-            "text": "Sample data · Live data is unavailable",
             "ratio": 13.52,
             "limit": 4.5,
             "opacity": 1

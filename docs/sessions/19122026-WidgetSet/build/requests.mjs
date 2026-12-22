@@ -2,6 +2,7 @@ import {
   args,
   base,
   buildEntry,
+  buildSession,
   eachEngine,
   installFixtures,
   serve,
@@ -21,12 +22,16 @@ import { builtSetTags, hostPages, setAttributes, todayTags } from './lists.mjs';
  * record (AC-08). With `--refuse` even the fixtures are refused, which is how the scripts are shown to run with no
  * network.
  *
- *   node docs/sessions/19122026-WidgetSet/build/requests.mjs [--target site|session|planted|hostdata|set] [--refuse] [--scroll]
+ *   node docs/sessions/19122026-WidgetSet/build/requests.mjs [--target site|session|planted|hostdata|set|services] [--refuse] [--scroll]
  *
  * `site` reads `/`, the seven host pages and `/widgets` of the built site, `session` a session page of the widgets of
  * today, `planted` a page that asks for another origin (AC-04), `hostdata` a page with an element that reads a
  * fixture list through `hostData.ts`, placed far below the window: it counts the requests of the list before the
- * element is scrolled near and after (US1.3). The record goes to `measure/requests-<target>.json`.
+ * element is scrolled near and after (US1.3). `set` reads a session page of the widgets of the new set, with the two
+ * service widgets far below the window, so that with the page loaded and not scrolled nothing leaves (US2.2, AC-08);
+ * `services` loads `repo-pulse` and `local-price` in the window under five conditions (the fixtures, every origin
+ * refused, the 202 of GitHub, a 429 of both, a policy of the page that allows only itself) and records what each
+ * widget shows and whether the page raised an error. The record goes to `measure/requests-<target>.json`.
  */
 const options = args();
 const target = options.target ?? 'site';
@@ -82,6 +87,17 @@ const measure = async (origin, paths, browser) => {
       return { total: list.length, byOrigin, fonts: fonts.length, fontsAskedTwice: twice };
     };
     const before = asked(log.requests);
+    const early = log.requests.filter((r) => !r.local && r.url.startsWith('http'));
+    if (target === 'set') {
+      // AC-08: nothing leaves before a service widget is near; the spacer must be there, and no outside request yet.
+      const far = await page.evaluate(
+        () => document.querySelector('[data-tag="repo-pulse"]').getBoundingClientRect().top > 2000,
+      );
+      if (!far || early.length) {
+        console.log(`AC-08 broken: spacer ${far}, early requests ${early.map((r) => r.url)}`);
+        process.exitCode = 1;
+      }
+    }
     let after = before;
     if (options.scroll) {
       await page.evaluate(async () => {
@@ -128,6 +144,123 @@ if (target === 'hostdata') {
   process.exit();
 }
 
+if (target === 'services') {
+  const built = await buildSession(['repo-pulse', 'local-price']);
+  const pageHtml = (policy) =>
+    sessionPage(
+      [
+        { tag: 'repo-pulse', attributes: { repo: 'eternalvision/ecmact' } },
+        { tag: 'local-price', attributes: {} },
+      ],
+      { width: 260 },
+    ).replace(
+      '<style>',
+      `${policy ? `<meta http-equiv="Content-Security-Policy" content="connect-src 'self'">` : ''}<style>`,
+    );
+  const local = await serveBuilt(built, [
+    { path: '/open.html', html: pageHtml(false) },
+    { path: '/policy.html', html: pageHtml(true) },
+  ]);
+  const conditions = {
+    fixtures: { page: 'open', options: {} },
+    refused: { page: 'open', options: { refuse: true } },
+    pending: { page: 'open', options: { pending: true } },
+    limited: {
+      page: 'open',
+      options: { status: { 'api.github.com': 429, 'api.frankfurter.dev': 429 } },
+    },
+    policy: { page: 'policy', options: {} },
+  };
+  const read = () => {
+    const repo = document.querySelector('repo-pulse').shadowRoot;
+    const price = document.querySelector('local-price').shadowRoot;
+    const text = (root, selector) =>
+      root.querySelector(selector)?.textContent?.replace(/\s/g, ' ') ?? null;
+    return {
+      repo: {
+        label: text(repo, '.label'),
+        stars: text(repo, '.stars'),
+        caption: text(repo, '.caption'),
+        status: text(repo, '[role="status"]'),
+        retry: !!repo.querySelector('.again .c-btn'),
+        cells: repo.querySelectorAll('.cell').length,
+        chart: repo.querySelector('.grid')?.getAttribute('aria-label') ?? null,
+      },
+      price: {
+        label: text(price, '.label'),
+        price: text(price, '.price'),
+        caption: text(price, '.caption'),
+        status: text(price, '[role="status"]'),
+        retry: !!price.querySelector('.again .c-btn'),
+      },
+    };
+  };
+  try {
+    const engines = await eachEngine(async (name, browser) => {
+      const out = {};
+      const problems = [];
+      for (const [kind, { page: html, options: fixtureOptions }] of Object.entries(conditions)) {
+        const context = await browser.newContext({
+          viewport: { width: 400, height: 900 },
+          locale: 'cs-CZ',
+        });
+        const log = await installFixtures(context, fixtureOptions);
+        const tab = await context.newPage();
+        const errors = [];
+        tab.on('pageerror', (error) => errors.push(error.message));
+        await tab.goto(`${local.origin}${base}/${html}.html`);
+        await tab.evaluate(() => document.fonts.ready);
+        await tab.waitForTimeout(1500);
+        const seen = await tab.evaluate(read);
+        const outside = log.requests.filter((r) => !r.local).map((r) => `${r.url} ${r.outcome}`);
+        out[kind] = { ...seen, outside, errors };
+        if (errors.length) problems.push(`${kind}: page error ${errors[0]}`);
+        const live = (r) => !/Sample data/.test(r.label ?? '');
+        const repoLive = seen.repo.label === 'eternalvision/ecmact' && seen.repo.cells === 98;
+        const priceLive = /≈/.test(seen.price.caption ?? '');
+        const failed = (r) => r.retry && /unavailable/i.test(r.status ?? '');
+        if (kind === 'fixtures') {
+          if (!repoLive || !seen.repo.stars?.includes('123,456'))
+            problems.push(`${kind}: repo-pulse is not live: ${JSON.stringify(seen.repo)}`);
+          if (!priceLive || !/CZK/.test(seen.price.caption))
+            problems.push(`${kind}: local-price shows no line: ${JSON.stringify(seen.price)}`);
+        } else if (kind === 'pending') {
+          if (live(seen.repo) || !failed(seen.repo))
+            problems.push(`${kind}: repo-pulse should keep the sample with a retry`);
+          if (!priceLive)
+            problems.push(`${kind}: local-price should be live (only GitHub is pending)`);
+        } else {
+          if (live(seen.repo) || !failed(seen.repo))
+            problems.push(`${kind}: repo-pulse should keep the sample with a retry`);
+          if (priceLive || !failed(seen.price) || !seen.price.price?.includes('24'))
+            problems.push(`${kind}: local-price should keep the price with a retry`);
+        }
+        await context.close();
+      }
+      return { out, problems };
+    }, only);
+    const problems = Object.entries(engines).flatMap(([e, r]) =>
+      r.problems.map((p) => `${e} / ${p}`),
+    );
+    console.log(`requests of the two services: ${problems.length} problems`);
+    problems.forEach((p) => console.log(`  ${p}`));
+    console.log(
+      await writeRecord('requests-services', {
+        ...(await stamp('requests')),
+        target,
+        status: 'measured',
+        story: 'US2.2',
+        engines,
+        problems,
+      }),
+    );
+    process.exitCode = problems.length ? 1 : 0;
+  } finally {
+    local.close();
+  }
+  process.exit();
+}
+
 let server;
 let paths;
 if (target === 'planted') {
@@ -149,7 +282,12 @@ if (target === 'planted') {
   server = await serveSession(builtSetTags, [
     {
       path: '/session.html',
-      html: sessionPage(builtSetTags.map((tag) => ({ tag, attributes: setAttributes[tag] }))),
+      html: sessionPage(
+        builtSetTags.map((tag) => ({ tag, attributes: setAttributes[tag] })),
+      ).replace(
+        '<div class="row" data-tag="repo-pulse">',
+        '<div style="height:2400px"></div><div class="row" data-tag="repo-pulse">',
+      ),
     },
     { path: '/fixtures/status.json', html: status },
   ]);
@@ -167,7 +305,12 @@ try {
     scroll: options.scroll === true,
     engines,
   };
-  console.log(await writeRecord(`requests-${target}${refuse ? '-refused' : ''}`, record));
+  console.log(
+    await writeRecord(
+      `requests-${target}${refuse ? '-refused' : ''}${options.scroll === true ? '-scrolled' : ''}`,
+      record,
+    ),
+  );
   for (const [name, byPath] of Object.entries(engines))
     for (const [path, r] of Object.entries(byPath))
       console.log(

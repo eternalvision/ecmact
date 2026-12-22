@@ -1,0 +1,369 @@
+{
+  "script": "requests",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "19b6990",
+  "at": "2026-12-22T14:20:37.499Z",
+  "target": "services",
+  "status": "measured",
+  "story": "US2.2",
+  "engines": {
+    "chromium": {
+      "out": {
+        "fixtures": {
+          "repo": {
+            "label": "eternalvision/ecmact",
+            "stars": "123,456★123,456 stars",
+            "caption": "14 WEEKS",
+            "status": "",
+            "retry": false,
+            "cells": 98,
+            "chart": "Commits a day over 14 WEEKS, 210 commits in all"
+          },
+          "price": {
+            "label": "local-price",
+            "price": "€24",
+            "caption": "≈ CZK 583 where you are",
+            "status": "Rate of Dec 21, 2026: 1 EUR is 24.3 CZK",
+            "retry": false
+          },
+          "outside": [
+            "https://api.github.com/repos/eternalvision/ecmact fixture",
+            "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=CZK fixture",
+            "https://api.github.com/repos/eternalvision/ecmact/stats/commit_activity fixture"
+          ],
+          "errors": []
+        },
+        "refused": {
+          "repo": {
+            "label": "OWNER/REPO · Sample data",
+            "stars": "1,284★1,284 stars",
+            "caption": "Live data is unavailable",
+            "status": "Live data is unavailable",
+            "retry": true,
+            "cells": 98,
+            "chart": "Commits a day over 14 WEEKS, 513 commits in all"
+          },
+          "price": {
+            "label": "local-price",
+            "price": "€24",
+            "caption": "Live data is unavailable",
+            "status": "Live data is unavailable",
+            "retry": true
+          },
+          "outside": [
+            "https://api.github.com/repos/eternalvision/ecmact refused",
+            "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=CZK refused"
+          ],
+          "errors": []
+        },
+        "pending": {
+          "repo": {
+            "label": "OWNER/REPO · Sample data",
+            "stars": "1,284★1,284 stars",
+            "caption": "Live data is unavailable",
+            "status": "Live data is unavailable",
+            "retry": true,
+            "cells": 98,
+            "chart": "Commits a day over 14 WEEKS, 513 commits in all"
+          },
+          "price": {
+            "label": "local-price",
+            "price": "€24",
+            "caption": "≈ CZK 583 where you are",
+            "status": "Rate of Dec 21, 2026: 1 EUR is 24.3 CZK",
+            "retry": false
+          },
+          "outside": [
+            "https://api.github.com/repos/eternalvision/ecmact fixture",
+            "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=CZK fixture",
+            "https://api.github.com/repos/eternalvision/ecmact/stats/commit_activity fixture"
+          ],
+          "errors": []
+        },
+        "limited": {
+          "repo": {
+            "label": "OWNER/REPO · Sample data",
+            "stars": "1,284★1,284 stars",
+            "caption": "Live data is unavailable",
+            "status": "Live data is unavailable",
+            "retry": true,
+            "cells": 98,
+            "chart": "Commits a day over 14 WEEKS, 513 commits in all"
+          },
+          "price": {
+            "label": "local-price",
+            "price": "€24",
+            "caption": "Live data is unavailable",
+            "status": "Live data is unavailable",
+            "retry": true
+          },
+          "outside": [
+            "https://api.github.com/repos/eternalvision/ecmact status 429",
+            "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=CZK status 429"
+          ],
+          "errors": []
+        },
+        "policy": {
+          "repo": {
+            "label": "OWNER/REPO · Sample data",
+            "stars": "1,284★1,284 stars",
+            "caption": "Live data is unavailable",
+            "status": "Live data is unavailable",
+            "retry": true,
+            "cells": 98,
+            "chart": "Commits a day over 14 WEEKS, 513 commits in all"
+          },
+          "price": {
+            "label": "local-price",
+            "price": "€24",
+            "caption": "Live data is unavailable",
+            "status": "Live data is unavailable",
+            "retry": true
+          },
+          "outside": [],
+          "errors": []
+        }
+      },
+      "problems": []
+    },
+    "firefox": {
+      "out": {
+        "fixtures": {
+          "repo": {
+            "label": "eternalvision/ecmact",
+            "stars": "123,456★123,456 stars",
+            "caption": "14 WEEKS",
+            "status": "",
+            "retry": false,
+            "cells": 98,
+            "chart": "Commits a day over 14 WEEKS, 210 commits in all"
+          },
+          "price": {
+            "label": "local-price",
+            "price": "€24",
+            "caption": "≈ CZK 583 where you are",
+            "status": "Rate of Dec 21, 2026: 1 EUR is 24.3 CZK",
+            "retry": false
+          },
+          "outside": [
+            "https://api.github.com/repos/eternalvision/ecmact fixture",
+            "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=CZK fixture",
+            "https://api.github.com/repos/eternalvision/ecmact/stats/commit_activity fixture"
+          ],
+          "errors": []
+        },
+        "refused": {
+          "repo": {
+            "label": "OWNER/REPO · Sample data",
+            "stars": "1,284★1,284 stars",
+            "caption": "Live data is unavailable",
+            "status": "Live data is unavailable",
+            "retry": true,
+            "cells": 98,
+            "chart": "Commits a day over 14 WEEKS, 513 commits in all"
+          },
+          "price": {
+            "label": "local-price",
+            "price": "€24",
+            "caption": "Live data is unavailable",
+            "status": "Live data is unavailable",
+            "retry": true
+          },
+          "outside": [
+            "https://api.github.com/repos/eternalvision/ecmact refused",
+            "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=CZK refused"
+          ],
+          "errors": []
+        },
+        "pending": {
+          "repo": {
+            "label": "OWNER/REPO · Sample data",
+            "stars": "1,284★1,284 stars",
+            "caption": "Live data is unavailable",
+            "status": "Live data is unavailable",
+            "retry": true,
+            "cells": 98,
+            "chart": "Commits a day over 14 WEEKS, 513 commits in all"
+          },
+          "price": {
+            "label": "local-price",
+            "price": "€24",
+            "caption": "≈ CZK 583 where you are",
+            "status": "Rate of Dec 21, 2026: 1 EUR is 24.3 CZK",
+            "retry": false
+          },
+          "outside": [
+            "https://api.github.com/repos/eternalvision/ecmact fixture",
+            "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=CZK fixture",
+            "https://api.github.com/repos/eternalvision/ecmact/stats/commit_activity fixture"
+          ],
+          "errors": []
+        },
+        "limited": {
+          "repo": {
+            "label": "OWNER/REPO · Sample data",
+            "stars": "1,284★1,284 stars",
+            "caption": "Live data is unavailable",
+            "status": "Live data is unavailable",
+            "retry": true,
+            "cells": 98,
+            "chart": "Commits a day over 14 WEEKS, 513 commits in all"
+          },
+          "price": {
+            "label": "local-price",
+            "price": "€24",
+            "caption": "Live data is unavailable",
+            "status": "Live data is unavailable",
+            "retry": true
+          },
+          "outside": [
+            "https://api.github.com/repos/eternalvision/ecmact status 429",
+            "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=CZK status 429"
+          ],
+          "errors": []
+        },
+        "policy": {
+          "repo": {
+            "label": "OWNER/REPO · Sample data",
+            "stars": "1,284★1,284 stars",
+            "caption": "Live data is unavailable",
+            "status": "Live data is unavailable",
+            "retry": true,
+            "cells": 98,
+            "chart": "Commits a day over 14 WEEKS, 513 commits in all"
+          },
+          "price": {
+            "label": "local-price",
+            "price": "€24",
+            "caption": "Live data is unavailable",
+            "status": "Live data is unavailable",
+            "retry": true
+          },
+          "outside": [],
+          "errors": []
+        }
+      },
+      "problems": []
+    },
+    "webkit": {
+      "out": {
+        "fixtures": {
+          "repo": {
+            "label": "eternalvision/ecmact",
+            "stars": "123,456★123,456 stars",
+            "caption": "14 WEEKS",
+            "status": "",
+            "retry": false,
+            "cells": 98,
+            "chart": "Commits a day over 14 WEEKS, 210 commits in all"
+          },
+          "price": {
+            "label": "local-price",
+            "price": "€24",
+            "caption": "≈ CZK 583 where you are",
+            "status": "Rate of Dec 21, 2026: 1 EUR is 24.3 CZK",
+            "retry": false
+          },
+          "outside": [
+            "https://api.github.com/repos/eternalvision/ecmact fixture",
+            "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=CZK fixture",
+            "https://api.github.com/repos/eternalvision/ecmact/stats/commit_activity fixture"
+          ],
+          "errors": []
+        },
+        "refused": {
+          "repo": {
+            "label": "OWNER/REPO · Sample data",
+            "stars": "1,284★1,284 stars",
+            "caption": "Live data is unavailable",
+            "status": "Live data is unavailable",
+            "retry": true,
+            "cells": 98,
+            "chart": "Commits a day over 14 WEEKS, 513 commits in all"
+          },
+          "price": {
+            "label": "local-price",
+            "price": "€24",
+            "caption": "Live data is unavailable",
+            "status": "Live data is unavailable",
+            "retry": true
+          },
+          "outside": [
+            "https://api.github.com/repos/eternalvision/ecmact refused",
+            "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=CZK refused"
+          ],
+          "errors": []
+        },
+        "pending": {
+          "repo": {
+            "label": "OWNER/REPO · Sample data",
+            "stars": "1,284★1,284 stars",
+            "caption": "Live data is unavailable",
+            "status": "Live data is unavailable",
+            "retry": true,
+            "cells": 98,
+            "chart": "Commits a day over 14 WEEKS, 513 commits in all"
+          },
+          "price": {
+            "label": "local-price",
+            "price": "€24",
+            "caption": "≈ CZK 583 where you are",
+            "status": "Rate of Dec 21, 2026: 1 EUR is 24.3 CZK",
+            "retry": false
+          },
+          "outside": [
+            "https://api.github.com/repos/eternalvision/ecmact fixture",
+            "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=CZK fixture",
+            "https://api.github.com/repos/eternalvision/ecmact/stats/commit_activity fixture"
+          ],
+          "errors": []
+        },
+        "limited": {
+          "repo": {
+            "label": "OWNER/REPO · Sample data",
+            "stars": "1,284★1,284 stars",
+            "caption": "Live data is unavailable",
+            "status": "Live data is unavailable",
+            "retry": true,
+            "cells": 98,
+            "chart": "Commits a day over 14 WEEKS, 513 commits in all"
+          },
+          "price": {
+            "label": "local-price",
+            "price": "€24",
+            "caption": "Live data is unavailable",
+            "status": "Live data is unavailable",
+            "retry": true
+          },
+          "outside": [
+            "https://api.github.com/repos/eternalvision/ecmact status 429",
+            "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=CZK status 429"
+          ],
+          "errors": []
+        },
+        "policy": {
+          "repo": {
+            "label": "OWNER/REPO · Sample data",
+            "stars": "1,284★1,284 stars",
+            "caption": "Live data is unavailable",
+            "status": "Live data is unavailable",
+            "retry": true,
+            "cells": 98,
+            "chart": "Commits a day over 14 WEEKS, 513 commits in all"
+          },
+          "price": {
+            "label": "local-price",
+            "price": "€24",
+            "caption": "Live data is unavailable",
+            "status": "Live data is unavailable",
+            "retry": true
+          },
+          "outside": [],
+          "errors": []
+        }
+      },
+      "problems": []
+    }
+  },
+  "problems": []
+}

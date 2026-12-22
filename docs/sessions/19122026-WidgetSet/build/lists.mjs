@@ -70,6 +70,9 @@ export const setTags = [
 export const setAttributes = {
   'uptime-bar': { src: '/ecmact/fixtures/status.json' },
   'read-meter': { target: '#story' },
+  // the longest repository name that GitHub allows (39 and 100 characters), and a long amount in a long currency.
+  'repo-pulse': { repo: `${'a'.repeat(39)}/${'b'.repeat(100)}` },
+  'local-price': { amount: '1234567890', currency: 'CZK', to: 'USD' },
 };
 
 /** The seven host pages of today, under `/hosts/`. */

@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { names, engineNames } from './lists.mjs';
+import { frankfurterAnswer, githubAnswer } from './fixtures/services.mjs';
 
 /*
  * Shared helpers of the scripts of this session (US0.2): a local server under the base path, the three engines,
@@ -129,25 +130,8 @@ export const flatPng = (width = 32, height = 20, grey = 128) => {
 
 /** The answers of the origins that the widgets may contact (N01). Everything else is refused. */
 export const fixtureAnswers = {
-  'api.github.com': () => ({
-    contentType: 'application/json',
-    body: JSON.stringify({
-      full_name: 'octo/sample',
-      stargazers_count: 1234,
-      forks_count: 56,
-      pushed_at: '2026-12-15T09:30:00Z',
-      open_issues_count: 7,
-    }),
-  }),
-  'api.frankfurter.dev': () => ({
-    contentType: 'application/json',
-    body: JSON.stringify({
-      amount: 1,
-      base: 'EUR',
-      date: '2026-12-18',
-      rates: { CZK: 24.3, USD: 1.06, GBP: 0.85 },
-    }),
-  }),
+  'api.github.com': githubAnswer,
+  'api.frankfurter.dev': frankfurterAnswer,
   'interactive-examples.mdn.mozilla.net': () => ({
     contentType: 'video/mp4',
     body: Buffer.alloc(16),
@@ -169,11 +153,15 @@ export const fixtureAnswers = {
  * otherwise. Every request is kept, so a script can list them (AC-08: with the network refused the scripts run).
  *
  * @param {import('playwright').BrowserContext} context - The context.
- * @param {{refuse?: boolean, status?: Record<string, number>}} [options] - `refuse` refuses even the fixtures;
- * `status` answers an origin with a status (a 429, say).
+ * @param {{refuse?: boolean, status?: Record<string, number>, pending?: boolean}} [options] - `refuse` refuses even
+ * the fixtures; `status` answers an origin with a status (a 429, say); `pending` makes the commit activity of GitHub
+ * answer 202, as it does while it counts.
  * @returns {{requests: {url: string, origin: string, local: boolean, outcome: string}[]}} The log.
  */
-export const installFixtures = async (context, { refuse = false, status = {} } = {}) => {
+export const installFixtures = async (
+  context,
+  { refuse = false, status = {}, pending = false } = {},
+) => {
   const log = { requests: [] };
   await context.route('**/*', async (route) => {
     const url = new URL(route.request().url());
@@ -195,9 +183,9 @@ export const installFixtures = async (context, { refuse = false, status = {} } =
       return route.abort();
     }
     entry.outcome = 'fixture';
-    const { contentType, body } = answer(url);
+    const { status: answered = 200, contentType, body } = answer(url, { pending });
     return route.fulfill({
-      status: 200,
+      status: answered,
       headers: { 'access-control-allow-origin': '*' },
       contentType,
       body,

@@ -4,6 +4,7 @@ import {
   buildEntry,
   buildSession,
   eachEngine,
+  installFixtures,
   playwright,
   serveBuilt,
   sessionPage,
@@ -262,6 +263,8 @@ try {
           colorScheme: 'dark',
           reducedMotion: 'reduce',
         });
+        // the two services answer from fixtures: no request leaves the machine (N08).
+        await installFixtures(context);
         const tab = await context.newPage();
         await tab.goto(`${setServer.origin}${base}/set-${kind}.html`);
         await tab.evaluate(() => document.fonts.ready);
@@ -292,7 +295,7 @@ try {
   const record = {
     ...(await stamp('hostile')),
     status: 'measured',
-    story: 'US1.1, US1.2, US2.1',
+    story: 'US1.1, US1.2, US2.1, US2.2',
     args: options,
     tags: [
       'shell-probe (the shell of a card with a placeholder body)',

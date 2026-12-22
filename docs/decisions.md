@@ -792,8 +792,6 @@ The MCP server lives in `eternalvision/ecmact-claude` (PR 11, issue 2); its reco
 - The plugin is 0.2.0 (S4). The first announced version stays the owner's word (PL24).
 
 The server pulls no HTTP transport into the bundle: its stdio path imports `fs`, `path`, `url`, `process` and `crypto` only. Not verified: a Claude Code session that starts the server from the installed plugin.
-||||||| 0ae49d4
-||||||| 270b3fc
 
 ## D208 (2026-12-21) WebKit runs on ubuntu as the required check and on macOS as a non-blocking one
 
@@ -806,3 +804,11 @@ macOS is a workflow of its own, not a job with `continue-on-error` in `browsers.
 The owner changes the ruleset "Require CI on main" before the merge: remove `browsers / webkit (macos-latest)`, add `browsers / webkit (ubuntu-latest)`. A pull request that was open before needs its branch updated to report the new check.
 
 Set aside: WebKit on ubuntu only; macOS as the required check with reruns by hand; `continue-on-error` in one matrix.
+
+## D209 (2026-12-22) Where US2.2 differs from the specification
+
+`repo-pulse` has no "STAR IT" button: the spec gives it no event or link and the word scan forbids an address literal, so the board's button is left out. The star count and the 14 weeks are two sequential requests (`/repos/{repo}` and `/stats/commit_activity`); GitHub answers the second with 202 and the body `{}` while it counts, which is read as a failure of shape (the sample stays and a retry is offered). `local-price` takes the colour `#C73E28` and not the board's `#E9513A`: the board colour gave 3.2 to 1 against the text, the darker one gives 4.5 or more. Its numbers follow the language of the page (English shows "CZK 588"). `net.ts` holds the two new origins (`api.github.com`, `api.frankfurter.dev`) and their `connect-src` policies (PL18); the loop of the services message in `widgets.test.ts` is narrowed to the four old network tags until US6.2 (AC-10).
+
+The label reads `SAMPLE DATA` (the shared word of D203), not the board's `SAMPLE`. The board's `convert` button of `local-price` is left out too: the widget sends the event `convert`, and a button would be a control with no spec row. A currency the service does not offer is shown as it was given, with no line (D138). The brutal shadow follows `--w-fg`; the caption keeps its mono face; the retry button of the family has no radius. The grid cells are 10 px tall so the failed state fits the card at 240 px with raised spacing (L04, L06).
+
+Set aside: a star button with an address; a lighter label opacity (contrast).
