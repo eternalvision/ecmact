@@ -1,8 +1,8 @@
 {
   "script": "press",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "13a610c",
-  "at": "2026-12-22T16:40:43.469Z",
+  "commit": "f0d004d",
+  "at": "2026-12-22T17:36:29.121Z",
   "status": "measured",
   "story": "US2.1, US2.2",
   "engines": {
@@ -38,7 +38,17 @@
           "heldOnBare": true,
           "under": []
         },
-        "keyboardControls": 16
+        "slot-picker": {
+          "controls": 10,
+          "heldOnBare": true,
+          "under": []
+        },
+        "consent-card": {
+          "controls": 4,
+          "heldOnBare": true,
+          "under": []
+        },
+        "keyboardControls": 59
       },
       "problems": []
     },
@@ -74,7 +84,17 @@
           "heldOnBare": true,
           "under": []
         },
-        "keyboardControls": 50
+        "slot-picker": {
+          "controls": 10,
+          "heldOnBare": true,
+          "under": []
+        },
+        "consent-card": {
+          "controls": 4,
+          "heldOnBare": true,
+          "under": []
+        },
+        "keyboardControls": 140
       },
       "problems": []
     },
@@ -110,7 +130,17 @@
           "heldOnBare": true,
           "under": []
         },
-        "keyboardControls": 54
+        "slot-picker": {
+          "controls": 10,
+          "heldOnBare": true,
+          "under": []
+        },
+        "consent-card": {
+          "controls": 4,
+          "heldOnBare": true,
+          "under": []
+        },
+        "keyboardControls": 144
       },
       "problems": []
     }
