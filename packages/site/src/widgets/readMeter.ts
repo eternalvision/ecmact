@@ -41,8 +41,8 @@ const css = `
   .ring .track { fill: none; stroke: color-mix(in srgb, currentColor 22%, transparent); stroke-width: 10; }
   .ring .done { fill: none; stroke: var(--w-accent, #2f4a2a); stroke-width: 10; stroke-linecap: round; }
   .pct { position: absolute; inset: 0; display: grid; place-items: center; font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .left { margin: 14px 0 0; font-family: var(--w-display, inherit); font-size: 30px; font-weight: 600; line-height: 1.1; overflow-wrap: anywhere; }
-  .total { margin: 4px 0 0; font-size: 15px; font-style: italic; overflow-wrap: anywhere; }
+  .left { margin: 14px 0 0; font-family: var(--w-display, inherit); font-size: 30px; font-weight: 600; line-height: 1.1; }
+  .total { margin: 4px 0 0; font-size: 15px; font-style: italic; }
   .c-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
 `;
 
@@ -128,7 +128,8 @@ export const defineReadMeter = () =>
        *
        * @returns The line, or nothing.
        */
-      const minutes = () => (total.value === '' ? null : p({ class: 'total' }, total));
+      const minutes = () =>
+        total.value === '' ? null : p({ class: 'total clamp', title: total }, total);
 
       return card(
         () => props.topLabel,
@@ -146,7 +147,7 @@ export const defineReadMeter = () =>
             ring,
             span({ class: 'pct', 'aria-hidden': 'true' }, shown),
           ),
-          p({ class: 'left' }, big),
+          p({ class: 'left clamp', title: big }, big),
           div({ class: 'slot' }, minutes),
           div({ class: 'c-vh', role: 'status' }, spoken),
         ],

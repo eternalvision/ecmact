@@ -158,8 +158,9 @@ const css = `
   .bar.down { height: 33%; background: #ff6b6b; }
   .bar.unknown { background: none; border: 1px dashed #8fd9e2; }
   .ends { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 12px; color: #8fd9e2; }
-  .ends span { overflow-wrap: anywhere; }
-  .again { margin-top: 10px; align-self: flex-start; }
+  .ends span { min-width: 0; }
+  .again { margin-top: 10px; align-self: flex-start; max-width: 100%; }
+  .again .c-btn { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; max-width: 100%; text-align: center; padding-block: 10px; line-height: 1.2; }
   .c-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
 `;
 
@@ -241,7 +242,19 @@ export const defineUptimeBar = () =>
         if (bar.state === 'degraded') return `${dates} · ${props.degradedText}`;
         return bar.state === 'down' ? `${dates} · ${props.downText}` : dates;
       };
+      const fromLine = computed(() => say(props.fromText, { n: days.value.length }));
+      const toLine = computed(() => props.toText);
       let chart: HTMLElement | undefined;
+      /**
+       * Makes the retry button, whole in its title when a long label is shortened.
+       *
+       * @returns The button.
+       */
+      const retryButton = () => {
+        const button = action({ label: words.value.retry, onpress: again });
+        button.title = words.value.retry;
+        return button;
+      };
       /** Asks the data again, and keeps the focus where the button was. */
       const again = () => {
         feed.retry();
@@ -250,7 +263,7 @@ export const defineUptimeBar = () =>
       return card(
         () => `${props.topLabel} // ${props.label}`,
         [
-          div({ class: 'head' }, headline),
+          div({ class: 'head clamp', title: headline }, headline),
           div(
             {
               class: 'bars',
@@ -270,12 +283,12 @@ export const defineUptimeBar = () =>
           ),
           div(
             { class: 'ends', 'aria-hidden': 'true' },
-            span(() => say(props.fromText, { n: days.value.length })),
-            span(() => props.toText),
+            span({ class: 'clamp', title: fromLine }, fromLine),
+            span({ class: 'clamp', title: toLine }, toLine),
           ),
           div({ class: 'slot' }, () =>
             feed.state.value === 'unavailable' && props.data.trim() === ''
-              ? div({ class: 'again' }, action({ label: words.value.retry, onpress: again }))
+              ? div({ class: 'again' }, retryButton())
               : null,
           ),
           div({ class: 'c-vh', role: 'status' }, () =>

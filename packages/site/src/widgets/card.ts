@@ -31,7 +31,7 @@ export const cardProperties = [
  * The rules of the shell of a card, to put after `widgetCss` in the stylesheet of a card widget. The host is 260 by
  * 360 pixels unless the page sizes it; the surface, radius, padding and shadow are the widget's, so a rule of the page
  * cannot reach them through the shadow root. The layout is a column: the label on top, the one big element in the
- * middle, the caption or the one action at the bottom. Every colour has a neutral fallback that a family replaces.
+ * middle the caption or the one action at the bottom. Every colour has a neutral fallback that a family replaces.
  */
 export const cardCss = `
   :host {
@@ -71,7 +71,6 @@ export const cardCss = `
     text-transform: uppercase;
     opacity: 0.72;
     padding-inline-end: 24px;
-    overflow-wrap: anywhere;
   }
   .body {
     flex: 1 1 auto;
@@ -80,17 +79,25 @@ export const cardCss = `
     flex-direction: column;
     justify-content: center;
   }
+  .clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
   .caption {
     flex: none;
     margin: 0;
     font-size: 13px;
-    overflow-wrap: anywhere;
   }
 `;
 
 /**
  * Builds the shell of a card: the label on top, the body in the middle and, when there is one, the caption at the
- * bottom. The texts are set as text, never as markup.
+ * bottom. The texts are set as text, never as markup. The label and the caption keep to two lines: a longer text is shortened
+ * with an ellipsis and stays whole in the page and in `title` (L06).
  *
  * @param label - The small label on top of the card.
  * @param body - The one big element of the card, or a list of nodes.
@@ -104,7 +111,9 @@ export const card = (
 ) =>
   div(
     { class: 'card' },
-    span({ class: 'label' }, label),
+    span({ class: 'label clamp', title: label }, label),
     div({ class: 'body' }, body),
-    caption === undefined || caption === '' ? null : p({ class: 'caption' }, caption),
+    caption === undefined || caption === ''
+      ? null
+      : p({ class: 'caption clamp', title: caption }, caption),
   );
