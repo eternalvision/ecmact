@@ -52,7 +52,8 @@ describe('the editor (E01 to E03)', () => {
     expect(await widget.innerText()).toMatch(/peek/);
     await page.keyboard.press('Escape');
 
-    await page.keyboard.press(`${command}+A`);
+    // the line is taken with Shift+Home, as in AC-08: WebKit on Linux does not take Control+A or Control+Home of a script
+    await page.keyboard.press('Shift+Home');
     await page.keyboard.type("import { mount } from 'ecmact';", { delay: 30 });
     await page.keyboard.press('Enter');
     await page.keyboard.type('mount', { delay: 30 });
