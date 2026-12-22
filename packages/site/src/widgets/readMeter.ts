@@ -1,0 +1,159 @@
+import { computed, defineWidget, effect, signal, tags, untracked } from 'ecmact';
+import { card, cardCss } from '@site/widgets/card';
+import { svg, widgetCss } from '@site/widgets/kit';
+import { organicCss, useOrganic } from '@site/widgets/organic';
+import { reading } from '@site/widgets/reading';
+import { say, wordAttributes } from '@site/widgets/words';
+
+const { div, p, span } = tags;
+
+/** The default words of the widget, by the name of the attribute (S08, PL8). Each is the default of its row. */
+const wordDefaults = {
+  'top-label': 'read-meter',
+  'left-text': '{n} min left',
+  'total-text': 'of {n} min in all',
+  'done-text': 'read to the end',
+};
+
+/** The outline of the ring: an uneven loop, drawn as a path so that its length is 100 units for the dash. */
+const loop = 'M60 8C92 6 114 30 112 60S90 114 60 112 6 92 8 60 28 10 60 8Z';
+
+/**
+ * Finds the element that the meter follows: the one `target` selects, or, with no `target`, the first `article`, else
+ * `main`. A selector that the browser rejects, and one that matches nothing, find no element.
+ *
+ * @param selector - The value of `target`.
+ * @returns The element, or `null`.
+ */
+export const readTarget = (selector: string) => {
+  try {
+    return selector.trim() === ''
+      ? (document.querySelector('article') ?? document.querySelector('main'))
+      : document.querySelector(selector);
+  } catch {
+    return null;
+  }
+};
+
+const css = `
+  .ring { position: relative; flex: none; width: 150px; height: 150px; max-width: 100%; }
+  .ring svg { display: block; width: 100%; height: 100%; }
+  .ring .track { fill: none; stroke: color-mix(in srgb, currentColor 22%, transparent); stroke-width: 10; }
+  .ring .done { fill: none; stroke: var(--w-accent, #2f4a2a); stroke-width: 10; stroke-linecap: round; }
+  .pct { position: absolute; inset: 0; display: grid; place-items: center; font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .left { margin: 14px 0 0; font-family: var(--w-display, inherit); font-size: 30px; font-weight: 600; line-height: 1.1; overflow-wrap: anywhere; }
+  .total { margin: 4px 0 0; font-size: 15px; font-style: italic; overflow-wrap: anywhere; }
+  .c-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+`;
+
+/**
+ * Registers `<read-meter>`: a card of the organic family that shows how much of an element of the page has been
+ * scrolled past, as a ring and a percentage, and the minutes left from the length of its text. It reads the page and
+ * contacts nothing (B01). While it is out of view it measures nothing, and when the element leaves the page it drops
+ * its listeners. A target that is missing, empty or not taller than the window counts as read, and nothing is divided
+ * by zero. Reaching the end sends `done` once; it is sent again after the reader goes back up and down.
+ * Attributes: `target` (a selector; empty takes the first `article`, else `main`), `wpm` (words a minute, default
+ * 200) and the words of the table of defaults (`top-label`, `left-text`, `total-text`, `done-text`).
+ * Event: `done`, with no detail.
+ * Custom properties: `--w-bg`, `--w-fg`, `--w-accent`, `--w-font`, `--w-display`, `--w-radius`, `--w-shadow`.
+ *
+ * @returns The registered element class.
+ */
+export const defineReadMeter = () =>
+  defineWidget(
+    'read-meter',
+    ({ host, props, emit }) => {
+      useOrganic();
+      const tick = signal(0);
+      const outcome = computed(() => {
+        void tick.value;
+        return reading(readTarget(props.target), Number(props.wpm));
+      });
+      const percent = computed(() => Math.round(outcome.value.share * 100));
+      const finished = computed(() => outcome.value.share >= 1);
+      const big = computed(() =>
+        finished.value ? props.doneText : say(props.leftText, { n: outcome.value.left }),
+      );
+      const total = computed(() =>
+        outcome.value.total > 0 ? say(props.totalText, { n: outcome.value.total }) : '',
+      );
+      const name = computed(() => props.topLabel);
+      const valueNow = computed(() => String(percent.value));
+      const valueText = computed(() => `${percent.value}% · ${big.value}`);
+      const shown = computed(() => `${percent.value}%`);
+      const spoken = computed(() => (finished.value ? props.doneText : ''));
+
+      effect(() => {
+        let near = typeof IntersectionObserver === 'undefined';
+        /** Measures again, when the meter is in view. */
+        const measure = () => {
+          if (near) tick.value++;
+        };
+        const observer =
+          typeof IntersectionObserver === 'undefined'
+            ? undefined
+            : new IntersectionObserver((entries) => {
+                near = (entries[entries.length - 1] as IntersectionObserverEntry).isIntersecting;
+                measure();
+              });
+        observer?.observe(host);
+        window.addEventListener('scroll', measure, { passive: true });
+        window.addEventListener('resize', measure, { passive: true });
+        return () => {
+          observer?.disconnect();
+          window.removeEventListener('scroll', measure);
+          window.removeEventListener('resize', measure);
+        };
+      });
+
+      let sent = false;
+      effect(() => {
+        const ended = finished.value && outcome.value.total > 0;
+        untracked(() => {
+          if (ended && !sent) emit('done');
+          sent = ended;
+        });
+      });
+
+      const arc = svg('path', { d: loop, pathLength: '100', class: 'done' });
+      effect(() => {
+        arc.setAttribute('stroke-dasharray', `${outcome.value.share * 100} 100`);
+        arc.setAttribute('stroke-opacity', percent.value === 0 ? '0' : '1');
+      });
+      const track = svg('path', { d: loop, class: 'track' });
+      const ring = svg('svg', { viewBox: '0 0 120 120', 'aria-hidden': 'true' }, track, arc);
+
+      /**
+       * Makes the line of the whole length, which a text with no words does not have.
+       *
+       * @returns The line, or nothing.
+       */
+      const minutes = () => (total.value === '' ? null : p({ class: 'total' }, total));
+
+      return card(
+        () => props.topLabel,
+        [
+          div(
+            {
+              class: 'ring',
+              role: 'meter',
+              'aria-label': name,
+              'aria-valuemin': '0',
+              'aria-valuemax': '100',
+              'aria-valuenow': valueNow,
+              'aria-valuetext': valueText,
+            },
+            ring,
+            span({ class: 'pct', 'aria-hidden': 'true' }, shown),
+          ),
+          p({ class: 'left' }, big),
+          div({ class: 'slot' }, minutes),
+          div({ class: 'c-vh', role: 'status' }, spoken),
+        ],
+      );
+    },
+    {
+      attributes: { target: '', wpm: 200, ...wordAttributes(wordDefaults) },
+      css: widgetCss(cardCss + organicCss + css),
+    },
+  );
