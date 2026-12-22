@@ -180,7 +180,7 @@ describe('the docs shader (AC-01)', () => {
 
   it('rises by its own time over the stated seconds, out of the window at both ends, and bounds the luminance', () => {
     expect(docsFragment).toContain(`fract(t / ${docsRise.toFixed(1)})`);
-    expect(docsFragment).toContain('mix(-0.14, 1.82,');
+    expect(docsFragment).toContain('mix(-0.1, 2.2,');
     expect(docsFragment).toContain('lin *= min(1.0, uBound.y / max(lum, 0.00001))');
     expect(docsFragment).toContain('uniform vec2 uBound');
     expect(docsFragment).toContain('gl_FragColor = vec4(toSrgb(lin), 1.0)');

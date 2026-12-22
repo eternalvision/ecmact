@@ -8,12 +8,12 @@ type Rgb = [number, number, number];
 export const docsContrast = 4.6;
 
 /** The seconds the band takes to rise from the bottom of the window to the very top and out of it (D221). */
-export const docsRise = 160;
+export const docsRise = 190;
 
 /** The size of the canvas as a share of the window, on each side: the band is soft, so a quarter of the pixels is enough (D221). */
 export const docsScale = 0.5;
 
-/** The moment of the one still frame, in seconds of the rise: the front stands at two thirds of the height. */
+/** The moment of the one still frame, in seconds of the rise: the front stands near the top of the window. */
 export const docsStill = 0.42 * docsRise;
 
 /** The time of the band, in seconds. It outlives a page, so that a click in the sidebar does not send the band back. */
@@ -58,7 +58,7 @@ export const docsBounds = (texts: readonly Rgb[], page: Rgb): [number, number] =
  * The fragment shader of the docs pages: the molten band and its vein of the home panel (`castFragment`), with the
  * same noise, but with no pointer, a time that runs at a fifth of its speed and a band that rises on its own from the
  * bottom of the window to the very top. The front of the band climbs, its body trails below it and fades, and at both
- * ends of the climb nothing of it is in the window (the wobble of the front and the vein are inside the margins), so the loop has no seam. The picture is composed over the page
+ * ends of the climb nothing of it is in the window (the soft edge, its small wobble and the vein are inside the margins), so the loop has no seam. The picture is composed over the page
  * colour in linear light and held between `uBound.x` and `uBound.y`, the luminance that keeps the text 4.5:1, by
  * scaling down a picture that is too bright and by mixing a too dark one towards the page.
  */
@@ -77,13 +77,13 @@ void main() {
   float t = uTime;
 
   vec3 ramp = uv.x < 0.5 ? mix(uDeep, uMid, uv.x * 2.0) : mix(uMid, uDeep, (uv.x - 0.5) * 2.0);
-  float front = mix(-0.14, 1.82, fract(t / ${docsRise.toFixed(1)}));
-  float warp = snoise(vec2(uv.x * 1.8 + t * 0.014, t * 0.036)) * 0.09
-             + snoise(vec2(uv.x * 4.0 - t * 0.02, uv.y * 1.5 + t * 0.03)) * 0.025;
+  float front = mix(-0.1, 2.2, fract(t / ${docsRise.toFixed(1)}));
+  float warp = snoise(vec2(uv.x * 0.9 + t * 0.01, t * 0.025)) * 0.035
+             + snoise(vec2(uv.x * 2.0 - t * 0.014, uv.y * 1.0 + t * 0.02)) * 0.01;
   float s = front + warp - uv.y;
-  float body = smoothstep(0.0, 0.12, s) * (1.0 - smoothstep(0.1, 0.7, s)) * 0.82;
-  float vein = pow(max(0.0, 1.0 - abs(s - 0.05) * 14.0), 3.0)
-             * (0.6 + 0.4 * snoise(vec2(uv.x * 6.0 - t * 0.04, uv.y * 4.0 + t * 0.06)));
+  float body = smoothstep(0.0, 0.4, s) * (1.0 - smoothstep(0.1, 1.1, s)) * 0.82;
+  float vein = pow(max(0.0, 1.0 - abs(s - 0.12) * 6.0), 3.0)
+             * (0.6 + 0.4 * snoise(vec2(uv.x * 3.0 - t * 0.03, uv.y * 2.0 + t * 0.04)));
   vec3 col = ramp * body + uHot * vein * 0.3;
   float alpha = max(body, vein * 0.45);
 
