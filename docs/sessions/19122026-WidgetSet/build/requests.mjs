@@ -12,7 +12,7 @@ import {
   stamp,
   writeRecord,
 } from './lib.mjs';
-import { hostPages, todayTags } from './lists.mjs';
+import { builtSetTags, hostPages, setAttributes, todayTags } from './lists.mjs';
 
 /*
  * Requests (ported from the request part of `docs/sessions/17122026-SiteRedesign/build/closing.mjs`): lists every
@@ -21,7 +21,7 @@ import { hostPages, todayTags } from './lists.mjs';
  * record (AC-08). With `--refuse` even the fixtures are refused, which is how the scripts are shown to run with no
  * network.
  *
- *   node docs/sessions/19122026-WidgetSet/build/requests.mjs [--target site|session|planted|hostdata] [--refuse] [--scroll]
+ *   node docs/sessions/19122026-WidgetSet/build/requests.mjs [--target site|session|planted|hostdata|set] [--refuse] [--scroll]
  *
  * `site` reads `/`, the seven host pages and `/widgets` of the built site, `session` a session page of the widgets of
  * today, `planted` a page that asks for another origin (AC-04), `hostdata` a page with an element that reads a
@@ -136,6 +136,22 @@ if (target === 'planted') {
 } else if (target === 'session') {
   server = await serveSession(todayTags, [
     { path: '/session.html', html: sessionPage(todayTags.map((tag) => ({ tag }))) },
+  ]);
+  paths = ['/session.html'];
+} else if (target === 'set') {
+  /** The fixture of `uptime-bar`: ninety days that end today, one of them degraded. */
+  const status = JSON.stringify({
+    days: Array.from({ length: 90 }, (_, index) => ({
+      date: new Date(Date.now() - (89 - index) * 86_400_000).toISOString().slice(0, 10),
+      state: index === 60 ? 'degraded' : 'ok',
+    })),
+  });
+  server = await serveSession(builtSetTags, [
+    {
+      path: '/session.html',
+      html: sessionPage(builtSetTags.map((tag) => ({ tag, attributes: setAttributes[tag] }))),
+    },
+    { path: '/fixtures/status.json', html: status },
   ]);
   paths = ['/session.html'];
 } else {

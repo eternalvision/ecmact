@@ -11,7 +11,15 @@ import {
   stamp,
   writeRecord,
 } from './lib.mjs';
-import { cardWidths, hostPages, longValues, setTags, textAttributes, todayTags } from './lists.mjs';
+import {
+  builtSetTags,
+  cardWidths,
+  hostPages,
+  longValues,
+  setAttributes,
+  textAttributes,
+  todayTags,
+} from './lists.mjs';
 import { findClipped } from './pageTools.mjs';
 
 /*
@@ -45,7 +53,9 @@ const spacing =
 const observed = (page, tag) =>
   page.evaluate(
     ([name, list]) =>
-      (window.customElements.get(name)?.observedAttributes ?? []).filter((a) => list.includes(a)),
+      (window.customElements.get(name)?.observedAttributes ?? []).filter(
+        (a) => list.includes(a) || /-(text|label|name)$/.test(a),
+      ),
     [tag, textAttributes],
   );
 
@@ -91,8 +101,19 @@ const run = async (origin, paths, tags) => {
             });
           if (variant === 'raised spacing') await page.addStyleTag({ content: spacing });
           await page.waitForTimeout(700);
-          out.cases[`${paths.length > 1 ? path + ' ' : ''}${width}px ${variant}`] =
-            await page.evaluate(`(${findClipped.toString()})()`);
+          // the set page holds a long story that the read meter follows: measured at its start, middle and end.
+          for (const place of target === 'set' ? ['start', 'middle', 'end'] : ['start']) {
+            if (place !== 'start') {
+              await page.evaluate((p) => {
+                const room = document.documentElement.scrollHeight - innerHeight;
+                window.scrollTo(0, p === 'end' ? room : room / 2);
+              }, place);
+              await page.waitForTimeout(300);
+            }
+            out.cases[
+              `${paths.length > 1 ? path + ' ' : ''}${width}px ${variant}${place === 'start' ? '' : ' ' + place}`
+            ] = await page.evaluate(`(${findClipped.toString()})()`);
+          }
           out.left = [
             ...new Set([
               ...out.left,
@@ -118,15 +139,20 @@ if (target === 'planted') {
   server = await serveSite();
   path = ['/widgets', ...hostPages.map((id) => `/hosts/${id}.html`)];
 } else {
-  tags = target === 'set' ? setTags : todayTags;
+  tags = target === 'set' ? builtSetTags : todayTags;
   server = await serveSession(tags, [
     {
       path: '/session.html',
       html: sessionPage(
-        tags.map((tag) => ({ tag })),
+        tags.map((tag) => ({ tag, attributes: setAttributes[tag] })),
         { width: 0 },
       )
         .replace('width:0px', 'width:var(--w,360px)')
+        .replace(
+          '<script src',
+          `<div id="story" style="min-height:3000px;padding:24px">${'The story that the read meter follows. '.repeat(300)}</div><script src`,
+        )
+        .replace('</style>', '.row[data-tag="read-meter"]{position:sticky;top:0;z-index:1}</style>')
         .replace(
           '<body>',
           '<body><script>document.documentElement.style.setProperty("--w", new URLSearchParams(location.search).get("w") + "px")</script>',

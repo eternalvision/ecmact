@@ -33,6 +33,12 @@ describe('the reading maths', () => {
     expect(reading(element(1000, 1500, -1000), 200)).toEqual({ share: 1, left: 0, total: 5 });
   });
 
+  it('counts less than a pixel left to scroll as the end, for a height with a fraction', () => {
+    windowHeight(800);
+    expect(reading(element(1000, 5000.4, -4200), 200).share).toBe(1);
+    expect(reading(element(1000, 5000.4, -4199), 200).share).toBeLessThan(1);
+  });
+
   it('keeps the share between nothing and all, before the element and past it', () => {
     windowHeight(500);
     expect(reading(element(400, 1500, 800), 200).share).toBe(0);

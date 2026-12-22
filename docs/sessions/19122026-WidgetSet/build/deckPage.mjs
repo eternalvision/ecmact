@@ -88,6 +88,45 @@ if (params.get('stage') === '0') {
  */
 export const buildDeck = () => buildEntry(source, 'deck');
 
+/**
+ * Builds the script of a session stage that holds the real widgets of the new set (US2.1): the stage of `ui/stage.ts`
+ * with one slot for every tag, the widget defined, its attributes from `setAttributes` and its ground from the row.
+ *
+ * @param {string[]} tags - The tags of the widgets.
+ * @param {Record<string, Record<string, string>>} attributes - The attributes by tag.
+ * @param {Record<string, string>} grounds - The ground of the card by tag.
+ * @returns {Promise<{dir: string, file: string, css: string}>} The build.
+ */
+export const buildDeckSet = async (tags, attributes, grounds) => {
+  const { names } = await import('./lists.mjs');
+  const imports = tags.map(
+    (tag) => `import { ${names(tag).define} } from '/src/widgets/${names(tag).file}.ts';`,
+  );
+  const body = `
+import '/src/styles/site.css';
+import '/src/styles/deck.css';
+import { Stage } from '/src/ui/stage.ts';
+${imports.join('\n')}
+${tags.map((tag) => `${names(tag).define}();`).join('\n')}
+const attributes = ${JSON.stringify(attributes)};
+const grounds = ${JSON.stringify(grounds)};
+const slots = ${JSON.stringify(tags)}.map((tag) => {
+  const element = document.createElement(tag);
+  Object.entries(attributes[tag] ?? {}).forEach(([k, v]) => element.setAttribute(k, v));
+  return { tag, element, background: grounds[tag] ?? '#ffffff' };
+});
+document.getElementById('mount').append(Stage(slots, {
+  crumb: 'ecmact / widgets', headline: ['Widgets.', 'Pick one up.'], lead: 'Pick one up.', columnLead: 'Scroll.',
+  chip: 'list', listHref: '#list', listName: 'Widgets', toolbar: 'Stage', hold: 'Hold still', tidy: 'Tidy up',
+  replay: 'Replay', zoomOut: 'Zoom out', zoomIn: 'Zoom in',
+  grip: (tag) => 'Move ' + tag + ' with the arrow keys',
+  moved: (tag, direction) => tag + ' moved ' + direction,
+  edge: (tag) => tag + ' is at the edge of the field',
+}));
+`;
+  return buildEntry(body, 'deck');
+};
+
 /** The HTML of the session stage. */
 export const deckPage = () => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>stage</title>

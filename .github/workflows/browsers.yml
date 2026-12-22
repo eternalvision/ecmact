@@ -8,7 +8,7 @@ on:
         type: boolean
         default: true
       macos:
-        description: Run WebKit on macOS instead of the three engines on ubuntu (D202).
+        description: Run WebKit on macOS instead of the three engines on ubuntu (D208).
         type: boolean
         default: false
 

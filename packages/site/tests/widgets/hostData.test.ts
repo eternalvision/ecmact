@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { defineWidget, signal, tags } from 'ecmact';
-import { hostData, type HostData } from '@site/widgets/hostData';
+import { hostData, sharedWordAttributes, sharedWords, type HostData } from '@site/widgets/hostData';
 import { safeHref } from '@site/widgets/kit';
 import { requestLimitMs } from '@site/widgets/net';
 import { stubFetch } from '@tests/widgets/helpers';
@@ -282,5 +282,40 @@ describe('the data of the host page (B02, B08)', () => {
     await settle();
     expect(data.failure.value).toBe('unlisted');
     expect(fetched).not.toHaveBeenCalled();
+  });
+});
+
+describe('the three shared words of a widget that may not import `net.ts` (S08, D203)', () => {
+  const none = { sampleText: '', unavailableText: '', retryLabel: '' };
+
+  afterEach(() => {
+    document.documentElement.lang = '';
+  });
+
+  it('are three empty attributes, so that the default follows the language of the page', () => {
+    expect(sharedWordAttributes).toEqual(none);
+  });
+
+  it('say the words of the page language when the host page set none', () => {
+    expect(sharedWords(none)).toEqual({
+      sample: 'Sample data',
+      unavailable: 'Live data is unavailable',
+      retry: 'Try again',
+    });
+    document.documentElement.lang = 'ru-RU';
+    expect(sharedWords(none)).toEqual({
+      sample: 'Пример данных',
+      unavailable: 'Живые данные недоступны',
+      retry: 'Повторить',
+    });
+  });
+
+  it('say the text that the host page set, for each word alone, and read a blank one as none', () => {
+    expect(sharedWords({ ...none, sampleText: 'DEMO' }).sample).toBe('DEMO');
+    expect(sharedWords({ ...none, unavailableText: 'Offline' }).unavailable).toBe('Offline');
+    expect(sharedWords({ ...none, retryLabel: 'Again' }).retry).toBe('Again');
+    expect(sharedWords({ sampleText: '  ', unavailableText: ' ', retryLabel: '\n' })).toEqual(
+      sharedWords(none),
+    );
   });
 });

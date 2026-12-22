@@ -1,0 +1,77 @@
+{
+  "script": "requests",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "def0c988",
+  "at": "2026-12-22T12:09:08.362Z",
+  "target": "set",
+  "refuse": false,
+  "scroll": false,
+  "engines": {
+    "chromium": {
+      "/session.html": {
+        "before": {
+          "total": 7,
+          "byOrigin": {
+            "http://localhost:50791": 7
+          },
+          "fonts": 4,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 7,
+          "byOrigin": {
+            "http://localhost:50791": 7
+          },
+          "fonts": 4,
+          "fontsAskedTwice": []
+        },
+        "left": [],
+        "failures": []
+      }
+    },
+    "firefox": {
+      "/session.html": {
+        "before": {
+          "total": 7,
+          "byOrigin": {
+            "http://localhost:50791": 7
+          },
+          "fonts": 4,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 7,
+          "byOrigin": {
+            "http://localhost:50791": 7
+          },
+          "fonts": 4,
+          "fontsAskedTwice": []
+        },
+        "left": [],
+        "failures": []
+      }
+    },
+    "webkit": {
+      "/session.html": {
+        "before": {
+          "total": 7,
+          "byOrigin": {
+            "http://localhost:50791": 7
+          },
+          "fonts": 4,
+          "fontsAskedTwice": []
+        },
+        "after": {
+          "total": 7,
+          "byOrigin": {
+            "http://localhost:50791": 7
+          },
+          "fonts": 4,
+          "fontsAskedTwice": []
+        },
+        "left": [],
+        "failures": []
+      }
+    }
+  }
+}

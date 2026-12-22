@@ -41,7 +41,7 @@ export const collectText = () => {
       const nodes = [...el.childNodes].filter((c) => c.nodeType === 3 && c.textContent.trim());
       const own = nodes.map((c) => c.textContent.trim()).join(' ');
       const hidden =
-        cs.visibility === 'hidden' || cs.display === 'none' || r.width < 1 || r.height < 1;
+        cs.visibility === 'hidden' || cs.display === 'none' || r.width <= 2 || r.height <= 2;
       const control = el.matches(
         'button, a[href], input, select, textarea, [role="button"], [role="switch"], [role="tab"], [role="slider"], [role="radio"], [role="checkbox"]',
       );
@@ -111,7 +111,10 @@ export const showText = () => {
   walk(document);
 };
 
-/** Lists the texts whose box is cut by a clipping ancestor, or that an ellipsis or a line clamp cuts. */
+/**
+ * Lists the texts whose box is cut by a clipping ancestor, or that an ellipsis or a line clamp cuts, apart from a
+ * text that its own element shortens and repeats whole in its `title` (L06, D206).
+ */
 export const findClipped = () => {
   const out = [];
   const walk = (root) => {
@@ -148,6 +151,7 @@ export const findClipped = () => {
             t.top < r.top - 1)
         ) {
           cut = {
+            self: a === el,
             by: `${a.localName}${a.className ? '.' + String(a.className).split(' ')[0] : ''}`,
             over: Math.round(
               Math.max(t.right - r.right, r.left - t.left, t.bottom - r.bottom, r.top - t.top),
@@ -165,6 +169,14 @@ export const findClipped = () => {
         el.scrollHeight > el.clientHeight + 1
       )
         cut = { by: 'line-clamp', over: el.scrollHeight - el.clientHeight };
+      // L06 lets a text be shortened with an ellipsis when it stays whole for assistive technology and in its title:
+      // an element that shortens itself, and says all of its text in `title`, is not reported (D206).
+      if (
+        cut &&
+        (cut.self || cut.by === 'ellipsis' || cut.by === 'line-clamp') &&
+        (el.getAttribute('title') ?? '').trim() === node.textContent.trim()
+      )
+        cut = null;
       if (cut)
         out.push({
           text: node.textContent.trim().slice(0, 40),
