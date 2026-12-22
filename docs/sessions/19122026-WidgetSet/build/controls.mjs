@@ -23,6 +23,7 @@ import { buildControls, controlsPage } from './controlsPage.mjs';
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs [--engines chromium,firefox,webkit]
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target stage   (the stage of US1.4)
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target set     (the segments of `price-toggle`, US2.3)
+ *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target ask     (the controls of section 02, US2.4)
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --serve   (only serves the page, for the screen reader pass)
  *
  * Run from the repository root, on Node 22. The record goes to `measure/controls.json`.
@@ -841,12 +842,202 @@ const segments = async () => {
   }
 };
 
+/**
+ * The controls of the four widgets of section 02 (US2.4, `--target ask`) at 240, 260 and 360 pixels, in each engine:
+ * the two radio groups of `slot-picker` (44 by 44 pixels, one Tab stop each, the keys choose and send `pick`); the
+ * field of `waitlist-card` (44 pixels, refuses a bad address with `aria-invalid`, sends `join` on Enter); the buttons
+ * of `poll-card` (44 pixels, a press votes once and turns them into a list); and the switches of `consent-card` (the
+ * row is the target, the locked one can be focused and does not turn, Space turns the others, the action sends `save`).
+ */
+const ask = async () => {
+  const { buildSession, sessionPage } = await import('./lib.mjs');
+  const tags = ['slot-picker', 'waitlist-card', 'poll-card', 'consent-card'];
+  const attributes = {
+    'slot-picker': {
+      zone: 'UTC',
+      slots: JSON.stringify([
+        { day: 'Mon 12', times: ['09:30', '11:00'] },
+        { day: 'Tue 13', times: ['14:00', '15:00'] },
+      ]),
+    },
+    'waitlist-card': {},
+    'poll-card': { options: JSON.stringify(['Cats', 'Dogs']), votes: '[3,1]' },
+    'consent-card': {},
+  };
+  const local = await serveBuilt(
+    await buildSession(tags),
+    [240, 260, 360].flatMap((w) =>
+      tags.map((tag) => ({
+        path: `/ask-${tag}-${w}.html`,
+        html: sessionPage([{ tag, attributes: attributes[tag] }], { width: w }),
+      })),
+    ),
+  );
+  try {
+    const engines = await eachEngine(async (name, browser) => {
+      const problems = [];
+      // WebKit on macOS skips a button in the Tab order unless the system asks for it; Alt+Tab visits all.
+      const tab = name === 'webkit' ? 'Alt+Tab' : 'Tab';
+      for (const w of [240, 260, 360]) {
+        for (const tag of tags) {
+          const context = await browser.newContext({ viewport: { width: w + 80, height: 800 } });
+          const page = await context.newPage();
+          await page.goto(`${local.origin}${base}/ask-${tag}-${w}.html`);
+          await page.waitForFunction((t) => document.querySelector(t)?.shadowRoot, tag);
+          await page.evaluate(() => document.fonts.ready);
+          await page.evaluate((t) => {
+            window.__events = [];
+            const host = document.querySelector(t);
+            ['pick', 'join', 'vote', 'save'].forEach((type) =>
+              host.addEventListener(type, (e) => window.__events.push({ type, ...e.detail })),
+            );
+          }, tag);
+          const sizes = (selector) =>
+            page.evaluate(
+              ([t, q]) =>
+                [...document.querySelector(t).shadowRoot.querySelectorAll(q)].map((el) => {
+                  const b = el.getBoundingClientRect();
+                  return { w: Math.round(b.width * 10) / 10, h: Math.round(b.height * 10) / 10 };
+                }),
+              [tag, selector],
+            );
+          const events = () => page.evaluate(() => window.__events);
+          const small = async (selector, label) =>
+            (await sizes(selector)).forEach((b, i) => {
+              if (b.w < 43.5 || b.h < 43.5)
+                problems.push(`${w}px ${tag} ${label} ${i}: ${b.w} by ${b.h}`);
+            });
+          const read = (selector, attribute) =>
+            page.evaluate(
+              ([t, q, a]) =>
+                [...document.querySelector(t).shadowRoot.querySelectorAll(q)].map((el) =>
+                  a === 'text' ? el.textContent : el.getAttribute(a),
+                ),
+              [tag, selector, attribute],
+            );
+          const here = (selector) =>
+            page.evaluate(
+              ([t, q]) => {
+                const root = document.querySelector(t).shadowRoot;
+                return root.activeElement === root.querySelector(q);
+              },
+              [tag, selector],
+            );
+          if (tag === 'slot-picker') {
+            await small('[role="radio"]', 'radio');
+            const tabs = await read('.days [role="radio"]', 'tabindex');
+            if (tabs.filter((t) => t === '0').length !== 1)
+              problems.push(`${w}px: days are not one Tab stop`);
+            await page.keyboard.press(tab);
+            if (!(await here('.days [role="radio"]')))
+              problems.push(`${w}px: Tab did not reach the days`);
+            await page.keyboard.press('ArrowRight');
+            const days = await read('.days [role="radio"]', 'aria-checked');
+            if (days[1] !== 'true') problems.push(`${w}px: ArrowRight did not choose the next day`);
+            const caption = (await read('.caption', 'text'))[0];
+            if (!/Tue 13, 14:00 UTC/.test(caption))
+              problems.push(`${w}px: caption is "${caption}"`);
+            await page.keyboard.press(tab);
+            await page.keyboard.press('End');
+            const times = await read('.times [role="radio"]', 'aria-checked');
+            if (times[1] !== 'true') problems.push(`${w}px: End did not choose the last time`);
+            const sent = await events();
+            if (sent.length !== 2 || sent[1].time !== '15:00' || sent[1].day !== 'Tue 13')
+              problems.push(`${w}px: pick sent ${JSON.stringify(sent)}`);
+          }
+          if (tag === 'waitlist-card') {
+            await small('input', 'field');
+            await small('.cta .c-btn', 'action');
+            await page.keyboard.press(tab);
+            if (!(await here('input'))) problems.push(`${w}px: Tab did not reach the field`);
+            await page.keyboard.type('ada@');
+            await page.keyboard.press('Enter');
+            if ((await read('input', 'aria-invalid'))[0] !== 'true')
+              problems.push(`${w}px: a bad address is not marked`);
+            const error = (await read('.c-error', 'text'))[0];
+            if (!error) problems.push(`${w}px: no reason is given`);
+            await page.keyboard.type('example.com');
+            await page.keyboard.press('Enter');
+            const sent = await events();
+            if (sent.length !== 1 || sent[0].email !== 'ada@example.com')
+              problems.push(`${w}px: join sent ${JSON.stringify(sent)}`);
+          }
+          if (tag === 'poll-card') {
+            await small('button.opt', 'option');
+            await page.keyboard.press(tab);
+            if (!(await here('button.opt'))) problems.push(`${w}px: Tab did not reach the options`);
+            await page.keyboard.press('Space');
+            const sent = await events();
+            if (sent.length !== 1 || sent[0].index !== 0)
+              problems.push(`${w}px: vote sent ${JSON.stringify(sent)}`);
+            if ((await sizes('button.opt')).length)
+              problems.push(`${w}px: the options stay after the vote`);
+            if (!(await here('.results')))
+              problems.push(`${w}px: the focus did not go to the result`);
+            if ((await read('li.opt', 'class')).filter((c) => c.includes('mine')).length !== 1)
+              problems.push(`${w}px: the vote is not marked once`);
+          }
+          if (tag === 'consent-card') {
+            await small('[role="switch"]', 'switch');
+            await small('.cta .c-btn', 'action');
+            await page.keyboard.press(tab);
+            if (!(await here('[role="switch"]')))
+              problems.push(`${w}px: Tab did not reach the locked switch`);
+            await page.keyboard.press('Space');
+            if ((await read('[role="switch"]', 'aria-checked'))[0] !== 'true')
+              problems.push(`${w}px: the locked switch turned`);
+            await page.keyboard.press(tab);
+            await page.keyboard.press('Space');
+            const on = await read('[role="switch"]', 'aria-checked');
+            if (on[1] !== 'true') problems.push(`${w}px: Space did not turn the switch`);
+            await page.keyboard.press(tab);
+            await page.keyboard.press(tab);
+            await page.keyboard.press('Enter');
+            const sent = await events();
+            const choices = sent[0]?.choices;
+            if (
+              sent.length !== 1 ||
+              !choices ||
+              !choices.essential ||
+              !choices.analytics ||
+              choices.marketing
+            )
+              problems.push(`${w}px: save sent ${JSON.stringify(sent)}`);
+          }
+          await context.close();
+        }
+      }
+      return { problems };
+    }, only);
+    const problems = Object.entries(engines).flatMap(([e, r]) =>
+      r.problems.map((p) => `${e} / ${p}`),
+    );
+    const record = {
+      ...(await stamp('controls')),
+      status: 'measured',
+      story: 'US2.4',
+      engines,
+      problems,
+    };
+    console.log(`controls of section 02: ${problems.length} problems`);
+    problems.forEach((p) => console.log(`  ${p}`));
+    console.log(await writeRecord('controls-ask', record));
+    process.exitCode = problems.length ? 1 : 0;
+  } finally {
+    local.close();
+  }
+};
+
 if (options.target === 'stage') {
   await stage();
   process.exit();
 }
 if (options.target === 'set') {
   await segments();
+  process.exit();
+}
+if (options.target === 'ask') {
+  await ask();
   process.exit();
 }
 

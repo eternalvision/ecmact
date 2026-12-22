@@ -82,6 +82,10 @@ const stage = await serveBuilt(
     'local-price': '#C73E28',
     'team-clock': '#16205A',
     'price-toggle': '#F2EFE6',
+    'slot-picker': '#1C1C1C',
+    'waitlist-card': '#FFE600',
+    'poll-card': '#DDE5CF',
+    'consent-card': '#D9B98B',
   }),
   [{ path: '/stage.html', html: deckPage() }],
 );

@@ -22,6 +22,10 @@ const grounds = {
   'local-price': '#C73E28',
   'team-clock': '#16205A',
   'price-toggle': '#F2EFE6',
+  'slot-picker': '#1C1C1C',
+  'waitlist-card': '#FFE600',
+  'poll-card': '#DDE5CF',
+  'consent-card': '#D9B98B',
 };
 
 const local = await serveBuilt(await buildDeckSet(builtSetTags, setAttributes, grounds), [
@@ -202,7 +206,7 @@ try {
     const tab = name === 'webkit' ? 'Alt+Tab' : 'Tab';
     await page.locator('.deck-chip').focus();
     let reached = 0;
-    for (let i = 0; i < 60; i++) {
+    for (let i = 0; i < 150; i++) {
       await page.keyboard.press(tab);
       const inside = await page.evaluate(() => {
         let el = document.activeElement;
