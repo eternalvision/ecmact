@@ -75,6 +75,8 @@ export interface EditorHandle {
   setCode: (code: string) => void;
   /** Puts the focus into the editor. */
   focus: () => void;
+  /** Calls a function after every change the user makes to the code; `setCode` is not one. */
+  onChange: (listener: () => void) => void;
 }
 
 /**
@@ -249,9 +251,13 @@ export const createEditor = async (options: EditorOptions): Promise<EditorHandle
   });
   void probe(probeTimeout);
   let later: ReturnType<typeof setTimeout> | undefined;
-  model.onDidChangeContent(() => {
+  const changed: (() => void)[] = [];
+  model.onDidChangeContent((event) => {
     clearTimeout(later);
     later = setTimeout(() => void probe(probeTimeout), probeDelay);
+    // `setCode` is a flush: code the shell puts in (a link, a draft, an example) never runs by itself (Q10, PG13)
+    if (event.isFlush) return;
+    for (const listener of changed) listener();
   });
 
   return {
@@ -268,6 +274,14 @@ export const createEditor = async (options: EditorOptions): Promise<EditorHandle
     /** Puts the focus into the editor. */
     focus: () => {
       editor.focus();
+    },
+    /**
+     * Registers a function for the changes of the code.
+     *
+     * @param listener - The function.
+     */
+    onChange: (listener) => {
+      changed.push(listener);
     },
   };
 };
