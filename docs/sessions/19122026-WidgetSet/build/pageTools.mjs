@@ -189,3 +189,49 @@ export const findClipped = () => {
   walk(document.body);
   return out;
 };
+
+/**
+ * Lists the cards whose parts overlap: the label, the elements of the body and the caption of a card must not cover one
+ * another (L04, L06). A part with no drawn box, or a visually hidden one, is skipped.
+ */
+export const findOverlaps = () => {
+  const out = [];
+  const drawn = (el) => {
+    const r = el.getBoundingClientRect();
+    const cs = getComputedStyle(el);
+    return r.width > 2 && r.height > 2 && cs.display !== 'none' && cs.visibility !== 'hidden'
+      ? r
+      : null;
+  };
+  const walk = (root) => {
+    for (const el of root.querySelectorAll('*')) {
+      if (el.shadowRoot) {
+        const inner = el.shadowRoot;
+        const parts = [
+          ...inner.querySelectorAll('.label, .caption'),
+          ...inner.querySelectorAll('.body > *'),
+        ]
+          .map((part) => [part, drawn(part)])
+          .filter(([, rect]) => rect);
+        for (let i = 0; i < parts.length; i += 1)
+          for (let j = i + 1; j < parts.length; j += 1) {
+            const [a, ra] = parts[i];
+            const [b, rb] = parts[j];
+            if (a.contains(b) || b.contains(a)) continue;
+            const x = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
+            const y = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+            if (x > 1 && y > 1)
+              out.push({
+                by: 'overlap',
+                self: false,
+                over: Math.round(y),
+                text: `${el.localName}: ${a.className} over ${b.className}`,
+              });
+          }
+        walk(inner);
+      }
+    }
+  };
+  walk(document);
+  return out;
+};

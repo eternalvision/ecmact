@@ -1,17 +1,27 @@
 import { mkdir } from 'node:fs/promises';
-import { base, buildSession, eachEngine, serveBuilt, session, sessionPage } from './lib.mjs';
+import {
+  base,
+  buildSession,
+  eachEngine,
+  installFixtures,
+  serveBuilt,
+  session,
+  sessionPage,
+} from './lib.mjs';
 import { buildDeckSet, deckPage } from './deckPage.mjs';
 import { builtSetTags, setAttributes } from './lists.mjs';
 
 /*
  * Captures of the widgets of the new set for the owner (V07): each widget at 240, 260 and 360 pixels on a plain page,
- * with the sample, and on the stage at 1440 by 900 in Chromium. They go to `captures/us2.1/`.
+ * with the sample, and on the stage at 1440 by 900 in Chromium. They go to `captures/us2.2/`.
  *
  *   node docs/sessions/19122026-WidgetSet/build/captureSet.mjs
  */
-const folder = `${session}/captures/us2.1`;
+const folder = `${session}/captures/us2.2`;
 await mkdir(folder, { recursive: true });
 const widths = [240, 260, 360];
+// only the widgets of the story at hand are captured again; the pictures of the earlier stories stay where they are.
+const captured = builtSetTags.filter((tag) => ['repo-pulse', 'local-price'].includes(tag));
 const built = await buildSession(builtSetTags);
 const local = await serveBuilt(
   built,
@@ -38,13 +48,14 @@ try {
         viewport: { width: 420, height: 900 },
         deviceScaleFactor: 2,
       });
+      await installFixtures(context);
       const page = await context.newPage();
       for (const w of widths) {
         await page.goto(`${local.origin}${base}/w${w}.html`);
         await page.evaluate(() => document.fonts.ready);
         await page.waitForTimeout(800);
         for (const place of ['start', 'middle', 'end']) {
-          for (const tag of builtSetTags) {
+          for (const tag of captured) {
             await page.evaluate((p) => {
               const room = document.documentElement.scrollHeight - innerHeight;
               window.scrollTo(0, p === 'start' ? 0 : p === 'end' ? room : room / 2);
@@ -67,15 +78,17 @@ const stage = await serveBuilt(
   await buildDeckSet(builtSetTags, setAttributes, {
     'uptime-bar': '#05080A',
     'read-meter': '#DDE5CF',
+    'repo-pulse': '#FFFFFF',
+    'local-price': '#C73E28',
   }),
   [{ path: '/stage.html', html: deckPage() }],
 );
 try {
   await eachEngine(
     async (name, browser) => {
-      const page = await (
-        await browser.newContext({ viewport: { width: 1440, height: 900 } })
-      ).newPage();
+      const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      await installFixtures(context);
+      const page = await context.newPage();
       await page.route('**/fixtures/status.json', (r) => r.fulfill({ status: 503, body: 'no' }));
       await page.goto(`${stage.origin}${base}/stage.html`);
       await page.evaluate(() => document.fonts.ready);
