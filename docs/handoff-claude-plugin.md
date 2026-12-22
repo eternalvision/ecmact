@@ -1,10 +1,10 @@
-# Handoff: the Claude Code plugin, US4 done (2026-12-21)
+# Handoff: the Claude Code plugin, US7 done (2026-12-22)
 
-State: F4 of #283 is running. US0 (#293, PR #315), US1 (#294, PR #319) and US3 (#295, PR #322) are done. US4 (eternalvision/ecmact-claude#1, PR #6, #7, #8 and #10 there) is done: the marketplace and the plugin `ecmact` 0.1.0 with a small skill, the copy of `llm/` pinned at `5d4ea27`, the sync and check scripts, CI. Its criteria are verified; `/ecmact:review` of AC-01 comes with US6. AC-07: the CI of a sync pull request waits for "Approve workflows to run" (C1, a third way beside the two of the plan), enforced only once the ruleset below exists. Written on Sonnet 5.5, reviewed by `sdd-reviewer` (Opus 5.5) twice, findings fixed; three minor fixes of the second review were not reviewed again. Its decisions C1 to C5 are in `docs/decisions.md` of the plugin repository.
+State: F4 of #283 is running. US0 (#293, PR #315), US1 (#294, PR #319), US3 (#295, PR #322), US4 (eternalvision/ecmact-claude#1) and US7 (ecmact-claude#2, PR 11 there) are done. The plugin `ecmact` is 0.2.0: the skill with the copy of `llm/` pinned at `5d4ea27`, and a stdio server with `search_docs`, `get_api` and `list_examples` as a committed bundle (`plugins/ecmact/mcp/server.mjs`, 960 kB, start 78 ms on CI). US7 criteria AC-01 to AC-09 are verified by tests of the plugin repository; its record is `docs/records/server-2026-12-22.md` there, and D202 here says where it differs from the plan. Written on Sonnet 5.5; reviewed by `sdd-reviewer` (Opus 5.6) once, five Important findings fixed; the fixes were not reviewed again. Not verified: a Claude Code session that starts the server from the installed plugin.
 
 The probe (PL16): a plugin server gets `CLAUDE_PROJECT_DIR`, the same folder as the first MCP root and its working directory. It is the folder the session started in, not the git root.
 
-Next: US7 (ecmact-claude#2, the MCP server). US2 (#296) may be built but merges only after #285 is deployed (PL26); US8 (#297) waits for #285 (US4 AC-01 is recorded). The keys are in section 7 of the plan `docs/plans/2026-12-20-claude-plugin-plan.md`.
+Next: US5 (ecmact-claude#3, the skill `ecmact`, which names the three tools), US6 (#4), US9 (#5). US2 (#296) may be built but merges only after #285 is deployed (PL26); US8 (#297) waits for #285. The keys are in section 7 of the plan `docs/plans/2026-12-20-claude-plugin-plan.md`.
 
 From now on: a change of `src`, `content/`, `demos/` or of the `version` or `description` of the root `package.json` needs `npm run build && npm run llm` (`AGENTS.md`). This also holds for the sessions of #240, #285 and #288.
 
@@ -17,4 +17,4 @@ Risks: no published version carries `llm/` until the owner releases one (after i
 Decisions (do not reopen): D162 to D169 (spec), D181 (plan), D197 (US1), PL1 to PL27.
 
 Prompt for the new session:
-We continue ECMact. Read docs/handoff-claude-plugin.md and the plan docs/plans/2026-12-20-claude-plugin-plan.md. I work on US7 of #283.
+We continue ECMact. Read docs/handoff-claude-plugin.md and the plan docs/plans/2026-12-20-claude-plugin-plan.md. I work on US5 of #283.

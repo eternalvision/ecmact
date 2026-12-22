@@ -741,3 +741,15 @@ Set aside: the fallback of Q21 now (mount on approach), which does not shorten a
 The owner's answer, relayed by the coordinating session, in his words "Принять". In a window lower than the least stage the limit of the pan (J02, 160 px) does not let a card of the left column out from under the hero panel, so its focused control lies under that panel although J06 asks otherwise. The grip and "Tidy up" still take a card out, and the list holds every card.
 
 Set aside: a focus pan past the limit (changes J02 and J15); no hero panel in such a window.
+
+## D202 (2026-12-22) US7 is built; where it differs from the plan
+
+The MCP server lives in `eternalvision/ecmact-claude` (PR 11, issue 2); its records and its decisions S1 to S6 are in that repository, `docs/decisions.md`. It differs from the plan in five places, none of which touches the library or the 3.x API:
+
+- The scan of the bundle (AC-07) allows five node modules (`fs`, `path`, `url`, `process`, `crypto`) instead of blocking a list, and also reports `createRequire`, `require`, `WebSocket` and `fetch` through `globalThis`: the first form, a block list, missed what the bundler emits for a CommonJS dependency.
+- A reference in the project answers only when its manifest version equals the installed version. PL18 names the checks of its files; the review of US7 added this one and bounds on the number of files (64) and their sum (4 MiB).
+- `search_docs` ranks sections up to the next heading of any level, not "the same or a higher level" (S3).
+- Answers carry `notes`, and an example carries `guide`, beside the shape of 7.3 (S1). `list_examples` names the local `examples.md` in a note (PL21).
+- The plugin is 0.2.0 (S4). The first announced version stays the owner's word (PL24).
+
+The server pulls no HTTP transport into the bundle: its stdio path imports `fs`, `path`, `url`, `process` and `crypto` only. Not verified: a Claude Code session that starts the server from the installed plugin.
