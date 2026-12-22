@@ -111,7 +111,11 @@ describe('the examples of the gallery (X01 to X04, AC-11, AC-12, AC-24, AC-25, A
     const english = await openShell(browser, '/?lang=en');
     const select = english.page.locator('[data-slot="examples"] select');
 
-    expect(await select.locator('optgroup').evaluateAll((all) => all.map((g) => g.label))).toEqual([
+    expect(
+      await select
+        .locator('optgroup')
+        .evaluateAll((all) => all.map((g) => (g as HTMLOptGroupElement).label)),
+    ).toEqual([
       'Start',
       'State and signals',
       'Interface',

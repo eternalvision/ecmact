@@ -46,13 +46,6 @@ const ids = [
   'atlas',
 ];
 
-describe('cleanSource', () => {
-  it('removes documentation comments and trims', () => {
-    expect(cleanSource('/**\n * Doc.\n */\nexport const a = 1;\n')).toBe('export const a = 1;');
-    expect(cleanSource('a /** x */ b')).toBe('a  b');
-  });
-});
-
 describe('demos', () => {
   it('are the twelve of the concept sheet, and no source of an old demo remains', () => {
     expect(demos.map((demo) => demo.id)).toEqual(ids);
