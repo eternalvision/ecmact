@@ -43,7 +43,7 @@ export const collectText = () => {
       const hidden =
         cs.visibility === 'hidden' || cs.display === 'none' || r.width <= 2 || r.height <= 2;
       const control = el.matches(
-        'button, a[href], input, select, textarea, [role="button"], [role="switch"], [role="tab"], [role="slider"], [role="radio"], [role="checkbox"]',
+        'button, a[href], input, select, textarea, [role="button"], [role="switch"], [role="tab"], [role="slider"], [role="radio"], [role="checkbox"], .c-code > span',
       );
       const bw = parseFloat(cs.borderTopWidth) || 0;
       const border = bw > 0 && cs.borderTopStyle !== 'none' ? rgba(cs.borderTopColor) : null;
