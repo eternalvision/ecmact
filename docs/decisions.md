@@ -741,3 +741,21 @@ Set aside: the fallback of Q21 now (mount on approach), which does not shorten a
 The owner's answer, relayed by the coordinating session, in his words "Принять". In a window lower than the least stage the limit of the pan (J02, 160 px) does not let a card of the left column out from under the hero panel, so its focused control lies under that panel although J06 asks otherwise. The grip and "Tidy up" still take a card out, and the list holds every card.
 
 Set aside: a focus pan past the limit (changes J02 and J15); no hero panel in such a window.
+
+## D202 (2026-12-22) Sample and template data stand in a record called `sampleData`, which the word scan skips
+
+Decided in US2.1, as D192 asked. A widget that shows invented facts (D138) or a template keeps them in one `const sampleData` of its own source, an object or an array literal. The scan of the words (`tests/wordScan.ts`) does not read that record, so a sample title, a sample name or a sample number in it is not a word "written outside the record"; every other literal of the source is still read. `uptime-bar` uses it for the places of its two sample incidents. The sample must still say "sample" in visible words (PL19), and that word is the widget's, in `wordDefaults`, or the shared `sample-text` (D203). A test plants the record and a literal beside it. The scan remains a syntax scan: what reaches the screen from `sampleData` is read by the review and on the capture of the widget.
+
+Set aside: a second file of sample data (the widget stops being one file, S02); a marker comment above a literal (it hides a word without a record); an exemption by the name of the key (`title`, `name` are the keys that carry words).
+
+## D203 (2026-12-22) A widget that may not import `net.ts` gets the three shared words from `hostData.ts`
+
+Decided in US2.1, as D192 asked. `hostData.ts` already imports `net.ts` and is on the list of its importers, so it exports `sharedWordAttributes` (`sampleText`, `unavailableText` and `retryLabel`, each empty) and `sharedWords(props)`, which says the text that the host page set or else the word of `netWords()` in the language of the page. A widget spreads the attributes into its own and calls `sharedWords`; it never imports `net.ts` and the list of importers does not grow. The three attributes are in the `attributes` of the row with the default empty, not in its `words`: their default is the language of the page and not an English literal, so it has no place in `wordDefaults`. A test of the widget sets each and removes it (S08).
+
+Set aside: moving `netWords` out of `net.ts` (it is tested and used by the first set, and moving it changes nothing a widget can see); importing `net.ts` in every widget that shows a state (N01 grows with every story).
+
+## D204 (2026-12-22) Where US2.1 adds to the specification
+
+Words added to `uptime-bar`, which section 7.2 does not list: `top-label` and `label` are in the record of words because the scan reads a `label` key and "API" is visible; `chart-name` (†) is the text that tells assistive technology the uptime and the incidents (A03) and has the placeholders `{uptime}`, `{n}` (days) and `{incidents}`. The window of days ends today in UTC, and a day the data does not name is `unknown`; a bar that holds an unknown day shows `unknown` unless a day of it is worse (degraded, down), so no good is claimed for a group that is partly unknown. An unknown day today gives the headline "–". An incident has a shape: a lower bar (66 and 33 percent); an unknown day is a dashed outline. A retry is offered for an address, not for an inline text that cannot be read (the same text would fail again). `read-meter` sends `done` with no detail when the share reaches 1 and its text has words, once for each time it is reached; it announces only that end politely, because the minutes change with every scroll. `card.ts` gives the label a padding at the grip corner and `overflow-wrap`, so a long label does not reach the top right 44 by 44 pixels.
+
+Set aside: a retry for an unusable inline text; announcing the minutes at every scroll.
