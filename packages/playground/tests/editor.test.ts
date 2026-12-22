@@ -275,6 +275,16 @@ describe('createEditor', () => {
     });
   });
 
+  it('tells a listener of every change of the code', async () => {
+    const handle = await createEditor(options());
+    const listener = vi.fn();
+    handle.onChange(listener);
+
+    for (const changed of mocks.contentListeners) changed();
+
+    expect(listener).toHaveBeenCalledOnce();
+  });
+
   it('follows the colour scheme (E04)', async () => {
     dark = true;
 

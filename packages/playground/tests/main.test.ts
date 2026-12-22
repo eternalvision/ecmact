@@ -1,7 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const createEditor = vi.hoisted(() => vi.fn(() => Promise.resolve({})));
+const createEditor = vi.hoisted(() => vi.fn(() => Promise.resolve({ getCode: () => '' })));
+const setupRun = vi.hoisted(() => vi.fn());
 vi.mock('@play/editor', () => ({ createEditor }));
+vi.mock('@play/run', () => ({ setupRun }));
 vi.mock('@play/shell.css', () => ({}));
 
 beforeEach(() => {
@@ -34,6 +36,9 @@ describe('start', () => {
     expect(document.body.dataset.ready).toBe('true');
     expect(document.body.textContent).toContain('ecmact 3.1.2 · abc1234');
     expect(document.querySelector('a')?.getAttribute('href')).toBe('https://docs.test/');
+    expect(setupRun).toHaveBeenCalledWith(
+      expect.objectContaining({ doc: document, editor: { getCode: expect.any(Function) } }),
+    );
     expect(createEditor).toHaveBeenCalledWith(
       expect.objectContaining({
         typesUrl: '/runtime/x/types.json',

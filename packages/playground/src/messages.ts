@@ -93,7 +93,8 @@ const errorsEn = (count: number): string => `${count} ${count === 1 ? 'error' : 
  * @param count - The number.
  * @returns The text.
  */
-const messageCountEn = (count: number): string => `${count} ${count === 1 ? 'message' : 'messages'}`;
+const messageCountEn = (count: number): string =>
+  `${count} ${count === 1 ? 'message' : 'messages'}`;
 
 /**
  * Writes the count of the messages of a run in Russian with its plural.

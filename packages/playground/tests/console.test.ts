@@ -34,7 +34,9 @@ describe('createConsole (P05)', () => {
     view.add('error', 'Error: x', 3);
 
     expect(lines()).toEqual(['{"a":1}', 'Error: x (line 3)']);
-    expect([...host.querySelectorAll('.lines li')].map((line) => line.getAttribute('data-level'))).toEqual(['log', 'error']);
+    expect(
+      [...host.querySelectorAll('.lines li')].map((line) => line.getAttribute('data-level')),
+    ).toEqual(['log', 'error']);
     expect(host.querySelector('.count')?.textContent).toBe('2 messages');
   });
 

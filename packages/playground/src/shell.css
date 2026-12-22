@@ -98,8 +98,30 @@ body {
   font-size: 0.85rem;
 }
 .preview {
+  position: relative;
   flex: 3;
   min-height: 0;
+}
+.preview:has(iframe) .empty {
+  display: none;
+}
+.preview[data-stale='true'] iframe {
+  opacity: 0.4;
+}
+.run-error {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--warn);
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.run-error[hidden] {
+  display: none;
 }
 .preview iframe {
   width: 100%;
@@ -116,6 +138,47 @@ body {
   min-height: 0;
   overflow: auto;
   border-top: 1px solid var(--line);
+}
+.console-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.2rem 0.75rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+}
+.lines li {
+  padding: 0.1rem 0.75rem;
+  border-top: 1px solid var(--line);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lines li[data-level='warn'] {
+  background: var(--warn);
+}
+.lines li[data-level='error'] {
+  color: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  .lines li[data-level='error'] {
+    color: #f2938c;
+  }
+}
+.lines li.more,
+.lines .at {
+  color: var(--muted);
+}
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 @media (max-width: 720px) {
   .menu {

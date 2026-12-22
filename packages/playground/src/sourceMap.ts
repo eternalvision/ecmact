@@ -45,7 +45,8 @@ const decodeSegment = (segment: string): number[] => {
  * @returns The map, or `undefined` when the emit has none or it cannot be read.
  */
 export const readSourceMap = (js: string): SourceMap | undefined => {
-  const found = /\/\/# sourceMappingURL=data:application\/json;(?:charset=utf-8;)?base64,(\S+)\s*$/.exec(js);
+  const found =
+    /\/\/# sourceMappingURL=data:application\/json;(?:charset=utf-8;)?base64,(\S+)\s*$/.exec(js);
   if (!found) return undefined;
   let mappings: unknown;
   try {
