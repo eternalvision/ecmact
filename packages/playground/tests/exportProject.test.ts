@@ -1,11 +1,6 @@
 import sdk from '@stackblitz/sdk';
 import { describe, expect, it, vi } from 'vitest';
-import {
-  defaultTitle,
-  exportCode,
-  copyCode,
-  projectOf,
-} from '@play/exportProject';
+import { defaultTitle, exportCode, copyCode, projectOf } from '@play/exportProject';
 
 describe('projectOf (X05, AC-27)', () => {
   const project = projectOf("console.log('hi');\n", 'Gels', '3.1.2');

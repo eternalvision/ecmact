@@ -1,5 +1,4 @@
-import sdk from '@stackblitz/sdk';
-import type { OpenOptions, Project } from '@stackblitz/sdk';
+import sdk, { type OpenOptions, type Project } from '@stackblitz/sdk';
 
 /** The title of a project exported from code that no example names (X05). */
 export const defaultTitle = 'ECMact playground';
@@ -7,7 +6,12 @@ export const defaultTitle = 'ECMact playground';
 /** The signature of `openProject` of the SDK, so that a test can pass a spy. */
 export type OpenProject = (project: Project, options?: OpenOptions) => void;
 
-/** `openProject` of the SDK: it submits a hidden form with `target="_blank"` and opens no frame (AC-29). */
+/**
+ * `openProject` of the SDK: it submits a hidden form with `target="_blank"` and opens no frame (AC-29).
+ *
+ * @param project - The project.
+ * @param options - The options of the SDK.
+ */
 export const openProject: OpenProject = (project, options) => {
   sdk.openProject(project, options);
 };
@@ -107,7 +111,10 @@ export const exportCode = (
  * @param code - The code.
  * @returns Whether the clipboard took it.
  */
-export const copyCode = async (clipboard: Clipboard | undefined, code: string): Promise<boolean> => {
+export const copyCode = async (
+  clipboard: Clipboard | undefined,
+  code: string,
+): Promise<boolean> => {
   try {
     await (clipboard as Clipboard).writeText(code);
     return true;

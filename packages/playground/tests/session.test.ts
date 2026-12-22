@@ -101,7 +101,14 @@ const open = async (path = '/', draft?: string) => {
       resets.push(listener);
     },
   };
-  await setupSession({ doc: document, shell: shell as never, editor, runner, data, version: '3.1.2' });
+  await setupSession({
+    doc: document,
+    shell: shell as never,
+    editor,
+    runner,
+    data,
+    version: '3.1.2',
+  });
   const select = shell.slots.examples.querySelector('select') as HTMLSelectElement;
   return {
     shell,
