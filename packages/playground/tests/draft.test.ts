@@ -26,9 +26,8 @@ describe('the draft (S06, D174)', () => {
     const refuse = (): never => {
       throw new DOMException('blocked', 'SecurityError');
     };
-    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(refuse);
-    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(refuse);
-    vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(refuse);
+    // a blocked storage throws when the page reads `localStorage` at all
+    vi.spyOn(window, 'localStorage', 'get').mockImplementation(refuse);
     const draft = createDraft(window);
 
     expect(draft.read()).toBeUndefined();

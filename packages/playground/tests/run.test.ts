@@ -358,6 +358,34 @@ describe('a syntax error, the worker and Reset (P06, P07, P09)', () => {
   });
 });
 
+describe('the hooks of the session (S06, PG11)', () => {
+  it('tells every listener the code at the start of each run, before it compiles', async () => {
+    setup();
+    const heard: string[] = [];
+    runner.onRun((now) => heard.push(now));
+    runner.onRun((now) => heard.push(`${now}!`));
+
+    await runner.run();
+
+    expect(heard).toEqual(['source', 'source!']);
+    expect(compile).toHaveBeenCalledOnce();
+  });
+
+  it('tells every listener after the Reset button removed the frame, and not for the reset of a test', async () => {
+    setup();
+    await runner.run();
+    const heard: (boolean | undefined)[] = [];
+    runner.onReset(() => heard.push(frame() === undefined));
+    runner.onReset(() => heard.push(true));
+
+    runner.reset();
+    expect(heard).toEqual([]);
+    (parts.shell.slots.reset.querySelector('button') as HTMLElement).click();
+
+    expect(heard).toEqual([true, true]);
+  });
+});
+
 describe('run as I type (Q3)', () => {
   it('is off by default and does not run a half-typed loop', () => {
     setup();

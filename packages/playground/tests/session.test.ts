@@ -1,0 +1,678 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { draftKey, draftPause } from '@play/draft';
+import { exampleCode, type ExamplesData } from '@play/examples';
+import type { Locale } from '@play/messages';
+import { setupSession } from '@play/session';
+import { shareLink } from '@play/address';
+import { encode, maxLinkLength } from '@play/share';
+
+const data: ExamplesData = {
+  groupTitles: {
+    start: { en: 'Start', ru: 'Начало' },
+    state: { en: 'State', ru: 'Состояние' },
+    interface: { en: 'Interface', ru: 'Интерфейс' },
+    requests: { en: 'Requests', ru: 'Запросы' },
+    lifecycle: { en: 'Lifecycle', ru: 'Жизненный цикл' },
+  },
+  examples: [
+    {
+      id: 'estimate',
+      group: 'start',
+      answers: [],
+      title: { en: 'Estimate', ru: 'Оценка' },
+      source: 'estimate()',
+    },
+    {
+      id: 'exposure',
+      group: 'state',
+      answers: ['counter'],
+      title: { en: 'Exposure', ru: 'Экспозиция' },
+      source: 'export const create = 1;',
+    },
+    {
+      id: 'gels',
+      group: 'interface',
+      answers: [],
+      title: { en: 'Gels', ru: 'Гели' },
+      source: 'gels',
+    },
+  ],
+};
+
+const estimate = exampleCode(data.examples[0]!);
+const exposure = exampleCode(data.examples[1]!);
+const gels = exampleCode(data.examples[2]!);
+
+/**
+ * Opens a session on fakes of the shell, the editor and the run.
+ *
+ * @param path - The address to open at.
+ * @param draft - A draft to start with.
+ * @returns The fakes and what a test reads.
+ */
+const open = async (path = '/', draft?: string) => {
+  window.history.replaceState({ n: 1 }, '', path);
+  window.localStorage.clear();
+  if (draft !== undefined) window.localStorage.setItem(draftKey, draft);
+  document.body.innerHTML =
+    '<span id="examples"></span><span id="share"></span><div id="bars"></div><div id="preview"><p class="empty">none</p></div>';
+  const listeners: ((locale: Locale) => void)[] = [];
+  let locale: Locale = 'en';
+  const shell = {
+    slots: {
+      examples: document.getElementById('examples') as HTMLElement,
+      share: document.getElementById('share') as HTMLElement,
+    },
+    bars: document.getElementById('bars') as HTMLElement,
+    previewHost: document.getElementById('preview') as HTMLElement,
+    hooks: { run: () => undefined, share: () => undefined },
+    showResult: vi.fn(),
+    locale: () => locale,
+    onLocale: (listener: (locale: Locale) => void) => {
+      listeners.push(listener);
+      listener(locale);
+    },
+  };
+  let code = '';
+  let changed: () => void = () => undefined;
+  const editor = {
+    getCode: () => code,
+    setCode: vi.fn((next: string) => {
+      code = next;
+    }),
+    focus: vi.fn(),
+    onChange: (listener: () => void) => {
+      changed = listener;
+    },
+  };
+  const runs: ((code: string) => void)[] = [];
+  const resets: (() => void)[] = [];
+  const runner = {
+    run: vi.fn(() => Promise.resolve()),
+    onRun: (listener: (code: string) => void) => {
+      runs.push(listener);
+    },
+    onReset: (listener: () => void) => {
+      resets.push(listener);
+    },
+  };
+  await setupSession({ doc: document, shell: shell as never, editor, runner, data });
+  const select = shell.slots.examples.querySelector('select') as HTMLSelectElement;
+  return {
+    shell,
+    editor,
+    runner,
+    select,
+    /** Types: the editor's code changes and its listener is called. */
+    type: (next: string) => {
+      code = next;
+      changed();
+    },
+    /** Starts a run the way `run.ts` does: the listeners hear the code of the editor. */
+    started: () => {
+      for (const listener of runs) listener(code);
+    },
+    /** Presses the Reset button the way `run.ts` does. */
+    pressReset: () => {
+      for (const listener of resets) listener();
+    },
+    code: () => code,
+    switchTo: (next: Locale) => {
+      locale = next;
+      for (const listener of listeners) listener(next);
+    },
+    bar: (kind: string) => document.querySelector<HTMLElement>(`#bars [data-kind="${kind}"]`),
+    prompt: () => document.querySelector<HTMLElement>('.link-prompt') as HTMLElement,
+    draft: () => window.localStorage.getItem(draftKey),
+  };
+};
+
+const pick = (select: HTMLSelectElement, id: string): void => {
+  select.value = id;
+  select.dispatchEvent(new Event('change'));
+};
+
+const click = (root: ParentNode, label: string): void => {
+  const found = [...root.querySelectorAll('button')].find((b) => b.textContent === label);
+  if (!found) throw new Error(`no button ${label}`);
+  found.click();
+};
+
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+});
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+  Reflect.deleteProperty(window.navigator, 'clipboard');
+});
+
+describe('what opens, in the order of S02 (AC-20, AC-21, AC-23)', () => {
+  it('opens the default example, estimate, and runs it, when the address names nothing and there is no draft', async () => {
+    const { editor, runner, select, prompt, code } = await open('/?lang=en');
+
+    expect(code()).toBe(estimate);
+    expect(editor.setCode).toHaveBeenCalledWith(estimate);
+    expect(runner.run).toHaveBeenCalledOnce();
+    expect(select.value).toBe('estimate');
+    expect(prompt().hidden).toBe(true);
+  });
+
+  it('opens ?example= and runs it, and an old id opens the demo that answers for it', async () => {
+    const first = await open('/?example=gels');
+    expect(first.code()).toBe(gels);
+    expect(first.runner.run).toHaveBeenCalledOnce();
+    expect(first.select.value).toBe('gels');
+    const second = await open('/?example=counter');
+    expect(second.code()).toBe(exposure);
+  });
+
+  it('opens a draft in place of the default, shows it and does not run it (Q10, PG13)', async () => {
+    const { code, runner, select, prompt, shell } = await open('/', 'let mine = 1;');
+
+    expect(code()).toBe('let mine = 1;');
+    expect(runner.run).not.toHaveBeenCalled();
+    expect(select.value).toBe('');
+    expect(prompt().hidden).toBe(false);
+    expect(prompt().querySelector('p')?.textContent).toBe(
+      'Your draft is open and has not run yet.',
+    );
+    click(prompt(), 'Run');
+    expect(shell.showResult).toHaveBeenCalledOnce();
+    expect(runner.run).toHaveBeenCalledOnce();
+  });
+
+  it('opens an empty draft as an empty editor, which is what the person left', async () => {
+    const { code, runner } = await open('/', '');
+
+    expect(code()).toBe('');
+    expect(runner.run).not.toHaveBeenCalled();
+  });
+
+  it('prefers ?example= to the draft, and tells an unknown one before it falls to the draft or the default', async () => {
+    const named = await open('/?example=gels', 'let mine = 1;');
+    expect(named.code()).toBe(gels);
+
+    const unknown = await open('/?example=nope', 'let mine = 1;');
+    expect(unknown.code()).toBe('let mine = 1;');
+    expect(document.querySelector('.notice')?.textContent).toBe('There is no example nope');
+    expect(unknown.runner.run).not.toHaveBeenCalled();
+
+    const none = await open('/?example=nope');
+    expect(none.code()).toBe(estimate);
+    expect(none.runner.run).toHaveBeenCalledOnce();
+  });
+
+  it('opens the code of a link, shows it and waits for the click (Q10, AC-20)', async () => {
+    const value = await encode('console.log("from a link");');
+    const { code, runner, select, prompt, shell, started } = await open(
+      `/?example=gels#code=${value}`,
+      'let mine = 1;',
+    );
+
+    expect(code()).toBe('console.log("from a link");');
+    expect(runner.run).not.toHaveBeenCalled();
+    expect(select.value).toBe('');
+    expect(prompt().hidden).toBe(false);
+    expect(prompt().querySelector('p')?.textContent).toBe(
+      'This code came from a link and has not run. Read it, then run it.',
+    );
+    expect(shell.showResult).not.toHaveBeenCalled();
+    click(prompt(), 'Run the code of this link');
+    expect(shell.showResult).toHaveBeenCalledOnce();
+    expect(runner.run).toHaveBeenCalledOnce();
+    // a run, however it started, takes the prompt away
+    started();
+    expect(prompt().hidden).toBe(true);
+  });
+
+  it('shows the prompt in the language in use', async () => {
+    const value = await encode('x');
+    const { prompt, switchTo } = await open(`/#code=${value}`);
+
+    switchTo('ru');
+
+    expect(prompt().querySelector('button')?.textContent).toBe('Запустить код этой ссылки');
+  });
+
+  it.each([
+    ['an unknown version', '#code=v2.abc'],
+    ['characters outside base64url', '#code=v1.@@@'],
+    ['an empty value', '#code='],
+  ])(
+    'opens the default example with a bar for %s, and leaves the address as it was (S05, AC-21)',
+    async (_name, hash) => {
+      const { code, runner, bar, switchTo } = await open(`/${hash}`, 'let mine = 1;');
+
+      expect(code()).toBe(estimate);
+      expect(runner.run).toHaveBeenCalledOnce();
+      expect(window.location.hash).toBe(hash);
+      expect(bar('unreadable')?.getAttribute('role')).toBe('alert');
+      expect(bar('unreadable')?.textContent).toContain('This link could not be read.');
+      switchTo('ru');
+      expect(bar('unreadable')?.textContent).toContain('Эту ссылку не удалось прочитать.');
+      click(bar('unreadable') as HTMLElement, 'Закрыть');
+      expect(bar('unreadable')).toBeNull();
+    },
+  );
+
+  it('opens the default example for a link that is cut in half', async () => {
+    const whole = await encode('const item = { name: "ECMact" };\n'.repeat(60));
+    const { code, bar } = await open(`/#code=${whole.slice(0, whole.length / 2)}`);
+
+    expect(code()).toBe(estimate);
+    expect(bar('unreadable')).not.toBeNull();
+  });
+});
+
+describe('the language switch', () => {
+  it('writes the bars that are still there and forgets the ones that were removed', async () => {
+    const { bar, switchTo, select, type } = await open('/#code=v2.abc');
+    type('my own code');
+    select.value = 'exposure';
+    select.dispatchEvent(new Event('change'));
+    expect(bar('replace')).not.toBeNull();
+    click(bar('unreadable') as HTMLElement, 'Close');
+
+    switchTo('ru');
+
+    expect(bar('unreadable')).toBeNull();
+    expect(bar('replace')?.textContent).toContain('Заменить ваш код');
+  });
+});
+
+describe('the draft and the address (S06, AC-23)', () => {
+  it('drops #code and ?example at the first edit and writes the draft 500 ms after the last key', async () => {
+    const { type, draft } = await open('/?lang=en&example=gels');
+
+    type('let a;');
+    expect(window.location.search).toBe('?lang=en');
+    vi.advanceTimersByTime(draftPause - 1);
+    type('let a; let b;');
+    vi.advanceTimersByTime(draftPause - 1);
+    expect(draft()).toBeNull();
+    vi.advanceTimersByTime(1);
+    expect(draft()).toBe('let a; let b;');
+  });
+
+  it('writes the draft before a run of code the person made, and not before a run of an example', async () => {
+    const { type, started, draft } = await open('/?example=gels', 'let mine = 1;');
+
+    // the run of the example itself must not wipe the draft the person had
+    started();
+    expect(draft()).toBe('let mine = 1;');
+    type('loop();');
+    started();
+    expect(draft()).toBe('loop();');
+    // a pending pause does not write a second time, over a newer value
+    vi.advanceTimersByTime(draftPause * 2);
+    expect(draft()).toBe('loop();');
+  });
+
+  it('does not run code on typing: the shell has no run hook for a draft or a link', async () => {
+    const { type, runner } = await open('/', 'let mine = 1;');
+
+    type('let mine = 2;');
+    vi.advanceTimersByTime(draftPause * 3);
+
+    expect(runner.run).not.toHaveBeenCalled();
+  });
+});
+
+describe('choosing an example (D213)', () => {
+  it('replaces the code of an untouched example at once, shows Result, drops the address and runs it', async () => {
+    const { select, code, runner, shell } = await open('/?lang=en&example=gels');
+    runner.run.mockClear();
+
+    pick(select, 'exposure');
+
+    expect(code()).toBe(exposure);
+    expect(window.location.search).toBe('?lang=en');
+    expect(shell.showResult).toHaveBeenCalledOnce();
+    expect(runner.run).toHaveBeenCalledOnce();
+    expect(select.value).toBe('exposure');
+    expect(document.querySelector('#bars [data-kind="replace"]')).toBeNull();
+  });
+
+  it('asks before it replaces code the person changed, and replaces on yes', async () => {
+    const { select, code, type, runner, bar, shell } = await open('/?example=gels');
+    runner.run.mockClear();
+    type('my own code');
+
+    pick(select, 'exposure');
+
+    expect(code()).toBe('my own code');
+    expect(runner.run).not.toHaveBeenCalled();
+    expect(bar('replace')?.getAttribute('role')).toBe('alert');
+    expect(bar('replace')?.textContent).toContain('Replace your code with the example "Exposure"?');
+    expect(document.activeElement).toBe(
+      [...(bar('replace') as HTMLElement).querySelectorAll('button')].find(
+        (b) => b.textContent === 'Keep my code',
+      ),
+    );
+    click(bar('replace') as HTMLElement, 'Replace');
+
+    expect(code()).toBe(exposure);
+    expect(runner.run).toHaveBeenCalledOnce();
+    expect(shell.showResult).toHaveBeenCalledOnce();
+    expect(bar('replace')).toBeNull();
+  });
+
+  it('keeps the code on no, and shows the example that is still open in the menu', async () => {
+    const { select, code, type, runner, bar } = await open('/?example=gels');
+    runner.run.mockClear();
+    type('my own code');
+
+    pick(select, 'exposure');
+    expect(select.value).toBe('exposure');
+    click(bar('replace') as HTMLElement, 'Keep my code');
+
+    expect(code()).toBe('my own code');
+    expect(runner.run).not.toHaveBeenCalled();
+    expect(select.value).toBe('gels');
+    expect(bar('replace')).toBeNull();
+  });
+
+  it('takes Escape as no, and ignores the other keys', async () => {
+    const { select, code, type, bar } = await open('/?example=gels');
+    type('my own code');
+    pick(select, 'exposure');
+
+    (bar('replace') as HTMLElement).dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'a', bubbles: true }),
+    );
+    expect(bar('replace')).not.toBeNull();
+    (bar('replace') as HTMLElement).dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+    );
+
+    expect(bar('replace')).toBeNull();
+    expect(code()).toBe('my own code');
+    expect(select.value).toBe('gels');
+  });
+
+  it('asks again for the next choice instead of stacking two questions, and answers in the language in use', async () => {
+    const { select, type, switchTo } = await open('/?example=gels');
+    type('my own code');
+
+    pick(select, 'exposure');
+    pick(select, 'estimate');
+
+    const bars = document.querySelectorAll('#bars [data-kind="replace"]');
+    expect(bars).toHaveLength(1);
+    expect(bars[0]?.textContent).toContain('"Estimate"');
+    switchTo('ru');
+    expect(bars[0]?.textContent).toContain('Заменить ваш код примером «Оценка»?');
+    expect(bars[0]?.textContent).toContain('Оставить мой код');
+  });
+
+  it('treats a link that was not edited as code it can have again, and a draft as the person own', async () => {
+    const value = await encode('from a link');
+    const link = await open(`/#code=${value}`);
+    pick(link.select, 'gels');
+    expect(link.code()).toBe(gels);
+
+    const draft = await open('/', 'let mine = 1;');
+    pick(draft.select, 'gels');
+    expect(draft.code()).toBe('let mine = 1;');
+    expect(draft.bar('replace')).not.toBeNull();
+  });
+
+  it('drops a question that is open when an untouched example is chosen', async () => {
+    const { select, type, bar, code } = await open('/?example=gels');
+    type('my own code');
+    pick(select, 'exposure');
+    expect(bar('replace')).not.toBeNull();
+    // the person undoes back to the example, so there is nothing to lose any more
+    type(gels);
+
+    pick(select, 'estimate');
+
+    expect(bar('replace')).toBeNull();
+    expect(code()).toBe(estimate);
+  });
+});
+
+describe('Reset asks (S04, PG11, AC-23)', () => {
+  it('asks, and on yes puts the current example back, clears the draft and the address, and does not run', async () => {
+    const { pressReset, bar, code, runner, editor, type, draft, select, prompt } =
+      await open('/?lang=en&example=gels');
+    type('my own code');
+    vi.advanceTimersByTime(draftPause);
+    expect(draft()).toBe('my own code');
+    runner.run.mockClear();
+
+    pressReset();
+
+    expect(bar('reset')?.textContent).toContain(
+      'Reset the code to the example "Gels" and clear the draft?',
+    );
+    expect(draft()).toBe('my own code');
+    expect(code()).toBe('my own code');
+    click(bar('reset') as HTMLElement, 'Reset');
+
+    expect(code()).toBe(gels);
+    expect(draft()).toBeNull();
+    expect(window.location.search).toBe('?lang=en');
+    expect(runner.run).not.toHaveBeenCalled();
+    expect(select.value).toBe('gels');
+    expect(prompt().hidden).toBe(true);
+    expect(editor.focus).toHaveBeenCalled();
+    expect(bar('reset')).toBeNull();
+    // a pause that was pending when Reset came must not write the old text back
+    vi.advanceTimersByTime(draftPause * 2);
+    expect(draft()).toBeNull();
+  });
+
+  it('keeps the code and the draft on no', async () => {
+    const { pressReset, bar, code, type, draft, editor } = await open('/?example=gels');
+    type('my own code');
+    vi.advanceTimersByTime(draftPause);
+
+    pressReset();
+    click(bar('reset') as HTMLElement, 'Keep my code');
+
+    expect(code()).toBe('my own code');
+    expect(draft()).toBe('my own code');
+    expect(editor.focus).toHaveBeenCalled();
+    expect(bar('reset')).toBeNull();
+  });
+
+  it('goes back to the default example when the code came from a link or a draft', async () => {
+    const value = await encode('from a link');
+    const link = await open(`/#code=${value}`);
+    link.pressReset();
+    expect(link.prompt().hidden).toBe(true);
+    expect(link.bar('reset')?.textContent).toContain('"Estimate"');
+    click(link.bar('reset') as HTMLElement, 'Reset');
+    expect(link.code()).toBe(estimate);
+    expect(link.select.value).toBe('estimate');
+
+    const draft = await open('/', 'let mine = 1;');
+    draft.pressReset();
+    click(draft.bar('reset') as HTMLElement, 'Reset');
+    expect(draft.code()).toBe(estimate);
+    expect(draft.draft()).toBeNull();
+  });
+
+  it('asks in Russian after a switch, and puts back the example that was chosen from the menu', async () => {
+    const { select, pressReset, bar, switchTo, code } = await open('/');
+    pick(select, 'exposure');
+
+    pressReset();
+    switchTo('ru');
+
+    expect(bar('reset')?.textContent).toContain(
+      'Вернуть код к примеру «Экспозиция» и стереть черновик?',
+    );
+    click(bar('reset') as HTMLElement, 'Сбросить');
+    expect(code()).toBe(exposure);
+  });
+
+  it('replaces one question with the next', async () => {
+    const { pressReset } = await open('/');
+
+    pressReset();
+    pressReset();
+
+    expect(document.querySelectorAll('#bars [data-kind="reset"]')).toHaveLength(1);
+  });
+});
+
+describe('Share (S01, S03, AC-20, AC-22)', () => {
+  /** @returns The clipboard of the test and its calls. */
+  const clipboard = (writeText: (text: string) => Promise<void>) => {
+    Object.defineProperty(window.navigator, 'clipboard', {
+      value: { writeText: vi.fn(writeText) },
+      configurable: true,
+    });
+    return window.navigator.clipboard.writeText as ReturnType<typeof vi.fn>;
+  };
+  it('puts the link in the address with replaceState, copies it, and says so', async () => {
+    const writeText = clipboard(() => Promise.resolve());
+    const { type, bar, shell } = await open('/?lang=en&example=gels');
+    type('console.log(1);');
+    const before = window.history.length;
+
+    shell.hooks.share();
+    await vi.waitFor(() => expect(bar('share')).not.toBeNull());
+
+    expect(window.location.search).toBe('?lang=en');
+    expect(window.location.hash).toMatch(/^#code=v1\./);
+    expect(window.history.length).toBe(before);
+    expect(writeText).toHaveBeenCalledExactlyOnceWith(window.location.href);
+    expect(bar('share')?.textContent).toContain(
+      'The link is in the address bar and on the clipboard.',
+    );
+    expect(bar('share')?.getAttribute('role')).toBe('status');
+  });
+
+  it('is the button of the toolbar too, and says it in Russian after a switch', async () => {
+    clipboard(() => Promise.resolve());
+    const { bar, shell, switchTo } = await open('/');
+    const button = shell.slots.share.querySelector('button') as HTMLButtonElement;
+
+    expect(button.textContent).toBe('Share');
+    button.click();
+    await vi.waitFor(() => expect(bar('share')).not.toBeNull());
+    switchTo('ru');
+    expect(button.textContent).toBe('Поделиться');
+    expect(bar('share')?.textContent).toContain('Ссылка в адресной строке и в буфере обмена.');
+  });
+
+  it('shows the link in a field to copy by hand when the clipboard refuses', async () => {
+    clipboard(() => Promise.reject(new DOMException('no', 'NotAllowedError')));
+    const { bar, shell, type, switchTo } = await open('/');
+    type('console.log(2);');
+
+    shell.hooks.share();
+    await vi.waitFor(() => expect(bar('share-field')).not.toBeNull());
+
+    const field = bar('share-field')?.querySelector('input') as HTMLInputElement;
+    expect(field.value).toBe(window.location.href);
+    expect(field.readOnly).toBe(true);
+    expect(field.getAttribute('aria-label')).toBe(
+      'The clipboard refused. Copy the link from here:',
+    );
+    expect(bar('share')).toBeNull();
+    switchTo('ru');
+    expect(field.getAttribute('aria-label')).toBe(
+      'Буфер обмена отказал. Скопируйте ссылку отсюда:',
+    );
+  });
+
+  it('shows the field when the browser has no clipboard at all', async () => {
+    const { bar, shell } = await open('/');
+    Object.defineProperty(window.navigator, 'clipboard', { value: undefined, configurable: true });
+
+    shell.hooks.share();
+    await vi.waitFor(() => expect(bar('share-field')).not.toBeNull());
+  });
+
+  it('keeps one message: a second share replaces the first, and Close removes it', async () => {
+    const writeText = clipboard(() => Promise.resolve());
+    const { bar, shell } = await open('/');
+
+    shell.hooks.share();
+    await vi.waitFor(() => expect(bar('share')).not.toBeNull());
+    shell.hooks.share();
+    await vi.waitFor(() => expect(writeText).toHaveBeenCalledTimes(2));
+    await vi.waitFor(() => expect(bar('share')).not.toBeNull());
+    expect(document.querySelectorAll('#bars [data-kind="share"]')).toHaveLength(1);
+    click(bar('share') as HTMLElement, 'Close');
+
+    expect(bar('share')).toBeNull();
+  });
+
+  /**
+   * Makes code of noise that does not compress, so that its link is about as long as the code.
+   *
+   * @param length - The length of the code.
+   * @returns The code.
+   */
+  const noise = (length: number): string => {
+    let out = '';
+    let seed = 7;
+    while (out.length < length) {
+      seed = (seed * 1_103_515_245 + 12_345) % 2_147_483_648;
+      out += seed.toString(36);
+    }
+    return out.slice(0, length);
+  };
+  /**
+   * Finds the longest noise whose link in this test page is still short enough.
+   *
+   * @returns The length of that code and the length of its link.
+   */
+  const longest = async (): Promise<{ size: number; link: number }> => {
+    let low = 4000;
+    let high = 12_000;
+    while (high - low > 1) {
+      const middle = Math.floor((low + high) / 2);
+      const link = shareLink(window, await encode(noise(middle)));
+      if (link.length <= maxLinkLength) low = middle;
+      else high = middle;
+    }
+    return { size: low, link: shareLink(window, await encode(noise(low))).length };
+  };
+
+  it('refuses code whose link is longer than maxLinkLength, and says to export it (S03)', async () => {
+    const writeText = clipboard(() => Promise.resolve());
+    window.history.replaceState(null, '', '/?lang=en');
+    const { size } = await longest();
+    const { bar, shell, type } = await open('/?lang=en');
+    type(noise(size + 1));
+    const addressBefore = window.location.href;
+
+    shell.hooks.share();
+    await vi.waitFor(() => expect(bar('share-long')).not.toBeNull());
+
+    expect(bar('share-long')?.textContent).toContain('The code is too long for a link.');
+    expect(window.location.href).toBe(addressBefore);
+    expect(writeText).not.toHaveBeenCalled();
+  });
+
+  it('accepts a link of exactly the longest length the cap allows', async () => {
+    clipboard(() => Promise.resolve());
+    window.history.replaceState(null, '', '/?lang=en');
+    const { size, link } = await longest();
+    const { bar, shell, type } = await open('/?lang=en');
+    type(noise(size));
+
+    shell.hooks.share();
+    await vi.waitFor(() => expect(bar('share')).not.toBeNull());
+
+    expect(window.location.href.length).toBe(link);
+    expect(link).toBeLessThanOrEqual(maxLinkLength);
+    expect(link).toBeGreaterThan(maxLinkLength - 40);
+  });
+
+  it('refuses code over 1 MiB, which compresses small and which no reader could open (H09)', async () => {
+    const { bar, shell, type } = await open('/');
+    type('a'.repeat(1_048_577));
+
+    shell.hooks.share();
+    await vi.waitFor(() => expect(bar('share-long')).not.toBeNull());
+    expect(window.location.hash).toBe('');
+  });
+});

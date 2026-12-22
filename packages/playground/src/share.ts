@@ -32,8 +32,8 @@ const base64url = /^[A-Za-z0-9_-]*$/;
  * @param bytes - The bytes.
  * @returns The stream.
  */
-const once = (bytes: Uint8Array<ArrayBuffer>): ReadableStream<Uint8Array> =>
-  new ReadableStream<Uint8Array>({
+const once = (bytes: Uint8Array<ArrayBuffer>): ReadableStream<BufferSource> =>
+  new ReadableStream<BufferSource>({
     /**
      * Gives the whole input and ends.
      *
@@ -120,7 +120,11 @@ const inflate = async (
       if (chunk.done) break;
       total += chunk.value.length;
       if (total > maxCodeBytes) {
-        await reader.cancel().catch(() => undefined);
+        try {
+          await reader.cancel();
+        } catch {
+          // the verdict is the size, whatever the stream says about being cancelled
+        }
         return { failure: 'size' };
       }
       parts.push(chunk.value);
