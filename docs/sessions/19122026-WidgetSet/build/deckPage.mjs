@@ -1,83 +1,100 @@
-import { base, buildEntry } from './lib.mjs';
+import { base, buildEntry, session } from './lib.mjs';
 
 /*
- * The pages of the deck scripts (US1.1): a placeholder widget made of the real shell of a card, the real fan and the
- * real stylesheets (`site.css` for the tokens of the stage, `deck.css` for the layout), bundled by the helper of
- * PL4. The placeholder holds a control for the tags of `withControl`, so that a Tab walk has stops inside a card and
- * a card with none is reached through its name link.
+ * The session page of the stage (US1.4, PL30): a header of the height of the site's, the real stage of `ui/stage.ts`
+ * with `site.css` and `deck.css`, and a list under it at `#list`. The query sets what stands on the stage:
+ * `n` plain boxes (elements that are not defined), `fixtures=1` puts the four fixture elements first, `grounds=1`
+ * puts a card of the darkest and one of the lightest ground before them, `tiles=1` makes
+ * two of the slots tiles, `switch=k` gives the first k slots a switch, `defined=0` leaves the fixtures undefined
+ * until `window.__define()`.
  */
-
-/** The six tags of the fan, with the longest names of the set among them, which the link under a card must hold. */
-export const sixTags = [
-  'uptime-bar',
-  'launch-countdown',
-  'repo-pulse',
-  'read-meter',
-  'price-toggle',
-  'slot-picker',
-];
-
-/** The tags that hold a control in the placeholder. */
-export const withControl = ['launch-countdown', 'read-meter', 'slot-picker'];
 
 const source = `
 import '/src/styles/site.css';
 import '/src/styles/deck.css';
-import { defineWidget, tags } from 'ecmact';
-import { Fan } from '/src/ui/fan.ts';
-import { card, cardCss } from '/src/widgets/card.ts';
-import { widgetCss } from '/src/widgets/kit.ts';
+import { Stage } from '/src/ui/stage.ts';
+import { fixtures, grounds, groundElements } from '${session}/build/fixtures/stageElements.js';
 
-const { button, span } = tags;
-const withControl = ${JSON.stringify(withControl)};
 const params = new URLSearchParams(location.search);
-const clicks = [];
-window.__clicks = clicks;
+const count = Number(params.get('n') ?? 28);
+const switches = Number(params.get('switch') ?? 0);
+const names = params.get('fixtures') === '1' ? Object.keys(fixtures) : [];
+if (params.get('grounds') === '1') {
+  names.unshift(...Object.keys(grounds));
+  Object.entries(groundElements).forEach(([tag, element]) => customElements.define(tag, element));
+}
+const tiles = { 1: { 4: 'liquid', 5: 'editorial' }, list: { 2: 'editorial' } }[params.get('tiles')] ?? {};
 
-const extra = \`
-  .go { align-self: flex-end; box-sizing: border-box; width: 64px; min-height: 44px; margin-right: 6px; border: 2px solid currentColor; border-radius: 12px; background: none; color: inherit; font: inherit; cursor: pointer; }
-  .go:focus-visible { outline: 3px solid var(--w-accent, #2f7a58); outline-offset: 2px; }
-  .big { font-size: 40px; font-weight: 700; }
-\`;
+window.__define = () => Object.entries(fixtures).forEach(([tag, element]) => {
+  if (!customElements.get(tag)) customElements.define(tag, element);
+});
+if (params.get('defined') !== '0') window.__define();
 
-const define = (tag) => {
-  if (customElements.get(tag)) return;
-  defineWidget(
-    tag,
-    () =>
-      card(
-        tag,
-        withControl.includes(tag)
-          ? button({ class: 'go', type: 'button', onclick: () => clicks.push(tag) }, 'go')
-          : span({ class: 'big' }, '42'),
-        'a placeholder body',
-      ),
-    { css: widgetCss(cardCss + extra) },
-  );
+const choice = () => {
+  const group = document.createElement('div');
+  group.setAttribute('role', 'group');
+  group.setAttribute('aria-label', 'Live or code');
+  group.style.cssText = 'display:flex;gap:4px';
+  ['Live', 'Code'].forEach((text) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = text;
+    button.style.cssText = 'min-width:64px;min-height:44px';
+    group.append(button);
+  });
+  return group;
 };
-window.__define = define;
 
-const list = params.get('tags')?.split(',') ?? [];
-if (params.get('defined') !== '0') list.forEach(define);
-document.getElementById('mount').append(Fan(list, 'Widgets'));
+const slots = Array.from({ length: count }, (_, index) => {
+  const tag = names[index] ?? 'x-box-' + (index + 1);
+  return {
+    tag,
+    element: document.createElement(tag),
+    background: grounds[tag] ?? '#ffffff',
+    tile: tiles[index],
+    switch: index < switches ? choice() : undefined,
+  };
+});
+
+// \`stage=0\` draws the text of the hero and the cards alone, the baseline of the cost (AC-14).
+if (params.get('stage') === '0') {
+  const plain = document.getElementById('mount');
+  plain.innerHTML = '<h1>Twenty-eight widgets.</h1><p>Every card is live.</p>';
+  slots.forEach(({ tag }) => plain.append(Object.assign(document.createElement('div'), { textContent: tag })));
+} else document.getElementById('mount').append(Stage(slots, {
+  crumb: 'ecmact / widgets',
+  headline: ['Twenty-eight widgets.', 'Pick one up.'],
+  lead: 'Every card is live. Pick one up and put it where you like, drag the paper to look around.',
+  columnLead: 'Every card is live. Scroll through them.',
+  chip: '↓ the same twenty-eight as a list',
+  listHref: '#list',
+  listName: 'Twenty-eight widgets',
+  toolbar: 'Stage',
+  hold: 'Hold still',
+  tidy: 'Tidy up',
+  replay: 'Replay',
+  zoomOut: 'Zoom out',
+  zoomIn: 'Zoom in',
+  grip: (tag) => 'Move ' + tag + ' with the arrow keys',
+  moved: (tag, direction) => tag + ' moved ' + direction,
+  edge: (tag) => tag + ' is at the edge of the field',
+}));
 `;
 
 /**
- * Builds the script of the deck page once.
+ * Builds the script of the session stage once.
  *
  * @returns {Promise<{dir: string, file: string, css: string}>} The build.
  */
 export const buildDeck = () => buildEntry(source, 'deck');
 
-/**
- * Makes the HTML of a deck page: the stylesheet and the script of the build, and the stage the fan goes into.
- *
- * @param {{theme?: string}} [options] - The theme of the page; the stage must look the same in both.
- * @returns {string} The HTML.
- */
-export const deckPage = ({ theme } = {}) => `<!doctype html>
-<html lang="en"${theme ? ` data-theme="${theme}"` : ''}><head><meta charset="utf-8"><title>deck</title>
+/** The HTML of the session stage. */
+export const deckPage = () => `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>stage</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="${base}/embed/deck.css"></head>
-<body><div class="deck-stage"><div id="mount"></div></div>
+<link rel="stylesheet" href="${base}/embed/deck.css">
+<style>body{margin:0}.bar{height:76px;background:#17120c;color:#c6ad88;display:flex;align-items:center;padding:0 24px}
+#list{min-height:1400px;padding:24px}</style></head>
+<body><header class="bar">header of the site, 76 px</header><div id="mount"></div>
+<section id="list"><h2>The list</h2><a href="#x">a link after the stage</a></section>
 <script src="${base}/embed/deck.js"></script></body></html>`;

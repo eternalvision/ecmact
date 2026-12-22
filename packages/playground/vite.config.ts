@@ -3,17 +3,19 @@ import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import type { Engine } from '@tests/knownFailures';
+import { bridgeScript } from './src/build/bridgeScript.ts';
 import { headers } from './src/build/headers.ts';
 import { inlineScriptHashes, previewPage } from './src/build/preview.ts';
 import { readDeclarations, runtimeHash, typesJson } from './src/build/runtime.ts';
 
 const library = fileURLToPath(new URL('../../dist/', import.meta.url));
 const entry = (name: string): string => fileURLToPath(new URL(name, import.meta.url));
+const target = ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'];
 
 /**
  * Adds to a build what the playground is served with (D175, PG3): the runtime and the declarations of the build of
- * the library under a hash of their content, the importmap of the preview page, and `_headers` with the hashes of
- * its inline scripts. The library must be built first; `PLAY_ORIGIN` names the origin of the policies (PG7).
+ * the library under a hash of their content, the importmap and the inline bridge of the preview page, and
+ * `_headers` with the hashes of these two scripts. The library must be built first; `PLAY_ORIGIN` names the origin of the policies (PG7).
  *
  * @returns The plugin.
  */
@@ -21,10 +23,12 @@ const playgroundAssets = (): Plugin => {
   let runtime = '';
   let types = '';
   let folder = '';
+  let bridge = '';
   return {
     name: 'ecmact-playground-assets',
     apply: 'build',
-    buildStart: () => {
+    buildStart: async () => {
+      bridge = await bridgeScript(entry('src/bridge.ts'), target);
       runtime = readFileSync(`${library}index.js`, 'utf8');
       types = typesJson(readDeclarations(library));
       folder = `runtime/${runtimeHash(runtime, types)}`;
@@ -32,7 +36,9 @@ const playgroundAssets = (): Plugin => {
     transformIndexHtml: {
       order: 'post',
       handler: (html, { filename }) =>
-        filename === entry('preview.html') ? previewPage(html, `/${folder}/index.js`) : html,
+        filename === entry('preview.html')
+          ? previewPage(html, `/${folder}/index.js`, bridge)
+          : html,
     },
     generateBundle: {
       order: 'post',
@@ -40,7 +46,8 @@ const playgroundAssets = (): Plugin => {
         const page = bundle['preview.html'];
         if (page?.type !== 'asset') throw new Error('the build wrote no preview.html');
         const previewHashes = inlineScriptHashes(String(page.source));
-        if (previewHashes.length === 0) throw new Error('the built preview.html has no importmap');
+        if (previewHashes.length !== 2)
+          throw new Error('the built preview.html has no importmap and bridge');
         const asset = (fileName: string, source: string): void => {
           this.emitFile({ type: 'asset', fileName, source });
         };
@@ -65,7 +72,7 @@ export default defineConfig({
   plugins: [playgroundAssets()],
   resolve: { tsconfigPaths: true },
   build: {
-    target: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
+    target,
     rolldownOptions: { input: { index: entry('index.html'), preview: entry('preview.html') } },
   },
   test: {

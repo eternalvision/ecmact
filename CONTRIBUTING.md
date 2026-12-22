@@ -414,11 +414,14 @@ Releases are published from CI with npm trusted publishing and provenance. Each 
 
 ```bash
 npm version <patch|minor|major> --no-git-tag-version
+npm run build && npm run llm
 git commit -am "bump version to <version>"
 git push
 git tag v<version>
 git push origin v<version>
 ```
+
+The `ecmact` package ships the reference for AI tools from `llm/` (without `llms-full.txt`), and its manifest names the version, so `npm run llm` runs after `npm version`; `release.yml` builds and runs `npm run test:llm` before it publishes. After a release of `ecmact`, start the sync of the reference in [`eternalvision/ecmact-claude`](https://github.com/eternalvision/ecmact-claude).
 
 For `create-ecmact`, bump `packages/create-ecmact/package.json` and push the tag `create-ecmact-v<version>`. The scaffolder pins the `ecmact` dependency of generated projects to the version of the root package at the time it is built, so release `ecmact` first.
 

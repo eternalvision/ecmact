@@ -18,7 +18,7 @@ jobs:
   # (the READMEs, `CONTRIBUTING.md`, the template) are read by tests, so they count as code. A push to main is always a
   # code change. The jobs below keep their names, because the ruleset of `main` requires `check (22)`, `check (24)`
   # and the three `browsers` jobs on ubuntu by name: a docs-only pull request runs them, with the heavy steps skipped.
-  # WebKit on macOS runs in `webkit-macos.yml` and is not required (D198).
+  # WebKit on macOS runs in `webkit-macos.yml` and is not required (D202).
   changes:
     runs-on: ubuntu-latest
     outputs:

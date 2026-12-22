@@ -1,4 +1,5 @@
 /// <reference types="node" />
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
@@ -11,6 +12,20 @@ import type { ReferenceInput } from '@site/llm/reference';
 const repository = join(dirname(fileURLToPath(import.meta.url)), '../../../..');
 const output = join(repository, 'llm');
 const dist = join(repository, 'dist');
+
+/**
+ * Lists what npm would put into the package.
+ *
+ * @returns The paths of the pack list. npm 11 and older answer with an array, npm 12 with an object keyed by name.
+ */
+export const readPackList = (): string[] => {
+  const answer = execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], {
+    cwd: repository,
+    encoding: 'utf8',
+  });
+  const [pack] = Object.values(JSON.parse(answer) as Record<string, { files: { path: string }[] }>);
+  return pack!.files.map((file) => file.path);
+};
 
 /**
  * Collects what the reference is made from: the content of the site and the facts of the root `package.json`.

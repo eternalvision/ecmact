@@ -722,7 +722,27 @@ Settled by the session of US1 (#294) after its review; reversible. G04 of the pl
 
 Set aside: only the statements of the export, which names some thirty types that the file never defines; a separate section for them, which the format of the server does not have.
 
-## D198 (2026-12-21) WebKit runs on ubuntu as the required check and on macOS as a non-blocking one
+## D198 (2026-12-21) The preview is served at `/preview`
+
+PG17 of the approved playground plan (D182), recorded by US1.1 (#300). Workers static assets answer `/preview.html` with a `307` to `/preview`, and a rule of `_headers` applies to the path that is served. So the shell frames `/preview?run=<id>`, `frame-src` names `/preview`, and the policy of the preview is on `/preview` and on `/preview.html` for the redirect. This changes one address of section 7.1 of the specification (`/preview.html?run=<id>`).
+
+## D199 (2026-12-21) Where US1.1 differs from the playground plan and specification
+
+Settled by the session of US1.1 (#300); reversible. The `console` and `error` messages of 7.2 carry `column` beside `line`, because PG10 has the bridge report both. Both are positions in the emitted module of the run; the shell maps them with the source map (US1.3), and `console.error` names the line of a written error, else of the call. The bridge writes a value as text itself (JSON for plain objects and arrays, else `String`), because a message cannot carry a function or a cycle for the shell to write; the cut at 2 000 characters and the 500 messages stay with the console of US1.3. Before it runs the code, the bridge imports `ecmact` once: a failure there is `runtime-missing` (P11), so a missing runtime is not told apart by the texts of the engines, and code that imports nothing also needs the runtime. "One `run`, one `ready`" of H06 holds for a document, not for a frame: code that reloads its frame gets a new bridge with the same run id, and an opaque frame has no storage to remember the first. So the shell sends `run` only on the first `ready` of a frame, or a share link could make it run the code without end.
+
+## D200 (2026-12-21) The 76 ms task of the stage is measured again in US6.1
+
+The owner's answer, relayed by the coordinating session, in his words "Перемерить в US6.1". The trace of US1.4 AC-14 found a task of 76 ms at the entrance, over the limit of 50 ms, on twenty-eight plain boxes. Q21 stays: a stage mounts all its widgets at once. US6.1 AC-12 measures again with the real widgets, and a task over the limit there goes to him with the trace. The same day he answered the look of D189 with "Мержить после CI": pull request #326 merges when CI is green.
+
+Set aside: the fallback of Q21 now (mount on approach), which does not shorten a task of plain boxes.
+
+## D201 (2026-12-21) A window of 960 by 470 is accepted as it is
+
+The owner's answer, relayed by the coordinating session, in his words "Принять". In a window lower than the least stage the limit of the pan (J02, 160 px) does not let a card of the left column out from under the hero panel, so its focused control lies under that panel although J06 asks otherwise. The grip and "Tidy up" still take a card out, and the list holds every card.
+
+Set aside: a focus pan past the limit (changes J02 and J15); no hero panel in such a window.
+
+## D202 (2026-12-21) WebKit runs on ubuntu as the required check and on macOS as a non-blocking one
 
 The owner's decision of 21 December 2026, in the words of the chosen option: "Оба: ubuntu обяз., macOS нет". It replaces D12 of `docs/plans/2026-11-13-browser-tests-spec.md` (WebKit on `macos-latest` only). The reason: GitHub sometimes never assigns a macOS runner, the job ends after its 15 minutes with no step started, and as a required check it held the merge of a pull request.
 

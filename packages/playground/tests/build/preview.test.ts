@@ -1,18 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import { inlineScriptHashes, previewPage } from '@play/build/preview';
 
-const template = '<head><!-- importmap --></head><body><div id="app"></div></body>';
+const template = '<head><!-- importmap --></head><body><div id="app"></div><!-- bridge --></body>';
 
 describe('previewPage', () => {
-  it('writes the importmap of the runtime where the template marks it', () => {
-    expect(previewPage(template, '/runtime/abc/index.js')).toBe(
+  it('writes the importmap of the runtime and the bridge where the template marks them', () => {
+    expect(previewPage(template, '/runtime/abc/index.js', "a='$&'")).toBe(
       '<head><script type="importmap">{"imports":{"ecmact":"/runtime/abc/index.js"}}</script></head>' +
-        '<body><div id="app"></div></body>',
+        `<body><div id="app"></div><script>a='$&'</script></body>`,
     );
   });
 
-  it('refuses a template without the mark', () => {
-    expect(() => previewPage('<head></head>', '/runtime/abc/index.js')).toThrow('importmap');
+  it.each(['importmap', 'bridge'])('refuses a template without the %s mark', (mark) => {
+    const broken = template.replace(`<!-- ${mark} -->`, '');
+
+    expect(() => previewPage(broken, '/runtime/abc/index.js', '')).toThrow(mark);
   });
 });
 
