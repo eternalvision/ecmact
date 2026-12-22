@@ -602,6 +602,9 @@ describe('the words of the widgets of the set (S08)', () => {
     expect(
       check(`${fixtureSource}\nconst sampleData = [{ title: 'Dark mode is here' }] as const;`),
     ).toEqual([]);
+    expect(check(`${fixtureSource}\nconst sampleData = () => p('Hello there');`)).toEqual([
+      'x-note: "Hello there" is written outside the record',
+    ]);
     expect(check(`${fixtureSource}\n${sample}\nconst z = () => p('thanks');`)).toEqual([
       'x-note: "thanks" is written outside the record',
     ]);

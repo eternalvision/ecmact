@@ -153,12 +153,13 @@ const css = `
   .head { font-family: var(--w-display, ${hiTechFace}); font-size: 30px; font-weight: 700; line-height: 1; letter-spacing: 0.02em; color: var(--w-fg, #e8fcff); overflow-wrap: anywhere; }
   .bars { display: flex; align-items: flex-end; gap: 2px; height: 46px; margin-top: 16px; }
   .bars:focus-visible { outline: 3px solid var(--w-focus, var(--w-accent, #3cf0ff)); outline-offset: 4px; }
-  .bar { box-sizing: border-box; flex: 1 1 0; min-width: 0; height: 100%; border-radius: 1px; background: var(--w-accent, #3cf0ff); }
-  .bar.degraded { height: 66%; background: #ffc24b; }
-  .bar.down { height: 33%; background: #ff6b6b; }
+  .bar { box-sizing: border-box; flex: 1 1 0; min-width: 0; height: 100%; border-radius: 1px; background: var(--w-ok, var(--w-accent, #3cf0ff)); }
+  .bar.degraded { height: 66%; background: var(--w-warn, #ffc24b); }
+  .bar.down { height: 33%; background: var(--w-down, #ff6b6b); }
   .bar.unknown { background: none; border: 1px dashed #8fd9e2; }
   .ends { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 12px; color: #8fd9e2; }
-  .ends span { min-width: 0; }
+  .ends span { min-width: 0; flex: 0 1 auto; }
+  .ends span:last-child { flex: none; max-width: 50%; }
   .again { margin-top: 10px; align-self: flex-start; max-width: 100%; }
   .again .c-btn { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; max-width: 100%; text-align: center; padding-block: 10px; line-height: 1.2; }
   .c-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
@@ -176,7 +177,7 @@ const css = `
  * `to-text`, `incidents-text`, `chart-name`) and the three shared words `sample-text`, `unavailable-text` and
  * `retry-label`, which follow the language of the page.
  * Custom properties: `--w-bg`, `--w-fg`, `--w-accent`, `--w-font`, `--w-display`, `--w-radius`, `--w-shadow`,
- * `--w-focus`.
+ * `--w-focus`, `--w-ok`, `--w-warn`, `--w-down`.
  *
  * @returns The registered element class.
  */
@@ -226,7 +227,8 @@ export const defineUptimeBar = () =>
         });
       });
       const caption = computed(() => {
-        if (feed.state.value === 'unavailable') return words.value.unavailable;
+        if (feed.state.value === 'unavailable')
+          return `${words.value.sample} · ${words.value.unavailable}`;
         return feed.state.value === 'live'
           ? incidentsText.value
           : `${words.value.sample} · ${incidentsText.value}`;
@@ -258,7 +260,11 @@ export const defineUptimeBar = () =>
       /** Asks the data again, and keeps the focus where the button was. */
       const again = () => {
         feed.retry();
-        chart?.focus();
+        if (!chart) return;
+        // the chart takes the focus only now, so that a press on it elsewhere still holds the card.
+        chart.tabIndex = -1;
+        chart.addEventListener('blur', () => chart?.removeAttribute('tabindex'), { once: true });
+        chart.focus();
       };
       return card(
         () => `${props.topLabel} // ${props.label}`,
@@ -268,7 +274,6 @@ export const defineUptimeBar = () =>
             {
               class: 'bars',
               role: 'img',
-              tabindex: -1,
               'aria-label': chartName,
               /**
                * Keeps the element, to give it the focus after a retry.

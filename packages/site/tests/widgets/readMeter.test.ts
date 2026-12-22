@@ -56,7 +56,9 @@ const place = (words: number, tag = 'article', height = windowHeight * 4) => {
   const element = document.createElement(tag);
   element.textContent = Array.from({ length: words }, () => 'word').join(' ');
   let top = 0;
-  vi.spyOn(element, 'getBoundingClientRect').mockImplementation(() => ({ top, height }) as DOMRect);
+  vi.spyOn(element, 'getBoundingClientRect').mockImplementation(
+    () => ({ top, height, bottom: top + height }) as DOMRect,
+  );
   document.body.append(element);
   return {
     element,
@@ -251,6 +253,31 @@ describe('<read-meter> out of view and removed (P04, S07, B01)', () => {
     expect(pct(root)).toBe('0%');
     await near();
     expect(pct(root)).toBe('50%');
+  });
+
+  it('still sends done at the end of the text while it is out of view, and draws nothing', async () => {
+    const page = place(1000);
+    const done = vi.fn();
+    const { root } = await mountWidget('read-meter', {}, { done });
+    await near();
+    FakeObserver.all.at(-1)!.fire(false);
+    page.scrollTo(page.room / 2);
+    expect(done).not.toHaveBeenCalled();
+    page.scrollTo(page.room);
+    expect(done).toHaveBeenCalledTimes(1);
+    page.scrollTo(page.room);
+    expect(done).toHaveBeenCalledTimes(1);
+    await near();
+    expect(pct(root)).toBe('100%');
+  });
+
+  it('does not round a share of 99.6 percent up to all', async () => {
+    const page = place(1000);
+    const { root } = await mountWidget('read-meter');
+    await near();
+    page.scrollTo(page.room * 0.996);
+    expect(pct(root)).toBe('99%');
+    expect(meter(root).getAttribute('aria-valuenow')).toBe('99');
   });
 
   it('measures at once where there is no observer', async () => {

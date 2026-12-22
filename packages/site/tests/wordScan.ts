@@ -117,7 +117,8 @@ export const readWords = (source: string) => {
         let value: ts.Expression = node.initializer;
         while (ts.isAsExpression(value) || ts.isSatisfiesExpression(value))
           value = value.expression;
-        sampleNodes.add(value);
+        if (ts.isObjectLiteralExpression(value) || ts.isArrayLiteralExpression(value))
+          sampleNodes.add(value);
       }
       if (node.name.getText() === wordRecordName) {
         let value: ts.Expression = node.initializer;

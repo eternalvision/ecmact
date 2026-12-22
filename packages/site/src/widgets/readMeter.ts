@@ -36,12 +36,12 @@ export const readTarget = (selector: string) => {
 };
 
 const css = `
-  .ring { position: relative; flex: none; width: 150px; height: 150px; max-width: 100%; }
+  .ring { position: relative; flex: none; width: 120px; height: 120px; max-width: 100%; }
   .ring svg { display: block; width: 100%; height: 100%; }
   .ring .track { fill: none; stroke: color-mix(in srgb, currentColor 22%, transparent); stroke-width: 10; }
   .ring .done { fill: none; stroke: var(--w-accent, #2f4a2a); stroke-width: 10; stroke-linecap: round; }
-  .pct { position: absolute; inset: 0; display: grid; place-items: center; font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .left { margin: 14px 0 0; font-family: var(--w-display, inherit); font-size: 30px; font-weight: 600; line-height: 1.1; }
+  .pct { position: absolute; inset: 0; display: grid; place-items: center; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .left { margin: 12px 0 0; font-family: var(--w-display, inherit); font-size: 26px; font-weight: 600; line-height: 1.1; }
   .total { margin: 4px 0 0; font-size: 15px; font-style: italic; }
   .c-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
 `;
@@ -49,7 +49,7 @@ const css = `
 /**
  * Registers `<read-meter>`: a card of the organic family that shows how much of an element of the page has been
  * scrolled past, as a ring and a percentage, and the minutes left from the length of its text. It reads the page and
- * contacts nothing (B01). While it is out of view it measures nothing, and when the element leaves the page it drops
+ * contacts nothing (B01). While it is out of view it draws nothing and only looks whether the end is reached, and when the element leaves the page it drops
  * its listeners. A target that is missing, empty or not taller than the window counts as read, and nothing is divided
  * by zero. Reaching the end sends `done` once; it is sent again after the reader goes back up and down.
  * Attributes: `target` (a selector; empty takes the first `article`, else `main`), `wpm` (words a minute, default
@@ -69,7 +69,7 @@ export const defineReadMeter = () =>
         void tick.value;
         return reading(readTarget(props.target), Number(props.wpm));
       });
-      const percent = computed(() => Math.round(outcome.value.share * 100));
+      const percent = computed(() => Math.floor(outcome.value.share * 100));
       const finished = computed(() => outcome.value.share >= 1);
       const big = computed(() =>
         finished.value ? props.doneText : say(props.leftText, { n: outcome.value.left }),
@@ -83,11 +83,23 @@ export const defineReadMeter = () =>
       const shown = computed(() => `${percent.value}%`);
       const spoken = computed(() => (finished.value ? props.doneText : ''));
 
+      /**
+       * Tells whether the end of the target has been scrolled to, one read of its box.
+       *
+       * @returns Whether the bottom of the target is within a pixel of the bottom of the window.
+       */
+      const atEnd = () => {
+        const target = readTarget(props.target);
+        return !!target && target.getBoundingClientRect().bottom - window.innerHeight < 1;
+      };
+
       effect(() => {
         let near = typeof IntersectionObserver === 'undefined';
         /** Measures again, when the meter is in view. */
         const measure = () => {
           if (near) tick.value++;
+          // out of view nothing is drawn, but the end of the text is still noticed, so that `done` is sent.
+          else if (!finished.value && atEnd()) tick.value++;
         };
         const observer =
           typeof IntersectionObserver === 'undefined'

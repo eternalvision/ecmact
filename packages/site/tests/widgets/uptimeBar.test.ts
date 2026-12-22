@@ -314,7 +314,7 @@ describe('<uptime-bar> at an address (AC-05, B02, B08)', () => {
       const { root } = await mountWidget('uptime-bar', { src: '/status.json' });
       await nearWindow();
       await vi.advanceTimersByTimeAsync(requestLimitMs + 10);
-      expect(caption(root)).toBe('Live data is unavailable');
+      expect(caption(root)).toBe('Sample data · Live data is unavailable');
       expect(root.querySelector('[role="status"]')?.textContent).toBe('Live data is unavailable');
       expect(bars(root)).toHaveLength(30);
       expect(states(root).filter((state) => state !== 'ok')).toEqual(['degraded', 'down']);
@@ -322,12 +322,12 @@ describe('<uptime-bar> at an address (AC-05, B02, B08)', () => {
     },
   );
 
-  it('refuses an address that the policy of the page refuses, with nothing asked', async () => {
+  it('refuses an address that is not https, with nothing asked', async () => {
     const fetched = stubFetch(() => ({}));
     const { root } = await mountWidget('uptime-bar', { src: 'http://status.example/a.json' });
     await nearWindow();
     expect(fetched).not.toHaveBeenCalled();
-    expect(caption(root)).toBe('Live data is unavailable');
+    expect(caption(root)).toBe('Sample data · Live data is unavailable');
   });
 
   it('asks again when the retry is pressed, and moves the focus to the chart', async () => {
@@ -343,12 +343,14 @@ describe('<uptime-bar> at an address (AC-05, B02, B08)', () => {
     expect(fetched).toHaveBeenCalledTimes(2);
     expect(caption(root)).toBe('0 INCIDENTS');
     expect(root.querySelector('.again')).toBeNull();
-    expect(root.activeElement ?? chart(root)).toBe(chart(root));
+    expect(root.activeElement).toBe(chart(root));
+    (chart(root) as HTMLElement).blur();
+    expect(chart(root)?.hasAttribute('tabindex')).toBe(false);
   });
 
   it('shows no retry for an inline text that cannot be used, only the line', async () => {
     const { root } = await mountWidget('uptime-bar', { data: '{"days": 5}' });
-    expect(caption(root)).toBe('Live data is unavailable');
+    expect(caption(root)).toBe('Sample data · Live data is unavailable');
     expect(root.querySelector('.again button')).toBeNull();
     expect(bars(root)).toHaveLength(30);
   });
@@ -403,7 +405,7 @@ describe('the words of <uptime-bar> (S08)', () => {
       'unavailable-text': 'No data',
       'retry-label': 'Again',
     });
-    expect(down.root.querySelector('.caption')?.textContent).toBe('No data');
+    expect(down.root.querySelector('.caption')?.textContent).toBe('Пример данных · No data');
   });
 
   it('uses the retry label for the button', async () => {

@@ -31,7 +31,7 @@ export const cardProperties = [
  * The rules of the shell of a card, to put after `widgetCss` in the stylesheet of a card widget. The host is 260 by
  * 360 pixels unless the page sizes it; the surface, radius, padding and shadow are the widget's, so a rule of the page
  * cannot reach them through the shadow root. The layout is a column: the label on top, the one big element in the
- * middle the caption or the one action at the bottom. Every colour has a neutral fallback that a family replaces.
+ * middle, the caption or the one action at the bottom. Every colour has a neutral fallback that a family replaces.
  */
 export const cardCss = `
   :host {
@@ -80,6 +80,7 @@ export const cardCss = `
     justify-content: center;
   }
   .clamp {
+    flex: none;
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
