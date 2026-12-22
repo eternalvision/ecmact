@@ -99,6 +99,21 @@ describe('the target of <read-meter> (AC-04)', () => {
   });
 });
 
+describe('<read-meter> as the board draws it (D220)', () => {
+  it('centres a ring of 150, with the track and the percentage as the board has them', async () => {
+    const { root } = await mountWidget('read-meter', { target: '#story' });
+    const sheet = [...(root.host.shadowRoot?.adoptedStyleSheets[0]?.cssRules ?? [])]
+      .map((rule) => rule.cssText)
+      .join('\n');
+    expect(sheet).toMatch(/\.ring \{[^}]*align-self: center[^}]*flex-basis: 150px/);
+    expect(sheet).toMatch(/\.track[^}]*stroke: var\(--w-track, #c3cfb2\)/);
+    expect(sheet).toMatch(/\.left \{[^}]*font-size: 30px[^}]*line-height: 1;/);
+    expect(root.querySelector('.ring svg text.pct')).not.toBeNull();
+    expect(root.querySelector('.group .left')).not.toBeNull();
+    expect(root.querySelector('.group .slot')).not.toBeNull();
+  });
+});
+
 describe('<read-meter> (AC-04)', () => {
   it('shows the share that was scrolled past and the minutes left, from the length of the text', async () => {
     const page = place(1000);
@@ -107,11 +122,11 @@ describe('<read-meter> (AC-04)', () => {
     expect(root.querySelector('.label')?.textContent).toBe('read-meter');
     expect(pct(root)).toBe('0%');
     expect(big(root)).toBe('5 min left');
-    expect(total(root)).toBe('of 5 min in all');
+    expect(total(root)).toBe('of an 5 min read');
     page.scrollTo(page.room / 2);
     expect(pct(root)).toBe('50%');
     expect(big(root)).toBe('3 min left');
-    expect(total(root)).toBe('of 5 min in all');
+    expect(total(root)).toBe('of an 5 min read');
     page.scrollTo(page.room / 4);
     expect(pct(root)).toBe('25%');
     expect(big(root)).toBe('4 min left');
@@ -158,18 +173,18 @@ describe('<read-meter> (AC-04)', () => {
     page.scrollTo(page.room);
     expect(done).toHaveBeenCalledTimes(1);
     expect(big(root)).toBe('read to the end');
-    expect(total(root)).toBe('of 5 min in all');
+    expect(total(root)).toBe('of an 5 min read');
     page.scrollTo(100);
     page.scrollTo(page.room);
     expect(done).toHaveBeenCalledTimes(2);
   });
 
   it.each([
-    ['wpm', '100', '10 min left', 'of 10 min in all'],
-    ['wpm', '0', '5 min left', 'of 5 min in all'],
-    ['wpm', '-20', '5 min left', 'of 5 min in all'],
-    ['wpm', 'fast', '5 min left', 'of 5 min in all'],
-    ['wpm', '<b>1</b>', '5 min left', 'of 5 min in all'],
+    ['wpm', '100', '10 min left', 'of an 10 min read'],
+    ['wpm', '0', '5 min left', 'of an 5 min read'],
+    ['wpm', '-20', '5 min left', 'of an 5 min read'],
+    ['wpm', 'fast', '5 min left', 'of an 5 min read'],
+    ['wpm', '<b>1</b>', '5 min left', 'of an 5 min read'],
   ])('reads %s=%s as the speed, with 200 for no usable number', async (name, value, left, all) => {
     place(1000);
     const { element, root } = await mountWidget('read-meter');
@@ -186,10 +201,10 @@ describe('<read-meter> (AC-04)', () => {
     story.element.id = 'story';
     const { element, root } = await mountWidget('read-meter');
     await near();
-    expect(total(root)).toBe('of 5 min in all');
+    expect(total(root)).toBe('of an 5 min read');
     element.setAttribute('target', '#story');
     await settle();
-    expect(total(root)).toBe('of 10 min in all');
+    expect(total(root)).toBe('of an 10 min read');
   });
 });
 
@@ -226,7 +241,7 @@ describe('<read-meter> with a target that cannot be read (AC-06, S06)', () => {
     await near();
     expect(pct(root)).toBe('100%');
     expect(big(root)).toBe('read to the end');
-    expect(total(root)).toBe('of 2 min in all');
+    expect(total(root)).toBe('of an 2 min read');
     expect(done).toHaveBeenCalledTimes(1);
   });
 

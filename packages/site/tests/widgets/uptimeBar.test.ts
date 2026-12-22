@@ -4,6 +4,10 @@ import {
   defineUptimeBar,
   groupDays,
   parseDays,
+  downTime,
+  parseIncidents,
+  parseStatus,
+  readIncidents,
   sampleDays,
   windowDays,
 } from '@site/widgets/uptimeBar';
@@ -143,6 +147,148 @@ describe('the shape of the host data (section 7.5)', () => {
   });
 });
 
+/** A fixture in the shape of `/api/v2/incidents.json` of Atlassian Statuspage (read on 2026-12-22, trimmed). */
+const statuspage = (list: object[]) => ({ page: { name: 'GitHub' }, incidents: list });
+const incident = (impact: string, from: string, to: string | null) => ({
+  id: from + impact,
+  name: 'x',
+  status: to ? 'resolved' : 'investigating',
+  impact,
+  created_at: `${from}T10:00:00.000Z`,
+  resolved_at: to ? `${to}T09:00:00.000Z` : null,
+});
+
+describe('the Statuspage shape of incidents.json (D220)', () => {
+  it('maps the impact to a state and spreads an incident over the days it spans', () => {
+    const got = parseIncidents(
+      statuspage([
+        incident('none', '2026-12-10', '2026-12-10'),
+        incident('minor', '2026-12-12', '2026-12-13'),
+        incident('major', '2026-12-13', '2026-12-13'),
+        incident('critical', '2026-12-15', '2026-12-16'),
+      ]),
+      now,
+    );
+    expect(got).toEqual(
+      new Map([
+        ['2026-12-10', 'degraded'],
+        ['2026-12-12', 'degraded'],
+        ['2026-12-13', 'down'],
+        ['2026-12-15', 'down'],
+        ['2026-12-16', 'down'],
+      ]),
+    );
+  });
+
+  it('runs an unresolved incident to today, takes the worst impact of a day, and skips what it cannot read', () => {
+    const got = parseIncidents(
+      statuspage([
+        incident('minor', '2026-12-20', null),
+        incident('critical', '2026-12-21', '2026-12-21'),
+        incident('minor', '2026-12-21', '2026-12-21'),
+        { impact: 'minor', created_at: 'not a date', resolved_at: null },
+        { impact: 'weird', created_at: '2026-12-01T00:00:00Z', resolved_at: null },
+        { impact: 'minor', created_at: '2026-12-02T00:00:00Z', resolved_at: 'never' },
+        { impact: 'minor', created_at: 5 },
+        { impact: 'minor', created_at: '2026-12-02T00:00:00Z', resolved_at: 5 },
+        { impact: 'constructor', created_at: '2026-12-02T00:00:00Z', resolved_at: null },
+        null,
+        7,
+      ]),
+      now,
+    );
+    expect(got).toEqual(
+      new Map([
+        ['2026-12-20', 'degraded'],
+        ['2026-12-21', 'down'],
+        ['2026-12-22', 'degraded'],
+      ]),
+    );
+  });
+
+  it('keeps a hostile span short, and refuses another shape; no incident at all is a whole page', () => {
+    const long = parseIncidents(
+      statuspage([incident('major', '1970-01-01', '2999-01-01')]),
+      now,
+    ) as Map<string, string>;
+    expect(long.size).toBeLessThanOrEqual(366);
+    expect(long.get('2026-12-22')).toBe('down');
+    expect(parseIncidents(statuspage([]), now)).toEqual(new Map());
+    [undefined, null, 3, {}, { incidents: 'x' }, { days: [] }].forEach((raw) =>
+      expect(parseIncidents(raw, now)).toBeUndefined(),
+    );
+  });
+
+  it('counts the days that no incident names as ok, at an address and in the data attribute', async () => {
+    const answer = statuspage([incident('minor', '2026-12-10', '2026-12-10')]);
+    const fetched = stubFetch(() => answer);
+    const live = await mountWidget('uptime-bar', { src: '/api/v2/incidents.json', days: '30' });
+    await nearWindow();
+    expect(fetched).toHaveBeenCalledTimes(1);
+    expect(states(live.root).filter((state) => state !== 'ok')).toEqual(['degraded']);
+    expect(caption(live.root)).toBe('1 INCIDENT');
+    const inline = await mountWidget('uptime-bar', { data: JSON.stringify(answer), days: '30' });
+    expect(states(inline.root)[17]).toBe('degraded');
+    expect(inline.root.querySelector('.head')?.textContent).toBe('ALL SYSTEMS GO');
+    const none = await mountWidget('uptime-bar', {
+      data: JSON.stringify(statuspage([])),
+      days: '30',
+    });
+    expect(states(none.root).every((state) => state === 'ok')).toBe(true);
+  });
+});
+
+describe('Statuspage details of the card (D220)', () => {
+  it('counts incidents, not days, and an unreadable list is another shape', () => {
+    expect(readIncidents(statuspage([{ severity: 'high', start: '2026-12-20' }]))).toBeUndefined();
+    expect(readIncidents(statuspage([]))).toEqual([]);
+    expect(parseStatus({ days: [{ date: '2026-12-22', state: 'ok' }], incidents: [] })?.rest).toBe(
+      'unknown',
+    );
+  });
+
+  it('merges down time and ignores what lies outside the window', () => {
+    const hour = 3_600_000;
+    const down = (from: number, to: number | null) => ({ from, to, state: 'down' as const });
+    expect(downTime([down(10 * hour, 14 * hour), down(11 * hour, 12 * hour)], 0, 100 * hour)).toBe(
+      4 * hour,
+    );
+    expect(downTime([down(10 * hour, 12 * hour), down(11 * hour, 14 * hour)], 0, 100 * hour)).toBe(
+      4 * hour,
+    );
+    expect(downTime([down(-5 * hour, 2 * hour), down(99 * hour, null)], 0, 100 * hour)).toBe(
+      3 * hour,
+    );
+    expect(
+      downTime(
+        [{ from: 0, to: 50 * hour, state: 'degraded' }, down(60 * hour, 60 * hour)],
+        0,
+        100 * hour,
+      ),
+    ).toBe(0);
+  });
+
+  it('says one incident for two days, the open ones in the headline, and the dates for assistive technology', async () => {
+    const answer = statuspage([
+      incident('critical', '2026-12-18', '2026-12-19'),
+      incident('minor', '2026-12-20', '2026-12-20'),
+    ]);
+    const done = await mountWidget('uptime-bar', { data: JSON.stringify(answer), days: '30' });
+    expect(caption(done.root)).toBe('2 INCIDENTS');
+    expect(done.root.querySelector('.head')?.textContent).toBe('ALL SYSTEMS GO');
+    expect(done.root.querySelectorAll('ul.c-vh li')).toHaveLength(3);
+    expect(chart(done.root)?.getAttribute('aria-label')).toMatch(
+      /^Uptime 9\d\.\d% in the last 30 days/,
+    );
+    const open = statuspage([incident('critical', '2026-12-22', null)]);
+    const now2 = await mountWidget('uptime-bar', { data: JSON.stringify(open), days: '30' });
+    expect(now2.root.querySelector('.head')?.textContent).toBe('DOWN');
+    const minor = statuspage([incident('minor', '2026-12-22', null)]);
+    const minorNow = await mountWidget('uptime-bar', { data: JSON.stringify(minor), days: '30' });
+    expect(minorNow.root.querySelector('.head')?.textContent).toBe('DEGRADED');
+  });
+});
+
 describe('<uptime-bar> without data (AC-03, B03)', () => {
   it('shows thirty sample bars, the headline, the ends and the sample line', async () => {
     const { root, text } = await mountWidget('uptime-bar');
@@ -166,14 +312,15 @@ describe('<uptime-bar> without data (AC-03, B03)', () => {
     expect(all[29]!.title).toBe('2026-12-20 – 2026-12-22');
   });
 
-  it('gives an incident a shape as well as a colour: the bars are lower, and an unknown day is hollow', async () => {
+  it('draws the bars as the board does: one height, the ok bars at 85%, an unknown day hollow', async () => {
     const { root } = await mountWidget('uptime-bar');
     const sheet = [...(root.host.shadowRoot?.adoptedStyleSheets[0]?.cssRules ?? [])]
       .map((rule) => rule.cssText)
       .join('\n');
-    expect(sheet).toMatch(/\.bar\.degraded[^}]*height: 66%/);
-    expect(sheet).toMatch(/\.bar\.down[^}]*height: 33%/);
+    expect(sheet).not.toMatch(/\.bar\.(degraded|down)[^}]*height/);
+    expect(sheet).toMatch(/\.bar\.ok[^}]*opacity: 0\.85/);
     expect(sheet).toMatch(/\.bar\.unknown[^}]*dashed/);
+    expect(sheet).toMatch(/\.card \{[^}]*padding: 26px/);
   });
 
   it('has a chart with a text that says the uptime and the incidents, and hides the rest', async () => {

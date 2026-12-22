@@ -5,13 +5,13 @@ import { organicCss, useOrganic } from '@site/widgets/organic';
 import { reading } from '@site/widgets/reading';
 import { say, wordAttributes } from '@site/widgets/words';
 
-const { div, p, span } = tags;
+const { div, p } = tags;
 
 /** The default words of the widget, by the name of the attribute (S08, PL8). Each is the default of its row. */
 const wordDefaults = {
   'top-label': 'read-meter',
   'left-text': '{n} min left',
-  'total-text': 'of {n} min in all',
+  'total-text': 'of an {n} min read',
   'done-text': 'read to the end',
 };
 
@@ -36,12 +36,14 @@ export const readTarget = (selector: string) => {
 };
 
 const css = `
-  .ring { position: relative; flex: 0 1 120px; min-height: 0; aspect-ratio: 1; align-self: flex-start; max-width: 100%; }
+  .body { display: contents; }
+  .ring { flex: 0 1 150px; min-height: 0; aspect-ratio: 1; align-self: center; max-width: 100%; }
   .ring svg { display: block; width: 100%; height: 100%; }
-  .ring .track { fill: none; stroke: color-mix(in srgb, currentColor 22%, transparent); stroke-width: 10; }
+  .ring .track { fill: none; stroke: var(--w-track, #c3cfb2); stroke-width: 10; }
   .ring .done { fill: none; stroke: var(--w-accent, #2f4a2a); stroke-width: 10; stroke-linecap: round; }
-  .pct { position: absolute; inset: 0; display: grid; place-items: center; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .left { margin: 12px 0 0; font-family: var(--w-display, inherit); font-size: 26px; font-weight: 600; line-height: 1.1; }
+  .pct { fill: currentColor; font-size: 24px; font-weight: 600; text-anchor: middle; }
+  .group { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+  .left { margin: 0; font-family: var(--w-display, inherit); font-size: 30px; font-weight: 600; line-height: 1; }
   .total { margin: 4px 0 0; font-size: 15px; font-style: italic; }
   .c-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
 `;
@@ -55,7 +57,8 @@ const css = `
  * Attributes: `target` (a selector; empty takes the first `article`, else `main`), `wpm` (words a minute, default
  * 200) and the words of the table of defaults (`top-label`, `left-text`, `total-text`, `done-text`).
  * Event: `done`, with no detail.
- * Custom properties: `--w-bg`, `--w-fg`, `--w-accent`, `--w-font`, `--w-display`, `--w-radius`, `--w-shadow`.
+ * Custom properties: `--w-bg`, `--w-fg`, `--w-accent`, `--w-track` (the ring behind the arc), `--w-font`, `--w-display`,
+ * `--w-radius`, `--w-shadow`.
  *
  * @returns The registered element class.
  */
@@ -133,7 +136,11 @@ export const defineReadMeter = () =>
         arc.setAttribute('stroke-opacity', percent.value === 0 ? '0' : '1');
       });
       const track = svg('path', { d: loop, class: 'track' });
-      const ring = svg('svg', { viewBox: '0 0 120 120', 'aria-hidden': 'true' }, track, arc);
+      const pct = svg('text', { class: 'pct', x: '60', y: '66' });
+      effect(() => {
+        pct.textContent = shown.value;
+      });
+      const ring = svg('svg', { viewBox: '0 0 120 120', 'aria-hidden': 'true' }, track, arc, pct);
 
       /**
        * Makes the line of the whole length, which a text with no words does not have.
@@ -157,10 +164,12 @@ export const defineReadMeter = () =>
               'aria-valuetext': valueText,
             },
             ring,
-            span({ class: 'pct', 'aria-hidden': 'true' }, shown),
           ),
-          p({ class: 'left clamp', title: big }, big),
-          div({ class: 'slot' }, minutes),
+          div(
+            { class: 'group' },
+            p({ class: 'left clamp', title: big }, big),
+            div({ class: 'slot' }, minutes),
+          ),
           div({ class: 'c-vh', role: 'status' }, spoken),
         ],
       );

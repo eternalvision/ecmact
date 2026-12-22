@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  hiTechBoardFrame,
   hiTechCss,
   hiTechFace,
   hiTechFonts,
@@ -43,5 +44,14 @@ describe('the hi-tech family (L02)', () => {
     expect(rules).toContain('repeating-linear-gradient');
     expect(rules).toContain('#05080A');
     element.remove();
+  });
+
+  it('draws the four brackets of the board, the one in the grip corner as drawing only (D220)', () => {
+    expect(hiTechBoardFrame.match(/(left|right) 12px (top|bottom) 12px \/ 18px 2px/g)).toHaveLength(
+      4,
+    );
+    expect(hiTechBoardFrame).toContain('right 12px top 12px / 2px 18px');
+    expect(hiTechBoardFrame).toMatch(/\.card::after \{\s*--bracket: [^;]*; pointer-events: none/);
+    expect(hiTechBoardFrame).toContain('padding: 26px');
   });
 });

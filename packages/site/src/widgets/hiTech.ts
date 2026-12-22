@@ -54,3 +54,25 @@ export const hiTechCss = `
   .label { font-weight: 700; letter-spacing: 0.08em; opacity: 1; }
   .caption { font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
 `;
+
+/**
+ * The frame of a card that the board draws as the hi-tech family with all four corner brackets, 12 pixels in and 18 long
+ * (D220, the owner's 1:1 rule), and its scan lines at 3%; the top right bracket lies over the grip corner and takes no
+ * press. A card that follows the board puts it after `hiTechCss`, with its padding of 26.
+ */
+export const hiTechBoardFrame = `
+  .card { padding: 26px; }
+  .card::before { background: repeating-linear-gradient(0deg, #ffffff07 0 1px, transparent 1px 3px); }
+  .card::after {
+    --bracket: var(--w-accent, currentColor); pointer-events: none;
+    background:
+      linear-gradient(var(--bracket), var(--bracket)) left 12px top 12px / 18px 2px no-repeat,
+      linear-gradient(var(--bracket), var(--bracket)) left 12px top 12px / 2px 18px no-repeat,
+      linear-gradient(var(--bracket), var(--bracket)) right 12px top 12px / 18px 2px no-repeat,
+      linear-gradient(var(--bracket), var(--bracket)) right 12px top 12px / 2px 18px no-repeat,
+      linear-gradient(var(--bracket), var(--bracket)) left 12px bottom 12px / 18px 2px no-repeat,
+      linear-gradient(var(--bracket), var(--bracket)) left 12px bottom 12px / 2px 18px no-repeat,
+      linear-gradient(var(--bracket), var(--bracket)) right 12px bottom 12px / 18px 2px no-repeat,
+      linear-gradient(var(--bracket), var(--bracket)) right 12px bottom 12px / 2px 18px no-repeat;
+  }
+`;
