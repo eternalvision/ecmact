@@ -849,4 +849,4 @@ The commands live in `eternalvision/ecmact-claude` (PR 13, issue 4); its decisio
 - `new` passes `--yes` and one Tailwind flag for an app and no Tailwind flag for a widget (the scaffolder stops on that mix); it never adds `--force`.
 - A one-line stray marker at the end of this file (`|||||||` and a hash, left by an old merge) was removed.
 
-AC-06 is verified by `tests/plugin/commands.test.ts` and CI. AC-01 to AC-05 need a model call under the owner's login and are not verified; the commands to run are in `docs/records/commands-2026-12-22.md` of the plugin repository.
+AC-06 is verified by `tests/plugin/commands.test.ts` and CI. AC-01 to AC-05 need a model call under the owner's login and are not verified and run with the model in US9 (E9, E10); the commands to run are in `docs/records/commands-2026-12-22.md` of the plugin repository.
