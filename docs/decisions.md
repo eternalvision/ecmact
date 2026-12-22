@@ -829,3 +829,14 @@ Settled by the session of US1.3 (#302); reversible.
 
 Set aside: showing a syntax error as a console line; a run that does not wait for the worker.
 ||||||| 70192db
+
+## D211 (2026-12-22) US5 is built; where it differs from the specification
+
+The skill lives in `eternalvision/ecmact-claude` (PR 12, issue 3); its decision S7 is in that repository. It differs from the specification in three places, none of which touches the library or the 3.x API:
+
+- R06 reads "a `defineWidget` name without a hyphen, or a one-word `em` name while `prefix` is `''` (`em.Card` with the default prefix is right); or a widget attribute not listed in `attributes`". Q4 wrote "a component or widget name without a hyphen and without the prefix", which would flag `em.Card`, correct by `components.md`, "Names". US6 copies the wording of the skill.
+- The skill sends Claude to `reference/<guide>` at the anchor that `search_docs` returns, not to the web address in the answer.
+- The plugin is 0.3.0 (C4: a changed skill must reach installed users). The first announced version stays the owner's word (PL24).
+
+AC-03 (E7) waits for US9 and is not verified.
+||||||| 3a648bc
