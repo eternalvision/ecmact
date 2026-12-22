@@ -780,6 +780,19 @@ Set aside: a retry for an unusable inline text; announcing the minutes at every 
 L06 asks that no text of a card is cut at 240, 260 and 360 px with a value of 90 characters (a word with no space, a sentence, a right-to-left text). `card.ts` gives the label and the caption one shared rule: two lines (`line-clamp`), `overflow-wrap: anywhere`, and the full text in `title`, so a reader who sees the end of the line can still read the rest. The same rule is on the headline, the ends and the retry button of `uptime-bar` and on the two lines of `read-meter`. The check `clip.mjs` (the session script `findClipped`) treats a text as not cut when its own element shortens it with an ellipsis or a line clamp and holds that text in `title`; any other cut is still a problem. The check of contrast skips a text that is visually hidden (a box of 2 px or less), as the clip check does.
 
 Set aside: a scroll inside the body of a card (the card would hold a control that a press on it could mistake for the card, and the clip check still saw the geometry as cut); a smaller font for a long value (the size would change with the text); no limit (a long word pushes the grip corner).
+
+## D207 (2026-12-22) US7 is built; where it differs from the plan
+
+The MCP server lives in `eternalvision/ecmact-claude` (PR 11, issue 2); its records and its decisions S1 to S6 are in that repository, `docs/decisions.md`. It differs from the plan in five places, none of which touches the library or the 3.x API:
+
+- The scan of the bundle (AC-07) allows five node modules (`fs`, `path`, `url`, `process`, `crypto`) instead of blocking a list, and also reports `createRequire`, `require`, `WebSocket` and `fetch` through `globalThis`: the first form, a block list, missed what the bundler emits for a CommonJS dependency.
+- A reference in the project answers only when its manifest version equals the installed version. PL18 names the checks of its files; the review of US7 added this one and bounds on the number of files (64) and their sum (4 MiB).
+- `search_docs` ranks sections up to the next heading of any level, not "the same or a higher level" (S3).
+- Answers carry `notes`, and an example carries `guide`, beside the shape of 7.3 (S1). `list_examples` names the local `examples.md` in a note (PL21).
+- The plugin is 0.2.0 (S4). The first announced version stays the owner's word (PL24).
+
+The server pulls no HTTP transport into the bundle: its stdio path imports `fs`, `path`, `url`, `process` and `crypto` only. Not verified: a Claude Code session that starts the server from the installed plugin.
+||||||| 0ae49d4
 ||||||| 270b3fc
 
 ## D208 (2026-12-21) WebKit runs on ubuntu as the required check and on macOS as a non-blocking one
