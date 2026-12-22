@@ -1,10 +1,12 @@
 import { computed, effect, signal, untracked, type ReadonlySignal } from 'ecmact';
 import {
   createFeed,
+  netWords,
   requestHostJson,
   type Feed,
   type NetFailure,
   type NetState,
+  type NetWords,
 } from '@site/widgets/net';
 
 /** What `hostData` returns. */
@@ -91,4 +93,31 @@ export const hostData = <T>(
   };
 
   return { state, data, failure, retry };
+};
+
+/**
+ * The attributes of the three shared words (S08), to spread into the `attributes` of a widget that reads host data.
+ * Each is empty: the default of a shared word follows the language of the page (D203), so it is not a literal of the
+ * widget and has no place in its record of words.
+ */
+export const sharedWordAttributes = { sampleText: '', unavailableText: '', retryLabel: '' };
+
+/**
+ * Says the three shared words of a widget that may not import `net.ts` (D203): the text that the host page set in
+ * `sample-text`, `unavailable-text` or `retry-label`, or else the word of the language of the page.
+ *
+ * @param props - The three props of the widget.
+ * @returns The sample word, the line of the unavailable state and the label of the retry.
+ */
+export const sharedWords = (props: {
+  sampleText: string;
+  unavailableText: string;
+  retryLabel: string;
+}): NetWords => {
+  const own = netWords();
+  return {
+    sample: props.sampleText.trim() || own.sample,
+    unavailable: props.unavailableText.trim() || own.unavailable,
+    retry: props.retryLabel.trim() || own.retry,
+  };
 };
