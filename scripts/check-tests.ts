@@ -32,6 +32,7 @@ const browserOnly = [
 const playgroundDir = join(repository, 'packages', 'playground');
 const playgroundBrowser = [
   'editor.test.ts',
+  'examples.test.ts',
   'isolation.test.ts',
   'run.test.ts',
   'server.ts',

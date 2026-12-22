@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import type { Plugin } from 'vite';
+import { runnerImport, type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import type { Engine } from '@tests/knownFailures';
 import { bridgeScript } from './src/build/bridgeScript.ts';
@@ -29,6 +29,7 @@ const commit = (): string => {
     return process.env.GITHUB_SHA?.slice(0, 7) ?? 'unknown';
   }
 };
+const siteSource = fileURLToPath(new URL('../site/src/', import.meta.url));
 const target = ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'];
 
 /**
@@ -92,8 +93,31 @@ const playgroundAssets = (): Plugin => {
   };
 };
 
+/**
+ * Serves `virtual:examples`: the data of the examples of the gallery, made at build time from the site's `playable`
+ * module (PG9, X04). The module is read with Vite's own runner, so its `?raw` sources and its aliases resolve as they
+ * do in the site, and it runs no library code.
+ *
+ * @returns The plugin.
+ */
+const examplesData = (): Plugin => {
+  const id = 'virtual:examples';
+  return {
+    name: 'ecmact-playground-examples',
+    resolveId: (source) => (source === id ? `\0${id}` : undefined),
+    async load(loaded) {
+      if (loaded !== `\0${id}`) return undefined;
+      const { module } = await runnerImport<typeof import('@site/demos/playable')>(
+        `${siteSource}demos/playable.ts`,
+        { configFile: false, resolve: { alias: { '@site': siteSource } } },
+      );
+      return `export default ${JSON.stringify({ examples: module.playable, groupTitles: module.groupTitles })};`;
+    },
+  };
+};
+
 export default defineConfig({
-  plugins: [playgroundAssets()],
+  plugins: [playgroundAssets(), examplesData()],
   resolve: { tsconfigPaths: true },
   build: {
     target,

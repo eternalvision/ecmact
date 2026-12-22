@@ -24,7 +24,14 @@ export interface RunOptions {
   /** The shell: its hosts, slots and hooks. */
   shell: Pick<
     Shell,
-    'previewHost' | 'consoleHost' | 'slots' | 'hooks' | 'onLocale' | 'showBar' | 'locale'
+    | 'previewHost'
+    | 'consoleHost'
+    | 'slots'
+    | 'hooks'
+    | 'onLocale'
+    | 'showBar'
+    | 'locale'
+    | 'showResult'
   >;
   /** The editor. */
   editor: Pick<EditorHandle, 'getCode' | 'onChange'>;
@@ -225,7 +232,12 @@ export const setupRun = (options: RunOptions): Runner => {
 
   const runButton = doc.createElement('button');
   runButton.type = 'button';
-  runButton.addEventListener('click', () => void run());
+  /** Runs for Run and for the key: on a narrow screen the result is what the person wants to see next. */
+  const runAndShow = (): void => {
+    shell.showResult();
+    void run();
+  };
+  runButton.addEventListener('click', runAndShow);
   const resetButton = doc.createElement('button');
   resetButton.type = 'button';
   resetButton.addEventListener('click', reset);
@@ -250,7 +262,7 @@ export const setupRun = (options: RunOptions): Runner => {
     pause = setTimeout(() => void run(), typingPause);
   });
   /** @returns Nothing; the run goes on by itself. */
-  shell.hooks.run = () => void run();
+  shell.hooks.run = runAndShow;
 
   shell.onLocale(() => {
     runButton.textContent = text().run;

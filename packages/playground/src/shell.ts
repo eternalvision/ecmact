@@ -53,6 +53,8 @@ export interface Shell {
   setErrors: (count: number) => void;
   /** Calls a function with the language now and after each switch, for labels that a story writes itself. */
   onLocale: (listener: (locale: Locale) => void) => void;
+  /** Shows the Result tab of the narrow layout, where a run shows (it changes nothing on a wide screen). */
+  showResult: () => void;
   /** Shows a message bar. */
   showBar: (kind: BarKind) => void;
   /** The language in use. */
@@ -399,6 +401,13 @@ export const mountShell = (env: ShellEnvironment): Shell => {
       listener(locale);
     },
     showBar,
+
+    /**
+     * Shows the Result tab.
+     *
+     * @returns Nothing.
+     */
+    showResult: () => select('result'),
 
     /** @returns The language in use. */
     locale: () => locale,

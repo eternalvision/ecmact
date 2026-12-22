@@ -184,6 +184,22 @@ describe('the tabs and the panes', () => {
   });
 });
 
+describe('showResult', () => {
+  it('selects the Result tab and its panel, and the Code tab brings the editor back', () => {
+    const shell = mountShell(env);
+    const tab = (id: string) => document.querySelector<HTMLElement>(`#${id}-tab`) as HTMLElement;
+
+    expect(document.querySelector<HTMLElement>('#code')?.dataset.active).toBe('true');
+    shell.showResult();
+
+    expect(tab('result').getAttribute('aria-selected')).toBe('true');
+    expect(document.querySelector<HTMLElement>('#result')?.dataset.active).toBe('true');
+    expect(document.querySelector<HTMLElement>('#code')?.dataset.active).toBe('false');
+    tab('code').click();
+    expect(document.querySelector<HTMLElement>('#code')?.dataset.active).toBe('true');
+  });
+});
+
 describe('the keys', () => {
   it('takes Ctrl or ⌘ + S for the share hook and stops the save dialog', () => {
     const shell = mountShell(env);

@@ -1,0 +1,194 @@
+import type { Browser, Locator } from 'playwright';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import {
+  consoleLines,
+  isMac,
+  launchEngine,
+  openPage,
+  playOrigin,
+  openShell,
+  press,
+  setCode,
+  slow,
+  waitText,
+} from '@play-tests/browser/shell';
+
+/** The thirteen examples in the order of the menu (X01). */
+const ids = [
+  'estimate',
+  'exposure',
+  'setlist',
+  'fieldbook',
+  'typecase',
+  'customs',
+  'gels',
+  'switchboard',
+  'catalog',
+  'departures',
+  'darkroom',
+  'seedpacket',
+  'atlas',
+];
+
+let browser: Browser;
+
+/**
+ * Waits until a locator matches at least one element.
+ *
+ * @param locator - The elements.
+ */
+const waitSome = (locator: Locator): Promise<void> =>
+  expect.poll(() => locator.count(), { timeout: slow }).toBeGreaterThan(0);
+
+beforeAll(async () => {
+  browser = await launchEngine();
+});
+
+afterAll(() => browser.close());
+
+describe('the examples of the gallery (X01 to X04, AC-11, AC-12, AC-24, AC-25, AC-26)', () => {
+  it('shows ?example=gels as a running demo, and runs the changed code on the key (AC-11, AC-12)', async () => {
+    const { page, errors, violations } = await openShell(browser, '/?lang=en&example=gels');
+    const frame = page.frameLocator('.preview iframe');
+
+    await waitSome(frame.getByText('Usher', { exact: true }));
+    expect(await page.locator('[data-slot="examples"] select').inputValue()).toBe('gels');
+    // Monaco's find widget selects the match wherever it is, even below the visible lines
+    await page.locator('.view-lines').click();
+    await page.keyboard.press((await isMac(page)) ? 'Meta+F' : 'Control+F');
+    await page.keyboard.insertText("'Usher");
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Escape');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.insertText('s');
+    await press(page);
+    await waitSome(frame.getByText('Ushers', { exact: true }));
+    expect(await violations()).toEqual([]);
+    expect(errors).toEqual([]);
+    await page.close();
+  });
+
+  it('runs each of the thirteen in a real frame: a node in #app and no error (AC-24)', async () => {
+    const { page, errors } = await openShell(browser);
+    const select = page.locator('[data-slot="examples"] select');
+    const frame = page.frameLocator('.preview iframe');
+
+    for (const id of ids) {
+      await page.getByRole('button', { name: 'Reset' }).click();
+      await select.selectOption(id);
+      await waitSome(frame.locator('#app > *'));
+      await page.waitForTimeout(300);
+      const lines = await consoleLines(page);
+      expect(
+        lines.filter((line) => /error/i.test(line)),
+        id,
+      ).toEqual([]);
+    }
+    expect(errors).toEqual([]);
+    await page.close();
+  });
+
+  it('keeps the tally of fieldbook in memory and gives the browser error for storage (AC-18)', async () => {
+    const { page } = await openShell(browser, '/?lang=en&example=fieldbook');
+    const frame = page.frameLocator('.preview iframe');
+
+    await waitSome(frame.locator('#app > *'));
+    await page.locator('.view-lines').click();
+    await page.keyboard.press((await isMac(page)) ? 'Meta+ArrowDown' : 'Control+End');
+    await page.keyboard.press('Enter');
+    await page.keyboard.insertText("localStorage.setItem('a', '1');");
+    await press(page);
+
+    await expect
+      .poll(async () => (await consoleLines(page)).some((line) => /^SecurityError/.test(line)), {
+        timeout: slow,
+      })
+      .toBe(true);
+    await page.close();
+  });
+
+  it('titles the menu in the language of the shell: thirteen entries in the groups (AC-25)', async () => {
+    const english = await openShell(browser, '/?lang=en');
+    const select = english.page.locator('[data-slot="examples"] select');
+
+    expect(await select.locator('optgroup').evaluateAll((all) => all.map((g) => g.label))).toEqual([
+      'Start',
+      'State and signals',
+      'Interface',
+      'Requests and data',
+      'Lifecycle, widgets and routes',
+    ]);
+    expect(await select.locator('optgroup option').count()).toBe(13);
+    expect(await select.locator('option[value="exposure"]').innerText()).toBe('Exposure triangle');
+    await english.page.close();
+
+    const russian = await openPage(browser, `${playOrigin}/?lang=ru`);
+    await russian.page.waitForSelector('[data-slot="examples"] select');
+    const menu = russian.page.locator('[data-slot="examples"] select');
+    expect(await menu.locator('optgroup').first().getAttribute('label')).toBe('Начало');
+    expect(await menu.locator('option[value="exposure"]').innerText()).toBe(
+      'Треугольник экспозиции',
+    );
+    expect(await menu.locator('optgroup option').count()).toBe(13);
+    await russian.page.close();
+  });
+
+  it('opens exposure for the old id counter, and tells an unknown id and a hostile one as text (AC-26, AC-05)', async () => {
+    const old = await openShell(browser, '/?lang=en&example=counter');
+    expect(await old.page.locator('[data-slot="examples"] select').inputValue()).toBe('exposure');
+    await waitSome(old.page.frameLocator('.preview iframe').locator('#app > *'));
+    await old.page.close();
+
+    const unknown = await openShell(browser, '/?lang=en&example=nope');
+    await waitText(unknown.page.locator('.notice'), 'There is no example nope');
+    expect(await unknown.page.locator('.preview iframe').count()).toBe(0);
+    await unknown.page.close();
+
+    const hostile = await openShell(
+      browser,
+      '/?lang=en&example=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E',
+    );
+    await waitText(
+      hostile.page.locator('.notice'),
+      'There is no example <img src=x onerror=alert(1)>',
+    );
+    expect(await hostile.page.locator('.notice img').count()).toBe(0);
+    expect(await hostile.violations()).toEqual([]);
+    expect(hostile.errors).toEqual([]);
+    await hostile.page.close();
+  });
+
+  it('opens atlas with its teaser (edge of US2.1)', async () => {
+    const { page } = await openShell(browser, '/?lang=en&example=atlas');
+    await waitSome(page.frameLocator('.preview iframe').locator('#app > *'));
+    await page.close();
+  });
+});
+
+describe('the narrow layout: Run switches to the Result tab (US2.1, owner item)', () => {
+  it('moves to the Result tab on the key, on Run and on an example', async () => {
+    const { page } = await openShell(browser);
+    await page.setViewportSize({ width: 600, height: 800 });
+    const code = page.locator('#code-tab');
+    const result = page.locator('#result-tab');
+    expect(await code.getAttribute('aria-selected')).toBe('true');
+
+    await setCode(page, "console.log('shown');");
+    await press(page);
+    await expect.poll(() => result.getAttribute('aria-selected')).toBe('true');
+    expect(await page.locator('#result').isVisible()).toBe(true);
+    await expect.poll(() => consoleLines(page), { timeout: slow }).toEqual(['shown']);
+
+    await code.click();
+    expect(await page.locator('#result').isVisible()).toBe(false);
+    await page.getByRole('button', { name: 'Menu' }).click();
+    await page.getByRole('button', { name: 'Run', exact: true }).click();
+    await expect.poll(() => result.getAttribute('aria-selected')).toBe('true');
+
+    await code.click();
+    await page.locator('[data-slot="examples"] select').selectOption('estimate');
+    await expect.poll(() => result.getAttribute('aria-selected')).toBe('true');
+    await waitSome(page.frameLocator('.preview iframe').locator('#app > *'));
+    await page.close();
+  });
+});
