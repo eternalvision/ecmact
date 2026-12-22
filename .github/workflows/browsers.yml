@@ -7,6 +7,10 @@ on:
         description: Run the engines. A documentation-only pull request skips them and keeps the names of the jobs.
         type: boolean
         default: true
+      macos:
+        description: Run WebKit on macOS instead of the three engines on ubuntu (D208).
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -19,13 +23,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - engine: chromium
-            os: ubuntu-latest
-          - engine: firefox
-            os: ubuntu-latest
-          - engine: webkit
-            os: macos-latest
+        include: >-
+          ${{ fromJSON(inputs.macos
+          && '[{"engine":"webkit","os":"macos-latest"}]'
+          || '[{"engine":"chromium","os":"ubuntu-latest"},{"engine":"firefox","os":"ubuntu-latest"},{"engine":"webkit","os":"ubuntu-latest"}]') }}
     steps:
       - uses: actions/checkout@v7
         if: inputs.run

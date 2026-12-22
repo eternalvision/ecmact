@@ -149,6 +149,8 @@ Sizes measured in US1 (21 December 2026, version 3.1.2), in bytes, all within th
 
 The package measured in US3 (21 December 2026, version 3.1.2, `npm pack --dry-run --json`, after `npm run build`), in bytes: before 276202 packed and 1052696 unpacked in 65 files; with `llm/` 385708 packed and 1424860 unpacked in 88 files. npm 11.11.0 and 12.2.3 gave the same numbers.
 
+Measured in US7 (22 December 2026, `ecmact-claude` PR 11): `server.mjs` 960 299 bytes, not minified, with the MCP SDK, zod and ajv inside (`NOTICES.md` lists eight packages); the median of five starts to the answer of `initialize` is 127 ms on the machine of the session and 78 ms (Node 22) and 114 ms (Node 24) on the CI runner, against the limit of 1000 ms (PL20). A build on Node 22 and one on Node 24 give the same bytes.
+
 ## 5. Stories
 
 Every story also passes the gate of its repository and keeps the rules of section 2; that is not repeated as a criterion. A file marked "new" does not exist today. The acceptance criteria of US1 to US9 are the specification's and are named here in short; its text binds.

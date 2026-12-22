@@ -4,7 +4,7 @@ Model: Sonnet 5.5; review: Opus (`sdd-reviewer`). Node 22.21.1, darwin arm64. Br
 
 ## Departures and decisions
 
-- D207 holds them. In short:
+- D209 holds them. In short:
   - `repo-pulse` has no "STAR IT" button (the spec has no event or link for it, and the word scan forbids an address literal).
   - `local-price` uses `#C73E28` where the board has `#E9513A`: the board colour fails 4.5 to 1; label and note are at opacity 1 for the same reason.
   - `local-price` numbers follow the language of the page (English shows "CZK 588" with a non-breaking space).
@@ -18,7 +18,7 @@ Model: Sonnet 5.5; review: Opus (`sdd-reviewer`). Node 22.21.1, darwin arm64. Br
 | AC    | How it was verified                                                                                                                                                                                                                                                                                                   |
 | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | AC-01 | `brutal.ts` holds the rules once (`brutal.test.ts`); `repoPulse.test.ts` checks that the widget takes them; the family guard of `widgetGuards.ts` passes.                                                                                                                                                             |
-| AC-02 | `repoPulse.test.ts`: sample label "OWNER/REPO · SAMPLE DATA" (the shared word of D203, see D207), 14 weeks of 7 cells, whole-answer rule (a bad count or week gives a failure, not a half card), the repo regex (39 and 100 characters, `.`, `..`).                                                                   |
+| AC-02 | `repoPulse.test.ts`: sample label "OWNER/REPO · SAMPLE DATA" (the shared word of D203, see D209), 14 weeks of 7 cells, whole-answer rule (a bad count or week gives a failure, not a half card), the repo regex (39 and 100 characters, `.`, `..`).                                                                   |
 | AC-03 | `localPrice.test.ts`: the price as given at once, a currency the service does not offer shown as given with no request and no line, the rate and the line with the day of the rate, decimals of the currency.                                                                                                         |
 | AC-04 | `localPrice.test.ts`: the target from `to` or from the region of the browser language (`navigator.language`), no target gives no request, the pair `from>to` keys the feed; the `convert` event `{from,to,amount,result,rate,date}` once for each change of result, not for a result that is not finite (rate 1e308). |
 | AC-05 | Both test files: an equal value written another way keeps the live data and asks nothing again; the request only when the host is near the window and the tab is visible, once, again only on a retry; `guarded` fetch options.                                                                                       |
