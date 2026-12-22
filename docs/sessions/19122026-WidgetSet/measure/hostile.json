@@ -1,8 +1,8 @@
 {
   "script": "hostile",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "927fe6d",
-  "at": "2026-12-22T16:06:26.002Z",
+  "commit": "13a610c",
+  "at": "2026-12-22T16:40:10.449Z",
   "status": "measured",
   "story": "US1.1, US1.2, US2.1, US2.2",
   "args": {},
