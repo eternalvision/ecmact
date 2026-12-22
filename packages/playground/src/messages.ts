@@ -67,6 +67,34 @@ export interface PlayMessages {
   error: string;
   /** Writes the place of a message in `main.ts` (P08). */
   atLine: (line: number) => string;
+  /** The button that makes a share link (S01). */
+  share: string;
+  /** The message after the link was copied (S01). */
+  shareCopied: string;
+  /** The label of the field that shows a link the clipboard refused (S01). */
+  shareField: string;
+  /** The refusal of a link that would be too long (S03); the export is offered by the next story's button. */
+  shareTooLong: string;
+  /** The bar for an address that cannot be read (S05). */
+  linkUnreadable: string;
+  /** The text of the preview before the code of a link has run (Q10). */
+  linkPending: string;
+  /** The button that runs the code of a link (Q10). */
+  linkRun: string;
+  /** The text of the preview before a draft has run (PG13). */
+  draftPending: string;
+  /** Asks whether Reset may put an example back (S04). */
+  resetAsk: (title: string) => string;
+  /** Asks whether opening an example may replace the code (D213). */
+  replaceAsk: (title: string) => string;
+  /** Asks whether a link opened in the open page may replace the code. */
+  replaceLinkAsk: string;
+  /** The button that confirms Reset. */
+  resetYes: string;
+  /** The button that confirms the replacement. */
+  replaceYes: string;
+  /** The button that keeps the code. */
+  keep: string;
 }
 
 /**
@@ -178,6 +206,28 @@ export const messages: Record<Locale, PlayMessages> = {
      * @returns Its place in a message.
      */
     atLine: (line) => `line ${line}`,
+    share: 'Share',
+    shareCopied: 'The link is in the address bar and on the clipboard.',
+    shareField: 'The clipboard refused. Copy the link from here:',
+    shareTooLong: 'The code is too long for a link. Export it as a project instead.',
+    linkUnreadable: 'This link could not be read. The default example is open instead.',
+    linkPending: 'This code came from a link and has not run. Read it, then run it.',
+    linkRun: 'Run the code of this link',
+    draftPending: 'Your draft is open and has not run yet.',
+    /**
+     * @param title - The title of the example Reset goes back to.
+     * @returns The question.
+     */
+    resetAsk: (title) => `Reset the code to the example "${title}" and clear the draft?`,
+    /**
+     * @param title - The title of the example.
+     * @returns The question.
+     */
+    replaceAsk: (title) => `Replace your code with the example "${title}"?`,
+    replaceLinkAsk: 'Replace your code with the code of this link?',
+    resetYes: 'Reset',
+    replaceYes: 'Replace',
+    keep: 'Keep my code',
   },
   ru: {
     title: 'Песочница ECMact',
@@ -224,6 +274,28 @@ export const messages: Record<Locale, PlayMessages> = {
      * @returns Its place in a message.
      */
     atLine: (line) => `строка ${line}`,
+    share: 'Поделиться',
+    shareCopied: 'Ссылка в адресной строке и в буфере обмена.',
+    shareField: 'Буфер обмена отказал. Скопируйте ссылку отсюда:',
+    shareTooLong: 'Код слишком длинный для ссылки. Экспортируйте его как проект.',
+    linkUnreadable: 'Эту ссылку не удалось прочитать. Вместо неё открыт пример по умолчанию.',
+    linkPending: 'Этот код пришёл по ссылке и ещё не запускался. Прочитайте его, затем запустите.',
+    linkRun: 'Запустить код этой ссылки',
+    draftPending: 'Открыт ваш черновик, он ещё не запускался.',
+    /**
+     * @param title - The title of the example Reset goes back to.
+     * @returns The question.
+     */
+    resetAsk: (title) => `Вернуть код к примеру «${title}» и стереть черновик?`,
+    /**
+     * @param title - The title of the example.
+     * @returns The question.
+     */
+    replaceAsk: (title) => `Заменить ваш код примером «${title}»?`,
+    replaceLinkAsk: 'Заменить ваш код кодом этой ссылки?',
+    resetYes: 'Сбросить',
+    replaceYes: 'Заменить',
+    keep: 'Оставить мой код',
   },
 };
 

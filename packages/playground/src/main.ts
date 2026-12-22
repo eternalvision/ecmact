@@ -1,8 +1,8 @@
 import '@play/shell.css';
 import examples from 'virtual:examples';
 import { createEditor } from '@play/editor';
-import { setupExamples } from '@play/examples';
 import { setupRun } from '@play/run';
+import { setupSession } from '@play/session';
 import { mountShell } from '@play/shell';
 
 /**
@@ -16,7 +16,7 @@ export const meta = (doc: Document, name: string): string | undefined =>
   doc.querySelector<HTMLMetaElement>(`meta[name="play-${name}"]`)?.content;
 
 /**
- * Starts the playground: the layout, the editor with the types of the build, then the run and the examples.
+ * Starts the playground: the layout, the editor with the types of the build, then the run, and the session that opens what the address names.
  *
  * @param doc - The document of the shell.
  * @returns Resolves when the editor is open.
@@ -35,7 +35,7 @@ export const start = async (doc: Document): Promise<void> => {
     onFailure: shell.showBar,
   });
   const runner = setupRun({ doc, shell, editor });
-  setupExamples({ doc, shell, editor, run: runner.run, data: examples });
+  await setupSession({ doc, shell, editor, runner, data: examples });
 };
 
 void start(document);

@@ -1,7 +1,9 @@
 import type { Browser, Locator } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
+  answer,
   consoleLines,
+  editorText,
   isMac,
   launchEngine,
   openPage,
@@ -69,12 +71,13 @@ describe('the examples of the gallery (X01 to X04, AC-11, AC-12, AC-24, AC-25, A
   });
 
   it('runs each of the thirteen in a real frame: a node in #app and no error (AC-24)', async () => {
-    const { page, errors } = await openShell(browser);
+    // a first visit: no draft, so no code of the person's is in the way of an example
+    const { page, errors } = await openShell(browser, '/?lang=en', null);
     const select = page.locator('[data-slot="examples"] select');
     const frame = page.frameLocator('.preview iframe');
 
     for (const id of ids) {
-      await page.getByRole('button', { name: 'Reset' }).click();
+      // an untouched example is replaced without a question, and the new run takes the old frame away
       await select.selectOption(id);
       await waitSome(frame.locator('#app > *'));
       await page.waitForTimeout(300);
@@ -145,6 +148,7 @@ describe('the examples of the gallery (X01 to X04, AC-11, AC-12, AC-24, AC-25, A
 
     const unknown = await openShell(browser, '/?lang=en&example=nope');
     await waitText(unknown.page.locator('.notice'), 'There is no example nope');
+    // no example, so the draft opens, and a draft waits for its click (PG13)
     expect(await unknown.page.locator('.preview iframe').count()).toBe(0);
     await unknown.page.close();
 
@@ -199,10 +203,58 @@ describe('the narrow layout: Run switches to the Result tab (US2.1, owner item)'
     await page.getByRole('button', { name: 'Run', exact: true }).click();
     await expect.poll(() => result.getAttribute('aria-selected')).toBe('true');
 
+    // the typed code is the person's, so the choice asks first (D213) and the tab stays until the answer
     await code.click();
     await page.locator('[data-slot="examples"] select').selectOption('estimate');
+    await page
+      .locator('.bars .message[data-kind="replace"]')
+      .getByRole('button', { name: 'Replace' })
+      .click();
     await expect.poll(() => result.getAttribute('aria-selected')).toBe('true');
     await waitSome(page.frameLocator('.preview iframe').locator('#app > *'));
+    await page.close();
+  });
+});
+
+describe('code that opening an example would lose (D213)', () => {
+  it('asks before it replaces edited code, keeps it on no, replaces it on yes', async () => {
+    const { page } = await openShell(browser, '/?lang=en&example=gels');
+    const frame = page.frameLocator('.preview iframe');
+    const select = page.locator('[data-slot="examples"] select');
+    await waitSome(frame.getByText('Usher', { exact: true }));
+    await setCode(page, "console.log('mine');");
+
+    await select.selectOption('estimate');
+    await expect
+      .poll(() => page.locator('.bars .message[data-kind="replace"]').isVisible())
+      .toBe(true);
+    await expect.poll(() => editorText(page)).toContain("console.log('mine');");
+    await answer(page, 'replace', 'Keep my code');
+    await expect.poll(() => editorText(page)).toContain("console.log('mine');");
+    expect(await select.inputValue()).toBe('gels');
+
+    await select.selectOption('estimate');
+    await answer(page, 'replace', 'Replace');
+    await expect.poll(() => select.inputValue()).toBe('estimate');
+    await expect.poll(() => editorText(page)).not.toContain("console.log('mine');");
+    await waitSome(page.frameLocator('.preview iframe').locator('#app > *'));
+    await page.close();
+  });
+
+  it('puts the example back with Reset, which is the way to choose the same example again', async () => {
+    const { page } = await openShell(browser, '/?lang=en&example=gels');
+    const select = page.locator('[data-slot="examples"] select');
+    await waitSome(page.frameLocator('.preview iframe').locator('#app > *'));
+    const original = await editorText(page);
+    await setCode(page, "console.log('mine');");
+
+    await page.getByRole('button', { name: 'Reset', exact: true }).click();
+    await answer(page, 'reset', 'Reset');
+
+    await expect.poll(() => editorText(page)).not.toContain("console.log('mine');");
+    expect(await select.inputValue()).toBe('gels');
+    expect((await editorText(page)).slice(0, 40)).toBe(original.slice(0, 40));
+    expect(await page.locator('.preview iframe').count()).toBe(0);
     await page.close();
   });
 });

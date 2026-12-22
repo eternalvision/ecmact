@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const createEditor = vi.hoisted(() => vi.fn(() => Promise.resolve({ getCode: () => '' })));
-const run = vi.hoisted(() => vi.fn());
-const setupRun = vi.hoisted(() => vi.fn(() => ({ run })));
-const setupExamples = vi.hoisted(() => vi.fn());
+const runner = vi.hoisted(() => ({ run: vi.fn(), onRun: vi.fn(), onReset: vi.fn() }));
+const setupRun = vi.hoisted(() => vi.fn(() => runner));
+const setupSession = vi.hoisted(() => vi.fn(() => Promise.resolve()));
 const data = vi.hoisted(() => ({ examples: [], groupTitles: {} }));
 vi.mock('@play/editor', () => ({ createEditor }));
 vi.mock('@play/run', () => ({ setupRun }));
-vi.mock('@play/examples', () => ({ setupExamples }));
+vi.mock('@play/session', () => ({ setupSession }));
 vi.mock('virtual:examples', () => ({ default: data }));
 vi.mock('@play/shell.css', () => ({}));
 
@@ -44,7 +44,7 @@ describe('start', () => {
     expect(setupRun).toHaveBeenCalledWith(
       expect.objectContaining({ doc: document, editor: { getCode: expect.any(Function) } }),
     );
-    expect(setupExamples).toHaveBeenCalledWith(expect.objectContaining({ run, data }));
+    expect(setupSession).toHaveBeenCalledWith(expect.objectContaining({ runner, data }));
     expect(createEditor).toHaveBeenCalledWith(
       expect.objectContaining({
         typesUrl: '/runtime/x/types.json',

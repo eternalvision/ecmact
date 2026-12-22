@@ -45,6 +45,12 @@ export interface Runner {
   run: () => Promise<void>;
   /** Removes the frame, the message and the console of the run (P09). */
   reset: () => void;
+  /** Stops "Run as I type" from running while it is on, for code that has not been run by a click (Q10); an explicit run is not held. */
+  hold: (on: boolean) => void;
+  /** Calls a function at the start of each run, with the code of the editor (S06: the draft is written before a run). */
+  onRun: (listener: (code: string) => void) => void;
+  /** Calls a function after the Reset button removed the frame (PG11: US2.2 asks for the confirmation there). */
+  onReset: (listener: () => void) => void;
 }
 
 /** The levels of the console that a frame may name. */
@@ -115,6 +121,9 @@ export const setupRun = (options: RunOptions): Runner => {
   let pause: ReturnType<typeof setTimeout> | undefined;
   let waiting: ReturnType<typeof setTimeout> | undefined;
   let failure: { message: string; line: number } | undefined;
+  const runListeners: ((code: string) => void)[] = [];
+  const resetListeners: (() => void)[] = [];
+  let held = false;
 
   const failureBar = doc.createElement('p');
   failureBar.className = 'run-error';
@@ -179,6 +188,7 @@ export const setupRun = (options: RunOptions): Runner => {
     latest += 1;
     const mine = latest;
     const code = editor.getCode();
+    for (const listener of runListeners) listener(code);
     const result = await compile(code);
     // a newer run or a Reset took over while the worker worked
     if (mine !== latest) return;
@@ -240,7 +250,10 @@ export const setupRun = (options: RunOptions): Runner => {
   runButton.addEventListener('click', runAndShow);
   const resetButton = doc.createElement('button');
   resetButton.type = 'button';
-  resetButton.addEventListener('click', reset);
+  resetButton.addEventListener('click', () => {
+    reset();
+    for (const listener of resetListeners) listener();
+  });
   const toggle = doc.createElement('input');
   toggle.type = 'checkbox';
   toggle.setAttribute('role', 'switch');
@@ -257,7 +270,7 @@ export const setupRun = (options: RunOptions): Runner => {
   shell.slots.reset.append(resetButton);
 
   editor.onChange(() => {
-    if (!toggle.checked) return;
+    if (!toggle.checked || held) return;
     clearTimeout(pause);
     pause = setTimeout(() => void run(), typingPause);
   });
@@ -273,5 +286,20 @@ export const setupRun = (options: RunOptions): Runner => {
     if (frame) frame.title = text().previewTitle;
   });
 
-  return { run, reset };
+  return {
+    run,
+    reset,
+    /** @param on - Whether typing is held. */
+    hold: (on) => {
+      held = on;
+    },
+    /** @param listener - The function to call at the start of a run. */
+    onRun: (listener) => {
+      runListeners.push(listener);
+    },
+    /** @param listener - The function to call after the button's reset. */
+    onReset: (listener) => {
+      resetListeners.push(listener);
+    },
+  };
 };

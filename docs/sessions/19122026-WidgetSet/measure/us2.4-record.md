@@ -4,7 +4,7 @@ Model: Sonnet 5.5; review: Opus (`sdd-reviewer`). Node 22.21.1, darwin arm64. Br
 
 ## Departures and decisions
 
-- D215 holds them. In short:
+- D216 holds them. In short:
   - The tags `waitlist` and `poll` have no hyphen and `defineWidget` throws on them: `waitlist-card`, `poll-card`, and `testimonial-card` for US2.6 (decided by the coordinator of the epic).
   - `poll-card` has the family ground `#DDE5CF`, shows the shares only after the vote, and has the word `mine-name`; `slot-picker` shows at most four days and six times, and a list that is not whole shows the sample under "Sample data"; `consent-card` takes one to three categories and its stamp stands outside the grip corner.
 - The check changed: `pageTools.mjs` cuts a text box to its element's box when it clips; `controls.mjs --target ask` is new; `press.mjs` tabs up to 150 times.

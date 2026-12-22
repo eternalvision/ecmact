@@ -1,4 +1,3 @@
-import type { EditorHandle } from '@play/editor';
 import { messages, type Locale } from '@play/messages';
 import type { Shell } from '@play/shell';
 import type { Playable, PlayableGroup } from '@site/demos/playable';
@@ -69,26 +68,31 @@ export const maxShown = 80;
 export interface ExamplesOptions {
   /** The document of the shell. */
   doc: Document;
-  /** The shell: its slot, the language and the tabs. */
-  shell: Pick<Shell, 'slots' | 'bars' | 'onLocale' | 'locale' | 'showResult'>;
-  /** The editor. */
-  editor: Pick<EditorHandle, 'setCode'>;
-  /** Runs the code of the editor. */
-  run: () => Promise<void>;
+  /** The shell: its slot, the strip of notices and the language. */
+  shell: Pick<Shell, 'slots' | 'bars' | 'onLocale' | 'locale'>;
   /** The examples. */
   data: ExamplesData;
+  /** Called when the person chooses an example in the menu; the choice is shown until `show` says otherwise. */
+  onPick: (example: Playable) => void;
+}
+
+/** What `setupExamples` returns: what the session of `session.ts` tells the menu. */
+export interface ExamplesMenu {
+  /** Shows which example is open; `undefined` shows the empty first entry. */
+  show: (id: string | undefined) => void;
+  /** Shows the notice for a `?example=` that names no example (X03), or clears it. */
+  missing: (id: string | undefined) => void;
 }
 
 /**
- * Fills the slot of the toolbar with the examples menu (PG11) and opens the example that `?example=` names. Opening an
- * example puts its code in the editor and runs it at once (X02); the editor's `setCode` is a flush, so the run is this
- * function's own. An unknown id shows a notice and leaves the editor alone (X03). Every text goes in as text (H08).
+ * Fills the slot of the toolbar with the examples menu (PG11). A choice goes to `onPick`; what opens, and whether the
+ * code in the editor may be replaced, is the session's (D213). Every text goes in as text (H08).
  *
- * @param options - The document, the shell, the editor, the run and the data.
+ * @param options - The document, the shell, the data and what to do with a choice.
+ * @returns The two things the session shows through the menu.
  */
-export const setupExamples = (options: ExamplesOptions): void => {
-  const { doc, shell, editor, run, data } = options;
-  const win = doc.defaultView as Window;
+export const setupExamples = (options: ExamplesOptions): ExamplesMenu => {
+  const { doc, shell, data, onPick } = options;
   const select = doc.createElement('select');
   const notice = doc.createElement('span');
   notice.className = 'message notice';
@@ -121,37 +125,25 @@ export const setupExamples = (options: ExamplesOptions): void => {
     notice.hidden = missing === undefined;
   };
 
-  /**
-   * Puts an example in the editor and runs it.
-   *
-   * @param example - The example.
-   */
-  const open = (example: Playable): void => {
-    current = example.id;
-    missing = undefined;
-    select.value = current;
-    write();
-    editor.setCode(exampleCode(example));
-    void run();
-  };
-
   select.addEventListener('change', () => {
     const example = findExample(data, select.value);
-    if (!example) return;
-    shell.showResult();
-    open(example);
+    if (example) onPick(example);
   });
   shell.slots.examples.append(select);
   // the toolbar folds on a narrow screen, so the notice sits in the strip that is always shown
   shell.bars.append(notice);
   shell.onLocale(write);
 
-  const asked = new URLSearchParams(win.location.search).get('example');
-  if (!asked) return;
-  const example = findExample(data, asked);
-  if (example) open(example);
-  else {
-    missing = asked;
-    write();
-  }
+  return {
+    /** @param id - The example that is open. */
+    show: (id) => {
+      current = id ?? '';
+      write();
+    },
+    /** @param id - The id the address named, or `undefined`. */
+    missing: (id) => {
+      missing = id;
+      write();
+    },
+  };
 };

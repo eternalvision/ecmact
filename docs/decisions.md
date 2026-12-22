@@ -877,7 +877,20 @@ The check changed too. `clip.mjs` reads the overlaps of every card of the set an
 
 Set aside: a "sample" label on `team-clock`; showing the places that are valid and dropping the others (a team that shows part of itself says something false); a minute timer that runs out of view; a `plan` event for a change of the attribute.
 
-## D215 (2026-12-22) Where US2.4 differs from the specification
+## D215 (2026-12-22) Where US2.2 differs from the playground plan
+
+Settled by the session of US2.2 (#304); reversible. It closes the two points D213 left open.
+
+- `src/session.ts` owns S02 to S06, Share and the confirmations; `src/examples.ts` is the menu only (`setupExamples({ onPick })` returns `show` and `missing`). `Runner` of `run.ts` gets `onRun`, `onReset` and `hold`.
+- The link is the current address minus `?example`, plus `#code=v1.<base64url of deflate-raw>` (D174); other query parameters such as `?lang` stay. `encode` throws a `RangeError` over 1 MiB; `decode` checks the encoded length (`maxEncodedLength` 16 000) before the base64 and cancels the inflate past 1 MiB. A whole address over `maxLinkLength` 8000 is refused with a message (S03); the export button of US2.3 joins that message.
+- Open order is `#code`, then `?example`, then the draft, then the default example `estimate`. A first visit opens and runs `estimate` (PG13). Code from a link or a draft is shown and never run without a click (Q10): the preview holds a prompt with a button, and "Run as I type" is held (`Runner.hold`) until the code has run. Examples run at once.
+- **D213 (a), opening an example cannot be undone:** code is "recoverable" when the session put it in from a source it can have again (an example, an unedited link). Replacing recoverable code asks nothing. Replacing anything else asks in a bar, Replace or Keep my code (focus on Keep, Escape keeps). There is no undo stack. A second question counts the first as a no.
+- **D213 (b), the same example again fires no `change`:** the answer is Reset. It returns to the example last opened from the menu or `?example`, or to the default, and differs from S04 ("the example the session started from") only in that. Reset removes the frame first (P09), asks in a bar, and on yes clears the draft, drops `#code` and `?example`, puts that example back and does not run it. On no the code stays.
+- The draft is one slot, `ecmact-play:draft` in the localStorage of the shell, raw text, written 500 ms after the last key and at the start of a run of code that is not recoverable. The first edit drops `#code` and `?example` from the address (S06). Accepted: typing after opening someone's link replaces the person's older draft without asking.
+- A `#code` pasted into an open tab fires `hashchange`: clean code opens it, edited code asks, an unreadable one shows a bar.
+- Measured (PG13): a link of 7999 characters opens from a link of a local page in Chromium, Firefox and WebKit. Pasting into real services is not measured.
+
+## D216 (2026-12-22) Where US2.4 differs from the specification
 
 The tags `waitlist` and `poll` of section 7.2 have no hyphen, and `defineWidget` throws on a name without one (a custom element name needs a hyphen). The coordinator of the epic decided on 22 December: `waitlist-card` (`waitlistCard.ts`, event `join`), `poll-card` (`pollCard.ts`, event `vote`), and for US2.6 `testimonial-card` (`testimonialCard.ts`), for the same reason; `slot-picker` and `consent-card` stand. The plan, the rows and the tests use the new names; the board's names (`mail-slip`, `poll-widget`) stay in the registry as the former names.
 
@@ -886,3 +899,4 @@ Other departures. `poll-card` takes the family ground `#DDE5CF`, not the board's
 The check changed too: `pageTools.mjs` cuts a text box to the box of its element when that clips (an ellipsized day label read as ratio 1), `controls.mjs --target ask` checks the groups, the field, the poll and the switches in three engines, and `press.mjs` tabs up to 150 times.
 
 Set aside: the tags without a hyphen (impossible); results visible before the vote; four categories.
+||||||| f0d004d

@@ -9,7 +9,7 @@ Next:
 1. US1.4 (the stage) is merged (D200, D201). US6.1 AC-12 measures its cost again with the widgets (D200: 76 ms against 50).
 2. US2.1 and US2.2 are merged (D202 to D206, D209): later widgets reuse `sharedWords`, `sampleData` and the `.clamp` of `card.ts`; `net.ts` holds the origins (PL18); the services loop of `widgets.test.ts` is narrowed until US6.2.
 3. US2.3 (#252) is merged (D214): `clip.mjs` checks the overlaps of every card; `press.mjs` pans by the grip.
-4. US2.4 (#253, `slot-picker`, `waitlist-card`, `poll-card`, `consent-card`): on `feature/253-slot-picker-waitlist-poll-consent`, record `measure/us2.4-record.md`, D215 (the tags `waitlist-card`, `poll-card` and, for US2.6, `testimonial-card`: a custom element name needs a hyphen).
+4. US2.4 (#253, `slot-picker`, `waitlist-card`, `poll-card`, `consent-card`): on `feature/253-slot-picker-waitlist-poll-consent`, record `measure/us2.4-record.md`, D216 (the tags `waitlist-card`, `poll-card` and, for US2.6, `testimonial-card`: a custom element name needs a hyphen).
 5. US2.5 to US2.9, US2.7, P4, P5, US6.1, US7.1 follow; one at a time (all touch `content/widgetSet.ts`).
 
 Each story: own branch from `main`, one PR (title only), Node 22 gate, `sdd-reviewer`, merge when CI is green (D159).
