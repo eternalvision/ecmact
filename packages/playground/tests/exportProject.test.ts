@@ -1,6 +1,19 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import sdk from '@stackblitz/sdk';
 import { describe, expect, it, vi } from 'vitest';
 import { defaultTitle, exportCode, copyCode, projectOf } from '@play/exportProject';
+
+/**
+ * Reads a JSON file of the template `base` of `create-ecmact`, which the export is reduced from (D176).
+ *
+ * @param name - The file.
+ * @returns Its content.
+ */
+const template = (name: string): Record<string, never> =>
+  JSON.parse(
+    readFileSync(resolve(import.meta.dirname, '../../create-ecmact/template/base', name), 'utf8'),
+  ) as Record<string, never>;
 
 describe('projectOf (X05, AC-27)', () => {
   const project = projectOf("console.log('hi');\n", 'Gels', '3.1.2');
@@ -34,8 +47,13 @@ describe('projectOf (X05, AC-27)', () => {
     };
     expect(pkg.type).toBe('module');
     expect(pkg.dependencies.ecmact).toBe('^3.1.2');
-    expect(pkg.devDependencies).toHaveProperty('vite');
-    expect(pkg.devDependencies).toHaveProperty('typescript');
+    const base = template('package.json') as unknown as {
+      devDependencies: Record<string, string>;
+    };
+    expect(pkg.devDependencies).toEqual({
+      typescript: base.devDependencies.typescript,
+      vite: base.devDependencies.vite,
+    });
     expect(pkg.scripts).toEqual({
       dev: 'vite',
       build: 'tsc && vite build',
@@ -48,13 +66,7 @@ describe('projectOf (X05, AC-27)', () => {
       compilerOptions: Record<string, unknown>;
       include: string[];
     };
-    expect(config.compilerOptions).toMatchObject({
-      module: 'Preserve',
-      moduleResolution: 'Bundler',
-      strict: true,
-      verbatimModuleSyntax: true,
-      noEmit: true,
-    });
+    expect(config.compilerOptions).toEqual(template('tsconfig.json').compilerOptions);
     expect(config.include).toEqual(['src']);
   });
 

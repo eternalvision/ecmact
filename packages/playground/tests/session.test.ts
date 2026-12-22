@@ -925,6 +925,27 @@ describe('Open in StackBlitz and Copy code (X05, X06, AC-22, AC-27, AC-29)', () 
     expect((spy.mock.calls[0]?.[0] as { title: string }).title).toBe('ECMact playground');
   });
 
+  it('keeps the title of the project in English on the Russian page', async () => {
+    const spy = vi.spyOn(sdk, 'openProject').mockImplementation(() => undefined);
+    const { shell, switchTo } = await open('/?example=gels');
+    switchTo('ru');
+
+    click(shell.slots.export, 'Открыть в StackBlitz');
+
+    expect((spy.mock.calls[0]?.[0] as { title: string }).title).toBe('Gels');
+  });
+
+  it('takes the message of a copy or an export away when the code changes', async () => {
+    clipboard(() => Promise.resolve());
+    const { shell, bar, type } = await open('/');
+    click(shell.slots.export, 'Copy code');
+    await vi.waitFor(() => expect(bar('copy')).not.toBeNull());
+
+    type('changed();');
+
+    expect(bar('copy')).toBeNull();
+  });
+
   it('follows the language of the page', async () => {
     const { shell, switchTo } = await open('/');
     switchTo('ru');

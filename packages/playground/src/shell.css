@@ -50,6 +50,11 @@ body {
   color: var(--muted);
   font-size: 0.85rem;
 }
+.tools [data-slot] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
 .tools [data-slot]:empty {
   display: none;
 }

@@ -322,10 +322,9 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
 
   editor.onChange(() => {
     // the first edit makes the address untrue (S06), and a link that is gone from it cannot be had again
-    if (dropSource(win)) {
-      recoverable = undefined;
-      shareBar?.remove();
-    }
+    if (dropSource(win)) recoverable = undefined;
+    // what the last Share or export said was about the code that has just changed
+    shareBar?.remove();
     clearTimeout(pause);
     pause = setTimeout(() => draft.write(editor.getCode()), draftPause);
   });
@@ -354,7 +353,8 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
 
   /** Opens the code as a project on StackBlitz in a new tab (X05); a failure says so and leaves Copy code to the person. */
   const exportNow = (): void => {
-    const title = current?.title[shell.locale()] ?? defaultTitle;
+    // the project is in English, `lang` of its page included, so its title is too
+    const title = current?.title.en ?? defaultTitle;
     if (!exportCode(editor.getCode(), title, version)) say('export', (m) => m.exportFailed);
   };
 

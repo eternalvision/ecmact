@@ -44,7 +44,9 @@ describe('start', () => {
     expect(setupRun).toHaveBeenCalledWith(
       expect.objectContaining({ doc: document, editor: { getCode: expect.any(Function) } }),
     );
-    expect(setupSession).toHaveBeenCalledWith(expect.objectContaining({ runner, data }));
+    expect(setupSession).toHaveBeenCalledWith(
+      expect.objectContaining({ runner, data, version: '3.1.2' }),
+    );
     expect(createEditor).toHaveBeenCalledWith(
       expect.objectContaining({
         typesUrl: '/runtime/x/types.json',
@@ -62,5 +64,6 @@ describe('start', () => {
     expect(document.querySelector('a')?.getAttribute('href')).toBe(
       'https://eternalvision.github.io/ecmact/',
     );
+    expect(setupSession).toHaveBeenCalledWith(expect.objectContaining({ version: 'dev' }));
   });
 });

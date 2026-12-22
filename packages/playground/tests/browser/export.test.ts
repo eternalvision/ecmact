@@ -1,6 +1,14 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import type { Browser, Page, Request } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { launchEngine, openShell, setCode, slow } from '@play-tests/browser/shell';
+import { editorText, launchEngine, openShell, setCode, slow } from '@play-tests/browser/shell';
+
+const rootVersion = (
+  JSON.parse(readFileSync(resolve(import.meta.dirname, '../../../../package.json'), 'utf8')) as {
+    version: string;
+  }
+).version;
 
 let browser: Browser;
 
@@ -90,25 +98,23 @@ describe('Open in StackBlitz and Copy code (X05, X06, AC-22, AC-29)', () => {
       expect(body).toContain(`[files][${file}]`);
     expect(body).toContain("console.log('exported');");
     expect(body).toContain('[template]=node');
+    // the version of the build is the one of the root package.json (AC-27)
+    expect(body).toContain(`"ecmact": "^${rootVersion}"`);
     expect(body).toContain('[title]=Lighting plot');
     // the playground kept its code and its address, and nothing broke the policy (D194)
     expect(page.url()).toBe(address);
-    expect(await page.locator('.monaco-editor').count()).toBeGreaterThan(0);
+    expect((await editorText(page)).trim()).toBe("console.log('exported');");
     expect(await violations()).toEqual([]);
     expect(errors).toEqual([]);
     await page.close();
   });
 
-  it('copies the code to the clipboard with Copy code, also when the export was blocked', async () => {
+  it('copies the code to the clipboard with Copy code, after an export', async () => {
     const { page, errors } = await openShell(browser, '/?lang=en', fresh);
     await setCode(page, "console.log('copy me');");
     await stubClipboard(page);
-    // the browser blocks windows: the SDK's form goes nowhere
-    await page.evaluate(() => {
-      window.open = () => null;
-    });
-
-    await page.getByRole('button', { name: 'Open in StackBlitz' }).click();
+    // the SDK submits a form and never calls window.open; the request to stackblitz.com is aborted (AC-29)
+    await exportWith(page, 'Open in StackBlitz');
     await page.getByRole('button', { name: 'Copy code' }).click();
 
     await expect
