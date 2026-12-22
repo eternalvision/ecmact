@@ -10,11 +10,14 @@ export const docsContrast = 4.6;
 /** The seconds the band takes to rise from the bottom of the window to the very top and out of it (D221). */
 export const docsRise = 160;
 
-/** The share of the window the canvas is drawn at: the band is soft, so a quarter of the pixels is enough (D221). */
+/** The size of the canvas as a share of the window, on each side: the band is soft, so a quarter of the pixels is enough (D221). */
 export const docsScale = 0.5;
 
-/** The moment of the one still frame, in seconds of the rise: the band stands in the lower middle of the window. */
+/** The moment of the one still frame, in seconds of the rise: the front stands at two thirds of the height. */
 export const docsStill = 0.42 * docsRise;
+
+/** The time of the band, in seconds. It outlives a page, so that a click in the sidebar does not send the band back. */
+let clock = 0;
 
 const reducedQuery = '(prefers-reduced-motion: reduce)';
 
@@ -55,7 +58,7 @@ export const docsBounds = (texts: readonly Rgb[], page: Rgb): [number, number] =
  * The fragment shader of the docs pages: the molten band and its vein of the home panel (`castFragment`), with the
  * same noise, but with no pointer, a time that runs at a fifth of its speed and a band that rises on its own from the
  * bottom of the window to the very top. The front of the band climbs, its body trails below it and fades, and at both
- * ends of the climb nothing of it is in the window, so the loop has no seam. The picture is composed over the page
+ * ends of the climb nothing of it is in the window (the wobble of the front and the vein are inside the margins), so the loop has no seam. The picture is composed over the page
  * colour in linear light and held between `uBound.x` and `uBound.y`, the luminance that keeps the text 4.5:1, by
  * scaling down a picture that is too bright and by mixing a too dark one towards the page.
  */
@@ -74,7 +77,7 @@ void main() {
   float t = uTime;
 
   vec3 ramp = uv.x < 0.5 ? mix(uDeep, uMid, uv.x * 2.0) : mix(uMid, uDeep, (uv.x - 0.5) * 2.0);
-  float front = mix(-0.05, 1.75, fract(t / ${docsRise.toFixed(1)}));
+  float front = mix(-0.14, 1.82, fract(t / ${docsRise.toFixed(1)}));
   float warp = snoise(vec2(uv.x * 1.8 + t * 0.014, t * 0.036)) * 0.09
              + snoise(vec2(uv.x * 4.0 - t * 0.02, uv.y * 1.5 + t * 0.03)) * 0.025;
   float s = front + warp - uv.y;
@@ -188,7 +191,6 @@ export const startDocsCast = (root: HTMLElement, isPaused: () => boolean = readP
   const reduced = window.matchMedia(reducedQuery);
   const scheme = window.matchMedia(lightSchemeQuery);
   let uniforms = {} as Record<DocsUniform, WebGLUniformLocation | null>;
-  let clock = docsStill;
   let last = 0;
   let raf = 0;
   let visible = false;
@@ -290,7 +292,17 @@ export const startDocsCast = (root: HTMLElement, isPaused: () => boolean = readP
   };
 
   /**
-   * Sizes the canvas by the window and the scale of the band, and asks for a frame that draws it.
+   * Gives the program the size of the canvas, and asks for a frame that draws it.
+   */
+  const place = () => {
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(uniforms.uRes, canvas.width, canvas.height);
+    dirty = true;
+    kick();
+  };
+
+  /**
+   * Sizes the canvas by the window and the scale of the band, and places it where the size changed.
    */
   const size = () => {
     const width = Math.max(1, Math.round(back.clientWidth * docsScale));
@@ -298,17 +310,16 @@ export const startDocsCast = (root: HTMLElement, isPaused: () => boolean = readP
     if (width === canvas.width && height === canvas.height) return;
     canvas.width = width;
     canvas.height = height;
-    gl.viewport(0, 0, width, height);
-    gl.uniform2f(uniforms.uRes, width, height);
-    dirty = true;
-    kick();
+    place();
   };
 
   /**
    * Gives the time of the frame to the program, once, and draws.
+   *
+   * @param time - The time of the band, in seconds.
    */
-  const draw = () => {
-    gl.uniform1f(uniforms.uTime, clock);
+  const draw = (time: number) => {
+    gl.uniform1f(uniforms.uTime, time);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
@@ -322,14 +333,13 @@ export const startDocsCast = (root: HTMLElement, isPaused: () => boolean = readP
     raf = 0;
     dirty = false;
     if (still()) {
-      clock = docsStill;
       last = 0;
-      draw();
+      draw(docsStill);
       return;
     }
     clock += last ? Math.min(now - last, 50) / 1000 : 0;
     last = now;
-    draw();
+    draw(clock);
     raf = requestAnimationFrame(frame);
   }
 
@@ -352,8 +362,7 @@ export const startDocsCast = (root: HTMLElement, isPaused: () => boolean = readP
     if (!build()) return;
     lost = false;
     root.classList.add('has-gl');
-    size();
-    dirty = true;
+    place();
     sync();
   };
 

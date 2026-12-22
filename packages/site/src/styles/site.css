@@ -1289,6 +1289,30 @@ em-motion-control {
   display: block;
 }
 
+/* A canvas is content, so it would be printed: the printed page has none of the back. */
+@media print {
+  .docs-back {
+    display: none;
+  }
+}
+
+.docs-pause {
+  margin-right: 0.8rem;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.docs-pause[aria-pressed='true'] {
+  background: var(--bronze);
+  border-color: var(--bronze);
+  color: var(--on-bronze);
+}
+
 .skip-links {
   position: absolute;
 }
@@ -1539,7 +1563,7 @@ tr:last-child td {
   padding: 14px 16px;
   border: 1px solid color-mix(in srgb, var(--patina) 45%, transparent);
   border-radius: 12px;
-  background: color-mix(in srgb, var(--patina) 10%, transparent);
+  background: color-mix(in srgb, var(--patina) 10%, var(--page));
 }
 
 .callout strong {
@@ -1551,7 +1575,7 @@ tr:last-child td {
 
 .callout-warning {
   border-color: color-mix(in srgb, var(--bronze) 55%, transparent);
-  background: color-mix(in srgb, var(--bronze) 12%, transparent);
+  background: color-mix(in srgb, var(--bronze) 12%, var(--page));
 }
 
 .callout-warning strong {
@@ -1639,6 +1663,7 @@ tr:last-child td {
 }
 
 .site-footer {
+  position: relative;
   margin-top: 4rem;
   padding: 48px 0 40px;
   border-top: 1px solid var(--line);

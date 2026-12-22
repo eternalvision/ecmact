@@ -267,10 +267,10 @@ describe('the skip link to the sections', () => {
 
 describe('the layout of a guide (G01 to G05, G09)', () => {
   const root = resolve(import.meta.dirname, '../..');
-  const sheet = readFileSync(resolve(root, 'src/styles/site.css'), 'utf8').replace(
-    /\/\*[\s\S]*?\*\//g,
-    '',
-  );
+  const sheet = readFileSync(
+    resolve(import.meta.dirname, '../../src/styles/site.css'),
+    'utf8',
+  ).replace(/\/\*[\s\S]*?\*\//g, '');
   /**
    * Reads the declarations of the first rule with this exact selector.
    *
@@ -373,9 +373,50 @@ describe('the back of a docs page (AC-01, D221)', () => {
     const page = docsPage(makeRouter('/docs/routing'), findDoc('routing')!);
     mount(document.body, page);
     expect(startDocsCast).toHaveBeenCalledTimes(1);
-    expect(startDocsCast).toHaveBeenCalledWith(page);
+    expect(startDocsCast).toHaveBeenCalledWith(page, expect.any(Function));
     expect(stop).not.toHaveBeenCalled();
     document.body.replaceChildren();
     expect(stop).toHaveBeenCalledTimes(1);
+  });
+
+  it('has a pause control in the page that keeps the shared choice and refreshes the band (WCAG 2.2.2)', () => {
+    const refresh = vi.fn();
+    vi.mocked(startDocsCast).mockReturnValue({ refresh, stop: vi.fn() });
+    localStorage.clear();
+    const page = docsPage(makeRouter('/docs/routing'), findDoc('routing')!);
+    mount(document.body, page);
+    const control = page.querySelector<HTMLButtonElement>('button.docs-pause')!;
+    expect(control.textContent).toBe('Pause motion');
+    expect(control.getAttribute('aria-pressed')).toBe('false');
+    const isPaused = vi.mocked(startDocsCast).mock.calls[0]![1]!;
+    expect(isPaused()).toBe(false);
+    const calls = refresh.mock.calls.length;
+    control.click();
+    expect(control.getAttribute('aria-pressed')).toBe('true');
+    expect(localStorage.getItem('ecmact-site-motion')).toBe('paused');
+    expect(isPaused()).toBe(true);
+    expect(refresh.mock.calls.length).toBeGreaterThan(calls);
+    control.click();
+    expect(localStorage.getItem('ecmact-site-motion')).toBeNull();
+    localStorage.clear();
+  });
+
+  it('starts paused where the home page kept the choice', () => {
+    localStorage.setItem('ecmact-site-motion', 'paused');
+    const page = docsPage(makeRouter('/docs/routing'), findDoc('routing')!);
+    mount(document.body, page);
+    expect(page.querySelector('.docs-pause')?.getAttribute('aria-pressed')).toBe('true');
+    localStorage.clear();
+  });
+
+  it('paints the footer above the back, and the callouts on the page colour, and prints no back', () => {
+    const sheetText = readFileSync(
+      resolve(import.meta.dirname, '../../src/styles/site.css'),
+      'utf8',
+    );
+    expect(sheetText).toMatch(/\.site-footer \{\s*position: relative;/);
+    expect(sheetText).toMatch(/\.callout \{[^}]*var\(--patina\) 10%, var\(--page\)/);
+    expect(sheetText).toMatch(/\.callout-warning \{[^}]*var\(--bronze\) 12%, var\(--page\)/);
+    expect(sheetText).toMatch(/@media print \{\s*\.docs-back \{\s*display: none;/);
   });
 });

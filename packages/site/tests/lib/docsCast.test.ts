@@ -180,7 +180,7 @@ describe('the docs shader (AC-01)', () => {
 
   it('rises by its own time over the stated seconds, out of the window at both ends, and bounds the luminance', () => {
     expect(docsFragment).toContain(`fract(t / ${docsRise.toFixed(1)})`);
-    expect(docsFragment).toContain('mix(-0.05, 1.75,');
+    expect(docsFragment).toContain('mix(-0.14, 1.82,');
     expect(docsFragment).toContain('lin *= min(1.0, uBound.y / max(lum, 0.00001))');
     expect(docsFragment).toContain('uniform vec2 uBound');
     expect(docsFragment).toContain('gl_FragColor = vec4(toSrgb(lin), 1.0)');
@@ -334,9 +334,26 @@ describe('startDocsCast (AC-01, AC-03, AC-04)', () => {
     flush(1016);
     expect(draws()).toBe(2);
     const times = uniformCalls(fake.gl, 'uniform1f', 'uTime').map(([time]) => time as number);
-    expect(times[0]).toBe(docsStill);
-    expect(times[1]).toBeCloseTo(docsStill + 0.016);
+    expect(times[1]! - times[0]!).toBeCloseTo(0.016);
     expect(frames.size).toBe(1);
+  });
+
+  it('keeps its time across pages, so that a click in the sidebar does not send the band back', () => {
+    const first = start();
+    see(true);
+    flush(1000);
+    flush(1040);
+    const before = uniformCalls(fake.gl, 'uniform1f', 'uTime').at(-1)![0] as number;
+    first.stop();
+    FakeSeen.all = [];
+    fake = fakeGl();
+    vi.mocked(openContext).mockReturnValue(fake.gl as unknown as WebGLRenderingContext);
+    frames.clear();
+    start();
+    see(true);
+    flush(5000);
+    const after = uniformCalls(fake.gl, 'uniform1f', 'uTime')[0]![0] as number;
+    expect(after).toBeCloseTo(before);
   });
 
   it('caps the step of a long frame, so that a stalled tab does not jump', () => {
@@ -445,8 +462,10 @@ describe('startDocsCast (AC-01, AC-03, AC-04)', () => {
     expect(lost.defaultPrevented).toBe(true);
     expect(page.classList.contains('has-gl')).toBe(false);
     expect(frames.size).toBe(0);
+    fake.gl.uniform2f.mockClear();
     canvas.dispatchEvent(new Event('webglcontextrestored'));
     expect(page.classList.contains('has-gl')).toBe(true);
+    expect(uniformCalls(fake.gl, 'uniform2f', 'uRes')).toEqual([[500, 400]]);
     expect(frames.size).toBe(1);
     canvas.dispatchEvent(new Event('webglcontextlost', { cancelable: true }));
     fake.gl.getProgramParameter.mockReturnValue(false);
