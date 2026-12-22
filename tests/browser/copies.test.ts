@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, inject, it, vi } from 'vitest';
 import { em, signal, tags } from '@em';
 import { resetScopedRegistry } from '@em/core/registry';
 import { mount } from '@em/utils/mount';
@@ -27,6 +27,11 @@ const hasScopedRegistries = (() => {
     return false;
   }
 })();
+
+it('has scoped registries in the engines that the documentation names', () => {
+  if (['chromium', 'firefox'].includes(inject('engine') as string))
+    expect(hasScopedRegistries).toBe(true);
+});
 
 describe.runIf(hasScopedRegistries)(
   'a component name that another copy of the library already owns',
