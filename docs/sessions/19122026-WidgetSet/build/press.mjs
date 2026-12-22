@@ -26,6 +26,7 @@ const grounds = {
   'waitlist-card': '#FFE600',
   'poll-card': '#DDE5CF',
   'consent-card': '#D9B98B',
+  'otp-input': '#0B0F0C',
 };
 
 const local = await serveBuilt(await buildDeckSet(builtSetTags, setAttributes, grounds), [

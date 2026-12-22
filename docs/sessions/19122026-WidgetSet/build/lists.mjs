@@ -104,6 +104,8 @@ export const setAttributes = {
       })),
     ),
   },
+  // eight cells, the most that the card holds, the longest wait that can be written (60:00), and a masked number (US2.5).
+  'otp-input': { length: '8', resend: '3600', 'sent-to': '+420 ••• •• 21' },
   // a position of nine digits.
   'waitlist-card': { position: '999999999' },
   // a question of two hundred characters, options of eighty and counts of three digits.
@@ -149,6 +151,9 @@ export const textAttributes = [
   'text',
   'quote',
   'author',
+  'sent-to',
+  'hint',
+  'cta',
 ];
 
 /** The three engines. */

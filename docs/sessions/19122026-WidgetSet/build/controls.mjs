@@ -23,7 +23,7 @@ import { buildControls, controlsPage } from './controlsPage.mjs';
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs [--engines chromium,firefox,webkit]
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target stage   (the stage of US1.4)
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target set     (the segments of `price-toggle`, US2.3)
- *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target ask     (the controls of section 02, US2.4)
+ *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target ask     (the controls of section 02, US2.4 and US2.5)
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --serve   (only serves the page, for the screen reader pass)
  *
  * Run from the repository root, on Node 22. The record goes to `measure/controls.json`.
@@ -851,7 +851,7 @@ const segments = async () => {
  */
 const ask = async () => {
   const { buildSession, sessionPage } = await import('./lib.mjs');
-  const tags = ['slot-picker', 'waitlist-card', 'poll-card', 'consent-card'];
+  const tags = ['slot-picker', 'waitlist-card', 'poll-card', 'consent-card', 'otp-input'];
   const attributes = {
     'slot-picker': {
       zone: 'UTC',
@@ -863,6 +863,8 @@ const ask = async () => {
     'waitlist-card': {},
     'poll-card': { options: JSON.stringify(['Cats', 'Dogs']), votes: '[3,1]' },
     'consent-card': {},
+    // a wait of one second, so that the resend is offered while the check runs (US2.5).
+    'otp-input': { resend: '1', 'sent-to': '+420 ••• •• 21' },
   };
   const local = await serveBuilt(
     await buildSession(tags),
@@ -876,11 +878,15 @@ const ask = async () => {
   try {
     const engines = await eachEngine(async (name, browser) => {
       const problems = [];
+      const pastes = new Set();
       // WebKit on macOS skips a button in the Tab order unless the system asks for it; Alt+Tab visits all.
       const tab = name === 'webkit' ? 'Alt+Tab' : 'Tab';
       for (const w of [240, 260, 360]) {
         for (const tag of tags) {
-          const context = await browser.newContext({ viewport: { width: w + 80, height: 800 } });
+          const context = await browser.newContext({
+            viewport: { width: w + 80, height: 800 },
+            permissions: name === 'chromium' ? ['clipboard-read', 'clipboard-write'] : [],
+          });
           const page = await context.newPage();
           await page.goto(`${local.origin}${base}/ask-${tag}-${w}.html`);
           await page.waitForFunction((t) => document.querySelector(t)?.shadowRoot, tag);
@@ -888,7 +894,7 @@ const ask = async () => {
           await page.evaluate((t) => {
             window.__events = [];
             const host = document.querySelector(t);
-            ['pick', 'join', 'vote', 'save'].forEach((type) =>
+            ['pick', 'join', 'vote', 'save', 'complete', 'resend'].forEach((type) =>
               host.addEventListener(type, (e) => window.__events.push({ type, ...e.detail })),
             );
           }, tag);
@@ -1004,10 +1010,155 @@ const ask = async () => {
             )
               problems.push(`${w}px: save sent ${JSON.stringify(sent)}`);
           }
+          if (tag === 'otp-input') {
+            const digits = () => read('.c-code span', 'text').then((cells) => cells.join('|'));
+            await small('input', 'field');
+            await small('.cta .c-btn', 'action');
+            await page.keyboard.press(tab);
+            if (!(await here('input'))) problems.push(`${w}px: Tab did not reach the field`);
+            if ((await read('input', 'inputmode'))[0] !== 'numeric')
+              problems.push(`${w}px: the field is not numeric`);
+            if ((await read('input', 'autocomplete'))[0] !== 'one-time-code')
+              problems.push(`${w}px: the field does not offer a one-time code`);
+            if ((await read('.cta .c-btn', 'aria-disabled'))[0] !== 'true')
+              problems.push(`${w}px: the action is available before the code is whole`);
+            await page.keyboard.type('4a1');
+            if ((await digits()) !== '4|1||||')
+              problems.push(`${w}px: typing gave ${await digits()}`);
+            await page.keyboard.press('Backspace');
+            if ((await digits()) !== '4|||||')
+              problems.push(`${w}px: Backspace gave ${await digits()}`);
+            // a paste in this engine: spaces, letters and more digits than cells (AC-05, C07). The clipboard of the
+            // system first, with the real key; where the engine does not give the page its clipboard, the paste event
+            // is made by hand with the engine's own DataTransfer, and the record says which one it was.
+            const clip = ' 12 ab 34 56 789 ';
+            let how = 'clipboard';
+            const written = await page
+              .evaluate(
+                (text) =>
+                  window.navigator.clipboard.writeText(text).then(
+                    () => true,
+                    () => false,
+                  ),
+                clip,
+              )
+              .catch(() => false);
+            if (written) await page.keyboard.press('ControlOrMeta+V');
+            if (!written || (await digits()) !== '1|2|3|4|5|6') {
+              how = 'event';
+              await page.evaluate(
+                ([t, text]) => {
+                  const field = document.querySelector(t).shadowRoot.querySelector('input');
+                  const data = new window.DataTransfer();
+                  data.setData('text/plain', text);
+                  const event = new window.ClipboardEvent('paste', {
+                    bubbles: true,
+                    cancelable: true,
+                  });
+                  Object.defineProperty(event, 'clipboardData', { value: data });
+                  field.dispatchEvent(event);
+                },
+                [tag, clip],
+              );
+            }
+            pastes.add(how);
+            if ((await digits()) !== '1|2|3|4|5|6')
+              problems.push(`${w}px: paste (${how}) gave ${await digits()}`);
+            let sent = await events();
+            if (sent.length !== 1 || sent[0].type !== 'complete' || sent[0].code !== '123456')
+              problems.push(`${w}px: complete sent ${JSON.stringify(sent)}`);
+            if ((await read('.cta .c-btn', 'aria-disabled'))[0] === 'true')
+              problems.push(`${w}px: the action is unavailable with a whole code`);
+            await page.keyboard.press('Enter');
+            sent = await events();
+            if (sent.length !== 2 || sent[1].code !== '123456')
+              problems.push(`${w}px: Enter sent ${JSON.stringify(sent)}`);
+            // the code is not in any attribute of the card (B07).
+            const leaked = await page.evaluate((t) => {
+              const host = document.querySelector(t);
+              return [host, ...host.shadowRoot.querySelectorAll('*')].flatMap((el) =>
+                el.getAttributeNames().filter((n) => /123456/.test(el.getAttribute(n))),
+              );
+            }, tag);
+            if (leaked.length) problems.push(`${w}px: the code is in the attribute ${leaked}`);
+            // a click on the first cell must not put the next digit in the middle: the code stays whole and unsent.
+            const first = await page.evaluate((t) => {
+              const b = document
+                .querySelector(t)
+                .shadowRoot.querySelector('.c-code span')
+                .getBoundingClientRect();
+              return { x: b.left + b.width / 2, y: b.top + b.height / 2 };
+            }, tag);
+            await page.mouse.click(first.x, first.y);
+            await page.keyboard.type('9');
+            if ((await digits()) !== '1|2|3|4|5|6' || (await events()).length !== 2)
+              problems.push(`${w}px: a click on a cell and a digit gave ${await digits()}`);
+            await page.keyboard.press('Backspace');
+            if ((await digits()) !== '1|2|3|4|5|')
+              problems.push(`${w}px: Backspace after a click gave ${await digits()}`);
+            await page.keyboard.type('6');
+            sent = await events();
+            if (sent.length !== 3 || sent[2].code !== '123456')
+              problems.push(`${w}px: the last digit sent ${JSON.stringify(sent.slice(2))}`);
+            // a keyboard that composes (Chromium can say so to the page): the cells show the digit at once, the field
+            // is left alone, and the code is taken when the composition is done.
+            if (name === 'chromium') {
+              await page.keyboard.press('Backspace');
+              await page.keyboard.press('Backspace');
+              await page.keyboard.press('Backspace');
+              await page.keyboard.press('Backspace');
+              await page.keyboard.press('Backspace');
+              await page.keyboard.press('Backspace');
+              const cdp = await context.newCDPSession(page);
+              await cdp.send('Input.imeSetComposition', {
+                text: '7',
+                selectionStart: 1,
+                selectionEnd: 1,
+              });
+              if ((await digits()) !== '7|||||')
+                problems.push(`${w}px: composing drew ${await digits()}`);
+              await cdp.send('Input.insertText', { text: '7' });
+              if ((await digits()) !== '7|||||')
+                problems.push(`${w}px: composed gave ${await digits()}`);
+            } else {
+              await page.keyboard.press('ControlOrMeta+A');
+              await page.keyboard.press('Backspace');
+              await page.keyboard.insertText('9');
+              if ((await digits()).split('|')[0] !== '9')
+                problems.push(`${w}px: insertText gave ${await digits()}`);
+            }
+            // the resend appears when the wait is over, is sent on a press, and the focus goes back to the field.
+            await page.waitForFunction(
+              (t) => document.querySelector(t).shadowRoot.querySelector('.foot .c-btn'),
+              tag,
+              { timeout: 4000 },
+            );
+            await small('.foot .c-btn', 'resend');
+            const before = (await events()).length;
+            await page.evaluate(
+              (t) => document.querySelector(t).shadowRoot.querySelector('.foot .c-btn').click(),
+              tag,
+            );
+            sent = await events();
+            if (sent.length !== before + 1 || sent[before].type !== 'resend')
+              problems.push(`${w}px: resend sent ${JSON.stringify(sent.slice(before))}`);
+            if (!(await here('input')))
+              problems.push(`${w}px: the focus did not go back to the field`);
+            if ((await sizes('.foot .c-btn')).length)
+              problems.push(`${w}px: the resend stays during the new wait`);
+            // the new code replaces the old one, which the resend left selected.
+            await page.keyboard.type('654321');
+            sent = await events();
+            if (
+              sent[sent.length - 1].type !== 'complete' ||
+              sent[sent.length - 1].code !== '654321'
+            )
+              problems.push(`${w}px: the new code sent ${JSON.stringify(sent.slice(-1))}`);
+          }
           await context.close();
         }
       }
-      return { problems };
+      return { problems, paste: [...pastes] };
     }, only);
     const problems = Object.entries(engines).flatMap(([e, r]) =>
       r.problems.map((p) => `${e} / ${p}`),
@@ -1015,7 +1166,7 @@ const ask = async () => {
     const record = {
       ...(await stamp('controls')),
       status: 'measured',
-      story: 'US2.4',
+      story: 'US2.4 and US2.5',
       engines,
       problems,
     };

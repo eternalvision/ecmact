@@ -1,8 +1,8 @@
 {
   "script": "hostile",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "945d838",
-  "at": "2026-12-22T18:21:42.799Z",
+  "commit": "e20bb1f",
+  "at": "2026-12-22T21:22:52.355Z",
   "status": "measured",
   "story": "US1.1, US1.2, US2.1, US2.2",
   "args": {},
@@ -17,6 +17,7 @@
     "price-toggle",
     "slot-picker",
     "waitlist-card",
+    "otp-input",
     "poll-card",
     "consent-card"
   ],
@@ -366,6 +367,33 @@
             "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
             "fontFamily": "ecmact-w-archivo-black, \"Archivo Black\", Impact, ui-sans-serif, system-ui, sans-serif",
             "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "otp-input": {
+          "clean": {
+            "tag": "otp-input",
+            "background": "rgb(11, 15, 12)",
+            "radius": "10px",
+            "padding": "26px",
+            "shadow": "rgba(157, 255, 106, 0.2) 0px 0px 0px 1px, rgba(0, 0, 0, 0.7) 0px 18px 40px -16px",
+            "fontFamily": "ecmact-w-chakra-petch, \"Chakra Petch\", ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(157, 255, 106)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "otp-input",
+            "background": "rgb(11, 15, 12)",
+            "radius": "10px",
+            "padding": "26px",
+            "shadow": "rgba(157, 255, 106, 0.2) 0px 0px 0px 1px, rgba(0, 0, 0, 0.7) 0px 18px 40px -16px",
+            "fontFamily": "ecmact-w-chakra-petch, \"Chakra Petch\", ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(157, 255, 106)",
             "label": "uppercase",
             "width": 260,
             "height": 360
@@ -779,6 +807,33 @@
           },
           "differ": []
         },
+        "otp-input": {
+          "clean": {
+            "tag": "otp-input",
+            "background": "rgb(11, 15, 12)",
+            "radius": "10px",
+            "padding": "26px",
+            "shadow": "rgba(157, 255, 106, 0.2) 0px 0px 0px 1px, rgba(0, 0, 0, 0.7) 0px 18px 40px -16px",
+            "fontFamily": "ecmact-w-chakra-petch, Chakra Petch, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(157, 255, 106)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "otp-input",
+            "background": "rgb(11, 15, 12)",
+            "radius": "10px",
+            "padding": "26px",
+            "shadow": "rgba(157, 255, 106, 0.2) 0px 0px 0px 1px, rgba(0, 0, 0, 0.7) 0px 18px 40px -16px",
+            "fontFamily": "ecmact-w-chakra-petch, Chakra Petch, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(157, 255, 106)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
         "poll-card": {
           "clean": {
             "tag": "poll-card",
@@ -1180,6 +1235,33 @@
             "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
             "fontFamily": "ecmact-w-archivo-black, Archivo Black, Impact, ui-sans-serif, system-ui, sans-serif",
             "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "otp-input": {
+          "clean": {
+            "tag": "otp-input",
+            "background": "rgb(11, 15, 12)",
+            "radius": "10px",
+            "padding": "26px",
+            "shadow": "rgba(157, 255, 106, 0.2) 0px 0px 0px 1px, rgba(0, 0, 0, 0.7) 0px 18px 40px -16px",
+            "fontFamily": "ecmact-w-chakra-petch, Chakra Petch, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(157, 255, 106)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "otp-input",
+            "background": "rgb(11, 15, 12)",
+            "radius": "10px",
+            "padding": "26px",
+            "shadow": "rgba(157, 255, 106, 0.2) 0px 0px 0px 1px, rgba(0, 0, 0, 0.7) 0px 18px 40px -16px",
+            "fontFamily": "ecmact-w-chakra-petch, Chakra Petch, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(157, 255, 106)",
             "label": "uppercase",
             "width": 260,
             "height": 360

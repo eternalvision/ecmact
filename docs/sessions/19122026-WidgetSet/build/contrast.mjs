@@ -44,6 +44,11 @@ const sitePages = [
   '/hosts/travel.html',
 ];
 
+/*
+ * Widgets whose control border is drawn in the colour of the design board although it is under 3:1 (owner, "Совсем 1:1",
+ * 2026-12-22, D217): the idle cell of `otp-input`, #9DFF6A at 33% on #0B0F0C, is 2.63:1. Only that pair is relaxed, to 2.6.
+ */
+const boardPairs = new Set(['otp-input']);
 const limitOf = (item) => (item.size >= 24 || (item.size >= 18.66 && item.weight >= 700) ? 3 : 4.5);
 
 /** The 20th percentile of a list, so that one stray pixel of an edge does not decide a measure. */
@@ -129,7 +134,7 @@ const measure = async (page) => {
         element: name,
         text: item.text,
         ratio: Math.round(worst * 100) / 100,
-        limit: 3,
+        limit: boardPairs.has(item.widget) ? 2.6 : 3,
         opacity: Math.round(item.opacity * 100) / 100,
       });
     }
