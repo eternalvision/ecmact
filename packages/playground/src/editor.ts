@@ -12,7 +12,8 @@ export const mainFile = 'file:///main.ts';
 export const libraryRoot = 'file:///node_modules/ecmact/';
 
 /** The code the editor starts with until an example replaces it (US2.1). */
-export const starterCode = "import { signal } from 'ecmact';\n\n";
+export const starterCode =
+  "import { signal } from 'ecmact';\n\nconst count = signal(0);\nconsole.log(count.value);\n";
 
 /** The font of the editor: the monospace of the site (E04). */
 export const editorFont = "'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace";
@@ -156,10 +157,21 @@ export const createEditor = async (options: EditorOptions): Promise<EditorHandle
     getWorker: (_id, label) => {
       const worker =
         label === 'typescript' || label === 'javascript' ? new TsWorker() : new EditorWorker();
-      worker.addEventListener('error', () => fail('worker'));
+      worker.addEventListener('error', (event) => {
+        // A handled failure must not also surface as an unhandled error of the page.
+        event.preventDefault();
+        fail('worker');
+      });
       return worker;
     },
   };
+
+  // Monaco rethrows the failure of a worker's script as an uncaught `error` event of the worker itself.
+  self.addEventListener('error', (event) => {
+    if (!(event.error instanceof Event) || !(event.error.target instanceof Worker)) return;
+    event.preventDefault();
+    fail('worker');
+  });
 
   ts.typescriptDefaults.setCompilerOptions(compilerOptions);
   const types = await loadTypes(options.typesUrl);

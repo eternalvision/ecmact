@@ -77,7 +77,12 @@ import {
  * @param worker - The mocked worker, or nothing.
  */
 const fire = (worker: { addEventListener: ReturnType<typeof vi.fn> } | undefined): void => {
-  (worker?.addEventListener.mock.calls[0] as unknown as [string, () => void])[1]();
+  const listener = (
+    worker?.addEventListener.mock.calls[0] as unknown as [string, (event: Event) => void]
+  )[1];
+  const event = new Event('error', { cancelable: true });
+  listener(event);
+  expect(event.defaultPrevented).toBe(true);
 };
 
 let dark = false;
@@ -275,6 +280,30 @@ describe('createEditor', () => {
     fire(worker);
 
     expect(opened.onFailure).toHaveBeenCalledTimes(1);
+  });
+
+  it('catches the failure of a worker that Monaco rethrows, and no other error (E06)', async () => {
+    class FakeWorker {
+      readonly fake = true;
+    }
+    vi.stubGlobal('Worker', FakeWorker);
+    const opened = options();
+    await createEditor(opened);
+    const rethrown = new Event('error');
+    Object.defineProperty(rethrown, 'target', { value: new FakeWorker() });
+
+    const other = new ErrorEvent('error', { error: new Error('x'), cancelable: true });
+    const unrelated = new ErrorEvent('error', { error: new Event('error'), cancelable: true });
+    const mine = new ErrorEvent('error', { error: rethrown, cancelable: true });
+    for (const event of [other, unrelated, mine]) self.dispatchEvent(event);
+
+    expect([other, unrelated, mine].map((event) => event.defaultPrevented)).toEqual([
+      false,
+      false,
+      true,
+    ]);
+    expect(opened.onFailure).toHaveBeenCalledTimes(1);
+    expect(opened.onFailure).toHaveBeenCalledWith('worker');
   });
 
   it('hands out the TypeScript worker for typescript and javascript and the editor worker for the rest', async () => {
