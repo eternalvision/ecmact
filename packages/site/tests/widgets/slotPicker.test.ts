@@ -163,11 +163,12 @@ describe('<slot-picker>', () => {
     expect(root.querySelector('.caption')?.textContent).toBe(
       '45 min call · Mon 12, 11:00 Europe/Prague',
     );
+    // a press on the time that is chosen already is still the visitor's word: it is sent again.
     await choose(root, 'times', 1);
-    expect(seen).toHaveLength(1);
+    expect(seen).toHaveLength(2);
     await choose(root, 'days', 1);
     expect(seen.at(-1)).toEqual({ day: 'Wednesday 14', time: '14:00', zone: 'Europe/Prague' });
-    expect(seen).toHaveLength(2);
+    expect(seen).toHaveLength(3);
     expect(radios(root, 'times').map((time) => time.textContent)).toEqual([
       '14:00',
       '15:00',
@@ -176,6 +177,24 @@ describe('<slot-picker>', () => {
     expect(radios(root, 'times')[0]?.getAttribute('aria-checked')).toBe('true');
     await choose(root, 'days', 0);
     expect(seen.at(-1)).toEqual({ day: 'Mon 12', time: '09:30', zone: 'Europe/Prague' });
+  });
+
+  it('can send the slot that the card shows chosen from the start (AC-01)', async () => {
+    const seen: unknown[] = [];
+    const { root } = await mountWidget(
+      'slot-picker',
+      { slots: JSON.stringify([{ day: 'Mon 12', times: ['09:30'] }]), zone: 'UTC' },
+      { pick: (event) => seen.push(event.detail) },
+    );
+    expect(seen).toEqual([]);
+    await choose(root, 'times', 0);
+    expect(seen).toEqual([{ day: 'Mon 12', time: '09:30', zone: 'UTC' }]);
+    await choose(root, 'days', 0);
+    expect(seen).toHaveLength(2);
+  });
+
+  it('keeps the spelling of the zone that the page wrote', async () => {
+    expect(readZone(' Asia/Kolkata ')).toBe('Asia/Kolkata');
   });
 
   it('sends one `pick` for a day chosen while a later time was chosen', async () => {
@@ -303,7 +322,7 @@ describe('<slot-picker>', () => {
     expect(root.querySelector('.label')?.textContent).toBe('other top-label · demo');
   });
 
-  it('announces its caption politely, keeps the day labels tight, and leaves the grip corner free', async () => {
+  it('announces its caption politely and keeps the day labels tight', async () => {
     const { element, root } = await mountWidget('slot-picker');
     expect(root.querySelector('.caption')?.getAttribute('aria-live')).toBe('polite');
     const sheet = [...(element.shadowRoot?.adoptedStyleSheets[0]?.cssRules ?? [])]

@@ -5,7 +5,7 @@ import { action, controlsCss, textField } from '@site/widgets/controls';
 import { widgetCss } from '@site/widgets/kit';
 import { say, wordAttributes } from '@site/widgets/words';
 
-const { div, p } = tags;
+const { div, h2 } = tags;
 
 /** The default words of the widget, by the name of the attribute (S08, PL8). Each is the default of its row. */
 const wordDefaults = {
@@ -57,16 +57,18 @@ export const readPosition = (value: string) => {
 
 const css = `
   .card { background: var(--w-bg, ${brutalLoud}); }
-  .body { gap: 10px; justify-content: space-between; }
-  .heading { margin: 0; font-family: var(--w-display, ${brutalFace}); font-size: 34px; font-weight: 400; line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase; }
-  .heading.clamp { -webkit-line-clamp: 3; line-clamp: 3; }
-  .c-field label { font-family: ${brutalMono}; font-size: 12px; font-weight: 700; }
+  .body { gap: 6px; justify-content: space-between; }
+  .heading { margin: 0; font-family: var(--w-display, ${brutalFace}); font-size: 28px; font-weight: 400; line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase; }
+  .heading.clamp { -webkit-line-clamp: 2; line-clamp: 2; }
+  .form, .c-field { min-width: 0; }
+  .c-field input { box-sizing: border-box; width: 100%; min-width: 0; }
+  .c-field label { overflow-wrap: anywhere; font-family: ${brutalMono}; font-size: 12px; font-weight: 700; }
   .c-field input { border: 3px solid var(--w-fg, #000000); border-radius: var(--w-control-radius, 0); background: #ffffff; color: #000000; font-family: ${brutalMono}; font-size: 15px; }
   .c-field input::placeholder { color: #595959; opacity: 1; }
   .c-error { font-family: ${brutalMono}; font-size: 12px; font-weight: 700; min-height: 0; }
-  .cta .c-btn { display: block; width: 100%; padding: 0 12px; border: 3px solid var(--w-fg, #000000); background: var(--w-fg, #000000); color: var(--w-accent, ${brutalLoud}); font-family: var(--w-display, ${brutalFace}); font-size: 15px; font-weight: 400; line-height: 40px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .line { margin: 0; font-family: ${brutalMono}; font-size: 12px; font-weight: 700; line-height: 1.3; }
-  .line.clamp { -webkit-line-clamp: 2; line-clamp: 2; }
+  .cta .c-btn { display: block; box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; padding: 0 12px; border: 3px solid var(--w-fg, #000000); background: var(--w-fg, #000000); color: var(--w-accent, ${brutalLoud}); font-family: var(--w-display, ${brutalFace}); font-size: 15px; font-weight: 400; line-height: 40px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .line { margin: 0; overflow-wrap: anywhere; font-family: ${brutalMono}; font-size: 12px; font-weight: 700; line-height: 1.5; }
+  .line.clamp { -webkit-line-clamp: 1; line-clamp: 1; }
 `;
 
 /**
@@ -78,8 +80,8 @@ const css = `
  * Attributes: `position` (a whole number from 1 up, set by the page when it has one after a `join`; empty or anything
  * else shows no line) and the words of the table of defaults (`top-label`, `heading`, `field-label`, `placeholder`,
  * `cta`, `position-text`, `error-text`, `done-text`).
- * Events: `join`, with `{ email }`, when a whole address is sent; the same address is not sent twice in a row.
- * Custom properties: `--w-bg`, `--w-fg`, `--w-accent`, `--w-font`, `--w-display`, `--w-radius`, `--w-shadow`.
+ * Events: `join`, with `{ email }`, when a whole address is sent; the same address is not sent twice in a row (an edit that comes back to it is the same address).
+ * Custom properties: `--w-bg`, `--w-fg`, `--w-accent`, `--w-font`, `--w-display`, `--w-radius`, `--w-shadow`, `--w-control-radius`.
  *
  * @returns The registered element class.
  */
@@ -110,18 +112,18 @@ export const defineWaitlistCard = () =>
       const join = (text: string) => {
         const address = readAddress(text);
         if (address === undefined) {
-          error.value = props.errorText;
+          error.value = props.errorText.trim() || wordDefaults['error-text'];
           return;
         }
-        if (joined.value && address === sent) return;
-        sent = address;
         joined.value = true;
+        if (address === sent) return;
+        sent = address;
         emit('join', { email: address });
       };
       return card(
         () => props.topLabel,
         [
-          p({ class: 'heading clamp', title: heading }, heading),
+          h2({ class: 'heading clamp', title: heading }, heading),
           div({ class: 'form' }, () =>
             textField({
               label: props.fieldLabel,
@@ -148,11 +150,17 @@ export const defineWaitlistCard = () =>
           }),
           div(
             { 'aria-live': 'polite' },
-            () => (joined.value ? p({ class: 'line clamp' }, props.doneText) : null),
+            () =>
+              joined.value
+                ? div({ class: 'line clamp', title: props.doneText }, props.doneText)
+                : null,
             () =>
               position.value === undefined
                 ? null
-                : p({ class: 'line clamp' }, say(props.positionText, { n: position.value })),
+                : div(
+                    { class: 'line clamp', title: say(props.positionText, { n: position.value }) },
+                    say(props.positionText, { n: position.value }),
+                  ),
           ),
         ],
       );

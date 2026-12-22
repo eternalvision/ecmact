@@ -143,6 +143,30 @@ describe('<waitlist-card>', () => {
     expect(seen).toHaveLength(3);
   });
 
+  it('does not send the same address twice in a row, also after an edit that comes back to it', async () => {
+    const seen: unknown[] = [];
+    const { root } = await mountWidget(
+      'waitlist-card',
+      {},
+      { join: (event) => seen.push(event.detail) },
+    );
+    await type(root, 'ada@example.com');
+    await send(root);
+    await type(root, 'ada@example.co');
+    await type(root, 'ada@example.com');
+    await send(root);
+    expect(seen).toHaveLength(1);
+    expect(root.querySelector('[aria-live="polite"]')?.textContent).toBe("YOU'RE ON THE LIST");
+  });
+
+  it('names a reason even when the page empties the error word (AC-02)', async () => {
+    const { root } = await mountWidget('waitlist-card', { 'error-text': '  ' });
+    await type(root, 'nope');
+    await send(root);
+    expect(root.querySelector('input')?.getAttribute('aria-invalid')).toBe('true');
+    expect(root.querySelector('[role="alert"]')?.textContent).not.toBe('');
+  });
+
   it('shows the position only when the page gives one (B04)', async () => {
     const { element, root } = await mountWidget('waitlist-card');
     expect(root.querySelector('[aria-live="polite"]')?.textContent).toBe('');
@@ -177,7 +201,7 @@ describe('<waitlist-card>', () => {
     expect(document.cookie).toBe('');
   });
 
-  it('shows a long heading cut at three lines with the whole of it in its title (AC-07)', async () => {
+  it('shows a long heading cut at two lines with the whole of it in its title (AC-07)', async () => {
     const long = 'Join the line and be the first one to know about everything '.repeat(4);
     const { root } = await mountWidget('waitlist-card', { heading: long });
     const heading = root.querySelector('.heading') as HTMLElement;

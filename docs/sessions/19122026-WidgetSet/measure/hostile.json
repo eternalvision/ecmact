@@ -1,8 +1,8 @@
 {
   "script": "hostile",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "f0d004d",
-  "at": "2026-12-22T17:39:53.182Z",
+  "commit": "945d838",
+  "at": "2026-12-22T18:21:42.799Z",
   "status": "measured",
   "story": "US1.1, US1.2, US2.1, US2.2",
   "args": {},
@@ -16,6 +16,8 @@
     "local-price",
     "price-toggle",
     "slot-picker",
+    "waitlist-card",
+    "poll-card",
     "consent-card"
   ],
   "engines": {
@@ -337,6 +339,60 @@
             "shadow": "rgba(0, 0, 0, 0.7) 0px 18px 40px -16px, rgba(0, 0, 0, 0.25) 0px 2px 6px 0px",
             "fontFamily": "ecmact-w-space-mono, \"Space Mono\", ui-monospace, Menlo, monospace",
             "color": "rgb(242, 194, 48)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "waitlist-card": {
+          "clean": {
+            "tag": "waitlist-card",
+            "background": "rgb(255, 230, 0)",
+            "radius": "0px",
+            "padding": "20px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, \"Archivo Black\", Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "waitlist-card",
+            "background": "rgb(255, 230, 0)",
+            "radius": "0px",
+            "padding": "20px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, \"Archivo Black\", Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "poll-card": {
+          "clean": {
+            "tag": "poll-card",
+            "background": "rgb(221, 229, 207)",
+            "radius": "55% 40%",
+            "padding": "38px 28px 28px",
+            "shadow": "rgba(47, 74, 42, 0.5) 0px 18px 40px -18px, rgba(47, 74, 42, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, \"Times New Roman\", serif",
+            "color": "rgb(47, 74, 42)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "poll-card",
+            "background": "rgb(221, 229, 207)",
+            "radius": "55% 40%",
+            "padding": "38px 28px 28px",
+            "shadow": "rgba(47, 74, 42, 0.5) 0px 18px 40px -18px, rgba(47, 74, 42, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, \"Times New Roman\", serif",
+            "color": "rgb(47, 74, 42)",
             "label": "none",
             "width": 260,
             "height": 360
@@ -696,6 +752,60 @@
           },
           "differ": []
         },
+        "waitlist-card": {
+          "clean": {
+            "tag": "waitlist-card",
+            "background": "rgb(255, 230, 0)",
+            "radius": "0px",
+            "padding": "20px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, Archivo Black, Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "waitlist-card",
+            "background": "rgb(255, 230, 0)",
+            "radius": "0px",
+            "padding": "20px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, Archivo Black, Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "poll-card": {
+          "clean": {
+            "tag": "poll-card",
+            "background": "rgb(221, 229, 207)",
+            "radius": "55% 40%",
+            "padding": "38px 28px 28px",
+            "shadow": "rgba(47, 74, 42, 0.5) 0px 18px 40px -18px, rgba(47, 74, 42, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, Times New Roman, serif",
+            "color": "rgb(47, 74, 42)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "poll-card",
+            "background": "rgb(221, 229, 207)",
+            "radius": "55% 40%",
+            "padding": "38px 28px 28px",
+            "shadow": "rgba(47, 74, 42, 0.5) 0px 18px 40px -18px, rgba(47, 74, 42, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, Times New Roman, serif",
+            "color": "rgb(47, 74, 42)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
         "consent-card": {
           "clean": {
             "tag": "consent-card",
@@ -1043,6 +1153,60 @@
             "shadow": "rgba(0, 0, 0, 0.7) 0px 18px 40px -16px, rgba(0, 0, 0, 0.25) 0px 2px 6px 0px",
             "fontFamily": "ecmact-w-space-mono, Space Mono, ui-monospace, Menlo, monospace",
             "color": "rgb(242, 194, 48)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "waitlist-card": {
+          "clean": {
+            "tag": "waitlist-card",
+            "background": "rgb(255, 230, 0)",
+            "radius": "0px",
+            "padding": "20px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, Archivo Black, Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "waitlist-card",
+            "background": "rgb(255, 230, 0)",
+            "radius": "0px",
+            "padding": "20px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, Archivo Black, Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "poll-card": {
+          "clean": {
+            "tag": "poll-card",
+            "background": "rgb(221, 229, 207)",
+            "radius": "55% 40%",
+            "padding": "38px 28px 28px",
+            "shadow": "rgba(47, 74, 42, 0.5) 0px 18px 40px -18px, rgba(47, 74, 42, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, Times New Roman, serif",
+            "color": "rgb(47, 74, 42)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "poll-card",
+            "background": "rgb(221, 229, 207)",
+            "radius": "55% 40%",
+            "padding": "38px 28px 28px",
+            "shadow": "rgba(47, 74, 42, 0.5) 0px 18px 40px -18px, rgba(47, 74, 42, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, Times New Roman, serif",
+            "color": "rgb(47, 74, 42)",
             "label": "none",
             "width": 260,
             "height": 360

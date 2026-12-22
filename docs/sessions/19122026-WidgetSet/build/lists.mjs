@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 /*
  * The lists that the scripts of this session read: the widgets of today, the host pages, the widgets of the new set,
@@ -40,15 +40,15 @@ export const setTags = [
   'local-price',
   'price-toggle',
   'slot-picker',
-  'waitlist',
+  'waitlist-card',
   'otp-input',
-  'poll',
+  'poll-card',
   'consent-card',
   'cart-chip',
   'launch-countdown',
   'before-after',
   'audio-clip',
-  'testimonial',
+  'testimonial-card',
   'qr-share',
   'copy-command',
   'whats-new',
@@ -172,3 +172,13 @@ export const names = (tag) => {
 export const builtSetTags = setTags.filter((tag) =>
   existsSync(`${process.cwd()}/packages/site/src/widgets/${names(tag).file}.ts`),
 );
+
+// a row of the registry whose tag is not in `setTags` would be dropped by every check without a word: fail instead.
+const rowTags = [
+  ...readFileSync(`${process.cwd()}/packages/site/src/content/widgetSet.ts`, 'utf8').matchAll(
+    /^ {4}tag: '([^']+)'/gm,
+  ),
+].map((m) => m[1]);
+const missing = rowTags.filter((tag) => !setTags.includes(tag));
+if (missing.length)
+  throw new Error(`lists.mjs: the registry has rows that setTags lacks: ${missing.join(', ')}`);

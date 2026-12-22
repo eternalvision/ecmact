@@ -143,6 +143,37 @@ describe('<poll-card>', () => {
     expect(root.querySelector('.caption')?.textContent).toBe('5 votes · thanks');
   });
 
+  it('keeps the focus on the result when the page sends the new tally', async () => {
+    const { element, root } = await mountWidget('poll-card', { options, votes: '[3,1]' });
+    await vote(root, 0);
+    await vi.advanceTimersByTimeAsync(0);
+    const list = root.querySelector('ul.results') as HTMLElement;
+    expect(root.activeElement).toBe(list);
+    element.setAttribute('votes', '[4,1]');
+    await vi.advanceTimersByTimeAsync(0);
+    const next = root.querySelector('ul.results') as HTMLElement;
+    expect(root.activeElement).toBe(next);
+    expect(next.getAttribute('role')).toBe('list');
+  });
+
+  it("forgets the visitor's vote for a new question, new options, or a `voted` that went away", async () => {
+    const { element, root } = await mountWidget('poll-card', { options, votes: '[3,1]' });
+    await vote(root, 0);
+    expect(buttons(root)).toEqual([]);
+    element.setAttribute('question', 'Another?');
+    element.setAttribute('options', JSON.stringify(['X', 'Y']));
+    element.setAttribute('votes', '[0,0]');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(buttons(root)).toHaveLength(2);
+    expect(root.querySelector('.caption')?.textContent).not.toContain('thanks');
+    element.setAttribute('voted', '1');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(buttons(root)).toEqual([]);
+    element.removeAttribute('voted');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(buttons(root)).toHaveLength(2);
+  });
+
   it('starts with the result when the page knows the vote, and takes no second vote', async () => {
     const seen: unknown[] = [];
     const { element, root } = await mountWidget(

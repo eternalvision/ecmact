@@ -1,8 +1,8 @@
 {
   "script": "press",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "f0d004d",
-  "at": "2026-12-22T17:36:29.121Z",
+  "commit": "945d838",
+  "at": "2026-12-22T18:22:17.949Z",
   "status": "measured",
   "story": "US2.1, US2.2",
   "engines": {
@@ -43,12 +43,22 @@
           "heldOnBare": true,
           "under": []
         },
+        "waitlist-card": {
+          "controls": 2,
+          "heldOnBare": true,
+          "under": []
+        },
+        "poll-card": {
+          "controls": 4,
+          "heldOnBare": true,
+          "under": []
+        },
         "consent-card": {
           "controls": 4,
           "heldOnBare": true,
           "under": []
         },
-        "keyboardControls": 59
+        "keyboardControls": 55
       },
       "problems": []
     },
@@ -89,12 +99,22 @@
           "heldOnBare": true,
           "under": []
         },
+        "waitlist-card": {
+          "controls": 2,
+          "heldOnBare": true,
+          "under": []
+        },
+        "poll-card": {
+          "controls": 4,
+          "heldOnBare": true,
+          "under": []
+        },
         "consent-card": {
           "controls": 4,
           "heldOnBare": true,
           "under": []
         },
-        "keyboardControls": 140
+        "keyboardControls": 144
       },
       "problems": []
     },
@@ -132,6 +152,16 @@
         },
         "slot-picker": {
           "controls": 10,
+          "heldOnBare": true,
+          "under": []
+        },
+        "waitlist-card": {
+          "controls": 2,
+          "heldOnBare": true,
+          "under": []
+        },
+        "poll-card": {
+          "controls": 4,
           "heldOnBare": true,
           "under": []
         },

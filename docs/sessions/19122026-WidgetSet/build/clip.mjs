@@ -169,6 +169,8 @@ const run = async (origin, paths, tags) => {
   };
 };
 
+// CLIP_ATTRIBUTES='{"poll-card":{"voted":"0"}}' opens a state that the lists do not: the result of a poll.
+const overrides = JSON.parse(process.env.CLIP_ATTRIBUTES ?? '{}');
 let server;
 let path;
 let tags = [];
@@ -185,7 +187,7 @@ if (target === 'planted') {
     {
       path: '/session.html',
       html: sessionPage(
-        tags.map((tag) => ({ tag, attributes: setAttributes[tag] })),
+        tags.map((tag) => ({ tag, attributes: { ...setAttributes[tag], ...overrides[tag] } })),
         { width: 0 },
       )
         .replace('width:0px', 'width:var(--w,360px)')

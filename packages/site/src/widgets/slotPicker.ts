@@ -114,7 +114,10 @@ export const readLength = (value: string) => {
  */
 export const readZone = (value: string) => {
   try {
-    return new Intl.DateTimeFormat('en', { timeZone: value.trim() }).resolvedOptions().timeZone;
+    // the engine checks the name; the page's own spelling is what is shown and sent (Chromium says `Asia/Calcutta`).
+    const name = value.trim();
+    new Intl.DateTimeFormat('en', { timeZone: name });
+    return name;
   } catch {
     return new Intl.DateTimeFormat().resolvedOptions().timeZone;
   }
@@ -127,13 +130,24 @@ export const readZone = (value: string) => {
  * @param name - The accessible name of the group.
  * @param labels - The words of the segments.
  * @param index - The signal that holds the choice.
+ * @param press - What to do before and after a press, to see whether it changed the choice.
+ * @param press.before - Called as a press starts.
+ * @param press.after - Called as a press ends.
  * @returns The group.
  */
-const choice = (name: string, labels: string[], index: Signal<number>) => {
+const choice = (
+  name: string,
+  labels: string[],
+  index: Signal<number>,
+  press: { before: () => void; after: () => void },
+) => {
   const group = segmented({ name, options: labels, index });
   group.querySelectorAll('button').forEach((segment, at) => {
     segment.title = labels[at] as string;
   });
+  // a press on the segment that is already chosen changes nothing, and is still the visitor's word.
+  group.addEventListener('click', press.before, true);
+  group.addEventListener('click', press.after);
   return group;
 };
 
@@ -188,6 +202,23 @@ export const defineSlotPicker = () =>
       const chosen = computed(() => times.value[time.value]);
       let settled = '0:0';
       let shown = 0;
+      let before = '';
+      /** Tells the page the choice that stands now, when there is a time in it. */
+      const send = () => {
+        if (chosen.peek() !== undefined)
+          emit('pick', { day: current.peek().day, time: chosen.peek(), zone: zone.peek() });
+      };
+      /** The press that chose nothing new is sent here, so that the first choice can be sent too. */
+      const press = {
+        /** Notes the choice as a press starts. */
+        before: () => {
+          before = `${day.peek()}:${time.peek()}`;
+        },
+        /** Sends the choice again when the press changed nothing. */
+        after: () => {
+          if (`${day.peek()}:${time.peek()}` === before) send();
+        },
+      };
       // new days start at the first day and the first time, and send nothing: only the visitor's press does.
       effect(() => {
         void slots.value;
@@ -215,12 +246,7 @@ export const defineSlotPicker = () =>
           const key = `${at}:${pick}`;
           if (key === settled) return;
           settled = key;
-          if (chosen.peek() !== undefined)
-            emit('pick', {
-              day: current.peek().day,
-              time: chosen.peek(),
-              zone: zone.peek(),
-            });
+          send();
         });
       });
       const label = computed(() =>
@@ -246,10 +272,11 @@ export const defineSlotPicker = () =>
               props.daysName,
               slots.value.map((slot) => slot.day),
               day,
+              press,
             ),
           ),
           div({ class: 'times' }, () =>
-            times.value.length === 0 ? null : choice(props.timesName, times.value, time),
+            times.value.length === 0 ? null : choice(props.timesName, times.value, time, press),
           ),
           p({ class: 'caption clamp', 'aria-live': 'polite', title: note }, note),
         ],

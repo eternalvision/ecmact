@@ -15,6 +15,8 @@ const noStorage = vi.fn(() => {
 beforeEach(() => {
   vi.useFakeTimers();
   vi.stubGlobal('fetch', noFetch);
+  vi.stubGlobal('XMLHttpRequest', noFetch);
+  vi.stubGlobal('navigator', { sendBeacon: noFetch });
   vi.stubGlobal('localStorage', new Proxy({}, { get: noStorage, set: noStorage }));
   vi.stubGlobal('sessionStorage', new Proxy({}, { get: noStorage, set: noStorage }));
 });
@@ -195,14 +197,27 @@ describe('<consent-card>', () => {
     expect(switches(root)[1]?.getAttribute('aria-checked')).toBe('false');
   });
 
-  it('keeps the stamp out of the top right corner and shortens a long name (AC-07)', async () => {
+  it('keeps the same button, and the focus on it, when the choice is saved (AC-04)', async () => {
+    const { root } = await mountWidget('consent-card');
+    const before = root.querySelector('.cta .c-btn') as HTMLElement;
+    before.focus();
+    await save(root);
+    const after = root.querySelector('.cta .c-btn') as HTMLElement;
+    expect(after).toBe(before);
+    expect(root.activeElement).toBe(before);
+    expect(after.textContent).toBe(after.title);
+    expect(after.textContent).not.toBe('Save my choice');
+  });
+
+  it('stands apart from the card body, and shortens a long name (AC-07)', async () => {
     const long = 'C'.repeat(90);
     const { root } = await mountWidget('consent-card', {
       categories: JSON.stringify([{ id: 'a', label: `<b>${long}</b>` }]),
       heading: 'H'.repeat(200),
     });
     expect(root.querySelector('b')).toBeNull();
-    expect(root.querySelector('.stamp')).not.toBeNull();
+    expect(root.querySelector('.card > .stamp')).not.toBeNull();
+    expect(root.querySelector('.body .stamp')).toBeNull();
     expect(switches(root)[0]?.firstElementChild?.getAttribute('title')).toBe(`<b>${long}</b>`);
     expect(root.querySelector('.heading')?.getAttribute('title')).toBe('H'.repeat(200));
     expect(switches(root)[0]?.getAttribute('aria-label')).toBe(`<b>${long}</b>`);

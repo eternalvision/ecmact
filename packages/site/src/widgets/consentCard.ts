@@ -85,7 +85,7 @@ const css = `
   .card { position: relative; padding: 16px 20px; border-radius: var(--w-radius, 10px); background: var(--w-bg, #D9B98B); color: var(--w-fg, #3B2410); box-shadow: var(--w-shadow, 0 18px 40px -16px #3b241080, 0 2px 6px #3b241033); font-family: ${face}; }
   .label { padding-inline-end: 88px; font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: none; opacity: 1; }
   .body { gap: 8px; justify-content: space-between; }
-  .stamp { position: absolute; top: 8px; right: 52px; box-sizing: border-box; display: grid; place-items: center; width: 32px; height: 32px; border: 2px dashed currentColor; border-radius: 4px; font-size: 9px; line-height: 1; transform: rotate(6deg); pointer-events: none; }
+  .stamp { position: absolute; top: 8px; right: 52px; box-sizing: border-box; display: grid; place-items: center; width: 32px; height: 32px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 2px dashed currentColor; border-radius: 4px; font-size: 9px; line-height: 1; transform: rotate(6deg); pointer-events: none; }
   .heading { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.15; }
   .heading.clamp { -webkit-line-clamp: 2; line-clamp: 2; }
   .switches { display: flex; flex-direction: column; }
@@ -93,6 +93,7 @@ const css = `
   .c-switch span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; min-width: 0; overflow: hidden; overflow-wrap: anywhere; }
   .c-switch[aria-checked='true'] i { background: var(--w-accent, #3B2410); border-color: var(--w-accent, #3B2410); color: var(--w-on-accent, #D9B98B); }
   .cta .c-btn { display: block; width: 100%; padding: 0 12px; border-color: var(--w-accent, #3B2410); border-radius: 999px; background: var(--w-accent, #3B2410); color: var(--w-on-accent, #D9B98B); font-size: 15px; font-weight: 700; line-height: 40px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card .c-switch:focus-visible, .card .c-btn:focus-visible { outline-color: var(--w-focus, var(--w-accent, #3B2410)); }
   .c-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 `;
 
@@ -135,6 +136,13 @@ export const defineConsentCard = () =>
         saved.value = true;
         emit('save', { choices });
       };
+      // one button for good: saving changes its words and not the node, so the focus stays on it.
+      const send = action({ label: props.cta, onpress: save });
+      effect(() => {
+        const text = saved.value ? props.doneText : props.cta;
+        send.textContent = text;
+        send.title = text;
+      });
       const shell = card(
         () => props.topLabel,
         [
@@ -160,18 +168,14 @@ export const defineConsentCard = () =>
           ),
           div(
             { class: 'cta' },
-            () => {
-              const text = saved.value ? props.doneText : props.cta;
-              const send = action({ label: text, onpress: save });
-              send.title = text;
-              return send;
-            },
+            send,
             span({ class: 'c-vh', role: 'status' }, () => (saved.value ? props.doneText : '')),
           ),
         ],
       );
       // the stamp is the card's, not of its body: it stands left of the grip corner and no line runs under it.
-      shell.append(span({ class: 'stamp' }, () => props.stamp));
+      const stamp = computed(() => props.stamp);
+      shell.append(span({ class: 'stamp', title: stamp }, stamp));
       return shell;
     },
     {

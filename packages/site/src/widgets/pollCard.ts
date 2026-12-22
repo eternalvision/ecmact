@@ -30,7 +30,7 @@ const sampleData = {
 export const optionRange = { least: 2, most: 4 } as const;
 
 /** The largest vote count that the card shows. */
-const mostVotes = 999_999_999;
+const mostVotes = 999_999;
 
 /**
  * Parses a JSON text that holds a list.
@@ -127,7 +127,7 @@ const choices = (question: string, options: string[], vote: (at: number) => void
             vote(at);
           },
         },
-        span({ class: 'name clamp' }, text),
+        span({ class: 'name clamp', title: text }, text),
       ),
     ),
   );
@@ -152,7 +152,7 @@ const results = (
 ) => {
   const shares = sharesOf(counts);
   return ul(
-    { class: 'opts results', tabindex: -1, 'aria-label': question },
+    { class: 'opts results', role: 'list', tabindex: -1, 'aria-label': question },
     options.map((text, at) =>
       li(
         { class: at === mine ? 'opt mine' : 'opt', title: text },
@@ -160,7 +160,7 @@ const results = (
         span(
           { class: 'row' },
           span(
-            { class: 'name clamp' },
+            { class: 'name clamp', title: text },
             at === mine ? span({ 'aria-hidden': 'true' }, '✓ ') : null,
             text,
             at === mine ? span({ class: 'c-vh' }, ` ${mineName}`) : null,
@@ -191,9 +191,10 @@ const css = `
   .mine { border-color: var(--w-fg, #2F4A2A); font-weight: 700; }
   .mine .bar { background: #A8C08C; }
   .row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
-  .name { min-width: 0; }
-  .name.clamp { -webkit-line-clamp: 2; line-clamp: 2; }
-  .num { flex: none; font-variant-numeric: tabular-nums; }
+  .name.clamp { flex: 0 1 auto; min-width: 0; -webkit-line-clamp: 2; line-clamp: 2; }
+  .row .name.clamp { flex: 1 1 0; -webkit-line-clamp: 1; line-clamp: 1; }
+  .num { flex: none; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .opt:focus-visible, .results:focus-visible { outline: 3px solid var(--w-focus, #2F4A2A); outline-offset: 2px; }
   .caption { text-align: center; }
   .c-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 `;
@@ -230,8 +231,13 @@ export const definePollCard = () =>
       const question = computed(() => props.question.trim() || sampleData.question);
       // a vote that the page knew of before, and a new tally from the page, which already holds the visitor's vote.
       effect(() => {
+        // a new question or new options, or a `voted` that went away, is a poll the visitor has not voted in.
+        void props.question;
         const at = readVoted(props.voted, options.value.length);
-        if (at !== undefined) untracked(() => (mine.value = at));
+        untracked(() => {
+          mine.value = at ?? -1;
+          bonus.value = 0;
+        });
       });
       effect(() => {
         void props.votes;
@@ -267,12 +273,21 @@ export const definePollCard = () =>
       return card(
         () => props.topLabel,
         [
-          p({ class: 'question clamp', title: question }, question),
-          div({ 'aria-live': 'polite' }, () =>
-            mine.value < 0
-              ? choices(question.value, options.value, vote)
-              : results(question.value, options.value, counts.value, mine.value, props.mineName),
-          ),
+          div({ class: 'question clamp', title: question }, question),
+          div({ class: 'stage' }, () => {
+            if (mine.value < 0) return choices(question.value, options.value, vote);
+            const list = results(
+              question.value,
+              options.value,
+              counts.value,
+              mine.value,
+              props.mineName,
+            );
+            // a new tally rebuilds the list: the focus it held goes to the new one.
+            if (host.shadowRoot?.activeElement?.classList.contains('results'))
+              queueMicrotask(() => list.focus());
+            return list;
+          }),
           p({ class: 'caption clamp', 'aria-live': 'polite', title: caption }, caption),
         ],
       );
