@@ -1,8 +1,8 @@
 {
   "script": "controls",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "7784bf0",
-  "at": "2026-12-22T20:08:27.367Z",
+  "commit": "e20bb1f",
+  "at": "2026-12-22T21:19:47.768Z",
   "status": "measured",
   "story": "US2.4 and US2.5",
   "engines": {

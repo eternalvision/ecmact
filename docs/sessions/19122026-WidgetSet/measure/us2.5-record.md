@@ -42,12 +42,7 @@ No critical finding. Important, all fixed with a test each: the new code could n
 
 ## Board match (owner rule of 22 December 2026: 1:1 with the board card)
 
-`captures/us2.5/board-vs-widget.png` (made by `build/compareBoard.mjs`): the board card cut from `canvas/Main.dc.html`, flat at 260 by 360, next to the widget at 260 with three digits typed and 0:24 left. Same: padding 26, label 15 px at .1em, scan lines, bracket geometry (12 px inset, 18 by 2), the three-row layout with the free space between, the cells, the green outlined `[ CONFIRM ]`, the footer, the copy and the colours. Differences, to be decided by the owner (not by this story):
-
-- The board draws four brackets; the card has three. The top right one sits in the grip corner, which D186 keeps free in every widget.
-- `[ CONFIRM ]` stays solid while the code is not whole (the board shows a solid button); `aria-disabled` is set, the dashed cue of C15 is dropped here.
-- The widget shows the keyboard focus ring of the library on the active cell; the board has none.
-- The widget starts empty; the board shows `417` as a sample.
+`captures/us2.5/board-vs-widget.png` (made by `build/compareBoard.mjs`): the board card cut from `canvas/Main.dc.html`, flat at 260 by 360, next to the widget at 260 with three digits typed and 0:24 left. Same: padding 26, label 15 px at .1em, scan lines, bracket geometry (12 px inset, 18 by 2), the three-row layout with the free space between, the cells, the green outlined `[ CONFIRM ]`, the footer, the copy and the colours. Differences: none by decision. The owner decided "Совсем 1:1" (2026-12-22): all four brackets are drawn (the top right one in the grip corner is drawing only, `pointer-events: none`, D186 refined in D217; `press.mjs` passes); `[ CONFIRM ]` is solid while the code is incomplete (`aria-disabled` tells it); the cell border is the board's 33% (2.63:1, the pair relaxed to 2.6 in `contrast.mjs`). Left, not decisions: the focus ring of the library on the active cell, and the empty field at start (the board shows `417` as a sample).
 
 ## Not verified
 

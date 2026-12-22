@@ -910,7 +910,7 @@ The hue is the board's, not the family's: green `#9DFF6A` on `#0B0F0C`, with the
 
 Set aside: a `resend` event with the code; a countdown that is read out every second; ten cells; clearing the code after a `resend` (the selection does the work and nothing is lost if the old code was right).
 
-Board match (owner rule of 22 December 2026): padding 26, label 15 px, brackets and scan lines of the board, the card laid out in two groups with the free space between, and `[ CONFIRM ]` kept solid while the code is not whole. Open for the owner: the fourth bracket in the grip corner (D186), and the dashed cue of C15 for the unavailable action. The owner's rule "Совсем 1:1" (2026-12-22) also removes the one departure the first draft kept (the cell border at 40%).
+Board match (owner rule "Совсем 1:1", 2026-12-22, no exceptions): padding 26, label 15 px, scan lines, the card laid out in two groups with the free space between. All four brackets of the board are drawn; the top right one sits in the grip corner and is drawing only (`pointer-events: none`). This refines D186: the grip corner may hold drawing, never a control; `press.mjs` still passes. `[ CONFIRM ]` keeps its solid border while the code is incomplete, as on the board; the unavailable state is told by `aria-disabled` alone (the dashed cue of C15 is not used here). The idle cell border is the board's 33%, see above.
 
 ## D218 (2026-12-22) Where US2.3 differs from the playground plan
 

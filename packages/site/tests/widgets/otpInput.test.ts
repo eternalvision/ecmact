@@ -597,4 +597,11 @@ describe('the look of <otp-input>', () => {
     expect(ratio(board, ground)).toBeGreaterThan(2.6);
     expect(ratio(board, ground)).toBeLessThan(3);
   });
+
+  it('draws all four brackets of the board, the one in the grip corner as drawing only (D217)', () => {
+    const own = source['/src/widgets/otpInput.ts'] as string;
+    expect(own.match(/(left|right) 12px (top|bottom) 12px \/ 18px 2px/g)?.length).toBe(4);
+    expect(own).toContain('right 12px top 12px / 2px 18px');
+    expect(/\.card::after \{\s*--bracket: [^;]*; pointer-events: none/.test(own)).toBe(true);
+  });
 });
