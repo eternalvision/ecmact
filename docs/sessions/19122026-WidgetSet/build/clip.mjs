@@ -108,15 +108,18 @@ const run = async (origin, paths, tags) => {
             });
           if (variant.endsWith('raised spacing')) {
             await page.addStyleTag({ content: spacing });
-            // the shadow of the two widgets of this story takes the spacing too: a rule of the page does not reach it.
+            // the shadow of every widget of the set takes the spacing too: a rule of the page does not reach it.
             if (target === 'set')
-              await page.evaluate((css) => {
-                for (const tag of ['repo-pulse', 'local-price']) {
-                  const style = document.createElement('style');
-                  style.textContent = css;
-                  document.querySelector(tag).shadowRoot.append(style);
-                }
-              }, spacing);
+              await page.evaluate(
+                ([css, list]) => {
+                  for (const tag of list) {
+                    const style = document.createElement('style');
+                    style.textContent = css;
+                    document.querySelector(tag).shadowRoot.append(style);
+                  }
+                },
+                [spacing, tags],
+              );
           }
           await page.waitForTimeout(700);
           if (variant.startsWith('failed')) {
@@ -148,11 +151,8 @@ const run = async (origin, paths, tags) => {
               `${paths.length > 1 ? path + ' ' : ''}${width}px ${variant}${place === 'start' ? '' : ' ' + place}`
             ] = [
               ...(await page.evaluate(`(${findClipped.toString()})()`)),
-              // WebKit measures `uptime-bar` (US2.1) as overlapping with long values: a follow-up of that story, so the
-              // check reads the cards of this story only.
-              ...(await page.evaluate(`(${findOverlaps.toString()})()`)).filter((o) =>
-                /^(repo-pulse|local-price):/.test(o.text),
-              ),
+              // every card of the set is checked for overlap, not only those of the last story (US2.3).
+              ...(await page.evaluate(`(${findOverlaps.toString()})()`)),
             ];
           }
           out.left = [

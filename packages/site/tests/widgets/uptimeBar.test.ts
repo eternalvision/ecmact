@@ -487,4 +487,12 @@ describe('the custom properties of <uptime-bar> (L05)', () => {
       .join('\n');
     expect(sheet).toContain(`var(${name}`);
   });
+
+  it('caps the retry button at two lines, so that WebKit does not push the card apart (US2.3)', async () => {
+    const { element } = await mountWidget('uptime-bar');
+    const sheet = [...(element.shadowRoot?.adoptedStyleSheets[0]?.cssRules ?? [])]
+      .map((rule) => rule.cssText)
+      .join('\n');
+    expect(sheet).toMatch(/\.again \.c-btn \{[^}]*max-height: 60px/);
+  });
 });

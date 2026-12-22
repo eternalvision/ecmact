@@ -36,7 +36,7 @@ export const readTarget = (selector: string) => {
 };
 
 const css = `
-  .ring { position: relative; flex: none; width: 120px; height: 120px; max-width: 100%; }
+  .ring { position: relative; flex: 0 1 120px; min-height: 0; aspect-ratio: 1; align-self: flex-start; max-width: 100%; }
   .ring svg { display: block; width: 100%; height: 100%; }
   .ring .track { fill: none; stroke: color-mix(in srgb, currentColor 22%, transparent); stroke-width: 10; }
   .ring .done { fill: none; stroke: var(--w-accent, #2f4a2a); stroke-width: 10; stroke-linecap: round; }

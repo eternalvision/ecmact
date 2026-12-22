@@ -162,6 +162,7 @@ const css = `
   .ends span:last-child { flex: none; max-width: 50%; }
   .again { margin-top: 10px; align-self: flex-start; max-width: 100%; }
   .again .c-btn { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; max-width: 100%; text-align: center; padding-block: 10px; line-height: 1.2; }
+  .again .c-btn { max-height: 60px; }
   .c-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
 `;
 
