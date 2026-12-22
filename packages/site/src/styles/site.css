@@ -1173,6 +1173,16 @@ em-motion-control {
   display: none;
 }
 
+/* On a narrow screen a button keeps one line and the bar wraps, so the title stays whole (US4.1). */
+.code-bar {
+  flex-wrap: wrap;
+}
+
+.code-bar .code-play,
+.code-bar .code-copy {
+  white-space: nowrap;
+}
+
 .code pre {
   margin: 0;
   padding: 1rem;

@@ -145,6 +145,8 @@ export default defineConfig({
           globalSetup: 'tests/browser/setup.ts',
           provide: { engine: process.env.ENGINE as Engine | undefined },
           testTimeout: 60_000,
+          // the default of 1 s is shorter than a cold runner needs to start Monaco and a frame
+          expect: { poll: { timeout: 25_000 } },
         },
       },
     ],

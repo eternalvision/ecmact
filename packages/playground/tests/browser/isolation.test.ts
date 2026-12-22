@@ -66,7 +66,7 @@ describe('the built playground on its local server', () => {
     expect(await page.evaluate(`import('${other}').then(() => 'ran', () => 'refused')`)).toBe(
       'refused',
     );
-    await expect.poll(violations).toHaveLength(1);
+    await expect.poll(violations, { timeout: slow }).toHaveLength(1);
     await page.close();
   });
 
@@ -158,7 +158,7 @@ describe('the bridge in the frame of the shell (H06, H07, P04)', () => {
       ].join('\n'),
     );
 
-    await expect.poll(async () => (await posted(page)).length).toBe(10);
+    await expect.poll(async () => (await posted(page)).length, { timeout: slow }).toBe(10);
     const messages = await posted(page);
     expect(messages).toEqual(
       expect.arrayContaining([
@@ -183,7 +183,7 @@ describe('the bridge in the frame of the shell (H06, H07, P04)', () => {
     await frameRun(page, "const a = 1;\n\nthrow new Error('top ' + a);");
 
     await expect
-      .poll(async () => (await posted(page)).at(-1))
+      .poll(async () => (await posted(page)).at(-1), { timeout: slow })
       .toMatchObject({
         type: 'error',
         text: 'Error: top 1',
@@ -198,7 +198,7 @@ describe('the bridge in the frame of the shell (H06, H07, P04)', () => {
     await frameRun(page, "console.log('ran'); location.href = '/preview?run=1';");
 
     // the reloaded page says that it is ready, and is sent nothing
-    await expect.poll(async () => (await posted(page)).length).toBe(3);
+    await expect.poll(async () => (await posted(page)).length, { timeout: slow }).toBe(3);
     await page.waitForTimeout(500);
     expect((await posted(page)).map((message) => message.type)).toEqual([
       'ready',
@@ -216,7 +216,7 @@ describe('the bridge in the frame of the shell (H06, H07, P04)', () => {
 
     await frameRun(page, "console.log('ran')");
 
-    await expect.poll(async () => (await posted(page)).length).toBe(2);
+    await expect.poll(async () => (await posted(page)).length, { timeout: slow }).toBe(2);
     expect((await posted(page)).map((message) => message.type)).toEqual([
       'ready',
       'runtime-missing',
@@ -232,7 +232,7 @@ describe('the bridge in the frame of the shell (H06, H07, P04)', () => {
 const controlRun = async (): Promise<void> => {
   const { page } = await openPage(browser, `${playOrigin}/`);
   await frameRun(page, marking.js);
-  await expect.poll(async () => await posted(page)).toContain('marker');
+  await expect.poll(async () => await posted(page), { timeout: slow }).toContain('marker');
   await page.close();
 };
 

@@ -99,24 +99,47 @@ describe('the split (W1, N03)', () => {
     const split = document.querySelector('.split') as HTMLElement;
     const main = document.querySelector('main') as HTMLElement;
     vi.spyOn(main, 'getBoundingClientRect').mockReturnValue({ left: 100, width: 1000 } as DOMRect);
+    const capture = vi.fn();
+    Object.assign(split, { setPointerCapture: capture });
     const fire = (type: string, clientX = 0): void => {
-      document.dispatchEvent(Object.assign(new Event(type), { clientX }));
+      split.dispatchEvent(Object.assign(new Event(type), { clientX }));
     };
 
-    split.dispatchEvent(new Event('pointerdown', { cancelable: true }));
+    split.dispatchEvent(
+      Object.assign(new Event('pointerdown', { cancelable: true }), { pointerId: 7 }),
+    );
+    expect(capture).toHaveBeenCalledWith(7);
+    expect(main.dataset.dragging).toBe('true');
     fire('pointermove', 400);
     expect(split.getAttribute('aria-valuenow')).toBe('30');
     fire('pointerup');
+    expect(main.dataset.dragging).toBeUndefined();
     fire('pointermove', 800);
     expect(split.getAttribute('aria-valuenow')).toBe('30');
+  });
+
+  it('stops following when the browser cancels the pointer', () => {
+    mountShell(env);
+    const split = document.querySelector('.split') as HTMLElement;
+    const main = document.querySelector('main') as HTMLElement;
+    vi.spyOn(main, 'getBoundingClientRect').mockReturnValue({ left: 100, width: 1000 } as DOMRect);
+    Object.assign(split, { setPointerCapture: vi.fn() });
+
+    split.dispatchEvent(new Event('pointerdown', { cancelable: true }));
+    split.dispatchEvent(Object.assign(new Event('pointercancel'), { clientX: 0 }));
+    split.dispatchEvent(Object.assign(new Event('pointermove'), { clientX: 400 }));
+
+    expect(split.getAttribute('aria-valuenow')).toBe('50');
   });
 
   it('ignores a pointer move of a box with no width', () => {
     mountShell(env);
     const split = document.querySelector('.split') as HTMLElement;
 
+    Object.assign(split, { setPointerCapture: vi.fn() });
+
     split.dispatchEvent(new Event('pointerdown', { cancelable: true }));
-    document.dispatchEvent(Object.assign(new Event('pointermove'), { clientX: 400 }));
+    split.dispatchEvent(Object.assign(new Event('pointermove'), { clientX: 400 }));
 
     expect(split.getAttribute('aria-valuenow')).toBe('50');
   });

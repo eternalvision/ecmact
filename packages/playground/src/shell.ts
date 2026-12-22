@@ -274,6 +274,11 @@ export const mountShell = (env: ShellEnvironment): Shell => {
   });
   separator.addEventListener('pointerdown', (down) => {
     down.preventDefault();
+    // the capture keeps the moves and the release coming here when the pointer crosses the preview frame, which
+    // takes the events of its own document otherwise (US4.1)
+    separator.setPointerCapture(down.pointerId);
+    // a frame in another process takes the moves over it whatever the capture says, so it is let through for the drag
+    main.dataset.dragging = 'true';
     /**
      * Follows the pointer.
      *
@@ -285,13 +290,17 @@ export const mountShell = (env: ShellEnvironment): Shell => {
     };
     /** Stops following the pointer. */
     const stop = (): void => {
-      doc.removeEventListener('pointermove', follow);
-      doc.removeEventListener('pointerup', stop);
+      delete main.dataset.dragging;
+      separator.removeEventListener('pointermove', follow);
+      separator.removeEventListener('pointerup', stop);
+      separator.removeEventListener('pointercancel', stop);
     };
-    doc.addEventListener('pointermove', follow);
-    doc.addEventListener('pointerup', stop);
+    separator.addEventListener('pointermove', follow);
+    separator.addEventListener('pointerup', stop);
+    separator.addEventListener('pointercancel', stop);
   });
-  doc.body.replaceChildren(header, bars, tabs, main);
+  // a landmark of its own, or axe finds the tabs outside every region
+  doc.body.replaceChildren(header, bars, make(doc, 'nav', {}, tabs), main);
   doc.body.dataset.ready = 'true';
 
   /** Writes the status bar: the count, or why there is none. */
