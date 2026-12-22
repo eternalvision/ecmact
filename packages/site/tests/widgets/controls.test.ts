@@ -439,6 +439,73 @@ describe('code cells', () => {
     ).toBe('123456');
   });
 
+  it('shows the digits while a keyboard composes, leaves the field alone, and reports the code when it is done', async () => {
+    const { element, value, done } = make();
+    await put(element);
+    const field = element.querySelector('input')!;
+    field.dispatchEvent(new Event('compositionstart', { bubbles: true }));
+    field.value = '1２3456';
+    field.dispatchEvent(new InputEvent('input', { bubbles: true, isComposing: true }));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(field.value).toBe('1２3456');
+    expect(value.value).toBe('13456');
+    expect(all(element, 'span')[0]!.textContent).toBe('1');
+    expect(done).not.toHaveBeenCalled();
+    field.value = '123456';
+    field.dispatchEvent(new Event('compositionend', { bubbles: true }));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(field.value).toBe('123456');
+    expect(value.value).toBe('123456');
+    expect(done).toHaveBeenCalledWith('123456');
+  });
+
+  it('keeps the caret at the end of the digits, and leaves a selection alone', async () => {
+    const { element } = make();
+    await put(element);
+    const field = element.querySelector('input')!;
+    await type(field, '12');
+    for (const make of [
+      () => field.dispatchEvent(new Event('focus')),
+      () => field.dispatchEvent(new Event('click', { bubbles: true })),
+      () => field.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' })),
+      () => field.dispatchEvent(new KeyboardEvent('keyup', { key: 'ArrowLeft' })),
+    ]) {
+      field.setSelectionRange(0, 0);
+      make();
+      expect([field.selectionStart, field.selectionEnd]).toEqual([2, 2]);
+    }
+    field.setSelectionRange(0, 2);
+    field.dispatchEvent(new Event('click', { bubbles: true }));
+    expect([field.selectionStart, field.selectionEnd]).toEqual([0, 2]);
+  });
+
+  it('leaves no value attribute behind (B07), and follows a name and a length that are signals', async () => {
+    const value = signal('');
+    const length = signal(4);
+    const name = signal('Code');
+    const done = vi.fn();
+    const element = codeCells({ name, length, value, oncomplete: done });
+    await put(element);
+    const field = element.querySelector('input')!;
+    await type(field, '1234');
+    expect(field.hasAttribute('value')).toBe(false);
+    expect(done).toHaveBeenCalledTimes(1);
+    name.value = 'Other';
+    length.value = 5;
+    await vi.advanceTimersByTimeAsync(0);
+    expect(field.getAttribute('aria-label')).toBe('Other');
+    expect(all(element, 'span')).toHaveLength(5);
+    expect(element.querySelector('input')).toBe(field);
+  });
+
+  it('does not report a code that was whole already when it is made', async () => {
+    const done = vi.fn();
+    const element = codeCells({ name: 'Code', length: 4, value: signal('1234'), oncomplete: done });
+    await put(element);
+    await type(element.querySelector('input')!, '12345');
+    expect(done).not.toHaveBeenCalled();
+  });
+
   it('follows the signal when the code is cleared from outside, and works without a callback', async () => {
     const value = signal('');
     const element = codeCells({ name: 'Code', length: 4, value });

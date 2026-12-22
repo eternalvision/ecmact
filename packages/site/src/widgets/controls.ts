@@ -1,4 +1,4 @@
-import { computed, each, signal, tags, type ReadonlySignal, type Signal } from 'ecmact';
+import { computed, each, effect, signal, tags, type ReadonlySignal, type Signal } from 'ecmact';
 import { announcer, moveIndex, safeHref } from '@site/widgets/kit';
 
 const { a, button, div, i, input, label, li, output, p, span, ul } = tags;
@@ -406,50 +406,88 @@ export const slider = ({ name, value, min, max, step = 1, spoken = String }: Sli
 
 /** What the code cells need. */
 export interface CodeCellsOptions {
-  /** The accessible name of the field. */
-  name: string;
-  /** How many digits the code has. */
-  length: number;
+  /** The accessible name of the field; a signal follows a change of it. */
+  name: string | ReadonlySignal<string>;
+  /** How many digits the code has; a signal follows a change of it. */
+  length: number | ReadonlySignal<number>;
   /** The digits typed so far. */
   value: Signal<string>;
-  /** Called once with the code when the last cell is filled. */
+  /** Called once with the code when the last cell is filled by the visitor (not when the page changes `length`). */
   oncomplete?: (code: string) => void;
 }
 
 /**
  * Code cells: one `input` with `inputmode="numeric"` and `autocomplete="one-time-code"` lies under drawn cells, so the
  * keyboard, assistive technology and the device see one field. Typing fills from the left, Backspace clears, a pasted
- * code fills every cell, and only digits are taken (C07).
+ * code fills every cell, and only digits are taken (C07). The caret is kept at the end of the digits, because the
+ * field is not seen and a click on a cell must not put the next digit in the middle. A keyboard that composes is let
+ * write its own text: the cells show the digits at once, and the code is taken, and reported, when it is done.
  *
  * @param options - The name, the length, the digits and what to do when the code is complete.
  * @returns The element that holds the field and the cells.
  */
 export const codeCells = ({ name, length, value, oncomplete }: CodeCellsOptions) => {
-  let completed = '';
   /**
-   * Keeps the digits of a text, at most the length of the code, and reports a code once when it becomes complete.
+   * Reads the number of cells now.
+   *
+   * @returns The length.
+   */
+  const size = () => (typeof length === 'number' ? length : length.value);
+  let composing = false;
+  let completed = value.peek().length === size() ? value.peek() : '';
+  /**
+   * Keeps the digits of a text, at most the length of the code.
+   *
+   * @param raw - The text.
+   * @returns The digits.
+   */
+  const digitsOf = (raw: string) => raw.replace(/\D/g, '').slice(0, size());
+  /**
+   * Keeps the digits of a text in the field and in the cells, and reports a code once when it becomes complete.
    *
    * @param field - The field.
    * @param raw - The text to take the digits from.
    */
   const take = (field: HTMLInputElement, raw: string) => {
-    const digits = raw.replace(/\D/g, '').slice(0, length);
+    const digits = digitsOf(raw);
     field.value = digits;
     value.value = digits;
-    if (digits.length < length) completed = '';
+    if (digits.length < size()) completed = '';
     else if (digits !== completed) {
       completed = digits;
       oncomplete?.(digits);
     }
   };
   /**
-   * Keeps the digits of what the field holds.
+   * Keeps the digits of what the field holds. While a keyboard composes the cells show them and the field is not
+   * touched.
    *
    * @param event - The input event.
    */
   const onInput = (event: Event) => {
     const field = event.currentTarget as HTMLInputElement;
-    take(field, field.value);
+    if ((event as InputEvent).isComposing) value.value = digitsOf(field.value);
+    else take(field, field.value);
+  };
+  /**
+   * Keeps the digits of what a composing keyboard has just written.
+   *
+   * @param event - The composition event.
+   */
+  const onCompositionEnd = (event: Event) => {
+    composing = false;
+    take(event.currentTarget as HTMLInputElement, (event.currentTarget as HTMLInputElement).value);
+  };
+  /**
+   * Puts a caret that sits in the middle of the digits back at their end, and leaves a selection alone.
+   *
+   * @param event - A focus, click or key event.
+   */
+  const park = (event: Event) => {
+    const field = event.currentTarget as HTMLInputElement;
+    const end = field.value.length;
+    if (field.selectionStart === field.selectionEnd && field.selectionStart !== end)
+      field.setSelectionRange(end, end);
   };
   /**
    * A pasted code replaces what is typed, so its digits do not mix with the old ones.
@@ -462,22 +500,34 @@ export const codeCells = ({ name, length, value, oncomplete }: CodeCellsOptions)
     event.preventDefault();
     take(event.currentTarget as HTMLInputElement, pasted);
   };
-  return div(
-    { class: 'c-code' },
-    input({
-      type: 'text',
-      inputmode: 'numeric',
-      autocomplete: 'one-time-code',
-      'aria-label': name,
-      value,
-      oninput: onInput,
-      onpaste: onPaste,
-    }),
-    Array.from({ length }, (_, at) =>
+  // the code is the property of the field, never its `value` attribute: nothing of it is left in the markup (B07).
+  const field = input({
+    type: 'text',
+    inputmode: 'numeric',
+    autocomplete: 'one-time-code',
+    'aria-label': name,
+    oninput: onInput,
+    /** Lets a composing keyboard write its own text. */
+    oncompositionstart: () => {
+      composing = true;
+    },
+    oncompositionend: onCompositionEnd,
+    onfocus: park,
+    onclick: park,
+    onkeydown: park,
+    onkeyup: park,
+    onpaste: onPaste,
+  }) as HTMLInputElement;
+  effect(() => {
+    const digits = value.value;
+    if (!composing) field.value = digits;
+  });
+  return div({ class: 'c-code' }, field, () =>
+    Array.from({ length: size() }, (_, at) =>
       span(
         {
           'aria-hidden': 'true',
-          class: computed(() => (at === Math.min(value.value.length, length - 1) ? 'on' : '')),
+          class: computed(() => (at === Math.min(value.value.length, size() - 1) ? 'on' : '')),
         },
         computed(() => value.value[at] ?? ''),
       ),
