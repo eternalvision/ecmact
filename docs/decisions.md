@@ -955,4 +955,4 @@ Owner, 2026-12-22 ("Совсем 1:1", "Формат Statuspage"; #250 reopened)
 - **Accepted.** With one bar height the greyscale contrast between ok, degraded and down bars is 1.2 to 1.7, so colour carries the difference on the chart; A04 is met by the text (caption, headline, hidden list, titles). At 240 px in the failed state with raised spacing the bars may shrink to about 9 px; nothing overlaps (`clip.mjs`).
 - **The checks.** `compareBoard.mjs` takes a card name and captures `captures/us2.1/board-vs-widget-<card>.png`; `clip.mjs --target set` adds the interaction variants "after retry" and "after retry raised spacing" (the retry of `uptime-bar` pressed, then the three scroll places); `requests.mjs --target set` has a second `uptime-bar` on the Statuspage fixture and, with `--scroll`, checks "3 INCIDENTS" and one request. The colours of the board pass the contrast check, so `contrast.mjs` is not relaxed.
 - **Kept as before.** The shadow of the card (the stage's, not the flat board's) and the word "SAMPLE DATA" (D203; the board's text of this card says it the same way).
-||||||| da5aa58
+  ||||||| da5aa58

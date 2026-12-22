@@ -148,7 +148,7 @@ describe('the shape of the host data (section 7.5)', () => {
 });
 
 /** A fixture in the shape of `/api/v2/incidents.json` of Atlassian Statuspage (read on 2026-12-22, trimmed). */
-const statuspage = (list: object[]) => ({ page: { name: 'GitHub' }, incidents: list });
+const statuspage = (list: unknown[]) => ({ page: { name: 'GitHub' }, incidents: list });
 const incident = (impact: string, from: string, to: string | null) => ({
   id: from + impact,
   name: 'x',
