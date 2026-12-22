@@ -109,9 +109,11 @@ describe('the split (W1, N03)', () => {
       Object.assign(new Event('pointerdown', { cancelable: true }), { pointerId: 7 }),
     );
     expect(capture).toHaveBeenCalledWith(7);
+    expect(main.dataset.dragging).toBe('true');
     fire('pointermove', 400);
     expect(split.getAttribute('aria-valuenow')).toBe('30');
     fire('pointerup');
+    expect(main.dataset.dragging).toBeUndefined();
     fire('pointermove', 800);
     expect(split.getAttribute('aria-valuenow')).toBe('30');
   });

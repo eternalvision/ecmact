@@ -68,6 +68,15 @@ body {
   padding: 0.4rem 0.75rem;
   background: var(--warn);
 }
+.bars .message button {
+  font: inherit;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+}
 .bars .message[hidden] {
   display: none;
 }
@@ -93,6 +102,9 @@ body {
   flex-direction: column;
   min-width: 0;
   min-height: 0;
+}
+.panes[data-dragging='true'] iframe {
+  pointer-events: none;
 }
 .split {
   background: var(--line);

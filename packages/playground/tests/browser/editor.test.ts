@@ -259,6 +259,8 @@ describe('the shell (N03, N04, W1, W2)', () => {
     const y = box.y + box.height / 2;
     await page.mouse.move(box.x + 2, y);
     await page.mouse.down();
+    // a person takes longer than a frame to move after the press, and the frame lets the pointer through by then
+    await page.waitForTimeout(100);
     await page.mouse.move(box.x + 200, y);
     await page.mouse.move(box.x + 500, y);
     await page.mouse.up();

@@ -86,11 +86,16 @@ const walk = async (page: Page): Promise<string[]> => {
   const seen: string[] = [];
   for (let steps = 0; steps < 60; steps += 1) {
     await page.keyboard.press(nextKey);
-    const name = await page.evaluate(() => {
-      const active = document.activeElement as HTMLElement | null;
-      if (!active?.closest('#tools')) return '';
-      return active.getAttribute('aria-label') || active.textContent?.trim() || active.tagName;
-    });
+    const name = await page.evaluate(
+      (skipLinks) => {
+        const active = document.activeElement as HTMLElement | null;
+        if (!active?.closest('#tools')) return '';
+        // WebKit with Option + Tab stops at links, which it leaves out with plain Tab: not a stop to expect there
+        if (active.tagName === 'A' && skipLinks) return '';
+        return active.getAttribute('aria-label') || active.textContent?.trim() || active.tagName;
+      },
+      inject('engine') === 'webkit',
+    );
     if (name && !seen.includes(name)) seen.push(name);
   }
   return seen;

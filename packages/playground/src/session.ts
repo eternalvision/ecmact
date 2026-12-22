@@ -295,15 +295,20 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
     );
   };
 
+  /** The prompt that was shown when a Reset question was asked, until it is answered. */
+  let resetFrom: 'link' | 'draft' | undefined;
   runner.onReset(() => {
     // the frame is already gone (P09); the question is about the code and the draft (PG11)
-    const before = promptKind;
+    // a second Reset counts the first question as a no, and by then the prompt is hidden: keep what the first saw
+    const before = resetFrom ?? promptKind;
+    resetFrom = before;
     setPrompt(undefined);
     ask(
       'reset',
       (m) => m.resetAsk((current ?? fallback).title[shell.locale()]),
       () => {
         // a run that started while the question was open must not outlive the answer (PG11)
+        resetFrom = undefined;
         runner.reset();
         draft.clear();
         dropSource(win);
@@ -312,6 +317,7 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
       },
       () => {
         // code that was shown and had not run still waits for a click (Q10, PG13)
+        resetFrom = undefined;
         setPrompt(before);
         menu.show(current?.id);
       },

@@ -753,6 +753,17 @@ describe('what the review found (Q10, PG11, D174)', () => {
     expect(draft.runner.hold).toHaveBeenLastCalledWith(true);
   });
 
+  it('keeps the prompt when Reset is pressed twice and then answered with no', async () => {
+    const value = await encode('hostile()');
+    const link = await open(`/#code=${value}`);
+    link.pressReset();
+    link.pressReset();
+    click(link.bar('reset') as HTMLElement, 'Keep my code');
+
+    expect(link.prompt().hidden).toBe(false);
+    expect(link.runner.hold).toHaveBeenLastCalledWith(true);
+  });
+
   it('stops a run that was under way before it shows the code of a link', async () => {
     const value = await encode('hostile()');
     const { runner } = await open(`/#code=${value}`);
