@@ -11,7 +11,7 @@ const axeSource = readFileSync(
 );
 
 /** What axe leaves out of the run of the shell: Monaco's own DOM and the preview frame (PG14). */
-const outside = ['.editor', '.preview'];
+const outside = ['.editor', '.preview iframe'];
 
 /** The part of a finding of axe that a failure shows. */
 interface Finding {
@@ -97,20 +97,25 @@ const walk = async (page: Page): Promise<string[]> => {
 };
 
 /**
- * Lists the controls of the toolbar that a person can reach: visible, not disabled, not a link.
+ * Lists, in the order of the page, the controls of the toolbar that a person can reach: visible and not disabled.
+ * A link is a stop of Tab everywhere but in WebKit, which leaves links out by default.
  *
  * @param page - The page.
  * @returns Their labels.
  */
+const stops = `#tools button, #tools select, #tools input${inject('engine') === 'webkit' ? '' : ', #tools a'}`;
+
 const expected = (page: Page): Promise<string[]> =>
-  page.evaluate(() =>
-    [...document.querySelectorAll<HTMLElement>('#tools button, #tools select, #tools input')]
-      .filter((element) => element.getClientRects().length > 0)
-      .filter((element) => !(element as HTMLButtonElement).disabled)
-      .map(
-        (element) =>
-          element.getAttribute('aria-label') || element.textContent?.trim() || element.tagName,
-      ),
+  page.evaluate(
+    (selector) =>
+      [...document.querySelectorAll<HTMLElement>(selector)]
+        .filter((element) => element.getClientRects().length > 0)
+        .filter((element) => !(element as HTMLButtonElement).disabled)
+        .map(
+          (element) =>
+            element.getAttribute('aria-label') || element.textContent?.trim() || element.tagName,
+        ),
+    stops,
   );
 
 describe('accessibility of the shell (AC-35, N03)', () => {
@@ -147,6 +152,25 @@ describe('accessibility of the shell (AC-35, N03)', () => {
     await page.close();
   });
 
+  it('has no axe violation with a notice, a question and a share message shown, in the dark', async () => {
+    const context = await browser.newContext({ colorScheme: 'dark' });
+    const notice = await openShell(context, '/?lang=en&example=nope');
+    expect(await notice.page.locator('.notice').isVisible()).toBe(true);
+    const found = await audit(notice.page);
+    expect(found, JSON.stringify(found)).toEqual([]);
+
+    await notice.page.locator('#tools').getByRole('button', { name: 'Reset', exact: true }).click();
+    await notice.page.waitForSelector('.bars .message[data-kind="reset"]');
+    const asking = await audit(notice.page);
+    expect(asking, JSON.stringify(asking)).toEqual([]);
+
+    await notice.page.locator('#tools').getByRole('button', { name: 'Share', exact: true }).click();
+    await notice.page.waitForSelector('.bars .message[data-kind^="share"]');
+    const shared = await audit(notice.page);
+    expect(shared, JSON.stringify(shared)).toEqual([]);
+    await context.close();
+  });
+
   it('names the preview frame', async () => {
     const { page } = await openShell(browser);
     expect(await page.locator('.preview iframe').count()).toBe(0);
@@ -161,7 +185,8 @@ describe('accessibility of the shell (AC-35, N03)', () => {
     const controls = await expected(page);
     expect(controls.length).toBeGreaterThanOrEqual(5);
     const visited = await walk(page);
-    expect(controls.filter((name) => !visited.includes(name))).toEqual([]);
+    // every control, once, in the order of the page
+    expect(visited).toEqual(controls);
     await page.close();
   });
 
@@ -170,7 +195,7 @@ describe('accessibility of the shell (AC-35, N03)', () => {
     const controls = await expected(page);
     await page.evaluate(() => document.querySelector('#tools button')?.setAttribute('inert', ''));
     const visited = await walk(page);
-    expect(controls.filter((name) => !visited.includes(name))).not.toEqual([]);
+    expect(visited).not.toEqual(controls);
     await page.close();
   });
 
