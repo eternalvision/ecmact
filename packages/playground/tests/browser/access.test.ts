@@ -169,7 +169,7 @@ describe('accessibility of the shell (AC-35, N03)', () => {
   it('lists what axe finds in Monaco, without failing on it', async () => {
     const { page } = await openShell(browser);
     const findings = await audit(page, '.editor', []);
-    console.info(
+    process.stdout.write(
       `monaco: ${JSON.stringify(findings.map(({ id, impact, nodes }) => [id, impact, nodes.length]))}`,
     );
     expect(Array.isArray(findings)).toBe(true);
