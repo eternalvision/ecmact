@@ -28,14 +28,14 @@ export interface Slots {
 
 /** What a later story plugs into the keys (E05). */
 export interface Hooks {
-  /** `Ctrl/⌘ + Enter`; US1.3 runs the code here. */
+  /** `Ctrl/⌘ + Enter`; `run.ts` runs the code here. */
   run: () => void;
   /** `Ctrl/⌘ + S`; US2.2 writes the share link here. */
   share: () => void;
 }
 
 /** The kinds of message bar (AC-10, E06). */
-export type BarKind = 'types' | 'worker';
+export type BarKind = 'types' | 'worker' | 'runtime';
 
 /** The shell that `mountShell` builds. */
 export interface Shell {
@@ -347,10 +347,10 @@ export const mountShell = (env: ShellEnvironment): Shell => {
   const showBar = (kind: BarKind): void => {
     if (bars.querySelector(`[data-kind="${kind}"]`)) return;
     const text = bind(make(doc, 'span', { class: 'text' }), (m) =>
-      kind === 'types' ? m.typesMissing : m.workerFailed,
+      kind === 'types' ? m.typesMissing : kind === 'worker' ? m.workerFailed : m.runtimeMissing,
     );
     const actions: HTMLElement[] = [];
-    if (kind === 'worker') {
+    if (kind !== 'types') {
       const reload = bind(make(doc, 'button', { type: 'button' }), (m) => m.reload);
       reload.addEventListener('click', () => win.location.reload());
       actions.push(reload);
@@ -358,7 +358,7 @@ export const mountShell = (env: ShellEnvironment): Shell => {
     const bar = make(
       doc,
       'div',
-      { class: 'message', role: kind === 'worker' ? 'alert' : 'status', 'data-kind': kind },
+      { class: 'message', role: kind === 'types' ? 'status' : 'alert', 'data-kind': kind },
       text,
       ...actions,
     );

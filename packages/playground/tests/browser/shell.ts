@@ -1,5 +1,5 @@
-import { chromium, firefox, webkit, type Browser, type Page } from 'playwright';
-import { inject } from 'vitest';
+import { chromium, firefox, webkit, type Browser, type Locator, type Page } from 'playwright';
+import { expect, inject } from 'vitest';
 import type { Engine } from '@tests/knownFailures';
 
 /** The origin the tests build the playground for and serve it from (PG4). */
@@ -70,3 +70,100 @@ export const openPage = async (browser: Browser, url: string): Promise<OpenedPag
       page.evaluate(() => (window as unknown as { violations: string[] }).violations),
   };
 };
+
+/** How long the first answer of the TypeScript worker may take on a cold CI runner, in milliseconds. */
+export const slow = 25_000;
+
+/**
+ * Opens the shell and waits until the editor is drawn and the worker has said that it checks the code, so that a
+ * first run does not meet a worker that is still starting.
+ *
+ * @param browser - The browser.
+ * @param path - The path and query of the address.
+ * @returns The page and its reports.
+ */
+export const openShell = async (browser: Browser, path = '/?lang=en') => {
+  const opened = await openPage(browser, `${playOrigin}${path}`);
+  await opened.page.waitForSelector('.monaco-editor .view-lines');
+  await expect
+    .poll(() => opened.page.locator('.status').innerText(), { timeout: slow })
+    .toBe('0 errors');
+  return opened;
+};
+
+/**
+ * Tells whether the page is in the keymap of a Mac. Monaco picks its keymap from the user agent, and Playwright's
+ * WebKit says it is a Mac on Linux too, so the platform of the test runner says nothing.
+ *
+ * @param page - The page.
+ * @returns Whether the user agent is a Mac's.
+ */
+export const isMac = async (page: Page): Promise<boolean> =>
+  (await page.evaluate(() => navigator.userAgent)).includes('Macintosh');
+
+/**
+ * Replaces the whole code of the editor. Each line goes in as one insertion, as a paste does, so Monaco closes no
+ * bracket; the lines are told apart by Enter, because Firefox puts a multi-line insertion in twice. A line is never
+ * indented here, so Enter adds nothing.
+ *
+ * @param page - The page.
+ * @param code - The new code.
+ */
+export const setCode = async (page: Page, code: string): Promise<void> => {
+  await page.locator('.view-lines').click();
+  await page.keyboard.press((await isMac(page)) ? 'Meta+A' : 'Control+A');
+  await page.keyboard.press('Delete');
+  const lines = code.split('\n');
+  for (const [index, line] of lines.entries()) {
+    if (index > 0) await page.keyboard.press('Enter');
+    if (line) await page.keyboard.insertText(line);
+  }
+};
+
+/**
+ * Runs the code with the key of the shell.
+ *
+ * @param page - The page.
+ */
+export const press = async (page: Page): Promise<void> => {
+  await page.keyboard.press('Control+Enter');
+};
+
+/**
+ * Reads the lines of the console of the shell.
+ *
+ * @param page - The page.
+ * @returns The text of each line.
+ */
+export const consoleLines = (page: Page): Promise<string[]> =>
+  page.locator('.console .lines li').allInnerTexts();
+
+/**
+ * Reads the code as the editor draws it; Monaco draws a space as a no-break space.
+ *
+ * @param page - The page.
+ * @returns The text of the visible lines.
+ */
+export const editorText = async (page: Page): Promise<string> =>
+  (await page.locator('.view-lines').innerText()).replaceAll('\u00a0', ' ');
+
+/**
+ * Waits until an element of a frame or of the shell has the text.
+ *
+ * @param locator - The element.
+ * @param text - The whole text, or a part of it when `part` is set.
+ * @param part - Whether a part of the text is enough.
+ */
+export const waitText = (locator: Locator, text: string, part = false): Promise<void> =>
+  expect
+    .poll(async () => (await locator.innerText()).trim(), { timeout: slow })
+    .toSatisfy((now: string) => (part ? now.includes(text) : now === text));
+
+/**
+ * Waits until a selector matches the number of elements.
+ *
+ * @param locator - The elements.
+ * @param count - How many.
+ */
+export const waitCount = (locator: Locator, count: number): Promise<void> =>
+  expect.poll(() => locator.count(), { timeout: slow }).toBe(count);

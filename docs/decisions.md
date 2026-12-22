@@ -813,6 +813,23 @@ The label reads `SAMPLE DATA` (the shared word of D203), not the board's `SAMPLE
 
 Set aside: a star button with an address; a lighter label opacity (contrast).
 
+## D210 (2026-12-22) Where US1.3 differs from the playground plan
+
+Settled by the session of US1.3 (#302); reversible.
+
+- A syntax error is a message over the old preview (`.run-error`, `role="alert"`, the text of the first syntactic diagnostic and `(line n)`), and the old frame is dimmed (`data-stale` on the preview, opacity 0.4); it is not a line of the console, because P06 says the old preview stays "with the message and the line". The next good run clears both. The semantic diagnostics are never asked for by a run (P07); the editor shows them.
+- A run waits for the worker as long as the editor does (`probeTimeout`, 15 s), not 5 s, so the first Run on a cold runner is not told "the worker is down"; a worker that does not answer shows the bar of E06 (`worker`) again.
+- The missing runtime (P11) is a third bar kind, `runtime`, with Reload, in the same bars as the others (`role="alert"`), and the console stays empty.
+- The frame is `<iframe sandbox="allow-scripts allow-forms" src="/preview?run=<n>">` with the `title` of the language; the run id is a counter of the page, and a run replaces the frame, empties the console and drops the old map. The shell hears a message only when `event.source` is the current frame's window (never `null`) and `run` is the current id. `run` goes to the frame once, on its first `ready` (D199).
+- The line of a message is the line of the emitted module mapped through the inline source map (`sourceMap.ts`, base64 VLQ, no dependency); the column picks the segment, and a line the map has no segment for is shown without a line.
+- "Run as I type" is the checkbox (`role="switch"`) of the run slot; it is remembered under `ecmact-play:run-as-i-type` (`1` or `0`) and a storage that throws only means that the switch is not remembered. Reset is the button of the reset slot; it ends a compile that is still under way, removes the frame, the message and the console, and keeps the code (US2.2 adds the confirmation, PG11).
+- `EditorHandle.onChange(listener)` is new. The browser cases set the code line by line with `insertText` and `Enter`: Firefox puts a multi-line `insertText` into Monaco twice, and Monaco draws a space as U+00A0. Their helpers moved to `tests/browser/shell.ts`.
+- A frame that says no `ready` in 8 s (`readyTimeout`) gets the bar of the runtime too, because a page that does not load has no bridge to say `runtime-missing`. `setCode` does not call `onChange` (a flush), so a link, a draft or an example never runs by "Run as I type". The whole compile is timed (`compileTimeout`), and code typed during a compile compiles again. The console puts `role="log"` on a wrapper, and a warning or an error carries its word by `::before`.
+- The console counts every message of a run and shows 500; its count and the "and n more" line are refreshed per message, the places of the lines only when the language changes.
+
+Set aside: showing a syntax error as a console line; a run that does not wait for the worker.
+||||||| 70192db
+
 ## D211 (2026-12-22) US5 is built; where it differs from the specification
 
 The skill lives in `eternalvision/ecmact-claude` (PR 12, issue 3); its decision S7 is in that repository. It differs from the specification in three places, none of which touches the library or the 3.x API:
@@ -822,3 +839,4 @@ The skill lives in `eternalvision/ecmact-claude` (PR 12, issue 3); its decision 
 - The plugin is 0.3.0 (C4: a changed skill must reach installed users). The first announced version stays the owner's word (PL24).
 
 AC-03 (E7) waits for US9 and is not verified.
+||||||| 3a648bc
