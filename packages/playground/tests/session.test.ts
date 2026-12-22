@@ -3,6 +3,7 @@ import { draftKey, draftPause } from '@play/draft';
 import { exampleCode, type ExamplesData } from '@play/examples';
 import type { Locale } from '@play/messages';
 import { setupSession } from '@play/session';
+import sdk from '@stackblitz/sdk';
 import { shareLink } from '@play/address';
 import { encode, maxLinkLength } from '@play/share';
 
@@ -55,13 +56,14 @@ const open = async (path = '/', draft?: string) => {
   window.localStorage.clear();
   if (draft !== undefined) window.localStorage.setItem(draftKey, draft);
   document.body.innerHTML =
-    '<span id="examples"></span><span id="share"></span><div id="bars"></div><div id="preview"><p class="empty">none</p></div>';
+    '<span id="examples"></span><span id="share"></span><span id="export"></span><div id="bars"></div><div id="preview"><p class="empty">none</p></div>';
   const listeners: ((locale: Locale) => void)[] = [];
   let locale: Locale = 'en';
   const shell = {
     slots: {
       examples: document.getElementById('examples') as HTMLElement,
       share: document.getElementById('share') as HTMLElement,
+      export: document.getElementById('export') as HTMLElement,
     },
     bars: document.getElementById('bars') as HTMLElement,
     previewHost: document.getElementById('preview') as HTMLElement,
@@ -99,7 +101,14 @@ const open = async (path = '/', draft?: string) => {
       resets.push(listener);
     },
   };
-  await setupSession({ doc: document, shell: shell as never, editor, runner, data });
+  await setupSession({
+    doc: document,
+    shell: shell as never,
+    editor,
+    runner,
+    data,
+    version: '3.1.2',
+  });
   const select = shell.slots.examples.querySelector('select') as HTMLSelectElement;
   return {
     shell,
@@ -877,5 +886,117 @@ describe('what the review found (Q10, PG11, D174)', () => {
     click(draft.prompt(), 'Run');
     expect(draft.editor.focus).toHaveBeenCalledOnce();
     void prompt;
+  });
+});
+
+describe('Open in StackBlitz and Copy code (X05, X06, AC-22, AC-27, AC-29)', () => {
+  const clipboard = (writeText: (text: string) => Promise<void>) => {
+    Object.defineProperty(window.navigator, 'clipboard', {
+      value: { writeText: vi.fn(writeText) },
+      configurable: true,
+    });
+    return window.navigator.clipboard.writeText as ReturnType<typeof vi.fn>;
+  };
+  it('opens the project of the open example, in a new window, with the version of the build', async () => {
+    const spy = vi.spyOn(sdk, 'openProject').mockImplementation(() => undefined);
+    const { shell, type } = await open('/?lang=en&example=gels');
+    type('let mine = 1;');
+
+    click(shell.slots.export, 'Open in StackBlitz');
+
+    expect(spy).toHaveBeenCalledTimes(1);
+    const [project, options] = spy.mock.calls[0] as [
+      { title: string; template: string; files: Record<string, string> },
+      unknown,
+    ];
+    expect(project.title).toBe('Gels');
+    expect(project.template).toBe('node');
+    expect(project.files['src/main.ts']).toBe('let mine = 1;');
+    expect(project.files['package.json']).toContain('"ecmact": "^3.1.2"');
+    expect(options).toEqual({ newWindow: true });
+  });
+
+  it('names the project "ECMact playground" when code came from a link', async () => {
+    const spy = vi.spyOn(sdk, 'openProject').mockImplementation(() => undefined);
+    const { shell } = await open(`/#code=${await encode('from()')}`);
+
+    click(shell.slots.export, 'Open in StackBlitz');
+
+    expect((spy.mock.calls[0]?.[0] as { title: string }).title).toBe('ECMact playground');
+  });
+
+  it('keeps the title of the project in English on the Russian page', async () => {
+    const spy = vi.spyOn(sdk, 'openProject').mockImplementation(() => undefined);
+    const { shell, switchTo } = await open('/?example=gels');
+    switchTo('ru');
+
+    click(shell.slots.export, 'Открыть в StackBlitz');
+
+    expect((spy.mock.calls[0]?.[0] as { title: string }).title).toBe('Gels');
+  });
+
+  it('takes the message of a copy or an export away when the code changes', async () => {
+    clipboard(() => Promise.resolve());
+    const { shell, bar, type } = await open('/');
+    click(shell.slots.export, 'Copy code');
+    await vi.waitFor(() => expect(bar('copy')).not.toBeNull());
+
+    type('changed();');
+
+    expect(bar('copy')).toBeNull();
+  });
+
+  it('follows the language of the page', async () => {
+    const { shell, switchTo } = await open('/');
+    switchTo('ru');
+    expect([...shell.slots.export.querySelectorAll('button')].map((b) => b.textContent)).toEqual([
+      'Открыть в StackBlitz',
+      'Копировать код',
+    ]);
+  });
+
+  it('says so when the SDK throws, and does not throw itself (AC-29)', async () => {
+    vi.spyOn(sdk, 'openProject').mockImplementation(() => {
+      throw new Error('blocked');
+    });
+    const { shell, bar } = await open('/');
+
+    click(shell.slots.export, 'Open in StackBlitz');
+
+    expect(bar('export')?.textContent).toContain('The export could not start.');
+  });
+
+  it('copies the code, and says so', async () => {
+    const writeText = clipboard(() => Promise.resolve());
+    const { shell, bar, type } = await open('/');
+    type('let copied = 1;');
+
+    click(shell.slots.export, 'Copy code');
+
+    await vi.waitFor(() => expect(bar('copy')).not.toBeNull());
+    expect(writeText).toHaveBeenCalledWith('let copied = 1;');
+    expect(bar('copy')?.textContent).toContain('The code is on the clipboard.');
+  });
+
+  it('says so when the clipboard refuses', async () => {
+    clipboard(() => Promise.reject(new Error('no')));
+    const { shell, bar } = await open('/');
+
+    click(shell.slots.export, 'Copy code');
+
+    await vi.waitFor(() => expect(bar('copy')).not.toBeNull());
+    expect(bar('copy')?.textContent).toContain('The clipboard refused.');
+  });
+
+  it('puts Open in StackBlitz into the bar of a link that is too long, and it exports', async () => {
+    const spy = vi.spyOn(sdk, 'openProject').mockImplementation(() => undefined);
+    const { bar, shell, type } = await open('/');
+    type('a'.repeat(1_048_577));
+
+    shell.hooks.share();
+    await vi.waitFor(() => expect(bar('share-long')).not.toBeNull());
+    click(bar('share-long') as HTMLElement, 'Open in StackBlitz');
+
+    expect(spy).toHaveBeenCalledTimes(1);
   });
 });

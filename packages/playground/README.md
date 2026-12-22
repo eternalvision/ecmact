@@ -50,6 +50,15 @@ is one slot, `ecmact-play:draft` in the `localStorage` of the shell, written 500
 of code that is not an example or an unedited link. The first edit drops `#code` and `?example` from the address.
 Reset and the choice of an example ask before they replace code that is not recoverable (D215).
 
+## Export and Copy code
+
+"Open in StackBlitz" (D176, D218) sends the code of the editor as `src/main.ts` of a Vite project of four files
+(`index.html`, `package.json`, `src/main.ts`, `tsconfig.json`, the options of the `create-ecmact` template) to
+stackblitz.com with `openProject` of `@stackblitz/sdk`, `{ newWindow: true }`: the SDK submits a hidden form with
+`target="_blank"`, so no frame and no WebContainer runs on the play origin. The project is called after the open
+example, or "ECMact playground", and asks for `ecmact@^<version of the build>`. "Copy code" always copies the code,
+because a blocked tab cannot be seen. The bar that refuses a long link has the export button too.
+
 ## Tests
 
 - `npm test --workspace packages/playground`: the unit tests, 100% coverage of `src`.
