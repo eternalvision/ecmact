@@ -89,8 +89,22 @@ const ground = '#0B0F0C';
 
 const css = `
   .card { border-radius: var(--w-radius, 10px); background: var(--w-bg, ${ground}); color: var(--w-accent, ${neon}); box-shadow: var(--w-shadow, 0 0 0 1px #9dff6a33, 0 18px 40px -16px #000000b3); }
-  .card::after { --bracket: var(--w-accent, ${neon}); }
-  .body { gap: 12px; justify-content: center; }
+  .card { padding: 26px; }
+  .card::before { background: repeating-linear-gradient(0deg, #ffffff07 0 1px, transparent 1px 3px); }
+  .card::after {
+    --bracket: var(--w-accent, ${neon});
+    background:
+      linear-gradient(var(--bracket), var(--bracket)) left 12px top 12px / 18px 2px no-repeat,
+      linear-gradient(var(--bracket), var(--bracket)) left 12px top 12px / 2px 18px no-repeat,
+      linear-gradient(var(--bracket), var(--bracket)) left 12px bottom 12px / 18px 2px no-repeat,
+      linear-gradient(var(--bracket), var(--bracket)) left 12px bottom 12px / 2px 18px no-repeat,
+      linear-gradient(var(--bracket), var(--bracket)) right 12px bottom 12px / 18px 2px no-repeat,
+      linear-gradient(var(--bracket), var(--bracket)) right 12px bottom 12px / 2px 18px no-repeat;
+  }
+  .label { font-size: 15px; letter-spacing: 0.1em; }
+  .body { display: contents; }
+  .group { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .group.end { gap: 8px; }
   .top:empty { display: none; }
   .sent { margin: 0; font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--w-fg, #CFEFC0); }
   .sent.clamp { -webkit-line-clamp: 2; line-clamp: 2; }
@@ -106,7 +120,7 @@ const css = `
     background: #9dff6a14; background: color-mix(in srgb, var(--w-accent, ${neon}) 8%, transparent); color: var(--w-accent, ${neon});
     font-size: 14px; font-weight: 700; letter-spacing: 0.2em; line-height: 44px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .cta .c-btn[aria-disabled='true'] { border-style: dashed; }
+  .cta .c-btn[aria-disabled='true'] { border-style: solid; }
   .foot { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
   .foot .c-btn {
     max-width: 100%; border: 1px solid var(--w-accent, ${neon}); border-radius: 2px; color: var(--w-accent, ${neon});
@@ -233,35 +247,41 @@ export const defineOtpInput = () =>
       return card(
         () => props.topLabel,
         [
-          div({ class: 'top' }, () =>
-            sent.value === '' ? null : p({ class: 'sent clamp', title: sent }, sent),
+          div(
+            { class: 'group' },
+            div({ class: 'top' }, () =>
+              sent.value === '' ? null : p({ class: 'sent clamp', title: sent }, sent),
+            ),
+            field,
           ),
-          field,
-          div({ class: 'cta' }, () => {
-            const confirm = action({
-              label: props.cta,
-              unavailable: !whole.value,
-              /**
-               * Sends the whole code again, as the visitor's own word that it is the one.
-               */
-              onpress: () => {
-                emit('complete', { code: code.peek() });
-              },
-            });
-            confirm.title = props.cta;
-            return confirm;
-          }),
-          div({ class: 'foot' }, () => {
-            if (left.value > 0) {
-              const line = `${say(props.waitText, { time: clockOf(left.value) })} · ${props.hint}`;
-              return p({ class: 'line clamp', title: line }, line);
-            }
-            const resend = action({ label: props.resendLabel, onpress: again });
-            resend.title = props.resendLabel;
-            return [resend, p({ class: 'line clamp', title: props.hint }, props.hint)];
-          }),
-          // said once, when the wait is over; the countdown itself is never read out.
-          div({ class: 'c-vh', role: 'status' }, () => (left.value > 0 ? '' : props.resendLabel)),
+          div(
+            { class: 'group end' },
+            div({ class: 'cta' }, () => {
+              const confirm = action({
+                label: props.cta,
+                unavailable: !whole.value,
+                /**
+                 * Sends the whole code again, as the visitor's own word that it is the one.
+                 */
+                onpress: () => {
+                  emit('complete', { code: code.peek() });
+                },
+              });
+              confirm.title = props.cta;
+              return confirm;
+            }),
+            div({ class: 'foot' }, () => {
+              if (left.value > 0) {
+                const line = `${say(props.waitText, { time: clockOf(left.value) })} · ${props.hint}`;
+                return p({ class: 'line clamp', title: line }, line);
+              }
+              const resend = action({ label: props.resendLabel, onpress: again });
+              resend.title = props.resendLabel;
+              return [resend, p({ class: 'line clamp', title: props.hint }, props.hint)];
+            }),
+            // said once, when the wait is over; the countdown itself is never read out.
+            div({ class: 'c-vh', role: 'status' }, () => (left.value > 0 ? '' : props.resendLabel)),
+          ),
         ],
       );
     },
