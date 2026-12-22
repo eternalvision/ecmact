@@ -1,8 +1,8 @@
 {
   "script": "contrast",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "7784bf0",
-  "at": "2026-12-22T20:13:58.492Z",
+  "commit": "dee2a50",
+  "at": "2026-12-22T21:06:09.572Z",
   "target": "set",
   "limits": "text 4.5:1 (3:1 large), control border 3:1",
   "engines": {
@@ -12,75 +12,75 @@
         "failing": [],
         "worst": [
           {
+            "kind": "control border",
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 2.63,
+            "limit": 2.6,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 2.63,
+            "limit": 2.6,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 2.63,
+            "limit": 2.6,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 2.63,
+            "limit": 2.6,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 2.63,
+            "limit": 2.6,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 2.63,
+            "limit": 2.6,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 2.63,
+            "limit": 2.6,
+            "opacity": 1
+          },
+          {
             "kind": "text",
             "widget": "local-price",
             "element": "span.label",
             "text": "local-price",
             "ratio": 4.68,
             "limit": 4.5,
-            "opacity": 1
-          },
-          {
-            "kind": "control border",
-            "widget": "otp-input",
-            "element": "span",
-            "text": "",
-            "ratio": 3.29,
-            "limit": 3,
-            "opacity": 1
-          },
-          {
-            "kind": "control border",
-            "widget": "otp-input",
-            "element": "span",
-            "text": "",
-            "ratio": 3.29,
-            "limit": 3,
-            "opacity": 1
-          },
-          {
-            "kind": "control border",
-            "widget": "otp-input",
-            "element": "span",
-            "text": "",
-            "ratio": 3.29,
-            "limit": 3,
-            "opacity": 1
-          },
-          {
-            "kind": "control border",
-            "widget": "otp-input",
-            "element": "span",
-            "text": "",
-            "ratio": 3.29,
-            "limit": 3,
-            "opacity": 1
-          },
-          {
-            "kind": "control border",
-            "widget": "otp-input",
-            "element": "span",
-            "text": "",
-            "ratio": 3.29,
-            "limit": 3,
-            "opacity": 1
-          },
-          {
-            "kind": "control border",
-            "widget": "otp-input",
-            "element": "span",
-            "text": "",
-            "ratio": 3.29,
-            "limit": 3,
-            "opacity": 1
-          },
-          {
-            "kind": "control border",
-            "widget": "otp-input",
-            "element": "span",
-            "text": "",
-            "ratio": 3.29,
-            "limit": 3,
             "opacity": 1
           }
         ],
@@ -94,75 +94,75 @@
         "failing": [],
         "worst": [
           {
+            "kind": "control border",
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 2.63,
+            "limit": 2.6,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 2.63,
+            "limit": 2.6,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 2.63,
+            "limit": 2.6,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 2.63,
+            "limit": 2.6,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 2.63,
+            "limit": 2.6,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 2.63,
+            "limit": 2.6,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 2.63,
+            "limit": 2.6,
+            "opacity": 1
+          },
+          {
             "kind": "text",
             "widget": "local-price",
             "element": "span.label",
             "text": "local-price",
             "ratio": 4.68,
             "limit": 4.5,
-            "opacity": 1
-          },
-          {
-            "kind": "control border",
-            "widget": "otp-input",
-            "element": "span",
-            "text": "",
-            "ratio": 3.29,
-            "limit": 3,
-            "opacity": 1
-          },
-          {
-            "kind": "control border",
-            "widget": "otp-input",
-            "element": "span",
-            "text": "",
-            "ratio": 3.29,
-            "limit": 3,
-            "opacity": 1
-          },
-          {
-            "kind": "control border",
-            "widget": "otp-input",
-            "element": "span",
-            "text": "",
-            "ratio": 3.29,
-            "limit": 3,
-            "opacity": 1
-          },
-          {
-            "kind": "control border",
-            "widget": "otp-input",
-            "element": "span",
-            "text": "",
-            "ratio": 3.29,
-            "limit": 3,
-            "opacity": 1
-          },
-          {
-            "kind": "control border",
-            "widget": "otp-input",
-            "element": "span",
-            "text": "",
-            "ratio": 3.29,
-            "limit": 3,
-            "opacity": 1
-          },
-          {
-            "kind": "control border",
-            "widget": "otp-input",
-            "element": "span",
-            "text": "",
-            "ratio": 3.29,
-            "limit": 3,
-            "opacity": 1
-          },
-          {
-            "kind": "control border",
-            "widget": "otp-input",
-            "element": "span",
-            "text": "",
-            "ratio": 3.29,
-            "limit": 3,
             "opacity": 1
           }
         ],
@@ -176,75 +176,75 @@
         "failing": [],
         "worst": [
           {
+            "kind": "control border",
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 2.63,
+            "limit": 2.6,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 2.63,
+            "limit": 2.6,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 2.63,
+            "limit": 2.6,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 2.63,
+            "limit": 2.6,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 2.63,
+            "limit": 2.6,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 2.63,
+            "limit": 2.6,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 2.63,
+            "limit": 2.6,
+            "opacity": 1
+          },
+          {
             "kind": "text",
             "widget": "local-price",
             "element": "span.label",
             "text": "local-price",
             "ratio": 4.68,
             "limit": 4.5,
-            "opacity": 1
-          },
-          {
-            "kind": "control border",
-            "widget": "otp-input",
-            "element": "span",
-            "text": "",
-            "ratio": 3.29,
-            "limit": 3,
-            "opacity": 1
-          },
-          {
-            "kind": "control border",
-            "widget": "otp-input",
-            "element": "span",
-            "text": "",
-            "ratio": 3.29,
-            "limit": 3,
-            "opacity": 1
-          },
-          {
-            "kind": "control border",
-            "widget": "otp-input",
-            "element": "span",
-            "text": "",
-            "ratio": 3.29,
-            "limit": 3,
-            "opacity": 1
-          },
-          {
-            "kind": "control border",
-            "widget": "otp-input",
-            "element": "span",
-            "text": "",
-            "ratio": 3.29,
-            "limit": 3,
-            "opacity": 1
-          },
-          {
-            "kind": "control border",
-            "widget": "otp-input",
-            "element": "span",
-            "text": "",
-            "ratio": 3.29,
-            "limit": 3,
-            "opacity": 1
-          },
-          {
-            "kind": "control border",
-            "widget": "otp-input",
-            "element": "span",
-            "text": "",
-            "ratio": 3.29,
-            "limit": 3,
-            "opacity": 1
-          },
-          {
-            "kind": "control border",
-            "widget": "otp-input",
-            "element": "span",
-            "text": "",
-            "ratio": 3.29,
-            "limit": 3,
             "opacity": 1
           }
         ],

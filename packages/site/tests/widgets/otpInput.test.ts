@@ -583,28 +583,18 @@ describe('the look of <otp-input>', () => {
     return (hi + 0.05) / (lo + 0.05);
   };
 
-  it('keeps the border of an idle cell at 3:1 against the card, in the green of the board (AC-03)', () => {
+  it('draws the border of an idle cell in the colour of the board, 33% of the accent (owner: "Совсем 1:1", D217)', () => {
     const own = source['/src/widgets/otpInput.ts'] as string;
-    // happy-dom drops `color-mix`, so the rule is read from the source: 40% of the accent, with a plain fallback.
-    expect(own).toContain('color-mix(in srgb, var(--w-accent, ${neon}) 40%, transparent)');
+    // happy-dom drops `color-mix`, so the rule is read from the source.
+    expect(own).toContain('color-mix(in srgb, var(--w-accent, ${neon}) 33.3%, transparent)');
+    expect(/\.c-code span \{[^}]*border: 1px solid #9DFF6A55/.test(own)).toBe(true);
     const ground = [0x0b, 0x0f, 0x0c];
     const green = [0x9d, 0xff, 0x6a];
-    const fallback = /\.c-code span \{[^}]*border: 1px solid (#[0-9a-f]{6})/i.exec(
-      own,
-    )?.[1] as string;
-    expect(
-      ratio(
-        [1, 3, 5].map((i) => parseInt(fallback.slice(i, i + 2), 16)),
-        ground,
-      ),
-    ).toBeGreaterThanOrEqual(3);
-    // 40% of the green over the ground, as `color-mix` with `transparent` paints it.
-    const blended = green.map((v, i) => Math.round(v * 0.4 + (ground[i] as number) * 0.6));
-    expect(ratio(blended, ground)).toBeGreaterThanOrEqual(3);
-    // the board's own border, 33% (`#9DFF6A55`), is the 2.63:1 that the specification corrects.
     const board = green.map((v, i) =>
       Math.round(v * (0x55 / 255) + (ground[i] as number) * (1 - 0x55 / 255)),
     );
+    // the pair is 2.63:1, under the 3:1 of spec 2.6 row 4; the owner chose the board colour over the limit.
+    expect(ratio(board, ground)).toBeGreaterThan(2.6);
     expect(ratio(board, ground)).toBeLessThan(3);
   });
 });

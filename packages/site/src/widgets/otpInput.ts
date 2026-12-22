@@ -111,7 +111,7 @@ const css = `
   .field { min-width: 0; }
   .c-code { gap: 5px; }
   .c-code span {
-    border: 1px solid #456F32; border-color: color-mix(in srgb, var(--w-accent, ${neon}) 40%, transparent);
+    border: 1px solid #9DFF6A55; border-color: color-mix(in srgb, var(--w-accent, ${neon}) 33.3%, transparent);
     border-radius: var(--w-control-radius, 0); color: var(--w-accent, ${neon}); font-family: inherit; font-size: 22px; font-weight: 700; max-width: none;
   }
   .c-code span.on { border-color: var(--w-accent, ${neon}); background: #9dff6a1a; background: color-mix(in srgb, var(--w-accent, ${neon}) 10%, transparent); }
