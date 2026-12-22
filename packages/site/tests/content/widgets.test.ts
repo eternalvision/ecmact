@@ -63,6 +63,8 @@ const netImporters = [
   '/src/widgets/nowPlaying.ts',
   '/src/widgets/filmStrip.ts',
   '/src/widgets/hostData.ts',
+  '/src/widgets/repoPulse.ts',
+  '/src/widgets/localPrice.ts',
 ];
 
 describe('widgets content', () => {
@@ -196,20 +198,36 @@ describe('widgets content', () => {
     });
     expect(messages.en.meta.widgetsDescription).toContain('seven unrelated sites');
     expect(messages.ru.meta.widgetsDescription).toContain('семь несвязанных сайтов');
+    // Only the four old network tags until US6.2 (PL18): the two services of the new set have no message of the
+    // namespace `widgets` yet, and US6.2 widens this loop again over the namespace `deck`.
     (['en', 'ru'] as const).forEach((locale) =>
-      Object.entries(policies).forEach(([tag, policy]) =>
-        Object.values(policy)
-          .flat()
-          .filter((source) => source !== 'blob:')
-          .forEach((source) =>
-            expect(messages[locale].widgets.services[tag], `${locale} ${tag}`).toContain(
-              new URL(source).host,
+      Object.entries(policies)
+        .filter(([tag]) => networkTags.includes(tag))
+        .forEach(([tag, policy]) =>
+          Object.values(policy)
+            .flat()
+            .filter((source) => source !== 'blob:')
+            .forEach((source) =>
+              expect(messages[locale].widgets.services[tag], `${locale} ${tag}`).toContain(
+                new URL(source).host,
+              ),
             ),
-          ),
-      ),
+        ),
     );
     expect(messages.en.widgets.note.text).toContain('address');
     expect(messages.ru.widgets.note.text).toContain('адрес');
+  });
+
+  it('holds the two services of the new set to their origins until US6.2 widens the loop (AC-10)', () => {
+    expect(Object.keys(policies)).toEqual([...networkTags, 'repo-pulse', 'local-price']);
+    expect(networkTags).toHaveLength(4);
+    expect(policies['repo-pulse']).toEqual({ 'connect-src': ['https://api.github.com'] });
+    expect(policies['local-price']).toEqual({ 'connect-src': ['https://api.frankfurter.dev'] });
+    (['en', 'ru'] as const).forEach((locale) =>
+      networkTags.forEach((tag) =>
+        expect(messages[locale].widgets.services[tag], `${locale} ${tag}`).toBeTruthy(),
+      ),
+    );
   });
 
   it('names every custom property with the --w- prefix', () => {

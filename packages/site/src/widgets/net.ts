@@ -1,7 +1,7 @@
 import { signal, type Signal } from 'ecmact';
 
 /**
- * The origins that a widget of the site may contact (N01): the four network widgets, and nothing else. This is the
+ * The origins that a widget of the site may contact (N01): the four network widgets of today, the two services of the new set (PL18), and nothing else. This is the
  * one place in `src/widgets` that names an address of another origin; a test keeps every other file free of one.
  */
 export const origins = {
@@ -15,10 +15,14 @@ export const origins = {
   player: 'https://spotify-widget.eternalvision.cc',
   /** The one sample file of the video. */
   film: 'https://interactive-examples.mdn.mozilla.net',
+  /** The stars and the weekly commits of `repo-pulse`. */
+  github: 'https://api.github.com',
+  /** The reference rates of `local-price`. */
+  rates: 'https://api.frankfurter.dev',
 } as const;
 
 /**
- * The directives that a host page with a Content Security Policy has to allow for each network widget, with their
+ * The directives that a host page with a Content Security Policy has to allow for each network widget, the two of the new set included, with their
  * sources (N08). Without them the widget keeps its sample state. The film is fetched and then played from a `blob:`
  * address, so it needs `media-src blob:` as well as `connect-src`.
  */
@@ -27,6 +31,8 @@ export const policies = {
   'sky-feed': { 'connect-src': [origins.feed], 'img-src': [origins.pictures] },
   'now-playing': { 'frame-src': [origins.player] },
   'film-strip': { 'connect-src': [origins.film], 'media-src': ['blob:'] },
+  'repo-pulse': { 'connect-src': [origins.github] },
+  'local-price': { 'connect-src': [origins.rates] },
 } as const satisfies Record<string, Record<string, readonly string[]>>;
 
 /** How long a request may take, in milliseconds, before it is given up as a failure. */
