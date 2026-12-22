@@ -1,8 +1,8 @@
 {
   "script": "requests",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "19b6990",
-  "at": "2026-12-22T14:19:57.569Z",
+  "commit": "82b3a4f",
+  "at": "2026-12-22T23:12:01.602Z",
   "target": "set",
   "refuse": false,
   "scroll": true,
@@ -10,21 +10,21 @@
     "chromium": {
       "/session.html": {
         "before": {
-          "total": 10,
+          "total": 17,
           "byOrigin": {
-            "http://localhost:53465": 10
+            "http://localhost:58837": 17
           },
-          "fonts": 7,
+          "fonts": 14,
           "fontsAskedTwice": []
         },
         "after": {
-          "total": 13,
+          "total": 21,
           "byOrigin": {
-            "http://localhost:53465": 10,
+            "http://localhost:58837": 18,
             "https://api.github.com": 2,
             "https://api.frankfurter.dev": 1
           },
-          "fonts": 7,
+          "fonts": 14,
           "fontsAskedTwice": []
         },
         "left": [
@@ -47,21 +47,21 @@
     "firefox": {
       "/session.html": {
         "before": {
-          "total": 10,
+          "total": 17,
           "byOrigin": {
-            "http://localhost:53465": 10
+            "http://localhost:58837": 17
           },
-          "fonts": 7,
+          "fonts": 14,
           "fontsAskedTwice": []
         },
         "after": {
-          "total": 13,
+          "total": 21,
           "byOrigin": {
-            "http://localhost:53465": 10,
+            "http://localhost:58837": 18,
             "https://api.github.com": 2,
             "https://api.frankfurter.dev": 1
           },
-          "fonts": 7,
+          "fonts": 14,
           "fontsAskedTwice": []
         },
         "left": [
@@ -84,21 +84,21 @@
     "webkit": {
       "/session.html": {
         "before": {
-          "total": 10,
+          "total": 17,
           "byOrigin": {
-            "http://localhost:53465": 10
+            "http://localhost:58837": 17
           },
-          "fonts": 7,
+          "fonts": 14,
           "fontsAskedTwice": []
         },
         "after": {
-          "total": 13,
+          "total": 21,
           "byOrigin": {
-            "http://localhost:53465": 10,
+            "http://localhost:58837": 18,
             "https://api.github.com": 2,
             "https://api.frankfurter.dev": 1
           },
-          "fonts": 7,
+          "fonts": 14,
           "fontsAskedTwice": []
         },
         "left": [

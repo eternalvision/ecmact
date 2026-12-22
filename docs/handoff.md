@@ -6,10 +6,11 @@ State: epic #240 "the deck", F4 running. The owner approved spec 1.2 and plan 1.
 
 Next:
 
-1. US1.4 (the stage) is merged (D200, D201); US6.1 AC-12 measures its cost again with the widgets (76 ms, D200).
-2. US2.1 to US2.4 are merged (D202 to D206, D209, D214, D216): later widgets reuse `sharedWords`, `sampleData` and the `.clamp` of `card.ts`; `net.ts` holds the origins (PL18); the services loop of `widgets.test.ts` is narrowed (US6.2); `clip.mjs` checks the overlaps of every card; `press.mjs` pans by the grip; the tags are `waitlist-card`, `poll-card` and, for US2.6, `testimonial-card` (a custom element name needs a hyphen).
-3. US2.5 (#254, `otp-input`): on `feature/254-otp-input`, record `measure/us2.5-record.md`, D217. `codeCells` now keeps the code out of the `value` attribute and waits for `compositionend`; `lists.mjs` has the new `textAttributes`; `controls.mjs --target ask` pastes with the real clipboard.
-4. US2.6 to US2.9, US2.7, P4, P5, US6.1, US7.1 follow; one at a time (all touch `content/widgetSet.ts`).
+1. US1.4 (the stage) is merged (D200, D201); US6.1 AC-12 measures its cost with the widgets.
+2. US2.1 to US2.4 are merged, and fixed to the board in separate PRs (US2.1: D220; D202 to D216): later widgets reuse `sharedWords`, `sampleData` and the `.clamp` of `card.ts`; `net.ts` holds the origins (PL18); the services loop of `widgets.test.ts` is narrowed (US6.2); `clip.mjs` checks the overlaps of every card; `press.mjs` pans by the grip; the tags are `waitlist-card`, `poll-card` and, for US2.6, `testimonial-card` (a custom element name needs a hyphen).
+3. US2.5 (#254, `otp-input`) is merged (D217).
+4. Board rule (owner, 2026-12-22, "Совсем 1:1"): every card equals its board card, contrast too; a failing board colour relaxes `contrast.mjs` for that pair, recorded. `compareBoard.mjs <card>` captures board vs widget; `clip.mjs` also runs after interactions. `uptime-bar` also reads Statuspage `incidents.json` (D220).
+5. US2.6 to US2.9, US2.7, P4, P5, US6.1, US7.1 follow; one at a time (all touch `content/widgetSet.ts`).
 
 Each story: own branch from `main`, one PR (title only), Node 22 gate, `sdd-reviewer`, merge when CI is green (D159).
 
@@ -20,12 +21,10 @@ Carry over:
 - PL6: US6.2 declares the faces of the deck pages in `site.css` with `url('../embed/fonts/<file>')`.
 - The fixture photograph has no confirmed licence (owner, before US4.1). The owner confirms first captures by eye (V07).
 - `/widgets` of today asks four font addresses twice; the new set must not. `legacyBackdrop` and `legacyNativeControls` in `tests/widgetGuards.ts` leave in US6.2.
-- #285 may move the site to `ecmact.dev` first: read its state before US6.1, US6.2, US7.1 and US8.2 (PL34).
+- #285 may move the site to `ecmact.dev`: read it before US6.1, US6.2, US7.1, US8.2 (PL34).
 - Not verified: the stage thresholds 760 and 480 by eye, the cost with widgets, touch outside Chromium.
 
 Open: Q15 postponed (D158); Q16 only if a limit is breached in US6.2. The `create-ecmact` release before #272 and every tag stay the owner's word. Open elsewhere: #172, #173, #231, #233 to #236.
-
-Models: stories on Sonnet 5.5, reviews on Opus 5.5.
 
 Prompt for the new session:
 We continue ECMact. Read docs/handoff.md and the plan docs/plans/2026-12-20-widget-set-plan.md. I work on the next story of P2.
