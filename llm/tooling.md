@@ -132,7 +132,7 @@ Run `npx vitest run`, or `npm test` in a project from `create-ecmact`. The test 
 
 DOM emulators do not cover every browser behavior: focus, forms across the Shadow DOM and `ElementInternals` need a real browser. Reproduce such issues in Chromium, Firefox or Safari.
 
-The tests of ECMact itself run headless in Chromium, Firefox and WebKit through Playwright. In CI, Chromium and Firefox run on `ubuntu-latest` and WebKit on `macos-latest`, with the engine versions of the pinned Playwright version.
+The tests of ECMact itself run headless in Chromium, Firefox and WebKit through Playwright. In CI, Chromium, Firefox and WebKit run on `ubuntu-latest`, and WebKit also runs on `macos-latest` in a job that does not block a merge, with the engine versions of the pinned Playwright version.
 
 The tests of ECMact cover 100% of the library and of the site, and `npm test` fails below it.
 

@@ -781,3 +781,15 @@ L06 asks that no text of a card is cut at 240, 260 and 360 px with a value of 90
 
 Set aside: a scroll inside the body of a card (the card would hold a control that a press on it could mistake for the card, and the clip check still saw the geometry as cut); a smaller font for a long value (the size would change with the text); no limit (a long word pushes the grip corner).
 ||||||| 270b3fc
+
+## D208 (2026-12-21) WebKit runs on ubuntu as the required check and on macOS as a non-blocking one
+
+The owner's decision of 21 December 2026, in the words of the chosen option: "Оба: ubuntu обяз., macOS нет". It replaces D12 of `docs/plans/2026-11-13-browser-tests-spec.md` (WebKit on `macos-latest` only). The reason: GitHub sometimes never assigns a macOS runner, the job ends after its 15 minutes with no step started, and as a required check it held the merge of a pull request.
+
+`browsers.yml` runs the three engines on `ubuntu-latest`, and `browsers / webkit (ubuntu-latest)` is required. The new workflow `webkit-macos.yml` calls it with `macos: true` for WebKit on `macos-latest`, on a pull request, a push to `main` and a tag `v*`; a documentation-only pull request skips it. Its check is `optional / webkit (macos-latest)`. Both run `npm run test:webkit`, so the library tests and the browser tests of the playground. The one difference: the WebKit of Playwright on Linux has no scoped custom element registries (the first run, 50801841028, failed five tests of `tests/browser/copies.test.ts` with the error that `scopedRegistry` throws when the registry class is missing or its constructor throws), so those five tests are gated by feature detection and run in WebKit only on macOS, which blocks nothing. A regression of the fix of #50 that only WebKit shows can therefore be merged while the macOS job is red.
+
+macOS is a workflow of its own, not a job with `continue-on-error` in `browsers.yml`: a job that got no runner ends as `cancelled`, the documentation of `continue-on-error` speaks only of a failed job, and `publish` of `release.yml` needs the whole `browsers` call. A failure on macOS shows as a red run of its own workflow and blocks nothing.
+
+The owner changes the ruleset "Require CI on main" before the merge: remove `browsers / webkit (macos-latest)`, add `browsers / webkit (ubuntu-latest)`. A pull request that was open before needs its branch updated to report the new check.
+
+Set aside: WebKit on ubuntu only; macOS as the required check with reruns by hand; `continue-on-error` in one matrix.
