@@ -93,13 +93,15 @@ afterEach(() => {
 });
 
 describe('the list of origins (N01)', () => {
-  it('names the four network widgets and the host of the pictures: https origins, nothing else', () => {
+  it('names the four network widgets, the host of the pictures and the two services of the new set: https origins, nothing else', () => {
     expect(origins).toEqual({
       market: 'https://api.exchange.coinbase.com',
       feed: 'https://public.api.bsky.app',
       pictures: 'https://cdn.bsky.app',
       player: 'https://spotify-widget.eternalvision.cc',
       film: 'https://interactive-examples.mdn.mozilla.net',
+      github: 'https://api.github.com',
+      rates: 'https://api.frankfurter.dev',
     });
   });
 
@@ -109,6 +111,8 @@ describe('the list of origins (N01)', () => {
       'sky-feed': { 'connect-src': [origins.feed], 'img-src': [origins.pictures] },
       'now-playing': { 'frame-src': [origins.player] },
       'film-strip': { 'connect-src': [origins.film], 'media-src': ['blob:'] },
+      'repo-pulse': { 'connect-src': [origins.github] },
+      'local-price': { 'connect-src': [origins.rates] },
     });
     Object.values(policies)
       .flatMap((policy) => Object.values(policy).flat())
@@ -119,6 +123,9 @@ describe('the list of origins (N01)', () => {
   it('lists an address of a listed origin and nothing else', () => {
     expect(isListed(`${origins.market}/products/BTC-USD/candles?granularity=900`)).toBe(true);
     expect(isListed(`${origins.pictures}/img/avatar.jpg`)).toBe(true);
+    expect(isListed(`${origins.github}/repos/eternalvision/ecmact`)).toBe(true);
+    expect(isListed(`${origins.rates}/v1/latest?base=EUR&symbols=CZK`)).toBe(true);
+    expect(isListed('https://api.github.com.evil.example/repos/a/b')).toBe(false);
     expect(isListed('https://evil.example/x')).toBe(false);
     expect(isListed('http://api.exchange.coinbase.com/x')).toBe(false);
     expect(isListed('https://api.exchange.coinbase.com.evil.example/x')).toBe(false);

@@ -1,4 +1,4 @@
-import { args, base, eachEngine, serveBuilt, stamp, writeRecord } from './lib.mjs';
+import { args, base, eachEngine, installFixtures, serveBuilt, stamp, writeRecord } from './lib.mjs';
 import { builtSetTags, engineNames, setAttributes } from './lists.mjs';
 import { buildDeckSet, deckPage } from './deckPage.mjs';
 
@@ -15,7 +15,12 @@ import { buildDeckSet, deckPage } from './deckPage.mjs';
  */
 const options = args();
 const only = typeof options.engines === 'string' ? options.engines.split(',') : engineNames;
-const grounds = { 'uptime-bar': '#05080A', 'read-meter': '#DDE5CF' };
+const grounds = {
+  'uptime-bar': '#05080A',
+  'read-meter': '#DDE5CF',
+  'repo-pulse': '#FFFFFF',
+  'local-price': '#C73E28',
+};
 
 const local = await serveBuilt(await buildDeckSet(builtSetTags, setAttributes, grounds), [
   { path: '/stage.html', html: deckPage() },
@@ -23,6 +28,10 @@ const local = await serveBuilt(await buildDeckSet(builtSetTags, setAttributes, g
 try {
   const engines = await eachEngine(async (name, browser) => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    // the two services answer 429, so that their retry controls show too (no request leaves the machine).
+    await installFixtures(context, {
+      status: { 'api.github.com': 429, 'api.frankfurter.dev': 429 },
+    });
     // the address of the fixture answers with nothing usable, so that the retry control shows too.
     await context.route('**/fixtures/status.json', (route) =>
       route.fulfill({ status: 503, body: 'no' }),
@@ -33,7 +42,9 @@ try {
     await page.waitForTimeout(3600);
     await page.addStyleTag({
       content:
-        '.deck-rise{transform:none!important;transition:none!important}.deck-bob{animation:none!important}',
+        // the hero of the stage is hidden: at the first placement of four cards it covers the chart of `uptime-bar`, and this
+        // script checks the widgets, not the stage (the stage has its own record, `measure/stage.json`).
+        '.deck-rise{transform:none!important;transition:none!important}.deck-bob{animation:none!important}.deck-hero{visibility:hidden}',
     });
     const problems = [];
     const report = {};
@@ -131,7 +142,27 @@ try {
         await page.mouse.up();
       }
       // a press on the bare card (the lower left corner, which holds nothing) holds it
-      const bare = { x: info.box.x + 6, y: info.box.y + info.box.h - 6 };
+      // the lower left corner of the card; the lower right or the upper left (both are padding, nothing is drawn
+      // there) when the first is covered by the toolbar or another card, or lies within 12 pixels of the lower edge of
+      // the window, where the press of a mouse is not reliable.
+      const bare = await page.evaluate(
+        ([tag, box]) => {
+          const slot = document.querySelector(tag).closest('.deck-slot');
+          const corners = [
+            { x: box.x + 6, y: box.y + box.h - 6 },
+            { x: box.x + box.w - 6, y: box.y + box.h - 6 },
+            { x: box.x + 6, y: box.y + 6 },
+          ];
+          return (
+            corners.find(
+              (c) =>
+                c.y < innerHeight - 12 &&
+                document.elementFromPoint(c.x, c.y)?.closest('.deck-slot') === slot,
+            ) ?? corners[0]
+          );
+        },
+        [tag, info.box],
+      );
       await page.mouse.move(bare.x, bare.y);
       const still = await place();
       await page.mouse.down();
@@ -187,7 +218,7 @@ try {
     await writeRecord('press-set', {
       ...(await stamp('press')),
       status: 'measured',
-      story: 'US2.1',
+      story: 'US2.1, US2.2',
       engines,
       problems,
     }),

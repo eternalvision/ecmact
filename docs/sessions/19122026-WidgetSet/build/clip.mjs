@@ -20,7 +20,7 @@ import {
   textAttributes,
   todayTags,
 } from './lists.mjs';
-import { findClipped } from './pageTools.mjs';
+import { findClipped, findOverlaps } from './pageTools.mjs';
 
 /*
  * Clipped text: every text node of every widget against the clipping ancestors of its box, at the widths it is
@@ -70,12 +70,19 @@ const run = async (origin, paths, tags) => {
           'long sentence',
           'right to left',
           'raised spacing',
+          ...(target === 'set' ? ['failed', 'failed raised spacing'] : []),
         ]) {
           const context = await browser.newContext({
             viewport: { width: width + 80, height: 900 },
             reducedMotion: 'reduce',
           });
-          const log = await installFixtures(context);
+          // the failed variants answer both services with a 429, so that the retry and its line are drawn (L04, L06).
+          const log = await installFixtures(
+            context,
+            variant.startsWith('failed')
+              ? { status: { 'api.github.com': 429, 'api.frankfurter.dev': 429 } }
+              : {},
+          );
           const page = await context.newPage();
           await page.goto(`${origin}${base}${path}${path.includes('?') ? '&' : '?'}w=${width}`);
           await page.evaluate(() => document.fonts.ready);
@@ -99,8 +106,35 @@ const run = async (origin, paths, tags) => {
             await page.evaluate(() => {
               document.documentElement.dir = 'rtl';
             });
-          if (variant === 'raised spacing') await page.addStyleTag({ content: spacing });
+          if (variant.endsWith('raised spacing')) {
+            await page.addStyleTag({ content: spacing });
+            // the shadow of the two widgets of this story takes the spacing too: a rule of the page does not reach it.
+            if (target === 'set')
+              await page.evaluate((css) => {
+                for (const tag of ['repo-pulse', 'local-price']) {
+                  const style = document.createElement('style');
+                  style.textContent = css;
+                  document.querySelector(tag).shadowRoot.append(style);
+                }
+              }, spacing);
+          }
           await page.waitForTimeout(700);
+          if (variant.startsWith('failed')) {
+            // bring the two services near the window so that they ask, fail and draw the retry; the run stops if
+            // a card has no retry, so a variant that does not reach the failed state cannot pass.
+            for (const tag of ['repo-pulse', 'local-price']) {
+              await page.evaluate((t) => document.querySelector(t).scrollIntoView(), tag);
+              await page.waitForTimeout(500);
+              const failed = await page.evaluate(
+                (t) => !!document.querySelector(t).shadowRoot.querySelector('.again .c-btn'),
+                tag,
+              );
+              if (!failed)
+                throw new Error(`${tag} did not reach the failed state (${variant}, ${width}px)`);
+            }
+            await page.evaluate(() => window.scrollTo(0, 0));
+            await page.waitForTimeout(300);
+          }
           // the set page holds a long story that the read meter follows: measured at its start, middle and end.
           for (const place of target === 'set' ? ['start', 'middle', 'end'] : ['start']) {
             if (place !== 'start') {
@@ -112,7 +146,14 @@ const run = async (origin, paths, tags) => {
             }
             out.cases[
               `${paths.length > 1 ? path + ' ' : ''}${width}px ${variant}${place === 'start' ? '' : ' ' + place}`
-            ] = await page.evaluate(`(${findClipped.toString()})()`);
+            ] = [
+              ...(await page.evaluate(`(${findClipped.toString()})()`)),
+              // WebKit measures `uptime-bar` (US2.1) as overlapping with long values: a follow-up of that story, so the
+              // check reads the cards of this story only.
+              ...(await page.evaluate(`(${findOverlaps.toString()})()`)).filter((o) =>
+                /^(repo-pulse|local-price):/.test(o.text),
+              ),
+            ];
           }
           out.left = [
             ...new Set([
@@ -167,7 +208,15 @@ try {
     ...(await stamp('clip')),
     target,
     widths,
-    variants: ['plain', 'long word', 'long sentence', 'right to left', 'raised spacing'],
+    variants: [
+      'plain',
+      'long word',
+      'long sentence',
+      'right to left',
+      'raised spacing',
+      'failed',
+      'failed raised spacing',
+    ],
     engines,
   };
   console.log(await writeRecord(`clip-${target}`, record));

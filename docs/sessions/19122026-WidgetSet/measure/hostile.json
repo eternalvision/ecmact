@@ -1,16 +1,18 @@
 {
   "script": "hostile",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "def0c988",
-  "at": "2026-12-22T12:08:33.325Z",
+  "commit": "19b6990",
+  "at": "2026-12-22T14:19:24.106Z",
   "status": "measured",
-  "story": "US1.1, US1.2, US2.1",
+  "story": "US1.1, US1.2, US2.1, US2.2",
   "args": {},
   "tags": [
     "shell-probe (the shell of a card with a placeholder body)",
     "controls-probe (the twelve control patterns, US1.2)",
     "uptime-bar",
-    "read-meter"
+    "repo-pulse",
+    "read-meter",
+    "local-price"
   ],
   "engines": {
     "chromium": {
@@ -175,6 +177,33 @@
           },
           "differ": []
         },
+        "repo-pulse": {
+          "clean": {
+            "tag": "repo-pulse",
+            "background": "rgb(255, 255, 255)",
+            "radius": "0px",
+            "padding": "20px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, \"Archivo Black\", Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "repo-pulse",
+            "background": "rgb(255, 255, 255)",
+            "radius": "0px",
+            "padding": "20px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, \"Archivo Black\", Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
         "read-meter": {
           "clean": {
             "tag": "read-meter",
@@ -197,6 +226,33 @@
             "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, \"Times New Roman\", serif",
             "color": "rgb(47, 74, 42)",
             "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "local-price": {
+          "clean": {
+            "tag": "local-price",
+            "background": "rgb(199, 62, 40)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(90, 26, 14, 0.6) 0px 18px 40px -16px, rgba(90, 26, 14, 0.25) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-bricolage-grotesque, \"Bricolage Grotesque\", ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(255, 244, 236)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "local-price",
+            "background": "rgb(199, 62, 40)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(90, 26, 14, 0.6) 0px 18px 40px -16px, rgba(90, 26, 14, 0.25) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-bricolage-grotesque, \"Bricolage Grotesque\", ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(255, 244, 236)",
+            "label": "uppercase",
             "width": 260,
             "height": 360
           },
@@ -366,6 +422,33 @@
           },
           "differ": []
         },
+        "repo-pulse": {
+          "clean": {
+            "tag": "repo-pulse",
+            "background": "rgb(255, 255, 255)",
+            "radius": "0px",
+            "padding": "20px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, Archivo Black, Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "repo-pulse",
+            "background": "rgb(255, 255, 255)",
+            "radius": "0px",
+            "padding": "20px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, Archivo Black, Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
         "read-meter": {
           "clean": {
             "tag": "read-meter",
@@ -388,6 +471,33 @@
             "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, Times New Roman, serif",
             "color": "rgb(47, 74, 42)",
             "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "local-price": {
+          "clean": {
+            "tag": "local-price",
+            "background": "rgb(199, 62, 40)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(90, 26, 14, 0.6) 0px 18px 40px -16px, rgba(90, 26, 14, 0.25) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-bricolage-grotesque, Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(255, 244, 236)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "local-price",
+            "background": "rgb(199, 62, 40)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(90, 26, 14, 0.6) 0px 18px 40px -16px, rgba(90, 26, 14, 0.25) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-bricolage-grotesque, Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(255, 244, 236)",
+            "label": "uppercase",
             "width": 260,
             "height": 360
           },
@@ -557,6 +667,33 @@
           },
           "differ": []
         },
+        "repo-pulse": {
+          "clean": {
+            "tag": "repo-pulse",
+            "background": "rgb(255, 255, 255)",
+            "radius": "0px",
+            "padding": "20px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, Archivo Black, Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "repo-pulse",
+            "background": "rgb(255, 255, 255)",
+            "radius": "0px",
+            "padding": "20px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, Archivo Black, Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
         "read-meter": {
           "clean": {
             "tag": "read-meter",
@@ -579,6 +716,33 @@
             "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, Times New Roman, serif",
             "color": "rgb(47, 74, 42)",
             "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "local-price": {
+          "clean": {
+            "tag": "local-price",
+            "background": "rgb(199, 62, 40)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(90, 26, 14, 0.6) 0px 18px 40px -16px, rgba(90, 26, 14, 0.25) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-bricolage-grotesque, Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(255, 244, 236)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "local-price",
+            "background": "rgb(199, 62, 40)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(90, 26, 14, 0.6) 0px 18px 40px -16px, rgba(90, 26, 14, 0.25) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-bricolage-grotesque, Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(255, 244, 236)",
+            "label": "uppercase",
             "width": 260,
             "height": 360
           },

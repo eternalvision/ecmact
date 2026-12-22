@@ -29,7 +29,7 @@ No critical finding. Agreed and fixed: P11 when the preview page itself does not
 
 - Firefox puts a multi-line `keyboard.insertText` into Monaco twice (`const a` was redeclared); the cases insert each line and press Enter.
 - Monaco draws a space as U+00A0, so a text of the editor is compared after replacing it.
-- The first draft of the run waited 5 s for the worker, which a cold runner can exceed (the editor allows 25 s in its cases); it now waits as long as the editor does (D209).
+- The first draft of the run waited 5 s for the worker, which a cold runner can exceed (the editor allows 25 s in its cases); it now waits as long as the editor does (D210).
 - `src/run.ts` imports Monaco through `compile.ts`, so a browser case cannot import its constants; the key of the switch is written in the cases.
 
 ## Not verified
