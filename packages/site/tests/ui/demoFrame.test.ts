@@ -176,3 +176,28 @@ describe('DemoFrame texts', () => {
     expect(frame.querySelector('.stage-bar')?.textContent).toBe('Live example');
   });
 });
+
+describe('DemoFrame playground link', () => {
+  it('links every demo of the registry to its example, in both languages (AC-31)', async () => {
+    for (const locale of ['en', 'ru'] as const) {
+      await useLocale(locale);
+      for (const demo of demos) {
+        const link = DemoFrame(demo).querySelector<HTMLAnchorElement>('.demo-play a')!;
+        expect(link.getAttribute('href')).toBe(
+          `https://play.ecmact.dev/?example=${demo.id}&lang=${locale}`,
+        );
+        expect(link.target).toBe('_blank');
+        expect(link.rel).toBe('noopener');
+        expect(link.textContent).toBe(
+          locale === 'en' ? 'Open in playground' : 'Открыть в песочнице',
+        );
+      }
+    }
+    await resetLocale();
+  });
+
+  it('puts the link beside the guide link', () => {
+    const notes = DemoFrame(exposure).querySelector('.demo-notes')!;
+    expect(notes.querySelector('.demo-guide + .demo-play')).not.toBeNull();
+  });
+});

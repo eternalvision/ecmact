@@ -20,6 +20,7 @@
       "ecmact": ["../../src/index.ts"],
       "@em": ["../../src/index.ts"],
       "@em/*": ["../../src/*"],
+      "@play/*": ["../playground/src/*"],
       "@site/*": ["./src/*"],
       "@tests/*": ["./tests/*"]
     }

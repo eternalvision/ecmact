@@ -1,6 +1,9 @@
 import { tags } from 'ecmact';
 import { apiTargets } from '@site/content/api';
+import { text } from '@site/content/messages';
+import { codeLink } from '@site/content/play';
 import { highlight, linkNames, type Language } from '@site/lib/highlight';
+import { currentLocale } from '@site/lib/i18n';
 import { withBase } from '@site/lib/paths';
 import { copyButton } from '@site/ui/copyButton';
 
@@ -18,6 +21,8 @@ export interface CodeBlockProps {
   note?: string;
   /** The path of the guide that shows the block: its own names stay text, since a link to the page it is on only scrolls to the top. */
   here?: string;
+  /** Adds the link "Open in playground" with the code (D178). The block must be a complete module that imports only from `ecmact`. */
+  play?: boolean;
 }
 
 /**
@@ -52,18 +57,41 @@ export const highlighted = (code: string, language: Language, here?: string) =>
   );
 
 /**
+ * Makes the link that opens the code in the playground. It has no address until the code is compressed, and is
+ * removed when there is none (PG16).
+ *
+ * @param code - The code.
+ * @returns The link.
+ */
+const playLink = (code: string) => {
+  const link = a(
+    { class: 'code-play', target: '_blank', rel: 'noopener', hidden: true },
+    text().code.play,
+  );
+  void codeLink(code, currentLocale()).then((href) => {
+    if (href === undefined) link.remove();
+    else {
+      link.href = href;
+      link.hidden = false;
+    }
+  });
+  return link;
+};
+
+/**
  * A block of code with a title and a copy button.
  *
- * @param props - The code, the language, the title, the note and the guide that shows it.
+ * @param props - The code, the language, the title, the note, the guide that shows it and whether it opens in the playground.
  * @returns The `figure` element.
  */
-export const CodeBlock = ({ code, language, title, note, here }: CodeBlockProps) =>
+export const CodeBlock = ({ code, language, title, note, here, play }: CodeBlockProps) =>
   figure(
     { class: 'code' },
     figcaption(
       { class: 'code-bar' },
       span({ class: 'code-title' }, title ?? language),
       note === undefined ? undefined : span({ class: 'code-note' }, note),
+      play === true ? playLink(code) : undefined,
       copyButton(code, 'code-copy', title ?? language),
     ),
     highlighted(code, language, here),

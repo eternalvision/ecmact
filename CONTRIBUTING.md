@@ -382,6 +382,7 @@ Banned in Russian before they appear: "данный", "осуществляет"
 | widget, to embed, host page                                         | виджет, встраивать, страница-хост         |                                                                                              |
 | scaffolder                                                          | генератор                                 |                                                                                              |
 | starter                                                             | стартер                                   | The header link "Стартер" is pinned by a test.                                               |
+| playground                                                          | песочница                                 | The app at `play.ecmact.dev`. Not the `sandbox` attribute, which stays code.                 |
 | template (of the scaffolder)                                        | шаблон                                    |                                                                                              |
 | tagged template                                                     | теговый шаблон                            | "Шаблонные литералы" for the literal; `styled.button`...`` is the first.                     |
 | bundle, bundler, entry module                                       | бандл, сборщик, точка входа               |                                                                                              |

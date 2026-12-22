@@ -140,6 +140,7 @@ export const renderBlocks = (blocks: Block[], here?: string): Rendered => {
           language: block.language,
           title: block.title,
           here,
+          play: block.play,
         });
       case 'demo': {
         const demo = findDemo(block.id);

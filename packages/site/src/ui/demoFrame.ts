@@ -1,6 +1,7 @@
 import { signal, tags } from 'ecmact';
 import { findDoc } from '@site/content/docs/index';
 import { text } from '@site/content/messages';
+import { exampleLink } from '@site/content/play';
 import type { Demo } from '@site/demos/index';
 import { currentLocale } from '@site/lib/i18n';
 import { withBase } from '@site/lib/paths';
@@ -95,6 +96,13 @@ export const DemoFrame = (demo: Demo) => {
         a(
           { href: withBase(`/docs/${demo.page}`), 'data-internal': `/docs/${demo.page}` },
           findDoc(demo.page, currentLocale())?.title ?? demo.page,
+        ),
+      ),
+      p(
+        { class: 'demo-note demo-play' },
+        a(
+          { href: exampleLink(demo.id, currentLocale()), target: '_blank', rel: 'noopener' },
+          m.code.play,
         ),
       ),
       demo.open &&
