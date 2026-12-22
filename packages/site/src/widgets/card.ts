@@ -70,6 +70,8 @@ export const cardCss = `
     letter-spacing: 0.08em;
     text-transform: uppercase;
     opacity: 0.72;
+    padding-inline-end: 24px;
+    overflow-wrap: anywhere;
   }
   .body {
     flex: 1 1 auto;
