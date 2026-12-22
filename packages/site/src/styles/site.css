@@ -1481,11 +1481,6 @@ em-motion-control {
   gap: 0.4rem;
 }
 
-/* The grain of the cast panel over the dark base of a code block (D221): an inline pattern, not a request. It lies under the text, in the background of the block, and is faint enough that the comments keep 4.5:1. */
-.prose .code {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .92 0 0 0 0 .8 1.6 0 0 0 -.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
-}
-
 .prose .code-bar {
   padding: 12px 17px;
   font-size: 13px;

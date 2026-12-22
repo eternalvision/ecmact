@@ -5,12 +5,18 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { docs, docsFor, findDoc } from '@site/content/docs/index';
 import { findDemo } from '@site/demos/index';
 import { docsPage } from '@site/pages/docs';
+import { startDocsCast } from '@site/lib/docsCast';
 import { disposeRouters, makeRouter, resetLocale, useLocale } from '@tests/helpers';
 import { baseline } from '@tests/pages/docAnchors';
 import { topicsWide } from '@site/ui/sidebar';
 import { sectionsWide } from '@site/ui/toc';
 
+vi.mock('@site/lib/docsCast', () => ({
+  startDocsCast: vi.fn(() => ({ refresh: () => {}, stop: () => {} })),
+}));
+
 afterEach(() => {
+  vi.mocked(startDocsCast).mockReset();
   vi.useRealTimers();
   disposeRouters();
   document.body.replaceChildren();
@@ -343,5 +349,33 @@ describe('the layout of a guide (G01 to G05, G09)', () => {
     });
     const guide = sheet.slice(sheet.indexOf('.docs {'), sheet.indexOf('.page-simple {'));
     expect(guide).not.toMatch(/animation|transition|@keyframes/);
+  });
+});
+
+describe('the back of a docs page (AC-01, D221)', () => {
+  it('holds one hidden layer with one canvas, and takes no place in the grid of the page', () => {
+    const stop = vi.fn();
+    vi.mocked(startDocsCast).mockReturnValue({ refresh: vi.fn(), stop });
+    const page = docsPage(makeRouter('/docs/routing'), findDoc('routing')!);
+    mount(document.body, page);
+    expect(page.querySelectorAll('.docs-back')).toHaveLength(1);
+    expect(page.querySelectorAll('canvas')).toHaveLength(1);
+    const back = page.querySelector('.docs-back')!;
+    expect(back.getAttribute('aria-hidden')).toBe('true');
+    expect(back.querySelector('canvas.docs-gl')).not.toBeNull();
+    expect(back.parentElement).not.toBe(page);
+    expect(back.parentElement?.parentElement).toBe(page);
+  });
+
+  it('starts the band on the page while it is in the document, and stops it when it leaves', () => {
+    const stop = vi.fn();
+    vi.mocked(startDocsCast).mockReturnValue({ refresh: vi.fn(), stop });
+    const page = docsPage(makeRouter('/docs/routing'), findDoc('routing')!);
+    mount(document.body, page);
+    expect(startDocsCast).toHaveBeenCalledTimes(1);
+    expect(startDocsCast).toHaveBeenCalledWith(page);
+    expect(stop).not.toHaveBeenCalled();
+    document.body.replaceChildren();
+    expect(stop).toHaveBeenCalledTimes(1);
   });
 });

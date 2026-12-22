@@ -302,6 +302,9 @@ describe('stylesheet themes', () => {
     '--cast-light',
     '--cast-glow',
     '--cast-ring',
+    '--docs-deep',
+    '--docs-mid',
+    '--docs-vein',
   ];
 
   it('paints the stage of an example from the dark set, the same in every theme (X03)', () => {
@@ -978,5 +981,26 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
         new RegExp(`${selector.replace('.', '\\.')}(?![\\w-])`),
       ),
     );
+  });
+});
+
+const grainStyles = resolve(import.meta.dirname, '../../src/styles');
+const grainText = readFileSync(resolve(grainStyles, 'grain.css')).toString();
+const grainSheet = grainText.replace(/\/\*[\s\S]*?\*\//g, '');
+
+describe('the grain of the code blocks (D221)', () => {
+  it('is the background of a code block of the docs, an inline pattern with no request', () => {
+    expect(grainSheet.match(/[^{}]+\{/g)?.map((rule) => rule.trim())).toEqual(['.prose .code {']);
+    expect(grainSheet).toMatch(/background-image:\s*url\("data:image\/svg\+xml,/);
+    expect(grainSheet).toContain('feTurbulence');
+    expect(grainSheet.replace(/url\("data:[^"]*"\)/g, '')).not.toContain('url(');
+  });
+
+  it('is imported by the entry module after the stylesheet of the site, which it must not be part of', () => {
+    const main = readFileSync(resolve(import.meta.dirname, '../../src/main.ts')).toString();
+    expect(main.indexOf("'@site/styles/grain.css'")).toBeGreaterThan(
+      main.indexOf("'@site/styles/site.css'"),
+    );
+    expect(readFileSync(resolve(grainStyles, 'site.css')).toString()).not.toContain('feTurbulence');
   });
 });
