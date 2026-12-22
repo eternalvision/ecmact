@@ -1,0 +1,66 @@
+[
+  {
+    "engine": "chromium",
+    "mode": "gl",
+    "theme": "dark",
+    "width": 1280,
+    "has": true,
+    "samples": 2000,
+    "worst": {
+      "ratio": 4.91,
+      "text": "{",
+      "cls": "tok-punctuation",
+      "color": "rgb(155, 143, 128)",
+      "phase": 0,
+      "y": 0
+    }
+  },
+  {
+    "engine": "chromium",
+    "mode": "gl",
+    "theme": "dark",
+    "width": 360,
+    "has": true,
+    "samples": 1048,
+    "worst": {
+      "ratio": 4.87,
+      "text": "({",
+      "cls": "tok-punctuation",
+      "color": "rgb(155, 143, 128)",
+      "phase": 7,
+      "y": 2800
+    }
+  },
+  {
+    "engine": "chromium",
+    "mode": "gl",
+    "theme": "light",
+    "width": 1280,
+    "has": true,
+    "samples": 2000,
+    "worst": {
+      "ratio": 4.91,
+      "text": "{",
+      "cls": "tok-punctuation",
+      "color": "rgb(155, 143, 128)",
+      "phase": 0,
+      "y": 0
+    }
+  },
+  {
+    "engine": "chromium",
+    "mode": "gl",
+    "theme": "light",
+    "width": 360,
+    "has": true,
+    "samples": 1048,
+    "worst": {
+      "ratio": 4.87,
+      "text": "({",
+      "cls": "tok-punctuation",
+      "color": "rgb(155, 143, 128)",
+      "phase": 7,
+      "y": 2800
+    }
+  }
+]

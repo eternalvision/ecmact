@@ -24,10 +24,10 @@
     "samples": 1008,
     "worst": {
       "ratio": 5.23,
-      "text": "Application",
-      "cls": "eyebrow",
+      "text": "History API routing with",
+      "cls": "lead",
       "color": "rgb(168, 156, 140)",
-      "phase": 0,
+      "phase": 3,
       "y": 0
     }
   },
@@ -55,11 +55,11 @@
     "has": true,
     "samples": 1008,
     "worst": {
-      "ratio": 5.22,
+      "ratio": 5.23,
       "text": "History API routing with",
       "cls": "lead",
       "color": "rgb(98, 88, 76)",
-      "phase": 7,
+      "phase": 3,
       "y": 0
     }
   }
