@@ -39,6 +39,8 @@ export interface CodeBlock {
   code: string;
   /** A file name or a caption shown above the code. */
   title?: string;
+  /** Opts the block in to the link "Open in playground" (D178): a complete module that imports only from `ecmact`. */
+  play?: true;
 }
 
 /** A live demo with its source. */

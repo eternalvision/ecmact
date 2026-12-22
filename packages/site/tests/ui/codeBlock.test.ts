@@ -1,6 +1,7 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { docsFor } from '@site/content/docs/index';
 import { apiTargets } from '@site/content/api';
+import { playLinks } from '@site/content/play';
 import { CodeBlock, highlighted } from '@site/ui/codeBlock';
 import { resetLocale, useLocale } from '@tests/helpers';
 
@@ -167,5 +168,69 @@ describe('the links of the code blocks of every guide (AC-05)', () => {
       }),
     );
     expect(walked).toBeGreaterThan(50);
+  });
+});
+
+describe('CodeBlock play link', () => {
+  beforeEach(() => {
+    playLinks.enabled = true;
+  });
+
+  afterEach(() => {
+    playLinks.enabled = false;
+  });
+
+  const source = "import { signal } from 'ecmact';\nsignal(1);";
+
+  it('shows no link while the links are off (D219)', () => {
+    playLinks.enabled = false;
+    expect(
+      CodeBlock({ code: source, language: 'ts', play: true }).querySelector('.code-play'),
+    ).toBeNull();
+  });
+
+  it('names the link by its block', async () => {
+    const block = CodeBlock({ code: source, language: 'ts', title: 'main.ts', play: true });
+    expect(block.querySelector('.code-play')?.getAttribute('aria-label')).toBe(
+      'Open in playground: main.ts',
+    );
+  });
+
+  it('shows no link without the mark', () => {
+    expect(CodeBlock({ code: source, language: 'ts' }).querySelector('.code-play')).toBeNull();
+  });
+
+  it('shows the link beside Copy, hidden until its address is ready, and opens a new tab', async () => {
+    const block = CodeBlock({ code: source, language: 'ts', title: 'main.ts', play: true });
+    document.body.append(block);
+    const link = block.querySelector<HTMLAnchorElement>('.code-bar .code-play')!;
+    expect(link.hidden).toBe(true);
+    expect(link.nextElementSibling).toBe(block.querySelector('.code-copy'));
+    await vi.waitFor(() => expect(link.hidden).toBe(false));
+    expect(link.textContent).toBe('Open in playground');
+    expect(link.target).toBe('_blank');
+    expect(link.rel).toBe('noopener');
+    const url = new URL(link.href);
+    expect(url.origin).toBe('https://play.ecmact.dev');
+    expect(url.searchParams.get('lang')).toBe('en');
+    expect(url.hash.startsWith('#code=v1.')).toBe(true);
+  });
+
+  it('says the language of the page in the label and the address', async () => {
+    await useLocale('ru');
+    const block = CodeBlock({ code: source, language: 'ts', play: true });
+    document.body.append(block);
+    const link = block.querySelector<HTMLAnchorElement>('.code-play')!;
+    await vi.waitFor(() => expect(link.hidden).toBe(false));
+    expect(link.textContent).toBe('Открыть в песочнице');
+    expect(new URL(link.href).searchParams.get('lang')).toBe('ru');
+    await resetLocale();
+  });
+
+  it('removes the link when the code is too long for one', async () => {
+    const long = Array.from({ length: 4000 }, (_, i) => `a${i * 7919}`).join(' ');
+    const block = CodeBlock({ code: long, language: 'ts', play: true });
+    document.body.append(block);
+    await vi.waitFor(() => expect(block.querySelector('.code-play')).toBeNull());
   });
 });

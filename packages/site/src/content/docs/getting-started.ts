@@ -123,6 +123,7 @@ mount(
 );
 `,
       'src/main.ts',
+      { play: true },
     ),
     ul(
       '`tags.button(...)` returns a real `<button>`. A plain object as the first argument is the props. Every argument after it is a child.',

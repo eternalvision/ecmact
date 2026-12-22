@@ -1,6 +1,7 @@
 import { tags } from 'ecmact';
 import { text } from '@site/content/messages';
 import { hosts, widgets } from '@site/content/widgets';
+import { parseInline } from '@site/lib/inline';
 import { fitFrame } from '@site/lib/frame';
 import { scrollToHash } from '@site/lib/links';
 import { withBase } from '@site/lib/paths';
@@ -109,7 +110,9 @@ export const widgetsPage = () => {
       ul(
         widgets
           .filter((widget) => widget.network)
-          .map((widget) => li(tags.code(`<${widget.tag}>`), ' ', m.services[widget.tag])),
+          .map((widget) =>
+            li(tags.code(`<${widget.tag}>`), ' ', parseInline(m.services[widget.tag])),
+          ),
       ),
     ),
     hosts.map((host) => {
@@ -125,7 +128,7 @@ export const widgetsPage = () => {
               { class: 'host-tags' },
               host.widgets.flatMap((tag, index) => [index > 0 && ' ', tags.code(`<${tag}>`)]),
             ),
-            p({ class: 'muted' }, copy.text),
+            p({ class: 'muted' }, parseInline(copy.text)),
           ),
           a(
             {
@@ -154,7 +157,7 @@ export const widgetsPage = () => {
         widget.former && span({ id: widget.former, class: 'anchor', 'aria-hidden': 'true' }),
         h3({ id: widget.tag, tabindex: -1 }, tags.code(`<${widget.tag}>`)),
         widget.former && p({ class: 'muted' }, m.former.replace('{tag}', widget.former)),
-        p(m.descriptions[widget.tag]),
+        p(parseInline(m.descriptions[widget.tag])),
         widget.network &&
           div(
             { class: 'policy' },
