@@ -8,22 +8,22 @@ Next:
 
 1. #312 (US1.4, the stage): pull request #326, merged by the coordinating session once CI is green (D200). US6.1 AC-12 measures its cost again with the widgets (D200: 76 ms against 50). D201 accepts the 960 by 470 window.
 2. US2.1 (#250, `uptime-bar` and `read-meter`, the hi-tech and organic rules): built on `feature/250-uptime-read-meter`, record `measure/us2.1-record.md`, D202 to D206. Later widgets reuse `sharedWords`, `sampleData` and the `.clamp` of `card.ts` (D206).
-3. US1.3 is merged (D192, D193). US2.7, P4, P5, US6.1, US7.1 follow #326; the widgets of P2 can start.
+3. US2.2 (#251, `repo-pulse`, `local-price`): on `feature/251-repo-pulse-local-price`, record `measure/us2.2-record.md`, D207. `net.ts` holds the new origins (PL18); the services loop of `widgets.test.ts` is narrowed until US6.2 (AC-10).
+4. US1.3 is merged (D192, D193). US2.7, P4, P5, US6.1, US7.1 follow #326; the widgets of P2 can start.
 
-Each story: own branch from `main`, one PR with a title only, gate on Node 22, `sdd-reviewer`, merge when CI is green (D159).
+Each story: own branch from `main`, one PR (title only), Node 22 gate, `sdd-reviewer`, merge when CI is green (D159).
 
 Carry over:
 
 - Nothing stands under a card (D186). The grip corner, the top right 44 by 44 px of a card, stays free in every widget (plan, section 2).
 - D192 to D204: a widget keeps its default words in `wordDefaults` and passes `wordAttributes` of it; sample data lives in a `sampleData` literal (the scan skips it); a widget that may not import `net.ts` takes `sharedWords` from `hostData.ts`.
-- D184: the speech pass on the twelve patterns is US9.1 AC-07.
 - PL6: US6.2 declares the faces of the deck pages in `site.css` with `url('../embed/fonts/<file>')`.
-- The fixture photograph has no confirmed licence (the owner, before US4.1). The boards are partial, so the owner confirms first captures by eye (V07).
+- The fixture photograph has no confirmed licence (owner, before US4.1). The owner confirms first captures by eye (V07).
 - `/widgets` of today asks four font addresses twice; the new set must not. `legacyBackdrop` and `legacyNativeControls` in `tests/widgetGuards.ts` leave in US6.2. `baseCss` of `kit.ts` does not reset inherited text for the older widgets.
 - #285 may move the site to `ecmact.dev` first: read its state before US6.1, US6.2, US7.1 and US8.2 (PL34).
-- Not verified: the stage thresholds 760 and 480 by eye, the cost with widgets, touch outside Chromium; the fixes after the reviews of 1.2, US1.3 and US1.4 were not reviewed again.
+- Not verified: the stage thresholds 760 and 480 by eye, the cost with widgets, touch outside Chromium.
 
-Open: Q15 postponed (D158); Q16 only if a limit is breached in US6.2. The `create-ecmact` release before #272 and every tag stay the owner's word. Open elsewhere: #172, #173, #231, #233 to #236; #172 and #270 both change `template/base/src/app.ts`.
+Open: Q15 postponed (D158); Q16 only if a limit is breached in US6.2. The `create-ecmact` release before #272 and every tag stay the owner's word. Open elsewhere: #172, #173, #231, #233 to #236.
 
 Models: stories on Sonnet 5.5, reviews on Opus 5.5.
 
