@@ -742,7 +742,7 @@ The owner's answer, relayed by the coordinating session, in his words "Прин�
 
 Set aside: a focus pan past the limit (changes J02 and J15); no hero panel in such a window.
 
-## D202 (2026-12-22) US7 is built; where it differs from the plan
+## D206 (2026-12-22) US7 is built; where it differs from the plan
 
 The MCP server lives in `eternalvision/ecmact-claude` (PR 11, issue 2); its records and its decisions S1 to S6 are in that repository, `docs/decisions.md`. It differs from the plan in five places, none of which touches the library or the 3.x API:
 
