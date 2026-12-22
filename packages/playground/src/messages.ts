@@ -152,7 +152,15 @@ export const messages: Record<Locale, PlayMessages> = {
     clear: 'Clear',
     runtimeMissing: 'The playground was updated or is offline. Reload to run.',
     messageCount: messageCountEn,
+    /**
+     * @param count - How many messages were left out.
+     * @returns The line of the console.
+     */
     more: (count) => `and ${count} more`,
+    /**
+     * @param line - The line of `main.ts`.
+     * @returns Its place in a message.
+     */
     atLine: (line) => `line ${line}`,
   },
   ru: {
@@ -182,7 +190,15 @@ export const messages: Record<Locale, PlayMessages> = {
     clear: 'Очистить',
     runtimeMissing: 'Песочница обновилась или нет сети. Перезагрузите страницу, чтобы запустить.',
     messageCount: messageCountRu,
+    /**
+     * @param count - How many messages were left out.
+     * @returns The line of the console.
+     */
     more: (count) => `и ещё ${count}`,
+    /**
+     * @param line - The line of `main.ts`.
+     * @returns Its place in a message.
+     */
     atLine: (line) => `строка ${line}`,
   },
 };

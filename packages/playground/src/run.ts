@@ -91,6 +91,7 @@ const writeSwitch = (win: Window, on: boolean): void => {
 export const setupRun = (options: RunOptions): Runner => {
   const { doc, shell, editor, compile = compileCode } = options;
   const win = doc.defaultView as Window;
+  /** @returns The labels of the language in use. */
   const text = (): PlayMessages => messages[shell.locale()];
   const view = createConsole(doc, shell.consoleHost, text);
 
@@ -237,6 +238,7 @@ export const setupRun = (options: RunOptions): Runner => {
     clearTimeout(pause);
     pause = setTimeout(() => void run(), typingPause);
   });
+  /** @returns Nothing; the run goes on by itself. */
   shell.hooks.run = () => void run();
 
   shell.onLocale(() => {

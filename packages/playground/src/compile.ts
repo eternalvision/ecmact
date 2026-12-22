@@ -31,11 +31,14 @@ export type Compiled =
 
 /** The worker of Monaco, which holds the model of `main.ts`. */
 export const workerBackend: Backend = {
+  /** @returns Whether the worker answered in time. */
   ready: () => workerReady(compileTimeout),
+  /** @returns The syntactic diagnostics of the model. */
   syntactic: async () => {
     const client = await (await ts.getTypeScriptWorker())(monaco.Uri.parse(mainFile));
     return client.getSyntacticDiagnostics(mainFile);
   },
+  /** @returns The emitted JavaScript, or `undefined` when the worker emitted none. */
   emit: async () => {
     const client = await (await ts.getTypeScriptWorker())(monaco.Uri.parse(mainFile));
     const output = await client.getEmitOutput(mainFile);

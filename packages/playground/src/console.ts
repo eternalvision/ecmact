@@ -127,5 +127,11 @@ export const createConsole = (
   };
 
   relabel();
-  return { add, clear, relabel, count: () => total };
+  return {
+    add,
+    clear,
+    relabel,
+    /** @returns How many messages the run sent. */
+    count: () => total,
+  };
 };
