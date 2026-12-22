@@ -900,6 +900,14 @@ The check changed too: `pageTools.mjs` cuts a text box to the box of its element
 
 Set aside: the tags without a hyphen (impossible); results visible before the vote; four categories.
 
+## D218 (2026-12-22) Where US2.3 differs from the playground plan
+
+The two buttons sit in the `export` slot of the toolbar, "Open in StackBlitz" and "Copy code", and `session.ts` owns both because it knows the example whose title the project takes; `exportProject.ts` is pure (`projectOf`, `exportCode`, `copyCode`) and takes `openProject` as a parameter, so a test passes a spy. The refusal bar of S03 gets its own "Open in StackBlitz" button. The version of `ecmact` reaches the session from the `play-version` fact of the page; a build with no number (the dev server) asks for `latest`. A message that says the export could not start (the SDK threw) or that the code was copied (or not) is a bar like the Share ones, and the bar is replaced by the next one.
+
+The project and its title are English whatever the language of the page (`lang="en"` of its page). AC-28 (the run of the exported `gels` on stackblitz.com, where Vite 8 with Rolldown must find its WASM binding) is a manual check that this story did not do: `tsc && vite build` of all thirteen exports passes with npm on macOS; the owner or US4.2 runs it on stackblitz.com and records the date; #305 stays open on it.
+
+Set aside: a StackBlitz embed (D176); a check that the new tab opened (it cannot be seen, so Copy code is always there, X06).
+
 ## D219 (2026-12-22) Where US3.1 differs from the playground plan
 
 US3.1 (#306) follows the plan and D178, D179 and PG16, with these departures:
