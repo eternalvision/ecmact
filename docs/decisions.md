@@ -806,3 +806,18 @@ macOS is a workflow of its own, not a job with `continue-on-error` in `browsers.
 The owner changes the ruleset "Require CI on main" before the merge: remove `browsers / webkit (macos-latest)`, add `browsers / webkit (ubuntu-latest)`. A pull request that was open before needs its branch updated to report the new check.
 
 Set aside: WebKit on ubuntu only; macOS as the required check with reruns by hand; `continue-on-error` in one matrix.
+
+## D209 (2026-12-22) Where US1.3 differs from the playground plan
+
+Settled by the session of US1.3 (#302); reversible.
+
+- A syntax error is a message over the old preview (`.run-error`, `role="alert"`, the text of the first syntactic diagnostic and `(line n)`), and the old frame is dimmed (`data-stale` on the preview, opacity 0.4); it is not a line of the console, because P06 says the old preview stays "with the message and the line". The next good run clears both. The semantic diagnostics are never asked for by a run (P07); the editor shows them.
+- A run waits for the worker as long as the editor does (`probeTimeout`, 15 s), not 5 s, so the first Run on a cold runner is not told "the worker is down"; a worker that does not answer shows the bar of E06 (`worker`) again.
+- The missing runtime (P11) is a third bar kind, `runtime`, with Reload, in the same bars as the others (`role="alert"`), and the console stays empty.
+- The frame is `<iframe sandbox="allow-scripts allow-forms" src="/preview?run=<n>">` with the `title` of the language; the run id is a counter of the page, and a run replaces the frame, empties the console and drops the old map. The shell hears a message only when `event.source` is the current frame's window (never `null`) and `run` is the current id. `run` goes to the frame once, on its first `ready` (D199).
+- The line of a message is the line of the emitted module mapped through the inline source map (`sourceMap.ts`, base64 VLQ, no dependency); the column picks the segment, and a line the map has no segment for is shown without a line.
+- "Run as I type" is the checkbox (`role="switch"`) of the run slot; it is remembered under `ecmact-play:run-as-i-type` (`1` or `0`) and a storage that throws only means that the switch is not remembered. Reset is the button of the reset slot; it ends a compile that is still under way, removes the frame, the message and the console, and keeps the code (US2.2 adds the confirmation, PG11).
+- `EditorHandle.onChange(listener)` is new. The browser cases set the code line by line with `insertText` and `Enter`: Firefox puts a multi-line `insertText` into Monaco twice, and Monaco draws a space as U+00A0. Their helpers moved to `tests/browser/shell.ts`.
+- The console counts every message of a run and shows 500; its count and the "and n more" line are refreshed per message, the places of the lines only when the language changes.
+
+Set aside: showing a syntax error as a console line; a run that does not wait for the worker.
