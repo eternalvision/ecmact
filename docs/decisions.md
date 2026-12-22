@@ -839,7 +839,18 @@ The skill lives in `eternalvision/ecmact-claude` (PR 12, issue 3); its decision 
 
 AC-03 (E7) waits for US9 and is not verified.
 
-## D212 (2026-12-22) Where US2.1 differs from the playground plan
+## D212 (2026-12-22) US6 is built; where it differs from the specification
+
+The commands live in `eternalvision/ecmact-claude` (PR 13, issue 4); its decision S8 is in that repository. The plugin is 0.4.0. Differences from the specification, none of which touches the library or the 3.x API:
+
+- `review` has `disallowed-tools: Write Edit NotebookEdit` besides a narrow `allowed-tools`, because `allowed-tools` only pre-approves tools and does not block the others (found by the review). Its two git commands are exact, so `git diff --output=<file>` is not pre-approved.
+- The fixture `review-rules` has neutral file names, and its expected list is outside the project (`fixtures/review-rules.expected.json`), so E10 cannot pass by reading its own answers. US9 reads the list from there.
+- `new` passes `--yes` and one Tailwind flag for an app and no Tailwind flag for a widget (the scaffolder stops on that mix); it never adds `--force`.
+- A one-line stray marker at the end of this file (`|||||||` and a hash, left by an old merge) was removed.
+
+AC-06 is verified by `tests/plugin/commands.test.ts` and CI. AC-01 to AC-05 need a model call under the owner's login and are not verified and run with the model in US9 (E9, E10); the commands to run are in `docs/records/commands-2026-12-22.md` of the plugin repository.
+
+## D213 (2026-12-22) Where US2.1 differs from the playground plan
 
 Settled by the session of US2.1 (#303); reversible.
 
