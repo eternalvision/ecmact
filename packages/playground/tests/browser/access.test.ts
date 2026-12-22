@@ -139,6 +139,14 @@ describe('accessibility of the shell (AC-35, N03)', () => {
     await context.close();
   });
 
+  it('draws no strip for a message that is hidden (found by the captures of US4.1)', async () => {
+    const { page } = await openShell(browser, '/?lang=en&example=counter', null);
+    expect(await page.locator('.bars .message').count()).toBeGreaterThan(0);
+    expect(await page.locator('.bars .message:visible').count()).toBe(0);
+    expect((await page.locator('.bars').boundingBox())?.height).toBe(0);
+    await page.close();
+  });
+
   it('names the preview frame', async () => {
     const { page } = await openShell(browser);
     expect(await page.locator('.preview iframe').count()).toBe(0);

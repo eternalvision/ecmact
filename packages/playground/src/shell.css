@@ -68,6 +68,9 @@ body {
   padding: 0.4rem 0.75rem;
   background: var(--warn);
 }
+.bars .message[hidden] {
+  display: none;
+}
 .bars .message .text {
   overflow-wrap: anywhere;
 }
