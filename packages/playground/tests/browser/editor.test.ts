@@ -25,8 +25,17 @@ const openShell = async (path = '/?lang=en') => {
   return opened;
 };
 
-/** The key that Monaco takes as its command key on this machine of the test. */
-const command = process.platform === 'darwin' ? 'Meta' : 'Control';
+/**
+ * The key that moves Monaco to the end of the code. Monaco picks its keymap from the user agent of the page, and
+ * Playwright's WebKit says it is a Mac on Linux too, so the platform of the test runner says nothing.
+ *
+ * @param page - The page.
+ * @returns The key of the keymap the page is in.
+ */
+const endKey = async (page: Page): Promise<string> =>
+  (await page.evaluate(() => navigator.userAgent)).includes('Macintosh')
+    ? 'Meta+ArrowDown'
+    : 'Control+End';
 
 /**
  * Puts the cursor at the end of the code and types, as a person does. A click, not `focus()`, because Monaco takes
@@ -37,7 +46,7 @@ const command = process.platform === 'darwin' ? 'Meta' : 'Control';
  */
 const typeAtEnd = async (page: Page, text: string): Promise<void> => {
   await page.locator('.view-lines').click();
-  await page.keyboard.press(`${command}+ArrowDown`);
+  await page.keyboard.press(await endKey(page));
   await page.keyboard.type(text, { delay: 30 });
 };
 
@@ -52,7 +61,7 @@ describe('the editor (E01 to E03)', () => {
     expect(await widget.innerText()).toMatch(/peek/);
     await page.keyboard.press('Escape');
 
-    // the line is taken with Shift+Home, as in AC-08: WebKit on Linux does not take Control+A or Control+Home of a script
+    // Shift+Home, as in AC-08, is the same in every keymap; Control+A is "start of the line" in the keymap of a Mac, which WebKit on Linux is in
     await page.keyboard.press('Shift+Home');
     await page.keyboard.type("import { mount } from 'ecmact';", { delay: 30 });
     await page.keyboard.press('Enter');
