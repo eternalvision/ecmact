@@ -828,7 +828,6 @@ Settled by the session of US1.3 (#302); reversible.
 - The console counts every message of a run and shows 500; its count and the "and n more" line are refreshed per message, the places of the lines only when the language changes.
 
 Set aside: showing a syntax error as a console line; a run that does not wait for the worker.
-||||||| 70192db
 
 ## D211 (2026-12-22) US5 is built; where it differs from the specification
 
@@ -839,9 +838,19 @@ The skill lives in `eternalvision/ecmact-claude` (PR 12, issue 3); its decision 
 - The plugin is 0.3.0 (C4: a changed skill must reach installed users). The first announced version stays the owner's word (PL24).
 
 AC-03 (E7) waits for US9 and is not verified.
-||||||| 3a648bc
 
-## D212 (2026-12-22) Where US2.3 differs from the specification
+## D212 (2026-12-22) US6 is built; where it differs from the specification
+
+The commands live in `eternalvision/ecmact-claude` (PR 13, issue 4); its decision S8 is in that repository. The plugin is 0.4.0. Differences from the specification, none of which touches the library or the 3.x API:
+
+- `review` has `disallowed-tools: Write Edit NotebookEdit` besides a narrow `allowed-tools`, because `allowed-tools` only pre-approves tools and does not block the others (found by the review). Its two git commands are exact, so `git diff --output=<file>` is not pre-approved.
+- The fixture `review-rules` has neutral file names, and its expected list is outside the project (`fixtures/review-rules.expected.json`), so E10 cannot pass by reading its own answers. US9 reads the list from there.
+- `new` passes `--yes` and one Tailwind flag for an app and no Tailwind flag for a widget (the scaffolder stops on that mix); it never adds `--force`.
+- A one-line stray marker at the end of this file (`|||||||` and a hash, left by an old merge) was removed.
+
+AC-06 is verified by `tests/plugin/commands.test.ts` and CI. AC-01 to AC-05 need a model call under the owner's login and are not verified and run with the model in US9 (E9, E10); the commands to run are in `docs/records/commands-2026-12-22.md` of the plugin repository.
+
+## D213 (2026-12-22) Where US2.3 differs from the specification
 
 `team-clock` has two words that section 7.2 does not list: `away-text` ("away", the state word of a place outside `hours`, read by assistive technology so that the dot is not the only sign) and `zones-name` ("Local time of the team", the name of the list). `count-text` takes `{n}` and `{total}`. One rule gives everything: a place is awake when its local minute is inside `hours` (the end is outside; a range may cross midnight; `00:00-24:00` is a whole day); the shared hours are the run of minutes in which every place is awake, the one that holds this minute or else the next within a day, found by a minute scan of a day and three hours back and ahead (the day of the autumn clock change has 25 hours) with the offset of each zone read once for each quarter of an hour; "the whole day" is decided by the run reaching both ends of the scan, not by its length. Only the first run of the day is shown: two places that share two runs (London and Auckland) show the first, which is a limit of the line of text, not of the rule. They are written in the zone of the first place, with its short name from the browser; "no shared hours" when the run is empty (ranges that only touch share nothing). A `zones` list is read whole: an unknown zone, a nameless place, a list of zero or of more than eight places, or anything that is not a list shows the sample (London, Prague, Tokyo), not a part of the team. The sample is real clock time, so it carries no "sample" label. The clock draws once a minute at the turn of the minute, only while the host is near the window (`IntersectionObserver`) and the tab is visible; when it comes back it draws the time of that moment first. It has no live region.
 

@@ -4,7 +4,7 @@ Model: Sonnet 5.5; review: Opus (`sdd-reviewer`). Node 22.21.1, darwin arm64. Br
 
 ## Departures and decisions
 
-- D212 holds them. In short:
+- D213 holds them. In short:
   - `team-clock` adds the words `away-text` and `zones-name` (section 7.2 lists neither); a `zones` list that is not whole and known shows the sample of three cities; the shared hours come from one minute scan of a day back and a day ahead, written in the zone of the first place.
   - `price-toggle` adds the word `group-name`; a price over a billion is no price; `plan` is sent only by the visitor; a refused `href` makes the unavailable button; the two marks of PL9 stand inside the call of `defineWidget`, around the render function.
 - Defects of earlier cards found by the wider check, fixed in the first commit of this change: the retry button of `uptime-bar` (now one line with an ellipsis) grew to 114 px in WebKit (the label overlapped the heading by 19 px with a long word, 10 with a long sentence at 240 px; the cause is that WebKit does not apply `-webkit-line-clamp` to a `button`); the ring of `read-meter` did not shrink with raised spacing (label over ring by 5 px, 23 at the end). `clip.mjs` now reads the overlaps of every card and puts the raised spacing into the shadow of every widget of the set.
@@ -46,4 +46,4 @@ Model: Sonnet 5.5; review: Opus (`sdd-reviewer`). Node 22.21.1, darwin arm64. Br
 - `controls.mjs` checks the segments are at least 44 by 44 and drawn about 40 high, not exact sizes; the stylesheet tests of the segment drawing check the rule text, not the pixels (the pixels are read by `controls.mjs`).
 - The minute scan costs about 12.5 ms for eight places on the first call (Intl formatters are cached after); US6.1 measures it with the stage.
 - Forced colours: the dot and the chosen segment are given system colours in the stylesheet; not seen in a forced-colours browser.
-- The caption shows one shared run of the day even when there are two; the rule and the limit are in D212.
+- The caption shows one shared run of the day even when there are two; the rule and the limit are in D213.
