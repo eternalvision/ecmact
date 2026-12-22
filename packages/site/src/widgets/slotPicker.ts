@@ -1,0 +1,268 @@
+import {
+  batch,
+  computed,
+  defineWidget,
+  effect,
+  signal,
+  tags,
+  untracked,
+  type Signal,
+} from 'ecmact';
+import { card, cardCss } from '@site/widgets/card';
+import { controlsCss, segmented } from '@site/widgets/controls';
+import { sharedWords } from '@site/widgets/hostData';
+import { fontFamily, readNumber, useFonts, widgetCss } from '@site/widgets/kit';
+import { say, wordAttributes } from '@site/widgets/words';
+
+const { div, p } = tags;
+
+/** The default words of the widget, by the name of the attribute (S08, PL8). Each is the default of its row. */
+const wordDefaults = {
+  'top-label': 'slot-picker',
+  note: '{n} min call · {day}, {time} {zone}',
+  'empty-text': 'no free times',
+  'days-name': 'Day',
+  'times-name': 'Time',
+};
+
+/** One day of free times: the label of the day, as the host page writes it, and its times as `HH:MM`. */
+export interface Slot {
+  /** The label of the day. */
+  day: string;
+  /** The free times of the day, in the order they are shown. */
+  times: string[];
+}
+
+/**
+ * The template state of the widget (D202): the days and times that show while the host page gives none. They are
+ * invented, and the label of the card says so (PL19).
+ */
+const sampleData = {
+  slots: [
+    { day: 'Mon 12', times: ['09:30', '11:00', '14:00', '16:30'] },
+    { day: 'Tue 13', times: ['10:00', '11:30', '15:00', '17:00'] },
+    { day: 'Wed 14', times: ['09:00', '13:30', '14:30', '16:00'] },
+    { day: 'Thu 15', times: ['10:30', '12:00', '15:30', '16:30'] },
+  ] satisfies Slot[],
+};
+
+/** The most days that the card shows. */
+export const mostDays = 4;
+
+/** The most free times a day shows. */
+export const mostTimes = 6;
+
+/** The longest call that the card names, in minutes: a day. */
+const mostLength = 1440;
+
+/** A time of the day as `HH:MM`. */
+const timePattern = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+
+/**
+ * Reads one day of the attribute `slots`: a label and a list of times.
+ *
+ * @param item - The item of the list.
+ * @returns The day, or `undefined` when it is not whole.
+ */
+const readSlot = (item: unknown): Slot | undefined => {
+  if (typeof item !== 'object' || item === null) return undefined;
+  const { day, times } = item as { day?: unknown; times?: unknown };
+  if (typeof day !== 'string' || day.trim() === '') return undefined;
+  if (!Array.isArray(times) || times.length > mostTimes) return undefined;
+  if (!times.every((time) => typeof time === 'string' && timePattern.test(time))) return undefined;
+  return { day: day.trim(), times: times as string[] };
+};
+
+/**
+ * Reads the attribute `slots` (AC-06): a JSON list of one to four days, each with up to six times written `HH:MM`. A
+ * list that is not whole (a day with no label, a time that is not a time, five days) is no list: the card shows its
+ * sample, not a part of the days.
+ *
+ * @param value - The value of the attribute.
+ * @returns The days, or `undefined`.
+ */
+export const readSlots = (value: string) => {
+  if (value.trim() === '') return undefined;
+  let data: unknown;
+  try {
+    data = JSON.parse(value);
+  } catch {
+    return undefined;
+  }
+  if (!Array.isArray(data) || data.length === 0 || data.length > mostDays) return undefined;
+  const days = data.map(readSlot);
+  return days.every((day) => day !== undefined) ? (days as Slot[]) : undefined;
+};
+
+/**
+ * Reads the attribute `length`: a whole number of minutes from 1 to a day. Anything else is 30.
+ *
+ * @param value - The value of the attribute.
+ * @returns The minutes.
+ */
+export const readLength = (value: string) => {
+  const minutes = readNumber(value, 30, 1);
+  return Number.isInteger(minutes) && minutes <= mostLength ? minutes : 30;
+};
+
+/**
+ * Reads the attribute `zone`: a name of a time zone that the browser knows. An empty value or any other is the zone
+ * of the browser.
+ *
+ * @param value - The value of the attribute.
+ * @returns The name of the zone.
+ */
+export const readZone = (value: string) => {
+  try {
+    return new Intl.DateTimeFormat('en', { timeZone: value.trim() }).resolvedOptions().timeZone;
+  } catch {
+    return new Intl.DateTimeFormat().resolvedOptions().timeZone;
+  }
+};
+
+/**
+ * Makes a radio group of days or of times, with each label whole in a title for when it is shortened with an
+ * ellipsis (L06).
+ *
+ * @param name - The accessible name of the group.
+ * @param labels - The words of the segments.
+ * @param index - The signal that holds the choice.
+ * @returns The group.
+ */
+const choice = (name: string, labels: string[], index: Signal<number>) => {
+  const group = segmented({ name, options: labels, index });
+  group.querySelectorAll('button').forEach((segment, at) => {
+    segment.title = labels[at] as string;
+  });
+  return group;
+};
+
+const face = `var(--w-font, '${fontFamily('space-mono')}', 'Space Mono', ui-monospace, Menlo, monospace)`;
+
+const css = `
+  .card { border-radius: var(--w-radius, 40px); background: var(--w-bg, #1C1C1C); color: var(--w-fg, #F2C230); box-shadow: var(--w-shadow, 0 18px 40px -16px #000000b3, 0 2px 6px #00000040); font-family: ${face}; }
+  .label { font-size: 15px; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .body { gap: 12px; justify-content: space-between; }
+  .c-seg { display: grid; gap: 6px; }
+  .days .c-seg { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .times .c-seg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .c-seg button { display: block; min-width: 0; padding: 0 4px; border: 1.5px dashed #8A6E1C; border-radius: var(--w-control-radius, 12px); background: none; color: var(--w-fg, #F2C230); font-size: 14px; font-weight: 700; line-height: 41px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .days .c-seg button { border-style: solid; font-size: 11px; word-spacing: -0.4em; }
+  .c-seg [aria-checked='true'] { border-style: solid; border-color: var(--w-accent, #F2C230); background: var(--w-accent, #F2C230); color: var(--w-on-accent, #1C1C1C); }
+  @media (forced-colors: active) { .c-seg [aria-checked='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
+  .caption { color: #E6DDC2; }
+`;
+
+/**
+ * Registers `<slot-picker>`: a card with an own look that offers up to four days and the free times of the chosen day,
+ * as two radio groups (one Tab stop each, the arrows, Home and End move and choose), and says in its caption what is
+ * chosen. A day label is drawn with a tight word space and is shortened with an ellipsis, whole in its `title`. A day
+ * with no times says so. Nothing is stored or sent: the choice leaves in the event only.
+ * Attributes: `slots` (a JSON list of one to four `{ day, times }`, with up to six times written `HH:MM`; anything
+ * else shows the sample, and the label of the card says so), `length` (the minutes of the call, default 30), `zone`
+ * (a name of a time zone; the zone of the browser when it is empty or unknown), `sample-text` (the word of the
+ * sample, which follows the language of the page) and the words of the table of defaults (`top-label`, `note`,
+ * `empty-text`, `days-name`, `times-name`).
+ * Events: `pick`, with `{ day, time, zone }`, when the visitor chooses a day or a time; the day is the label as the
+ * page wrote it.
+ * Custom properties: `--w-bg`, `--w-fg`, `--w-accent`, `--w-on-accent`, `--w-font`, `--w-radius`, `--w-shadow`,
+ * `--w-control-radius`.
+ *
+ * @returns The registered element class.
+ */
+export const defineSlotPicker = () =>
+  defineWidget(
+    'slot-picker',
+    ({ props, emit }) => {
+      useFonts(['space-mono']);
+      const day = signal(0);
+      const time = signal(0);
+      const given = computed(() => readSlots(props.slots));
+      const slots = computed(() => given.value ?? sampleData.slots);
+      const zone = computed(() => readZone(props.zone));
+      // the day is held inside the list for the moment between a new list and the reset of the choice.
+      const current = computed(
+        () => slots.value[Math.min(day.value, slots.value.length - 1)] as Slot,
+      );
+      const times = computed(() => current.value.times);
+      const chosen = computed(() => times.value[time.value]);
+      let settled = '0:0';
+      let shown = 0;
+      // new days start at the first day and the first time, and send nothing: only the visitor's press does.
+      effect(() => {
+        void slots.value;
+        untracked(() =>
+          batch(() => {
+            settled = '0:0';
+            shown = 0;
+            day.value = 0;
+            time.value = 0;
+          }),
+        );
+      });
+      // a day starts at its first time; a change of the pair sends `pick`.
+      effect(() => {
+        const at = day.value;
+        const pick = time.value;
+        untracked(() => {
+          if (at !== shown) {
+            shown = at;
+            if (pick !== 0) {
+              time.value = 0;
+              return;
+            }
+          }
+          const key = `${at}:${pick}`;
+          if (key === settled) return;
+          settled = key;
+          if (chosen.peek() !== undefined)
+            emit('pick', {
+              day: current.peek().day,
+              time: chosen.peek(),
+              zone: zone.peek(),
+            });
+        });
+      });
+      const label = computed(() =>
+        given.value === undefined
+          ? `${props.topLabel} · ${sharedWords({ sampleText: props.sampleText, unavailableText: '', retryLabel: '' }).sample}`
+          : props.topLabel,
+      );
+      const note = computed(() =>
+        chosen.value === undefined
+          ? props.emptyText
+          : say(props.note, {
+              n: readLength(props.length),
+              day: current.value.day,
+              time: chosen.value,
+              zone: zone.value,
+            }),
+      );
+      return card(
+        () => label.value,
+        [
+          div({ class: 'days' }, () =>
+            choice(
+              props.daysName,
+              slots.value.map((slot) => slot.day),
+              day,
+            ),
+          ),
+          div({ class: 'times' }, () =>
+            times.value.length === 0 ? null : choice(props.timesName, times.value, time),
+          ),
+          p({ class: 'caption clamp', 'aria-live': 'polite', title: note }, note),
+        ],
+      );
+    },
+    {
+      attributes: {
+        slots: '',
+        length: '30',
+        zone: '',
+        sampleText: '',
+        ...wordAttributes(wordDefaults),
+      },
+      css: widgetCss(cardCss + controlsCss + css),
+    },
+  );
