@@ -179,7 +179,13 @@ describe('the messages of the frame (P04, P05, P08)', () => {
     post({ type: 'error', run: '1', text: 'no position' });
     post({ type: 'error', run: '1', text: 'no column', line: 2 });
 
-    expect(lines()).toEqual(['{"a":1}', 'careful (line 3)', 'Error: x (line 3)', 'no position']);
+    expect(lines()).toEqual([
+      '{"a":1}',
+      'careful (line 3)',
+      'Error: x (line 3)',
+      'no position',
+      'no column (line 3)',
+    ]);
   });
 
   it('ignores a message of another run, of another window and of a wrong shape (AC-15)', async () => {
