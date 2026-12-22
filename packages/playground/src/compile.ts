@@ -1,9 +1,9 @@
 import * as monaco from 'monaco-editor/editor';
 import * as ts from 'monaco-editor/languages/features/typescript/register';
-import { mainFile, workerReady } from '@play/editor';
+import { mainFile, probeTimeout, workerReady } from '@play/editor';
 
-/** How long the worker may take to answer before a run gives up on it, in milliseconds. */
-export const compileTimeout = 5000;
+/** How long the worker may take to answer before a run gives up on it: as long as the editor allows it, in milliseconds. */
+export const compileTimeout = probeTimeout;
 
 /** A diagnostic of the worker, as far as the run reads it. */
 export interface Diagnostic {

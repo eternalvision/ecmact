@@ -14,7 +14,11 @@ vi.mock('monaco-editor/editor', () => ({
 vi.mock('monaco-editor/languages/features/typescript/register', () => ({
   getTypeScriptWorker: () => Promise.resolve(() => Promise.resolve(mocks.worker)),
 }));
-vi.mock('@play/editor', () => ({ mainFile: 'file:///main.ts', workerReady: mocks.ready }));
+vi.mock('@play/editor', () => ({
+  mainFile: 'file:///main.ts',
+  probeTimeout: 15_000,
+  workerReady: mocks.ready,
+}));
 
 import { compile, compileTimeout, flatten, workerBackend, type Backend } from '@play/compile';
 
