@@ -1,15 +1,34 @@
 import { existsSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import type { Engine } from '@tests/knownFailures';
 import { bridgeScript } from './src/build/bridgeScript.ts';
 import { headers } from './src/build/headers.ts';
-import { inlineScriptHashes, previewPage } from './src/build/preview.ts';
+import { inlineScriptHashes, previewPage, shellPage } from './src/build/preview.ts';
 import { readDeclarations, runtimeHash, typesJson } from './src/build/runtime.ts';
 
 const library = fileURLToPath(new URL('../../dist/', import.meta.url));
 const entry = (name: string): string => fileURLToPath(new URL(name, import.meta.url));
+const rootPackage = JSON.parse(
+  readFileSync(new URL('../../package.json', import.meta.url), 'utf8'),
+) as {
+  version: string;
+};
+
+/**
+ * The short commit of the build (Q4).
+ *
+ * @returns The commit, `GITHUB_SHA` when the checkout is not a repository, else `unknown`.
+ */
+const commit = (): string => {
+  try {
+    return execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim();
+  } catch {
+    return process.env.GITHUB_SHA?.slice(0, 7) ?? 'unknown';
+  }
+};
 const target = ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'];
 
 /**
@@ -38,7 +57,12 @@ const playgroundAssets = (): Plugin => {
       handler: (html, { filename }) =>
         filename === entry('preview.html')
           ? previewPage(html, `/${folder}/index.js`, bridge)
-          : html,
+          : shellPage(html, {
+              types: `/${folder}/types.json`,
+              version: rootPackage.version,
+              commit: commit(),
+              docs: process.env.PLAY_DOCS ?? 'https://eternalvision.github.io/ecmact/',
+            }),
     },
     generateBundle: {
       order: 'post',
