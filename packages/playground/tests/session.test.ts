@@ -69,6 +69,7 @@ const open = async (path = '/', draft?: string) => {
     previewHost: document.getElementById('preview') as HTMLElement,
     hooks: { run: () => undefined, share: () => undefined },
     showResult: vi.fn(),
+    keepFocus: vi.fn(),
     locale: () => locale,
     onLocale: (listener: (locale: Locale) => void) => {
       listeners.push(listener);
@@ -839,6 +840,47 @@ describe('what the review found (Q10, PG11, D174)', () => {
     expect(code()).toBe(estimate);
   });
 
+  it('says that the code stays when a pasted link cannot be read, and not that the default example opened', async () => {
+    const { code, bar, switchTo } = await open('/?example=gels');
+    window.history.replaceState(null, '', '/?example=gels#code=v2.x');
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    await vi.waitFor(() => expect(bar('unreadable')).not.toBeNull());
+
+    expect(bar('unreadable')?.textContent).toContain('The code in the editor is unchanged.');
+    expect(bar('unreadable')?.textContent).not.toContain('default example');
+    expect(code()).toBe(gels);
+    switchTo('ru');
+    expect(bar('unreadable')?.textContent).toContain('Код в редакторе не изменился.');
+
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    await vi.waitFor(() =>
+      expect(document.querySelectorAll('[data-kind="unreadable"]')).toHaveLength(1),
+    );
+  });
+
+  it('takes the bar of an unreadable link away when a good link or an example opens', async () => {
+    const { bar, select } = await open('/');
+    window.history.replaceState(null, '', '/#code=v2.x');
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    await vi.waitFor(() => expect(bar('unreadable')).not.toBeNull());
+
+    window.history.replaceState(null, '', `/#code=${await encode('good')}`);
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    await vi.waitFor(() => expect(bar('unreadable')).toBeNull());
+
+    window.history.replaceState(null, '', '/#code=v2.x');
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    await vi.waitFor(() => expect(bar('unreadable')).not.toBeNull());
+    pick(select, 'gels');
+    expect(bar('unreadable')).toBeNull();
+  });
+
+  it('keeps the message of the start for a link that cannot be read when the page opens', async () => {
+    const { bar } = await open('/#code=v2.x');
+
+    expect(bar('unreadable')?.textContent).toContain('The default example is open instead.');
+  });
+
   it('ends a run that started while Reset was being asked, when the answer is yes', async () => {
     const { pressReset, bar, runner } = await open('/');
     pressReset();
@@ -928,6 +970,10 @@ describe('what the review found (Q10, PG11, D174)', () => {
     const draft = await open('/', 'let a;');
     click(draft.prompt(), 'Run');
     expect(draft.editor.focus).toHaveBeenCalledOnce();
+    // the editor may be in a pane that is hidden: the shell keeps the focus where it can be seen
+    expect(draft.shell.keepFocus).toHaveBeenCalledOnce();
+    // the prompt button gives its focus up before the run hides it
+    expect(document.activeElement).not.toBe(draft.prompt().querySelector('button'));
     void prompt;
   });
 });

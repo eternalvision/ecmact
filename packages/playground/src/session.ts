@@ -33,7 +33,7 @@ export interface SessionOptions {
   /** The shell: the toolbar slots, the strip of bars, the preview, the key hooks and the language. */
   shell: Pick<
     Shell,
-    'slots' | 'bars' | 'previewHost' | 'hooks' | 'onLocale' | 'locale' | 'showResult'
+    'slots' | 'bars' | 'previewHost' | 'hooks' | 'onLocale' | 'locale' | 'showResult' | 'keepFocus'
   >;
   /** The editor. */
   editor: Pick<EditorHandle, 'getCode' | 'setCode' | 'onChange' | 'focus'>;
@@ -62,6 +62,11 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
   const { doc, shell, editor, runner, data, version } = options;
   const win = doc.defaultView as Window;
   const draft = createDraft(win);
+  /** Puts the focus in the editor; on a narrow screen its pane may be hidden, and then the shell keeps the focus. */
+  const focusEditor = (): void => {
+    editor.focus();
+    shell.keepFocus();
+  };
   /** @returns The labels of the language in use. */
   const text = (): PlayMessages => messages[shell.locale()];
   // the registry always has the default example (PG9); `playable.test.ts` of the site holds it there
@@ -75,6 +80,7 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
   let confirmBar: Handle | undefined;
   let declineConfirm: (() => void) | undefined;
   let shareBar: Handle | undefined;
+  let unreadableBar: Handle | undefined;
 
   /**
    * Writes a label now and again after each change of language, for as long as its element is in the page.
@@ -167,7 +173,9 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
   });
   promptButton.addEventListener('click', () => {
     shell.showResult();
-    editor.focus();
+    // the run hides this button, and a focus on a hidden button falls to the page
+    promptButton.blur();
+    focusEditor();
     void runner.run();
   });
   /**
@@ -204,6 +212,7 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
    */
   const open = (example: Playable, run: boolean): void => {
     current = example;
+    unreadableBar?.remove();
     menu.show(example.id);
     setPrompt(undefined);
     const code = exampleCode(example);
@@ -245,7 +254,7 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
       () => {
         closeConfirm();
         no();
-        editor.focus();
+        focusEditor();
       },
     );
     const accept = button(
@@ -253,7 +262,7 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
       () => {
         closeConfirm();
         yes();
-        editor.focus();
+        focusEditor();
       },
     );
     const handle = addBar(kind, 'alert', question, [accept, keep]);
@@ -261,7 +270,7 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
       if (event.key !== 'Escape') return;
       closeConfirm();
       no();
-      editor.focus();
+      focusEditor();
     });
     confirmBar = handle;
     declineConfirm = no;
@@ -439,14 +448,25 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
     }
   });
 
-  /** Shows the bar for an address that cannot be read (S05). */
-  const showUnreadable = (): void => {
-    const unreadable = addBar('unreadable', 'alert', (m) => m.linkUnreadable, [
-      button(
-        (m) => m.dismiss,
-        () => unreadable.remove(),
-      ),
-    ]);
+  /**
+   * Shows the bar for an address that cannot be read (S05), in place of the one before.
+   *
+   * @param opened - Whether the page was already open: its code stays, and the default example is not opened.
+   */
+  const showUnreadable = (opened: boolean): void => {
+    unreadableBar?.remove();
+    const unreadable = addBar(
+      'unreadable',
+      'alert',
+      opened ? (m) => m.linkUnreadableOpen : (m) => m.linkUnreadable,
+      [
+        button(
+          (m) => m.dismiss,
+          () => unreadable.remove(),
+        ),
+      ],
+    );
+    unreadableBar = unreadable;
   };
 
   /**
@@ -458,6 +478,7 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
   const openLink = (code: string): void => {
     runner.reset();
     current = undefined;
+    unreadableBar?.remove();
     menu.show(undefined);
     put(code, code);
     setPrompt('link');
@@ -469,7 +490,7 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
     if (code === undefined) return;
     void decode(code).then((result) => {
       if (!result.ok) {
-        showUnreadable();
+        showUnreadable(true);
         return;
       }
       if (editor.getCode() === recoverable) {
@@ -497,8 +518,8 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
       openLink(result.code);
       return;
     }
-    showUnreadable();
     open(fallback, true);
+    showUnreadable(false);
     return;
   }
   if (address.example !== undefined) {

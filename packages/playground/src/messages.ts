@@ -21,6 +21,8 @@ export interface PlayMessages {
   editor: string;
   /** The title of the preview frame (N03). */
   previewTitle: string;
+  /** The visible label above the preview frame. */
+  previewLabel: string;
   /** The label of the console. */
   console: string;
   /** The empty preview. */
@@ -87,6 +89,8 @@ export interface PlayMessages {
   exportFailed: string;
   /** The bar for an address that cannot be read (S05). */
   linkUnreadable: string;
+  /** The bar of a link that cannot be read, when the page was already open and its code stays. */
+  linkUnreadableOpen: string;
   /** The text of the preview before the code of a link has run (Q10). */
   linkPending: string;
   /** The button that runs the code of a link (Q10). */
@@ -181,6 +185,7 @@ export const messages: Record<Locale, PlayMessages> = {
     menu: 'Menu',
     editor: 'Code editor. Ctrl+M (Ctrl+Shift+M on macOS) makes Tab move the focus out of it.',
     previewTitle: 'Preview of the code',
+    previewLabel: 'Preview',
     console: 'Console',
     emptyPreview: 'Nothing has run yet.',
     errorsPending: 'Checking the code…',
@@ -226,6 +231,7 @@ export const messages: Record<Locale, PlayMessages> = {
     codeCopyFailed: 'The clipboard refused. Select the code and copy it by hand.',
     exportFailed: 'The export could not start. Copy the code instead.',
     linkUnreadable: 'This link could not be read. The default example is open instead.',
+    linkUnreadableOpen: 'This link could not be read. The code in the editor is unchanged.',
     linkPending: 'This code came from a link and has not run. Read it, then run it.',
     linkRun: 'Run the code of this link',
     draftPending: 'Your draft is open and has not run yet.',
@@ -254,6 +260,7 @@ export const messages: Record<Locale, PlayMessages> = {
     menu: 'Меню',
     editor: 'Редактор кода. Ctrl+M (Ctrl+Shift+M на macOS) переключает Tab на выход из редактора.',
     previewTitle: 'Предпросмотр кода',
+    previewLabel: 'Предпросмотр',
     console: 'Консоль',
     emptyPreview: 'Пока ничего не запускалось.',
     errorsPending: 'Проверяю код…',
@@ -299,6 +306,7 @@ export const messages: Record<Locale, PlayMessages> = {
     codeCopyFailed: 'Буфер обмена отказал. Выделите код и скопируйте вручную.',
     exportFailed: 'Не удалось начать экспорт. Скопируйте код.',
     linkUnreadable: 'Эту ссылку не удалось прочитать. Вместо неё открыт пример по умолчанию.',
+    linkUnreadableOpen: 'Эту ссылку не удалось прочитать. Код в редакторе не изменился.',
     linkPending: 'Этот код пришёл по ссылке и ещё не запускался. Прочитайте его, затем запустите.',
     linkRun: 'Запустить код этой ссылки',
     draftPending: 'Открыт ваш черновик, он ещё не запускался.',

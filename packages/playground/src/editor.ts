@@ -77,6 +77,8 @@ export interface EditorHandle {
   focus: () => void;
   /** Calls a function after every change the user makes to the code; `setCode` is not one. */
   onChange: (listener: () => void) => void;
+  /** Counts the errors again after a worker that was reported dead has answered. */
+  recheck: () => void;
 }
 
 /**
@@ -282,6 +284,11 @@ export const createEditor = async (options: EditorOptions): Promise<EditorHandle
      */
     onChange: (listener) => {
       changed.push(listener);
+    },
+    /** Asks the worker again, as a worker that answered after it was reported is alive. */
+    recheck: () => {
+      failed = false;
+      void probe(probeTimeout);
     },
   };
 };
