@@ -31,6 +31,7 @@ const browserOnly = [
 /** The workspace with its own browser project and closed list (D180), and that list (PG5). */
 const playgroundDir = join(repository, 'packages', 'playground');
 const playgroundBrowser = [
+  'access.test.ts',
   'editor.test.ts',
   'examples.test.ts',
   'export.test.ts',

@@ -1,0 +1,178 @@
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import type { Browser, Page } from 'playwright';
+import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest';
+import { launchEngine, openShell, starter } from '@play-tests/browser/shell';
+
+/** The source of axe, injected with `evaluate` because the policy of the shell refuses a script tag (PG14). */
+const axeSource = readFileSync(
+  createRequire(import.meta.url).resolve('axe-core/axe.min.js'),
+  'utf8',
+);
+
+/** What axe leaves out of the run of the shell: Monaco's own DOM and the preview frame (PG14). */
+const outside = ['.editor', '.preview'];
+
+/** The part of a finding of axe that a failure shows. */
+interface Finding {
+  id: string;
+  impact: string | null;
+  nodes: string[];
+}
+
+/**
+ * The key that moves the focus to the next control. Safari, and so WebKit on a Mac, skips buttons and checkboxes with
+ * plain Tab and takes Option + Tab for every control; WebKit on Linux and the other engines take Tab.
+ */
+const nextKey = inject('engine') === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
+
+let browser: Browser;
+
+beforeAll(async () => {
+  browser = await launchEngine();
+});
+
+afterAll(() => browser.close());
+
+/**
+ * Runs axe on the shell.
+ *
+ * @param page - The page.
+ * @param include - A part to run on, the whole page when empty.
+ * @param exclude - The parts to leave out.
+ * @returns The violations.
+ */
+const audit = async (
+  page: Page,
+  include?: string,
+  exclude: string[] = outside,
+): Promise<Finding[]> => {
+  await page.evaluate(axeSource);
+  return page.evaluate(
+    async ([only, skip]) => {
+      const axe = (
+        window as unknown as {
+          axe: {
+            run: (context: object) => Promise<{
+              violations: { id: string; impact: string | null; nodes: { target: unknown[] }[] }[];
+            }>;
+          };
+        }
+      ).axe;
+      const context: { include?: string[][]; exclude: string[][] } = {
+        exclude: (skip as string[]).map((selector) => [selector]),
+      };
+      if (only) context.include = [[only as string]];
+      const { violations } = await axe.run(context);
+      return violations.map((violation) => ({
+        id: violation.id,
+        impact: violation.impact,
+        nodes: violation.nodes.map((node) => node.target.join(' ')),
+      }));
+    },
+    [include ?? '', exclude] as const,
+  );
+};
+
+/**
+ * Walks the page with Tab and lists which controls of the toolbar it reached, in order. WebKit does not stop at
+ * links by default, so a link is not a stop to expect.
+ *
+ * @param page - The page.
+ * @returns The labels of the toolbar controls the focus visited, each once.
+ */
+const walk = async (page: Page): Promise<string[]> => {
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  const seen: string[] = [];
+  for (let steps = 0; steps < 60; steps += 1) {
+    await page.keyboard.press(nextKey);
+    const name = await page.evaluate(() => {
+      const active = document.activeElement as HTMLElement | null;
+      if (!active?.closest('#tools')) return '';
+      return active.getAttribute('aria-label') || active.textContent?.trim() || active.tagName;
+    });
+    if (name && !seen.includes(name)) seen.push(name);
+  }
+  return seen;
+};
+
+/**
+ * Lists the controls of the toolbar that a person can reach: visible, not disabled, not a link.
+ *
+ * @param page - The page.
+ * @returns Their labels.
+ */
+const expected = (page: Page): Promise<string[]> =>
+  page.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>('#tools button, #tools select, #tools input')]
+      .filter((element) => element.getClientRects().length > 0)
+      .filter((element) => !(element as HTMLButtonElement).disabled)
+      .map(
+        (element) =>
+          element.getAttribute('aria-label') || element.textContent?.trim() || element.tagName,
+      ),
+  );
+
+describe('accessibility of the shell (AC-35, N03)', () => {
+  it.each([
+    ['en', 'light'],
+    ['en', 'dark'],
+    ['ru', 'light'],
+    ['ru', 'dark'],
+  ] as const)(
+    'has no axe violation outside Monaco and the preview in %s, %s',
+    async (lang, scheme) => {
+      const context = await browser.newContext({ colorScheme: scheme });
+      const { page } = await openShell(context, `/?lang=${lang}`, starter, lang);
+      const findings = await audit(page);
+      expect(findings, JSON.stringify(findings)).toEqual([]);
+      await context.close();
+    },
+  );
+
+  it('has no axe violation in the folded toolbar of the narrow layout', async () => {
+    const context = await browser.newContext({ viewport: { width: 375, height: 700 } });
+    const { page } = await openShell(context);
+    await page.locator('.menu').click();
+    const findings = await audit(page);
+    expect(findings, JSON.stringify(findings)).toEqual([]);
+    await context.close();
+  });
+
+  it('names the preview frame', async () => {
+    const { page } = await openShell(browser);
+    expect(await page.locator('.preview iframe').count()).toBe(0);
+    await page.locator('#tools').getByRole('button', { name: 'Run', exact: true }).click();
+    await page.waitForSelector('.preview iframe');
+    expect(await page.locator('.preview iframe').getAttribute('title')).toBeTruthy();
+    await page.close();
+  });
+
+  it('reaches every control of the toolbar with Tab', async () => {
+    const { page } = await openShell(browser);
+    const controls = await expected(page);
+    expect(controls.length).toBeGreaterThanOrEqual(5);
+    const visited = await walk(page);
+    expect(controls.filter((name) => !visited.includes(name))).toEqual([]);
+    await page.close();
+  });
+
+  it('fails the walk when a control is removed from the Tab order (edge of US4.1)', async () => {
+    const { page } = await openShell(browser);
+    const controls = await expected(page);
+    await page.evaluate(() => document.querySelector('#tools button')?.setAttribute('inert', ''));
+    const visited = await walk(page);
+    expect(controls.filter((name) => !visited.includes(name))).not.toEqual([]);
+    await page.close();
+  });
+
+  it('lists what axe finds in Monaco, without failing on it', async () => {
+    const { page } = await openShell(browser);
+    const findings = await audit(page, '.editor', []);
+    console.info(
+      `monaco: ${JSON.stringify(findings.map(({ id, impact, nodes }) => [id, impact, nodes.length]))}`,
+    );
+    expect(Array.isArray(findings)).toBe(true);
+    await page.close();
+  });
+});

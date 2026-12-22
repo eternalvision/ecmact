@@ -13,7 +13,9 @@ const budgets = {
 };
 
 const workspace = fileURLToPath(new URL('..', import.meta.url));
-const folder = ['dist', '.test-dist'].find((name) => existsSync(join(workspace, name, 'index.html')));
+const folder = ['dist', '.test-dist'].find((name) =>
+  existsSync(join(workspace, name, 'index.html')),
+);
 if (!folder && process.argv.includes('--if-built')) {
   console.log('size: no build of the playground here, the budgets are not checked');
   process.exit(0);

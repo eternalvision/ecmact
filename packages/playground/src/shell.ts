@@ -291,7 +291,8 @@ export const mountShell = (env: ShellEnvironment): Shell => {
     doc.addEventListener('pointermove', follow);
     doc.addEventListener('pointerup', stop);
   });
-  doc.body.replaceChildren(header, bars, tabs, main);
+  // a landmark of its own, or axe finds the tabs outside every region
+  doc.body.replaceChildren(header, bars, make(doc, 'nav', {}, tabs), main);
   doc.body.dataset.ready = 'true';
 
   /** Writes the status bar: the count, or why there is none. */
