@@ -171,6 +171,10 @@ body {
     color: #f2938c;
   }
 }
+.lines li[data-label]::before {
+  content: attr(data-label) ': ';
+  font-weight: 600;
+}
 .lines li.more,
 .lines .at {
   color: var(--muted);

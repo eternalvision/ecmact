@@ -84,6 +84,18 @@ describe('compile (P01, P06, P07)', () => {
   });
 });
 
+describe('compile with a worker that stops answering', () => {
+  it('gives up when the worker takes a call and never answers', async () => {
+    vi.useFakeTimers();
+    const pending = compile('x', backend({ syntactic: () => new Promise(() => undefined) }));
+
+    await vi.advanceTimersByTimeAsync(compileTimeout);
+
+    expect(await pending).toEqual({ ok: false, reason: 'worker' });
+    vi.useRealTimers();
+  });
+});
+
 describe('workerBackend', () => {
   it('asks the worker of Monaco, with a timeout, for the diagnostics and the emit of main.ts', async () => {
     mocks.worker.getSyntacticDiagnostics.mockResolvedValue([{ messageText: 'x' }]);

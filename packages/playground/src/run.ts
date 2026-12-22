@@ -11,6 +11,9 @@ export const runAsITypeKey = 'ecmact-play:run-as-i-type';
 /** How long the typing must pause before "Run as I type" runs, in milliseconds (Q3). */
 export const typingPause = 600;
 
+/** How long a frame may take to say `ready` before the shell tells the page is not loading (P11), in milliseconds. */
+export const readyTimeout = 8000;
+
 /** The sandbox of the frame: the same as the policy of the preview page says (H03, H05). */
 export const frameSandbox = 'allow-scripts allow-forms';
 
@@ -103,6 +106,7 @@ export const setupRun = (options: RunOptions): Runner => {
   let js = '';
   let map: SourceMap | undefined;
   let pause: ReturnType<typeof setTimeout> | undefined;
+  let waiting: ReturnType<typeof setTimeout> | undefined;
   let failure: { message: string; line: number } | undefined;
 
   const failureBar = doc.createElement('p');
@@ -130,6 +134,7 @@ export const setupRun = (options: RunOptions): Runner => {
 
   /** Removes the frame of the run, which ends what runs in it. */
   const removeFrame = (): void => {
+    clearTimeout(waiting);
     frame?.remove();
     frame = undefined;
   };
@@ -153,6 +158,8 @@ export const setupRun = (options: RunOptions): Runner => {
     next.src = `/preview?run=${runId}`;
     frame = next;
     shell.previewHost.append(next);
+    // a page that does not load has no bridge to say so: an offline tab or an old deployment (P11)
+    waiting = setTimeout(() => shell.showBar('runtime'), readyTimeout);
   };
 
   /**
@@ -164,9 +171,12 @@ export const setupRun = (options: RunOptions): Runner => {
     clearTimeout(pause);
     latest += 1;
     const mine = latest;
-    const result = await compile(editor.getCode());
+    const code = editor.getCode();
+    const result = await compile(code);
     // a newer run or a Reset took over while the worker worked
     if (mine !== latest) return;
+    // the worker reads the live model, so code typed during the compile is not the code that was checked
+    if (editor.getCode() !== code) return run();
     if (result.ok) {
       setFailure(undefined);
       start(result.js);
@@ -196,6 +206,7 @@ export const setupRun = (options: RunOptions): Runner => {
       // the frame says ready once for each document; a run that reloads it gets nothing (D199)
       if (sent) return;
       sent = true;
+      clearTimeout(waiting);
       frame.contentWindow?.postMessage({ type: 'run', run: runId, js }, '*');
     } else if (data.type === 'runtime-missing') {
       shell.showBar('runtime');

@@ -40,6 +40,21 @@ describe('createConsole (P05)', () => {
     expect(host.querySelector('.count')?.textContent).toBe('2 messages');
   });
 
+  it('keeps the list role, wraps it in the log and names a warning and an error in the language', () => {
+    const view = open();
+    view.add('warn', 'w');
+    view.add('log', 'l');
+    view.add('error', 'e');
+
+    expect(host.querySelector('[role="log"] > ol')).not.toBeNull();
+    expect(host.querySelector('ol')?.getAttribute('role')).toBeNull();
+    const labels = [...host.querySelectorAll<HTMLElement>('.lines li')].map((i) => i.dataset.label);
+    expect(labels).toEqual(['Warning', undefined, 'Error']);
+    locale = 'ru';
+    view.relabel();
+    expect(host.querySelector<HTMLElement>('.lines li')?.dataset.label).toBe('Предупреждение');
+  });
+
   it('renders markup as characters and never as elements (H08)', () => {
     const view = open();
 

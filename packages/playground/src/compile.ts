@@ -67,21 +67,39 @@ export const compile = async (
   code: string,
   backend: Backend = workerBackend,
 ): Promise<Compiled> => {
-  try {
-    if (!(await backend.ready())) return { ok: false, reason: 'worker' };
-    const [first] = await backend.syntactic();
-    if (first) {
-      const start = first.start ?? 0;
-      return {
-        ok: false,
-        reason: 'syntax',
-        message: flatten(first.messageText),
-        line: code.slice(0, start).split('\n').length,
-      };
+  const failed: Compiled = { ok: false, reason: 'worker' };
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  // a worker that dies after its probe takes a call and never answers, so the whole compile is timed
+  const late = new Promise<Compiled>((resolve) => {
+    timer = setTimeout(() => resolve(failed), compileTimeout);
+  });
+  /**
+   * Asks the worker, step by step.
+   *
+   * @returns What the compile gives.
+   */
+  const steps = async (): Promise<Compiled> => {
+    try {
+      if (!(await backend.ready())) return failed;
+      const [first] = await backend.syntactic();
+      if (first) {
+        const start = first.start ?? 0;
+        return {
+          ok: false,
+          reason: 'syntax',
+          message: flatten(first.messageText),
+          line: code.slice(0, start).split('\n').length,
+        };
+      }
+      const js = await backend.emit();
+      return js === undefined ? failed : { ok: true, js };
+    } catch {
+      return failed;
     }
-    const js = await backend.emit();
-    return js === undefined ? { ok: false, reason: 'worker' } : { ok: true, js };
-  } catch {
-    return { ok: false, reason: 'worker' };
+  };
+  try {
+    return await Promise.race([steps(), late]);
+  } finally {
+    clearTimeout(timer);
   }
 };

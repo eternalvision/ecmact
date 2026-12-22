@@ -29,6 +29,10 @@ export interface ConsoleView {
 
 /** A shown message: the place that names its line, written again when the language changes. */
 interface Entry {
+  /** The element of the message. */
+  item: HTMLElement;
+  /** The level it was written at. */
+  level: ConsoleLevel;
   /** The element of the place. */
   place: HTMLElement;
   /** The line it names. */
@@ -57,8 +61,11 @@ export const createConsole = (
   bar.append(count, clearButton);
   const list = doc.createElement('ol');
   list.className = 'lines';
-  list.setAttribute('role', 'log');
-  host.append(bar, list);
+  // the log is the wrapper, so that the `<ol>` keeps its list role
+  const log = doc.createElement('div');
+  log.setAttribute('role', 'log');
+  log.append(list);
+  host.append(bar, log);
 
   let total = 0;
   let entries: Entry[] = [];
@@ -70,6 +77,9 @@ export const createConsole = (
    * @param entry - The entry.
    */
   const writePlace = (entry: Entry): void => {
+    // the level is also a word, so colour is not the only sign of it (a `::before` of the stylesheet says it)
+    const word = { warn: text().warning, error: text().error }[entry.level as 'warn' | 'error'];
+    if (word) entry.item.dataset.label = word;
     entry.place.textContent = entry.line === undefined ? '' : ` (${text().atLine(entry.line)})`;
   };
 
@@ -111,7 +121,7 @@ export const createConsole = (
       item.dataset.level = level;
       const place = doc.createElement('span');
       place.className = 'at';
-      const entry = { place, line };
+      const entry = { item, level, place, line };
       writePlace(entry);
       entries.push(entry);
       item.append(value.length > maxText ? `${value.slice(0, maxText)}…` : value, place);

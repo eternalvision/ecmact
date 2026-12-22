@@ -286,7 +286,8 @@ describe('a run in the shell (AC-01, AC-04, AC-05)', () => {
     expect(lines[1]).toBe('parent threw SecurityError');
     // a sandboxed document throws on a cookie, and WebKit reads it empty (2.2)
     expect(lines[2]).toMatch(/^cookie(: empty| threw SecurityError)$/);
-    // the sandbox has no `allow-top-navigation`: the call may not throw, but the shell must not leave its address
+    // the sandbox has no `allow-top-navigation`: the call throws in the three engines, and the shell stays put
+    expect(lines[3]).toBe('top threw SecurityError');
     await page.waitForTimeout(1500);
     expect(page.url()).toBe(address);
     expect(await page.evaluate(() => JSON.stringify({ ...localStorage }))).toBe(before);
@@ -336,6 +337,7 @@ describe('a run in the shell (AC-01, AC-04, AC-05)', () => {
     expect(await page.locator('body img').count()).toBe(0);
     await page.close();
 
+    // `?example` is read from US2.1 on; until then this only guards that the address is never written as markup
     const second = await openShell(
       browser,
       `/?lang=en&example=${encodeURIComponent('<img src=x onerror=alert(1)>')}`,

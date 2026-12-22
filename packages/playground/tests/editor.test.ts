@@ -8,11 +8,12 @@ const mocks = vi.hoisted(() => {
     markers,
     workerCall: vi.fn(),
   };
-  const contentListeners: (() => void)[] = [];
+  const contentListeners: ((event: { isFlush: boolean }) => void)[] = [];
   const model = {
     getValue: vi.fn(() => 'code'),
     setValue: vi.fn(),
-    onDidChangeContent: (listener: () => void) => contentListeners.push(listener),
+    onDidChangeContent: (listener: (event: { isFlush: boolean }) => void) =>
+      contentListeners.push(listener),
   };
   const editor = { focus: vi.fn() };
   return {
@@ -280,9 +281,19 @@ describe('createEditor', () => {
     const listener = vi.fn();
     handle.onChange(listener);
 
-    for (const changed of mocks.contentListeners) changed();
+    for (const changed of mocks.contentListeners) changed({ isFlush: false });
 
     expect(listener).toHaveBeenCalledOnce();
+  });
+
+  it('does not tell a listener of a flush, which is what setCode makes', async () => {
+    const handle = await createEditor(options());
+    const listener = vi.fn();
+    handle.onChange(listener);
+
+    for (const changed of mocks.contentListeners) changed({ isFlush: true });
+
+    expect(listener).not.toHaveBeenCalled();
   });
 
   it('follows the colour scheme (E04)', async () => {
@@ -455,8 +466,8 @@ describe('createEditor', () => {
     vi.useFakeTimers();
 
     for (const listener of mocks.contentListeners) {
-      listener();
-      listener();
+      listener({ isFlush: false });
+      listener({ isFlush: false });
     }
     await vi.advanceTimersByTimeAsync(2000);
 

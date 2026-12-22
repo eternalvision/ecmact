@@ -1,7 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Compiled } from '@play/compile';
 import { messages, type Locale } from '@play/messages';
-import { frameSandbox, runAsITypeKey, setupRun, typingPause, type Runner } from '@play/run';
+import {
+  frameSandbox,
+  readyTimeout,
+  runAsITypeKey,
+  setupRun,
+  typingPause,
+  type Runner,
+} from '@play/run';
 
 /** A shell with only what `setupRun` uses. */
 const fakeShell = () => {
@@ -165,6 +172,46 @@ describe('the run (P01, P02, H05)', () => {
     await slow;
 
     expect(frame()).toBeUndefined();
+  });
+});
+
+describe('a frame that never says ready (P11)', () => {
+  it('shows the bar of the runtime after the timeout, and not once the frame was ready, reset or replaced', async () => {
+    setup();
+    await runner.run();
+    vi.advanceTimersByTime(readyTimeout);
+    expect(parts.shell.showBar).toHaveBeenCalledWith('runtime');
+
+    parts.shell.showBar.mockClear();
+    await runner.run();
+    post({ type: 'ready', run: '2' });
+    vi.advanceTimersByTime(readyTimeout);
+    await runner.run();
+    runner.reset();
+    vi.advanceTimersByTime(readyTimeout);
+    await runner.run();
+    await runner.run();
+    vi.advanceTimersByTime(readyTimeout);
+
+    // only the last frame is waited for
+    expect(parts.shell.showBar).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('code typed during the compile', () => {
+  it('compiles again, so the code that runs is the code of the editor', async () => {
+    setup();
+    compile
+      .mockImplementationOnce(() => {
+        code = 'typed later';
+        return Promise.resolve({ ok: true, js: 'old' });
+      })
+      .mockResolvedValueOnce({ ok: true, js: 'new' });
+
+    await runner.run();
+
+    expect(compile.mock.calls.map(([source]) => source)).toEqual(['source', 'typed later']);
+    expect(frame()).toBeDefined();
   });
 });
 

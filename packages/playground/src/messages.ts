@@ -57,6 +57,10 @@ export interface PlayMessages {
   messageCount: (count: number) => string;
   /** Writes the line that says how many messages the console left out (P05). */
   more: (count: number) => string;
+  /** The word a screen reader says before a warning of the console. */
+  warning: string;
+  /** The word a screen reader says before an error of the console. */
+  error: string;
   /** Writes the place of a message in `main.ts` (P08). */
   atLine: (line: number) => string;
 }
@@ -152,6 +156,8 @@ export const messages: Record<Locale, PlayMessages> = {
     clear: 'Clear',
     runtimeMissing: 'The playground was updated or is offline. Reload to run.',
     messageCount: messageCountEn,
+    warning: 'Warning',
+    error: 'Error',
     /**
      * @param count - How many messages were left out.
      * @returns The line of the console.
@@ -190,6 +196,8 @@ export const messages: Record<Locale, PlayMessages> = {
     clear: 'Очистить',
     runtimeMissing: 'Песочница обновилась или нет сети. Перезагрузите страницу, чтобы запустить.',
     messageCount: messageCountRu,
+    warning: 'Предупреждение',
+    error: 'Ошибка',
     /**
      * @param count - How many messages were left out.
      * @returns The line of the console.

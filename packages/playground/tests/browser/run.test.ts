@@ -111,6 +111,18 @@ describe('the run and its console (P01 to P05, AC-11 to AC-13)', () => {
     await press(page);
     await expect.poll(() => consoleLines(page), { timeout: slow }).toEqual(['Error: x1 (line 3)']);
 
+    // a frame of an older run is removed with its timers, so only the new run is heard (P09)
+    await setCode(page, "setInterval(() => console.log('old'), 5);");
+    await press(page);
+    await expect
+      .poll(async () => (await consoleLines(page)).includes('old'), { timeout: slow })
+      .toBe(true);
+    await setCode(page, "console.log('new');");
+    await press(page);
+    await expect.poll(() => consoleLines(page), { timeout: slow }).toEqual(['new']);
+    await page.waitForTimeout(300);
+    expect(await consoleLines(page)).toEqual(['new']);
+
     // a message that the shell's own page posts is not the frame's, and an old run's id is not the current one
     await page.evaluate(() => {
       window.postMessage({ type: 'console', run: '0', level: 'log', text: 'old run' }, '*');
@@ -120,7 +132,23 @@ describe('the run and its console (P01 to P05, AC-11 to AC-13)', () => {
       );
     });
     await page.waitForTimeout(300);
-    expect(await consoleLines(page)).toEqual(['Error: x1 (line 3)']);
+    expect(await consoleLines(page)).toEqual(['new']);
+    await page.close();
+  });
+
+  it('says the same when the preview page itself does not load (P11)', async () => {
+    const { page } = await openShell(browser);
+    await page.route('**/preview?**', (route) => route.abort('internetdisconnected'));
+
+    await setCode(page, "console.log('ran');");
+    await press(page);
+
+    await waitText(
+      page.locator('.message[data-kind="runtime"]'),
+      'The playground was updated or is offline. Reload to run.',
+      true,
+    );
+    expect(await consoleLines(page)).toEqual([]);
     await page.close();
   });
 
