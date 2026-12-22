@@ -1,8 +1,8 @@
 {
   "script": "hostile",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "13a610c",
-  "at": "2026-12-22T16:40:10.449Z",
+  "commit": "945d838",
+  "at": "2026-12-22T18:21:42.799Z",
   "status": "measured",
   "story": "US1.1, US1.2, US2.1, US2.2",
   "args": {},
@@ -14,7 +14,11 @@
     "repo-pulse",
     "read-meter",
     "local-price",
-    "price-toggle"
+    "price-toggle",
+    "slot-picker",
+    "waitlist-card",
+    "poll-card",
+    "consent-card"
   ],
   "engines": {
     "chromium": {
@@ -309,6 +313,114 @@
             "fontFamily": "ecmact-w-familjen-grotesk, \"Familjen Grotesk\", ui-sans-serif, system-ui, sans-serif",
             "color": "rgb(37, 51, 217)",
             "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "slot-picker": {
+          "clean": {
+            "tag": "slot-picker",
+            "background": "rgb(28, 28, 28)",
+            "radius": "40px",
+            "padding": "20px",
+            "shadow": "rgba(0, 0, 0, 0.7) 0px 18px 40px -16px, rgba(0, 0, 0, 0.25) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-space-mono, \"Space Mono\", ui-monospace, Menlo, monospace",
+            "color": "rgb(242, 194, 48)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "slot-picker",
+            "background": "rgb(28, 28, 28)",
+            "radius": "40px",
+            "padding": "20px",
+            "shadow": "rgba(0, 0, 0, 0.7) 0px 18px 40px -16px, rgba(0, 0, 0, 0.25) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-space-mono, \"Space Mono\", ui-monospace, Menlo, monospace",
+            "color": "rgb(242, 194, 48)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "waitlist-card": {
+          "clean": {
+            "tag": "waitlist-card",
+            "background": "rgb(255, 230, 0)",
+            "radius": "0px",
+            "padding": "20px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, \"Archivo Black\", Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "waitlist-card",
+            "background": "rgb(255, 230, 0)",
+            "radius": "0px",
+            "padding": "20px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, \"Archivo Black\", Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "poll-card": {
+          "clean": {
+            "tag": "poll-card",
+            "background": "rgb(221, 229, 207)",
+            "radius": "55% 40%",
+            "padding": "38px 28px 28px",
+            "shadow": "rgba(47, 74, 42, 0.5) 0px 18px 40px -18px, rgba(47, 74, 42, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, \"Times New Roman\", serif",
+            "color": "rgb(47, 74, 42)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "poll-card",
+            "background": "rgb(221, 229, 207)",
+            "radius": "55% 40%",
+            "padding": "38px 28px 28px",
+            "shadow": "rgba(47, 74, 42, 0.5) 0px 18px 40px -18px, rgba(47, 74, 42, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, \"Times New Roman\", serif",
+            "color": "rgb(47, 74, 42)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "consent-card": {
+          "clean": {
+            "tag": "consent-card",
+            "background": "rgb(217, 185, 139)",
+            "radius": "10px",
+            "padding": "16px 20px",
+            "shadow": "rgba(59, 36, 16, 0.5) 0px 18px 40px -16px, rgba(59, 36, 16, 0.2) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-courier-prime, \"Courier Prime\", ui-monospace, Menlo, monospace",
+            "color": "rgb(59, 36, 16)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "consent-card",
+            "background": "rgb(217, 185, 139)",
+            "radius": "10px",
+            "padding": "16px 20px",
+            "shadow": "rgba(59, 36, 16, 0.5) 0px 18px 40px -16px, rgba(59, 36, 16, 0.2) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-courier-prime, \"Courier Prime\", ui-monospace, Menlo, monospace",
+            "color": "rgb(59, 36, 16)",
+            "label": "none",
             "width": 260,
             "height": 360
           },
@@ -612,6 +724,114 @@
             "height": 360
           },
           "differ": []
+        },
+        "slot-picker": {
+          "clean": {
+            "tag": "slot-picker",
+            "background": "rgb(28, 28, 28)",
+            "radius": "40px",
+            "padding": "20px",
+            "shadow": "rgba(0, 0, 0, 0.7) 0px 18px 40px -16px, rgba(0, 0, 0, 0.25) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-space-mono, Space Mono, ui-monospace, Menlo, monospace",
+            "color": "rgb(242, 194, 48)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "slot-picker",
+            "background": "rgb(28, 28, 28)",
+            "radius": "40px",
+            "padding": "20px",
+            "shadow": "rgba(0, 0, 0, 0.7) 0px 18px 40px -16px, rgba(0, 0, 0, 0.25) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-space-mono, Space Mono, ui-monospace, Menlo, monospace",
+            "color": "rgb(242, 194, 48)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "waitlist-card": {
+          "clean": {
+            "tag": "waitlist-card",
+            "background": "rgb(255, 230, 0)",
+            "radius": "0px",
+            "padding": "20px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, Archivo Black, Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "waitlist-card",
+            "background": "rgb(255, 230, 0)",
+            "radius": "0px",
+            "padding": "20px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, Archivo Black, Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "poll-card": {
+          "clean": {
+            "tag": "poll-card",
+            "background": "rgb(221, 229, 207)",
+            "radius": "55% 40%",
+            "padding": "38px 28px 28px",
+            "shadow": "rgba(47, 74, 42, 0.5) 0px 18px 40px -18px, rgba(47, 74, 42, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, Times New Roman, serif",
+            "color": "rgb(47, 74, 42)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "poll-card",
+            "background": "rgb(221, 229, 207)",
+            "radius": "55% 40%",
+            "padding": "38px 28px 28px",
+            "shadow": "rgba(47, 74, 42, 0.5) 0px 18px 40px -18px, rgba(47, 74, 42, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, Times New Roman, serif",
+            "color": "rgb(47, 74, 42)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "consent-card": {
+          "clean": {
+            "tag": "consent-card",
+            "background": "rgb(217, 185, 139)",
+            "radius": "10px",
+            "padding": "16px 20px",
+            "shadow": "rgba(59, 36, 16, 0.5) 0px 18px 40px -16px, rgba(59, 36, 16, 0.2) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-courier-prime, Courier Prime, ui-monospace, Menlo, monospace",
+            "color": "rgb(59, 36, 16)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "consent-card",
+            "background": "rgb(217, 185, 139)",
+            "radius": "10px",
+            "padding": "16px 20px",
+            "shadow": "rgba(59, 36, 16, 0.5) 0px 18px 40px -16px, rgba(59, 36, 16, 0.2) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-courier-prime, Courier Prime, ui-monospace, Menlo, monospace",
+            "color": "rgb(59, 36, 16)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
         }
       }
     },
@@ -907,6 +1127,114 @@
             "fontFamily": "ecmact-w-familjen-grotesk, Familjen Grotesk, ui-sans-serif, system-ui, sans-serif",
             "color": "rgb(37, 51, 217)",
             "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "slot-picker": {
+          "clean": {
+            "tag": "slot-picker",
+            "background": "rgb(28, 28, 28)",
+            "radius": "40px",
+            "padding": "20px",
+            "shadow": "rgba(0, 0, 0, 0.7) 0px 18px 40px -16px, rgba(0, 0, 0, 0.25) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-space-mono, Space Mono, ui-monospace, Menlo, monospace",
+            "color": "rgb(242, 194, 48)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "slot-picker",
+            "background": "rgb(28, 28, 28)",
+            "radius": "40px",
+            "padding": "20px",
+            "shadow": "rgba(0, 0, 0, 0.7) 0px 18px 40px -16px, rgba(0, 0, 0, 0.25) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-space-mono, Space Mono, ui-monospace, Menlo, monospace",
+            "color": "rgb(242, 194, 48)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "waitlist-card": {
+          "clean": {
+            "tag": "waitlist-card",
+            "background": "rgb(255, 230, 0)",
+            "radius": "0px",
+            "padding": "20px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, Archivo Black, Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "waitlist-card",
+            "background": "rgb(255, 230, 0)",
+            "radius": "0px",
+            "padding": "20px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, Archivo Black, Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "poll-card": {
+          "clean": {
+            "tag": "poll-card",
+            "background": "rgb(221, 229, 207)",
+            "radius": "55% 40%",
+            "padding": "38px 28px 28px",
+            "shadow": "rgba(47, 74, 42, 0.5) 0px 18px 40px -18px, rgba(47, 74, 42, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, Times New Roman, serif",
+            "color": "rgb(47, 74, 42)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "poll-card",
+            "background": "rgb(221, 229, 207)",
+            "radius": "55% 40%",
+            "padding": "38px 28px 28px",
+            "shadow": "rgba(47, 74, 42, 0.5) 0px 18px 40px -18px, rgba(47, 74, 42, 0.15) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, Times New Roman, serif",
+            "color": "rgb(47, 74, 42)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "consent-card": {
+          "clean": {
+            "tag": "consent-card",
+            "background": "rgb(217, 185, 139)",
+            "radius": "10px",
+            "padding": "16px 20px",
+            "shadow": "rgba(59, 36, 16, 0.5) 0px 18px 40px -16px, rgba(59, 36, 16, 0.2) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-courier-prime, Courier Prime, ui-monospace, Menlo, monospace",
+            "color": "rgb(59, 36, 16)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "consent-card",
+            "background": "rgb(217, 185, 139)",
+            "radius": "10px",
+            "padding": "16px 20px",
+            "shadow": "rgba(59, 36, 16, 0.5) 0px 18px 40px -16px, rgba(59, 36, 16, 0.2) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-courier-prime, Courier Prime, ui-monospace, Menlo, monospace",
+            "color": "rgb(59, 36, 16)",
+            "label": "none",
             "width": 260,
             "height": 360
           },

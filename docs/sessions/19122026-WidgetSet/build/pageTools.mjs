@@ -52,8 +52,13 @@ export const collectText = () => {
       for (const node of nodes) {
         const range = document.createRange();
         range.selectNodeContents(node);
-        for (const q of range.getClientRects())
-          lines.push([q.left + window.scrollX, q.top + window.scrollY, q.width, q.height]);
+        for (const q of range.getClientRects()) {
+          // a text that its own box shortens (an ellipsis, a clamp) shows only inside that box (US2.4).
+          const left = cs.overflowX === 'visible' ? q.left : Math.max(q.left, r.left);
+          const right = cs.overflowX === 'visible' ? q.right : Math.min(q.right, r.right);
+          if (right > left)
+            lines.push([left + window.scrollX, q.top + window.scrollY, right - left, q.height]);
+        }
       }
       const fill = rgba(cs.webkitTextFillColor || cs.color);
       const clipped = cs.backgroundClip === 'text' || cs.webkitBackgroundClip === 'text';

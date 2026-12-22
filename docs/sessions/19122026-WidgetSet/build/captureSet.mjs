@@ -17,11 +17,13 @@ import { builtSetTags, setAttributes } from './lists.mjs';
  *
  *   node docs/sessions/19122026-WidgetSet/build/captureSet.mjs
  */
-const folder = `${session}/captures/us2.3`;
+const folder = `${session}/captures/us2.4`;
 await mkdir(folder, { recursive: true });
 const widths = [240, 260, 360];
 // only the widgets of the story at hand are captured again; the pictures of the earlier stories stay where they are.
-const captured = builtSetTags.filter((tag) => ['team-clock', 'price-toggle'].includes(tag));
+const captured = builtSetTags.filter((tag) =>
+  ['slot-picker', 'waitlist-card', 'poll-card', 'consent-card'].includes(tag),
+);
 const built = await buildSession(builtSetTags);
 const local = await serveBuilt(
   built,
@@ -82,6 +84,10 @@ const stage = await serveBuilt(
     'local-price': '#C73E28',
     'team-clock': '#16205A',
     'price-toggle': '#F2EFE6',
+    'slot-picker': '#1C1C1C',
+    'waitlist-card': '#FFE600',
+    'poll-card': '#DDE5CF',
+    'consent-card': '#D9B98B',
   }),
   [{ path: '/stage.html', html: deckPage() }],
 );

@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 /*
  * The lists that the scripts of this session read: the widgets of today, the host pages, the widgets of the new set,
@@ -40,15 +40,15 @@ export const setTags = [
   'local-price',
   'price-toggle',
   'slot-picker',
-  'waitlist',
+  'waitlist-card',
   'otp-input',
-  'poll',
+  'poll-card',
   'consent-card',
   'cart-chip',
   'launch-countdown',
   'before-after',
   'audio-clip',
-  'testimonial',
+  'testimonial-card',
   'qr-share',
   'copy-command',
   'whats-new',
@@ -95,6 +95,33 @@ export const setAttributes = {
   },
   // the largest price that the card shows, in a currency whose code is long to write.
   'price-toggle': { monthly: '999999999.99', yearly: '999999999.99', currency: 'CZK' },
+  // the longest weekday name, four days and six times, the most that the card holds (US2.4).
+  'slot-picker': {
+    slots: JSON.stringify(
+      ['Wednesday 14', 'Thursday 15', 'Saturday 17', 'Wednesday 21'].map((day) => ({
+        day,
+        times: ['09:30', '11:00', '14:00', '16:30', '17:00', '18:30'],
+      })),
+    ),
+  },
+  // a position of nine digits.
+  'waitlist-card': { position: '999999999' },
+  // a question of two hundred characters, options of eighty and counts of three digits.
+  'poll-card': {
+    question: 'Which of these is the one thing that you would want to change first? '
+      .repeat(3)
+      .slice(0, 200),
+    options: JSON.stringify(['Z'.repeat(80), 'Y'.repeat(80), 'a short one', 'X'.repeat(80)]),
+    votes: '[999,512,100,7]',
+  },
+  // three categories, the most that the card holds, one with a name of ninety characters.
+  'consent-card': {
+    categories: JSON.stringify([
+      { id: 'a', label: 'Essential', locked: true },
+      { id: 'b', label: 'Analytics', on: true },
+      { id: 'c', label: 'Pneumonoultramicroscopicsilicovolcanoconiosis'.repeat(2) },
+    ]),
+  },
 };
 
 /** The seven host pages of today, under `/hosts/`. */
@@ -145,3 +172,13 @@ export const names = (tag) => {
 export const builtSetTags = setTags.filter((tag) =>
   existsSync(`${process.cwd()}/packages/site/src/widgets/${names(tag).file}.ts`),
 );
+
+// a row of the registry whose tag is not in `setTags` would be dropped by every check without a word: fail instead.
+const rowTags = [
+  ...readFileSync(`${process.cwd()}/packages/site/src/content/widgetSet.ts`, 'utf8').matchAll(
+    /^ {4}tag: '([^']+)'/gm,
+  ),
+].map((m) => m[1]);
+const missing = rowTags.filter((tag) => !setTags.includes(tag));
+if (missing.length)
+  throw new Error(`lists.mjs: the registry has rows that setTags lacks: ${missing.join(', ')}`);
