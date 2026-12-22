@@ -7,7 +7,7 @@ State: epic #240 "the deck", F4 running. The owner approved spec 1.2 and plan 1.
 Next:
 
 1. #312 (US1.4, the stage): pull request #326, merged by the coordinating session once CI is green (D200). US6.1 AC-12 measures its cost again with the widgets (D200: 76 ms against 50). D201 accepts the 960 by 470 window.
-2. US2.1 (#250, `uptime-bar` and `read-meter`, the hi-tech and organic rules): built on `feature/250-uptime-read-meter`, record `measure/us2.1-record.md`, D202 to D205. Later widgets reuse `sharedWords`, `sampleData` and the `.clamp` of `card.ts` (D205).
+2. US2.1 (#250, `uptime-bar` and `read-meter`, the hi-tech and organic rules): built on `feature/250-uptime-read-meter`, record `measure/us2.1-record.md`, D202 to D206. Later widgets reuse `sharedWords`, `sampleData` and the `.clamp` of `card.ts` (D206).
 3. US1.3 is merged (D192, D193). US2.7, P4, P5, US6.1, US7.1 follow #326; the widgets of P2 can start.
 
 Each story: own branch from `main`, one PR with a title only, gate on Node 22, `sdd-reviewer`, merge when CI is green (D159).

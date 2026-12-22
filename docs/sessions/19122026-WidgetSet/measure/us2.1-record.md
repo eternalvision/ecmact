@@ -5,7 +5,7 @@ Model: Sonnet 5.5; review: Opus 5.6 (`sdd-reviewer`). Node 22.21.1, darwin arm64
 ## Departures and decisions
 
 - D202 to D204: where sample data keeps its record (`sampleData`, skipped by the word scan), the three shared words of a widget that may not import `net.ts` (`sharedWords` in `hostData.ts`), the words and rules added to the two widgets.
-- D205: a long label or caption is cut at two lines with the full text in `title`; `findClipped` and the contrast script skip what the widget itself shortens or hides.
+- D206: a long label or caption is cut at two lines with the full text in `title`; `findClipped` and the contrast script skip what the widget itself shortens or hides.
 - `card.ts` label and caption are now `class="label clamp"` and `class="caption clamp"` with a `title`.
 - `read-meter` says "of {n} min in all" by default (AC-04), not "of an 11 min read" as board 02 drew it. The other defaults marked † (degraded, down, done, chart-name, top-label, label) are in the record of words of each file.
 

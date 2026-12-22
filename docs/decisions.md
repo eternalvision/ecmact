@@ -742,6 +742,21 @@ The owner's answer, relayed by the coordinating session, in his words "Прин�
 
 Set aside: a focus pan past the limit (changes J02 and J15); no hero panel in such a window.
 
+## D205 (2026-12-22) Where US1.2 differs from the playground plan
+
+Settled by the session of US1.2 (#301); reversible.
+
+- The build writes its facts into the head of `index.html` as `<meta name="play-…">` elements (`types`, `version`, `commit`, `docs`), and `main.ts` reads them. A `<meta>` is no script, so the policy of the shell stays as it is. The commit is `git rev-parse --short HEAD`, else `GITHUB_SHA`, else `unknown`; the version is that of the root `package.json` (Q4).
+- The link "Docs" points at `https://eternalvision.github.io/ecmact/` (`PLAY_DOCS` overrides it at build time), because the site has no other address until #285 moves it. It is one constant of the build, so the move changes one value.
+- `Ctrl/⌘ + S` and `Ctrl/⌘ + Enter` are taken by one capture listener on the document in `shell.ts`, not by Monaco commands, so they work wherever the focus is and the browser's save dialog never opens. They call `shell.hooks.share` and `shell.hooks.run`, which do nothing until US2.2 and US1.3 assign them; AC-09 therefore checks `defaultPrevented` in the browser and the call of the hook in a unit test.
+- The editor starts with a short program that has no error (`signal`, `console.log`), so the count of AC-08 begins at zero; US2.1 replaces it with the starting example.
+- A worker is reported only when it does not answer: `workerReady` makes a real round trip (`getSyntacticDiagnostics`), the whole attempt timed (15 s at the start and a moment after the code changes; 3 s after an `error` event of the TypeScript worker, so a script that fails to load shows the bar in about three seconds). An `error` event alone is not proof, because a live worker can throw once and go on; the `error` event of the editor worker is handled and says nothing. Monaco rethrows a failed worker script as an uncaught `error` event of the page with the worker as its target; the shell cancels it, so there is no unhandled error (AC-10). `types.json` has a limit of 8 s, after which the editor opens without it.
+- The status bar says "Checking the code…" until the worker has answered and "Errors are not checked" once the worker is reported, so it never says "0 errors" for code that nothing checked.
+- `Ctrl/⌘ + S` is also taken where the layout has no Latin letters (`code` is `KeyS` and `key` is not a Latin letter), and not with Shift; E05 names only `Ctrl/⌘ + S`.
+- W1's draggable split is built here: a focusable `role="separator"` between the panes (arrows, Home, End and the pointer; 20 to 80 percent), hidden in the narrow layout. The share of the width is not remembered.
+- `Shell.onLocale(listener)` lets a story write its own labels again after a language switch; `previewTitle` is for the frame of US1.3.
+- The toolbar has the slots of PG11 as empty elements that CSS hides, so no button ships dead. The editor font is the stack of the site (`Geist Mono` first); the playground does not ship that font file, so a machine without it shows the next monospace of the stack.
+
 ## D202 (2026-12-22) Sample and template data stand in a record called `sampleData`, which the word scan skips
 
 Decided in US2.1, as D192 asked. A widget that shows invented facts (D138) or a template keeps them in one `const sampleData` of its own source, an object or an array literal. The scan of the words (`tests/wordScan.ts`) does not read that record, so a sample title, a sample name or a sample number in it is not a word "written outside the record"; every other literal of the source is still read. `uptime-bar` uses it for the places of its two sample incidents. The sample must still say "sample" in visible words (PL19), and that word is the widget's, in `wordDefaults`, or the shared `sample-text` (D203). A test plants the record and a literal beside it. The scan remains a syntax scan: what reaches the screen from `sampleData` is read by the review and on the capture of the widget.
@@ -760,8 +775,9 @@ Words added to `uptime-bar`, which section 7.2 does not list: `top-label` and `l
 
 Set aside: a retry for an unusable inline text; announcing the minutes at every scroll.
 
-## D205 (2026-12-22) A long label or caption is cut at two lines, with the full text in `title`
+## D206 (2026-12-22) A long label or caption is cut at two lines, with the full text in `title`
 
 L06 asks that no text of a card is cut at 240, 260 and 360 px with a value of 90 characters (a word with no space, a sentence, a right-to-left text). `card.ts` gives the label and the caption one shared rule: two lines (`line-clamp`), `overflow-wrap: anywhere`, and the full text in `title`, so a reader who sees the end of the line can still read the rest. The same rule is on the headline, the ends and the retry button of `uptime-bar` and on the two lines of `read-meter`. The check `clip.mjs` (the session script `findClipped`) treats a text as not cut when its own element shortens it with an ellipsis or a line clamp and holds that text in `title`; any other cut is still a problem. The check of contrast skips a text that is visually hidden (a box of 2 px or less), as the clip check does.
 
 Set aside: a scroll inside the body of a card (the card would hold a control that a press on it could mistake for the card, and the clip check still saw the geometry as cut); a smaller font for a long value (the size would change with the text); no limit (a long word pushes the grip corner).
+||||||| 270b3fc

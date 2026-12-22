@@ -113,7 +113,7 @@ export const showText = () => {
 
 /**
  * Lists the texts whose box is cut by a clipping ancestor, or that an ellipsis or a line clamp cuts, apart from a
- * text that its own element shortens and repeats whole in its `title` (L06, D205).
+ * text that its own element shortens and repeats whole in its `title` (L06, D206).
  */
 export const findClipped = () => {
   const out = [];
@@ -170,7 +170,7 @@ export const findClipped = () => {
       )
         cut = { by: 'line-clamp', over: el.scrollHeight - el.clientHeight };
       // L06 lets a text be shortened with an ellipsis when it stays whole for assistive technology and in its title:
-      // an element that shortens itself, and says all of its text in `title`, is not reported (D205).
+      // an element that shortens itself, and says all of its text in `title`, is not reported (D206).
       if (
         cut &&
         (cut.self || cut.by === 'ellipsis' || cut.by === 'line-clamp') &&

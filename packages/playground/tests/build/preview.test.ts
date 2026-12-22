@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { inlineScriptHashes, previewPage } from '@play/build/preview';
+import { inlineScriptHashes, previewPage, shellPage } from '@play/build/preview';
 
 const template = '<head><!-- importmap --></head><body><div id="app"></div><!-- bridge --></body>';
 
@@ -30,5 +30,18 @@ describe('inlineScriptHashes', () => {
     const html = '<script>a</script><script type="module" src="/a.js"></script><script>b</script>';
 
     expect(inlineScriptHashes(html)).toHaveLength(2);
+  });
+});
+
+describe('shellPage', () => {
+  it('writes each fact as a meta element before the end of the head', () => {
+    expect(shellPage('<head><title>x</title></head>', { types: '/a.json', docs: 'q"&' })).toBe(
+      '<head><title>x</title><meta name="play-types" content="/a.json" />' +
+        '<meta name="play-docs" content="q&quot;&amp;" /></head>',
+    );
+  });
+
+  it('refuses a page without a head', () => {
+    expect(() => shellPage('<body></body>', {})).toThrow('head');
   });
 });
