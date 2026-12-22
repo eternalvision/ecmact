@@ -35,6 +35,20 @@ describe('messages', () => {
     expect(messages.ru.errors(0)).toBe('0 ошибок');
   });
 
+  it('counts messages with the plural of each language and writes the other run labels', () => {
+    expect(messages.en.messageCount(1)).toBe('1 message');
+    expect(messages.en.messageCount(2)).toBe('2 messages');
+    expect(messages.ru.messageCount(1)).toBe('1 сообщение');
+    expect(messages.ru.messageCount(3)).toBe('3 сообщения');
+    expect(messages.ru.messageCount(11)).toBe('11 сообщений');
+    expect(messages.ru.messageCount(12)).toBe('12 сообщений');
+    expect(messages.ru.messageCount(25)).toBe('25 сообщений');
+    expect(messages.en.more(500)).toBe('and 500 more');
+    expect(messages.ru.more(500)).toBe('и ещё 500');
+    expect(messages.en.atLine(3)).toBe('line 3');
+    expect(messages.ru.atLine(3)).toBe('строка 3');
+  });
+
   it('writes the build', () => {
     expect(messages.en.build('3.1.2', 'abc1234')).toBe('ecmact 3.1.2 · abc1234');
   });
