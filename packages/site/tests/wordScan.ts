@@ -8,6 +8,13 @@ import { sourcePath, type Sources } from '@tests/widgetGuards';
  */
 export const wordRecordName = 'wordDefaults';
 
+/**
+ * The name of the record of sample and template data in the source of a widget (D202): a `const` whose value is an
+ * object or an array literal. The scan does not read it, because what stands there is data that the widget shows as
+ * invented (D138), not a word of the widget.
+ */
+export const sampleRecordName = 'sampleData';
+
 /** The properties and assignments whose value a visitor or a screen reader meets as words. */
 const wordKey =
   /^(?:label|name|title|alt|placeholder|heading|caption|textContent|innerText|ariaLabel|aria-(?:label|valuetext|description|roledescription|placeholder)|(?!(?:class|local|node|tag|animation|timeZone)Name$)\w+(?:Name|Text|Label))$/;
@@ -85,6 +92,7 @@ export const readWords = (source: string) => {
   const factories = new Set<string>();
   let record: Record<string, string> | undefined;
   let recordNode: ts.Node | undefined;
+  const sampleNodes = new Set<ts.Node>();
   const found = new Set<string>();
 
   /**
@@ -105,6 +113,13 @@ export const readWords = (source: string) => {
     if (ts.isVariableDeclaration(node) && node.initializer) {
       if (ts.isObjectBindingPattern(node.name) && node.initializer.getText() === 'tags')
         node.name.elements.forEach((element) => factories.add(element.name.getText()));
+      if (node.name.getText() === sampleRecordName) {
+        let value: ts.Expression = node.initializer;
+        while (ts.isAsExpression(value) || ts.isSatisfiesExpression(value))
+          value = value.expression;
+        if (ts.isObjectLiteralExpression(value) || ts.isArrayLiteralExpression(value))
+          sampleNodes.add(value);
+      }
       if (node.name.getText() === wordRecordName) {
         let value: ts.Expression = node.initializer;
         while (ts.isAsExpression(value) || ts.isSatisfiesExpression(value))
@@ -130,7 +145,13 @@ export const readWords = (source: string) => {
    * @param node - A node of the source.
    */
   const visit = (node: ts.Node) => {
-    if (node === recordNode || ts.isImportDeclaration(node) || ts.isTypeNode(node)) return;
+    if (
+      node === recordNode ||
+      sampleNodes.has(node) ||
+      ts.isImportDeclaration(node) ||
+      ts.isTypeNode(node)
+    )
+      return;
     const text = literalText(node);
     if (text !== undefined && (sentence.test(text) || markup.test(text))) found.add(text);
     if (ts.isCallExpression(node)) {

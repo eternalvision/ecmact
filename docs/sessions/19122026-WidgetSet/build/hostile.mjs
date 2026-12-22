@@ -2,13 +2,15 @@ import {
   args,
   base,
   buildEntry,
+  buildSession,
   eachEngine,
   playwright,
   serveBuilt,
+  sessionPage,
   stamp,
   writeRecord,
 } from './lib.mjs';
-import { engineNames } from './lists.mjs';
+import { builtSetTags, engineNames, setAttributes } from './lists.mjs';
 import { buildControls, controlsPage } from './controlsPage.mjs';
 
 /*
@@ -219,17 +221,83 @@ try {
   } finally {
     controlsServer.close();
   }
+
+  /** Reads, for each widget of the set, the surface of its card and the box of its host. */
+  const readSet = () =>
+    [...document.querySelectorAll('[data-tag]')].map((host) => {
+      const el = host.querySelector('*').shadowRoot.querySelector('.card');
+      const s = getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      const label = el.querySelector('.label');
+      return {
+        tag: host.dataset.tag,
+        background: s.backgroundColor,
+        radius: s.borderTopLeftRadius,
+        padding: s.padding,
+        shadow: s.boxShadow,
+        fontFamily: s.fontFamily,
+        color: s.color,
+        label: label ? getComputedStyle(label).textTransform : '',
+        width: Math.round(r.width * 10) / 10,
+        height: Math.round(r.height * 10) / 10,
+      };
+    });
+  const setBuild = await buildSession(builtSetTags, 'hostile-set');
+  const setItems = builtSetTags.map((tag) => ({ tag, attributes: setAttributes[tag] }));
+  const setPage = (css) =>
+    sessionPage(setItems, { width: 0, script: `${base}/embed/hostile-set.js` })
+      .replace('width:0px', 'width:260px')
+      .replace('</style>', `${css}</style>`);
+  const setServer = await serveBuilt(setBuild, [
+    { path: '/set-clean.html', html: setPage('') },
+    { path: '/set-hostile.html', html: setPage(hostile) },
+  ]);
+  try {
+    for (const [name, record] of Object.entries(engines)) {
+      const browser = await playwright[name].launch();
+      const measured = {};
+      for (const kind of ['clean', 'hostile']) {
+        const context = await browser.newContext({
+          viewport: { width: 700, height: 900 },
+          colorScheme: 'dark',
+          reducedMotion: 'reduce',
+        });
+        const tab = await context.newPage();
+        await tab.goto(`${setServer.origin}${base}/set-${kind}.html`);
+        await tab.evaluate(() => document.fonts.ready);
+        measured[kind] = await tab.evaluate(readSet);
+        await context.close();
+      }
+      record.set = {};
+      measured.clean.forEach((clean, index) => {
+        const dirty = measured.hostile[index];
+        const differ = Object.keys(clean).filter((key) => clean[key] !== dirty[key]);
+        record.set[clean.tag] = { clean, hostile: dirty, differ };
+        differ.forEach((key) =>
+          record.problems.push(
+            `${clean.tag}: ${key} is ${clean[key]} on a clean page and ${dirty[key]} on a hostile one`,
+          ),
+        );
+        if (dirty.width !== 260 || dirty.height !== 360)
+          record.problems.push(`${clean.tag}: the card is ${dirty.width}x${dirty.height}`);
+      });
+      await browser.close();
+    }
+  } finally {
+    setServer.close();
+  }
   const problems = Object.entries(engines).flatMap(([e, r]) =>
     r.problems.map((p) => `${e} / ${p}`),
   );
   const record = {
     ...(await stamp('hostile')),
     status: 'measured',
-    story: 'US1.1, US1.2',
+    story: 'US1.1, US1.2, US2.1',
     args: options,
     tags: [
       'shell-probe (the shell of a card with a placeholder body)',
       'controls-probe (the twelve control patterns, US1.2)',
+      ...builtSetTags,
     ],
     engines,
     problems,

@@ -595,6 +595,24 @@ describe('the words of the widgets of the set (S08)', () => {
     ).toEqual([]);
   });
 
+  it('does not read the record of sample data, and reads everything else of the source (D202)', () => {
+    const sample =
+      "const sampleData = { items: [{ title: 'Dark mode is here' }], name: 'Ada Lovelace' };";
+    expect(check(`${fixtureSource}\n${sample}`)).toEqual([]);
+    expect(
+      check(`${fixtureSource}\nconst sampleData = [{ title: 'Dark mode is here' }] as const;`),
+    ).toEqual([]);
+    expect(check(`${fixtureSource}\nconst sampleData = () => p('Hello there');`)).toEqual([
+      'x-note: "Hello there" is written outside the record',
+    ]);
+    expect(check(`${fixtureSource}\n${sample}\nconst z = () => p('thanks');`)).toEqual([
+      'x-note: "thanks" is written outside the record',
+    ]);
+    expect(check(`${fixtureSource}\nconst samples = { title: 'Dark mode is here' };`)).toEqual([
+      'x-note: "Dark mode is here" is written outside the record',
+    ]);
+  });
+
   it.each([
     ["p('thanks')", 'thanks'],
     ["p(() => (x ? 'yes' : props.no))", 'yes'],

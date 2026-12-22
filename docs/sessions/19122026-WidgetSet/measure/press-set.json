@@ -1,0 +1,59 @@
+{
+  "script": "press",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "def0c988",
+  "at": "2026-12-22T12:08:02.063Z",
+  "status": "measured",
+  "story": "US2.1",
+  "engines": {
+    "chromium": {
+      "report": {
+        "uptime-bar": {
+          "controls": 1,
+          "heldOnBare": true,
+          "under": []
+        },
+        "read-meter": {
+          "controls": 0,
+          "heldOnBare": true,
+          "under": []
+        },
+        "keyboardControls": 5
+      },
+      "problems": []
+    },
+    "firefox": {
+      "report": {
+        "uptime-bar": {
+          "controls": 1,
+          "heldOnBare": true,
+          "under": []
+        },
+        "read-meter": {
+          "controls": 0,
+          "heldOnBare": true,
+          "under": []
+        },
+        "keyboardControls": 54
+      },
+      "problems": []
+    },
+    "webkit": {
+      "report": {
+        "uptime-bar": {
+          "controls": 1,
+          "heldOnBare": true,
+          "under": []
+        },
+        "read-meter": {
+          "controls": 0,
+          "heldOnBare": true,
+          "under": []
+        },
+        "keyboardControls": 54
+      },
+      "problems": []
+    }
+  },
+  "problems": []
+}

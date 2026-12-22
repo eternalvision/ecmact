@@ -47,13 +47,19 @@ describe('card', () => {
     const body = document.createElement('b');
     const shell = card('status', body, 'All systems go');
     expect([...shell.children].map((child) => child.className)).toEqual([
-      'label',
+      'label clamp',
       'body',
-      'caption',
+      'caption clamp',
     ]);
     expect(shell.querySelector('.label')?.textContent).toBe('status');
     expect(shell.querySelector('.body')?.firstChild).toBe(body);
     expect(shell.querySelector('.caption')?.textContent).toBe('All systems go');
+  });
+
+  it('keeps the full label and caption in title for the two-line shortening', () => {
+    const shell = card('a long label', document.createElement('b'), 'a long caption');
+    expect(shell.querySelector('.label')?.getAttribute('title')).toBe('a long label');
+    expect(shell.querySelector('.caption')?.getAttribute('title')).toBe('a long caption');
   });
 
   it('takes a list of nodes for the body', () => {
