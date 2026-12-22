@@ -33,6 +33,7 @@ const playgroundDir = join(repository, 'packages', 'playground');
 const playgroundBrowser = [
   'editor.test.ts',
   'examples.test.ts',
+  'export.test.ts',
   'isolation.test.ts',
   'run.test.ts',
   'share.test.ts',

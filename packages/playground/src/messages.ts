@@ -73,8 +73,18 @@ export interface PlayMessages {
   shareCopied: string;
   /** The label of the field that shows a link the clipboard refused (S01). */
   shareField: string;
-  /** The refusal of a link that would be too long (S03); the export is offered by the next story's button. */
+  /** The refusal of a link that would be too long (S03); the export button sits in the same bar (US2.3). */
   shareTooLong: string;
+  /** The button that opens the code as a project on StackBlitz (X05). */
+  exportProject: string;
+  /** The button that copies the code (X06). */
+  copyCode: string;
+  /** The message after the code was copied (X06). */
+  codeCopied: string;
+  /** The message when the clipboard refused the code (X06). */
+  codeCopyFailed: string;
+  /** The message when the export could not start (X05). */
+  exportFailed: string;
   /** The bar for an address that cannot be read (S05). */
   linkUnreadable: string;
   /** The text of the preview before the code of a link has run (Q10). */
@@ -210,6 +220,11 @@ export const messages: Record<Locale, PlayMessages> = {
     shareCopied: 'The link is in the address bar and on the clipboard.',
     shareField: 'The clipboard refused. Copy the link from here:',
     shareTooLong: 'The code is too long for a link. Export it as a project instead.',
+    exportProject: 'Open in StackBlitz',
+    copyCode: 'Copy code',
+    codeCopied: 'The code is on the clipboard.',
+    codeCopyFailed: 'The clipboard refused. Select the code and copy it by hand.',
+    exportFailed: 'The export could not start. Copy the code instead.',
     linkUnreadable: 'This link could not be read. The default example is open instead.',
     linkPending: 'This code came from a link and has not run. Read it, then run it.',
     linkRun: 'Run the code of this link',
@@ -278,6 +293,11 @@ export const messages: Record<Locale, PlayMessages> = {
     shareCopied: 'Ссылка в адресной строке и в буфере обмена.',
     shareField: 'Буфер обмена отказал. Скопируйте ссылку отсюда:',
     shareTooLong: 'Код слишком длинный для ссылки. Экспортируйте его как проект.',
+    exportProject: 'Открыть в StackBlitz',
+    copyCode: 'Копировать код',
+    codeCopied: 'Код в буфере обмена.',
+    codeCopyFailed: 'Буфер обмена отказал. Выделите код и скопируйте вручную.',
+    exportFailed: 'Не удалось начать экспорт. Скопируйте код.',
     linkUnreadable: 'Эту ссылку не удалось прочитать. Вместо неё открыт пример по умолчанию.',
     linkPending: 'Этот код пришёл по ссылке и ещё не запускался. Прочитайте его, затем запустите.',
     linkRun: 'Запустить код этой ссылки',

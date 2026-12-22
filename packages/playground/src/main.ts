@@ -35,7 +35,14 @@ export const start = async (doc: Document): Promise<void> => {
     onFailure: shell.showBar,
   });
   const runner = setupRun({ doc, shell, editor });
-  await setupSession({ doc, shell, editor, runner, data: examples });
+  await setupSession({
+    doc,
+    shell,
+    editor,
+    runner,
+    data: examples,
+    version: meta(doc, 'version') ?? 'dev',
+  });
 };
 
 void start(document);
