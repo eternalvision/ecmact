@@ -297,6 +297,7 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
 
   runner.onReset(() => {
     // the frame is already gone (P09); the question is about the code and the draft (PG11)
+    const before = promptKind;
     setPrompt(undefined);
     ask(
       'reset',
@@ -309,7 +310,11 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
         menu.missing(undefined);
         open(current ?? fallback, false);
       },
-      () => menu.show(current?.id),
+      () => {
+        // code that was shown and had not run still waits for a click (Q10, PG13)
+        setPrompt(before);
+        menu.show(current?.id);
+      },
     );
   });
 
@@ -469,7 +474,10 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
           'replace',
           (m) => m.replaceLinkAsk,
           () => openLink(result.code),
-          () => undefined,
+          // the refused link must not stay in the address, or a reload opens it instead of the draft
+          () => {
+            if (readAddress(win).code === code) dropSource(win);
+          },
         );
       }
     });
