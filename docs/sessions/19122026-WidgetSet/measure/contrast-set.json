@@ -1,14 +1,14 @@
 {
   "script": "contrast",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "945d838",
-  "at": "2026-12-22T18:25:07.291Z",
+  "commit": "67da276",
+  "at": "2026-12-22T19:39:04.687Z",
   "target": "set",
   "limits": "text 4.5:1 (3:1 large), control border 3:1",
   "engines": {
     "chromium": {
       "/session.html": {
-        "checked": 90,
+        "checked": 103,
         "failing": [],
         "worst": [
           {
@@ -22,64 +22,64 @@
           },
           {
             "kind": "control border",
-            "widget": "slot-picker",
-            "element": "button",
-            "text": "Thursday 15",
-            "ratio": 3.51,
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 3.29,
             "limit": 3,
             "opacity": 1
           },
           {
             "kind": "control border",
-            "widget": "slot-picker",
-            "element": "button",
-            "text": "Saturday 17",
-            "ratio": 3.51,
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 3.29,
             "limit": 3,
             "opacity": 1
           },
           {
             "kind": "control border",
-            "widget": "slot-picker",
-            "element": "button",
-            "text": "Wednesday 21",
-            "ratio": 3.51,
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 3.29,
             "limit": 3,
             "opacity": 1
           },
           {
             "kind": "control border",
-            "widget": "slot-picker",
-            "element": "button",
-            "text": "11:00",
-            "ratio": 3.51,
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 3.29,
             "limit": 3,
             "opacity": 1
           },
           {
             "kind": "control border",
-            "widget": "slot-picker",
-            "element": "button",
-            "text": "14:00",
-            "ratio": 3.51,
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 3.29,
             "limit": 3,
             "opacity": 1
           },
           {
             "kind": "control border",
-            "widget": "slot-picker",
-            "element": "button",
-            "text": "16:30",
-            "ratio": 3.51,
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 3.29,
             "limit": 3,
             "opacity": 1
           },
           {
             "kind": "control border",
-            "widget": "slot-picker",
-            "element": "button",
-            "text": "17:00",
-            "ratio": 3.51,
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 3.29,
             "limit": 3,
             "opacity": 1
           }
@@ -90,7 +90,7 @@
     },
     "firefox": {
       "/session.html": {
-        "checked": 90,
+        "checked": 103,
         "failing": [],
         "worst": [
           {
@@ -104,64 +104,64 @@
           },
           {
             "kind": "control border",
-            "widget": "slot-picker",
-            "element": "button",
-            "text": "Thursday 15",
-            "ratio": 3.51,
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 3.29,
             "limit": 3,
             "opacity": 1
           },
           {
             "kind": "control border",
-            "widget": "slot-picker",
-            "element": "button",
-            "text": "Saturday 17",
-            "ratio": 3.51,
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 3.29,
             "limit": 3,
             "opacity": 1
           },
           {
             "kind": "control border",
-            "widget": "slot-picker",
-            "element": "button",
-            "text": "Wednesday 21",
-            "ratio": 3.51,
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 3.29,
             "limit": 3,
             "opacity": 1
           },
           {
             "kind": "control border",
-            "widget": "slot-picker",
-            "element": "button",
-            "text": "11:00",
-            "ratio": 3.51,
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 3.29,
             "limit": 3,
             "opacity": 1
           },
           {
             "kind": "control border",
-            "widget": "slot-picker",
-            "element": "button",
-            "text": "14:00",
-            "ratio": 3.51,
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 3.29,
             "limit": 3,
             "opacity": 1
           },
           {
             "kind": "control border",
-            "widget": "slot-picker",
-            "element": "button",
-            "text": "16:30",
-            "ratio": 3.51,
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 3.29,
             "limit": 3,
             "opacity": 1
           },
           {
             "kind": "control border",
-            "widget": "slot-picker",
-            "element": "button",
-            "text": "17:00",
-            "ratio": 3.51,
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 3.29,
             "limit": 3,
             "opacity": 1
           }
@@ -172,7 +172,7 @@
     },
     "webkit": {
       "/session.html": {
-        "checked": 90,
+        "checked": 103,
         "failing": [],
         "worst": [
           {
@@ -186,64 +186,64 @@
           },
           {
             "kind": "control border",
-            "widget": "slot-picker",
-            "element": "button",
-            "text": "Thursday 15",
-            "ratio": 3.51,
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 3.29,
             "limit": 3,
             "opacity": 1
           },
           {
             "kind": "control border",
-            "widget": "slot-picker",
-            "element": "button",
-            "text": "Saturday 17",
-            "ratio": 3.51,
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 3.29,
             "limit": 3,
             "opacity": 1
           },
           {
             "kind": "control border",
-            "widget": "slot-picker",
-            "element": "button",
-            "text": "Wednesday 21",
-            "ratio": 3.51,
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 3.29,
             "limit": 3,
             "opacity": 1
           },
           {
             "kind": "control border",
-            "widget": "slot-picker",
-            "element": "button",
-            "text": "11:00",
-            "ratio": 3.51,
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 3.29,
             "limit": 3,
             "opacity": 1
           },
           {
             "kind": "control border",
-            "widget": "slot-picker",
-            "element": "button",
-            "text": "14:00",
-            "ratio": 3.51,
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 3.29,
             "limit": 3,
             "opacity": 1
           },
           {
             "kind": "control border",
-            "widget": "slot-picker",
-            "element": "button",
-            "text": "16:30",
-            "ratio": 3.51,
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 3.29,
             "limit": 3,
             "opacity": 1
           },
           {
             "kind": "control border",
-            "widget": "slot-picker",
-            "element": "button",
-            "text": "17:00",
-            "ratio": 3.51,
+            "widget": "otp-input",
+            "element": "span",
+            "text": "",
+            "ratio": 3.29,
             "limit": 3,
             "opacity": 1
           }

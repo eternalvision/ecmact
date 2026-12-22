@@ -1,19 +1,22 @@
 {
   "script": "controls",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "945d838",
-  "at": "2026-12-22T18:25:13.124Z",
+  "commit": "67da276",
+  "at": "2026-12-22T19:34:48.191Z",
   "status": "measured",
-  "story": "US2.4",
+  "story": "US2.4 and US2.5",
   "engines": {
     "chromium": {
-      "problems": []
+      "problems": [],
+      "paste": ["clipboard"]
     },
     "firefox": {
-      "problems": []
+      "problems": [],
+      "paste": ["clipboard"]
     },
     "webkit": {
-      "problems": []
+      "problems": [],
+      "paste": ["clipboard"]
     }
   },
   "problems": []

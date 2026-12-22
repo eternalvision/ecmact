@@ -13,17 +13,15 @@ import { builtSetTags, setAttributes } from './lists.mjs';
 
 /*
  * Captures of the widgets of the new set for the owner (V07): each widget at 240, 260 and 360 pixels on a plain page,
- * with the sample, and on the stage at 1440 by 900 in Chromium. They go to `captures/us2.2/`.
+ * with the sample, and on the stage at 1440 by 900 in Chromium. They go to `captures/us2.5/`.
  *
  *   node docs/sessions/19122026-WidgetSet/build/captureSet.mjs
  */
-const folder = `${session}/captures/us2.4`;
+const folder = `${session}/captures/us2.5`;
 await mkdir(folder, { recursive: true });
 const widths = [240, 260, 360];
 // only the widgets of the story at hand are captured again; the pictures of the earlier stories stay where they are.
-const captured = builtSetTags.filter((tag) =>
-  ['slot-picker', 'waitlist-card', 'poll-card', 'consent-card'].includes(tag),
-);
+const captured = builtSetTags.filter((tag) => ['otp-input'].includes(tag));
 const built = await buildSession(builtSetTags);
 const local = await serveBuilt(
   built,
@@ -32,7 +30,12 @@ const local = await serveBuilt(
     html: sessionPage(
       builtSetTags.map((tag) => ({
         tag,
-        attributes: tag === 'read-meter' ? { target: '#story' } : {},
+        attributes:
+          tag === 'read-meter'
+            ? { target: '#story' }
+            : tag === 'otp-input'
+              ? { 'sent-to': '+420 ••• •• 21' }
+              : {},
       })),
       { width: w },
     )
@@ -76,6 +79,53 @@ try {
 } finally {
   local.close();
 }
+// the other states of `otp-input` (US2.5): a code that is partly typed, a whole one, and the resend, at 260 pixels.
+const states = await serveBuilt(
+  await buildSession(['otp-input']),
+  ['filled', 'resend'].map((state) => ({
+    path: `/otp-${state}.html`,
+    html: sessionPage(
+      [
+        {
+          tag: 'otp-input',
+          attributes: {
+            'sent-to': '+420 ••• •• 21',
+            ...(state === 'resend' ? { resend: '0' } : {}),
+          },
+        },
+      ],
+      { width: 260 },
+    ),
+  })),
+);
+try {
+  await eachEngine(
+    async (name, browser) => {
+      const context = await browser.newContext({
+        viewport: { width: 420, height: 700 },
+        deviceScaleFactor: 2,
+      });
+      const page = await context.newPage();
+      for (const state of ['filled', 'resend']) {
+        await page.goto(`${states.origin}${base}/otp-${state}.html`);
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForTimeout(500);
+        if (state === 'filled') {
+          await page.keyboard.press('Tab');
+          await page.keyboard.type('4829');
+        }
+        await page.waitForTimeout(300);
+        await page
+          .locator('.row[data-tag="otp-input"]')
+          .screenshot({ path: `${folder}/otp-input-${state}-${name}.png` });
+      }
+      await context.close();
+    },
+    ['chromium'],
+  );
+} finally {
+  states.close();
+}
 const stage = await serveBuilt(
   await buildDeckSet(builtSetTags, setAttributes, {
     'uptime-bar': '#05080A',
@@ -88,6 +138,7 @@ const stage = await serveBuilt(
     'waitlist-card': '#FFE600',
     'poll-card': '#DDE5CF',
     'consent-card': '#D9B98B',
+    'otp-input': '#0B0F0C',
   }),
   [{ path: '/stage.html', html: deckPage() }],
 );
