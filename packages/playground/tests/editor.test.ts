@@ -1,4 +1,6 @@
+import ts from 'typescript';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { options as checkedOptions } from '@site-tests/content/checkPlayable';
 
 const mocks = vi.hoisted(() => {
   const markers: { severity: number }[] = [];
@@ -141,6 +143,25 @@ describe('compilerOptions (E01)', () => {
     expect(compilerOptions.lib).toContain('lib.dom.d.ts');
     expect(compilerOptions).not.toHaveProperty('noEmit');
     expect(compilerOptions).not.toHaveProperty('types');
+  });
+
+  it('is what the site checks the blocks marked play against (drift of US3.1)', () => {
+    // the options `checkPlayable` adds for a program that is never emitted or resolved by the worker
+    const onlyChecker = ['noEmit', 'types', 'baseUrl', 'paths', 'pathsBasePath'];
+    // the options that only the worker needs
+    const onlyWorker = ['allowNonTsExtensions', 'inlineSourceMap', 'outDir'];
+    const shared = Object.fromEntries(
+      Object.entries(checkedOptions).filter(([name]) => !onlyChecker.includes(name)),
+    );
+    const worker = Object.fromEntries(
+      Object.entries(compilerOptions).filter(([name]) => !onlyWorker.includes(name)),
+    );
+
+    expect(worker).toEqual(shared);
+    // the numbers are the enums of this TypeScript
+    expect(compilerOptions.target).toBe(ts.ScriptTarget.ES2022);
+    expect(compilerOptions.module).toBe(ts.ModuleKind.Preserve);
+    expect(compilerOptions.moduleResolution).toBe(ts.ModuleResolutionKind.Bundler);
   });
 });
 

@@ -59,6 +59,21 @@ stackblitz.com with `openProject` of `@stackblitz/sdk`, `{ newWindow: true }`: t
 example, or "ECMact playground", and asks for `ecmact@^<version of the build>`. "Copy code" always copies the code,
 because a blocked tab cannot be seen. The bar that refuses a long link has the export button too.
 
+## Sizes
+
+`npm run size --workspace packages/playground` (after a build) prints the gzip size, level 9, of the shell without
+Monaco, of the first load on the main thread, of the editor worker, of the TypeScript worker and of the runtime, and
+exits with 1 when one of the four budgets of `scripts/size.mjs` (PG15) is over. `npm test` runs it after the unit
+tests when a build (`dist` or `.test-dist`) exists and says so when none does. A breach goes to the owner with
+options: delay the worker until idle, drop languages of Monaco, or accept it.
+
+## Accessibility
+
+`tests/browser/access.test.ts` runs `axe-core` (a development dependency, injected with `evaluate` because the policy
+of the shell refuses a script tag) on the shell in both languages and both colour schemes, on the folded toolbar of
+the narrow layout and walks the toolbar with Tab. Monaco's own DOM and the preview frame are left out of the run; the
+findings in Monaco are listed in `docs/sessions/20122026-Playground/measure/us4.1-record.md`.
+
 ## Tests
 
 - `npm test --workspace packages/playground`: the unit tests, 100% coverage of `src`.

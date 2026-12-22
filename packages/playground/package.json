@@ -8,15 +8,19 @@
     "dev": "vite",
     "build": "vite build",
     "typecheck": "tsc",
-    "test": "vitest run --project unit --coverage",
+    "test": "vitest run --project unit --coverage && node scripts/size.mjs --if-built",
     "test:chromium": "ENGINE=chromium vitest run --project browser",
     "test:firefox": "ENGINE=firefox vitest run --project browser",
-    "test:webkit": "ENGINE=webkit vitest run --project browser"
+    "test:webkit": "ENGINE=webkit vitest run --project browser",
+    "size": "node scripts/size.mjs"
   },
   "author": "Alexandr Priadchenko",
   "license": "MIT",
   "dependencies": {
     "@stackblitz/sdk": "1.11.1",
     "monaco-editor": "0.58.0"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1"
   }
 }

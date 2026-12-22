@@ -6,7 +6,7 @@ import type { DocPage } from '@site/content/types';
 const library = resolve(import.meta.dirname, '../../../../src');
 
 /** The options of the starter of the playground (`compilerOptions` of `packages/playground/src/editor.ts`), by name. */
-const options: ts.CompilerOptions = {
+export const options: ts.CompilerOptions = {
   target: ts.ScriptTarget.ES2022,
   lib: ['lib.es2022.d.ts', 'lib.dom.d.ts', 'lib.dom.iterable.d.ts'],
   module: ts.ModuleKind.Preserve,
