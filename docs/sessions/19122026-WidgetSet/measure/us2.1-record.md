@@ -65,7 +65,7 @@ Side by side, board card (left) and widget at 260 px (right), Chromium, same sta
 | `read-meter` | ring 120 px at the left; track a 22% mix; percentage 22 px HTML; line 26 px; "of {n} min in all"; lines bunched    | ring 150 px centred, track `#C3CFB2`, SVG percentage 24/120, line 30 px, "of an {n} min read", spaced as board |
 | `uptime-bar` | padding 20; label 12 px, caption 13 px with letter spacing; three brackets; incident bars lower; ok bars full tone | padding 26, 15 px and 14 px, four brackets, one height, ok bars 85%                                            |
 
-One part is not 1:1 and cannot be: the board draws a fixed arc of about half a ring under "62%". The widget's arc is the real share, so at 62% it runs past the bottom. The shadow is the stage's, not the flat board's. Both are in D222.
+One part is not 1:1 and cannot be: the board draws a fixed arc of about half a ring under "62%". The widget's arc is the real share, so at 62% it runs past the bottom. Both are in D222. (Update 2026-12-23: the shadow is now the board's, and the total line chooses "a" or "an" by the number.)
 
 Statuspage (owner "Формат Statuspage"): `parseIncidents` and `parseStatus` in `uptimeBar.ts`; unit tests with a fixture in the service's shape (impact mapping, spans over days, an unresolved incident, a hostile span, another shape, an empty list, an address and the `data` attribute); `origins.status`, `policies['uptime-bar']` and the registry row; spec 7.5 and row 27, plan AC-02 and AC-04 follow. The live service was read once on 2026-12-22 (CORS `*`, no key, 50 incidents, the oldest GitHub's 2026-10-30) and is never fetched in a test.
 

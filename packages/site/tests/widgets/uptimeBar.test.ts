@@ -321,6 +321,9 @@ describe('<uptime-bar> without data (AC-03, B03)', () => {
     expect(sheet).toMatch(/\.bar\.ok[^}]*opacity: 0\.85/);
     expect(sheet).toMatch(/\.bar\.unknown[^}]*dashed/);
     expect(sheet).toMatch(/\.card \{[^}]*padding: 26px/);
+    expect(sheet).toMatch(
+      /box-shadow: var\(--w-shadow, 0(px)? 34px 60px -24px #3a2a1a66, 0(px)? 10px 20px -10px #0000002e\)/,
+    );
   });
 
   it('has a chart with a text that says the uptime and the incidents, and hides the rest', async () => {

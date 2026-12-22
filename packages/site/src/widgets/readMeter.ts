@@ -11,12 +11,33 @@ const { div, p } = tags;
 const wordDefaults = {
   'top-label': 'read-meter',
   'left-text': '{n} min left',
-  'total-text': 'of an {n} min read',
+  'total-text': 'of {a} {n} min read',
   'done-text': 'read to the end',
 };
 
 /** The outline of the ring: an uneven loop, drawn as a path so that its length is 100 units for the dash. */
 const loop = 'M60 8C92 6 114 30 112 60S90 114 60 112 6 92 8 60 28 10 60 8Z';
+
+/**
+ * Chooses "a" or "an" for a whole number, by how it is said in English: "an" before a number whose spoken form starts
+ * with a vowel sound, that is "eight", "eleven" or "eighteen" (8, 11, 18, 80 to 89, 800 to 899, and the same followed
+ * by "thousand", "million" and so on: 8,000, 11,000, 18,000, 80,000), and "a" before every other number.
+ *
+ * @param value - The number.
+ * @returns The article.
+ */
+export const articleFor = (value: number) => {
+  const digits = String(Math.trunc(Math.abs(value)));
+  // the first group of up to three digits is what is said first, before "thousand", "million" and so on.
+  const first = Number(digits.slice(0, digits.length % 3 || 3));
+  return first === 8 ||
+    first === 11 ||
+    first === 18 ||
+    (first >= 80 && first < 90) ||
+    (first >= 800 && first < 900)
+    ? 'an'
+    : 'a';
+};
 
 /**
  * Finds the element that the meter follows: the one `target` selects, or, with no `target`, the first `article`, else
@@ -36,6 +57,7 @@ export const readTarget = (selector: string) => {
 };
 
 const css = `
+  .card { box-shadow: var(--w-shadow, 0 34px 60px -24px #3a2a1a66, 0 10px 20px -10px #0000002e); }
   .body { display: contents; }
   .ring { flex: 0 1 150px; min-height: 0; aspect-ratio: 1; align-self: center; max-width: 100%; }
   .ring svg { display: block; width: 100%; height: 100%; }
@@ -78,7 +100,9 @@ export const defineReadMeter = () =>
         finished.value ? props.doneText : say(props.leftText, { n: outcome.value.left }),
       );
       const total = computed(() =>
-        outcome.value.total > 0 ? say(props.totalText, { n: outcome.value.total }) : '',
+        outcome.value.total > 0
+          ? say(props.totalText, { n: outcome.value.total, a: articleFor(outcome.value.total) })
+          : '',
       );
       const name = computed(() => props.topLabel);
       const valueNow = computed(() => String(percent.value));

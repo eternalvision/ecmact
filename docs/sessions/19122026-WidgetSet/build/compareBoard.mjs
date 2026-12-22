@@ -92,7 +92,7 @@ const pages = chosen.map(([name, card]) => {
   const html = widget
     .replace(
       '</style>',
-      `${css}.w{margin:0;transform:none!important;box-shadow:none}.cap{margin:0}.pair{display:flex;gap:40px;align-items:flex-start;padding:20px;background:#F1F0EC;position:sticky;top:0}</style>`,
+      `${css}.w{margin:0;transform:none!important}.cap{margin:0}.pair{display:flex;gap:40px;align-items:flex-start;padding:20px;background:#F1F0EC;position:sticky;top:0}</style>`,
     )
     .replace(
       /<body>/,

@@ -295,6 +295,7 @@ export const groupDays = (days: Day[]): Bar[] => {
 };
 
 const css = `
+  .card { box-shadow: var(--w-shadow, 0 34px 60px -24px #3a2a1a66, 0 10px 20px -10px #0000002e); }
   .label { font-size: 15px; }
   .caption { font-size: 14px; letter-spacing: 0; }
   .head { font-family: var(--w-display, ${hiTechFace}); font-size: 30px; font-weight: 700; line-height: 1; letter-spacing: 0.02em; color: var(--w-fg, #e8fcff); overflow-wrap: anywhere; }

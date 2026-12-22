@@ -122,7 +122,7 @@ export const widgetSet: WidgetSetRow[] = [
     words: [
       { name: 'top-label', default: 'read-meter' },
       { name: 'left-text', default: '{n} min left' },
-      { name: 'total-text', default: 'of an {n} min read' },
+      { name: 'total-text', default: 'of {a} {n} min read' },
       { name: 'done-text', default: 'read to the end' },
     ],
     events: ['done'],
