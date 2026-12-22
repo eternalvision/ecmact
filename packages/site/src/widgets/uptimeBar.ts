@@ -246,7 +246,9 @@ export const defineUptimeBar = () =>
       };
       const fromLine = computed(() => say(props.fromText, { n: days.value.length }));
       const toLine = computed(() => props.toText);
-      let chart: HTMLElement | undefined;
+      const chart = div({ class: 'bars', role: 'img', 'aria-label': chartName }, () =>
+        bars.value.map((bar) => span({ class: `bar ${bar.state}`, title: titleOf(bar) })),
+      );
       /**
        * Makes the retry button, whole in its title when a long label is shortened.
        *
@@ -260,32 +262,16 @@ export const defineUptimeBar = () =>
       /** Asks the data again, and keeps the focus where the button was. */
       const again = () => {
         feed.retry();
-        if (!chart) return;
         // the chart takes the focus only now, so that a press on it elsewhere still holds the card.
         chart.tabIndex = -1;
-        chart.addEventListener('blur', () => chart?.removeAttribute('tabindex'), { once: true });
+        chart.addEventListener('blur', () => chart.removeAttribute('tabindex'), { once: true });
         chart.focus();
       };
       return card(
         () => `${props.topLabel} // ${props.label}`,
         [
           div({ class: 'head clamp', title: headline }, headline),
-          div(
-            {
-              class: 'bars',
-              role: 'img',
-              'aria-label': chartName,
-              /**
-               * Keeps the element, to give it the focus after a retry.
-               *
-               * @param element - The chart.
-               */
-              ref: (element: HTMLElement) => {
-                chart = element;
-              },
-            },
-            () => bars.value.map((bar) => span({ class: `bar ${bar.state}`, title: titleOf(bar) })),
-          ),
+          chart,
           div(
             { class: 'ends', 'aria-hidden': 'true' },
             span({ class: 'clamp', title: fromLine }, fromLine),
