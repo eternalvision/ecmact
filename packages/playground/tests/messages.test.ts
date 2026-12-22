@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { messages, pickLocale, type PlayMessages } from '@play/messages';
+import { messages, pickLocale } from '@play/messages';
 
 describe('pickLocale', () => {
   it.each([
@@ -39,11 +39,13 @@ describe('messages', () => {
     expect(messages.en.build('3.1.2', 'abc1234')).toBe('ecmact 3.1.2 · abc1234');
   });
 
-  it('refuses a label that one language lacks (AC-36)', () => {
-    // @ts-expect-error `docs` is missing
-    const lacking: PlayMessages = { ...messages.en, docs: undefined };
-    // @ts-expect-error a key that only one language has
-    const extra: PlayMessages = { ...messages.en, onlyHere: 'x' };
+  it('refuses a language that lacks a label, and a label that only one language has (AC-36)', () => {
+    const { docs, ...rest } = messages.en;
+    expect(docs).toBeTypeOf('string');
+    // @ts-expect-error `ru` lacks `docs`
+    const lacking: typeof messages = { en: messages.en, ru: rest };
+    // @ts-expect-error `onlyHere` is not a label
+    const extra: typeof messages = { en: { ...messages.en, onlyHere: 'x' }, ru: messages.ru };
 
     expect([lacking, extra]).toHaveLength(2);
   });

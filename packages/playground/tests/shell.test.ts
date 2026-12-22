@@ -25,7 +25,7 @@ describe('layout', () => {
     expect(document.documentElement.lang).toBe('en');
     expect(document.querySelector('[role="toolbar"]')?.getAttribute('aria-label')).toBe('Toolbar');
     expect(Object.keys(shell.slots)).toEqual(['examples', 'run', 'reset', 'share', 'export']);
-    expect(shell.editorHost.getAttribute('aria-label')).toBe('Code editor');
+    expect(shell.editorHost.getAttribute('aria-label')).toContain('Code editor');
     expect(shell.previewHost.textContent).toBe('Nothing has run yet.');
     expect(shell.consoleHost.getAttribute('aria-label')).toBe('Console');
     expect(document.querySelector('.build')?.textContent).toBe('ecmact 3.1.2 · abc1234');
@@ -37,6 +37,8 @@ describe('layout', () => {
     const shell = mountShell(env);
     const status = document.querySelector('.status');
 
+    expect(status?.textContent).toBe('Checking the code…');
+    shell.setErrors(0);
     expect(status?.textContent).toBe('0 errors');
     shell.setErrors(1);
     expect(status?.textContent).toBe('1 error');
@@ -65,6 +67,58 @@ describe('the language', () => {
     window.history.replaceState(null, '', '/?lang=ru');
 
     expect(mountShell(env).locale()).toBe('ru');
+  });
+});
+
+describe('the split (W1, N03)', () => {
+  it('moves with the arrow, Home and End keys within 20 and 80 percent', () => {
+    mountShell(env);
+    const split = document.querySelector('.split') as HTMLElement;
+    const main = document.querySelector('main') as HTMLElement;
+    const press = (key: string): boolean =>
+      split.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+
+    expect(split.getAttribute('aria-valuenow')).toBe('50');
+    expect(press('ArrowLeft')).toBe(false);
+    expect(split.getAttribute('aria-valuenow')).toBe('45');
+    press('ArrowRight');
+    press('ArrowRight');
+    expect(main.style.getPropertyValue('--split')).toBe('55%');
+    press('End');
+    press('ArrowRight');
+    expect(split.getAttribute('aria-valuenow')).toBe('80');
+    press('Home');
+    press('ArrowLeft');
+    expect(split.getAttribute('aria-valuenow')).toBe('20');
+    expect(press('a')).toBe(true);
+    expect(split.getAttribute('aria-valuenow')).toBe('20');
+  });
+
+  it('follows the pointer while it is down and stops when it is up', () => {
+    mountShell(env);
+    const split = document.querySelector('.split') as HTMLElement;
+    const main = document.querySelector('main') as HTMLElement;
+    vi.spyOn(main, 'getBoundingClientRect').mockReturnValue({ left: 100, width: 1000 } as DOMRect);
+    const fire = (type: string, clientX = 0): void => {
+      document.dispatchEvent(Object.assign(new Event(type), { clientX }));
+    };
+
+    split.dispatchEvent(new Event('pointerdown', { cancelable: true }));
+    fire('pointermove', 400);
+    expect(split.getAttribute('aria-valuenow')).toBe('30');
+    fire('pointerup');
+    fire('pointermove', 800);
+    expect(split.getAttribute('aria-valuenow')).toBe('30');
+  });
+
+  it('ignores a pointer move of a box with no width', () => {
+    mountShell(env);
+    const split = document.querySelector('.split') as HTMLElement;
+
+    split.dispatchEvent(new Event('pointerdown', { cancelable: true }));
+    document.dispatchEvent(Object.assign(new Event('pointermove'), { clientX: 400 }));
+
+    expect(split.getAttribute('aria-valuenow')).toBe('50');
   });
 });
 
@@ -106,6 +160,30 @@ describe('the narrow layout', () => {
   });
 });
 
+describe('onLocale', () => {
+  it('calls a listener at once and after each switch', () => {
+    const shell = mountShell(env);
+    const listener = vi.fn();
+    shell.onLocale(listener);
+    const select = document.querySelector('select') as HTMLSelectElement;
+
+    select.value = 'ru';
+    select.dispatchEvent(new Event('change'));
+
+    expect(listener.mock.calls).toEqual([['en'], ['ru']]);
+  });
+});
+
+describe('the tabs and the panes', () => {
+  it('name each panel after its tab', () => {
+    mountShell(env);
+
+    expect(document.querySelector('#code')?.getAttribute('aria-labelledby')).toBe('code-tab');
+    expect(document.querySelector('#code-tab')?.textContent).toBe('Code');
+    expect(document.querySelector('#result')?.getAttribute('aria-labelledby')).toBe('result-tab');
+  });
+});
+
 describe('the keys', () => {
   it('takes Ctrl or ⌘ + S for the share hook and stops the save dialog', () => {
     const shell = mountShell(env);
@@ -127,6 +205,24 @@ describe('the keys', () => {
 
     expect(press('Enter', { ctrlKey: true }).defaultPrevented).toBe(true);
     expect(run).toHaveBeenCalledOnce();
+  });
+
+  it('takes the key S of a layout without Latin letters, by its code', () => {
+    const shell = mountShell(env);
+    shell.hooks.share = vi.fn();
+
+    expect(press('ы', { ctrlKey: true, code: 'KeyS' }).defaultPrevented).toBe(true);
+    expect(shell.hooks.share).toHaveBeenCalledOnce();
+  });
+
+  it('leaves Ctrl + Shift + S and a Latin key on another position alone', () => {
+    const shell = mountShell(env);
+    shell.hooks.share = vi.fn();
+
+    expect(press('S', { ctrlKey: true, shiftKey: true }).defaultPrevented).toBe(false);
+    // Dvorak: the key on the position KeyS says "o"
+    expect(press('o', { ctrlKey: true, code: 'KeyS' }).defaultPrevented).toBe(false);
+    expect(shell.hooks.share).not.toHaveBeenCalled();
   });
 
   it('keeps a hook that does nothing until its story fills it', () => {
@@ -182,6 +278,15 @@ describe('the message bars', () => {
     expect(bar.textContent).toContain('run and completion are off');
     (bar.querySelector('button') as HTMLElement).click();
     expect(reload).toHaveBeenCalledOnce();
+  });
+
+  it('says that errors are not checked once the worker is down', () => {
+    const shell = mountShell(env);
+    shell.setErrors(0);
+
+    shell.showBar('worker');
+
+    expect(document.querySelector('.status')?.textContent).toBe('Errors are not checked');
   });
 
   it('writes an open bar again when the language changes', () => {

@@ -25,6 +25,12 @@ export interface PlayMessages {
   console: string;
   /** The empty preview. */
   emptyPreview: string;
+  /** The status before the worker has answered. */
+  errorsPending: string;
+  /** The status while the worker is down: the count would be false. */
+  errorsOff: string;
+  /** The label of the separator between the editor and the preview. */
+  split: string;
   /** Writes the number of errors of the editor (E03). */
   errors: (count: number) => string;
   /** Writes the version and commit of the build (Q4). */
@@ -84,14 +90,17 @@ export const messages: Record<Locale, PlayMessages> = {
     codeTab: 'Code',
     resultTab: 'Result',
     menu: 'Menu',
-    editor: 'Code editor',
+    editor: 'Code editor. Ctrl+M (Ctrl+Shift+M on macOS) makes Tab move the focus out of it.',
     previewTitle: 'Preview of the code',
     console: 'Console',
     emptyPreview: 'Nothing has run yet.',
+    errorsPending: 'Checking the code…',
+    errorsOff: 'Errors are not checked',
+    split: 'Resize the editor and the preview',
     errors: errorsEn,
     build: buildText,
     typesMissing: 'The types of ECMact did not load, so completion is off. The code still runs.',
-    workerFailed: 'The TypeScript worker did not start, so run and completion are off.',
+    workerFailed: 'The TypeScript worker did not start or stopped, so run and completion are off.',
     reload: 'Reload',
     dismiss: 'Close',
   },
@@ -103,14 +112,17 @@ export const messages: Record<Locale, PlayMessages> = {
     codeTab: 'Код',
     resultTab: 'Результат',
     menu: 'Меню',
-    editor: 'Редактор кода',
+    editor: 'Редактор кода. Ctrl+M (Ctrl+Shift+M на macOS) переключает Tab на выход из редактора.',
     previewTitle: 'Предпросмотр кода',
     console: 'Консоль',
     emptyPreview: 'Пока ничего не запускалось.',
+    errorsPending: 'Проверяю код…',
+    errorsOff: 'Ошибки не проверяются',
+    split: 'Изменить ширину редактора и предпросмотра',
     errors: errorsRu,
     build: buildText,
     typesMissing: 'Типы ECMact не загрузились, подсказок нет. Код при этом запускается.',
-    workerFailed: 'Воркер TypeScript не запустился, запуск и подсказки выключены.',
+    workerFailed: 'Воркер TypeScript не запустился или остановился, запуск и подсказки выключены.',
     reload: 'Перезагрузить',
     dismiss: 'Закрыть',
   },

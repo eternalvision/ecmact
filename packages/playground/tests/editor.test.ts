@@ -8,10 +8,16 @@ const mocks = vi.hoisted(() => {
     markers,
     workerCall: vi.fn(),
   };
-  const model = { getValue: vi.fn(() => 'code'), setValue: vi.fn() };
+  const contentListeners: (() => void)[] = [];
+  const model = {
+    getValue: vi.fn(() => 'code'),
+    setValue: vi.fn(),
+    onDidChangeContent: (listener: () => void) => contentListeners.push(listener),
+  };
   const editor = { focus: vi.fn() };
   return {
     state,
+    contentListeners,
     model,
     editor,
     setCompilerOptions: vi.fn(),
@@ -67,23 +73,24 @@ import {
   createEditor,
   extraLibs,
   loadTypes,
+  errorProbeTimeout,
+  probeTimeout,
   workerReady,
   type EditorOptions,
 } from '@play/editor';
 
 /**
- * Fires the `error` listener a worker was given.
+ * Makes the function `getTypeScriptWorker` resolves to, whose worker answers a syntactic diagnostics call.
  *
- * @param worker - The mocked worker, or nothing.
+ * @param answer - What the call does.
+ * @returns The function.
  */
-const fire = (worker: { addEventListener: ReturnType<typeof vi.fn> } | undefined): void => {
-  const listener = (
-    worker?.addEventListener.mock.calls[0] as unknown as [string, (event: Event) => void]
-  )[1];
-  const event = new Event('error', { cancelable: true });
-  listener(event);
-  expect(event.defaultPrevented).toBe(true);
-};
+const answering =
+  (
+    answer: () => Promise<unknown> = () => Promise.resolve([]),
+  ): (() => Promise<{ getSyntacticDiagnostics: () => Promise<unknown> }>) =>
+  () =>
+    Promise.resolve({ getSyntacticDiagnostics: answer });
 
 let dark = false;
 let change: (event: { matches: boolean }) => void = () => undefined;
@@ -102,7 +109,8 @@ beforeEach(() => {
   mocks.state.markerListeners.length = 0;
   mocks.state.workers.length = 0;
   mocks.state.markers.length = 0;
-  mocks.state.workerCall.mockResolvedValue(() => Promise.resolve({}));
+  mocks.contentListeners.length = 0;
+  mocks.state.workerCall.mockResolvedValue(answering());
   vi.stubGlobal(
     'fetch',
     vi.fn(() => Promise.resolve(Response.json({ 'index.d.ts': 'export {}' }))),
@@ -174,7 +182,7 @@ describe('workerReady', () => {
     vi.useFakeTimers();
     mocks.state.workerCall
       .mockRejectedValueOnce(new Error('TypeScript not registered!'))
-      .mockResolvedValue(() => Promise.resolve({}));
+      .mockResolvedValue(answering());
 
     const ready = workerReady();
     await vi.advanceTimersByTimeAsync(100);
@@ -189,6 +197,17 @@ describe('workerReady', () => {
     expect(await workerReady()).toBe(false);
   });
 
+  it('is false when the worker takes the call and never answers (E06)', async () => {
+    vi.useFakeTimers();
+    mocks.state.workerCall.mockResolvedValue(answering(() => new Promise(() => undefined)));
+
+    const ready = workerReady(1000);
+    await vi.advanceTimersByTimeAsync(1000);
+
+    expect(await ready).toBe(false);
+    vi.useRealTimers();
+  });
+
   it('gives up after fifty waits', async () => {
     vi.useFakeTimers();
     mocks.state.workerCall.mockRejectedValue(new Error('TypeScript not registered!'));
@@ -200,6 +219,36 @@ describe('workerReady', () => {
     vi.useRealTimers();
   });
 });
+
+/** The environment Monaco is given, as `createEditor` sets it. */
+interface Environment {
+  /** Starts a worker. */
+  getWorker: (
+    id: string,
+    label: string,
+  ) => { label: string; addEventListener: ReturnType<typeof vi.fn> };
+}
+
+/**
+ * Reads the environment of Monaco.
+ *
+ * @returns The environment.
+ */
+const environment = (): Environment =>
+  (self as unknown as { MonacoEnvironment: Environment }).MonacoEnvironment;
+
+/**
+ * Fires the listener of a worker's `error` event.
+ *
+ * @param worker - The mocked worker.
+ * @returns The event, to read whether the listener cancelled it.
+ */
+const fail = (worker: { addEventListener: ReturnType<typeof vi.fn> }): Event => {
+  const call = worker.addEventListener.mock.calls[0] as unknown as [string, (event: Event) => void];
+  const event = new Event('error', { cancelable: true });
+  call[1](event);
+  return event;
+};
 
 describe('createEditor', () => {
   it('sets the options and the types before it opens the model main.ts', async () => {
@@ -240,6 +289,8 @@ describe('createEditor', () => {
   it('counts the errors of main.ts and ignores other markers and other files (E03)', async () => {
     const opened = options();
     await createEditor(opened);
+    await vi.waitFor(() => expect(opened.onErrors).toHaveBeenCalledWith(0));
+    vi.mocked(opened.onErrors).mockClear();
     const [listener] = mocks.state.markerListeners;
     mocks.state.markers.push({ severity: 8 }, { severity: 4 }, { severity: 8 });
 
@@ -248,6 +299,19 @@ describe('createEditor', () => {
     listener?.([{ toString: () => 'file:///main.ts' }]);
 
     expect(opened.onErrors).toHaveBeenCalledWith(2);
+  });
+
+  it('gives the first count only after the worker has answered', async () => {
+    vi.useFakeTimers();
+    mocks.state.workerCall.mockResolvedValue(answering(() => new Promise(() => undefined)));
+    const opened = options();
+
+    await createEditor(opened);
+    await vi.advanceTimersByTimeAsync(probeTimeout);
+
+    expect(opened.onErrors).not.toHaveBeenCalled();
+    expect(opened.onFailure).toHaveBeenCalledWith('worker');
+    vi.useRealTimers();
   });
 
   it('reports a missing types.json and does not set libraries (AC-10)', async () => {
@@ -264,82 +328,130 @@ describe('createEditor', () => {
     expect(mocks.createModel).toHaveBeenCalled();
   });
 
+  it('gives types.json a limit of time, so a stalled request does not keep the editor shut (AC-10)', async () => {
+    await createEditor(options());
+
+    const init = vi.mocked(fetch).mock.calls[0]?.[1];
+    expect(init?.signal).toBeInstanceOf(AbortSignal);
+  });
+
   it('reports a worker that fails to answer, once (E06)', async () => {
     mocks.state.workerCall.mockRejectedValue(new Error('boom'));
     const opened = options();
 
     await createEditor(opened);
     await vi.waitFor(() => expect(opened.onFailure).toHaveBeenCalledWith('worker'));
-    const getWorker = (
-      self as unknown as {
-        MonacoEnvironment: { getWorker: (id: string, label: string) => unknown };
-      }
-    ).MonacoEnvironment.getWorker;
-    getWorker('1', 'typescript');
-    const worker = mocks.state.workers[0];
-    fire(worker);
+    const worker = environment().getWorker('1', 'typescript');
+    expect(fail(worker).defaultPrevented).toBe(true);
+    await Promise.resolve();
 
     expect(opened.onFailure).toHaveBeenCalledTimes(1);
   });
 
-  it('catches the failure of a worker that Monaco rethrows, and no other error (E06)', async () => {
-    class FakeWorker {
-      readonly fake = true;
-    }
-    vi.stubGlobal('Worker', FakeWorker);
+  it('does not report a TypeScript worker that has an error and still answers', async () => {
     const opened = options();
     await createEditor(opened);
-    const rethrown = new Event('error');
-    Object.defineProperty(rethrown, 'target', { value: new FakeWorker() });
+    await vi.waitFor(() => expect(opened.onErrors).toHaveBeenCalled());
 
-    const other = new ErrorEvent('error', { error: new Error('x'), cancelable: true });
-    const unrelated = new ErrorEvent('error', { error: new Event('error'), cancelable: true });
-    const mine = new ErrorEvent('error', { error: rethrown, cancelable: true });
-    for (const event of [other, unrelated, mine]) self.dispatchEvent(event);
+    fail(environment().getWorker('1', 'typescript'));
+    await vi.waitFor(() => expect(opened.onErrors).toHaveBeenCalledTimes(2));
 
-    expect([other, unrelated, mine].map((event) => event.defaultPrevented)).toEqual([
+    expect(opened.onFailure).not.toHaveBeenCalled();
+  });
+
+  it('reports a TypeScript worker with an error that then does not answer (AC-10)', async () => {
+    const opened = options();
+    await createEditor(opened);
+    await vi.waitFor(() => expect(opened.onErrors).toHaveBeenCalled());
+    vi.useFakeTimers();
+    mocks.state.workerCall.mockResolvedValue(answering(() => new Promise(() => undefined)));
+
+    fail(environment().getWorker('1', 'typescript'));
+    await vi.advanceTimersByTimeAsync(errorProbeTimeout);
+
+    expect(opened.onFailure).toHaveBeenCalledWith('worker');
+    vi.useRealTimers();
+  });
+
+  it('reports a worker once when two probes both find it silent', async () => {
+    vi.useFakeTimers();
+    mocks.state.workerCall.mockResolvedValue(answering(() => new Promise(() => undefined)));
+    const opened = options();
+    await createEditor(opened);
+
+    fail(environment().getWorker('1', 'typescript'));
+    await vi.advanceTimersByTimeAsync(probeTimeout);
+
+    expect(opened.onFailure).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
+  });
+
+  it('says nothing of an editor worker that has an error, and does not let it surface', async () => {
+    const opened = options();
+    await createEditor(opened);
+    await vi.waitFor(() => expect(opened.onErrors).toHaveBeenCalled());
+
+    const event = fail(environment().getWorker('3', 'editorWorkerService'));
+
+    expect(event.defaultPrevented).toBe(true);
+    expect(opened.onFailure).not.toHaveBeenCalled();
+  });
+
+  it('catches a failure that Monaco rethrows, and no other error (E06)', async () => {
+    // the mocked workers are not instances of `Worker`, so `Object` stands in for it
+    vi.stubGlobal('Worker', Object);
+    const opened = options();
+    await createEditor(opened);
+    await vi.waitFor(() => expect(opened.onErrors).toHaveBeenCalled());
+    const rethrown = (label: string | null): ErrorEvent => {
+      const inner = new Event('error');
+      if (label)
+        Object.defineProperty(inner, 'target', { value: environment().getWorker('1', label) });
+      return new ErrorEvent('error', { error: inner, cancelable: true });
+    };
+    const plain = new ErrorEvent('error', { error: new Error('x'), cancelable: true });
+    const noTarget = rethrown(null);
+    const editorWorker = rethrown('editor');
+
+    for (const event of [plain, noTarget, editorWorker]) self.dispatchEvent(event);
+    expect([plain, noTarget, editorWorker].map((event) => event.defaultPrevented)).toEqual([
       false,
       false,
       true,
     ]);
-    expect(opened.onFailure).toHaveBeenCalledTimes(1);
-    expect(opened.onFailure).toHaveBeenCalledWith('worker');
+    expect(opened.onFailure).not.toHaveBeenCalled();
+
+    mocks.state.workerCall.mockRejectedValue(new Error('boom'));
+    const tsWorker = rethrown('typescript');
+    self.dispatchEvent(tsWorker);
+
+    expect(tsWorker.defaultPrevented).toBe(true);
+    await vi.waitFor(() => expect(opened.onFailure).toHaveBeenCalledWith('worker'));
   });
 
   it('hands out the TypeScript worker for typescript and javascript and the editor worker for the rest', async () => {
     await createEditor(options());
-    const env = (
-      self as unknown as {
-        MonacoEnvironment: {
-          getWorker: (
-            id: string,
-            label: string,
-          ) => { label: string; addEventListener: ReturnType<typeof vi.fn> };
-        };
-      }
-    ).MonacoEnvironment;
+    const env = environment();
 
     expect(env.getWorker('1', 'typescript').label).toBe('ts');
     expect(env.getWorker('2', 'javascript').label).toBe('ts');
-    const other = env.getWorker('3', 'editorWorkerService');
-    expect(other.label).toBe('editor');
+    expect(env.getWorker('3', 'editorWorkerService').label).toBe('editor');
   });
 
-  it('reports a worker script that fails to load (AC-10)', async () => {
+  it('asks the worker again a moment after the code changed, and only once for a burst', async () => {
     const opened = options();
     await createEditor(opened);
-    const env = (
-      self as unknown as {
-        MonacoEnvironment: {
-          getWorker: (id: string, label: string) => { addEventListener: ReturnType<typeof vi.fn> };
-        };
-      }
-    ).MonacoEnvironment;
+    await vi.waitFor(() => expect(opened.onErrors).toHaveBeenCalledTimes(1));
+    vi.useFakeTimers();
 
-    const worker = env.getWorker('1', 'typescript');
-    fire(worker);
+    for (const listener of mocks.contentListeners) {
+      listener();
+      listener();
+    }
+    await vi.advanceTimersByTimeAsync(2000);
 
-    expect(opened.onFailure).toHaveBeenCalledWith('worker');
+    expect(opened.onErrors).toHaveBeenCalledTimes(2);
+    vi.useRealTimers();
   });
 
   it('reads, replaces and focuses', async () => {

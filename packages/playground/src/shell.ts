@@ -51,6 +51,8 @@ export interface Shell {
   hooks: Hooks;
   /** Shows the number of errors of the editor in the status bar (E03). */
   setErrors: (count: number) => void;
+  /** Calls a function with the language now and after each switch, for labels that a story writes itself. */
+  onLocale: (listener: (locale: Locale) => void) => void;
   /** Shows a message bar. */
   showBar: (kind: BarKind) => void;
   /** The language in use. */
@@ -89,7 +91,8 @@ export const mountShell = (env: ShellEnvironment): Shell => {
   const { doc } = env;
   const win = doc.defaultView as Window;
   let locale = pickLocale(win.location.search, win.navigator.languages);
-  let errors = 0;
+  let errors: number | 'pending' | 'off' = 'pending';
+  const listeners: ((locale: Locale) => void)[] = [];
   /** Writes a label again when the language changes. */
   const labels: (() => void)[] = [];
   /**
@@ -174,7 +177,7 @@ export const mountShell = (env: ShellEnvironment): Shell => {
   const codePane = make(
     doc,
     'section',
-    { id: 'code', class: 'pane', role: 'tabpanel' },
+    { id: 'code', class: 'pane', role: 'tabpanel', 'aria-labelledby': 'code-tab' },
     editorHost,
     status,
   );
@@ -189,17 +192,22 @@ export const mountShell = (env: ShellEnvironment): Shell => {
   const resultPane = make(
     doc,
     'section',
-    { id: 'result', class: 'pane', role: 'tabpanel' },
+    { id: 'result', class: 'pane', role: 'tabpanel', 'aria-labelledby': 'result-tab' },
     previewHost,
     consoleHost,
   );
 
   const codeTab = bind(
-    make(doc, 'button', { type: 'button', role: 'tab', 'aria-controls': 'code' }),
+    make(doc, 'button', { id: 'code-tab', type: 'button', role: 'tab', 'aria-controls': 'code' }),
     (m) => m.codeTab,
   );
   const resultTab = bind(
-    make(doc, 'button', { type: 'button', role: 'tab', 'aria-controls': 'result' }),
+    make(doc, 'button', {
+      id: 'result-tab',
+      type: 'button',
+      role: 'tab',
+      'aria-controls': 'result',
+    }),
     (m) => m.resultTab,
   );
   const tabs = make(doc, 'div', { class: 'tabs', role: 'tablist' }, codeTab, resultTab);
@@ -229,9 +237,65 @@ export const mountShell = (env: ShellEnvironment): Shell => {
   });
   select('code');
 
-  const main = make(doc, 'main', { class: 'panes' }, codePane, resultPane);
+  const separator = bind(
+    make(doc, 'div', {
+      class: 'split',
+      role: 'separator',
+      tabindex: '0',
+      'aria-orientation': 'vertical',
+      'aria-valuemin': '20',
+      'aria-valuemax': '80',
+    }),
+    (m) => m.split,
+    'aria-label',
+  );
+  const main = make(doc, 'main', { class: 'panes' }, codePane, separator, resultPane);
+  /**
+   * Gives the editor a share of the width, in percent (W1).
+   *
+   * @param percent - The share; kept between 20 and 80.
+   */
+  const resize = (percent: number): void => {
+    const share = Math.min(80, Math.max(20, Math.round(percent)));
+    main.style.setProperty('--split', `${share}%`);
+    separator.setAttribute('aria-valuenow', String(share));
+  };
+  resize(50);
+  separator.addEventListener('keydown', (event) => {
+    const now = Number(separator.getAttribute('aria-valuenow'));
+    const next = { ArrowLeft: now - 5, ArrowRight: now + 5, Home: 20, End: 80 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    resize(next);
+  });
+  separator.addEventListener('pointerdown', (down) => {
+    down.preventDefault();
+    /**
+     * Follows the pointer.
+     *
+     * @param move - The move.
+     */
+    const follow = (move: PointerEvent): void => {
+      const box = main.getBoundingClientRect();
+      if (box.width > 0) resize(((move.clientX - box.left) / box.width) * 100);
+    };
+    /** Stops following the pointer. */
+    const stop = (): void => {
+      doc.removeEventListener('pointermove', follow);
+      doc.removeEventListener('pointerup', stop);
+    };
+    doc.addEventListener('pointermove', follow);
+    doc.addEventListener('pointerup', stop);
+  });
   doc.body.replaceChildren(header, bars, tabs, main);
   doc.body.dataset.ready = 'true';
+
+  /** Writes the status bar: the count, or why there is none. */
+  const renderStatus = (): void => {
+    const m = messages[locale];
+    status.textContent =
+      errors === 'pending' ? m.errorsPending : errors === 'off' ? m.errorsOff : m.errors(errors);
+  };
 
   /**
    * Writes everything that depends on the language.
@@ -241,7 +305,8 @@ export const mountShell = (env: ShellEnvironment): Shell => {
     doc.title = messages[locale].title;
     language.value = locale;
     for (const write of labels) write();
-    status.textContent = messages[locale].errors(errors);
+    renderStatus();
+    for (const listener of listeners) listener(locale);
   };
   language.addEventListener('change', () => {
     locale = language.value as Locale;
@@ -260,8 +325,10 @@ export const mountShell = (env: ShellEnvironment): Shell => {
   doc.addEventListener(
     'keydown',
     (event) => {
-      if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
-      const key = event.key.toLowerCase();
+      if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
+      // On a layout without Latin letters (Russian) the key is "ы" and the code says which key it is.
+      const latin = /^[a-z]$/i.test(event.key);
+      const key = event.code === 'KeyS' && !latin ? 's' : event.key.toLowerCase();
       if (key !== 's' && key !== 'enter') return;
       // The page takes the key before Monaco and before the browser's save dialog.
       event.preventDefault();
@@ -299,6 +366,10 @@ export const mountShell = (env: ShellEnvironment): Shell => {
     close.addEventListener('click', () => bar.remove());
     bar.append(close);
     bars.append(bar);
+    if (kind === 'worker') {
+      errors = 'off';
+      renderStatus();
+    }
   };
 
   apply();
@@ -316,7 +387,16 @@ export const mountShell = (env: ShellEnvironment): Shell => {
      */
     setErrors: (count) => {
       errors = count;
-      status.textContent = messages[locale].errors(count);
+      renderStatus();
+    },
+    /**
+     * Calls a function with the language now and after each switch.
+     *
+     * @param listener - The function.
+     */
+    onLocale: (listener) => {
+      listeners.push(listener);
+      listener(locale);
     },
     showBar,
 

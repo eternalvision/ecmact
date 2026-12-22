@@ -40,6 +40,18 @@ export const compilerOptions = {
   outDir: 'file:///out',
 };
 
+/** How long `types.json` may take before the editor opens without it (AC-10), in milliseconds. */
+export const typesTimeout = 8000;
+
+/** How long the worker may take to answer a probe, in milliseconds. */
+export const probeTimeout = 15_000;
+
+/** How long it may take to answer a probe that an `error` event of the worker started, in milliseconds. */
+export const errorProbeTimeout = 3000;
+
+/** How long the editor is still before the worker is probed again, in milliseconds. */
+const probeDelay = 1500;
+
 /** What the editor reports to the shell that it cannot do. */
 export type Failure = 'types' | 'worker';
 
@@ -95,7 +107,7 @@ export const loadTypes = async (
 ): Promise<Record<string, string> | null> => {
   if (!url) return null;
   try {
-    const response = await fetch(url);
+    const response = await fetch(url, { signal: AbortSignal.timeout(typesTimeout) });
     if (!response.ok) return null;
     const body: unknown = await response.json();
     return typeof body === 'object' && body !== null ? (body as Record<string, string>) : null;
@@ -105,20 +117,35 @@ export const loadTypes = async (
 };
 
 /**
- * Waits until the TypeScript mode has loaded: `getTypeScriptWorker` rejects before that (US0.1, item 1).
+ * Asks the TypeScript worker a question and waits for the answer: a worker that never started or that died
+ * accepts the call and says nothing, so only an answer shows that it works. The TypeScript mode loads lazily,
+ * and `getTypeScriptWorker` rejects before that (US0.1, item 1), so that is waited for.
  *
- * @returns Whether the worker answers.
+ * @param timeoutMs - How long the answer may take.
+ * @returns Whether the worker answered in time.
  */
-export const workerReady = async (): Promise<boolean> => {
+export const workerReady = async (timeoutMs = probeTimeout): Promise<boolean> => {
   for (let tries = 0; tries < 50; tries += 1) {
+    let timer: ReturnType<typeof setTimeout> | undefined;
     try {
-      await (
-        await ts.getTypeScriptWorker()
-      )(monaco.Uri.parse(mainFile));
+      const attempt = (async () => {
+        const client = await (await ts.getTypeScriptWorker())(monaco.Uri.parse(mainFile));
+        await client.getSyntacticDiagnostics(mainFile);
+      })();
+      // A worker that never started leaves even the request for it pending, so the whole attempt is timed.
+      attempt.catch(() => undefined);
+      await Promise.race([
+        attempt,
+        new Promise((_resolve, reject) => {
+          timer = setTimeout(() => reject(new Error('no answer')), timeoutMs);
+        }),
+      ]);
       return true;
     } catch (error) {
       if (!String(error).includes('TypeScript not registered')) return false;
       await new Promise((resolve) => setTimeout(resolve, 100));
+    } finally {
+      clearTimeout(timer);
     }
   }
   return false;
@@ -132,18 +159,41 @@ export const workerReady = async (): Promise<boolean> => {
  */
 export const createEditor = async (options: EditorOptions): Promise<EditorHandle> => {
   let failed = false;
+  const uri = monaco.Uri.parse(mainFile);
+  const tsWorkers = new WeakSet<object>();
 
   /**
-   * Reports a failure to the shell; a worker is reported once, however many of its signs come.
+   * Reports a failure to the shell.
    *
    * @param failure - What does not work.
    */
   const fail = (failure: Failure): void => {
-    if (failure === 'worker') {
-      if (failed) return;
-      failed = true;
-    }
+    if (failure === 'worker') failed = true;
     options.onFailure(failure);
+  };
+
+  /**
+   * Counts the errors of the model.
+   *
+   * @returns The number of markers of the severity error.
+   */
+  const countErrors = (): number =>
+    monaco.editor
+      .getModelMarkers({ resource: uri })
+      .filter((marker) => marker.severity === monaco.MarkerSeverity.Error).length;
+
+  /**
+   * Asks the worker for an answer. A worker that gives none is reported (E06); one that does gives the first count.
+   *
+   * @param timeoutMs - How long the answer may take.
+   */
+  const probe = async (timeoutMs: number): Promise<void> => {
+    if (failed) return;
+    const ready = await workerReady(timeoutMs);
+    // Another probe may have reported the worker while this one waited.
+    if (failed) return;
+    if (ready) options.onErrors(countErrors());
+    else fail('worker');
   };
 
   self.MonacoEnvironment = {
@@ -155,12 +205,13 @@ export const createEditor = async (options: EditorOptions): Promise<EditorHandle
      * @returns The worker, which reports its failure to load or its death.
      */
     getWorker: (_id, label) => {
-      const worker =
-        label === 'typescript' || label === 'javascript' ? new TsWorker() : new EditorWorker();
+      const typescript = label === 'typescript' || label === 'javascript';
+      const worker = typescript ? new TsWorker() : new EditorWorker();
+      if (typescript) tsWorkers.add(worker);
       worker.addEventListener('error', (event) => {
         // A handled failure must not also surface as an unhandled error of the page.
         event.preventDefault();
-        fail('worker');
+        if (typescript) void probe(errorProbeTimeout);
       });
       return worker;
     },
@@ -170,7 +221,7 @@ export const createEditor = async (options: EditorOptions): Promise<EditorHandle
   self.addEventListener('error', (event) => {
     if (!(event.error instanceof Event) || !(event.error.target instanceof Worker)) return;
     event.preventDefault();
-    fail('worker');
+    if (tsWorkers.has(event.error.target)) void probe(errorProbeTimeout);
   });
 
   ts.typescriptDefaults.setCompilerOptions(compilerOptions);
@@ -178,7 +229,6 @@ export const createEditor = async (options: EditorOptions): Promise<EditorHandle
   if (types) ts.typescriptDefaults.setExtraLibs(extraLibs(types));
   else fail('types');
 
-  const uri = monaco.Uri.parse(mainFile);
   const model = monaco.editor.createModel(starterCode, 'typescript', uri);
   const dark = self.matchMedia('(prefers-color-scheme: dark)');
   const editor = monaco.editor.create(options.container, {
@@ -195,14 +245,13 @@ export const createEditor = async (options: EditorOptions): Promise<EditorHandle
 
   monaco.editor.onDidChangeMarkers((resources) => {
     if (!resources.some((resource) => resource.toString() === mainFile)) return;
-    options.onErrors(
-      monaco.editor
-        .getModelMarkers({ resource: uri })
-        .filter((marker) => marker.severity === monaco.MarkerSeverity.Error).length,
-    );
+    options.onErrors(countErrors());
   });
-  void workerReady().then((ready) => {
-    if (!ready) fail('worker');
+  void probe(probeTimeout);
+  let later: ReturnType<typeof setTimeout> | undefined;
+  model.onDidChangeContent(() => {
+    clearTimeout(later);
+    later = setTimeout(() => void probe(probeTimeout), probeDelay);
   });
 
   return {

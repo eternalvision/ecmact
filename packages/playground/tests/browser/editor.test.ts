@@ -165,6 +165,30 @@ describe('the edge cases (AC-10, E06)', () => {
     await page.close();
   });
 
+  it('opens without the types and says so when types.json never answers', async () => {
+    const { page } = await openPage(browser, 'about:blank');
+    await page.route('**/types.json', () => undefined);
+    await page.goto(`${playOrigin}/?lang=en`);
+
+    await page.waitForSelector('.monaco-editor .view-lines', { timeout: 20_000 });
+    await expect
+      .poll(() => page.locator('.message[data-kind="types"]').count(), { timeout: 5000 })
+      .toBe(1);
+    await page.close();
+  });
+
+  it('shows the bar of the worker when its script never answers, and does not count errors', async () => {
+    const { page } = await openPage(browser, 'about:blank');
+    await page.route('**/ts.worker-*.js', () => undefined);
+    await page.goto(`${playOrigin}/?lang=en`);
+
+    await expect
+      .poll(() => page.locator('.message[data-kind="worker"]').count(), { timeout: 25_000 })
+      .toBe(1);
+    expect(await page.locator('.status').innerText()).toBe('Errors are not checked');
+    await page.close();
+  });
+
   it('shows the bar of the worker when its script answers 404, with no unhandled error', async () => {
     const opened = await openPage(browser, 'about:blank');
     const { page } = opened;
@@ -184,7 +208,27 @@ describe('the edge cases (AC-10, E06)', () => {
   });
 });
 
-describe('the shell (N03, N04, W2)', () => {
+describe('the shell (N03, N04, W1, W2)', () => {
+  it('has a split that the keyboard and the pointer move', async () => {
+    const { page } = await openShell();
+    const split = page.locator('.split');
+    const width = (): Promise<number> =>
+      page.locator('#code').evaluate((pane) => pane.getBoundingClientRect().width);
+    const before = await width();
+
+    await split.focus();
+    await page.keyboard.press('ArrowRight');
+    expect(await split.getAttribute('aria-valuenow')).toBe('55');
+    expect(await width()).toBeGreaterThan(before);
+    const box = (await split.boundingBox()) as { x: number; y: number; height: number };
+    await page.mouse.move(box.x + 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(200, box.y + box.height / 2);
+    await page.mouse.up();
+    expect(Number(await split.getAttribute('aria-valuenow'))).toBeLessThan(30);
+    await page.close();
+  });
+
   it('reads the language from the address and switches it without losing the fragment', async () => {
     const { page } = await openShell('/?lang=ru#code=v1.abc');
 
@@ -204,12 +248,20 @@ describe('the shell (N03, N04, W2)', () => {
 
     expect(await page.locator('.tabs').isVisible()).toBe(true);
     expect(await page.locator('#tools').isVisible()).toBe(false);
-    await page.locator('.menu').click();
+    await page.locator('.menu').focus();
+    await page.keyboard.press('Enter');
     expect(await page.locator('#tools').isVisible()).toBe(true);
-    await page.getByRole('tab', { name: 'Result' }).click();
+    // Tab reaches the language switch (WebKit does not stop at links by default, so the walk is not by tag)
+    for (let steps = 0; steps < 6; steps += 1) {
+      if ((await page.evaluate(() => document.activeElement?.tagName)) === 'SELECT') break;
+      await page.keyboard.press('Tab');
+    }
+    expect(await page.evaluate(() => document.activeElement?.tagName)).toBe('SELECT');
+    await page.getByRole('tab', { name: 'Code' }).focus();
+    await page.keyboard.press('ArrowRight');
     expect(await page.locator('#result').isVisible()).toBe(true);
     expect(await page.locator('#code').isVisible()).toBe(false);
-    await page.getByRole('tab', { name: 'Result' }).press('ArrowLeft');
+    await page.keyboard.press('ArrowLeft');
     expect(await page.locator('#code').isVisible()).toBe(true);
     await context.close();
   });

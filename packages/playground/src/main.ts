@@ -23,7 +23,7 @@ export const start = async (doc: Document): Promise<void> => {
     doc,
     version: meta(doc, 'version') ?? 'dev',
     commit: meta(doc, 'commit') ?? 'dev',
-    docsUrl: meta(doc, 'docs') ?? 'https://ecmact.dev/',
+    docsUrl: meta(doc, 'docs') ?? 'https://eternalvision.github.io/ecmact/',
   });
   await createEditor({
     container: shell.editorHost,

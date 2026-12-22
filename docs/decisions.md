@@ -742,7 +742,7 @@ The owner's answer, relayed by the coordinating session, in his words "Прин�
 
 Set aside: a focus pan past the limit (changes J02 and J15); no hero panel in such a window.
 
-## D202 (2026-12-22) Where US1.2 differs from the playground plan
+## D205 (2026-12-22) Where US1.2 differs from the playground plan
 
 Settled by the session of US1.2 (#301); reversible.
 
@@ -750,5 +750,9 @@ Settled by the session of US1.2 (#301); reversible.
 - The link "Docs" points at `https://eternalvision.github.io/ecmact/` (`PLAY_DOCS` overrides it at build time), because the site has no other address until #285 moves it. It is one constant of the build, so the move changes one value.
 - `Ctrl/⌘ + S` and `Ctrl/⌘ + Enter` are taken by one capture listener on the document in `shell.ts`, not by Monaco commands, so they work wherever the focus is and the browser's save dialog never opens. They call `shell.hooks.share` and `shell.hooks.run`, which do nothing until US2.2 and US1.3 assign them; AC-09 therefore checks `defaultPrevented` in the browser and the call of the hook in a unit test.
 - The editor starts with a short program that has no error (`signal`, `console.log`), so the count of AC-08 begins at zero; US2.1 replaces it with the starting example.
-- A worker whose script fails to load is reported by two signs: the `error` event of the worker, and the `error` event that Monaco rethrows on the window with the worker as its target (it would otherwise be an unhandled error of the page, AC-10). Both show the same bar once.
+- A worker is reported only when it does not answer: `workerReady` makes a real round trip (`getSyntacticDiagnostics`), the whole attempt timed (15 s at the start and a moment after the code changes; 3 s after an `error` event of the TypeScript worker, so a script that fails to load shows the bar in about three seconds). An `error` event alone is not proof, because a live worker can throw once and go on; the `error` event of the editor worker is handled and says nothing. Monaco rethrows a failed worker script as an uncaught `error` event of the page with the worker as its target; the shell cancels it, so there is no unhandled error (AC-10). `types.json` has a limit of 8 s, after which the editor opens without it.
+- The status bar says "Checking the code…" until the worker has answered and "Errors are not checked" once the worker is reported, so it never says "0 errors" for code that nothing checked.
+- `Ctrl/⌘ + S` is also taken where the layout has no Latin letters (`code` is `KeyS` and `key` is not a Latin letter), and not with Shift; E05 names only `Ctrl/⌘ + S`.
+- W1's draggable split is built here: a focusable `role="separator"` between the panes (arrows, Home, End and the pointer; 20 to 80 percent), hidden in the narrow layout. The share of the width is not remembered.
+- `Shell.onLocale(listener)` lets a story write its own labels again after a language switch; `previewTitle` is for the frame of US1.3.
 - The toolbar has the slots of PG11 as empty elements that CSS hides, so no button ships dead. The editor font is the stack of the site (`Geist Mono` first); the playground does not ship that font file, so a machine without it shows the next monospace of the stack.

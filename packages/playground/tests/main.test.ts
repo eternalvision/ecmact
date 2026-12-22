@@ -3,7 +3,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const createEditor = vi.hoisted(() => vi.fn(() => Promise.resolve({})));
 vi.mock('@play/editor', () => ({ createEditor }));
 vi.mock('@play/shell.css', () => ({}));
-vi.mock('../src/shell.css', () => ({}));
 
 beforeEach(() => {
   document.head.innerHTML = '';
@@ -49,6 +48,8 @@ describe('start', () => {
     await start(document);
 
     expect(document.body.textContent).toContain('ecmact dev · dev');
-    expect(document.querySelector('a')?.getAttribute('href')).toBe('https://ecmact.dev/');
+    expect(document.querySelector('a')?.getAttribute('href')).toBe(
+      'https://eternalvision.github.io/ecmact/',
+    );
   });
 });
