@@ -994,6 +994,8 @@ describe('the grain of the code blocks (D221)', () => {
     expect(grainSheet).toMatch(/background-image:\s*url\("data:image\/svg\+xml,/);
     expect(grainSheet).toContain('feTurbulence');
     expect(grainSheet.replace(/url\("data:[^"]*"\)/g, '')).not.toContain('url(');
+    expect(grainSheet).toContain('--tok-comment: #9b8f80;');
+    expect(grainSheet).toContain('--tok-punctuation: #9b8f80;');
   });
 
   it('is imported by the entry module after the stylesheet of the site, which it must not be part of', () => {
