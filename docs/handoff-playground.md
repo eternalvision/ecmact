@@ -1,10 +1,16 @@
-# Handoff: the playground at play.ecmact.dev, US1.1 done (2026-12-21)
+# Handoff: the playground at play.ecmact.dev, US1.2 done (2026-12-22)
 
 State: F4 of #288. Plan 1.2 `docs/plans/2026-12-20-playground-plan.md`, spec 1.2; F3 done (#298 to #308, milestone "Playground").
 
-Done: US0.1 (#298, spike), US0.2 (#299, the workspace and its build) and US1.1 (#300, pull request #323): the preview page with its inline hashed bridge `src/bridge.ts`, and the isolation cases in three engines. Records in `docs/sessions/20122026-Playground/measure/`. Written on Sonnet 5.5, reviewed on Opus 5.5.
+Done: US0.1 (#298, spike), US0.2 (#299, the workspace and its build), US1.1 (#300, pull request #323) and US1.2 (#301, the shell and the editor, record `measure/us1.2-record.md`, D205): the preview page with its inline hashed bridge `src/bridge.ts`, and the isolation cases in three engines. Records in `docs/sessions/20122026-Playground/measure/`. Written on Sonnet 5.5, reviewed on Opus 5.5.
 
-Next step: US1.2 (#301), the shell and the editor.
+Next step: US1.3 (#302), the run and the console.
+
+From US1.2, for US1.3:
+
+- `mountShell` (`src/shell.ts`) gives `previewHost` (put the frame there), `consoleHost`, the empty `slots` of the toolbar, `hooks.run` and `hooks.share` (the keys are taken already; assign a member), `onLocale` for labels you write yourself, and `messages.previewTitle` for the frame's `title`.
+- `createEditor` (`src/editor.ts`) returns `getCode`, `setCode`, `focus`. `workerReady(timeoutMs)` is a real round trip with a timeout: use it (or the same pattern) before the emit in `compile.ts`, because a worker that never started accepts a call and never answers.
+- Monaco takes the first keys after a programmatic `focus()` for nothing: the browser cases click `.view-lines` and type with a pause.
 
 Take into US1.2 and later:
 
