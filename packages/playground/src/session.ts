@@ -8,6 +8,7 @@ import {
   type ExamplesData,
   type ExamplesMenu,
 } from '@play/examples';
+import { copyCode, exportCode, defaultTitle } from '@play/exportProject';
 import { messages, type PlayMessages } from '@play/messages';
 import type { Runner } from '@play/run';
 import { decode, encode, maxLinkLength } from '@play/share';
@@ -40,6 +41,8 @@ export interface SessionOptions {
   runner: Pick<Runner, 'run' | 'reset' | 'hold' | 'onRun' | 'onReset'>;
   /** The examples. */
   data: ExamplesData;
+  /** The version of `ecmact` of the build, which the exported project asks for (X05). */
+  version: string;
 }
 
 /**
@@ -56,7 +59,7 @@ export interface SessionOptions {
  * @returns Resolves when the address has been read and what it names is open.
  */
 export const setupSession = async (options: SessionOptions): Promise<void> => {
-  const { doc, shell, editor, runner, data } = options;
+  const { doc, shell, editor, runner, data, version } = options;
   const win = doc.defaultView as Window;
   const draft = createDraft(win);
   /** @returns The labels of the language in use. */
@@ -349,6 +352,25 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
     shareBar = handle;
   };
 
+  /** Opens the code as a project on StackBlitz in a new tab (X05); a failure says so and leaves Copy code to the person. */
+  const exportNow = (): void => {
+    const title = current?.title[shell.locale()] ?? defaultTitle;
+    if (!exportCode(editor.getCode(), title, version)) say('export', (m) => m.exportFailed);
+  };
+
+  /** @returns A new "Open in StackBlitz" button. */
+  const exportButton = (): HTMLButtonElement =>
+    button(
+      (m) => m.exportProject,
+      () => exportNow(),
+    );
+
+  /** Copies the code of the editor, and says whether the clipboard took it (X06). */
+  const copy = async (): Promise<void> => {
+    const done = await copyCode(win.navigator.clipboard as Clipboard | undefined, editor.getCode());
+    say('copy', (m) => (done ? m.codeCopied : m.codeCopyFailed));
+  };
+
   /** Makes the link of the code, puts it in the address and on the clipboard, or says why not. */
   const share = async (): Promise<void> => {
     let link: string;
@@ -362,11 +384,11 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
       }
       link = shareLink(win, value);
     } catch {
-      say('share-long', (m) => m.shareTooLong);
+      say('share-long', (m) => m.shareTooLong, [exportButton()]);
       return;
     }
     if (link.length > maxLinkLength) {
-      say('share-long', (m) => m.shareTooLong);
+      say('share-long', (m) => m.shareTooLong, [exportButton()]);
       return;
     }
     showLink(win, link);
@@ -387,6 +409,13 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
     button(
       (m) => m.share,
       () => void share(),
+    ),
+  );
+  shell.slots.export.append(
+    exportButton(),
+    button(
+      (m) => m.copyCode,
+      () => void copy(),
     ),
   );
   /** @returns Nothing; the link is made by itself. */
