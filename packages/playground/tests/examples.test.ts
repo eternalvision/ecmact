@@ -3,6 +3,7 @@ import {
   exampleCode,
   findExample,
   menuModel,
+  maxShown,
   mountLines,
   setupExamples,
   type ExamplesData,
@@ -44,12 +45,13 @@ const data: ExamplesData = {
 };
 
 const fakes = () => {
-  document.body.innerHTML = '<span id="slot"></span>';
+  document.body.innerHTML = '<span id="slot"></span><div id="bars"></div>';
   const slot = document.getElementById('slot') as HTMLElement;
   const listeners: ((locale: Locale) => void)[] = [];
   let locale: Locale = 'en';
   const shell = {
     slots: { examples: slot } as never,
+    bars: document.getElementById('bars') as HTMLElement,
     locale: () => locale,
     showResult: vi.fn(),
     onLocale: (listener: (locale: Locale) => void) => {
@@ -173,7 +175,7 @@ describe('?example= (X03, AC-26, H08)', () => {
     expect(run).toHaveBeenCalledOnce();
     expect(shell.showResult).not.toHaveBeenCalled();
     expect((slot.querySelector('select') as HTMLSelectElement).value).toBe('gels');
-    expect((slot.querySelector('.notice') as HTMLElement).hidden).toBe(true);
+    expect((document.querySelector('.notice') as HTMLElement).hidden).toBe(true);
   });
 
   it('opens the example that an old id answers for', () => {
@@ -183,8 +185,8 @@ describe('?example= (X03, AC-26, H08)', () => {
   });
 
   it('tells an unknown id, in both languages, and leaves the editor and the run alone', () => {
-    const { slot, editor, run, switchTo } = start('?example=nope');
-    const notice = slot.querySelector('.notice') as HTMLElement;
+    const { editor, run, switchTo } = start('?example=nope');
+    const notice = document.querySelector('.notice') as HTMLElement;
 
     expect(notice.hidden).toBe(false);
     expect(notice.textContent).toBe('There is no example nope');
@@ -194,9 +196,21 @@ describe('?example= (X03, AC-26, H08)', () => {
     expect(run).not.toHaveBeenCalled();
   });
 
+  it('shows at most maxShown characters of the id, and treats an empty id as absent', () => {
+    const long = start(`?example=${'x'.repeat(maxShown + 50)}`);
+    expect(document.querySelector('.notice')?.textContent).toBe(
+      `There is no example ${'x'.repeat(maxShown)}`,
+    );
+    expect(long.editor.setCode).not.toHaveBeenCalled();
+
+    const empty = start('?example=');
+    expect((document.querySelector('.notice') as HTMLElement).hidden).toBe(true);
+    expect(empty.editor.setCode).not.toHaveBeenCalled();
+  });
+
   it('shows a hostile id as text and clears the notice when an example is chosen', () => {
     const { slot } = start('?example=<img src=x onerror=alert(1)>');
-    const notice = slot.querySelector('.notice') as HTMLElement;
+    const notice = document.querySelector('.notice') as HTMLElement;
 
     expect(notice.textContent).toBe('There is no example <img src=x onerror=alert(1)>');
     expect(notice.querySelector('img')).toBeNull();

@@ -200,6 +200,41 @@ describe('showResult', () => {
   });
 });
 
+describe('showResult and the focus', () => {
+  it('moves the focus to the Result tab when the code pane that held it is hidden, and only then', () => {
+    const shell = mountShell(env);
+    const resultTab = document.querySelector<HTMLElement>('#result-tab') as HTMLElement;
+    const field = document.createElement('input');
+    shell.editorHost.append(field);
+    const code = document.querySelector('#code') as HTMLElement;
+    /** Says whether the code pane is drawn: happy-dom has no layout. */
+    const shown = (value: boolean): void => {
+      Object.defineProperty(code, 'offsetParent', {
+        configurable: true,
+        get: () => (value ? document.body : null),
+      });
+    };
+    shown(false);
+
+    shell.showResult();
+    expect(document.activeElement).not.toBe(resultTab);
+
+    field.focus();
+    shell.showResult();
+    expect(document.activeElement).toBe(resultTab);
+
+    // a pane that is still shown (a wide screen) keeps the focus
+    field.focus();
+    shown(true);
+    shell.showResult();
+    expect(document.activeElement).toBe(field);
+  });
+
+  it('offers the strip of messages that stays when the toolbar folds', () => {
+    expect(mountShell(env).bars.className).toBe('bars');
+  });
+});
+
 describe('the keys', () => {
   it('takes Ctrl or ⌘ + S for the share hook and stops the save dialog', () => {
     const shell = mountShell(env);

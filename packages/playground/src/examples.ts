@@ -62,12 +62,15 @@ export const menuModel = (data: ExamplesData, locale: Locale): MenuGroup[] =>
       .map((example) => ({ id: example.id, title: example.title[locale] })),
   }));
 
+/** How many characters of an unknown id the notice shows. */
+export const maxShown = 80;
+
 /** What `setupExamples` needs. */
 export interface ExamplesOptions {
   /** The document of the shell. */
   doc: Document;
   /** The shell: its slot, the language and the tabs. */
-  shell: Pick<Shell, 'slots' | 'onLocale' | 'locale' | 'showResult'>;
+  shell: Pick<Shell, 'slots' | 'bars' | 'onLocale' | 'locale' | 'showResult'>;
   /** The editor. */
   editor: Pick<EditorHandle, 'setCode'>;
   /** Runs the code of the editor. */
@@ -88,7 +91,7 @@ export const setupExamples = (options: ExamplesOptions): void => {
   const win = doc.defaultView as Window;
   const select = doc.createElement('select');
   const notice = doc.createElement('span');
-  notice.className = 'notice';
+  notice.className = 'message notice';
   notice.setAttribute('role', 'status');
   let missing: string | undefined;
   let current = '';
@@ -114,7 +117,7 @@ export const setupExamples = (options: ExamplesOptions): void => {
       select.append(section);
     }
     select.value = current;
-    notice.textContent = missing === undefined ? '' : m.noExample(missing);
+    notice.textContent = missing === undefined ? '' : m.noExample(missing.slice(0, maxShown));
     notice.hidden = missing === undefined;
   };
 
@@ -138,11 +141,13 @@ export const setupExamples = (options: ExamplesOptions): void => {
     shell.showResult();
     open(example);
   });
-  shell.slots.examples.append(select, notice);
+  shell.slots.examples.append(select);
+  // the toolbar folds on a narrow screen, so the notice sits in the strip that is always shown
+  shell.bars.append(notice);
   shell.onLocale(write);
 
   const asked = new URLSearchParams(win.location.search).get('example');
-  if (asked === null) return;
+  if (!asked) return;
   const example = findExample(data, asked);
   if (example) open(example);
   else {

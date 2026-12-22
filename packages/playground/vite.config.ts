@@ -107,10 +107,13 @@ const examplesData = (): Plugin => {
     resolveId: (source) => (source === id ? `\0${id}` : undefined),
     async load(loaded) {
       if (loaded !== `\0${id}`) return undefined;
-      const { module } = await runnerImport<typeof import('@site/demos/playable')>(
+      const { module, dependencies } = await runnerImport<typeof import('@site/demos/playable')>(
         `${siteSource}demos/playable.ts`,
         { configFile: false, resolve: { alias: { '@site': siteSource } } },
       );
+      // an edit of a demo in `npm run dev` makes the module new
+      this.addWatchFile(`${siteSource}demos/playable.ts`);
+      for (const file of dependencies) this.addWatchFile(file);
       return `export default ${JSON.stringify({ examples: module.playable, groupTitles: module.groupTitles })};`;
     },
   };

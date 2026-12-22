@@ -21,11 +21,13 @@ const graph = (file: string, seen = new Set<string>()): string[] => {
   seen.add(file);
   // The sources that a file holds as text (template literals) are not imports.
   const text = readFileSync(file, 'utf8').replace(/`(?:[^`\\]|\\.)*`/g, '``');
-  const specifiers = [...text.matchAll(/^(?:import|export)\s[^;]*?from\s+'([^']+)'/gm)].map(
-    (match) => match[1]!,
-  );
+  const specifiers = [
+    ...text.matchAll(/^(?:import|export)\s[^;]*?from\s+'([^']+)'/gm),
+    ...text.matchAll(/^import\s+'([^']+)'/gm),
+    ...text.matchAll(/\bimport\(\s*'([^']+)'\s*\)/g),
+  ].map((match) => match[1]!.replace(/\.ts$/, ''));
   const own = specifiers.flatMap((specifier) => {
-    if (specifier.endsWith('?raw')) return [];
+    if (specifier.endsWith('?raw') || specifier.includes('?')) return [];
     const path = specifier.startsWith('@site/')
       ? resolve(srcRoot, `${specifier.slice(6)}.ts`)
       : specifier.startsWith('.')

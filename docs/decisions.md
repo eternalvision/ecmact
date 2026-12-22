@@ -851,4 +851,7 @@ Settled by the session of US2.1 (#303); reversible.
 - A unit test of the site reads the module graph of `playable.ts` from the files (imports outside template literals) and holds no `ecmact`, `@em`, `demos/<id>`, `demos/index`, `demos/estimate` or `content/messages` in it.
 - `docs/decisions.md` of `main` carried two stray lines `||||||| <hash>` between D210 and D211 (debris of an earlier merge); removed here.
 
-Set aside: a designed menu instead of the native `select`; the start example other than the starter code (US2.2).
+- The notice for an unknown `?example` sits in `Shell.bars`, the strip under the toolbar that stays when the toolbar folds on a narrow screen (a browser case at 375 px). It shows at most 80 characters of the id, wraps anywhere, and an empty `?example=` is no example. When the key hides the pane that held the focus, the focus goes to the Result tab.
+- `virtual:examples` watches `playable.ts` and its dependencies, so `npm run dev` follows an edit of a demo.
+
+Set aside: opening an example is not undoable and picking the same example again fires no `change` (US2.2 decides with the draft and the confirmation of Reset); W1/W2 captures of the story (US4.1); a module graph read from a Vite server instead of the guard of `playable.test.ts` (it reads imports, side-effect and dynamic ones too, but not a computed specifier); a designed menu instead of the native `select`; the start example other than the starter code (US2.2).

@@ -16,6 +16,10 @@ Measured on 2026-12-22, macOS (darwin arm64), Node 22.21.1, Vite 8.4.2, Playwrig
 | Owner item                 | unit `run.test.ts`, `shell.test.ts`; browser (viewport 600 px): `Ctrl+Enter`, the Run button (after opening the menu) and picking an example each select the Result tab; Run as I type does not                                                                                                                                |
 | Unit coverage              | workspace 100%; site 100% (`npm test`)                                                                                                                                                                                                                                                                                         |
 
+## The review (`sdd-reviewer`, Opus 5.6)
+
+No critical finding. Agreed and fixed: the notice of an unknown `?example` was hidden with the folded toolbar on a narrow screen (now in `Shell.bars`, browser case at 375 px); AC-18 now clicks "One more Wren" and expects `8 Wren` and the storage message before the `SecurityError`; the module-graph guard reads side-effect and dynamic imports and strips `.ts` (it still reads text, not Vite's graph); the plugin watches the demos in dev; the notice caps and wraps a long id and an empty id is no example; AC-24 counts `li[data-level="error"]` and has its own timeout; the focus goes to the Result tab when the key hides the code pane. Left open: undo of an opened example and re-picking the same one (US2.2); captures W1/W2 (US4.1).
+
 ## What was checked first (PG9, "not verified")
 
 `runnerImport` of Vite loads `playable.ts` with its `?raw` imports and the `@site` alias (`configFile: false`, one alias), so the plugin of `vite.config.ts` serves `virtual:examples` and the fallback of PG9 (importing `@site/demos/playable` into the shell) is not used. `llm/` did not change: the texts of the demos and of the documentation are the same.

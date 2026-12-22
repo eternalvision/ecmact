@@ -78,21 +78,21 @@ describe('the examples of the gallery (X01 to X04, AC-11, AC-12, AC-24, AC-25, A
       await select.selectOption(id);
       await waitSome(frame.locator('#app > *'));
       await page.waitForTimeout(300);
-      const lines = await consoleLines(page);
-      expect(
-        lines.filter((line) => /error/i.test(line)),
-        id,
-      ).toEqual([]);
+      expect(await page.locator('.console .lines li[data-level="error"]').count(), id).toBe(0);
     }
     expect(errors).toEqual([]);
     await page.close();
-  });
+  }, 240_000);
 
   it('keeps the tally of fieldbook in memory and gives the browser error for storage (AC-18)', async () => {
     const { page } = await openShell(browser, '/?lang=en&example=fieldbook');
     const frame = page.frameLocator('.preview iframe');
 
     await waitSome(frame.locator('#app > *'));
+    // the tally is kept in memory: a click counts, and the page says the storage is blocked
+    await frame.getByRole('button', { name: 'One more Wren' }).click();
+    await waitSome(frame.getByRole('img', { name: '8 Wren' }));
+    await waitSome(frame.getByText('Storage is blocked', { exact: false }));
     await page.locator('.view-lines').click();
     await page.keyboard.press((await isMac(page)) ? 'Meta+ArrowDown' : 'Control+End');
     await page.keyboard.press('Enter');
@@ -165,6 +165,16 @@ describe('the examples of the gallery (X01 to X04, AC-11, AC-12, AC-24, AC-25, A
   it('opens atlas with its teaser (edge of US2.1)', async () => {
     const { page } = await openShell(browser, '/?lang=en&example=atlas');
     await waitSome(page.frameLocator('.preview iframe').locator('#app > *'));
+    await page.close();
+  });
+});
+
+describe('the notice on a narrow screen (X03)', () => {
+  it('stays visible when the toolbar is folded', async () => {
+    const { page } = await openShell(browser, '/?lang=en&example=nope');
+    await page.setViewportSize({ width: 375, height: 700 });
+    expect(await page.locator('[data-slot="examples"] select').isVisible()).toBe(false);
+    expect(await page.locator('.notice').isVisible()).toBe(true);
     await page.close();
   });
 });
