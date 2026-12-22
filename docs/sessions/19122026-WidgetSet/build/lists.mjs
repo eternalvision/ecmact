@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+
 /*
  * The lists that the scripts of this session read: the widgets of today, the host pages, the widgets of the new set,
  * the widths and the cases with long values. A story that adds a widget or a page adds it here, nowhere else.
@@ -61,6 +63,14 @@ export const setTags = [
   'photo-stack',
 ];
 
+/**
+ * The attributes that a session page gives a widget of the new set, by tag: a fixture address for the widgets that
+ * read host data (answered by the page of the session as a path of its host), and nothing for the others.
+ */
+export const setAttributes = {
+  'uptime-bar': { src: '/ecmact/fixtures/status.json' },
+};
+
 /** The seven host pages of today, under `/hosts/`. */
 export const hostPages = ['cafe', 'terminal', 'zine', 'kids', 'newsroom', 'portfolio', 'travel'];
 
@@ -101,3 +111,11 @@ export const names = (tag) => {
   const camel = tag.replace(/-(\w)/g, (_, letter) => letter.toUpperCase());
   return { file: camel, define: `define${camel[0].toUpperCase()}${camel.slice(1)}` };
 };
+
+/**
+ * The widgets of the new set whose source exists, in the order of `setTags`. A script that builds the set reads this
+ * list, so that a story needs no edit here: its widget is in as soon as its file is.
+ */
+export const builtSetTags = setTags.filter((tag) =>
+  existsSync(`${process.cwd()}/packages/site/src/widgets/${names(tag).file}.ts`),
+);

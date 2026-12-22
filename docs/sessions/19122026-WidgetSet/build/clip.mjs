@@ -11,7 +11,15 @@ import {
   stamp,
   writeRecord,
 } from './lib.mjs';
-import { cardWidths, hostPages, longValues, setTags, textAttributes, todayTags } from './lists.mjs';
+import {
+  builtSetTags,
+  cardWidths,
+  hostPages,
+  longValues,
+  setAttributes,
+  textAttributes,
+  todayTags,
+} from './lists.mjs';
 import { findClipped } from './pageTools.mjs';
 
 /*
@@ -45,7 +53,9 @@ const spacing =
 const observed = (page, tag) =>
   page.evaluate(
     ([name, list]) =>
-      (window.customElements.get(name)?.observedAttributes ?? []).filter((a) => list.includes(a)),
+      (window.customElements.get(name)?.observedAttributes ?? []).filter(
+        (a) => list.includes(a) || /-(text|label|name)$/.test(a),
+      ),
     [tag, textAttributes],
   );
 
@@ -118,12 +128,12 @@ if (target === 'planted') {
   server = await serveSite();
   path = ['/widgets', ...hostPages.map((id) => `/hosts/${id}.html`)];
 } else {
-  tags = target === 'set' ? setTags : todayTags;
+  tags = target === 'set' ? builtSetTags : todayTags;
   server = await serveSession(tags, [
     {
       path: '/session.html',
       html: sessionPage(
-        tags.map((tag) => ({ tag })),
+        tags.map((tag) => ({ tag, attributes: setAttributes[tag] })),
         { width: 0 },
       )
         .replace('width:0px', 'width:var(--w,360px)')

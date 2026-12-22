@@ -1,0 +1,71 @@
+{
+  "script": "clip",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "9ec9f627",
+  "at": "2026-12-22T11:43:24.188Z",
+  "target": "set",
+  "widths": [240, 300, 360],
+  "variants": ["plain", "long word", "long sentence", "right to left", "raised spacing"],
+  "engines": {
+    "chromium": {
+      "cases": {
+        "240px plain": [],
+        "240px long word": [],
+        "240px long sentence": [],
+        "240px right to left": [],
+        "240px raised spacing": [],
+        "300px plain": [],
+        "300px long word": [],
+        "300px long sentence": [],
+        "300px right to left": [],
+        "300px raised spacing": [],
+        "360px plain": [],
+        "360px long word": [],
+        "360px long sentence": [],
+        "360px right to left": [],
+        "360px raised spacing": []
+      },
+      "left": []
+    },
+    "firefox": {
+      "cases": {
+        "240px plain": [],
+        "240px long word": [],
+        "240px long sentence": [],
+        "240px right to left": [],
+        "240px raised spacing": [],
+        "300px plain": [],
+        "300px long word": [],
+        "300px long sentence": [],
+        "300px right to left": [],
+        "300px raised spacing": [],
+        "360px plain": [],
+        "360px long word": [],
+        "360px long sentence": [],
+        "360px right to left": [],
+        "360px raised spacing": []
+      },
+      "left": []
+    },
+    "webkit": {
+      "cases": {
+        "240px plain": [],
+        "240px long word": [],
+        "240px long sentence": [],
+        "240px right to left": [],
+        "240px raised spacing": [],
+        "300px plain": [],
+        "300px long word": [],
+        "300px long sentence": [],
+        "300px right to left": [],
+        "300px raised spacing": [],
+        "360px plain": [],
+        "360px long word": [],
+        "360px long sentence": [],
+        "360px right to left": [],
+        "360px raised spacing": []
+      },
+      "left": []
+    }
+  }
+}

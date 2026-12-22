@@ -1,8 +1,8 @@
 {
   "script": "clip",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "543de83",
-  "at": "2026-12-20T11:31:08.550Z",
+  "commit": "9ec9f627",
+  "at": "2026-12-22T11:44:42.405Z",
   "target": "planted",
   "widths": [240, 300, 360],
   "variants": ["plain", "long word", "long sentence", "right to left", "raised spacing"],
@@ -13,12 +13,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 268
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 219
           }
@@ -27,12 +29,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 268
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 219
           }
@@ -41,12 +45,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 268
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 219
           }
@@ -55,12 +61,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 268
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 219
           }
@@ -69,12 +77,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 404
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 335
           }
@@ -83,12 +93,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 268
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 219
           }
@@ -97,12 +109,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 268
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 219
           }
@@ -111,12 +125,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 268
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 219
           }
@@ -125,12 +141,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 268
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 219
           }
@@ -139,12 +157,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 404
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 335
           }
@@ -153,12 +173,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 268
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 219
           }
@@ -167,12 +189,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 268
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 219
           }
@@ -181,12 +205,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 268
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 219
           }
@@ -195,12 +221,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 268
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 219
           }
@@ -209,12 +237,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 404
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 335
           }
@@ -228,12 +258,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 271
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 222
           }
@@ -242,12 +274,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 271
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 222
           }
@@ -256,12 +290,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 271
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 222
           }
@@ -270,12 +306,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 271
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 222
           }
@@ -284,12 +322,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 407
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 337
           }
@@ -298,12 +338,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 271
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 222
           }
@@ -312,12 +354,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 271
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 222
           }
@@ -326,12 +370,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 271
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 222
           }
@@ -340,12 +386,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 271
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 222
           }
@@ -354,12 +402,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 407
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 337
           }
@@ -368,12 +418,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 271
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 222
           }
@@ -382,12 +434,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 271
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 222
           }
@@ -396,12 +450,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 271
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 222
           }
@@ -410,12 +466,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 271
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 222
           }
@@ -424,12 +482,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 407
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 337
           }
@@ -443,12 +503,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 268
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 219
           }
@@ -457,12 +519,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 268
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 219
           }
@@ -471,12 +535,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 268
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 219
           }
@@ -485,12 +551,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 268
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 219
           }
@@ -499,12 +567,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 404
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 335
           }
@@ -513,12 +583,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 268
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 219
           }
@@ -527,12 +599,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 268
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 219
           }
@@ -541,12 +615,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 268
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 219
           }
@@ -555,12 +631,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 268
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 219
           }
@@ -569,12 +647,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 404
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 335
           }
@@ -583,12 +663,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 268
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 219
           }
@@ -597,12 +679,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 268
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 219
           }
@@ -611,12 +695,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 268
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 219
           }
@@ -625,12 +711,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 268
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 219
           }
@@ -639,12 +727,14 @@
           {
             "text": "A sentence that is far longer than the b",
             "element": "div.box",
+            "self": true,
             "by": "div.box",
             "over": 404
           },
           {
             "text": "A sentence far longer than the box that ",
             "element": "div",
+            "self": true,
             "by": "div",
             "over": 335
           }
