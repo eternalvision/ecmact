@@ -117,7 +117,7 @@ export default defineConfig({
           include: ['tests/browser/**/*.test.ts'],
           globalSetup: 'tests/browser/setup.ts',
           provide: { engine: process.env.ENGINE as Engine | undefined },
-          testTimeout: 30_000,
+          testTimeout: 60_000,
         },
       },
     ],

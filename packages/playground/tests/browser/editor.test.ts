@@ -2,6 +2,9 @@ import type { Browser, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { launchEngine, openPage, playOrigin } from '@play-tests/browser/shell';
 
+/** How long the first answer of the TypeScript worker may take on a cold CI runner, in milliseconds. */
+const slow = 25_000;
+
 let browser: Browser;
 
 beforeAll(async () => {
@@ -45,7 +48,7 @@ describe('the editor (E01 to E03)', () => {
     await typeAtEnd(page, 'signal(1).');
     const widget = page.locator('.suggest-widget');
     await widget.waitFor();
-    await expect.poll(() => widget.innerText()).toMatch(/value/);
+    await expect.poll(() => widget.innerText(), { timeout: slow }).toMatch(/value/);
     expect(await widget.innerText()).toMatch(/peek/);
     await page.keyboard.press('Escape');
 
@@ -60,11 +63,13 @@ describe('the editor (E01 to E03)', () => {
       .last()
       .hover();
     await expect
-      .poll(() =>
-        page
-          .locator('.monaco-hover')
-          .allInnerTexts()
-          .then((texts) => texts.join(' ')),
+      .poll(
+        () =>
+          page
+            .locator('.monaco-hover')
+            .allInnerTexts()
+            .then((texts) => texts.join(' ')),
+        { timeout: slow },
       )
       .toMatch(/Appends children to a container/);
     expect(await violations()).toEqual([]);
@@ -75,16 +80,18 @@ describe('the editor (E01 to E03)', () => {
     const { page, violations } = await openShell();
     const status = page.locator('.status');
 
-    await expect.poll(() => status.innerText()).toBe('0 errors');
+    await expect.poll(() => status.innerText(), { timeout: slow }).toBe('0 errors');
     await typeAtEnd(page, "signal<number>('a');");
-    await expect.poll(() => status.innerText(), { timeout: 15_000 }).toBe('1 error');
-    await expect.poll(() => page.locator('.squiggly-error').count()).toBeGreaterThan(0);
+    await expect.poll(() => status.innerText(), { timeout: slow }).toBe('1 error');
+    await expect
+      .poll(() => page.locator('.squiggly-error').count(), { timeout: slow })
+      .toBeGreaterThan(0);
     // the squiggle is an image of a `data:` address, which the policy of the shell allows
     expect(await violations()).toEqual([]);
 
     await page.keyboard.press('Shift+Home');
     await page.keyboard.type('signal<number>(1);', { delay: 30 });
-    await expect.poll(() => status.innerText(), { timeout: 15_000 }).toBe('0 errors');
+    await expect.poll(() => status.innerText(), { timeout: slow }).toBe('0 errors');
     await page.close();
   });
 
@@ -126,7 +133,9 @@ describe('the colour scheme and the keys (E04, E05)', () => {
     await page.keyboard.press('Control+S');
     await page.keyboard.press('Control+Enter');
     await expect
-      .poll(() => page.evaluate(() => (window as unknown as { keys: unknown[] }).keys))
+      .poll(() => page.evaluate(() => (window as unknown as { keys: unknown[] }).keys), {
+        timeout: slow,
+      })
       .toEqual([
         { key: 'Control', prevented: false },
         { key: 'S', prevented: true },
@@ -161,7 +170,9 @@ describe('the edge cases (AC-10, E06)', () => {
       .poll(() => page.locator('.message[data-kind="types"]').innerText())
       .toContain('completion is off');
     await typeAtEnd(page, 'xyz');
-    await expect.poll(() => page.locator('.view-lines').innerText()).toContain('xyz');
+    await expect
+      .poll(() => page.locator('.view-lines').innerText(), { timeout: slow })
+      .toContain('xyz');
     await page.close();
   });
 
