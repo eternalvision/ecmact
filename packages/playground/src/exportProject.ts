@@ -38,7 +38,11 @@ const escapeHtml = (text: string): string =>
  * @param version - The version of `ecmact` of the build; the project asks for `^<version>`, or `latest` for a dev server that has none.
  * @returns The project for the template `node`.
  */
-export const projectOf = (code: string, title: string, version: string): Project => ({
+export const projectOf = (
+  code: string,
+  title: string,
+  version: string,
+): Project & { description: string } => ({
   title,
   description: 'A project exported from the ECMact playground.',
   template: 'node',
