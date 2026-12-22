@@ -7,7 +7,7 @@ Model: Sonnet 5.5; review: Opus 5.6 (`sdd-reviewer`). Node 22.21.1, darwin arm64
 - D202 to D204: where sample data keeps its record (`sampleData`, skipped by the word scan), the three shared words of a widget that may not import `net.ts` (`sharedWords` in `hostData.ts`), the words and rules added to the two widgets.
 - D206: a long label or caption is cut at two lines with the full text in `title`; `findClipped` and the contrast script skip what the widget itself shortens or hides.
 - `card.ts` label and caption are now `class="label clamp"` and `class="caption clamp"` with a `title`.
-- `read-meter` said "of {n} min in all" by default (AC-04), not "of an 11 min read" as board 02 drew it; D220 (below) reverts that. The other defaults marked † (degraded, down, done, chart-name, top-label, label) are in the record of words of each file.
+- `read-meter` said "of {n} min in all" by default (AC-04), not "of an 11 min read" as board 02 drew it; D221 (below) reverts that. The other defaults marked † (degraded, down, done, chart-name, top-label, label) are in the record of words of each file.
 
 ## Found by the review and fixed (Opus 5.6, 1 critical, 7 important, 4 minor)
 
@@ -54,7 +54,7 @@ US2.2 found that in WebKit the label of `uptime-bar` overlapped its heading with
 - `controls.mjs` was not extended: the retry button is a pattern of US1.2 (`action`), and `press.mjs` checks its 44 by 44 box and the grip corner on the real stage.
 - Captures: `captures/us2.1/` (240, 260 and 360 px, the story at its start, middle and end, in Chromium, and the stage). The owner confirms the looks by eye (V07).
 
-## Board match, 1:1 (2026-12-22, #250 reopened, D220)
+## Board match, 1:1 (2026-12-22, #250 reopened, D221)
 
 Model: Sonnet 5.5; review: see the end. Node 22.21.1. Branch `feature/250-board-match`. The owner's rule: every card equals its board card 1:1, contrast included; D209 and D216 no longer apply to these cards.
 
@@ -65,7 +65,7 @@ Side by side, board card (left) and widget at 260 px (right), Chromium, same sta
 | `read-meter` | ring 120 px at the left; track a 22% mix; percentage 22 px HTML; line 26 px; "of {n} min in all"; lines bunched    | ring 150 px centred, track `#C3CFB2`, SVG percentage 24/120, line 30 px, "of an {n} min read", spaced as board |
 | `uptime-bar` | padding 20; label 12 px, caption 13 px with letter spacing; three brackets; incident bars lower; ok bars full tone | padding 26, 15 px and 14 px, four brackets, one height, ok bars 85%                                            |
 
-One part is not 1:1 and cannot be: the board draws a fixed arc of about half a ring under "62%". The widget's arc is the real share, so at 62% it runs past the bottom. The shadow is the stage's, not the flat board's. Both are in D220.
+One part is not 1:1 and cannot be: the board draws a fixed arc of about half a ring under "62%". The widget's arc is the real share, so at 62% it runs past the bottom. The shadow is the stage's, not the flat board's. Both are in D221.
 
 Statuspage (owner "Формат Statuspage"): `parseIncidents` and `parseStatus` in `uptimeBar.ts`; unit tests with a fixture in the service's shape (impact mapping, spans over days, an unresolved incident, a hostile span, another shape, an empty list, an address and the `data` attribute); `origins.status`, `policies['uptime-bar']` and the registry row; spec 7.5 and row 27, plan AC-02 and AC-04 follow. The live service was read once on 2026-12-22 (CORS `*`, no key, 50 incidents, the oldest GitHub's 2026-10-30) and is never fetched in a test.
 
@@ -80,4 +80,4 @@ Session checks after the change (Chromium, Firefox, WebKit):
 
 ## Review of the board match (Opus 5.6, 0 critical, 5 important, 8 minor)
 
-All important findings and the minor 6 to 12 are fixed and described in D220: the coverage branch (test added), incidents counted as incidents, the headline and uptime of Statuspage data, a list with no readable incident, a hidden list of incident dates (A04), the open incident past midnight, the `constructor` impact, the cap of 500 incidents, `--w-track`, the shared `hiTechBoardFrame`, N01 and the registry comment, and the missing tests. Accepted and recorded: the greyscale contrast of one-height bars (colour carries it, text names it) and the 9 px bars in the tightest state.
+All important findings and the minor 6 to 12 are fixed and described in D221: the coverage branch (test added), incidents counted as incidents, the headline and uptime of Statuspage data, a list with no readable incident, a hidden list of incident dates (A04), the open incident past midnight, the `constructor` impact, the cap of 500 incidents, `--w-track`, the shared `hiTechBoardFrame`, N01 and the registry comment, and the missing tests. Accepted and recorded: the greyscale contrast of one-height bars (colour carries it, text names it) and the 9 px bars in the tightest state.

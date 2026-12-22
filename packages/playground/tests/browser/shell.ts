@@ -113,18 +113,20 @@ export const slow = 25_000;
  * @param browser - The browser, or a context of it.
  * @param path - The path and query of the address.
  * @param draft - The draft the page starts with, `starter` unless a test wants a first visit and gives `null`.
+ * @param lang - The language of the page, whose status line the wait reads.
  * @returns The page and its reports.
  */
 export const openShell = async (
   browser: Browser | BrowserContext,
   path = '/?lang=en',
   draft: string | null = starter,
+  lang: 'en' | 'ru' = 'en',
 ) => {
   const opened = await openPage(browser, `${playOrigin}${path}`, draft ?? undefined);
   await opened.page.waitForSelector('.monaco-editor .view-lines');
   await expect
     .poll(() => opened.page.locator('.status').innerText(), { timeout: slow })
-    .toBe('0 errors');
+    .toBe(lang === 'en' ? '0 errors' : '0 ошибок');
   return opened;
 };
 

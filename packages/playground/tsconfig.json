@@ -21,6 +21,7 @@
       "@play/*": ["./src/*"],
       "@play-tests/*": ["./tests/*"],
       "@site/*": ["../site/src/*"],
+      "@site-tests/*": ["../site/tests/*"],
       "@tests/knownFailures": ["../../tests/knownFailures.ts"]
     }
   },

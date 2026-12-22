@@ -737,6 +737,33 @@ describe('what the review found (Q10, PG11, D174)', () => {
     expect(draft.runner.hold).toHaveBeenLastCalledWith(true);
   });
 
+  it('keeps the click-to-run prompt and the hold when Reset is answered with no (Q10, PG13)', async () => {
+    const value = await encode('hostile()');
+    const link = await open(`/#code=${value}`);
+    link.pressReset();
+    expect(link.prompt().hidden).toBe(true);
+    click(link.bar('reset') as HTMLElement, 'Keep my code');
+    expect(link.prompt().hidden).toBe(false);
+    expect(link.runner.hold).toHaveBeenLastCalledWith(true);
+
+    const draft = await open('/', 'let mine = 1;');
+    draft.pressReset();
+    click(draft.bar('reset') as HTMLElement, 'Keep my code');
+    expect(draft.prompt().hidden).toBe(false);
+    expect(draft.runner.hold).toHaveBeenLastCalledWith(true);
+  });
+
+  it('keeps the prompt when Reset is pressed twice and then answered with no', async () => {
+    const value = await encode('hostile()');
+    const link = await open(`/#code=${value}`);
+    link.pressReset();
+    link.pressReset();
+    click(link.bar('reset') as HTMLElement, 'Keep my code');
+
+    expect(link.prompt().hidden).toBe(false);
+    expect(link.runner.hold).toHaveBeenLastCalledWith(true);
+  });
+
   it('stops a run that was under way before it shows the code of a link', async () => {
     const value = await encode('hostile()');
     const { runner } = await open(`/#code=${value}`);
@@ -778,11 +805,27 @@ describe('what the review found (Q10, PG11, D174)', () => {
     expect(bar('replace')?.textContent).toContain('Replace your code with the code of this link?');
     click(bar('replace') as HTMLElement, 'Keep my code');
     expect(code()).toBe('my own code');
+    // the refused link leaves the address, so a reload does not open it instead of the draft
+    expect(window.location.hash).toBe('');
 
+    window.history.replaceState(null, '', `/#code=${await encode('from the bar')}`);
     window.dispatchEvent(new HashChangeEvent('hashchange'));
     await vi.waitFor(() => expect(bar('replace')).not.toBeNull());
     click(bar('replace') as HTMLElement, 'Replace');
     expect(code()).toBe('from the bar');
+  });
+
+  it('leaves an address alone that is no longer the refused link', async () => {
+    const { type, bar } = await open('/');
+    type('my own code');
+    window.history.replaceState(null, '', `/#code=${await encode('from the bar')}`);
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    await vi.waitFor(() => expect(bar('replace')).not.toBeNull());
+
+    window.history.replaceState(null, '', '/#code=other');
+    click(bar('replace') as HTMLElement, 'Keep my code');
+
+    expect(window.location.hash).toBe('#code=other');
   });
 
   it('tells a pasted link that cannot be read, and ignores a change of the fragment that is no link', async () => {

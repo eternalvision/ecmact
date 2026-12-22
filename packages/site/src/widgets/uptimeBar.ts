@@ -96,7 +96,7 @@ export const parseDays = (raw: unknown) => {
 /** The most days that one incident of Statuspage is spread over (a year), so that a wrong date cannot stall the page. */
 const longestIncident = 366;
 
-/** The state that each impact of Statuspage stands for (D220): `none` and `minor` are degraded, the others down. */
+/** The state that each impact of Statuspage stands for (D221): `none` and `minor` are degraded, the others down. */
 const impactStates: Record<string, Exclude<DayState, 'ok' | 'unknown'>> = {
   none: 'degraded',
   minor: 'degraded',
@@ -118,7 +118,7 @@ export interface Incident {
 const mostIncidents = 500;
 
 /**
- * Reads the Atlassian Statuspage format of `/api/v2/incidents.json` (D220): `{ "incidents": [{ "impact", "created_at",
+ * Reads the Atlassian Statuspage format of `/api/v2/incidents.json` (D221): `{ "incidents": [{ "impact", "created_at",
  * "resolved_at" }] }`. An incident of another shape is left out; a list that has items and no readable one is another
  * shape, as the `days` of section 7.5 are. An empty list is a page with no incident.
  *
@@ -199,7 +199,7 @@ export interface Status {
 }
 
 /**
- * Reads either shape of the host data: the days of section 7.5, or the incidents of Statuspage (D220).
+ * Reads either shape of the host data: the days of section 7.5, or the incidents of Statuspage (D221).
  *
  * @param raw - The parsed JSON.
  * @returns The status, or `undefined` for another shape.
@@ -320,7 +320,7 @@ const css = `
  * count of incidents. An incident is a bar of another colour, as on the board, and the chart has a text that says
  * the uptime and the incidents. Without data it shows a sample and says so; with `data`, or the JSON at the address
  * of `src`, it shows the days of that data, and a day the data does not name as unknown. The data is either the days of section
- * 7.5 or the Atlassian Statuspage `incidents.json` (D220): its incidents are spread over their days, the impacts
+ * 7.5 or the Atlassian Statuspage `incidents.json` (D221): its incidents are spread over their days, the impacts
  * `none` and `minor` read as degraded, `major` and `critical` as down, and a day with no incident is ok. That list
  * holds only the last 50 incidents of the page, so the days before the oldest one show as ok. When the data cannot be read
  * it keeps the sample, says so in one line and offers a retry.
