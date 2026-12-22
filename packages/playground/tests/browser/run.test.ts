@@ -1,6 +1,7 @@
 import type { Browser } from 'playwright';
 import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest';
 import {
+  answer,
   consoleLines,
   editorText,
   isMac,
@@ -196,10 +197,14 @@ describe('Reset (P09, AC-16)', () => {
     await expect.poll(() => consoleLines(page), { timeout: slow }).toEqual(['hello']);
     await page.getByRole('button', { name: 'Reset' }).click();
 
+    // the frame goes at once, before the question is answered (P09, PG11)
     await waitCount(page.locator('.preview iframe'), 0);
+    expect(await page.locator('.bars .message[data-kind="reset"]').isVisible()).toBe(true);
     expect(await consoleLines(page)).toEqual([]);
     expect(await page.locator('.preview .empty').isVisible()).toBe(true);
+    await answer(page, 'reset', 'Keep my code');
     expect(await editorText(page)).toContain("console.log('hello');");
+    expect(await page.locator('.preview iframe').count()).toBe(0);
     await page.close();
   });
 
@@ -217,6 +222,9 @@ describe('Reset (P09, AC-16)', () => {
 
       await waitCount(page.locator('.preview iframe'), 0);
       expect(await page.locator('.preview .empty').isVisible()).toBe(true);
+      // the question is answered with yes: the code goes back to the example and nothing runs (PG11)
+      await answer(page, 'reset', 'Reset');
+      expect(await page.locator('.preview iframe').count()).toBe(0);
       await page.locator('.view-lines').click();
       await page.keyboard.press((await isMac(page)) ? 'Meta+ArrowDown' : 'Control+End');
       await page.keyboard.type(' // typed', { delay: 30 });
@@ -228,13 +236,15 @@ describe('Reset (P09, AC-16)', () => {
 
 describe('"Run as I type" (Q3)', () => {
   it('is off by default, does not run a half-typed loop, and runs after a pause once it is on and remembered', async () => {
-    const { page } = await openShell(browser);
+    const { page } = await openShell(browser, '/?lang=en', null);
     const toggle = page.getByRole('switch', { name: 'Run as I type' });
 
     expect(await toggle.isChecked()).toBe(false);
+    await waitCount(page.locator('.preview iframe'), 1);
+    const before = await consoleLines(page);
     await setCode(page, 'let i = 0;\nwhile (i < 10) {');
     await page.waitForTimeout(1500);
-    await waitCount(page.locator('.preview iframe'), 0);
+    expect(await consoleLines(page)).toEqual(before);
 
     await toggle.check();
     expect(await page.evaluate((key) => localStorage.getItem(key), runAsITypeKey)).toBe('1');
@@ -244,6 +254,17 @@ describe('"Run as I type" (Q3)', () => {
     await page.reload();
     await page.waitForSelector('.monaco-editor .view-lines');
     expect(await page.getByRole('switch', { name: 'Run as I type' }).isChecked()).toBe(true);
+    await page.close();
+  });
+
+  it('does not run the code of a draft by typing, only by a click (Q10, PG13)', async () => {
+    const { page } = await openShell(browser);
+    await page.getByRole('switch', { name: 'Run as I type' }).check();
+    await setCode(page, "console.log('typed over a draft');");
+    await page.waitForTimeout(1500);
+    await waitCount(page.locator('.preview iframe'), 0);
+    await page.getByRole('button', { name: 'Run', exact: true }).first().click();
+    await expect.poll(() => consoleLines(page), { timeout: slow }).toEqual(['typed over a draft']);
     await page.close();
   });
 });

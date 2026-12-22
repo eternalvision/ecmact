@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   exampleCode,
   findExample,
@@ -53,17 +53,19 @@ const fakes = () => {
     slots: { examples: slot } as never,
     bars: document.getElementById('bars') as HTMLElement,
     locale: () => locale,
-    showResult: vi.fn(),
     onLocale: (listener: (locale: Locale) => void) => {
       listeners.push(listener);
       listener(locale);
     },
   };
+  const onPick = vi.fn();
+  const menu = setupExamples({ doc: document, shell, data, onPick });
   return {
     slot,
-    shell,
-    editor: { setCode: vi.fn() },
-    run: vi.fn(() => Promise.resolve()),
+    menu,
+    onPick,
+    select: slot.querySelector('select') as HTMLSelectElement,
+    notice: document.querySelector('.notice') as HTMLElement,
     switchTo: (next: Locale) => {
       locale = next;
       listeners.forEach((listener) => listener(next));
@@ -71,14 +73,6 @@ const fakes = () => {
   };
 };
 
-const start = (search: string) => {
-  window.history.replaceState(null, '', `/${search}`);
-  const parts = fakes();
-  setupExamples({ doc: document, shell: parts.shell, editor: parts.editor, run: parts.run, data });
-  return parts;
-};
-
-beforeEach(() => window.history.replaceState(null, '', '/'));
 afterEach(() => vi.restoreAllMocks());
 
 describe('the model (X01, X02, X03)', () => {
@@ -113,9 +107,8 @@ describe('the model (X01, X02, X03)', () => {
 });
 
 describe('the menu in the toolbar', () => {
-  it('lists every example under its group, behind an empty first entry, and opens nothing without ?example', () => {
-    const { slot, editor, run } = start('');
-    const select = slot.querySelector('select') as HTMLSelectElement;
+  it('lists every example under its group, behind an empty first entry', () => {
+    const { select } = fakes();
 
     expect(select.getAttribute('aria-label')).toBe('Examples');
     expect([...select.querySelectorAll('optgroup')].map((group) => group.label)).toEqual([
@@ -127,96 +120,71 @@ describe('the menu in the toolbar', () => {
     ]);
     expect(select.querySelectorAll('optgroup option')).toHaveLength(3);
     expect(select.value).toBe('');
-    expect(editor.setCode).not.toHaveBeenCalled();
-    expect(run).not.toHaveBeenCalled();
   });
 
-  it('puts the chosen example in the editor, shows the Result tab and runs it at once (X02)', () => {
-    const { slot, shell, editor, run } = start('');
-    const select = slot.querySelector('select') as HTMLSelectElement;
+  it('hands the chosen example to onPick and leaves the editor and the run to the session (D213)', () => {
+    const { select, onPick } = fakes();
 
     select.value = 'exposure';
     select.dispatchEvent(new Event('change'));
 
-    expect(editor.setCode).toHaveBeenCalledWith(exampleCode(data.examples[1]!));
-    expect(shell.showResult).toHaveBeenCalledOnce();
-    expect(run).toHaveBeenCalledOnce();
+    expect(onPick).toHaveBeenCalledOnce();
+    expect(onPick).toHaveBeenCalledWith(data.examples[1]);
     expect(select.value).toBe('exposure');
   });
 
   it('does nothing for the empty entry', () => {
-    const { slot, editor } = start('');
-    const select = slot.querySelector('select') as HTMLSelectElement;
+    const { select, onPick } = fakes();
 
     select.value = '';
     select.dispatchEvent(new Event('change'));
 
-    expect(editor.setCode).not.toHaveBeenCalled();
+    expect(onPick).not.toHaveBeenCalled();
   });
 
-  it('is written again in the language in use', () => {
-    const { slot, switchTo } = start('?example=exposure');
+  it('shows the example that is open, and the empty entry for none, and keeps it across a language switch', () => {
+    const { select, menu, switchTo } = fakes();
 
+    menu.show('gels');
+    expect(select.value).toBe('gels');
     switchTo('ru');
-
-    const select = slot.querySelector('select') as HTMLSelectElement;
     expect(select.getAttribute('aria-label')).toBe('Примеры');
     expect(select.querySelector('optgroup')?.label).toBe('Начало');
-    expect(select.value).toBe('exposure');
-    expect(select.selectedOptions[0]?.textContent).toBe('Экспозиция');
+    expect(select.selectedOptions[0]?.textContent).toBe('Гели');
+    menu.show(undefined);
+    expect(select.value).toBe('');
   });
 });
 
-describe('?example= (X03, AC-26, H08)', () => {
-  it('opens the example the address names, and runs it, without switching the tab', () => {
-    const { slot, shell, editor, run } = start('?example=gels');
+describe('the notice for an unknown ?example= (X03, AC-26, H08)', () => {
+  it('is hidden until an id is missing, and says it in both languages', () => {
+    const { menu, notice, switchTo } = fakes();
 
-    expect(editor.setCode).toHaveBeenCalledWith(exampleCode(data.examples[2]!));
-    expect(run).toHaveBeenCalledOnce();
-    expect(shell.showResult).not.toHaveBeenCalled();
-    expect((slot.querySelector('select') as HTMLSelectElement).value).toBe('gels');
-    expect((document.querySelector('.notice') as HTMLElement).hidden).toBe(true);
-  });
-
-  it('opens the example that an old id answers for', () => {
-    const { editor } = start('?example=counter');
-
-    expect(editor.setCode).toHaveBeenCalledWith(exampleCode(data.examples[1]!));
-  });
-
-  it('tells an unknown id, in both languages, and leaves the editor and the run alone', () => {
-    const { editor, run, switchTo } = start('?example=nope');
-    const notice = document.querySelector('.notice') as HTMLElement;
-
+    expect(notice.hidden).toBe(true);
+    menu.missing('nope');
     expect(notice.hidden).toBe(false);
     expect(notice.textContent).toBe('There is no example nope');
     switchTo('ru');
     expect(notice.textContent).toBe('Нет примера nope');
-    expect(editor.setCode).not.toHaveBeenCalled();
-    expect(run).not.toHaveBeenCalled();
+    menu.missing(undefined);
+    expect(notice.hidden).toBe(true);
+    expect(notice.textContent).toBe('');
   });
 
-  it('shows at most maxShown characters of the id, and treats an empty id as absent', () => {
-    const long = start(`?example=${'x'.repeat(maxShown + 50)}`);
-    expect(document.querySelector('.notice')?.textContent).toBe(
-      `There is no example ${'x'.repeat(maxShown)}`,
-    );
-    expect(long.editor.setCode).not.toHaveBeenCalled();
+  it('shows at most maxShown characters of the id', () => {
+    const { menu, notice } = fakes();
 
-    const empty = start('?example=');
-    expect((document.querySelector('.notice') as HTMLElement).hidden).toBe(true);
-    expect(empty.editor.setCode).not.toHaveBeenCalled();
+    menu.missing('x'.repeat(maxShown + 50));
+
+    expect(notice.textContent).toBe(`There is no example ${'x'.repeat(maxShown)}`);
   });
 
-  it('shows a hostile id as text and clears the notice when an example is chosen', () => {
-    const { slot } = start('?example=<img src=x onerror=alert(1)>');
-    const notice = document.querySelector('.notice') as HTMLElement;
+  it('shows a hostile id as text', () => {
+    const { menu, notice } = fakes();
+
+    menu.missing('<img src=x onerror=alert(1)>');
 
     expect(notice.textContent).toBe('There is no example <img src=x onerror=alert(1)>');
     expect(notice.querySelector('img')).toBeNull();
-    const select = slot.querySelector('select') as HTMLSelectElement;
-    select.value = 'gels';
-    select.dispatchEvent(new Event('change'));
-    expect(notice.hidden).toBe(true);
   });
 });

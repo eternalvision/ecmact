@@ -1,5 +1,14 @@
-import { chromium, firefox, webkit, type Browser, type Locator, type Page } from 'playwright';
+import {
+  chromium,
+  firefox,
+  webkit,
+  type Browser,
+  type BrowserContext,
+  type Locator,
+  type Page,
+} from 'playwright';
 import { expect, inject } from 'vitest';
+import { draftKey } from '@play/draft';
 import type { Engine } from '@tests/knownFailures';
 
 /** The origin the tests build the playground for and serve it from (PG4). */
@@ -31,6 +40,14 @@ export const launchEngine = (): Promise<Browser> => {
   return launch();
 };
 
+/**
+ * The code the editor held before US2.2 opened the default example: a test that is about the editor or the run, not
+ * about what opens, starts from it as a draft, so that nothing runs by itself. (`editor.ts` imports Monaco, so a
+ * browser case writes the text again.)
+ */
+export const starter =
+  "import { signal } from 'ecmact';\n\nconst count = signal(0);\nconsole.log(count.value);\n";
+
 /** A page with what it reported while it was open. */
 export interface OpenedPage {
   /** The page. */
@@ -44,17 +61,32 @@ export interface OpenedPage {
 /**
  * Opens an address and collects the violations of the policy and the errors of the page from its first script on.
  *
- * @param browser - The browser.
+ * @param browser - The browser, or a context of it when the page must share a profile with another.
  * @param url - The address.
+ * @param draft - A draft to put in the storage of the shell before its first script, when it has none yet.
  * @returns The page and its reports.
  */
-export const openPage = async (browser: Browser, url: string): Promise<OpenedPage> => {
+export const openPage = async (
+  browser: Browser | BrowserContext,
+  url: string,
+  draft?: string,
+): Promise<OpenedPage> => {
   const page = await browser.newPage();
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(message.text());
   });
+  if (draft !== undefined) {
+    await page.addInitScript(
+      ([key, code]) => {
+        // the frame of a run has no storage, and this script runs there too
+        if (window !== window.top) return;
+        if (window.localStorage.getItem(key) === null) window.localStorage.setItem(key, code);
+      },
+      [draftKey, draft] as const,
+    );
+  }
   await page.addInitScript(() => {
     const found: string[] = [];
     Object.assign(window, { violations: found });
@@ -78,12 +110,17 @@ export const slow = 25_000;
  * Opens the shell and waits until the editor is drawn and the worker has said that it checks the code, so that a
  * first run does not meet a worker that is still starting.
  *
- * @param browser - The browser.
+ * @param browser - The browser, or a context of it.
  * @param path - The path and query of the address.
+ * @param draft - The draft the page starts with, `starter` unless a test wants a first visit and gives `null`.
  * @returns The page and its reports.
  */
-export const openShell = async (browser: Browser, path = '/?lang=en') => {
-  const opened = await openPage(browser, `${playOrigin}${path}`);
+export const openShell = async (
+  browser: Browser | BrowserContext,
+  path = '/?lang=en',
+  draft: string | null = starter,
+) => {
+  const opened = await openPage(browser, `${playOrigin}${path}`, draft ?? undefined);
   await opened.page.waitForSelector('.monaco-editor .view-lines');
   await expect
     .poll(() => opened.page.locator('.status').innerText(), { timeout: slow })
@@ -167,3 +204,16 @@ export const waitText = (locator: Locator, text: string, part = false): Promise<
  */
 export const waitCount = (locator: Locator, count: number): Promise<void> =>
   expect.poll(() => locator.count(), { timeout: slow }).toBe(count);
+
+/**
+ * Answers a question of the shell (Reset or the replacement of an example): presses one of the buttons of its bar.
+ *
+ * @param page - The page.
+ * @param kind - `reset` or `replace`.
+ * @param label - The label of the button.
+ */
+export const answer = (page: Page, kind: 'reset' | 'replace', label: string): Promise<void> =>
+  page
+    .locator(`.bars .message[data-kind="${kind}"]`)
+    .getByRole('button', { name: label, exact: true })
+    .click();

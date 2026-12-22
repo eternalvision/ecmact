@@ -1,6 +1,6 @@
 import type { Browser, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { launchEngine, openPage, playOrigin } from '@play-tests/browser/shell';
+import { launchEngine, openPage, playOrigin, starter } from '@play-tests/browser/shell';
 
 /** How long the first answer of the TypeScript worker may take on a cold CI runner, in milliseconds. */
 const slow = 25_000;
@@ -20,7 +20,7 @@ afterAll(() => browser.close());
  * @returns The page and its reports.
  */
 const openShell = async (path = '/?lang=en') => {
-  const opened = await openPage(browser, `${playOrigin}${path}`);
+  const opened = await openPage(browser, `${playOrigin}${path}`, starter);
   await opened.page.waitForSelector('.monaco-editor .view-lines');
   return opened;
 };
