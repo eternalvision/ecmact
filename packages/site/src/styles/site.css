@@ -94,6 +94,10 @@
   --cast-light: #c97a2c;
   --cast-glow: #ffcf8a;
   --cast-ring: #fff6e6;
+  /* The band behind the docs pages (D221): the lights of the home panel, a little lower, and in the light theme the tints that keep the dark text 4.5:1 over them. */
+  --docs-deep: #5a2610;
+  --docs-mid: #8f5120;
+  --docs-vein: #d99a52;
 }
 
 @media (prefers-color-scheme: light) {
@@ -134,6 +138,9 @@
     --cast-light: #c97a2c;
     --cast-glow: #ffcf8a;
     --cast-ring: #fff6e6;
+    --docs-deep: #c08456;
+    --docs-mid: #d9ac7c;
+    --docs-vein: #a55f2c;
   }
 }
 
@@ -174,6 +181,9 @@
   --cast-light: #c97a2c;
   --cast-glow: #ffcf8a;
   --cast-ring: #fff6e6;
+  --docs-deep: #c08456;
+  --docs-mid: #d9ac7c;
+  --docs-vein: #a55f2c;
 }
 
 *,
@@ -1250,6 +1260,8 @@ em-motion-control {
 
 /* The guide of the design study (W04): topics 15rem, text up to 43rem, sections 13rem, a 40px gap. */
 .docs {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: 15rem minmax(0, 43rem) 13rem;
   justify-content: center;
@@ -1260,6 +1272,55 @@ em-motion-control {
 
 .docs > * {
   min-width: 0;
+}
+
+/* The back of the docs pages (D221): one layer that covers the window behind the content. It holds the CSS lights, which stay where the shader is not drawn, and the canvas of the shader over them (`has-gl`). The canvas is opaque and carries the page colour itself. It takes no pointer event, and the band does not follow one. */
+.docs-back {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 90% 45% at 50% 100%,
+      color-mix(in srgb, var(--docs-mid) 16%, transparent),
+      transparent 75%
+    ),
+    var(--page);
+}
+
+.docs-gl {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.docs.has-gl .docs-gl {
+  display: block;
+}
+
+/* A canvas is content, so it would be printed: the printed page has none of the back. */
+@media print {
+  .docs-back {
+    display: none;
+  }
+}
+
+.docs-pause {
+  margin-right: 0.8rem;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.docs-pause[aria-pressed='true'] {
+  background: var(--bronze);
+  border-color: var(--bronze);
+  color: var(--on-bronze);
 }
 
 .skip-links {
@@ -1512,7 +1573,7 @@ tr:last-child td {
   padding: 14px 16px;
   border: 1px solid color-mix(in srgb, var(--patina) 45%, transparent);
   border-radius: 12px;
-  background: color-mix(in srgb, var(--patina) 10%, transparent);
+  background: color-mix(in srgb, var(--patina) 10%, var(--page));
 }
 
 .callout strong {
@@ -1524,7 +1585,7 @@ tr:last-child td {
 
 .callout-warning {
   border-color: color-mix(in srgb, var(--bronze) 55%, transparent);
-  background: color-mix(in srgb, var(--bronze) 12%, transparent);
+  background: color-mix(in srgb, var(--bronze) 12%, var(--page));
 }
 
 .callout-warning strong {
@@ -1612,6 +1673,7 @@ tr:last-child td {
 }
 
 .site-footer {
+  position: relative;
   margin-top: 4rem;
   padding: 48px 0 40px;
   border-top: 1px solid var(--line);
