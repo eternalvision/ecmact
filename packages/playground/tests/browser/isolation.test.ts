@@ -337,7 +337,7 @@ describe('a run in the shell (AC-01, AC-04, AC-05)', () => {
     expect(await page.locator('body img').count()).toBe(0);
     await page.close();
 
-    // `?example` is read from US2.1 on; until then this only guards that the address is never written as markup
+    // `?example` is read since US2.1: an unknown id comes back in a notice, as text and never as markup
     const second = await openShell(
       browser,
       `/?lang=en&example=${encodeURIComponent('<img src=x onerror=alert(1)>')}`,
@@ -347,6 +347,9 @@ describe('a run in the shell (AC-01, AC-04, AC-05)', () => {
       void dialog.dismiss();
     });
     await second.page.waitForTimeout(500);
+    expect(await second.page.locator('.notice').innerText()).toBe(
+      'There is no example <img src=x onerror=alert(1)>',
+    );
     expect(await second.page.locator('body img').count()).toBe(0);
     expect(dialogs).toEqual([]);
     await second.page.close();

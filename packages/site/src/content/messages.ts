@@ -1,4 +1,5 @@
 import type { DemoGroup } from '@site/demos/index';
+import { demoTitles, groupTitles } from '@site/demos/titles';
 import { currentLocale, type Locale } from '@site/lib/i18n';
 
 /** Every piece of text of the interface that is not documentation: one set per language. */
@@ -241,19 +242,19 @@ const en: Messages = {
     lead: 'Each example runs on its own stage and needs no network. The tab of each file next to Run shows the exact source that runs, ready to copy.',
     groups: {
       state: {
-        title: 'State and signals',
+        title: groupTitles.state.en,
         lead: 'Values that change, and the texts and rows that update with them.',
       },
       interface: {
-        title: 'Interface',
+        title: groupTitles.interface.en,
         lead: 'Styling, forms and context: what a visitor sees and touches.',
       },
       requests: {
-        title: 'Requests and data',
+        title: groupTitles.requests.en,
         lead: 'Calls to a server that can be slow, wrong or gone. Every server here is a function inside the example.',
       },
       lifecycle: {
-        title: 'Lifecycle, widgets and routes',
+        title: groupTitles.lifecycle.en,
         lead: 'What happens when a part appears, changes and leaves, and how routes pick the page.',
       },
     },
@@ -632,69 +633,69 @@ const en: Messages = {
   },
   demos: {
     exposure: {
-      title: 'Exposure triangle',
+      title: demoTitles.exposure.en,
       description:
         'Aperture, shutter and ISO are three signals; the exposure value is computed from them.',
       hint: 'try the keys',
     },
     setlist: {
-      title: 'Setlist for tonight',
+      title: demoTitles.setlist.en,
       description: "A band's running order: reorder the songs and keep an eye on the curfew.",
       hint: 'move a song',
       note: 'A moved row keeps its focus from 3.0.1 (#34). In 3.0.0 the focus is lost.',
     },
     fieldbook: {
-      title: 'Field notebook',
+      title: demoTitles.fieldbook.en,
       description: "A bird-watcher's tally that is still there after a reload.",
       hint: 'add a sighting, then reload',
     },
     typecase: {
-      title: 'Wood-type poster',
+      title: demoTitles.typecase.en,
       description: 'Set a headline, choose the ink and the stock, pull a proof.',
       hint: 'try the inks',
     },
     customs: {
-      title: 'Customs declaration',
+      title: demoTitles.customs.en,
       description: 'Shadow DOM fields that a native form validates, submits and resets.',
       hint: 'leave a field wrong',
       note: 'A field whose own input is disabled, like the arrival date while in transit, is left out of FormData from 3.0.1 (#31). In 3.0.0 it is still sent.',
     },
     gels: {
-      title: 'Lighting plot',
+      title: demoTitles.gels.en,
       description: 'Nested zones of a stage, each able to put a gel in front of its lamps.',
       hint: 'cycle the gels',
     },
     switchboard: {
-      title: 'Telephone exchange',
+      title: demoTitles.switchboard.en,
       description: 'Four lines, four fates of a request: answered, canceled, retried, refused.',
       hint: 'plug into a line',
     },
     catalog: {
-      title: 'Library card catalog',
+      title: demoTitles.catalog.en,
       description:
         'Search the drawer, borrow a book, and meet a desk that closes and a rate limit.',
       hint: 'type, borrow, close the desk',
     },
     departures: {
-      title: 'Ferry departures',
+      title: demoTitles.departures.en,
       description:
         'A board that shows the departures of the chosen harbor and drops an answer it no longer needs.',
       hint: 'switch harbors quickly',
     },
     darkroom: {
-      title: 'Darkroom trays',
+      title: demoTitles.darkroom.en,
       description:
         'A print goes through developer, stop bath and fixer; every hook leaves a line in the log.',
       hint: 'move the print',
     },
     seedpacket: {
-      title: 'Seed packet',
+      title: demoTitles.seedpacket.en,
       description:
         'A custom element that a page configures with attributes and hears through an event.',
       hint: 'edit the attributes',
     },
     atlas: {
-      title: 'Pocket atlas',
+      title: demoTitles.atlas.en,
       description: 'An island with a page per place: nested routes, a guard and a lazy view.',
       hint: 'a preview',
     },
@@ -810,19 +811,19 @@ const ru: Messages = {
     lead: 'Каждый пример работает на своей сцене и не требует сети. Вкладка файла рядом с «Запуском» показывает исходник, который выполняется; его можно скопировать.',
     groups: {
       state: {
-        title: 'Состояние и сигналы',
+        title: groupTitles.state.ru,
         lead: 'Меняющиеся значения, а также тексты и строки, которые обновляются вместе с ними.',
       },
       interface: {
-        title: 'Интерфейс',
+        title: groupTitles.interface.ru,
         lead: 'Стили, формы и контекст: то, что посетитель видит и трогает.',
       },
       requests: {
-        title: 'Запросы и данные',
+        title: groupTitles.requests.ru,
         lead: 'Обращения к серверу, который отвечает медленно, неверно или не отвечает вовсе. Каждый сервер здесь - функция внутри примера.',
       },
       lifecycle: {
-        title: 'Жизненный цикл, виджеты и маршруты',
+        title: groupTitles.lifecycle.ru,
         lead: 'Что происходит, когда часть появляется, меняется и уходит, и как роутер выбирает страницу.',
       },
     },
@@ -1200,70 +1201,70 @@ const ru: Messages = {
   },
   demos: {
     exposure: {
-      title: 'Треугольник экспозиции',
+      title: demoTitles.exposure.ru,
       description:
         'Диафрагма, выдержка и ISO - три сигнала; значение экспозиции вычисляется из них.',
       hint: 'понажимайте клавиши',
     },
     setlist: {
-      title: 'Сет-лист на вечер',
+      title: demoTitles.setlist.ru,
       description:
         'Порядок выступления группы: переставляйте песни и следите за комендантским часом.',
       hint: 'переставьте песню',
       note: 'Переставленная строка сохраняет фокус с версии 3.0.1 (#34). В 3.0.0 фокус теряется.',
     },
     fieldbook: {
-      title: 'Полевой блокнот',
+      title: demoTitles.fieldbook.ru,
       description: 'Счёт наблюдений орнитолога: после перезагрузки он сохраняется.',
       hint: 'добавьте наблюдение и перезагрузите страницу',
     },
     typecase: {
-      title: 'Афиша деревянным шрифтом',
+      title: demoTitles.typecase.ru,
       description: 'Задайте заголовок, выберите краску и бумагу, сделайте оттиск.',
       hint: 'попробуйте краски',
     },
     customs: {
-      title: 'Таможенная декларация',
+      title: demoTitles.customs.ru,
       description: 'Поля в Shadow DOM, которые нативная форма проверяет, отправляет и сбрасывает.',
       hint: 'оставьте поле неверным',
       note: 'Поле, чей собственный input отключён, как дата прибытия при пересадке, исключается из FormData с версии 3.0.1 (#31). В 3.0.0 оно всё ещё отправляется.',
     },
     gels: {
-      title: 'Световая схема',
+      title: demoTitles.gels.ru,
       description:
         'Вложенные зоны сцены, и каждая может поставить светофильтр перед своими приборами.',
       hint: 'листайте светофильтры',
     },
     switchboard: {
-      title: 'Телефонная станция',
+      title: demoTitles.switchboard.ru,
       description: 'Четыре линии, четыре судьбы запроса: ответ, отмена, повтор, отказ.',
       hint: 'подключитесь к линии',
     },
     catalog: {
-      title: 'Библиотечный каталог',
+      title: demoTitles.catalog.ru,
       description: 'Поиск по ящику, выдача книги, закрывающаяся стойка и лимит запросов.',
       hint: 'введите запрос, возьмите книгу, закройте стойку',
     },
     departures: {
-      title: 'Отправления паромов',
+      title: demoTitles.departures.ru,
       description:
         'Табло показывает отправления выбранной гавани и отбрасывает ответ, который уже не нужен.',
       hint: 'быстро переключайте гавани',
     },
     darkroom: {
-      title: 'Кюветы фотолаборатории',
+      title: demoTitles.darkroom.ru,
       description:
         'Отпечаток проходит проявитель, стоп-ванну и фиксаж; каждый хук оставляет строку в журнале.',
       hint: 'переместите отпечаток',
     },
     seedpacket: {
-      title: 'Пакетик семян',
+      title: demoTitles.seedpacket.ru,
       description:
         'Кастомный элемент: страница настраивает его атрибутами и получает от него событие.',
       hint: 'измените атрибуты',
     },
     atlas: {
-      title: 'Карманный атлас',
+      title: demoTitles.atlas.ru,
       description:
         'Остров со страницей на каждое место: вложенные маршруты, гард и ленивое представление.',
       hint: 'предпросмотр',

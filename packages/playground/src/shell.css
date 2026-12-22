@@ -222,3 +222,10 @@ body {
     display: none;
   }
 }
+.notice {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.notice {
+  overflow-wrap: anywhere;
+}

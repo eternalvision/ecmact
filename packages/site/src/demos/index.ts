@@ -1,3 +1,4 @@
+import { cleanSource } from '@site/demos/clean';
 import * as atlas from '@site/demos/atlas';
 import atlasSource from '@site/demos/atlas.ts?raw';
 import * as catalog from '@site/demos/catalog';
@@ -22,6 +23,9 @@ import * as switchboard from '@site/demos/switchboard';
 import switchboardSource from '@site/demos/switchboard.ts?raw';
 import * as typecase from '@site/demos/typecase';
 import typecaseSource from '@site/demos/typecase.ts?raw';
+
+/** Prepares the source of a demo for display; the function lives in a leaf module. */
+export { cleanSource };
 
 /** The tasks that the gallery groups its examples by, in the order of the page. */
 export const groups = ['state', 'interface', 'requests', 'lifecycle'] as const;
@@ -202,15 +206,6 @@ export interface Demo {
   /** The look of the demo: its row of the style matrix. */
   style: DemoStyle;
 }
-
-/**
- * Prepares the source of a demo for display: the documentation comments that the repository requires are removed,
- * because the page explains the demo itself.
- *
- * @param raw - The text of the file.
- * @returns The source without JSDoc blocks.
- */
-export const cleanSource = (raw: string) => raw.replace(/\/\*\*[\s\S]*?\*\/\n?/g, '').trim();
 
 /**
  * Makes the list of files of a demo that is one file, named after its id.

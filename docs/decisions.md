@@ -828,7 +828,6 @@ Settled by the session of US1.3 (#302); reversible.
 - The console counts every message of a run and shows 500; its count and the "and n more" line are refreshed per message, the places of the lines only when the language changes.
 
 Set aside: showing a syntax error as a console line; a run that does not wait for the worker.
-||||||| 70192db
 
 ## D211 (2026-12-22) US5 is built; where it differs from the specification
 
@@ -850,3 +849,20 @@ The commands live in `eternalvision/ecmact-claude` (PR 13, issue 4); its decisio
 - A one-line stray marker at the end of this file (`|||||||` and a hash, left by an old merge) was removed.
 
 AC-06 is verified by `tests/plugin/commands.test.ts` and CI. AC-01 to AC-05 need a model call under the owner's login and are not verified and run with the model in US9 (E9, E10); the commands to run are in `docs/records/commands-2026-12-22.md` of the plugin repository.
+
+## D213 (2026-12-22) Where US2.1 differs from the playground plan
+
+Settled by the session of US2.1 (#303); reversible.
+
+- `virtual:examples` is a plugin in `vite.config.ts` that loads `packages/site/src/demos/playable.ts` with Vite's `runnerImport` (`configFile: false`, one alias `@site`); `?raw` works there, so the fallback of PG9 is not used. The data is `{ examples, groupTitles }` as JSON; `src/virtual.d.ts` types it, and `tsconfig.json` of the workspace gains `@site/*` for the types.
+- `playable.ts` imports the `?raw` sources, `clean.ts`, `estimateSource.ts` and `titles.ts` only; `cleanSource`, the text of `estimate` and the titles moved there and are re-exported where they lived. `content/messages.ts` reads `demos.<id>.title` and `examples.groups.<g>.title` from `titles.ts`, so a title exists once. `estimate` is in the group `start` ("Start" / "Начало") with the titles "Estimate" / "Оценка" of PG9.
+- The menu is a native `<select>` with `optgroup`s in the examples slot, behind an empty first entry labelled "Examples" / "Примеры". It has 13 options in 5 groups (`start` and the four tasks); AC-25 reads "four groups plus the default" as these five. A notice (`role="status"`, text only) next to it says "There is no example <id>" / "Нет примера <id>" for an unknown `?example`.
+- Opening an example sets the code (`code + "\n\n// Put the demo on the page.\nimport { mount } from 'ecmact';\nmount('#app', create());\n"`, Q2 (a); `estimate` as it is), then runs it itself, because `setCode` is a flush. The address is not rewritten on a menu choice; US2.2's S06 owns `?example` and `#code`.
+- **Narrow layout (owner item, left open after US1.3):** the Run button and `Ctrl/⌘ + Enter` select the Result tab (`Shell.showResult`), and so does picking an example from the menu. "Run as I type" does not (typing would flip the tabs), nor does a `?example=` that opens at load (the person sees the code first). A browser case at 600 px covers the key, the Run button and the menu.
+- A unit test of the site reads the module graph of `playable.ts` from the files (imports outside template literals) and holds no `ecmact`, `@em`, `demos/<id>`, `demos/index`, `demos/estimate` or `content/messages` in it.
+- `docs/decisions.md` of `main` carried two stray lines `||||||| <hash>` between D210 and D211 (debris of an earlier merge); removed here.
+
+- The notice for an unknown `?example` sits in `Shell.bars`, the strip under the toolbar that stays when the toolbar folds on a narrow screen (a browser case at 375 px). It shows at most 80 characters of the id, wraps anywhere, and an empty `?example=` is no example. When the key hides the pane that held the focus, the focus goes to the Result tab.
+- `virtual:examples` watches `playable.ts` and its dependencies, so `npm run dev` follows an edit of a demo.
+
+Set aside: opening an example is not undoable and picking the same example again fires no `change` (US2.2 decides with the draft and the confirmation of Reset); W1/W2 captures of the story (US4.1); a module graph read from a Vite server instead of the guard of `playable.test.ts` (it reads imports, side-effect and dynamic ones too, but not a computed specifier); a designed menu instead of the native `select`; the start example other than the starter code (US2.2).
