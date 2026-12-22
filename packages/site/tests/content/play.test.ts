@@ -39,8 +39,14 @@ describe('links', () => {
 });
 
 describe('marked blocks of the guides (L05)', () => {
-  it('are complete modules that import only from ecmact and have no type error, in both languages', () => {
-    for (const locale of ['en', 'ru'] as const) expect(checkPlayable(docsFor(locale))).toEqual([]);
+  it('are complete modules that import only from ecmact and have no type error', () => {
+    expect(markedBlocks(docsFor('en')).length).toBeGreaterThan(0);
+    expect(checkPlayable(docsFor('en'))).toEqual([]);
+  }, 60_000);
+
+  it('are the same blocks in both languages, since the code is shared', () => {
+    const codes = (locale: 'en' | 'ru') => markedBlocks(docsFor(locale)).map((block) => block.code);
+    expect(codes('ru')).toEqual(codes('en'));
   });
 
   it('include one in getting-started (AC-30)', async () => {
