@@ -103,6 +103,7 @@ export const knownZone = (zone: string) => formatterOf(zone) !== undefined;
 export const readZones = (value: string) => {
   const records = readRecords(value);
   if (!records || records.length === 0 || records.length > mostZones) return undefined;
+  if (records.length !== (JSON.parse(value) as unknown[]).length) return undefined;
   const places = records.map(({ city, zone }) =>
     typeof city === 'string' && city.trim() !== '' && typeof zone === 'string' && knownZone(zone)
       ? { city: city.trim(), zone }
@@ -199,8 +200,8 @@ const localMinute = (offset: number, moment: number) =>
 export const clockText = (minute: number) =>
   `${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}`;
 
-/** The window of the search for the shared hours: a day back and a day ahead, in minutes. */
-const reach = dayMinutes;
+/** The window of the search for the shared hours: a day and three hours, since the day of the autumn clock change has 25. */
+const reach = dayMinutes + 180;
 
 /** What the search finds: the first and the last minute that all zones share, as minutes since 1970. */
 export interface Shared {
@@ -208,12 +209,15 @@ export interface Shared {
   from: number;
   /** The first minute after it where some place is outside. */
   to: number;
+  /** True when every place is awake for the whole search window: the hours never end. */
+  whole: boolean;
 }
 
 /**
  * The one rule of the card (AC-01): a place is awake when its local time is inside `hours`; the hours that all share
  * are the run of minutes when every place is awake, the one that holds this minute or else the next one in the coming
- * day. Everything the card shows comes from this and from the clock, so the count, the dots and the overlap agree.
+ * day. Only that one run is shown: when the places share two runs in a day (London and Auckland), the first one
+ * counts. Everything the card shows comes from this and from the clock, so the count, the dots and the overlap agree.
  *
  * @param places - The places.
  * @param hours - The range of hours.
@@ -262,8 +266,9 @@ export const standing = (places: Zone[], hours: Hours, moment: number) => {
   let from = start;
   while (from > minute - reach && everyone(from - 1)) from -= 1;
   let to = start + 1;
-  while (to < minute + reach && everyone(to)) to += 1;
-  return { awake, shared: { from, to } satisfies Shared };
+  while (to < start + reach && everyone(to)) to += 1;
+  const whole = from <= minute - reach && to >= start + reach;
+  return { awake, shared: { from, to, whole } satisfies Shared };
 };
 
 /**
@@ -303,19 +308,19 @@ const css = `
   .card { border-radius: var(--w-radius, 28px); background: var(--w-bg, linear-gradient(160deg, #16205A, #070B24)); color: var(--w-fg, #F6E3A8); box-shadow: var(--w-shadow, 0 18px 40px -16px #070b24cc, 0 2px 6px #070b2466); font-family: ${face}; font-size: 19px; line-height: 1.1; }
   .label { font-family: ${mono}; font-size: 12px; font-weight: 400; letter-spacing: 0.08em; text-transform: none; opacity: 0.85; }
   .body { gap: 14px; justify-content: space-between; }
-  .big { flex: none; font-family: var(--w-display, ${face}); font-size: 38px; line-height: 0.92; }
+  .big { flex: none; font-family: var(--w-display, ${face}); font-size: 38px; line-height: 1.1; }
   .big .clamp { -webkit-line-clamp: 1; line-clamp: 1; }
   .big i { display: block; }
-  .big.many { display: flex; align-items: baseline; gap: 8px; font-size: 26px; }
+  .big.many { display: flex; align-items: baseline; gap: 8px; font-size: 26px; line-height: 1.1; }
   .big.many .clamp { display: block; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .zones { flex: none; display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 17px; }
   .zones.many { gap: 2px; font-size: 13px; line-height: 1.1; }
   .zone { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .dot { flex: none; box-sizing: border-box; width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; }
-  .zone.awake .dot { background: currentColor; }
+  .zone.awake .dot { background: currentColor; border-width: 5px; }
   .city { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .time { flex: none; font-family: ${mono}; font-size: 13px; font-variant-numeric: tabular-nums; }
-  .caption { font-size: 16px; font-style: italic; opacity: 0.9; }
+  .caption { display: block; font-size: 16px; font-style: italic; opacity: 0.9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .c-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 `;
 
@@ -386,7 +391,7 @@ export const defineTeamClock = () =>
          * @returns The minute of the local day.
          */
         const minute = (at: number) => localMinute(offsetAt(first, at * minuteMs), at);
-        const whole = shared.to - shared.from >= dayMinutes;
+        const { whole } = shared;
         return say(props.overlapText, {
           from: clockText(whole ? 0 : minute(shared.from)),
           to: whole ? '24:00' : clockText(minute(shared.to)),
@@ -427,6 +432,7 @@ export const defineTeamClock = () =>
           ul(
             {
               class: computed(() => (many.value ? 'zones many' : 'zones')),
+              role: 'list',
               'aria-label': computed(() => props.zonesName),
             },
             () => places.value.map(row),

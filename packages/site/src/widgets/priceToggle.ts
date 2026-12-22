@@ -90,7 +90,9 @@ const css = `
   .c-seg { flex-wrap: nowrap; gap: 0; padding: 2px; border-radius: 999px; background: #E2DFF2; }
   .c-seg button { display: block; flex: 1 1 0; min-width: 0; padding: 0 8px; border: 2px solid transparent; border-radius: 999px; background-clip: padding-box; font-weight: 600; line-height: 40px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .c-seg [aria-checked='true'] { border-color: transparent; background: var(--w-accent, #2533D9); color: var(--w-on-accent, #F2EFE6); }
+  @media (forced-colors: active) { .c-seg [aria-checked='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
   .price { margin: 0; font-family: var(--w-display, ${face}); font-size: 48px; font-weight: 700; line-height: 1; letter-spacing: -0.05em; overflow-wrap: anywhere; }
+  .price.clamp { -webkit-line-clamp: 1; line-clamp: 1; }
   .price.mid { font-size: 34px; }
   .price.long { font-size: 22px; }
   .note { margin: 4px 0 0; font-size: 15px; font-weight: 500; line-height: 1.25; }

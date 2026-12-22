@@ -230,7 +230,7 @@ describe('<price-toggle>', () => {
     expect(root.querySelector('.price')?.textContent).toBe('[PRICE]');
     expect(root.querySelector('b')).toBeNull();
     const { root: cash } = await mountWidget('price-toggle', { monthly: '9', currency: 'zz9' });
-    expect(cash.querySelector('.price')?.textContent).toMatch(/€9|9/);
+    expect(cash.querySelector('.price')?.textContent).toBe('€9');
     expect(log).not.toHaveBeenCalled();
   });
 

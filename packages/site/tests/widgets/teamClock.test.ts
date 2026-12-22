@@ -173,6 +173,7 @@ describe('the rule', () => {
       '[{"city":1,"zone":"UTC"}]',
       '[{"city":"A","zone":5}]',
       '["UTC"]',
+      '[5,"x",{"city":"Rome","zone":"Europe/Rome"}]',
       zones(['A', 'UTC'], ['B', 'Mars/Olympus']),
     ].forEach((text) => expect(readZones(text), text).toBeUndefined());
   });
@@ -190,6 +191,7 @@ describe('the rule', () => {
     expect(inside.shared).toEqual({
       from: Date.parse('2027-01-15T08:00:00Z') / 60000,
       to: Date.parse('2027-01-15T13:00:00Z') / 60000,
+      whole: false,
     });
     const after = at('2027-01-15T13:30:00Z');
     expect(after.awake).toEqual([true, true, false]);
@@ -197,6 +199,35 @@ describe('the rule', () => {
     const edge = at('2027-01-15T13:00:00Z');
     expect(edge.awake[2]).toBe(false);
     expect(edge.shared?.from).toBe(Date.parse('2027-01-16T08:00:00Z') / 60000);
+  });
+
+  it('ends the hours on time on the day of the autumn clock change, which has 25 hours', () => {
+    const london = [{ city: 'London', zone: 'Europe/London' }];
+    const late = standing(london, { from: 480, to: 1320 }, Date.parse('2027-10-31T21:30:00Z'));
+    expect(late.shared?.to).toBe(Date.parse('2027-10-31T22:00:00Z') / 60000);
+    const short = standing(london, { from: 540, to: 570 }, Date.parse('2027-10-30T08:40:00Z'));
+    expect(short.shared).toBeDefined();
+    const sunday = standing(london, { from: 0, to: 1440 }, Date.parse('2027-10-31T12:00:00Z'));
+    expect(sunday.shared?.whole).toBe(true);
+    const almost = standing(london, { from: 0, to: 1439 }, Date.parse('2027-10-31T12:00:00Z'));
+    expect(almost.shared?.whole).toBe(false);
+  });
+
+  it('finds the hours on the day of the spring clock change, which has 23 hours', () => {
+    const london = [{ city: 'London', zone: 'Europe/London' }];
+    const result = standing(london, { from: 480, to: 1320 }, Date.parse('2027-03-28T12:00:00Z'));
+    expect(result.shared?.from).toBe(Date.parse('2027-03-28T07:00:00Z') / 60000);
+    expect(result.shared?.to).toBe(Date.parse('2027-03-28T21:00:00Z') / 60000);
+  });
+
+  it('shows only the first of two shared runs in a day', () => {
+    const places = [
+      { city: 'London', zone: 'Europe/London' },
+      { city: 'Auckland', zone: 'Pacific/Auckland' },
+    ];
+    const result = standing(places, { from: 480, to: 1320 }, Date.parse('2027-01-15T08:30:00Z'));
+    expect(result.shared?.from).toBe(Date.parse('2027-01-15T08:00:00Z') / 60000);
+    expect(result.shared?.to).toBe(Date.parse('2027-01-15T09:00:00Z') / 60000);
   });
 
   it('finds no shared hour when the ranges only touch', () => {
