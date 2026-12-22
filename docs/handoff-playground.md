@@ -1,10 +1,12 @@
-# Handoff: the playground at play.ecmact.dev, US2.2 done (2026-12-22)
+# Handoff: the playground at play.ecmact.dev, US2.2 and US3.1 done (2026-12-22)
 
 State: F4 of #288. Plan 1.2 `docs/plans/2026-12-20-playground-plan.md`, spec 1.2; F3 done (#298 to #308, milestone "Playground").
 
 Done: US0.1, US0.2, US1.1 (#323), US1.2 (#328, D205), US1.3 (#302, record `measure/us1.3-record.md`, D210), US2.1 (#303, record `measure/us2.1-record.md`, D213) and US2.2 (#304, record `measure/us2.2-record.md`, D215): share links in the format of D174, the draft, the prompt for code that has not run, the confirmations of Reset and of replacing edited code; Run, `Ctrl/⌘ + Enter`, the switch "Run as I type" (`ecmact-play:run-as-i-type`), Reset, the frame, the console and its caps, syntax errors, source-map lines, the missing runtime. Records in `docs/sessions/20122026-Playground/measure/`. Written on Sonnet 5.5, reviewed on Opus.
 
-Next step: US2.3 (StackBlitz and Copy code; the refusal bar `share-long` of S03 needs the export button), then US3.1.
+US3.1 (#306, `measure/us3.1-record.md`, D219): the `play` mark of a code block (`code(lang, src, title, { play: true })`), the link "Open in playground" beside Copy and on every demo frame (`src/content/play.ts`: `playOrigin`, `exampleLink`, `codeLink`), the glossary row and Q1 ("песочница" is the playground only). `checkPlayable` is in `packages/site/tests/content/` (it imports `typescript`); a new marked block must pass it. The links point to `play.ecmact.dev`, which answers only after US4.2.
+
+Next step: US2.3 (StackBlitz and Copy code; the refusal bar `share-long` of S03 needs the export button) if it is not merged, then US4.1.
 
 For US2.x:
 
@@ -25,7 +27,7 @@ Depends on #285: only US4.2.
 
 Carry over: the link limit of 8 000 characters is measured only in a local `<a>`, not in a GitHub comment or a chat (US4.1 or the owner); `npm run size` is US4.1's; the `dompurify` override (D195) goes with a fixed Monaco; not verified: stock Firefox and Safari with an endless loop, touch use of the run controls, how Cloudflare answers.
 
-Decisions (do not reopen): D170 to D182, D194 to D196, D198, D199, D205, D210, D213, D215; PG1 to PG17 stand unless the owner reverses one.
+Decisions (do not reopen): D170 to D182, D194 to D196, D198, D199, D205, D210, D213, D215, D219; PG1 to PG17 stand unless the owner reverses one.
 
 Prompt for the new session:
 We continue ECMact. Read docs/handoff-playground.md and the plan docs/plans/2026-12-20-playground-plan.md. I work on US2.3.

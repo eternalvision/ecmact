@@ -899,4 +899,15 @@ Other departures. `poll-card` takes the family ground `#DDE5CF`, not the board's
 The check changed too: `pageTools.mjs` cuts a text box to the box of its element when that clips (an ellipsized day label read as ratio 1), `controls.mjs --target ask` checks the groups, the field, the poll and the switches in three engines, and `press.mjs` tabs up to 150 times.
 
 Set aside: the tags without a hyphen (impossible); results visible before the vote; four categories.
-||||||| f0d004d
+
+## D219 (2026-12-22) Where US3.1 differs from the playground plan
+
+US3.1 (#306) follows the plan and D178, D179 and PG16, with these departures:
+
+- **The check of L05 lives in the tests, not in `src`.** The plan puts `checkPlayable` in `packages/site/src/content/play.ts`. That file is imported by the app (the links), and the check imports `typescript`, which must never reach the bundle. `src/content/play.ts` holds `playOrigin`, `exampleLink` and `codeLink`; `tests/content/checkPlayable.ts` holds `checkPlayable` and `markedBlocks`, and `tests/content/play.test.ts` calls them.
+- **The mark is `code(language, source, title, { play: true })`**, a `play?: true` field of the block and a `play` prop of `CodeBlock` (`{ play: true }` as the fourth parameter, since the third is the title).
+- **The link of a block has no address until the code is compressed** (PG16): the `a` is `hidden` and gets `href` when `encode` ends; when the address would pass `maxLinkLength` (S03) or `encode` fails, the link is removed, so a block never offers a link that the playground refuses.
+- **The origin is one constant**, `playOrigin = 'https://play.ecmact.dev'` in `content/play.ts` (PG7). Until US4.2 deploys the playground the links lead to an address that does not answer yet; the site is not released before then.
+- **The block marked in `getting-started` is `src/main.ts` of "Your first elements"**: it mounts into `#app`, which `preview.html` has. The Russian page shares the code blocks, so it needs no change for the mark.
+- **Q1 is (a)**: "песочница" is the playground only. The three widget descriptions say "во фрейме с `sandbox`", `ru/widgets.ts` says that Shadow DOM "не изолирует сторонний код от страницы" and `ru/security.ts` that it "не изолирует недоверенные скрипты". The glossary has the row playground / песочница.
+- **The link of a demo frame** is its own paragraph `demo-note demo-play` after the one with the guide, for every demo of the registry, with `?example=<id>&lang=<locale>`. The gallery (`/examples`) shows the same frames, so it has the same links.
