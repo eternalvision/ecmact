@@ -1,0 +1,110 @@
+{
+  "script": "failures",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "def0c988",
+  "at": "2026-12-22T12:07:21.468Z",
+  "status": "measured",
+  "story": "US2.1",
+  "engines": {
+    "chromium": {
+      "out": {
+        "status": {
+          "caption": "Sample data · Live data is unavailable",
+          "status": "Live data is unavailable",
+          "retry": true,
+          "bars": 30,
+          "outside": []
+        },
+        "shape": {
+          "caption": "Sample data · Live data is unavailable",
+          "status": "Live data is unavailable",
+          "retry": true,
+          "bars": 30,
+          "outside": []
+        },
+        "slow": {
+          "caption": "Sample data · Live data is unavailable",
+          "status": "Live data is unavailable",
+          "retry": true,
+          "bars": 30,
+          "outside": []
+        },
+        "refused": {
+          "caption": "Sample data · Live data is unavailable",
+          "status": "Live data is unavailable",
+          "retry": true,
+          "bars": 30,
+          "outside": []
+        }
+      },
+      "problems": []
+    },
+    "firefox": {
+      "out": {
+        "status": {
+          "caption": "Sample data · Live data is unavailable",
+          "status": "Live data is unavailable",
+          "retry": true,
+          "bars": 30,
+          "outside": []
+        },
+        "shape": {
+          "caption": "Sample data · Live data is unavailable",
+          "status": "Live data is unavailable",
+          "retry": true,
+          "bars": 30,
+          "outside": []
+        },
+        "slow": {
+          "caption": "Sample data · Live data is unavailable",
+          "status": "Live data is unavailable",
+          "retry": true,
+          "bars": 30,
+          "outside": []
+        },
+        "refused": {
+          "caption": "Sample data · Live data is unavailable",
+          "status": "Live data is unavailable",
+          "retry": true,
+          "bars": 30,
+          "outside": []
+        }
+      },
+      "problems": []
+    },
+    "webkit": {
+      "out": {
+        "status": {
+          "caption": "Sample data · Live data is unavailable",
+          "status": "Live data is unavailable",
+          "retry": true,
+          "bars": 30,
+          "outside": []
+        },
+        "shape": {
+          "caption": "Sample data · Live data is unavailable",
+          "status": "Live data is unavailable",
+          "retry": true,
+          "bars": 30,
+          "outside": []
+        },
+        "slow": {
+          "caption": "Sample data · Live data is unavailable",
+          "status": "Live data is unavailable",
+          "retry": true,
+          "bars": 30,
+          "outside": []
+        },
+        "refused": {
+          "caption": "Sample data · Live data is unavailable",
+          "status": "Live data is unavailable",
+          "retry": true,
+          "bars": 30,
+          "outside": []
+        }
+      },
+      "problems": []
+    }
+  },
+  "problems": []
+}

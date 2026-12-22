@@ -1,6 +1,6 @@
 # US2.1 record: uptime-bar and read-meter (2026-12-22)
 
-Model: Sonnet 5.5; review: Opus 5.5 (`sdd-reviewer`). Node 22.21.1, darwin arm64. Branch `feature/250-uptime-read-meter`.
+Model: Sonnet 5.5; review: Opus 5.6 (`sdd-reviewer`). Node 22.21.1, darwin arm64. Branch `feature/250-uptime-read-meter`.
 
 ## Departures and decisions
 
@@ -8,6 +8,16 @@ Model: Sonnet 5.5; review: Opus 5.5 (`sdd-reviewer`). Node 22.21.1, darwin arm64
 - D205: a long label or caption is cut at two lines with the full text in `title`; `findClipped` and the contrast script skip what the widget itself shortens or hides.
 - `card.ts` label and caption are now `class="label clamp"` and `class="caption clamp"` with a `title`.
 - `read-meter` says "of {n} min in all" by default (AC-04), not "of an 11 min read" as board 02 drew it. The other defaults marked † (degraded, down, done, chart-name, top-label, label) are in the record of words of each file.
+
+## Found by the review and fixed (Opus 5.6, 1 critical, 7 important, 4 minor)
+
+- Critical: `read-meter` cut the lower part of "read to the end" at the end of an article (the clamp could shrink in the flex column). `.clamp` is `flex: none`, the ring is 120 px, the big line 26 px; checked at 240, 260, 300 and 360 with the story at its start, middle and end.
+- `reading()` counts under 1 px left as the end (a fractional height never reached 1); the percent is floored (99.6 is 99).
+- `done` is sent at the end of the text also while the meter is out of view (one read of the box on scroll; nothing is drawn). It is sent again each time the end is reached again after going back up (D204); the AC says "once at the end", this is the reading chosen.
+- `uptime-bar` in a failure says "SAMPLE DATA · LIVE DATA IS UNAVAILABLE", so the invented history is never read as the last status.
+- The chart of `uptime-bar` has a `tabindex` only after a retry gave it the focus and until it loses it; before, it took presses from the stage. After a retry, until the focus leaves, a press on it does not hold the card.
+- `--w-ok`, `--w-warn`, `--w-down` are in the CSS and the row. A set property is proved by the text of the stylesheet in unit tests; no computed-style proof in happy-dom.
+- The word scan skips `sampleData` only for an object or array literal. "TODAY" no longer breaks. A focus assertion and a test name were corrected.
 
 ## Acceptance criteria
 
@@ -25,16 +35,17 @@ Model: Sonnet 5.5; review: Opus 5.5 (`sdd-reviewer`). Node 22.21.1, darwin arm64
 
 ## Session checks (Chromium, Firefox, WebKit)
 
-| Check                                         | Result                                                                                                                                                                                                                                                                                                                                                                                                             |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `clip.mjs --target set`                       | 0 cut texts in 15 cases (240, 260, 360; the long values) in all three engines. The planted case finds its 30 on purpose.                                                                                                                                                                                                                                                                                           |
-| `contrast.mjs --target set`                   | 0 under the limit in 10 texts of each engine.                                                                                                                                                                                                                                                                                                                                                                      |
-| `hostile.mjs`                                 | 0 problems: the card surface is the same on a clean and on a hostile page.                                                                                                                                                                                                                                                                                                                                         |
-| `controls.mjs`                                | 0 problems (the twelve patterns, unchanged).                                                                                                                                                                                                                                                                                                                                                                       |
-| `press.mjs` (the press check, plan section 2) | 0 problems in 3 engines on the real stage at 1440 by 900: the press on the retry button of `uptime-bar` (44 by 44) holds no card; a press on the bare card holds it and the release lets it go; no card moves with its controls used by the keyboard; the top right 44 by 44 holds no text or control of either widget. `read-meter` has no control, so its press check is only the bare card and the grip corner. |
+| Check                                         | Result                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `clip.mjs --target set`                       | 0 cut texts in 60 cases (the widths 240, 260, 300, 360, the long values, three scroll places) in all three engines. The planted case finds its 30 on purpose.                                                                                                                                                                                                                                                                                                             |
+| `contrast.mjs --target set`                   | 0 under the limit in 10 texts of each engine.                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `hostile.mjs`                                 | 0 problems: the card surface is the same on a clean and on a hostile page.                                                                                                                                                                                                                                                                                                                                                                                                |
+| `controls.mjs`                                | 0 problems (the twelve patterns, unchanged).                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `press.mjs` (the press check, plan section 2) | 0 problems in 3 engines on the real stage (the chart and the meter hold a card when pressed too) at 1440 by 900: the press on the retry button of `uptime-bar` (44 by 44) holds no card; a press on the bare card holds it and the release lets it go; no card moves with its controls used by the keyboard; the top right 44 by 44 holds no text or control of either widget. `read-meter` has no control, so its press check is only the bare card and the grip corner. |
 
 ## Not verified
 
 - No screen reader pass; no device; touch outside Chromium. The cost of the stage with the widgets is US6.1.
 - `press.mjs` counts the Tab stops of Firefox and WebKit through the whole page (the count of 54 includes the page after the stage); the check is that no card moved.
-- Captures: `captures/us2.1/` (240, 260 and 360 px in Chromium and the stage). The owner confirms the looks by eye (V07).
+- `controls.mjs` was not extended: the retry button is a pattern of US1.2 (`action`), and `press.mjs` checks its 44 by 44 box and the grip corner on the real stage.
+- Captures: `captures/us2.1/` (240, 260 and 360 px, the story at its start, middle and end, in Chromium, and the stage). The owner confirms the looks by eye (V07).

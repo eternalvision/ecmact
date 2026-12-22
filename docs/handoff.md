@@ -7,14 +7,15 @@ State: epic #240 "the deck", F4 running. The owner approved spec 1.2 and plan 1.
 Next:
 
 1. #312 (US1.4, the stage): pull request #326, merged by the coordinating session once CI is green (D200). US6.1 AC-12 measures its cost again with the widgets (D200: 76 ms against 50). D201 accepts the 960 by 470 window.
-2. US1.3 is merged (D192, D193). US2.7, P4, P5, US6.1, US7.1 follow #326; the widgets of P2 can start.
+2. US2.1 (#250, `uptime-bar` and `read-meter`, the hi-tech and organic rules): built on `feature/250-uptime-read-meter`, record `measure/us2.1-record.md`, D202 to D205. Later widgets reuse `sharedWords`, `sampleData` and the `.clamp` of `card.ts` (D205).
+3. US1.3 is merged (D192, D193). US2.7, P4, P5, US6.1, US7.1 follow #326; the widgets of P2 can start.
 
 Each story: own branch from `main`, one PR with a title only, gate on Node 22, `sdd-reviewer`, merge when CI is green (D159).
 
 Carry over:
 
 - Nothing stands under a card (D186). The grip corner, the top right 44 by 44 px of a card, stays free in every widget (plan, section 2).
-- D192, for the first widget stories: a widget keeps its default words in `wordDefaults` and passes `wordAttributes` of it. Sample and template data has no record the word scan skips yet, and a widget that may not import `net.ts` has no path to `sample-text`, `unavailable-text` and `retry-label`: decide both in US2.1.
+- D192 to D204: a widget keeps its default words in `wordDefaults` and passes `wordAttributes` of it; sample data lives in a `sampleData` literal (the scan skips it); a widget that may not import `net.ts` takes `sharedWords` from `hostData.ts`.
 - D184: the speech pass on the twelve patterns is US9.1 AC-07.
 - PL6: US6.2 declares the faces of the deck pages in `site.css` with `url('../embed/fonts/<file>')`.
 - The fixture photograph has no confirmed licence (the owner, before US4.1). The boards are partial, so the owner confirms first captures by eye (V07).

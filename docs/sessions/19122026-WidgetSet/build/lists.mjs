@@ -69,6 +69,7 @@ export const setTags = [
  */
 export const setAttributes = {
   'uptime-bar': { src: '/ecmact/fixtures/status.json' },
+  'read-meter': { target: '#story' },
 };
 
 /** The seven host pages of today, under `/hosts/`. */

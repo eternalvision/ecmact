@@ -108,6 +108,20 @@ try {
           return `${s.style.getPropertyValue('--x')} ${s.style.getPropertyValue('--y')}`;
         }, tag);
       const before = await place();
+      // a press on the picture or the meter of the card (not a control) holds it; first, before a retry gives the chart a tabindex
+      const shown = await page.evaluate((tag) => {
+        const root = document.querySelector(tag).shadowRoot;
+        return [...root.querySelectorAll('[role="img"], [role="meter"]')].map((e) => {
+          const r = e.getBoundingClientRect();
+          return { name: e.className, x: r.left + r.width / 2, y: r.top + r.height / 2 };
+        });
+      }, tag);
+      for (const c of shown) {
+        await page.mouse.move(c.x, c.y);
+        await page.mouse.down();
+        if (!(await held())) problems.push(`${tag}: a press on ${c.name} holds nothing`);
+        await page.mouse.up();
+      }
       // a press on every control holds no card
       for (const c of info.controls) {
         if (c.w < 43.5 || c.h < 43.5) problems.push(`${tag}: ${c.name} is ${c.w} by ${c.h}`);

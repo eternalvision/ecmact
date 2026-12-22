@@ -18,9 +18,17 @@ const local = await serveBuilt(
   widths.map((w) => ({
     path: `/w${w}.html`,
     html: sessionPage(
-      builtSetTags.map((tag) => ({ tag })),
+      builtSetTags.map((tag) => ({
+        tag,
+        attributes: tag === 'read-meter' ? { target: '#story' } : {},
+      })),
       { width: w },
-    ),
+    )
+      .replace(
+        '<script src',
+        `<div id="story" style="min-height:3000px">${'The story that the read meter follows. '.repeat(300)}</div><script src`,
+      )
+      .replace('</style>', '.row[data-tag="read-meter"]{position:sticky;top:0}</style>'),
   })),
 );
 try {
@@ -35,10 +43,18 @@ try {
         await page.goto(`${local.origin}${base}/w${w}.html`);
         await page.evaluate(() => document.fonts.ready);
         await page.waitForTimeout(800);
-        for (const tag of builtSetTags)
-          await page
-            .locator(`.row[data-tag="${tag}"]`)
-            .screenshot({ path: `${folder}/${tag}-${w}-${name}.png` });
+        for (const place of ['start', 'middle', 'end']) {
+          for (const tag of builtSetTags) {
+            await page.evaluate((p) => {
+              const room = document.documentElement.scrollHeight - innerHeight;
+              window.scrollTo(0, p === 'start' ? 0 : p === 'end' ? room : room / 2);
+            }, place);
+            await page.waitForTimeout(400);
+            await page
+              .locator(`.row[data-tag="${tag}"]`)
+              .screenshot({ path: `${folder}/${tag}-${w}-${place}-${name}.png` });
+          }
+        }
       }
       await context.close();
     },
