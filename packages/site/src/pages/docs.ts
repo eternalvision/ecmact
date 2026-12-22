@@ -1,7 +1,8 @@
-import { tags, type Router } from 'ecmact';
+import { em, tags, type Router } from 'ecmact';
 import { neighbours } from '@site/content/docs/index';
 import { text } from '@site/content/messages';
 import type { DocPage } from '@site/content/types';
+import { startDocsCast } from '@site/lib/docsCast';
 import { currentLocale } from '@site/lib/i18n';
 import { followInternalLinks } from '@site/lib/links';
 import { renderBlocks } from '@site/ui/blocks';
@@ -10,7 +11,7 @@ import { Sidebar } from '@site/ui/sidebar';
 import { SkipLinks } from '@site/ui/skipLinks';
 import { Toc, tocId } from '@site/ui/toc';
 
-const { article, h1, main, nav, p, span } = tags;
+const { article, canvas, div, h1, main, nav, p, span } = tags;
 
 /** The id of the title of the article, which the skip link moves the focus to. */
 const articleId = 'docs-article';
@@ -24,6 +25,28 @@ const focusArticle = () => {
   document.getElementById(articleId)?.focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior: 'instant' });
 };
+
+/**
+ * The back of the page: one canvas that covers the window behind the content, with the CSS lights under it that show
+ * where the shader does not (D221). The band is drawn while the page is in the document and stops when it leaves; the
+ * choice of the pause control of the home page is read, and no control is added here.
+ *
+ * @returns The element.
+ */
+const docsBack = () =>
+  em.MotionControl(
+    {
+      shadow: false,
+      /**
+       * Runs the band while the page is in the document.
+       *
+       * @param host - The component, inside the page.
+       * @returns The function that stops it.
+       */
+      mounted: (host) => startDocsCast(host.closest('main') as HTMLElement).stop,
+    },
+    div({ class: 'docs-back', 'aria-hidden': 'true' }, canvas({ class: 'docs-gl' })),
+  );
 
 /**
  * A documentation page: the sidebar, the article and the table of contents, with the links to the pages around it.
@@ -96,5 +119,6 @@ export const docsPage = (router: Router, page: DocPage) => {
       ),
     ),
     sections ? Toc(headings) : span(),
+    docsBack(),
   );
 };

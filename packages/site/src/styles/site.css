@@ -94,6 +94,10 @@
   --cast-light: #c97a2c;
   --cast-glow: #ffcf8a;
   --cast-ring: #fff6e6;
+  /* The band behind the docs pages (D221): the lights of the home panel, a little lower, and in the light theme the tints that keep the dark text 4.5:1 over them. */
+  --docs-deep: #5a2610;
+  --docs-mid: #8f5120;
+  --docs-vein: #d99a52;
 }
 
 @media (prefers-color-scheme: light) {
@@ -134,6 +138,9 @@
     --cast-light: #c97a2c;
     --cast-glow: #ffcf8a;
     --cast-ring: #fff6e6;
+    --docs-deep: #c08456;
+    --docs-mid: #d9ac7c;
+    --docs-vein: #a55f2c;
   }
 }
 
@@ -174,6 +181,9 @@
   --cast-light: #c97a2c;
   --cast-glow: #ffcf8a;
   --cast-ring: #fff6e6;
+  --docs-deep: #c08456;
+  --docs-mid: #d9ac7c;
+  --docs-vein: #a55f2c;
 }
 
 *,
@@ -1240,6 +1250,8 @@ em-motion-control {
 
 /* The guide of the design study (W04): topics 15rem, text up to 43rem, sections 13rem, a 40px gap. */
 .docs {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: 15rem minmax(0, 43rem) 13rem;
   justify-content: center;
@@ -1250,6 +1262,31 @@ em-motion-control {
 
 .docs > * {
   min-width: 0;
+}
+
+/* The back of the docs pages (D221): one layer that covers the window behind the content. It holds the CSS lights, which stay where the shader is not drawn, and the canvas of the shader over them (`has-gl`). The canvas is opaque and carries the page colour itself. It takes no pointer event, and the band does not follow one. */
+.docs-back {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 90% 45% at 50% 100%,
+      color-mix(in srgb, var(--docs-mid) 16%, transparent),
+      transparent 75%
+    ),
+    var(--page);
+}
+
+.docs-gl {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.docs.has-gl .docs-gl {
+  display: block;
 }
 
 .skip-links {
@@ -1442,6 +1479,11 @@ em-motion-control {
   padding-left: 1.4rem;
   display: grid;
   gap: 0.4rem;
+}
+
+/* The grain of the cast panel over the dark base of a code block (D221): an inline pattern, not a request. It lies under the text, in the background of the block, and is faint enough that the comments keep 4.5:1. */
+.prose .code {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .92 0 0 0 0 .8 1.6 0 0 0 -.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
 }
 
 .prose .code-bar {
