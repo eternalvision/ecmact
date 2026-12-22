@@ -1,7 +1,7 @@
 import { signal, type Signal } from 'ecmact';
 
 /**
- * The origins that a widget of the site may contact (N01): the four network widgets of today, the two services of the new set (PL18), the status page of the `uptime-bar` of the gallery (D221), and nothing else. This is the
+ * The origins that a widget of the site may contact (N01): the four network widgets of today, the two services of the new set (PL18), the status page of the `uptime-bar` of the gallery (D222), and nothing else. This is the
  * one place in `src/widgets` that names an address of another origin; a test keeps every other file free of one.
  */
 export const origins = {
@@ -19,7 +19,7 @@ export const origins = {
   github: 'https://api.github.com',
   /** The reference rates of `local-price`. */
   rates: 'https://api.frankfurter.dev',
-  /** The incidents of the gallery instance of `uptime-bar`, in the Statuspage format (D221). */
+  /** The incidents of the gallery instance of `uptime-bar`, in the Statuspage format (D222). */
   status: 'https://www.githubstatus.com',
 } as const;
 

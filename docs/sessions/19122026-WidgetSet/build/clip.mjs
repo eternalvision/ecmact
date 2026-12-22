@@ -142,7 +142,7 @@ const run = async (origin, paths, tags) => {
           }
           if (variant.startsWith('after retry')) {
             // an interaction, not only the card at rest: `uptime-bar` is given an address that is refused, the retry
-            // button is pressed (the chart takes the focus), and the card is measured in that state (D221).
+            // button is pressed (the chart takes the focus), and the card is measured in that state (D222).
             await page.evaluate(() =>
               document
                 .querySelector('uptime-bar')

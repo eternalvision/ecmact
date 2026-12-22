@@ -110,7 +110,7 @@ const measure = async (origin, paths, browser) => {
       after = asked(log.requests);
     }
     if (target === 'set' && options.scroll) {
-      // D221, after the scroll has brought it near: the second `uptime-bar` reads the Statuspage fixture (a minor
+      // D222, after the scroll has brought it near: the second `uptime-bar` reads the Statuspage fixture (a minor
       // incident, then a critical one over two days): two incidents, asked once (with `--refuse` it keeps its sample).
       const captions = await page.evaluate(() =>
         [...document.querySelectorAll('uptime-bar')].map(
@@ -119,7 +119,7 @@ const measure = async (origin, paths, browser) => {
       );
       const asked = log.requests.filter((r) => r.url.endsWith('/fixtures/incidents.json')).length;
       if (refuse ? asked > 1 : captions[1] !== '2 INCIDENTS' || asked !== 1) {
-        console.log(`D221 broken: captions ${captions}, asked ${asked}`);
+        console.log(`D222 broken: captions ${captions}, asked ${asked}`);
         process.exitCode = 1;
       }
     }
@@ -294,7 +294,7 @@ if (target === 'planted') {
     })),
   });
   /**
-   * The fixture of `uptime-bar` in the Statuspage format (D221), the shape of `/api/v2/incidents.json` as read on
+   * The fixture of `uptime-bar` in the Statuspage format (D222), the shape of `/api/v2/incidents.json` as read on
    * 2026-12-22: a minor incident ten days ago, a critical one that spans two days, three days ago. Not fetched live.
    */
   const day = (ago, hour) =>

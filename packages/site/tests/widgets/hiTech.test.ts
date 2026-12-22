@@ -46,7 +46,7 @@ describe('the hi-tech family (L02)', () => {
     element.remove();
   });
 
-  it('draws the four brackets of the board, the one in the grip corner as drawing only (D221)', () => {
+  it('draws the four brackets of the board, the one in the grip corner as drawing only (D222)', () => {
     expect(hiTechBoardFrame.match(/(left|right) 12px (top|bottom) 12px \/ 18px 2px/g)).toHaveLength(
       4,
     );
