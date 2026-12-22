@@ -201,6 +201,8 @@ describe('what opens, in the order of S02 (AC-20, AC-21, AC-23)', () => {
     const none = await open('/?example=nope');
     expect(none.code()).toBe(estimate);
     expect(none.runner.run).toHaveBeenCalledOnce();
+    // the notice stays while the default example opens in its place
+    expect(document.querySelector('.notice')?.textContent).toBe('There is no example nope');
   });
 
   it('opens the code of a link, shows it and waits for the click (Q10, AC-20)', async () => {
@@ -332,6 +334,15 @@ describe('choosing an example (D213)', () => {
     expect(runner.run).toHaveBeenCalledOnce();
     expect(select.value).toBe('exposure');
     expect(document.querySelector('#bars [data-kind="replace"]')).toBeNull();
+  });
+
+  it('clears the notice of an unknown ?example= once an example is chosen', async () => {
+    const { select } = await open('/?example=nope');
+    expect((document.querySelector('.notice') as HTMLElement).hidden).toBe(false);
+
+    pick(select, 'gels');
+
+    expect((document.querySelector('.notice') as HTMLElement).hidden).toBe(true);
   });
 
   it('asks before it replaces code the person changed, and replaces on yes', async () => {

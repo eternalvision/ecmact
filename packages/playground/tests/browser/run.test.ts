@@ -1,6 +1,7 @@
 import type { Browser } from 'playwright';
 import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest';
 import {
+  answer,
   consoleLines,
   editorText,
   isMac,
@@ -196,10 +197,14 @@ describe('Reset (P09, AC-16)', () => {
     await expect.poll(() => consoleLines(page), { timeout: slow }).toEqual(['hello']);
     await page.getByRole('button', { name: 'Reset' }).click();
 
+    // the frame goes at once, before the question is answered (P09, PG11)
     await waitCount(page.locator('.preview iframe'), 0);
+    expect(await page.locator('.bars .message[data-kind="reset"]').isVisible()).toBe(true);
     expect(await consoleLines(page)).toEqual([]);
     expect(await page.locator('.preview .empty').isVisible()).toBe(true);
+    await answer(page, 'reset', 'Keep my code');
     expect(await editorText(page)).toContain("console.log('hello');");
+    expect(await page.locator('.preview iframe').count()).toBe(0);
     await page.close();
   });
 
@@ -217,6 +222,9 @@ describe('Reset (P09, AC-16)', () => {
 
       await waitCount(page.locator('.preview iframe'), 0);
       expect(await page.locator('.preview .empty').isVisible()).toBe(true);
+      // the question is answered with yes: the code goes back to the example and nothing runs (PG11)
+      await answer(page, 'reset', 'Reset');
+      expect(await page.locator('.preview iframe').count()).toBe(0);
       await page.locator('.view-lines').click();
       await page.keyboard.press((await isMac(page)) ? 'Meta+ArrowDown' : 'Control+End');
       await page.keyboard.type(' // typed', { delay: 30 });

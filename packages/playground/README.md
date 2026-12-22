@@ -23,6 +23,33 @@ frames it and posts the console and the errors back.
 toolbar opens one: the source of a demo and the two lines that mount it, or `estimate` as it is, then runs it.
 `?example=<id>` opens one at load, an old id opens the demo that answers for it, an unknown id shows a notice.
 
+## Share links, the draft and the address
+
+The format is D174, written in `src/share.ts`, which imports nothing, so another tool can read this and write links
+(the plugin of #283, the guides of the site):
+
+```
+https://play.ecmact.dev/#code=v1.<base64url of deflate-raw of the UTF-8 code>
+```
+
+- `v1.` names the format. Anything else after `#code=` is refused.
+- The value is base64url without padding (`A-Z a-z 0-9 - _`) of the raw deflate (RFC 1951, no zlib or gzip header) of
+  the UTF-8 bytes of the code. A byte order mark is part of the code and is kept.
+- At most 1 MiB (1 048 576 bytes) once inflated (`maxCodeBytes`). `decode` reads the output chunk by chunk and stops
+  at the cap, and refuses an encoded value longer than 16 000 characters (`maxEncodedLength`) before it decodes it, so a
+  deflate of zeros costs no more than a few kilobytes of work.
+- Share refuses a link whose whole address is longer than 8 000 characters (`maxLinkLength`, S03). A tool that writes
+  links should keep to that too; a value up to `maxEncodedLength` still opens.
+- A link that cannot be read (unknown version, bad base64url, failed inflate, over the cap, not UTF-8) opens the
+  default example with a bar, and the address stays as it was.
+- The code of a link is shown and never runs on its own: the preview waits for a click on "Run the code of this
+  link" (Q10). Examples (`?example=<id>`) and the default example run at once.
+
+What opens, in order (S02): `#code`, then `?example`, then the draft, then the default example `estimate`. The draft
+is one slot, `ecmact-play:draft` in the `localStorage` of the shell, written 500 ms after the last key and before a run
+of code that is not an example or an unedited link. The first edit drops `#code` and `?example` from the address.
+Reset and the choice of an example ask before they replace code that is not recoverable (D215).
+
 ## Tests
 
 - `npm test --workspace packages/playground`: the unit tests, 100% coverage of `src`.

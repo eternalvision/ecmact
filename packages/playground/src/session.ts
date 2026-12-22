@@ -197,7 +197,6 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
   const open = (example: Playable, run: boolean): void => {
     current = example;
     menu.show(example.id);
-    menu.missing(undefined);
     setPrompt(undefined);
     const code = exampleCode(example);
     put(code, code);
@@ -268,6 +267,7 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
     /** Replaces the code and runs the example. */
     const replace = (): void => {
       dropSource(win);
+      menu.missing(undefined);
       shell.showResult();
       open(example, true);
     };
@@ -288,6 +288,7 @@ export const setupSession = async (options: SessionOptions): Promise<void> => {
       () => {
         draft.clear();
         dropSource(win);
+        menu.missing(undefined);
         open(current ?? fallback, false);
         editor.focus();
       },

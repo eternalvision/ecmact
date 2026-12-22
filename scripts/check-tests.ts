@@ -35,6 +35,7 @@ const playgroundBrowser = [
   'examples.test.ts',
   'isolation.test.ts',
   'run.test.ts',
+  'share.test.ts',
   'server.ts',
   'setup.ts',
   'shell.ts',
