@@ -30,11 +30,12 @@ export interface RunOptions {
     | 'hooks'
     | 'onLocale'
     | 'showBar'
+    | 'hideBar'
     | 'locale'
     | 'showResult'
   >;
   /** The editor. */
-  editor: Pick<EditorHandle, 'getCode' | 'onChange'>;
+  editor: Pick<EditorHandle, 'getCode' | 'onChange' | 'recheck'>;
   /** Compiles the code; the worker of Monaco unless a test gives another. */
   compile?: (code: string) => Promise<Compiled>;
 }
@@ -116,6 +117,8 @@ export const setupRun = (options: RunOptions): Runner => {
   let runId = '';
   let frame: HTMLIFrameElement | undefined;
   let sent = false;
+  /** Whether a frame said that `ecmact` did not load; the bar then stays until a reload. */
+  let runtimeMissing = false;
   let js = '';
   let map: SourceMap | undefined;
   let pause: ReturnType<typeof setTimeout> | undefined;
@@ -194,6 +197,8 @@ export const setupRun = (options: RunOptions): Runner => {
     if (mine !== latest) return;
     // the worker reads the live model, so code typed during the compile is not the code that was checked
     if (editor.getCode() !== code) return run();
+    // any answer of the worker, even a syntax error, says that it is alive
+    if ((result.ok || result.reason === 'syntax') && shell.hideBar('worker')) editor.recheck();
     if (result.ok) {
       setFailure(undefined);
       start(result.js);
@@ -224,8 +229,12 @@ export const setupRun = (options: RunOptions): Runner => {
       if (sent) return;
       sent = true;
       clearTimeout(waiting);
+      // the page of the frame did load: a bar that said it would not is out of date
+      // a runtime that the frame said is missing is not back because the page loaded again
+      if (!runtimeMissing) shell.hideBar('runtime');
       frame.contentWindow?.postMessage({ type: 'run', run: runId, js }, '*');
     } else if (data.type === 'runtime-missing') {
+      runtimeMissing = true;
       shell.showBar('runtime');
     } else if (data.type === 'console') {
       if (

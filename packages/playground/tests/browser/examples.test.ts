@@ -1,4 +1,5 @@
 import type { Browser, Locator } from 'playwright';
+import { encode } from '@play/share';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   answer,
@@ -255,6 +256,68 @@ describe('code that opening an example would lose (D213)', () => {
     expect(await select.inputValue()).toBe('gels');
     expect((await editorText(page)).slice(0, 40)).toBe(original.slice(0, 40));
     expect(await page.locator('.preview iframe').count()).toBe(0);
+    await page.close();
+  });
+});
+
+describe('the focus when the Code tab is hidden (US4.1 finding 11)', () => {
+  it('goes to the Result tab after Replace, not to the page', async () => {
+    const { page } = await openShell(browser);
+    await page.setViewportSize({ width: 600, height: 800 });
+    await setCode(page, "console.log('mine');");
+    await page.getByRole('button', { name: 'Menu' }).click();
+    await page.locator('[data-slot="examples"] select').selectOption('estimate');
+
+    await page
+      .locator('.bars .message[data-kind="replace"]')
+      .getByRole('button', { name: 'Replace' })
+      .click();
+
+    await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toBe('result-tab');
+    await page.close();
+  });
+});
+
+describe('the focus after the prompt of a link (US4.1 review)', () => {
+  it('goes to the Result tab when Enter runs the code of a link on a narrow screen', async () => {
+    const { page } = await openShell(
+      browser,
+      `/?lang=en#code=${await encode("console.log('linked');")}`,
+      null,
+    );
+    await page.setViewportSize({ width: 600, height: 800 });
+    await page.locator('#result-tab').click();
+    await page.locator('.link-prompt button').focus();
+
+    await page.keyboard.press('Enter');
+
+    await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toBe('result-tab');
+    await page.close();
+  });
+});
+
+describe('the label of the preview (US4.1 finding 12, R8)', () => {
+  it('shows "Preview" above the frame, on a wide and on a narrow screen', async () => {
+    const { page } = await openShell(browser);
+    const label = page.locator('#result .label');
+    /**
+     * Tells whether the label is drawn above the frame.
+     *
+     * @returns Whether it is.
+     */
+    const above = async (): Promise<boolean> => {
+      const [text, frame] = await Promise.all([
+        label.boundingBox(),
+        page.locator('.preview').boundingBox(),
+      ]);
+      return text !== null && frame !== null && text.y + text.height <= frame.y + 1;
+    };
+
+    expect(await label.innerText()).toBe('Preview');
+    expect(await above()).toBe(true);
+    await page.setViewportSize({ width: 600, height: 800 });
+    await page.locator('#result-tab').click();
+    expect(await above()).toBe(true);
     await page.close();
   });
 });

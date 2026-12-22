@@ -19,7 +19,7 @@ For US3.x and later:
 
 Carry over: the link limit of 8 000 characters is measured only in a local `<a>` (the owner, US4.2); the `dompurify` override (D195) goes with a fixed Monaco; not verified: stock Firefox and Safari with an endless loop, touch use, Cloudflare, a screen reader.
 
-Decisions (do not reopen): D170 to D182, D194 to D196, D198, D199, D205, D210, D213, D215, D218, D219, D220; PG1 to PG17 stand unless the owner reverses one. Depends on #285: only US4.2.
+Decisions (do not reopen): D170 to D182, D194 to D196, D198, D199, D205, D210, D213, D215, D218, D219, D220, D222; PG1 to PG17 stand unless the owner reverses one. Depends on #285: only US4.2.
 
 Prompt for the new session:
 We continue ECMact. Read docs/handoff-playground.md and the plan docs/plans/2026-12-20-playground-plan.md. I work on US4.2.

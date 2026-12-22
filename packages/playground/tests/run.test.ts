@@ -29,6 +29,7 @@ const fakeShell = () => {
       },
       hooks: { run: () => undefined, share: () => undefined },
       showBar: vi.fn(),
+      hideBar: vi.fn(),
       showResult: vi.fn(),
       locale: () => locale,
       onLocale: (listener: (locale: Locale) => void) => {
@@ -54,6 +55,7 @@ let compile: ReturnType<typeof vi.fn<(code: string) => Promise<Compiled>>>;
 let changed: (() => void)[];
 let parts: ReturnType<typeof fakeShell>;
 let runner: Runner;
+const recheck = vi.fn();
 
 /**
  * Posts a message to the window of the shell as the frame `source` would.
@@ -91,7 +93,11 @@ const setup = (storageBroken = false): void => {
   runner = setupRun({
     doc: document,
     shell: parts.shell,
-    editor: { getCode: () => code, onChange: (listener) => changed.push(listener) },
+    editor: {
+      getCode: () => code,
+      onChange: (listener) => changed.push(listener),
+      recheck,
+    },
     compile,
   });
 };
@@ -476,5 +482,54 @@ describe('the labels follow the language', () => {
     expect(parts.shell.slots.reset.textContent).toBe(messages.ru.reset);
     expect(frame()?.title).toBe(messages.ru.previewTitle);
     expect(parts.shell.previewHost.querySelector('.run-error')?.textContent).toBe('m (строка 2)');
+  });
+});
+
+describe('bars that outlive their cause', () => {
+  it('takes the runtime bar away when a frame says ready, once', async () => {
+    setup();
+    await runner.run();
+    post({ type: 'ready', run: '1' });
+    post({ type: 'ready', run: '1' });
+
+    expect(parts.shell.hideBar.mock.calls.filter(([kind]) => kind === 'runtime')).toHaveLength(1);
+  });
+
+  it('takes the worker bar away when the worker answers, with code or with a syntax error', async () => {
+    setup();
+    compile.mockResolvedValueOnce({ ok: false, reason: 'worker' });
+    await runner.run();
+    expect(parts.shell.hideBar).not.toHaveBeenCalledWith('worker');
+
+    // a bar was there: the editor counts again
+    parts.shell.hideBar.mockReturnValue(true);
+    await runner.run();
+    expect(parts.shell.hideBar).toHaveBeenCalledWith('worker');
+    expect(recheck).toHaveBeenCalledTimes(1);
+
+    // no bar was there: nothing to recount
+    parts.shell.hideBar.mockReturnValue(false);
+    await runner.run();
+    expect(recheck).toHaveBeenCalledTimes(1);
+
+    parts.shell.hideBar.mockClear();
+    compile.mockResolvedValueOnce({ ok: false, reason: 'syntax', message: 'bad', line: 1 });
+    await runner.run();
+    expect(parts.shell.hideBar).toHaveBeenCalledWith('worker');
+  });
+});
+
+describe('a runtime that is missing stays reported', () => {
+  it('keeps the bar when a frame that loads again says ready after runtime-missing', async () => {
+    setup();
+    await runner.run();
+    post({ type: 'ready', run: '1' });
+    post({ type: 'runtime-missing', run: '1' });
+    parts.shell.hideBar.mockClear();
+
+    await runner.run();
+    post({ type: 'ready', run: '2' });
+
+    expect(parts.shell.hideBar.mock.calls.filter(([kind]) => kind === 'runtime')).toHaveLength(0);
   });
 });

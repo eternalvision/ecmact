@@ -59,6 +59,10 @@ export interface Shell {
   showResult: () => void;
   /** Shows a message bar. */
   showBar: (kind: BarKind) => void;
+  /** Takes a message bar away when its cause is gone; returns whether it was there. */
+  hideBar: (kind: BarKind) => boolean;
+  /** Gives the focus to the Result tab when it fell to the page because the editor sits in a hidden pane. */
+  keepFocus: () => void;
   /** The language in use. */
   locale: () => Locale;
 }
@@ -193,10 +197,12 @@ export const mountShell = (env: ShellEnvironment): Shell => {
     (m) => m.console,
     'aria-label',
   );
+  const previewLabel = bind(make(doc, 'h2', { class: 'label' }), (m) => m.previewLabel);
   const resultPane = make(
     doc,
     'section',
     { id: 'result', class: 'pane', role: 'tabpanel', 'aria-labelledby': 'result-tab' },
+    previewLabel,
     previewHost,
     consoleHost,
   );
@@ -385,6 +391,26 @@ export const mountShell = (env: ShellEnvironment): Shell => {
     }
   };
 
+  /**
+   * Takes a message bar away; the status bar waits for the editor again when the bar was the worker's.
+   *
+   * @param kind - The bar.
+   * @returns Whether a bar was there.
+   */
+  const hideBar = (kind: BarKind): boolean => {
+    const bar = bars.querySelector(`[data-kind="${kind}"]`);
+    if (!bar) return false;
+    const held = bar.contains(doc.activeElement);
+    bar.remove();
+    // a focus inside the bar would fall to the page
+    if (held) (codePane.offsetParent === null ? resultTab : codeTab).focus();
+    if (kind === 'worker' && errors === 'off') {
+      errors = 'pending';
+      renderStatus();
+    }
+    return true;
+  };
+
   apply();
   return {
     slots,
@@ -413,6 +439,16 @@ export const mountShell = (env: ShellEnvironment): Shell => {
       listener(locale);
     },
     showBar,
+    hideBar,
+
+    /**
+     * Keeps the focus on a page that shows it.
+     */
+    keepFocus: () => {
+      const lost = !doc.activeElement || doc.activeElement === doc.body;
+      // the code pane is hidden only while the Result tab is selected
+      if (lost && codePane.offsetParent === null) resultTab.focus();
+    },
 
     /**
      * Shows the Result tab, and keeps the focus where a person can see it.
