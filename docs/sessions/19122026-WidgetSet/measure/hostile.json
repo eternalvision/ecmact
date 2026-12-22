@@ -1,8 +1,8 @@
 {
   "script": "hostile",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "19b6990",
-  "at": "2026-12-22T14:19:24.106Z",
+  "commit": "927fe6d",
+  "at": "2026-12-22T16:06:26.002Z",
   "status": "measured",
   "story": "US1.1, US1.2, US2.1, US2.2",
   "args": {},
@@ -10,9 +10,11 @@
     "shell-probe (the shell of a card with a placeholder body)",
     "controls-probe (the twelve control patterns, US1.2)",
     "uptime-bar",
+    "team-clock",
     "repo-pulse",
     "read-meter",
-    "local-price"
+    "local-price",
+    "price-toggle"
   ],
   "engines": {
     "chromium": {
@@ -177,6 +179,33 @@
           },
           "differ": []
         },
+        "team-clock": {
+          "clean": {
+            "tag": "team-clock",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(7, 11, 36, 0.8) 0px 18px 40px -16px, rgba(7, 11, 36, 0.4) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-instrument-serif, \"Instrument Serif\", ui-serif, Georgia, serif",
+            "color": "rgb(246, 227, 168)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "team-clock",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(7, 11, 36, 0.8) 0px 18px 40px -16px, rgba(7, 11, 36, 0.4) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-instrument-serif, \"Instrument Serif\", ui-serif, Georgia, serif",
+            "color": "rgb(246, 227, 168)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
         "repo-pulse": {
           "clean": {
             "tag": "repo-pulse",
@@ -252,6 +281,33 @@
             "shadow": "rgba(90, 26, 14, 0.6) 0px 18px 40px -16px, rgba(90, 26, 14, 0.25) 0px 2px 6px 0px",
             "fontFamily": "ecmact-w-bricolage-grotesque, \"Bricolage Grotesque\", ui-sans-serif, system-ui, sans-serif",
             "color": "rgb(255, 244, 236)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "price-toggle": {
+          "clean": {
+            "tag": "price-toggle",
+            "background": "rgb(242, 239, 230)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(37, 51, 217, 0.4) 0px 18px 40px -16px, rgba(37, 51, 217, 0.2) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-familjen-grotesk, \"Familjen Grotesk\", ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(37, 51, 217)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "price-toggle",
+            "background": "rgb(242, 239, 230)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(37, 51, 217, 0.4) 0px 18px 40px -16px, rgba(37, 51, 217, 0.2) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-familjen-grotesk, \"Familjen Grotesk\", ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(37, 51, 217)",
             "label": "uppercase",
             "width": 260,
             "height": 360
@@ -422,6 +478,33 @@
           },
           "differ": []
         },
+        "team-clock": {
+          "clean": {
+            "tag": "team-clock",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(7, 11, 36, 0.8) 0px 18px 40px -16px, rgba(7, 11, 36, 0.4) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-instrument-serif, Instrument Serif, ui-serif, Georgia, serif",
+            "color": "rgb(246, 227, 168)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "team-clock",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(7, 11, 36, 0.8) 0px 18px 40px -16px, rgba(7, 11, 36, 0.4) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-instrument-serif, Instrument Serif, ui-serif, Georgia, serif",
+            "color": "rgb(246, 227, 168)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
         "repo-pulse": {
           "clean": {
             "tag": "repo-pulse",
@@ -497,6 +580,33 @@
             "shadow": "rgba(90, 26, 14, 0.6) 0px 18px 40px -16px, rgba(90, 26, 14, 0.25) 0px 2px 6px 0px",
             "fontFamily": "ecmact-w-bricolage-grotesque, Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif",
             "color": "rgb(255, 244, 236)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "price-toggle": {
+          "clean": {
+            "tag": "price-toggle",
+            "background": "rgb(242, 239, 230)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(37, 51, 217, 0.4) 0px 18px 40px -16px, rgba(37, 51, 217, 0.2) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-familjen-grotesk, Familjen Grotesk, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(37, 51, 217)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "price-toggle",
+            "background": "rgb(242, 239, 230)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(37, 51, 217, 0.4) 0px 18px 40px -16px, rgba(37, 51, 217, 0.2) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-familjen-grotesk, Familjen Grotesk, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(37, 51, 217)",
             "label": "uppercase",
             "width": 260,
             "height": 360
@@ -667,6 +777,33 @@
           },
           "differ": []
         },
+        "team-clock": {
+          "clean": {
+            "tag": "team-clock",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(7, 11, 36, 0.8) 0px 18px 40px -16px, rgba(7, 11, 36, 0.4) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-instrument-serif, Instrument Serif, ui-serif, Georgia, serif",
+            "color": "rgb(246, 227, 168)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "team-clock",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(7, 11, 36, 0.8) 0px 18px 40px -16px, rgba(7, 11, 36, 0.4) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-instrument-serif, Instrument Serif, ui-serif, Georgia, serif",
+            "color": "rgb(246, 227, 168)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
         "repo-pulse": {
           "clean": {
             "tag": "repo-pulse",
@@ -742,6 +879,33 @@
             "shadow": "rgba(90, 26, 14, 0.6) 0px 18px 40px -16px, rgba(90, 26, 14, 0.25) 0px 2px 6px 0px",
             "fontFamily": "ecmact-w-bricolage-grotesque, Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif",
             "color": "rgb(255, 244, 236)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "price-toggle": {
+          "clean": {
+            "tag": "price-toggle",
+            "background": "rgb(242, 239, 230)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(37, 51, 217, 0.4) 0px 18px 40px -16px, rgba(37, 51, 217, 0.2) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-familjen-grotesk, Familjen Grotesk, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(37, 51, 217)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "price-toggle",
+            "background": "rgb(242, 239, 230)",
+            "radius": "28px",
+            "padding": "20px",
+            "shadow": "rgba(37, 51, 217, 0.4) 0px 18px 40px -16px, rgba(37, 51, 217, 0.2) 0px 2px 6px 0px",
+            "fontFamily": "ecmact-w-familjen-grotesk, Familjen Grotesk, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(37, 51, 217)",
             "label": "uppercase",
             "width": 260,
             "height": 360

@@ -73,6 +73,28 @@ export const setAttributes = {
   // the longest repository name that GitHub allows (39 and 100 characters), and a long amount in a long currency.
   'repo-pulse': { repo: `${'a'.repeat(39)}/${'b'.repeat(100)}` },
   'local-price': { amount: '1234567890', currency: 'CZK', to: 'USD' },
+  // a team of eight places, which is the most the card holds, with names that are long (US2.3).
+  'team-clock': {
+    zones: JSON.stringify(
+      ['Reykjavik', 'Lisbon', 'Prague', 'Istanbul', 'Dubai', 'Kolkata', 'Tokyo', 'Auckland'].map(
+        (city, at) => ({
+          city: at === 4 ? 'Pneumonoultramicroscopicsilicovolcanoconiosis' : city,
+          zone: [
+            'Atlantic/Reykjavik',
+            'Europe/Lisbon',
+            'Europe/Prague',
+            'Europe/Istanbul',
+            'Asia/Dubai',
+            'Asia/Kolkata',
+            'Asia/Tokyo',
+            'Pacific/Auckland',
+          ][at],
+        }),
+      ),
+    ),
+  },
+  // the largest price that the card shows, in a currency whose code is long to write.
+  'price-toggle': { monthly: '999999999', yearly: '999999999', currency: 'CZK' },
 };
 
 /** The seven host pages of today, under `/hosts/`. */

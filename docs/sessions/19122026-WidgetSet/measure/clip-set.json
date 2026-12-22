@@ -1,14 +1,10 @@
 {
   "script": "clip",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "3a648bc",
-  "at": "2026-12-22T15:40:32.047Z",
+  "commit": "927fe6d",
+  "at": "2026-12-22T16:11:28.248Z",
   "target": "set",
-  "widths": [
-    240,
-    300,
-    360
-  ],
+  "widths": [240, 300, 360],
   "variants": [
     "plain",
     "long word",

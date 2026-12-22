@@ -20,6 +20,8 @@ const grounds = {
   'read-meter': '#DDE5CF',
   'repo-pulse': '#FFFFFF',
   'local-price': '#C73E28',
+  'team-clock': '#16205A',
+  'price-toggle': '#F2EFE6',
 };
 
 const local = await serveBuilt(await buildDeckSet(builtSetTags, setAttributes, grounds), [
@@ -51,6 +53,9 @@ try {
     for (const tag of builtSetTags) {
       const slot = page.locator(`.deck-slot:has(${tag})`);
       await slot.scrollIntoViewIfNeeded();
+      // the stage pans to what has the focus, so a card beyond the window is brought in by its grip (six cards no longer all fit).
+      await slot.locator('.deck-grip').focus();
+      await page.waitForTimeout(600);
       const info = await page.evaluate((tag) => {
         const host = document.querySelector(tag);
         const slot = host.closest('.deck-slot');
@@ -130,7 +135,20 @@ try {
       for (const c of shown) {
         await page.mouse.move(c.x, c.y);
         await page.mouse.down();
-        if (!(await held())) problems.push(`${tag}: a press on ${c.name} holds nothing`);
+        if (!(await held())) {
+          const at = await page.evaluate(
+            ([x, y]) => {
+              let el = document.elementFromPoint(x, y);
+              while (el?.shadowRoot?.elementFromPoint(x, y))
+                el = el.shadowRoot.elementFromPoint(x, y);
+              return `${el?.localName}.${el?.className} in ${el?.closest?.('.deck-slot')?.querySelector('[data-tag], *')?.localName}`;
+            },
+            [c.x, c.y],
+          );
+          problems.push(
+            `${tag}: a press on ${c.name} holds nothing (${at} at ${Math.round(c.x)},${Math.round(c.y)})`,
+          );
+        }
         await page.mouse.up();
       }
       // a press on every control holds no card

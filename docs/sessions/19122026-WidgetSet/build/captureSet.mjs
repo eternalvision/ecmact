@@ -17,11 +17,11 @@ import { builtSetTags, setAttributes } from './lists.mjs';
  *
  *   node docs/sessions/19122026-WidgetSet/build/captureSet.mjs
  */
-const folder = `${session}/captures/us2.2`;
+const folder = `${session}/captures/us2.3`;
 await mkdir(folder, { recursive: true });
 const widths = [240, 260, 360];
 // only the widgets of the story at hand are captured again; the pictures of the earlier stories stay where they are.
-const captured = builtSetTags.filter((tag) => ['repo-pulse', 'local-price'].includes(tag));
+const captured = builtSetTags.filter((tag) => ['team-clock', 'price-toggle'].includes(tag));
 const built = await buildSession(builtSetTags);
 const local = await serveBuilt(
   built,
@@ -80,6 +80,8 @@ const stage = await serveBuilt(
     'read-meter': '#DDE5CF',
     'repo-pulse': '#FFFFFF',
     'local-price': '#C73E28',
+    'team-clock': '#16205A',
+    'price-toggle': '#F2EFE6',
   }),
   [{ path: '/stage.html', html: deckPage() }],
 );

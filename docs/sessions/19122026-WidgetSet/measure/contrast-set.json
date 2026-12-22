@@ -1,14 +1,14 @@
 {
   "script": "contrast",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "19b6990",
-  "at": "2026-12-22T14:19:45.009Z",
+  "commit": "927fe6d",
+  "at": "2026-12-22T16:09:21.469Z",
   "target": "set",
   "limits": "text 4.5:1 (3:1 large), control border 3:1",
   "engines": {
     "chromium": {
       "/session.html": {
-        "checked": 15,
+        "checked": 42,
         "failing": [],
         "worst": [
           {
@@ -17,6 +17,15 @@
             "element": "span.label",
             "text": "local-price",
             "ratio": 4.68,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "price-toggle",
+            "element": "button",
+            "text": "Yearly",
+            "ratio": 6.29,
             "limit": 4.5,
             "opacity": 1
           },
@@ -31,55 +40,46 @@
           },
           {
             "kind": "text",
+            "widget": "price-toggle",
+            "element": "span.label",
+            "text": "price-toggle",
+            "ratio": 7.15,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "price-toggle",
+            "element": "button",
+            "text": "Monthly",
+            "ratio": 7.15,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "price-toggle",
+            "element": "p.note",
+            "text": "a month, cancel any time",
+            "ratio": 7.15,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "price-toggle",
+            "element": "button.c-btn",
+            "text": "Start the trial",
+            "ratio": 7.15,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
             "widget": "read-meter",
             "element": "span.label",
             "text": "read-meter",
             "ratio": 7.58,
-            "limit": 4.5,
-            "opacity": 1
-          },
-          {
-            "kind": "text",
-            "widget": "read-meter",
-            "element": "span.pct",
-            "text": "100%",
-            "ratio": 7.58,
-            "limit": 4.5,
-            "opacity": 1
-          },
-          {
-            "kind": "text",
-            "widget": "read-meter",
-            "element": "p.left",
-            "text": "read to the end",
-            "ratio": 7.58,
-            "limit": 3,
-            "opacity": 1
-          },
-          {
-            "kind": "text",
-            "widget": "uptime-bar",
-            "element": "span.clamp",
-            "text": "90 DAYS AGO",
-            "ratio": 11.81,
-            "limit": 4.5,
-            "opacity": 1
-          },
-          {
-            "kind": "text",
-            "widget": "uptime-bar",
-            "element": "span.clamp",
-            "text": "TODAY",
-            "ratio": 11.81,
-            "limit": 4.5,
-            "opacity": 1
-          },
-          {
-            "kind": "text",
-            "widget": "uptime-bar",
-            "element": "span.label",
-            "text": "UPTIME-BAR // API",
-            "ratio": 13.52,
             "limit": 4.5,
             "opacity": 1
           }
@@ -90,7 +90,7 @@
     },
     "firefox": {
       "/session.html": {
-        "checked": 15,
+        "checked": 42,
         "failing": [],
         "worst": [
           {
@@ -99,6 +99,15 @@
             "element": "span.label",
             "text": "local-price",
             "ratio": 4.68,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "price-toggle",
+            "element": "button",
+            "text": "Yearly",
+            "ratio": 6.29,
             "limit": 4.5,
             "opacity": 1
           },
@@ -113,55 +122,46 @@
           },
           {
             "kind": "text",
+            "widget": "price-toggle",
+            "element": "span.label",
+            "text": "price-toggle",
+            "ratio": 7.15,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "price-toggle",
+            "element": "button",
+            "text": "Monthly",
+            "ratio": 7.15,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "price-toggle",
+            "element": "p.note",
+            "text": "a month, cancel any time",
+            "ratio": 7.15,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "price-toggle",
+            "element": "button.c-btn",
+            "text": "Start the trial",
+            "ratio": 7.15,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
             "widget": "read-meter",
             "element": "span.label",
             "text": "read-meter",
             "ratio": 7.58,
-            "limit": 4.5,
-            "opacity": 1
-          },
-          {
-            "kind": "text",
-            "widget": "read-meter",
-            "element": "span.pct",
-            "text": "100%",
-            "ratio": 7.58,
-            "limit": 4.5,
-            "opacity": 1
-          },
-          {
-            "kind": "text",
-            "widget": "read-meter",
-            "element": "p.left",
-            "text": "read to the end",
-            "ratio": 7.58,
-            "limit": 3,
-            "opacity": 1
-          },
-          {
-            "kind": "text",
-            "widget": "uptime-bar",
-            "element": "span.clamp",
-            "text": "90 DAYS AGO",
-            "ratio": 11.81,
-            "limit": 4.5,
-            "opacity": 1
-          },
-          {
-            "kind": "text",
-            "widget": "uptime-bar",
-            "element": "span.clamp",
-            "text": "TODAY",
-            "ratio": 11.81,
-            "limit": 4.5,
-            "opacity": 1
-          },
-          {
-            "kind": "text",
-            "widget": "uptime-bar",
-            "element": "span.label",
-            "text": "UPTIME-BAR // API",
-            "ratio": 13.52,
             "limit": 4.5,
             "opacity": 1
           }
@@ -172,7 +172,7 @@
     },
     "webkit": {
       "/session.html": {
-        "checked": 15,
+        "checked": 42,
         "failing": [],
         "worst": [
           {
@@ -181,6 +181,15 @@
             "element": "span.label",
             "text": "local-price",
             "ratio": 4.68,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "price-toggle",
+            "element": "button",
+            "text": "Yearly",
+            "ratio": 6.29,
             "limit": 4.5,
             "opacity": 1
           },
@@ -195,55 +204,46 @@
           },
           {
             "kind": "text",
+            "widget": "price-toggle",
+            "element": "span.label",
+            "text": "price-toggle",
+            "ratio": 7.15,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "price-toggle",
+            "element": "button",
+            "text": "Monthly",
+            "ratio": 7.15,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "price-toggle",
+            "element": "p.note",
+            "text": "a month, cancel any time",
+            "ratio": 7.15,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "price-toggle",
+            "element": "button.c-btn",
+            "text": "Start the trial",
+            "ratio": 7.15,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
             "widget": "read-meter",
             "element": "span.label",
             "text": "read-meter",
             "ratio": 7.58,
-            "limit": 4.5,
-            "opacity": 1
-          },
-          {
-            "kind": "text",
-            "widget": "read-meter",
-            "element": "span.pct",
-            "text": "100%",
-            "ratio": 7.58,
-            "limit": 4.5,
-            "opacity": 1
-          },
-          {
-            "kind": "text",
-            "widget": "read-meter",
-            "element": "p.left",
-            "text": "read to the end",
-            "ratio": 7.58,
-            "limit": 3,
-            "opacity": 1
-          },
-          {
-            "kind": "text",
-            "widget": "uptime-bar",
-            "element": "span.clamp",
-            "text": "90 DAYS AGO",
-            "ratio": 11.81,
-            "limit": 4.5,
-            "opacity": 1
-          },
-          {
-            "kind": "text",
-            "widget": "uptime-bar",
-            "element": "span.clamp",
-            "text": "TODAY",
-            "ratio": 11.81,
-            "limit": 4.5,
-            "opacity": 1
-          },
-          {
-            "kind": "text",
-            "widget": "uptime-bar",
-            "element": "span.label",
-            "text": "UPTIME-BAR // API",
-            "ratio": 13.52,
             "limit": 4.5,
             "opacity": 1
           }
