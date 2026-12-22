@@ -1,9 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const createEditor = vi.hoisted(() => vi.fn(() => Promise.resolve({ getCode: () => '' })));
-const setupRun = vi.hoisted(() => vi.fn());
+const run = vi.hoisted(() => vi.fn());
+const setupRun = vi.hoisted(() => vi.fn(() => ({ run })));
+const setupExamples = vi.hoisted(() => vi.fn());
+const data = vi.hoisted(() => ({ examples: [], groupTitles: {} }));
 vi.mock('@play/editor', () => ({ createEditor }));
 vi.mock('@play/run', () => ({ setupRun }));
+vi.mock('@play/examples', () => ({ setupExamples }));
+vi.mock('virtual:examples', () => ({ default: data }));
 vi.mock('@play/shell.css', () => ({}));
 
 beforeEach(() => {
@@ -39,6 +44,7 @@ describe('start', () => {
     expect(setupRun).toHaveBeenCalledWith(
       expect.objectContaining({ doc: document, editor: { getCode: expect.any(Function) } }),
     );
+    expect(setupExamples).toHaveBeenCalledWith(expect.objectContaining({ run, data }));
     expect(createEditor).toHaveBeenCalledWith(
       expect.objectContaining({
         typesUrl: '/runtime/x/types.json',

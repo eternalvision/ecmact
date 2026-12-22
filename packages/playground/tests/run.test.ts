@@ -29,6 +29,7 @@ const fakeShell = () => {
       },
       hooks: { run: () => undefined, share: () => undefined },
       showBar: vi.fn(),
+      showResult: vi.fn(),
       locale: () => locale,
       onLocale: (listener: (locale: Locale) => void) => {
         localeListeners.push(listener);
@@ -159,6 +160,22 @@ describe('the run (P01, P02, H05)', () => {
     await vi.waitFor(() => expect(frame()).toBeDefined());
 
     expect(compile).toHaveBeenCalledTimes(2);
+  });
+
+  it('shows the Result tab on Run and on the key, and not when it runs as I type (US2.1)', async () => {
+    setup();
+
+    parts.shell.hooks.run();
+    expect(parts.shell.showResult).toHaveBeenCalledTimes(1);
+    (parts.shell.slots.run.querySelector('button') as HTMLElement).click();
+    expect(parts.shell.showResult).toHaveBeenCalledTimes(2);
+    await vi.waitFor(() => expect(frame()).toBeDefined());
+
+    (parts.shell.slots.run.querySelector('input') as HTMLInputElement).click();
+    changed.forEach((listener) => listener());
+    await vi.advanceTimersByTimeAsync(typingPause);
+    expect(compile).toHaveBeenCalledTimes(3);
+    expect(parts.shell.showResult).toHaveBeenCalledTimes(2);
   });
 
   it('drops a compile that a newer run or a Reset overtook', async () => {

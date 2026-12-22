@@ -254,7 +254,7 @@ describe('the shell (N03, N04, W1, W2)', () => {
     const { page } = await openShell('/?lang=ru#code=v1.abc');
 
     expect(await page.title()).toBe('Песочница ECMact');
-    await page.locator('select').selectOption('en');
+    await page.locator('.tools > select').selectOption('en');
     expect(await page.title()).toBe('ECMact playground');
     expect(new URL(page.url()).search).toBe('?lang=en');
     expect(new URL(page.url()).hash).toBe('#code=v1.abc');

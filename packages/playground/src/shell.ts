@@ -53,6 +53,10 @@ export interface Shell {
   setErrors: (count: number) => void;
   /** Calls a function with the language now and after each switch, for labels that a story writes itself. */
   onLocale: (listener: (locale: Locale) => void) => void;
+  /** The always-visible strip of messages under the toolbar; a story may add its own message to it. */
+  bars: HTMLElement;
+  /** Shows the Result tab of the narrow layout, where a run shows (it changes nothing on a wide screen). */
+  showResult: () => void;
   /** Shows a message bar. */
   showBar: (kind: BarKind) => void;
   /** The language in use. */
@@ -379,6 +383,7 @@ export const mountShell = (env: ShellEnvironment): Shell => {
     previewHost,
     consoleHost,
     hooks,
+    bars,
 
     /**
      * Writes the number of errors into the status bar.
@@ -399,6 +404,16 @@ export const mountShell = (env: ShellEnvironment): Shell => {
       listener(locale);
     },
     showBar,
+
+    /**
+     * Shows the Result tab, and keeps the focus where a person can see it.
+     */
+    showResult: () => {
+      const focused = codePane.contains(doc.activeElement);
+      select('result');
+      // the pane that held the focus may now be hidden, and the focus would fall to the body (N03)
+      if (focused && codePane.offsetParent === null) resultTab.focus();
+    },
 
     /** @returns The language in use. */
     locale: () => locale,

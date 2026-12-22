@@ -16,6 +16,13 @@ origin of the policies.
 which the build bundles; `_headers` allows both by their hashes. The bridge runs one `run` message of the page that
 frames it and posts the console and the errors back.
 
+## The examples
+
+`virtual:examples` is made at build time by the plugin of `vite.config.ts` from `packages/site/src/demos/playable.ts`
+(the thirteen examples, their groups, answers and titles in both languages; it imports no library code). The menu in the
+toolbar opens one: the source of a demo and the two lines that mount it, or `estimate` as it is, then runs it.
+`?example=<id>` opens one at load, an old id opens the demo that answers for it, an unknown id shows a notice.
+
 ## Tests
 
 - `npm test --workspace packages/playground`: the unit tests, 100% coverage of `src`.

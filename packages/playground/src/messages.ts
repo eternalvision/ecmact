@@ -43,6 +43,10 @@ export interface PlayMessages {
   reload: string;
   /** The button that closes a bar. */
   dismiss: string;
+  /** The label of the examples menu and its first, empty entry. */
+  examples: string;
+  /** Writes the notice for a `?example=` that names no example (X03). */
+  noExample: (id: string) => string;
   /** The button that runs the code (P02). */
   run: string;
   /** The switch that runs the code after a pause in typing (Q3). */
@@ -150,6 +154,12 @@ export const messages: Record<Locale, PlayMessages> = {
     workerFailed: 'The TypeScript worker did not start or stopped, so run and completion are off.',
     reload: 'Reload',
     dismiss: 'Close',
+    examples: 'Examples',
+    /**
+     * @param id - The id the address gave.
+     * @returns The notice.
+     */
+    noExample: (id) => `There is no example ${id}`,
     run: 'Run',
     runAsIType: 'Run as I type',
     reset: 'Reset',
@@ -190,6 +200,12 @@ export const messages: Record<Locale, PlayMessages> = {
     workerFailed: 'Воркер TypeScript не запустился или остановился, запуск и подсказки выключены.',
     reload: 'Перезагрузить',
     dismiss: 'Закрыть',
+    examples: 'Примеры',
+    /**
+     * @param id - The id the address gave.
+     * @returns The notice.
+     */
+    noExample: (id) => `Нет примера ${id}`,
     run: 'Запустить',
     runAsIType: 'Запускать при вводе',
     reset: 'Сбросить',

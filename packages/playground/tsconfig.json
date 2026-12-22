@@ -20,8 +20,9 @@
     "paths": {
       "@play/*": ["./src/*"],
       "@play-tests/*": ["./tests/*"],
+      "@site/*": ["../site/src/*"],
       "@tests/knownFailures": ["../../tests/knownFailures.ts"]
     }
   },
-  "include": ["src", "tests", "vite.config.ts"]
+  "include": ["src", "tests", "vite.config.ts", "virtual.d.ts"]
 }
