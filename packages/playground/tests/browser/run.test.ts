@@ -1,9 +1,17 @@
-import type { Browser, Locator, Page } from 'playwright';
+import type { Browser } from 'playwright';
 import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest';
-import { launchEngine, openPage, playOrigin } from '@play-tests/browser/shell';
-
-/** How long the first answer of the TypeScript worker may take on a cold CI runner, in milliseconds. */
-const slow = 25_000;
+import {
+  consoleLines,
+  editorText,
+  isMac,
+  launchEngine,
+  openShell,
+  press,
+  setCode,
+  slow,
+  waitCount,
+  waitText,
+} from '@play-tests/browser/shell';
 
 /** The key of the switch in the `localStorage` of the shell; the module of the shell cannot be imported here, it needs Monaco. */
 const runAsITypeKey = 'ecmact-play:run-as-i-type';
@@ -16,102 +24,9 @@ beforeAll(async () => {
 
 afterAll(() => browser.close());
 
-/**
- * Opens the shell and waits until the editor is drawn and the worker has said that it checks the code, so that a
- * first run does not meet a worker that is still starting.
- *
- * @param path - The path and query of the address.
- * @returns The page and its reports.
- */
-const openShell = async (path = '/?lang=en') => {
-  const opened = await openPage(browser, `${playOrigin}${path}`);
-  await opened.page.waitForSelector('.monaco-editor .view-lines');
-  await expect
-    .poll(() => opened.page.locator('.status').innerText(), { timeout: slow })
-    .toBe('0 errors');
-  return opened;
-};
-
-/**
- * Tells whether the page is in the keymap of a Mac. Monaco picks its keymap from the user agent, and Playwright's
- * WebKit says it is a Mac on Linux too, so the platform of the test runner says nothing.
- *
- * @param page - The page.
- * @returns Whether the user agent is a Mac's.
- */
-const isMac = async (page: Page): Promise<boolean> =>
-  (await page.evaluate(() => navigator.userAgent)).includes('Macintosh');
-
-/**
- * Replaces the whole code of the editor. Each line goes in as one insertion, as a paste does, so Monaco closes no
- * bracket; the lines are told apart by Enter, because Firefox puts a multi-line insertion in twice. A line is never
- * indented here, so Enter adds nothing.
- *
- * @param page - The page.
- * @param code - The new code.
- */
-const setCode = async (page: Page, code: string): Promise<void> => {
-  await page.locator('.view-lines').click();
-  await page.keyboard.press((await isMac(page)) ? 'Meta+A' : 'Control+A');
-  await page.keyboard.press('Delete');
-  const lines = code.split('\n');
-  for (const [index, line] of lines.entries()) {
-    if (index > 0) await page.keyboard.press('Enter');
-    if (line) await page.keyboard.insertText(line);
-  }
-};
-
-/**
- * Runs the code with the key of the shell.
- *
- * @param page - The page.
- */
-const press = async (page: Page): Promise<void> => {
-  await page.keyboard.press('Control+Enter');
-};
-
-/**
- * Reads the lines of the console of the shell.
- *
- * @param page - The page.
- * @returns The text of each line.
- */
-const consoleLines = (page: Page): Promise<string[]> =>
-  page.locator('.console .lines li').allInnerTexts();
-
-/**
- * Reads the code as the editor draws it; Monaco draws a space as a no-break space.
- *
- * @param page - The page.
- * @returns The text of the visible lines.
- */
-const editorText = async (page: Page): Promise<string> =>
-  (await page.locator('.view-lines').innerText()).replaceAll('\u00a0', ' ');
-
-/**
- * Waits until an element of a frame or of the shell has the text.
- *
- * @param locator - The element.
- * @param text - The whole text, or a part of it when `part` is set.
- * @param part - Whether a part of the text is enough.
- */
-const waitText = (locator: Locator, text: string, part = false): Promise<void> =>
-  expect
-    .poll(async () => (await locator.innerText()).trim(), { timeout: slow })
-    .toSatisfy((now: string) => (part ? now.includes(text) : now === text));
-
-/**
- * Waits until a selector matches the number of elements.
- *
- * @param locator - The elements.
- * @param count - How many.
- */
-const waitCount = (locator: Locator, count: number): Promise<void> =>
-  expect.poll(() => locator.count(), { timeout: slow }).toBe(count);
-
 describe('the run and its console (P01 to P05, AC-11 to AC-13)', () => {
   it('runs a typed module that sets a text, and runs the changed text on the key (AC-11, AC-12)', async () => {
-    const { page, violations, errors } = await openShell();
+    const { page, violations, errors } = await openShell(browser);
     const frame = page.frameLocator('.preview iframe');
 
     await setCode(
@@ -138,7 +53,7 @@ describe('the run and its console (P01 to P05, AC-11 to AC-13)', () => {
   });
 
   it('shows an object as JSON and keeps the shell responsive through 1 000 messages (AC-13)', async () => {
-    const { page } = await openShell();
+    const { page } = await openShell(browser);
 
     await setCode(page, 'console.log({ a: 1 });');
     await press(page);
@@ -158,7 +73,7 @@ describe('the run and its console (P01 to P05, AC-11 to AC-13)', () => {
   });
 
   it('keeps the old preview dimmed on a syntax error and runs a type error (AC-14)', async () => {
-    const { page } = await openShell();
+    const { page } = await openShell(browser);
     const frame = page.frameLocator('.preview iframe');
 
     await setCode(
@@ -187,7 +102,7 @@ describe('the run and its console (P01 to P05, AC-11 to AC-13)', () => {
   });
 
   it('names the line of a thrown error, and hears no message of another run (AC-15)', async () => {
-    const { page } = await openShell();
+    const { page } = await openShell(browser);
 
     await setCode(
       page,
@@ -210,7 +125,7 @@ describe('the run and its console (P01 to P05, AC-11 to AC-13)', () => {
   });
 
   it('says that the runtime is missing, once, and shows no module error (AC-17)', async () => {
-    const { page } = await openShell();
+    const { page } = await openShell(browser);
     await page.route('**/runtime/*/index.js', (route) =>
       route.fulfill({ status: 404, headers: { 'access-control-allow-origin': '*' } }),
     );
@@ -228,7 +143,7 @@ describe('the run and its console (P01 to P05, AC-11 to AC-13)', () => {
   });
 
   it('gives the browser error for storage and keeps the memory of a demo (AC-18)', async () => {
-    const { page } = await openShell();
+    const { page } = await openShell(browser);
 
     await setCode(
       page,
@@ -246,7 +161,7 @@ describe('the run and its console (P01 to P05, AC-11 to AC-13)', () => {
 
 describe('Reset (P09, AC-16)', () => {
   it('removes the frame and the console at once and keeps the code', async () => {
-    const { page } = await openShell();
+    const { page } = await openShell(browser);
 
     await setCode(page, "console.log('hello');");
     await press(page);
@@ -264,7 +179,7 @@ describe('Reset (P09, AC-16)', () => {
   it.runIf(inject('engine') === 'chromium')(
     'ends an endless loop of the frame and lets the editor take typing within 5 s (AC-16)',
     async () => {
-      const { page } = await openShell();
+      const { page } = await openShell(browser);
 
       await setCode(page, 'while (true) {}');
       await press(page);
@@ -285,7 +200,7 @@ describe('Reset (P09, AC-16)', () => {
 
 describe('"Run as I type" (Q3)', () => {
   it('is off by default, does not run a half-typed loop, and runs after a pause once it is on and remembered', async () => {
-    const { page } = await openShell();
+    const { page } = await openShell(browser);
     const toggle = page.getByRole('switch', { name: 'Run as I type' });
 
     expect(await toggle.isChecked()).toBe(false);

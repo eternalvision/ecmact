@@ -1,7 +1,20 @@
 import type { Browser, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { inlineScriptHashes } from '@play/build/preview';
-import { launchEngine, openPage, otherOrigin, playOrigin } from '@play-tests/browser/shell';
+import {
+  consoleLines,
+  launchEngine,
+  openPage,
+  openShell,
+  otherOrigin,
+  playOrigin,
+  press,
+  setCode,
+  slow,
+} from '@play-tests/browser/shell';
+
+/** The key of the switch "Run as I type" in the `localStorage` of the shell (US1.3); `src/run.ts` needs Monaco and is not imported. */
+const runAsITypeKey = 'ecmact-play:run-as-i-type';
 
 let browser: Browser;
 
@@ -245,5 +258,95 @@ describe('the preview runs nothing for a stranger (AC-02)', () => {
 
     expect(await page.evaluate('received')).toEqual([]);
     await page.close();
+  });
+});
+
+describe('a run in the shell (AC-01, AC-04, AC-05)', () => {
+  it('blocks storage, the parent, the top window and cookies and leaves the shell storage alone (AC-01)', async () => {
+    const { page } = await openShell(browser);
+    await page.evaluate((key) => localStorage.setItem(key, '1'), runAsITypeKey);
+    const before = await page.evaluate(() => JSON.stringify({ ...localStorage }));
+    const address = page.url();
+
+    await setCode(
+      page,
+      [
+        "const report = (name: string, probe: () => unknown): void => { try { console.log(name + ': ' + String(probe())); } catch (error) { console.log(name + ' threw ' + (error as Error).name); } };",
+        "report('storage', () => localStorage.length);",
+        "report('parent', () => parent.document);",
+        "report('cookie', () => (document.cookie === '' ? 'empty' : 'readable'));",
+        "report('top', () => { top!.location.href = 'https://example.com'; return 'no throw'; });",
+      ].join('\n'),
+    );
+    await press(page);
+
+    await expect.poll(async () => (await consoleLines(page)).length, { timeout: slow }).toBe(4);
+    const lines = await consoleLines(page);
+    expect(lines[0]).toBe('storage threw SecurityError');
+    expect(lines[1]).toBe('parent threw SecurityError');
+    // a sandboxed document throws on a cookie, and WebKit reads it empty (2.2)
+    expect(lines[2]).toMatch(/^cookie(: empty| threw SecurityError)$/);
+    // the sandbox has no `allow-top-navigation`: the call may not throw, but the shell must not leave its address
+    await page.waitForTimeout(1500);
+    expect(page.url()).toBe(address);
+    expect(await page.evaluate(() => JSON.stringify({ ...localStorage }))).toBe(before);
+    await page.close();
+  });
+
+  it('shows the warning of a blocked dialog and opens nothing (AC-04)', async () => {
+    const { page } = await openShell(browser);
+    const dialogs: string[] = [];
+    page.on('dialog', (dialog) => {
+      dialogs.push(dialog.message());
+      void dialog.dismiss();
+    });
+
+    await setCode(page, "alert('x');\nwindow.open('https://example.com');");
+    await press(page);
+
+    await expect
+      .poll(() => consoleLines(page), { timeout: slow })
+      .toEqual([
+        '`alert` is not available in the playground',
+        '`open` is not available in the playground',
+      ]);
+    await page.waitForTimeout(500);
+    expect(dialogs).toEqual([]);
+    expect(page.context().pages()).toHaveLength(1);
+    await page.close();
+  });
+
+  it('shows markup of a message, of an error and of the address as text (AC-05)', async () => {
+    const { page } = await openShell(browser);
+    const dialogs: string[] = [];
+    page.on('dialog', (dialog) => {
+      dialogs.push(dialog.message());
+      void dialog.dismiss();
+    });
+
+    await setCode(
+      page,
+      "console.log('<img src=x onerror=alert(1)>');\nthrow new Error('<img src=x onerror=alert(1)>');",
+    );
+    await press(page);
+
+    await expect
+      .poll(() => consoleLines(page), { timeout: slow })
+      .toEqual(['<img src=x onerror=alert(1)>', 'Error: <img src=x onerror=alert(1)> (line 2)']);
+    expect(await page.locator('body img').count()).toBe(0);
+    await page.close();
+
+    const second = await openShell(
+      browser,
+      `/?lang=en&example=${encodeURIComponent('<img src=x onerror=alert(1)>')}`,
+    );
+    second.page.on('dialog', (dialog) => {
+      dialogs.push(dialog.message());
+      void dialog.dismiss();
+    });
+    await second.page.waitForTimeout(500);
+    expect(await second.page.locator('body img').count()).toBe(0);
+    expect(dialogs).toEqual([]);
+    await second.page.close();
   });
 });
