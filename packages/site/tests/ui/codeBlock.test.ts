@@ -1,6 +1,7 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { docsFor } from '@site/content/docs/index';
 import { apiTargets } from '@site/content/api';
+import { playLinks } from '@site/content/play';
 import { CodeBlock, highlighted } from '@site/ui/codeBlock';
 import { resetLocale, useLocale } from '@tests/helpers';
 
@@ -171,7 +172,29 @@ describe('the links of the code blocks of every guide (AC-05)', () => {
 });
 
 describe('CodeBlock play link', () => {
+  beforeEach(() => {
+    playLinks.enabled = true;
+  });
+
+  afterEach(() => {
+    playLinks.enabled = false;
+  });
+
   const source = "import { signal } from 'ecmact';\nsignal(1);";
+
+  it('shows no link while the links are off (D219)', () => {
+    playLinks.enabled = false;
+    expect(
+      CodeBlock({ code: source, language: 'ts', play: true }).querySelector('.code-play'),
+    ).toBeNull();
+  });
+
+  it('names the link by its block', async () => {
+    const block = CodeBlock({ code: source, language: 'ts', title: 'main.ts', play: true });
+    expect(block.querySelector('.code-play')?.getAttribute('aria-label')).toBe(
+      'Open in playground: main.ts',
+    );
+  });
 
   it('shows no link without the mark', () => {
     expect(CodeBlock({ code: source, language: 'ts' }).querySelector('.code-play')).toBeNull();

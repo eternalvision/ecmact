@@ -1,7 +1,7 @@
 import { tags } from 'ecmact';
 import { apiTargets } from '@site/content/api';
 import { text } from '@site/content/messages';
-import { codeLink } from '@site/content/play';
+import { codeLink, playLinks } from '@site/content/play';
 import { highlight, linkNames, type Language } from '@site/lib/highlight';
 import { currentLocale } from '@site/lib/i18n';
 import { withBase } from '@site/lib/paths';
@@ -61,11 +61,18 @@ export const highlighted = (code: string, language: Language, here?: string) =>
  * removed when there is none (PG16).
  *
  * @param code - The code.
+ * @param name - What the code is, so that the links of a page have different accessible names.
  * @returns The link.
  */
-const playLink = (code: string) => {
+const playLink = (code: string, name: string) => {
   const link = a(
-    { class: 'code-play', target: '_blank', rel: 'noopener', hidden: true },
+    {
+      class: 'code-play',
+      target: '_blank',
+      rel: 'noopener',
+      hidden: true,
+      'aria-label': `${text().code.play}: ${name}`,
+    },
     text().code.play,
   );
   void codeLink(code, currentLocale()).then((href) => {
@@ -91,7 +98,7 @@ export const CodeBlock = ({ code, language, title, note, here, play }: CodeBlock
       { class: 'code-bar' },
       span({ class: 'code-title' }, title ?? language),
       note === undefined ? undefined : span({ class: 'code-note' }, note),
-      play === true ? playLink(code) : undefined,
+      play === true && playLinks.enabled ? playLink(code, title ?? language) : undefined,
       copyButton(code, 'code-copy', title ?? language),
     ),
     highlighted(code, language, here),

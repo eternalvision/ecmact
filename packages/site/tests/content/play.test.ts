@@ -1,9 +1,11 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { renderBlocks } from '@site/ui/blocks';
+import { resetLocale, useLocale } from '@tests/helpers';
 import { decode } from '@play/share';
 import { docsFor } from '@site/content/docs/index';
-import { codeLink, exampleLink, playOrigin } from '@site/content/play';
+import { codeLink, exampleLink, playLinks, playOrigin } from '@site/content/play';
 import { code, p } from '@site/content/builders';
 import { messages } from '@site/content/messages';
 import type { DocPage } from '@site/content/types';
@@ -15,6 +17,10 @@ const page = (...blocks: DocPage['blocks']): DocPage => ({
   summary: '',
   group: 'Start',
   blocks,
+});
+
+afterEach(() => {
+  playLinks.enabled = false;
 });
 
 describe('links', () => {
@@ -38,11 +44,11 @@ describe('links', () => {
   });
 });
 
-describe('marked blocks of the guides (L05)', () => {
+describe('marked blocks of the guides (L05)', { timeout: 60_000 }, () => {
   it('are complete modules that import only from ecmact and have no type error', () => {
     expect(markedBlocks(docsFor('en')).length).toBeGreaterThan(0);
     expect(checkPlayable(docsFor('en'))).toEqual([]);
-  }, 60_000);
+  });
 
   it('are the same blocks in both languages, since the code is shared', () => {
     const codes = (locale: 'en' | 'ru') => markedBlocks(docsFor(locale)).map((block) => block.code);
@@ -62,6 +68,29 @@ describe('marked blocks of the guides (L05)', () => {
         code: found[0]!.code,
       });
     }
+  });
+
+  it('show their link on the rendered page of getting-started, decoding to the code (AC-30)', async () => {
+    playLinks.enabled = true;
+    for (const locale of ['en', 'ru'] as const) {
+      await useLocale(locale);
+      const guide = docsFor(locale).find((doc) => doc.slug === 'getting-started')!;
+      const { nodes } = renderBlocks(guide.blocks, '/docs/getting-started');
+      const marked = guide.blocks.filter((block) => block.type === 'code' && block.play === true);
+      document.body.replaceChildren(...nodes);
+      const links = [...document.body.querySelectorAll<HTMLAnchorElement>('.code-play')];
+      expect(links).toHaveLength(marked.length);
+      await vi.waitFor(() => expect(links.every((link) => !link.hidden)).toBe(true));
+      const url = new URL(links[0]!.href);
+      expect(url.searchParams.get('lang')).toBe(locale);
+      expect(await decode(url.hash.slice('#code='.length))).toEqual({
+        ok: true,
+        code: (marked[0] as { code: string }).code,
+      });
+    }
+    document.body.replaceChildren();
+    playLinks.enabled = false;
+    await resetLocale();
   });
 
   it('are not found among blocks without the mark', () => {
@@ -88,6 +117,23 @@ describe('marked blocks of the guides (L05)', () => {
     ]);
     expect(failures.every((line) => line.startsWith('fixture, block 1: '))).toBe(true);
     expect(failures.some((line) => line.includes('not assignable'))).toBe(true);
+  });
+
+  it('fail on a dynamic import, a reference directive, and an export that is only text', () => {
+    const failures = (source: string) =>
+      checkPlayable([page(code('ts', source, undefined, { play: true }))]);
+    expect(failures("void import('ecmact');")).toContain('fixture, block 1: not a module');
+    expect(
+      failures("import { signal } from 'ecmact';\nconst n = './app';\nvoid import(n);\nsignal(1);"),
+    ).toContain('fixture, block 1: import() of something that is not a plain string');
+    expect(failures('// export\nconst a = 1;\nvoid a;')).toContain(
+      'fixture, block 1: not a module',
+    );
+    expect(
+      failures('/// <reference types="node" />\nexport const pid = 1;').some((line) =>
+        line.includes('reference directive'),
+      ),
+    ).toBe(true);
   });
 
   it('fail when a block is not a module, and accept an export alone', () => {

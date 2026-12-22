@@ -60,6 +60,24 @@ export const markedBlocks = (pages: DocPage[]): Marked[] =>
   );
 
 /**
+ * Tells whether a file is a module by its statements: an import or an export, not a word in a comment or a string.
+ *
+ * @param source - The parsed file.
+ * @returns `true` when the file imports or exports.
+ */
+const isModule = (source: ts.SourceFile): boolean =>
+  source.statements.some(
+    (statement) =>
+      ts.isImportDeclaration(statement) ||
+      ts.isExportDeclaration(statement) ||
+      ts.isExportAssignment(statement) ||
+      (ts.canHaveModifiers(statement) &&
+        ts
+          .getModifiers(statement)
+          ?.some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword) === true),
+  );
+
+/**
  * Checks every block marked `play` (L05, D178): a complete module, with imports only from `ecmact`, that the
  * TypeScript of the repository finds no error in, against `src/index.ts` of the library and the options of the starter.
  *
@@ -84,12 +102,28 @@ export const checkPlayable = (pages: DocPage[]): string[] => {
   return marked.flatMap(({ name, file, code }) => {
     const found: string[] = [];
     const info = ts.preProcessFile(code, true, true);
-    if (!info.importedFiles.length && !/^\s*export\s/m.test(code))
-      found.push(`${name}: not a module`);
+    const source = program.getSourceFile(file)!;
+    if (!isModule(source)) found.push(`${name}: not a module`);
     for (const imported of info.importedFiles)
       if (imported.fileName !== 'ecmact')
         found.push(`${name}: imports "${imported.fileName}", only "ecmact" is allowed`);
-    const source = program.getSourceFile(file)!;
+    if (info.ambientExternalModules?.length) found.push(`${name}: declares a module`);
+    for (const reference of [
+      ...info.referencedFiles,
+      ...info.typeReferenceDirectives,
+      ...info.libReferenceDirectives,
+    ])
+      found.push(`${name}: has a reference directive for "${reference.fileName}"`);
+    const dynamic = (node: ts.Node): void => {
+      if (
+        ts.isCallExpression(node) &&
+        node.expression.kind === ts.SyntaxKind.ImportKeyword &&
+        !(node.arguments[0] && ts.isStringLiteralLike(node.arguments[0]))
+      )
+        found.push(`${name}: import() of something that is not a plain string`);
+      ts.forEachChild(node, dynamic);
+    };
+    dynamic(source);
     for (const diagnostic of [
       ...program.getSyntacticDiagnostics(source),
       ...program.getSemanticDiagnostics(source),

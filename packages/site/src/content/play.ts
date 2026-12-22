@@ -5,6 +5,12 @@ import type { Locale } from '@site/lib/i18n';
 export const playOrigin = 'https://play.ecmact.dev';
 
 /**
+ * Whether the pages show the links to the playground. Off until US4.2 deploys it: the site is published on every
+ * push to `main`, and `play.ecmact.dev` answers nothing before then (D219). US4.2 turns it on.
+ */
+export const playLinks = { enabled: false };
+
+/**
  * Makes the link that opens an example of the playground (L02).
  *
  * @param id - The id of the example, as in `?example=`.
