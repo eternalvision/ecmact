@@ -57,7 +57,9 @@ describe('demos', () => {
   it('are the twelve of the concept sheet, and no source of an old demo remains', () => {
     expect(demos.map((demo) => demo.id)).toEqual(ids);
     expect(Object.keys(raw).sort()).toEqual(
-      [...ids, 'estimate', 'index'].map((name) => `/src/demos/${name}.ts`).sort(),
+      [...ids, 'estimate', 'estimateSource', 'clean', 'titles', 'playable', 'index']
+        .map((name) => `/src/demos/${name}.ts`)
+        .sort(),
     );
   });
 
