@@ -1,0 +1,157 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --fg: #1b1b1f;
+  --line: #d4d4d8;
+  --muted: #55555c;
+  --warn: #fff3cd;
+  font-family: system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1e1e1e;
+    --fg: #e6e6e6;
+    --line: #3a3a3d;
+    --muted: #a0a0a8;
+    --warn: #4a3b0a;
+  }
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+.bar h1 {
+  margin: 0;
+  font-size: 1rem;
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  flex-wrap: wrap;
+}
+.tools .build {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.tools [data-slot]:empty {
+  display: none;
+}
+.menu {
+  display: none;
+}
+.bars .message {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0.75rem;
+  background: var(--warn);
+}
+.tabs {
+  display: none;
+}
+.panes {
+  display: grid;
+  grid-template-columns: var(--split, 50%) 6px minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.split {
+  background: var(--line);
+  cursor: col-resize;
+  touch-action: none;
+}
+.split:hover,
+.split:focus-visible {
+  background: var(--muted);
+}
+.editor {
+  flex: 1;
+  min-height: 0;
+}
+.status {
+  padding: 0.2rem 0.75rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.preview {
+  flex: 3;
+  min-height: 0;
+}
+.preview iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.empty {
+  margin: 0;
+  padding: 1rem;
+  color: var(--muted);
+}
+.console {
+  flex: 2;
+  min-height: 0;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 720px) {
+  .menu {
+    display: block;
+  }
+  .tools {
+    display: none;
+    flex-basis: 100%;
+  }
+  .tools[data-open='true'] {
+    display: flex;
+  }
+  .bar {
+    flex-wrap: wrap;
+  }
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid var(--line);
+  }
+  .tabs button {
+    flex: 1;
+    padding: 0.5rem;
+  }
+  .tabs [aria-selected='true'] {
+    font-weight: 600;
+  }
+  .panes {
+    display: block;
+  }
+  .pane {
+    height: 100%;
+  }
+  .pane[data-active='false'] {
+    display: none;
+  }
+  .split {
+    display: none;
+  }
+}

@@ -30,7 +30,13 @@ const browserOnly = [
 
 /** The workspace with its own browser project and closed list (D180), and that list (PG5). */
 const playgroundDir = join(repository, 'packages', 'playground');
-const playgroundBrowser = ['isolation.test.ts', 'server.ts', 'setup.ts', 'shell.ts'];
+const playgroundBrowser = [
+  'editor.test.ts',
+  'isolation.test.ts',
+  'server.ts',
+  'setup.ts',
+  'shell.ts',
+];
 
 /**
  * Lists all files below a directory, recursively.
