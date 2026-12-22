@@ -280,6 +280,22 @@ describe('the message bars', () => {
     expect(reload).toHaveBeenCalledOnce();
   });
 
+  it('shows the bar of a missing runtime as an alert with a reload button (P11)', () => {
+    const shell = mountShell(env);
+
+    shell.showBar('runtime');
+    shell.showBar('runtime');
+
+    const bars = document.querySelectorAll('.message');
+    expect(bars).toHaveLength(1);
+    expect(bars[0]?.getAttribute('role')).toBe('alert');
+    expect(bars[0]?.textContent).toContain(
+      'The playground was updated or is offline. Reload to run.',
+    );
+    expect(bars[0]?.querySelector('button')?.textContent).toBe('Reload');
+    expect(document.querySelector('.status')?.textContent).not.toBe('Errors are not checked');
+  });
+
   it('says that errors are not checked once the worker is down', () => {
     const shell = mountShell(env);
     shell.setErrors(0);
