@@ -1,0 +1,86 @@
+[
+  {
+    "engine": "firefox",
+    "theme": "dark",
+    "dpr": 1,
+    "blocks": 2,
+    "bg": "rgb(21, 17, 13)",
+    "bgImage": "none",
+    "comment": "rgb(140, 128, 114)",
+    "punctuation": "rgb(140, 128, 114)",
+    "counts": {
+      "comment": 5,
+      "punctuation": 113
+    },
+    "spread": {
+      "min": 51,
+      "max": 51,
+      "std": 0
+    },
+    "commentRatio": 4.871501004816835,
+    "punctuationRatio": 4.871501004816835
+  },
+  {
+    "engine": "firefox",
+    "theme": "dark",
+    "dpr": 2,
+    "blocks": 2,
+    "bg": "rgb(21, 17, 13)",
+    "bgImage": "none",
+    "comment": "rgb(140, 128, 114)",
+    "punctuation": "rgb(140, 128, 114)",
+    "counts": {
+      "comment": 5,
+      "punctuation": 113
+    },
+    "spread": {
+      "min": 51,
+      "max": 51,
+      "std": 0
+    },
+    "commentRatio": 4.871501004816835,
+    "punctuationRatio": 4.871501004816835
+  },
+  {
+    "engine": "firefox",
+    "theme": "light",
+    "dpr": 1,
+    "blocks": 2,
+    "bg": "rgb(21, 17, 13)",
+    "bgImage": "none",
+    "comment": "rgb(140, 128, 114)",
+    "punctuation": "rgb(140, 128, 114)",
+    "counts": {
+      "comment": 5,
+      "punctuation": 113
+    },
+    "spread": {
+      "min": 51,
+      "max": 51,
+      "std": 0
+    },
+    "commentRatio": 4.871501004816835,
+    "punctuationRatio": 4.871501004816835
+  },
+  {
+    "engine": "firefox",
+    "theme": "light",
+    "dpr": 2,
+    "blocks": 2,
+    "bg": "rgb(21, 17, 13)",
+    "bgImage": "none",
+    "comment": "rgb(140, 128, 114)",
+    "punctuation": "rgb(140, 128, 114)",
+    "counts": {
+      "comment": 5,
+      "punctuation": 113
+    },
+    "spread": {
+      "min": 51,
+      "max": 51,
+      "std": 0
+    },
+    "commentRatio": 4.871501004816835,
+    "punctuationRatio": 4.871501004816835
+  }
+]
