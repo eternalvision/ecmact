@@ -1083,4 +1083,4 @@ Owner, 2026-12-22 ("Совсем 1:1"; #253 reopened). The look departures of D2
 - **The zone of `slot-picker`.** The short name is the one of today, because a day label carries no date: a slot past a change of the clocks may be named by the other name. The event holds the full name.
 - **`otp-input`.** The cells are 46 px high; the resend line has the board's line height.
 - **`clip.mjs`.** Real cuts fixed by room around the box (question of the poll, long price of `local-price`, waitlist heading) or by no side padding (days of `slot-picker` in WebKit). The check was wrong twice and now draws a turned box flat (the turned edge of the stamp was smoothed differently) and counts a difference only if a second drawing has it too (the countdown of `otp-input` ticked between two pictures). It also missed a cut of one CSS pixel, which at one device pixel to one is a pixel or two, under its noise limit: it now draws at two. `CLIP_SHOTS=<folder>` keeps the pictures.
-||||||| 3c0f18a
+  ||||||| 3c0f18a

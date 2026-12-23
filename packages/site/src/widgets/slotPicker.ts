@@ -253,7 +253,8 @@ export const defineSlotPicker = () =>
           if (at !== shown) {
             // another day keeps the clock time, as the board does; a day without it starts at its first time.
             const list = slots.peek();
-            const kept = list[at]?.times.indexOf(list[shown]?.times[pick] as string) ?? -1;
+            const before = (list[shown] as Slot).times[pick] as string;
+            const kept = (list[at] as Slot).times.indexOf(before);
             const next = Math.max(kept, 0);
             shown = at;
             if (pick !== next) {
