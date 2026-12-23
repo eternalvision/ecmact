@@ -56,8 +56,11 @@ export const collectText = () => {
           // a text that its own box shortens (an ellipsis, a clamp) shows only inside that box (US2.4).
           const left = cs.overflowX === 'visible' ? q.left : Math.max(q.left, r.left);
           const right = cs.overflowX === 'visible' ? q.right : Math.min(q.right, r.right);
-          if (right > left)
-            lines.push([left + window.scrollX, q.top + window.scrollY, right - left, q.height]);
+          // a clamp hides the lines below its box too: they are not drawn, so they are not scored (D226).
+          const top = cs.overflowY === 'visible' ? q.top : Math.max(q.top, r.top);
+          const bottom = cs.overflowY === 'visible' ? q.bottom : Math.min(q.bottom, r.bottom);
+          if (right > left && bottom > top)
+            lines.push([left + window.scrollX, top + window.scrollY, right - left, bottom - top]);
         }
       }
       const fill = rgba(cs.webkitTextFillColor || cs.color);
@@ -215,6 +218,8 @@ export const findOverlaps = () => {
         const parts = [
           ...inner.querySelectorAll('.label, .caption'),
           ...inner.querySelectorAll('.body > *'),
+          // a child with `display: contents` has no box: its own children are compared (D226).
+          ...inner.querySelectorAll('.body > .slot > *'),
         ]
           .map((part) => [part, drawn(part)])
           .filter(([, rect]) => rect);

@@ -43,6 +43,7 @@ afterEach(() => {
 
 const retry = (root: ShadowRoot) => root.querySelector<HTMLButtonElement>('.again .c-btn');
 const label = (root: ShadowRoot) => root.querySelector('.label')?.textContent;
+const footer = (root: ShadowRoot) => root.querySelector('.caption')?.textContent;
 const cells = (root: ShadowRoot) => [...root.querySelectorAll('.cell')];
 const chartName = (root: ShadowRoot) => root.querySelector('.grid')?.getAttribute('aria-label');
 
@@ -120,11 +121,11 @@ describe('reading the answers (AC-02, N05)', () => {
     expect(sample).toEqual(samplePulse());
     expect(sample.weeks).toHaveLength(14);
     sample.weeks.forEach((week) => expect(week).toHaveLength(7));
-    expect(sample.stars).toBe(1284);
+    expect(sample.stars).toBe(842);
   });
 
-  it('gives each day a level from 0 to 4 against the busiest day, and a commit is at least 1', () => {
-    expect(levels([[0, 1, 50, 100, 25, 75, 0]])).toEqual([0, 1, 2, 4, 1, 3, 0]);
+  it('gives each day a level from 0 to 3 against the busiest day, and a commit is at least 1', () => {
+    expect(levels([[0, 1, 50, 100, 25, 75, 0]])).toEqual([0, 1, 2, 3, 1, 3, 0]);
     expect(levels([[0, 0, 0, 0, 0, 0, 0]])).toEqual([0, 0, 0, 0, 0, 0, 0]);
   });
 });
@@ -135,10 +136,11 @@ describe('the sample (AC-02, N04)', () => {
     const { root, text } = await mountWidget('repo-pulse');
     NearObserver.say(true);
     await settle();
-    expect(label(root)).toBe('OWNER/REPO · Sample data');
-    expect(text()).toContain('1,284');
+    expect(label(root)).toBe('REPO-PULSE');
+    expect(footer(root)).toBe('OWNER/REPO · SAMPLE');
+    expect(text()).toContain('★ 842');
     expect(cells(root)).toHaveLength(98);
-    expect(text()).toContain('14 WEEKS');
+    expect(root.querySelector('.weeks')?.textContent).toBe('14 WEEKS');
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -149,18 +151,18 @@ describe('the sample (AC-02, N04)', () => {
       const { root } = await mountWidget('repo-pulse', { repo });
       NearObserver.say(true);
       await settle();
-      expect(label(root)).toContain('· Sample data');
+      expect(footer(root)).toBe('OWNER/REPO · SAMPLE');
       expect(fetchMock).not.toHaveBeenCalled();
     },
   );
 
-  it('keeps the sample under the label of the sample while it waits for a repository', async () => {
+  it('keeps the sample under the footer of the sample while it waits for a repository', async () => {
     answerOnce(hang);
     const { root } = await mountWidget('repo-pulse', { repo: 'eternalvision/ecmact' });
-    expect(label(root)).toBe('OWNER/REPO · Sample data');
+    expect(footer(root)).toBe('OWNER/REPO · SAMPLE');
     NearObserver.say(true);
     await settle();
-    expect(label(root)).toBe('OWNER/REPO · Sample data');
+    expect(footer(root)).toBe('OWNER/REPO · SAMPLE');
   });
 
   it('names what the chart shows, with the commits in all', async () => {
@@ -171,7 +173,7 @@ describe('the sample (AC-02, N04)', () => {
 });
 
 describe('the live answer (AC-02, AC-05)', () => {
-  it('replaces the sample with a whole answer and shows the repository in the label', async () => {
+  it('replaces the sample with a whole answer and shows the repository in the footer', async () => {
     const fetchMock = answerOnce({ stargazers_count: 123456 }, weeks(52, 2));
     const { root, text } = await mountWidget('repo-pulse', { repo: 'eternalvision/ecmact' });
     NearObserver.say(true);
@@ -183,11 +185,12 @@ describe('the live answer (AC-02, AC-05)', () => {
     expect(String(fetchMock.mock.calls[1]![0])).toBe(
       `${origins.github}/repos/eternalvision/ecmact/stats/commit_activity`,
     );
-    expect(label(root)).toBe('eternalvision/ecmact');
-    expect(text()).toContain('123,456★');
+    expect(label(root)).toBe('REPO-PULSE');
+    expect(footer(root)).toBe('eternalvision/ecmact');
+    expect(text()).toContain('★ 123,456');
     expect(root.querySelector('.stars')?.getAttribute('title')).toBe('123,456 stars');
     expect(chartName(root)).toBe('Commits a day over 14 WEEKS, 196 commits in all');
-    expect(cells(root).every((cell) => cell.classList.contains('l4'))).toBe(true);
+    expect(cells(root).every((cell) => cell.classList.contains('l3'))).toBe(true);
     expect(root.querySelector('[role="status"]')?.textContent).toBe('');
   });
 
@@ -231,34 +234,40 @@ describe('the live answer (AC-02, AC-05)', () => {
     const { root } = await mountWidget('repo-pulse', { repo: 'a/b' });
     NearObserver.say(true);
     await settle();
-    expect(root.querySelector('.stars')?.className).toBe('stars clamp long');
+    expect(root.querySelector('.stars')?.className).toBe('stars long');
     expect(root.querySelector('.stars')?.getAttribute('title')).toBe('999,999,999 stars');
   });
 
-  it('sizes the count by its length: 54 pixels up to five characters, then smaller', async () => {
-    answerOnce({ stargazers_count: 12345 }, weeks(14));
+  it('sizes the count by its length: 40 pixels up to five characters, then smaller', async () => {
+    answerOnce({ stargazers_count: 1284 }, weeks(14));
     const { root } = await mountWidget('repo-pulse', { repo: 'a/b' });
-    expect(root.querySelector('.stars')?.className).toBe('stars clamp mid');
+    expect(root.querySelector('.stars')?.className).toBe('stars');
     NearObserver.say(true);
     await settle();
-    expect(root.querySelector('.stars')?.className).toBe('stars clamp mid');
+    expect(root.querySelector('.stars')?.className).toBe('stars mid');
+    document.body.replaceChildren();
+    answerOnce({ stargazers_count: 12345 }, weeks(14));
+    const large = await mountWidget('repo-pulse', { repo: 'a/b' });
+    NearObserver.say(true);
+    await settle();
+    expect(large.root.querySelector('.stars')?.className).toBe('stars long');
     document.body.replaceChildren();
     answerOnce({ stargazers_count: 12 }, weeks(14));
     const small = await mountWidget('repo-pulse', { repo: 'a/b' });
     NearObserver.say(true);
     await settle();
-    expect(small.root.querySelector('.stars')?.className).toBe('stars clamp');
+    expect(small.root.querySelector('.stars')?.className).toBe('stars');
   });
 
-  it('shows the full name of a repository of 39 and 100 characters in the label, shortened by the card', async () => {
+  it('shows the full name of a repository of 39 and 100 characters in the footer, shortened by the card', async () => {
     const name = `${'a'.repeat(39)}/${'b'.repeat(100)}`;
     answerOnce({ stargazers_count: 1 }, weeks(14));
     const { root } = await mountWidget('repo-pulse', { repo: name });
     NearObserver.say(true);
     await settle();
-    expect(label(root)).toBe(name);
-    expect(root.querySelector('.label')?.getAttribute('title')).toBe(name);
-    expect(root.querySelector('.label')?.classList.contains('clamp')).toBe(true);
+    expect(footer(root)).toBe(name);
+    expect(root.querySelector('.caption .clamp')?.getAttribute('title')).toBe(name);
+    expect(root.querySelector('.caption .clamp')?.textContent).toBe(name);
   });
 
   it('follows a change of repo with a new request and goes back to the sample', async () => {
@@ -271,18 +280,18 @@ describe('the live answer (AC-02, AC-05)', () => {
     const { element, root } = await mountWidget('repo-pulse', { repo: 'a/b' });
     NearObserver.say(true);
     await settle();
-    expect(label(root)).toBe('a/b');
+    expect(footer(root)).toBe('a/b');
     NearObserver.say(false);
     element.setAttribute('repo', 'c/d');
     await settle();
-    expect(label(root)).toContain('· Sample data');
+    expect(footer(root)).toBe('OWNER/REPO · SAMPLE');
     NearObserver.say(true);
     await settle();
     expect(String(fetchMock.mock.calls[2]![0])).toBe(`${origins.github}/repos/c/d`);
-    expect(label(root)).toBe('c/d');
+    expect(footer(root)).toBe('c/d');
     element.setAttribute('repo', 'nonsense');
     await settle();
-    expect(label(root)).toContain('· Sample data');
+    expect(footer(root)).toBe('OWNER/REPO · SAMPLE');
   });
 
   it('writes the words the host page sets, and the shared words of the language of the page', async () => {
@@ -292,10 +301,12 @@ describe('the live answer (AC-02, AC-05)', () => {
       repo: 'a/b',
       'top-label': 'РЕПО',
       'weeks-text': '{n} НЕДЕЛЬ',
+      'sample-footer': 'ВЛАДЕЛЕЦ/РЕПО · ПРИМЕР',
     });
     NearObserver.say(true);
     await settle();
-    expect(label(root)).toBe('РЕПО · Пример данных');
+    expect(label(root)).toBe('РЕПО');
+    expect(root.querySelector('.weeks')?.textContent).toBe('14 НЕДЕЛЬ');
     expect(text()).toContain('Живые данные недоступны');
     expect(retry(root)!.textContent).toBe('Повторить');
     element.setAttribute('unavailable-text', 'нет связи');
@@ -321,10 +332,9 @@ describe('failures (AC-06, N06)', () => {
       const { root, text } = await mountWidget('repo-pulse', { repo: 'a/b' });
       NearObserver.say(true);
       await settle();
-      expect(label(root)).toContain('· Sample data');
-      expect(text()).toContain('Live data is unavailable');
+      expect(footer(root)).toBe('OWNER/REPO · SAMPLE · Live data is unavailable');
       expect(root.querySelector('[role="status"]')?.textContent).toBe('Live data is unavailable');
-      expect(text()).toContain('1,284');
+      expect(text()).toContain('★ 842');
       expect(retry(root)!.textContent).toBe('Try again');
       vi.advanceTimersByTime(60_000);
       await settle();
@@ -344,9 +354,9 @@ describe('failures (AC-06, N06)', () => {
       const { root, text } = await mountWidget('repo-pulse', { repo: 'a/b' });
       NearObserver.say(true);
       await settle();
-      expect(label(root)).toContain('· Sample data');
-      expect(text()).toContain('1,284');
-      expect(text()).not.toContain('7★');
+      expect(footer(root)).toBe('OWNER/REPO · SAMPLE · Live data is unavailable');
+      expect(text()).toContain('★ 842');
+      expect(text()).not.toContain('★ 7');
       expect(text()).toContain('Live data is unavailable');
     },
   );
@@ -359,8 +369,8 @@ describe('failures (AC-06, N06)', () => {
     retry(root)!.click();
     await settle();
     expect(fetchMock).toHaveBeenCalledTimes(3);
-    expect(label(root)).toBe('a/b');
-    expect(text()).toContain('7★');
+    expect(footer(root)).toBe('a/b');
+    expect(text()).toContain('★ 7');
     expect(retry(root)).toBeNull();
   });
 
@@ -386,7 +396,7 @@ describe('failures (AC-06, N06)', () => {
     element.setAttribute('repo', ' a/b ');
     await settle();
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(text()).toContain('7★');
+    expect(text()).toContain('★ 7');
   });
 
   it('keeps the sample when the policy of the page refuses the request, and when it takes too long', async () => {

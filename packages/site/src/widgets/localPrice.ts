@@ -2,22 +2,30 @@ import { computed, defineWidget, effect, signal, tags, untracked } from 'ecmact'
 import { card, cardCss } from '@site/widgets/card';
 import { action, controlsCss } from '@site/widgets/controls';
 import { sharedWordAttributes, sharedWords } from '@site/widgets/hostData';
-import { fontFamily, money, readNumber, useFonts, widgetCss } from '@site/widgets/kit';
+import {
+  currencySign,
+  fontFamily,
+  money,
+  plain,
+  readNumber,
+  useFonts,
+  widgetCss,
+} from '@site/widgets/kit';
 import { createFeed, origins, requestJson, type Feed } from '@site/widgets/net';
 import { say, wordAttributes } from '@site/widgets/words';
 
-const { div, p } = tags;
+const { div, span } = tags;
 
 /** The default words of the widget, by the name of the attribute (S08, PL8). Each is the default of its row. */
 const wordDefaults = {
   'top-label': 'local-price',
-  'local-text': '≈ {price} where you are',
+  'local-text': '≈ {amount} {symbol} where you are',
   note: 'rate of the day, cached',
   'rate-name': 'Rate of {date}: 1 {from} is {rate} {to}',
 };
 
 /** The price of the template, used when `amount` is absent or is not a number from 0 up. */
-const templateAmount = 24;
+const templateAmount = 49;
 
 /** The currency of the price when `currency` is absent or is not one that the service offers. */
 const templateCurrency = 'EUR';
@@ -227,15 +235,28 @@ const digitsFor = (wanted: number, currency: string) =>
 const face = `var(--w-font, '${fontFamily('bricolage-grotesque')}', 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif)`;
 
 const css = `
-  .card { border-radius: var(--w-radius, 28px); background: var(--w-bg, #C73E28); color: var(--w-fg, #FFF4EC); box-shadow: var(--w-shadow, 0 18px 40px -16px #5a1a0e99, 0 2px 6px #5a1a0e40); font-family: ${face}; }
-  .label { font-weight: 600; letter-spacing: 0.04em; opacity: 1; }
-  .body { align-items: flex-start; }
-  .price { max-width: 100%; font-family: var(--w-display, ${face}); font-size: 80px; font-weight: 800; line-height: 0.95; letter-spacing: -0.02em; overflow-wrap: anywhere; }
-  .price.mid { font-size: 54px; }
-  .price.long { font-size: 34px; }
-  .note { margin-top: 10px; font-size: 13px; opacity: 1; }
-  .caption { font-size: 15px; font-weight: 600; }
-  .again { margin-top: 10px; align-self: flex-start; max-width: 100%; }
+  .card { gap: 8px; padding: 26px; border-radius: var(--w-radius, 48px); background: var(--w-bg, #DCD6FF); color: var(--w-fg, #1B1442); box-shadow: var(--w-shadow, 0 34px 60px -24px #3a2a1a66, 0 10px 20px -10px #0000002e); font-family: ${face}; }
+  .label { font-size: 15px; font-weight: 500; line-height: normal; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .body { display: contents; }
+  .coins { display: flex; flex: none; align-items: center; }
+  .coins { --coin: 92px; }
+  .coins.small { --coin: 56px; }
+  .coin { box-sizing: border-box; display: grid; flex: none; place-items: center; width: var(--coin); height: var(--coin); border-radius: 50%; font-weight: 800; line-height: 1; white-space: nowrap; }
+  .coin.s1 { font-size: calc(var(--coin) * 0.413); }
+  .coin.s2 { font-size: calc(var(--coin) * 0.326); }
+  .coin.s3 { font-size: calc(var(--coin) * 0.239); }
+  .coin.s4 { font-size: calc(var(--coin) * 0.196); }
+  .coin.lead { background: var(--w-fg, #1B1442); color: var(--w-bg, #DCD6FF); }
+  .coins.duo .coin.lead.s2, .coins.duo .coin.lead.s3, .coins.duo .coin.lead.s4 { padding-inline-end: calc(var(--coin) * 0.35); }
+  .coin.tail { margin-inline-start: calc(var(--coin) * -0.283); background: var(--w-accent, #FF8A5C); color: var(--w-fg, #1B1442); box-shadow: -6px 0 0 var(--w-bg, #DCD6FF); }
+  .block { flex: none; min-width: 0; }
+  .price { max-width: 100%; font-family: var(--w-display, ${face}); font-size: 60px; font-weight: 800; line-height: 0.9; letter-spacing: -0.05em; overflow-wrap: anywhere; }
+  .price.mid { font-size: 40px; }
+  .price.long { font-size: 26px; }
+  .local { margin: 8px 0 0; font-size: 17px; font-weight: 500; line-height: 1.25; }
+  .caption { flex: none; margin: 0; font-size: 14px; font-weight: 400; line-height: normal; opacity: 1; }
+  .slot { display: contents; }
+  .again { align-self: flex-start; max-width: 100%; }
   .again .c-btn { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; max-width: 100%; text-align: center; padding-block: 10px; line-height: 1.2; }
   .c-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
 `;
@@ -248,12 +269,13 @@ const css = `
  * region, an unknown region, the same currency as the price or a currency that the service does not offer, the line is
  * not shown and nothing is asked. The widget asks the service with no key, no credentials, no referrer and no
  * redirect, only when it is near the window and the tab is visible, once, and again only on the retry after a failure.
- * A failure leaves the price with one line and a retry.
- * Attributes: `amount` (default 24), `currency` (default EUR), `to` (empty: from the language of the browser), the
+ * A failure leaves the price with one line and a retry. It matches the board (D226): two coins with the signs of the
+ * two currencies, the price, the converted line and the note.
+ * Attributes: `amount` (default 49), `currency` (default EUR), `to` (empty: from the language of the browser), the
  * words of the table of defaults (`top-label`, `local-text`, `note`, `rate-name`) and the two shared words
  * `unavailable-text` and `retry-label`.
  * Event: `convert`, with `{ from, to, amount, result, rate, date }`.
- * Custom properties: `--w-bg`, `--w-fg`, `--w-font`, `--w-display`, `--w-radius`, `--w-shadow`.
+ * Custom properties: `--w-bg`, `--w-fg`, `--w-accent`, `--w-font`, `--w-display`, `--w-radius`, `--w-shadow`.
  *
  * @returns The registered element class.
  */
@@ -308,12 +330,25 @@ export const defineLocalPrice = () =>
         ),
       );
       const result = computed(() => (rate.value ? amount.value * rate.value.rate : undefined));
+      /**
+       * The sign of the second currency; two currencies that share a narrow sign ($ and $) are told apart by its code (D226).
+       *
+       * @param to - The second currency.
+       * @returns The sign, or the code.
+       */
+      const targetSign = (to: string) => {
+        const sign = currencySign(to);
+        return sign === currencySign(from.value) ? to : sign;
+      };
       const local = computed(() => {
         const value = result.value;
         const to = target.value;
         if (value === undefined || to === undefined || !Number.isFinite(value)) return '';
+        const digits = digitsFor(value >= 100 ? 0 : 2, to);
         return say(props.localText, {
-          price: money(value, to, digitsFor(value >= 100 ? 0 : 2, to)),
+          amount: plain(value, digits),
+          price: money(value, to, digits),
+          symbol: targetSign(to),
         });
       });
       const rateName = computed(() => {
@@ -370,23 +405,55 @@ export const defineLocalPrice = () =>
         return `price clamp${size}`;
       });
       const bigPrice = div({ class: priceClass, title: price }, price);
+      /**
+       * Makes a coin: the sign of a currency, smaller as the sign is longer so that three letters fit.
+       *
+       * @param code - The currency.
+       * @param tail - Whether it is the coin of the line, which lies beside the coin of the price.
+       * @returns The coin.
+       */
+      const coin = (code: string, tail: boolean) => {
+        const sign = tail ? targetSign(code) : currencySign(code);
+        const size = Math.min(4, sign.length);
+        return span(
+          { class: tail ? `coin tail s${size}` : `coin lead s${size}`, 'aria-hidden': 'true' },
+          sign,
+        );
+      };
       return card(
         () => props.topLabel,
         [
-          bigPrice,
-          div({ class: 'line' }, () =>
-            caption.value === ''
-              ? null
-              : p({ class: 'caption clamp', title: caption.value }, caption.value),
+          div(
+            {
+              class: computed(() => {
+                const pair = target.value === undefined ? '' : ' duo';
+                return unavailable.value ? `coins${pair} small` : `coins${pair}`;
+              }),
+              'aria-hidden': 'true',
+            },
+            [
+              () => coin(from.value, false),
+              () => (target.value === undefined ? null : coin(target.value, true)),
+            ],
           ),
-          div({ class: 'note', 'aria-hidden': 'true' }, () =>
-            local.value === '' || !rate.value ? '' : `${props.note} · ${dayText(rate.value.date)}`,
-          ),
+          div({ class: 'block' }, [
+            bigPrice,
+            () =>
+              caption.value === ''
+                ? null
+                : div({ class: 'local clamp', title: caption.value }, caption.value),
+          ]),
           div({ class: 'slot' }, () =>
             unavailable.value ? div({ class: 'again' }, retryButton()) : null,
           ),
           div({ class: 'c-vh', role: 'status' }, () =>
             unavailable.value ? words.value.unavailable : rateName.value,
+          ),
+          // the note is not the caption of the shell: it shows only with the converted line, since without a rate nothing is "of the day".
+          div({ class: 'slot' }, () =>
+            unavailable.value || local.value === ''
+              ? null
+              : div({ class: 'caption clamp', title: props.note }, props.note),
           ),
         ],
       );

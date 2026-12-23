@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   announcer,
+  currencySign,
   fontAddress,
   fontFamily,
   fontPrefix,
@@ -55,6 +56,19 @@ describe('money', () => {
   it('shows the decimals that are asked for', () => {
     expect(money(1.84, 'USD', 2)).toBe('$1.84');
     expect(money(184, 'USD', 2)).toBe('$184.00');
+  });
+});
+
+describe('currencySign', () => {
+  it('gives the short sign of a currency, and the code where there is none', () => {
+    expect(currencySign('EUR')).toBe('€');
+    expect(currencySign('CZK')).toBe('Kč');
+    expect(currencySign('USD')).toBe('$');
+    expect(currencySign('CHF')).toBe('CHF');
+  });
+
+  it('gives the code back for a code the browser rejects', () => {
+    expect(currencySign('nope')).toBe('nope');
   });
 });
 

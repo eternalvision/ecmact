@@ -1,5 +1,5 @@
 import { computed, defineWidget, effect, signal, tags, untracked } from 'ecmact';
-import { brutalCss, brutalFace, brutalLoud, useBrutal } from '@site/widgets/brutal';
+import { brutalCss, brutalFace, brutalLoud, brutalMono, useBrutal } from '@site/widgets/brutal';
 import { card, cardCss } from '@site/widgets/card';
 import { action, controlsCss } from '@site/widgets/controls';
 import { sharedWordAttributes, sharedWords } from '@site/widgets/hostData';
@@ -11,7 +11,8 @@ const { div, span } = tags;
 
 /** The default words of the widget, by the name of the attribute (S08, PL8). Each is the default of its row. */
 const wordDefaults = {
-  'top-label': 'OWNER/REPO',
+  'top-label': 'REPO-PULSE',
+  'sample-footer': 'OWNER/REPO · SAMPLE',
   'weeks-text': '{n} WEEK|{n} WEEKS',
   'stars-name': '{n} star|{n} stars',
   'activity-name':
@@ -23,7 +24,7 @@ const wordDefaults = {
  * times the busyness of each of the fourteen weeks (`weeks`). The scan of the words skips a record of this name.
  */
 const sampleData = {
-  stars: 1284,
+  stars: 842,
   profile: [0, 2, 4, 5, 4, 3, 1],
   weeks: [1, 2, 1, 3, 2, 1, 0, 2, 3, 3, 1, 2, 4, 2],
 };
@@ -102,7 +103,8 @@ export const samplePulse = (): Pulse => ({
 });
 
 /**
- * Gives each day a level from 0 to 4 against the busiest day of the fourteen weeks: a day with a commit is at least 1.
+ * Gives each day a level from 0 to 3 against the busiest day of the fourteen weeks: a day with a commit is at least 1.
+ * The levels are the four colours of the board: white, the loud colour, red and black.
  *
  * @param weeks - The weeks.
  * @returns The levels, week by week, day by day.
@@ -110,21 +112,27 @@ export const samplePulse = (): Pulse => ({
 export const levels = (weeks: number[][]) => {
   const busiest = Math.max(1, ...weeks.flat());
   return weeks.flatMap((week) =>
-    week.map((count) => (count === 0 ? 0 : Math.max(1, Math.ceil((count / busiest) * 4)))),
+    week.map((count) => (count === 0 ? 0 : Math.max(1, Math.ceil((count / busiest) * 3)))),
   );
 };
 
 const css = `
-  .stars { flex: none; align-self: flex-start; max-width: 100%; box-sizing: border-box; padding: 2px 10px; border: 3px solid var(--w-fg, #000000); background: var(--w-accent, ${brutalLoud}); font-family: var(--w-display, ${brutalFace}); font-size: 50px; line-height: 1.1; overflow-wrap: anywhere; }
-  .stars.mid { font-size: 34px; }
-  .stars.long { font-size: 22px; }
-  .grid { display: grid; flex: none; grid-template-columns: repeat(${weekCount}, 1fr); grid-template-rows: repeat(7, 10px); grid-auto-flow: column; gap: 2px; margin-top: 10px; }
-  .cell { box-sizing: border-box; border: 1px solid var(--w-fg, #000000); background: none; }
-  .cell.l1 { background: linear-gradient(var(--w-fg, #000000), var(--w-fg, #000000)) bottom / 100% 25% no-repeat; }
-  .cell.l2 { background: linear-gradient(var(--w-fg, #000000), var(--w-fg, #000000)) bottom / 100% 50% no-repeat; }
-  .cell.l3 { background: linear-gradient(var(--w-fg, #000000), var(--w-fg, #000000)) bottom / 100% 75% no-repeat; }
-  .cell.l4 { background: var(--w-fg, #000000); }
-  .again { margin-top: 6px; align-self: flex-start; max-width: 100%; }
+  .card { gap: 8px; padding: 26px 26px 0; font-size: 12px; }
+  .label { padding-inline-end: 15px; font-size: 15px; line-height: 1; letter-spacing: 0; text-transform: none; }
+  .body { display: contents; }
+  .grid { display: grid; flex: none; grid-template-columns: repeat(${weekCount}, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); grid-auto-flow: column; gap: 3px; }
+  .cell { box-sizing: border-box; aspect-ratio: 1; border: 1.5px solid var(--w-fg, #000000); background: var(--w-bg, #ffffff); }
+  .cell.l1 { background: var(--w-accent, ${brutalLoud}); }
+  .cell.l2 { background: #ff3b1f; }
+  .cell.l3 { background: var(--w-fg, #000000); }
+  .row { display: flex; flex: none; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 4px 8px; }
+  .stars { flex: 0 1 auto; max-width: 100%; font-family: var(--w-display, ${brutalFace}); font-size: 40px; font-weight: 400; line-height: 1; white-space: nowrap; }
+  .stars.mid { font-size: 28px; }
+  .stars.long { font-size: 20px; white-space: normal; overflow-wrap: anywhere; }
+  .weeks { flex: none; max-width: 100%; margin-inline-start: auto; font-family: ${brutalMono}; font-size: 12px; font-weight: 700; line-height: normal; text-align: end; overflow-wrap: anywhere; }
+  .caption { flex: none; margin: 0 -26px; padding: 10px 26px; background: var(--w-fg, #000000); color: var(--w-bg, #ffffff); font-size: 12px; font-weight: 400; line-height: normal; }
+  .slot { display: contents; }
+  .again { align-self: flex-start; max-width: 100%; }
   .again .c-btn { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; max-width: 100%; text-align: center; padding-block: 10px; line-height: 1.2; }
   .c-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
 `;
@@ -136,8 +144,10 @@ const css = `
  * no referrer and no redirect, only when it is near the window and the tab is visible, once, and again only when the
  * visitor retries after a failure; whatever the service says, a failure leaves the sample with one line and a retry.
  * The chart has a text that says what it shows.
+ * It matches the board (D226): the label, the cells in four colours, the star count with the weeks beside it and a
+ * black footer band with the repository, or the marked sample, or the line that says live data is unavailable.
  * Attributes: `repo` (`owner/name`; empty or anything else shows the sample), the words of the table of defaults
- * (`top-label`, `weeks-text`, `stars-name`, `activity-name`) and the three shared words `sample-text`,
+ * (`top-label`, `sample-footer`, `weeks-text`, `stars-name`, `activity-name`) and the two shared words
  * `unavailable-text` and `retry-label`, which follow the language of the page.
  * Custom properties: `--w-bg`, `--w-fg`, `--w-accent`, `--w-font`, `--w-display`, `--w-radius`, `--w-shadow`.
  *
@@ -173,22 +183,20 @@ export const defineRepoPulse = () =>
           feed.value = undefined;
         };
       });
-      const words = computed(() => sharedWords(props));
+      const words = computed(() => sharedWords({ ...props, sampleText: '' }));
       const live = computed(() => feed.value?.data.value);
       const unavailable = computed(() => feed.value?.state.value === 'unavailable');
       const pulse = computed(() => live.value ?? samplePulse());
       const total = computed(() => pulse.value.weeks.flat().reduce((sum, count) => sum + count, 0));
-      const label = computed(() =>
-        live.value && slug.value ? slug.value : `${props.topLabel} · ${words.value.sample}`,
-      );
+      const footer = computed(() => {
+        if (unavailable.value) return `${props.sampleFooter} · ${words.value.unavailable}`;
+        return live.value && slug.value ? slug.value : props.sampleFooter;
+      });
       const starsName = computed(() => say(props.starsName, { n: pulse.value.stars }));
-      const big = computed(() => `${plain(pulse.value.stars)}★`);
+      const big = computed(() => `★ ${plain(pulse.value.stars)}`);
       const weeksText = computed(() => say(props.weeksText, { n: weekCount }));
       const activityName = computed(() =>
         say(props.activityName, { n: total.value, weeks: weeksText.value }),
-      );
-      const caption = computed(() =>
-        unavailable.value ? words.value.unavailable : weeksText.value,
       );
       /** Asks again after a failure, and keeps the focus where the button was. */
       const again = () => {
@@ -210,35 +218,42 @@ export const defineRepoPulse = () =>
       };
       const starsClass = computed(() => {
         const size = big.value.length > 7 ? ' long' : big.value.length > 5 ? ' mid' : '';
-        return `stars clamp${size}`;
+        return `stars${size}`;
       });
       const chart = div({ class: 'grid', role: 'img', 'aria-label': activityName }, () =>
         levels(pulse.value.weeks).map((level) => span({ class: `cell l${level}` })),
       );
       return card(
-        () => label.value,
+        () => props.topLabel,
         [
-          div(
-            { class: starsClass, title: starsName },
-            span({ 'aria-hidden': 'true' }, big),
-            span({ class: 'c-vh' }, starsName),
-          ),
           chart,
+          div(
+            { class: 'row' },
+            div(
+              { class: starsClass, title: starsName },
+              span({ 'aria-hidden': 'true' }, big),
+              span({ class: 'c-vh' }, starsName),
+            ),
+            span({ class: 'weeks' }, weeksText),
+          ),
           div({ class: 'slot' }, () =>
             unavailable.value && slug.value ? div({ class: 'again' }, retryButton()) : null,
           ),
           div({ class: 'c-vh', role: 'status' }, () =>
             unavailable.value ? words.value.unavailable : '',
           ),
+          // not the caption of the shell: the band reaches the edges of the card and holds under raised text spacing; the
+          // clamp is inside the padding of the band, so that a third line does not show in it.
+          div({ class: 'caption' }, div({ class: 'clamp', title: footer }, footer)),
         ],
-        () => caption.value,
       );
     },
     {
       attributes: {
         repo: '',
         ...wordAttributes(wordDefaults),
-        ...sharedWordAttributes,
+        unavailableText: sharedWordAttributes.unavailableText,
+        retryLabel: sharedWordAttributes.retryLabel,
       },
       css: widgetCss(cardCss + brutalCss + controlsCss + css),
     },

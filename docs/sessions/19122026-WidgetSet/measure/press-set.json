@@ -1,8 +1,8 @@
 {
   "script": "press",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "6408df9",
-  "at": "2026-12-23T00:04:31.232Z",
+  "commit": "f20dc22",
+  "at": "2026-12-23T09:04:00.068Z",
   "status": "measured",
   "story": "US2.1, US2.2",
   "engines": {
@@ -63,7 +63,7 @@
           "heldOnBare": true,
           "under": []
         },
-        "keyboardControls": 61
+        "keyboardControls": 64
       },
       "problems": []
     },
@@ -124,7 +124,7 @@
           "heldOnBare": true,
           "under": []
         },
-        "keyboardControls": 144
+        "keyboardControls": 140
       },
       "problems": []
     },
