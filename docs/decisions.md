@@ -1009,7 +1009,7 @@ The owner decided on 2026-12-20: everything moves to Cloudflare Workers static a
 - **Known limits, from the review.** (1) The docs Worker answers 200 with the page for an unknown path, also for `/llm/x.md` and an old `/assets/<hash>.js`; the plugin plan (PL10, US2 AC-06) wants a 404 for a missing file of `/llm/`. A static `404-page` mode needs one HTML copy per route; left to #296, which owns that file. `llms-full.txt` is served at the root as that plan names it (and stays in `/llm/`). (2) In Chromium a host frame that is off screen may keep its old height after a resize until it is scrolled to (the cross-origin `ResizeObserver` is throttled); accepted. (3) The `worker (<name>)` CI jobs are not required checks; the owner may add them to the ruleset. (4) `hosts` has `html_handling: none`, so the host pages answer at their `.html` addresses without a redirect.
 - **Not done, on purpose**: no `play.` Worker (US4.2), `playLinks.enabled` stays false, no `www` redirect, no deploy, no DNS change.
 
-## D226 (2026-12-23) The code blocks of the docs have no grain, and their comments are `#8c8072` again (#351)
+## D228 (2026-12-23) The code blocks of the docs have no grain, and their comments are `#8c8072` again (#351)
 
 The owner decided on 2026-12-23: the grain in the code blocks of the docs goes. The grain of the docs page back (D224) stays. This partly supersedes D221: the grain of the code blocks and the departure from PL18 are gone; the shader band, the luminance bounds and the rest of D221 stand.
 

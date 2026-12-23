@@ -988,7 +988,7 @@ const grainStyles = resolve(import.meta.dirname, '../../src/styles');
 const grainText = readFileSync(resolve(grainStyles, 'grain.css')).toString();
 const grainSheet = grainText.replace(/\/\*[\s\S]*?\*\//g, '');
 
-describe('the grain of the docs back (D224), none in the code blocks (D226)', () => {
+describe('the grain of the docs back (D224), none in the code blocks (D228)', () => {
   it('has one rule, the layer of the docs back, and none for a code block', () => {
     expect(grainSheet.match(/[^{}]+\{/g)?.map((rule) => rule.trim())).toEqual([
       '.docs-back::after {',

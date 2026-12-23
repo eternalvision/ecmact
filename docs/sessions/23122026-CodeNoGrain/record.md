@@ -1,4 +1,4 @@
-# Record: no grain in the code blocks of the docs (#351, D226)
+# Record: no grain in the code blocks of the docs (#351, D228)
 
 Measured on 2026-12-23 on the machine of the session (macOS, Node 26 for the scripts, Playwright Chromium, Firefox and WebKit, headless) against the dev server of `packages/site` on port 4391. The scripts are in `measure/scripts/` and run by hand from the root of the repository (`code.mjs <engine> <out.json>`, `shots.mjs <dir>`).
 
