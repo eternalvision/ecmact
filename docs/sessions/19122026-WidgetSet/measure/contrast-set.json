@@ -1,8 +1,8 @@
 {
   "script": "contrast",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "e20bb1f",
-  "at": "2026-12-22T21:22:40.676Z",
+  "commit": "6408df9",
+  "at": "2026-12-23T00:02:11.935Z",
   "target": "set",
   "limits": "text 4.5:1 (3:1 large), control border 3:1",
   "engines": {

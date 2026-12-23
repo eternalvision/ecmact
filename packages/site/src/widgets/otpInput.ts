@@ -1,6 +1,6 @@
 import { computed, defineWidget, effect, signal, tags } from 'ecmact';
 import { card, cardCss } from '@site/widgets/card';
-import { hiTechCss, useHiTech } from '@site/widgets/hiTech';
+import { hiTechBoardFrame, hiTechCss, useHiTech } from '@site/widgets/hiTech';
 import { action, codeCells, controlsCss } from '@site/widgets/controls';
 import { widgetCss } from '@site/widgets/kit';
 import { say, wordAttributes } from '@site/widgets/words';
@@ -89,20 +89,6 @@ const ground = '#0B0F0C';
 
 const css = `
   .card { border-radius: var(--w-radius, 10px); background: var(--w-bg, ${ground}); color: var(--w-accent, ${neon}); box-shadow: var(--w-shadow, 0 0 0 1px #9dff6a33, 0 18px 40px -16px #000000b3); }
-  .card { padding: 26px; }
-  .card::before { background: repeating-linear-gradient(0deg, #ffffff07 0 1px, transparent 1px 3px); }
-  .card::after {
-    --bracket: var(--w-accent, ${neon}); pointer-events: none;
-    background:
-      linear-gradient(var(--bracket), var(--bracket)) left 12px top 12px / 18px 2px no-repeat,
-      linear-gradient(var(--bracket), var(--bracket)) left 12px top 12px / 2px 18px no-repeat,
-      linear-gradient(var(--bracket), var(--bracket)) right 12px top 12px / 18px 2px no-repeat,
-      linear-gradient(var(--bracket), var(--bracket)) right 12px top 12px / 2px 18px no-repeat,
-      linear-gradient(var(--bracket), var(--bracket)) left 12px bottom 12px / 18px 2px no-repeat,
-      linear-gradient(var(--bracket), var(--bracket)) left 12px bottom 12px / 2px 18px no-repeat,
-      linear-gradient(var(--bracket), var(--bracket)) right 12px bottom 12px / 18px 2px no-repeat,
-      linear-gradient(var(--bracket), var(--bracket)) right 12px bottom 12px / 2px 18px no-repeat;
-  }
   .label { font-size: 15px; letter-spacing: 0.1em; }
   .body { display: contents; }
   .group { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -294,6 +280,6 @@ export const defineOtpInput = () =>
         resend: String(usualWait),
         ...wordAttributes(wordDefaults),
       },
-      css: widgetCss(cardCss + hiTechCss + controlsCss + css),
+      css: widgetCss(cardCss + hiTechCss + hiTechBoardFrame + controlsCss + css),
     },
   );
