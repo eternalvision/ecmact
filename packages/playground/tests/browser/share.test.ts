@@ -160,6 +160,25 @@ describe('addresses that cannot be read (S05, AC-21)', () => {
   });
 });
 
+describe('a link that cannot be read, pasted into the open page (S05)', () => {
+  it('says that the code stays, and leaves the editor alone', async () => {
+    const { page, errors } = await openShell(browser, '/?lang=en&example=gels', fresh);
+    await page.evaluate(() => {
+      window.location.hash = 'code=v2.abc';
+    });
+
+    await waitShown(page, '.bars .message[data-kind="unreadable"]');
+    const text = await page.locator('.bars .message[data-kind="unreadable"]').innerText();
+    expect(text).toContain('The code in the editor is unchanged.');
+    expect(text).not.toContain('default example');
+    // the example stays chosen and no link waits for a click
+    expect(await page.locator('[data-slot="examples"] select').inputValue()).toBe('gels');
+    expect(await page.locator('.link-prompt').isVisible()).toBe(false);
+    expect(errors).toEqual([]);
+    await page.close();
+  });
+});
+
 describe('a refused clipboard and a link that is too long (S01, S03, AC-22)', () => {
   it('shows the link in a field to copy by hand when the clipboard refuses', async () => {
     const { page } = await openShell(browser, '/?lang=en', fresh);

@@ -287,3 +287,11 @@ body {
 .notice {
   overflow-wrap: anywhere;
 }
+.label {
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}

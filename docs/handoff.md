@@ -7,9 +7,9 @@ State: epic #240 "the deck", F4 running. The owner approved spec 1.2 and plan 1.
 Next:
 
 1. US1.4 (the stage) is merged (D200, D201); US6.1 AC-12 measures its cost with the widgets.
-2. US2.1 to US2.4 are merged, and fixed to the board in separate PRs (US2.1: D222; D202 to D216): later widgets reuse `sharedWords`, `sampleData` and the `.clamp` of `card.ts`; `net.ts` holds the origins (PL18); the services loop of `widgets.test.ts` is narrowed (US6.2); `clip.mjs` checks the overlaps of every card; `press.mjs` pans by the grip; the tags are `waitlist-card`, `poll-card` and, for US2.6, `testimonial-card` (a custom element name needs a hyphen).
+2. US2.1 to US2.4 are merged, and fixed to the board in separate PRs (US2.1: D223; D202 to D216): later widgets reuse `sharedWords`, `sampleData` and the `.clamp` of `card.ts`; `net.ts` holds the origins (PL18); the services loop of `widgets.test.ts` is narrowed (US6.2); `clip.mjs` checks the overlaps of every card; `press.mjs` pans by the grip; the tags are `waitlist-card`, `poll-card` and, for US2.6, `testimonial-card` (a custom element name needs a hyphen).
 3. US2.5 (#254, `otp-input`) is merged (D217).
-4. Board rule (owner, 2026-12-22, "Совсем 1:1"): every card equals its board card, contrast too; a failing board colour relaxes `contrast.mjs` for that pair, recorded. `compareBoard.mjs <card>` captures board vs widget; `clip.mjs` also runs after interactions. `uptime-bar` also reads Statuspage `incidents.json` (D222).
+4. Board rule (owner, 2026-12-22, "Совсем 1:1"): every card equals its board card, contrast too; a failing board colour relaxes `contrast.mjs` for that pair, recorded. `compareBoard.mjs <card>` captures board vs widget; `clip.mjs` also runs after interactions. `uptime-bar` also reads Statuspage `incidents.json` (D223).
 5. US2.6 to US2.9, US2.7, P4, P5, US6.1, US7.1 follow; one at a time (all touch `content/widgetSet.ts`).
 
 Each story: own branch from `main`, one PR (title only), Node 22 gate, `sdd-reviewer`, merge when CI is green (D159).

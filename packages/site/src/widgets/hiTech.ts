@@ -57,7 +57,7 @@ export const hiTechCss = `
 
 /**
  * The frame of a card that the board draws as the hi-tech family with all four corner brackets, 12 pixels in and 18 long
- * (D222, the owner's 1:1 rule), and its scan lines at 3%; the top right bracket lies over the grip corner and takes no
+ * (D223, the owner's 1:1 rule), and its scan lines at 3%; the top right bracket lies over the grip corner and takes no
  * press. A card that follows the board puts it after `hiTechCss`, with its padding of 26.
  */
 export const hiTechBoardFrame = `

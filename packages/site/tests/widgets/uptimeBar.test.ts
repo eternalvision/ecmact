@@ -158,7 +158,7 @@ const incident = (impact: string, from: string, to: string | null) => ({
   resolved_at: to ? `${to}T09:00:00.000Z` : null,
 });
 
-describe('the Statuspage shape of incidents.json (D222)', () => {
+describe('the Statuspage shape of incidents.json (D223)', () => {
   it('maps the impact to a state and spreads an incident over the days it spans', () => {
     const got = parseIncidents(
       statuspage([
@@ -238,7 +238,7 @@ describe('the Statuspage shape of incidents.json (D222)', () => {
   });
 });
 
-describe('Statuspage details of the card (D222)', () => {
+describe('Statuspage details of the card (D223)', () => {
   it('counts incidents, not days, and an unreadable list is another shape', () => {
     expect(readIncidents(statuspage([{ severity: 'high', start: '2026-12-20' }]))).toBeUndefined();
     expect(readIncidents(statuspage([]))).toEqual([]);

@@ -390,6 +390,20 @@ describe('createEditor', () => {
     expect(opened.onFailure).toHaveBeenCalledTimes(1);
   });
 
+  it('counts again after recheck, once the worker that was reported has come back', async () => {
+    mocks.state.workerCall.mockRejectedValue(new Error('boom'));
+    const opened = options();
+    const handle = await createEditor(opened);
+    await vi.waitFor(() => expect(opened.onFailure).toHaveBeenCalledWith('worker'));
+    expect(opened.onErrors).not.toHaveBeenCalled();
+
+    mocks.state.workerCall.mockReset();
+    mocks.state.workerCall.mockResolvedValue(answering(() => Promise.resolve([])));
+    handle.recheck();
+
+    await vi.waitFor(() => expect(opened.onErrors).toHaveBeenCalledWith(0));
+  });
+
   it('does not report a TypeScript worker that has an error and still answers', async () => {
     const opened = options();
     await createEditor(opened);

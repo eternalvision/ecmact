@@ -99,7 +99,7 @@ describe('the target of <read-meter> (AC-04)', () => {
   });
 });
 
-describe('the article of the total line (D222)', () => {
+describe('the article of the total line (D223)', () => {
   it.each([
     [8, 'an'],
     [11, 'an'],
@@ -151,7 +151,7 @@ describe('the article of the total line (D222)', () => {
   });
 });
 
-describe('<read-meter> as the board draws it (D222)', () => {
+describe('<read-meter> as the board draws it (D223)', () => {
   it('centres a ring of 150, with the track and the percentage as the board has them', async () => {
     const { root } = await mountWidget('read-meter', { target: '#story' });
     const sheet = [...(root.host.shadowRoot?.adoptedStyleSheets[0]?.cssRules ?? [])]

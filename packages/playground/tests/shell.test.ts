@@ -390,3 +390,116 @@ describe('the message bars', () => {
     expect(document.querySelector('.message .text')?.textContent).toContain('Типы ECMact');
   });
 });
+
+describe('hideBar (the bars of a cause that is gone)', () => {
+  it('takes a bar out, and does nothing when it is not there', () => {
+    const shell = mountShell(env);
+    shell.showBar('runtime');
+    shell.showBar('types');
+
+    expect(shell.hideBar('runtime')).toBe(true);
+    expect(shell.hideBar('runtime')).toBe(false);
+
+    expect(document.querySelector('.message[data-kind="runtime"]')).toBeNull();
+    expect(document.querySelector('.message[data-kind="types"]')).not.toBeNull();
+    shell.showBar('runtime');
+    expect(document.querySelector('.message[data-kind="runtime"]')).not.toBeNull();
+  });
+
+  it('gives the status bar back its wait once the worker bar is gone, and leaves a real count alone', () => {
+    const shell = mountShell(env);
+    shell.showBar('worker');
+    expect(document.querySelector('.status')?.textContent).toBe('Errors are not checked');
+
+    shell.hideBar('worker');
+    expect(document.querySelector('.status')?.textContent).not.toBe('Errors are not checked');
+
+    shell.setErrors(2);
+    shell.hideBar('worker');
+    expect(document.querySelector('.status')?.textContent).toBe('2 errors');
+  });
+});
+
+describe('hideBar and the focus', () => {
+  it('moves a focus that sat in the bar to a tab, and leaves another focus alone', () => {
+    const shell = mountShell(env);
+    const other = document.createElement('button');
+    document.body.append(other);
+    shell.showBar('runtime');
+    (document.querySelector('.message button') as HTMLElement).focus();
+
+    shell.hideBar('runtime');
+    expect(document.activeElement).toBe(document.querySelector('#code-tab'));
+
+    shell.showBar('runtime');
+    other.focus();
+    shell.hideBar('runtime');
+    expect(document.activeElement).toBe(other);
+
+    // with the code pane hidden the tab to take is the Result one
+    shell.showResult();
+    Object.defineProperty(document.querySelector('#code'), 'offsetParent', {
+      configurable: true,
+      get: () => null,
+    });
+    shell.showBar('runtime');
+    (document.querySelector('.message button') as HTMLElement).focus();
+    shell.hideBar('runtime');
+    expect(document.activeElement).toBe(document.querySelector('#result-tab'));
+  });
+});
+
+describe('keepFocus on a narrow screen', () => {
+  /**
+   * Says whether the code pane is drawn: happy-dom has no layout.
+   *
+   * @param value - Whether it is.
+   */
+  const shown = (value: boolean): void => {
+    Object.defineProperty(document.querySelector('#code'), 'offsetParent', {
+      configurable: true,
+      get: () => (value ? document.body : null),
+    });
+  };
+
+  it('moves a focus that fell to the body to the selected tab while the code pane is hidden', () => {
+    const shell = mountShell(env);
+    shell.showResult();
+    shown(false);
+    (document.activeElement as HTMLElement | null)?.blur();
+
+    shell.keepFocus();
+
+    expect(document.activeElement).toBe(document.querySelector('#result-tab'));
+  });
+
+  it('leaves a focus that is somewhere, and a code pane that is drawn, alone', () => {
+    const shell = mountShell(env);
+    const button = document.createElement('button');
+    document.body.append(button);
+    shell.showResult();
+    shown(false);
+    button.focus();
+    shell.keepFocus();
+    expect(document.activeElement).toBe(button);
+
+    button.blur();
+    shown(true);
+    shell.keepFocus();
+    expect(document.activeElement).not.toBe(document.querySelector('#result-tab'));
+  });
+});
+
+describe('the label of the preview (R8)', () => {
+  it('stands above the frame, in the language in use', () => {
+    mountShell(env);
+    const label = document.querySelector('#result .label') as HTMLElement;
+
+    expect(label.textContent).toBe('Preview');
+    expect(label.nextElementSibling?.classList.contains('preview')).toBe(true);
+    const select = document.querySelector('select') as HTMLSelectElement;
+    select.value = 'ru';
+    select.dispatchEvent(new Event('change'));
+    expect(label.textContent).toBe('Предпросмотр');
+  });
+});
