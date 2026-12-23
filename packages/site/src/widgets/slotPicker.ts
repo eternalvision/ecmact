@@ -175,7 +175,9 @@ const css = `
  * Registers `<slot-picker>`: a card with an own look that offers up to four days and the free times of the chosen day,
  * as two radio groups (one Tab stop each, the arrows, Home and End move and choose), and says in its caption what is
  * chosen. A day label is drawn with a tight word space and is shortened with an ellipsis, whole in its `title`. A day
- * with no times says so. Nothing is stored or sent: the choice leaves in the event only.
+ * with no times says so. The short name of the zone in the note is the one of today: a day label carries no date, so a
+ * slot past a change of the clocks may be named by the other name (the event holds the full name of the zone).
+ * Nothing is stored or sent: the choice leaves in the event only.
  * Attributes: `slots` (a JSON list of one to four `{ day, times }`, with up to six times written `HH:MM`; anything
  * else shows the sample of the board, and a reader of the page is told that it is one), `length` (the minutes of the call, default 30), `zone`
  * (a name of a time zone; the zone of the browser when it is empty or unknown), `sample-text` (the word of the
@@ -243,15 +245,19 @@ export const defineSlotPicker = () =>
           }),
         );
       });
-      // a day starts at its first time; a change of the pair sends `pick`.
+      // a change of the pair sends `pick`.
       effect(() => {
         const at = day.value;
         const pick = time.value;
         untracked(() => {
           if (at !== shown) {
+            // another day keeps the clock time, as the board does; a day without it starts at its first time.
+            const list = slots.peek();
+            const kept = list[at]?.times.indexOf(list[shown]?.times[pick] as string) ?? -1;
+            const next = Math.max(kept, 0);
             shown = at;
-            if (pick !== 0) {
-              time.value = 0;
+            if (pick !== next) {
+              time.value = next;
               return;
             }
           }

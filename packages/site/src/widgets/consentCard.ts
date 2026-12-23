@@ -87,13 +87,14 @@ const css = `
   .body { display: contents; }
   .stamp { position: absolute; top: 26px; right: 26px; box-sizing: border-box; display: grid; place-items: center; width: 40px; height: 40px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 2px dashed currentColor; border-radius: 4px; font-size: 10px; line-height: normal; transform: rotate(6deg); pointer-events: none; }
   .heading { margin: 0; font-size: 21px; font-weight: 700; line-height: 1.15; }
-  .heading.clamp { -webkit-line-clamp: 2; line-clamp: 2; }
+  .heading.clamp { -webkit-line-clamp: 3; line-clamp: 3; }
   .rows, .cta { flex: none; }
   .switches { display: flex; flex-direction: column; gap: 6px; }
   .c-switch { position: relative; gap: 0; min-height: 44px; margin: -3.5px 0; padding: 0 0 1px; font-size: 14px; line-height: normal; }
   .c-switch::after { content: ''; position: absolute; inset: auto 0 3.5px 0; border-bottom: 1px dashed #3b241066; }
   .c-switch span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; min-width: 0; overflow: hidden; overflow-wrap: anywhere; }
   .c-switch i { box-sizing: border-box; }
+  @media (prefers-reduced-motion: no-preference) { .c-switch i::after { transition: left 0.2s; } }
   .c-switch[aria-disabled='true'] { cursor: not-allowed; }
   .c-switch[aria-disabled='true'] i { border-style: solid; opacity: 0.6; }
   .c-switch[aria-checked='true'] i { background: var(--w-accent, #3B2410); border-color: var(--w-accent, #3B2410); color: var(--w-on-accent, #D9B98B); }

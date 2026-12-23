@@ -176,7 +176,10 @@ const css = `
   .stage { flex: none; width: 100%; }
   .opts { display: flex; flex-direction: column; gap: 8px; }
   .opts.four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .opts.four .opt { padding: 0 12px; }
+  .opts.four .opt { padding: 0 8px; }
+  .opts.four .row { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .opts.four .name { max-width: 100%; padding: 3px 2px; margin: -3px -2px; }
+  .opts.four .num { font-size: 12px; }
   .opt { position: relative; overflow: hidden; box-sizing: border-box; display: flex; align-items: center; width: 100%; min-height: 44px; margin: 0; padding: 0 16px; border: 0; background: #F6F0DE; color: var(--w-fg, #3A2E14); cursor: pointer; font: inherit; font-size: 16px; line-height: 1; text-align: start; }
   .opt[aria-disabled='true'] { cursor: default; }
   .opt:nth-child(1) { border-radius: 18px 26px 16px 22px / 16px 22px 14px 18px; }
@@ -201,9 +204,10 @@ const css = `
  * until the page sets `votes` again. Nothing is stored or sent: the vote leaves in the event only.
  * Attributes: `question` (the text; empty shows the sample question), `options` (a JSON list of two to four texts;
  * anything else shows the sample options), `votes` (a JSON list of whole counts, one for each option; empty or of
- * another length shows sample counts, and the caption says so), `voted` (the index of the option the visitor chose
+ * another length shows sample counts, and the caption says so, also after a vote), `voted` (the index of the option the visitor chose
  * before; the card then starts with it marked) and the words of the table of defaults (`top-label`, `votes-text`,
- * `thanks-text`, `mine-name`, `sample-text`, which the caption shows for sample counts until the visitor votes).
+ * `thanks-text`, `mine-name`, `sample-text`, which the caption shows for sample counts; on the board's own sample the
+ * caption drops it after a vote, and only a screen reader still hears it).
  * Events: `vote`, with `{ index, option }`, when the visitor presses an option.
  * Custom properties: `--w-bg`, `--w-fg`, `--w-accent`, `--w-font`, `--w-display`, `--w-radius`, `--w-shadow`.
  *
@@ -252,14 +256,24 @@ export const definePollCard = () =>
         emit('vote', { index: at, option: options.peek()[at] });
       };
       const shares = computed(() => sharesOf(counts.value));
+      // the board's own card after a press: its caption says thanks in the place of the word of the sample (D231).
+      const boardVote = computed(
+        () =>
+          mine.value >= 0 &&
+          given.value === undefined &&
+          props.question.trim() === '' &&
+          readOptions(props.options) === undefined &&
+          readVoted(props.voted, options.value.length) === undefined,
+      );
       const caption = computed(() => {
         const total = counts.value.reduce((sum, count) => sum + count, 0);
-        const sample = given.value === undefined ? props.sampleText : '';
-        return [say(props.votesText, { n: total }), mine.value >= 0 ? props.thanksText : sample]
+        // invented counts are named as a sample wherever they show (B03).
+        const sample = given.value === undefined && !boardVote.value ? props.sampleText : '';
+        return [say(props.votesText, { n: total }), sample, mine.value >= 0 ? props.thanksText : '']
           .filter((part) => part !== '')
           .join(' · ');
       });
-      return card(
+      const shell = card(
         () => props.topLabel,
         [
           div({ class: 'question clamp', title: question }, question),
@@ -269,6 +283,8 @@ export const definePollCard = () =>
           p({ class: 'caption clamp', 'aria-live': 'polite', title: caption }, caption),
         ],
       );
+      shell.append(span({ class: 'c-vh' }, () => (boardVote.value ? props.sampleText : '')));
+      return shell;
     },
     // deck:end
     {

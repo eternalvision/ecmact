@@ -176,6 +176,8 @@ const run = async (origin, paths, tags) => {
                 'after retry raised spacing',
                 'after yearly',
                 'after yearly raised spacing',
+                'after refused',
+                'after refused raised spacing',
               ]
             : []),
         ]) {
@@ -284,6 +286,22 @@ const run = async (origin, paths, tags) => {
             await page.evaluate(() => window.scrollTo(0, 0));
             await page.waitForTimeout(300);
           }
+          if (variant.startsWith('after refused')) {
+            // `waitlist-card` is sent a bad address: the card with its reason under the field (D231).
+            await page.locator('waitlist-card input').fill('bad');
+            await page.locator('waitlist-card .cta .c-btn').dispatchEvent('click');
+            await page.waitForTimeout(100);
+            const refused = await page.evaluate(() =>
+              document
+                .querySelector('waitlist-card')
+                .shadowRoot.querySelector('input')
+                .getAttribute('aria-invalid'),
+            );
+            if (refused !== 'true')
+              throw new Error(`waitlist-card did not refuse (${variant}, ${width}px)`);
+            await page.evaluate(() => window.scrollTo(0, 0));
+            await page.waitForTimeout(300);
+          }
           if (target === 'set' && variant === 'plain') {
             out.cases[`${width}px cut glyphs`] = await findCutGlyphs(page, tags);
             // the sample of a widget has other letters and a looser layout than the long values of the set.
@@ -296,6 +314,12 @@ const run = async (origin, paths, tags) => {
             await sample.waitForTimeout(100);
             out.cases[`${width}px cut glyphs after yearly`] = await findCutGlyphs(sample, [
               'price-toggle',
+            ]);
+            await sample.locator('waitlist-card input').fill('bad');
+            await sample.locator('waitlist-card .cta .c-btn').dispatchEvent('click');
+            await sample.waitForTimeout(100);
+            out.cases[`${width}px cut glyphs after refused`] = await findCutGlyphs(sample, [
+              'waitlist-card',
             ]);
             await sample.close();
             await page.evaluate(() => window.scrollTo(0, 0));

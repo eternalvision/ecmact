@@ -56,6 +56,15 @@ const shares = (root: ShadowRoot) => buttons(root).map((b) => b.querySelector('.
 const marked = (root: ShadowRoot) => buttons(root).findIndex((b) => b.classList.contains('mine'));
 
 /**
+ * Reads the widths of the bars.
+ *
+ * @param root - The shadow root.
+ * @returns The widths.
+ */
+const bars = (root: ShadowRoot) =>
+  buttons(root).map((b) => b.querySelector<HTMLElement>('.bar')?.style.width);
+
+/**
  * Presses an option and lets the card draw.
  *
  * @param root - The shadow root.
@@ -109,6 +118,8 @@ describe('<poll-card>', () => {
     expect(shares(root)).toEqual(['54%', '35%', '12%']);
     expect(root.querySelector('.caption')?.textContent).toBe('26 votes · sample');
     expect(marked(root)).toBe(-1);
+    expect(bars(root)).toEqual(['54%', '35%', '12%']);
+    expect(buttons(root).map((b) => b.getAttribute('aria-disabled'))).toEqual([null, null, null]);
   });
 
   it('takes one vote by a press, keeps the buttons and marks the vote for every reader (AC-03)', async () => {
@@ -126,6 +137,7 @@ describe('<poll-card>', () => {
     expect(buttons(root)[1]).toBe(second);
     expect(root.activeElement).toBe(second);
     expect(shares(root)).toEqual(['60%', '40%']);
+    expect(bars(root)).toEqual(['60%', '40%']);
     expect(marked(root)).toBe(1);
     expect(second?.querySelector('.c-vh')?.textContent).toBe(' your vote');
     expect(buttons(root)[0]?.querySelector('.c-vh')).toBeNull();
@@ -139,6 +151,19 @@ describe('<poll-card>', () => {
     await vote(root, 0);
     expect(root.querySelector('.caption')?.textContent).toBe('27 votes · thanks');
     expect(shares(root)[0]).toBe('56%');
+    expect(root.querySelector('.card > .c-vh')?.textContent).toBe('sample');
+  });
+
+  it('keeps the word of the sample on invented counts that are not the board card (B03)', async () => {
+    const { root } = await mountWidget('poll-card', { options });
+    expect(root.querySelector('.card > .c-vh')?.textContent).toBe('');
+    await vote(root, 0);
+    expect(root.querySelector('.caption')?.textContent).toContain('· sample · thanks');
+    const { root: known } = await mountWidget('poll-card', { voted: '1' });
+    expect(known.querySelector('.caption')?.textContent).toBe('26 votes · sample · thanks');
+    const { root: asked } = await mountWidget('poll-card', { question: 'Lunch?' });
+    await vote(asked, 0);
+    expect(asked.querySelector('.caption')?.textContent).toBe('27 votes · sample · thanks');
   });
 
   it('does not count the vote twice when the page sends the new tally', async () => {

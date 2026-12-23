@@ -67,6 +67,7 @@ const css = `
   .body { display: contents; }
   .heading { margin: 0; font-family: var(--w-display, ${brutalFace}); font-size: 40px; font-weight: 400; line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase; }
   .heading.clamp { flex: 0 1 auto; min-height: 0; -webkit-line-clamp: 3; line-clamp: 3; padding: 1px 0; margin: -1px 0; }
+  .card:has(.c-error:not(:empty)) .heading { font-size: 28px; }
   .stack { flex: none; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
   .form, .c-field { min-width: 0; }
   .c-field label { overflow-wrap: anywhere; font-family: ${brutalMono}; font-size: 12px; font-weight: 700; line-height: normal; }
@@ -84,7 +85,7 @@ const css = `
  * Registers `<waitlist-card>`: a card of the brutal family with one real `input` that takes an email address, with a
  * visible label and an error text that the field points to. The address is checked for its form only; a refused value
  * sets `aria-invalid` and shows the reason. Enter in the field and the action both send it. The address is held in the
- * field and leaves the widget in the event only: nothing is stored, logged or sent (B07). The position line shows
+ * field and leaves the widget in the event only: nothing is stored, logged or sent (B07). The position line
  * holds the number of the host page, or the board's `[N]` while there is none (B04, D231).
  * Attributes: `position` (a whole number from 1 up, set by the page when it has one after a `join`; empty or anything
  * else shows `[N]`) and the words of the table of defaults (`top-label`, `heading`, `field-label`, `placeholder`,
@@ -117,8 +118,19 @@ export const defineWaitlistCard = () =>
       const line = computed(() =>
         joined.value && position.value === undefined
           ? props.doneText
-          : say(props.positionText, { n: position.value ?? sampleData.position }),
+          : say(
+              // with no number there is no plural to choose: the last form is the general one.
+              position.value === undefined
+                ? (props.positionText.split('|').pop() as string)
+                : props.positionText,
+              { n: position.value ?? sampleData.position },
+            ),
       );
+      // what a screen reader is told after a send: that it was sent, and the number once the page has one.
+      const sentText = computed(() => {
+        if (!joined.value) return '';
+        return position.value === undefined ? props.doneText : `${props.doneText}. ${line.value}`;
+      });
       /**
        * Checks the address and sends it, unless it is the one that was just sent.
        *
@@ -165,13 +177,8 @@ export const defineWaitlistCard = () =>
               send.title = props.cta;
               return send;
             }),
-            div(
-              { 'aria-live': 'polite' },
-              div({ class: 'line clamp', title: line }, line),
-              span({ class: 'c-vh' }, () =>
-                joined.value && position.value !== undefined ? props.doneText : '',
-              ),
-            ),
+            div({ class: 'line clamp', title: line }, line),
+            span({ class: 'c-vh', role: 'status' }, sentText),
           ),
         ],
       );

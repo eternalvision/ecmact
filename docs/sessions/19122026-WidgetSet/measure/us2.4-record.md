@@ -48,4 +48,10 @@ Model: Sonnet 5.5; review: Opus (`sdd-reviewer`). Node 22.21.1, darwin arm64. Br
 
 The rows above are the record of the first build; where they differ, this section and D231 hold.
 
-Model: Sonnet 5.6; review: see below. Node 22.21.1. Captures: `captures/us2.4/board-vs-widget-{slot-picker,waitlist-card,poll-card,poll-card-voted,consent-card,consent-card-flipped}.png`, `captures/us2.5/board-vs-widget.png` (the ring round the active cell there is the focused state).
+Model: Sonnet 5.6; review: `sdd-reviewer` on claude-opus-5-6. Node 22.21.1. Captures: `captures/us2.4/board-vs-widget-{slot-picker,waitlist-card,poll-card,poll-card-voted,consent-card,consent-card-flipped}.png`, `captures/us2.5/board-vs-widget.png` (the ring round the active cell there is the focused state).
+
+Checks in Chromium, Firefox and WebKit: `clip.mjs --target set` 0 cut texts in 172 cases (also after a vote with a large count and after a refused address); `contrast.mjs` 105 pairs, 0 under the limit, so no pair was relaxed; `hostile.mjs`, `controls.mjs --target set` and `--target ask`, `press.mjs` 0 problems; `requests.mjs --scroll` 21 requests each, all local or fixtures. `clip.mjs` exits 0 also when it finds a cut, so its count is read, not its code.
+
+Review: no critical, 5 important, 8 minor. All fixed (the refused address, four poll options, the word of the sample after a vote, the kept time of another day, the heading of consent, the live region and plural forms of the waitlist, the knob, the tests, the scope of the `press.mjs` exception, the documents), but the zone's short name around a change of the clocks, which is written down in D231 and the widget's comment instead: a day label has no date.
+
+Not verified: a device, a screen reader, touch outside Chromium, forced colours; the captures are Chromium only.

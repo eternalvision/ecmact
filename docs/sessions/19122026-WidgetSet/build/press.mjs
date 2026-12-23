@@ -104,6 +104,7 @@ try {
           // a word that takes no press is drawing, as the brackets of D223: the board puts the stamp of
           // `consent-card` in this corner (D231).
           if (
+            tag === 'consent-card' &&
             n.parentElement.matches('.stamp') &&
             getComputedStyle(n.parentElement).pointerEvents === 'none'
           )

@@ -268,6 +268,21 @@ describe('<slot-picker>', () => {
     expect(seen).toHaveLength(1);
   });
 
+  it('keeps the chosen time when the new day has it, as the board does', async () => {
+    const seen: unknown[] = [];
+    const { root } = await mountWidget(
+      'slot-picker',
+      {},
+      { pick: (event) => seen.push(event.detail) },
+    );
+    await choose(root, 'days', 2);
+    expect(radios(root, 'times')[2]?.getAttribute('aria-checked')).toBe('true');
+    expect(seen).toEqual([{ day: 'Wed 14', time: '14:00', zone: 'Europe/Prague' }]);
+    const caption = root.querySelector('.caption');
+    expect(caption?.textContent).toBe('30 min call · Wed 14, 14:00 CET');
+    expect(caption?.getAttribute('title')).toBe(caption?.textContent);
+  });
+
   it('falls back to the sample for slots that are not whole, with nothing thrown (AC-06)', async () => {
     const log = vi.spyOn(console, 'error').mockImplementation(() => {});
     for (const bad of [
