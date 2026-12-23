@@ -1,4 +1,5 @@
 import {
+  PNG,
   args,
   base,
   buildEntry,
@@ -249,10 +250,27 @@ try {
     sessionPage(setItems, { width: 0, script: `${base}/embed/hostile-set.js` })
       .replace('width:0px', 'width:260px')
       .replace('</style>', `${css}</style>`);
+  // a dark page of a colour of its own, so that a cut-out of a card is told apart from the card (US2.6, AC-04).
+  const under = [32, 64, 128];
   const setServer = await serveBuilt(setBuild, [
     { path: '/set-clean.html', html: setPage('') },
     { path: '/set-hostile.html', html: setPage(hostile) },
+    {
+      path: '/set-cut.html',
+      html: setPage(`body{background:rgb(${under.join(',')})!important}`),
+    },
   ]);
+  // a point inside a cut-out of a card, from its top left corner, and the colour of the card there.
+  const cutOuts = {
+    'testimonial-card': [
+      { at: [5, 250], card: [236, 231, 223], share: 1 },
+      { at: [255, 250], card: [236, 231, 223], share: 1 },
+    ],
+    'launch-countdown': [
+      { at: [16, 21], card: [11, 11, 11], share: 0.85 },
+      { at: [16, 339], card: [11, 11, 11], share: 0.85 },
+    ],
+  };
   try {
     for (const [name, record] of Object.entries(engines)) {
       const browser = await playwright[name].launch();
@@ -284,6 +302,30 @@ try {
         if (dirty.width !== 260 || dirty.height !== 360)
           record.problems.push(`${clean.tag}: the card is ${dirty.width}x${dirty.height}`);
       });
+      const context = await browser.newContext({
+        viewport: { width: 700, height: 900 },
+        reducedMotion: 'reduce',
+      });
+      await installFixtures(context);
+      const tab = await context.newPage();
+      await tab.goto(`${setServer.origin}${base}/set-cut.html`);
+      await tab.evaluate(() => document.fonts.ready);
+      record.cutOuts = {};
+      for (const [tag, points] of Object.entries(cutOuts)) {
+        if (!builtSetTags.includes(tag)) continue;
+        const host = tab.locator(tag);
+        await host.scrollIntoViewIfNeeded();
+        const shot = PNG.sync.read(await host.screenshot({ scale: 'css' }));
+        record.cutOuts[tag] = points.map(({ at: [x, y], card, share }) => {
+          const i = (y * shot.width + x) * 4;
+          const seen = [...shot.data.subarray(i, i + 3)];
+          const wanted = card.map((c, n) => Math.round(under[n] * share + c * (1 - share)));
+          if (seen.some((v, n) => Math.abs(v - wanted[n]) > 3))
+            record.problems.push(`${tag}: the cut-out at ${x},${y} is ${seen}, not ${wanted}`);
+          return { at: [x, y], seen, wanted };
+        });
+      }
+      await context.close();
       await browser.close();
     }
   } finally {

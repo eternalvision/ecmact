@@ -50,9 +50,9 @@ const css = `
   .quote.mid { font-size: 18px; }
   .quote.mid.clamp { -webkit-line-clamp: 8; line-clamp: 8; }
   .quote.long { font-size: 15px; line-height: 1.25; }
-  .quote.long.clamp { -webkit-line-clamp: 10; line-clamp: 10; }
-  .quote.longest { font-size: 12px; line-height: 1.25; }
-  .quote.longest.clamp { -webkit-line-clamp: 13; line-clamp: 13; }
+  .quote.long.clamp { -webkit-line-clamp: 9; line-clamp: 9; }
+  .quote.longest { font-size: 12px; line-height: 1.2; }
+  .quote.longest.clamp { -webkit-line-clamp: 12; line-clamp: 12; }
   .sign { flex: none; padding-top: 14px; border-top: 2px dashed color-mix(in srgb, var(--w-fg, #2E2A24) 40%, transparent); }
   .who { margin: 0; font-size: 15px; line-height: normal; }
   .stars { display: block; margin-top: 4px; font-size: 14px; letter-spacing: 0.2em; line-height: normal; }

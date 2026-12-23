@@ -38,7 +38,7 @@ const css = `
   .c-step button { flex: none; width: 48px; height: 48px; padding: 0; border: 2px solid var(--w-fg, #2A0B05); border-radius: 50%; font: 700 22px/1 ${face}; }
   .c-step button:last-of-type { border: 0; background: var(--w-fg, #2A0B05); color: var(--w-on-accent, #FFFFFF); }
   .c-step button[aria-disabled='true'] { opacity: 0.5; }
-  .c-step button:last-of-type[aria-disabled='true'] { border: 2px dashed var(--w-on-accent, #FFFFFF); }
+  .c-step button:last-of-type[aria-disabled='true'] { border: 2px dashed var(--w-on-accent, #FFFFFF); opacity: 1; }
   .c-step output { flex: 1 1 0; min-width: 0; color: var(--w-accent, #FFFFFF); font-family: var(--w-display, ${face}); font-size: min(96px, calc((100cqi - 96px) * 0.86)); font-weight: 800; line-height: 0.9; letter-spacing: -0.06em; white-space: nowrap; }
   .c-step.long output { font-size: min(64px, calc((100cqi - 96px) * 0.56)); }
   .c-step.longest output { font-size: min(48px, calc((100cqi - 96px) * 0.42)); }

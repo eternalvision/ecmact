@@ -24,6 +24,7 @@ import { buildControls, controlsPage } from './controlsPage.mjs';
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target stage   (the stage of US1.4)
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target set     (the segments of `price-toggle`, US2.3)
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target ask     (the controls of section 02, US2.4 and US2.5)
+ *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target sell    (the controls of section 03, US2.6)
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --serve   (only serves the page, for the screen reader pass)
  *
  * Run from the repository root, on Node 22. The record goes to `measure/controls.json`.
@@ -1196,6 +1197,122 @@ const ask = async () => {
   }
 };
 
+/**
+ * The controls of the three widgets of section 03 (US2.6, `--target sell`) at 240, 260 and 360 pixels, in each engine:
+ * the two buttons of `cart-chip` (44 pixels, met by Tab, Enter and Space step, the limits are said and do nothing,
+ * `change` carries a number, the focus stays); `launch-countdown` and `testimonial-card` hold no control.
+ */
+const sell = async () => {
+  const { buildSession, sessionPage } = await import('./lib.mjs');
+  const tags = ['cart-chip', 'launch-countdown', 'testimonial-card'];
+  const widths = [240, 260, 360];
+  const local = await serveBuilt(
+    await buildSession(tags),
+    widths.flatMap((w) =>
+      tags.map((tag) => ({
+        path: `/sell-${tag}-${w}.html`,
+        html: sessionPage([{ tag, attributes: tag === 'cart-chip' ? { max: '3' } : {} }], {
+          width: w,
+        }),
+      })),
+    ),
+  );
+  try {
+    const engines = await eachEngine(async (name, browser) => {
+      const problems = [];
+      const tabKey = name === 'webkit' ? 'Alt+Tab' : 'Tab';
+      for (const w of widths) {
+        for (const tag of tags) {
+          const context = await browser.newContext({ viewport: { width: w + 80, height: 800 } });
+          const page = await context.newPage();
+          await page.goto(`${local.origin}${base}/sell-${tag}-${w}.html`);
+          await page.waitForFunction((t) => document.querySelector(t)?.shadowRoot, tag);
+          await page.evaluate(() => document.fonts.ready);
+          const found = await page.evaluate(
+            (t) =>
+              [
+                ...document
+                  .querySelector(t)
+                  .shadowRoot.querySelectorAll('button, input, a[href], [tabindex]'),
+              ].map((e) => {
+                const r = e.getBoundingClientRect();
+                return { name: e.getAttribute('aria-label'), w: r.width, h: r.height };
+              }),
+            tag,
+          );
+          if (tag !== 'cart-chip') {
+            if (found.length) problems.push(`${w}px ${tag}: holds ${found.length} controls`);
+            await context.close();
+            continue;
+          }
+          found
+            .filter((f) => f.w < 44 || f.h < 44)
+            .forEach((f) => problems.push(`${w}px: ${f.name} is ${f.w}x${f.h}`));
+          if (found.length !== 2) problems.push(`${w}px: ${found.length} targets, not 2`);
+          await page.evaluate(() => {
+            window.__events = [];
+            document
+              .querySelector('cart-chip')
+              .addEventListener('change', (e) => window.__events.push(e.detail?.qty));
+          });
+          const state = () =>
+            page.evaluate(() => {
+              const root = document.querySelector('cart-chip').shadowRoot;
+              return {
+                qty: root.querySelector('output').textContent,
+                focused: root.activeElement?.getAttribute('aria-label') ?? '',
+                off: [...root.querySelectorAll('button')].map((b) =>
+                  b.getAttribute('aria-disabled'),
+                ),
+                events: window.__events,
+              };
+            });
+          await page.keyboard.press(tabKey);
+          if ((await state()).focused !== 'One less') problems.push(`${w}px: Tab missed One less`);
+          await page.keyboard.press(tabKey);
+          if ((await state()).focused !== 'One more') problems.push(`${w}px: Tab missed One more`);
+          await page.keyboard.press('Enter');
+          await page.keyboard.press('Space');
+          let now = await state();
+          if (now.qty !== '3' || now.off[1] !== 'true' || now.focused !== 'One more')
+            problems.push(`${w}px: after Enter and Space ${JSON.stringify(now)}`);
+          if (JSON.stringify(now.events) !== '[3]')
+            problems.push(`${w}px: change sent ${JSON.stringify(now.events)}`);
+          await page.locator('cart-chip button').first().click();
+          await page.locator('cart-chip button').first().click();
+          await page.locator('cart-chip button').first().click();
+          await page.locator('cart-chip button').first().click({ force: true });
+          now = await state();
+          if (now.qty !== '0' || now.off[0] !== 'true' || now.events.join() !== '3,2,1,0')
+            problems.push(`${w}px: at the lower limit ${JSON.stringify(now)}`);
+          await context.close();
+        }
+      }
+      return { problems };
+    }, only);
+    const problems = Object.entries(engines).flatMap(([e, r]) =>
+      r.problems.map((p) => `${e} / ${p}`),
+    );
+    const record = {
+      ...(await stamp('controls')),
+      status: 'measured',
+      story: 'US2.6',
+      engines,
+      problems,
+    };
+    console.log(`controls of section 03: ${problems.length} problems`);
+    problems.forEach((p) => console.log(`  ${p}`));
+    console.log(await writeRecord('controls-sell', record));
+    process.exitCode = problems.length ? 1 : 0;
+  } finally {
+    local.close();
+  }
+};
+
+if (options.target === 'sell') {
+  await sell();
+  process.exit();
+}
 if (options.target === 'stage') {
   await stage();
   process.exit();

@@ -1,8 +1,8 @@
 {
   "script": "press",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "df706c6",
-  "at": "2026-12-23T16:42:00.939Z",
+  "commit": "a821f51",
+  "at": "2026-12-23T18:38:31.333Z",
   "status": "measured",
   "story": "US2.1, US2.2",
   "engines": {
@@ -63,7 +63,22 @@
           "heldOnBare": true,
           "under": []
         },
-        "keyboardControls": 72
+        "cart-chip": {
+          "controls": 2,
+          "heldOnBare": true,
+          "under": []
+        },
+        "launch-countdown": {
+          "controls": 0,
+          "heldOnBare": true,
+          "under": []
+        },
+        "testimonial-card": {
+          "controls": 0,
+          "heldOnBare": true,
+          "under": []
+        },
+        "keyboardControls": 69
       },
       "problems": []
     },
@@ -121,6 +136,21 @@
         },
         "consent-card": {
           "controls": 4,
+          "heldOnBare": true,
+          "under": []
+        },
+        "cart-chip": {
+          "controls": 2,
+          "heldOnBare": true,
+          "under": []
+        },
+        "launch-countdown": {
+          "controls": 0,
+          "heldOnBare": true,
+          "under": []
+        },
+        "testimonial-card": {
+          "controls": 0,
           "heldOnBare": true,
           "under": []
         },
@@ -182,6 +212,21 @@
         },
         "consent-card": {
           "controls": 4,
+          "heldOnBare": true,
+          "under": []
+        },
+        "cart-chip": {
+          "controls": 2,
+          "heldOnBare": true,
+          "under": []
+        },
+        "launch-countdown": {
+          "controls": 0,
+          "heldOnBare": true,
+          "under": []
+        },
+        "testimonial-card": {
+          "controls": 0,
           "heldOnBare": true,
           "under": []
         },
