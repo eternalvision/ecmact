@@ -102,7 +102,7 @@ try {
           const n = walker.currentNode;
           if (!n.textContent.trim() || n.parentElement.localName === 'style') continue;
           // a word that takes no press is drawing, as the brackets of D223: the board puts the stamp of
-          // `consent-card` in this corner (D231).
+          // `consent-card` in this corner (D232).
           if (
             tag === 'consent-card' &&
             n.parentElement.matches('.stamp') &&

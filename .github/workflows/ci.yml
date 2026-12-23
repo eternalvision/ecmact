@@ -76,6 +76,8 @@ jobs:
         if: needs.changes.outputs.code == 'true' && matrix.node == 22
       - run: npm run test:llm
         if: needs.changes.outputs.code == 'true'
+        env:
+          ECMACT_LLM_SITE: required
       - run: npm run test:consumer
         if: needs.changes.outputs.code == 'true' && matrix.node == 22
       - run: npm audit --omit=dev

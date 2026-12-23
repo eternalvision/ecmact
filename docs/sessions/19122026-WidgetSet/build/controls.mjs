@@ -976,7 +976,7 @@ const ask = async () => {
             const sent = await events();
             if (sent.length !== 1 || sent[0].index !== 0)
               problems.push(`${w}px: vote sent ${JSON.stringify(sent)}`);
-            // as on the board (D231): the options stay buttons, the pressed one keeps the focus and is marked, and a
+            // as on the board (D232): the options stay buttons, the pressed one keeps the focus and is marked, and a
             // second press changes nothing.
             if (!(await here('button.opt')))
               problems.push(`${w}px: the focus left the pressed option`);

@@ -58,7 +58,7 @@ export const readPosition = (value: string) => {
     : undefined;
 };
 
-/** The face of the action: its arrow is not in Archivo Black, and the board draws it with the arrow of Helvetica (D231). */
+/** The face of the action: its arrow is not in Archivo Black, and the board draws it with the arrow of Helvetica (D232). */
 const arrowFace = `'${fontFamily('archivo-black')}', 'Archivo Black', Helvetica, sans-serif`;
 
 const css = `
@@ -86,7 +86,7 @@ const css = `
  * visible label and an error text that the field points to. The address is checked for its form only; a refused value
  * sets `aria-invalid` and shows the reason. Enter in the field and the action both send it. The address is held in the
  * field and leaves the widget in the event only: nothing is stored, logged or sent (B07). The position line
- * holds the number of the host page, or the board's `[N]` while there is none (B04, D231).
+ * holds the number of the host page, or the board's `[N]` while there is none (B04, D232).
  * Attributes: `position` (a whole number from 1 up, set by the page when it has one after a `join`; empty or anything
  * else shows `[N]`) and the words of the table of defaults (`top-label`, `heading`, `field-label`, `placeholder`,
  * `cta`, `position-text`, `error-text`, `done-text`).

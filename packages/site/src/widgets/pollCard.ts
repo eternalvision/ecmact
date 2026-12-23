@@ -198,7 +198,7 @@ const css = `
 `;
 
 /**
- * Registers `<poll-card>`: a card of the organic family that asks one question, as the board card draws it (D231). Each
+ * Registers `<poll-card>`: a card of the organic family that asks one question, as the board card draws it (D232). Each
  * option is a button with its share, and a press is the vote: one per page view. After it the shares hold the vote, the
  * bar of the visitor's option is darker and a reader of the page hears "your vote". The vote is counted on the card
  * until the page sets `votes` again. Nothing is stored or sent: the vote leaves in the event only.
@@ -256,7 +256,7 @@ export const definePollCard = () =>
         emit('vote', { index: at, option: options.peek()[at] });
       };
       const shares = computed(() => sharesOf(counts.value));
-      // the board's own card after a press: its caption says thanks in the place of the word of the sample (D231).
+      // the board's own card after a press: its caption says thanks in the place of the word of the sample (D232).
       const boardVote = computed(
         () =>
           mine.value >= 0 &&

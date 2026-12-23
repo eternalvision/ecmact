@@ -185,7 +185,8 @@ describe('the README', () => {
   });
 
   it('links only to pages and sections of the site that exist', () => {
-    const known = new Set(['/', '/examples', '/widgets']);
+    // `/llms.txt` is a file that the build of the site serves (L01), not a page of the app.
+    const known = new Set(['/', '/examples', '/widgets', '/llms.txt']);
     const problems: string[] = [];
     for (const link of readme.matchAll(/\]\(https:\/\/ecmact\.dev([^)#]*)(?:#([^)]*))?\)/g)) {
       const path = (link[1] as string) || '/';

@@ -7,14 +7,14 @@ State: epic #240 "the deck", F4 running. Spec 1.2 and plan 1.2 are approved: `do
 Next:
 
 1. US6.1 AC-12 measures the cost of the stage with the widgets (D200, D201).
-2. All cards of US2.1 to US2.5 match their cards on `canvas/Main.dc.html` 1:1 (owner, 2026-12-22, "Совсем 1:1": contrast too, a failing board colour relaxes `contrast.mjs` for that pair, recorded; D223, D226, D229, D231). US2.6 is next. Before each story compare `canvas/Main.dc.html` with `project/Main.dc.html` of the design artifact (slug `23ace2d2-a8c0-4ad1-9490-c09414713510`). Method: `build/compareBoard.mjs <card>`; edge-to-edge parts are divs of the widget, not the shell caption (D226).
+2. All cards of US2.1 to US2.5 match their cards on `canvas/Main.dc.html` 1:1 (owner, 2026-12-22, "Совсем 1:1": contrast too, a failing board colour relaxes `contrast.mjs` for that pair, recorded; D223, D226, D229, D232). US2.6 is next. Before each story compare `canvas/Main.dc.html` with `project/Main.dc.html` of the design artifact (slug `23ace2d2-a8c0-4ad1-9490-c09414713510`). Method: `build/compareBoard.mjs <card>`; edge-to-edge parts are divs of the widget, not the shell caption (D226).
 3. US2.6 to US2.9, US2.7, P4, P5, US6.1, US7.1 follow; one at a time (all touch `content/widgetSet.ts`).
 
 Each story: own branch from `main`, one PR (title only), Node 22 gate, `sdd-reviewer`, merge when CI is green (D159).
 
 Carry over:
 
-- Nothing stands under a card (D186). The grip corner, the top right 44 by 44 px of a card, holds no control; drawing from the board may stand there (D223, D231).
+- Nothing stands under a card (D186). The grip corner, the top right 44 by 44 px of a card, holds no control; drawing from the board may stand there (D223, D232).
 - D192 to D204: a widget keeps its default words in `wordDefaults` and passes `wordAttributes` of it (a single lowercase word in a string literal fails the word scan); sample data lives in a `sampleData` literal; a widget that may not import `net.ts` takes `sharedWords` from `hostData.ts`.
 - PL6 and D225 (#285): US6.2 names the faces `https://embed.ecmact.dev/fonts/<file>` in `site.css`.
 - The board has no "STAR IT" and no convert button (only the older `Float.dc.html` has "STAR IT"); none is built (D226). The owner decides if he wants one.

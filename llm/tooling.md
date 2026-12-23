@@ -77,6 +77,8 @@ The configuration:
 
 The widget template adds `build:widget` and its own files.
 
+Both templates also have an `AGENTS.md` that tells a coding agent how ECMact works and links the reference at [llms.txt](https://ecmact.dev/llms.txt), and a `CLAUDE.md` that points to it.
+
 <a id="testing"></a>
 ## Testing
 
@@ -142,6 +144,11 @@ The tests of ECMact cover 100% of the library and of the site, and `npm test` fa
 Any bundler works, because the library is plain ES modules. Vite needs nothing beyond its defaults. The library is not transpiled below Vite's default target, so it uses modern syntax such as class fields and private `#fields`.
 
 In a widget project, `npm run build` also writes the embeddable script to `dist/widget/price-widget.js`, and `npm run build:widget` writes only that script.
+
+<a id="documentation-for-agents"></a>
+## Documentation for agents
+
+A coding agent can read these guides as Markdown. [llms.txt](https://ecmact.dev/llms.txt) is the index, with one line and a link for each guide, and [llms-full.txt](https://ecmact.dev/llms-full.txt) holds the guides, the examples and the type declarations in one file.
 
 <a id="next-step"></a>
 ## Next step

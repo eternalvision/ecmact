@@ -107,7 +107,7 @@ const css = `
  * Registers `<consent-card>`: a card with an own look that has one switch for each category of cookies and one action
  * that saves the choice. A switch is a `button` with `role="switch"` and its whole row is the target. A locked switch
  * can be focused, is announced as on and unavailable, and its name says that it is always on. The stamp stands where
- * the board draws it, in the top right of the card (D231). It is an interface and not a record of
+ * the board draws it, in the top right of the card (D232). It is an interface and not a record of
  * consent: the choices leave in the event only, and nothing is stored, logged or sent (B07).
  * Attributes: `categories` (a JSON list of one to three `{ id, label, locked, on }` with an id each; anything else
  * shows the three categories of the study) and the words of the table of defaults (`top-label`, `stamp`, `heading`,

@@ -38,7 +38,7 @@ const sampleTimes = ['09:30', '11:00', '14:00', '16:30'];
 
 /**
  * The template state of the widget (D202): what shows while the host page gives no days, as the board card draws it
- * (D231): the days, the chosen day and time, and the zone of the note. It is invented, and a reader of the page is told
+ * (D232): the days, the chosen day and time, and the zone of the note. It is invented, and a reader of the page is told
  * so (PL19).
  */
 const sampleData = {

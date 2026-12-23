@@ -3,9 +3,13 @@
   "compatibility_date": "2025-09-01",
   "workers_dev": false,
   "preview_urls": false,
+  "main": "./index.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "single-page-application",
+    // Only the reference asks the script: it turns the fallback into a 404 for a missing file (D231).
+    "run_worker_first": ["/llm/*"],
   },
   "routes": [{ "pattern": "ecmact.dev", "custom_domain": true }],
 }

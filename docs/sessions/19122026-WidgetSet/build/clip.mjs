@@ -287,7 +287,7 @@ const run = async (origin, paths, tags) => {
             await page.waitForTimeout(300);
           }
           if (variant.startsWith('after refused')) {
-            // `waitlist-card` is sent a bad address: the card with its reason under the field (D231).
+            // `waitlist-card` is sent a bad address: the card with its reason under the field (D232).
             await page.locator('waitlist-card input').fill('bad');
             await page.locator('waitlist-card .cta .c-btn').dispatchEvent('click');
             await page.waitForTimeout(100);

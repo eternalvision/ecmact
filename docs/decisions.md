@@ -1051,7 +1051,25 @@ Owner, 2026-12-22 ("Совсем 1:1"; #252 reopened). The board copies `canvas/
 - **Glyphs cut by their box.** A line box of height 1 with `overflow: hidden` cut descenders and the lean of an italic, which `clip.mjs` could not see (it compares rectangles). Those boxes now have room by a padding with an equal negative margin, and `clip.mjs` draws every box of the set that hides its overflow twice, with and without it, and reports the pictures that differ (the set and the sample of each widget).
 - **Left as they are.** The cells of `otp-input` are 44 px high, the board's 46 (its cell has the border outside 44); no change was asked there. The new check reports other cards (`slot-picker`, `poll-card`, `consent-card`, a long `local-price`, listed in `us2.3-record.md`): not checked by eye, the first three belong to the fix of US2.4.
 
-## D231 (2026-12-23) US2.4 matches its board cards 1:1 (#253)
+## D230 (2026-12-23) `AGENTS.md` and `CLAUDE.md` in the starter templates (#297)
+
+US8 of the plugin plan. `template/base/AGENTS.md` and `base/CLAUDE.md` (one line, `@AGENTS.md`) and `template/widget/AGENTS.md`; the tailwind overlay has none, so a Tailwind project holds the base file. All links point to `https://ecmact.dev`. Decided by the session; the owner may reverse each.
+
+- **The Tailwind line says what the template does.** The spec (T01) words it as "Tailwind classes and `shadow: false`", but the Tailwind template shares its stylesheet through `configure({ styles })` and keeps shadow roots, so the base file says that and points to `src/setup.ts`; a test reads `src/setup.ts` of a Tailwind project to keep it true. The widget file has no Tailwind section (the widget has no Tailwind option and no `setup`); it says to use the `css` option of `defineWidget`.
+- **The six rules R01 to R06 of Q4**, each with its guide link under `https://ecmact.dev/llm/<guide>.md`. R06 follows the wording of D211 (`em.Card` with the default prefix is right). `show` and `match` are named as 3.2 only.
+- **Tests** in `packages/create-ecmact/tests/project/scaffold.test.ts` (PL13): the file lists, the name, the links, the install lines, Latin letters only (T04), and that every `src/` or file path and every `npm run` script named in backticks exists in the project, in all three variants (AC-04).
+- **Guide `tooling`** (en and ru): one sentence on the two files; `llm/` regenerated.
+- **Merge**: both conditions of PL26 are met: #285 is deployed (D225; the deployment record is in PR #350) and the install is recorded in `docs/records/install-2026-12-21.md` of `ecmact-claude`. `create-ecmact` is not released; that stays the owner's word.
+
+## D231 (2026-12-23) The reference is served by the build of the site, and a missing file of `/llm/` is a 404 (#296)
+
+US2 of the plugin epic, decided by the session; the owner may reverse each.
+
+- **The build of the site holds the reference**, as PL10 has it: the plugin `referenceFiles` of `packages/site/vite.config.ts` copies `llm/` into `dist/llm/` and the two indexes to the root of `dist/`, and the dev server answers the same addresses. The copy that D225 added to `scripts/build-worker.mjs` is gone. `llms.txt` and `llms-full.txt` also stay under `llm/`, because the manifest lists them.
+- **The docs Worker has a script**, `workers/docs/index.js`, for `/llm/*` only (`run_worker_first`): an HTML answer of the assets there is the single-page fallback, and it becomes a 404 in plain text. This supersedes "no script" of D225 for this one Worker. Every other path is served as before, so an unknown path outside `/llm/` is still 200 with the page. A request under `/llm/` counts against the request limit of Workers; a static asset does not. Set aside: `404-page` mode with `_redirects` or one HTML copy per route, which repeats the list of the routes of the app and can drift from it.
+- **Checked locally** with `wrangler dev` (workerd) on the built docs Worker: `/llms.txt`, `/llms-full.txt`, `/llm/signals.md` answer 200 with a text type, `/llm/x.md` answers 404, also as a navigation, a revalidation answers 304, `/docs/signals` answers 200. The live check (AC-06) runs after the deploy of the merge; the commands are in `docs/handoff-claude-plugin.md`.
+
+## D232 (2026-12-23) US2.4 matches its board cards 1:1 (#253)
 
 Owner, 2026-12-22 ("Совсем 1:1"; #253 reopened). The look departures of D216 no longer hold; the tag names `waitlist-card` and `poll-card` stay.
 
@@ -1065,3 +1083,4 @@ Owner, 2026-12-22 ("Совсем 1:1"; #253 reopened). The look departures of D2
 - **The zone of `slot-picker`.** The short name is the one of today, because a day label carries no date: a slot past a change of the clocks may be named by the other name. The event holds the full name.
 - **`otp-input`.** The cells are 46 px high; the resend line has the board's line height.
 - **`clip.mjs`.** Real cuts fixed by room around the box (question of the poll, long price of `local-price`, waitlist heading) or by no side padding (days of `slot-picker` in WebKit). The check was wrong twice and now draws a turned box flat (the turned edge of the stamp was smoothed differently) and counts a difference only if a second drawing has it too (the countdown of `otp-input` ticked between two pictures). It also missed a cut of one CSS pixel, which at one device pixel to one is a pixel or two, under its noise limit: it now draws at two. `CLIP_SHOTS=<folder>` keeps the pictures.
+||||||| 3c0f18a
