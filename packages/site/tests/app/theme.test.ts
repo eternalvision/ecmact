@@ -988,17 +988,15 @@ const grainStyles = resolve(import.meta.dirname, '../../src/styles');
 const grainText = readFileSync(resolve(grainStyles, 'grain.css')).toString();
 const grainSheet = grainText.replace(/\/\*[\s\S]*?\*\//g, '');
 
-describe('the grain of the code blocks (D221)', () => {
-  it('is the background of a code block of the docs, an inline pattern with no request', () => {
+describe('the grain of the docs back (D224), none in the code blocks (D226)', () => {
+  it('has one rule, the layer of the docs back, and none for a code block', () => {
     expect(grainSheet.match(/[^{}]+\{/g)?.map((rule) => rule.trim())).toEqual([
-      '.prose .code {',
       '.docs-back::after {',
     ]);
-    expect(grainSheet).toMatch(/background-image:\s*url\("data:image\/svg\+xml,/);
-    expect(grainSheet).toContain('feTurbulence');
+    expect(grainSheet).not.toContain('.code');
+    expect(grainSheet).not.toContain('background-image');
+    expect(grainSheet).not.toContain('--tok-');
     expect(grainSheet.replace(/url\("data:[^"]*"\)/g, '')).not.toContain('url(');
-    expect(grainSheet).toContain('--tok-comment: #9b8f80;');
-    expect(grainSheet).toContain('--tok-punctuation: #9b8f80;');
   });
 
   it('is a layer of the docs back at the resolution of the screen, not a grain of the shader (D224)', () => {
