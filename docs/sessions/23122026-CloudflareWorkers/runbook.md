@@ -4,11 +4,11 @@ For the owner, after the PR is merged. The repository part is done and checked i
 
 ## What the repository gives
 
-Six assets-only Workers, one folder each under `workers/`, built by `node scripts/build-worker.mjs <name>` into `workers/<name>/dist` (ignored by git):
+Six static-assets Workers (only `ecmact-docs` has a script, D231), one folder each under `workers/`, built by `node scripts/build-worker.mjs <name>` into `workers/<name>/dist` (ignored by git):
 
 | Worker name (in `wrangler.jsonc`) | Domain               | Serves                                                                                                                       |
 | --------------------------------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `ecmact-docs`                     | `ecmact.dev`         | the site, `/llm/*`, `/llms.txt`; unknown paths get `index.html` (single page application)                                    |
+| `ecmact-docs`                     | `ecmact.dev`         | the site, `/llm/*`, `/llms.txt`; unknown paths get `index.html`, a missing file of `/llm/` a 404 (D231)                      |
 | `ecmact-starter`                  | `starter.ecmact.dev` | the app starter                                                                                                              |
 | `ecmact-widget`                   | `widget.ecmact.dev`  | the widget starter, `embed.html`, `price-widget.js`                                                                          |
 | `ecmact-embed`                    | `embed.ecmact.dev`   | `ecmact-widgets.js` and `fonts/`; `_headers` sets `Access-Control-Allow-Origin: *`                                           |
@@ -65,4 +65,8 @@ Then open `https://ecmact.dev/widgets` (the seven host pages load in frames of a
 
 - `npm create ecmact` output and the README already name the new addresses; a release of `create-ecmact` is needed for the template change to reach users (the owner's word, as always).
 - Plugin stories US2 and US8 can point at the new addresses.
-- The playground (US4.2): import `ecmact-play` with the row above, then run the header checks of `docs/sessions/20122026-Playground/measure/us4.2-record.md` against `https://play.ecmact.dev` (AC-03 deployed, the `307`s, the `404` of a missing runtime file, AC-02 by hand, AC-28 on the real origin). The links of the site to the playground are on in `main` and reach the public site when `ecmact-docs` deploys; if it is already connected, import `ecmact-play` at once, since until it answers the links lead nowhere.
+- The playground (US4.2): import `ecmact-play` with the row above, then run the header checks of `docs/sessions/20122026-Playground/measure/us4.2-record.md` against `https://play.ecmact.dev` (AC-03 deployed, the `307`s, the `404` of a missing runtime file, AC-02 by hand, AC-28 on the real origin). The links of the site to the playground are on in `main` and reach the public site when `ecmact-docs` deploys; if it is already connected, import `ecmact-play` at once, since until it answers the links lead nowhere.curl -s -o /dev/null -w '%{http_code} %{content_type}\n' https://ecmact.dev/llm/x.md # 404 text/plain
+
+```
+
+```

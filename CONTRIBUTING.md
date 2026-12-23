@@ -144,7 +144,7 @@ packages/create-ecmact/
 
 `llm/` holds the documentation as Markdown for AI tools: one file per guide, `examples.md` (the demos of the registry), `types.md` (the public declarations of the build), `llms.txt`, `llms-full.txt` and `manifest.json`. It is generated and committed: never edit it by hand. The logic is in `packages/site/src/llm/`.
 
-After a change under `src`, `packages/site/src/content` or `packages/site/src/demos`, or of the `version` or `description` of the root `package.json`, run `npm run build && npm run llm` and commit the result. `npm test` fails when a file that needs no build is stale, `npm run test:llm` when any file is; both name the files. Each file has a size budget in `packages/site/src/llm/manifest.ts`; raise one only with the reason written in `docs/decisions.md`.
+After a change under `src`, `packages/site/src/content` or `packages/site/src/demos`, or of the `version` or `description` of the root `package.json`, run `npm run build && npm run llm` and commit the result. `npm test` fails when a file that needs no build is stale, `npm run test:llm` when any file is; both name the files. `test:llm` also compares the copy in `packages/site/dist` when there is one, so run `npm run build:all` before it. Each file has a size budget in `packages/site/src/llm/manifest.ts`; raise one only with the reason written in `docs/decisions.md`.
 
 ## Imports
 

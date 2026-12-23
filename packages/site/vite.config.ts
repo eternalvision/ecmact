@@ -34,7 +34,9 @@ const widgetsBundle = (): Plugin => {
       });
       server.middlewares.use(async (request, response, next) => {
         const file = /\/embed\/fonts\/([\w-]+\.(?:woff2|txt))$/.exec(
-          new URL(request.url ?? '/', 'http://localhost').pathname,
+          String(request.url ?? '/')
+            .split(/[?#]/, 1)
+            .join(''),
         )?.[1];
         if (file === undefined) return next();
         try {
@@ -70,7 +72,9 @@ const starterPreview = (): Plugin => ({
   configureServer: (server) => {
     const address = `${server.config.base}starter/`;
     server.middlewares.use(address, async (request, response, next) => {
-      const path = new URL(request.url ?? '/', 'http://localhost').pathname;
+      const path = String(request.url ?? '/')
+        .split(/[?#]/, 1)
+        .join('');
       if (path !== '/' && path !== '/index.html') return next();
       try {
         const page = (await readFile(`${template}index.html`, 'utf8'))
@@ -117,7 +121,9 @@ const referenceFiles = (): Plugin => ({
   configureServer: (server) => {
     const base = server.config.base;
     server.middlewares.use(async (request, response, next) => {
-      const path = new URL(request.url ?? '/', 'http://localhost').pathname;
+      const path = String(request.url ?? '/')
+        .split(/[?#]/, 1)
+        .join('');
       if (!path.startsWith(base)) return next();
       const rest = path.slice(base.length);
       const root = rest === 'llms.txt' || rest === 'llms-full.txt';

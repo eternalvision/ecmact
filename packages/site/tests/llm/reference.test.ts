@@ -235,10 +235,12 @@ describe('the reference in llm/', () => {
 describe.runIf(mode === 'full')('the reference in the built site', () => {
   const index = readSite('index.html');
   if (!index && process.env.ECMACT_LLM_SITE !== 'required') {
+    console.warn('packages/site/dist is missing, the built site is not checked: npm run build:all');
     it.skip('is not checked: packages/site/dist is missing, run `npm run build:all`', () => {});
     return;
   }
   const base = process.env.SITE_BASE ?? '/';
+  const rebuild = 'packages/site/dist is stale. Run: npm run build --workspace packages/site';
 
   it('is read from a build under the base of this run', () => {
     expect(index?.toString(), 'Run: npm run build:all').toContain(`src="${base}assets/`);
@@ -246,13 +248,13 @@ describe.runIf(mode === 'full')('the reference in the built site', () => {
 
   it('serves every file of llm/ byte for byte, the two indexes at the root too', () => {
     const names = [...readReference().keys()];
-    expect(listSiteReference().sort()).toEqual([...names].sort());
+    expect(listSiteReference().sort(), rebuild).toEqual([...names].sort());
     const served = [...names.map((name) => `llm/${name}`), 'llms.txt', 'llms-full.txt'];
     const changed = served.filter((path) => {
       const source = path.startsWith('llm/') ? path : `llm/${path}`;
       return !readSite(path)?.equals(readRepository(source));
     });
-    expect(changed).toEqual([]);
+    expect(changed, rebuild).toEqual([]);
   });
 
   it('resolves every link of llms.txt', () => {
@@ -262,7 +264,10 @@ describe.runIf(mode === 'full')('the reference in the built site', () => {
         .matchAll(/\]\(https:\/\/ecmact\.dev\/([^)#]+)/g),
     ];
     expect(links.length).toBeGreaterThan(0);
-    expect(links.map((link) => link[1]!).filter((path) => !readSite(path))).toEqual([]);
+    expect(
+      links.map((link) => link[1]!).filter((path) => !readSite(path)),
+      rebuild,
+    ).toEqual([]);
   });
 });
 
