@@ -252,7 +252,7 @@ const css = `
   .block { flex: none; min-width: 0; }
   .price { max-width: 100%; font-family: var(--w-display, ${face}); font-size: 60px; font-weight: 800; line-height: 0.9; letter-spacing: -0.05em; overflow-wrap: anywhere; }
   .price.mid { font-size: 40px; }
-  .price.long { font-size: 26px; }
+  .price.long { font-size: 26px; padding: 4px 2px; margin: -4px -2px; }
   .local { margin: 8px 0 0; font-size: 17px; font-weight: 500; line-height: 1.25; }
   .caption { flex: none; margin: 0; font-size: 14px; font-weight: 400; line-height: normal; opacity: 1; }
   .slot { display: contents; }

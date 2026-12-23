@@ -129,11 +129,11 @@ describe('<waitlist-card>', () => {
     const field = await type(root, ' ada@example.com ');
     await send(root);
     expect(seen).toEqual([{ email: 'ada@example.com' }]);
-    expect(root.querySelector('[aria-live="polite"]')?.textContent).toBe("YOU'RE ON THE LIST");
+    expect(root.querySelector('.line')?.textContent).toBe("YOU'RE ON THE LIST");
     await send(root);
     expect(seen).toHaveLength(1);
     await type(root, 'grace@example.com');
-    expect(root.querySelector('[aria-live="polite"]')?.textContent).toBe('');
+    expect(root.querySelector('.line')?.textContent).toBe("YOU'LL BE #[N] IN LINE");
     field.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }),
     );
@@ -156,7 +156,7 @@ describe('<waitlist-card>', () => {
     await type(root, 'ada@example.com');
     await send(root);
     expect(seen).toHaveLength(1);
-    expect(root.querySelector('[aria-live="polite"]')?.textContent).toBe("YOU'RE ON THE LIST");
+    expect(root.querySelector('.line')?.textContent).toBe("YOU'RE ON THE LIST");
   });
 
   it('names a reason even when the page empties the error word (AC-02)', async () => {
@@ -167,23 +167,35 @@ describe('<waitlist-card>', () => {
     expect(root.querySelector('[role="alert"]')?.textContent).not.toBe('');
   });
 
-  it('shows the position only when the page gives one (B04)', async () => {
+  it('shows the line of the board, with a number only when the page gives one (B04)', async () => {
     const { element, root } = await mountWidget('waitlist-card');
-    expect(root.querySelector('[aria-live="polite"]')?.textContent).toBe('');
+    const line = () => root.querySelector('.line')?.textContent;
+    expect(line()).toBe("YOU'LL BE #[N] IN LINE");
     element.setAttribute('position', '42');
     await vi.advanceTimersByTimeAsync(0);
-    expect(root.querySelector('[aria-live="polite"]')?.textContent).toBe("YOU'LL BE #42 IN LINE");
+    expect(line()).toBe("YOU'LL BE #42 IN LINE");
     element.setAttribute('position', '1234');
     await vi.advanceTimersByTimeAsync(0);
-    expect(root.querySelector('[aria-live="polite"]')?.textContent).toBe(
-      "YOU'LL BE #1,234 IN LINE",
-    );
+    expect(line()).toBe("YOU'LL BE #1,234 IN LINE");
     ['0', 'soon', '<b>3</b>', ''].forEach((bad) => {
       element.setAttribute('position', bad);
     });
     await vi.advanceTimersByTimeAsync(0);
-    expect(root.querySelector('[aria-live="polite"]')?.textContent).toBe('');
+    expect(line()).toBe("YOU'LL BE #[N] IN LINE");
     expect(root.querySelector('b')).toBeNull();
+  });
+
+  it('says it was sent on the line without a number, and only to a reader when there is one', async () => {
+    const { element, root } = await mountWidget('waitlist-card');
+    await type(root, 'ada@example.com');
+    await send(root);
+    expect(root.querySelector('.line')?.textContent).toBe("YOU'RE ON THE LIST");
+    element.setAttribute('position', '7');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(root.querySelector('.line')?.textContent).toBe("YOU'LL BE #7 IN LINE");
+    expect(root.querySelector('[role="status"]')?.textContent).toBe(
+      "YOU'RE ON THE LIST. YOU'LL BE #7 IN LINE",
+    );
   });
 
   it('keeps the address in the event only: nothing is stored, logged or sent (AC-05)', async () => {
@@ -199,6 +211,28 @@ describe('<waitlist-card>', () => {
     expect(warn).not.toHaveBeenCalled();
     expect(error).not.toHaveBeenCalled();
     expect(document.cookie).toBe('');
+  });
+
+  it('tells a screen reader that it was sent, and nothing about the placeholder', async () => {
+    const { element, root } = await mountWidget('waitlist-card');
+    const status = () => root.querySelector('[role="status"]')?.textContent;
+    expect(root.querySelector('[aria-live="polite"]')).toBeNull();
+    expect(status()).toBe('');
+    await type(root, 'ada@example.com');
+    await send(root);
+    expect(status()).toBe("YOU'RE ON THE LIST");
+    element.setAttribute('position', '7');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(status()).toBe("YOU'RE ON THE LIST. YOU'LL BE #7 IN LINE");
+    await type(root, 'grace@example.com');
+    expect(status()).toBe('');
+  });
+
+  it('writes the general form with the placeholder of a position with plural forms', async () => {
+    const { root } = await mountWidget('waitlist-card', {
+      'position-text': '{n} person ahead|{n} people ahead',
+    });
+    expect(root.querySelector('.line')?.textContent).toBe('[N] people ahead');
   });
 
   it('shows a long heading cut at two lines with the whole of it in its title (AC-07)', async () => {
@@ -234,8 +268,8 @@ describe('<waitlist-card>', () => {
     expect(root.querySelector('.c-error')?.textContent).toBe('other error-text');
     await type(root, 'ada@example.com');
     await send(root);
-    const lines = [...root.querySelectorAll('.line')].map((line) => line.textContent);
-    expect(lines).toEqual(['other done-text', 'other 7']);
+    expect(root.querySelector('.line')?.textContent).toBe('other 7');
+    expect(root.querySelector('[role="status"]')?.textContent).toBe('other done-text. other 7');
   });
 
   it('keeps no timer and nothing after it is removed', async () => {

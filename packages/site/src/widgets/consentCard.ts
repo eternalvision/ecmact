@@ -82,17 +82,23 @@ export const readCategories = (value: string) => {
 const face = `var(--w-font, '${fontFamily('courier-prime')}', 'Courier Prime', ui-monospace, Menlo, monospace)`;
 
 const css = `
-  .card { position: relative; padding: 16px 20px; border-radius: var(--w-radius, 10px); background: var(--w-bg, #D9B98B); color: var(--w-fg, #3B2410); box-shadow: var(--w-shadow, 0 18px 40px -16px #3b241080, 0 2px 6px #3b241033); font-family: ${face}; }
-  .label { padding-inline-end: 88px; font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: none; opacity: 1; }
-  .body { gap: 8px; justify-content: space-between; }
-  .stamp { position: absolute; top: 8px; right: 52px; box-sizing: border-box; display: grid; place-items: center; width: 32px; height: 32px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 2px dashed currentColor; border-radius: 4px; font-size: 9px; line-height: 1; transform: rotate(6deg); pointer-events: none; }
-  .heading { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.15; }
-  .heading.clamp { -webkit-line-clamp: 2; line-clamp: 2; }
-  .switches { display: flex; flex-direction: column; }
-  .c-switch { border-bottom: 1px dashed #3b241066; font-size: 14px; }
+  .card { position: relative; gap: 0; padding: 26px; border-radius: var(--w-radius, 10px); background: var(--w-bg, #D9B98B); color: var(--w-fg, #3B2410); box-shadow: var(--w-shadow, 0 34px 60px -24px #3a2a1a66, 0 10px 20px -10px #0000002e); font-family: ${face}; line-height: normal; }
+  .label.clamp { display: block; height: 40px; padding-inline-end: 52px; font-size: 15px; font-weight: 400; letter-spacing: normal; line-height: 42px; text-transform: none; text-overflow: ellipsis; white-space: nowrap; opacity: 1; }
+  .body { display: contents; }
+  .stamp { position: absolute; top: 26px; right: 26px; box-sizing: border-box; display: grid; place-items: center; width: 40px; height: 40px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 2px dashed currentColor; border-radius: 4px; font-size: 10px; line-height: normal; transform: rotate(6deg); pointer-events: none; }
+  .heading { margin: 0; font-size: 21px; font-weight: 700; line-height: 1.15; }
+  .heading.clamp { -webkit-line-clamp: 3; line-clamp: 3; }
+  .rows, .cta { flex: none; }
+  .switches { display: flex; flex-direction: column; gap: 6px; }
+  .c-switch { position: relative; gap: 0; min-height: 44px; margin: -3.5px 0; padding: 0 0 1px; font-size: 14px; line-height: normal; }
+  .c-switch::after { content: ''; position: absolute; inset: auto 0 3.5px 0; border-bottom: 1px dashed #3b241066; }
   .c-switch span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; min-width: 0; overflow: hidden; overflow-wrap: anywhere; }
+  .c-switch i { box-sizing: border-box; }
+  @media (prefers-reduced-motion: no-preference) { .c-switch i::after { transition: left 0.2s; } }
+  .c-switch[aria-disabled='true'] { cursor: not-allowed; }
+  .c-switch[aria-disabled='true'] i { border-style: solid; opacity: 0.6; }
   .c-switch[aria-checked='true'] i { background: var(--w-accent, #3B2410); border-color: var(--w-accent, #3B2410); color: var(--w-on-accent, #D9B98B); }
-  .cta .c-btn { display: block; width: 100%; padding: 0 12px; border-color: var(--w-accent, #3B2410); border-radius: 999px; background: var(--w-accent, #3B2410); color: var(--w-on-accent, #D9B98B); font-size: 15px; font-weight: 700; line-height: 40px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cta .c-btn { display: block; width: 100%; min-height: 44px; padding: 2px 12px 0; border: 0; border-radius: 999px; background: var(--w-accent, #3B2410); color: var(--w-on-accent, #F4E7D2); font-size: 15px; font-weight: 700; line-height: 42px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .card .c-switch:focus-visible, .card .c-btn:focus-visible { outline-color: var(--w-focus, var(--w-accent, #3B2410)); }
   .c-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 `;
@@ -100,8 +106,8 @@ const css = `
 /**
  * Registers `<consent-card>`: a card with an own look that has one switch for each category of cookies and one action
  * that saves the choice. A switch is a `button` with `role="switch"` and its whole row is the target. A locked switch
- * can be focused, is announced as on and unavailable, and its name says that it is always on. The stamp stands left of
- * the top right corner, which the grip of the stage covers. It is an interface and not a record of
+ * can be focused, is announced as on and unavailable, and its name says that it is always on. The stamp stands where
+ * the board draws it, in the top right of the card (D232). It is an interface and not a record of
  * consent: the choices leave in the event only, and nothing is stored, logged or sent (B07).
  * Attributes: `categories` (a JSON list of one to three `{ id, label, locked, on }` with an id each; anything else
  * shows the three categories of the study) and the words of the table of defaults (`top-label`, `stamp`, `heading`,
@@ -173,7 +179,7 @@ export const defineConsentCard = () =>
           ),
         ],
       );
-      // the stamp is the card's, not of its body: it stands left of the grip corner and no line runs under it.
+      // the stamp is the card's, not of its body: it stands in the row of the label, as the board draws it.
       const stamp = computed(() => props.stamp);
       shell.append(span({ class: 'stamp', title: stamp }, stamp));
       return shell;

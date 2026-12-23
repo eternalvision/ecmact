@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import {
   args,
   base,
@@ -119,19 +119,38 @@ const findCutGlyphs = async (page, tags) => {
         return { text: text.slice(0, 40), by: `${el.localName}.${el.classList[0] ?? ''}` };
       });
       if (!info) continue;
+      // a turned box is drawn flat: the edge of a turned clip is smoothed differently and reads as a cut glyph.
+      await box.evaluate((el) => el.style.setProperty('transform', 'none', 'important'));
       const r = await box.boundingBox();
+      // a node that a new render replaced between the two looks has no box left to draw.
+      if (!r) continue;
       const clip = { x: r.x - 6, y: r.y - 6, width: r.width + 12, height: r.height + 12 };
-      const cut = await page.screenshot({ clip });
-      await box.evaluate((el) => el.style.setProperty('overflow', 'visible', 'important'));
-      const whole = await page.screenshot({ clip });
-      await box.evaluate((el) => el.style.removeProperty('overflow'));
-      const pixels = await judge.evaluate(changedPixels, [
-        cut.toString('base64'),
-        whole.toString('base64'),
-      ]);
-      // a text that changed between the two drawings, a countdown, is not a cut glyph.
-      const after = await box.evaluate((el) => el.textContent.trim().slice(0, 40));
-      if (pixels > fewPixels && after === info.text) found.push({ tag, pixels, ...info });
+      /** Draws the box as it is and with its overflow shown, and counts the changed pixels. */
+      const draw = async () => {
+        const cut = await page.screenshot({ clip });
+        await box.evaluate((el) => el.style.setProperty('overflow', 'visible', 'important'));
+        const whole = await page.screenshot({ clip });
+        await box.evaluate((el) => el.style.removeProperty('overflow'));
+        const pixels = await judge.evaluate(changedPixels, [
+          cut.toString('base64'),
+          whole.toString('base64'),
+        ]);
+        return { cut, whole, pixels };
+      };
+      let drawn = await draw();
+      // a countdown may tick between the two drawings: a difference counts only when it is there a second time.
+      if (drawn.pixels > fewPixels) drawn = await draw();
+      const { cut, whole, pixels } = drawn;
+      await box.evaluate((el) => el.style.removeProperty('transform'));
+      if (pixels > fewPixels) {
+        found.push({ tag, pixels, ...info });
+        // CLIP_SHOTS=<folder> keeps both drawings, to be looked at enlarged.
+        if (process.env.CLIP_SHOTS) {
+          const name = `${process.env.CLIP_SHOTS}/${tag}-${page.context().browser().browserType().name()}-${Math.round(r.width)}`;
+          await writeFile(`${name}-cut.png`, cut);
+          await writeFile(`${name}-whole.png`, whole);
+        }
+      }
     }
   }
   await judge.close();
@@ -157,12 +176,16 @@ const run = async (origin, paths, tags) => {
                 'after retry raised spacing',
                 'after yearly',
                 'after yearly raised spacing',
+                'after refused',
+                'after refused raised spacing',
               ]
             : []),
         ]) {
           const context = await browser.newContext({
             viewport: { width: width + 80, height: 900 },
             reducedMotion: 'reduce',
+            // at two device pixels to one a cut of a single CSS pixel is many pixels, over the noise of smoothing.
+            deviceScaleFactor: 2,
           });
           // the failed variants answer both services with a 429, so that the retry and its line are drawn (L04, L06).
           const log = await installFixtures(
@@ -263,6 +286,22 @@ const run = async (origin, paths, tags) => {
             await page.evaluate(() => window.scrollTo(0, 0));
             await page.waitForTimeout(300);
           }
+          if (variant.startsWith('after refused')) {
+            // `waitlist-card` is sent a bad address: the card with its reason under the field (D232).
+            await page.locator('waitlist-card input').fill('bad');
+            await page.locator('waitlist-card .cta .c-btn').dispatchEvent('click');
+            await page.waitForTimeout(100);
+            const refused = await page.evaluate(() =>
+              document
+                .querySelector('waitlist-card')
+                .shadowRoot.querySelector('input')
+                .getAttribute('aria-invalid'),
+            );
+            if (refused !== 'true')
+              throw new Error(`waitlist-card did not refuse (${variant}, ${width}px)`);
+            await page.evaluate(() => window.scrollTo(0, 0));
+            await page.waitForTimeout(300);
+          }
           if (target === 'set' && variant === 'plain') {
             out.cases[`${width}px cut glyphs`] = await findCutGlyphs(page, tags);
             // the sample of a widget has other letters and a looser layout than the long values of the set.
@@ -275,6 +314,12 @@ const run = async (origin, paths, tags) => {
             await sample.waitForTimeout(100);
             out.cases[`${width}px cut glyphs after yearly`] = await findCutGlyphs(sample, [
               'price-toggle',
+            ]);
+            await sample.locator('waitlist-card input').fill('bad');
+            await sample.locator('waitlist-card .cta .c-btn').dispatchEvent('click');
+            await sample.waitForTimeout(100);
+            out.cases[`${width}px cut glyphs after refused`] = await findCutGlyphs(sample, [
+              'waitlist-card',
             ]);
             await sample.close();
             await page.evaluate(() => window.scrollTo(0, 0));

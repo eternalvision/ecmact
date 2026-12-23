@@ -40,12 +40,29 @@ const options = JSON.stringify(['Cats', 'Dogs']);
 const buttons = (root: ShadowRoot) => [...root.querySelectorAll<HTMLButtonElement>('button.opt')];
 
 /**
- * Reads the rows of the result.
+ * Reads the shares that the options show.
  *
  * @param root - The shadow root.
- * @returns The rows.
+ * @returns The shares.
  */
-const rows = (root: ShadowRoot) => [...root.querySelectorAll<HTMLElement>('li.opt')];
+const shares = (root: ShadowRoot) => buttons(root).map((b) => b.querySelector('.num')?.textContent);
+
+/**
+ * Reads which option is marked as the visitor's.
+ *
+ * @param root - The shadow root.
+ * @returns Its index, or -1.
+ */
+const marked = (root: ShadowRoot) => buttons(root).findIndex((b) => b.classList.contains('mine'));
+
+/**
+ * Reads the widths of the bars.
+ *
+ * @param root - The shadow root.
+ * @returns The widths.
+ */
+const bars = (root: ShadowRoot) =>
+  buttons(root).map((b) => b.querySelector<HTMLElement>('.bar')?.style.width);
 
 /**
  * Presses an option and lets the card draw.
@@ -89,16 +106,23 @@ describe('the readers', () => {
 });
 
 describe('<poll-card>', () => {
-  it('shows its sample with a caption that says so (AC-03)', async () => {
-    const { root, text } = await mountWidget('poll-card');
+  it('shows the card of the board: the sample with its shares and caption (AC-03)', async () => {
+    const { root } = await mountWidget('poll-card');
     expect(root.querySelector('.label')?.textContent).toBe('poll');
     expect(root.querySelector('.question')?.textContent).toBe('Tabs or spaces?');
-    expect(buttons(root).map((b) => b.textContent)).toEqual(['Tabs', 'Spaces', 'Linter decides']);
-    expect(root.querySelector('.caption')?.textContent).toBe('26 votes · Sample data');
-    expect(text()).not.toContain('%');
+    expect(buttons(root).map((b) => b.querySelector('.name')?.textContent)).toEqual([
+      'Tabs',
+      'Spaces',
+      'Linter decides',
+    ]);
+    expect(shares(root)).toEqual(['54%', '35%', '12%']);
+    expect(root.querySelector('.caption')?.textContent).toBe('26 votes · sample');
+    expect(marked(root)).toBe(-1);
+    expect(bars(root)).toEqual(['54%', '35%', '12%']);
+    expect(buttons(root).map((b) => b.getAttribute('aria-disabled'))).toEqual([null, null, null]);
   });
 
-  it('takes one vote by a press, then lists the shares with numbers and marks the vote (AC-03)', async () => {
+  it('takes one vote by a press, keeps the buttons and marks the vote for every reader (AC-03)', async () => {
     const seen: unknown[] = [];
     const { root } = await mountWidget(
       'poll-card',
@@ -106,87 +130,83 @@ describe('<poll-card>', () => {
       { vote: (event) => seen.push(event.detail) },
     );
     expect(root.querySelector('.caption')?.textContent).toBe('4 votes');
+    const [, second] = buttons(root);
+    second?.focus();
     await vote(root, 1);
     expect(seen).toEqual([{ index: 1, option: 'Dogs' }]);
-    expect(buttons(root)).toEqual([]);
-    const list = root.querySelector('ul.results') as HTMLElement;
-    expect(list.getAttribute('aria-label')).toBe('Pets?');
-    expect(rows(root).map((row) => row.querySelector('.num')?.textContent)).toEqual([
-      '3 · 60%',
-      '2 · 40%',
-    ]);
-    const mine = rows(root)[1] as HTMLElement;
-    expect(mine.classList.contains('mine')).toBe(true);
-    expect(mine.querySelector('.name')?.textContent).toContain('✓');
-    expect(mine.querySelector('.c-vh')?.textContent).toBe(' your vote');
-    expect(rows(root)[0]?.querySelector('.c-vh')).toBeNull();
+    expect(buttons(root)[1]).toBe(second);
+    expect(root.activeElement).toBe(second);
+    expect(shares(root)).toEqual(['60%', '40%']);
+    expect(bars(root)).toEqual(['60%', '40%']);
+    expect(marked(root)).toBe(1);
+    expect(second?.querySelector('.c-vh')?.textContent).toBe(' your vote');
+    expect(buttons(root)[0]?.querySelector('.c-vh')).toBeNull();
+    expect(buttons(root).map((b) => b.getAttribute('aria-disabled'))).toEqual(['true', 'true']);
     expect(root.querySelector('.caption')?.textContent).toBe('5 votes · thanks');
     expect(root.querySelector('.caption')?.getAttribute('aria-live')).toBe('polite');
-    await vi.advanceTimersByTimeAsync(0);
-    expect(root.activeElement).toBe(list);
   });
 
-  it('counts the vote on the sample, and keeps the sample word', async () => {
+  it('counts the vote on the sample, and the caption is the board caption', async () => {
     const { root } = await mountWidget('poll-card');
     await vote(root, 0);
-    expect(root.querySelector('.caption')?.textContent).toBe('27 votes · Sample data · thanks');
-    expect(rows(root)[0]?.querySelector('.num')?.textContent).toBe('15 · 56%');
+    expect(root.querySelector('.caption')?.textContent).toBe('27 votes · thanks');
+    expect(shares(root)[0]).toBe('56%');
+    expect(root.querySelector('.card > .c-vh')?.textContent).toBe('sample');
+  });
+
+  it('keeps the word of the sample on invented counts that are not the board card (B03)', async () => {
+    const { root } = await mountWidget('poll-card', { options });
+    expect(root.querySelector('.card > .c-vh')?.textContent).toBe('');
+    await vote(root, 0);
+    expect(root.querySelector('.caption')?.textContent).toContain('· sample · thanks');
+    const { root: known } = await mountWidget('poll-card', { voted: '1' });
+    expect(known.querySelector('.caption')?.textContent).toBe('26 votes · sample · thanks');
+    const { root: asked } = await mountWidget('poll-card', { question: 'Lunch?' });
+    await vote(asked, 0);
+    expect(asked.querySelector('.caption')?.textContent).toBe('27 votes · sample · thanks');
   });
 
   it('does not count the vote twice when the page sends the new tally', async () => {
     const { element, root } = await mountWidget('poll-card', { options, votes: '[3,1]' });
     await vote(root, 0);
-    expect(rows(root)[0]?.querySelector('.num')?.textContent).toBe('4 · 80%');
+    expect(shares(root)).toEqual(['80%', '20%']);
     element.setAttribute('votes', '[4,1]');
     await vi.advanceTimersByTimeAsync(0);
-    expect(rows(root)[0]?.querySelector('.num')?.textContent).toBe('4 · 80%');
+    expect(shares(root)).toEqual(['80%', '20%']);
     expect(root.querySelector('.caption')?.textContent).toBe('5 votes · thanks');
-  });
-
-  it('keeps the focus on the result when the page sends the new tally', async () => {
-    const { element, root } = await mountWidget('poll-card', { options, votes: '[3,1]' });
-    await vote(root, 0);
-    await vi.advanceTimersByTimeAsync(0);
-    const list = root.querySelector('ul.results') as HTMLElement;
-    expect(root.activeElement).toBe(list);
-    element.setAttribute('votes', '[4,1]');
-    await vi.advanceTimersByTimeAsync(0);
-    const next = root.querySelector('ul.results') as HTMLElement;
-    expect(root.activeElement).toBe(next);
-    expect(next.getAttribute('role')).toBe('list');
   });
 
   it("forgets the visitor's vote for a new question, new options, or a `voted` that went away", async () => {
     const { element, root } = await mountWidget('poll-card', { options, votes: '[3,1]' });
     await vote(root, 0);
-    expect(buttons(root)).toEqual([]);
     element.setAttribute('question', 'Another?');
     element.setAttribute('options', JSON.stringify(['X', 'Y']));
     element.setAttribute('votes', '[0,0]');
     await vi.advanceTimersByTimeAsync(0);
-    expect(buttons(root)).toHaveLength(2);
+    expect(marked(root)).toBe(-1);
+    expect(shares(root)).toEqual(['0%', '0%']);
     expect(root.querySelector('.caption')?.textContent).not.toContain('thanks');
     element.setAttribute('voted', '1');
     await vi.advanceTimersByTimeAsync(0);
-    expect(buttons(root)).toEqual([]);
+    expect(marked(root)).toBe(1);
     element.removeAttribute('voted');
     await vi.advanceTimersByTimeAsync(0);
-    expect(buttons(root)).toHaveLength(2);
+    expect(marked(root)).toBe(-1);
   });
 
-  it('starts with the result when the page knows the vote, and takes no second vote', async () => {
+  it('starts marked when the page knows the vote, and takes no second vote', async () => {
     const seen: unknown[] = [];
     const { element, root } = await mountWidget(
       'poll-card',
       { options, votes: '[3,1]', voted: '0' },
       { vote: (event) => seen.push(event.detail) },
     );
-    expect(buttons(root)).toEqual([]);
-    expect(rows(root)[0]?.classList.contains('mine')).toBe(true);
+    expect(marked(root)).toBe(0);
     expect(root.querySelector('.caption')?.textContent).toBe('4 votes · thanks');
     element.setAttribute('voted', '1');
     await vi.advanceTimersByTimeAsync(0);
-    expect(rows(root)[1]?.classList.contains('mine')).toBe(true);
+    expect(marked(root)).toBe(1);
+    await vote(root, 0);
     expect(seen).toEqual([]);
   });
 
@@ -217,11 +237,11 @@ describe('<poll-card>', () => {
     }
     const { root } = await mountWidget('poll-card', { options, votes: '[1,2,3]' });
     expect(buttons(root)).toHaveLength(2);
-    expect(root.querySelector('.caption')?.textContent).toBe('23 votes · Sample data');
+    expect(root.querySelector('.caption')?.textContent).toBe('23 votes · sample');
     const four = JSON.stringify(['a', 'b', 'c', 'd']);
     const { root: wide } = await mountWidget('poll-card', { options: four });
     expect(buttons(wide)).toHaveLength(4);
-    expect(wide.querySelector('.caption')?.textContent).toBe('28 votes · Sample data');
+    expect(wide.querySelector('.caption')?.textContent).toBe('28 votes · sample');
     expect(log).not.toHaveBeenCalled();
   });
 
@@ -230,10 +250,11 @@ describe('<poll-card>', () => {
     expect(root.querySelector('.caption')?.textContent).toBe('1 vote');
     const { root: big } = await mountWidget('poll-card', {
       options,
-      votes: '[999,100]',
+      votes: '[999999,999999]',
       voted: '0',
     });
-    expect(rows(big)[0]?.querySelector('.num')?.textContent).toBe('999 · 91%');
+    expect(big.querySelector('.caption')?.textContent).toBe('1,999,998 votes · thanks');
+    expect(shares(big)).toEqual(['50%', '50%']);
   });
 
   it('shortens a long question and a long option, and keeps the whole in a title (AC-07)', async () => {
@@ -246,8 +267,7 @@ describe('<poll-card>', () => {
     expect(root.querySelector('.question')?.getAttribute('title')).toBe(`<b>${question}</b>`);
     expect(root.querySelector('b, i')).toBeNull();
     expect(buttons(root)[0]?.title).toBe(long);
-    await vote(root, 0);
-    expect(rows(root)[0]?.title).toBe(long);
+    expect(buttons(root)[0]?.querySelector('.name')?.getAttribute('title')).toBe(long);
   });
 
   it('changes the text for every word attribute, without a reload (W-2)', async () => {
@@ -268,9 +288,11 @@ describe('<poll-card>', () => {
     expect(root.querySelector('.caption')?.textContent).toBe('other votes-text · other thanks');
     expect(root.querySelector('.c-vh')?.textContent).toBe(' other mine');
     element.setAttribute('votes', '');
+    element.removeAttribute('voted');
+    element.setAttribute('question', 'Again?');
     element.setAttribute('sample-text', 'demo');
     await vi.advanceTimersByTimeAsync(0);
-    expect(root.querySelector('.caption')?.textContent).toContain('demo');
+    expect(root.querySelector('.caption')?.textContent).toBe('other votes-text · demo');
   });
 
   it('keeps no timer and nothing after it is removed', async () => {
@@ -307,7 +329,7 @@ describe('the code of <poll-card> (PL9)', () => {
       source.indexOf('// deck:code') + '// deck:code'.length,
       source.indexOf('// deck:end'),
     );
-    expect(cut).toContain('({ host, props, emit }) =>');
+    expect(cut).toContain('({ props, emit }) =>');
     expect(cut).not.toContain('defineWidget');
     expect(cut.split('\n').length).toBeLessThan(80);
   });

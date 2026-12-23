@@ -1,8 +1,8 @@
 {
   "script": "clip",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "c78a194",
-  "at": "2026-12-23T10:15:28.371Z",
+  "commit": "df706c6",
+  "at": "2026-12-23T17:02:37.246Z",
   "target": "set",
   "widths": [240, 260, 300, 360],
   "variants": [
@@ -22,39 +22,9 @@
     "chromium": {
       "cases": {
         "240px cut glyphs": [],
-        "240px cut glyphs of the sample": [
-          {
-            "tag": "slot-picker",
-            "pixels": 73,
-            "text": "Mon 12",
-            "by": "button."
-          },
-          {
-            "tag": "slot-picker",
-            "pixels": 73,
-            "text": "Tue 13",
-            "by": "button."
-          },
-          {
-            "tag": "slot-picker",
-            "pixels": 65,
-            "text": "Wed 14",
-            "by": "button."
-          },
-          {
-            "tag": "slot-picker",
-            "pixels": 79,
-            "text": "Thu 15",
-            "by": "button."
-          },
-          {
-            "tag": "poll-card",
-            "pixels": 11,
-            "text": "Tabs or spaces?",
-            "by": "div.question"
-          }
-        ],
+        "240px cut glyphs of the sample": [],
         "240px cut glyphs after yearly": [],
+        "240px cut glyphs after refused": [],
         "240px plain": [],
         "240px plain middle": [],
         "240px plain end": [],
@@ -88,16 +58,16 @@
         "240px after yearly raised spacing": [],
         "240px after yearly raised spacing middle": [],
         "240px after yearly raised spacing end": [],
+        "240px after refused": [],
+        "240px after refused middle": [],
+        "240px after refused end": [],
+        "240px after refused raised spacing": [],
+        "240px after refused raised spacing middle": [],
+        "240px after refused raised spacing end": [],
         "260px cut glyphs": [],
-        "260px cut glyphs of the sample": [
-          {
-            "tag": "poll-card",
-            "pixels": 11,
-            "text": "Tabs or spaces?",
-            "by": "div.question"
-          }
-        ],
+        "260px cut glyphs of the sample": [],
         "260px cut glyphs after yearly": [],
+        "260px cut glyphs after refused": [],
         "260px plain": [],
         "260px plain middle": [],
         "260px plain end": [],
@@ -131,23 +101,16 @@
         "260px after yearly raised spacing": [],
         "260px after yearly raised spacing middle": [],
         "260px after yearly raised spacing end": [],
-        "300px cut glyphs": [
-          {
-            "tag": "otp-input",
-            "pixels": 254,
-            "text": "RESEND IN 59:57 · PASTE WORKS",
-            "by": "p.line"
-          }
-        ],
-        "300px cut glyphs of the sample": [
-          {
-            "tag": "poll-card",
-            "pixels": 11,
-            "text": "Tabs or spaces?",
-            "by": "div.question"
-          }
-        ],
+        "260px after refused": [],
+        "260px after refused middle": [],
+        "260px after refused end": [],
+        "260px after refused raised spacing": [],
+        "260px after refused raised spacing middle": [],
+        "260px after refused raised spacing end": [],
+        "300px cut glyphs": [],
+        "300px cut glyphs of the sample": [],
         "300px cut glyphs after yearly": [],
+        "300px cut glyphs after refused": [],
         "300px plain": [],
         "300px plain middle": [],
         "300px plain end": [],
@@ -181,16 +144,16 @@
         "300px after yearly raised spacing": [],
         "300px after yearly raised spacing middle": [],
         "300px after yearly raised spacing end": [],
+        "300px after refused": [],
+        "300px after refused middle": [],
+        "300px after refused end": [],
+        "300px after refused raised spacing": [],
+        "300px after refused raised spacing middle": [],
+        "300px after refused raised spacing end": [],
         "360px cut glyphs": [],
-        "360px cut glyphs of the sample": [
-          {
-            "tag": "poll-card",
-            "pixels": 11,
-            "text": "Tabs or spaces?",
-            "by": "div.question"
-          }
-        ],
+        "360px cut glyphs of the sample": [],
         "360px cut glyphs after yearly": [],
+        "360px cut glyphs after refused": [],
         "360px plain": [],
         "360px plain middle": [],
         "360px plain end": [],
@@ -223,46 +186,22 @@
         "360px after yearly end": [],
         "360px after yearly raised spacing": [],
         "360px after yearly raised spacing middle": [],
-        "360px after yearly raised spacing end": []
+        "360px after yearly raised spacing end": [],
+        "360px after refused": [],
+        "360px after refused middle": [],
+        "360px after refused end": [],
+        "360px after refused raised spacing": [],
+        "360px after refused raised spacing middle": [],
+        "360px after refused raised spacing end": []
       },
       "left": []
     },
     "firefox": {
       "cases": {
         "240px cut glyphs": [],
-        "240px cut glyphs of the sample": [
-          {
-            "tag": "slot-picker",
-            "pixels": 73,
-            "text": "Mon 12",
-            "by": "button."
-          },
-          {
-            "tag": "slot-picker",
-            "pixels": 73,
-            "text": "Tue 13",
-            "by": "button."
-          },
-          {
-            "tag": "slot-picker",
-            "pixels": 65,
-            "text": "Wed 14",
-            "by": "button."
-          },
-          {
-            "tag": "slot-picker",
-            "pixels": 79,
-            "text": "Thu 15",
-            "by": "button."
-          },
-          {
-            "tag": "poll-card",
-            "pixels": 11,
-            "text": "Tabs or spaces?",
-            "by": "div.question"
-          }
-        ],
+        "240px cut glyphs of the sample": [],
         "240px cut glyphs after yearly": [],
+        "240px cut glyphs after refused": [],
         "240px plain": [],
         "240px plain middle": [],
         "240px plain end": [],
@@ -296,23 +235,16 @@
         "240px after yearly raised spacing": [],
         "240px after yearly raised spacing middle": [],
         "240px after yearly raised spacing end": [],
-        "260px cut glyphs": [
-          {
-            "tag": "local-price",
-            "pixels": 12,
-            "text": "CZK 1,234,567,890",
-            "by": "div.price"
-          }
-        ],
-        "260px cut glyphs of the sample": [
-          {
-            "tag": "poll-card",
-            "pixels": 11,
-            "text": "Tabs or spaces?",
-            "by": "div.question"
-          }
-        ],
+        "240px after refused": [],
+        "240px after refused middle": [],
+        "240px after refused end": [],
+        "240px after refused raised spacing": [],
+        "240px after refused raised spacing middle": [],
+        "240px after refused raised spacing end": [],
+        "260px cut glyphs": [],
+        "260px cut glyphs of the sample": [],
         "260px cut glyphs after yearly": [],
+        "260px cut glyphs after refused": [],
         "260px plain": [],
         "260px plain middle": [],
         "260px plain end": [],
@@ -346,23 +278,16 @@
         "260px after yearly raised spacing": [],
         "260px after yearly raised spacing middle": [],
         "260px after yearly raised spacing end": [],
-        "300px cut glyphs": [
-          {
-            "tag": "local-price",
-            "pixels": 12,
-            "text": "CZK 1,234,567,890",
-            "by": "div.price"
-          }
-        ],
-        "300px cut glyphs of the sample": [
-          {
-            "tag": "poll-card",
-            "pixels": 11,
-            "text": "Tabs or spaces?",
-            "by": "div.question"
-          }
-        ],
+        "260px after refused": [],
+        "260px after refused middle": [],
+        "260px after refused end": [],
+        "260px after refused raised spacing": [],
+        "260px after refused raised spacing middle": [],
+        "260px after refused raised spacing end": [],
+        "300px cut glyphs": [],
+        "300px cut glyphs of the sample": [],
         "300px cut glyphs after yearly": [],
+        "300px cut glyphs after refused": [],
         "300px plain": [],
         "300px plain middle": [],
         "300px plain end": [],
@@ -396,23 +321,16 @@
         "300px after yearly raised spacing": [],
         "300px after yearly raised spacing middle": [],
         "300px after yearly raised spacing end": [],
-        "360px cut glyphs": [
-          {
-            "tag": "local-price",
-            "pixels": 12,
-            "text": "CZK 1,234,567,890",
-            "by": "div.price"
-          }
-        ],
-        "360px cut glyphs of the sample": [
-          {
-            "tag": "poll-card",
-            "pixels": 11,
-            "text": "Tabs or spaces?",
-            "by": "div.question"
-          }
-        ],
+        "300px after refused": [],
+        "300px after refused middle": [],
+        "300px after refused end": [],
+        "300px after refused raised spacing": [],
+        "300px after refused raised spacing middle": [],
+        "300px after refused raised spacing end": [],
+        "360px cut glyphs": [],
+        "360px cut glyphs of the sample": [],
         "360px cut glyphs after yearly": [],
+        "360px cut glyphs after refused": [],
         "360px plain": [],
         "360px plain middle": [],
         "360px plain end": [],
@@ -445,59 +363,22 @@
         "360px after yearly end": [],
         "360px after yearly raised spacing": [],
         "360px after yearly raised spacing middle": [],
-        "360px after yearly raised spacing end": []
+        "360px after yearly raised spacing end": [],
+        "360px after refused": [],
+        "360px after refused middle": [],
+        "360px after refused end": [],
+        "360px after refused raised spacing": [],
+        "360px after refused raised spacing middle": [],
+        "360px after refused raised spacing end": []
       },
       "left": []
     },
     "webkit": {
       "cases": {
-        "240px cut glyphs": [
-          {
-            "tag": "consent-card",
-            "pixels": 27,
-            "text": "GDPR",
-            "by": "span.stamp"
-          }
-        ],
-        "240px cut glyphs of the sample": [
-          {
-            "tag": "slot-picker",
-            "pixels": 73,
-            "text": "Mon 12",
-            "by": "button."
-          },
-          {
-            "tag": "slot-picker",
-            "pixels": 75,
-            "text": "Tue 13",
-            "by": "button."
-          },
-          {
-            "tag": "slot-picker",
-            "pixels": 68,
-            "text": "Wed 14",
-            "by": "button."
-          },
-          {
-            "tag": "slot-picker",
-            "pixels": 81,
-            "text": "Thu 15",
-            "by": "button."
-          },
-          {
-            "tag": "poll-card",
-            "pixels": 10,
-            "text": "Tabs or spaces?",
-            "by": "div.question"
-          },
-          {
-            "tag": "consent-card",
-            "pixels": 27,
-            "text": "GDPR",
-            "by": "span.stamp"
-          }
-        ],
+        "240px cut glyphs": [],
+        "240px cut glyphs of the sample": [],
         "240px cut glyphs after yearly": [],
+        "240px cut glyphs after refused": [],
         "240px plain": [],
         "240px plain middle": [],
         "240px plain end": [],
@@ -531,35 +412,16 @@
         "240px after yearly raised spacing": [],
         "240px after yearly raised spacing middle": [],
         "240px after yearly raised spacing end": [],
-        "260px cut glyphs": [
-          {
-            "tag": "local-price",
-            "pixels": 12,
-            "text": "CZK 1,234,567,890",
-            "by": "div.price"
-          },
-          {
-            "tag": "consent-card",
-            "pixels": 27,
-            "text": "GDPR",
-            "by": "span.stamp"
-          }
-        ],
-        "260px cut glyphs of the sample": [
-          {
-            "tag": "poll-card",
-            "pixels": 10,
-            "text": "Tabs or spaces?",
-            "by": "div.question"
-          },
-          {
-            "tag": "consent-card",
-            "pixels": 27,
-            "text": "GDPR",
-            "by": "span.stamp"
-          }
-        ],
+        "240px after refused": [],
+        "240px after refused middle": [],
+        "240px after refused end": [],
+        "240px after refused raised spacing": [],
+        "240px after refused raised spacing middle": [],
+        "240px after refused raised spacing end": [],
+        "260px cut glyphs": [],
+        "260px cut glyphs of the sample": [],
         "260px cut glyphs after yearly": [],
+        "260px cut glyphs after refused": [],
         "260px plain": [],
         "260px plain middle": [],
         "260px plain end": [],
@@ -593,35 +455,16 @@
         "260px after yearly raised spacing": [],
         "260px after yearly raised spacing middle": [],
         "260px after yearly raised spacing end": [],
-        "300px cut glyphs": [
-          {
-            "tag": "local-price",
-            "pixels": 12,
-            "text": "CZK 1,234,567,890",
-            "by": "div.price"
-          },
-          {
-            "tag": "consent-card",
-            "pixels": 27,
-            "text": "GDPR",
-            "by": "span.stamp"
-          }
-        ],
-        "300px cut glyphs of the sample": [
-          {
-            "tag": "poll-card",
-            "pixels": 10,
-            "text": "Tabs or spaces?",
-            "by": "div.question"
-          },
-          {
-            "tag": "consent-card",
-            "pixels": 27,
-            "text": "GDPR",
-            "by": "span.stamp"
-          }
-        ],
+        "260px after refused": [],
+        "260px after refused middle": [],
+        "260px after refused end": [],
+        "260px after refused raised spacing": [],
+        "260px after refused raised spacing middle": [],
+        "260px after refused raised spacing end": [],
+        "300px cut glyphs": [],
+        "300px cut glyphs of the sample": [],
         "300px cut glyphs after yearly": [],
+        "300px cut glyphs after refused": [],
         "300px plain": [],
         "300px plain middle": [],
         "300px plain end": [],
@@ -655,35 +498,16 @@
         "300px after yearly raised spacing": [],
         "300px after yearly raised spacing middle": [],
         "300px after yearly raised spacing end": [],
-        "360px cut glyphs": [
-          {
-            "tag": "local-price",
-            "pixels": 12,
-            "text": "CZK 1,234,567,890",
-            "by": "div.price"
-          },
-          {
-            "tag": "consent-card",
-            "pixels": 27,
-            "text": "GDPR",
-            "by": "span.stamp"
-          }
-        ],
-        "360px cut glyphs of the sample": [
-          {
-            "tag": "poll-card",
-            "pixels": 10,
-            "text": "Tabs or spaces?",
-            "by": "div.question"
-          },
-          {
-            "tag": "consent-card",
-            "pixels": 27,
-            "text": "GDPR",
-            "by": "span.stamp"
-          }
-        ],
+        "300px after refused": [],
+        "300px after refused middle": [],
+        "300px after refused end": [],
+        "300px after refused raised spacing": [],
+        "300px after refused raised spacing middle": [],
+        "300px after refused raised spacing end": [],
+        "360px cut glyphs": [],
+        "360px cut glyphs of the sample": [],
         "360px cut glyphs after yearly": [],
+        "360px cut glyphs after refused": [],
         "360px plain": [],
         "360px plain middle": [],
         "360px plain end": [],
@@ -716,7 +540,13 @@
         "360px after yearly end": [],
         "360px after yearly raised spacing": [],
         "360px after yearly raised spacing middle": [],
-        "360px after yearly raised spacing end": []
+        "360px after yearly raised spacing end": [],
+        "360px after refused": [],
+        "360px after refused middle": [],
+        "360px after refused end": [],
+        "360px after refused raised spacing": [],
+        "360px after refused raised spacing middle": [],
+        "360px after refused raised spacing end": []
       },
       "left": []
     }

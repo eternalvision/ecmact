@@ -101,7 +101,7 @@ const css = `
   .field { min-width: 0; }
   .c-code { gap: 5px; }
   .c-code span {
-    border: 1px solid #9DFF6A55; border-color: color-mix(in srgb, var(--w-accent, ${neon}) 33.3%, transparent);
+    min-height: 46px; border: 1px solid #9DFF6A55; border-color: color-mix(in srgb, var(--w-accent, ${neon}) 33.3%, transparent);
     border-radius: var(--w-control-radius, 0); color: var(--w-accent, ${neon}); font-family: inherit; font-size: 22px; font-weight: 700; max-width: none;
   }
   .c-code span.on { border-color: var(--w-accent, ${neon}); background: #9dff6a1a; background: color-mix(in srgb, var(--w-accent, ${neon}) 10%, transparent); }
@@ -121,7 +121,7 @@ const css = `
     max-width: 100%; border: 1px solid var(--w-accent, ${neon}); border-radius: 2px; color: var(--w-accent, ${neon});
     font-size: 12px; font-weight: 700; letter-spacing: 0.12em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .line { margin: 0; font-size: 12px; letter-spacing: 0.08em; color: var(--w-fg, #BFE8AE); }
+  .line { margin: 0; font-size: 12px; line-height: normal; letter-spacing: 0.08em; color: var(--w-fg, #BFE8AE); }
   .line.clamp { -webkit-line-clamp: 2; line-clamp: 2; }
 `;
 
