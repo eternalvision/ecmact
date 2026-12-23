@@ -122,6 +122,8 @@ const findCutGlyphs = async (page, tags) => {
       // a turned box is drawn flat: the edge of a turned clip is smoothed differently and reads as a cut glyph.
       await box.evaluate((el) => el.style.setProperty('transform', 'none', 'important'));
       const r = await box.boundingBox();
+      // a node that a new render replaced between the two looks has no box left to draw.
+      if (!r) continue;
       const clip = { x: r.x - 6, y: r.y - 6, width: r.width + 12, height: r.height + 12 };
       /** Draws the box as it is and with its overflow shown, and counts the changed pixels. */
       const draw = async () => {
@@ -180,6 +182,8 @@ const run = async (origin, paths, tags) => {
           const context = await browser.newContext({
             viewport: { width: width + 80, height: 900 },
             reducedMotion: 'reduce',
+            // at two device pixels to one a cut of a single CSS pixel is many pixels, over the noise of smoothing.
+            deviceScaleFactor: 2,
           });
           // the failed variants answer both services with a 429, so that the retry and its line are drawn (L04, L06).
           const log = await installFixtures(

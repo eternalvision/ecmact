@@ -101,6 +101,13 @@ try {
         while (walker.nextNode()) {
           const n = walker.currentNode;
           if (!n.textContent.trim() || n.parentElement.localName === 'style') continue;
+          // a word that takes no press is drawing, as the brackets of D223: the board puts the stamp of
+          // `consent-card` in this corner (D231).
+          if (
+            n.parentElement.matches('.stamp') &&
+            getComputedStyle(n.parentElement).pointerEvents === 'none'
+          )
+            continue;
           const range = document.createRange();
           range.selectNodeContents(n);
           for (const r of range.getClientRects())

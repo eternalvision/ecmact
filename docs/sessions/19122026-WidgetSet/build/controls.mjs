@@ -846,7 +846,7 @@ const segments = async () => {
  * The controls of the four widgets of section 02 (US2.4, `--target ask`) at 240, 260 and 360 pixels, in each engine:
  * the two radio groups of `slot-picker` (44 by 44 pixels, one Tab stop each, the keys choose and send `pick`); the
  * field of `waitlist-card` (44 pixels, refuses a bad address with `aria-invalid`, sends `join` on Enter); the buttons
- * of `poll-card` (44 pixels, a press votes once and turns them into a list); and the switches of `consent-card` (the
+ * of `poll-card` (44 pixels, a press votes once, marks the option and leaves the focus on it); and the switches of `consent-card` (the
  * row is the target, the locked one can be focused and does not turn, Space turns the others, the action sends `save`).
  */
 const ask = async () => {
@@ -976,12 +976,18 @@ const ask = async () => {
             const sent = await events();
             if (sent.length !== 1 || sent[0].index !== 0)
               problems.push(`${w}px: vote sent ${JSON.stringify(sent)}`);
-            if ((await sizes('button.opt')).length)
-              problems.push(`${w}px: the options stay after the vote`);
-            if (!(await here('.results')))
-              problems.push(`${w}px: the focus did not go to the result`);
-            if ((await read('li.opt', 'class')).filter((c) => c.includes('mine')).length !== 1)
+            // as on the board (D231): the options stay buttons, the pressed one keeps the focus and is marked, and a
+            // second press changes nothing.
+            if (!(await here('button.opt')))
+              problems.push(`${w}px: the focus left the pressed option`);
+            if ((await read('button.opt', 'class')).filter((c) => c.includes('mine')).length !== 1)
               problems.push(`${w}px: the vote is not marked once`);
+            if ((await read('button.opt', 'aria-disabled')).some((a) => a !== 'true'))
+              problems.push(`${w}px: an option still offers a vote`);
+            if ((await read('button.opt .c-vh', 'text')).join('').trim() !== 'your vote')
+              problems.push(`${w}px: the vote is not named to a screen reader`);
+            await page.keyboard.press('Space');
+            if ((await events()).length !== 1) problems.push(`${w}px: a second press voted again`);
           }
           if (tag === 'consent-card') {
             await small('[role="switch"]', 'switch');

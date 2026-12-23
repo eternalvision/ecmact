@@ -162,7 +162,7 @@ const css = `
   .body { display: contents; }
   .days, .times { flex: none; }
   .c-seg { display: grid; gap: 6px; }
-  .days .c-seg { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .days .c-seg { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(4px, calc((100% - 176px) / 3), 6px); }
   .times .c-seg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .c-seg button { display: block; min-width: 0; padding: 0 4px; border: 1.5px dashed #8A6E1C; border-radius: var(--w-control-radius, 12px); background: none; color: var(--w-fg, #F2C230); font-size: 14px; font-weight: 700; line-height: 41px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .days .c-seg button { padding: 0; border-style: solid; font-size: 11px; word-spacing: -0.4em; }
