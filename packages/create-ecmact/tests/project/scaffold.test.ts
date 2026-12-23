@@ -295,6 +295,32 @@ describe('scaffold AGENTS.md and CLAUDE.md', () => {
         expect(agents).toContain('https://ecmact.dev/llms.txt');
         expect(agents).toContain('https://ecmact.dev/llms-full.txt');
         guides.forEach((guide) => expect(agents).toContain(`https://ecmact.dev/llm/${guide}.md`));
+        const rules = (agents.split('## Common mistakes')[1] ?? '')
+          .split('\n## ')[0]!
+          .split('\n')
+          .filter((line) => line.startsWith('- '));
+        expect(rules).toHaveLength(6);
+        const expected = [
+          ['count.value', 'getting-started', 'signals'],
+          ['timer', 'lifecycle'],
+          ['element.remove()', 'lifecycle'],
+          ['srcdoc', 'security'],
+          ['@since', 'api'],
+          ['defineWidget', 'components', 'widgets'],
+        ];
+        expected.forEach(([phrase, ...guide], index) => {
+          expect(rules[index]).toContain(phrase);
+          guide.forEach((name) => expect(rules[index]).toContain(`llm/${name}.md`));
+        });
+      });
+
+      it('names show and match only with their version', async () => {
+        const { target } = await generateVariant(variant);
+        const agents = await readFile(join(target, 'AGENTS.md'), 'utf8');
+        const line = agents.split('\n').find((text) => text.includes('`show`')) ?? '';
+        expect(line).toContain('From 3.2');
+        expect(agents).not.toContain('em.Counter');
+        expect(agents).toContain('`em.Card` with the default prefix is right');
         expect(agents).toContain('claude plugin marketplace add eternalvision/ecmact-claude');
         expect(agents).toContain('claude plugin install ecmact@ecmact');
         expect(agents).not.toContain('github.io');
@@ -311,7 +337,9 @@ describe('scaffold AGENTS.md and CLAUDE.md', () => {
         expect(paths.length).toBeGreaterThan(2);
         paths.forEach((path) =>
           expect(
-            files.some((file) => file === path || file.startsWith(path)),
+            files.some(
+              (file) => file === path || file.startsWith(path) || file.endsWith(`/${path}`),
+            ),
             path,
           ).toBe(true),
         );
