@@ -1,12 +1,20 @@
-import { batch, computed, defineWidget, effect, signal, tags, untracked } from 'ecmact';
+import {
+  batch,
+  computed,
+  defineWidget,
+  effect,
+  signal,
+  tags,
+  untracked,
+  type ReadonlySignal,
+} from 'ecmact';
 import { card, cardCss } from '@site/widgets/card';
 import { controlsCss } from '@site/widgets/controls';
-import { sharedWords } from '@site/widgets/hostData';
 import { widgetCss } from '@site/widgets/kit';
 import { organicCss, organicFace, useOrganic } from '@site/widgets/organic';
 import { say, wordAttributes } from '@site/widgets/words';
 
-const { button, div, li, p, span, ul } = tags;
+const { button, div, p, span } = tags;
 
 /** The default words of the widget, by the name of the attribute (S08, PL8). Each is the default of its row. */
 const wordDefaults = {
@@ -14,6 +22,7 @@ const wordDefaults = {
   'votes-text': '{n} vote|{n} votes',
   'thanks-text': 'thanks',
   'mine-name': 'your vote',
+  'sample-text': 'sample',
 };
 
 /**
@@ -104,21 +113,34 @@ export const sharesOf = (counts: number[]) => {
 };
 
 /**
- * Makes the options before the vote: one button each, which is the press that votes.
+ * Makes the options, one button each, as the board draws them before and after the vote: a bar of the share behind the
+ * text and the percentage on the right. A press is the vote; after it the buttons are unavailable, the bar of the
+ * visitor's option is darker and a reader of the page hears which one it is.
  *
  * @param question - The question, which names the group.
  * @param options - The texts.
+ * @param shares - The shares in percent.
+ * @param mine - The index of the visitor's option, or -1.
+ * @param mineName - The words that name the visitor's option.
  * @param vote - Called with the index of the option that was pressed.
  * @returns The group.
  */
-const choices = (question: string, options: string[], vote: (at: number) => void) =>
+const choices = (
+  question: string,
+  options: string[],
+  shares: ReadonlySignal<number[]>,
+  mine: ReadonlySignal<number>,
+  mineName: () => string,
+  vote: (at: number) => void,
+) =>
   div(
     { class: options.length > 3 ? 'opts four' : 'opts', role: 'group', 'aria-label': question },
     options.map((text, at) =>
       button(
         {
           type: 'button',
-          class: 'opt',
+          class: computed(() => (mine.value === at ? 'opt mine' : 'opt')),
+          'aria-disabled': computed(() => (mine.value < 0 ? null : 'true')),
           title: text,
           /**
            * Votes for this option.
@@ -127,88 +149,61 @@ const choices = (question: string, options: string[], vote: (at: number) => void
             vote(at);
           },
         },
-        span({ class: 'name clamp', title: text }, text),
-      ),
-    ),
-  );
-
-/**
- * Makes the result after the vote: a list with the share and the count of every option. The option of the visitor is
- * marked with a tick, a heavier border and the words "your vote" for assistive technology, so no colour stands alone.
- *
- * @param question - The question, which names the list.
- * @param options - The texts.
- * @param counts - The counts, with the visitor's vote in.
- * @param mine - The index of the visitor's option.
- * @param mineName - The words that name the visitor's option.
- * @returns The list.
- */
-const results = (
-  question: string,
-  options: string[],
-  counts: number[],
-  mine: number,
-  mineName: string,
-) => {
-  const shares = sharesOf(counts);
-  return ul(
-    { class: 'opts results', role: 'list', tabindex: -1, 'aria-label': question },
-    options.map((text, at) =>
-      li(
-        { class: at === mine ? 'opt mine' : 'opt', title: text },
-        span({ class: 'bar', 'aria-hidden': 'true', style: { width: `${shares[at]}%` } }),
+        span({
+          class: 'bar',
+          'aria-hidden': 'true',
+          style: computed(() => ({ width: `${shares.value[at]}%` })),
+        }),
         span(
           { class: 'row' },
+          span({ class: 'name', title: text }, text),
+          () => (mine.value === at ? span({ class: 'c-vh' }, ` ${mineName()}`) : null),
           span(
-            { class: 'name clamp', title: text },
-            at === mine ? span({ 'aria-hidden': 'true' }, '✓ ') : null,
-            text,
-            at === mine ? span({ class: 'c-vh' }, ` ${mineName}`) : null,
+            { class: 'num' },
+            computed(() => `${shares.value[at]}%`),
           ),
-          span({ class: 'num' }, `${counts[at]} · ${shares[at]}%`),
         ),
       ),
     ),
   );
-};
 
 const css = `
-  .card { padding: 38px 28px 28px; font-family: var(--w-font, ${organicFace}); }
-  .body { align-items: stretch; justify-content: space-between; gap: 8px; }
-  .question { margin: 0; font-family: var(--w-display, ${organicFace}); font-size: 22px; font-style: italic; font-weight: 400; line-height: 1.1; text-align: center; }
-  .question.clamp { -webkit-line-clamp: 2; line-clamp: 2; }
-  .opts { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .card { gap: 0; padding: 44px 30px 32px; border-radius: var(--w-radius, 44% 56% 50% 50% / 28% 30% 32% 34%); background: var(--w-bg, #EADFC3); color: var(--w-fg, #3A2E14); box-shadow: var(--w-shadow, 0 34px 60px -24px #3a2a1a66, 0 10px 20px -10px #0000002e); font-family: var(--w-font, ${organicFace}); line-height: normal; }
+  .label { padding: 0; font-size: 15px; line-height: normal; }
+  .body { display: contents; }
+  .question { margin: 0; font-family: var(--w-display, ${organicFace}); font-size: 28px; font-style: italic; font-weight: 400; line-height: 1.05; text-align: center; }
+  .question.clamp { -webkit-line-clamp: 2; line-clamp: 2; padding: 3px 2px; margin: -3px -2px; }
+  .stage { flex: none; width: 100%; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
   .opts.four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  button.opt { padding: 4px 12px; }
-  li.opt { min-height: 34px; padding: 2px 14px; }
-  .opt { position: relative; overflow: hidden; box-sizing: border-box; display: flex; align-items: center; width: 100%; min-height: 44px; padding: 4px 16px; border: 2px solid transparent; background: #F1F4E8; color: var(--w-fg, #2F4A2A); font: inherit; font-size: 16px; line-height: 1.2; text-align: start; }
-  button.opt { cursor: pointer; border-color: var(--w-accent, #587A3B); }
+  .opts.four .opt { padding: 0 12px; }
+  .opt { position: relative; overflow: hidden; box-sizing: border-box; display: flex; align-items: center; width: 100%; min-height: 44px; margin: 0; padding: 0 16px; border: 0; background: #F6F0DE; color: var(--w-fg, #3A2E14); cursor: pointer; font: inherit; font-size: 16px; line-height: 1; text-align: start; }
+  .opt[aria-disabled='true'] { cursor: default; }
   .opt:nth-child(1) { border-radius: 18px 26px 16px 22px / 16px 22px 14px 18px; }
   .opt:nth-child(2) { border-radius: 24px 16px 22px 14px / 20px 14px 18px 12px; }
   .opt:nth-child(3) { border-radius: 16px 22px 26px 18px / 14px 18px 22px 16px; }
   .opt:nth-child(4) { border-radius: 22px 18px 16px 26px / 18px 16px 14px 22px; }
-  .bar { position: absolute; inset: 0 auto 0 0; background: #C5D3AE; }
-  .mine { border-color: var(--w-fg, #2F4A2A); font-weight: 700; }
-  .mine .bar { background: #A8C08C; }
+  .bar { position: absolute; inset: 0 auto 0 0; background: #E3D3AC; }
+  .mine .bar { background: var(--w-accent, #C9A66B); }
   .row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
-  .name.clamp { flex: 0 1 auto; min-width: 0; -webkit-line-clamp: 2; line-clamp: 2; }
-  .row .name.clamp { flex: 1 1 0; -webkit-line-clamp: 1; line-clamp: 1; }
-  .num { flex: none; font-size: 14px; font-variant-numeric: tabular-nums; }
-  .opt:focus-visible, .results:focus-visible { outline: 3px solid var(--w-focus, #2F4A2A); outline-offset: 2px; }
-  .caption { text-align: center; }
+  .name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 6px 2px; margin: -6px -2px; }
+  .num { flex: none; font-variant-numeric: tabular-nums; }
+  .opt:focus-visible { outline: 3px solid var(--w-focus, #3A2E14); outline-offset: 2px; }
+  @media (forced-colors: active) { .opt { border: 1px solid ButtonText; } .opt.mine { border-width: 3px; } }
+  .caption { font-size: 14px; line-height: normal; text-align: center; }
   .c-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 `;
 
 /**
- * Registers `<poll-card>`: a card of the organic family that asks one question. Each option is a button, and a press
- * is the vote: one per page view. After it the options become a list with the share and the count of each, the
- * visitor's option marked by a tick, a heavier border and a spoken "your vote". The vote is counted on the card until
- * the page sets `votes` again. Nothing is stored or sent: the vote leaves in the event only.
+ * Registers `<poll-card>`: a card of the organic family that asks one question, as the board card draws it (D231). Each
+ * option is a button with its share, and a press is the vote: one per page view. After it the shares hold the vote, the
+ * bar of the visitor's option is darker and a reader of the page hears "your vote". The vote is counted on the card
+ * until the page sets `votes` again. Nothing is stored or sent: the vote leaves in the event only.
  * Attributes: `question` (the text; empty shows the sample question), `options` (a JSON list of two to four texts;
  * anything else shows the sample options), `votes` (a JSON list of whole counts, one for each option; empty or of
  * another length shows sample counts, and the caption says so), `voted` (the index of the option the visitor chose
- * before; the card then starts with the result), `sample-text` (the word of the sample, which follows the language of
- * the page) and the words of the table of defaults (`top-label`, `votes-text`, `thanks-text`, `mine-name`).
+ * before; the card then starts with it marked) and the words of the table of defaults (`top-label`, `votes-text`,
+ * `thanks-text`, `mine-name`, `sample-text`, which the caption shows for sample counts until the visitor votes).
  * Events: `vote`, with `{ index, option }`, when the visitor presses an option.
  * Custom properties: `--w-bg`, `--w-fg`, `--w-accent`, `--w-font`, `--w-display`, `--w-radius`, `--w-shadow`.
  *
@@ -218,7 +213,7 @@ export const definePollCard = () =>
   defineWidget(
     'poll-card',
     // deck:code
-    ({ host, props, emit }) => {
+    ({ props, emit }) => {
       useOrganic();
       const mine = signal(-1);
       const bonus = signal(0);
@@ -255,39 +250,22 @@ export const definePollCard = () =>
           bonus.value = 1;
         });
         emit('vote', { index: at, option: options.peek()[at] });
-        // the buttons are gone, so the focus goes to the result.
-        queueMicrotask(() => host.shadowRoot?.querySelector<HTMLElement>('.results')?.focus());
       };
-      const caption = computed(() =>
-        [
-          say(props.votesText, { n: counts.value.reduce((sum, count) => sum + count, 0) }),
-          given.value === undefined
-            ? sharedWords({ sampleText: props.sampleText, unavailableText: '', retryLabel: '' })
-                .sample
-            : '',
-          mine.value >= 0 ? props.thanksText : '',
-        ]
+      const shares = computed(() => sharesOf(counts.value));
+      const caption = computed(() => {
+        const total = counts.value.reduce((sum, count) => sum + count, 0);
+        const sample = given.value === undefined ? props.sampleText : '';
+        return [say(props.votesText, { n: total }), mine.value >= 0 ? props.thanksText : sample]
           .filter((part) => part !== '')
-          .join(' · '),
-      );
+          .join(' · ');
+      });
       return card(
         () => props.topLabel,
         [
           div({ class: 'question clamp', title: question }, question),
-          div({ class: 'stage' }, () => {
-            if (mine.value < 0) return choices(question.value, options.value, vote);
-            const list = results(
-              question.value,
-              options.value,
-              counts.value,
-              mine.value,
-              props.mineName,
-            );
-            // a new tally rebuilds the list: the focus it held goes to the new one.
-            if (host.shadowRoot?.activeElement?.classList.contains('results'))
-              queueMicrotask(() => list.focus());
-            return list;
-          }),
+          div({ class: 'stage' }, () =>
+            choices(question.value, options.value, shares, mine, () => props.mineName, vote),
+          ),
           p({ class: 'caption clamp', 'aria-live': 'polite', title: caption }, caption),
         ],
       );
@@ -299,7 +277,6 @@ export const definePollCard = () =>
         options: '',
         votes: '',
         voted: '',
-        sampleText: '',
         ...wordAttributes(wordDefaults),
       },
       css: widgetCss(cardCss + organicCss + controlsCss + css),

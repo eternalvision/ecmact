@@ -11,10 +11,10 @@ import {
 import { card, cardCss } from '@site/widgets/card';
 import { controlsCss, segmented } from '@site/widgets/controls';
 import { sharedWords } from '@site/widgets/hostData';
-import { fontFamily, readNumber, useFonts, widgetCss } from '@site/widgets/kit';
+import { fontFamily, readNumber, shortZone, useFonts, widgetCss } from '@site/widgets/kit';
 import { say, wordAttributes } from '@site/widgets/words';
 
-const { div, p } = tags;
+const { div, p, span } = tags;
 
 /** The default words of the widget, by the name of the attribute (S08, PL8). Each is the default of its row. */
 const wordDefaults = {
@@ -33,17 +33,20 @@ export interface Slot {
   times: string[];
 }
 
+/** The times of every day of the sample. */
+const sampleTimes = ['09:30', '11:00', '14:00', '16:30'];
+
 /**
- * The template state of the widget (D202): the days and times that show while the host page gives none. They are
- * invented, and the label of the card says so (PL19).
+ * The template state of the widget (D202): what shows while the host page gives no days, as the board card draws it
+ * (D231): the days, the chosen day and time, and the zone of the note. It is invented, and a reader of the page is told
+ * so (PL19).
  */
 const sampleData = {
-  slots: [
-    { day: 'Mon 12', times: ['09:30', '11:00', '14:00', '16:30'] },
-    { day: 'Tue 13', times: ['10:00', '11:30', '15:00', '17:00'] },
-    { day: 'Wed 14', times: ['09:00', '13:30', '14:30', '16:00'] },
-    { day: 'Thu 15', times: ['10:30', '12:00', '15:30', '16:30'] },
-  ] satisfies Slot[],
+  slots: ['Mon 12', 'Tue 13', 'Wed 14', 'Thu 15'].map((day) => ({ day, times: sampleTimes })),
+  day: 1,
+  time: 2,
+  zone: 'Europe/Prague',
+  zoneName: 'CET',
 };
 
 /** The most days that the card shows. */
@@ -154,17 +157,18 @@ const choice = (
 const face = `var(--w-font, '${fontFamily('space-mono')}', 'Space Mono', ui-monospace, Menlo, monospace)`;
 
 const css = `
-  .card { border-radius: var(--w-radius, 40px); background: var(--w-bg, #1C1C1C); color: var(--w-fg, #F2C230); box-shadow: var(--w-shadow, 0 18px 40px -16px #000000b3, 0 2px 6px #00000040); font-family: ${face}; }
-  .label { font-size: 15px; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
-  .body { gap: 12px; justify-content: space-between; }
+  .card { gap: 0; padding: 26px; border-radius: var(--w-radius, 40px); background: var(--w-bg, #1C1C1C); color: var(--w-fg, #F2C230); box-shadow: var(--w-shadow, 0 34px 60px -24px #3a2a1a66, 0 10px 20px -10px #0000002e); font-family: ${face}; line-height: normal; }
+  .label { font-size: 15px; font-weight: 700; letter-spacing: normal; line-height: normal; text-transform: none; opacity: 1; }
+  .body { display: contents; }
+  .days, .times { flex: none; }
   .c-seg { display: grid; gap: 6px; }
   .days .c-seg { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .times .c-seg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .c-seg button { display: block; min-width: 0; padding: 0 4px; border: 1.5px dashed #8A6E1C; border-radius: var(--w-control-radius, 12px); background: none; color: var(--w-fg, #F2C230); font-size: 14px; font-weight: 700; line-height: 41px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .days .c-seg button { border-style: solid; font-size: 11px; word-spacing: -0.4em; }
-  .c-seg [aria-checked='true'] { border-style: solid; border-color: var(--w-accent, #F2C230); background: var(--w-accent, #F2C230); color: var(--w-on-accent, #1C1C1C); }
+  .days .c-seg button { padding: 0; border-style: solid; font-size: 11px; word-spacing: -0.4em; }
+  .c-seg [aria-checked='true'] { border-style: solid; border-color: #8A6E1C; background: var(--w-accent, #F2C230); color: var(--w-on-accent, #1C1C1C); }
   @media (forced-colors: active) { .c-seg [aria-checked='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
-  .caption { color: #E6DDC2; }
+  .caption { font-size: 14px; line-height: normal; color: #E6DDC2; }
 `;
 
 /**
@@ -173,7 +177,7 @@ const css = `
  * chosen. A day label is drawn with a tight word space and is shortened with an ellipsis, whole in its `title`. A day
  * with no times says so. Nothing is stored or sent: the choice leaves in the event only.
  * Attributes: `slots` (a JSON list of one to four `{ day, times }`, with up to six times written `HH:MM`; anything
- * else shows the sample, and the label of the card says so), `length` (the minutes of the call, default 30), `zone`
+ * else shows the sample of the board, and a reader of the page is told that it is one), `length` (the minutes of the call, default 30), `zone`
  * (a name of a time zone; the zone of the browser when it is empty or unknown), `sample-text` (the word of the
  * sample, which follows the language of the page) and the words of the table of defaults (`top-label`, `note`,
  * `empty-text`, `days-name`, `times-name`).
@@ -193,7 +197,12 @@ export const defineSlotPicker = () =>
       const time = signal(0);
       const given = computed(() => readSlots(props.slots));
       const slots = computed(() => given.value ?? sampleData.slots);
-      const zone = computed(() => readZone(props.zone));
+      // with the sample and no zone of the page, the note is the board's: the zone of the sample, by its short name.
+      const boardZone = computed(() => given.value === undefined && props.zone.trim() === '');
+      const zone = computed(() => (boardZone.value ? sampleData.zone : readZone(props.zone)));
+      const zoneText = computed(() =>
+        boardZone.value ? sampleData.zoneName : shortZone(zone.value, Date.now()),
+      );
       // the day is held inside the list for the moment between a new list and the reset of the choice.
       const current = computed(
         () => slots.value[Math.min(day.value, slots.value.length - 1)] as Slot,
@@ -219,15 +228,18 @@ export const defineSlotPicker = () =>
           if (`${day.peek()}:${time.peek()}` === before) send();
         },
       };
-      // new days start at the first day and the first time, and send nothing: only the visitor's press does.
+      // new days start at the first day and time, the sample at the board's; only the visitor's press sends.
       effect(() => {
         void slots.value;
         untracked(() =>
           batch(() => {
-            settled = '0:0';
-            shown = 0;
-            day.value = 0;
-            time.value = 0;
+            const sample = given.peek() === undefined;
+            const at = sample ? sampleData.day : 0;
+            const pick = sample ? sampleData.time : 0;
+            settled = `${at}:${pick}`;
+            shown = at;
+            day.value = at;
+            time.value = pick;
           }),
         );
       });
@@ -249,10 +261,11 @@ export const defineSlotPicker = () =>
           send();
         });
       });
-      const label = computed(() =>
+      const sampleMark = computed(() =>
         given.value === undefined
-          ? `${props.topLabel} · ${sharedWords({ sampleText: props.sampleText, unavailableText: '', retryLabel: '' }).sample}`
-          : props.topLabel,
+          ? sharedWords({ sampleText: props.sampleText, unavailableText: '', retryLabel: '' })
+              .sample
+          : '',
       );
       const note = computed(() =>
         chosen.value === undefined
@@ -261,11 +274,11 @@ export const defineSlotPicker = () =>
               n: readLength(props.length),
               day: current.value.day,
               time: chosen.value,
-              zone: zone.value,
+              zone: zoneText.value,
             }),
       );
-      return card(
-        () => label.value,
+      const shell = card(
+        () => props.topLabel,
         [
           div({ class: 'days' }, () =>
             choice(
@@ -281,6 +294,8 @@ export const defineSlotPicker = () =>
           p({ class: 'caption clamp', 'aria-live': 'polite', title: note }, note),
         ],
       );
+      shell.append(span({ class: 'c-vh' }, sampleMark));
+      return shell;
     },
     {
       attributes: {

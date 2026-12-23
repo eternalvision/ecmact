@@ -44,6 +44,8 @@ const fonts = [
   [/Instrument Serif/g, 'ecmact-w-instrument-serif'],
   [/'JetBrains Mono'/g, "'ecmact-w-jetbrains-mono'"],
   [/JetBrains Mono/g, 'ecmact-w-jetbrains-mono'],
+  [/'Courier Prime'/g, "'ecmact-w-courier-prime'"],
+  [/Courier Prime/g, 'ecmact-w-courier-prime'],
   [/'Familjen Grotesk'/g, "'ecmact-w-familjen-grotesk'"],
   [/Familjen Grotesk/g, 'ecmact-w-familjen-grotesk'],
 ];
@@ -53,8 +55,127 @@ const cut = (mark, before, after) => {
 };
 const faced = (text) => fonts.reduce((t, [from, to]) => t.replace(from, to), text);
 
+/** The poll card of the board's script (`poll`), with these counts and this vote. */
+const pollBoard = (votes, voted) => {
+  const total = votes.reduce((a, b) => a + b, 0);
+  const shapes = [
+    '18px 26px 16px 22px / 16px 22px 14px 18px',
+    '24px 16px 22px 14px / 20px 14px 18px 12px',
+    '16px 22px 26px 18px / 14px 18px 22px 16px',
+  ];
+  const options = ['Tabs', 'Spaces', 'Linter decides']
+    .map((name, i) => {
+      const pct = Math.round((votes[i] / total) * 100);
+      return `<button style="position:relative;overflow:hidden;min-height:44px;border:0;background:#F6F0DE;color:#3A2E14;text-align:left;padding:0 16px;font:400 16px/1 Fraunces;border-radius:${shapes[i]}"><span style="position:absolute;left:0;top:0;bottom:0;width:${pct}%;background:${voted === i ? '#C9A66B' : '#E3D3AC'}"></span><span style="position:relative;display:flex;justify-content:space-between"><span>${name}</span><span>${pct}%</span></span></button>`;
+    })
+    .join('');
+  return faced(
+    cut('text-align:center">poll</p>', 1, 5)
+      .replace(/<sc-for[\s\S]*?<\/sc-for>/, options)
+      .replace('{{pollNote}}', voted >= 0 ? `${total} votes · thanks` : `${total} votes · sample`),
+  );
+};
+
+/** The consent card of the board's script (`cookies`), with these switches on. */
+const consentBoard = (on) => {
+  const rows = ['Essential (always on)', 'Analytics', 'Marketing']
+    .map((name, i) => {
+      const track = `flex:none;position:relative;width:48px;height:28px;padding:0;border-radius:999px;border:2px solid #3B2410;${i === 0 ? 'opacity:.6;' : ''}background:${on[i] ? '#3B2410' : 'transparent'}`;
+      const knob = `position:absolute;top:3px;left:${on[i] ? '23px' : '3px'};width:18px;height:18px;border-radius:50%;background:${on[i] ? '#D9B98B' : '#3B2410'}`;
+      return `<div style="display:flex;justify-content:space-between;align-items:center;min-height:36px;border-bottom:1px dashed #3B241066;font-size:14px"><span>${name}</span><button style="${track}"><span style="${knob}"></span></button></div>`;
+    })
+    .join('');
+  return faced(cut('>consent-card</p>', 1, 5).replace(/<sc-for[\s\S]*?<\/sc-for>/, rows));
+};
+
 const story = 'The story that the read meter follows. ';
 const cards = {
+  'slot-picker': {
+    folder: 'us2.4',
+    file: 'board-vs-widget-slot-picker.png',
+    markup: () => {
+      // the buttons of the board's script (`days`, `slots`), with its default day and time chosen.
+      const button = (text, style, on) =>
+        `<button style="${style}${on ? 'background:#F2C230;color:#1C1C1C' : 'background:transparent;color:#F2C230'}">${text}</button>`;
+      const days = ['Mon 12', 'Tue 13', 'Wed 14', 'Thu 15'].map((d, i) =>
+        button(
+          d,
+          'min-height:44px;padding:0;border-radius:12px;font:700 11px/1.2 Space Mono;word-spacing:-.4em;border:1.5px solid #8A6E1C;',
+          i === 1,
+        ),
+      );
+      const times = ['09:30', '11:00', '14:00', '16:30'].map((t, i) =>
+        button(
+          t,
+          `min-height:44px;border-radius:12px;font:700 14px/1 Space Mono;border:1.5px ${i === 2 ? 'solid' : 'dashed'} #8A6E1C;`,
+          i === 2,
+        ),
+      );
+      const lists = [days.join(''), times.join('')];
+      return faced(
+        cut('>slot-picker</p>', 1, 5)
+          .replace(/<sc-for[\s\S]*?<\/sc-for>/g, () => lists.shift())
+          .replace('{{slotNote}}', '30 min call · Tue 13, 14:00 CET'),
+      );
+    },
+    attributes: {},
+    act: async (tab) => {
+      await tab.waitForTimeout(400);
+    },
+  },
+  'waitlist-card': {
+    folder: 'us2.4',
+    file: 'board-vs-widget-waitlist-card.png',
+    markup: () => faced(cut('>WAITLIST</p>', 1, 7)),
+    attributes: {},
+    act: async (tab) => {
+      await tab.waitForTimeout(400);
+    },
+  },
+  'poll-card': {
+    folder: 'us2.4',
+    file: 'board-vs-widget-poll-card.png',
+    markup: () => pollBoard([14, 9, 3], -1),
+    attributes: {},
+    act: async (tab) => {
+      await tab.waitForTimeout(400);
+    },
+  },
+  'poll-card-voted': {
+    tag: 'poll-card',
+    folder: 'us2.4',
+    file: 'board-vs-widget-poll-card-voted.png',
+    markup: () => pollBoard([15, 9, 3], 0),
+    attributes: {},
+    act: async (tab) => {
+      await tab.locator('poll-card .opt').first().click();
+      await tab.mouse.move(0, 0);
+      await tab.evaluate(() => document.activeElement?.blur());
+      await tab.waitForTimeout(400);
+    },
+  },
+  'consent-card': {
+    folder: 'us2.4',
+    file: 'board-vs-widget-consent-card.png',
+    markup: () => consentBoard([true, false, false]),
+    attributes: {},
+    act: async (tab) => {
+      await tab.waitForTimeout(400);
+    },
+  },
+  'consent-card-flipped': {
+    tag: 'consent-card',
+    folder: 'us2.4',
+    file: 'board-vs-widget-consent-card-flipped.png',
+    markup: () => consentBoard([true, true, false]),
+    attributes: {},
+    act: async (tab) => {
+      await tab.locator('consent-card [role="switch"]').nth(1).click();
+      await tab.mouse.move(0, 0);
+      await tab.evaluate(() => document.activeElement?.blur());
+      await tab.waitForTimeout(600);
+    },
+  },
   'team-clock': {
     folder: 'us2.3',
     file: 'board-vs-widget-team-clock.png',
@@ -204,9 +325,9 @@ const wanted = process.argv.slice(2);
 const chosen = Object.entries(cards).filter(
   ([name]) => wanted.length === 0 || wanted.includes(name),
 );
-const built = await buildSession(chosen.map(([name]) => name));
+const built = await buildSession([...new Set(chosen.map(([name, card]) => card.tag ?? name))]);
 const pages = chosen.map(([name, card]) => {
-  const widget = sessionPage([{ tag: name, attributes: card.attributes }], { width: 260 });
+  const widget = sessionPage([{ tag: card.tag ?? name, attributes: card.attributes }], { width: 260 });
   const html = widget
     .replace(
       '</style>',
@@ -237,7 +358,7 @@ try {
         const tab = await context.newPage();
         await tab.goto(`${local.origin}${base}/compare-${name}.html`);
         await tab.evaluate(() => document.fonts.ready);
-        await tab.waitForFunction((t) => document.querySelector(t)?.shadowRoot, name);
+        await tab.waitForFunction((t) => document.querySelector(t)?.shadowRoot, card.tag ?? name);
         await card.act(tab);
         await mkdir(`${session}/captures/${card.folder}`, { recursive: true });
         await tab

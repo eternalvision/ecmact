@@ -43,3 +43,9 @@ Model: Sonnet 5.5; review: Opus (`sdd-reviewer`). Node 22.21.1, darwin arm64. Br
 - Captures are Chromium only; the owner confirms the looks by eye (V07); no side by side with the board; forced colours not seen.
 - Counts in the rows of the poll are written whole (`1234`) while the caption says "1,234 votes"; the shares are rounded one by one and can total 101%.
 - Review by Opus (`sdd-reviewer`) found, among others: the session checks skipped two widgets; options and results of `poll-card` cut without an ellipsis; the action of `waitlist-card` lost to raised spacing; focus lost on save (`consent-card`) and on a new tally (`poll-card`); a preselected slot that could not be sent; a poll that kept an old vote for a new question. All fixed in this story with a test each; the findings that remain are listed above.
+
+## Board match (2026-12-23, D231)
+
+The rows above are the record of the first build; where they differ, this section and D231 hold.
+
+Model: Sonnet 5.6; review: see below. Node 22.21.1. Captures: `captures/us2.4/board-vs-widget-{slot-picker,waitlist-card,poll-card,poll-card-voted,consent-card,consent-card-flipped}.png`, `captures/us2.5/board-vs-widget.png` (the ring round the active cell there is the focused state).

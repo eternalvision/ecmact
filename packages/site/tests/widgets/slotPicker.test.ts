@@ -111,9 +111,9 @@ describe('the readers', () => {
 });
 
 describe('<slot-picker>', () => {
-  it('shows its sample under a label that says so, with the first day and time chosen (AC-01)', async () => {
-    const { root, text } = await mountWidget('slot-picker');
-    expect(root.querySelector('.label')?.textContent).toBe('slot-picker · Sample data');
+  it('shows the card of the board: its label, its slot and its note (AC-01)', async () => {
+    const { root } = await mountWidget('slot-picker');
+    expect(root.querySelector('.label')?.textContent).toBe('slot-picker');
     expect(radios(root, 'days').map((day) => day.textContent)).toEqual([
       'Mon 12',
       'Tue 13',
@@ -126,9 +126,26 @@ describe('<slot-picker>', () => {
       '14:00',
       '16:30',
     ]);
-    const zone = new Intl.DateTimeFormat().resolvedOptions().timeZone;
-    expect(root.querySelector('.caption')?.textContent).toBe(`30 min call · Mon 12, 09:30 ${zone}`);
-    expect(text()).toContain('Sample data');
+    expect(radios(root, 'days')[1]?.getAttribute('aria-checked')).toBe('true');
+    expect(radios(root, 'times')[2]?.getAttribute('aria-checked')).toBe('true');
+    expect(root.querySelector('.caption')?.textContent).toBe('30 min call · Tue 13, 14:00 CET');
+    // the sample is marked for a reader of the page, not on the board's face.
+    expect(root.querySelector('.card > .c-vh')?.textContent).toBe('Sample data');
+  });
+
+  it('sends the sample slot with the zone of the sample, or with the zone of the page', async () => {
+    const seen: unknown[] = [];
+    const { element, root } = await mountWidget(
+      'slot-picker',
+      {},
+      { pick: (event) => seen.push(event.detail) },
+    );
+    await choose(root, 'times', 2);
+    expect(seen).toEqual([{ day: 'Tue 13', time: '14:00', zone: 'Europe/Prague' }]);
+    element.setAttribute('zone', 'UTC');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(root.querySelector('.caption')?.textContent).toBe('30 min call · Tue 13, 14:00 UTC');
+    expect(root.querySelector('.card > .c-vh')?.textContent).toBe('Sample data');
   });
 
   it('shows the days of the page as two radio groups with one Tab stop each and no sample label', async () => {
@@ -160,9 +177,7 @@ describe('<slot-picker>', () => {
     expect(seen).toEqual([]);
     await choose(root, 'times', 1);
     expect(seen).toEqual([{ day: 'Mon 12', time: '11:00', zone: 'Europe/Prague' }]);
-    expect(root.querySelector('.caption')?.textContent).toBe(
-      '45 min call · Mon 12, 11:00 Europe/Prague',
-    );
+    expect(root.querySelector('.caption')?.textContent).toBe('45 min call · Mon 12, 11:00 CET');
     // a press on the time that is chosen already is still the visitor's word: it is sent again.
     await choose(root, 'times', 1);
     expect(seen).toHaveLength(2);
@@ -262,7 +277,7 @@ describe('<slot-picker>', () => {
       JSON.stringify(Array.from({ length: 2000 }, () => ({ day: 'Mon', times: [] }))),
     ]) {
       const { root } = await mountWidget('slot-picker', { slots: bad, length: 'x', zone: '???' });
-      expect(root.querySelector('.label')?.textContent).toBe('slot-picker · Sample data');
+      expect(root.querySelector('.card > .c-vh')?.textContent).toBe('Sample data');
       expect(radios(root, 'days')).toHaveLength(4);
       expect(root.querySelector('.caption')?.textContent).toContain('30 min call');
     }
@@ -296,8 +311,8 @@ describe('<slot-picker>', () => {
     element.setAttribute('length', '15');
     element.setAttribute('zone', 'Asia/Tokyo');
     await vi.advanceTimersByTimeAsync(0);
-    expect(root.querySelector('.caption')?.textContent).toBe(
-      '15 min call · Sun 1, 08:00 Asia/Tokyo',
+    expect(root.querySelector('.caption')?.textContent).toEqual(
+      expect.stringMatching(/^15 min call · Sun 1, 08:00 (JST|GMT\+9)$/),
     );
     const words: Record<string, () => string | null | undefined> = {
       'top-label': () => root.querySelector('.label')?.textContent,
@@ -319,7 +334,7 @@ describe('<slot-picker>', () => {
     element.setAttribute('slots', '');
     element.setAttribute('sample-text', 'demo');
     await vi.advanceTimersByTimeAsync(0);
-    expect(root.querySelector('.label')?.textContent).toBe('other top-label · demo');
+    expect(root.querySelector('.card > .c-vh')?.textContent).toBe('demo');
   });
 
   it('announces its caption politely and keeps the day labels tight', async () => {

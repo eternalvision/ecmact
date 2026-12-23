@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import {
   args,
   base,
@@ -119,19 +119,36 @@ const findCutGlyphs = async (page, tags) => {
         return { text: text.slice(0, 40), by: `${el.localName}.${el.classList[0] ?? ''}` };
       });
       if (!info) continue;
+      // a turned box is drawn flat: the edge of a turned clip is smoothed differently and reads as a cut glyph.
+      await box.evaluate((el) => el.style.setProperty('transform', 'none', 'important'));
       const r = await box.boundingBox();
       const clip = { x: r.x - 6, y: r.y - 6, width: r.width + 12, height: r.height + 12 };
-      const cut = await page.screenshot({ clip });
-      await box.evaluate((el) => el.style.setProperty('overflow', 'visible', 'important'));
-      const whole = await page.screenshot({ clip });
-      await box.evaluate((el) => el.style.removeProperty('overflow'));
-      const pixels = await judge.evaluate(changedPixels, [
-        cut.toString('base64'),
-        whole.toString('base64'),
-      ]);
-      // a text that changed between the two drawings, a countdown, is not a cut glyph.
-      const after = await box.evaluate((el) => el.textContent.trim().slice(0, 40));
-      if (pixels > fewPixels && after === info.text) found.push({ tag, pixels, ...info });
+      /** Draws the box as it is and with its overflow shown, and counts the changed pixels. */
+      const draw = async () => {
+        const cut = await page.screenshot({ clip });
+        await box.evaluate((el) => el.style.setProperty('overflow', 'visible', 'important'));
+        const whole = await page.screenshot({ clip });
+        await box.evaluate((el) => el.style.removeProperty('overflow'));
+        const pixels = await judge.evaluate(changedPixels, [
+          cut.toString('base64'),
+          whole.toString('base64'),
+        ]);
+        return { cut, whole, pixels };
+      };
+      let drawn = await draw();
+      // a countdown may tick between the two drawings: a difference counts only when it is there a second time.
+      if (drawn.pixels > fewPixels) drawn = await draw();
+      const { cut, whole, pixels } = drawn;
+      await box.evaluate((el) => el.style.removeProperty('transform'));
+      if (pixels > fewPixels) {
+        found.push({ tag, pixels, ...info });
+        // CLIP_SHOTS=<folder> keeps both drawings, to be looked at enlarged.
+        if (process.env.CLIP_SHOTS) {
+          const name = `${process.env.CLIP_SHOTS}/${tag}-${page.context().browser().browserType().name()}-${Math.round(r.width)}`;
+          await writeFile(`${name}-cut.png`, cut);
+          await writeFile(`${name}-whole.png`, whole);
+        }
+      }
     }
   }
   await judge.close();

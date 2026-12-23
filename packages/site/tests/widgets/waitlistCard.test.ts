@@ -133,7 +133,7 @@ describe('<waitlist-card>', () => {
     await send(root);
     expect(seen).toHaveLength(1);
     await type(root, 'grace@example.com');
-    expect(root.querySelector('[aria-live="polite"]')?.textContent).toBe('');
+    expect(root.querySelector('[aria-live="polite"]')?.textContent).toBe("YOU'LL BE #[N] IN LINE");
     field.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }),
     );
@@ -167,23 +167,35 @@ describe('<waitlist-card>', () => {
     expect(root.querySelector('[role="alert"]')?.textContent).not.toBe('');
   });
 
-  it('shows the position only when the page gives one (B04)', async () => {
+  it('shows the line of the board, with a number only when the page gives one (B04)', async () => {
     const { element, root } = await mountWidget('waitlist-card');
-    expect(root.querySelector('[aria-live="polite"]')?.textContent).toBe('');
+    const line = () => root.querySelector('.line')?.textContent;
+    expect(line()).toBe("YOU'LL BE #[N] IN LINE");
     element.setAttribute('position', '42');
     await vi.advanceTimersByTimeAsync(0);
-    expect(root.querySelector('[aria-live="polite"]')?.textContent).toBe("YOU'LL BE #42 IN LINE");
+    expect(line()).toBe("YOU'LL BE #42 IN LINE");
     element.setAttribute('position', '1234');
     await vi.advanceTimersByTimeAsync(0);
-    expect(root.querySelector('[aria-live="polite"]')?.textContent).toBe(
-      "YOU'LL BE #1,234 IN LINE",
-    );
+    expect(line()).toBe("YOU'LL BE #1,234 IN LINE");
     ['0', 'soon', '<b>3</b>', ''].forEach((bad) => {
       element.setAttribute('position', bad);
     });
     await vi.advanceTimersByTimeAsync(0);
-    expect(root.querySelector('[aria-live="polite"]')?.textContent).toBe('');
+    expect(line()).toBe("YOU'LL BE #[N] IN LINE");
     expect(root.querySelector('b')).toBeNull();
+  });
+
+  it('says it was sent on the line without a number, and only to a reader when there is one', async () => {
+    const { element, root } = await mountWidget('waitlist-card');
+    await type(root, 'ada@example.com');
+    await send(root);
+    expect(root.querySelector('.line')?.textContent).toBe("YOU'RE ON THE LIST");
+    element.setAttribute('position', '7');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(root.querySelector('.line')?.textContent).toBe("YOU'LL BE #7 IN LINE");
+    expect(root.querySelector('[aria-live="polite"] .c-vh')?.textContent).toBe(
+      "YOU'RE ON THE LIST",
+    );
   });
 
   it('keeps the address in the event only: nothing is stored, logged or sent (AC-05)', async () => {
@@ -234,8 +246,8 @@ describe('<waitlist-card>', () => {
     expect(root.querySelector('.c-error')?.textContent).toBe('other error-text');
     await type(root, 'ada@example.com');
     await send(root);
-    const lines = [...root.querySelectorAll('.line')].map((line) => line.textContent);
-    expect(lines).toEqual(['other done-text', 'other 7']);
+    expect(root.querySelector('.line')?.textContent).toBe('other 7');
+    expect(root.querySelector('[aria-live="polite"] .c-vh')?.textContent).toBe('other done-text');
   });
 
   it('keeps no timer and nothing after it is removed', async () => {

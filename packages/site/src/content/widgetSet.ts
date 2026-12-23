@@ -375,20 +375,20 @@ export const widgetSet: WidgetSetRow[] = [
     tag: 'poll-card',
     section: 'ask',
     family: 'organic',
-    background: '#DDE5CF',
+    background: '#EADFC3',
     face: 'Fraunces',
     attributes: [
       { name: 'question', default: '' },
       { name: 'options', default: '' },
       { name: 'votes', default: '' },
       { name: 'voted', default: '' },
-      { name: 'sample-text', default: '' },
     ],
     words: [
       { name: 'top-label', default: 'poll' },
       { name: 'votes-text', default: '{n} vote|{n} votes' },
       { name: 'thanks-text', default: 'thanks' },
       { name: 'mine-name', default: 'your vote' },
+      { name: 'sample-text', default: 'sample' },
     ],
     events: ['vote'],
     properties: [

@@ -1,6 +1,6 @@
 import { computed, defineWidget, effect, signal, tags } from 'ecmact';
 import { card, cardCss } from '@site/widgets/card';
-import { fontFamily, readRecords, useFonts, widgetCss } from '@site/widgets/kit';
+import { fontFamily, readRecords, shortZone, useFonts, widgetCss } from '@site/widgets/kit';
 import { say, wordAttributes } from '@site/widgets/words';
 
 const { div, i, li, span, ul } = tags;
@@ -275,40 +275,6 @@ export const standing = (places: Zone[], hours: Hours, moment: number) => {
 };
 
 /**
- * Names a zone the short way, as the browser writes it for the language of the page: `CET`, `GMT+1`.
- *
- * @param zone - The name of the zone.
- * @param moment - The moment, in milliseconds.
- * @returns The short name.
- */
-const zoneName = (zone: string, moment: number) => {
-  const tag = document.documentElement.lang || 'en';
-  /**
-   * Asks one language for the name.
-   *
-   * @param language - The tag of the language.
-   * @returns The name.
-   */
-  const named = (language: string) =>
-    (
-      new Intl.DateTimeFormat(language, { timeZone: zone, timeZoneName: 'short' })
-        .formatToParts(moment)
-        .find((part) => part.type === 'timeZoneName') as Intl.DateTimeFormatPart
-    ).value;
-  let name: string;
-  try {
-    name = named(tag);
-  } catch {
-    name = named('en');
-  }
-  // American English names its own zones only, British English the European ones: an offset in an English page is
-  // asked for again there, so that Prague reads `CET` as on the board and New York stays `EST`.
-  if (!/^GMT[+-]/.test(name) || !/^en\b/i.test(tag)) return name;
-  const british = named('en-GB');
-  return /^GMT[+-]/.test(british) ? name : british;
-};
-
-/**
  * Cuts the moment to the minute, which is as fine as the card draws.
  *
  * @param moment - The moment, in milliseconds.
@@ -410,7 +376,7 @@ export const defineTeamClock = () =>
         return say(props.overlapText, {
           from: clockText(whole ? 0 : minute(shared.from)),
           to: whole ? '24:00' : clockText(minute(shared.to)),
-          zone: zoneName(first, shared.from * minuteMs),
+          zone: shortZone(first, shared.from * minuteMs),
         });
       });
       /**
