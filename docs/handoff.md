@@ -21,7 +21,7 @@ Carry over:
 - PL6: US6.2 declares the faces of the deck pages in `site.css` with `url('../embed/fonts/<file>')`. D225 (#285): that address no longer exists on `ecmact.dev`; name `https://embed.ecmact.dev/fonts/<file>` instead.
 - The fixture photograph has no confirmed licence (owner, before US4.1). The owner confirms first captures by eye (V07).
 - `/widgets` of today asks four font addresses twice; the new set must not. `legacyBackdrop` and `legacyNativeControls` in `tests/widgetGuards.ts` leave in US6.2.
-- #285 may move the site to `ecmact.dev`: read it before US6.1, US6.2, US7.1, US8.2 (PL34).
+- #285 is deployed (D225, 2026-12-23): `ecmact.dev` and `starter.`, `widget.`, `embed.`, `hosts.` run as five Workers from `main`; GitHub Pages is off. Read it before US6.1, US6.2, US7.1, US8.2 (PL34). Open for the owner: the `worker (<name>)` jobs in the ruleset, the `www` redirect.
 - Not verified: the stage thresholds 760 and 480 by eye, the cost with widgets, touch outside Chromium.
 
 Open: Q15 postponed (D158); Q16 only if a limit is breached in US6.2. The `create-ecmact` release before #272 and every tag stay the owner's word. Open elsewhere: #172, #173, #231, #233 to #236.
