@@ -990,12 +990,24 @@ const grainSheet = grainText.replace(/\/\*[\s\S]*?\*\//g, '');
 
 describe('the grain of the code blocks (D221)', () => {
   it('is the background of a code block of the docs, an inline pattern with no request', () => {
-    expect(grainSheet.match(/[^{}]+\{/g)?.map((rule) => rule.trim())).toEqual(['.prose .code {']);
+    expect(grainSheet.match(/[^{}]+\{/g)?.map((rule) => rule.trim())).toEqual([
+      '.prose .code {',
+      '.docs-back::after {',
+    ]);
     expect(grainSheet).toMatch(/background-image:\s*url\("data:image\/svg\+xml,/);
     expect(grainSheet).toContain('feTurbulence');
     expect(grainSheet.replace(/url\("data:[^"]*"\)/g, '')).not.toContain('url(');
     expect(grainSheet).toContain('--tok-comment: #9b8f80;');
     expect(grainSheet).toContain('--tok-punctuation: #9b8f80;');
+  });
+
+  it('is a layer of the docs back at the resolution of the screen, not a grain of the shader (D223)', () => {
+    const layer = grainSheet.slice(grainSheet.indexOf('.docs-back::after {'));
+    expect(layer).toContain('background: var(--text);');
+    expect(layer).toMatch(/(^|\s)mask-image:\s*url\("data:image\/svg\+xml,/);
+    expect(layer).toMatch(/-webkit-mask-image:\s*url\("data:image\/svg\+xml,/);
+    expect(layer).toContain('feTurbulence');
+    expect(layer).toContain('mask-size: 160px 160px;');
   });
 
   it('is imported by the entry module after the stylesheet of the site, which it must not be part of', () => {
