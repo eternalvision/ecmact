@@ -174,7 +174,7 @@ describe('the docs shader (AC-01)', () => {
     }
   });
 
-  it('has no grain of its own: the grain is a layer of the page at the resolution of the screen (D223)', () => {
+  it('has no grain of its own: the grain is a layer of the page at the resolution of the screen (D224)', () => {
     expect(docsFragment).not.toContain('fract(sin(');
     expect(docsFragment).not.toContain('gl_FragCoord.xy, vec2(12.9898');
   });
@@ -309,7 +309,7 @@ describe('startDocsCast (AC-01, AC-03, AC-04)', () => {
     expect(logged.every((spy) => spy.mock.calls.length === 0)).toBe(true);
   });
 
-  it('draws the first frame before it shows the canvas, so that a page change shows no empty canvas (D223)', () => {
+  it('draws the first frame before it shows the canvas, so that a page change shows no empty canvas (D224)', () => {
     const order: string[] = [];
     fake.gl.drawArrays.mockImplementation(() => order.push('draw'));
     const add = page.classList.add.bind(page.classList);
@@ -330,6 +330,18 @@ describe('startDocsCast (AC-01, AC-03, AC-04)', () => {
     see(true);
     expect(frames.size).toBe(0);
     expect(draws()).toBe(1);
+  });
+
+  it('draws at once when the window changes size, since a resize clears the canvas and the observer runs after the frame step (D224)', () => {
+    start();
+    see(true);
+    flush(1000);
+    const before = draws();
+    FakeResize.all[0]!.callback();
+    expect(draws()).toBe(before);
+    Object.defineProperty(back, 'clientWidth', { configurable: true, value: 360 });
+    FakeResize.all[0]!.callback();
+    expect(draws()).toBe(before + 1);
   });
 
   it('draws a frame again before it shows the canvas after the context is restored', () => {
@@ -431,8 +443,8 @@ describe('startDocsCast (AC-01, AC-03, AC-04)', () => {
     expect(frames.size).toBe(0);
     Object.defineProperty(back, 'clientHeight', { configurable: true, value: 500 });
     FakeResize.all[0]!.callback();
-    expect(flush()).toBe(1);
     expect(draws()).toBe(2);
+    expect(flush()).toBe(1);
     reduced.set(false);
     expect(flush()).toBe(1);
     expect(frames.size).toBe(1);

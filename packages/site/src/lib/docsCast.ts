@@ -6,8 +6,8 @@ type Rgb = [number, number, number];
 
 /**
  * The contrast the text of the docs keeps over the band, with a margin over the 4.5:1 that is asked for. The grain of
- * the back lies over the band after this floor and lifts it by about 0.4 of contrast at the dimmest link, so the floor
- * of the band is higher than 4.5 by that (D221, D224).
+ * the back lies over the band after this floor; at its strongest pixel it lowers the contrast of the dimmest link by
+ * just under 0.6, so 5.1 leaves 4.52 there. Do not lower it without weakening the grain (D221, D224).
  */
 export const docsContrast = 5.1;
 
@@ -63,7 +63,7 @@ export const docsBounds = (texts: readonly Rgb[], page: Rgb): [number, number] =
  * same noise, but with no pointer, a time that runs at a fifth of its speed and a band that rises on its own from the
  * bottom of the window to the very top. The front of the band climbs, its body trails below it and fades, and at both
  * ends of the climb nothing of it is in the window (the soft edge, its small wobble and the vein are inside the margins), so the loop has no seam. The picture is composed over the page
- * colour in linear light and held between `uBound.x` and `uBound.y`, the luminance that keeps the text 4.5:1, by
+ * colour in linear light and held between `uBound.x` and `uBound.y`, the luminance that keeps the text `docsContrast` before the grain of the back, by
  * scaling down a picture that is too bright and by mixing a too dark one towards the page.
  */
 export const docsFragment = `#ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -306,14 +306,17 @@ export const startDocsCast = (root: HTMLElement, isPaused: () => boolean = readP
 
   /**
    * Sizes the canvas by the window and the scale of the band, and places it where the size changed.
+   *
+   * @returns Whether the size changed (which clears the canvas).
    */
   const size = () => {
     const width = Math.max(1, Math.round(back.clientWidth * docsScale));
     const height = Math.max(1, Math.round(back.clientHeight * docsScale));
-    if (width === canvas.width && height === canvas.height) return;
+    if (width === canvas.width && height === canvas.height) return false;
     canvas.width = width;
     canvas.height = height;
     place();
+    return true;
   };
 
   /**
@@ -327,13 +330,29 @@ export const startDocsCast = (root: HTMLElement, isPaused: () => boolean = readP
   };
 
   /**
-   * Draws the first frame of a canvas and only then shows it: a canvas shown before its first frame is empty (black,
-   * as its context has no alpha), which is the flash at a page change.
+   * Draws a frame now, at the time the band has, so that a canvas that was just made or resized (which clears it to
+   * black, as its context has no alpha) is never painted empty.
    */
-  const reveal = () => {
+  const paint = () => {
     draw(still() ? docsStill : clock);
     dirty = false;
+  };
+
+  /**
+   * Draws the first frame of a canvas and only then shows it: a canvas shown before its first frame is empty, which is
+   * the flash at a page change (D224).
+   */
+  const reveal = () => {
+    paint();
     root.classList.add('has-gl');
+  };
+
+  /**
+   * Sizes the canvas to the window and, where the size changed, draws at once: the observer of the size runs after the
+   * frame step of the page, so the cleared canvas would be painted empty once.
+   */
+  const resize = () => {
+    if (size()) paint();
   };
 
   /**
@@ -425,7 +444,7 @@ export const startDocsCast = (root: HTMLElement, isPaused: () => boolean = readP
     return idle;
   }
   const seen = new IntersectionObserver(onSeen);
-  const resized = new ResizeObserver(size);
+  const resized = new ResizeObserver(resize);
   const themed = new MutationObserver(onTheme);
   canvas.addEventListener('webglcontextlost', onLost);
   canvas.addEventListener('webglcontextrestored', onRestored);

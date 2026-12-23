@@ -5,7 +5,7 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.1294 0 0 0 .0471 .1216 0 0 0 .0353 .1098 0 0 0 .0275 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* The grain of the docs back (D223): a layer over the band, at the resolution of the screen. The band is drawn at half of the window, so a grain drawn by it would be two or four device pixels wide, and coarser than the grain of the home page, which is one pixel. The layer is the colour of the text, cut by a mask of fine noise, so it lifts the page a little where the noise is strong and does not depend on the size of the canvas. The tile is 160 by 160 px, one cell is about one pixel at the zoom of the page, and the mask is not scaled. */
+/* The grain of the docs back (D224): a layer over the band, at the resolution of the screen. The band is drawn at half of the window, so a grain drawn by it would be two or four device pixels wide, and coarser than the grain of the home page, which is one pixel. The layer is the colour of the text, cut by a mask of fine noise, so it lifts the page a little where the noise is strong and does not depend on the size of the canvas. The tile is 160 by 160 px, one cell is about one pixel at the zoom of the page, and the mask is not scaled. */
 .docs-back::after {
   content: '';
   position: absolute;

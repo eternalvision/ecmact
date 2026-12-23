@@ -1001,7 +1001,7 @@ describe('the grain of the code blocks (D221)', () => {
     expect(grainSheet).toContain('--tok-punctuation: #9b8f80;');
   });
 
-  it('is a layer of the docs back at the resolution of the screen, not a grain of the shader (D223)', () => {
+  it('is a layer of the docs back at the resolution of the screen, not a grain of the shader (D224)', () => {
     const layer = grainSheet.slice(grainSheet.indexOf('.docs-back::after {'));
     expect(layer).toContain('background: var(--text);');
     expect(layer).toMatch(/(^|\s)mask-image:\s*url\("data:image\/svg\+xml,/);
