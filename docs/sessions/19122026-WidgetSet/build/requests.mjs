@@ -109,6 +109,20 @@ const measure = async (origin, paths, browser) => {
       await page.waitForTimeout(800);
       after = asked(log.requests);
     }
+    if (target === 'set' && options.scroll) {
+      // D223, after the scroll has brought it near: the second `uptime-bar` reads the Statuspage fixture (a minor
+      // incident, then a critical one over two days): two incidents, asked once (with `--refuse` it keeps its sample).
+      const captions = await page.evaluate(() =>
+        [...document.querySelectorAll('uptime-bar')].map(
+          (el) => el.shadowRoot.querySelector('.caption')?.textContent,
+        ),
+      );
+      const asked = log.requests.filter((r) => r.url.endsWith('/fixtures/incidents.json')).length;
+      if (refuse ? asked > 1 : captions[1] !== '2 INCIDENTS' || asked !== 1) {
+        console.log(`D223 broken: captions ${captions}, asked ${asked}`);
+        process.exitCode = 1;
+      }
+    }
     const left = log.requests.filter((r) => !r.local && r.url.startsWith('http'));
     out[path] = {
       before,
@@ -279,17 +293,38 @@ if (target === 'planted') {
       state: index === 60 ? 'degraded' : 'ok',
     })),
   });
+  /**
+   * The fixture of `uptime-bar` in the Statuspage format (D223), the shape of `/api/v2/incidents.json` as read on
+   * 2026-12-22: a minor incident ten days ago, a critical one that spans two days, three days ago. Not fetched live.
+   */
+  const day = (ago, hour) =>
+    new Date(Date.now() - ago * 86_400_000).toISOString().slice(0, 11) + hour;
+  const incident = (id, impact, from, to) => ({
+    id,
+    name: `Planted incident ${id}`,
+    status: 'resolved',
+    impact,
+    created_at: `${day(from, '10:00:00.000Z')}`,
+    resolved_at: `${day(to, '09:00:00.000Z')}`,
+  });
+  const incidents = JSON.stringify({
+    page: { id: 'planted', name: 'Planted status' },
+    incidents: [incident('a', 'minor', 10, 10), incident('b', 'critical', 4, 3)],
+  });
   server = await serveSession(builtSetTags, [
     {
       path: '/session.html',
-      html: sessionPage(
-        builtSetTags.map((tag) => ({ tag, attributes: setAttributes[tag] })),
-      ).replace(
+      html: sessionPage([
+        ...builtSetTags.map((tag) => ({ tag, attributes: setAttributes[tag] })),
+        // the second `uptime-bar` reads the Statuspage fixture, so the request of that format is counted too.
+        { tag: 'uptime-bar', attributes: { src: '/ecmact/fixtures/incidents.json' } },
+      ]).replace(
         '<div class="row" data-tag="repo-pulse">',
         '<div style="height:2400px"></div><div class="row" data-tag="repo-pulse">',
       ),
     },
     { path: '/fixtures/status.json', html: status },
+    { path: '/fixtures/incidents.json', html: incidents },
   ]);
   paths = ['/session.html'];
 } else {

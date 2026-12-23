@@ -1,12 +1,12 @@
 import { computed, defineWidget, tags } from 'ecmact';
 import { card, cardCss } from '@site/widgets/card';
 import { action, controlsCss } from '@site/widgets/controls';
-import { hiTechCss, hiTechFace, useHiTech } from '@site/widgets/hiTech';
+import { hiTechBoardFrame, hiTechCss, hiTechFace, useHiTech } from '@site/widgets/hiTech';
 import { hostData, sharedWordAttributes, sharedWords } from '@site/widgets/hostData';
 import { plain, widgetCss } from '@site/widgets/kit';
 import { say, wordAttributes } from '@site/widgets/words';
 
-const { div, span } = tags;
+const { div, li, span, ul } = tags;
 
 /** The default words of the widget, by the name of the attribute (S08, PL8). Each is the default of its row. */
 const wordDefaults = {
@@ -93,6 +93,151 @@ export const parseDays = (raw: unknown) => {
   return known.size > 0 ? known : undefined;
 };
 
+/** The most days that one incident of Statuspage is spread over (a year), so that a wrong date cannot stall the page. */
+const longestIncident = 366;
+
+/** The state that each impact of Statuspage stands for (D223): `none` and `minor` are degraded, the others down. */
+const impactStates: Record<string, Exclude<DayState, 'ok' | 'unknown'>> = {
+  none: 'degraded',
+  minor: 'degraded',
+  major: 'down',
+  critical: 'down',
+};
+
+/** An incident of Statuspage, read: its first and last moment, and its state. */
+export interface Incident {
+  /** The moment it began, in milliseconds. */
+  from: number;
+  /** The moment it was resolved, or `null` while it is open. */
+  to: number | null;
+  /** What its impact stands for. */
+  state: Exclude<DayState, 'ok' | 'unknown'>;
+}
+
+/** The most incidents that are read from one list; the service gives 50. */
+const mostIncidents = 500;
+
+/**
+ * Reads the Atlassian Statuspage format of `/api/v2/incidents.json` (D223): `{ "incidents": [{ "impact", "created_at",
+ * "resolved_at" }] }`. An incident of another shape is left out; a list that has items and no readable one is another
+ * shape, as the `days` of section 7.5 are. An empty list is a page with no incident.
+ *
+ * @param raw - The parsed JSON.
+ * @returns The incidents (at most 500), or `undefined` for another shape.
+ */
+export const readIncidents = (raw: unknown) => {
+  const list = (raw as { incidents?: unknown } | null)?.incidents;
+  if (!Array.isArray(list)) return undefined;
+  const read: Incident[] = [];
+  list.forEach((item: unknown) => {
+    const {
+      impact,
+      created_at: created,
+      resolved_at: resolved,
+    } = (item ?? {}) as Record<string, unknown>;
+    const state =
+      typeof impact === 'string' && Object.hasOwn(impactStates, impact)
+        ? impactStates[impact]
+        : undefined;
+    const from = typeof created === 'string' ? Date.parse(created) : NaN;
+    const to = typeof resolved === 'string' ? Date.parse(resolved) : resolved === null ? null : NaN;
+    if (
+      state &&
+      !Number.isNaN(from) &&
+      to !== undefined &&
+      !Number.isNaN(to) &&
+      read.length < mostIncidents
+    )
+      read.push({ from, to: to === null ? null : Math.max(to, from), state });
+  });
+  return list.length > 0 && read.length === 0 ? undefined : read;
+};
+
+/**
+ * Spreads incidents over the days (UTC) from their creation to their resolution, to `now` when they are open, at most a
+ * year of them; a day with two incidents takes the worse. A day that no incident names is not in the map, so it is ok,
+ * and so are the days before the oldest incident, though the page may have had incidents there (the service gives the
+ * last 50 only).
+ *
+ * @param list - The incidents.
+ * @param now - The time of today, in milliseconds, where an open incident ends.
+ * @returns The state of each day that an incident names.
+ */
+export const spreadIncidents = (list: Incident[], now: number) => {
+  const known = new Map<string, Exclude<DayState, 'unknown'>>();
+  const last = Math.floor(now / dayMs);
+  list.forEach(({ from, to, state }) => {
+    const end = Math.min(Math.floor((to ?? now) / dayMs), last);
+    for (let at = Math.max(Math.floor(from / dayMs), end - longestIncident + 1); at <= end; at++) {
+      const date = new Date(at * dayMs).toISOString().slice(0, 10);
+      if (known.get(date) !== 'down') known.set(date, state);
+    }
+  });
+  return known;
+};
+
+/**
+ * Reads and spreads the incidents of Statuspage in one step.
+ *
+ * @param raw - The parsed JSON.
+ * @param now - The time of today, in milliseconds.
+ * @returns The state of each day that an incident names, or `undefined` for another shape.
+ */
+export const parseIncidents = (raw: unknown, now: number) => {
+  const list = readIncidents(raw);
+  return list && spreadIncidents(list, now);
+};
+
+/** What the chart reads: the days that the data names, or the incidents that it spreads, and the state of the rest. */
+export interface Status {
+  /** The days that the data names (the host format). */
+  known: Map<string, Exclude<DayState, 'unknown'>>;
+  /** The incidents of Statuspage, spread over the days each time the chart is drawn, so that an open one follows today. */
+  incidents?: Incident[];
+  /** The state of a day that it does not name: `unknown` for the host format, `ok` for Statuspage. */
+  rest: DayState;
+}
+
+/**
+ * Reads either shape of the host data: the days of section 7.5, or the incidents of Statuspage (D223).
+ *
+ * @param raw - The parsed JSON.
+ * @returns The status, or `undefined` for another shape.
+ */
+export const parseStatus = (raw: unknown): Status | undefined => {
+  const days = parseDays(raw);
+  if (days) return { known: days, rest: 'unknown' };
+  const incidents = readIncidents(raw);
+  return incidents && { known: new Map(), incidents, rest: 'ok' };
+};
+
+/**
+ * Tells how much of a window the incidents of impact `down` cover, the overlaps counted once.
+ *
+ * @param list - The incidents.
+ * @param start - The start of the window, in milliseconds.
+ * @param now - The end of the window, in milliseconds.
+ * @returns The milliseconds of down time inside the window.
+ */
+export const downTime = (list: Incident[], start: number, now: number) => {
+  let covered = 0;
+  let edge = start;
+  const spans = list
+    .filter((incident) => incident.state === 'down')
+    .map((incident): [number, number] => [
+      Math.max(incident.from, start),
+      Math.min(incident.to ?? now, now),
+    ])
+    .filter(([from, to]) => to > from)
+    .sort((a, b) => a[0] - b[0]);
+  spans.forEach(([from, to]) => {
+    const begin = Math.max(from, edge);
+    if (to > begin) covered += to - begin;
+    edge = Math.max(edge, to);
+  });
+  return covered;
+};
+
 /**
  * Lists the days that end today, oldest first.
  *
@@ -150,12 +295,17 @@ export const groupDays = (days: Day[]): Bar[] => {
 };
 
 const css = `
+  .card { box-shadow: var(--w-shadow, 0 34px 60px -24px #3a2a1a66, 0 10px 20px -10px #0000002e); }
+  .label { font-size: 15px; }
+  .caption { font-size: 14px; letter-spacing: 0; }
   .head { font-family: var(--w-display, ${hiTechFace}); font-size: 30px; font-weight: 700; line-height: 1; letter-spacing: 0.02em; color: var(--w-fg, #e8fcff); overflow-wrap: anywhere; }
-  .bars { display: flex; align-items: flex-end; gap: 2px; height: 46px; margin-top: 16px; }
+  .bars { display: flex; align-items: flex-end; gap: 2px; height: 46px; min-height: 0; margin-top: 16px; }
+  ul.c-vh { padding: 0; list-style: none; }
   .bars:focus-visible { outline: 3px solid var(--w-focus, var(--w-accent, #3cf0ff)); outline-offset: 4px; }
   .bar { box-sizing: border-box; flex: 1 1 0; min-width: 0; height: 100%; border-radius: 1px; background: var(--w-ok, var(--w-accent, #3cf0ff)); }
-  .bar.degraded { height: 66%; background: var(--w-warn, #ffc24b); }
-  .bar.down { height: 33%; background: var(--w-down, #ff6b6b); }
+  .bar.ok { opacity: 0.85; }
+  .bar.degraded { background: var(--w-warn, #ffc24b); }
+  .bar.down { background: var(--w-down, #ff6b6b); }
   .bar.unknown { background: none; border: 1px dashed #8fd9e2; }
   .ends { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 12px; color: #8fd9e2; }
   .ends span { min-width: 0; flex: 0 1 auto; }
@@ -168,9 +318,12 @@ const css = `
 /**
  * Registers `<uptime-bar>`: a status card of the hi-tech family. It draws one bar a day up to thirty days and thirty
  * bars for more, each under the worst state of its days with its dates in a title, a headline for today and the
- * count of incidents. An incident has a shape (a lower bar) as well as a colour, and the chart has a text that says
+ * count of incidents. An incident is a bar of another colour, as on the board, and the chart has a text that says
  * the uptime and the incidents. Without data it shows a sample and says so; with `data`, or the JSON at the address
- * of `src`, it shows the days of that data, and a day the data does not name as unknown. When the data cannot be read
+ * of `src`, it shows the days of that data, and a day the data does not name as unknown. The data is either the days of section
+ * 7.5 or the Atlassian Statuspage `incidents.json` (D223): its incidents are spread over their days, the impacts
+ * `none` and `minor` read as degraded, `major` and `critical` as down, and a day with no incident is ok. That list
+ * holds only the last 50 incidents of the page, so the days before the oldest one show as ok. When the data cannot be read
  * it keeps the sample, says so in one line and offers a retry.
  * Attributes: `days` (1 to 365, default 90), `src` (a JSON address), `data` (the JSON itself, which wins over `src`),
  * the words of the table of defaults (`top-label`, `label`, `ok-text`, `degraded-text`, `down-text`, `from-text`,
@@ -190,39 +343,66 @@ export const defineUptimeBar = () =>
         host,
         () => props.data,
         () => props.src,
-        parseDays,
+        parseStatus,
       );
       /**
        * Lists the days that the chart shows.
        *
        * @returns The days, oldest first.
        */
-      const days = computed(() => {
+      const view = computed(() => {
         const count = dayCount(Number(props.days));
-        const known = feed.data.value;
+        const status = feed.data.value;
         const now = Date.now();
-        return known
-          ? windowDays(count, now, (date) => known.get(date) ?? 'unknown')
-          : sampleDays(count, now);
+        // Statuspage incidents are spread here, so that an open one follows today.
+        const named = status?.incidents ? spreadIncidents(status.incidents, now) : status?.known;
+        return {
+          status,
+          now,
+          days: status
+            ? windowDays(count, now, (date) => named?.get(date) ?? status.rest)
+            : sampleDays(count, now),
+        };
       });
+      const days = computed(() => view.value.days);
       const bars = computed(() => groupDays(days.value));
-      const incidents = computed(
-        () => days.value.filter((day) => day.state === 'degraded' || day.state === 'down').length,
-      );
+      const incidents = computed(() => {
+        const { status, now } = view.value;
+        const start = Date.parse((days.value[0] as Day).date);
+        // an incident of Statuspage is one incident, however many days it spans.
+        if (status?.incidents)
+          return status.incidents.filter((i) => (i.to ?? now) >= start && i.from <= now).length;
+        return days.value.filter((day) => day.state === 'degraded' || day.state === 'down').length;
+      });
       const words = computed(() => sharedWords(props));
       const incidentsText = computed(() => say(props.incidentsText, { n: incidents.value }));
       const headline = computed(() => {
-        const today = (days.value[days.value.length - 1] as Day).state;
+        const { status } = view.value;
+        // Statuspage says what is open now, not what happened earlier today.
+        const open = status?.incidents?.filter((i) => i.to === null) ?? [];
+        const today = status?.incidents
+          ? open.some((i) => i.state === 'down')
+            ? 'down'
+            : open.length > 0
+              ? 'degraded'
+              : 'ok'
+          : (days.value[days.value.length - 1] as Day).state;
         if (today === 'ok') return props.okText;
         if (today === 'degraded') return props.degradedText;
         return today === 'down' ? props.downText : '–';
       });
       const chartName = computed(() => {
+        const { status, now } = view.value;
         const known = days.value.filter((day) => day.state !== 'unknown');
         const good = known.filter((day) => day.state === 'ok').length;
+        const start = Date.parse((days.value[0] as Day).date);
+        // Statuspage: the share of the window outside the time of the down incidents; the host format: of the days.
+        const share = status?.incidents
+          ? 1 - downTime(status.incidents, start, now) / (now - start)
+          : good / known.length;
         return say(props.chartName, {
           n: days.value.length,
-          uptime: known.length > 0 ? `${plain((good / known.length) * 100, 1)}%` : '–',
+          uptime: status?.incidents || known.length > 0 ? `${plain(share * 100, 1)}%` : '–',
           incidents: incidentsText.value,
         });
       });
@@ -244,6 +424,10 @@ export const defineUptimeBar = () =>
         if (bar.state === 'degraded') return `${dates} · ${props.degradedText}`;
         return bar.state === 'down' ? `${dates} · ${props.downText}` : dates;
       };
+      /** Names the incidents for assistive technology, which the title of a bar does not reach. */
+      const incidentList = computed(() =>
+        bars.value.filter((bar) => bar.state === 'degraded' || bar.state === 'down'),
+      );
       const fromLine = computed(() => say(props.fromText, { n: days.value.length }));
       const toLine = computed(() => props.toText);
       const chart = div({ class: 'bars', role: 'img', 'aria-label': chartName }, () =>
@@ -282,6 +466,7 @@ export const defineUptimeBar = () =>
               ? div({ class: 'again' }, retryButton())
               : null,
           ),
+          ul({ class: 'c-vh' }, () => incidentList.value.map((bar) => li(titleOf(bar)))),
           div({ class: 'c-vh', role: 'status' }, () =>
             feed.state.value === 'unavailable' ? words.value.unavailable : '',
           ),
@@ -297,6 +482,6 @@ export const defineUptimeBar = () =>
         ...wordAttributes(wordDefaults),
         ...sharedWordAttributes,
       },
-      css: widgetCss(cardCss + hiTechCss + controlsCss + css),
+      css: widgetCss(cardCss + hiTechCss + hiTechBoardFrame + controlsCss + css),
     },
   );
