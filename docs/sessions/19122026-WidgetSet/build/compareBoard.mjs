@@ -1,5 +1,13 @@
 import { mkdir, readFile } from 'node:fs/promises';
-import { base, buildSession, eachEngine, serveBuilt, session, sessionPage } from './lib.mjs';
+import {
+  base,
+  buildSession,
+  eachEngine,
+  installFixtures,
+  serveBuilt,
+  session,
+  sessionPage,
+} from './lib.mjs';
 
 /*
  * A card of the design board (`canvas/Main.dc.html`), drawn flat at 260 by 360 pixels, beside the widget at 260 pixels
@@ -14,12 +22,24 @@ import { base, buildSession, eachEngine, serveBuilt, session, sessionPage } from
 const source = await readFile(`${session}/canvas/Main.dc.html`, 'utf8');
 const lines = source.split('\n');
 const rule = (start) => lines.find((l) => l.startsWith(start));
-const css = [rule('.w{'), rule('.lb{'), rule('.hud::before'), rule('.hud::after')].join('\n');
+const css = [
+  rule('.w{'),
+  rule('.brut{'),
+  rule('.lb{'),
+  rule('.hud::before'),
+  rule('.hud::after'),
+].join('\n');
 const fonts = [
   [/'Chakra Petch'/g, "'ecmact-w-chakra-petch'"],
   [/Chakra Petch/g, 'ecmact-w-chakra-petch'],
   [/'Fraunces'/g, "'ecmact-w-fraunces'"],
   [/Fraunces/g, 'ecmact-w-fraunces'],
+  [/'Archivo Black'/g, "'ecmact-w-archivo-black'"],
+  [/Archivo Black/g, 'ecmact-w-archivo-black'],
+  [/'Space Mono'/g, "'ecmact-w-space-mono'"],
+  [/Space Mono/g, 'ecmact-w-space-mono'],
+  [/'Bricolage Grotesque'/g, "'ecmact-w-bricolage-grotesque'"],
+  [/Bricolage Grotesque/g, 'ecmact-w-bricolage-grotesque'],
 ];
 const cut = (mark, before, after) => {
   const from = lines.findIndex((l) => l.includes(mark));
@@ -62,6 +82,49 @@ const cards = {
     attributes: {},
     act: async (tab) => {
       await tab.waitForTimeout(400);
+    },
+  },
+  'repo-pulse': {
+    folder: 'us2.2',
+    file: 'board-vs-widget-repo-pulse.png',
+    markup: () => {
+      // the board draws 98 cells from a formula of its own (`heat` of its script), row by row.
+      const heat = Array.from({ length: 98 }, (_, i) => {
+        const v = (Math.sin(i * 2.3) + Math.cos(i * 0.7)) * 1.4 + 1.5;
+        const colour = v > 2.6 ? '#000' : v > 1.7 ? '#FF3B1F' : v > 0.9 ? '#FFE500' : '#fff';
+        return `<span style="aspect-ratio:1;border:1.5px solid #000;background:${colour}"></span>`;
+      }).join('');
+      return faced(
+        cut('>REPO-PULSE</p>', 1, 5)
+          .replace(/<sc-for[\s\S]*?<\/sc-for>/, heat)
+          .replace('[N]', '842'),
+      );
+    },
+    attributes: {},
+    act: async (tab) => {
+      await tab.waitForTimeout(400);
+    },
+  },
+  'local-price': {
+    folder: 'us2.2',
+    file: 'board-vs-widget-local-price.png',
+    markup: () => faced(cut('>local-price</p>', 1, 5)),
+    attributes: { amount: '49', currency: 'EUR', to: 'CZK' },
+    act: async (tab) => {
+      // the board has a placeholder where the widget has the converted amount of the fixture rate.
+      await tab.locator('local-price').evaluate(async (host) => {
+        for (let i = 0; i < 50 && !host.shadowRoot.querySelector('.local'); i += 1)
+          await new Promise((done) => setTimeout(done, 100));
+      });
+      const line = await tab
+        .locator('local-price')
+        .evaluate((host) => host.shadowRoot.querySelector('.local')?.textContent);
+      const amount = /≈\s*(.+?)\s*Kč/.exec(line ?? '')?.[1] ?? '[AMOUNT]';
+      await tab.evaluate((value) => {
+        const node = document.querySelector('#board');
+        node.innerHTML = node.innerHTML.replace('[AMOUNT]', value);
+      }, amount);
+      await tab.waitForTimeout(300);
     },
   },
   'read-meter': {
@@ -114,6 +177,7 @@ try {
           viewport: { width: 760, height: 460 },
           deviceScaleFactor: 2,
         });
+        await installFixtures(context);
         const tab = await context.newPage();
         await tab.goto(`${local.origin}${base}/compare-${name}.html`);
         await tab.evaluate(() => document.fonts.ready);

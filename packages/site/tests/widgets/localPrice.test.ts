@@ -8,6 +8,7 @@ import {
   regionOf,
   targetOf,
 } from '@site/widgets/localPrice';
+import { widgetSet } from '@site/content/widgetSet';
 import { origins, requestLimitMs } from '@site/widgets/net';
 import { mountWidget } from '@tests/widgets/helpers';
 import { NearObserver, answerOnce, hang, settle, stubNear } from '@tests/widgets/network';
@@ -55,7 +56,9 @@ afterEach(() => {
 
 const retry = (root: ShadowRoot) => root.querySelector<HTMLButtonElement>('.again .c-btn');
 const caption = (root: ShadowRoot) =>
-  root.querySelector('.caption')?.textContent?.replace(/\s/g, ' ');
+  root.querySelector('.local')?.textContent?.replace(/\s/g, ' ');
+const note = (root: ShadowRoot) => root.querySelector('.caption')?.textContent;
+const coins = (root: ShadowRoot) => [...root.querySelectorAll('.coin')].map((c) => c.textContent);
 const price = (root: ShadowRoot) => root.querySelector('.price')?.textContent;
 const spoken = (root: ShadowRoot) => root.querySelector('[role="status"]')?.textContent;
 
@@ -135,7 +138,7 @@ describe('the currency of the line (AC-04, N05)', () => {
     element.setAttribute('to', 'CZK');
     await settle();
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(caption(root)).toBe('≈ CZK 588 where you are');
+    expect(caption(root)).toBe('≈ 1,201 Kč where you are');
   });
 
   it('keeps the focus on the price when the retry is pressed', async () => {
@@ -191,24 +194,26 @@ describe('the price (AC-03, N04)', () => {
     const { root, text } = await mountWidget('local-price', { amount: '24', currency: 'EUR' });
     expect(price(root)).toBe('€24');
     expect(caption(root)).toBeUndefined();
+    expect(note(root)).toBeUndefined();
     expect(text()).not.toContain('≈');
     expect(text()).toContain('local-price');
     NearObserver.say(true);
     await settle();
     expect(price(root)).toBe('€24');
     expect(caption(root)).toBeUndefined();
+    expect(note(root)).toBeUndefined();
   });
 
-  it('shows the template price without attributes: 24 euros', async () => {
+  it('shows the template price without attributes: 49 euros, as the board', async () => {
     const { root } = await mountWidget('local-price');
-    expect(price(root)).toBe('€24');
+    expect(price(root)).toBe('€49');
   });
 
   it.each([
-    ['', '€24'],
-    ['abc', '€24'],
-    ['-5', '€24'],
-    ['Infinity', '€24'],
+    ['', '€49'],
+    ['abc', '€49'],
+    ['-5', '€49'],
+    ['Infinity', '€49'],
     ['0', '€0'],
     ['12.5', '€12.50'],
     ['1000', '€1,000'],
@@ -247,11 +252,57 @@ describe('the price (AC-03, N04)', () => {
   });
 });
 
+describe('the two coins of the board', () => {
+  it('draws the currency of the price and, with a target, the currency of the line', async () => {
+    const { root } = await mountWidget('local-price');
+    expect(coins(root)).toEqual(['€', 'Kč']);
+    expect(root.querySelector('.coin.tail')?.getAttribute('aria-hidden')).toBe('true');
+    document.body.replaceChildren();
+    browserLanguage('en');
+    const alone = await mountWidget('local-price');
+    expect(coins(alone.root)).toEqual(['€']);
+  });
+
+  it('keeps both coins while the rate is on its way and after a failure, since a coin is not a rate', async () => {
+    answerOnce(429);
+    const { root } = await mountWidget('local-price', { currency: 'usd', to: 'gbp' });
+    expect(coins(root)).toEqual(['$', '£']);
+    NearObserver.say(true);
+    await settle();
+    expect(coins(root)).toEqual(['$', '£']);
+  });
+
+  it('sets the class of the size of each coin by the length of its sign', async () => {
+    const { root } = await mountWidget('local-price', { currency: 'chf', to: 'czk' });
+    expect(coins(root)).toEqual(['CHF', 'Kč']);
+    expect(root.querySelector('.coin')?.className).toBe('coin lead s3');
+    expect(root.querySelector('.coin.tail')?.className).toBe('coin tail s2');
+  });
+});
+
+describe('two currencies with one sign', () => {
+  it('tells them apart by the code of the second, on its coin and in the line', async () => {
+    answerOnce(answer('USD', 'CAD', 1.4));
+    const { root } = await mountWidget('local-price', { amount: '49', currency: 'usd', to: 'cad' });
+    NearObserver.say(true);
+    await settle();
+    expect(coins(root)).toEqual(['$', 'CAD']);
+    expect(caption(root)).toBe('≈ 68.60 CAD where you are');
+  });
+});
+
+describe('the registry row', () => {
+  it('names the template price of the widget as the default of amount', () => {
+    const row = widgetSet.find((item) => item.tag === 'local-price');
+    expect(row?.attributes.find((a) => a.name === 'amount')?.default).toBe('49');
+  });
+});
+
 describe('the converted line (AC-03, AC-05)', () => {
   it('asks for the rate of the region, adds the line with the day of the rate and sends convert', async () => {
     const fetchMock = answerOnce(answer('EUR', 'CZK', 24.5));
     const events: unknown[] = [];
-    const { root, text } = await mountWidget(
+    const { root } = await mountWidget(
       'local-price',
       { amount: '24', currency: 'EUR' },
       { convert: (event) => events.push(event.detail) },
@@ -261,9 +312,8 @@ describe('the converted line (AC-03, AC-05)', () => {
     expect(String(fetchMock.mock.calls[0]![0])).toBe(
       `${origins.rates}/v1/latest?base=EUR&symbols=CZK`,
     );
-    expect(caption(root)).toBe('≈ CZK 588 where you are');
-    expect(text()).toContain('rate of the day, cached');
-    expect(text()).toContain('Dec 21, 2026');
+    expect(caption(root)).toBe('≈ 588 Kč where you are');
+    expect(note(root)).toBe('rate of the day, cached');
     expect(spoken(root)).toBe('Rate of Dec 21, 2026: 1 EUR is 24.5 CZK');
     expect(events).toEqual([
       { from: 'EUR', to: 'CZK', amount: 24, result: 588, rate: 24.5, date: '2026-12-21' },
@@ -323,7 +373,7 @@ describe('the converted line (AC-03, AC-05)', () => {
     });
     NearObserver.say(true);
     await settle();
-    expect(caption(root)).toBe('≈ €4.00 where you are');
+    expect(caption(root)).toBe('≈ 4.00 € where you are');
   });
 
   it('sends convert again when the amount changes, and not twice for the same result', async () => {
@@ -357,7 +407,7 @@ describe('the converted line (AC-03, AC-05)', () => {
     NearObserver.say(true);
     await settle();
     expect(caption(root)).toMatch(/^около .* у вас$/);
-    expect(root.querySelector('.note')?.textContent).toMatch(/^курс дня · .*2026/);
+    expect(note(root)).toBe('курс дня');
     expect(spoken(root)).toMatch(/^Курс на .*: 1 EUR = 24.5 CZK$/);
   });
 
@@ -367,7 +417,7 @@ describe('the converted line (AC-03, AC-05)', () => {
     const { root } = await mountWidget('local-price');
     NearObserver.say(true);
     await settle();
-    expect(root.querySelector('.note')?.textContent).toBe('rate of the day, cached · 2026-12-21');
+    expect(spoken(root)).toBe('Rate of 2026-12-21: 1 EUR is 24.5 CZK');
   });
 });
 
@@ -395,7 +445,7 @@ describe('no line, no request (AC-04, N05)', () => {
     const { element, root } = await mountWidget('local-price');
     NearObserver.say(true);
     await settle();
-    expect(caption(root)).toContain('CZK');
+    expect(caption(root)).toContain('Kč');
     NearObserver.say(false);
     element.setAttribute('to', 'USD');
     await settle();
@@ -403,7 +453,7 @@ describe('no line, no request (AC-04, N05)', () => {
     NearObserver.say(true);
     await settle();
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(caption(root)).toBe('≈ $26.40 where you are');
+    expect(caption(root)).toBe('≈ 53.90 $ where you are');
     NearObserver.say(false);
     element.setAttribute('to', 'EUR');
     await settle();
@@ -441,7 +491,7 @@ describe('failures (AC-06, N06)', () => {
     const { root, text } = await mountWidget('local-price');
     NearObserver.say(true);
     await settle();
-    expect(price(root)).toBe('€24');
+    expect(price(root)).toBe('€49');
     expect(caption(root)).toBe('Live data is unavailable');
     expect(spoken(root)).toBe('Live data is unavailable');
     expect(text()).not.toContain('Sample data');
@@ -452,8 +502,23 @@ describe('failures (AC-06, N06)', () => {
     retry(root)!.click();
     await settle();
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(caption(root)).toBe('≈ CZK 588 where you are');
+    expect(caption(root)).toBe('≈ 1,201 Kč where you are');
     expect(retry(root)).toBeNull();
+  });
+
+  it('shows the note only with the converted line, and makes the coins small while the rate is unavailable', async () => {
+    answerOnce(429, answer('EUR', 'CZK', 24.5));
+    const { root } = await mountWidget('local-price');
+    expect(root.querySelector('.coins')?.className).toBe('coins duo');
+    expect(note(root)).toBeUndefined();
+    NearObserver.say(true);
+    await settle();
+    expect(root.querySelector('.coins')?.className).toBe('coins duo small');
+    expect(note(root)).toBeUndefined();
+    retry(root)!.click();
+    await settle();
+    expect(root.querySelector('.coins')?.className).toBe('coins duo');
+    expect(note(root)).toBe('rate of the day, cached');
   });
 
   it('keeps the price when the policy of the page refuses the request, and when it takes too long', async () => {
@@ -469,7 +534,7 @@ describe('failures (AC-06, N06)', () => {
     NearObserver.say(true);
     await vi.advanceTimersByTimeAsync(requestLimitMs + 10);
     expect(caption(second.root)).toBe('Live data is unavailable');
-    expect(price(second.root)).toBe('€24');
+    expect(price(second.root)).toBe('€49');
   });
 
   it('says its unavailable line in the words of the host page and in Russian', async () => {

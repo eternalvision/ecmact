@@ -7,7 +7,7 @@ type Rgb = [number, number, number];
 /**
  * The contrast the text of the docs keeps over the band, with a margin over the 4.5:1 that is asked for. The grain of
  * the back lies over the band after this floor; at its strongest pixel it lowers the contrast of the dimmest link by
- * just under 0.6, so 5.1 leaves 4.52 there. Do not lower it without weakening the grain (D221, D224).
+ * just under 0.6, so 5.1 leaves 4.52 there. Do not lower it without weakening the grain (D224).
  */
 export const docsContrast = 5.1;
 
