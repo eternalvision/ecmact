@@ -107,7 +107,4 @@ await run('band-still', { reduced: true });
 await run('band-running-360', { width: 360 });
 await run('band-draw-timing', { finish: true });
 await b.close();
-writeFileSync(
-  '/private/tmp/claude-501/s/249001412264/scratchpad/work/cost.json',
-  JSON.stringify(out, null, 1),
-);
+writeFileSync('./cost.json', JSON.stringify(out, null, 1));

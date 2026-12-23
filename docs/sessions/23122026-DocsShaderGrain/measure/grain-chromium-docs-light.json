@@ -1,0 +1,18 @@
+[
+  {
+    "engine": "chromium",
+    "theme": "light",
+    "dpr": 1,
+    "kind": "docs",
+    "std": 0.0077,
+    "mean": 0.9318
+  },
+  {
+    "engine": "chromium",
+    "theme": "light",
+    "dpr": 2,
+    "kind": "docs",
+    "std": 0.0076,
+    "mean": 0.9314
+  }
+]
