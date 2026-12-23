@@ -42,7 +42,7 @@ Not verified: five projects on one repository, and that one push starts only the
 2. In the DNS of the zone remove the GitHub Pages records first: the four `A` and four `AAAA` records of the apex and the `CNAME` of `www`, **keeping the `TXT` record of the GitHub verification** (`_github-pages-challenge-...`). Then import `ecmact-docs` last (or retry its failed deploy). `ecmact.dev` is not served by anything else, so there is no downtime to avoid; once it is up, the starter dialog and the host frames of the gallery work, because their Workers already exist. The Worker creates the record of `ecmact.dev` itself.
 3. Check the addresses (section 4).
 4. GitHub: Settings, Pages, Unpublish site, and remove the custom domain `ecmact.dev` if it is set there. `https://eternalvision.github.io/ecmact/` stops working, as decided on 2026-12-20.
-5. `www.ecmact.dev` has no Worker. Done on 2026-12-23: a proxied `AAAA` record `100::` for `www` and a Redirect Rule to `https://ecmact.dev` (301, the path is kept). To redo it: the record can also be `A` `192.0.2.0`, proxy on.
+5. `www.ecmact.dev` has no Worker. Done on 2026-12-23: a proxied `A` record `192.0.2.1` for `www` and the Redirect Rule "www to ecmact.dev": `https://www.*` to `https://${1}`, 301, query string preserved (the path is kept). "Always Use HTTPS" is on in the zone, so http on every host redirects to https.
 
 ## 3. If something goes wrong
 
