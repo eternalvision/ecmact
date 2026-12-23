@@ -1,6 +1,6 @@
 # Handoff: the widget set, version 1.2 approved (2026-12-21)
 
-Parallel: `docs/handoff-claude-plugin.md` (#283), `docs/handoff-playground.md` (#288).
+Parallel: `docs/handoff-claude-plugin.md` (#283), `docs/handoff-playground.md` (#288), `docs/handoff-dev-overlay.md` (#289).
 
 State: epic #240 "the deck", F4 running. Spec 1.2 and plan 1.2 are approved: `docs/plans/2026-12-19-widget-set-spec.md`, `docs/plans/2026-12-20-widget-set-plan.md`. Each deck page is one floating stage (D185 to D191 in `docs/decisions.md`). Wireframes and records are in `docs/sessions/19122026-WidgetSet/`.
 

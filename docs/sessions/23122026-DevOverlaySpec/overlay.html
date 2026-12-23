@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ECMact dev overlay (spec 1.0, diagrams and wireframes)</title>
+    <style>
+      :root {
+        --ink: #1b1b1b;
+        --muted: #666;
+        --line: #c9c9c9;
+        --paper: #fbfaf7;
+        --box: #ffffff;
+        --accent: #2f5bd3;
+        --warm: #b4591f;
+        --ok: #2f7d4a;
+        --bad: #b42318;
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+      }
+      body {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 2.5rem 1.5rem 4rem;
+        line-height: 1.5;
+      }
+      h1 {
+        font-size: 1.9rem;
+        letter-spacing: -0.02em;
+        margin: 0 0 0.3rem;
+      }
+      h2 {
+        margin: 2.8rem 0 0.4rem;
+        font-size: 1.25rem;
+      }
+      p.lead,
+      p.note {
+        color: var(--muted);
+        max-width: 76ch;
+      }
+      code {
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 0.92em;
+      }
+      figure {
+        margin: 1rem 0;
+        background: var(--box);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 1rem;
+        overflow-x: auto;
+      }
+      svg {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      svg text {
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        font-size: 13px;
+        fill: var(--ink);
+      }
+      svg .mono {
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 12px;
+      }
+      svg .small {
+        font-size: 11px;
+        fill: var(--muted);
+      }
+      svg .title {
+        font-weight: 650;
+      }
+      svg .id {
+        font-size: 11px;
+        font-weight: 650;
+        fill: var(--accent);
+      }
+      svg .bad {
+        fill: var(--bad);
+      }
+      svg rect.b {
+        fill: #fff;
+        stroke: var(--line);
+        stroke-width: 1.2;
+      }
+      svg rect.lib {
+        fill: #eef2fc;
+        stroke: var(--accent);
+      }
+      svg rect.tool {
+        fill: #fdf1e8;
+        stroke: var(--warm);
+      }
+      svg rect.srv {
+        fill: #eaf5ee;
+        stroke: var(--ok);
+      }
+      svg rect.group {
+        fill: none;
+        stroke: var(--line);
+        stroke-dasharray: 5 4;
+      }
+      svg rect.later {
+        fill: #f6f5f1;
+        stroke: var(--muted);
+        stroke-dasharray: 6 3;
+      }
+      svg rect.ui {
+        fill: #f4f3ef;
+        stroke: var(--line);
+      }
+      svg rect.dark {
+        fill: #1e1f24;
+        stroke: #1e1f24;
+      }
+      svg text.light {
+        fill: #e8e8ea;
+      }
+      svg .arrow {
+        stroke: var(--ink);
+        stroke-width: 1.3;
+        fill: none;
+        marker-end: url(#tip);
+      }
+      svg .dashed {
+        stroke-dasharray: 5 4;
+      }
+      table {
+        border-collapse: collapse;
+        margin: 0.8rem 0;
+        font-size: 0.93rem;
+      }
+      th,
+      td {
+        border: 1px solid var(--line);
+        padding: 0.35rem 0.6rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #f1efea;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>ECMact dev overlay</h1>
+    <p class="lead">
+      Diagrams and wireframes of the specification
+      <code>docs/plans/2026-12-23-dev-overlay-spec.md</code>, version 1.0, a draft waiting for the
+      owner's approval, issue #289. The look of the panel, the indicator and the failure screen is
+      on the two boards and is not redrawn here:
+      <a href="../20122026-DevOverlay/canvas/DevPanel.dc.html">DevPanel.dc.html</a> and
+      <a href="../20122026-DevOverlay/canvas/DevStates.dc.html">DevStates.dc.html</a> (they need the
+      runtime of the design tool to render). This page shows what the boards do not: how the data
+      flows, what the plugin injects, and which requirement stands behind which region. Every name,
+      value and number inside a wireframe is sample data. Choices that are still open are named by
+      their question (Q1 to Q7).
+    </p>
+
+    <svg width="0" height="0" aria-hidden="true">
+      <defs>
+        <marker
+          id="tip"
+          viewBox="0 0 10 10"
+          refX="9"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
+          <path d="M0,0 L10,5 L0,10 z" fill="#1b1b1b" />
+        </marker>
+      </defs>
+    </svg>
+
+    <h2>D-A. From the library to the panel</h2>
+    <p class="note">
+      The development build of the library reports to a tap it got from the hook (DO1, section 7).
+      The agent keeps weak references and bounded logs and answers the panel with plain data (DO3).
+      The panel runs on its own production copy of ECMact, which has no hook, so it cannot observe
+      itself (DO4). The production build of the library has none of this (DO2, Q1).
+    </p>
+    <figure>
+      <svg viewBox="0 0 1000 430" role="img" aria-label="Data flow from the library to the panel">
+        <rect class="group" x="10" y="10" width="700" height="410" rx="10" />
+        <text class="small" x="24" y="30">the page, top window, dev server only</text>
+
+        <rect class="b" x="30" y="50" width="200" height="70" rx="8" />
+        <text class="title" x="44" y="74">The app</text>
+        <text class="small" x="44" y="94">signals, em.* components,</text>
+        <text class="small" x="44" y="108">stores, routers, requests</text>
+
+        <rect class="lib" x="30" y="160" width="200" height="110" rx="8" />
+        <text class="title" x="44" y="184">ecmact, development build</text>
+        <text class="mono" x="44" y="204">dist/dev/index.js</text>
+        <text class="small" x="44" y="224">guarded call sites,</text>
+        <text class="small" x="44" y="238">inspect: read, readers</text>
+        <text class="id" x="44" y="258">K01 to K12</text>
+
+        <rect class="b" x="30" y="320" width="200" height="80" rx="8" />
+        <text class="title" x="44" y="344">ecmact, production build</text>
+        <text class="mono" x="44" y="364">dist/index.js</text>
+        <text class="small" x="44" y="384">no hook, no trace (AC-04, AC-05)</text>
+
+        <rect class="tool" x="290" y="50" width="180" height="70" rx="8" />
+        <text class="title" x="304" y="74">The hook</text>
+        <text class="mono" x="304" y="94">__ECMACT_DEVTOOLS__</text>
+        <text class="small" x="304" y="110">protocol 1, attach(copy)</text>
+
+        <rect class="tool" x="290" y="160" width="180" height="150" rx="8" />
+        <text class="title" x="304" y="184">The agent</text>
+        <text class="small" x="304" y="204">the tap: 14 optional members</text>
+        <text class="small" x="304" y="220">weak registries</text>
+        <text class="small" x="304" y="236">logs: errors 100, changes 50,</text>
+        <text class="small" x="304" y="250">navigations 50, requests 200</text>
+        <text class="small" x="304" y="268">page actions: outline, pick</text>
+        <text class="id" x="304" y="296">P10, N03, E07</text>
+
+        <rect class="tool" x="530" y="160" width="160" height="150" rx="8" />
+        <text class="title" x="544" y="184">The panel</text>
+        <text class="small" x="544" y="204">own production copy</text>
+        <text class="small" x="544" y="218">of ECMact, own prefix</text>
+        <text class="small" x="544" y="236">one host element on</text>
+        <text class="small" x="544" y="250">html, open shadow root</text>
+        <text class="id" x="544" y="296">G08, P01 to P11</text>
+
+        <rect class="srv" x="760" y="160" width="220" height="150" rx="8" />
+        <text class="title" x="774" y="184">Host services (dev server)</text>
+        <text class="small" x="774" y="204">frame: stack address to source line</text>
+        <text class="small" x="774" y="220">the overlay's files and the fonts</text>
+        <text class="mono" x="774" y="240">/__open-in-editor</text>
+        <text class="small" x="774" y="258">hot update events of the client</text>
+        <text class="small" x="774" y="274">the transform that marks names</text>
+        <text class="id" x="774" y="296">G05, G06, G07, I04</text>
+
+        <path class="arrow" d="M130,120 L130,158" />
+        <text class="small" x="138" y="144">imports</text>
+        <path class="arrow dashed" d="M230,185 L290,100" />
+        <text class="small" x="270" y="150">attach, once</text>
+        <path class="arrow" d="M230,230 L288,230" />
+        <text class="small" x="236" y="222">tap calls</text>
+        <path class="arrow" d="M290,262 L232,262" />
+        <text class="small" x="240" y="278">inspect</text>
+        <path class="arrow" d="M380,120 L380,158" />
+        <text class="small" x="388" y="144">owns</text>
+        <path class="arrow" d="M470,215 L528,215" />
+        <path class="arrow" d="M530,250 L472,250" />
+        <text class="small" x="474" y="206">plain data</text>
+        <text class="small" x="474" y="268">requests</text>
+        <text class="small" x="470" y="336">every message survives</text>
+        <text class="small" x="470" y="350">structuredClone (P11)</text>
+        <path class="arrow" d="M690,235 L758,235" />
+        <text class="small" x="696" y="226">same origin</text>
+        <text class="small bad" x="44" y="300">a build picks one of the two</text>
+      </svg>
+    </figure>
+
+    <h2>D-B. What the plugin injects, and where it stays out</h2>
+    <p class="note">
+      A classic script runs before every module of the page, so each copy of the library finds the
+      hook when it is evaluated (G03). The order below is the order of the page.
+    </p>
+    <figure>
+      <svg viewBox="0 0 1000 250" role="img" aria-label="Order of scripts on a dev page">
+        <rect class="srv" x="20" y="40" width="160" height="80" rx="8" />
+        <text class="title" x="34" y="64">1. Vite client</text>
+        <text class="mono" x="34" y="84">/@vite/client</text>
+        <text class="small" x="34" y="104">as today</text>
+
+        <rect class="tool" x="215" y="40" width="170" height="80" rx="8" />
+        <text class="title" x="229" y="64">2. Classic script</text>
+        <text class="small" x="229" y="84">installs the agent and</text>
+        <text class="small" x="229" y="98">the hook; at most 3 kB gzip</text>
+        <text class="id" x="229" y="114">G03, N04</text>
+
+        <rect class="tool" x="420" y="40" width="170" height="80" rx="8" />
+        <text class="title" x="434" y="64">3. Module script</text>
+        <text class="small" x="434" y="84">draws the indicator;</text>
+        <text class="small" x="434" y="98">panel loads on first open</text>
+        <text class="id" x="434" y="114">I01, N04</text>
+
+        <rect class="b" x="625" y="40" width="170" height="80" rx="8" />
+        <text class="title" x="639" y="64">4. The app's entry</text>
+        <text class="small" x="639" y="84">ecmact is evaluated and</text>
+        <text class="small" x="639" y="98">attaches; marks carry names</text>
+        <text class="id" x="639" y="114">K02, G07</text>
+
+        <rect class="b" x="830" y="40" width="150" height="80" rx="8" />
+        <text class="title" x="844" y="64">5. mount()</text>
+        <text class="small" x="844" y="84">or the failure rule</text>
+        <text class="small" x="844" y="98">of D-C after load</text>
+        <text class="id" x="844" y="114">F01</text>
+
+        <path class="arrow" d="M180,80 L213,80" />
+        <path class="arrow" d="M385,80 L418,80" />
+        <path class="arrow" d="M590,80 L623,80" />
+        <path class="arrow" d="M795,80 L828,80" />
+
+        <text class="small" x="20" y="160">
+          Steps 2 and 3 exist only in HTML that the dev server transforms. Inside a frame they do
+          nothing (G04).
+        </text>
+        <text class="small" x="20" y="180">
+          A script or style the plugin adds carries the nonce of Vite's html.cspNonce when one is
+          set (G11, not verified).
+        </text>
+        <text class="small" x="20" y="200">
+          No request leaves the dev origin: the fonts are two files of the package, served by the
+          dev server (DO11, G10).
+        </text>
+      </svg>
+    </figure>
+    <table>
+      <tr>
+        <th>Where</th>
+        <th>The plugin</th>
+        <th>The library file</th>
+        <th>Criterion</th>
+      </tr>
+      <tr>
+        <td><code>vite</code> (dev server)</td>
+        <td>active</td>
+        <td>development build (tried with Vite 8.4.2)</td>
+        <td>AC-10</td>
+      </tr>
+      <tr>
+        <td><code>vite build</code>, also <code>--mode development</code></td>
+        <td>does nothing</td>
+        <td>production build (tried)</td>
+        <td>AC-11</td>
+      </tr>
+      <tr>
+        <td><code>vite preview</code></td>
+        <td>does nothing</td>
+        <td>what the build wrote</td>
+        <td>AC-11</td>
+      </tr>
+      <tr>
+        <td>Vitest</td>
+        <td>
+          must leave itself out: <code>apply: 'serve'</code> alone keeps it active (tried with
+          Vitest 5.1.2)
+        </td>
+        <td>development build, no hook installed, so nothing attaches</td>
+        <td>AC-12</td>
+      </tr>
+      <tr>
+        <td>the page inside a frame</td>
+        <td>scripts return at once</td>
+        <td>development build, unobserved</td>
+        <td>AC-13</td>
+      </tr>
+      <tr>
+        <td>a project without Vite</td>
+        <td>none in version 1</td>
+        <td>development build if the tool sets the <code>development</code> condition</td>
+        <td>out of scope</td>
+      </tr>
+    </table>
+
+    <h2>D-C. When the failure screen shows</h2>
+    <p class="note">
+      The board's example, <code>Counter is not a function</code>, is thrown while
+      <code>App()</code> is evaluated, before <code>mount</code> is called. So the rule looks at the
+      page, not at the function (DO12).
+    </p>
+    <figure>
+      <svg viewBox="0 0 1000 300" role="img" aria-label="Decision flow of the failure screen">
+        <rect class="b" x="20" y="30" width="190" height="70" rx="8" />
+        <text class="title" x="34" y="54">An uncaught error or</text>
+        <text class="title" x="34" y="70">unhandled rejection</text>
+        <text class="small" x="34" y="90">always goes to Errors (E01)</text>
+
+        <rect class="ui" x="260" y="30" width="170" height="70" rx="8" />
+        <text class="title" x="274" y="54">Has the window</text>
+        <text class="title" x="274" y="70">fired load?</text>
+        <text class="small" x="274" y="90">no: wait for it</text>
+
+        <rect class="ui" x="480" y="30" width="190" height="70" rx="8" />
+        <text class="title" x="494" y="54">Has anything rendered?</text>
+        <text class="small" x="494" y="74">a mount() that returned, or a</text>
+        <text class="small" x="494" y="88">connected component or widget</text>
+
+        <rect class="ui" x="720" y="30" width="250" height="70" rx="8" />
+        <text class="title" x="734" y="54">Is Vite's own overlay shown?</text>
+        <text class="small" x="734" y="74">a file that does not compile</text>
+        <text class="small" x="734" y="88">belongs to Vite (F02)</text>
+
+        <rect class="dark" x="720" y="170" width="250" height="90" rx="8" />
+        <text class="title light" x="734" y="196">The failure screen</text>
+        <text class="small light" x="734" y="216">alertdialog over the viewport (F03, F04)</text>
+        <text class="small light" x="734" y="232">goes away when a mount succeeds (F05)</text>
+        <text class="small light" x="734" y="248">shows again after a reload if it repeats</text>
+
+        <rect class="b" x="480" y="170" width="190" height="90" rx="8" />
+        <text class="title" x="494" y="196">No screen</text>
+        <text class="small" x="494" y="216">the indicator shows the error,</text>
+        <text class="small" x="494" y="232">the page stays as it is</text>
+
+        <path class="arrow" d="M210,65 L258,65" />
+        <path class="arrow" d="M430,65 L478,65" />
+        <text class="small" x="438" y="56">yes</text>
+        <path class="arrow" d="M670,65 L718,65" />
+        <text class="small" x="680" y="56">no</text>
+        <path class="arrow" d="M575,100 L575,168" />
+        <text class="small" x="583" y="140">yes</text>
+        <path class="arrow" d="M845,100 L845,168" />
+        <text class="small" x="853" y="140">no</text>
+        <path class="arrow dashed" d="M790,100 L670,180" />
+        <text class="small" x="696" y="132">yes</text>
+      </svg>
+    </figure>
+
+    <h2>D-D. Later: the browser extension (layer 2, out of scope)</h2>
+    <p class="note">
+      Shown only to explain why the agent and the panel are separated now. The extension reuses the
+      hook, the agent and the panel; the messages that are function calls today cross two boundaries
+      then. A content script cannot see the page's objects (D91), so the agent stays in the page.
+      Nothing of this is specified or built in layer 1.
+    </p>
+    <figure>
+      <svg viewBox="0 0 1000 200" role="img" aria-label="The extension later">
+        <rect class="lib" x="20" y="50" width="200" height="90" rx="8" />
+        <text class="title" x="34" y="76">The page</text>
+        <text class="small" x="34" y="96">ecmact, the hook, the agent</text>
+        <text class="small" x="34" y="112">(the same code as layer 1)</text>
+
+        <rect class="later" x="290" y="50" width="200" height="90" rx="8" />
+        <text class="title" x="304" y="76">Content script</text>
+        <text class="small" x="304" y="96">isolated world: relays</text>
+        <text class="small" x="304" y="112">messages only</text>
+
+        <rect class="later" x="560" y="50" width="200" height="90" rx="8" />
+        <text class="title" x="574" y="76">Extension worker</text>
+        <text class="small" x="574" y="96">routes a tab to its panel</text>
+
+        <rect class="tool" x="830" y="50" width="150" height="90" rx="8" />
+        <text class="title" x="844" y="76">DevTools page</text>
+        <text class="small" x="844" y="96">the panel of layer 1</text>
+        <text class="small" x="844" y="112">in a browser tab</text>
+
+        <path class="arrow" d="M220,85 L288,85" />
+        <path class="arrow" d="M290,110 L222,110" />
+        <path class="arrow" d="M490,85 L558,85" />
+        <path class="arrow" d="M560,110 L492,110" />
+        <path class="arrow" d="M760,85 L828,85" />
+        <path class="arrow" d="M830,110 L762,110" />
+        <text class="small" x="226" y="76">postMessage</text>
+        <text class="small" x="20" y="176">
+          The same plain data as in D-A: that is why every message must survive structuredClone
+          already (P11, AC-38).
+        </text>
+      </svg>
+    </figure>
+
+    <h2>W1. Desktop: the regions of DevPanel.dc.html and their requirements</h2>
+    <p class="note">
+      A map, not a design. The corner is Q4; the first version draws three tabs (DO17, Q3).
+    </p>
+    <figure>
+      <svg viewBox="0 0 1000 520" role="img" aria-label="Map of the desktop panel">
+        <rect class="ui" x="20" y="20" width="960" height="480" rx="8" />
+        <text class="small" x="36" y="44">
+          the page of the app: its layout never changes (I01, P02, AC-20, AC-35)
+        </text>
+
+        <rect class="b" x="700" y="80" width="260" height="160" rx="6" />
+        <text class="small" x="714" y="104">a component of the app</text>
+        <rect
+          x="696"
+          y="76"
+          width="268"
+          height="168"
+          rx="6"
+          fill="none"
+          stroke="#2f5bd3"
+          stroke-width="2"
+        />
+        <rect class="dark" x="696" y="56" width="150" height="20" rx="3" />
+        <text class="mono light" x="702" y="70">em-counter 306×382</text>
+        <text class="id" x="700" y="262">C02 outline and label</text>
+
+        <rect class="dark" x="44" y="60" width="452" height="370" rx="12" />
+        <text class="light title" x="60" y="86">ecmact / dev tools</text>
+        <text class="small light" x="380" y="86">pick · close</text>
+        <text class="id" x="508" y="86">C06, P01</text>
+
+        <rect x="56" y="100" width="428" height="30" rx="6" fill="#2a2b31" />
+        <text class="small light" x="66" y="120">
+          Components · Signals · Errors ▲2 · (Store · Router · Network later)
+        </text>
+        <text class="id" x="508" y="120">P04, DO17</text>
+
+        <rect x="56" y="140" width="428" height="26" rx="6" fill="#2a2b31" />
+        <text class="small light" x="66" y="158">Filter by tag, prop or signal</text>
+        <text class="id" x="508" y="158">C05, S07</text>
+
+        <rect x="56" y="176" width="428" height="110" rx="6" fill="#2a2b31" />
+        <text class="mono light" x="66" y="196">mount #app</text>
+        <text class="mono light" x="80" y="214">&lt;em-app&gt;</text>
+        <text class="mono light" x="94" y="232">&lt;em-logo&gt;</text>
+        <text class="mono light" x="94" y="250">&lt;em-counter&gt; count 3</text>
+        <text class="mono light" x="94" y="268">&lt;em-todo-list&gt; ▲ error</text>
+        <text class="id" x="508" y="214">C01 tree, C04 row values</text>
+        <text class="id" x="508" y="232">sample data</text>
+
+        <rect x="56" y="296" width="428" height="84" rx="6" fill="#745f44" />
+        <text class="mono light" x="66" y="316">src/components/counter.ts open ↗</text>
+        <text class="light title" x="66" y="342">3</text>
+        <text class="small light" x="90" y="342">count signal</text>
+        <text class="small light" x="66" y="364">props: none</text>
+        <text class="id" x="508" y="316">C03 card; the file only when known (B9)</text>
+        <text class="id" x="508" y="342">full opacity for small text (B14)</text>
+
+        <rect x="56" y="390" width="428" height="28" rx="6" fill="#2a2b31" />
+        <text class="small light" x="66" y="408">
+          ecmact 3.3.0 · Docs · Playground ↗ · Auto Dark Light
+        </text>
+        <text class="id" x="508" y="408">P05; the link's words are Q7</text>
+
+        <circle cx="66" cy="462" r="22" fill="#1e1f24" />
+        <text class="light" x="60" y="467">e</text>
+        <text class="id" x="100" y="458">I01 to I07: 44 px, 24 px from the edges</text>
+        <text class="id" x="100" y="474">bottom left is the recommendation of Q4</text>
+      </svg>
+    </figure>
+
+    <h2>W2. The indicator's menu (named on DevStates.dc.html, drawn on neither board)</h2>
+    <p class="note">
+      "Hide until reload" is the board's wording; how long hiding lasts and what the item says is
+      Q7. The four corners are added so that a drag has an alternative for the keyboard (I06, B5).
+    </p>
+    <figure>
+      <svg viewBox="0 0 1000 230" role="img" aria-label="The menu of the indicator">
+        <circle cx="60" cy="180" r="22" fill="#1e1f24" />
+        <text class="light" x="54" y="185">e</text>
+        <rect class="dark" x="40" y="20" width="220" height="130" rx="8" />
+        <text class="small light" x="56" y="44">Top left</text>
+        <text class="small light" x="56" y="64">Top right</text>
+        <text class="small light" x="56" y="84">Bottom left ✓</text>
+        <text class="small light" x="56" y="104">Bottom right</text>
+        <line x1="50" y1="114" x2="250" y2="114" stroke="#55565e" />
+        <text class="small light" x="56" y="134">Hide until reload</text>
+        <text class="id" x="290" y="44">
+          role menu; opened by a right click, Shift + F10 or the menu key
+        </text>
+        <text class="id" x="290" y="64">
+          menuitemradio for the corners; arrow keys, Esc closes and returns focus
+        </text>
+        <text class="id" x="290" y="134">
+          Q7: "Hide until restart" if hiding should outlive a reload
+        </text>
+        <text class="small" x="290" y="184">
+          The five states themselves (Rest, Errors, Updating, Updated, Hidden) are on
+          DevStates.dc.html.
+        </text>
+        <text class="small" x="290" y="200">
+          After a full reload the name says "updated" without a number of modules (I04, B12).
+        </text>
+      </svg>
+    </figure>
+
+    <h2>W3. The failure screen: the regions of DevStates.dc.html and their sources</h2>
+    <figure>
+      <svg viewBox="0 0 1000 330" role="img" aria-label="Map of the failure screen">
+        <rect class="dark" x="20" y="20" width="560" height="290" rx="10" />
+        <text class="small light" x="40" y="50">The app could not mount</text>
+        <text class="light title" x="40" y="78">TypeError: Counter is not a function</text>
+        <text class="mono light" x="40" y="102">in mount('#app', App()) · src/main.ts:7:1</text>
+        <rect x="40" y="118" width="520" height="96" rx="6" fill="#2a2b31" />
+        <text class="mono light" x="52" y="138">src/app.ts</text>
+        <text class="mono light" x="52" y="158">11 export const App = () =&gt;</text>
+        <text class="mono light" x="52" y="176">12 em.App(Logo(), Counter())</text>
+        <text class="mono light" x="52" y="194">13 ;</text>
+        <rect x="40" y="236" width="120" height="30" rx="6" fill="#745f44" />
+        <text class="small light" x="52" y="256">Open in editor</text>
+        <text class="small light" x="180" y="256">Copy error · Dismiss (Esc)</text>
+
+        <text class="id" x="600" y="50">F03 label, from the board</text>
+        <text class="id" x="600" y="78">the error as thrown; rendered as text (E06)</text>
+        <text class="id" x="600" y="102">the entry's frame of the stack; target first (B1)</text>
+        <text class="id" x="600" y="140">the top frame of the project, mapped and read</text>
+        <text class="id" x="600" y="156">by the host service frame (G05); left out when</text>
+        <text class="id" x="600" y="172">it cannot be mapped (F06, AC-33)</text>
+        <text class="id" x="600" y="256">F04 focus lands here; G06 opens the editor</text>
+        <text class="id" x="600" y="286">"Search the docs" is Q7: the site has no search</text>
+        <text class="small" x="600" y="306">sample data: names, lines and columns</text>
+      </svg>
+    </figure>
+
+    <h2>W4. Phone, 360 px: the sheet of DevStates.dc.html</h2>
+    <p class="note">
+      The board draws a grip and no way to close; a phone has no Esc. The grip becomes the close
+      button (P07, B16). No picker and no theme switch on the sheet, as drawn.
+    </p>
+    <figure>
+      <svg viewBox="0 0 1000 420" role="img" aria-label="Map of the phone sheet">
+        <rect class="ui" x="40" y="20" width="230" height="380" rx="16" />
+        <text class="small" x="56" y="50">the page</text>
+        <rect class="dark" x="40" y="174" width="230" height="226" rx="12" />
+        <rect x="131" y="184" width="48" height="6" rx="3" fill="#8b8d96" />
+        <text class="small light" x="54" y="218">Components Signals Errors ▲2 ›</text>
+        <text class="mono light" x="54" y="246">mount #app</text>
+        <text class="mono light" x="64" y="264">&lt;em-app&gt;</text>
+        <text class="mono light" x="74" y="282">&lt;em-counter&gt; count 3</text>
+        <text class="mono light" x="74" y="300">&lt;em-todo-list&gt; ▲ error</text>
+        <text class="small light" x="54" y="384">ecmact 3.3.0 · Playground ↗</text>
+
+        <text class="id" x="300" y="192">
+          the grip is a button named "Close dev tools": a tap or a drag down closes
+        </text>
+        <text class="id" x="300" y="218">
+          P04: the tabs scroll sideways; only the built tabs are drawn
+        </text>
+        <text class="id" x="300" y="300">one triangle glyph everywhere, no ⚠ (B2)</text>
+        <text class="id" x="300" y="384">P05; the link's words are Q7</text>
+        <text class="small" x="300" y="140">
+          P07: below 600 px of viewport width; 380 px high, or 60% of the viewport if that is less.
+        </text>
+        <text class="small" x="300" y="156">
+          The page above the sheet stays usable; the sheet is over it, not beside it.
+        </text>
+        <text class="small" x="300" y="60">Not verified: touch use in any engine.</text>
+      </svg>
+    </figure>
+
+    <h2>States the boards do not draw</h2>
+    <p class="note">
+      Copy proposed by the specification (section 6.3); the owner's to change. The values are sample
+      data.
+    </p>
+    <table>
+      <tr>
+        <th>State</th>
+        <th>What shows</th>
+        <th>Requirement</th>
+      </tr>
+      <tr>
+        <td>No copy of the library has attached (an older <code>ecmact</code>)</td>
+        <td>
+          the indicator and Errors work for uncaught errors; the other tabs say "ECMact 3.3 or newer
+          is needed for this tab."
+        </td>
+        <td>G09, AC-17</td>
+      </tr>
+      <tr>
+        <td>A signal without a name (made in a loop, or no plugin mark)</td>
+        <td>"signal #12" and its place when known</td>
+        <td>S03, AC-47</td>
+      </tr>
+      <tr>
+        <td>A computed value that is stale, or never ran</td>
+        <td>the last value and "stale"; "not read yet". The tools never compute it.</td>
+        <td>S04, K05, AC-02</td>
+      </tr>
+      <tr>
+        <td>A signal read by effects outside any element, or by nothing</td>
+        <td>"2 effects"; "none"</td>
+        <td>S05</td>
+      </tr>
+      <tr>
+        <td>A path that matches no route</td>
+        <td>"no route matches" in place of the pattern</td>
+        <td>U02, AC-51</td>
+      </tr>
+      <tr>
+        <td>A request that timed out or failed without an answer</td>
+        <td>"timeout", "failed"</td>
+        <td>H02</td>
+      </tr>
+      <tr>
+        <td>A URL with a secret in its query</td>
+        <td><code>/x?access_token=…&amp;page=2</code>, no user and password</td>
+        <td>H03, DO8, AC-53</td>
+      </tr>
+      <tr>
+        <td>An error that is not an <code>Error</code>, or holds markup</td>
+        <td>its characters as text, cut at 2 000</td>
+        <td>E06, AC-27</td>
+      </tr>
+      <tr>
+        <td>A frame of the stack that cannot be mapped</td>
+        <td>the address as the browser gave it, dimmed; no "Open in editor"</td>
+        <td>E04, E05</td>
+      </tr>
+      <tr>
+        <td>Storage refused</td>
+        <td>default corner and theme, kept in memory for the page</td>
+        <td>DO13, AC-22</td>
+      </tr>
+      <tr>
+        <td>More than 99 errors</td>
+        <td>"99+" on the indicator</td>
+        <td>I03</td>
+      </tr>
+    </table>
+  </body>
+</html>
