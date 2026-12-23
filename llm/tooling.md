@@ -77,6 +77,8 @@ The configuration:
 
 The widget template adds `build:widget` and its own files.
 
+Both templates also have an `AGENTS.md` that tells a coding agent how ECMact works and links the reference at [llms.txt](https://ecmact.dev/llms.txt), and a `CLAUDE.md` that points to it.
+
 <a id="testing"></a>
 ## Testing
 

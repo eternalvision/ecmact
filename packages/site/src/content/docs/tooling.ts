@@ -94,6 +94,9 @@ npm create ecmact@latest . -- --yes
       'The pinned versions are Vite 8, TypeScript 6, Vitest 5 with happy-dom 21, ESLint 10 and Prettier 3. `ecmact` has the version the library had when the scaffolder was built.',
     ),
     p('The widget template adds `build:widget` and its own files.'),
+    p(
+      'Both templates also have an `AGENTS.md` that tells a coding agent how ECMact works and links the reference at [llms.txt](https://ecmact.dev/llms.txt), and a `CLAUDE.md` that points to it.',
+    ),
     h2('Testing'),
     p(
       'A factory returns a real DOM element, so any DOM test environment works. happy-dom is fast and enough for most tests: create the element, put it into the page with `mount`, interact and assert.',
