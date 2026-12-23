@@ -185,11 +185,9 @@ describe('the README', () => {
   });
 
   it('links only to pages and sections of the site that exist', () => {
-    const known = new Set(['/', '/examples', '/widgets', ...Object.keys(inventory.deployed)]);
+    const known = new Set(['/', '/examples', '/widgets']);
     const problems: string[] = [];
-    for (const link of readme.matchAll(
-      /\]\(https:\/\/eternalvision\.github\.io\/ecmact([^)#]*)(?:#([^)]*))?\)/g,
-    )) {
+    for (const link of readme.matchAll(/\]\(https:\/\/ecmact\.dev([^)#]*)(?:#([^)]*))?\)/g)) {
       const path = (link[1] as string) || '/';
       const fragment = link[2];
       const slug = path.match(/^\/docs\/([^/]+)$/)?.[1];
@@ -209,6 +207,11 @@ describe('the README', () => {
         ];
         if (!ids.includes(fragment)) problems.push(`${path}#${fragment}`);
       }
+    }
+    for (const link of readme.matchAll(
+      /\]\((https:\/\/(?:starter|widget)\.ecmact\.dev[^)#]*)\)/g,
+    )) {
+      if (!((link[1] as string) in inventory.deployed)) problems.push(link[1] as string);
     }
     expect(problems).toEqual([]);
     expect(readme.split(`](${base}`).length).toBeGreaterThan(20);

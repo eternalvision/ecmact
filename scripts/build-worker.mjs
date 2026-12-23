@@ -167,15 +167,31 @@ export const hostPage = (html) =>
  * @param {string} out The output folder.
  */
 const buildDocs = (out) => {
+  /**
+   * Tells whether a path of the site stays in this Worker: the parts that other Workers serve do not.
+   *
+   * @param {string} source The path.
+   * @returns {boolean} `true` to copy it.
+   */
+  const keep = (source) => !['embed', 'hosts'].includes(path.relative(dist, source));
   buildSite();
   const dist = path.join(site, 'dist');
   fs.cpSync(dist, out, {
     recursive: true,
-    filter: (source) => !['embed', 'hosts'].includes(path.relative(dist, source)),
+    filter: keep,
   });
   // The reference for language models: the index at `/llms.txt`, the files at `/llm/` (see `siteUrl`).
   fs.cpSync(path.join(root, 'llm'), path.join(out, 'llm'), { recursive: true });
   fs.copyFileSync(path.join(root, 'llm/llms.txt'), path.join(out, 'llms.txt'));
+};
+
+/**
+ * Fills the output of the Worker `starter`: the app starter.
+ *
+ * @param {string} out The output folder.
+ */
+const buildApp = (out) => {
+  buildStarter('app', out);
 };
 
 /**
@@ -216,7 +232,7 @@ const buildHosts = (out) => {
 
 const builders = {
   docs: buildDocs,
-  starter: (/** @type {string} */ out) => buildStarter('app', out),
+  starter: buildApp,
   widget: buildWidget,
   embed: buildEmbed,
   hosts: buildHosts,

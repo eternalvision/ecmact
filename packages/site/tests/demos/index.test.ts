@@ -933,12 +933,15 @@ describe('the compatibility inventory', () => {
     );
   });
 
-  it('lists the addresses of the starter and the widget demo, and the Pages workflow still writes each', () => {
-    const workflow = readFileSync(repo('.github/workflows/pages.yml'), 'utf8');
+  it('lists the addresses of the starter and the widget demo, and a Worker still serves each', () => {
+    const script = readFileSync(repo('scripts/build-worker.mjs'), 'utf8');
     expect(Object.keys(inventory.deployed)).toHaveLength(4);
-    Object.entries(inventory.deployed).forEach(([address, step]) =>
-      expect(workflow, address).toContain(step),
-    );
-    expect(existsSync(repo('.github/pages/embed.html'))).toBe(true);
+    Object.entries(inventory.deployed).forEach(([address, worker]) => {
+      const config = readFileSync(repo(`workers/${worker}/wrangler.jsonc`), 'utf8');
+      expect(config, address).toContain(`"pattern": "${new URL(address).host}"`);
+      expect(script, address).toContain(`${worker}: '${new URL(address).origin}'`);
+    });
+    expect(existsSync(repo('workers/widget/embed.html'))).toBe(true);
+    expect(script).toContain('price-widget.js');
   });
 });

@@ -38,10 +38,10 @@ A [Vite](https://vite.dev) project in TypeScript with a welcome page in the styl
 
 ### App or widget
 
-| You want to build                                       | Run                                                       | Read next                                                                                                                                                           |
-| ------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| An application or a page: components, signals, a router | `npm create ecmact@latest my-app`                         | [Getting started](https://ecmact.dev/docs/getting-started), [Elements and components](https://ecmact.dev/docs/components)                                           |
-| A widget that any page embeds with one script tag       | `npm create ecmact@latest my-widget -- --template widget` | [Embedding as a widget](https://ecmact.dev/docs/widgets), [live widget](https://widget.ecmact.dev/) and the [gallery of eight widgets](https://widget.ecmact.dev/s) |
+| You want to build                                       | Run                                                       | Read next                                                                                                                                                          |
+| ------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| An application or a page: components, signals, a router | `npm create ecmact@latest my-app`                         | [Getting started](https://ecmact.dev/docs/getting-started), [Elements and components](https://ecmact.dev/docs/components)                                          |
+| A widget that any page embeds with one script tag       | `npm create ecmact@latest my-widget -- --template widget` | [Embedding as a widget](https://ecmact.dev/docs/widgets), [live widget](https://widget.ecmact.dev/) and the [gallery of eight widgets](https://ecmact.dev/widgets) |
 
 ## Install
 
