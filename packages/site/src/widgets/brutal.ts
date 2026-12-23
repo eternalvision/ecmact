@@ -10,7 +10,7 @@ export const brutalGround = '#FFFFFF';
 export const brutalInk = '#000000';
 
 /** The one loud colour of the family, yellow, which a page changes with `--w-accent`. */
-export const brutalLoud = '#FFE600';
+export const brutalLoud = '#FFE500';
 
 /** The display face of the family, with the system stack that draws while the font loads or when the host forbids it. */
 export const brutalFace = `'${fontFamily('archivo-black')}', 'Archivo Black', Impact, ui-sans-serif, system-ui, sans-serif`;
