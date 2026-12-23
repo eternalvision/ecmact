@@ -20,6 +20,7 @@ Carry over:
 - The board has no "STAR IT" and no convert button (only the older `Float.dc.html` has "STAR IT"); none is built (D226). The owner decides if he wants one.
 - The fixture photograph has no confirmed licence (owner, before US4.1). The owner confirms first captures by eye (V07).
 - `legacyBackdrop` and `legacyNativeControls` in `tests/widgetGuards.ts` leave in US6.2.
+- #285 is deployed (D225, 2026-12-23): `ecmact.dev` and `starter.`, `widget.`, `embed.`, `hosts.` run as five Workers from `main`; GitHub Pages is off. Read it before US6.1, US6.2, US7.1, US8.2 (PL34). The ruleset requires the five `worker (<name>)` jobs; `www.ecmact.dev` redirects to the apex (301, path kept).
 - Not verified: the stage thresholds 760 and 480 by eye, the cost with widgets, touch outside Chromium.
 
 Open: Q15 postponed (D158); Q16 only if a limit is breached in US6.2. The `create-ecmact` release and every tag stay the owner's word. Open elsewhere: #172, #173, #231, #233 to #236.

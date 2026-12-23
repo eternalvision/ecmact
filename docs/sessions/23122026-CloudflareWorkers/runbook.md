@@ -36,19 +36,19 @@ Not verified: five projects on one repository, and that one push starts only the
 
 ## 2. Order, custom domains and the DNS records of the zone
 
-`wrangler deploy` creates each custom domain from `routes` (`custom_domain: true`) and its DNS record. In a non-interactive run (Workers Builds) Wrangler overrides a conflicting DNS record of the hostname by itself; only an interactive terminal asks (read in the Wrangler source of 4.118 and 4.177, not verified on Cloudflare). So the old GitHub Pages records should not block the first deploy of `ecmact-docs`, but delete them by hand if the deploy reports a conflict.
+`wrangler deploy` creates each custom domain from `routes` (`custom_domain: true`) and its DNS record. **Wrangler does not replace the old GitHub Pages records of the apex**: the first deploy of `ecmact-docs` failed with code 100117 (the hostname already has a DNS record) until they were deleted by hand (checked on 2026-12-23). So delete them before the docs import (step 2).
 
 1. Import `ecmact-starter`, `ecmact-widget`, `ecmact-embed`, `ecmact-hosts` first, one at a time, and check their addresses (section 4). Their hostnames are new.
-2. Import `ecmact-docs` last. `ecmact.dev` is not served by anything today, so there is no downtime to avoid; once it is up, the starter dialog and the host frames of the gallery work, because their Workers already exist.
-3. In the DNS of the zone remove what is left of GitHub Pages: the four `A` and four `AAAA` records of the apex and the `CNAME` of `www`, **keeping the `TXT` record of the GitHub verification** (`_github-pages-challenge-...`). `ecmact.dev` itself must keep the record that the Custom Domain made.
+2. In the DNS of the zone remove the GitHub Pages records first: the four `A` and four `AAAA` records of the apex and the `CNAME` of `www`, **keeping the `TXT` record of the GitHub verification** (`_github-pages-challenge-...`). Then import `ecmact-docs` last (or retry its failed deploy). `ecmact.dev` is not served by anything else, so there is no downtime to avoid; once it is up, the starter dialog and the host frames of the gallery work, because their Workers already exist. The Worker creates the record of `ecmact.dev` itself.
+3. Check the addresses (section 4).
 4. GitHub: Settings, Pages, Unpublish site, and remove the custom domain `ecmact.dev` if it is set there. `https://eternalvision.github.io/ecmact/` stops working, as decided on 2026-12-20.
-5. `www.ecmact.dev` has no Worker. If you want it to redirect to the apex: a proxied DNS record for `www` (`A` `192.0.2.0` or `AAAA` `100::`, proxy on) and a Redirect Rule to `https://ecmact.dev`. This is your decision and not part of the PR.
+5. `www.ecmact.dev` has no Worker. Done on 2026-12-23: a proxied `A` record `192.0.2.1` for `www` and the Redirect Rule "www to ecmact.dev": `https://www.*` to `https://${1}`, 301, query string preserved (the path is kept). "Always Use HTTPS" is on in the zone, so http on every host redirects to https.
 
 ## 3. If something goes wrong
 
 - A build fails: the log is in the project, Deployments. `node scripts/build-worker.mjs <name>` reproduces it locally (Node 22).
 - A Worker is broken after a deploy: Deployments, roll back to the earlier version in the dashboard.
-- The domain does not attach: the zone must be in the same account as the Worker, and the hostname must have no other DNS record.
+- The domain does not attach, code 100117: the hostname has another DNS record (the old GitHub Pages ones for the apex). Delete it and retry the deploy. The zone must also be in the same account as the Worker.
 
 ## 4. Check after the deploys
 
@@ -59,7 +59,7 @@ done
 curl -sI https://embed.ecmact.dev/fonts/bebas-neue-latin-400.woff2 | grep -i access-control
 ```
 
-Then open `https://ecmact.dev/widgets` (the seven host pages load in frames of another origin, get their height from the page, and show their widgets) and the starter dialog of the home page (a frame of `starter.ecmact.dev`). Not verified in a real browser against the deployed addresses: the session had no deploy.
+Then open `https://ecmact.dev/widgets` (the seven host pages load in frames of another origin, get their height from the page, and show their widgets) and the starter dialog of the home page (a frame of `starter.ecmact.dev`). The twelve addresses returned 200 after the deploy (2026-12-23). Not verified by this session in a real browser against the deployed addresses.
 
 ## 5. After it
 
