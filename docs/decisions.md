@@ -1050,4 +1050,4 @@ US8 of the plugin plan. `template/base/AGENTS.md` and `base/CLAUDE.md` (one line
 - **Tests** in `packages/create-ecmact/tests/project/scaffold.test.ts` (PL13): the file lists, the name, the links, the install lines, Latin letters only (T04), and that every `src/` or file path and every `npm run` script named in backticks exists in the project, in all three variants (AC-04).
 - **Guide `tooling`** (en and ru): one sentence on the two files; `llm/` regenerated.
 - **Merge**: both conditions of PL26 are met: #285 is deployed (D225; the deployment record is in PR #350) and the install is recorded in `docs/records/install-2026-12-21.md` of `ecmact-claude`. `create-ecmact` is not released; that stays the owner's word.
-||||||| f20dc22
+  ||||||| f20dc22
