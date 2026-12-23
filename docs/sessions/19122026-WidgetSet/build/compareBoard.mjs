@@ -40,6 +40,12 @@ const fonts = [
   [/Space Mono/g, 'ecmact-w-space-mono'],
   [/'Bricolage Grotesque'/g, "'ecmact-w-bricolage-grotesque'"],
   [/Bricolage Grotesque/g, 'ecmact-w-bricolage-grotesque'],
+  [/'Instrument Serif'/g, "'ecmact-w-instrument-serif'"],
+  [/Instrument Serif/g, 'ecmact-w-instrument-serif'],
+  [/'JetBrains Mono'/g, "'ecmact-w-jetbrains-mono'"],
+  [/JetBrains Mono/g, 'ecmact-w-jetbrains-mono'],
+  [/'Familjen Grotesk'/g, "'ecmact-w-familjen-grotesk'"],
+  [/Familjen Grotesk/g, 'ecmact-w-familjen-grotesk'],
 ];
 const cut = (mark, before, after) => {
   const from = lines.findIndex((l) => l.includes(mark));
@@ -49,6 +55,55 @@ const faced = (text) => fonts.reduce((t, [from, to]) => t.replace(from, to), tex
 
 const story = 'The story that the read meter follows. ';
 const cards = {
+  'team-clock': {
+    folder: 'us2.3',
+    file: 'board-vs-widget-team-clock.png',
+    // the time of the board card: 22:14 in Prague, 16:14 in New York and 06:14 in Tokyo.
+    time: '2027-01-15T21:14:00Z',
+    markup: () => {
+      // the rows and dots of the board's script (`zones`).
+      const rows = [
+        ['Prague', '22:14', '#F6E3A8', false],
+        ['New York', '16:14', '#FFB347', true],
+        ['Tokyo', '06:14', '#F6E3A8', true],
+      ]
+        .map(([city, time, colour, sun]) => {
+          const dot = `width:12px;height:12px;border-radius:50%;${sun ? `background:${colour};box-shadow:0 0 10px ${colour}` : `border:1.5px solid ${colour}`}`;
+          return `<div style="display:flex;align-items:center;gap:10px"><span style="${dot}"></span><span style="flex:1">${city}</span><span style="font-family:'JetBrains Mono';font-size:14px">${time}</span></div>`;
+        })
+        .join('');
+      return faced(cut('>team-clock</p>', 1, 5).replace(/<sc-for[\s\S]*?<\/sc-for>/, rows));
+    },
+    attributes: {},
+    act: async (tab) => {
+      await tab.waitForTimeout(600);
+    },
+  },
+  'price-toggle': {
+    folder: 'us2.3',
+    file: 'board-vs-widget-price-toggle.png',
+    markup: () => {
+      // the two segments of the board's script (`plans`), with the monthly plan chosen.
+      const segments = [
+        ['Monthly', true],
+        ['Yearly', false],
+      ]
+        .map(
+          ([name, on]) =>
+            `<button style="flex:1;min-height:40px;border:0;border-radius:999px;font:700 14px/1 Familjen Grotesk;background:${on ? '#2533D9' : 'transparent'};color:${on ? '#F2EFE6' : '#2533D9'}">${name}</button>`,
+        )
+        .join('');
+      return faced(
+        cut('>price-toggle</p>', 1, 5)
+          .replace(/<sc-for[\s\S]*?<\/sc-for>/, segments)
+          .replace('{{planNote}}', 'a month, cancel any time'),
+      );
+    },
+    attributes: {},
+    act: async (tab) => {
+      await tab.waitForTimeout(400);
+    },
+  },
   'otp-input': {
     folder: 'us2.5',
     file: 'board-vs-widget.png',
@@ -56,7 +111,7 @@ const cards = {
       const cells = ['4', '1', '7', '', '', '']
         .map(
           (d, i) =>
-            `<span style="height:44px;display:grid;place-items:center;font:700 22px/1 Chakra Petch;border:1px solid ${i === 3 ? '#9DFF6A' : '#9DFF6A55'};background:${i === 3 ? '#9DFF6A1A' : 'transparent'}">${d}</span>`,
+            `<span style="height:44px;display:grid;place-items:center;font:700 22px/1 Chakra Petch;border:1px solid ${i === 3 ? '#9DFF6A' : '#9DFF6A55'};background:${i === 3 ? '#9DFF6A1A;backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%)' : 'transparent'}">${d}</span>`,
         )
         .join('');
       return faced(cut('OTP-INPUT // VERIFY', 1, 6).replace(/<sc-for[\s\S]*?<\/sc-for>/, cells));
@@ -155,7 +210,7 @@ const pages = chosen.map(([name, card]) => {
   const html = widget
     .replace(
       '</style>',
-      `${css}.w{margin:0;transform:none!important}.cap{margin:0}.pair{display:flex;gap:40px;align-items:flex-start;padding:20px;background:#F1F0EC;position:sticky;top:0}</style>`,
+      `${css}.w{margin:0;transform:none!important}#board{line-height:normal}.cap{margin:0}.pair{display:flex;gap:40px;align-items:flex-start;padding:20px;background:#F1F0EC;position:sticky;top:0}</style>`,
     )
     .replace(
       /<body>/,
@@ -178,6 +233,7 @@ try {
           deviceScaleFactor: 2,
         });
         await installFixtures(context);
+        if (card.time) await context.clock.setFixedTime(new Date(card.time));
         const tab = await context.newPage();
         await tab.goto(`${local.origin}${base}/compare-${name}.html`);
         await tab.evaluate(() => document.fonts.ready);

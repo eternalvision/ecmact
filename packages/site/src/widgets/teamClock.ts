@@ -21,13 +21,16 @@ const wordDefaults = {
  * zones. The scan of the words skips a record of this name.
  */
 const sampleData = [
-  { city: 'London', zone: 'Europe/London' },
   { city: 'Prague', zone: 'Europe/Prague' },
+  { city: 'New York', zone: 'America/New_York' },
   { city: 'Tokyo', zone: 'Asia/Tokyo' },
 ];
 
-/** The hours that `hours` stands for when it is missing or is not a range. */
-const usualHours = '08:00-22:00';
+/**
+ * The hours that `hours` stands for when it is missing or is not a range. With the sample they give the state of the
+ * board card (two of three awake at 22:14 in Prague) and leave an hour or two that all three share.
+ */
+const usualHours = '06:00-22:00';
 
 /** The most zones that the widget shows; a longer list is not a team of this card and shows the sample. */
 export const mostZones = 8;
@@ -279,18 +282,30 @@ export const standing = (places: Zone[], hours: Hours, moment: number) => {
  * @returns The short name.
  */
 const zoneName = (zone: string, moment: number) => {
-  const language = document.documentElement.lang || 'en';
-  let formatter: Intl.DateTimeFormat;
+  const tag = document.documentElement.lang || 'en';
+  /**
+   * Asks one language for the name.
+   *
+   * @param language - The tag of the language.
+   * @returns The name.
+   */
+  const named = (language: string) =>
+    (
+      new Intl.DateTimeFormat(language, { timeZone: zone, timeZoneName: 'short' })
+        .formatToParts(moment)
+        .find((part) => part.type === 'timeZoneName') as Intl.DateTimeFormatPart
+    ).value;
+  let name: string;
   try {
-    formatter = new Intl.DateTimeFormat(language, { timeZone: zone, timeZoneName: 'short' });
+    name = named(tag);
   } catch {
-    formatter = new Intl.DateTimeFormat('en', { timeZone: zone, timeZoneName: 'short' });
+    name = named('en');
   }
-  return (
-    formatter
-      .formatToParts(moment)
-      .find((part) => part.type === 'timeZoneName') as Intl.DateTimeFormatPart
-  ).value;
+  // American English names its own zones only, British English the European ones: an offset in an English page is
+  // asked for again there, so that Prague reads `CET` as on the board and New York stays `EST`.
+  if (!/^GMT[+-]/.test(name) || !/^en\b/i.test(tag)) return name;
+  const british = named('en-GB');
+  return /^GMT[+-]/.test(british) ? name : british;
 };
 
 /**
@@ -305,22 +320,22 @@ const face = `var(--w-font, '${fontFamily('instrument-serif')}', 'Instrument Ser
 const mono = `'${fontFamily('jetbrains-mono')}', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace`;
 
 const css = `
-  .card { border-radius: var(--w-radius, 28px); background: var(--w-bg, linear-gradient(160deg, #16205A, #070B24)); color: var(--w-fg, #F6E3A8); box-shadow: var(--w-shadow, 0 18px 40px -16px #070b24cc, 0 2px 6px #070b2466); font-family: ${face}; font-size: 19px; line-height: 1.1; }
-  .label { font-family: ${mono}; font-size: 12px; font-weight: 400; letter-spacing: 0.08em; text-transform: none; opacity: 0.85; }
-  .body { gap: 14px; justify-content: space-between; }
-  .big { flex: none; font-family: var(--w-display, ${face}); font-size: 38px; line-height: 1.1; }
-  .big .clamp { -webkit-line-clamp: 1; line-clamp: 1; }
-  .big i { display: block; }
-  .big.many { display: flex; align-items: baseline; gap: 8px; font-size: 26px; line-height: 1.1; }
-  .big.many .clamp { display: block; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .zones { flex: none; display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 17px; }
+  .card { padding: 26px; border-radius: var(--w-radius, 34px); background: var(--w-bg, radial-gradient(circle at 20% 70%, #F6E3A8 0 1px, transparent 2px), radial-gradient(circle at 70% 88%, #F6E3A8 0 1px, transparent 2px), radial-gradient(circle at 86% 40%, #F6E3A880 0 1px, transparent 2px), linear-gradient(160deg, #16205A, #070B24)); color: var(--w-fg, #F6E3A8); box-shadow: var(--w-shadow, 0 34px 60px -24px #3a2a1a66, 0 10px 20px -10px #0000002e); font-family: ${face}; font-size: 19px; line-height: 1; }
+  .label { font-size: 18px; font-weight: 400; letter-spacing: normal; line-height: normal; text-transform: none; opacity: 1; }
+  .body { display: contents; }
+  .big { flex: none; display: flex; flex-direction: column; font-family: var(--w-display, ${face}); font-size: 46px; line-height: 0.92; }
+  .big .clamp { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 6px 4px; margin: -6px -4px; }
+  .big.many { flex-direction: row; align-items: baseline; gap: 8px; font-size: 26px; line-height: 1.1; }
+  .big.many .clamp { flex: 0 1 auto; min-width: 0; }
+  .zones { flex: none; display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
   .zones.many { gap: 2px; font-size: 13px; line-height: 1.1; }
   .zone { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .dot { flex: none; box-sizing: border-box; width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; }
-  .zone.awake .dot { background: currentColor; border-width: 5px; }
-  .city { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .time { flex: none; font-family: ${mono}; font-size: 13px; font-variant-numeric: tabular-nums; }
-  .caption { display: block; font-size: 16px; font-style: italic; opacity: 0.9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .zone:nth-child(even) { --dot: var(--w-accent, #FFB347); }
+  .dot { flex: none; box-sizing: content-box; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--dot, currentColor); color: var(--dot, inherit); }
+  .zone.awake .dot { box-sizing: border-box; background: currentColor; border-width: 6px; box-shadow: 0 0 10px var(--dot, currentColor); }
+  .city { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 4px 0; margin: -4px 0; }
+  .time { flex: none; font-family: ${mono}; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .caption { display: block; font-size: 16px; font-style: italic; line-height: normal; opacity: 0.85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .c-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 `;
 
@@ -332,9 +347,9 @@ const css = `
  * asleep by an empty one, and each row says which in words for assistive technology.
  * Attributes: `zones` (a JSON list of `{ city, zone }`, one to eight places with zone names that the browser knows;
  * anything else shows the sample of three cities), `hours` (such as `08:00-22:00`, also across midnight; anything else
- * is `08:00-22:00`) and the words of the table of defaults (`top-label`, `count-text`, `awake-text`, `away-text`,
+ * is `06:00-22:00`) and the words of the table of defaults (`top-label`, `count-text`, `awake-text`, `away-text`,
  * `overlap-text`, `no-overlap-text`, `zones-name`).
- * Custom properties: `--w-bg`, `--w-fg`, `--w-font`, `--w-display`, `--w-radius`, `--w-shadow`.
+ * Custom properties: `--w-bg`, `--w-fg`, `--w-accent` (the second dot of each pair), `--w-font`, `--w-display`, `--w-radius`, `--w-shadow`.
  *
  * @returns The registered element class.
  */

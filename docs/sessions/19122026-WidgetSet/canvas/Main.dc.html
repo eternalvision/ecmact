@@ -8,7 +8,7 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Italiana&family=Syne:wght@500;700;800&family=Instrument+Serif:ital@0;1&family=Familjen+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&family=Space+Mono:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Unbounded:wght@500;800&family=Bebas+Neue&family=Space+Grotesk:wght@500;700&family=Marcellus&family=Courier+Prime:wght@400;700&family=Archivo+Black&family=Chakra+Petch:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&amp;family=Italiana&amp;family=Syne:wght@500;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=Familjen+Grotesk:wght@500;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Mono:wght@400;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&amp;family=Unbounded:wght@500;800&amp;family=Bebas+Neue&amp;family=Space+Grotesk:wght@500;700&amp;family=Marcellus&amp;family=Courier+Prime:wght@400;700&amp;family=Archivo+Black&amp;family=Chakra+Petch:wght@500;700&amp;display=swap">
 <style>
 body{margin:0;background:#F1F0EC}
 a{color:#2533D9}a:hover{color:#121C8F}
@@ -29,7 +29,7 @@ a{color:#2533D9}a:hover{color:#121C8F}
 .orb{position:absolute;border-radius:50%;filter:blur(64px);opacity:.42;z-index:-1;animation:drift 14s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,-24px) scale(1.12)}}
 .glass{background:linear-gradient(160deg,#ffffff1c,#ffffff10 70%);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid #ffffff3d;box-shadow:inset 0 1px 0 #ffffff66,inset 0 -1px 0 #ffffff14,0 12px 32px -8px #0000005e;color:#F2FBFF}
-.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:999px;cursor:pointer;font:500 16px/1 'Inter Tight',sans-serif;padding:0 20px;white-space:nowrap}
+.gbtn{display:inline-flex;backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%);align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:999px;cursor:pointer;font:500 16px/1 'Inter Tight',sans-serif;padding:0 20px;white-space:nowrap}
 .gbtn:hover{background:#ffffff26}
 .gbtn:focus-visible,.ask:focus-visible{outline:2px solid #5FE3FF;outline-offset:3px}
 .ask{flex:1;min-width:0;appearance:none;border:0;background:transparent;color:#F2FBFF;caret-color:#5FE3FF;font:400 20px/1.2 'Inter Tight',sans-serif;padding:0;outline:none}
@@ -125,7 +125,7 @@ a{color:#2533D9}a:hover{color:#121C8F}
 <p class="lb" style="font-weight:700;letter-spacing:.1em">OTP-INPUT // VERIFY</p>
 <div><p style="margin:0 0 12px;font:500 14px/1.4 'Chakra Petch';color:#CFEFC0">Code sent to +420 ••• •• 21</p>
 <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px"><sc-for list="{{otp}}" as="o" hint-placeholder-count="6"><span style="{{o.style}}">{{o.d}}</span></sc-for></div></div>
-<div style="display:flex;flex-direction:column;gap:8px"><button style="min-height:46px;border:1px solid #9DFF6A;background:#9DFF6A14;color:#9DFF6A;font:700 14px/1 'Chakra Petch';letter-spacing:.2em;border-radius:2px;cursor:pointer">[ CONFIRM ]</button>
+<div style="display:flex;flex-direction:column;gap:8px"><button style="min-height:46px;border:1px solid #9DFF6A;background:#9DFF6A14;backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%);color:#9DFF6A;font:700 14px/1 'Chakra Petch';letter-spacing:.2em;border-radius:2px;cursor:pointer">[ CONFIRM ]</button>
 <span style="font-size:12px;letter-spacing:.08em;color:#BFE8AE">RESEND IN 0:24 · PASTE WORKS</span></div>
 </div>
 <div class="w" style="background:#EADFC3;color:#3A2E14;font-family:Fraunces,serif;border-radius:44% 56% 50% 50% / 28% 30% 32% 34%;padding:44px 30px 32px">
@@ -189,7 +189,7 @@ a{color:#2533D9}a:hover{color:#121C8F}
 <div class="w hud" style="--c:#3CF0FF;background:#05080A;color:#CFEFF3;font-family:'Chakra Petch',sans-serif;border-radius:6px">
 <p class="lb" style="font-weight:700;letter-spacing:.1em;color:#3CF0FF">COPY-COMMAND</p>
 <div style="display:flex;gap:4px"><sc-for list="{{pms}}" as="m" hint-placeholder-count="3"><button onClick="{{m.pick}}" style="{{m.style}}">{{m.n}}</button></sc-for></div>
-<div style="border:1px solid #3CF0FF55;background:#3CF0FF0A;padding:14px;font:400 14px/1.4 'JetBrains Mono',monospace"><span style="color:#3CF0FF">❯</span> {{cmd}}</div>
+<div style="border:1px solid #3CF0FF55;background:#3CF0FF0A;backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%);padding:14px;font:400 14px/1.4 'JetBrains Mono',monospace"><span style="color:#3CF0FF">❯</span> {{cmd}}</div>
 <button onClick="{{copy}}" style="min-height:44px;border:1px solid #3CF0FF;background:#3CF0FF;color:#05080A;font:700 14px/1 'Chakra Petch';letter-spacing:.2em;border-radius:2px;cursor:pointer">{{copyLabel}}</button>
 </div>
 <div class="w hud" style="--c:#9FE3C1;background:linear-gradient(170deg,#1D2420,#0D0F0E);color:#9FE3C1;font-family:'Chakra Petch',sans-serif;border-radius:8px">
@@ -256,7 +256,7 @@ a{color:#2533D9}a:hover{color:#121C8F}
 <div style="height:4px;border-radius:9px;background:#ffffff26"><div style="width:38%;height:4px;border-radius:9px;background:#5FE3FF;box-shadow:0 0 10px #5FE3FF"></div></div>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
 <div style="display:flex;align-items:center;gap:6px"><button class="gbtn" aria-label="Smaller text" onClick="{{readerSmaller}}" style="width:46px;padding:0;border:0;background:#ffffff14;color:#F2FBFF;font-size:14px">A−</button><span style="min-width:44px;text-align:center;font:600 13px/1 'JetBrains Mono',monospace">{{readerPct}}</span><button class="gbtn" aria-label="Larger text" onClick="{{readerLarger}}" style="width:46px;padding:0;border:0;background:#ffffff14;color:#F2FBFF;font-size:18px">A+</button></div>
-<div role="radiogroup" aria-label="Page theme" style="display:flex;padding:4px;border-radius:999px;background:#00000033"><sc-for list="{{readerThemes}}" as="m" hint-placeholder-count="3"><button role="radio" aria-checked="{{m.on}}" class="gbtn" onClick="{{m.pick}}" style="{{m.style}}">{{m.t}}</button></sc-for></div>
+<div role="radiogroup" aria-label="Page theme" style="display:flex;padding:4px;border-radius:999px;background:#00000033;backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%)"><sc-for list="{{readerThemes}}" as="m" hint-placeholder-count="3"><button role="radio" aria-checked="{{m.on}}" class="gbtn" onClick="{{m.pick}}" style="{{m.style}}">{{m.t}}</button></sc-for></div>
 </div>
 <p style="margin:0;font:500 12px/1 'JetBrains Mono',monospace;color:#D6EEF5B3">7 min left · 38% read</p>
 </div>
@@ -304,7 +304,7 @@ class Component extends DCLogic {
     const days = ['Mon 12', 'Tue 13', 'Wed 14', 'Thu 15'].map((n, i) => ({ n, pick: () => this.setState({ day: i }), style: 'min-height:44px;padding:0;border-radius:12px;cursor:pointer;font:700 11px/1.2 Space Mono;word-spacing:-.4em;border:1.5px solid #8A6E1C;' + (s.day === i ? 'background:#F2C230;color:#1C1C1C' : 'background:transparent;color:#F2C230') }));
     const times = ['09:30', '11:00', '14:00', '16:30'];
     const slots = times.map((t, i) => ({ t, pick: () => this.setState({ slot: i }), style: 'min-height:44px;border-radius:12px;cursor:pointer;font:700 14px/1 Space Mono;border:1.5px dashed #8A6E1C;' + (s.slot === i ? 'background:#F2C230;color:#1C1C1C;border-style:solid' : 'background:transparent;color:#F2C230') }));
-    const otp = ['4', '1', '7', '', '', ''].map((d, i) => ({ d, style: 'height:44px;display:grid;place-items:center;font:700 22px/1 Chakra Petch;border:1px solid ' + (i === 3 ? '#9DFF6A' : '#9DFF6A55') + ';background:' + (i === 3 ? '#9DFF6A1A' : 'transparent') }));
+    const otp = ['4', '1', '7', '', '', ''].map((d, i) => ({ d, style: 'height:44px;display:grid;place-items:center;font:700 22px/1 Chakra Petch;border:1px solid ' + (i === 3 ? '#9DFF6A' : '#9DFF6A55') + ';background:' + (i === 3 ? '#9DFF6A1A;backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%)' : 'transparent') }));
     const total = s.votes.reduce((a, b) => a + b, 0);
     const shapes = ['18px 26px 16px 22px / 16px 22px 14px 18px', '24px 16px 22px 14px / 20px 14px 18px 12px', '16px 22px 26px 18px / 14px 18px 22px 16px'];
     const poll = ['Tabs', 'Spaces', 'Whatever the linter says'].map((n, i) => { const pct = Math.round(s.votes[i] / total * 100); return { n: i === 2 ? 'Linter decides' : n, pct: pct + '%', r: shapes[i], bar: 'position:absolute;left:0;top:0;bottom:0;width:' + pct + '%;background:' + (s.voted === i ? '#C9A66B' : '#E3D3AC'), vote: () => { if (s.voted >= 0) return; const v = s.votes.slice(); v[i]++; this.setState({ votes: v, voted: i }); } }; });
@@ -340,7 +340,7 @@ class Component extends DCLogic {
       readerBg: themes[s.rTheme][1], readerFg: themes[s.rTheme][2], readerMuted: themes[s.rTheme][3],
       readerSize: sizes[s.rSize] + 'px', readerPct: Math.round(sizes[s.rSize] / 17 * 100) + '%',
       readerSmaller: () => this.setState({ rSize: Math.max(0, s.rSize - 1) }), readerLarger: () => this.setState({ rSize: Math.min(4, s.rSize + 1) }),
-      readerThemes: themes.map(([t], i) => ({ t, on: i === s.rTheme ? 'true' : 'false', pick: () => this.setState({ rTheme: i }), style: 'min-height:40px;padding:0 14px;border:0;font-size:13px;color:#F2FBFF;background:' + (i === s.rTheme ? '#ffffff33;box-shadow:inset 0 1px 0 #ffffff55' : 'transparent') })),
+      readerThemes: themes.map(([t], i) => ({ t, on: i === s.rTheme ? 'true' : 'false', pick: () => this.setState({ rTheme: i }), style: 'min-height:40px;padding:0 14px;border:0;font-size:13px;color:#F2FBFF;background:' + (i === s.rTheme ? '#ffffff33;box-shadow:inset 0 1px 0 #ffffff55;backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%)' : 'transparent') })),
       statValue: String(s.stat), statReplay: () => this.setState({ stat: s.stat }),
       photos: order.map((idx, k) => ({ n: ph[idx][1] + ' · colour placeholder', style: 'background:' + ph[idx][0] + ';left:' + [120, 30, 220][k] + 'px;top:' + [40, 90, 110][k] + 'px;z-index:' + (3 - k) + ';transform:rotate(' + [-4, -11, 8][k] + 'deg)' + (k ? ' scale(.92)' : '') })),
       photoTitle: ph[s.ph][1], photoCount: (s.ph + 1) + ' / 3',
