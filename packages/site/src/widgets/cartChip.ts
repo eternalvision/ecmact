@@ -42,7 +42,7 @@ const css = `
   .c-step output { flex: 1 1 0; min-width: 0; color: var(--w-accent, #FFFFFF); font-family: var(--w-display, ${face}); font-size: min(96px, calc((100cqi - 96px) * 0.86)); font-weight: 800; line-height: 0.9; letter-spacing: -0.06em; white-space: nowrap; }
   .c-step.long output { font-size: min(64px, calc((100cqi - 96px) * 0.56)); }
   .c-step.longest output { font-size: min(48px, calc((100cqi - 96px) * 0.42)); }
-  .ship { flex: none; min-height: 36px; }
+  .ship { flex: none; }
   .bar { height: 8px; border-radius: 9px; background: color-mix(in srgb, var(--w-fg, #2A0B05) 20%, transparent); overflow: hidden; }
   .fill { height: 8px; border-radius: 9px; background: var(--w-accent, #FFFFFF); }
   @media (forced-colors: active) { .bar, .fill { forced-color-adjust: none; background: Canvas; border: 1px solid CanvasText; box-sizing: border-box; } .fill { background: CanvasText; } }

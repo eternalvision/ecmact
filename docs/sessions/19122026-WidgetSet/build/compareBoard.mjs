@@ -48,6 +48,11 @@ const fonts = [
   [/Courier Prime/g, 'ecmact-w-courier-prime'],
   [/'Familjen Grotesk'/g, "'ecmact-w-familjen-grotesk'"],
   [/Familjen Grotesk/g, 'ecmact-w-familjen-grotesk'],
+  [/'Inter Tight'/g, "'ecmact-w-inter-tight'"],
+  [/Inter Tight/g, 'ecmact-w-inter-tight'],
+  [/'Bebas Neue'/g, "'ecmact-w-bebas-neue'"],
+  [/Bebas Neue/g, 'ecmact-w-bebas-neue'],
+  [/Marcellus/g, 'ecmact-w-marcellus'],
 ];
 const cut = (mark, before, after) => {
   const from = lines.findIndex((l) => l.includes(mark));
@@ -88,8 +93,62 @@ const consentBoard = (on) => {
   return faced(cut('>consent-card</p>', 1, 5).replace(/<sc-for[\s\S]*?<\/sc-for>/, rows));
 };
 
+/** The cart card of the board's script (`qty`, `shipBar`, `shipNote`) with this quantity; free shipping at 4. */
+const cartBoard = (qty) => {
+  const left = Math.max(0, 4 - qty);
+  const bar = `height:8px;border-radius:9px;background:#FFFFFF;width:${Math.min(100, (qty / 4) * 100)}%`;
+  return faced(
+    cut('>cart-chip</p>', 1, 4)
+      .replace('{{qty}}', String(qty))
+      .replace('{{shipBar}}', bar)
+      .replace('{{shipNote}}', left ? `${left} more for free shipping` : 'Free shipping unlocked'),
+  );
+};
+
 const story = 'The story that the read meter follows. ';
 const cards = {
+  'cart-chip': {
+    folder: 'us2.6',
+    file: 'board-vs-widget-cart-chip.png',
+    markup: () => cartBoard(2),
+    attributes: {},
+    act: async (tab) => {
+      await tab.waitForTimeout(400);
+    },
+  },
+  'cart-chip-free': {
+    tag: 'cart-chip',
+    folder: 'us2.6',
+    file: 'board-vs-widget-cart-chip-free.png',
+    markup: () => cartBoard(4),
+    attributes: {},
+    act: async (tab) => {
+      const more = tab.locator('cart-chip button').nth(1);
+      await more.click();
+      await more.click();
+      await tab.mouse.move(0, 0);
+      await tab.evaluate(() => document.activeElement?.blur());
+      await tab.waitForTimeout(400);
+    },
+  },
+  'launch-countdown': {
+    folder: 'us2.6',
+    file: 'board-vs-widget-launch-countdown.png',
+    markup: () => faced(cut('>launch-countdown</p>', 3, 4)),
+    attributes: {},
+    act: async (tab) => {
+      await tab.waitForTimeout(400);
+    },
+  },
+  'testimonial-card': {
+    folder: 'us2.6',
+    file: 'board-vs-widget-testimonial-card.png',
+    markup: () => faced(cut('>testimonial</p>', 2, 4)),
+    attributes: {},
+    act: async (tab) => {
+      await tab.waitForTimeout(400);
+    },
+  },
   'slot-picker': {
     folder: 'us2.4',
     file: 'board-vs-widget-slot-picker.png',

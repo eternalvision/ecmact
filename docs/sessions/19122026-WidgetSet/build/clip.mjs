@@ -431,6 +431,8 @@ try {
       `${total} cut texts in ${Object.keys(byCase.cases).length} cases`,
       byCase.left.length ? `LEFT: ${byCase.left}` : '',
     );
+    // a found cut, or a widget that the run could not open, fails the run.
+    if (total > 0 || byCase.left.length > 0) process.exitCode = 1;
   }
 } finally {
   server.close();
