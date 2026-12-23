@@ -15,4 +15,10 @@ describe('docs: tooling', () => {
     expect(fact[0]).toMatch(/site/);
     expect(fact[0]).toMatch(/`npm test` fails/);
   });
+
+  it('links the index and the full text of the reference for language models', () => {
+    const text = page.blocks.flatMap((block) => (block.type === 'p' ? [block.text] : [])).join(' ');
+    expect(text).toContain('](https://ecmact.dev/llms.txt)');
+    expect(text).toContain('](https://ecmact.dev/llms-full.txt)');
+  });
 });

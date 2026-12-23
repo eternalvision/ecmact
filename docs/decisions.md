@@ -1060,5 +1060,11 @@ US8 of the plugin plan. `template/base/AGENTS.md` and `base/CLAUDE.md` (one line
 - **Tests** in `packages/create-ecmact/tests/project/scaffold.test.ts` (PL13): the file lists, the name, the links, the install lines, Latin letters only (T04), and that every `src/` or file path and every `npm run` script named in backticks exists in the project, in all three variants (AC-04).
 - **Guide `tooling`** (en and ru): one sentence on the two files; `llm/` regenerated.
 - **Merge**: both conditions of PL26 are met: #285 is deployed (D225; the deployment record is in PR #350) and the install is recorded in `docs/records/install-2026-12-21.md` of `ecmact-claude`. `create-ecmact` is not released; that stays the owner's word.
-  ||||||| f20dc22
-  ||||||| a86b476
+
+## D231 (2026-12-23) The reference is served by the build of the site, and a missing file of `/llm/` is a 404 (#296)
+
+US2 of the plugin epic, decided by the session; the owner may reverse each.
+
+- **The build of the site holds the reference**, as PL10 has it: the plugin `referenceFiles` of `packages/site/vite.config.ts` copies `llm/` into `dist/llm/` and the two indexes to the root of `dist/`, and the dev server answers the same addresses. The copy that D225 added to `scripts/build-worker.mjs` is gone. `llms.txt` and `llms-full.txt` also stay under `llm/`, because the manifest lists them.
+- **The docs Worker has a script**, `workers/docs/index.js`, for `/llm/*` only (`run_worker_first`): an HTML answer of the assets there is the single-page fallback, and it becomes a 404 in plain text. This supersedes "no script" of D225 for this one Worker. Every other path is served as before, so an unknown path outside `/llm/` is still 200 with the page. A request under `/llm/` counts against the request limit of Workers; a static asset does not. Set aside: `404-page` mode with `_redirects` or one HTML copy per route, which repeats the list of the routes of the app and can drift from it.
+- **Checked locally** with `wrangler dev` (workerd) on the built docs Worker: `/llms.txt`, `/llms-full.txt`, `/llm/signals.md` answer 200 with a text type, `/llm/x.md` answers 404, also as a navigation, a revalidation answers 304, `/docs/signals` answers 200. The live check (AC-06) runs after the deploy of the merge; the commands are in `docs/handoff-claude-plugin.md`.
