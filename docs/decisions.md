@@ -1041,7 +1041,17 @@ The owner decided on 2026-12-23: the grain in the code blocks of the docs goes. 
 - **Tests.** `theme.test.ts`: `grain.css` has one rule (`.docs-back::after`), names no `.code`, no `background-image` and no `--tok-` token; the PL18 test keeps the tokens at `#8c8072` in both themes.
 - **Captures.** The shots `code-grain-*` of `docs/sessions/22122026-DocsShader/captures/` show the state D221 had and are left as the history of it; the new ones are in `docs/sessions/23122026-CodeNoGrain/captures/`.
 
-## D229 (2026-12-23) `AGENTS.md` and `CLAUDE.md` in the starter templates (#297)
+## D229 (2026-12-23) US2.3 matches its board cards 1:1 (#252)
+
+Owner, 2026-12-22 ("Совсем 1:1"; #252 reopened). The board copies `canvas/Main.dc.html` and `canvas/Code.dc.html` are refreshed from the design artifact first (they lagged behind it); the one visible difference is a `backdrop-filter` of `blur(12px) saturate(150%)` on translucent elements. `Float.dc.html` is left as it is.
+
+- **`team-clock`.** Padding 26, radius 34, three star dots over the gradient, the board shadow, the label at 18 px in Instrument Serif, the count at 46 px, a 12 px dot (15 px outside when empty), a glow on a filled one, the second dot of each pair amber (`--w-accent`, default `#FFB347`; the board paints it on New York). The sample is now Prague, New York and Tokyo, and the default of `hours` is `06:00-22:00` (it was `08:00-22:00`): with the sample it gives the "2 of 3" of the board at its time and leaves an hour or two that all share. An English page that would read a zone as an offset asks British English for the name, so that Prague says `CET` as the board does and New York stays `EST`. The times, the count and the overlap are real, so they differ from the drawn sample.
+- **`price-toggle`.** The label is the board's lower case 15 px of weight 500, the track is 48 px with 4 px around a 40 px segment (still 44 px to hit), the price keeps its 48 px, 34 px and 22 px steps and is one line with an ellipsis, the action is 46 px high.
+- **`otp-input`.** The blur on `[ CONFIRM ]` and on the active cell, inside `@supports` as the guard of the widgets asks (the cell lets the press through to the field, and the scan lines stay over both), and the card shadow of the board (D223 left it for a later fix). The focus ring of a focused cell is the focused state; the board draws none.
+- **Glyphs cut by their box.** A line box of height 1 with `overflow: hidden` cut descenders and the lean of an italic, which `clip.mjs` could not see (it compares rectangles). Those boxes now have room by a padding with an equal negative margin, and `clip.mjs` draws every box of the set that hides its overflow twice, with and without it, and reports the pictures that differ (the set and the sample of each widget).
+- **Left as they are.** The cells of `otp-input` are 44 px high, the board's 46 (its cell has the border outside 44); no change was asked there. The new check reports other cards (`slot-picker`, `poll-card`, `consent-card`, a long `local-price`, listed in `us2.3-record.md`): not checked by eye, the first three belong to the fix of US2.4.
+
+## D230 (2026-12-23) `AGENTS.md` and `CLAUDE.md` in the starter templates (#297)
 
 US8 of the plugin plan. `template/base/AGENTS.md` and `base/CLAUDE.md` (one line, `@AGENTS.md`) and `template/widget/AGENTS.md`; the tailwind overlay has none, so a Tailwind project holds the base file. All links point to `https://ecmact.dev`. Decided by the session; the owner may reverse each.
 
@@ -1051,3 +1061,4 @@ US8 of the plugin plan. `template/base/AGENTS.md` and `base/CLAUDE.md` (one line
 - **Guide `tooling`** (en and ru): one sentence on the two files; `llm/` regenerated.
 - **Merge**: both conditions of PL26 are met: #285 is deployed (D225; the deployment record is in PR #350) and the install is recorded in `docs/records/install-2026-12-21.md` of `ecmact-claude`. `create-ecmact` is not released; that stays the owner's word.
   ||||||| f20dc22
+  ||||||| a86b476
