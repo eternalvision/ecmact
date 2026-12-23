@@ -1,10 +1,18 @@
-# Handoff: the Claude Code plugin, US6 done (2026-12-22)
+# Handoff: the Claude Code plugin, US2 in review (2026-12-23)
+
+US2 (#296, D231): the build of the site serves `llm/`, the guide `tooling` and the README link `llms.txt`, and the docs Worker answers 404 for a missing file of `/llm/`. AC-01 to AC-05 are verified (`npm run test:llm` under the bases `/` and `/ecmact/`, the dev server by hand). AC-06 is verified in `wrangler dev` only; after the merge and the deploy of `ecmact-docs` run:
+
+```bash
+for f in llms.txt llms-full.txt llm/signals.md llm/x.md; do curl -sS -o /dev/null -w "$f %{http_code} %{content_type}\n" https://ecmact.dev/$f; done
+```
+
+Expected: the first three 200 with a `text/` type, `llm/x.md` 404 `text/plain`. The paragraphs below are from US6 and earlier.
 
 State: F4 of #283 is running. US0 (#293, PR #315), US1 (#294, PR #319), US3 (#295, PR #322), US4 (eternalvision/ecmact-claude#1) US7 (ecmact-claude#2, PR 11 there) US5 (ecmact-claude#3, PR 12 there, merge commit `9492860`) are done, and US6 (ecmact-claude#4, PR 13 there, merge commit `7768947`) is done. The plugin `ecmact` is 0.4.0 with the commands `new`, `component`, `widget` and `review` (D212) and: the skill `ecmact` (121 lines, R01 to R06 with their guides, the rule of the installed version, the three tools; D211) with the copy of `llm/` pinned at `5d4ea27`, and a stdio server with `search_docs`, `get_api` and `list_examples` as a committed bundle (`plugins/ecmact/mcp/server.mjs`, 960 kB, start 78 ms on CI). US7 criteria AC-01 to AC-09 are verified by tests of the plugin repository; its record is `docs/records/server-2026-12-22.md` there, and D207 here says where it differs from the plan. Written on Sonnet 5.5; reviewed by `sdd-reviewer` (Opus 5.6) once, five Important findings fixed; the fixes were not reviewed again. Not verified: a Claude Code session that starts the server from the installed plugin.
 
 The probe (PL16): a plugin server gets `CLAUDE_PROJECT_DIR`, the same folder as the first MCP root and its working directory. It is the folder the session started in, not the git root.
 
-Next: US9 (#5; E7 grades US5 AC-03, E9 and E10 use the fixtures of US6, whose expected list is `fixtures/review-rules.expected.json`). US2 (#296) may be built but merges only after #285 is deployed (PL26); US8 (#297) waits for #285. The keys are in section 7 of the plan `docs/plans/2026-12-20-claude-plugin-plan.md`.
+Next: US9 (#5; E7 grades US5 AC-03, E9 and E10 use the fixtures of US6, whose expected list is `fixtures/review-rules.expected.json`). #285 is deployed (D225), so US2 and US8 are not blocked by it; US8 (#297) waits for #285. The keys are in section 7 of the plan `docs/plans/2026-12-20-claude-plugin-plan.md`.
 
 From now on: a change of `src`, `content/`, `demos/` or of the `version` or `description` of the root `package.json` needs `npm run build && npm run llm` (`AGENTS.md`). This also holds for the sessions of #240, #285 and #288.
 

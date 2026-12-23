@@ -143,6 +143,11 @@ Any bundler works, because the library is plain ES modules. Vite needs nothing b
 
 In a widget project, `npm run build` also writes the embeddable script to `dist/widget/price-widget.js`, and `npm run build:widget` writes only that script.
 
+<a id="documentation-for-agents"></a>
+## Documentation for agents
+
+A coding agent can read these guides as Markdown. [llms.txt](https://ecmact.dev/llms.txt) is the index, with one line and a link for each guide, and [llms-full.txt](https://ecmact.dev/llms-full.txt) holds the guides, the examples and the type declarations in one file.
+
 <a id="next-step"></a>
 ## Next step
 

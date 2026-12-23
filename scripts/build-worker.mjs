@@ -169,7 +169,8 @@ export const hostPage = (html) => {
 };
 
 /**
- * Fills the output of the Worker `docs`: the site without the parts of the other Workers, and the reference.
+ * Fills the output of the Worker `docs`: the site without the parts of the other Workers. The build of the site
+ * already holds the reference for language models (`/llms.txt`, `/llm/`).
  *
  * @param {string} out The output folder.
  */
@@ -187,10 +188,6 @@ const buildDocs = (out) => {
     recursive: true,
     filter: keep,
   });
-  // The reference for language models: the index at `/llms.txt`, the files at `/llm/` (see `siteUrl`).
-  fs.cpSync(path.join(root, 'llm'), path.join(out, 'llm'), { recursive: true });
-  fs.copyFileSync(path.join(root, 'llm/llms.txt'), path.join(out, 'llms.txt'));
-  fs.copyFileSync(path.join(root, 'llm/llms-full.txt'), path.join(out, 'llms-full.txt'));
 };
 
 /**

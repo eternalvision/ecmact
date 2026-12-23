@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { build, type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
@@ -86,8 +86,59 @@ const starterPreview = (): Plugin => ({
   },
 });
 
+const referenceFolder = fileURLToPath(new URL('../../llm/', import.meta.url));
+
+const referenceTypes: Record<string, string> = {
+  md: 'text/markdown',
+  txt: 'text/plain',
+  json: 'application/json',
+};
+
+/**
+ * Serves the committed reference for language models, `llm/` (L01): `<base>llms.txt` and `<base>llms-full.txt`, and
+ * every file of the folder under `<base>llm/`. A build copies the files into its output, and the dev server answers
+ * the same addresses, with a 404 for an unknown file under `llm/` instead of the page of the app. Nothing is
+ * generated here: `npm run llm` writes the folder.
+ *
+ * @returns The plugin.
+ */
+const referenceFiles = (): Plugin => ({
+  name: 'ecmact-reference',
+  async generateBundle() {
+    for (const name of await readdir(referenceFolder)) {
+      if (name.startsWith('.')) continue;
+      const source = await readFile(`${referenceFolder}${name}`);
+      this.emitFile({ type: 'asset', fileName: `llm/${name}`, source });
+      if (name === 'llms.txt' || name === 'llms-full.txt') {
+        this.emitFile({ type: 'asset', fileName: name, source });
+      }
+    }
+  },
+  configureServer: (server) => {
+    const base = server.config.base;
+    server.middlewares.use(async (request, response, next) => {
+      const path = new URL(request.url ?? '/', 'http://localhost').pathname;
+      if (!path.startsWith(base)) return next();
+      const rest = path.slice(base.length);
+      const root = rest === 'llms.txt' || rest === 'llms-full.txt';
+      if (!root && !rest.startsWith('llm/')) return next();
+      const name = root ? rest : /^llm\/([\w-]+\.(?:md|txt|json))$/.exec(rest)?.[1];
+      try {
+        const body = await readFile(`${referenceFolder}${name}`);
+        const type = referenceTypes[String(name).split('.').pop() ?? ''];
+        response.setHeader('Content-Type', `${type}; charset=utf-8`);
+        response.end(body);
+      } catch {
+        response.statusCode = 404;
+        response.setHeader('Content-Type', 'text/plain; charset=utf-8');
+        response.end('Not found\n');
+      }
+    });
+  },
+});
+
 export default defineConfig({
-  plugins: [widgetsBundle(), starterPreview()],
+  plugins: [widgetsBundle(), starterPreview(), referenceFiles()],
   base: process.env.SITE_BASE ?? '/',
   resolve: {
     tsconfigPaths: true,

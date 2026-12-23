@@ -59,8 +59,8 @@
     },
     {
       "path": "llms-full.txt",
-      "bytes": 370121,
-      "sha256": "eafb3cb8905eb18990a637356b591eabe43f41de5c24aa04f8675a2230e78e78"
+      "bytes": 370458,
+      "sha256": "3519ed41f4115c47ec6236150c83a74e42b91d002e5cfeabf3cf9a51a6099f4b"
     },
     {
       "path": "llms.txt",
@@ -99,8 +99,8 @@
     },
     {
       "path": "tooling.md",
-      "bytes": 6867,
-      "sha256": "03935f6c3fd6a01731111d818017c1fc71db360f83e0e5a8e5076899b2233160"
+      "bytes": 7204,
+      "sha256": "528eca73531bab2f15a4e71849bfe8904a526a2f205743e98d22bd307a0475cb"
     },
     {
       "path": "types.md",

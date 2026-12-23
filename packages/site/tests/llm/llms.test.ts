@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { DocPage } from '@site/content/types';
 import { renderFull, renderIndex } from '@site/llm/llms';
+import { builtFiles, textFiles } from '@site/llm/reference';
+import { referenceInput } from '@tests/llm/disk';
 
 const page = (slug: string, group: DocPage['group']): DocPage => ({
   slug,
@@ -23,6 +25,16 @@ describe('renderIndex', () => {
     );
     expect(text).toContain('(https://ecmact.dev/llm/types.md)');
     expect(text).toContain('(https://ecmact.dev/llm/examples.md)');
+  });
+});
+
+describe('llms.txt', () => {
+  it('links only files of the reference that the generator makes', () => {
+    const files = textFiles(referenceInput());
+    const links = [...files.get('llms.txt')!.matchAll(/\]\(https:\/\/ecmact\.dev\/([^)]+)\)/g)];
+    const made = [...files.keys(), ...builtFiles].map((name) => `llm/${name}`);
+    expect(links.length).toBeGreaterThan(files.size - 2);
+    expect(links.map((link) => link[1]!).filter((path) => !made.includes(path))).toEqual([]);
   });
 });
 

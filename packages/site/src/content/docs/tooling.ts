@@ -173,6 +173,10 @@ it('counts clicks', () => {
     p(
       'In a widget project, `npm run build` also writes the embeddable script to `dist/widget/price-widget.js`, and `npm run build:widget` writes only that script.',
     ),
+    h2('Documentation for agents'),
+    p(
+      'A coding agent can read these guides as Markdown. [llms.txt](https://ecmact.dev/llms.txt) is the index, with one line and a link for each guide, and [llms-full.txt](https://ecmact.dev/llms-full.txt) holds the guides, the examples and the type declarations in one file.',
+    ),
     h2('Next step'),
     p(
       'Build the widget script and see what the widget template adds: [Embedding as a widget](/docs/widgets#building-the-script). Fill the starter with state and data: [State management](/docs/state) and [Data fetching](/docs/data).',

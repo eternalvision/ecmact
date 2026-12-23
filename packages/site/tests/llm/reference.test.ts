@@ -9,7 +9,11 @@ import { overBudget } from '@site/llm/manifest';
 import { exportedNames, references } from '@site/llm/types';
 import {
   describeText,
+  importWorker,
+  listSiteReference,
   readPackList,
+  readRepository,
+  readSite,
   readDeclarations,
   readReference,
   referenceInput,
@@ -225,5 +229,84 @@ describe('the reference in llm/', () => {
     const files = allFiles(referenceInput(), readDeclarations(), describeText);
     writeReference(files);
     expect(overBudget(sizes(files))).toEqual([]);
+  });
+});
+
+describe.runIf(mode === 'full')('the reference in the built site', () => {
+  const index = readSite('index.html');
+  if (!index && process.env.ECMACT_LLM_SITE !== 'required') {
+    it.skip('is not checked: packages/site/dist is missing, run `npm run build:all`', () => {});
+    return;
+  }
+  const base = process.env.SITE_BASE ?? '/';
+
+  it('is read from a build under the base of this run', () => {
+    expect(index?.toString(), 'Run: npm run build:all').toContain(`src="${base}assets/`);
+  });
+
+  it('serves every file of llm/ byte for byte, the two indexes at the root too', () => {
+    const names = [...readReference().keys()];
+    expect(listSiteReference().sort()).toEqual([...names].sort());
+    const served = [...names.map((name) => `llm/${name}`), 'llms.txt', 'llms-full.txt'];
+    const changed = served.filter((path) => {
+      const source = path.startsWith('llm/') ? path : `llm/${path}`;
+      return !readSite(path)?.equals(readRepository(source));
+    });
+    expect(changed).toEqual([]);
+  });
+
+  it('resolves every link of llms.txt', () => {
+    const links = [
+      ...readReference()
+        .get('llms.txt')!
+        .matchAll(/\]\(https:\/\/ecmact\.dev\/([^)#]+)/g),
+    ];
+    expect(links.length).toBeGreaterThan(0);
+    expect(links.map((link) => link[1]!).filter((path) => !readSite(path))).toEqual([]);
+  });
+});
+
+describe('the docs Worker', () => {
+  /** The script of the Worker, as far as a test calls it. */
+  interface Worker {
+    fetch: (request: Request, env: { ASSETS: { fetch: () => Response } }) => Promise<Response>;
+  }
+
+  const answer = async (asset: Response) => {
+    const worker = (await importWorker('docs')) as Worker;
+    const request = new Request('https://ecmact.dev/llm/x.md');
+    return worker.fetch(request, { ASSETS: { fetch: () => asset } });
+  };
+
+  it('passes a file of the reference on', async () => {
+    const asset = new Response('# Signals', { headers: { 'content-type': 'text/markdown' } });
+    expect(await answer(asset)).toBe(asset);
+  });
+
+  it('passes on an answer without a content type, such as a 304', async () => {
+    const asset = new Response(null, { status: 304 });
+    expect(await answer(asset)).toBe(asset);
+  });
+
+  it('answers 404 where the assets fall back to the page of the app', async () => {
+    const page = new Response('<!doctype html>', {
+      headers: { 'content-type': 'text/html; charset=utf-8' },
+    });
+    const response = await answer(page);
+    expect(response.status).toBe(404);
+    expect(response.headers.get('content-type')).toBe('text/plain; charset=utf-8');
+  });
+
+  it('runs before the assets for the reference only', () => {
+    const config = readRepository('workers/docs/wrangler.jsonc').toString();
+    expect(config).toContain('"main": "./index.js"');
+    expect(config).toContain('"binding": "ASSETS"');
+    expect(config).toContain('"run_worker_first": ["/llm/*"]');
+  });
+
+  it('has its build checked in CI, where a missing site fails the run', () => {
+    expect(readRepository('.github/workflows/ci.yml').toString()).toContain(
+      'ECMACT_LLM_SITE: required',
+    );
   });
 });
