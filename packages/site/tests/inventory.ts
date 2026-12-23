@@ -28,12 +28,12 @@ export const inventory = {
   } as Record<string, string>,
   /** The four host pages, under the base path, as files of `public`. */
   hosts: ['/hosts/cafe.html', '/hosts/terminal.html', '/hosts/zine.html', '/hosts/kids.html'],
-  /** The addresses that the Pages workflow assembles, under the base path, and the step that writes each. */
+  /** The addresses of the starters, each with the Worker (`workers/<name>`) that serves it (D225). */
   deployed: {
-    '/starter/': 'site/starter',
-    '/widget/': 'site/widget',
-    '/widget/embed.html': 'embed.html',
-    '/widget/price-widget.js': 'site/widget/price-widget.js',
+    'https://starter.ecmact.dev/': 'starter',
+    'https://widget.ecmact.dev/': 'widget',
+    'https://widget.ecmact.dev/embed.html': 'widget',
+    'https://widget.ecmact.dev/price-widget.js': 'widget',
   } as Record<string, string>,
   /** The anchors of the README before its rewrite: every one still lands on a heading or a compatibility anchor. */
   readmeAnchors: [

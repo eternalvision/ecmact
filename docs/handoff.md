@@ -18,7 +18,7 @@ Carry over:
 
 - Nothing stands under a card (D186). The grip corner, the top right 44 by 44 px of a card, stays free in every widget (plan, section 2).
 - D192 to D204: a widget keeps its default words in `wordDefaults` and passes `wordAttributes` of it; sample data lives in a `sampleData` literal (the scan skips it); a widget that may not import `net.ts` takes `sharedWords` from `hostData.ts`.
-- PL6: US6.2 declares the faces of the deck pages in `site.css` with `url('../embed/fonts/<file>')`.
+- PL6: US6.2 declares the faces of the deck pages in `site.css` with `url('../embed/fonts/<file>')`. D225 (#285): that address no longer exists on `ecmact.dev`; name `https://embed.ecmact.dev/fonts/<file>` instead.
 - The fixture photograph has no confirmed licence (owner, before US4.1). The owner confirms first captures by eye (V07).
 - `/widgets` of today asks four font addresses twice; the new set must not. `legacyBackdrop` and `legacyNativeControls` in `tests/widgetGuards.ts` leave in US6.2.
 - #285 may move the site to `ecmact.dev`: read it before US6.1, US6.2, US7.1, US8.2 (PL34).

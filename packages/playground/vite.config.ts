@@ -62,7 +62,7 @@ const playgroundAssets = (): Plugin => {
               types: `/${folder}/types.json`,
               version: rootPackage.version,
               commit: commit(),
-              docs: process.env.PLAY_DOCS ?? 'https://eternalvision.github.io/ecmact/',
+              docs: process.env.PLAY_DOCS ?? 'https://ecmact.dev/',
             }),
     },
     generateBundle: {

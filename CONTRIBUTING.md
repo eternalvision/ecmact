@@ -4,7 +4,7 @@ ECMact focuses on reactive interfaces and embeddable widgets built with native W
 
 ## Before you start
 
-- Read the [documentation](https://eternalvision.github.io/ecmact/docs) and the [limitations](https://eternalvision.github.io/ecmact/docs/limitations).
+- Read the [documentation](https://ecmact.dev/docs) and the [limitations](https://ecmact.dev/docs/limitations).
 - Search [existing issues](https://github.com/eternalvision/ecmact/issues) before opening a new one.
 - For a new API or a breaking change, open a feature request describing the use case and alternatives before implementing it.
 - Report potential vulnerabilities privately using the [security policy](SECURITY.md).
@@ -58,12 +58,13 @@ Before submitting a change, run the applicable checks (the scripts are listed be
 
 The repository is an npm workspace. The library is the root package; tools live under `packages/`:
 
-| Path                      | Package             | What it is                                                                                                                             |
-| ------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `.` (`src/`, `tests/`)    | `ecmact`            | The library                                                                                                                            |
-| `packages/create-ecmact/` | `create-ecmact`     | The `npm create ecmact` scaffolder and its template                                                                                    |
-| `packages/site/`          | `ecmact-site`       | The public website: documentation and live demos in English and Russian, written with ECMact itself. Private, deployed to GitHub Pages |
-| `packages/playground/`    | `ecmact-playground` | The playground at `play.ecmact.dev`: an editor with the types of the library and a sandboxed preview. Private                          |
+| Path                      | Package             | What it is                                                                                                                                                                                                                             |
+| ------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.` (`src/`, `tests/`)    | `ecmact`            | The library                                                                                                                                                                                                                            |
+| `packages/create-ecmact/` | `create-ecmact`     | The `npm create ecmact` scaffolder and its template                                                                                                                                                                                    |
+| `packages/site/`          | `ecmact-site`       | The public website: documentation and live demos in English and Russian, written with ECMact itself. Private, deployed to Cloudflare Workers (`ecmact.dev`)                                                                            |
+| `workers/`                | (not packages)      | One folder per Cloudflare Worker (`docs`, `starter`, `widget`, `embed`, `hosts`): `wrangler.jsonc`, `_headers`, and the ignored `dist` that `node scripts/build-worker.mjs <name>` writes. The deploy runs in Workers Builds, not here |
+| `packages/playground/`    | `ecmact-playground` | The playground at `play.ecmact.dev`: an editor with the types of the library and a sandboxed preview. Private                                                                                                                          |
 
 Every package follows the same rules: aliases, tests that mirror `src/`, 100% coverage.
 

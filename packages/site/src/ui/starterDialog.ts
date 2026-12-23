@@ -1,7 +1,7 @@
 import { tags, type Router } from 'ecmact';
 import { text } from '@site/content/messages';
 import { currentLocale, type Locale } from '@site/lib/i18n';
-import { starterRoute, withBase } from '@site/lib/paths';
+import { isOtherOrigin, partAddress, starterRoute } from '@site/lib/paths';
 import { svg } from '@site/ui/logo';
 
 const { a, button, div, h2, h3, iframe, p, span } = tags;
@@ -12,12 +12,12 @@ const icons = {
 };
 
 /**
- * Gives the address of the live starter on this site: the build deploys it under the base path, and the dev server
- * answers it with the template of the repository.
+ * Gives the address of the live starter: the build of the site is given the address of the Worker that serves it,
+ * and the dev server answers the path under its base with the template of the repository.
  *
  * @returns The address.
  */
-export const starterAddress = () => withBase('/starter/');
+export const starterAddress = () => partAddress(import.meta.env.VITE_STARTER_URL, '/starter/');
 
 /**
  * Draws one icon of the dialog.
@@ -95,11 +95,13 @@ export const starterFrame = (
   };
 
   /**
-   * Tells whether the page in the frame can be read: a page of this site can, an error page cannot.
+   * Tells whether the page in the frame can be read: a page of this site can, an error page cannot. The starter of
+   * a production build has its own origin, which the page cannot read, so the answer of the frame is taken as it is.
    *
    * @returns `true` when it can.
    */
   const readable = () => {
+    if (isOtherOrigin(starterAddress())) return true;
     try {
       return frame.contentDocument !== null;
     } catch {
@@ -111,7 +113,7 @@ export const starterFrame = (
     clearTimeout(timer);
     if (!readable()) return fail();
     host.dataset.state = 'loaded';
-    if (!onEscape) return;
+    if (!onEscape || isOtherOrigin(starterAddress())) return;
     frame.contentWindow?.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') onEscape();
     });

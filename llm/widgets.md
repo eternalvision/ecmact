@@ -4,7 +4,7 @@
 
 `defineWidget` registers a custom element that renders ECMact elements. The page that embeds it needs no framework and no build step: a script tag and the element are enough.
 
-The [widget demo](https://eternalvision.github.io/ecmact/widget/) runs `<price-widget>`. A [page with its own fonts and colors](https://eternalvision.github.io/ecmact/widget/embed.html) loads the built script with one tag and keeps them. In the [Seed packet](https://ecmact.dev/examples#seedpacket) example, the controls beside one widget change its attributes, and the page listens to its event.
+The [widget demo](https://widget.ecmact.dev/) runs `<price-widget>`. A [page with its own fonts and colors](https://widget.ecmact.dev/embed.html) loads the built script with one tag and keeps them. In the [Seed packet](https://ecmact.dev/examples#seedpacket) example, the controls beside one widget change its attributes, and the page listens to its event.
 
 Put this complete file in `src/widget.ts`. It defines `<price-widget>` with three attributes, a stylesheet for its shadow root and an `add` event:
 

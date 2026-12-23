@@ -622,7 +622,7 @@ describe('stylesheet themes', () => {
 });
 
 const fontsDir = resolve(siteDir, 'public/fonts');
-const own = 'https://eternalvision.github.io';
+const own = 'https://ecmact.dev';
 const pageHtml = readFileSync(resolve(siteDir, 'index.html')).toString();
 const cssText = readFileSync(resolve(siteDir, 'src/styles/site.css')).toString();
 const sheetText = cssText.replace(/\/\*[\s\S]*?\*\//g, '');

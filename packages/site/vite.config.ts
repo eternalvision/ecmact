@@ -12,9 +12,10 @@ const widgetFonts = fileURLToPath(new URL('./widget-public/fonts/', import.meta.
  * site: every production build also builds it, so a plain `vite build` cannot ship a site without it, and the dev
  * server answers that address with a script that loads the widgets from source, so the gallery works while developing.
  * The dev server also answers the font addresses `.../embed/fonts/<file>` from `widget-public/fonts/` (PL6): the
- * stylesheet of the site names a face with a url relative to the built stylesheet, `../embed/fonts/<file>`, which a
- * build leaves as written and which then reaches `<base>embed/fonts/` beside the script, and which the dev server
- * resolves against the page, so it answers any path that ends in `embed/fonts/<file>`.
+ * stylesheet of the site names a face with a url relative to the built stylesheet, `../embed/fonts/<file>`, which the
+ * dev server resolves against the page, so it answers any path that ends in `embed/fonts/<file>`. A build leaves the
+ * url as written, and the docs Worker has no `embed/fonts/` (D225): a face of a deployed page names the address of
+ * the embed Worker.
  *
  * @returns The plugin.
  */
@@ -57,7 +58,7 @@ const template = fileURLToPath(new URL('../create-ecmact/template/base/', import
 /**
  * Answers the address of the live starter, `<base>starter/`, with the scaffold template of the repository, so the
  * starter dialog and `/starter-preview` show the real first screen while developing. In production the starter is
- * built by `pages.yml` and deployed under that address, so the plugin applies to `serve` only and a build gains
+ * built by `scripts/build-worker.mjs` and served by the starter Worker, whose address the build of the site is given, so the plugin applies to `serve` only and a build gains
  * nothing from it (`vite preview` serves a build, so it does not answer the address either). The entry and the icon of the template are read from the file system, because `/src/main.ts` of
  * the site is another file.
  *
@@ -87,7 +88,7 @@ const starterPreview = (): Plugin => ({
 
 export default defineConfig({
   plugins: [widgetsBundle(), starterPreview()],
-  base: process.env.SITE_BASE ?? '/ecmact/',
+  base: process.env.SITE_BASE ?? '/',
   resolve: {
     tsconfigPaths: true,
     alias: [{ find: /^ecmact$/, replacement: library }],

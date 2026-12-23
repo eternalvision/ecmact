@@ -100,4 +100,68 @@ describe('fitFrame', () => {
     expect(frame.style.height).toBe('');
     expect(log.created).toBe(0);
   });
+
+  describe('for a page of another origin, which tells its height', () => {
+    const origin = 'https://hosts.example';
+
+    /**
+     * Makes a frame at another origin, whose window is a given object, and sends a message to the page.
+     *
+     * @param data - The data of the message.
+     * @param sender - What `source` says: the window of the frame, another window or nothing.
+     * @param from - The origin of the message.
+     * @returns The frame.
+     */
+    const tell = (data: unknown, sender: 'frame' | 'other' | 'none' = 'frame', from = origin) => {
+      const frame = frameWith(null, 2);
+      const win = {};
+      frame.src = `${origin}/cafe.html`;
+      Object.defineProperty(frame, 'contentWindow', { get: () => win });
+      fitFrame(frame);
+      const source = sender === 'frame' ? win : sender === 'other' ? {} : null;
+      window.dispatchEvent(
+        new MessageEvent('message', { data, origin: from, source: source as MessageEventSource }),
+      );
+      return frame;
+    };
+
+    it('lets go of its listener once the frame has loaded and been removed', () => {
+      const frame = frameWith(null, 2);
+      const win = {};
+      frame.src = `${origin}/cafe.html`;
+      Object.defineProperty(frame, 'contentWindow', { get: () => win });
+      fitFrame(frame);
+      frame.dispatchEvent(new Event('load'));
+      const send = () =>
+        window.dispatchEvent(
+          new MessageEvent('message', {
+            data: { ecmactHostHeight: 300 },
+            origin,
+            source: win as MessageEventSource,
+          }),
+        );
+      Object.defineProperty(frame, 'isConnected', { get: () => false, configurable: true });
+      send();
+      expect(frame.style.height).toBe('');
+      Object.defineProperty(frame, 'isConnected', { get: () => true, configurable: true });
+      send();
+      expect(frame.style.height).toBe('');
+    });
+
+    it('takes the height it tells, plus the border', () => {
+      expect(tell({ ecmactHostHeight: 640 }).style.height).toBe('642px');
+    });
+
+    it.each([
+      ['a message from another window', { ecmactHostHeight: 640 }, 'other', origin],
+      ['a message with no source', { ecmactHostHeight: 640 }, 'none', origin],
+      ['a message from another origin', { ecmactHostHeight: 640 }, 'frame', 'https://evil.example'],
+      ['a height that is not a number', { ecmactHostHeight: '640' }, 'frame', origin],
+      ['a height that is not finite', { ecmactHostHeight: Infinity }, 'frame', origin],
+      ['a message with other data', { other: 1 }, 'frame', origin],
+      ['a message with no data', null, 'frame', origin],
+    ] as const)('ignores %s', (_name, data, sender, from) => {
+      expect(tell(data, sender, from).style.height).toBe('');
+    });
+  });
 });

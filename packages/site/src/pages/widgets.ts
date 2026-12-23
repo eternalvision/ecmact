@@ -4,7 +4,7 @@ import { hosts, widgets } from '@site/content/widgets';
 import { parseInline } from '@site/lib/inline';
 import { fitFrame } from '@site/lib/frame';
 import { scrollToHash } from '@site/lib/links';
-import { withBase } from '@site/lib/paths';
+import { hostsBase } from '@site/lib/paths';
 import { renderTable } from '@site/ui/blocks';
 import { CodeBlock } from '@site/ui/codeBlock';
 
@@ -117,7 +117,7 @@ export const widgetsPage = () => {
     ),
     hosts.map((host) => {
       const copy = m.hosts[host.id];
-      const address = withBase(`/hosts/${host.id}.html`);
+      const address = `${hostsBase()}${host.id}.html`;
       return section(
         { class: 'host' },
         header(

@@ -4,7 +4,7 @@ import { defineConfig } from 'vite';
 const library = fileURLToPath(new URL('../../src/index.ts', import.meta.url));
 
 export default defineConfig({
-  base: process.env.SITE_BASE ?? '/ecmact/',
+  base: process.env.SITE_BASE ?? '/',
   // The fonts of the looks (D108) are committed in `widget-public/fonts` and copied beside the bundle, to `embed/fonts`.
   publicDir: 'widget-public',
   resolve: {

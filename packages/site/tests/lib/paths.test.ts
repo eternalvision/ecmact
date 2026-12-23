@@ -1,5 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { basePath, starterRoute, trimSlashes, withBase } from '@site/lib/paths';
+import {
+  basePath,
+  hostsBase,
+  isOtherOrigin,
+  partAddress,
+  starterRoute,
+  trimSlashes,
+  withBase,
+} from '@site/lib/paths';
 
 beforeEach(() => {
   vi.stubEnv('BASE_URL', '/ecmact/');
@@ -22,6 +30,28 @@ describe('paths', () => {
 
   it('puts the base in front of a path', () => {
     expect(withBase('/docs/routing')).toBe('/ecmact/docs/routing');
+  });
+});
+
+describe('partAddress', () => {
+  it('is the address the build was given, or the path under the base', () => {
+    expect(partAddress('https://hosts.example/', '/hosts/')).toBe('https://hosts.example/');
+    expect(partAddress(undefined, '/hosts/')).toBe('/ecmact/hosts/');
+    expect(partAddress('', '/hosts/')).toBe('/ecmact/hosts/');
+  });
+
+  it('gives the host pages their base', () => {
+    expect(hostsBase()).toBe('/ecmact/hosts/');
+    vi.stubEnv('VITE_HOSTS_URL', 'https://hosts.example/');
+    expect(hostsBase()).toBe('https://hosts.example/');
+  });
+});
+
+describe('isOtherOrigin', () => {
+  it('tells an address of another origin from a path and from an address of this origin', () => {
+    expect(isOtherOrigin('/starter/')).toBe(false);
+    expect(isOtherOrigin(`${window.location.origin}/starter/`)).toBe(false);
+    expect(isOtherOrigin('https://starter.example/')).toBe(true);
   });
 });
 

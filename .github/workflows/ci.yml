@@ -123,6 +123,32 @@ jobs:
           echo "template: ${{ needs.template.result }}"
           test "${{ needs.template.result }}" = success
 
+  # Builds the output of every Cloudflare Worker (D225) and checks its `wrangler.jsonc` with a dry run, so a broken
+  # assembly or config fails here and not in Workers Builds after the merge. Nothing is deployed and no token is used.
+  worker:
+    needs: changes
+    name: worker (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [docs, starter, widget, embed, hosts]
+    steps:
+      - uses: actions/checkout@v7
+        if: needs.changes.outputs.code == 'true'
+      - uses: actions/setup-node@v7
+        if: needs.changes.outputs.code == 'true'
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+        if: needs.changes.outputs.code == 'true'
+      - run: node scripts/build-worker.mjs ${{ matrix.name }}
+        if: needs.changes.outputs.code == 'true'
+      - run: npx --yes wrangler@4 deploy --dry-run -c workers/${{ matrix.name }}/wrangler.jsonc
+        if: needs.changes.outputs.code == 'true'
+
   browsers:
     needs: changes
     uses: ./.github/workflows/browsers.yml
