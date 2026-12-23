@@ -1,0 +1,66 @@
+[
+  {
+    "engine": "webkit",
+    "mode": "gl",
+    "theme": "dark",
+    "width": 1280,
+    "has": true,
+    "samples": 3064,
+    "worst": {
+      "ratio": 4.85,
+      "text": ":",
+      "cls": "tok-punctuation",
+      "color": "rgb(155, 143, 128)",
+      "phase": 0,
+      "y": 0
+    }
+  },
+  {
+    "engine": "webkit",
+    "mode": "gl",
+    "theme": "dark",
+    "width": 360,
+    "has": true,
+    "samples": 984,
+    "worst": {
+      "ratio": 5.2,
+      "text": "History API routing with",
+      "cls": "lead",
+      "color": "rgb(168, 156, 140)",
+      "phase": 5,
+      "y": 0
+    }
+  },
+  {
+    "engine": "webkit",
+    "mode": "gl",
+    "theme": "light",
+    "width": 1280,
+    "has": true,
+    "samples": 3064,
+    "worst": {
+      "ratio": 4.85,
+      "text": ":",
+      "cls": "tok-punctuation",
+      "color": "rgb(155, 143, 128)",
+      "phase": 0,
+      "y": 0
+    }
+  },
+  {
+    "engine": "webkit",
+    "mode": "gl",
+    "theme": "light",
+    "width": 360,
+    "has": true,
+    "samples": 984,
+    "worst": {
+      "ratio": 5.36,
+      "text": "History API routing with",
+      "cls": "lead",
+      "color": "rgb(98, 88, 76)",
+      "phase": 6,
+      "y": 0
+    }
+  }
+]
