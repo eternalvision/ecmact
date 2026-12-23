@@ -87,7 +87,7 @@ const appCss = `
   }
 `;
 
-const site = 'https://eternalvision.github.io/ecmact';
+const site = 'https://ecmact.dev';
 const links = [
   { label: 'Documentation', href: `${site}/docs` },
   { label: 'Examples', href: `${site}/examples` },

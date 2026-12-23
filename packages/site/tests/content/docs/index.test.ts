@@ -159,7 +159,7 @@ describe('the checked package manager versions', () => {
 describe('the README', () => {
   const readme = readFileSync(resolve(import.meta.dirname, '../../../../../README.md'), 'utf8');
   const prose = readme.replace(/^```[\s\S]*?^```/gm, '');
-  const base = 'https://eternalvision.github.io/ecmact';
+  const base = 'https://ecmact.dev';
 
   /** The anchors GitHub makes from the headings, and the ones that `<a id>` adds. */
   const anchors = new Set([

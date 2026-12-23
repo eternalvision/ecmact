@@ -45,7 +45,7 @@ npm create ecmact@latest . -- --yes
 | `-f, --force` | Permission to write into a directory that is not empty. Without it the scaffolder stops. |
 | `-h, --help` | The usage text, printed instead of creating a project. |
 
-Both starters run in the browser: [app](https://eternalvision.github.io/ecmact/starter/) and [widget](https://eternalvision.github.io/ecmact/widget/).
+Both starters run in the browser: [app](https://starter.ecmact.dev/) and [widget](https://widget.ecmact.dev/).
 
 <a id="what-the-generated-project-has"></a>
 ## What the generated project has

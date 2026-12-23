@@ -43,6 +43,11 @@ describe('starterAddress', () => {
   it('is the live starter under the base path (L07)', () => {
     expect(starterAddress()).toBe('/ecmact/starter/');
   });
+
+  it('is the address of its Worker when the build was given one', () => {
+    vi.stubEnv('VITE_STARTER_URL', 'https://starter.example/');
+    expect(starterAddress()).toBe('https://starter.example/');
+  });
 });
 
 describe('StarterLink (L01)', () => {
@@ -189,6 +194,22 @@ describe('openStarter, the frame (L04)', () => {
     Object.defineProperty(frame()!, 'contentWindow', { value: null, configurable: true });
     frame()!.dispatchEvent(new Event('load'));
     expect(dialog()!.dataset.state).toBe('loaded');
+  });
+
+  it('takes the answer of a starter of another origin as it is, since its page cannot be read', () => {
+    vi.stubEnv('VITE_STARTER_URL', 'https://starter.example/');
+    const opener = document.body.appendChild(document.createElement('button'));
+    vi.spyOn(opener, 'getClientRects').mockReturnValue([{}] as unknown as DOMRectList);
+    openStarter(opener);
+    const listen = vi.fn();
+    Object.defineProperty(frame()!, 'contentDocument', { value: null, configurable: true });
+    Object.defineProperty(frame()!, 'contentWindow', {
+      value: { addEventListener: listen },
+      configurable: true,
+    });
+    frame()!.dispatchEvent(new Event('load'));
+    expect(dialog()!.dataset.state).toBe('loaded');
+    expect(listen).not.toHaveBeenCalled();
   });
 
   it('is requested once across a change of language, which writes the texts again and keeps the frame', async () => {

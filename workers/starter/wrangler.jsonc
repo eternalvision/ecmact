@@ -1,0 +1,10 @@
+{
+  "name": "ecmact-starter",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+  },
+  "routes": [{ "pattern": "starter.ecmact.dev", "custom_domain": true }],
+}

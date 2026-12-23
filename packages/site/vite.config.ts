@@ -57,7 +57,7 @@ const template = fileURLToPath(new URL('../create-ecmact/template/base/', import
 /**
  * Answers the address of the live starter, `<base>starter/`, with the scaffold template of the repository, so the
  * starter dialog and `/starter-preview` show the real first screen while developing. In production the starter is
- * built by `pages.yml` and deployed under that address, so the plugin applies to `serve` only and a build gains
+ * built by `scripts/build-worker.mjs` and served by the starter Worker, whose address the build of the site is given, so the plugin applies to `serve` only and a build gains
  * nothing from it (`vite preview` serves a build, so it does not answer the address either). The entry and the icon of the template are read from the file system, because `/src/main.ts` of
  * the site is another file.
  *
@@ -87,7 +87,7 @@ const starterPreview = (): Plugin => ({
 
 export default defineConfig({
   plugins: [widgetsBundle(), starterPreview()],
-  base: process.env.SITE_BASE ?? '/ecmact/',
+  base: process.env.SITE_BASE ?? '/',
   resolve: {
     tsconfigPaths: true,
     alias: [{ find: /^ecmact$/, replacement: library }],
