@@ -4,8 +4,12 @@ import { castNoise, castVertex, parseColour, readPaused, motionKey } from '@site
 /** The red, green and blue of a colour, each from 0 to 1. */
 type Rgb = [number, number, number];
 
-/** The contrast the text of the docs keeps over the band, with a margin over the 4.5:1 that is asked for (D221). */
-export const docsContrast = 4.6;
+/**
+ * The contrast the text of the docs keeps over the band, with a margin over the 4.5:1 that is asked for. The grain of
+ * the back lies over the band after this floor and lifts it by about 0.4 of contrast at the dimmest link, so the floor
+ * of the band is higher than 4.5 by that (D221, D224).
+ */
+export const docsContrast = 5.1;
 
 /** The seconds the band takes to rise from the bottom of the window to the very top and out of it (D221). */
 export const docsRise = 190;
@@ -88,7 +92,6 @@ void main() {
   float alpha = max(body, vein * 0.45);
 
   vec3 comp = min(col, vec3(alpha)) + (1.0 - alpha) * uPage;
-  comp += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.02;
 
   vec3 page = toLin(uPage);
   vec3 lin = toLin(clamp(comp, 0.0, 1.0));
@@ -324,6 +327,16 @@ export const startDocsCast = (root: HTMLElement, isPaused: () => boolean = readP
   };
 
   /**
+   * Draws the first frame of a canvas and only then shows it: a canvas shown before its first frame is empty (black,
+   * as its context has no alpha), which is the flash at a page change.
+   */
+  const reveal = () => {
+    draw(still() ? docsStill : clock);
+    dirty = false;
+    root.classList.add('has-gl');
+  };
+
+  /**
    * Draws one frame; it is asked for only while the page is in the window and the tab is shown. In the still state it
    * is the one still frame; otherwise the time moves on and the next frame is asked for.
    *
@@ -361,8 +374,8 @@ export const startDocsCast = (root: HTMLElement, isPaused: () => boolean = readP
   const onRestored = () => {
     if (!build()) return;
     lost = false;
-    root.classList.add('has-gl');
     place();
+    reveal();
     sync();
   };
 
@@ -414,7 +427,6 @@ export const startDocsCast = (root: HTMLElement, isPaused: () => boolean = readP
   const seen = new IntersectionObserver(onSeen);
   const resized = new ResizeObserver(size);
   const themed = new MutationObserver(onTheme);
-  root.classList.add('has-gl');
   canvas.addEventListener('webglcontextlost', onLost);
   canvas.addEventListener('webglcontextrestored', onRestored);
   document.addEventListener('visibilitychange', sync);
@@ -425,6 +437,7 @@ export const startDocsCast = (root: HTMLElement, isPaused: () => boolean = readP
   seen.observe(root);
   resized.observe(back);
   size();
+  reveal();
 
   return {
     refresh,

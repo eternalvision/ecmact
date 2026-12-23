@@ -174,6 +174,11 @@ describe('the docs shader (AC-01)', () => {
     }
   });
 
+  it('has no grain of its own: the grain is a layer of the page at the resolution of the screen (D223)', () => {
+    expect(docsFragment).not.toContain('fract(sin(');
+    expect(docsFragment).not.toContain('gl_FragCoord.xy, vec2(12.9898');
+  });
+
   it('has no pointer: no mouse, no hover, no velocity', () => {
     for (const word of ['uMouse', 'uHover', 'uVel']) expect(docsFragment).not.toContain(word);
   });
@@ -304,6 +309,41 @@ describe('startDocsCast (AC-01, AC-03, AC-04)', () => {
     expect(logged.every((spy) => spy.mock.calls.length === 0)).toBe(true);
   });
 
+  it('draws the first frame before it shows the canvas, so that a page change shows no empty canvas (D223)', () => {
+    const order: string[] = [];
+    fake.gl.drawArrays.mockImplementation(() => order.push('draw'));
+    const add = page.classList.add.bind(page.classList);
+    vi.spyOn(page.classList, 'add').mockImplementation((...names: string[]) => {
+      order.push(`add ${names.join()}`);
+      add(...names);
+    });
+    start();
+    expect(order).toEqual(['draw', 'add has-gl']);
+    expect(uniformCalls(fake.gl, 'uniform1f', 'uTime')).toHaveLength(1);
+    expect(uniformCalls(fake.gl, 'uniform2f', 'uRes')[0]).toEqual([500, 400]);
+  });
+
+  it('draws the still frame first where the motion is paused, and draws nothing twice for it', () => {
+    paused = true;
+    start();
+    expect(uniformCalls(fake.gl, 'uniform1f', 'uTime')).toEqual([[docsStill]]);
+    see(true);
+    expect(frames.size).toBe(0);
+    expect(draws()).toBe(1);
+  });
+
+  it('draws a frame again before it shows the canvas after the context is restored', () => {
+    start();
+    canvas.dispatchEvent(new Event('webglcontextlost', { cancelable: true }));
+    const order: string[] = [];
+    fake.gl.drawArrays.mockImplementation(() => order.push('draw'));
+    vi.spyOn(page.classList, 'add').mockImplementation((...names: string[]) => {
+      order.push(`add ${names.join()}`);
+    });
+    canvas.dispatchEvent(new Event('webglcontextrestored'));
+    expect(order).toEqual(['draw', 'add has-gl']);
+  });
+
   it('asks the one context of the page, and no pointer event is listened to', () => {
     const add = vi.spyOn(page, 'addEventListener');
     start();
@@ -332,9 +372,9 @@ describe('startDocsCast (AC-01, AC-03, AC-04)', () => {
     expect(frames.size).toBe(1);
     flush(1000);
     flush(1016);
-    expect(draws()).toBe(2);
+    expect(draws()).toBe(3);
     const times = uniformCalls(fake.gl, 'uniform1f', 'uTime').map(([time]) => time as number);
-    expect(times[1]! - times[0]!).toBeCloseTo(0.016);
+    expect(times[2]! - times[1]!).toBeCloseTo(0.016);
     expect(frames.size).toBe(1);
   });
 
@@ -362,7 +402,7 @@ describe('startDocsCast (AC-01, AC-03, AC-04)', () => {
     flush(1000);
     flush(9000);
     const times = uniformCalls(fake.gl, 'uniform1f', 'uTime').map(([time]) => time as number);
-    expect(times[1]! - times[0]!).toBeCloseTo(0.05);
+    expect(times[2]! - times[1]!).toBeCloseTo(0.05);
   });
 
   it('asks for no frame while the tab is hidden or the page is out of the window, and goes on when it is back (AC-03)', () => {
@@ -376,7 +416,7 @@ describe('startDocsCast (AC-01, AC-03, AC-04)', () => {
     see(false);
     expect(frames.size).toBe(0);
     flush();
-    expect(draws()).toBe(0);
+    expect(draws()).toBe(1);
     see(false);
     expect(frames.size).toBe(0);
   });
@@ -385,7 +425,7 @@ describe('startDocsCast (AC-01, AC-03, AC-04)', () => {
     reduced.matches = true;
     start();
     see(true);
-    expect(flush()).toBe(1);
+    expect(flush()).toBe(0);
     expect(draws()).toBe(1);
     expect(uniformCalls(fake.gl, 'uniform1f', 'uTime')).toEqual([[docsStill]]);
     expect(frames.size).toBe(0);
