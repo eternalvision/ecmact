@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 /*
- * Builds what one Cloudflare Worker serves (D223). Run from the repository root:
+ * Builds what one Cloudflare Worker serves (D225). Run from the repository root:
  *
  *   node scripts/build-worker.mjs <docs|starter|widget|embed|hosts|all>
  *

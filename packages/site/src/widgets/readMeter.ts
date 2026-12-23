@@ -5,18 +5,39 @@ import { organicCss, useOrganic } from '@site/widgets/organic';
 import { reading } from '@site/widgets/reading';
 import { say, wordAttributes } from '@site/widgets/words';
 
-const { div, p, span } = tags;
+const { div, p } = tags;
 
 /** The default words of the widget, by the name of the attribute (S08, PL8). Each is the default of its row. */
 const wordDefaults = {
   'top-label': 'read-meter',
   'left-text': '{n} min left',
-  'total-text': 'of {n} min in all',
+  'total-text': 'of {a} {n} min read',
   'done-text': 'read to the end',
 };
 
 /** The outline of the ring: an uneven loop, drawn as a path so that its length is 100 units for the dash. */
 const loop = 'M60 8C92 6 114 30 112 60S90 114 60 112 6 92 8 60 28 10 60 8Z';
+
+/**
+ * Chooses "a" or "an" for a whole number, by how it is said in English: "an" before a number whose spoken form starts
+ * with a vowel sound, that is "eight", "eleven" or "eighteen" (8, 11, 18, 80 to 89, 800 to 899, and the same followed
+ * by "thousand", "million" and so on: 8,000, 11,000, 18,000, 80,000), and "a" before every other number.
+ *
+ * @param value - The number.
+ * @returns The article.
+ */
+export const articleFor = (value: number) => {
+  const digits = String(Math.trunc(Math.abs(value)));
+  // the first group of up to three digits is what is said first, before "thousand", "million" and so on.
+  const first = Number(digits.slice(0, digits.length % 3 || 3));
+  return first === 8 ||
+    first === 11 ||
+    first === 18 ||
+    (first >= 80 && first < 90) ||
+    (first >= 800 && first < 900)
+    ? 'an'
+    : 'a';
+};
 
 /**
  * Finds the element that the meter follows: the one `target` selects, or, with no `target`, the first `article`, else
@@ -36,12 +57,15 @@ export const readTarget = (selector: string) => {
 };
 
 const css = `
-  .ring { position: relative; flex: 0 1 120px; min-height: 0; aspect-ratio: 1; align-self: flex-start; max-width: 100%; }
+  .card { box-shadow: var(--w-shadow, 0 34px 60px -24px #3a2a1a66, 0 10px 20px -10px #0000002e); }
+  .body { display: contents; }
+  .ring { flex: 0 1 150px; min-height: 0; aspect-ratio: 1; align-self: center; max-width: 100%; }
   .ring svg { display: block; width: 100%; height: 100%; }
-  .ring .track { fill: none; stroke: color-mix(in srgb, currentColor 22%, transparent); stroke-width: 10; }
+  .ring .track { fill: none; stroke: var(--w-track, #c3cfb2); stroke-width: 10; }
   .ring .done { fill: none; stroke: var(--w-accent, #2f4a2a); stroke-width: 10; stroke-linecap: round; }
-  .pct { position: absolute; inset: 0; display: grid; place-items: center; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .left { margin: 12px 0 0; font-family: var(--w-display, inherit); font-size: 26px; font-weight: 600; line-height: 1.1; }
+  .pct { fill: currentColor; font-size: 24px; font-weight: 600; text-anchor: middle; }
+  .group { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+  .left { margin: 0; font-family: var(--w-display, inherit); font-size: 30px; font-weight: 600; line-height: 1; }
   .total { margin: 4px 0 0; font-size: 15px; font-style: italic; }
   .c-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
 `;
@@ -55,7 +79,8 @@ const css = `
  * Attributes: `target` (a selector; empty takes the first `article`, else `main`), `wpm` (words a minute, default
  * 200) and the words of the table of defaults (`top-label`, `left-text`, `total-text`, `done-text`).
  * Event: `done`, with no detail.
- * Custom properties: `--w-bg`, `--w-fg`, `--w-accent`, `--w-font`, `--w-display`, `--w-radius`, `--w-shadow`.
+ * Custom properties: `--w-bg`, `--w-fg`, `--w-accent`, `--w-track` (the ring behind the arc), `--w-font`, `--w-display`,
+ * `--w-radius`, `--w-shadow`.
  *
  * @returns The registered element class.
  */
@@ -75,7 +100,9 @@ export const defineReadMeter = () =>
         finished.value ? props.doneText : say(props.leftText, { n: outcome.value.left }),
       );
       const total = computed(() =>
-        outcome.value.total > 0 ? say(props.totalText, { n: outcome.value.total }) : '',
+        outcome.value.total > 0
+          ? say(props.totalText, { n: outcome.value.total, a: articleFor(outcome.value.total) })
+          : '',
       );
       const name = computed(() => props.topLabel);
       const valueNow = computed(() => String(percent.value));
@@ -133,7 +160,11 @@ export const defineReadMeter = () =>
         arc.setAttribute('stroke-opacity', percent.value === 0 ? '0' : '1');
       });
       const track = svg('path', { d: loop, class: 'track' });
-      const ring = svg('svg', { viewBox: '0 0 120 120', 'aria-hidden': 'true' }, track, arc);
+      const pct = svg('text', { class: 'pct', x: '60', y: '66' });
+      effect(() => {
+        pct.textContent = shown.value;
+      });
+      const ring = svg('svg', { viewBox: '0 0 120 120', 'aria-hidden': 'true' }, track, arc, pct);
 
       /**
        * Makes the line of the whole length, which a text with no words does not have.
@@ -157,10 +188,12 @@ export const defineReadMeter = () =>
               'aria-valuetext': valueText,
             },
             ring,
-            span({ class: 'pct', 'aria-hidden': 'true' }, shown),
           ),
-          p({ class: 'left clamp', title: big }, big),
-          div({ class: 'slot' }, minutes),
+          div(
+            { class: 'group' },
+            p({ class: 'left clamp', title: big }, big),
+            div({ class: 'slot' }, minutes),
+          ),
           div({ class: 'c-vh', role: 'status' }, spoken),
         ],
       );

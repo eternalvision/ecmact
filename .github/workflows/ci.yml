@@ -123,7 +123,7 @@ jobs:
           echo "template: ${{ needs.template.result }}"
           test "${{ needs.template.result }}" = success
 
-  # Builds the output of every Cloudflare Worker (D223) and checks its `wrangler.jsonc` with a dry run, so a broken
+  # Builds the output of every Cloudflare Worker (D225) and checks its `wrangler.jsonc` with a dry run, so a broken
   # assembly or config fails here and not in Workers Builds after the merge. Nothing is deployed and no token is used.
   worker:
     needs: changes

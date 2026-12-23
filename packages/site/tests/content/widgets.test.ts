@@ -219,10 +219,16 @@ describe('widgets content', () => {
   });
 
   it('holds the two services of the new set to their origins until US6.2 widens the loop (AC-10)', () => {
-    expect(Object.keys(policies)).toEqual([...networkTags, 'repo-pulse', 'local-price']);
+    expect(Object.keys(policies)).toEqual([
+      ...networkTags,
+      'repo-pulse',
+      'local-price',
+      'uptime-bar',
+    ]);
     expect(networkTags).toHaveLength(4);
     expect(policies['repo-pulse']).toEqual({ 'connect-src': ['https://api.github.com'] });
     expect(policies['local-price']).toEqual({ 'connect-src': ['https://api.frankfurter.dev'] });
+    expect(policies['uptime-bar']).toEqual({ 'connect-src': ['https://www.githubstatus.com'] });
     (['en', 'ru'] as const).forEach((locale) =>
       networkTags.forEach((tag) =>
         expect(messages[locale].widgets.services[tag], `${locale} ${tag}`).toBeTruthy(),

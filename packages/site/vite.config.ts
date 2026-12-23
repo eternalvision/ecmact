@@ -14,7 +14,7 @@ const widgetFonts = fileURLToPath(new URL('./widget-public/fonts/', import.meta.
  * The dev server also answers the font addresses `.../embed/fonts/<file>` from `widget-public/fonts/` (PL6): the
  * stylesheet of the site names a face with a url relative to the built stylesheet, `../embed/fonts/<file>`, which the
  * dev server resolves against the page, so it answers any path that ends in `embed/fonts/<file>`. A build leaves the
- * url as written, and the docs Worker has no `embed/fonts/` (D223): a face of a deployed page names the address of
+ * url as written, and the docs Worker has no `embed/fonts/` (D225): a face of a deployed page names the address of
  * the embed Worker.
  *
  * @returns The plugin.

@@ -70,7 +70,9 @@ const run = async (origin, paths, tags) => {
           'long sentence',
           'right to left',
           'raised spacing',
-          ...(target === 'set' ? ['failed', 'failed raised spacing'] : []),
+          ...(target === 'set'
+            ? ['failed', 'failed raised spacing', 'after retry', 'after retry raised spacing']
+            : []),
         ]) {
           const context = await browser.newContext({
             viewport: { width: width + 80, height: 900 },
@@ -135,6 +137,27 @@ const run = async (origin, paths, tags) => {
               if (!failed)
                 throw new Error(`${tag} did not reach the failed state (${variant}, ${width}px)`);
             }
+            await page.evaluate(() => window.scrollTo(0, 0));
+            await page.waitForTimeout(300);
+          }
+          if (variant.startsWith('after retry')) {
+            // an interaction, not only the card at rest: `uptime-bar` is given an address that is refused, the retry
+            // button is pressed (the chart takes the focus), and the card is measured in that state (D223).
+            await page.evaluate(() =>
+              document
+                .querySelector('uptime-bar')
+                .setAttribute('src', 'http://status.example/a.json'),
+            );
+            await page.waitForTimeout(500);
+            await page.evaluate(() => document.querySelector('uptime-bar').scrollIntoView());
+            await page.waitForTimeout(500);
+            const retry = page.locator('uptime-bar .again .c-btn');
+            if ((await retry.count()) === 0)
+              throw new Error(
+                `uptime-bar has no retry after a refused address (${variant}, ${width}px)`,
+              );
+            await retry.click();
+            await page.waitForTimeout(500);
             await page.evaluate(() => window.scrollTo(0, 0));
             await page.waitForTimeout(300);
           }
@@ -218,6 +241,8 @@ try {
       'raised spacing',
       'failed',
       'failed raised spacing',
+      'after retry',
+      'after retry raised spacing',
     ],
     engines,
   };

@@ -1,4 +1,4 @@
-# Runbook: the site on Cloudflare Workers (#285, D223)
+# Runbook: the site on Cloudflare Workers (#285, D225)
 
 For the owner, after the PR is merged. The repository part is done and checked in CI (`worker (...)` jobs build every output and dry-run every `wrangler.jsonc`); none of the steps below was run by the session (no deploy, no DNS change, no token).
 

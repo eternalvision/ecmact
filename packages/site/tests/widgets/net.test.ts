@@ -93,7 +93,7 @@ afterEach(() => {
 });
 
 describe('the list of origins (N01)', () => {
-  it('names the four network widgets, the host of the pictures and the two services of the new set: https origins, nothing else', () => {
+  it('names the four network widgets, the host of the pictures and the two services of the new set and the status page of the gallery: https origins, nothing else', () => {
     expect(origins).toEqual({
       market: 'https://api.exchange.coinbase.com',
       feed: 'https://public.api.bsky.app',
@@ -102,6 +102,7 @@ describe('the list of origins (N01)', () => {
       film: 'https://interactive-examples.mdn.mozilla.net',
       github: 'https://api.github.com',
       rates: 'https://api.frankfurter.dev',
+      status: 'https://www.githubstatus.com',
     });
   });
 
@@ -113,6 +114,7 @@ describe('the list of origins (N01)', () => {
       'film-strip': { 'connect-src': [origins.film], 'media-src': ['blob:'] },
       'repo-pulse': { 'connect-src': [origins.github] },
       'local-price': { 'connect-src': [origins.rates] },
+      'uptime-bar': { 'connect-src': [origins.status] },
     });
     Object.values(policies)
       .flatMap((policy) => Object.values(policy).flat())

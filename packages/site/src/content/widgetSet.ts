@@ -32,7 +32,7 @@ export interface WidgetSetRow {
   events: string[];
   /** The custom properties it reads. */
   properties: string[];
-  /** The origins of a service widget, and none for the others. */
+  /** The origins of a service widget, and none for the others; `uptime-bar` lists the one of its gallery instance. */
   origins: string[];
   /** The tags of the widgets of the first gallery and the anchors of the first set that this one succeeds. */
   former: string[];
@@ -106,7 +106,7 @@ export const widgetSet: WidgetSetRow[] = [
       '--w-warn',
       '--w-down',
     ],
-    origins: [],
+    origins: ['https://www.githubstatus.com'],
     former: ['feed-lamp'],
   },
   {
@@ -122,7 +122,7 @@ export const widgetSet: WidgetSetRow[] = [
     words: [
       { name: 'top-label', default: 'read-meter' },
       { name: 'left-text', default: '{n} min left' },
-      { name: 'total-text', default: 'of {n} min in all' },
+      { name: 'total-text', default: 'of {a} {n} min read' },
       { name: 'done-text', default: 'read to the end' },
     ],
     events: ['done'],
@@ -130,6 +130,7 @@ export const widgetSet: WidgetSetRow[] = [
       '--w-bg',
       '--w-fg',
       '--w-accent',
+      '--w-track',
       '--w-font',
       '--w-display',
       '--w-radius',

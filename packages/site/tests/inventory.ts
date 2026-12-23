@@ -28,7 +28,7 @@ export const inventory = {
   } as Record<string, string>,
   /** The four host pages, under the base path, as files of `public`. */
   hosts: ['/hosts/cafe.html', '/hosts/terminal.html', '/hosts/zine.html', '/hosts/kids.html'],
-  /** The addresses of the starters, each with the Worker (`workers/<name>`) that serves it (D223). */
+  /** The addresses of the starters, each with the Worker (`workers/<name>`) that serves it (D225). */
   deployed: {
     'https://starter.ecmact.dev/': 'starter',
     'https://widget.ecmact.dev/': 'widget',
