@@ -18,7 +18,7 @@ describe('the brutal family (L02)', () => {
   it('names white and black with one loud colour, and Archivo Black with Space Mono', () => {
     expect(brutalGround).toBe('#FFFFFF');
     expect(brutalInk).toBe('#000000');
-    expect(brutalLoud).toBe('#FFE600');
+    expect(brutalLoud).toBe('#FFE500');
     expect(brutalFonts).toEqual(['archivo-black', 'space-mono']);
     expect(brutalFace).toContain(fontFamily('archivo-black'));
     expect(brutalFace).toContain('Archivo Black');

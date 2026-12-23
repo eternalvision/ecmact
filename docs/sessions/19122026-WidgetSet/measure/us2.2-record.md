@@ -2,7 +2,25 @@
 
 Model: Sonnet 5.5; review: Opus (`sdd-reviewer`). Node 22.21.1, darwin arm64. Branch `feature/251-repo-pulse-local-price`.
 
-## Departures and decisions
+## Board match (D226, 2026-12-23, #251 reopened)
+
+Model: Sonnet 5.5; review: `sdd-reviewer`. Node 22.21.1, darwin arm64. Branch `feature/251-board-match`. D226 replaces D209 for both cards.
+
+- `repo-pulse` and `local-price` equal their cards on `canvas/Main.dc.html`: see D226 for the layout, the colours, the copy and the states the board does not show (unavailable, long values).
+- The board has no "STAR IT" button and no convert button; they are not built (D226).
+- Captures: `captures/us2.2/board-vs-widget-repo-pulse.png`, `captures/us2.2/board-vs-widget-local-price.png` (`build/compareBoard.mjs repo-pulse local-price`; board left, widget right, Chromium, 2x). The boxes agree within 2 px; the heat pattern is the board's own formula against the widget's sample, and the star glyph comes from the fallback font of each page.
+- Session checks, all three engines (the earlier table below is from before this fix):
+
+| Check                                      | Result                                                                                                                                                                                                                                          |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `clip.mjs --target set`                    | 0 cut texts in 108 cases per engine. Findings on the way, all fixed: the star count at 240 px (the row wraps now), the footer band under raised spacing (a div of the widget, not the shell caption), a third clamped line in the band padding. |
+| `contrast.mjs --target set`                | 106 checked per engine, 0 under the limit; no relaxation. `pageTools.mjs` now clips a text that its own box shortens vertically too, since a clamped line is not drawn. `--target planted` still finds its 2 planted failures.                  |
+| `contrast.mjs --target session`            | 12 under the limit in each engine, the same 12 as on `main` (old widgets).                                                                                                                                                                      |
+| `hostile.mjs`, `controls.mjs`, `press.mjs` | 0 problems.                                                                                                                                                                                                                                     |
+| `requests.mjs --target set` (+ scroll)     | 17 requests, all local; with `--scroll` 21 (18 local, 2 GitHub, 1 Frankfurter, fixtures). Refused with `--scroll`: the two origins are asked and refused, no `pageerror`. The review fixes of `sdd-reviewer` (Opus 5.6) are in D226.            |
+| `requests.mjs --target services`           | 0 problems (the script reads the footer of `repo-pulse` and the line of `local-price` now).                                                                                                                                                     |
+
+## Departures and decisions (superseded for both cards by D226; the AC table and the captures `captures/us2.2/*-240|260|360-*.png` below are from 22 December, before the board match)
 
 - D209 holds them. In short:
   - `repo-pulse` has no "STAR IT" button (the spec has no event or link for it, and the word scan forbids an address literal).

@@ -203,7 +203,7 @@ if (target === 'services') {
       price: {
         label: text(price, '.label'),
         price: text(price, '.price'),
-        caption: text(price, '.caption'),
+        caption: text(price, '.local'),
         status: text(price, '[role="status"]'),
         retry: !!price.querySelector('.again .c-btn'),
       },
@@ -229,14 +229,15 @@ if (target === 'services') {
         const outside = log.requests.filter((r) => !r.local).map((r) => `${r.url} ${r.outcome}`);
         out[kind] = { ...seen, outside, errors };
         if (errors.length) problems.push(`${kind}: page error ${errors[0]}`);
-        const live = (r) => !/Sample data/.test(r.label ?? '');
-        const repoLive = seen.repo.label === 'eternalvision/ecmact' && seen.repo.cells === 98;
+        const live = (r) =>
+          !/SAMPLE/.test(r.caption ?? '') && !/unavailable/i.test(r.caption ?? '');
+        const repoLive = seen.repo.caption === 'eternalvision/ecmact' && seen.repo.cells === 98;
         const priceLive = /≈/.test(seen.price.caption ?? '');
         const failed = (r) => r.retry && /unavailable/i.test(r.status ?? '');
         if (kind === 'fixtures') {
           if (!repoLive || !seen.repo.stars?.includes('123,456'))
             problems.push(`${kind}: repo-pulse is not live: ${JSON.stringify(seen.repo)}`);
-          if (!priceLive || !/CZK/.test(seen.price.caption))
+          if (!priceLive || !/Kč/.test(seen.price.caption))
             problems.push(`${kind}: local-price shows no line: ${JSON.stringify(seen.price)}`);
         } else if (kind === 'pending') {
           if (live(seen.repo) || !failed(seen.repo))
@@ -246,7 +247,7 @@ if (target === 'services') {
         } else {
           if (live(seen.repo) || !failed(seen.repo))
             problems.push(`${kind}: repo-pulse should keep the sample with a retry`);
-          if (priceLive || !failed(seen.price) || !seen.price.price?.includes('24'))
+          if (priceLive || !failed(seen.price) || !seen.price.price?.includes('49'))
             problems.push(`${kind}: local-price should keep the price with a retry`);
         }
         await context.close();
