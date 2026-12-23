@@ -155,11 +155,16 @@ const heightReporter = `<script>
  * @param {string} html The page as the repository holds it, for the development server of the site.
  * @returns {string} The page for `hosts.ecmact.dev`.
  */
-export const hostPage = (html) =>
-  html
+export const hostPage = (html) => {
+  if (!html.includes('src="../embed/ecmact-widgets.js"') || !html.includes('</body>'))
+    throw new Error('A host page has no script tag of the widgets bundle or no </body>');
+  const page = html
     .replaceAll('src="../embed/ecmact-widgets.js"', `src="${ORIGINS.embed}/ecmact-widgets.js"`)
     .replaceAll('"/widgets"', `"${ORIGINS.docs}/widgets"`)
     .replace('</body>', `${heightReporter}\n  </body>`);
+  if (page.includes('../embed/')) throw new Error('A host page still names ../embed/');
+  return page;
+};
 
 /**
  * Fills the output of the Worker `docs`: the site without the parts of the other Workers, and the reference.
@@ -183,6 +188,7 @@ const buildDocs = (out) => {
   // The reference for language models: the index at `/llms.txt`, the files at `/llm/` (see `siteUrl`).
   fs.cpSync(path.join(root, 'llm'), path.join(out, 'llm'), { recursive: true });
   fs.copyFileSync(path.join(root, 'llm/llms.txt'), path.join(out, 'llms.txt'));
+  fs.copyFileSync(path.join(root, 'llm/llms-full.txt'), path.join(out, 'llms-full.txt'));
 };
 
 /**

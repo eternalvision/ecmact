@@ -125,6 +125,29 @@ describe('fitFrame', () => {
       return frame;
     };
 
+    it('lets go of its listener once the frame has loaded and been removed', () => {
+      const frame = frameWith(null, 2);
+      const win = {};
+      frame.src = `${origin}/cafe.html`;
+      Object.defineProperty(frame, 'contentWindow', { get: () => win });
+      fitFrame(frame);
+      frame.dispatchEvent(new Event('load'));
+      const send = () =>
+        window.dispatchEvent(
+          new MessageEvent('message', {
+            data: { ecmactHostHeight: 300 },
+            origin,
+            source: win as MessageEventSource,
+          }),
+        );
+      Object.defineProperty(frame, 'isConnected', { get: () => false, configurable: true });
+      send();
+      expect(frame.style.height).toBe('');
+      Object.defineProperty(frame, 'isConnected', { get: () => true, configurable: true });
+      send();
+      expect(frame.style.height).toBe('');
+    });
+
     it('takes the height it tells, plus the border', () => {
       expect(tell({ ecmactHostHeight: 640 }).style.height).toBe('642px');
     });

@@ -15,7 +15,17 @@ export const fitFrame = (frame: HTMLIFrameElement) => {
     if (page)
       frame.style.height = `${page.offsetHeight + frame.offsetHeight - frame.clientHeight}px`;
   };
-  window.addEventListener('message', (event) => {
+  let loaded = false;
+  /**
+   * Takes the height a page of another origin tells. The listener lets go once the frame has loaded and left the page.
+   *
+   * @param event - The message.
+   */
+  const onMessage = (event: MessageEvent) => {
+    if (loaded && !frame.isConnected) {
+      window.removeEventListener('message', onMessage);
+      return;
+    }
     const height = (event.data as { ecmactHostHeight?: unknown } | null)?.ecmactHostHeight;
     if (
       event.source === null ||
@@ -26,9 +36,11 @@ export const fitFrame = (frame: HTMLIFrameElement) => {
     )
       return;
     frame.style.height = `${height + frame.offsetHeight - frame.clientHeight}px`;
-  });
+  };
+  window.addEventListener('message', onMessage);
   frame.setAttribute('scrolling', 'no');
   frame.addEventListener('load', () => {
+    loaded = true;
     fit();
     observer?.disconnect();
     const page = frame.contentDocument?.documentElement;

@@ -12,9 +12,10 @@ const widgetFonts = fileURLToPath(new URL('./widget-public/fonts/', import.meta.
  * site: every production build also builds it, so a plain `vite build` cannot ship a site without it, and the dev
  * server answers that address with a script that loads the widgets from source, so the gallery works while developing.
  * The dev server also answers the font addresses `.../embed/fonts/<file>` from `widget-public/fonts/` (PL6): the
- * stylesheet of the site names a face with a url relative to the built stylesheet, `../embed/fonts/<file>`, which a
- * build leaves as written and which then reaches `<base>embed/fonts/` beside the script, and which the dev server
- * resolves against the page, so it answers any path that ends in `embed/fonts/<file>`.
+ * stylesheet of the site names a face with a url relative to the built stylesheet, `../embed/fonts/<file>`, which the
+ * dev server resolves against the page, so it answers any path that ends in `embed/fonts/<file>`. A build leaves the
+ * url as written, and the docs Worker has no `embed/fonts/` (D223): a face of a deployed page names the address of
+ * the embed Worker.
  *
  * @returns The plugin.
  */
