@@ -38,6 +38,8 @@ describe('scaffold', () => {
       '.prettierrc',
       '.vscode/extensions.json',
       '.vscode/settings.json',
+      'AGENTS.md',
+      'CLAUDE.md',
       'README.md',
       'eslint.config.ts',
       'index.html',
@@ -244,5 +246,104 @@ describe('scaffold the widget template', () => {
       ecmactVersion: '2.3.0',
     });
     expect(await readdir(join(directory, 'my-app', 'src'))).not.toContain('tailwind.css');
+  });
+});
+
+describe('scaffold AGENTS.md and CLAUDE.md', () => {
+  const variants = [
+    { label: 'app', template: 'base', tailwind: false },
+    { label: 'tailwind app', template: 'base', tailwind: true },
+    { label: 'widget', template: 'widget', tailwind: false },
+  ] as const;
+  const generateVariant = async (variant: (typeof variants)[number]) => {
+    const target = join(directory, 'agent-app');
+    const files = await scaffold({
+      templateRoot,
+      target,
+      name: 'agent-app',
+      tailwind: variant.tailwind,
+      template: variant.template === 'widget' ? 'widget' : undefined,
+      ecmactVersion: '2.3.0',
+    });
+    return { files, target };
+  };
+  const guides = [
+    'getting-started',
+    'signals',
+    'lifecycle',
+    'security',
+    'api',
+    'components',
+    'widgets',
+  ];
+
+  variants.forEach((variant) => {
+    describe(variant.label, () => {
+      it('holds both files, with the name filled in and Markdown that Prettier keeps', async () => {
+        const { files, target } = await generateVariant(variant);
+        expect(files).toEqual(expect.arrayContaining(['AGENTS.md', 'CLAUDE.md']));
+        const agents = await readFile(join(target, 'AGENTS.md'), 'utf8');
+        expect(agents.startsWith('# agent-app\n')).toBe(true);
+        expect(agents).not.toContain('{{');
+        expect(await readFile(join(target, 'CLAUDE.md'), 'utf8')).toBe('@AGENTS.md\n');
+        expect(agents).not.toMatch(/[^\n -~]/);
+      });
+
+      it('links the reference on ecmact.dev and the guide of every rule', async () => {
+        const { target } = await generateVariant(variant);
+        const agents = await readFile(join(target, 'AGENTS.md'), 'utf8');
+        expect(agents).toContain('https://ecmact.dev/llms.txt');
+        expect(agents).toContain('https://ecmact.dev/llms-full.txt');
+        guides.forEach((guide) => expect(agents).toContain(`https://ecmact.dev/llm/${guide}.md`));
+        expect(agents).toContain('claude plugin marketplace add eternalvision/ecmact-claude');
+        expect(agents).toContain('claude plugin install ecmact@ecmact');
+        expect(agents).not.toContain('github.io');
+      });
+
+      it('names only files and scripts that the project has', async () => {
+        const { files, target } = await generateVariant(variant);
+        const agents = await readFile(join(target, 'AGENTS.md'), 'utf8');
+        const manifest = JSON.parse(await readFile(join(target, 'package.json'), 'utf8')) as {
+          scripts: Record<string, string>;
+        };
+        const spans = [...agents.matchAll(/`([^`]+)`/g)].map((match) => match[1] ?? '');
+        const paths = spans.filter((span) => /^(src\/|[\w.-]+\.(ts|html)$)/.test(span));
+        expect(paths.length).toBeGreaterThan(2);
+        paths.forEach((path) =>
+          expect(
+            files.some((file) => file === path || file.startsWith(path)),
+            path,
+          ).toBe(true),
+        );
+        spans
+          .filter((span) => span.startsWith('npm run '))
+          .forEach((span) => expect(manifest.scripts).toHaveProperty(span.slice(8)));
+        spans
+          .filter((span) => span === 'npm test')
+          .forEach(() => expect(manifest.scripts).toHaveProperty('test'));
+      });
+    });
+  });
+
+  it('gives the widget its own AGENTS.md and the app one to the tailwind project unchanged', async () => {
+    const plain = await generateVariant(variants[0]);
+    const plainAgents = await readFile(join(plain.target, 'AGENTS.md'), 'utf8');
+    await rm(plain.target, { recursive: true, force: true });
+    const styled = await generateVariant(variants[1]);
+    expect(await readFile(join(styled.target, 'AGENTS.md'), 'utf8')).toBe(plainAgents);
+    await rm(styled.target, { recursive: true, force: true });
+    const widget = await generateVariant(variants[2]);
+    const widgetAgents = await readFile(join(widget.target, 'AGENTS.md'), 'utf8');
+    expect(widgetAgents).toContain('`src/widget.ts`');
+    expect(widgetAgents).not.toContain('`src/app.ts`');
+    expect(plainAgents).toContain('`src/app.ts`');
+  });
+
+  it('tells the truth about Tailwind for the project made with it', async () => {
+    const { target } = await generateVariant(variants[1]);
+    expect(await readFile(join(target, 'src/setup.ts'), 'utf8')).toContain('styles: [tailwind');
+    expect(await readFile(join(target, 'AGENTS.md'), 'utf8')).toContain(
+      'shares its Tailwind stylesheet with every component through `configure({ styles })`',
+    );
   });
 });
