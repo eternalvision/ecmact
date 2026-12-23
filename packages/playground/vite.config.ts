@@ -76,16 +76,20 @@ const playgroundAssets = (): Plugin => {
         const asset = (fileName: string, source: string): void => {
           this.emitFile({ type: 'asset', fileName, source });
         };
+        const runtimeFiles = [`/${folder}/index.js`, `/${folder}/types.json`];
         asset(`${folder}/index.js`, runtime);
         // `index.js` names its map, so a missing one would be a cached 404 for a year.
-        if (existsSync(`${library}index.js.map`))
+        if (existsSync(`${library}index.js.map`)) {
           asset(`${folder}/index.js.map`, readFileSync(`${library}index.js.map`, 'utf8'));
+          runtimeFiles.push(`/${folder}/index.js.map`);
+        }
         asset(`${folder}/types.json`, types);
         asset(
           '_headers',
           headers({
             origin: process.env.PLAY_ORIGIN ?? 'https://play.ecmact.dev',
             previewHashes,
+            runtimeFiles,
           }),
         );
       },

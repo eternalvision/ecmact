@@ -133,7 +133,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        name: [docs, starter, widget, embed, hosts]
+        name: [docs, starter, widget, embed, hosts, play]
     steps:
       - uses: actions/checkout@v7
         if: needs.changes.outputs.code == 'true'

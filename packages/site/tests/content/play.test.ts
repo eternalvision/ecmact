@@ -19,8 +19,16 @@ const page = (...blocks: DocPage['blocks']): DocPage => ({
   blocks,
 });
 
+const initial = playLinks.enabled;
+
 afterEach(() => {
-  playLinks.enabled = false;
+  playLinks.enabled = initial;
+});
+
+describe('the flag', () => {
+  it('is on: the Worker of the playground exists (D227)', () => {
+    expect(initial).toBe(true);
+  });
 });
 
 describe('links', () => {

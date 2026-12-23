@@ -6,13 +6,14 @@ import path from 'node:path';
 /*
  * Builds what one Cloudflare Worker serves (D225). Run from the repository root:
  *
- *   node scripts/build-worker.mjs <docs|starter|widget|embed|hosts|all>
+ *   node scripts/build-worker.mjs <docs|starter|widget|embed|hosts|play|all>
  *
  * Every Worker has an assets-only `workers/<name>/wrangler.jsonc` whose assets directory is `workers/<name>/dist`,
  * and this script fills that directory. The site is one Vite build with base `/`, which the Workers `docs`, `embed`
  * and `hosts` share (`dist/embed` and `dist/hosts` of the site are their outputs), so `all` builds it once. The two
  * starters are scaffolded with `create-ecmact`, built against the packed library and served from their own root.
- * The addresses below are the one place that names the subdomains; the playground (`play.`) joins them with US4.2.
+ * The playground is its own Vite build (`packages/playground`), served from its own root with the `_headers` it writes.
+ * The addresses below are the one place that names the subdomains.
  */
 const ORIGINS = {
   docs: 'https://ecmact.dev',
@@ -20,6 +21,7 @@ const ORIGINS = {
   widget: 'https://widget.ecmact.dev',
   embed: 'https://embed.ecmact.dev',
   hosts: 'https://hosts.ecmact.dev',
+  play: 'https://play.ecmact.dev',
 };
 const NAMES = Object.keys(ORIGINS);
 const root = path.resolve(import.meta.dirname, '..');
@@ -236,12 +238,33 @@ const buildHosts = (out) => {
   }
 };
 
+/**
+ * Fills the output of the Worker `play`: the build of the playground, with the `_headers` it writes itself (its
+ * policies carry the hashes of the inline scripts, so they cannot be a static file of the Worker). The playground
+ * takes the runtime and the types from the build of the library, which is built first; its policies name the
+ * origin of `ORIGINS.play`, and its link to the documentation is `ORIGINS.docs`.
+ *
+ * @param {string} out The output folder.
+ */
+const buildPlay = (out) => {
+  run('npm', ['run', 'build'], root);
+  const playground = path.join(root, 'packages/playground');
+  run('npm', ['run', 'build', '--workspace', 'packages/playground'], root, {
+    PLAY_ORIGIN: ORIGINS.play,
+    PLAY_DOCS: `${ORIGINS.docs}/`,
+  });
+  fs.cpSync(path.join(playground, 'dist'), out, { recursive: true });
+  if (!fs.existsSync(path.join(out, '_headers')))
+    throw new Error('The build of the playground wrote no _headers');
+};
+
 const builders = {
   docs: buildDocs,
   starter: buildApp,
   widget: buildWidget,
   embed: buildEmbed,
   hosts: buildHosts,
+  play: buildPlay,
 };
 
 /**

@@ -3,7 +3,12 @@ import { headers } from '@play/build/headers';
 import { headersOf, parseHeaders } from '@play/build/headersFile';
 
 const origin = 'https://play.ecmact.dev';
-const text = headers({ origin, previewHashes: ["'sha256-one='", "'sha256-two='"] });
+const runtimeFiles = ['/runtime/0123456789ab/index.js', '/runtime/0123456789ab/types.json'];
+const text = headers({
+  origin,
+  previewHashes: ["'sha256-one='", "'sha256-two='"],
+  runtimeFiles,
+});
 const rules = parseHeaders(text);
 
 /** The directives of the policy a path is served with, one string each. */
@@ -48,11 +53,15 @@ describe('the policy of the preview (H03)', () => {
 });
 
 describe('the headers of the runtime (H04)', () => {
-  it('lets the opaque frame read it and keeps it for a year', () => {
-    expect(headersOf(rules, '/runtime/0123456789ab/index.js')).toEqual({
+  it.each(runtimeFiles)('lets the opaque frame read %s and keeps it for a year', (path) => {
+    expect(headersOf(rules, path)).toEqual({
       'access-control-allow-origin': '*',
       'cache-control': 'public, max-age=31536000, immutable',
     });
+  });
+
+  it('gives a file of another hash nothing, so a 404 is not kept for a year', () => {
+    expect(headersOf(rules, '/runtime/000000000000/index.js')).toEqual({});
   });
 });
 
@@ -62,7 +71,7 @@ describe('the file', () => {
     '/index.html',
     '/preview',
     '/preview.html',
-    '/runtime/a/index.js',
+    '/runtime/0123456789ab/index.js',
     '/assets/main.js',
   ])('gives %s at most one policy, so no two are joined', (path) => {
     const matching = rules.filter(
@@ -77,7 +86,11 @@ describe('the file', () => {
   });
 
   it('takes the origin of an address, without its slash or path', () => {
-    const local = headers({ origin: 'http://localhost:4317/', previewHashes: [] });
+    const local = headers({
+      origin: 'http://localhost:4317/',
+      previewHashes: [],
+      runtimeFiles: [],
+    });
 
     expect(local).toContain('script-src http://localhost:4317;');
     expect(local).not.toContain('4317//');
