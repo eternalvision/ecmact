@@ -81,7 +81,7 @@ const dateText = (moment: number) => {
   }
 };
 
-/** The strip of paper squares of the board, as a mask: 85% of the card is cut away in each square. */
+/** The strip of paper squares of the board, cut out: 85% of the card is taken away in each square. */
 const teeth = 'repeating-linear-gradient(90deg, #000 0 10px, #00000026 10px 22px)';
 const solid = 'linear-gradient(#000, #000)';
 const mask = `${solid} 0 0 / 100% 14px no-repeat, ${teeth} 0 14px / 100% 14px no-repeat, ${solid} 0 28px / 100% calc(100% - 56px) no-repeat, ${teeth} 0 calc(100% - 14px) / 100% 14px no-repeat, ${solid} 0 100% / 100% 14px no-repeat`;
@@ -220,16 +220,13 @@ export const defineLaunchCountdown = () =>
       /**
        * Makes one column of the count.
        *
-       * @param key - Which number it shows.
+       * @param value - Reads the number it shows.
        * @param unit - The word under it.
        * @returns The column.
        */
-      const column = (key: 'days' | 'hours' | 'minutes', unit: () => string) =>
+      const column = (value: () => string, unit: () => string) =>
         div(
-          div(
-            { class: 'number' },
-            computed(() => shown.value[key]),
-          ),
+          div({ class: 'number' }, computed(value)),
           div({ class: 'unit' }, unit),
         );
       /**
@@ -251,11 +248,20 @@ export const defineLaunchCountdown = () =>
                   )
                 : div(
                     { class: size },
-                    column('days', () => props.daysLabel),
+                    column(
+                      () => shown.value.days,
+                      () => props.daysLabel,
+                    ),
                     colon(),
-                    column('hours', () => props.hoursLabel),
+                    column(
+                      () => shown.value.hours,
+                      () => props.hoursLabel,
+                    ),
                     colon(),
-                    column('minutes', () => props.minutesLabel),
+                    column(
+                      () => shown.value.minutes,
+                      () => props.minutesLabel,
+                    ),
                   ),
             ),
             p({ class: 'foot clamp', title: foot }, foot),
