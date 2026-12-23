@@ -4,6 +4,11 @@ export interface HeadersOptions {
   origin: string;
   /** The `'sha256-…'` sources of the inline scripts of `preview.html`. */
   previewHashes: string[];
+  /**
+   * The paths of the files under `/runtime/<hash>/`. Each gets its own rule, so a path of a hash that does not exist
+   * matches none: a 404 would otherwise be kept for a year with the `immutable` of the rule.
+   */
+  runtimeFiles: string[];
 }
 
 /**
@@ -20,10 +25,10 @@ const rule = (path: string, lines: string[]): string =>
  * Writes the text of `_headers` (H02 to H04). The shell, the preview and the runtime have their own rules and no
  * path matches two policies, because Cloudflare joins them and a browser would enforce both (PG6).
  *
- * @param options - The origin and the hashes.
+ * @param options - The origin, the hashes and the runtime files.
  * @returns The text of the file.
  */
-export const headers = ({ origin, previewHashes }: HeadersOptions): string => {
+export const headers = ({ origin, previewHashes, runtimeFiles }: HeadersOptions): string => {
   const self = new URL(origin).origin;
   const shell = [
     `default-src 'none'`,
@@ -66,9 +71,11 @@ export const headers = ({ origin, previewHashes }: HeadersOptions): string => {
     rule('/', policy(shell)),
     rule('/preview', policy(preview)),
     rule('/preview.html', policy(preview)),
-    rule('/runtime/*', [
-      'Access-Control-Allow-Origin: *',
-      'Cache-Control: public, max-age=31536000, immutable',
-    ]),
+    ...runtimeFiles.map((file) =>
+      rule(file, [
+        'Access-Control-Allow-Origin: *',
+        'Cache-Control: public, max-age=31536000, immutable',
+      ]),
+    ),
   ].join('\n\n')}\n`;
 };

@@ -48,7 +48,7 @@ Model: Sonnet 5.5; review: Opus (`sdd-reviewer`). Node 22.21.1, darwin arm64. Br
 - Forced colours: the dot and the chosen segment are given system colours in the stylesheet; not seen in a forced-colours browser.
 - The caption shows one shared run of the day even when there are two; the rule and the limit are in D214.
 
-## Board match (2026-12-23, D227)
+## Board match (2026-12-23, D229)
 
 The rows above are the record of the first build. Where they differ, this section holds: the sample is Prague, New York and Tokyo, the default of `hours` is `06:00-22:00` (at 12:00 UTC on 15 January 2027: 13:00, 07:00, 21:00, "3 of 3", "overlap 12:00–14:00 CET"; an unknown zone or `hours` of `late` give the same; the date line pair shares 07:00–22:00).
 

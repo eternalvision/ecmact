@@ -1016,7 +1016,7 @@ const ask = async () => {
             await small('.cta .c-btn', 'action');
             await page.keyboard.press(tab);
             if (!(await here('input'))) problems.push(`${w}px: Tab did not reach the field`);
-            // a press on the cell that takes the next digit reaches the field under it (D227).
+            // a press on the cell that takes the next digit reaches the field under it (D229).
             await page.evaluate(() =>
               document.querySelector('otp-input').shadowRoot.querySelector('input').blur(),
             );
