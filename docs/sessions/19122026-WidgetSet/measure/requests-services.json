@@ -1,8 +1,8 @@
 {
   "script": "requests",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "19b6990",
-  "at": "2026-12-22T14:20:37.499Z",
+  "commit": "f20dc22",
+  "at": "2026-12-23T09:04:55.238Z",
   "target": "services",
   "status": "measured",
   "story": "US2.2",
@@ -11,9 +11,9 @@
       "out": {
         "fixtures": {
           "repo": {
-            "label": "eternalvision/ecmact",
-            "stars": "123,456★123,456 stars",
-            "caption": "14 WEEKS",
+            "label": "REPO-PULSE",
+            "stars": "★ 123,456123,456 stars",
+            "caption": "eternalvision/ecmact",
             "status": "",
             "retry": false,
             "cells": 98,
@@ -21,8 +21,8 @@
           },
           "price": {
             "label": "local-price",
-            "price": "€24",
-            "caption": "≈ CZK 583 where you are",
+            "price": "€49",
+            "caption": "≈ 1,191 Kč where you are",
             "status": "Rate of Dec 21, 2026: 1 EUR is 24.3 CZK",
             "retry": false
           },
@@ -35,9 +35,9 @@
         },
         "refused": {
           "repo": {
-            "label": "OWNER/REPO · Sample data",
-            "stars": "1,284★1,284 stars",
-            "caption": "Live data is unavailable",
+            "label": "REPO-PULSE",
+            "stars": "★ 842842 stars",
+            "caption": "OWNER/REPO · SAMPLE · Live data is unavailable",
             "status": "Live data is unavailable",
             "retry": true,
             "cells": 98,
@@ -45,22 +45,22 @@
           },
           "price": {
             "label": "local-price",
-            "price": "€24",
+            "price": "€49",
             "caption": "Live data is unavailable",
             "status": "Live data is unavailable",
             "retry": true
           },
           "outside": [
-            "https://api.github.com/repos/eternalvision/ecmact refused",
-            "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=CZK refused"
+            "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=CZK refused",
+            "https://api.github.com/repos/eternalvision/ecmact refused"
           ],
           "errors": []
         },
         "pending": {
           "repo": {
-            "label": "OWNER/REPO · Sample data",
-            "stars": "1,284★1,284 stars",
-            "caption": "Live data is unavailable",
+            "label": "REPO-PULSE",
+            "stars": "★ 842842 stars",
+            "caption": "OWNER/REPO · SAMPLE · Live data is unavailable",
             "status": "Live data is unavailable",
             "retry": true,
             "cells": 98,
@@ -68,8 +68,8 @@
           },
           "price": {
             "label": "local-price",
-            "price": "€24",
-            "caption": "≈ CZK 583 where you are",
+            "price": "€49",
+            "caption": "≈ 1,191 Kč where you are",
             "status": "Rate of Dec 21, 2026: 1 EUR is 24.3 CZK",
             "retry": false
           },
@@ -82,9 +82,9 @@
         },
         "limited": {
           "repo": {
-            "label": "OWNER/REPO · Sample data",
-            "stars": "1,284★1,284 stars",
-            "caption": "Live data is unavailable",
+            "label": "REPO-PULSE",
+            "stars": "★ 842842 stars",
+            "caption": "OWNER/REPO · SAMPLE · Live data is unavailable",
             "status": "Live data is unavailable",
             "retry": true,
             "cells": 98,
@@ -92,22 +92,22 @@
           },
           "price": {
             "label": "local-price",
-            "price": "€24",
+            "price": "€49",
             "caption": "Live data is unavailable",
             "status": "Live data is unavailable",
             "retry": true
           },
           "outside": [
-            "https://api.github.com/repos/eternalvision/ecmact status 429",
-            "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=CZK status 429"
+            "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=CZK status 429",
+            "https://api.github.com/repos/eternalvision/ecmact status 429"
           ],
           "errors": []
         },
         "policy": {
           "repo": {
-            "label": "OWNER/REPO · Sample data",
-            "stars": "1,284★1,284 stars",
-            "caption": "Live data is unavailable",
+            "label": "REPO-PULSE",
+            "stars": "★ 842842 stars",
+            "caption": "OWNER/REPO · SAMPLE · Live data is unavailable",
             "status": "Live data is unavailable",
             "retry": true,
             "cells": 98,
@@ -115,7 +115,7 @@
           },
           "price": {
             "label": "local-price",
-            "price": "€24",
+            "price": "€49",
             "caption": "Live data is unavailable",
             "status": "Live data is unavailable",
             "retry": true
@@ -130,9 +130,9 @@
       "out": {
         "fixtures": {
           "repo": {
-            "label": "eternalvision/ecmact",
-            "stars": "123,456★123,456 stars",
-            "caption": "14 WEEKS",
+            "label": "REPO-PULSE",
+            "stars": "★ 123,456123,456 stars",
+            "caption": "eternalvision/ecmact",
             "status": "",
             "retry": false,
             "cells": 98,
@@ -140,8 +140,8 @@
           },
           "price": {
             "label": "local-price",
-            "price": "€24",
-            "caption": "≈ CZK 583 where you are",
+            "price": "€49",
+            "caption": "≈ 1,191 Kč where you are",
             "status": "Rate of Dec 21, 2026: 1 EUR is 24.3 CZK",
             "retry": false
           },
@@ -154,9 +154,9 @@
         },
         "refused": {
           "repo": {
-            "label": "OWNER/REPO · Sample data",
-            "stars": "1,284★1,284 stars",
-            "caption": "Live data is unavailable",
+            "label": "REPO-PULSE",
+            "stars": "★ 842842 stars",
+            "caption": "OWNER/REPO · SAMPLE · Live data is unavailable",
             "status": "Live data is unavailable",
             "retry": true,
             "cells": 98,
@@ -164,7 +164,7 @@
           },
           "price": {
             "label": "local-price",
-            "price": "€24",
+            "price": "€49",
             "caption": "Live data is unavailable",
             "status": "Live data is unavailable",
             "retry": true
@@ -177,9 +177,9 @@
         },
         "pending": {
           "repo": {
-            "label": "OWNER/REPO · Sample data",
-            "stars": "1,284★1,284 stars",
-            "caption": "Live data is unavailable",
+            "label": "REPO-PULSE",
+            "stars": "★ 842842 stars",
+            "caption": "OWNER/REPO · SAMPLE · Live data is unavailable",
             "status": "Live data is unavailable",
             "retry": true,
             "cells": 98,
@@ -187,8 +187,8 @@
           },
           "price": {
             "label": "local-price",
-            "price": "€24",
-            "caption": "≈ CZK 583 where you are",
+            "price": "€49",
+            "caption": "≈ 1,191 Kč where you are",
             "status": "Rate of Dec 21, 2026: 1 EUR is 24.3 CZK",
             "retry": false
           },
@@ -201,9 +201,9 @@
         },
         "limited": {
           "repo": {
-            "label": "OWNER/REPO · Sample data",
-            "stars": "1,284★1,284 stars",
-            "caption": "Live data is unavailable",
+            "label": "REPO-PULSE",
+            "stars": "★ 842842 stars",
+            "caption": "OWNER/REPO · SAMPLE · Live data is unavailable",
             "status": "Live data is unavailable",
             "retry": true,
             "cells": 98,
@@ -211,7 +211,7 @@
           },
           "price": {
             "label": "local-price",
-            "price": "€24",
+            "price": "€49",
             "caption": "Live data is unavailable",
             "status": "Live data is unavailable",
             "retry": true
@@ -224,9 +224,9 @@
         },
         "policy": {
           "repo": {
-            "label": "OWNER/REPO · Sample data",
-            "stars": "1,284★1,284 stars",
-            "caption": "Live data is unavailable",
+            "label": "REPO-PULSE",
+            "stars": "★ 842842 stars",
+            "caption": "OWNER/REPO · SAMPLE · Live data is unavailable",
             "status": "Live data is unavailable",
             "retry": true,
             "cells": 98,
@@ -234,7 +234,7 @@
           },
           "price": {
             "label": "local-price",
-            "price": "€24",
+            "price": "€49",
             "caption": "Live data is unavailable",
             "status": "Live data is unavailable",
             "retry": true
@@ -249,9 +249,9 @@
       "out": {
         "fixtures": {
           "repo": {
-            "label": "eternalvision/ecmact",
-            "stars": "123,456★123,456 stars",
-            "caption": "14 WEEKS",
+            "label": "REPO-PULSE",
+            "stars": "★ 123,456123,456 stars",
+            "caption": "eternalvision/ecmact",
             "status": "",
             "retry": false,
             "cells": 98,
@@ -259,8 +259,8 @@
           },
           "price": {
             "label": "local-price",
-            "price": "€24",
-            "caption": "≈ CZK 583 where you are",
+            "price": "€49",
+            "caption": "≈ 1,191 Kč where you are",
             "status": "Rate of Dec 21, 2026: 1 EUR is 24.3 CZK",
             "retry": false
           },
@@ -273,9 +273,9 @@
         },
         "refused": {
           "repo": {
-            "label": "OWNER/REPO · Sample data",
-            "stars": "1,284★1,284 stars",
-            "caption": "Live data is unavailable",
+            "label": "REPO-PULSE",
+            "stars": "★ 842842 stars",
+            "caption": "OWNER/REPO · SAMPLE · Live data is unavailable",
             "status": "Live data is unavailable",
             "retry": true,
             "cells": 98,
@@ -283,7 +283,7 @@
           },
           "price": {
             "label": "local-price",
-            "price": "€24",
+            "price": "€49",
             "caption": "Live data is unavailable",
             "status": "Live data is unavailable",
             "retry": true
@@ -296,9 +296,9 @@
         },
         "pending": {
           "repo": {
-            "label": "OWNER/REPO · Sample data",
-            "stars": "1,284★1,284 stars",
-            "caption": "Live data is unavailable",
+            "label": "REPO-PULSE",
+            "stars": "★ 842842 stars",
+            "caption": "OWNER/REPO · SAMPLE · Live data is unavailable",
             "status": "Live data is unavailable",
             "retry": true,
             "cells": 98,
@@ -306,8 +306,8 @@
           },
           "price": {
             "label": "local-price",
-            "price": "€24",
-            "caption": "≈ CZK 583 where you are",
+            "price": "€49",
+            "caption": "≈ 1,191 Kč where you are",
             "status": "Rate of Dec 21, 2026: 1 EUR is 24.3 CZK",
             "retry": false
           },
@@ -320,9 +320,9 @@
         },
         "limited": {
           "repo": {
-            "label": "OWNER/REPO · Sample data",
-            "stars": "1,284★1,284 stars",
-            "caption": "Live data is unavailable",
+            "label": "REPO-PULSE",
+            "stars": "★ 842842 stars",
+            "caption": "OWNER/REPO · SAMPLE · Live data is unavailable",
             "status": "Live data is unavailable",
             "retry": true,
             "cells": 98,
@@ -330,7 +330,7 @@
           },
           "price": {
             "label": "local-price",
-            "price": "€24",
+            "price": "€49",
             "caption": "Live data is unavailable",
             "status": "Live data is unavailable",
             "retry": true
@@ -343,9 +343,9 @@
         },
         "policy": {
           "repo": {
-            "label": "OWNER/REPO · Sample data",
-            "stars": "1,284★1,284 stars",
-            "caption": "Live data is unavailable",
+            "label": "REPO-PULSE",
+            "stars": "★ 842842 stars",
+            "caption": "OWNER/REPO · SAMPLE · Live data is unavailable",
             "status": "Live data is unavailable",
             "retry": true,
             "cells": 98,
@@ -353,7 +353,7 @@
           },
           "price": {
             "label": "local-price",
-            "price": "€24",
+            "price": "€49",
             "caption": "Live data is unavailable",
             "status": "Live data is unavailable",
             "retry": true

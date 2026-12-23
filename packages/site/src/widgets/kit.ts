@@ -75,6 +75,23 @@ export const money = (amount: number, currency: string, digits = 0) => {
 };
 
 /**
+ * Gives the short symbol of a currency in the language of the page: `€` for the euro, `Kč` for the crown, the code for
+ * a currency that has no shorter sign.
+ *
+ * @param currency - An ISO 4217 code such as `EUR`.
+ * @returns The symbol, or the code when the browser does not know the currency.
+ */
+export const currencySign = (currency: string) => {
+  try {
+    return numberFormat({ style: 'currency', currency, currencyDisplay: 'narrowSymbol' })
+      .formatToParts(0)
+      .reduce((sign, part) => (part.type === 'currency' ? part.value : sign), currency);
+  } catch {
+    return currency;
+  }
+};
+
+/**
  * Formats a plain number the way the language of the page writes it, with no unit.
  *
  * @param value - The number.
