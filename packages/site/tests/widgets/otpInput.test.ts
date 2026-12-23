@@ -598,6 +598,14 @@ describe('the look of <otp-input>', () => {
     expect(ratio(board, ground)).toBeLessThan(3);
   });
 
+  it('blurs what lies behind the action and the active cell, and takes the shadow of the board card', async () => {
+    const own = source['/src/widgets/otpInput.ts'] as string;
+    const blur =
+      '-webkit-backdrop-filter: blur(12px) saturate(150%); backdrop-filter: blur(12px) saturate(150%);';
+    expect(own.split(blur)).toHaveLength(3);
+    expect(await sheet()).toContain('#3a2a1a66');
+  });
+
   it('draws all four brackets of the board, the one in the grip corner as drawing only (D217)', () => {
     const own = source['/src/widgets/otpInput.ts'] as string;
     expect(own).toContain('hiTechBoardFrame');

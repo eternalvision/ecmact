@@ -214,7 +214,7 @@ export const widgetSet: WidgetSetRow[] = [
     face: 'Instrument Serif',
     attributes: [
       { name: 'zones', default: '' },
-      { name: 'hours', default: '08:00-22:00' },
+      { name: 'hours', default: '06:00-22:00' },
     ],
     words: [
       { name: 'top-label', default: 'team-clock' },
@@ -226,7 +226,15 @@ export const widgetSet: WidgetSetRow[] = [
       { name: 'zones-name', default: 'Local time of the team' },
     ],
     events: [],
-    properties: ['--w-bg', '--w-fg', '--w-font', '--w-display', '--w-radius', '--w-shadow'],
+    properties: [
+      '--w-bg',
+      '--w-fg',
+      '--w-accent',
+      '--w-font',
+      '--w-display',
+      '--w-radius',
+      '--w-shadow',
+    ],
     origins: [],
     former: ['moon-dial', 'weather-now'],
   },

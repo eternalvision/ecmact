@@ -40,7 +40,7 @@ const noFetch = vi.fn(() => {
   throw new Error('team-clock must not use the network');
 });
 
-/** A winter noon in Greenwich: London, Prague and Tokyo (the sample) are at 12:00, 13:00 and 21:00. */
+/** A winter noon in Greenwich: Prague, New York and Tokyo (the sample) are at 13:00, 07:00 and 21:00. */
 const noon = '2027-01-15T12:00:00Z';
 
 beforeEach(() => {
@@ -246,12 +246,12 @@ describe('<team-clock>', () => {
   it('shows the sample with the time of each place, the count and the shared hours', async () => {
     const { root, text } = await mountWidget('team-clock');
     expect(rows(root)).toEqual([
-      ['London', '12:00', 'awake now'],
       ['Prague', '13:00', 'awake now'],
+      ['New York', '07:00', 'awake now'],
       ['Tokyo', '21:00', 'awake now'],
     ]);
     expect(root.querySelector('.big')?.textContent).toBe('3 of 3awake now');
-    expect(caption(root)).toBe('overlap 08:00–13:00 GMT');
+    expect(caption(root)).toBe('overlap 12:00–14:00 CET');
     expect(text()).toContain('team-clock');
   });
 
@@ -261,8 +261,19 @@ describe('<team-clock>', () => {
     expect(root.querySelector('.big')?.textContent).toBe('2 of 3awake now');
     expect(rows(root).map((row) => row[2])).toEqual(['awake now', 'awake now', 'away']);
     expect(rows(root)[2]?.[1]).toBe('22:30');
-    expect(caption(root)).toBe('overlap 08:00–13:00 GMT');
+    expect(caption(root)).toBe('overlap 12:00–14:00 CET');
     expect(root.querySelectorAll('.zone.awake')).toHaveLength(2);
+  });
+
+  it('counts two of three at the time of the board card: Prague asleep, New York and Tokyo awake', async () => {
+    vi.setSystemTime(new Date('2027-01-15T21:14:00Z'));
+    const { root } = await mountWidget('team-clock');
+    expect(rows(root)).toEqual([
+      ['Prague', '22:14', 'away'],
+      ['New York', '16:14', 'awake now'],
+      ['Tokyo', '06:14', 'awake now'],
+    ]);
+    expect(root.querySelector('.big')?.textContent).toBe('2 of 3awake now');
   });
 
   it('says that there are no shared hours when there are none', async () => {
@@ -272,6 +283,7 @@ describe('<team-clock>', () => {
         ['London', 'Europe/London'],
         ['New York', 'America/New_York'],
       ),
+      hours: '08:00-22:00',
     });
     expect(caption(root)).toBe('no shared hours');
     expect(root.querySelector('.big')?.textContent).toBe('2 of 3awake now');
@@ -306,7 +318,7 @@ describe('<team-clock>', () => {
       ['Pago Pago', '01:00', 'away'],
     ]);
     expect(root.querySelector('.big')?.textContent).toBe('0 of 2awake now');
-    expect(caption(root)).toMatch(/^overlap 09:00–22:00 /);
+    expect(caption(root)).toMatch(/^overlap 07:00–22:00 /);
   });
 
   it('shows the minute after midnight as 00:00', async () => {
@@ -330,8 +342,8 @@ describe('<team-clock>', () => {
       '[{"city":"<b>x</b>","zone":"Mars"}]',
     ]) {
       const { root } = await mountWidget('team-clock', { zones: value, hours: 'late' });
-      expect(rows(root).map((row) => row[0])).toEqual(['London', 'Prague', 'Tokyo']);
-      expect(caption(root)).toBe('overlap 08:00–13:00 GMT');
+      expect(rows(root).map((row) => row[0])).toEqual(['Prague', 'New York', 'Tokyo']);
+      expect(caption(root)).toBe('overlap 12:00–14:00 CET');
     }
     expect(log).not.toHaveBeenCalled();
     expect(warn).not.toHaveBeenCalled();
@@ -348,10 +360,25 @@ describe('<team-clock>', () => {
   it('names the zone in the language of the page, and in English for a tag the browser rejects', async () => {
     document.documentElement.lang = 'cs';
     const czech = await mountWidget('team-clock', { zones: zones(['Praha', 'Europe/Prague']) });
-    expect(caption(czech.root)).toBe('overlap 08:00–22:00 SEČ');
+    expect(caption(czech.root)).toBe('overlap 06:00–22:00 SEČ');
     document.documentElement.lang = 'not a language tag';
     const odd = await mountWidget('team-clock', { zones: zones(['London', 'Europe/London']) });
-    expect(caption(odd.root)).toBe('overlap 08:00–22:00 GMT');
+    expect(caption(odd.root)).toBe('overlap 06:00–22:00 GMT');
+    document.documentElement.lang = '';
+  });
+
+  it('writes the short name that English has for a zone, American or British, before an offset', async () => {
+    for (const language of ['', 'en-US']) {
+      document.documentElement.lang = language;
+      const prague = await mountWidget('team-clock', { zones: zones(['Prague', 'Europe/Prague']) });
+      expect(caption(prague.root)).toBe('overlap 06:00–22:00 CET');
+      const york = await mountWidget('team-clock', {
+        zones: zones(['New York', 'America/New_York']),
+      });
+      expect(caption(york.root)).toBe('overlap 06:00–22:00 EST');
+      const tokyo = await mountWidget('team-clock', { zones: zones(['Tokyo', 'Asia/Tokyo']) });
+      expect(caption(tokyo.root)).toBe('overlap 06:00–22:00 GMT+9');
+    }
     document.documentElement.lang = '';
   });
 
@@ -487,4 +514,21 @@ describe('the look of <team-clock>', () => {
       expect(sheet).toContain(`var(${name}`);
     },
   );
+
+  it('draws the card of the board: the label, the corners, the shadow, the stars and the second dot', async () => {
+    const { element } = await mountWidget('team-clock');
+    const sheet = [...(element.shadowRoot?.adoptedStyleSheets[0]?.cssRules ?? [])]
+      .map((rule) => rule.cssText)
+      .join('\n');
+    for (const part of [
+      'font-size: 18px',
+      'text-transform: none',
+      '34px',
+      '#3a2a1a66',
+      'at 20% 70%',
+      'at 86% 40%',
+      '#FFB347',
+    ])
+      expect(sheet, part).toContain(part);
+  });
 });

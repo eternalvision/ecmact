@@ -1016,6 +1016,17 @@ const ask = async () => {
             await small('.cta .c-btn', 'action');
             await page.keyboard.press(tab);
             if (!(await here('input'))) problems.push(`${w}px: Tab did not reach the field`);
+            // a press on the cell that takes the next digit reaches the field under it (D227).
+            await page.evaluate(() =>
+              document.querySelector('otp-input').shadowRoot.querySelector('input').blur(),
+            );
+            const nextCell = await page.locator('otp-input .c-code span.on').boundingBox();
+            await page.mouse.click(
+              nextCell.x + nextCell.width / 2,
+              nextCell.y + nextCell.height / 2,
+            );
+            if (!(await here('input')))
+              problems.push(`${w}px: a press on the active cell did not focus the field`);
             if ((await read('input', 'inputmode'))[0] !== 'numeric')
               problems.push(`${w}px: the field is not numeric`);
             if ((await read('input', 'autocomplete'))[0] !== 'one-time-code')

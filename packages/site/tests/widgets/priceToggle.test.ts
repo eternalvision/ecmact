@@ -296,6 +296,22 @@ describe('<price-toggle>', () => {
       .join('\n');
     expect(sheet).toContain(`var(${name}`);
   });
+
+  it('draws the card of the board: a lower case label of weight 500, the shadow and the sizes', async () => {
+    const { element } = await mountWidget('price-toggle');
+    const sheet = [...(element.shadowRoot?.adoptedStyleSheets[0]?.cssRules ?? [])]
+      .map((rule) => rule.cssText)
+      .join('\n');
+    for (const part of [
+      'text-transform: none',
+      'font-weight: 500',
+      '#3a2a1a66',
+      'padding: 26px',
+      'line-height: 42px',
+      'padding: 4px',
+    ])
+      expect(sheet, part).toContain(part);
+  });
 });
 
 describe('the code of <price-toggle> (PL9)', () => {

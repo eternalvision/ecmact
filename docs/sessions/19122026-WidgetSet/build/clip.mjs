@@ -27,6 +27,11 @@ import { findClipped, findOverlaps } from './pageTools.mjs';
  * given, with the long values it is given and with raised text spacing (WCAG 1.4.12). A text is reported when a
  * clipping ancestor cuts its box, or an ellipsis or a line clamp cuts it.
  *
+ * A glyph may also leave a box that holds its text (a descender in a tight line, an italic that leans out), which no
+ * rectangle of the page shows. So in the plain case of the set every box of a widget that hides its overflow and does
+ * not shorten its text is drawn twice, as it is and with the overflow shown: the two pictures must be the same. A
+ * cut by the edge of the card itself, or in a box that shortens its text, is not seen by this.
+ *
  *   node docs/sessions/19122026-WidgetSet/build/clip.mjs [--target session|site|planted|set] [--widths 240,300,360] [--engines chromium]
  *
  * `session` builds the widgets of today from their source, `set` those of the new set (once a story has written
@@ -59,6 +64,80 @@ const observed = (page, tag) =>
     [tag, textAttributes],
   );
 
+/** How many changed pixels are still the noise of smoothing: two drawings of one text differ by a shade here and there. */
+const fewPixels = 4;
+
+/**
+ * Counts the pixels of two pictures of one size that differ by more than a shade. Runs in a page.
+ *
+ * @param {string[]} pictures - The two pictures, as base64 PNG.
+ * @returns {Promise<number>} The count.
+ */
+const changedPixels = async (pictures) => {
+  const [first, second] = await Promise.all(
+    pictures.map(async (picture) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${picture}`;
+      await image.decode();
+      const context = new window.OffscreenCanvas(image.width, image.height).getContext('2d');
+      context.drawImage(image, 0, 0);
+      return context.getImageData(0, 0, image.width, image.height).data;
+    }),
+  );
+  let changed = 0;
+  for (let at = 0; at < first.length; at += 4)
+    if ([0, 1, 2].some((c) => Math.abs(first[at + c] - second[at + c]) > 24)) changed += 1;
+  return changed;
+};
+
+/**
+ * Finds the glyphs that a box of a widget cuts, by drawing the box with and without its overflow hidden.
+ *
+ * @param {import('playwright').Page} page - A page with the widgets drawn.
+ * @param {string[]} tags - The widgets.
+ * @returns {Promise<{ tag: string, text: string, by: string }[]>} The boxes whose picture changes.
+ */
+const findCutGlyphs = async (page, tags) => {
+  const found = [];
+  const judge = await page.context().newPage();
+  for (const tag of tags) {
+    const boxes = await page.locator(`${tag} *`).elementHandles();
+    for (const box of boxes) {
+      const info = await box.evaluate((el) => {
+        const s = getComputedStyle(el);
+        const size = parseFloat(s.fontSize);
+        const hides = [s.overflowX, s.overflowY].some((v) => v === 'hidden' || v === 'clip');
+        const shortened =
+          el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + size * 0.6;
+        const text = el.textContent.trim();
+        const r = el.getBoundingClientRect();
+        // only a box with text of its own: an overflow that rounds a bar of a button is not a glyph.
+        const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+        if (!hides || shortened || !own || el.classList.contains('card') || r.width <= 2)
+          return undefined;
+        el.scrollIntoView({ block: 'center' });
+        return { text: text.slice(0, 40), by: `${el.localName}.${el.classList[0] ?? ''}` };
+      });
+      if (!info) continue;
+      const r = await box.boundingBox();
+      const clip = { x: r.x - 6, y: r.y - 6, width: r.width + 12, height: r.height + 12 };
+      const cut = await page.screenshot({ clip });
+      await box.evaluate((el) => el.style.setProperty('overflow', 'visible', 'important'));
+      const whole = await page.screenshot({ clip });
+      await box.evaluate((el) => el.style.removeProperty('overflow'));
+      const pixels = await judge.evaluate(changedPixels, [
+        cut.toString('base64'),
+        whole.toString('base64'),
+      ]);
+      // a text that changed between the two drawings, a countdown, is not a cut glyph.
+      const after = await box.evaluate((el) => el.textContent.trim().slice(0, 40));
+      if (pixels > fewPixels && after === info.text) found.push({ tag, pixels, ...info });
+    }
+  }
+  await judge.close();
+  return found;
+};
+
 const run = async (origin, paths, tags) => {
   return async (_name, browser) => {
     const out = { cases: {}, left: [] };
@@ -71,7 +150,14 @@ const run = async (origin, paths, tags) => {
           'right to left',
           'raised spacing',
           ...(target === 'set'
-            ? ['failed', 'failed raised spacing', 'after retry', 'after retry raised spacing']
+            ? [
+                'failed',
+                'failed raised spacing',
+                'after retry',
+                'after retry raised spacing',
+                'after yearly',
+                'after yearly raised spacing',
+              ]
             : []),
         ]) {
           const context = await browser.newContext({
@@ -161,6 +247,38 @@ const run = async (origin, paths, tags) => {
             await page.evaluate(() => window.scrollTo(0, 0));
             await page.waitForTimeout(300);
           }
+          if (variant.startsWith('after yearly')) {
+            // the toggle of `price-toggle` pressed: the card with its other plan, price and note (US2.3).
+            // the event is sent to the segment itself: the story that stays at the top of the page may lie over it.
+            await page.locator('price-toggle .c-seg button').nth(1).dispatchEvent('click');
+            await page.waitForTimeout(100);
+            const chosen = await page.evaluate(() =>
+              document
+                .querySelector('price-toggle')
+                .shadowRoot.querySelectorAll('.c-seg button')[1]
+                .getAttribute('aria-checked'),
+            );
+            if (chosen !== 'true')
+              throw new Error(`price-toggle did not choose yearly (${variant}, ${width}px)`);
+            await page.evaluate(() => window.scrollTo(0, 0));
+            await page.waitForTimeout(300);
+          }
+          if (target === 'set' && variant === 'plain') {
+            out.cases[`${width}px cut glyphs`] = await findCutGlyphs(page, tags);
+            // the sample of a widget has other letters and a looser layout than the long values of the set.
+            const sample = await context.newPage();
+            await sample.goto(`${origin}${base}/defaults.html?w=${width}`);
+            await sample.evaluate(() => document.fonts.ready);
+            await sample.waitForTimeout(700);
+            out.cases[`${width}px cut glyphs of the sample`] = await findCutGlyphs(sample, tags);
+            await sample.locator('price-toggle .c-seg button').nth(1).dispatchEvent('click');
+            await sample.waitForTimeout(100);
+            out.cases[`${width}px cut glyphs after yearly`] = await findCutGlyphs(sample, [
+              'price-toggle',
+            ]);
+            await sample.close();
+            await page.evaluate(() => window.scrollTo(0, 0));
+          }
           // the set page holds a long story that the read meter follows: measured at its start, middle and end.
           for (const place of target === 'set' ? ['start', 'middle', 'end'] : ['start']) {
             if (place !== 'start') {
@@ -208,6 +326,18 @@ if (target === 'planted') {
   tags = target === 'set' ? builtSetTags : todayTags;
   server = await serveSession(tags, [
     {
+      path: '/defaults.html',
+      html: sessionPage(
+        tags.map((tag) => ({ tag })),
+        { width: 0 },
+      )
+        .replace('width:0px', 'width:var(--w,360px)')
+        .replace(
+          '<body>',
+          '<body><script>document.documentElement.style.setProperty("--w", new URLSearchParams(location.search).get("w") + "px")</script>',
+        ),
+    },
+    {
       path: '/session.html',
       html: sessionPage(
         tags.map((tag) => ({ tag, attributes: { ...setAttributes[tag], ...overrides[tag] } })),
@@ -243,6 +373,8 @@ try {
       'failed raised spacing',
       'after retry',
       'after retry raised spacing',
+      'after yearly',
+      'after yearly raised spacing',
     ],
     engines,
   };

@@ -84,20 +84,21 @@ const segments = (name: string, labels: string[], index: Signal<number>) => {
 const face = `var(--w-font, '${fontFamily('familjen-grotesk')}', 'Familjen Grotesk', ui-sans-serif, system-ui, sans-serif)`;
 
 const css = `
-  .card { border-radius: var(--w-radius, 28px 28px 28px 44px); background: var(--w-bg, #F2EFE6); color: var(--w-fg, #2533D9); box-shadow: var(--w-shadow, 0 18px 40px -16px #2533d966, 0 2px 6px #2533d933); font-family: ${face}; }
-  .label { font-weight: 500; letter-spacing: 0.04em; opacity: 1; }
-  .body { gap: 12px; justify-content: space-between; }
-  .c-seg { flex-wrap: nowrap; gap: 0; padding: 2px; border-radius: 999px; background: #E2DFF2; }
-  .c-seg button { display: block; flex: 1 1 0; min-width: 0; padding: 0 8px; border: 2px solid transparent; border-radius: 999px; background-clip: padding-box; font-weight: 600; line-height: 40px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .c-seg [aria-checked='true'] { border-color: transparent; background: var(--w-accent, #2533D9); color: var(--w-on-accent, #F2EFE6); }
+  .card { padding: 26px; border-radius: var(--w-radius, 28px 28px 28px 44px); background: var(--w-bg, #F2EFE6); color: var(--w-fg, #2533D9); box-shadow: var(--w-shadow, 0 34px 60px -24px #3a2a1a66, 0 10px 20px -10px #0000002e); font-family: ${face}; }
+  .label { font-size: 15px; font-weight: 500; letter-spacing: normal; line-height: normal; text-transform: none; opacity: 1; }
+  .body { display: contents; }
+  .choice { flex: none; }
+  .c-seg { flex-wrap: nowrap; gap: 0; padding: 4px; border-radius: 999px; background: #E2DFF2; }
+  .c-seg button { display: block; flex: 1 1 0; min-width: 0; margin: -2px 0; padding: 0 8px; border: solid transparent; border-width: 2px 0; border-radius: 999px; background-clip: padding-box; font-size: 14px; font-weight: 700; line-height: 40px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .c-seg [aria-checked='true'] { border-color: transparent; background: var(--w-accent, #2533D9); background-clip: padding-box; color: var(--w-on-accent, #F2EFE6); }
   @media (forced-colors: active) { .c-seg [aria-checked='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
   .price { margin: 0; font-family: var(--w-display, ${face}); font-size: 48px; font-weight: 700; line-height: 1; letter-spacing: -0.05em; overflow-wrap: anywhere; }
-  .price.clamp { -webkit-line-clamp: 1; line-clamp: 1; }
+  .price.clamp { display: block; white-space: nowrap; text-overflow: ellipsis; padding: 6px 0; margin: -6px 0; }
   .price.mid { font-size: 34px; }
   .price.long { font-size: 22px; }
-  .note { margin: 4px 0 0; font-size: 15px; font-weight: 500; line-height: 1.25; }
+  .note { margin: 6px 0 0; font-size: 16px; font-weight: 500; line-height: 1.3; }
   .cta { flex: none; }
-  .cta .c-btn { display: block; width: 100%; padding: 0 12px; border-color: var(--w-accent, #2533D9); border-radius: 999px; background: var(--w-accent, #2533D9); color: var(--w-on-accent, #F2EFE6); font-size: 15px; font-weight: 700; line-height: 40px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cta .c-btn { display: block; width: 100%; padding: 0 12px; border-color: var(--w-accent, #2533D9); border-radius: 999px; background: var(--w-accent, #2533D9); color: var(--w-on-accent, #F2EFE6); font-size: 15px; font-weight: 700; line-height: 42px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .c-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 `;
 

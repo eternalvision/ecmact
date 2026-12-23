@@ -88,7 +88,7 @@ const neon = '#9DFF6A';
 const ground = '#0B0F0C';
 
 const css = `
-  .card { border-radius: var(--w-radius, 10px); background: var(--w-bg, ${ground}); color: var(--w-accent, ${neon}); box-shadow: var(--w-shadow, 0 0 0 1px #9dff6a33, 0 18px 40px -16px #000000b3); }
+  .card { border-radius: var(--w-radius, 10px); background: var(--w-bg, ${ground}); color: var(--w-accent, ${neon}); box-shadow: var(--w-shadow, 0 34px 60px -24px #3a2a1a66, 0 10px 20px -10px #0000002e); }
   .label { font-size: 15px; letter-spacing: 0.1em; }
   .body { display: contents; }
   .group { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -96,6 +96,8 @@ const css = `
   .top:empty { display: none; }
   .sent { margin: 0; font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--w-fg, #CFEFC0); }
   .sent.clamp { -webkit-line-clamp: 2; line-clamp: 2; }
+  .card { isolation: isolate; }
+  .card::before { z-index: 1; }
   .field { min-width: 0; }
   .c-code { gap: 5px; }
   .c-code span {
@@ -103,12 +105,17 @@ const css = `
     border-radius: var(--w-control-radius, 0); color: var(--w-accent, ${neon}); font-family: inherit; font-size: 22px; font-weight: 700; max-width: none;
   }
   .c-code span.on { border-color: var(--w-accent, ${neon}); background: #9dff6a1a; background: color-mix(in srgb, var(--w-accent, ${neon}) 10%, transparent); }
+  .c-code span.on { pointer-events: none; }
   .cta .c-btn {
     display: block; width: 100%; max-width: 100%; padding: 0 12px; border: 1px solid var(--w-accent, ${neon}); border-radius: 2px;
     background: #9dff6a14; background: color-mix(in srgb, var(--w-accent, ${neon}) 8%, transparent); color: var(--w-accent, ${neon});
     font-size: 14px; font-weight: 700; letter-spacing: 0.2em; line-height: 44px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .cta .c-btn[aria-disabled='true'] { border-style: solid; }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .c-code span.on { -webkit-backdrop-filter: blur(12px) saturate(150%); backdrop-filter: blur(12px) saturate(150%); }
+    .cta .c-btn { -webkit-backdrop-filter: blur(12px) saturate(150%); backdrop-filter: blur(12px) saturate(150%); }
+  }
   .foot { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
   .foot .c-btn {
     max-width: 100%; border: 1px solid var(--w-accent, ${neon}); border-radius: 2px; color: var(--w-accent, ${neon});
