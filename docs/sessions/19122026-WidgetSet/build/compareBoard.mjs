@@ -327,7 +327,9 @@ const chosen = Object.entries(cards).filter(
 );
 const built = await buildSession([...new Set(chosen.map(([name, card]) => card.tag ?? name))]);
 const pages = chosen.map(([name, card]) => {
-  const widget = sessionPage([{ tag: card.tag ?? name, attributes: card.attributes }], { width: 260 });
+  const widget = sessionPage([{ tag: card.tag ?? name, attributes: card.attributes }], {
+    width: 260,
+  });
   const html = widget
     .replace(
       '</style>',

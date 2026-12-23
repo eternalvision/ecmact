@@ -8,21 +8,15 @@
   "engines": {
     "chromium": {
       "problems": [],
-      "paste": [
-        "clipboard"
-      ]
+      "paste": ["clipboard"]
     },
     "firefox": {
       "problems": [],
-      "paste": [
-        "clipboard"
-      ]
+      "paste": ["clipboard"]
     },
     "webkit": {
       "problems": [],
-      "paste": [
-        "clipboard"
-      ]
+      "paste": ["clipboard"]
     }
   },
   "problems": []

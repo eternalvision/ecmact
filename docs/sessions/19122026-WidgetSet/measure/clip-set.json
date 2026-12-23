@@ -4,12 +4,7 @@
   "commit": "dd5a084",
   "at": "2026-12-23T16:21:45.687Z",
   "target": "set",
-  "widths": [
-    240,
-    260,
-    300,
-    360
-  ],
+  "widths": [240, 260, 300, 360],
   "variants": [
     "plain",
     "long word",
