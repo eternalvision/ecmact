@@ -45,6 +45,7 @@
     "llm": "node scripts/check-dist.ts && npm run llm --workspace packages/site",
     "test:llm": "node scripts/check-dist.ts && npm run test:llm --workspace packages/site",
     "bench": "npm run build && node scripts/benchmark.mjs",
+    "bench:hook": "npm run build && npm run build:dev && node scripts/bench-hook.mjs",
     "size": "node scripts/size.mjs",
     "brand:images": "node scripts/brand-images.mjs"
   },
