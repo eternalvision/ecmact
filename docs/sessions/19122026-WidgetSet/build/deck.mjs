@@ -439,7 +439,6 @@ const checks = {
     return out;
   },
 
-  /** AC-04: every Tab stop of the stage, at 100% and 120%, in two windows. */
   /**
    * US2.7 AC-07: a drag inside `before-after` and `audio-clip`, by mouse and by touch, moves the value and neither
    * picks the card up nor pans the field, at 100% and 60%; the card does not bob under the pointer; the keys move no
@@ -518,6 +517,10 @@ const checks = {
               await page.waitForTimeout(16);
             }
             during = await read(page, tag);
+            // the card does not bob while the finger that drags is down.
+            await page.waitForTimeout(700);
+            const later = await read(page, tag);
+            expect(later.box === during.box, `${label}: the card bobbed during the drag`);
             await send('touchEnd', []);
             await page.waitForTimeout(300);
             expect(!started.held && !during.held, `${label}: the card is held`);
@@ -549,6 +552,7 @@ const checks = {
     return out;
   },
 
+  /** AC-04: every Tab stop of the stage, at 100% and 120%, in two windows. */
   async walk(browser, engine) {
     const out = { problems: [], sizes: {} };
     const tab = engine === 'webkit' ? 'Alt+Tab' : 'Tab';

@@ -70,6 +70,7 @@ const pointer = (target: Element, type: string, clientX: number, init: PointerEv
     cancelable: true,
     button: 0,
     pointerId: 1,
+    isPrimary: true,
     clientX,
     ...init,
   });

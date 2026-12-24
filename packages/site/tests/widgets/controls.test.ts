@@ -1262,6 +1262,7 @@ describe('scrub', () => {
       cancelable: true,
       button: 0,
       pointerId: 1,
+      isPrimary: true,
       clientX,
       ...init,
     });
@@ -1272,6 +1273,15 @@ describe('scrub', () => {
   afterEach(() => {
     document.body.replaceChildren();
     vi.restoreAllMocks();
+  });
+
+  it('leaves the drag to the first finger', () => {
+    const { element, restore, seen } = surface();
+    pointer(element, 'pointerdown', 150);
+    pointer(element, 'pointerdown', 250, { pointerId: 2, isPrimary: false });
+    pointer(element, 'pointercancel', 150);
+    expect(seen).toEqual([0.25]);
+    expect(restore).toHaveBeenCalledTimes(1);
   });
 
   it('follows a drag as a share of the surface, takes the pointer and focuses the range', () => {

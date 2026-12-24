@@ -461,7 +461,8 @@ export const scrub = ({ range, follow, hold }: ScrubOptions) => {
      * @param event - The `pointerdown`.
      */
     onpointerdown: (event: PointerEvent) => {
-      if (event.button !== 0) return;
+      // a second finger does not take the drag from the first, so a cancel still goes back to where that one began.
+      if (event.button !== 0 || !event.isPrimary) return;
       event.preventDefault();
       range().focus({ preventScroll: true });
       drag = { pointer: event.pointerId, back: hold() };

@@ -1,25 +1,25 @@
 {
   "script": "controls",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "81d4349",
-  "at": "2026-12-24T19:52:32.078Z",
+  "commit": "bf6a8dc",
+  "at": "2026-12-24T20:00:10.671Z",
   "status": "measured",
   "story": "US2.7",
   "engines": {
     "chromium": {
       "seen": {
         "240px": {
-          "asked": 1,
+          "asked": ["bytes=0-"],
           "spoken": "0:01 of 0:02",
           "line": "0:02 clip"
         },
         "260px": {
-          "asked": 1,
+          "asked": ["bytes=0-"],
           "spoken": "0:01 of 0:02",
           "line": "0:02 clip"
         },
         "360px": {
-          "asked": 1,
+          "asked": ["bytes=0-"],
           "spoken": "0:01 of 0:02",
           "line": "0:02 clip"
         },
@@ -29,12 +29,12 @@
         "touch before-after": {
           "across": 75,
           "down": 75,
-          "scrolled": 197
+          "scrolled": 187
         },
         "touch audio-clip": {
           "across": 24,
           "down": 24,
-          "scrolled": 197
+          "scrolled": 196
         }
       },
       "problems": []
@@ -42,17 +42,17 @@
     "firefox": {
       "seen": {
         "240px": {
-          "asked": 1,
+          "asked": ["bytes=0-"],
           "spoken": "0:01 of 0:02",
           "line": "0:02 clip"
         },
         "260px": {
-          "asked": 1,
+          "asked": ["bytes=0-"],
           "spoken": "0:01 of 0:02",
           "line": "0:02 clip"
         },
         "360px": {
-          "asked": 1,
+          "asked": ["bytes=0-"],
           "spoken": "0:01 of 0:02",
           "line": "0:02 clip"
         },
@@ -65,17 +65,17 @@
     "webkit": {
       "seen": {
         "240px": {
-          "asked": 2,
+          "asked": ["bytes=0-1", "bytes=0-39867"],
           "spoken": "0:01 of 0:02",
           "line": "0:02 clip"
         },
         "260px": {
-          "asked": 2,
+          "asked": ["bytes=0-1", "bytes=0-39867"],
           "spoken": "0:01 of 0:02",
           "line": "0:02 clip"
         },
         "360px": {
-          "asked": 2,
+          "asked": ["bytes=0-1", "bytes=0-39867"],
           "spoken": "0:01 of 0:02",
           "line": "0:02 clip"
         },

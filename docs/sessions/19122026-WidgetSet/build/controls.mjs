@@ -1359,7 +1359,10 @@ const media = async () => {
         const context = await browser.newContext({ viewport, deviceScaleFactor: 2, ...options });
         const page = await context.newPage();
         const asked = [];
-        page.on('request', (r) => r.url().endsWith('.mp3') && asked.push(r.url()));
+        page.on(
+          'request',
+          (r) => r.url().endsWith('.mp3') && asked.push(r.headers().range ?? 'whole'),
+        );
         page.on('pageerror', (e) => problems.push(String(e)));
         await page.goto(`${local.origin}${base}/${path}`);
         await page.waitForFunction(() => document.querySelector('audio-clip')?.shadowRoot);
@@ -1519,7 +1522,10 @@ const media = async () => {
         await page.mouse.click(wave.x + wave.width * 0.5, wave.y + wave.height / 2);
         state = await clipState(page);
         expect(state.lit === 16, `${w}px: a press in the middle lit ${state.lit}`);
-        seen[`${w}px`] = { asked: asked.length, spoken: state.spoken, line: state.line };
+        // one load after the press; WebKit asks for the first two bytes before it asks for the file.
+        const loads = asked.filter((range) => range !== 'bytes=0-1');
+        expect(loads.length === 1, `${w}px: the clip was loaded ${loads.length} times: ${asked}`);
+        seen[`${w}px`] = { asked: [...asked], spoken: state.spoken, line: state.line };
 
         // the removed element stops.
         await page.locator('audio-clip .play').click();
@@ -1608,6 +1614,15 @@ const media = async () => {
       seen.missing = { asked: asked.length };
       expect(asked.length >= 2, `a new press asked ${asked.length} times in all`);
       await context.close();
+
+      // a right-to-left page: the divider still goes the way of the arrow, as it is drawn from the left.
+      const rtl = await open('media-360.html', { width: 440, height: 800 });
+      await rtl.page.evaluate(() => (document.documentElement.dir = 'rtl'));
+      await rtl.page.locator('before-after input').focus();
+      await rtl.page.keyboard.press('ArrowRight');
+      const turned = await value(rtl.page, 'before-after');
+      expect(turned === 51, `ArrowRight on a right-to-left page gave ${turned}`);
+      await rtl.context.close();
 
       // touch: Chromium only can send a real one.
       if (name === 'chromium') {

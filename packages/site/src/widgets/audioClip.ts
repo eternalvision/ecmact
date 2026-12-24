@@ -155,7 +155,7 @@ export const defineAudioClip = () =>
       /** Puts the button back and says that the clip is unavailable (B12). */
       const fail = () => {
         attempt++;
-        sounding = false;
+        silence();
         playing.value = false;
         failed.value = true;
       };
@@ -175,8 +175,11 @@ export const defineAudioClip = () =>
           return;
         }
         // a new press after a failure sets the address again, which makes the element ask anew.
-        if (failed.value || sound.getAttribute('src') !== address)
+        if (failed.value || sound.getAttribute('src') !== address) {
+          // the length of the last load is not that of this one: the bars keep their place until it is read again.
+          length.value = 0;
           sound.setAttribute('src', address);
+        }
         failed.value = false;
         playing.value = true;
         const mine = ++attempt;
@@ -209,8 +212,10 @@ export const defineAudioClip = () =>
       });
       sound.addEventListener('ended', () => {
         playing.value = false;
-        sounding = false;
         show(bars.count);
+        // a paused clip that is sought to its end also sends `ended`, and nothing came to its end.
+        if (!sounding) return;
+        sounding = false;
         emit('ended');
       });
       sound.addEventListener('timeupdate', () => {
@@ -257,11 +262,17 @@ export const defineAudioClip = () =>
         value: at,
         min: 0,
         max: bars.count,
+        /**
+         * Says the time of a bar, of the length as it is written.
+         *
+         * @param bar - The bar.
+         * @returns Such as "0:08 of 0:32".
+         */
         spoken: (bar) => {
-          const whole = template.value ? sampleData.seconds : length.value;
+          const whole = Math.round(template.value ? sampleData.seconds : length.value);
           return say(props.timeText, {
             time: whole > 0 ? formatTime((bar / bars.count) * whole) : unknown,
-            length: whole > 0 ? formatTime(Math.round(whole)) : unknown,
+            length: whole > 0 ? formatTime(whole) : unknown,
           });
         },
       });
@@ -317,14 +328,32 @@ export const defineAudioClip = () =>
             {
               class: 'wave',
               ...scrub({
+                /**
+                 * Gives the range that takes the focus.
+                 *
+                 * @returns The range.
+                 */
                 range: () => input,
+                /**
+                 * Seeks to the bar under the pointer.
+                 *
+                 * @param share - Where the pointer is, from 0 to 1.
+                 */
                 follow: (share) => {
                   at.value = Math.round(share * bars.count);
                 },
+                /**
+                 * Remembers the place in the clip before a drag: its time, which is finer than its bar.
+                 *
+                 * @returns What puts it back there.
+                 */
                 hold: () => {
                   const from = at.peek();
+                  const time = length.peek() > 0 ? sound.currentTime : undefined;
                   return () => {
-                    at.value = from;
+                    show(from);
+                    if (length.peek() > 0)
+                      sound.currentTime = time ?? (from / bars.count) * length.peek();
                   };
                 },
               }),

@@ -149,7 +149,9 @@ describe('<audio-clip> without a clip', () => {
     const { root, button, range, wave, events } = await mount({});
     button.click();
     seek(range, 0);
-    wave.dispatchEvent(new PointerEvent('pointerdown', { button: 0, pointerId: 1, clientX: 320 }));
+    wave.dispatchEvent(
+      new PointerEvent('pointerdown', { button: 0, pointerId: 1, isPrimary: true, clientX: 320 }),
+    );
     expect(play).not.toHaveBeenCalled();
     expect(lit(root)).toBe(13);
     expect(range.value).toBe('13');
@@ -224,7 +226,9 @@ describe('<audio-clip> with a clip', () => {
     seek(range, 4);
     expect(media.currentTime).toBe(4);
     expect(lit(root)).toBe(4);
-    wave.dispatchEvent(new PointerEvent('pointerdown', { button: 0, pointerId: 1, clientX: 160 }));
+    wave.dispatchEvent(
+      new PointerEvent('pointerdown', { button: 0, pointerId: 1, isPrimary: true, clientX: 160 }),
+    );
     expect(media.currentTime).toBe(16);
     wave.dispatchEvent(new PointerEvent('pointercancel', { pointerId: 1 }));
     expect(media.currentTime).toBe(4);
@@ -278,12 +282,80 @@ describe('<audio-clip> with a clip', () => {
     expect(button.getAttribute('aria-label')).toBe('Play the clip');
     expect(lines(root)).toEqual(['clip unavailable']);
     expect(root.querySelector('[role="status"]')?.textContent).toBe('clip unavailable');
-    audio.removeAttribute('src');
+    const set = vi.spyOn(audio, 'setAttribute');
     button.click();
-    expect(audio.getAttribute('src')).toBe(src);
+    expect(set).toHaveBeenCalledWith('src', src);
     expect(play).toHaveBeenCalledTimes(2);
     expect(lines(root)).toEqual(['–:–– clip']);
     expect(events).toEqual([]);
+  });
+
+  it('sends `pause` for a clip that fails while it sounds, and starts its retry at the same place', async () => {
+    const { button, events, fire, known, media, root } = await mount();
+    button.click();
+    known(32);
+    fire('playing');
+    media.currentTime = 8;
+    fire('timeupdate');
+    fire('error');
+    expect(events).toEqual(['play', 'pause']);
+    button.click();
+    // the reload puts the clip at its start before its metadata is read.
+    media.currentTime = 0;
+    fire('timeupdate');
+    expect(lit(root)).toBe(8);
+    known(32);
+    expect(media.currentTime).toBe(8);
+  });
+
+  it('sends no `ended` for a paused clip that is sought to its end', async () => {
+    const { button, events, fire, known, media, range, root } = await mount();
+    button.click();
+    known(32);
+    fire('playing');
+    button.click();
+    fire('pause');
+    seek(range, 32);
+    media.ended = true;
+    fire('ended');
+    expect(lit(root)).toBe(32);
+    expect(events).toEqual(['play', 'pause']);
+  });
+
+  it('takes a cancelled drag back to the time, not to the bar', async () => {
+    const { button, known, media, wave, fire } = await mount();
+    button.click();
+    known(3200);
+    media.currentTime = 1010;
+    fire('timeupdate');
+    const at = { button: 0, pointerId: 1, isPrimary: true, clientX: 320 };
+    wave.dispatchEvent(new PointerEvent('pointerdown', at));
+    wave.dispatchEvent(new PointerEvent('pointercancel', { pointerId: 1 }));
+    expect(media.currentTime).toBe(1010);
+  });
+
+  it('takes a drag that began before the length was known back to its bar', async () => {
+    const { button, known, media, wave, root } = await mount();
+    const at = { button: 0, pointerId: 1, isPrimary: true, clientX: 80 };
+    const cancel = () =>
+      wave.dispatchEvent(new PointerEvent('pointercancel', { pointerId: at.pointerId }));
+    wave.dispatchEvent(new PointerEvent('pointerdown', at));
+    cancel();
+    expect(lit(root)).toBe(0);
+    button.click();
+    wave.dispatchEvent(new PointerEvent('pointerdown', at));
+    known(32);
+    cancel();
+    expect(media.currentTime).toBe(0);
+    expect(lit(root)).toBe(0);
+  });
+
+  it('says the time of the last bar as the length', async () => {
+    const { button, known, range } = await mount();
+    button.click();
+    known(2.6);
+    seek(range, 32);
+    expect(range.getAttribute('aria-valuetext')).toBe('0:03 of 0:03');
   });
 
   it.each(['NotSupportedError', 'NotAllowedError', 'SecurityError'])(

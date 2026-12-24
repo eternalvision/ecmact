@@ -43,7 +43,7 @@ const css = `
   .label { padding: 0; font-size: 15px; font-weight: 500; letter-spacing: normal; line-height: normal; text-transform: none; opacity: 1; }
   .body { display: contents; }
   .caption { font-size: 14px; font-weight: 500; line-height: normal; }
-  .cmp { position: relative; flex: none; height: 200px; border-radius: 20px; overflow: hidden; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; background: repeating-linear-gradient(135deg, #D9DCE6 0 10px, #C9CEDB 10px 20px); }
+  .cmp { direction: ltr; position: relative; flex: none; height: 200px; border-radius: 20px; overflow: hidden; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; background: repeating-linear-gradient(135deg, #D9DCE6 0 10px, #C9CEDB 10px 20px); }
   .cmp:focus-within { outline: 3px solid var(--w-focus, var(--w-accent, #3D5AFE)); outline-offset: 3px; }
   .side { position: absolute; inset: 0; pointer-events: none; }
   .after { background: var(--w-accent, #3D5AFE); clip-path: inset(0 0 0 var(--split)); }
@@ -100,6 +100,12 @@ export const defineBeforeAfter = () =>
         value: split,
         min: limits.min,
         max: limits.max,
+        /**
+         * Says the place of the divider.
+         *
+         * @param value - The split.
+         * @returns Such as "Before 50 percent".
+         */
         spoken: (value) => say(props.spokenText, { n: value }),
       });
 
@@ -108,10 +114,25 @@ export const defineBeforeAfter = () =>
         {
           class: 'cmp',
           ...scrub({
+            /**
+             * Gives the range that takes the focus.
+             *
+             * @returns The range.
+             */
             range: () => control.querySelector('input') as HTMLInputElement,
+            /**
+             * Puts the divider under the pointer.
+             *
+             * @param share - Where the pointer is, from 0 to 1.
+             */
             follow: (share) => {
               split.value = readSplit(String(share * 100));
             },
+            /**
+             * Remembers the place of the divider before a drag.
+             *
+             * @returns What puts it back there.
+             */
             hold: () => {
               const from = split.peek();
               return () => {
