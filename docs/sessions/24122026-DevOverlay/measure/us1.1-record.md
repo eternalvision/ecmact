@@ -1,15 +1,15 @@
 # US1.1 (#365): the flag, the development build and the types
 
-Node 22.21.1, macOS 27.2.1, Vite 8.4.2, Vitest 5.1.2, merge base `e8e8009` (`origin/main` with US0.1 merged in; the same result held against `792f56b` before the merge).
+Node 22.21.1, macOS 27.2.1, Vite 8.4.2, Vitest 5.1.2, merge base `f37f509` (`origin/main` with US0.1 and US0.3; the same result held against `792f56b` and `e8e8009` before).
 
 ## Production is unchanged (AC-05, N01)
 
-`npm run build:all && npm run test:hook && node scripts/check-hook.ts --base e8e8009`:
+`npm run build:all && npm run test:hook && node scripts/check-hook.ts --base f37f509`:
 
 ```
-dist/index.js: identical to e8e8009
-dist/index.cjs: identical to e8e8009
-size: every row equals e8e8009
+dist/index.js: identical to f37f509
+dist/index.cjs: identical to f37f509
+size: every row equals f37f509
 the production files hold no hook
 ```
 
@@ -27,7 +27,7 @@ the production files hold no hook
 
 ## The gate
 
-`npm run lint && npm run format:check && npm run typecheck && npm test` on the merged tree, exit 0: happy-dom (`dom` and `dom-dev`) 2456 passed and 6 skipped; the library in Chromium, Firefox and WebKit 1348 passed and 7 skipped each; the playground and the workspaces pass.
+`npm run lint && npm run format:check && npm run typecheck && npm test` on the merged tree: happy-dom (`dom` and `dom-dev`) 2456 passed and 6 skipped; the library in Chromium, Firefox and WebKit 1348 passed and 7 skipped each. Another session held port 4318, so the playground's Firefox and WebKit tests and the workspaces were run after it, on their own: all pass. Under a load average of 27 `proof-clock` "ticks once a second" of the site timed out once; alone and in the whole site suite it passes.
 
 ## Review
 
