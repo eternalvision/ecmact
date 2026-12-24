@@ -1097,3 +1097,11 @@ Owner, 2026-12-22 ("Совсем 1:1"; #253 reopened). The look departures of D2
 - **Q7 (a).** "Search the docs" is not drawn until the site has a search, the link reads "Playground", and hiding lasts until the dev server restarts ("Hide until restart").
 
 This reverses the part of D81 that lists DevTools for the component tree as not planned.
+
+## D234 (owner, 2026-12-24) The plan of the dev overlay is approved, its issues exist (#289)
+
+`docs/plans/2026-12-24-dev-overlay-plan.md` version 1.1 is approved with its decisions PO1 to PO22 and the closed list of browser files (PO8). The issues #361 to #389, the milestone "Dev tools" and the label `devtools` were created after his "create". The answers:
+
+- **Q-A (a).** The hook merges into `main` before `v3.2.0`, switched off. 3.2.0 may carry the changed source maps and the declaration files that nothing exports; `dist/index.js` and `dist/index.cjs` stay identical byte for byte, and every hook story proves it.
+- **Q-B (a).** AC-40 and AC-45 run on a fixture that keeps the three components of the starter at `288c93b`. AC-55 is recorded on the starter of that day: the indicator, its own tree and its `count` row. This departs from the letter of AC-55.
+- **Q-C (a).** Sessions merge the story PRs themselves once CI is green and the required review is done. Tags and publications stay the owner's.
