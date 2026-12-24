@@ -32,6 +32,10 @@ describe('originalPosition', () => {
     ['an empty line', 'AAAA;;AACA', 1, 0],
     ['an empty map', '', 0, 0],
     ['a segment without a source', 'AAAA,E', 0, 2],
+    ['a source before the first', 'ADAA', 0, 0],
+    ['a line before the first', 'AADA', 0, 0],
+    ['a column before the first', 'AAAD', 0, 0],
+    ['a number too long to hold', `AA${'g'.repeat(300)}BA`, 0, 0],
   ])('answers nothing for %s', (_name, mappings, lineNumber, column) => {
     expect(originalPosition(mappings, lineNumber, column)).toBeUndefined();
   });

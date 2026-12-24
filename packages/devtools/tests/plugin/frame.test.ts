@@ -43,6 +43,9 @@ const maps: Record<string, object> = {
   'bad-source.js': { sources: ['%E0%A4%A.ts'], sourcesContent: ['b'] },
   'no-source.js': { sources: ['a.ts'], mappings: 'ACAA' },
   'unmapped.js': { sources: ['a.ts'], mappings: '' },
+  'rooted-web.js': { sourceRoot: 'webpack://pkg/', sources: ['a.ts'], sourcesContent: ['a'] },
+  'number-content.js': { sources: ['n.ts'], sourcesContent: [12] },
+  'long.js': { sources: ['long.ts'], sourcesContent: ['1\n2\n3\n4\n5\n6\n7'], mappings: 'AAGA' },
 };
 
 const config = (more: InlineConfig = {}): InlineConfig => ({
@@ -53,8 +56,14 @@ const config = (more: InlineConfig = {}): InlineConfig => ({
   plugins: [
     {
       name: 'fixture-maps',
+      resolveId(id) {
+        if (id === '/throws') throw new Error('no');
+        return id === '/virtual:a' ? '\0virtual:a' : undefined;
+      },
       // gives the files Vite would refuse to read a way into the graph, as a plugin's own `load` does
       load(id) {
+        if (id === '\0virtual:a') return 'export default 1;';
+        if (id.endsWith('/added.js')) return { code: '\n\nexport default 1;', map: null };
         if (id.endsWith('/mapped.js')) {
           const map = { version: 3, names: [], mappings: 'AAAA', sources: ['app/src/typed.ts'] };
           return { code: 'export default 1;', map };
@@ -62,6 +71,8 @@ const config = (more: InlineConfig = {}): InlineConfig => ({
         return /(secret|blocked)\.ts$/.test(id) ? typed : undefined;
       },
       transform(code, id) {
+        // the marker of a plugin that has no map
+        if (id.endsWith('/sourceless.js')) return { code: `\n${code}`, map: { mappings: '' } };
         const map = maps[id.slice(id.lastIndexOf('/') + 1)];
         if (!map) return undefined;
         return { code: `${code}\n`, map: { version: 3, names: [], mappings: 'AAAA', ...map } };
@@ -94,6 +105,17 @@ beforeAll(async () => {
   await write('app/src/plain.js', `export const plain = () => {\r\n${thrown}\r\n};\r\n`);
   await write('app/src/hot.ts', typed);
   await write('app/src/queried.ts', typed);
+  await write('app/src/twice.ts', typed);
+  await write('app/src/sp ace.ts', typed);
+  await write('app/src/html-proxy-tools.ts', typed);
+  await write('app/src/style.css', 'a { color: red; }');
+  await write('app/src/added.js', 'export default 1;');
+  await write('app/src/gone.js', 'export default 1;');
+  await write('app/src/sourceless.js', 'export default 1;');
+  await write(
+    'app/src/imports.js',
+    `import { main } from './main';\nexport const fail = () => {\n${thrown}\n};\nimport.meta.hot?.accept();\n`,
+  );
   for (const name of Object.keys(maps)) await write(`app/src/${name}`, 'export default 1;');
   await mkdir(join(root, 'node_modules'), { recursive: true });
   await symlink(join(base, 'linked'), join(root, 'node_modules/linked'), 'junction');
@@ -194,9 +216,43 @@ describe('what is refused', () => {
     'bad-source.js',
     'no-source.js',
     'unmapped.js',
+    'sourceless.js',
+    'rooted-web.js',
   ])('answers nothing when the map of %s does not lead to a file it may show', async (name) => {
     await served(`/src/${name}`);
     await expect(frame(`/src/${name}`)).resolves.toBeUndefined();
+  });
+
+  it('answers nothing for a module of no file and for a style sheet', async () => {
+    await served('/virtual:a');
+    await expect(frame('/virtual:a')).resolves.toBeUndefined();
+    await served('/src/style.css?direct');
+    await expect(frame('/src/style.css?direct')).resolves.toBeUndefined();
+  });
+
+  it('answers nothing for a file that has not the lines of the code, or is gone', async () => {
+    await served('/src/added.js');
+    await expect(frame('/src/added.js', 3, 1)).resolves.toBeUndefined();
+    await served('/src/gone.js');
+    await rm(join(root, 'src/gone.js'));
+    await expect(frame('/src/gone.js')).resolves.toBeUndefined();
+  });
+
+  it('answers nothing instead of failing when a plugin throws for the address', async () => {
+    await expect(frame('/throws')).resolves.toBeUndefined();
+  });
+
+  it('answers nothing for a file asked in two ways when the address has no query', async () => {
+    const { line, column } = place(await served('/src/twice.ts?v=1'));
+    await served('/src/twice.ts?v=2');
+    await expect(frame('/src/twice.ts', line, column)).resolves.toBeUndefined();
+    await expect(frame('/src/twice.ts?v=2', line, column)).resolves.toMatchObject({ line: 10 });
+  });
+
+  it('answers nothing for a line past a module without a map, or too large to hold', async () => {
+    await served('/src/plain.js');
+    await expect(frame('/src/plain.js', 99, 1)).resolves.toBeUndefined();
+    await expect(frame('/src/plain.js', '9'.repeat(30), 1)).resolves.toBeUndefined();
   });
 
   it.each([
@@ -288,7 +344,7 @@ describe('what is mapped', () => {
     }
   });
 
-  it('takes a path for an address and the timestamp of a first load', async () => {
+  it('takes a path for an address', async () => {
     const { line, column } = place(await served('/src/typed.ts'));
     await expect(readFrame(server, query('/src/typed.ts', line, column))).resolves.toMatchObject({
       line: 10,
@@ -302,6 +358,51 @@ describe('what is mapped', () => {
       line: 10,
     });
     await expect(frame('/src/queried.ts?v=other', line, column)).resolves.toBeUndefined();
+  });
+
+  it('takes the lines of a module without a map from its file, not from the served code', async () => {
+    const code = await served('/src/imports.js');
+    expect(code).toContain('createHotContext');
+    await expect(frame('/src/imports.js', 3, 9)).resolves.toMatchObject({
+      line: 3,
+      first: 1,
+      lines: [
+        "import { main } from './main';",
+        'export const fail = () => {',
+        thrown,
+        '};',
+        'import.meta.hot?.accept();',
+      ],
+    });
+  });
+
+  it('answers two lines before and two after', async () => {
+    await served('/src/long.js');
+    await expect(frame('/src/long.js')).resolves.toMatchObject({
+      line: 4,
+      first: 2,
+      lines: ['2', '3', '4', '5', '6'],
+    });
+  });
+
+  it.each(['/src/sp%20ace.ts', '/src/sp%20ace.ts?x=a%20b', '/src/html-proxy-tools.ts'])(
+    'answers %s',
+    async (path) => {
+      const { line, column } = place(await served(decodeURI(path)));
+      await expect(frame(path, line, column)).resolves.toMatchObject({ line: 10 });
+    },
+  );
+
+  it('answers under a `base` with a space', async () => {
+    const based = await createServer(config({ base: '/my app/' }));
+    try {
+      const { line, column } = place(await served('/src/typed.ts', based));
+      await expect(frame('/my%20app/src/typed.ts', line, column, based)).resolves.toMatchObject({
+        line: 10,
+      });
+    } finally {
+      await based.close();
+    }
   });
 
   it('counts a module without a map as its own source and ends the lines at the file', async () => {
@@ -318,6 +419,7 @@ describe('what is mapped', () => {
     ['no-content.js', 'src/gone.ts', 1, []],
     ['short-content.js', 'src/short.ts', 5, []],
     ['rooted.js', 'src/deep/r s.ts', 1, ['r']],
+    ['number-content.js', 'src/n.ts', 1, []],
   ])('answers %s from its map', async (name, path, line, lines) => {
     await served(`/src/${name}`);
     await expect(frame(`/src/${name}`)).resolves.toMatchObject({ path, line, lines });
@@ -328,8 +430,9 @@ describe('over HTTP', () => {
   const ask = (
     port: number,
     headers: Record<string, string>,
+    address = '/src/typed.ts',
   ): Promise<{ status?: number; allow?: string }> => {
-    const path = `/__ecmact-devtools/frame${query(`${origin}/src/typed.ts`).search}`;
+    const path = `/__ecmact-devtools/frame${query(`${origin}${address}`).search}`;
     return new Promise((resolve) => {
       request({ host: '127.0.0.1', port, path, headers }, (response) => {
         response.resume();
@@ -359,6 +462,9 @@ describe('over HTTP', () => {
       await expect(ask(address.port, { Host: local })).resolves.toMatchObject({ status: 200 });
       await expect(ask(address.port, { Host: 'evil.example' })).resolves.toMatchObject({
         status: 403,
+      });
+      await expect(ask(address.port, { Host: local }, '/@fs/etc/passwd')).resolves.toMatchObject({
+        status: 404,
       });
       const foreign = await ask(address.port, { Host: local, Origin: 'http://evil.example' });
       expect(foreign.allow).toBeUndefined();

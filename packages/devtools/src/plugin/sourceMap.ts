@@ -77,5 +77,8 @@ export const originalPosition = (
       }
     }
   }
-  return found;
+  if (!found) return undefined;
+  // a broken map can count below the start or past what a number holds
+  const valid = Object.values(found).every((value) => Number.isSafeInteger(value) && value >= 0);
+  return valid ? found : undefined;
 };
