@@ -69,7 +69,7 @@ const libraryCopies = (): Plugin => ({
     if (!found) return undefined;
     // Only a module of the source is evaluated anew: `package.json` stays the one module that Vite can serve.
     const [id] = found.id.split('?');
-    return id!.endsWith('.ts') ? `${id}?${copy}` : found.id;
+    return id?.endsWith('.ts') ? `${id}?${copy}` : found.id;
   },
 });
 

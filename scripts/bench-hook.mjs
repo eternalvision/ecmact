@@ -16,24 +16,24 @@ const steps = ['create', 'write'];
 /**
  * The middle value of a list.
  *
- * @param values - The numbers.
- * @returns The median.
+ * @param {number[]} values - The numbers.
+ * @returns {number} The median.
  */
 const median = (values) => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
 
 /**
  * One run over one copy of the library.
  *
- * @param file - The library file.
- * @returns The nanoseconds per operation of each step.
+ * @param {string} file - The library file.
+ * @returns {Promise<{ create: number; write: number }>} The nanoseconds per operation of each step.
  */
 const measure = async (file) => {
   const { signal, effect } = await import(pathToFileURL(file).href);
   /**
    * Times an action over the rounds.
    *
-   * @param action - Does the operations of one round.
-   * @returns The median nanoseconds per operation.
+   * @param {() => void} action - Does the operations of one round.
+   * @returns {number} The median nanoseconds per operation.
    */
   const time = (action) => {
     const samples = [];
@@ -93,8 +93,8 @@ if (process.argv[2] === '--run') {
     /**
      * The lowest and the highest run of a copy.
      *
-     * @param name - The copy.
-     * @returns The two numbers.
+     * @param {'production' | 'development'} name - The copy.
+     * @returns {string} The two numbers.
      */
     const spread = (name) => {
       const values = results[name].map((result) => result[step]);
