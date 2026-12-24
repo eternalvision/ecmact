@@ -1,8 +1,8 @@
 # Handoff: the dev overlay, F4 runs (2026-12-24)
 
-State: #289 (dev tools, layer 1). F1 to F3 done: spec 1.2 (D233), plan `docs/plans/2026-12-24-dev-overlay-plan.md` 1.1 (D234), issues #361 to #389. F4 runs. Done: US0.1 (#361, `packages/devtools`), US0.3 (#363, the transform, D240), US1.1 (#365: the flag, `npm run build:dev` into `.dev-dist/`, `dom-dev`, `npm run test:hook`, production files unchanged byte for byte). Records in `docs/sessions/24122026-DevOverlay/measure/`.
+State: #289 (dev tools, layer 1). F1 to F3 done: spec 1.2 (D233), plan `docs/plans/2026-12-24-dev-overlay-plan.md` 1.1 (D234), issues #361 to #389. F4 runs. Done: US0.1 (#361, `packages/devtools`), US0.3 (#363, the transform, D240), US0.4 (#364, `frame`), US1.1 (#365: the flag, `npm run build:dev` into `.dev-dist/`, `dom-dev`, `npm run test:hook`, production files unchanged byte for byte). Records in `docs/sessions/24122026-DevOverlay/measure/`.
 
-Next step: F4 on Sonnet, one story per session: US1.2 (#366, the attach and the signal records), US0.2, US0.4 (`frame.ts` and `sourceMap.ts`, its own review).
+Next step: F4 on Sonnet, one story per session: US1.2 (#366, the attach and the signal records), US0.2. US2.5 asks `frame` only for addresses of the dev server's origin; the limits of `frame` are in its record. US2.1: with the plugin listed twice the tags come twice, so the agent must stand a second run.
 
 From US0.3 (D240): US2.1 adds the root to the mark's file before `/__open-in-editor`; US1.3 and US2.1 handle a mark that arrives before the element is reported.
 
