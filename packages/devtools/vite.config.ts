@@ -36,7 +36,13 @@ export default defineConfig(({ mode }) => ({
   ...(mode === 'agent' || mode === 'ui'
     ? scriptBuild(mode)
     : {
-        plugins: [dts({ entryRoot: 'src', include: ['src'], tsconfigPath: 'tsconfig.json' })],
+        plugins: [
+          dts({
+            entryRoot: 'src',
+            include: ['src/index.ts', 'src/plugin', 'src/shared/shortcut.ts'],
+            tsconfigPath: 'tsconfig.json',
+          }),
+        ],
         build: {
           ssr: true,
           target: 'node22',
