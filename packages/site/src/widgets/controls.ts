@@ -90,7 +90,8 @@ const makeId = (part: string) => `c-${part}-${++counter}`;
  * @param max - The upper end.
  * @returns The value, or the end it passed.
  */
-const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+export const clamp = (value: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, value));
 
 /**
  * Makes the one-line live region of a pattern, so that a changed value is spoken politely without moving focus.
@@ -231,17 +232,17 @@ export const tabs = ({ name, tabs: items, index }: TabsOptions) => {
 /** What the stepper needs. */
 export interface StepperOptions {
   /** The accessible name of the group, such as the thing that is counted. */
-  name: string;
+  name: string | ReadonlySignal<string>;
   /** The name of the button that lowers the value. */
-  lessName: string;
+  lessName: string | ReadonlySignal<string>;
   /** The name of the button that raises the value. */
-  moreName: string;
+  moreName: string | ReadonlySignal<string>;
   /** The value. */
   value: Signal<number>;
-  /** The lowest value. */
-  min: number;
-  /** The highest value. */
-  max: number;
+  /** The lowest value; a signal when it can change. */
+  min: number | ReadonlySignal<number>;
+  /** The highest value; a signal when it can change. */
+  max: number | ReadonlySignal<number>;
   /** The size of a step; 1 when absent. */
   step?: number;
   /** Writes the value as the text that is shown and announced; the number itself when absent. */
@@ -250,7 +251,8 @@ export interface StepperOptions {
 
 /**
  * Stepper: two named buttons around an `output` that is announced when the value changes. At a limit the button says
- * it is unavailable (`aria-disabled`) and does nothing, and stays where the focus is (C04).
+ * it is unavailable (`aria-disabled`) and does nothing, and stays where the focus is (C04). A name or a limit that is
+ * given as a signal changes in place, so that the focus is not lost.
  *
  * @param options - The names, the value, its limits and the way it is written.
  * @returns The group.
@@ -266,13 +268,21 @@ export const stepper = ({
   format = String,
 }: StepperOptions) => {
   /**
+   * Reads a limit of this moment.
+   *
+   * @param limit - The limit.
+   * @returns The number.
+   */
+  const now = (limit: number | ReadonlySignal<number>) =>
+    typeof limit === 'number' ? limit : limit.value;
+  /**
    * Makes the handler of one of the two buttons.
    *
    * @param direction - -1 to lower the value, 1 to raise it.
    * @returns The handler.
    */
   const move = (direction: number) => () => {
-    value.value = clamp(value.value + direction * step, min, max);
+    value.value = clamp(value.value + direction * step, now(min), now(max));
   };
   return div(
     { class: 'c-step', role: 'group', 'aria-label': name },
@@ -280,7 +290,7 @@ export const stepper = ({
       {
         type: 'button',
         'aria-label': lessName,
-        'aria-disabled': computed(() => String(value.value <= min)),
+        'aria-disabled': computed(() => String(value.value <= now(min))),
         onclick: move(-1),
       },
       '−',
@@ -293,7 +303,7 @@ export const stepper = ({
       {
         type: 'button',
         'aria-label': moreName,
-        'aria-disabled': computed(() => String(value.value >= max)),
+        'aria-disabled': computed(() => String(value.value >= now(max))),
         onclick: move(1),
       },
       '+',

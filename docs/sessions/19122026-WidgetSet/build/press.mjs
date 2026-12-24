@@ -27,6 +27,9 @@ const grounds = {
   'poll-card': '#DDE5CF',
   'consent-card': '#D9B98B',
   'otp-input': '#0B0F0C',
+  'cart-chip': '#E9513A',
+  'launch-countdown': '#0B0B0B',
+  'testimonial-card': '#ECE7DF',
 };
 
 const local = await serveBuilt(await buildDeckSet(builtSetTags, setAttributes, grounds), [

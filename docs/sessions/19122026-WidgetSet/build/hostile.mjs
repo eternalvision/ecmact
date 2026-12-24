@@ -1,4 +1,5 @@
 import {
+  PNG,
   args,
   base,
   buildEntry,
@@ -249,10 +250,49 @@ try {
     sessionPage(setItems, { width: 0, script: `${base}/embed/hostile-set.js` })
       .replace('width:0px', 'width:260px')
       .replace('</style>', `${css}</style>`);
+  // a dark page of a colour of its own, so that a cut-out of a card is told apart from the card (US2.6, AC-04).
+  const under = [32, 64, 128];
   const setServer = await serveBuilt(setBuild, [
     { path: '/set-clean.html', html: setPage('') },
     { path: '/set-hostile.html', html: setPage(hostile) },
+    {
+      path: '/set-cut.html',
+      html: setPage(`body{background:rgb(${under.join(',')})!important}`),
+    },
   ]);
+  // days of three, four and seven digits at the narrow card: no number leaves its column or meets a colon (AC-06).
+  const fitDates = ['2028-06-01', '2045-01-01', '9999-12-31'];
+  const fitPage = (width) =>
+    sessionPage(
+      fitDates.map((to) => ({ tag: 'launch-countdown', attributes: { to } })),
+      { width: 0, script: `${base}/embed/hostile-set.js` },
+    )
+      .replace('width:0px', `width:${width}px`)
+      // the quantity of three and four digits stands between its two buttons and touches neither.
+      .replace(
+        '<script src',
+        '<cart-chip qty="999" max="999" style="width:' +
+          width +
+          'px"></cart-chip><cart-chip qty="9999" max="9999" style="width:' +
+          width +
+          'px"></cart-chip><script src',
+      );
+  const fitWidths = [240, 260, 360];
+  const fitServer = await serveBuilt(
+    setBuild,
+    fitWidths.map((w) => ({ path: `/fit-${w}.html`, html: fitPage(w) })),
+  );
+  // a point inside a cut-out of a card, from its top left corner, and the colour of the card there.
+  const cutOuts = {
+    'testimonial-card': [
+      { at: [5, 250], card: [236, 231, 223], share: 1 },
+      { at: [255, 250], card: [236, 231, 223], share: 1 },
+    ],
+    'launch-countdown': [
+      { at: [16, 21], card: [11, 11, 11], share: 0.85 },
+      { at: [16, 339], card: [11, 11, 11], share: 0.85 },
+    ],
+  };
   try {
     for (const [name, record] of Object.entries(engines)) {
       const browser = await playwright[name].launch();
@@ -284,9 +324,83 @@ try {
         if (dirty.width !== 260 || dirty.height !== 360)
           record.problems.push(`${clean.tag}: the card is ${dirty.width}x${dirty.height}`);
       });
+      const context = await browser.newContext({
+        viewport: { width: 700, height: 900 },
+        reducedMotion: 'reduce',
+      });
+      await installFixtures(context);
+      const tab = await context.newPage();
+      await tab.goto(`${setServer.origin}${base}/set-cut.html`);
+      await tab.evaluate(() => document.fonts.ready);
+      record.cutOuts = {};
+      for (const [tag, points] of Object.entries(cutOuts)) {
+        if (!builtSetTags.includes(tag)) continue;
+        const host = tab.locator(tag);
+        await host.scrollIntoViewIfNeeded();
+        const shot = PNG.sync.read(await host.screenshot({ scale: 'css' }));
+        record.cutOuts[tag] = points.map(({ at: [x, y], card, share }) => {
+          const i = (y * shot.width + x) * 4;
+          const seen = [...shot.data.subarray(i, i + 3)];
+          const wanted = card.map((c, n) => Math.round(under[n] * share + c * (1 - share)));
+          if (seen.some((v, n) => Math.abs(v - wanted[n]) > 3))
+            record.problems.push(`${tag}: the cut-out at ${x},${y} is ${seen}, not ${wanted}`);
+          return { at: [x, y], seen, wanted };
+        });
+      }
+      record.fit = {};
+      for (const width of fitWidths) {
+        await tab.goto(`${fitServer.origin}${base}/fit-${width}.html`);
+        await tab.evaluate(() => document.fonts.ready);
+        record.fit[width] = await tab.evaluate(() =>
+          [...document.querySelectorAll('launch-countdown')].map((host) => {
+            const parts = [...host.shadowRoot.querySelectorAll('.number, .colon')].map((el) => {
+              const range = document.createRange();
+              range.selectNodeContents(el);
+              return { text: el.textContent, ink: range.getBoundingClientRect() };
+            });
+            const card = host.getBoundingClientRect();
+            const touching = parts.filter(
+              (part, i) => i > 0 && part.ink.left < parts[i - 1].ink.right - 0.5,
+            ).length;
+            const out = parts.filter(
+              (part) => part.ink.left < card.left || part.ink.right > card.right,
+            ).length;
+            return { days: parts[0].text, touching, out };
+          }),
+        );
+        record.fitCart ??= {};
+        record.fitCart[width] = await tab.evaluate(() =>
+          [...document.querySelectorAll('cart-chip')].map((host) => {
+            const root = host.shadowRoot;
+            const [less, more] = [...root.querySelectorAll('button')].map((b) =>
+              b.getBoundingClientRect(),
+            );
+            const range = document.createRange();
+            range.selectNodeContents(root.querySelector('output'));
+            const ink = range.getBoundingClientRect();
+            return {
+              qty: root.querySelector('output').textContent,
+              before: Math.round((ink.left - less.right) * 10) / 10,
+              after: Math.round((more.left - ink.right) * 10) / 10,
+            };
+          }),
+        );
+        for (const { qty, before, after } of record.fitCart[width])
+          if (before < 2 || after < 2)
+            record.problems.push(
+              `cart-chip: ${qty} at ${width}: ${before} and ${after} px of room`,
+            );
+        for (const { days, touching, out } of record.fit[width])
+          if (touching || out)
+            record.problems.push(
+              `launch-countdown: ${days} days at ${width}: ${touching} touching, ${out} outside`,
+            );
+      }
+      await context.close();
       await browser.close();
     }
   } finally {
+    fitServer.close();
     setServer.close();
   }
   const problems = Object.entries(engines).flatMap(([e, r]) =>
@@ -295,7 +409,7 @@ try {
   const record = {
     ...(await stamp('hostile')),
     status: 'measured',
-    story: 'US1.1, US1.2, US2.1, US2.2',
+    story: 'US1.1, US1.2, US2.1, US2.2, US2.6',
     args: options,
     tags: [
       'shell-probe (the shell of a card with a placeholder body)',
