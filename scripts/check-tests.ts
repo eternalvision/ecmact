@@ -44,6 +44,25 @@ const playgroundBrowser = [
   'shell.ts',
 ];
 
+/** The dev tools workspace, with a browser project and a closed list of its own (D233), and that list (PO8). */
+const devtoolsDir = join(repository, 'packages', 'devtools');
+const devtoolsBrowser = [
+  'access.test.ts',
+  'components.test.ts',
+  'errors.test.ts',
+  'failure.test.ts',
+  'floor.test.ts',
+  'indicator.test.ts',
+  'network.test.ts',
+  'page.ts',
+  'panel.test.ts',
+  'plugin.test.ts',
+  'router.test.ts',
+  'setup.ts',
+  'signals.test.ts',
+  'store.test.ts',
+];
+
 /**
  * Lists all files below a directory, recursively.
  *
@@ -105,7 +124,8 @@ for (const root of roots) {
   const actual = new Set(
     files(root, 'tests', '.test.ts').filter(
       (file) =>
-        ((root !== repository && root !== playgroundDir) || !file.startsWith(`${browserDir}/`)) &&
+        (![repository, playgroundDir, devtoolsDir].includes(root) ||
+          !file.startsWith(`${browserDir}/`)) &&
         (root !== join(repository, 'packages', 'create-ecmact') ||
           !templateTests.map((name) => `${templateDir}/${name}`).includes(file)),
     ),
@@ -125,6 +145,7 @@ const testsDir = join(repository, 'tests');
 const closedLists = [
   { root: repository, list: browserOnly },
   { root: playgroundDir, list: playgroundBrowser },
+  { root: devtoolsDir, list: devtoolsBrowser },
 ].map(({ root, list }) => {
   const found = files(root, join('tests', browserDir), '');
   for (const file of found) {
@@ -207,7 +228,9 @@ const uses = new Map<number, string[]>();
 /** A file of the registry and of its uses: of the library relative to `tests/`, of the playground to the repository. */
 const testFiles = [
   ...files(repository, 'tests', '.ts').map((file) => join(testsDir, file)),
-  ...files(playgroundDir, 'tests', '.ts').map((file) => join(playgroundDir, 'tests', file)),
+  ...[playgroundDir, devtoolsDir].flatMap((dir) =>
+    files(dir, 'tests', '.ts').map((file) => join(dir, 'tests', file)),
+  ),
 ];
 /**
  * Names a test file the way the registry does.

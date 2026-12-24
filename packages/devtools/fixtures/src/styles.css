@@ -1,0 +1,55 @@
+/* The tokens of the ECMact site, under the same names: bronze on ink. Dark is the base; light follows the system. */
+:root {
+  color-scheme: dark;
+  --ink: #0d0b09;
+  --panel: #18140f;
+  --panel-2: #211b15;
+  --line: #2e261d;
+  --text: #efe6d8;
+  --muted: #a89c8c;
+  --bronze: #a98f6c;
+  --bronze-hot: #c6ad88;
+  --bronze-hover: #c6ad88;
+  --hot-text: #c6ad88;
+  --wordmark: #c6ad88;
+  --focus: #c6ad88;
+  --on-bronze: #1a120a;
+  --patina: #5f9c8f;
+  --font: Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --ink: #f3f1ee;
+    --panel: #ffffff;
+    --panel-2: #ebe7e1;
+    --line: #d9d2c7;
+    --text: #1c1712;
+    --muted: #62584c;
+    --bronze: #745f44;
+    --bronze-hot: #a98f6c;
+    --bronze-hover: #574833;
+    --hot-text: #745f44;
+    --wordmark: #3a2e1f;
+    --focus: #745f44;
+    --on-bronze: #fff8ef;
+    --patina: #326a60;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--ink);
+}

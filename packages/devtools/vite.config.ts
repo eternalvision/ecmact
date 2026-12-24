@@ -52,6 +52,20 @@ export default defineConfig(({ mode }) => ({
         extends: true as const,
         test: { name: 'unit', include: ['tests/**/*.test.ts'], exclude: ['tests/browser/**'] },
       },
+      {
+        extends: true as const,
+        test: {
+          name: 'browser',
+          include: ['tests/browser/**/*.test.ts'],
+          globalSetup: 'tests/browser/setup.ts',
+          provide: { engine: process.env.ENGINE },
+          // one dev server and one copy of the fixture per engine: tests save files into it (PO8)
+          fileParallelism: false,
+          testTimeout: 60_000,
+          hookTimeout: 90_000,
+          expect: { poll: { timeout: 25_000 } },
+        },
+      },
     ],
     coverage: {
       provider: 'v8' as const,
