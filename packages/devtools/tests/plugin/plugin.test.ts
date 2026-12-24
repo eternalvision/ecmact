@@ -133,7 +133,9 @@ describe('where the plugin acts', () => {
 describe('the tags', () => {
   it('puts the classic script and then the module first in <head>', async () => {
     const tags = headOf(await html(config()));
-    expect(tags[0]).toBe('<script src="/__ecmact-devtools/agent.js">');
+    expect(tags[0]).toMatch(
+      /^<script data-root="[^"]*ecmact-devtools-app-[^"]*" src="\/__ecmact-devtools\/agent\.js">$/,
+    );
     expect(tags[1]).toBe('<script type="module" src="/__ecmact-devtools/ui.js">');
     expect(tags.slice(2).join()).toContain('/@vite/client');
   });
