@@ -1,8 +1,10 @@
 # Handoff: the dev overlay, F4 runs (2026-12-24)
 
-State: #289 (dev tools, layer 1). F1 done: spec 1.2, approved (D233). F2: `docs/plans/2026-12-24-dev-overlay-plan.md` 1.1, written on Fable 5.2, reviewed on Opus 5.6, approved (D234). F3: issues #361 to #389, milestone "Dev tools". The spike is measured in section 3 of the plan and is not committed. US0.1 (#361) is done: `packages/devtools`, record in `docs/sessions/24122026-DevOverlay/measure/us0.1-record.md`.
+State: #289 (dev tools, layer 1). F1 done: spec 1.2, approved (D233). F2: `docs/plans/2026-12-24-dev-overlay-plan.md` 1.1, written on Fable 5.2, reviewed on Opus 5.6, approved (D234). F3: issues #361 to #389, milestone "Dev tools". The spike is measured in section 3 of the plan and is not committed. US0.1 (#361) and US0.3 (#363, the transform, D240) are done, reviewed together; records in `docs/sessions/24122026-DevOverlay/measure/`.
 
-Next step: F4 on Sonnet, one story per session: US0.2 to US0.4 (US0.3 and US0.4 change only `transform.ts`, `frame.ts` and `sourceMap.ts`, already called by the plugin); US1.1 (#365), then the hook stories. US0.1, US0.3 and US0.4 are reviewed together.
+Next step: F4 on Sonnet, one story per session: US0.2, US0.4 (`frame.ts` and `sourceMap.ts`, already called by the plugin; its review is its own), US1.1 (#365), then the hook stories.
+
+From US0.3 (D240): US2.1 adds the root to the mark's file before `/__open-in-editor`; US1.3 and US2.1 handle a mark that arrives before the element is reported.
 
 Shape: 29 stories. P0 the workspace, P1 the hook (switched off in `main`), P2 the tools, P3 the switch-on, `ecmact` 3.3.0, `ecmact-devtools` 0.1.0, the guide and the starters, P4 Store and Router (0.2.0), P5 Network (0.3.0).
 
