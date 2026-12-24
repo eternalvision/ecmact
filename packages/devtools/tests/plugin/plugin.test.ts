@@ -74,7 +74,7 @@ const html = (inline: InlineConfig): Promise<string> =>
   serve(inline, async (_server, origin) => (await fetch(`${origin}${inline.base ?? '/'}`)).text());
 
 const headOf = (text: string): string[] =>
-  [...text.slice(text.indexOf('<head>') + 6).matchAll(/<(script|meta|title)\b[^>]*>/g)].map(
+  [...text.slice(text.indexOf('<head>') + 6).matchAll(/<(script|meta|title)\b[^>]*>/gi)].map(
     ([tag]) => tag,
   );
 
