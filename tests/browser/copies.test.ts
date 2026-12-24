@@ -2,6 +2,7 @@ import { afterEach, describe, expect, inject, it, vi } from 'vitest';
 import { em, signal, tags } from '@em';
 import { resetScopedRegistry } from '@em/core/registry';
 import { mount } from '@em/utils/mount';
+import type { DevtoolsCopy } from '@em/types/devtools';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -119,5 +120,61 @@ describe('a component name that another copy owns, in a browser without scoped r
     expect(() => em.CopyIllegal({}, 'x')).toThrow(
       'ecmact: the element name "copy-illegal" is already defined by another copy of ecmact or by other code on this page',
     );
+  });
+});
+
+/**
+ * Further copies of the library on this page (AC-09), three of them entered from another side of the import circle of the
+ * flag, the signals module and the hook, so that the engine runs that circle. The query makes each a graph of its own.
+ */
+const further = {
+  signals: import.meta.glob<typeof import('@em/signals/signals')>('/src/signals/signals.ts', {
+    query: '?ecmact-copy=signals',
+  }),
+  hook: import.meta.glob('/src/devtools/hook.ts', { query: '?ecmact-copy=hook' }),
+  hookSignals: import.meta.glob<typeof import('@em/signals/signals')>('/src/signals/signals.ts', {
+    query: '?ecmact-copy=hook',
+  }),
+  flag: import.meta.glob<typeof import('@em/devtools/flagOn')>('/src/devtools/flagOn.ts', {
+    query: '?ecmact-copy=flag',
+  }),
+  flagSignals: import.meta.glob<typeof import('@em/signals/signals')>('/src/signals/signals.ts', {
+    query: '?ecmact-copy=flag',
+  }),
+  whole: import.meta.glob<typeof import('@em')>('/src/index.ts', { query: '?ecmact-copy=whole' }),
+};
+
+/** Loads the one module of a glob. */
+const load = <T>(glob: Record<string, () => Promise<T>>) => Object.values(glob)[0]!();
+
+it('lets every development copy of the page attach, each with its own tap', async () => {
+  const heard: { copy: DevtoolsCopy; signals: object[]; changes: object[] }[] = [];
+  vi.stubGlobal('__ECMACT_DEVTOOLS__', {
+    protocol: 1,
+    attach: (copy: DevtoolsCopy) => {
+      const own = { copy, signals: [] as object[], changes: [] as object[] };
+      heard.push(own);
+      return {
+        signal: (source: object) => void own.signals.push(source),
+        change: (source: object) => void own.changes.push(source),
+      };
+    },
+  });
+
+  const first = await load(further.signals);
+  await load(further.hook);
+  const second = await load(further.hookSignals);
+  await load(further.flag);
+  const third = await load(further.flagSignals);
+  const fourth = await load(further.whole);
+
+  expect(heard).toHaveLength(4);
+  const copies = [first, second, third, fourth];
+  const made = copies.map((library) => library.signal(0));
+  made.forEach((source) => (source.value = 1));
+  heard.forEach((tool, index) => {
+    expect(tool.copy.version).toMatch(/^\d+\.\d+\.\d+/);
+    expect(tool.signals).toEqual([made[index]]);
+    expect(tool.changes).toEqual([made[index]]);
   });
 });

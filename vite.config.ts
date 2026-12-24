@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
+import type { Plugin } from 'vite';
 import { playwright } from '@vitest/browser-playwright';
 import type { Page } from 'playwright';
 import dts from 'vite-plugin-dts';
@@ -48,6 +49,30 @@ const switchedFlag = {
   replacement: fileURLToPath(new URL('./src/devtools/flagOn.ts', import.meta.url)),
 };
 
+/** The query that marks a module of a further copy of the library in the browser run. */
+const copyQuery = /[?&](ecmact-copy=[\w-]+)/;
+
+/**
+ * Gives the browser run further copies of the library (AC-09): what a module with `?ecmact-copy=<name>` imports keeps
+ * that query, so it is evaluated anew, as a development copy with the switched flag.
+ *
+ * @returns The plugin.
+ */
+const libraryCopies = (): Plugin => ({
+  name: 'ecmact:copies',
+  enforce: 'pre',
+  async resolveId(source, importer, options) {
+    const copy = importer && copyQuery.exec(importer)?.[1];
+    if (!copy) return undefined;
+    const target = source === '@em/devtools/flag' ? '@em/devtools/flagOn' : source;
+    const found = await this.resolve(target, importer, { ...options, skipSelf: true });
+    if (!found) return undefined;
+    // Only a module of the source is evaluated anew: `package.json` stays the one module that Vite can serve.
+    const [id] = found.id.split('?');
+    return id?.endsWith('.ts') ? `${id}?${copy}` : found.id;
+  },
+});
+
 export default defineConfig(({ mode }) => ({
   publicDir: false,
   resolve: { tsconfigPaths: true, alias: mode === 'hook' ? [switchedFlag] : [] },
@@ -72,7 +97,7 @@ export default defineConfig(({ mode }) => ({
       },
       {
         extends: true,
-        // The dom tests a second time over the development copy, with nothing on the global (AC-07).
+        // The dom tests a second time over the development copy, with a tool on the global (AC-07).
         resolve: { alias: [switchedFlag] },
         test: {
           name: 'dom-dev',
@@ -83,10 +108,12 @@ export default defineConfig(({ mode }) => ({
           },
           include: ['tests/**/*.test.ts'],
           exclude: ['tests/browser/**'],
+          setupFiles: ['tests/devTap.ts'],
         },
       },
       {
         extends: true,
+        plugins: [libraryCopies()],
         test: {
           name: 'browser',
           include: ['tests/**/*.test.ts'],

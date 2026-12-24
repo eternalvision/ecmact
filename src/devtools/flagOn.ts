@@ -1,6 +1,8 @@
 /** The module that the development build puts in place of `flag`. */
-export { silentComputed as ownComputed, silentSignal as ownSignal } from '@em/signals/signals';
+// `dev` comes first, the hook reads it while the circle is evaluated.
+export { dev } from '@em/devtools/devOn';
+// The version and `warn` come before the signals too: the signals module attaches the copy while it is evaluated, when a tool may read the
+// version and a failed `attach` is reported.
 export { version } from '@em-package';
-
-/** Whether this copy is a development one. */
-export const dev = true;
+export { warn as ownWarn } from '@em/utils/warn';
+export { silentComputed as ownComputed, silentSignal as ownSignal } from '@em/signals/signals';

@@ -122,6 +122,7 @@ const collect = <T>(listener: Listener, fn: () => T) => {
  * @param source - The signal or computed value that changed.
  */
 const notify = (source: Source) => {
+  if (dev) tap?.change?.(source);
   [...source.subs].forEach((listener) => listener.invalidate());
 };
 

@@ -1,12 +1,12 @@
-# Handoff: the dev overlay, F4 runs (2026-12-24)
+# Handoff: the dev overlay, F4 runs (2026-12-25)
 
-State: #289 (dev tools, layer 1). F1 to F3 done: spec 1.2 (D233), plan 1.1 (D234), issues #361 to #389. Done: US0.1 (#361, `packages/devtools`), US0.2 (#362, D239: browser project and fixtures), US0.3 (#363, the transform, D240), US0.4 (#364, `frame`), US1.1 (#365: the flag, `build:dev` into `.dev-dist/`, `dom-dev`, `test:hook`), US2.1 (#370, the page agent, D243). Records: `docs/sessions/24122026-DevOverlay/measure/`. For the owner: Vite 8.3.6, the floor of the peer range, has a critical advisory (us0.2-record).
+State: #289 (dev tools, layer 1). F1 to F3 done: spec 1.2 (D233), plan 1.1 (D234), issues #361 to #389. Done: US0.1 to US0.4 (#361 to #364; D239, D240), US1.1 (#365), US1.2 (#366: the attach, `signal` and `change`, `bench:hook`, D242), US2.1 (#370, the page agent, D243). Records: `docs/sessions/24122026-DevOverlay/measure/`. For the owner: Vite 8.3.6, the floor of the peer range, has a critical advisory (us0.2-record).
 
-Next step: F4 on Sonnet, one story per session: US1.2 (#366, the attach and the signal records); then US2.2 (needs it, first run against the real development build). US2.5 asks `frame` only for addresses of the dev server's origin; the limits of `frame` are in its record.
+Next step: F4 on Sonnet, one story per session: US1.3 (#367, components and the inspect functions), US2.2 (first run against the real development build). US2.5 asks `frame` only for addresses of the dev server's origin; the limits of `frame` are in its record.
 
 From US2.1: the interface connects through `__ECMACT_DEVTOOLS__.ecmactOverlay.connect` (`shared/messages.ts`); `agent.js` is 2.95 kB gzip of 3: ask the owner before US2.7. US1.3 allows for a mark before the element is reported (D240).
 
-Shape: 29 stories in phases P0 to P5 (plan, section 1).
+29 stories in phases P0 to P5 (plan, section 1).
 
 Answers of the owner (D234):
 
@@ -16,7 +16,7 @@ Answers of the owner (D234):
 
 Learned in the spike (do not repeat):
 
-- One swapped module, `flag.ts`, is enough. `hook.ts` must not read `dev` at its top level (an import cycle), PC-01 guards it.
+- One swapped module, `flag.ts`, is enough. Flag, signals and hook import each other; what the hook reads while it is evaluated comes from outside that circle (D242), PC-01 guards it.
 - Vitest takes the development file, so the plugin excludes Vitest itself; a test server therefore runs outside Vitest's variables.
 - WebKit drops the query of stack addresses; Resource Timing gives it back.
 - Only V8 starts a stack with a header; strip it by no other rule.
@@ -24,15 +24,16 @@ Learned in the spike (do not repeat):
 
 Risks: byte identity is measured with a partial hook, each hook story proves its part; `NODE_ENV=development vite build` ships the hook (R2); the time of an engine job (R-P2).
 
-Carry over from US1.1:
+Carry over from US1.1 and US1.2:
 
-- `readHook` returns nothing; `told` in `signals.ts` already calls `tap?.signal?.`. US1.2 makes `check-hook.ts` require the name of the global in `hook.ts` and both development files.
-- A factory of a mocked flag imports nothing from the circle: a browser hangs otherwise (D238).
-- A real engine cannot load a fresh graph per module, and `hook.ts` is not in the import circle yet.
+- A factory of a mocked flag imports nothing from the circle of flag, signals and hook (D238); hook tests also hand out `version` and `ownWarn`.
+- `inspect` answers nothing yet. US1.3 fills it; a call made inside `attach` runs before the signals module is evaluated, so test that it at worst leaves the copy unobserved.
+- The hook may import only what leaves the production bundle as it is: check with `check-hook.ts --base`.
+- A further development copy in a browser run is a module imported with `?ecmact-copy=<name>`.
 
-Not verified: WebKit with the hook in the circle (US1.2); the rest is in section 5 of the plan.
+Not verified: see section 5 of the plan.
 
-Do not reopen: the owner's of 2026-12-20 in #289, D233, DO1 to DO21, B1 to B26, D234, PO1 to PO22, D238, D240, D243.
+Do not reopen: the owner's of 2026-12-20 in #289, D233, DO1 to DO21, B1 to B26, D234, PO1 to PO22, D238, D240, D242, D243.
 
 Prompt for the new session:
 We continue ECMact. Read docs/handoff-dev-overlay.md and the plan docs/plans/2026-12-24-dev-overlay-plan.md. I take <story>.

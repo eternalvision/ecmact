@@ -1156,6 +1156,13 @@ Decided by the session; the owner may reverse each.
 - **The disabled `+` of `recipe-scale`** (a state the board does not draw) is an outline like `−`, not a light dashed line inside the dark fill.
 - **The check mark** of the two cards names `Lucida Grande` after their face, the font that draws the `✓` of the board on a Mac.
 
+## D242 (2026-12-24) US1.2: `dev` and `warn` reach the hook so that only a development copy attaches (#366)
+
+- **PO2 said** that `hook.ts` has `tap = readHook()` and never reads `dev` at its top level. That line runs in every copy that is not bundled: the dev server of the site, which aliases `ecmact` to the source, attached a production copy with an empty version, and through some entry modules a tool made the load fail (found by the review).
+- **So** `dev` comes from a module of its own that imports nothing, `devOff.ts` for `flag.ts` and `devOn.ts` for `flagOn.ts`, each re-exported first, and the hook says `tap = dev ? readHook() : undefined`. The build still swaps one module (DO19).
+- **`warn` comes through the flag too**, as `ownWarn`: a production flag has a function that does nothing, `flagOn` hands out `warn`. An import of `warn` in `hook.ts` moved `warn.ts` up in `dist/index.js`, and the production files have to stay the same byte for byte.
+- Set aside: the hook's own `console.warn` (it would ignore `configure({ warnings: false })`); two swapped modules (the fallback of PO2, the owner's).
+
 ## D243 (2026-12-24) The page agent (#370)
 
 - **A mark of an element is kept before the library reports it** (PO10 said: only for an object a copy told of). `em.X()` marks its element before it is connected (D240). The marks are weak, so an element that is never reported costs nothing.
