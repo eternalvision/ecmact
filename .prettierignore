@@ -7,3 +7,4 @@ docs/sessions/*/hosts-mock.html
 docs/sessions/*/canvas
 .claude/worktrees
 .shuriken
+.test-fixture

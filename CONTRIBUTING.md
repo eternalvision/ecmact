@@ -35,9 +35,9 @@ Before submitting a change, run the applicable checks (the scripts are listed be
 | `npm test`                 | Structure check, happy-dom, the three engines, then every package (needs the engines)                                                               |
 | `npm run test:ci`          | `npm test` without the engines                                                                                                                      |
 | `npm run test:dom`         | The library tests in happy-dom, with V8 coverage                                                                                                    |
-| `npm run test:chromium`    | The library tests in headless Chromium, coverage in `coverage/chromium`, then the playground's browser tests                                        |
-| `npm run test:firefox`     | The library tests in headless Firefox, then the playground's browser tests                                                                          |
-| `npm run test:webkit`      | The library tests in headless WebKit, then the playground's browser tests                                                                           |
+| `npm run test:chromium`    | The library tests in headless Chromium, coverage in `coverage/chromium`, then the browser tests of the playground and the dev tools                 |
+| `npm run test:firefox`     | The library tests in headless Firefox, then the browser tests of the playground and the dev tools                                                   |
+| `npm run test:webkit`      | The library tests in headless WebKit, then the browser tests of the playground and the dev tools                                                    |
 | `npm run test:browsers`    | The three engines one after another, fails if any fails                                                                                             |
 | `npm run browsers:install` | Downloads Chromium, Firefox and WebKit for Playwright                                                                                               |
 | `npm run test:structure`   | Checks that `tests/` mirrors `src/`, the browser-only list and the known failures                                                                   |
@@ -190,6 +190,7 @@ export const mergeJson = (base: Json, overlay: Json): Json => {
 - **100% coverage** of statements, branches, functions and lines. The run fails if coverage drops.
 - Both are enforced: `npm test` first runs `npm run test:structure`, which fails on a source file without a test and on a test without a source file, except the closed list of `tests/browser/`. Adding a file to `src/` means adding its test in the same change.
 - `packages/playground/tests/browser/` is the one other browser-only folder, with its own closed list: its tests build the playground, serve it with its `_headers` and drive each engine with Playwright.
+- `packages/devtools/tests/browser/` has a closed list too: its tests install the library of the commit into a copy of `packages/devtools/fixtures`, serve it with Vite and drive each engine. `npm run test:build --workspace packages/devtools` checks that a build of that app holds no trace of the tools, and `npm run size --workspace packages/devtools` prints their sizes.
 - Shared test helpers live in `tests/helpers.ts`; it is not a test file and is not mirrored.
 
 ### The starter and the package managers

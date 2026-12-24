@@ -23,13 +23,15 @@ This project is an explicit exception to the global rules "commit and push only 
 npm run lint && npm run format:check && npm run typecheck && npm test
 ```
 
-`npm test` runs the structure check, happy-dom, then the library tests and the browser tests of `packages/playground` in Chromium, Firefox and WebKit (headless), then the workspaces. It needs the engines: install them once with `npm run browsers:install` (a missing engine stops its script with that command in the message). Single runs: `test:dom`, `test:chromium`, `test:firefox`, `test:webkit`, `test:browsers`. `npm run test:ci` is `npm test` without the engines; CI runs it in `check` and runs the engines in the reusable `browsers.yml`.
+`npm test` runs the structure check, happy-dom, then the library tests and the browser tests of `packages/playground` and `packages/devtools` in Chromium, Firefox and WebKit (headless), then the workspaces. It needs the engines: install them once with `npm run browsers:install` (a missing engine stops its script with that command in the message). Single runs: `test:dom`, `test:chromium`, `test:firefox`, `test:webkit`, `test:browsers`. `npm run test:ci` is `npm test` without the engines; CI runs it in `check` and runs the engines in the reusable `browsers.yml`.
 
 When a file under `packages/create-ecmact/template` changes, also `npm run build:all && npm run test:template`.
 
 When a file under `src`, `packages/site/src/content` or `packages/site/src/demos`, or the `version` or `description` of the root `package.json`, changes, also `npm run build && npm run llm` and commit `llm/`. `npm run test:llm` (after the build; CI runs it) checks all of `llm/`, and the copy in `packages/site/dist` when there is one, so run `npm run build:all` before it; `npm test` checks the files that need no build. A conflict in `llm/` is never solved by hand: take `main` in and run the pair again.
 
 When a file under `workers/` or `scripts/build-worker.mjs` changes, also `node scripts/build-worker.mjs all` (the output is `workers/<name>/dist`; CI runs it per Worker with a Wrangler dry run, D225).
+
+When a file under `packages/devtools` changes, also `npm run test:build --workspace packages/devtools` (CI runs it in `check`, with `size` of the workspace).
 
 When a file under `src/types` changes, also `npm run build && npm run test:consumer` (it needs the network and is outside the gate).
 

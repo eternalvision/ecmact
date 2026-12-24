@@ -16,7 +16,12 @@
   "scripts": {
     "build": "vite build && vite build --mode agent && vite build --mode ui",
     "typecheck": "tsc",
-    "test": "vitest run --project unit --coverage"
+    "test": "vitest run --project unit --coverage",
+    "test:chromium": "ENGINE=chromium vitest run --project browser",
+    "test:firefox": "ENGINE=firefox vitest run --project browser",
+    "test:webkit": "ENGINE=webkit vitest run --project browser",
+    "test:build": "node scripts/check-build.mjs",
+    "size": "node scripts/size.mjs"
   },
   "author": "Alexandr Priadchenko",
   "license": "MIT",
@@ -27,5 +32,11 @@
   },
   "peerDependencies": {
     "vite": "^8.3.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.4",
+    "ecmact-3-1-2": "npm:ecmact@3.1.2",
+    "tailwindcss": "^4.3.4",
+    "vite-8-3-6": "npm:vite@8.3.6"
   }
 }
