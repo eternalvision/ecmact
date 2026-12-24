@@ -46,6 +46,6 @@ export interface Channel {
 
 /** What the agent keeps on the object of the global for the interface of the overlay (7.1: a member of a tool's own). */
 export interface Overlay {
-  /** Connects a listener, which first gets all the agent has, and then each change in a later task. */
+  /** Connects a listener, which first gets all the agent has, and then each change in a microtask. */
   connect(receive: (message: AgentMessage) => void): Channel;
 }

@@ -12,7 +12,7 @@ type Scope = EventTarget & { __ECMACT_DEVTOOLS__?: unknown };
 /** What the hook holds beside the protocol. */
 interface Hook extends DevtoolsHook {
   mark(value: unknown, name?: string, file?: string, line?: number, column?: number): void;
-  overlay: Overlay;
+  ecmactOverlay: Overlay;
 }
 
 /** A copy of the library that attaches, which answers nothing. */
@@ -33,7 +33,7 @@ const page = (scope: Scope = new EventTarget(), script?: HTMLScriptElement) => {
   const tap = hook.attach(copy()) as DevtoolsTap;
   const got: AgentMessage[] = [];
   // every message must survive the boundary of the panel (P11, AC-38)
-  const channel = hook.overlay.connect((message) => got.push(structuredClone(message)));
+  const channel = hook.ecmactOverlay.connect((message) => got.push(structuredClone(message)));
   return { scope, hook, tap, got, channel };
 };
 
@@ -102,7 +102,7 @@ describe('the object on the global', () => {
     const { hook, tap } = page();
     tap.error?.(thrown('early'), info(document.body));
     const late: AgentMessage[] = [];
-    hook.overlay.connect((message) => late.push(message));
+    hook.ecmactOverlay.connect((message) => late.push(message));
     expect((await entries(late))[0].message).toBe('early');
     expect(late[0]).toEqual({ type: 'copies', versions: ['3.3.0'] });
   });
@@ -117,7 +117,7 @@ describe('the object on the global', () => {
   it('stops telling a panel that closed, and goes on when another one throws', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     const { hook, tap, got, channel } = page();
-    hook.overlay.connect(() => {
+    hook.ecmactOverlay.connect(() => {
       throw new Error('panel');
     });
     tap.error?.(thrown('a'), info(document.body));
@@ -247,13 +247,48 @@ describe('a second tool (rule 2, AC-65)', () => {
     const { scope } = first(earlier);
     install(scope);
     const hook = scope.__ECMACT_DEVTOOLS__ as Hook;
-    hook.overlay.connect(() => undefined);
+    hook.ecmactOverlay.connect(() => undefined);
     return Promise.resolve().then(() => {
       vi.spyOn(globalThis, 'queueMicrotask').mockImplementation(() => {
         throw new Error('own');
       });
       expect(hook.attach(copy())).toBe(earlier);
     });
+  });
+
+  it('wraps a tool that has a member named overlay', async () => {
+    const { scope } = first(undefined);
+    Object.assign(scope.__ECMACT_DEVTOOLS__ as object, { overlay: {} });
+    const { tap, got } = page(scope);
+    tap.error?.(thrown('mine'), info(document.body));
+    expect((await entries(got))[0].message).toBe('mine');
+  });
+
+  it.each([
+    [
+      'a tap that cannot be asked',
+      () => {
+        const { proxy, revoke } = Proxy.revocable({}, {});
+        revoke();
+        return proxy;
+      },
+    ],
+    [
+      'a getter that throws',
+      () =>
+        Object.defineProperty({}, 'error', {
+          enumerable: true,
+          get: () => {
+            throw new Error('get');
+          },
+        }),
+    ],
+  ])('is not silenced by %s', async (_name, make) => {
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const { scope } = first(make());
+    const { tap, got } = page(scope);
+    tap.error?.(thrown('mine'), info(document.body));
+    expect((await entries(got))[0].message).toBe('mine');
   });
 
   it('calls the mark of the first tool too, and takes its throw', () => {
@@ -363,6 +398,47 @@ describe('errors', () => {
     expect(ref.deref()).toBeUndefined();
   });
 
+  it('cuts a stack at a whole line and masks the event and the code', async () => {
+    const { scope, tap, got } = page();
+    const frame = '    at loadTheList (http://localhost:5173/src/a.ts:1234:15)';
+    const frames = Array.from({ length: 50 }, () => frame).join('\n');
+    uncaught(scope, thrown('long', `Error: long\n${frames}`));
+    tap.error?.(Object.assign(thrown('e'), { isHttpError: true, code: '?token=abc' }), {
+      element: document.body,
+      phase: 'event',
+      event: '?sig=abc',
+      handled: true,
+    });
+    const [event, long] = await entries(got);
+    expect(long.stack.length).toBeLessThanOrEqual(2000);
+    expect(long.stack.split('\n').every((line) => line.endsWith(':1234:15)'))).toBe(true);
+    expect(event).toMatchObject({ code: '?token=…', event: '?sig=…' });
+  });
+
+  it('keeps no strong reference to the element, to an owner, a source or a marked object', async () => {
+    setFlagsFromString('--expose-gc');
+    const gc = runInNewContext('gc') as () => void;
+    const scope: Scope = new EventTarget();
+    const agent = install(scope)!;
+    const hook = scope.__ECMACT_DEVTOOLS__ as Hook;
+    const tap = hook.attach(copy()) as DevtoolsTap;
+    const make = () => {
+      const element = document.createElement('div');
+      const [store, state, source, marked] = [{}, {}, {}, {}];
+      tap.error?.(thrown('held'), info(element));
+      tap.store?.(store, { signals: { state } as never });
+      tap.signal?.(source, { kind: 'signal' });
+      tap.signal?.(marked, { kind: 'signal' });
+      hook.mark(marked, 'm', 'f', 1, 1);
+      return [element, store, state, source, marked].map((value) => new WeakRef<object>(value));
+    };
+    const refs = make();
+    expect(agent.markOf({})).toBeUndefined();
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    gc();
+    expect(refs.map((ref) => ref.deref())).toEqual(Array(5).fill(undefined));
+  });
+
   it('lists a thrown string once, though the library reported it (AC-27)', async () => {
     const { scope, tap, got } = page();
     const markup = '<img src=x onerror=alert(1)>';
@@ -427,7 +503,8 @@ describe('errors', () => {
     expect(long.message).toHaveLength(2000);
     expect(long.stack).toBe('    at f (/src/a.ts:1:2)');
     expect(short.stack.split('\n')).toHaveLength(50);
-    expect(wide.stack).toHaveLength(2000);
+    // a line that does not fit is left out, never cut in the middle of its position
+    expect(wide.stack).toBe('');
   });
 
   it('reads the frames of each engine, and no line of the message', async () => {
@@ -461,6 +538,7 @@ describe('errors', () => {
     uncaught(scope, 7);
     uncaught(scope, null, { message: 'Uncaught null' });
     uncaught(scope, undefined);
+    uncaught(scope, undefined, { message: 'ResizeObserver loop' });
     uncaught(scope, null, { message: 'uncaught exception: nothing' });
     uncaught(scope, null, { message: 'Script error.' });
     rejected(scope, Object.create(null));
@@ -468,6 +546,7 @@ describe('errors', () => {
       ['', '[unprintable]', ''],
       ['', 'Script error.', ''],
       ['', 'nothing', ''],
+      ['', 'ResizeObserver loop', ''],
       ['', 'undefined', ''],
       ['', 'null', ''],
       ['', '7', ''],
@@ -502,6 +581,13 @@ describe('errors', () => {
     );
     rejected(scope, thrown('ui', 'h@http://localhost/__ecmact-devtools/ui.js:1:1'));
     uncaught(scope, 'x', { filename: 'http://localhost/__ecmact-devtools/ui.js' });
+    rejected(
+      scope,
+      thrown(
+        'json',
+        'Error: json\n    at JSON.parse (<anonymous>)\n    at h (http://localhost/__ecmact-devtools/ui.js:1:1)',
+      ),
+    );
     uncaught(scope, thrown('app'));
     expect((await entries(got)).map(({ message }) => message)).toEqual(['app']);
   });
@@ -591,7 +677,13 @@ describe('the records and the marks', () => {
 
   it('never throws from mark', () => {
     const { hook } = page();
-    for (const value of [undefined, null, 1, 'a', true]) {
+    const hostile = {
+      get nodeType(): number {
+        throw new Error('own');
+      },
+    };
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    for (const value of [undefined, null, 1, 'a', true, hostile]) {
       expect(() => hook.mark(value, 'n', 'f', 1, 1)).not.toThrow();
     }
   });

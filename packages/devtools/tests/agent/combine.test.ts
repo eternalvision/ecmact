@@ -20,8 +20,8 @@ it('takes a member that cannot be read', () => {
     },
   });
   const own = vi.fn();
-  const tap = combine(earlier, { error: own }, createGuard());
-  tap.error?.(1, {} as never);
+  const tap = combine(earlier, { signal: own }, createGuard());
+  tap.signal?.({}, { kind: 'signal' });
   expect(own).toHaveBeenCalledOnce();
   vi.restoreAllMocks();
 });

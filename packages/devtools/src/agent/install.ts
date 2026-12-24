@@ -19,7 +19,7 @@ interface Hook {
   /** Called by the marked code of the project (G07). */
   mark?: (...args: unknown[]) => void;
   /** The connection of the interface of this overlay. */
-  overlay?: Overlay;
+  ecmactOverlay?: Overlay;
 }
 
 /** The global object of the page. */
@@ -51,7 +51,7 @@ const build = (scope: Scope, script: HTMLScriptElement | null, guard: Guard): Ag
   // rule 2: anything that is not a hook of this protocol is left alone
   if (found !== undefined && !(found?.protocol === 1 && typeof found.attach === 'function')) return;
   // the plugin listed twice: the first script did the work
-  if (found?.overlay) return;
+  if (found?.ecmactOverlay) return;
 
   const own = script?.src ? script.src.slice(0, script.src.lastIndexOf('/') + 1) : undefined;
   const root = script?.dataset.root;
@@ -105,7 +105,12 @@ const build = (scope: Scope, script: HTMLScriptElement | null, guard: Guard): Ag
     guard(() => (earlier = earlierAttach?.call(found as unknown as DevtoolsHook, copy)));
     guard(() => (tap = copies.attach(copy)));
     if (!isObject(earlier)) return tap;
-    return tap ? combine(earlier, tap, guard) : (earlier as DevtoolsTap);
+    if (!tap) return earlier as DevtoolsTap;
+    // whatever the earlier tap is, the agent keeps its own
+    const own = tap;
+    const theirs = earlier;
+    guard(() => (tap = combine(theirs, own, guard)));
+    return tap;
   };
 
   const earlierMark = found?.mark;
@@ -125,7 +130,7 @@ const build = (scope: Scope, script: HTMLScriptElement | null, guard: Guard): Ag
     });
   };
 
-  const overlay: Overlay = {
+  const ecmactOverlay: Overlay = {
     /**
      * Connects a listener of the interface.
      *
@@ -153,8 +158,8 @@ const build = (scope: Scope, script: HTMLScriptElement | null, guard: Guard): Ag
     },
   };
 
-  if (found) Object.assign(found, { attach, mark, overlay });
-  else scope.__ECMACT_DEVTOOLS__ = { protocol: 1, attach, mark, overlay } satisfies Hook;
+  if (found) Object.assign(found, { attach, mark, ecmactOverlay });
+  else scope.__ECMACT_DEVTOOLS__ = { protocol: 1, attach, mark, ecmactOverlay } satisfies Hook;
 
   // the window is only watched: no event is cancelled, so the console and the page see what they saw before
   scope.addEventListener('error', (event) => {
@@ -163,7 +168,7 @@ const build = (scope: Scope, script: HTMLScriptElement | null, guard: Guard): Ag
       if (!('error' in event) || (own !== undefined && filename?.startsWith(own))) return;
       // `throw null` and a script of another origin give no value, only the text of the browser
       errors.uncaught(
-        error === null && message
+        (error === null || error === undefined) && message
           ? message.replace(/^(Uncaught |uncaught exception: )/, '')
           : error,
       );

@@ -62,7 +62,7 @@ const isError = (value: unknown): boolean => {
  *
  * @param stack - The stack of the error.
  * @param message - Its message.
- * @returns The frames, without secrets.
+ * @returns The frames, without secrets; whole lines, so no number of a line is cut in two.
  */
 const framesOf = (stack: unknown, message: unknown): string => {
   if (typeof stack !== 'string') return '';
@@ -71,7 +71,9 @@ const framesOf = (stack: unknown, message: unknown): string => {
   const body = header < 0 ? stack : stack.slice(header + (message as string).length);
   const frame = v8 ? /^ {4}at / : /@|:\d+$/;
   const frames = body.split('\n').filter((line) => frame.test(line));
-  return text(frames.slice(0, deepest).join('\n'));
+  const masked = mask(frames.slice(0, deepest).join('\n'), true);
+  if (masked.length <= longest) return masked;
+  return masked.slice(0, Math.max(masked.lastIndexOf('\n', longest), 0));
 };
 
 /**
@@ -133,7 +135,9 @@ export const createErrors = (changed: () => void, own: string | undefined) => {
   ): void => {
     const time = Date.now();
     const top = described.stack.split('\n', 1)[0];
-    if (own !== undefined && top.includes(own)) return;
+    // the first frame with an address: a builtin such as `JSON.parse (<anonymous>)` may stand above it
+    const at = described.stack.split('\n').find((line) => /:\d+:\d+\)?$/.test(line));
+    if (own !== undefined && at?.includes(own)) return;
     const key = `${described.message}\n${top}`;
     const before = kept.find((other) => other.key === key);
     const tag = where && part(where.element, 'localName');
