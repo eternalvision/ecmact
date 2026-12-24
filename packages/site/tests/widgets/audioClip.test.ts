@@ -350,6 +350,23 @@ describe('<audio-clip> with a clip', () => {
     expect(lit(root)).toBe(0);
   });
 
+  it('keeps a new `src` clean when the page sets it in its `pause` listener', async () => {
+    const { element, button, fire, known, root } = await mount();
+    element.addEventListener('pause', () => element.setAttribute('src', '/audio/next.mp3'));
+    button.click();
+    known(32);
+    fire('playing');
+    fire('error');
+    expect(lines(root)).toEqual(['–:–– clip']);
+  });
+
+  it('says the time of a clip under half a second', async () => {
+    const { button, known, range } = await mount();
+    button.click();
+    known(0.4);
+    expect(range.getAttribute('aria-valuetext')).toBe('0:00 of 0:00');
+  });
+
   it('says the time of the last bar as the length', async () => {
     const { button, known, range } = await mount();
     button.click();

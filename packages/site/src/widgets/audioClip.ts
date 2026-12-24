@@ -155,9 +155,10 @@ export const defineAudioClip = () =>
       /** Puts the button back and says that the clip is unavailable (B12). */
       const fail = () => {
         attempt++;
-        silence();
         playing.value = false;
         failed.value = true;
+        // last: a `pause` listener of the page may set another `src`, which starts from a clean state.
+        silence();
       };
 
       /** Plays the clip, or pauses it. */
@@ -269,10 +270,11 @@ export const defineAudioClip = () =>
          * @returns Such as "0:08 of 0:32".
          */
         spoken: (bar) => {
-          const whole = Math.round(template.value ? sampleData.seconds : length.value);
+          const read = template.value ? sampleData.seconds : length.value;
+          const whole = Math.round(read);
           return say(props.timeText, {
-            time: whole > 0 ? formatTime((bar / bars.count) * whole) : unknown,
-            length: whole > 0 ? formatTime(whole) : unknown,
+            time: read > 0 ? formatTime((bar / bars.count) * whole) : unknown,
+            length: read > 0 ? formatTime(whole) : unknown,
           });
         },
       });

@@ -39,7 +39,7 @@ The scripts make no sound (`launchSilent` in `lib.mjs`): Chromium `--mute-audio`
 
 ## Review
 
-No critical, 5 important, 7 minor; all taken. Fixed: lint errors; the arrows of the divider on a right-to-left page; no `pause` for a clip that failed while it sounded; `ended` for a paused clip sought to its end; a cancelled drag came back to the bar, not the time; a second finger replaced the drag; the spoken end differed from the length; a retry started from zero; a retry test that passed without the code; a misplaced comment; this record and D236. RE_REVIEW
+No critical, 5 important, 7 minor; all taken. Fixed: lint errors; the arrows of the divider on a right-to-left page; no `pause` for a clip that failed while it sounded; `ended` for a paused clip sought to its end; a cancelled drag came back to the bar, not the time; a second finger replaced the drag; the spoken end differed from the length; a retry started from zero; a retry test that passed without the code; a misplaced comment; this record and D236. A second pass over the fixes found all twelve closed and two minor faults, both fixed with a test: a `pause` listener that set a new `src` got the failed line, and a clip under half a second had no spoken time.
 
 ## Not verified
 
