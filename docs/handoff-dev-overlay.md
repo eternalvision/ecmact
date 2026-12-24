@@ -1,8 +1,8 @@
-# Handoff: the dev overlay, spec 1.1 waiting for the owner (2026-12-24)
+# Handoff: the dev overlay, spec 1.2 waiting for the owner (2026-12-24)
 
 State: F1 of #289 (dev tools, layer 1), branch `feature/289-dev-overlay-spec`, local commits, not pushed. Written on Fable 5.2, reviewed on Opus 5.6.
 
-Done: `docs/plans/2026-12-23-dev-overlay-spec.md` 1.1 (a draft until the owner writes "approved") with the thirty findings of the review worked in; diagrams and wireframes in `docs/sessions/23122026-DevOverlaySpec/overlay.html`. No product code. A throwaway prototype measured the hook (section 2.3); it is not committed.
+Done: `docs/plans/2026-12-23-dev-overlay-spec.md` 1.2 (a draft until the owner writes "approved") with the thirty findings of the review and the seven of the recheck worked in; diagrams and wireframes in `docs/sessions/23122026-DevOverlaySpec/overlay.html`. No product code. A throwaway prototype measured the hook (section 2.3); it is not committed.
 
 Next step: the owner answers Q1 to Q7 and approves, or comments. Then: DO1 to DO21 get D numbers in `docs/decisions.md`, F2 writes the plan on Fable, starting with a spike on source positions (R4, R5).
 

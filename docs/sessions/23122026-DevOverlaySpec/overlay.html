@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ECMact dev overlay (spec 1.1, diagrams and wireframes)</title>
+    <title>ECMact dev overlay (spec 1.2, diagrams and wireframes)</title>
     <style>
       :root {
         --ink: #1b1b1b;
@@ -153,17 +153,18 @@
     <h1>ECMact dev overlay</h1>
     <p class="lead">
       Diagrams and wireframes of the specification
-      <code>docs/plans/2026-12-23-dev-overlay-spec.md</code>, version 1.1 (the review of 1.0 is
-      worked in), a draft waiting for the owner's approval, issue #289. The look of the panel, the
-      indicator and the failure screen is on the two boards and is not redrawn here:
-      <a href="../20122026-DevOverlay/canvas/DevPanel.dc.html">DevPanel.dc.html</a> and
+      <code>docs/plans/2026-12-23-dev-overlay-spec.md</code>, version 1.2 (the review of 1.0 and the
+      recheck of 1.1 are worked in), a draft waiting for the owner's approval, issue #289. The look
+      of the panel, the indicator and the failure screen is on the two boards and is not redrawn
+      here: <a href="../20122026-DevOverlay/canvas/DevPanel.dc.html">DevPanel.dc.html</a> and
       <a href="../20122026-DevOverlay/canvas/DevStates.dc.html">DevStates.dc.html</a> (they need the
       runtime of the design tool to render). This page shows what the boards do not: how the data
       flows, what the plugin injects, and which requirement stands behind which region. Every name,
       value and number inside a wireframe is sample data. Choices that are still open are named by
       their question (Q1 to Q7). Changed in 1.1: D-A names the third inspect function and the second
       tool, D-B has the build that ships the hook by mistake, D-C starts with the attached copy, W3
-      has no fixed column, and the table at the end has four more states.
+      has no fixed column, and the table at the end has four more states. Changed in 1.2: D-C asks
+      whether the page shows something, and the table at the end has one more state.
     </p>
 
     <svg width="0" height="0" aria-hidden="true">
@@ -382,7 +383,9 @@
       The board's example, <code>Counter is not a function</code>, is thrown while
       <code>App()</code> is evaluated, before <code>mount</code> is called. So the rule looks at the
       page, not at the function (DO12). Without an attached copy the tools cannot know whether
-      anything rendered, so an older ECMact or a page without it never gets the screen (F01, AC-69).
+      anything rendered, so an older ECMact or a page without it never gets the screen. An
+      application that draws its own DOM without <code>mount</code>, and a page whose HTML already
+      shows a text, do not get it either (F01, AC-69, AC-72).
     </p>
     <figure>
       <svg viewBox="0 0 1000 310" role="img" aria-label="Decision flow of the failure screen">
@@ -402,10 +405,10 @@
         <text class="small" x="428" y="92">no: wait for it</text>
 
         <rect class="ui" x="616" y="30" width="170" height="80" rx="8" />
-        <text class="title" x="630" y="54">Has anything ever</text>
-        <text class="title" x="630" y="70">rendered?</text>
-        <text class="small" x="630" y="88">a mount() that returned,</text>
-        <text class="small" x="630" y="102">a connected element</text>
+        <text class="title" x="630" y="54">Anything rendered,</text>
+        <text class="title" x="630" y="70">or shown in body?</text>
+        <text class="small" x="630" y="88">mount(), a connected</text>
+        <text class="small" x="630" y="102">element, text, an image</text>
 
         <rect class="ui" x="818" y="30" width="170" height="80" rx="8" />
         <text class="title" x="832" y="54">Is Vite's own</text>
@@ -687,9 +690,20 @@
         <td>F01, AC-69</td>
       </tr>
       <tr>
+        <td>
+          An application with its own DOM that never calls <code>mount</code>, or a "Loading" text
+          in the HTML
+        </td>
+        <td>the page shows something, so no failure screen; the indicator counts the error</td>
+        <td>F01, AC-72</td>
+      </tr>
+      <tr>
         <td>The library's own signals (context, <code>show</code>, a store's fields, an outlet)</td>
-        <td>not rows; a store or a router read by a component shows under its own name</td>
-        <td>S02, C03, AC-62</td>
+        <td>
+          not rows; a store, a router or a resource read by a component shows under its own name,
+          and the signal behind a styled element is found
+        </td>
+        <td>S02, C03, AC-62, AC-74</td>
       </tr>
       <tr>
         <td>An <code>HttpError</code> as an error or as the value of a signal</td>
