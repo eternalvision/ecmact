@@ -31,10 +31,12 @@ Before submitting a change, run the applicable checks (the scripts are listed be
 | Script                     | Description                                                                                                                                         |
 | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `npm run build`            | Vite library build: ES, CJS and `.d.ts` into `dist/`                                                                                                |
+| `npm run build:dev`        | The development build with the hook of the dev tools into `.dev-dist/` (not published yet)                                                          |
+| `npm run test:hook`        | `build:dev`, then checks that no production file holds the hook (needs `npm run build:all`)                                                         |
 | `npm run build:all`        | The library and every package in `packages/`                                                                                                        |
 | `npm test`                 | Structure check, happy-dom, the three engines, then every package (needs the engines)                                                               |
 | `npm run test:ci`          | `npm test` without the engines                                                                                                                      |
-| `npm run test:dom`         | The library tests in happy-dom, with V8 coverage                                                                                                    |
+| `npm run test:dom`         | The library tests in happy-dom over both copies of the library, with V8 coverage                                                                    |
 | `npm run test:chromium`    | The library tests in headless Chromium, coverage in `coverage/chromium`, then the playground's browser tests                                        |
 | `npm run test:firefox`     | The library tests in headless Firefox, then the playground's browser tests                                                                          |
 | `npm run test:webkit`      | The library tests in headless WebKit, then the playground's browser tests                                                                           |
@@ -96,6 +98,10 @@ src/
     flatten.ts            nested routes turned into a flat list
     guards.ts             runs beforeEach and beforeEnter guards
     router.ts             createRouter: location, outlet, link, navigate
+  devtools/
+    flag.ts               the switch of the development build, `dev = false`
+    flagOn.ts             what the development build puts in its place
+    hook.ts               looks for a dev tool on the global object
   data/resource.ts        async data with loading and error states
   store/
     store.ts              createStore
@@ -188,6 +194,7 @@ export const mergeJson = (base: Json, overlay: Json): Json => {
 - **100% coverage** of statements, branches, functions and lines. The run fails if coverage drops.
 - Both are enforced: `npm test` first runs `npm run test:structure`, which fails on a source file without a test and on a test without a source file, except the closed list of `tests/browser/`. Adding a file to `src/` means adding its test in the same change.
 - `packages/playground/tests/browser/` is the one other browser-only folder, with its own closed list: its tests build the playground, serve it with its `_headers` and drive each engine with Playwright.
+- `src/devtools/flag.ts` says whether a copy is a development one; the development build and the `dom-dev` test project swap it for `flagOn.ts`. A source of the library itself is made with `ownSignal` or `ownComputed` of the flag, never with the public `signal` or `computed`, and `test:structure` checks it. A test of development code replaces the flag with `vi.mock('@em/devtools/flag', () => vi.importActual('@em/devtools/flagOn'))`.
 - Shared test helpers live in `tests/helpers.ts`; it is not a test file and is not mirrored.
 
 ### The starter and the package managers

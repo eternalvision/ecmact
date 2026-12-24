@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
 import type { Page } from 'playwright';
@@ -41,16 +42,41 @@ const commands = {
   takeConsole: (ctx: { page: Page }) => consoleBuffers.get(ctx.page)?.splice(0) ?? [],
 };
 
-export default defineConfig({
+/** The one swap of the development build (DO19): the flag module becomes its switched twin. */
+const switchedFlag = {
+  find: /^@em\/devtools\/flag$/,
+  replacement: fileURLToPath(new URL('./src/devtools/flagOn.ts', import.meta.url)),
+};
+
+export default defineConfig(({ mode }) => ({
   publicDir: false,
-  resolve: { tsconfigPaths: true },
-  plugins: [dts({ entryRoot: 'src', include: ['src'], tsconfigPath: 'tsconfig.json' })],
+  resolve: { tsconfigPaths: true, alias: mode === 'hook' ? [switchedFlag] : [] },
+  // The declarations of the two builds are the same, so only the production build writes them.
+  plugins:
+    mode === 'hook'
+      ? []
+      : [dts({ entryRoot: 'src', include: ['src'], tsconfigPath: 'tsconfig.json' })],
   test: {
     projects: [
       {
         extends: true,
         test: {
           name: 'dom',
+          environment: 'happy-dom',
+          environmentOptions: {
+            happyDOM: { settings: { navigation: { disableMainFrameNavigation: true } } },
+          },
+          include: ['tests/**/*.test.ts'],
+          exclude: ['tests/browser/**'],
+        },
+      },
+      {
+        extends: true,
+        // The dom tests a second time over the development copy, with nothing on the global (AC-07).
+        resolve: { alias: [switchedFlag] },
+        test: {
+          name: 'dom-dev',
+          provide: { copy: 'development' },
           environment: 'happy-dom',
           environmentOptions: {
             happyDOM: { settings: { navigation: { disableMainFrameNavigation: true } } },
@@ -88,6 +114,8 @@ export default defineConfig({
     },
   },
   build: {
+    // The development build (PO3) goes beside `dist`, which `npm run build` alone writes until the switch-on (PO1).
+    outDir: mode === 'hook' ? '.dev-dist' : 'dist',
     // The list Vite 8.3.8 resolves its default `baseline-widely-available` to, written out so that a new Vite
     // cannot move the syntax floor of 3.x by itself.
     target: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
@@ -100,4 +128,4 @@ export default defineConfig({
       fileName: (format) => (format === 'es' ? 'index.js' : 'index.cjs'),
     },
   },
-});
+}));
