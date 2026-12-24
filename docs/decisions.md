@@ -1122,3 +1122,8 @@ This reverses the part of D81 that lists DevTools for the component tree as not 
 - **Words beyond the specification:** `spoken-text` (`before-after`), `failed-text`, `seek-name`, `time-text` (`audio-clip`).
 - **Events.** A clip that fails while it sounds sends `pause`; `ended` is sent only for a clip that was sounding.
 - **The drag** is `scrub` of `controls.ts` over a range that draws nothing (D183), from 10 to 90 as the board's range; it follows the first finger only.
+
+## D239 (2026-12-24) US0.2: `floor.test.ts` starts here (#362)
+
+- **The floor of the peer range is tested from US0.2** (coordinating session), not first in US2.5 as the plan lists the file: `floor.test.ts` serves and builds the fixture on Vite 8.3.6. US2.5 adds the indicator, the mark and the mapped frame to it.
+- **Ports.** The dev server, the preview and the framing page take free ports, so a run never collides with the playground's 4317 and 4318.
