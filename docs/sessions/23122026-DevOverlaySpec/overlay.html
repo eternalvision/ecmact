@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ECMact dev overlay (spec 1.0, diagrams and wireframes)</title>
+    <title>ECMact dev overlay (spec 1.1, diagrams and wireframes)</title>
     <style>
       :root {
         --ink: #1b1b1b;
@@ -153,15 +153,17 @@
     <h1>ECMact dev overlay</h1>
     <p class="lead">
       Diagrams and wireframes of the specification
-      <code>docs/plans/2026-12-23-dev-overlay-spec.md</code>, version 1.0, a draft waiting for the
-      owner's approval, issue #289. The look of the panel, the indicator and the failure screen is
-      on the two boards and is not redrawn here:
+      <code>docs/plans/2026-12-23-dev-overlay-spec.md</code>, version 1.1 (the review of 1.0 is
+      worked in), a draft waiting for the owner's approval, issue #289. The look of the panel, the
+      indicator and the failure screen is on the two boards and is not redrawn here:
       <a href="../20122026-DevOverlay/canvas/DevPanel.dc.html">DevPanel.dc.html</a> and
       <a href="../20122026-DevOverlay/canvas/DevStates.dc.html">DevStates.dc.html</a> (they need the
       runtime of the design tool to render). This page shows what the boards do not: how the data
       flows, what the plugin injects, and which requirement stands behind which region. Every name,
       value and number inside a wireframe is sample data. Choices that are still open are named by
-      their question (Q1 to Q7).
+      their question (Q1 to Q7). Changed in 1.1: D-A names the third inspect function and the second
+      tool, D-B has the build that ships the hook by mistake, D-C starts with the attached copy, W3
+      has no fixed column, and the table at the end has four more states.
     </p>
 
     <svg width="0" height="0" aria-hidden="true">
@@ -185,7 +187,9 @@
       The development build of the library reports to a tap it got from the hook (DO1, section 7).
       The agent keeps weak references and bounded logs and answers the panel with plain data (DO3).
       The panel runs on its own production copy of ECMact, which has no hook, so it cannot observe
-      itself (DO4). The production build of the library has none of this (DO2, Q1).
+      itself (DO4). The production build of the library has none of this (DO2, DO19, Q1). The
+      library does not report its own signals (DO20), and it calls every member of the tap untracked
+      (DO21).
     </p>
     <figure>
       <svg viewBox="0 0 1000 430" role="img" aria-label="Data flow from the library to the panel">
@@ -201,8 +205,8 @@
         <text class="title" x="44" y="184">ecmact, development build</text>
         <text class="mono" x="44" y="204">dist/dev/index.js</text>
         <text class="small" x="44" y="224">guarded call sites,</text>
-        <text class="small" x="44" y="238">inspect: read, readers</text>
-        <text class="id" x="44" y="258">K01 to K12</text>
+        <text class="small" x="44" y="238">inspect: read, readers, sources</text>
+        <text class="id" x="44" y="258">K01 to K16</text>
 
         <rect class="b" x="30" y="320" width="200" height="80" rx="8" />
         <text class="title" x="44" y="344">ecmact, production build</text>
@@ -213,6 +217,8 @@
         <text class="title" x="304" y="74">The hook</text>
         <text class="mono" x="304" y="94">__ECMACT_DEVTOOLS__</text>
         <text class="small" x="304" y="110">protocol 1, attach(copy)</text>
+        <text class="small" x="482" y="76">a second tool wraps the hook,</text>
+        <text class="small" x="482" y="92">it does not replace it (K16)</text>
 
         <rect class="tool" x="290" y="160" width="180" height="150" rx="8" />
         <text class="title" x="304" y="184">The agent</text>
@@ -221,7 +227,7 @@
         <text class="small" x="304" y="236">logs: errors 100, changes 50,</text>
         <text class="small" x="304" y="250">navigations 50, requests 200</text>
         <text class="small" x="304" y="268">page actions: outline, pick</text>
-        <text class="id" x="304" y="296">P10, N03, E07</text>
+        <text class="id" x="304" y="296">P10, N03, E07, E08</text>
 
         <rect class="tool" x="530" y="160" width="160" height="150" rx="8" />
         <text class="title" x="544" y="184">The panel</text>
@@ -229,7 +235,7 @@
         <text class="small" x="544" y="218">of ECMact, own prefix</text>
         <text class="small" x="544" y="236">one host element on</text>
         <text class="small" x="544" y="250">html, open shadow root</text>
-        <text class="id" x="544" y="296">G08, P01 to P11</text>
+        <text class="id" x="544" y="296">G08, P01 to P12</text>
 
         <rect class="srv" x="760" y="160" width="220" height="150" rx="8" />
         <text class="title" x="774" y="184">Host services (dev server)</text>
@@ -337,6 +343,12 @@
         <td>AC-11</td>
       </tr>
       <tr>
+        <td><code>NODE_ENV=development vite build</code></td>
+        <td>does nothing</td>
+        <td>development build (tried): the hook ships, with no tool on the page (R2)</td>
+        <td>named in the guide</td>
+      </tr>
+      <tr>
         <td><code>vite preview</code></td>
         <td>does nothing</td>
         <td>what the build wrote</td>
@@ -369,52 +381,68 @@
     <p class="note">
       The board's example, <code>Counter is not a function</code>, is thrown while
       <code>App()</code> is evaluated, before <code>mount</code> is called. So the rule looks at the
-      page, not at the function (DO12).
+      page, not at the function (DO12). Without an attached copy the tools cannot know whether
+      anything rendered, so an older ECMact or a page without it never gets the screen (F01, AC-69).
     </p>
     <figure>
-      <svg viewBox="0 0 1000 300" role="img" aria-label="Decision flow of the failure screen">
-        <rect class="b" x="20" y="30" width="190" height="70" rx="8" />
-        <text class="title" x="34" y="54">An uncaught error or</text>
-        <text class="title" x="34" y="70">unhandled rejection</text>
-        <text class="small" x="34" y="90">always goes to Errors (E01)</text>
+      <svg viewBox="0 0 1000 310" role="img" aria-label="Decision flow of the failure screen">
+        <rect class="b" x="10" y="30" width="170" height="80" rx="8" />
+        <text class="title" x="24" y="54">An uncaught error or</text>
+        <text class="title" x="24" y="70">unhandled rejection</text>
+        <text class="small" x="24" y="92">always listed in Errors</text>
 
-        <rect class="ui" x="260" y="30" width="170" height="70" rx="8" />
-        <text class="title" x="274" y="54">Has the window</text>
-        <text class="title" x="274" y="70">fired load?</text>
-        <text class="small" x="274" y="90">no: wait for it</text>
+        <rect class="ui" x="212" y="30" width="170" height="80" rx="8" />
+        <text class="title" x="226" y="54">Has a copy of</text>
+        <text class="title" x="226" y="70">ECMact attached?</text>
+        <text class="small" x="226" y="92">new in 1.1</text>
 
-        <rect class="ui" x="480" y="30" width="190" height="70" rx="8" />
-        <text class="title" x="494" y="54">Has anything rendered?</text>
-        <text class="small" x="494" y="74">a mount() that returned, or a</text>
-        <text class="small" x="494" y="88">connected component or widget</text>
+        <rect class="ui" x="414" y="30" width="170" height="80" rx="8" />
+        <text class="title" x="428" y="54">Has the window</text>
+        <text class="title" x="428" y="70">fired load?</text>
+        <text class="small" x="428" y="92">no: wait for it</text>
 
-        <rect class="ui" x="720" y="30" width="250" height="70" rx="8" />
-        <text class="title" x="734" y="54">Is Vite's own overlay shown?</text>
-        <text class="small" x="734" y="74">a file that does not compile</text>
-        <text class="small" x="734" y="88">belongs to Vite (F02)</text>
+        <rect class="ui" x="616" y="30" width="170" height="80" rx="8" />
+        <text class="title" x="630" y="54">Has anything ever</text>
+        <text class="title" x="630" y="70">rendered?</text>
+        <text class="small" x="630" y="88">a mount() that returned,</text>
+        <text class="small" x="630" y="102">a connected element</text>
 
-        <rect class="dark" x="720" y="170" width="250" height="90" rx="8" />
-        <text class="title light" x="734" y="196">The failure screen</text>
-        <text class="small light" x="734" y="216">alertdialog over the viewport (F03, F04)</text>
-        <text class="small light" x="734" y="232">goes away when a mount succeeds (F05)</text>
-        <text class="small light" x="734" y="248">shows again after a reload if it repeats</text>
+        <rect class="ui" x="818" y="30" width="170" height="80" rx="8" />
+        <text class="title" x="832" y="54">Is Vite's own</text>
+        <text class="title" x="832" y="70">overlay shown?</text>
+        <text class="small" x="832" y="92">a compile error (F02)</text>
 
-        <rect class="b" x="480" y="170" width="190" height="90" rx="8" />
-        <text class="title" x="494" y="196">No screen</text>
-        <text class="small" x="494" y="216">the indicator shows the error,</text>
-        <text class="small" x="494" y="232">the page stays as it is</text>
+        <rect class="b" x="212" y="190" width="574" height="80" rx="8" />
+        <text class="title" x="226" y="216">No screen</text>
+        <text class="small" x="226" y="236">
+          The indicator shows the error and the page stays as it is. That includes an import that
+        </text>
+        <text class="small" x="226" y="252">
+          does not link: the library was never evaluated, so no copy attached (R16).
+        </text>
 
-        <path class="arrow" d="M210,65 L258,65" />
-        <path class="arrow" d="M430,65 L478,65" />
-        <text class="small" x="438" y="56">yes</text>
-        <path class="arrow" d="M670,65 L718,65" />
-        <text class="small" x="680" y="56">no</text>
-        <path class="arrow" d="M575,100 L575,168" />
-        <text class="small" x="583" y="140">yes</text>
-        <path class="arrow" d="M845,100 L845,168" />
-        <text class="small" x="853" y="140">no</text>
-        <path class="arrow dashed" d="M790,100 L670,180" />
-        <text class="small" x="696" y="132">yes</text>
+        <rect class="dark" x="818" y="190" width="170" height="110" rx="8" />
+        <text class="title light" x="832" y="214">The failure screen</text>
+        <text class="small light" x="832" y="234">alertdialog, whole viewport</text>
+        <text class="small light" x="832" y="250">gone when mount succeeds</text>
+        <text class="small light" x="832" y="266">back after a reload if it</text>
+        <text class="small light" x="832" y="282">repeats (F03 to F05)</text>
+
+        <path class="arrow" d="M180,70 L210,70" />
+        <path class="arrow" d="M382,70 L412,70" />
+        <text class="small" x="386" y="60">yes</text>
+        <path class="arrow" d="M584,70 L614,70" />
+        <text class="small" x="588" y="60">yes</text>
+        <path class="arrow" d="M786,70 L816,70" />
+        <text class="small" x="792" y="60">no</text>
+        <path class="arrow" d="M297,110 L297,188" />
+        <text class="small" x="305" y="154">no</text>
+        <path class="arrow" d="M701,110 L701,188" />
+        <text class="small" x="709" y="154">yes</text>
+        <path class="arrow" d="M930,110 L930,188" />
+        <text class="small" x="938" y="154">no</text>
+        <path class="arrow dashed" d="M856,110 L788,196" />
+        <text class="small" x="796" y="140">yes</text>
       </svg>
     </figure>
 
@@ -423,7 +451,8 @@
       Shown only to explain why the agent and the panel are separated now. The extension reuses the
       hook, the agent and the panel; the messages that are function calls today cross two boundaries
       then. A content script cannot see the page's objects (D91), so the agent stays in the page.
-      Nothing of this is specified or built in layer 1.
+      Nothing of this is specified or built in layer 1, except the rule that a second tool on a page
+      wraps the hook and does not replace it (section 7.1, AC-65).
     </p>
     <figure>
       <svg viewBox="0 0 1000 200" role="img" aria-label="The extension later">
@@ -573,7 +602,7 @@
         <rect class="dark" x="20" y="20" width="560" height="290" rx="10" />
         <text class="small light" x="40" y="50">The app could not mount</text>
         <text class="light title" x="40" y="78">TypeError: Counter is not a function</text>
-        <text class="mono light" x="40" y="102">in mount('#app', App()) · src/main.ts:7:1</text>
+        <text class="mono light" x="40" y="102">in mount('#app', App()) · src/main.ts:7:15</text>
         <rect x="40" y="118" width="520" height="96" rx="6" fill="#2a2b31" />
         <text class="mono light" x="52" y="138">src/app.ts</text>
         <text class="mono light" x="52" y="158">11 export const App = () =&gt;</text>
@@ -585,7 +614,9 @@
 
         <text class="id" x="600" y="50">F03 label, from the board</text>
         <text class="id" x="600" y="78">the error as thrown; rendered as text (E06)</text>
-        <text class="id" x="600" y="102">the entry's frame of the stack; target first (B1)</text>
+        <text class="id" x="600" y="102">
+          the entry's frame; target first (B1); column per engine
+        </text>
         <text class="id" x="600" y="140">the top frame of the project, mapped and read</text>
         <text class="id" x="600" y="156">by the host service frame (G05); left out when</text>
         <text class="id" x="600" y="172">it cannot be mapped (F06, AC-33)</text>
@@ -645,13 +676,35 @@
       <tr>
         <td>No copy of the library has attached (an older <code>ecmact</code>)</td>
         <td>
-          the indicator and Errors work for uncaught errors; the other tabs say "ECMact 3.3 or newer
-          is needed for this tab."
+          the indicator and Errors work for uncaught errors; the other tabs say "This tab needs the
+          development build of ECMact 3.3 or newer." The failure screen never shows
         </td>
-        <td>G09, AC-17</td>
+        <td>G09, F01, AC-17, AC-70</td>
       </tr>
       <tr>
-        <td>A signal without a name (made in a loop, or no plugin mark)</td>
+        <td>A page of the project that does not load ECMact</td>
+        <td>the indicator counts an uncaught error; no failure screen</td>
+        <td>F01, AC-69</td>
+      </tr>
+      <tr>
+        <td>The library's own signals (context, <code>show</code>, a store's fields, an outlet)</td>
+        <td>not rows; a store or a router read by a component shows under its own name</td>
+        <td>S02, C03, AC-62</td>
+      </tr>
+      <tr>
+        <td>An <code>HttpError</code> as an error or as the value of a signal</td>
+        <td>
+          <code>HttpError: message</code> with its code and status; never its config or response
+        </td>
+        <td>E08, S04, AC-68</td>
+      </tr>
+      <tr>
+        <td>A project inside an embedded preview (a frame)</td>
+        <td>no tools until it is opened in its own tab; a known limit of version 1</td>
+        <td>DO16</td>
+      </tr>
+      <tr>
+        <td>A signal without a name (not declared under one, or no plugin mark)</td>
         <td>"signal #12" and its place when known</td>
         <td>S03, AC-47</td>
       </tr>
