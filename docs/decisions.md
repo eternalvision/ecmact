@@ -1150,4 +1150,4 @@ Decided by the session; the owner may reverse each.
 - **Long words of the page.** The copy button and the word under the number end in an ellipsis and repeat the whole text in `title`.
 - **The disabled `+` of `recipe-scale`** (a state the board does not draw) is an outline like `−`, not a light dashed line inside the dark fill.
 - **The check mark** of the two cards names `Lucida Grande` after their face, the font that draws the `✓` of the board on a Mac.
-||||||| 53e7884
+  ||||||| 53e7884
