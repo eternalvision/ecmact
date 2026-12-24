@@ -149,7 +149,9 @@ export const defineCartChip = () =>
                     div({
                       class: 'fill',
                       style: {
-                        width: computed(() => `${Math.min(100, (qty.value / freeAt.value) * 100)}%`),
+                        width: computed(
+                          () => `${Math.min(100, (qty.value / freeAt.value) * 100)}%`,
+                        ),
                       },
                     }),
                   ),

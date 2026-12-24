@@ -25,10 +25,14 @@ const sampleData = {
  * @param value - The value of the attribute.
  * @returns The rating, or 0.
  */
-export const readRating = (value: string) =>
-  /^[1-5]$/.test(value.trim()) ? Number(value) : 0;
+export const readRating = (value: string) => (/^[1-5]$/.test(value.trim()) ? Number(value) : 0);
 
-/** The notch of the board at each side: a circle of 28 pixels, its centre on the edge, 250 pixels from the top. */
+/**
+ * The notch of the board at each side: a circle of 28 pixels, its centre on the edge, 250 pixels from the top.
+ *
+ * @param side - The side of the card.
+ * @returns The layer of the mask.
+ */
 const notch = (side: string) =>
   `radial-gradient(circle at ${side} 250px, #0000 13.5px, #000 14.5px) ${side} / 50.5% 100% no-repeat`;
 const mask = `${notch('left')}, ${notch('right')}`;
