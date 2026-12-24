@@ -33,7 +33,11 @@ D241 holds them: the verdicts in the board's two fixed colours (AC-02 says "blac
 | `hostile.mjs`                        | 0 problems. One earlier run ended in a crash of the WebKit application. |
 | `requests.mjs --target set --scroll` | 26 requests per engine, all local or fixtures.                          |
 
-Board comparisons: `captures/us2.8/board-vs-widget-{copy-command,copy-command-copied,contrast-check,recipe-scale,recipe-scale-scaled}.png` at 260 px; looked at enlarged, no visible difference. `deck.mjs` was not run: the story changes no source of the stage.
+Board comparisons: `captures/us2.8/board-vs-widget-{copy-command,copy-command-copied,contrast-check,recipe-scale,recipe-scale-scaled}.png` at 260 px, compared pixel by pixel after the fix below. `copy-command`: 7 pixels under the card differ by at most 3 of 255. `recipe-scale`: antialias of text and edges, 121 pixels over 8. `contrast-check`: the check mark of AAA sits a fraction of a pixel off, 80 pixels over 8.
+
+**Fixed after the first push:** the scan lines were missing over the command field. They lay on `.card::before`, under the field, whose `backdrop-filter` blurred them away, and under the positioned tabs; the board draws them over everything. `hiTechBoardFrame` now raises them (`z-index: 1`, the card isolated) for its three cards, and the local copy of that rule in `otp-input` went. `uptime-bar` had the same defect over its positioned parts (8720 pixels of its comparison, at most 5 of 255). Measured in three engines at 260 and 240 px: the lines swing as much over the field as over the ground, and the field takes the keys and the drag as before.
+
+The pixel comparison came too late: the first record said "no visible difference" from the eye alone. `deck.mjs` was not run: the story changes no source of the stage.
 
 ## Review
 
