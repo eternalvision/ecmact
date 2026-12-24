@@ -1083,4 +1083,17 @@ Owner, 2026-12-22 ("Совсем 1:1"; #253 reopened). The look departures of D2
 - **The zone of `slot-picker`.** The short name is the one of today, because a day label carries no date: a slot past a change of the clocks may be named by the other name. The event holds the full name.
 - **`otp-input`.** The cells are 46 px high; the resend line has the board's line height.
 - **`clip.mjs`.** Real cuts fixed by room around the box (question of the poll, long price of `local-price`, waitlist heading) or by no side padding (days of `slot-picker` in WebKit). The check was wrong twice and now draws a turned box flat (the turned edge of the stamp was smoothed differently) and counts a difference only if a second drawing has it too (the countdown of `otp-input` ticked between two pictures). It also missed a cut of one CSS pixel, which at one device pixel to one is a pixel or two, under its noise limit: it now draws at two. `CLIP_SHOTS=<folder>` keeps the pictures.
-  ||||||| 3c0f18a
+
+## D233 (owner, 2026-12-24) The specification of the dev overlay is approved (#289)
+
+`docs/plans/2026-12-23-dev-overlay-spec.md` version 1.2 is approved ("Approved"), with its decisions DO1 to DO21, which keep these numbers, its departures from the boards B1 to B26, and the recommendation of every question of its section 9:
+
+- **Q1 (a).** The hook lives in a second, development build of the library under the `development` export condition; the production files stay as they are.
+- **Q2 (b).** The package is `ecmact-devtools`, the workspace `packages/devtools`, after D90 (no npm organisation).
+- **Q3 (a).** The hook ships whole in 3.3.0. The tools come in three releases: the indicator, the failure screen, Errors, Components and Signals; then Store and Router; then Network.
+- **Q4 (a).** The default corner is bottom left.
+- **Q5 (a).** `packages/devtools` gets its own browser project with its own closed list, run in the three engines by `browsers.yml`, after D180.
+- **Q6 (b).** The hook is documented as a protocol with its own number (`protocol: 1`): only optional members are added, another contract is another number.
+- **Q7 (a).** "Search the docs" is not drawn until the site has a search, the link reads "Playground", and hiding lasts until the dev server restarts ("Hide until restart").
+
+This reverses the part of D81 that lists DevTools for the component tree as not planned.
