@@ -1482,21 +1482,27 @@ const media = async () => {
         await page.keyboard.press('Home');
         expect(asked.length === 0, `${w}px: the seek bar asked for the clip`);
         await page.locator('audio-clip .play').click();
-        await page.waitForFunction(() => window.__events.includes('play'), null, {
-          timeout: 5000,
-        }).catch(() => problems.push(`${w}px: the clip did not play`));
+        await page
+          .waitForFunction(() => window.__events.includes('play'), null, {
+            timeout: 5000,
+          })
+          .catch(() => problems.push(`${w}px: the clip did not play`));
         await page.locator('audio-clip .play').click();
-        await page.waitForFunction(() => window.__events.includes('pause'), null, {
-          timeout: 5000,
-        }).catch(() => problems.push(`${w}px: the clip did not pause`));
+        await page
+          .waitForFunction(() => window.__events.includes('pause'), null, {
+            timeout: 5000,
+          })
+          .catch(() => problems.push(`${w}px: the clip did not pause`));
         state = await clipState(page);
         expect(state.button === 'Play the clip', `${w}px: after pause ${state.button}`);
         expect(state.line === '0:02 clip', `${w}px: the line is ${state.line}`);
         await shoot('paused');
         await page.locator('audio-clip .play').click();
-        await page.waitForFunction(() => window.__events.includes('ended'), null, {
-          timeout: 8000,
-        }).catch(() => problems.push(`${w}px: the clip did not end`));
+        await page
+          .waitForFunction(() => window.__events.includes('ended'), null, {
+            timeout: 8000,
+          })
+          .catch(() => problems.push(`${w}px: the clip did not end`));
         state = await clipState(page);
         sent = await events(page);
         expect(sent.join() === 'play,pause,play,ended', `${w}px: sent ${sent.join()}`);
@@ -1510,9 +1516,11 @@ const media = async () => {
 
         // the removed element stops.
         await page.locator('audio-clip .play').click();
-        await page.waitForFunction(() => window.__events.includes('play'), null, {
-          timeout: 5000,
-        }).catch(() => problems.push(`${w}px: the clip did not play again`));
+        await page
+          .waitForFunction(() => window.__events.includes('play'), null, {
+            timeout: 5000,
+          })
+          .catch(() => problems.push(`${w}px: the clip did not play again`));
         const stopped = await page.evaluate(async () => {
           const host = document.querySelector('audio-clip');
           const sound = host.shadowRoot.querySelector('audio');
@@ -1577,9 +1585,8 @@ const media = async () => {
         await page
           .waitForFunction(
             () =>
-              document
-                .querySelectorAll('audio-clip')[1]
-                .shadowRoot.querySelector('.length').textContent === 'clip unavailable',
+              document.querySelectorAll('audio-clip')[1].shadowRoot.querySelector('.length')
+                .textContent === 'clip unavailable',
             null,
             { timeout: 5000 },
           )

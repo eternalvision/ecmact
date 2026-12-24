@@ -1,8 +1,8 @@
 {
   "script": "hostile",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "2f3e00f",
-  "at": "2026-12-24T17:11:39.334Z",
+  "commit": "499188b",
+  "at": "2026-12-24T19:50:22.232Z",
   "status": "measured",
   "story": "US1.1, US1.2, US2.1, US2.2, US2.6",
   "args": {},
@@ -22,6 +22,8 @@
     "consent-card",
     "cart-chip",
     "launch-countdown",
+    "before-after",
+    "audio-clip",
     "testimonial-card"
   ],
   "engines": {
@@ -505,6 +507,60 @@
             "shadow": "none",
             "fontFamily": "ecmact-w-bebas-neue, \"Bebas Neue\", Impact, \"Arial Narrow\", sans-serif",
             "color": "rgb(255, 255, 255)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "before-after": {
+          "clean": {
+            "tag": "before-after",
+            "background": "rgb(255, 255, 255)",
+            "radius": "34px",
+            "padding": "26px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-unbounded, Unbounded, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(16, 20, 38)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "before-after",
+            "background": "rgb(255, 255, 255)",
+            "radius": "34px",
+            "padding": "26px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-unbounded, Unbounded, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(16, 20, 38)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "audio-clip": {
+          "clean": {
+            "tag": "audio-clip",
+            "background": "rgb(59, 10, 69)",
+            "radius": "34px",
+            "padding": "26px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-space-grotesk, \"Space Grotesk\", ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(255, 184, 224)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "audio-clip",
+            "background": "rgb(59, 10, 69)",
+            "radius": "34px",
+            "padding": "26px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-space-grotesk, \"Space Grotesk\", ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(255, 184, 224)",
             "label": "none",
             "width": 260,
             "height": 360
@@ -1143,6 +1199,60 @@
           },
           "differ": []
         },
+        "before-after": {
+          "clean": {
+            "tag": "before-after",
+            "background": "rgb(255, 255, 255)",
+            "radius": "34px",
+            "padding": "26px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-unbounded, Unbounded, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(16, 20, 38)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "before-after",
+            "background": "rgb(255, 255, 255)",
+            "radius": "34px",
+            "padding": "26px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-unbounded, Unbounded, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(16, 20, 38)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "audio-clip": {
+          "clean": {
+            "tag": "audio-clip",
+            "background": "rgb(59, 10, 69)",
+            "radius": "34px",
+            "padding": "26px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-space-grotesk, Space Grotesk, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(255, 184, 224)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "audio-clip",
+            "background": "rgb(59, 10, 69)",
+            "radius": "34px",
+            "padding": "26px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-space-grotesk, Space Grotesk, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(255, 184, 224)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
         "testimonial-card": {
           "clean": {
             "tag": "testimonial-card",
@@ -1769,6 +1879,60 @@
             "shadow": "none",
             "fontFamily": "ecmact-w-bebas-neue, Bebas Neue, Impact, Arial Narrow, sans-serif",
             "color": "rgb(255, 255, 255)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "before-after": {
+          "clean": {
+            "tag": "before-after",
+            "background": "rgb(255, 255, 255)",
+            "radius": "34px",
+            "padding": "26px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-unbounded, Unbounded, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(16, 20, 38)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "before-after",
+            "background": "rgb(255, 255, 255)",
+            "radius": "34px",
+            "padding": "26px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-unbounded, Unbounded, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(16, 20, 38)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "audio-clip": {
+          "clean": {
+            "tag": "audio-clip",
+            "background": "rgb(59, 10, 69)",
+            "radius": "34px",
+            "padding": "26px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-space-grotesk, Space Grotesk, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(255, 184, 224)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "audio-clip",
+            "background": "rgb(59, 10, 69)",
+            "radius": "34px",
+            "padding": "26px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-space-grotesk, Space Grotesk, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(255, 184, 224)",
             "label": "none",
             "width": 260,
             "height": 360

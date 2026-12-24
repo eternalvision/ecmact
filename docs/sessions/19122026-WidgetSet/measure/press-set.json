@@ -1,8 +1,8 @@
 {
   "script": "press",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "2f3e00f",
-  "at": "2026-12-24T17:12:27.967Z",
+  "commit": "499188b",
+  "at": "2026-12-24T19:42:17.357Z",
   "status": "measured",
   "story": "US2.1, US2.2",
   "engines": {
@@ -73,12 +73,22 @@
           "heldOnBare": true,
           "under": []
         },
+        "before-after": {
+          "controls": 1,
+          "heldOnBare": true,
+          "under": []
+        },
+        "audio-clip": {
+          "controls": 2,
+          "heldOnBare": true,
+          "under": []
+        },
         "testimonial-card": {
           "controls": 0,
           "heldOnBare": true,
           "under": []
         },
-        "keyboardControls": 69
+        "keyboardControls": 72
       },
       "problems": []
     },
@@ -149,12 +159,22 @@
           "heldOnBare": true,
           "under": []
         },
+        "before-after": {
+          "controls": 1,
+          "heldOnBare": true,
+          "under": []
+        },
+        "audio-clip": {
+          "controls": 2,
+          "heldOnBare": true,
+          "under": []
+        },
         "testimonial-card": {
           "controls": 0,
           "heldOnBare": true,
           "under": []
         },
-        "keyboardControls": 144
+        "keyboardControls": 142
       },
       "problems": []
     },
@@ -222,6 +242,16 @@
         },
         "launch-countdown": {
           "controls": 0,
+          "heldOnBare": true,
+          "under": []
+        },
+        "before-after": {
+          "controls": 1,
+          "heldOnBare": true,
+          "under": []
+        },
+        "audio-clip": {
+          "controls": 2,
           "heldOnBare": true,
           "under": []
         },

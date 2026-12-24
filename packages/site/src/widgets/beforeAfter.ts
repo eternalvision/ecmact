@@ -28,9 +28,7 @@ const limits = { min: 10, max: 90, start: 50 };
  */
 export const readSplit = (value: string) => {
   const parsed = value.trim() === '' ? NaN : Number(value);
-  return Number.isFinite(parsed)
-    ? clamp(Math.round(parsed), limits.min, limits.max)
-    : limits.start;
+  return Number.isFinite(parsed) ? clamp(Math.round(parsed), limits.min, limits.max) : limits.start;
 };
 
 /** The names of the two slots of the pictures, which the page writes in `slot`. They are no words of the widget. */
@@ -131,10 +129,7 @@ export const defineBeforeAfter = () =>
           { class: 'tag from', title: computed(() => props.beforeLabel) },
           () => props.beforeLabel,
         ),
-        span(
-          { class: 'tag to', title: computed(() => props.afterLabel) },
-          () => props.afterLabel,
-        ),
+        span({ class: 'tag to', title: computed(() => props.afterLabel) }, () => props.afterLabel),
       );
       effect(() => {
         picture.style.setProperty('--split', position.value);

@@ -175,7 +175,8 @@ export const defineAudioClip = () =>
           return;
         }
         // a new press after a failure sets the address again, which makes the element ask anew.
-        if (failed.value || sound.getAttribute('src') !== address) sound.setAttribute('src', address);
+        if (failed.value || sound.getAttribute('src') !== address)
+          sound.setAttribute('src', address);
         failed.value = false;
         playing.value = true;
         const mine = ++attempt;
@@ -213,8 +214,7 @@ export const defineAudioClip = () =>
         emit('ended');
       });
       sound.addEventListener('timeupdate', () => {
-        if (length.peek() > 0)
-          show(Math.round((sound.currentTime / length.peek()) * bars.count));
+        if (length.peek() > 0) show(Math.round((sound.currentTime / length.peek()) * bars.count));
       });
       sound.addEventListener('error', () => {
         if (sound.hasAttribute('src')) fail();
@@ -346,8 +346,7 @@ export const defineAudioClip = () =>
             ),
             div(
               { class: 'info' },
-              () =>
-                name.value === '' ? null : p({ class: 'name clamp', title: name }, name),
+              () => (name.value === '' ? null : p({ class: 'name clamp', title: name }, name)),
               p({ class: 'length clamp', title: line }, line),
             ),
           ),

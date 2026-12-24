@@ -1235,7 +1235,8 @@ describe('scrub', () => {
       hold: () => restore,
     });
     Object.entries(handlers).forEach(([name, value]) => {
-      if (typeof value === 'function') (element as unknown as Record<string, unknown>)[name] = value;
+      if (typeof value === 'function')
+        (element as unknown as Record<string, unknown>)[name] = value;
       else element.setAttribute(name, String(value));
     });
     document.body.append(element);

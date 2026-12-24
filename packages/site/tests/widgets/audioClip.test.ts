@@ -307,7 +307,11 @@ describe('<audio-clip> with a clip', () => {
   });
 
   it('refuses an address that is not of the web, and plays none (AC-03)', async () => {
-    for (const bad of ['javascript:alert(1)', 'data:audio/mp3;base64,AA==', 'http://a.test/x.mp3']) {
+    for (const bad of [
+      'javascript:alert(1)',
+      'data:audio/mp3;base64,AA==',
+      'http://a.test/x.mp3',
+    ]) {
       document.body.replaceChildren();
       const { audio, button, root } = await mount({ src: bad });
       button.click();
