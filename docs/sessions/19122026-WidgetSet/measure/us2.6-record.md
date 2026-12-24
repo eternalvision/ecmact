@@ -4,7 +4,7 @@ Model: Sonnet 5.6; review: `sdd-reviewer` on claude-opus-5-6. Node 22.21.1, darw
 
 ## Departures and decisions
 
-D234 holds them: the board's quantity 2 and `free-at` 4, five stars in the template state of `testimonial-card`, the states the board does not draw.
+D235 holds them: the board's quantity 2 and `free-at` 4, five stars in the template state of `testimonial-card`, the states the board does not draw.
 
 ## Acceptance criteria
 

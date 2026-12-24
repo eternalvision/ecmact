@@ -1,29 +1,29 @@
-# Handoff: the dev overlay, spec 1.2 approved, F2 next (2026-12-24)
+# Handoff: the dev overlay, F4 starts (2026-12-24)
 
-State: #289 (dev tools, layer 1). F1 is done: `docs/plans/2026-12-23-dev-overlay-spec.md` 1.2, approved by the owner on 2026-12-24 (D233). Written on Fable 5.2, reviewed on Opus 5.6. Diagrams and wireframes: `docs/sessions/23122026-DevOverlaySpec/overlay.html`. No product code; a throwaway prototype measured the hook (section 2.3) and is not committed.
+State: #289 (dev tools, layer 1). F1 done: spec 1.2, approved (D233). F2: `docs/plans/2026-12-24-dev-overlay-plan.md` 1.1, written on Fable 5.2, reviewed on Opus 5.6, approved (D234). F3: issues #361 to #389, milestone "Dev tools". No product code; the spike is measured in section 3 of the plan and is not committed.
 
-Next step: F2, the plan `docs/plans/2026-12-24-dev-overlay-plan.md`, on Fable. Start with a spike on source positions (R4, R5). Review by `sdd-reviewer`, then the owner approves it.
+Next step: F4 on Sonnet, one story per session: US0.1 (#361, the workspace) and US1.1 (#365, the flag and the development build) run side by side; after US0.1 come US0.2 to US0.4, after US1.1 the hook stories.
 
-Answers of the owner (D233), all as recommended:
+Shape: 29 stories. P0 the workspace, P1 the hook (switched off in `main`), P2 the tools, P3 the switch-on, `ecmact` 3.3.0, `ecmact-devtools` 0.1.0, the guide and the starters, P4 Store and Router (0.2.0), P5 Network (0.3.0).
 
-- Q1 a second build under the `development` condition. Q2 `ecmact-devtools`, no npm organization.
-- Q3 the hook in 3.3.0; first the indicator, the failure screen, Errors, Components and Signals, then Store and Router, then Network.
-- Q4 bottom left. Q5 a browser project of the package in the three engines. Q6 a versioned protocol.
-- Q7 no "Search the docs", the link "Playground", "Hide until restart".
+Answers of the owner (D234):
 
-For the plan:
+- The hook merges before `v3.2.0`, switched off; the production files stay byte for byte the same.
+- AC-40 and AC-45 run on the three-component fixture (PO19); AC-55 on the starter of that day.
+- Sessions merge the stories themselves on green CI and a done review. Tags and npm are the owner's.
 
-- The members of section 7.2 are final; adding one needs the owner.
-- The starters can use the tools only once the library with the hook is on npm (R11). Tags and publications are the owner's.
-- Other sessions work in parallel: the widget set (#240) changes the starter (#270, #271) and takes D numbers; check `main` for the next free one.
+Learned in the spike (do not repeat):
 
-Found, outside the task: the boards need `support.js` of the design tool, which is not in the repository.
+- One swapped module, `flag.ts`, is enough. `hook.ts` must not read `dev` at its top level (an import cycle), PC-01 guards it.
+- Vitest takes the development file, so the plugin excludes Vitest itself.
+- WebKit drops the query of stack addresses; Resource Timing gives it back.
+- An alias to the development file gives a pre-bundled component library a second copy; the fixture unpacks a package.
 
-Risks: the transform that names signals must keep source maps exact; `NODE_ENV=development vite build` ships the hook (R2); Alt + Shift + E may be taken on Windows or in Firefox.
+Risks: the byte identity of the production files is measured with a partial hook, each hook story proves its part; `NODE_ENV=development vite build` ships the hook (R2); the time of an engine job (R-P2).
 
-Not verified: stack addresses to source lines end to end, strict CSP and Trusted Types, the shortcut on real systems, Vite 8.3.6 and other bundlers, touch, every engine; the limits of N03 and N04 are estimates.
+Not verified: the one-module form in WebKit (the run hangs locally, with the flag off too), the shortcut on real systems, touch, Rollup and Parcel, Windows paths; the full list is in section 5 of the plan.
 
-Decisions (do not reopen): the owner's of 2026-12-20 in #289, D233, DO1 to DO21, B1 to B26 (section 6.2).
+Decisions (do not reopen): the owner's of 2026-12-20 in #289, D233, DO1 to DO21, B1 to B26, D234, PO1 to PO22.
 
 Prompt for the new session:
-We continue ECMact. Read docs/handoff-dev-overlay.md and the spec docs/plans/2026-12-23-dev-overlay-spec.md. I write the plan (F2).
+We continue ECMact. Read docs/handoff-dev-overlay.md and the plan docs/plans/2026-12-24-dev-overlay-plan.md. I take <story>.

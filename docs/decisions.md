@@ -1098,7 +1098,15 @@ Owner, 2026-12-22 ("Совсем 1:1"; #253 reopened). The look departures of D2
 
 This reverses the part of D81 that lists DevTools for the component tree as not planned.
 
-## D234 (2026-12-24) US2.6 is built to its board cards 1:1 (#255)
+## D234 (owner, 2026-12-24) The plan of the dev overlay is approved, its issues exist (#289)
+
+`docs/plans/2026-12-24-dev-overlay-plan.md` version 1.1 is approved with its decisions PO1 to PO22 and the closed list of browser files (PO8). The issues #361 to #389, the milestone "Dev tools" and the label `devtools` were created after his "create". The answers:
+
+- **Q-A (a).** The hook merges into `main` before `v3.2.0`, switched off. 3.2.0 may carry the changed source maps and the declaration files that nothing exports; `dist/index.js` and `dist/index.cjs` stay identical byte for byte, and every hook story proves it.
+- **Q-B (a).** AC-40 and AC-45 run on a fixture that keeps the three components of the starter at `288c93b`. AC-55 is recorded on the starter of that day: the indicator, its own tree and its `count` row. This departs from the letter of AC-55.
+- **Q-C (a).** Sessions merge the story PRs themselves once CI is green and the required review is done. Tags and publications stay the owner's.
+
+## D235 (2026-12-24) US2.6 is built to its board cards 1:1 (#255)
 
 - **The board over the specification.** `cart-chip` starts at 2 with `free-at` 4, as its card draws it (spec 7.2: 1 and 0); `free-at` of 0 or a word draws no bar. Decided by the session; the owner may reverse.
 - **Stars of the template.** Without `quote`, `testimonial-card` shows the bracketed words and the five stars as the board draws them. This follows from the owner's 1:1 rule, decided by the coordinating session, and replaces row 26 of section 2.6 and that half of AC-03. With a real quote the stars appear only with a `rating`, so the widget invents no review.
