@@ -2,7 +2,7 @@
 
 State: #289 (dev tools, layer 1). F1 done: spec 1.2, approved (D233). F2: `docs/plans/2026-12-24-dev-overlay-plan.md` 1.1, written on Fable 5.2, reviewed on Opus 5.6, approved (D234). F3: issues #361 to #389, milestone "Dev tools". The spike is measured in section 3 of the plan and is not committed. US0.1 (#361), US0.3 (#363, the transform, D240) and US0.4 (#364, `frame`) are done: `packages/devtools`, records in `docs/sessions/24122026-DevOverlay/measure/`.
 
-Next step: F4 on Sonnet, one story per session: US0.2, US1.1 (#365), then the hook stories. US2.5 asks `frame` only for addresses of the dev server's origin; the limits of `frame` are in its record.
+Next step: F4 on Sonnet, one story per session: US0.2, US1.1 (#365), then the hook stories. US2.5 asks `frame` only for addresses of the dev server's origin; the limits of `frame` are in its record. US2.1: with the plugin listed twice the tags come twice, so the agent must stand a second run.
 
 From US0.3 (D240): US2.1 adds the root to the mark's file before `/__open-in-editor`; US1.3 and US2.1 handle a mark that arrives before the element is reported.
 

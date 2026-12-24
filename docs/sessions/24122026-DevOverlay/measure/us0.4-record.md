@@ -33,6 +33,8 @@ Tests first: 16 tests failed on the empty `readFrame` before the code. The limit
 - With `server.hmr: false` Vite stamps nothing, so a tab that was not reloaded can get a line of the new code.
 - The host of the address plays no part. The page must ask only for frames of the dev server's own origin (US2.5).
 - A file name with a literal `%` is refused.
+- A plugin of the project that moves lines and gives no map goes unnoticed in a marked file, which has the map of the transform: the line is then wrong. The count of lines guards only an unmarked file.
+- In a `.js` file the column of code on the same line as an import is off, because Vite rewrites the address without a map.
 
 ## Not verified
 
@@ -42,3 +44,5 @@ Tests first: 16 tests failed on the empty `readFrame` before the code. The limit
 ## Review
 
 One review, on the diff and the path from the request to `readFrame`: no way found to read what Vite does not already serve. Twelve findings. Fixed: lines of a module without a map, the 500 on broken maps, a line too large, `html-proxy` in a file name, an encoded query, the missing tests, two modules of one file, a URL in `sourceRoot`, the AC-14 request over HTTP. Left as known limits: the stale rule (above), the origin of the address, `hmr: false`, a literal `%`.
+
+A second review by Opus 5.6 after `main` (US0.3) was merged in, on `plugin.ts` with `frame`: nothing of US0.3 lost, no Critical or Important finding. Two Minor ones are known limits above; the third is in the handoff.
