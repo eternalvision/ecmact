@@ -1136,3 +1136,10 @@ This reverses the part of D81 that lists DevTools for the component tree as not 
 - **Names follow the table of G07 only:** a declaration, `=`, a class field, a property with a plain key (a private name keeps its `#`). A default value and `??=` give no name.
 - **For US2.1:** the file is relative, and Vite's `/__open-in-editor` resolves it against the working directory, so the tools must add the root before they open it. `mark` must not throw, and the first mark of an object wins (a parameter named `signal` may mark a second time).
 - **For US1.3:** an element is marked when `em.X()` returns, before it is connected. PO10 keeps a mark only for an object already reported, so the agent or the hook has to allow for this.
+
+## D242 (2026-12-24) US1.2: `dev` and `warn` reach the hook so that only a development copy attaches (#366)
+
+- **PO2 said** that `hook.ts` has `tap = readHook()` and never reads `dev` at its top level. That line runs in every copy that is not bundled: the dev server of the site, which aliases `ecmact` to the source, attached a production copy with an empty version, and through some entry modules a tool made the load fail (found by the review).
+- **So** `dev` comes from a module of its own that imports nothing, `devOff.ts` for `flag.ts` and `devOn.ts` for `flagOn.ts`, each re-exported first, and the hook says `tap = dev ? readHook() : undefined`. The build still swaps one module (DO19).
+- **`warn` comes through the flag too**, as `ownWarn`: a production flag has a function that does nothing, `flagOn` hands out `warn`. An import of `warn` in `hook.ts` moved `warn.ts` up in `dist/index.js`, and the production files have to stay the same byte for byte.
+- Set aside: the hook's own `console.warn` (it would ignore `configure({ warnings: false })`); two swapped modules (the fallback of PO2, the owner's).
