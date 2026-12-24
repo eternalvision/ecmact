@@ -128,13 +128,13 @@ export const setAttributes = {
   'cart-chip': { qty: '999', max: '999', 'free-at': '9999' },
   // the furthest moment that can be written, so seven digits of days.
   'launch-countdown': { to: '9999-12-31T23:59:00Z' },
-  // a quote of four hundred characters with a long name and role, and all five stars.
+  // a quote of four hundred characters with a long name and job, and all five stars.
   'testimonial-card': {
     quote: 'We moved the whole shop in one afternoon and nobody noticed a thing. '
       .repeat(6)
       .slice(0, 400),
     name: 'Alexandra Konstantinopolskaya-Vandersloot',
-    role: 'Head of Pneumonoultramicroscopicsilicovolcanoconiosis',
+    job: 'Head of Pneumonoultramicroscopicsilicovolcanoconiosis',
     rating: '5',
   },
 };

@@ -15,7 +15,7 @@ const wordDefaults = {
 const sampleData = {
   quote: '[A sentence your customer really said]',
   name: '[NAME]',
-  role: '[ROLE]',
+  job: '[ROLE]',
   rating: 5,
 };
 
@@ -66,9 +66,9 @@ const css = `
 /**
  * Registers `<testimonial-card>`: a card with an own look that shows one quote on a ticket with a notch at each side.
  * Without a `quote` it shows the template of the board, all in brackets, with its five stars, which a screen reader
- * is not told. With a quote it shows only what the page gave: a name and a role when there are any, and stars only
+ * is not told. With a quote it shows only what the page gave: a name and a job when there are any, and stars only
  * with a `rating`, so the widget never makes up a review.
- * Attributes: `quote`, `name`, `role`, `rating` (a whole number from 1 to 5) and the words of the table of defaults
+ * Attributes: `quote`, `name`, `job`, `rating` (a whole number from 1 to 5) and the words of the table of defaults
  * (`top-label`, `rating-name`).
  * Events: none.
  * Custom properties: `--w-bg`, `--w-fg`, `--w-font`, `--w-display` (the quote), `--w-radius`, `--w-shadow`.
@@ -83,7 +83,7 @@ export const defineTestimonialCard = () =>
       const real = computed(() => props.quote.trim() !== '');
       const quote = computed(() => (real.value ? props.quote.trim() : sampleData.quote));
       const who = computed(() =>
-        (real.value ? [props.name.trim(), props.role.trim()] : [sampleData.name, sampleData.role])
+        (real.value ? [props.name.trim(), props.job.trim()] : [sampleData.name, sampleData.job])
           .filter((part) => part !== '')
           .join(', '),
       );
@@ -132,7 +132,7 @@ export const defineTestimonialCard = () =>
       );
     },
     {
-      attributes: { quote: '', name: '', role: '', rating: '', ...wordAttributes(wordDefaults) },
+      attributes: { quote: '', name: '', job: '', rating: '', ...wordAttributes(wordDefaults) },
       css: widgetCss(cardCss + css),
     },
   );

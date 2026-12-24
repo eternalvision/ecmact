@@ -501,7 +501,7 @@ export const widgetSet: WidgetSetRow[] = [
     attributes: [
       { name: 'quote', default: '' },
       { name: 'name', default: '' },
-      { name: 'role', default: '' },
+      { name: 'job', default: '' },
       { name: 'rating', default: '' },
     ],
     words: [

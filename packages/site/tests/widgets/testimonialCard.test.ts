@@ -21,7 +21,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const given = { quote: 'It paid for itself in a week.', name: 'Ada', role: 'Founder' };
+const given = { quote: 'It paid for itself in a week.', name: 'Ada', job: 'Founder' };
 
 /**
  * Reads the stars.
@@ -85,7 +85,7 @@ describe('<testimonial-card>', () => {
   it('leaves out what a given quote does not have', async () => {
     const { element, root } = await mountWidget('testimonial-card', { quote: 'Yes.' });
     expect(who(root)).toBeUndefined();
-    element.setAttribute('role', 'Buyer');
+    element.setAttribute('job', 'Buyer');
     expect(who(root)).toBe('Buyer');
     element.setAttribute('name', 'Kim');
     expect(who(root)).toBe('Kim, Buyer');
