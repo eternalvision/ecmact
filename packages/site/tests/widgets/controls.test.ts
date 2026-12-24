@@ -11,6 +11,7 @@ import {
   noticeList,
   picker,
   prevNext,
+  scrub,
   searchField,
   segmented,
   slider,
@@ -1213,5 +1214,124 @@ describe('what the review found', () => {
     expect(press.textContent).toBe('Copied');
     await vi.advanceTimersByTimeAsync(3000);
     expect(press.textContent).toBe('Copy');
+  });
+});
+
+describe('scrub', () => {
+  /**
+   * Makes a surface of 200 pixels from 100 that carries the handlers, with a range inside.
+   *
+   * @returns The surface, the range, the places that were followed and the restore of the value held.
+   */
+  const surface = () => {
+    const seen: number[] = [];
+    const restore = vi.fn();
+    const range = document.createElement('input');
+    const element = document.createElement('div');
+    element.append(range);
+    const handlers = scrub({
+      range: () => range,
+      follow: (share) => seen.push(share),
+      hold: () => restore,
+    });
+    Object.entries(handlers).forEach(([name, value]) => {
+      if (typeof value === 'function')
+        (element as unknown as Record<string, unknown>)[name] = value;
+      else element.setAttribute(name, String(value));
+    });
+    document.body.append(element);
+    vi.spyOn(element, 'getBoundingClientRect').mockReturnValue({
+      left: 100,
+      width: 200,
+    } as DOMRect);
+    return { element, range, seen, restore };
+  };
+
+  /**
+   * Sends a pointer event.
+   *
+   * @param target - The surface.
+   * @param type - The type.
+   * @param clientX - Where the pointer is.
+   * @param init - More of the event.
+   * @returns The event.
+   */
+  const pointer = (target: Element, type: string, clientX: number, init: PointerEventInit = {}) => {
+    const event = new PointerEvent(type, {
+      bubbles: true,
+      cancelable: true,
+      button: 0,
+      pointerId: 1,
+      isPrimary: true,
+      clientX,
+      ...init,
+    });
+    target.dispatchEvent(event);
+    return event;
+  };
+
+  afterEach(() => {
+    document.body.replaceChildren();
+    vi.restoreAllMocks();
+  });
+
+  it('leaves the drag to the first finger', () => {
+    const { element, restore, seen } = surface();
+    pointer(element, 'pointerdown', 150);
+    pointer(element, 'pointerdown', 250, { pointerId: 2, isPrimary: false });
+    pointer(element, 'pointercancel', 150);
+    expect(seen).toEqual([0.25]);
+    expect(restore).toHaveBeenCalledTimes(1);
+  });
+
+  it('follows a drag as a share of the surface, takes the pointer and focuses the range', () => {
+    const { element, range, seen } = surface();
+    const captured = vi.fn();
+    element.setPointerCapture = captured;
+    expect(element.getAttribute('tabindex')).toBe('-1');
+    const down = pointer(element, 'pointerdown', 150);
+    expect(down.defaultPrevented).toBe(true);
+    expect(captured).toHaveBeenCalledWith(1);
+    expect(document.activeElement).toBe(range);
+    pointer(element, 'pointermove', 0);
+    pointer(element, 'pointermove', 999);
+    pointer(element, 'pointerup', 999);
+    pointer(element, 'pointermove', 200);
+    expect(seen).toEqual([0.25, 0, 1]);
+  });
+
+  it('takes nothing from another button or pointer, or from a surface with no width', () => {
+    const { element, seen } = surface();
+    pointer(element, 'pointerdown', 150, { button: 2 });
+    pointer(element, 'pointermove', 150);
+    expect(seen).toEqual([]);
+    pointer(element, 'pointerdown', 150);
+    pointer(element, 'pointermove', 250, { pointerId: 2 });
+    pointer(element, 'pointerup', 250, { pointerId: 2 });
+    pointer(element, 'lostpointercapture', 250, { pointerId: 2 });
+    expect(seen).toEqual([0.25]);
+    vi.spyOn(element, 'getBoundingClientRect').mockReturnValue({ left: 0, width: 0 } as DOMRect);
+    pointer(element, 'pointermove', 150);
+    expect(seen).toEqual([0.25]);
+  });
+
+  it('gives the value back when the browser takes the touch to scroll, and not after a release', () => {
+    const { element, restore, seen } = surface();
+    pointer(element, 'pointerdown', 150);
+    pointer(element, 'pointercancel', 150);
+    expect(restore).toHaveBeenCalledTimes(1);
+    pointer(element, 'pointermove', 250);
+    expect(seen).toEqual([0.25]);
+    pointer(element, 'pointerdown', 150);
+    pointer(element, 'lostpointercapture', 150);
+    pointer(element, 'pointercancel', 150);
+    expect(restore).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps what lies on the surface from being dragged out by the browser', () => {
+    const { element } = surface();
+    const event = new Event('dragstart', { bubbles: true, cancelable: true });
+    element.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(true);
   });
 });

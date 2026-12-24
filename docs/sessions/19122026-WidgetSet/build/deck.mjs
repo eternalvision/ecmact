@@ -11,7 +11,7 @@ import {
   stamp,
   writeRecord,
 } from './lib.mjs';
-import { buildDeck, deckPage } from './deckPage.mjs';
+import { buildDeck, buildDeckSet, deckPage } from './deckPage.mjs';
 import { engineNames } from './lists.mjs';
 
 /*
@@ -89,6 +89,21 @@ const slotBoxes = () =>
       b: Math.max(...parts.map((r) => r.bottom)),
     };
   });
+
+/** The stage with the two widgets that are dragged inside their cards (US2.7), built once. */
+let mediaStage;
+const mediaServer = () =>
+  (mediaStage ??= buildDeckSet(
+    ['before-after', 'audio-clip'],
+    { 'audio-clip': { src: `${base}/audio/t-rex-roar.mp3`, label: 'T-rex roar' } },
+    { 'before-after': '#FFFFFF', 'audio-clip': '#3B0A45' },
+  ).then((made) => serveBuilt(made, [{ path: '/stage.html', html: deckPage() }])));
+
+/** The surfaces that are dragged, and a reading of where their value stands. */
+const surfaces = [
+  ['before-after', '.cmp'],
+  ['audio-clip', '.wave'],
+];
 
 /* ---------------- the checks of one engine ---------------- */
 
@@ -420,6 +435,121 @@ const checks = {
         'a touch in the region moved the card or field, or did not scroll',
       );
       await ctx.close();
+    }
+    return out;
+  },
+
+  /**
+   * US2.7 AC-07: a drag inside `before-after` and `audio-clip`, by mouse and by touch, moves the value and neither
+   * picks the card up nor pans the field, at 100% and 60%; the card does not bob under the pointer; the keys move no
+   * card.
+   */
+  async media(browser, engine) {
+    const out = { problems: [], drags: {} };
+    const expect = (ok, text) => ok || out.problems.push(text);
+    const server = await mediaServer();
+    const read = (page, tag) =>
+      page.evaluate((t) => {
+        const host = document.querySelector(t);
+        const slot = host.closest('.deck-slot');
+        const stage = document.querySelector('.deck-stage').style;
+        const box = slot.querySelector('.deck-card, .deck-tile').getBoundingClientRect();
+        return {
+          value: Number(host.shadowRoot.querySelector('input').value),
+          held: slot.hasAttribute('data-held'),
+          place: `${slot.style.getPropertyValue('--x')} ${slot.style.getPropertyValue('--y')}`,
+          pan: `${stage.getPropertyValue('--pan-x')} ${stage.getPropertyValue('--pan-y')}`,
+          box: `${box.x.toFixed(1)} ${box.y.toFixed(1)}`,
+        };
+      }, tag);
+    const kinds = engine === 'chromium' ? ['mouse', 'touch'] : ['mouse'];
+    for (const kind of kinds) {
+      for (const zoom of [100, 60]) {
+        const ctx = await browser.newContext({
+          viewport: { width: kind === 'touch' ? 1024 : 1440, height: 900 },
+          hasTouch: kind === 'touch',
+        });
+        const page = await ctx.newPage();
+        page.on('pageerror', (error) => out.problems.push(String(error)));
+        if (kind === 'touch') await page.addInitScript(fine);
+        await page.goto(`${server.origin}${base}/stage.html`);
+        await page.evaluate(() => document.fonts.ready);
+        await settle(page);
+        for (let i = 0; i < (100 - zoom) / 10; i++) await page.locator('.deck-out').click();
+        await page.addStyleTag({
+          content: '.deck-hero,.deck-chip,.deck-tools,.deck-map{visibility:hidden}',
+        });
+        for (const [tag, selector] of surfaces) {
+          const label = `${kind} ${zoom}% ${tag}`;
+          const slot = page.locator(`.deck-slot:has(${tag})`);
+          await slot.locator('.deck-grip').focus();
+          await page.waitForTimeout(400);
+          await page.evaluate(() => document.activeElement.blur());
+          await page.waitForTimeout(400);
+          const box = await page.locator(`${tag} ${selector}`).boundingBox();
+          const from = { x: box.x + box.width * 0.2, y: box.y + box.height * 0.3 };
+          const to = { x: box.x + box.width * 0.8, y: from.y + 6 };
+          let before;
+          let during;
+          if (kind === 'mouse') {
+            await page.mouse.move(from.x, from.y);
+            await page.waitForTimeout(500);
+            before = await read(page, tag);
+            await page.mouse.down();
+            const pressed = await read(page, tag);
+            await page.mouse.move(to.x, to.y, { steps: 8 });
+            await page.waitForTimeout(700);
+            during = await read(page, tag);
+            await page.mouse.up();
+            expect(!pressed.held && !during.held, `${label}: the card is held`);
+            expect(pressed.value < during.value, `${label}: the drag moves no value`);
+          } else {
+            const cdp = await ctx.newCDPSession(page);
+            const send = (type, points) =>
+              cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points });
+            before = await read(page, tag);
+            await send('touchStart', [from]);
+            const started = await read(page, tag);
+            for (let i = 1; i <= 8; i++) {
+              await send('touchMove', [
+                { x: from.x + ((to.x - from.x) * i) / 8, y: from.y + ((to.y - from.y) * i) / 8 },
+              ]);
+              await page.waitForTimeout(16);
+            }
+            // the rise of the pointer over the card ends first: it is a transition, not the bob.
+            await page.waitForTimeout(700);
+            during = await read(page, tag);
+            // the card does not bob while the finger that drags is down.
+            await page.waitForTimeout(700);
+            const later = await read(page, tag);
+            expect(later.box === during.box, `${label}: the card bobbed during the drag`);
+            await send('touchEnd', []);
+            await page.waitForTimeout(300);
+            expect(!started.held && !during.held, `${label}: the card is held`);
+            expect(started.value < during.value, `${label}: the drag moves no value`);
+          }
+          const after = await read(page, tag);
+          out.drags[label] = { before, after };
+          expect(after.place === before.place, `${label}: the card moved`);
+          expect(after.pan === before.pan, `${label}: the field panned`);
+          if (kind === 'mouse') expect(during.box === before.box, `${label}: the card bobbed`);
+          // the keys.
+          await page.locator(`${tag} input`).focus();
+          await page.waitForTimeout(600);
+          const start = await read(page, tag);
+          await page.keyboard.press('ArrowLeft');
+          const stepped = await read(page, tag);
+          await page.keyboard.press('Home');
+          await page.keyboard.press('End');
+          await page.waitForTimeout(400);
+          const ended = await read(page, tag);
+          expect(stepped.value === start.value - 1, `${label}: the arrow did not step`);
+          expect(ended.place === start.place, `${label}: a key moved the card`);
+          expect(!ended.held, `${label}: a key holds the card`);
+          await page.evaluate(() => document.activeElement.blur());
+        }
+        await ctx.close();
+      }
     }
     return out;
   },
@@ -1498,4 +1628,5 @@ try {
   process.exitCode = problems.length ? 1 : 0;
 } finally {
   server.close();
+  (await mediaStage)?.close();
 }

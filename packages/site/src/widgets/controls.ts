@@ -355,8 +355,8 @@ export const switchControl = ({ name, checked, locked = false, lockedName }: Swi
 
 /** What the slider needs. */
 export interface SliderOptions {
-  /** The accessible name. */
-  name: string;
+  /** The accessible name; a signal follows a change of it. */
+  name: string | ReadonlySignal<string>;
   /** The value. */
   value: Signal<number>;
   /** The lowest value. */
@@ -412,6 +412,83 @@ export const slider = ({ name, value, min, max, step = 1, spoken = String }: Sli
       },
     }),
   );
+};
+
+/** What a surface that is dragged needs. */
+export interface ScrubOptions {
+  /** Finds the range that carries the value, which gets the focus on a press. */
+  range: () => HTMLElement;
+  /** Takes the place of the pointer as a share of the width, from 0 to 1. */
+  follow: (share: number) => void;
+  /** Remembers the value as it is, and returns what gives it back. */
+  hold: () => () => void;
+}
+
+/**
+ * Drag surface: the handlers and the `tabindex` of an element that is pressed and dragged anywhere (C06, C09), over a
+ * range input that draws nothing and keeps the keys. The pointer is captured; a touch that the browser takes to scroll
+ * gives the value back. The `tabindex` makes it a control for a stage, so a press on it holds no card (J04).
+ *
+ * @param options - The range, what follows the pointer and what remembers the value.
+ * @returns The properties to spread on the element.
+ */
+export const scrub = ({ range, follow, hold }: ScrubOptions) => {
+  let drag: { pointer: number; back: () => void } | undefined;
+  /**
+   * Gives the place of the pointer to the caller.
+   *
+   * @param event - The pointer event.
+   */
+  const move = (event: PointerEvent) => {
+    const box = (event.currentTarget as Element).getBoundingClientRect();
+    if (box.width > 0) follow(clamp((event.clientX - box.left) / box.width, 0, 1));
+  };
+  /**
+   * Ends the drag of this pointer, and takes it back when the browser cancelled it.
+   *
+   * @param event - The `pointerup`, `pointercancel` or `lostpointercapture`.
+   */
+  const end = (event: PointerEvent) => {
+    if (drag?.pointer !== event.pointerId) return;
+    if (event.type === 'pointercancel') drag.back();
+    drag = undefined;
+  };
+  return {
+    tabindex: -1,
+    /**
+     * Takes the pointer that pressed the surface, and gives the range the focus.
+     *
+     * @param event - The `pointerdown`.
+     */
+    onpointerdown: (event: PointerEvent) => {
+      // a second finger does not take the drag from the first, so a cancel still goes back to where that one began.
+      if (event.button !== 0 || !event.isPrimary) return;
+      event.preventDefault();
+      range().focus({ preventScroll: true });
+      drag = { pointer: event.pointerId, back: hold() };
+      (event.currentTarget as Element).setPointerCapture?.(event.pointerId);
+      move(event);
+    },
+    /**
+     * Follows the pointer that drags.
+     *
+     * @param event - The `pointermove`.
+     */
+    onpointermove: (event: PointerEvent) => {
+      if (drag?.pointer === event.pointerId) move(event);
+    },
+    onpointerup: end,
+    onpointercancel: end,
+    onlostpointercapture: end,
+    /**
+     * Keeps a picture on the surface from being dragged out by the browser.
+     *
+     * @param event - The `dragstart`.
+     */
+    ondragstart: (event: Event) => {
+      event.preventDefault();
+    },
+  };
 };
 
 /** What the code cells need. */

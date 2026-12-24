@@ -6,7 +6,7 @@ import {
   buildSession,
   eachEngine,
   installFixtures,
-  playwright,
+  launchSilent,
   serveBuilt,
   sessionPage,
   stamp,
@@ -194,7 +194,7 @@ try {
   };
   try {
     for (const [name, record] of Object.entries(engines)) {
-      const browser = await playwright[name].launch();
+      const browser = await launchSilent(name);
       record.controls = {};
       for (const w of controlWidths) {
         const read = {};
@@ -295,7 +295,7 @@ try {
   };
   try {
     for (const [name, record] of Object.entries(engines)) {
-      const browser = await playwright[name].launch();
+      const browser = await launchSilent(name);
       const measured = {};
       for (const kind of ['clean', 'hostile']) {
         const context = await browser.newContext({

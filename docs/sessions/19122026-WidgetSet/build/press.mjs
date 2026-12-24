@@ -30,6 +30,8 @@ const grounds = {
   'cart-chip': '#E9513A',
   'launch-countdown': '#0B0B0B',
   'testimonial-card': '#ECE7DF',
+  'before-after': '#FFFFFF',
+  'audio-clip': '#3B0A45',
 };
 
 const local = await serveBuilt(await buildDeckSet(builtSetTags, setAttributes, grounds), [

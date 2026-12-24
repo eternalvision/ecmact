@@ -35,6 +35,7 @@ const types = {
   '.jpg': 'image/jpeg',
   '.txt': 'text/plain',
   '.webmanifest': 'application/manifest+json',
+  '.mp3': 'audio/mpeg',
 };
 
 /**
@@ -74,9 +75,22 @@ export const serve = async ({ folders, memory = {} }) => {
       if (path.endsWith('/')) file = join(file, 'index.html');
       try {
         const body = await readFile(file);
-        response.writeHead(200, {
-          'content-type': types[extname(file)] ?? 'application/octet-stream',
-        });
+        const type = types[extname(file)] ?? 'application/octet-stream';
+        // a media element asks for a part of its file (WebKit does not play without the answer 206).
+        const range =
+          type.startsWith('audio/') && /^bytes=(\d+)-(\d*)$/.exec(request.headers.range);
+        if (range) {
+          const from = Number(range[1]);
+          const to = range[2] ? Math.min(Number(range[2]), body.length - 1) : body.length - 1;
+          response.writeHead(206, {
+            'content-type': type,
+            'content-range': `bytes ${from}-${to}/${body.length}`,
+            'accept-ranges': 'bytes',
+            'content-length': to - from + 1,
+          });
+          return response.end(body.subarray(from, to + 1));
+        }
+        response.writeHead(200, { 'content-type': type });
         return response.end(body);
       } catch {
         /* try the next folder, then the SPA fallback */
@@ -102,6 +116,43 @@ export const serveSite = () => {
 };
 
 /**
+ * Starts a browser that makes no sound: a script may play the real clip of `audio-clip`, and nobody at the machine is
+ * to hear it. The widget is not changed. Chromium has a switch and Firefox a preference; WebKit has neither, so every
+ * page of it mutes a media element just before it plays, which keeps `play`, `pause`, `ended` and seeking as they are.
+ *
+ * @param {string} name - The engine.
+ * @returns {Promise<import('playwright').Browser>} The browser.
+ */
+export const launchSilent = async (name) => {
+  const quiet = {
+    chromium: { args: ['--mute-audio'] },
+    firefox: { firefoxUserPrefs: { 'media.volume_scale': '0.0' } },
+  };
+  const browser = await playwright[name].launch(quiet[name]);
+  if (name !== 'webkit') return browser;
+  const mute = () => {
+    const real = window.HTMLMediaElement.prototype.play;
+    window.HTMLMediaElement.prototype.play = function play() {
+      this.muted = true;
+      return real.call(this);
+    };
+  };
+  const newContext = browser.newContext.bind(browser);
+  browser.newContext = async (options) => {
+    const context = await newContext(options);
+    await context.addInitScript(mute);
+    return context;
+  };
+  const newPage = browser.newPage.bind(browser);
+  browser.newPage = async (options) => {
+    const page = await newPage(options);
+    await page.addInitScript(mute);
+    return page;
+  };
+  return browser;
+};
+
+/**
  * Runs a function in each of the three engines, with a browser for each, and closes the browser after it.
  *
  * @param {(name: string, browser: import('playwright').Browser) => Promise<unknown>} run - What to do.
@@ -111,7 +162,7 @@ export const serveSite = () => {
 export const eachEngine = async (run, only = engineNames) => {
   const out = {};
   for (const name of only) {
-    const browser = await playwright[name].launch();
+    const browser = await launchSilent(name);
     try {
       out[name] = await run(name, browser);
     } finally {
@@ -302,6 +353,7 @@ export const serveBuilt = (built, pages) => {
       { prefix: `${base}/embed/fonts/`, root: `${siteRoot}/widget-public/fonts` },
       { prefix: `${base}/embed/`, root: built.dir },
       { prefix: `${base}/fonts/`, root: `${siteRoot}/public/fonts` },
+      { prefix: `${base}/audio/`, root: `${siteRoot}/public/audio` },
     ],
   });
 };
