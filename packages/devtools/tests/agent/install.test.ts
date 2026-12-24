@@ -461,11 +461,13 @@ describe('errors', () => {
     uncaught(scope, 7);
     uncaught(scope, null, { message: 'Uncaught null' });
     uncaught(scope, undefined);
+    uncaught(scope, null, { message: 'uncaught exception: nothing' });
     uncaught(scope, null, { message: 'Script error.' });
     rejected(scope, Object.create(null));
     expect((await entries(got)).map(({ name, message, stack }) => [name, message, stack])).toEqual([
       ['', '[unprintable]', ''],
       ['', 'Script error.', ''],
+      ['', 'nothing', ''],
       ['', 'undefined', ''],
       ['', 'null', ''],
       ['', '7', ''],
