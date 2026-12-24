@@ -1,8 +1,8 @@
 {
   "script": "deck",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "440b66e",
-  "at": "2026-12-21T13:06:12.966Z",
+  "commit": "8042e7c",
+  "at": "2026-12-24T20:05:57.349Z",
   "status": "measured",
   "story": "US1.4",
   "args": {},
@@ -64,6 +64,139 @@
         "touchRegion": {
           "before": 0,
           "after": 132
+        }
+      },
+      "media": {
+        "problems": [],
+        "drags": {
+          "mouse 100% before-after": {
+            "before": {
+              "value": 50,
+              "held": false,
+              "place": "94.63330816404778px 136.89733556577266px",
+              "pan": "112.5px 57px",
+              "box": "207.1 254.8"
+            },
+            "after": {
+              "value": 81,
+              "held": false,
+              "place": "94.63330816404778px 136.89733556577266px",
+              "pan": "112.5px 57px",
+              "box": "207.1 254.8"
+            }
+          },
+          "mouse 100% audio-clip": {
+            "before": {
+              "value": 0,
+              "held": false,
+              "place": "529.206785935894px 140.1732872532375px",
+              "pan": "112.5px 57px",
+              "box": "641.7 264.8"
+            },
+            "after": {
+              "value": 26,
+              "held": false,
+              "place": "529.206785935894px 140.1732872532375px",
+              "pan": "112.5px 57px",
+              "box": "641.7 264.8"
+            }
+          },
+          "mouse 60% before-after": {
+            "before": {
+              "value": 50,
+              "held": false,
+              "place": "94.63330816404778px 136.89733556577266px",
+              "pan": "355.5px 199px",
+              "box": "412.3 348.9"
+            },
+            "after": {
+              "value": 81,
+              "held": false,
+              "place": "94.63330816404778px 136.89733556577266px",
+              "pan": "355.5px 199px",
+              "box": "412.3 348.9"
+            }
+          },
+          "mouse 60% audio-clip": {
+            "before": {
+              "value": 0,
+              "held": false,
+              "place": "529.206785935894px 140.1732872532375px",
+              "pan": "355.5px 199px",
+              "box": "673.0 353.9"
+            },
+            "after": {
+              "value": 26,
+              "held": false,
+              "place": "529.206785935894px 140.1732872532375px",
+              "pan": "355.5px 199px",
+              "box": "673.0 353.9"
+            }
+          },
+          "touch 100% before-after": {
+            "before": {
+              "value": 50,
+              "held": false,
+              "place": "94.63330816404778px 136.89733556577266px",
+              "pan": "160px 57px",
+              "box": "245.4 256.1"
+            },
+            "after": {
+              "value": 81,
+              "held": false,
+              "place": "94.63330816404778px 136.89733556577266px",
+              "pan": "160px 57px",
+              "box": "254.6 254.9"
+            }
+          },
+          "touch 100% audio-clip": {
+            "before": {
+              "value": 0,
+              "held": false,
+              "place": "529.206785935894px 140.1732872532375px",
+              "pan": "160px 57px",
+              "box": "686.0 270.0"
+            },
+            "after": {
+              "value": 26,
+              "held": false,
+              "place": "529.206785935894px 140.1732872532375px",
+              "pan": "160px 57px",
+              "box": "689.2 264.4"
+            }
+          },
+          "touch 60% before-after": {
+            "before": {
+              "value": 50,
+              "held": false,
+              "place": "94.63330816404778px 136.89733556577266px",
+              "pan": "147.5px 199px",
+              "box": "198.7 349.8"
+            },
+            "after": {
+              "value": 81,
+              "held": false,
+              "place": "94.63330816404778px 136.89733556577266px",
+              "pan": "147.5px 199px",
+              "box": "204.3 349.1"
+            }
+          },
+          "touch 60% audio-clip": {
+            "before": {
+              "value": 0,
+              "held": false,
+              "place": "529.206785935894px 140.1732872532375px",
+              "pan": "147.5px 199px",
+              "box": "463.1 357.5"
+            },
+            "after": {
+              "value": 26,
+              "held": false,
+              "place": "529.206785935894px 140.1732872532375px",
+              "pan": "147.5px 199px",
+              "box": "465.0 354.2"
+            }
+          }
         }
       },
       "walk": {
@@ -457,8 +590,8 @@
           }
         ],
         "together": {
-          "still": [0, 46.199981689453125],
-          "dragged": [0, 46.199981689453125]
+          "still": [0, 46.20001220703125],
+          "dragged": [0, 46.20001220703125]
         },
         "atHome": {
           "inCard": true,
@@ -522,34 +655,34 @@
         }
       },
       "trace": {
-        "problems": ["entrance: a task of 76 ms"],
+        "problems": ["entrance: a task of 60 ms"],
         "entrance": {
           "frames": 209,
           "missedShare": 0,
-          "longestTask": 76,
+          "longestTask": 60,
           "longTasks": 0,
-          "longestTaskWhileBuilt": 76
+          "longestTaskWhileBuilt": 60
         },
         "pan": {
-          "frames": 369,
-          "missedShare": 0.005,
+          "frames": 327,
+          "missedShare": 0.006,
           "longestTask": 0,
           "longTasks": 0
         },
         "zoom": {
-          "frames": 257,
+          "frames": 239,
           "missedShare": 0,
           "longestTask": 0,
           "longTasks": 0
         },
         "drag": {
-          "frames": 122,
+          "frames": 120,
           "missedShare": 0,
           "longestTask": 0,
           "longTasks": 0
         },
         "column": {
-          "frames": 1071,
+          "frames": 1068,
           "missedShare": 0.001,
           "longestTask": 0,
           "longTasks": 0,
@@ -605,6 +738,75 @@
       },
       "press": {
         "problems": []
+      },
+      "media": {
+        "problems": [],
+        "drags": {
+          "mouse 100% before-after": {
+            "before": {
+              "value": 50,
+              "held": false,
+              "place": "94.63330816404778px 136.89733556577266px",
+              "pan": "112.5px 57px",
+              "box": "207.1 255.0"
+            },
+            "after": {
+              "value": 81,
+              "held": false,
+              "place": "94.63330816404778px 136.89733556577266px",
+              "pan": "112.5px 57px",
+              "box": "207.1 255.0"
+            }
+          },
+          "mouse 100% audio-clip": {
+            "before": {
+              "value": 0,
+              "held": false,
+              "place": "529.206785935894px 140.1732872532375px",
+              "pan": "112.5px 57px",
+              "box": "641.7 265.0"
+            },
+            "after": {
+              "value": 26,
+              "held": false,
+              "place": "529.206785935894px 140.1732872532375px",
+              "pan": "112.5px 57px",
+              "box": "641.7 265.0"
+            }
+          },
+          "mouse 60% before-after": {
+            "before": {
+              "value": 50,
+              "held": false,
+              "place": "94.63330816404778px 136.89733556577266px",
+              "pan": "355.5px 199px",
+              "box": "412.3 349.0"
+            },
+            "after": {
+              "value": 81,
+              "held": false,
+              "place": "94.63330816404778px 136.89733556577266px",
+              "pan": "355.5px 199px",
+              "box": "412.3 349.0"
+            }
+          },
+          "mouse 60% audio-clip": {
+            "before": {
+              "value": 0,
+              "held": false,
+              "place": "529.206785935894px 140.1732872532375px",
+              "pan": "355.5px 199px",
+              "box": "673.0 354.0"
+            },
+            "after": {
+              "value": 25,
+              "held": false,
+              "place": "529.206785935894px 140.1732872532375px",
+              "pan": "355.5px 199px",
+              "box": "673.0 354.0"
+            }
+          }
+        }
       },
       "walk": {
         "problems": [],
@@ -860,7 +1062,7 @@
         },
         "lowerEdge": ["11 true"],
         "upperEdge": ["11 true"],
-        "stopJump": 0.01666259765625,
+        "stopJump": 0,
         "reduced": {
           "animations": 0,
           "transitions": 0,
@@ -1109,6 +1311,75 @@
       },
       "press": {
         "problems": []
+      },
+      "media": {
+        "problems": [],
+        "drags": {
+          "mouse 100% before-after": {
+            "before": {
+              "value": 50,
+              "held": false,
+              "place": "94.63330816404778px 136.89733556577266px",
+              "pan": "112.5px 57px",
+              "box": "207.1 255.1"
+            },
+            "after": {
+              "value": 81,
+              "held": false,
+              "place": "94.63330816404778px 136.89733556577266px",
+              "pan": "112.5px 57px",
+              "box": "207.1 255.1"
+            }
+          },
+          "mouse 100% audio-clip": {
+            "before": {
+              "value": 0,
+              "held": false,
+              "place": "529.206785935894px 140.1732872532375px",
+              "pan": "112.5px 57px",
+              "box": "641.7 265.0"
+            },
+            "after": {
+              "value": 26,
+              "held": false,
+              "place": "529.206785935894px 140.1732872532375px",
+              "pan": "112.5px 57px",
+              "box": "641.7 265.0"
+            }
+          },
+          "mouse 60% before-after": {
+            "before": {
+              "value": 50,
+              "held": false,
+              "place": "94.63330816404778px 136.89733556577266px",
+              "pan": "355.5px 199px",
+              "box": "412.3 348.9"
+            },
+            "after": {
+              "value": 81,
+              "held": false,
+              "place": "94.63330816404778px 136.89733556577266px",
+              "pan": "355.5px 199px",
+              "box": "412.3 348.9"
+            }
+          },
+          "mouse 60% audio-clip": {
+            "before": {
+              "value": 0,
+              "held": false,
+              "place": "529.206785935894px 140.1732872532375px",
+              "pan": "355.5px 199px",
+              "box": "673.0 354.1"
+            },
+            "after": {
+              "value": 25,
+              "held": false,
+              "place": "529.206785935894px 140.1732872532375px",
+              "pan": "355.5px 199px",
+              "box": "673.0 354.1"
+            }
+          }
+        }
       },
       "walk": {
         "problems": [],
@@ -1500,8 +1771,8 @@
           }
         ],
         "together": {
-          "still": [0, 46.19999694824219],
-          "dragged": [0, 46.19999694824219]
+          "still": [0, 46.20000457763672],
+          "dragged": [0, 46.20000457763672]
         },
         "atHome": {
           "inCard": true,
@@ -1566,5 +1837,5 @@
       }
     }
   },
-  "problems": ["chromium / trace: entrance: a task of 76 ms"]
+  "problems": ["chromium / trace: entrance: a task of 60 ms"]
 }

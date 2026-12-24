@@ -516,6 +516,8 @@ const checks = {
               ]);
               await page.waitForTimeout(16);
             }
+            // the rise of the pointer over the card ends first: it is a transition, not the bob.
+            await page.waitForTimeout(700);
             during = await read(page, tag);
             // the card does not bob while the finger that drags is down.
             await page.waitForTimeout(700);
