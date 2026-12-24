@@ -131,6 +131,41 @@ const audioCard = () => {
   return faced(cut('>audio-clip</p>', 1, 4).replace(/<sc-for[\s\S]*?<\/sc-for>/, wave));
 };
 
+/** The copy card of the board's script (`pms`, `cmd`, `copyLabel`) with npm chosen. */
+const copyBoard = (label) => {
+  const tabs = ['npm', 'pnpm', 'bun']
+    .map(
+      (name, i) =>
+        `<button style="flex:1;min-height:36px;border:1px solid #3CF0FF;border-radius:2px;font:700 13px/1 Chakra Petch;${i === 0 ? 'background:#3CF0FF;color:#05080A' : 'background:transparent;color:#3CF0FF'}">${name}</button>`,
+    )
+    .join('');
+  return faced(
+    cut('>COPY-COMMAND</p>', 1, 5)
+      .replace(/<sc-for[\s\S]*?<\/sc-for>/, tabs)
+      .replace('{{cmd}}', 'npm i ecmact')
+      .replace('{{copyLabel}}', label),
+  );
+};
+
+/** The recipe card of the board's script (`serves`, `ingredients`) for this many servings. */
+const recipeBoard = (serves) => {
+  const rows = [
+    ['Flour', 500, 'g'],
+    ['Water', 350, 'ml'],
+    ['Salt', 10, 'g'],
+  ]
+    .map(
+      ([name, amount, unit]) =>
+        `<div style="display:flex;justify-content:space-between;border-bottom:1px solid #3B321833;padding-bottom:5px"><span>${name}</span><span style="font-weight:600">${Math.round((amount * serves) / 4)} ${unit}</span></div>`,
+    )
+    .join('');
+  return faced(
+    cut('>recipe-scale</p>', 1, 4)
+      .replace('{{serves}}', String(serves))
+      .replace(/<sc-for[\s\S]*?<\/sc-for>/, rows),
+  );
+};
+
 /** Takes the pointer and the focus off the card, so that nothing is drawn that the board does not draw. */
 const still = async (tab) => {
   await tab.mouse.move(0, 0);
@@ -140,6 +175,53 @@ const still = async (tab) => {
 
 const story = 'The story that the read meter follows. ';
 const cards = {
+  'copy-command': {
+    folder: 'us2.8',
+    file: 'board-vs-widget-copy-command.png',
+    markup: () => copyBoard('COPY'),
+    attributes: {},
+    act: still,
+  },
+  'copy-command-copied': {
+    tag: 'copy-command',
+    folder: 'us2.8',
+    file: 'board-vs-widget-copy-command-copied.png',
+    markup: () => copyBoard('COPIED ✓'),
+    attributes: {},
+    act: async (tab) => {
+      // a clipboard that takes the text, which a headless browser may refuse.
+      await tab.evaluate(() => {
+        window.navigator.clipboard.writeText = async () => {};
+      });
+      await tab.locator('copy-command .c-btn').click();
+      await still(tab);
+    },
+  },
+  'contrast-check': {
+    folder: 'us2.8',
+    file: 'board-vs-widget-contrast-check.png',
+    markup: () => faced(cut('>CONTRAST-CHECK</p>', 1, 4)),
+    attributes: {},
+    act: still,
+  },
+  'recipe-scale': {
+    folder: 'us2.8',
+    file: 'board-vs-widget-recipe-scale.png',
+    markup: () => recipeBoard(4),
+    attributes: {},
+    act: still,
+  },
+  'recipe-scale-scaled': {
+    tag: 'recipe-scale',
+    folder: 'us2.8',
+    file: 'board-vs-widget-recipe-scale-scaled.png',
+    markup: () => recipeBoard(5),
+    attributes: {},
+    act: async (tab) => {
+      await tab.locator('recipe-scale button').nth(1).click();
+      await still(tab);
+    },
+  },
   'cart-chip': {
     folder: 'us2.6',
     file: 'board-vs-widget-cart-chip.png',

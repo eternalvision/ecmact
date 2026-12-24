@@ -142,6 +142,23 @@ export const setAttributes = {
     job: 'Head of Pneumonoultramicroscopicsilicovolcanoconiosis',
     rating: '5',
   },
+  // a package name of sixty characters and the four managers that are known (US2.8).
+  'copy-command': { package: `@scope/${'long-'.repeat(10)}pkg`, managers: 'npm,pnpm,yarn,bun' },
+  // the eight-digit form of the pair of the board, which `contrast.mjs` can still measure.
+  'contrast-check': { fg: '#000000FF', bg: '#FFE500FF' },
+  // seven ingredients with long names and the largest amounts, for the most servings.
+  'recipe-scale': {
+    items: JSON.stringify(
+      Array.from({ length: 7 }, (_, at) => ({
+        name: at === 0 ? 'Pneumonoultramicroscopicsilicovolcanoconiosis' : `Ingredient ${at}`,
+        amount: 1000000,
+        unit: 'tablespoons',
+      })),
+    ),
+    base: '1',
+    serves: '999',
+    max: '999',
+  },
 };
 
 /** The seven host pages of today, under `/hosts/`. */

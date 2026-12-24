@@ -32,6 +32,9 @@ const grounds = {
   'testimonial-card': '#ECE7DF',
   'before-after': '#FFFFFF',
   'audio-clip': '#3B0A45',
+  'copy-command': '#05080A',
+  'contrast-check': '#FFE500',
+  'recipe-scale': '#E3DCC6',
 };
 
 const local = await serveBuilt(await buildDeckSet(builtSetTags, setAttributes, grounds), [
@@ -181,24 +184,26 @@ try {
       // the lower left corner of the card; the lower right or the upper left (both are padding, nothing is drawn
       // there) when the first is covered by the toolbar or another card, or lies within 12 pixels of the lower edge of
       // the window, where the press of a mouse is not reliable.
-      const bare = await page.evaluate(
-        ([tag, box]) => {
-          const slot = document.querySelector(tag).closest('.deck-slot');
-          const corners = [
-            { x: box.x + 6, y: box.y + box.h - 6 },
-            { x: box.x + box.w - 6, y: box.y + box.h - 6 },
-            { x: box.x + 6, y: box.y + 6 },
-          ];
-          return (
-            corners.find(
-              (c) =>
-                c.y < innerHeight - 12 &&
-                document.elementFromPoint(c.x, c.y)?.closest('.deck-slot') === slot,
-            ) ?? corners[0]
-          );
-        },
-        [tag, info.box],
-      );
+      // the stage pans in its own time after the last control took the focus: the press waits until it rests.
+      await page.waitForTimeout(500);
+      const bare = await page.evaluate((tag) => {
+        const slot = document.querySelector(tag).closest('.deck-slot');
+        // the box is read again: a control that focuses a field has the stage pan the card into view.
+        const r = slot.getBoundingClientRect();
+        const box = { x: r.x, y: r.y, w: r.width, h: r.height };
+        const corners = [
+          { x: box.x + 6, y: box.y + box.h - 6 },
+          { x: box.x + box.w - 6, y: box.y + box.h - 6 },
+          { x: box.x + 6, y: box.y + 6 },
+        ];
+        return (
+          corners.find(
+            (c) =>
+              c.y < innerHeight - 12 &&
+              document.elementFromPoint(c.x, c.y)?.closest('.deck-slot') === slot,
+          ) ?? corners[0]
+        );
+      }, tag);
       await page.mouse.move(bare.x, bare.y);
       const still = await place();
       await page.mouse.down();
