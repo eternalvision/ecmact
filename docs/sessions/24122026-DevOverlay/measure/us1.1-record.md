@@ -1,15 +1,15 @@
 # US1.1 (#365): the flag, the development build and the types
 
-Node 22.21.1, macOS 27.2.1, Vite 8.4.2, Vitest 5.1.2, merge base `792f56b`.
+Node 22.21.1, macOS 27.2.1, Vite 8.4.2, Vitest 5.1.2, merge base `e8e8009` (`origin/main` with US0.1 merged in; the same result held against `792f56b` before the merge).
 
 ## Production is unchanged (AC-05, N01)
 
-`npm run build:all && npm run test:hook && node scripts/check-hook.ts --base 792f56b`:
+`npm run build:all && npm run test:hook && node scripts/check-hook.ts --base e8e8009`:
 
 ```
-dist/index.js: identical to 792f56b
-dist/index.cjs: identical to 792f56b
-size: every row equals 792f56b
+dist/index.js: identical to e8e8009
+dist/index.cjs: identical to e8e8009
+size: every row equals e8e8009
 the production files hold no hook
 ```
 
@@ -24,6 +24,14 @@ the production files hold no hook
 | a virtual list                                       |    10.08 |  4.29 |   3.88 |
 
 `npm run build && npm run llm` leaves `llm/` unchanged. `npm run test:consumer` passes.
+
+## The gate
+
+`npm run lint && npm run format:check && npm run typecheck && npm test` on the merged tree, exit 0: happy-dom (`dom` and `dom-dev`) 2456 passed and 6 skipped; the library in Chromium, Firefox and WebKit 1348 passed and 7 skipped each; the playground and the workspaces pass.
+
+## Review
+
+`sdd-reviewer` on Opus 5.6: no critical finding, seven others, all accepted and fixed (PC-01 mocked the graph it was to load; nothing noticed a broken alias of `dom-dev`; this record was missing; `--base` compared a stale `dist`; holes in the factory rule; the development files check; payload types in the type test).
 
 ## Criteria
 
