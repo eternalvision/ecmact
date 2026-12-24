@@ -162,7 +162,11 @@ const build = (scope: Scope, script: HTMLScriptElement | null, guard: Guard): Ag
       const { error, message, filename } = event as ErrorEvent;
       if (!('error' in event) || (own !== undefined && filename?.startsWith(own))) return;
       // `throw null` and a script of another origin give no value, only the text of the browser
-      errors.uncaught(error === null && message ? message.replace(/^(Uncaught |uncaught exception: )/, '') : error);
+      errors.uncaught(
+        error === null && message
+          ? message.replace(/^(Uncaught |uncaught exception: )/, '')
+          : error,
+      );
     });
   });
   scope.addEventListener('unhandledrejection', (event) => {

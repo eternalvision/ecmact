@@ -17,6 +17,12 @@ describe('mask (P12)', () => {
     ['?token=', '?token='],
     ['?page=2&ref=readme', '?page=2&ref=readme'],
     ['a // b @ c, mail@host', 'a // b @ c, mail@host'],
+    ['?next=/cb?access_token=abc', '?next=/cb?access_token=…'],
+    ['/login?back=?a=1?sig=abc&x=2', '/login?back=?a=1?sig=…&x=2'],
+    ['?next=%2Fcb%3Faccess_token%3Dabc&x=1', '?next=…&x=1'],
+    ['?next=%252Fcb%253Ftoken%253Dabc', '?next=…'],
+    ['?to=https%3A%2F%2Fu%3Apw%40host', '?to=…'],
+    ['?q=a%20b%3Fpage%3D2&t=100%', '?q=a%20b%3Fpage%3D2&t=100%'],
   ])('%s', (text, masked) => {
     expect(mask(text)).toBe(masked);
   });
@@ -24,6 +30,7 @@ describe('mask (P12)', () => {
   it('takes a long hostile text in linear time', () => {
     const started = performance.now();
     mask(`?token=${')'.repeat(200_000)} ${'//'.repeat(100_000)} ${'?'.repeat(100_000)}`);
+    mask(`${'?a='.repeat(100_000)} ?a=${'%25'.repeat(100_000)} ${'?a=%'.repeat(100_000)}`);
     expect(performance.now() - started).toBeLessThan(1000);
   });
 });
