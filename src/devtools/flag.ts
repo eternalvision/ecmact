@@ -9,3 +9,11 @@ export const dev = false;
 
 /** The version of the library. Only a development copy tells it to a tool, so a production build names none. */
 export const version = '';
+
+/**
+ * `warn` of the library for the hook. In a production copy it does nothing, so the hook brings no import of `warn` into the
+ * production graph, where it would move the module up in the bundle.
+ *
+ * @param _message - The message.
+ */
+export const ownWarn = (_message: string): void => undefined;

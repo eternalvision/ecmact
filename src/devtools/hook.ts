@@ -1,11 +1,105 @@
-import type { DevtoolsTap } from '@em/types/devtools';
+import { ownWarn, version } from '@em/devtools/flag';
+import { untracked } from '@em/signals/signals';
+import type { DevtoolsCopy, DevtoolsHook, DevtoolsInspect, DevtoolsTap } from '@em/types/devtools';
+
+/** The members of a tap that a copy calls. */
+const members = [
+  'signal',
+  'change',
+  'component',
+  'connected',
+  'disconnected',
+  'mount',
+  'error',
+  'store',
+  'storeChange',
+  'router',
+  'navigation',
+  'routerDisposed',
+  'resource',
+  'request',
+] as const;
+
+/** The questions a tool can ask. They have no answer yet: the component records bring them. */
+const inspect: DevtoolsInspect = {
+  /**
+   * Answers nothing yet.
+   *
+   * @returns No value, as of a source that never ran.
+   */
+  read: () => ({ value: undefined, state: 'never' }),
+  /**
+   * Answers nothing yet.
+   *
+   * @returns No readers.
+   */
+  readers: () => ({ nodes: [], sources: [], effects: 0 }),
+  /**
+   * Answers nothing yet.
+   *
+   * @returns No sources.
+   */
+  sources: () => [],
+};
+
+/** This copy, as it is told to a tool. */
+const copy: DevtoolsCopy = {
+  protocol: 1,
+  /**
+   * The version of the library. A getter, because this module may be evaluated before the version is: they stand in one
+   * import circle.
+   *
+   * @returns The version.
+   */
+  get version() {
+    return version;
+  },
+  inspect,
+};
 
 /**
- * Looks for a tool on the global object. It finds nothing yet: the attach comes with the signal records.
+ * Wraps the tap of a tool once: each member is called on the tap itself, untracked, so that what it reads subscribes
+ * nothing, and what it throws stays away from the application.
  *
- * @returns The tap of the tool, or nothing when no tool is there.
+ * @param tap - What the tool returned from `attach`.
+ * @returns A tap with the members that the tool's tap has.
  */
-export const readHook = (): DevtoolsTap | undefined => undefined;
+const wrap = (tap: DevtoolsTap): DevtoolsTap =>
+  Object.fromEntries(
+    members
+      .filter((name) => typeof tap[name] === 'function')
+      .map((name) => [
+        name,
+        (...args: unknown[]) =>
+          untracked(() => {
+            try {
+              (tap[name] as (...values: unknown[]) => void).apply(tap, args);
+            } catch {
+              ownWarn(`the dev tool threw in "${name}", so what it shows may be incomplete`);
+            }
+          }),
+      ]),
+  );
+
+/**
+ * Looks for a tool on the global object and attaches this copy to it.
+ *
+ * @returns The wrapped tap of the tool, or nothing when no tool of protocol 1 takes this copy.
+ */
+export const readHook = (): DevtoolsTap | undefined => {
+  try {
+    const hook = (globalThis as { __ECMACT_DEVTOOLS__?: Partial<DevtoolsHook> })
+      .__ECMACT_DEVTOOLS__;
+    if (typeof hook !== 'object' || hook?.protocol !== 1 || typeof hook.attach !== 'function') {
+      return undefined;
+    }
+    const tap = hook.attach(copy);
+    return tap && wrap(tap);
+  } catch {
+    ownWarn('the dev tool threw in "attach", so this copy stays unobserved');
+    return undefined;
+  }
+};
 
 /**
  * The tap the copy reports to. This module never reads `dev` while it is evaluated: the flag, the signals module and the

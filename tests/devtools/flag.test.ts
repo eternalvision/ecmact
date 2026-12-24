@@ -18,6 +18,7 @@ describe('the flag', () => {
     expect(production.version).toBe('');
     expect(production.ownSignal).toBe(signal);
     expect(production.ownComputed).toBe(computed);
+    expect(production.ownWarn('nothing to say')).toBeUndefined();
   });
 
   // AC-07: without this, a broken alias would turn `dom-dev` into a second production run that stays green

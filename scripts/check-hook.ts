@@ -76,6 +76,20 @@ const buildWithNoSetting = async (): Promise<string> => {
   }
 };
 
+/**
+ * Runs a command and gives back what it prints.
+ *
+ * @param cwd - Where to run it.
+ * @param command - The program.
+ * @param args - Its arguments.
+ * @returns The standard output.
+ */
+const run = (cwd: string, command: string, ...args: string[]): string =>
+  execFileSync(command, args, { cwd, encoding: 'utf8', maxBuffer: 1 << 26 });
+
+/** The two files of the development build. */
+const developmentFiles = ['.dev-dist/index.js', '.dev-dist/index.cjs'];
+
 /** AC-04: the production files hold no hook; only the hook module of the source may name the global. */
 const widgets = 'packages/site/dist';
 const bundle = existsSync(join(repository, widgets))
@@ -96,23 +110,63 @@ const named = (readdirSync(join(repository, 'src'), { recursive: true }) as stri
 for (const file of named) {
   if (file !== 'devtools/hook.ts') fail(`src/${file} names ${marker}; only devtools/hook.ts may`);
 }
-// No file of `src` names it before the attach exists. The story that adds it (US1.2) makes `named` required to be the hook
-// module, so that this check cannot switch itself off.
-for (const path of ['.dev-dist/index.js', '.dev-dist/index.cjs']) {
-  const development = read(path);
-  if (named.length > 0 && !development.includes(marker)) fail(`${path} does not hold ${marker}`);
+if (!named.includes('devtools/hook.ts')) fail(`src/devtools/hook.ts does not name ${marker}`);
+for (const path of developmentFiles) {
+  if (!read(path).includes(marker)) fail(`${path} does not hold ${marker}`);
 }
 
-/**
- * Runs a command and gives back what it prints.
- *
- * @param cwd - Where to run it.
- * @param command - The program.
- * @param args - Its arguments.
- * @returns The standard output.
- */
-const run = (cwd: string, command: string, ...args: string[]): string =>
-  execFileSync(command, args, { cwd, encoding: 'utf8', maxBuffer: 1 << 26 });
+/** The fields of `package.json` other than the version that a development file must not carry (PC-02). */
+const manifest = JSON.parse(read('package.json')) as {
+  version: string;
+  description: string;
+  keywords: string[];
+  repository: { url: string };
+};
+for (const path of developmentFiles) {
+  const text = read(path);
+  for (const field of [manifest.description, manifest.repository.url, 'devDependencies']) {
+    if (text.includes(field)) fail(`${path} holds more of package.json than the version`);
+  }
+}
+
+/** Attaches to each development file as a tool does, with a signal to tell of (PC-01, PC-02). */
+const attachScript = `
+  const seen = [];
+  globalThis.__ECMACT_DEVTOOLS__ = {
+    protocol: 1,
+    attach: (copy) => {
+      seen.push(copy.version);
+      return { signal: () => seen.push('signal'), change: () => seen.push('change') };
+    },
+  };
+  const file = process.argv[1];
+  const library = file.endsWith('.cjs')
+    ? (await import('node:module')).createRequire(file)(file)
+    : await import((await import('node:url')).pathToFileURL(file).href);
+  library.signal(0).value = 1;
+  console.log(seen.join(' '));
+`;
+for (const path of developmentFiles) {
+  const heard = run(
+    repository,
+    process.execPath,
+    '--input-type=module',
+    '--eval',
+    attachScript,
+    join(repository, path),
+  ).trim();
+  const expected = `${manifest.version} signal change`;
+  if (heard !== expected) fail(`${path} told a tool "${heard}", not "${expected}"`);
+  // A failed attach is reported while the file is still being evaluated, and must not stop it.
+  run(
+    repository,
+    process.execPath,
+    '--input-type=module',
+    '--eval',
+    attachScript.replace('seen.push(copy.version);', "throw new Error('broken tool');"),
+    join(repository, path),
+  );
+}
 
 /**
  * AC-05: the two production files and every size row equal those of `ref`, which is built outside the repository from
