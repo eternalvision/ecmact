@@ -116,6 +116,43 @@ export const serveSite = () => {
 };
 
 /**
+ * Starts a browser that makes no sound: a script may play the real clip of `audio-clip`, and nobody at the machine is
+ * to hear it. The widget is not changed. Chromium has a switch and Firefox a preference; WebKit has neither, so every
+ * page of it mutes a media element just before it plays, which keeps `play`, `pause`, `ended` and seeking as they are.
+ *
+ * @param {string} name - The engine.
+ * @returns {Promise<import('playwright').Browser>} The browser.
+ */
+export const launchSilent = async (name) => {
+  const quiet = {
+    chromium: { args: ['--mute-audio'] },
+    firefox: { firefoxUserPrefs: { 'media.volume_scale': '0.0' } },
+  };
+  const browser = await playwright[name].launch(quiet[name]);
+  if (name !== 'webkit') return browser;
+  const mute = () => {
+    const real = window.HTMLMediaElement.prototype.play;
+    window.HTMLMediaElement.prototype.play = function play() {
+      this.muted = true;
+      return real.call(this);
+    };
+  };
+  const newContext = browser.newContext.bind(browser);
+  browser.newContext = async (options) => {
+    const context = await newContext(options);
+    await context.addInitScript(mute);
+    return context;
+  };
+  const newPage = browser.newPage.bind(browser);
+  browser.newPage = async (options) => {
+    const page = await newPage(options);
+    await page.addInitScript(mute);
+    return page;
+  };
+  return browser;
+};
+
+/**
  * Runs a function in each of the three engines, with a browser for each, and closes the browser after it.
  *
  * @param {(name: string, browser: import('playwright').Browser) => Promise<unknown>} run - What to do.
@@ -125,7 +162,7 @@ export const serveSite = () => {
 export const eachEngine = async (run, only = engineNames) => {
   const out = {};
   for (const name of only) {
-    const browser = await playwright[name].launch();
+    const browser = await launchSilent(name);
     try {
       out[name] = await run(name, browser);
     } finally {

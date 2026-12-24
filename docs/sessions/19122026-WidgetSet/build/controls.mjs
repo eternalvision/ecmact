@@ -1487,6 +1487,13 @@ const media = async () => {
             timeout: 5000,
           })
           .catch(() => problems.push(`${w}px: the clip did not play`));
+        // the script makes no sound (`launchSilent`); only WebKit shows that on the element.
+        if (name === 'webkit') {
+          const muted = await page.evaluate(
+            () => document.querySelector('audio-clip').shadowRoot.querySelector('audio').muted,
+          );
+          expect(muted, `${w}px: WebKit plays the clip aloud`);
+        }
         await page.locator('audio-clip .play').click();
         await page
           .waitForFunction(() => window.__events.includes('pause'), null, {

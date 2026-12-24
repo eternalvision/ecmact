@@ -1,8 +1,8 @@
 {
   "script": "controls",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "e834bac",
-  "at": "2026-12-24T19:41:19.957Z",
+  "commit": "81d4349",
+  "at": "2026-12-24T19:52:32.078Z",
   "status": "measured",
   "story": "US2.7",
   "engines": {
@@ -29,12 +29,12 @@
         "touch before-after": {
           "across": 75,
           "down": 75,
-          "scrolled": 195
+          "scrolled": 197
         },
         "touch audio-clip": {
           "across": 24,
           "down": 24,
-          "scrolled": 194
+          "scrolled": 197
         }
       },
       "problems": []
