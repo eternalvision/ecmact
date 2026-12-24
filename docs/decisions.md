@@ -1127,3 +1127,10 @@ This reverses the part of D81 that lists DevTools for the component tree as not 
 
 - **The floor of the peer range is tested from US0.2** (coordinating session), not first in US2.5 as the plan lists the file: `floor.test.ts` serves and builds the fixture on Vite 8.3.6. US2.5 adds the indicator, the mark and the mapped frame to it.
 - **Ports.** The dev server, the preview and the framing page take free ports, so a run never collides with the playground's 4317 and 4318.
+
+## D240 (2026-12-24) The mark of the dev transform (#363)
+
+- **The call** (inside PO10): `globalThis.__ECMACT_DEVTOOLS__?.mark?.(value, name, file, line, column)`. `name` is `undefined` where the table of G07 gives none, also for the elements of `em`; `file` is from the root of the project, with `/`; `line` and `column` start at one, at the start of the call.
+- **Names follow the table of G07 only:** a declaration, `=`, a class field, a property with a plain key (a private name keeps its `#`). A default value and `??=` give no name.
+- **For US2.1:** the file is relative, and Vite's `/__open-in-editor` resolves it against the working directory, so the tools must add the root before they open it. `mark` must not throw, and the first mark of an object wins (a parameter named `signal` may mark a second time).
+- **For US1.3:** an element is marked when `em.X()` returns, before it is connected. PO10 keeps a mark only for an object already reported, so the agent or the hook has to allow for this.
