@@ -1,0 +1,5 @@
+{
+  "name": "devtools-fixture",
+  "private": true,
+  "type": "module"
+}
