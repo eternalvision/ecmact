@@ -4,7 +4,7 @@ State: #289 (dev tools, layer 1). F1 to F3 done: spec 1.2 (D233), plan `docs/pla
 
 Next step: F4 on Sonnet, one story per session: US1.2 (#366, the attach and the signal records), US0.2; then US2.2 (needs both, first run against the real development build). US2.5 asks `frame` only for addresses of the dev server's origin; the limits of `frame` are in its record.
 
-From US2.1: the interface connects through `__ECMACT_DEVTOOLS__.overlay.connect` (`shared/messages.ts`); `agent.js` is 2.67 kB gzip of 3, little is left for US2.7 and US2.9. US1.3 allows for a mark before the element is reported (D240).
+From US2.1: the interface connects through `__ECMACT_DEVTOOLS__.ecmactOverlay.connect` (`shared/messages.ts`); `agent.js` is 2.95 kB gzip of 3: ask the owner before US2.7. US1.3 allows for a mark before the element is reported (D240).
 
 Shape: 29 stories in phases P0 to P5 (plan, section 1).
 
