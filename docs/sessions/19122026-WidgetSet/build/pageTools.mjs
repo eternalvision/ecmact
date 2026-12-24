@@ -138,8 +138,9 @@ export const findClipped = () => {
       if (cs.display === 'none' || cs.visibility === 'hidden') continue;
       const range = document.createRange();
       range.selectNodeContents(node);
-      const t = range.getBoundingClientRect();
-      if (t.width < 1 || t.height < 1) continue;
+      const drawn = range.getBoundingClientRect();
+      if (drawn.width < 1 || drawn.height < 1) continue;
+      let t = { top: drawn.top, right: drawn.right, bottom: drawn.bottom, left: drawn.left };
       let cut = null;
       for (
         let a = el;
@@ -167,6 +168,12 @@ export const findClipped = () => {
           };
           break;
         }
+        // what a scroller holds is reached by scrolling it, so beyond it only the box of the scroller can be cut.
+        const scrolls = (v) => v === 'auto' || v === 'scroll';
+        if (scrolls(s.overflowY))
+          t = { ...t, top: Math.max(t.top, r.top), bottom: Math.min(t.bottom, r.bottom) };
+        if (scrolls(s.overflowX))
+          t = { ...t, left: Math.max(t.left, r.left), right: Math.min(t.right, r.right) };
       }
       if (!cut && cs.textOverflow === 'ellipsis' && el.scrollWidth > el.clientWidth + 1)
         cut = { by: 'ellipsis', over: el.scrollWidth - el.clientWidth };

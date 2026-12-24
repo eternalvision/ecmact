@@ -1128,7 +1128,6 @@ This reverses the part of D81 that lists DevTools for the component tree as not 
 - **PO4 said** that the hook's test files replace the flag module with `flagOn` through `vi.mock`. In a browser a factory that imports `flagOn` never settles, because `flagOn` and the signals module import each other (the circle of PO2); the library's Chromium run stood still on it, and happy-dom hid it.
 - **So** the factory is `() => ({ dev: true })`, and what `flagOn` hands out is checked in `tests/devtools/flagOn.test.ts`, which mocks nothing. The product code is as planned; the real modules load in the engines.
 - **PC-01 is fresh only in happy-dom:** an engine keeps the modules it evaluated. Set aside: a second chromium instance with the alias (the fallback of PO4), which stays open for the later hook stories if a factory is not enough for them.
-  ||||||| e8e8009
 
 ## D239 (2026-12-24) US0.2: `floor.test.ts` starts here (#362)
 
@@ -1141,6 +1140,21 @@ This reverses the part of D81 that lists DevTools for the component tree as not 
 - **Names follow the table of G07 only:** a declaration, `=`, a class field, a property with a plain key (a private name keeps its `#`). A default value and `??=` give no name.
 - **For US2.1:** the file is relative, and Vite's `/__open-in-editor` resolves it against the working directory, so the tools must add the root before they open it. `mark` must not throw, and the first mark of an object wins (a parameter named `signal` may mark a second time).
 - **For US1.3:** an element is marked when `em.X()` returns, before it is connected. PO10 keeps a mark only for an object already reported, so the agent or the hook has to allow for this.
+
+## D241 (2026-12-24) US2.8: `copy-command`, `contrast-check` and `recipe-scale` (#257)
+
+Decided by the session; the owner may reverse each.
+
+- **The verdicts of `contrast-check`** are drawn in the two fixed colours of the board (black on `#FFE500`, `#FFE500` on black), not in "black and white" as AC-02 and spec 7.2 say: the board draws them so (D223), and the point of the criterion holds, because neither depends on `fg` or `bg`.
+- **Words beyond the specification:** `managers-name`, `line-name` (`copy-command`), `items-name` (`recipe-scale`).
+- **`copyAction`** (the copy pattern of US1.2) takes signals too, has `oncopied`, puts `data-state` on its status line, ignores an answer of the clipboard about a text that is gone, and clears its timer when the widget goes. Its line is a read-only input, so a long command scrolls in it and the selection for a copy by hand works in every engine.
+- **What `copy-command` accepts.** `package` must be an npm name (with a scope and a version or tag), so that markup or a second shell command never reaches the clipboard; a name that begins with `~` or ends like an archive is read by a manager as a path and is refused. `managers` are `npm`, `pnpm`, `yarn` and `bun`. Anything else gives the default. A change of `managers` keeps the manager the visitor chose while the new list has it. The native `copy` of the browser is stopped at the card, so that `copy` reaches the page only from the widget.
+- **What `recipe-scale` accepts.** `items` is a list of one to twenty records; a list with one wrong record is no list, so that no ingredient is lost in silence; more than six scroll, and a list of the page is always a stop of the keyboard, because six long names overflow too and WebKit does not focus a scroller by itself. An amount from 10 on is written whole, a smaller one with up to two decimals (the board rounds to whole numbers only, which would write a third of an egg as 0). The template state is the same.
+- **A colour with transparency** is laid over white, and the text over that. The ratio is written with one decimal, cut down and not rounded when rounding would reach 4.5 or 7 that the pair misses.
+- **The scan lines of a hi-tech card lie over everything on it**, as on the board (`hiTechBoardFrame`), so no `backdrop-filter` or positioned part covers them.
+- **Long words of the page.** The copy button and the word under the number end in an ellipsis and repeat the whole text in `title`.
+- **The disabled `+` of `recipe-scale`** (a state the board does not draw) is an outline like `−`, not a light dashed line inside the dark fill.
+- **The check mark** of the two cards names `Lucida Grande` after their face, the font that draws the `✓` of the board on a Mac.
 
 ## D242 (2026-12-24) US1.2: `dev` and `warn` reach the hook so that only a development copy attaches (#366)
 

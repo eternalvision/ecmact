@@ -73,4 +73,3 @@ On the tree with `main` at `87d590c` taken in: `npm run lint && npm run format:c
 
 - `inspect` returns empty answers until US1.3. A tool that calls it inside `attach` runs before the signals module is evaluated.
 - A library test of speed, `applyStyleSheets` "stays fast on unnamed rules", fails on this machine at a load average above about 30, in the production project too.
-- `docs/decisions.md` of `main` holds a stray `||||||| e8e8009` line in D238; not changed here.

@@ -54,4 +54,10 @@ describe('the hi-tech family (L02)', () => {
     expect(hiTechBoardFrame).toMatch(/\.card::after \{\s*--bracket: [^;]*; pointer-events: none/);
     expect(hiTechBoardFrame).toContain('padding: 26px');
   });
+
+  it('lays the scan lines over every part of the card, as the board does', () => {
+    // a `backdrop-filter` or a positioned part would else paint over them.
+    expect(hiTechBoardFrame).toMatch(/\.card::before \{ z-index: 1; pointer-events: none;/);
+    expect(hiTechBoardFrame).toContain('isolation: isolate');
+  });
 });

@@ -1,8 +1,8 @@
 {
   "script": "press",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "8042e7c",
-  "at": "2026-12-24T20:11:01.583Z",
+  "commit": "86e65eb",
+  "at": "2026-12-24T22:54:16.822Z",
   "status": "measured",
   "story": "US2.1, US2.2",
   "engines": {
@@ -88,7 +88,22 @@
           "heldOnBare": true,
           "under": []
         },
-        "keyboardControls": 67
+        "copy-command": {
+          "controls": 6,
+          "heldOnBare": true,
+          "under": []
+        },
+        "contrast-check": {
+          "controls": 0,
+          "heldOnBare": true,
+          "under": []
+        },
+        "recipe-scale": {
+          "controls": 3,
+          "heldOnBare": true,
+          "under": []
+        },
+        "keyboardControls": 68
       },
       "problems": []
     },
@@ -171,6 +186,21 @@
         },
         "testimonial-card": {
           "controls": 0,
+          "heldOnBare": true,
+          "under": []
+        },
+        "copy-command": {
+          "controls": 6,
+          "heldOnBare": true,
+          "under": []
+        },
+        "contrast-check": {
+          "controls": 0,
+          "heldOnBare": true,
+          "under": []
+        },
+        "recipe-scale": {
+          "controls": 3,
           "heldOnBare": true,
           "under": []
         },
@@ -257,6 +287,21 @@
         },
         "testimonial-card": {
           "controls": 0,
+          "heldOnBare": true,
+          "under": []
+        },
+        "copy-command": {
+          "controls": 6,
+          "heldOnBare": true,
+          "under": []
+        },
+        "contrast-check": {
+          "controls": 0,
+          "heldOnBare": true,
+          "under": []
+        },
+        "recipe-scale": {
+          "controls": 3,
           "heldOnBare": true,
           "under": []
         },

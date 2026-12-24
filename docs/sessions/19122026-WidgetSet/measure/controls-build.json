@@ -1,0 +1,20 @@
+{
+  "script": "controls",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "86e65eb",
+  "at": "2026-12-24T22:40:31.732Z",
+  "status": "measured",
+  "story": "US2.8",
+  "engines": {
+    "chromium": {
+      "problems": []
+    },
+    "firefox": {
+      "problems": []
+    },
+    "webkit": {
+      "problems": []
+    }
+  },
+  "problems": []
+}
