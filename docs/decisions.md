@@ -1129,6 +1129,11 @@ This reverses the part of D81 that lists DevTools for the component tree as not 
 - **So** the factory is `() => ({ dev: true })`, and what `flagOn` hands out is checked in `tests/devtools/flagOn.test.ts`, which mocks nothing. The product code is as planned; the real modules load in the engines.
 - **PC-01 is fresh only in happy-dom:** an engine keeps the modules it evaluated. Set aside: a second chromium instance with the alias (the fallback of PO4), which stays open for the later hook stories if a factory is not enough for them.
 
+## D239 (2026-12-24) US0.2: `floor.test.ts` starts here (#362)
+
+- **The floor of the peer range is tested from US0.2** (coordinating session), not first in US2.5 as the plan lists the file: `floor.test.ts` serves and builds the fixture on Vite 8.3.6. US2.5 adds the indicator, the mark and the mapped frame to it.
+- **Ports.** The dev server, the preview and the framing page take free ports, so a run never collides with the playground's 4317 and 4318.
+
 ## D240 (2026-12-24) The mark of the dev transform (#363)
 
 - **The call** (inside PO10): `globalThis.__ECMACT_DEVTOOLS__?.mark?.(value, name, file, line, column)`. `name` is `undefined` where the table of G07 gives none, also for the elements of `em`; `file` is from the root of the project, with `/`; `line` and `column` start at one, at the start of the call.
