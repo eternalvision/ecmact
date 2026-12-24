@@ -66,7 +66,10 @@ const libraryCopies = (): Plugin => ({
     if (!copy) return undefined;
     const target = source === '@em/devtools/flag' ? '@em/devtools/flagOn' : source;
     const found = await this.resolve(target, importer, { ...options, skipSelf: true });
-    return found && `${found.id.split('?')[0]}?${copy}`;
+    if (!found) return undefined;
+    // Only a module of the source is evaluated anew: `package.json` stays the one module that Vite can serve.
+    const [id] = found.id.split('?');
+    return id!.endsWith('.ts') ? `${id}?${copy}` : found.id;
   },
 });
 
