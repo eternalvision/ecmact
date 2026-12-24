@@ -1,8 +1,8 @@
 {
   "script": "hostile",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "8042e7c",
-  "at": "2026-12-24T20:21:14.072Z",
+  "commit": "53e7884",
+  "at": "2026-12-24T22:09:46.848Z",
   "status": "measured",
   "story": "US1.1, US1.2, US2.1, US2.2, US2.6",
   "args": {},
@@ -24,7 +24,10 @@
     "launch-countdown",
     "before-after",
     "audio-clip",
-    "testimonial-card"
+    "testimonial-card",
+    "copy-command",
+    "contrast-check",
+    "recipe-scale"
   ],
   "engines": {
     "chromium": {
@@ -593,6 +596,87 @@
             "height": 360
           },
           "differ": []
+        },
+        "copy-command": {
+          "clean": {
+            "tag": "copy-command",
+            "background": "rgb(5, 8, 10)",
+            "radius": "6px",
+            "padding": "26px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-chakra-petch, \"Chakra Petch\", ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(207, 239, 243)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "copy-command",
+            "background": "rgb(5, 8, 10)",
+            "radius": "6px",
+            "padding": "26px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-chakra-petch, \"Chakra Petch\", ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(207, 239, 243)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "contrast-check": {
+          "clean": {
+            "tag": "contrast-check",
+            "background": "rgb(255, 229, 0)",
+            "radius": "0px",
+            "padding": "0px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, \"Archivo Black\", Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "contrast-check",
+            "background": "rgb(255, 229, 0)",
+            "radius": "0px",
+            "padding": "0px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, \"Archivo Black\", Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "recipe-scale": {
+          "clean": {
+            "tag": "recipe-scale",
+            "background": "rgb(227, 220, 198)",
+            "radius": "56px 48px",
+            "padding": "34px 26px 28px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, \"Times New Roman\", serif",
+            "color": "rgb(59, 50, 24)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "recipe-scale",
+            "background": "rgb(227, 220, 198)",
+            "radius": "56px 48px",
+            "padding": "34px 26px 28px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, \"Times New Roman\", serif",
+            "color": "rgb(59, 50, 24)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
         }
       },
       "cutOuts": {
@@ -624,7 +708,7 @@
       "fit": {
         "240": [
           {
-            "days": "524",
+            "days": "523",
             "touching": 0,
             "out": 0
           },
@@ -641,7 +725,7 @@
         ],
         "260": [
           {
-            "days": "524",
+            "days": "523",
             "touching": 0,
             "out": 0
           },
@@ -658,7 +742,7 @@
         ],
         "360": [
           {
-            "days": "524",
+            "days": "523",
             "touching": 0,
             "out": 0
           },
@@ -1279,6 +1363,87 @@
             "height": 360
           },
           "differ": []
+        },
+        "copy-command": {
+          "clean": {
+            "tag": "copy-command",
+            "background": "rgb(5, 8, 10)",
+            "radius": "6px",
+            "padding": "26px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-chakra-petch, Chakra Petch, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(207, 239, 243)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "copy-command",
+            "background": "rgb(5, 8, 10)",
+            "radius": "6px",
+            "padding": "26px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-chakra-petch, Chakra Petch, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(207, 239, 243)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "contrast-check": {
+          "clean": {
+            "tag": "contrast-check",
+            "background": "rgb(255, 229, 0)",
+            "radius": "0px",
+            "padding": "0px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, Archivo Black, Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "contrast-check",
+            "background": "rgb(255, 229, 0)",
+            "radius": "0px",
+            "padding": "0px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, Archivo Black, Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "recipe-scale": {
+          "clean": {
+            "tag": "recipe-scale",
+            "background": "rgb(227, 220, 198)",
+            "radius": "56px 48px",
+            "padding": "34px 26px 28px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, Times New Roman, serif",
+            "color": "rgb(59, 50, 24)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "recipe-scale",
+            "background": "rgb(227, 220, 198)",
+            "radius": "56px 48px",
+            "padding": "34px 26px 28px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, Times New Roman, serif",
+            "color": "rgb(59, 50, 24)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
         }
       },
       "cutOuts": {
@@ -1310,7 +1475,7 @@
       "fit": {
         "240": [
           {
-            "days": "524",
+            "days": "523",
             "touching": 0,
             "out": 0
           },
@@ -1327,7 +1492,7 @@
         ],
         "260": [
           {
-            "days": "524",
+            "days": "523",
             "touching": 0,
             "out": 0
           },
@@ -1344,7 +1509,7 @@
         ],
         "360": [
           {
-            "days": "524",
+            "days": "523",
             "touching": 0,
             "out": 0
           },
@@ -1965,6 +2130,87 @@
             "height": 360
           },
           "differ": []
+        },
+        "copy-command": {
+          "clean": {
+            "tag": "copy-command",
+            "background": "rgb(5, 8, 10)",
+            "radius": "6px",
+            "padding": "26px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-chakra-petch, Chakra Petch, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(207, 239, 243)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "copy-command",
+            "background": "rgb(5, 8, 10)",
+            "radius": "6px",
+            "padding": "26px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-chakra-petch, Chakra Petch, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(207, 239, 243)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "contrast-check": {
+          "clean": {
+            "tag": "contrast-check",
+            "background": "rgb(255, 229, 0)",
+            "radius": "0px",
+            "padding": "0px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, Archivo Black, Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "contrast-check",
+            "background": "rgb(255, 229, 0)",
+            "radius": "0px",
+            "padding": "0px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, Archivo Black, Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "recipe-scale": {
+          "clean": {
+            "tag": "recipe-scale",
+            "background": "rgb(227, 220, 198)",
+            "radius": "56px 48px",
+            "padding": "34px 26px 28px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, Times New Roman, serif",
+            "color": "rgb(59, 50, 24)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "recipe-scale",
+            "background": "rgb(227, 220, 198)",
+            "radius": "56px 48px",
+            "padding": "34px 26px 28px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, Times New Roman, serif",
+            "color": "rgb(59, 50, 24)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
         }
       },
       "cutOuts": {
@@ -1996,7 +2242,7 @@
       "fit": {
         "240": [
           {
-            "days": "524",
+            "days": "523",
             "touching": 0,
             "out": 0
           },
@@ -2013,7 +2259,7 @@
         ],
         "260": [
           {
-            "days": "524",
+            "days": "523",
             "touching": 0,
             "out": 0
           },
@@ -2030,7 +2276,7 @@
         ],
         "360": [
           {
-            "days": "524",
+            "days": "523",
             "touching": 0,
             "out": 0
           },

@@ -96,8 +96,6 @@ const css = `
   .top:empty { display: none; }
   .sent { margin: 0; font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--w-fg, #CFEFC0); }
   .sent.clamp { -webkit-line-clamp: 2; line-clamp: 2; }
-  .card { isolation: isolate; }
-  .card::before { z-index: 1; }
   .field { min-width: 0; }
   .c-code { gap: 5px; }
   .c-code span {

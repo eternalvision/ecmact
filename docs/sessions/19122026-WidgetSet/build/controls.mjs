@@ -26,6 +26,7 @@ import { buildControls, controlsPage } from './controlsPage.mjs';
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target ask     (the controls of section 02, US2.4 and US2.5)
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target sell    (the controls of section 03, US2.6)
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target media   (the divider and the clip, US2.7)
+ *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target build   (the tabs, the copy and the steppers, US2.8)
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --serve  (only serves the page, for the screen reader pass)
  *
  * Run from the repository root, on Node 22. The record goes to `measure/controls.json`.
@@ -1687,6 +1688,212 @@ const media = async () => {
   }
 };
 
+/**
+ * The controls of the two widgets of US2.8 (`--target build`) at 240, 260 and 360 pixels, in each engine: the tabs of
+ * `copy-command` (targets of 44 pixels, the arrows, Home and End, the panel names its tab), its button with a
+ * clipboard that takes, refuses and is missing (on the last two the line is selected, one line says to copy by hand
+ * and the button claims nothing), the two buttons of `recipe-scale`, and `contrast-check`, which holds no control.
+ * The states are captured to `captures/us2.8/`.
+ */
+const buildSection = async () => {
+  const { buildSession, sessionPage } = await import('./lib.mjs');
+  const tags = ['copy-command', 'contrast-check', 'recipe-scale'];
+  const widths = [240, 260, 360];
+  const failing = { fg: '#777777', bg: '#FFFFFF' };
+  const local = await serveBuilt(await buildSession(tags), [
+    ...widths.flatMap((w) =>
+      tags.map((tag) => ({
+        path: `/build-${tag}-${w}.html`,
+        html: sessionPage([{ tag, attributes: {} }], { width: w }),
+      })),
+    ),
+    {
+      path: '/build-failing.html',
+      html: sessionPage([{ tag: 'contrast-check', attributes: failing }], { width: 260 }),
+    },
+  ]);
+  await mkdir(`${session}/captures/us2.8`, { recursive: true });
+  try {
+    const engines = await eachEngine(async (name, browser) => {
+      const problems = [];
+      const tabKey = name === 'webkit' ? 'Alt+Tab' : 'Tab';
+      const open = async (path, tag, clipboard) => {
+        const context = await browser.newContext({
+          viewport: { width: 440, height: 800 },
+          deviceScaleFactor: 2,
+        });
+        if (clipboard) await context.addInitScript(copyModes[clipboard]);
+        const page = await context.newPage();
+        await page.goto(`${local.origin}${base}${path}`);
+        await page.waitForFunction((t) => document.querySelector(t)?.shadowRoot, tag);
+        await page.evaluate(() => document.fonts.ready);
+        return { context, page };
+      };
+      const shot = (page, tag, state) =>
+        page.locator(tag).screenshot({ path: `${session}/captures/us2.8/${state}-${name}.png` });
+      const boxes = (page, tag) =>
+        page.evaluate(
+          (t) =>
+            [
+              ...document
+                .querySelector(t)
+                .shadowRoot.querySelectorAll('button, input, [tabindex]:not([tabindex="-1"])'),
+            ].map((e) => {
+              const r = e.getBoundingClientRect();
+              return {
+                name: e.getAttribute('aria-label') || e.textContent,
+                w: r.width,
+                h: r.height,
+              };
+            }),
+          tag,
+        );
+      for (const w of widths) {
+        for (const tag of tags) {
+          const { context, page } = await open(`/build-${tag}-${w}.html`, tag);
+          const found = await boxes(page, tag);
+          found
+            .filter((f) => f.w < 43.5 || f.h < 43.5)
+            .forEach((f) => problems.push(`${w}px ${tag}: ${f.name} is ${f.w}x${f.h}`));
+          const count = { 'copy-command': 5, 'contrast-check': 0, 'recipe-scale': 2 }[tag];
+          if (found.length !== count)
+            problems.push(`${w}px ${tag}: ${found.length} targets, not ${count}`);
+          await context.close();
+        }
+        // the tabs and the button, by the keyboard.
+        for (const mode of ['ok', 'denied', 'missing']) {
+          const { context, page } = await open(
+            `/build-copy-command-${w}.html`,
+            'copy-command',
+            mode,
+          );
+          await page.evaluate(() => {
+            window.__events = [];
+            document
+              .querySelector('copy-command')
+              .addEventListener('copy', (e) => window.__events.push(e.detail));
+          });
+          const state = () =>
+            page.evaluate(() => {
+              const root = document.querySelector('copy-command').shadowRoot;
+              const line = root.querySelector('input');
+              const hint = root.querySelector('[role=status]');
+              const focused = root.activeElement;
+              const panel = root.querySelector('[role=tabpanel]');
+              return {
+                focused: focused?.matches('input') ? 'line' : (focused?.textContent ?? ''),
+                command: line.value,
+                selected: line.value.slice(line.selectionStart, line.selectionEnd),
+                button: root.querySelector('.c-btn').textContent,
+                hint: hint.textContent,
+                shown: hint.getBoundingClientRect().width > 1,
+                named:
+                  root.getElementById(panel.getAttribute('aria-labelledby'))?.textContent ?? '',
+                events: window.__events,
+              };
+            });
+          await page.keyboard.press(tabKey);
+          if ((await state()).focused !== 'npm') problems.push(`${w}px: Tab missed the tabs`);
+          for (const [key, tab, command] of [
+            ['ArrowRight', 'pnpm', 'pnpm add ecmact'],
+            ['End', 'bun', 'bun add ecmact'],
+            ['Home', 'npm', 'npm i ecmact'],
+            ['ArrowLeft', 'bun', 'bun add ecmact'],
+          ]) {
+            await page.keyboard.press(key);
+            const now = await state();
+            if (now.focused !== tab || now.command !== command || now.named !== tab)
+              problems.push(`${w}px: after ${key} ${JSON.stringify(now)}`);
+          }
+          await page.keyboard.press(tabKey);
+          if ((await state()).focused !== 'line') problems.push(`${w}px: Tab missed the line`);
+          await page.keyboard.press(tabKey);
+          if ((await state()).focused !== 'COPY') problems.push(`${w}px: Tab missed the button`);
+          await page.keyboard.press('Enter');
+          await page.waitForTimeout(200);
+          const now = await state();
+          if (mode === 'ok') {
+            if (
+              now.button !== 'COPIED ✓' ||
+              now.hint !== 'COPIED ✓' ||
+              now.shown ||
+              JSON.stringify(now.events) !== '[{"manager":"bun","command":"bun add ecmact"}]'
+            )
+              problems.push(`${w}px copied: ${JSON.stringify(now)}`);
+          } else if (
+            now.button !== 'COPY' ||
+            now.hint !== 'SELECT AND COPY THE LINE' ||
+            !now.shown ||
+            now.focused !== 'line' ||
+            now.selected !== 'bun add ecmact' ||
+            now.events.length
+          )
+            problems.push(`${w}px ${mode}: ${JSON.stringify(now)}`);
+          if (w !== 360 && mode !== 'missing')
+            await shot(page, 'copy-command', `${mode === 'ok' ? 'copied' : 'refused'}-${w}`);
+          await context.close();
+        }
+        const { context, page } = await open(`/build-recipe-scale-${w}.html`, 'recipe-scale');
+        const state = () =>
+          page.evaluate(() => {
+            const root = document.querySelector('recipe-scale').shadowRoot;
+            return {
+              serves: root.querySelector('output').textContent,
+              focused: root.activeElement?.getAttribute('aria-label') ?? '',
+              first: root.querySelector('.much').textContent,
+              off: [...root.querySelectorAll('button')].map((b) => b.getAttribute('aria-disabled')),
+            };
+          });
+        await page.keyboard.press(tabKey);
+        if ((await state()).focused !== 'Fewer servings') problems.push(`${w}px: Tab missed fewer`);
+        await page.keyboard.press(tabKey);
+        if ((await state()).focused !== 'More servings') problems.push(`${w}px: Tab missed more`);
+        await page.keyboard.press('Enter');
+        await page.keyboard.press('Space');
+        let now = await state();
+        if (now.serves !== '6' || now.first !== '750 g')
+          problems.push(`${w}px: scaled ${JSON.stringify(now)}`);
+        if (w !== 360) await shot(page, 'recipe-scale', `scaled-${w}`);
+        for (let i = 0; i < 8; i += 1) await page.keyboard.press('Enter');
+        now = await state();
+        if (now.serves !== '12' || now.off[1] !== 'true' || now.focused !== 'More servings')
+          problems.push(`${w}px: at the upper limit ${JSON.stringify(now)}`);
+        await context.close();
+      }
+      const { context, page } = await open('/build-failing.html', 'contrast-check');
+      const read = await page.evaluate(() =>
+        [...document.querySelector('contrast-check').shadowRoot.querySelectorAll('.verdict')].map(
+          (e) => e.textContent,
+        ),
+      );
+      if (read.join() !== 'AA ✗fails,AAA ✗fails') problems.push(`failing pair: ${read.join()}`);
+      await shot(page, 'contrast-check', 'failing-pair');
+      await context.close();
+      return { problems };
+    }, only);
+    const problems = Object.entries(engines).flatMap(([e, r]) =>
+      r.problems.map((p) => `${e} / ${p}`),
+    );
+    const record = {
+      ...(await stamp('controls')),
+      status: 'measured',
+      story: 'US2.8',
+      engines,
+      problems,
+    };
+    console.log(`controls of section 04: ${problems.length} problems`);
+    problems.forEach((p) => console.log(`  ${p}`));
+    console.log(await writeRecord('controls-build', record));
+    process.exitCode = problems.length ? 1 : 0;
+  } finally {
+    local.close();
+  }
+};
+
+if (options.target === 'build') {
+  await buildSection();
+  process.exit();
+}
 if (options.target === 'media') {
   await media();
   process.exit();

@@ -164,8 +164,8 @@ export interface TabItem {
 
 /** What the tabs need. */
 export interface TabsOptions {
-  /** The accessible name of the list of tabs. */
-  name: string;
+  /** The accessible name of the list of tabs; a signal follows a change of it. */
+  name: string | ReadonlySignal<string>;
   /** The tabs, in order. */
   tabs: TabItem[];
   /** The index of the chosen tab. */
@@ -1212,26 +1212,30 @@ export const action = ({ label: text, onpress, href, unavailable = false }: Acti
   );
 };
 
-/** What the copy action needs. */
+/** What the copy action needs. A text or a word that is given as a signal is followed. */
 export interface CopyActionOptions {
   /** The text that is copied. */
-  text: string;
+  text: string | ReadonlySignal<string>;
   /** The accessible name of the line that holds the text. */
-  lineName: string;
+  lineName: string | ReadonlySignal<string>;
   /** The words on the button; they stay when the copy did not happen. */
-  label: string;
+  label: string | ReadonlySignal<string>;
   /** The words on the button, and said, after the text was copied. */
-  copiedText: string;
+  copiedText: string | ReadonlySignal<string>;
   /** The line said and shown when the clipboard refuses or is missing: copy it by hand. */
-  handText: string;
+  handText: string | ReadonlySignal<string>;
+  /** Called with the text once it is on the clipboard, and never when the clipboard refused. */
+  oncopied?: (text: string) => void;
 }
 
 /**
  * Copy action: a read-only line of text and a button that copies it. When the clipboard refuses or is missing, the line takes the focus with
  * its text selected (a selection inside an input works in every engine, which one in a shadow root does not), one line says to copy it by hand, and the button keeps its label, so it never claims a copy that did not
- * happen (C16).
+ * happen (C16). A new text starts again, and an answer of the clipboard about the old one changes nothing. The three
+ * parts are children of the element, so a widget may stand them apart; the status line carries the state in
+ * `data-state` (`copied` or `hand`), so it can be seen for one and only heard for the other.
  *
- * @param options - The text, the label, and the words for both outcomes.
+ * @param options - The text, the label, the words for both outcomes and what to do after a copy.
  * @returns The element that holds the line, the button and the status line.
  */
 export const copyAction = ({
@@ -1240,44 +1244,78 @@ export const copyAction = ({
   label: name,
   copiedText,
   handText,
+  oncopied,
 }: CopyActionOptions) => {
+  /**
+   * Reads a text of this moment.
+   *
+   * @param value - The text.
+   * @returns The string.
+   */
+  const now = (value: string | ReadonlySignal<string>) =>
+    typeof value === 'string' ? value : value.value;
   const state = signal<'idle' | 'copied' | 'hand'>('idle');
   let timer: ReturnType<typeof setTimeout> | undefined;
-  const line = input({
-    class: 'c-line',
-    type: 'text',
-    readonly: true,
-    value: text,
-    'aria-label': lineName,
+  // counts the presses and the changes of the text, so that a late answer of the clipboard is left alone.
+  let turn = 0;
+  const line = input({ class: 'c-line', type: 'text', readonly: true });
+  // set by effects and not by bindings, which stop for a part that a widget moved out of a list it removed.
+  effect(() => {
+    line.setAttribute('aria-label', now(lineName));
+  });
+  effect(() => {
+    line.value = now(text);
+    turn++;
+    clearTimeout(timer);
+    state.value = 'idle';
+  });
+  effect(() => () => {
+    turn++;
+    clearTimeout(timer);
   });
   /**
    * Puts the text on the clipboard, or selects it for a copy by hand.
    */
   const press = async () => {
+    const mine = ++turn;
+    const copied = line.value;
     try {
-      await navigator.clipboard.writeText(text);
-      state.value = 'copied';
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        state.value = 'idle';
-      }, 3000);
+      await navigator.clipboard.writeText(copied);
     } catch {
+      if (mine !== turn) return;
+      clearTimeout(timer);
       line.focus();
       line.select();
       state.value = 'hand';
+      return;
     }
+    if (mine !== turn) return;
+    clearTimeout(timer);
+    state.value = 'copied';
+    timer = setTimeout(() => {
+      state.value = 'idle';
+    }, 3000);
+    oncopied?.(copied);
   };
+  const caption = computed(() => (state.value === 'copied' ? now(copiedText) : now(name)));
+  const trigger = button({ type: 'button', class: 'c-btn', onclick: press }, caption);
+  // a long word of the page can be shortened by a card, so the button repeats it whole.
+  effect(() => {
+    trigger.title = caption.value;
+  });
   return div(
     { class: 'c-copy' },
     line,
-    button(
-      { type: 'button', class: 'c-btn', onclick: press },
-      computed(() => (state.value === 'copied' ? copiedText : name)),
-    ),
+    trigger,
     p(
-      { class: 'c-hint', role: 'status', 'aria-live': 'polite' },
+      {
+        class: 'c-hint',
+        role: 'status',
+        'aria-live': 'polite',
+        'data-state': computed(() => (state.value === 'idle' ? null : state.value)),
+      },
       computed(() =>
-        state.value === 'copied' ? copiedText : state.value === 'hand' ? handText : '',
+        state.value === 'copied' ? now(copiedText) : state.value === 'hand' ? now(handText) : '',
       ),
     ),
   );
