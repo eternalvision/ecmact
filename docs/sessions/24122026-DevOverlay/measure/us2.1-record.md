@@ -28,7 +28,7 @@ Each of these was removed once by hand and a test failed each time: the mask, th
 ## Numbers
 
 - `dist/agent.js`: 6.17 kB, 2.95 kB gzip (`vite build --mode agent`). N04 allows 3 kB, and US2.7 and US2.9 add to the same script: it will not hold them as it is. Masking and the rules of the error list are the larger parts. The owner's to decide before US2.7: raise the limit, or move the masking into a second script.
-- A smoke by hand on the built `agent.js` and `dist/index.js` (not committed): Chromium, Firefox and WebKit, a routed page with a real `HttpError` of a POST with `Authorization`, a body and `?access_token=`, two equal throws, `throw 'text'`, `throw null`, a rejection with an address in its message. No secret in any message, no warning, one entry with count 2.
+- A smoke by hand on the built `agent.js` and `dist/index.js` (not committed), repeated after the review at `03ff01c`: Chromium, Firefox and WebKit, a routed page with a real `HttpError` of a POST with `Authorization`, a body and `?access_token=`, two equal throws, `throw 'text'`, `throw null`, a rejection with an address in its message. No secret in any message, no warning, one entry with count 2.
 
 ## Choices inside the story (D243)
 
@@ -45,6 +45,7 @@ Each of these was removed once by hand and a test failed each time: the mask, th
 - A secret outside a query or a fragment (in a path, in words of a message) is not found; P12 names query parameters.
 - A value written with a space or a quote ends there (`?password=a b` keeps `b`); free text cannot be split reliably.
 - A password of digits followed by a raw `/`, `?` or `#` reads as a port.
+- An `&` escaped as `\u0026` in JSON text, and an address with no slash after the scheme (`https:user:pw@host`), are not masked.
 - A member that another tool adds to its tap after `attach` is not passed on.
 - A thrown value that is not an object and reaches the window in a later task than `report` (a rejection) may count twice.
 - A plain object that was thrown is shown as `String(value)`, which calls its `toString` (E06).
