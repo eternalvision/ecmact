@@ -1128,3 +1128,11 @@ This reverses the part of D81 that lists DevTools for the component tree as not 
 - **PO4 said** that the hook's test files replace the flag module with `flagOn` through `vi.mock`. In a browser a factory that imports `flagOn` never settles, because `flagOn` and the signals module import each other (the circle of PO2); the library's Chromium run stood still on it, and happy-dom hid it.
 - **So** the factory is `() => ({ dev: true })`, and what `flagOn` hands out is checked in `tests/devtools/flagOn.test.ts`, which mocks nothing. The product code is as planned; the real modules load in the engines.
 - **PC-01 is fresh only in happy-dom:** an engine keeps the modules it evaluated. Set aside: a second chromium instance with the alias (the fallback of PO4), which stays open for the later hook stories if a factory is not enough for them.
+  ||||||| e8e8009
+
+## D240 (2026-12-24) The mark of the dev transform (#363)
+
+- **The call** (inside PO10): `globalThis.__ECMACT_DEVTOOLS__?.mark?.(value, name, file, line, column)`. `name` is `undefined` where the table of G07 gives none, also for the elements of `em`; `file` is from the root of the project, with `/`; `line` and `column` start at one, at the start of the call.
+- **Names follow the table of G07 only:** a declaration, `=`, a class field, a property with a plain key (a private name keeps its `#`). A default value and `??=` give no name.
+- **For US2.1:** the file is relative, and Vite's `/__open-in-editor` resolves it against the working directory, so the tools must add the root before they open it. `mark` must not throw, and the first mark of an object wins (a parameter named `signal` may mark a second time).
+- **For US1.3:** an element is marked when `em.X()` returns, before it is connected. PO10 keeps a mark only for an object already reported, so the agent or the hook has to allow for this.
