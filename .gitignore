@@ -1,6 +1,7 @@
 dist/
 .test-dist/
 .test-fixture/
+.dev-dist/
 node_modules/
 coverage/
 .vitest/

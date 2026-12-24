@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import ts from 'typescript';
 import type { KnownFailure } from '@tests/knownFailures';
 
 const repository = fileURLToPath(new URL('..', import.meta.url));
@@ -155,6 +156,68 @@ const closedLists = [
   }
   return `${found.length} of ${list.length}`;
 });
+
+/**
+ * No file of `src` calls the public factories outside the signals module (DO20, AC-62): the library's own signals are made
+ * by the second pair, taken from the flag, so a tool is not told about them. Only the two entry points may pass the public
+ * pair on; type imports are no calls.
+ */
+const factoryModules = /^(@em\/signals\/signals(\.[jt]s)?|@em(\/index(\.[jt]s)?)?|ecmact)$/;
+const factoryExits = ['index.ts', 'devtools/flag.ts'];
+
+/**
+ * Says what a node takes from the public factories.
+ *
+ * @param node - A node of a source file.
+ * @param file - The file, relative to `src`.
+ * @returns The names it takes, or `*` for the whole module.
+ */
+const takenFactories = (node: ts.Node, file: string): string[] => {
+  const call =
+    ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword
+      ? node.arguments[0]
+      : undefined;
+  const from =
+    ts.isImportDeclaration(node) || ts.isExportDeclaration(node) ? node.moduleSpecifier : call;
+  if (!from || !ts.isStringLiteralLike(from) || !factoryModules.test(from.text)) return [];
+  if (call) return ['*'];
+  let elements: ts.NodeArray<ts.ImportSpecifier | ts.ExportSpecifier>;
+  if (ts.isImportDeclaration(node)) {
+    const clause = node.importClause;
+    if (!clause?.namedBindings || clause.phaseModifier === ts.SyntaxKind.TypeKeyword) return [];
+    if (ts.isNamespaceImport(clause.namedBindings)) return ['*'];
+    elements = clause.namedBindings.elements;
+  } else {
+    const { exportClause, isTypeOnly } = node as ts.ExportDeclaration;
+    if (isTypeOnly || factoryExits.includes(file)) return [];
+    if (!exportClause || !ts.isNamedExports(exportClause)) return ['*'];
+    elements = exportClause.elements;
+  }
+  return elements
+    .filter((element) => !element.isTypeOnly)
+    .map((element) => (element.propertyName ?? element.name).text)
+    .filter((name) => name === 'signal' || name === 'computed');
+};
+
+for (const file of files(repository, 'src', '.ts')) {
+  if (file === 'signals/signals.ts') continue;
+  const source = readFileSync(join(repository, 'src', file), 'utf8');
+  /**
+   * Checks one node and its children.
+   *
+   * @param node - The node.
+   */
+  const visit = (node: ts.Node): void => {
+    const banned = takenFactories(node, file);
+    if (banned.length > 0) {
+      fail(
+        `src/${file} takes ${banned.join(', ')} from the public factories: use ownSignal or ownComputed of the flag`,
+      );
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(ts.createSourceFile(file, source, ts.ScriptTarget.Latest));
+}
 
 /** Every registry entry is used by exactly one test of its file, and every use has an entry (K03). */
 const registryFile = join(testsDir, 'knownFailures.ts');

@@ -1,4 +1,5 @@
-import { batch, computed, signal, type ReadonlySignal } from '@em/signals/signals';
+import { ownComputed, ownSignal } from '@em/devtools/flag';
+import { batch, type ReadonlySignal } from '@em/signals/signals';
 import { devtools, type DevtoolsOptions } from '@em/store/devtools';
 import { persist, type PersistApi, type PersistOptions } from '@em/store/persist';
 
@@ -147,7 +148,7 @@ export const createBase = <T>(creator: StateCreator<T>): StoreApi<T> => {
   let created = false;
   const listeners = new Set<Listener<T>>();
   const pending: (() => void)[] = [];
-  const mirror = signal<T>(undefined as T);
+  const mirror = ownSignal<T>(undefined as T);
 
   /**
    * Changes the state and tells the listeners.
@@ -229,7 +230,7 @@ export const createBase = <T>(creator: StateCreator<T>): StoreApi<T> => {
      * @returns The signal.
      */
     select: (selector, equalityFn = Object.is) =>
-      computed(() => selector(mirror.value), equalityFn),
+      ownComputed(() => selector(mirror.value), equalityFn),
     /**
      * Runs a callback once the state exists.
      *

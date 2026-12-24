@@ -1,5 +1,5 @@
 import { currentNode } from '@em/render/bindings';
-import { signal } from '@em/signals/signals';
+import { ownSignal } from '@em/devtools/flag';
 
 /**
  * A context: a value that an element offers to everything below it, without handing it down through props.
@@ -77,7 +77,7 @@ interface CreateContext {
 export const contextRequestEvent = 'ecmact:context-request';
 
 /** Changes whenever nodes are put into the document, so that lookups made too early run again. */
-const attached = signal(0);
+const attached = ownSignal(0);
 
 /**
  * Tells the reactive functions that looked for a context before their element was in the document to look again.

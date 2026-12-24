@@ -1,5 +1,5 @@
 import { slot } from '@em/render/slot';
-import { signal } from '@em/signals/signals';
+import { ownSignal } from '@em/devtools/flag';
 import type { Child, Getter } from '@em/types';
 
 /** A value without the ones that `show` treats as false. */
@@ -36,7 +36,7 @@ export const show = <T>(
   render: (value: () => Truthy<T>) => Child,
   fallback?: () => Child,
 ): DocumentFragment => {
-  const last = signal<Truthy<T>>(undefined as Truthy<T>);
+  const last = ownSignal<Truthy<T>>(undefined as Truthy<T>);
   /**
    * Reads the last truthy value.
    *

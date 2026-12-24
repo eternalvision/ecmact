@@ -33,6 +33,8 @@ When a file under `workers/` or `scripts/build-worker.mjs` changes, also `node s
 
 When a file under `packages/devtools` changes, also `npm run test:build --workspace packages/devtools` (CI runs it in `check`, with `size` of the workspace).
 
+When a file under `src` changes, also `npm run build:all && npm run test:hook` (the production files hold no hook of the dev tools); a story of the hook also runs `node scripts/check-hook.ts --base <merge base>`, which compares the production files and the size rows.
+
 When a file under `src/types` changes, also `npm run build && npm run test:consumer` (it needs the network and is outside the gate).
 
 ## Boundaries (never cross)

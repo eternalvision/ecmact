@@ -22,10 +22,12 @@
   ],
   "scripts": {
     "build": "vite build",
+    "build:dev": "vite build --mode hook",
+    "test:hook": "npm run build:dev && node scripts/check-hook.ts",
     "typecheck": "tsc && tsc -p tsconfig.node.json && npm run typecheck --workspaces --if-present",
     "test": "npm run test:structure && npm run test:dom && npm run test:browsers && npm run test --workspaces --if-present",
     "test:ci": "npm run test:structure && npm run test:dom && npm run test --workspaces --if-present",
-    "test:dom": "vitest run --project dom --coverage",
+    "test:dom": "vitest run --project dom --project dom-dev --coverage",
     "test:chromium": "node scripts/check-browsers.ts chromium && vitest run --project chromium --coverage --coverage.reportsDirectory=coverage/chromium --coverage.reportOnFailure && npm run test:chromium --workspace packages/playground && npm run test:chromium --workspace packages/devtools",
     "test:firefox": "node scripts/check-browsers.ts firefox && vitest run --project firefox && npm run test:firefox --workspace packages/playground && npm run test:firefox --workspace packages/devtools",
     "test:webkit": "node scripts/check-browsers.ts webkit && vitest run --project webkit && npm run test:webkit --workspace packages/playground && npm run test:webkit --workspace packages/devtools",
