@@ -195,6 +195,12 @@ describe('<launch-countdown>', () => {
     expect(root.querySelector('.count')?.classList.contains('longest')).toBe(true);
   });
 
+  it('keeps three digits of days in a smaller size (AC-06)', async () => {
+    const { root } = await mountWidget('launch-countdown', { to: '2027-09-15T12:00:00Z' });
+    expect(numbers(root)[0]).toBe('243');
+    expect(root.querySelector('.count')?.classList.contains('mid')).toBe(true);
+  });
+
   it('draws nothing while it is out of view or the tab is hidden, and catches up', async () => {
     const report = stubObserver();
     const { root } = await mountWidget('launch-countdown', { to: board });

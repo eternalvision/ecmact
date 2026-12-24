@@ -92,17 +92,21 @@ const radius = 'var(--w-radius, 20px)';
 const css = `
   .paper { position: relative; width: 100%; height: 100%; }
   .paper::before { content: ''; position: absolute; inset: 0; border-radius: ${radius}; box-shadow: var(--w-shadow, 0 34px 60px -24px #3a2a1a66, 0 10px 20px -10px #0000002e); pointer-events: none; }
-  .card { position: relative; gap: 0; padding: 52px 26px; border-radius: ${radius}; background: var(--w-bg, #0B0B0B); color: var(--w-fg, #FFFFFF); box-shadow: none; font-family: ${face}; line-height: normal; }
+  .card { container-type: inline-size; position: relative; gap: 0; padding: 52px 26px; border-radius: ${radius}; background: var(--w-bg, #0B0B0B); color: var(--w-fg, #FFFFFF); box-shadow: none; font-family: ${face}; line-height: normal; }
   @supports (mask: linear-gradient(#000, #000)) { .card { -webkit-mask: ${mask}; mask: ${mask}; } }
   .label, .foot { padding: 0; margin: 0; font-size: 20px; font-weight: 400; letter-spacing: 0.06em; line-height: 1; text-transform: none; opacity: 1; }
-  .label.clamp, .foot.clamp, .done.clamp { padding-top: 0.15em; margin-top: -0.15em; }
+  .label.clamp, .done.clamp { padding-top: 0.15em; margin-top: -0.15em; }
+  .body > div:has(.done) + .foot.clamp { margin-top: 0; }
+  .foot.clamp { padding-top: 2px; margin-top: -2px; }
   .body { display: contents; }
   .count { display: grid; grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr) auto minmax(min-content, 1fr); align-items: start; text-align: center; font-family: var(--w-display, ${face}); }
   .number, .colon { font-size: 56px; line-height: 0.9; }
   .number { padding: 0 2px; }
   .colon { color: var(--w-accent, #FF4D2E); }
+  .count.mid .number, .count.mid .colon { font-size: 44px; }
   .count.long .number, .count.long .colon { font-size: 40px; }
   .count.longest .number, .count.longest .colon { font-size: 26px; }
+  @container (max-width: 200px) { .number, .colon { font-size: 46px; } .count.mid .number, .count.mid .colon { font-size: 38px; } .count.long .number, .count.long .colon { font-size: 32px; } .count.longest .number, .count.longest .colon { font-size: 26px; } }
   .unit { contain: inline-size; margin-top: 8px; line-height: 1.2; font-family: ${face}; font-size: 16px; letter-spacing: 0.1em; color: color-mix(in srgb, var(--w-fg, #FFFFFF) 83%, var(--w-bg, #0B0B0B)); overflow-wrap: anywhere; }
   .done { font-family: var(--w-display, ${face}); font-size: 56px; line-height: 0.9; text-align: center; }
 `;
@@ -213,7 +217,9 @@ export const defineLaunchCountdown = () =>
       });
       const size = computed(() => {
         const digits = shown.value.days.length;
-        return digits > 4 ? 'count longest' : digits > 3 ? 'count long' : 'count';
+        if (digits > 4) return 'count longest';
+        if (digits > 3) return 'count long';
+        return digits > 2 ? 'count mid' : 'count';
       });
       const foot = computed(() =>
         passed.value ? shown.value.date : `${props.label} · ${shown.value.date}`,

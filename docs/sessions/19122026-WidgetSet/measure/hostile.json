@@ -1,10 +1,10 @@
 {
   "script": "hostile",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "a821f51",
-  "at": "2026-12-23T18:37:41.051Z",
+  "commit": "c28d476",
+  "at": "2026-12-24T15:52:29.615Z",
   "status": "measured",
-  "story": "US1.1, US1.2, US2.1, US2.2",
+  "story": "US1.1, US1.2, US2.1, US2.2, US2.6",
   "args": {},
   "tags": [
     "shell-probe (the shell of a card with a placeholder body)",
@@ -564,6 +564,97 @@
             "wanted": [29, 56, 110]
           }
         ]
+      },
+      "fit": {
+        "240": [
+          {
+            "days": "524",
+            "touching": 0,
+            "out": 0
+          },
+          {
+            "days": "6582",
+            "touching": 0,
+            "out": 0
+          },
+          {
+            "days": "2912084",
+            "touching": 0,
+            "out": 0
+          }
+        ],
+        "260": [
+          {
+            "days": "524",
+            "touching": 0,
+            "out": 0
+          },
+          {
+            "days": "6582",
+            "touching": 0,
+            "out": 0
+          },
+          {
+            "days": "2912084",
+            "touching": 0,
+            "out": 0
+          }
+        ],
+        "360": [
+          {
+            "days": "524",
+            "touching": 0,
+            "out": 0
+          },
+          {
+            "days": "6582",
+            "touching": 0,
+            "out": 0
+          },
+          {
+            "days": "2912084",
+            "touching": 0,
+            "out": 0
+          }
+        ]
+      },
+      "fitCart": {
+        "240": [
+          {
+            "qty": "999",
+            "before": 4.3,
+            "after": 4.3
+          },
+          {
+            "qty": "9999",
+            "before": 3.7,
+            "after": 3.7
+          }
+        ],
+        "260": [
+          {
+            "qty": "999",
+            "before": 5.2,
+            "after": 5.2
+          },
+          {
+            "qty": "9999",
+            "before": 4.5,
+            "after": 4.5
+          }
+        ],
+        "360": [
+          {
+            "qty": "999",
+            "before": 48,
+            "after": 48
+          },
+          {
+            "qty": "9999",
+            "before": 48,
+            "after": 48
+          }
+        ]
       }
     },
     "firefox": {
@@ -1105,6 +1196,97 @@
             "wanted": [29, 56, 110]
           }
         ]
+      },
+      "fit": {
+        "240": [
+          {
+            "days": "524",
+            "touching": 0,
+            "out": 0
+          },
+          {
+            "days": "6582",
+            "touching": 0,
+            "out": 0
+          },
+          {
+            "days": "2912084",
+            "touching": 0,
+            "out": 0
+          }
+        ],
+        "260": [
+          {
+            "days": "524",
+            "touching": 0,
+            "out": 0
+          },
+          {
+            "days": "6582",
+            "touching": 0,
+            "out": 0
+          },
+          {
+            "days": "2912084",
+            "touching": 0,
+            "out": 0
+          }
+        ],
+        "360": [
+          {
+            "days": "524",
+            "touching": 0,
+            "out": 0
+          },
+          {
+            "days": "6582",
+            "touching": 0,
+            "out": 0
+          },
+          {
+            "days": "2912084",
+            "touching": 0,
+            "out": 0
+          }
+        ]
+      },
+      "fitCart": {
+        "240": [
+          {
+            "qty": "999",
+            "before": 4.3,
+            "after": 4.3
+          },
+          {
+            "qty": "9999",
+            "before": 3.7,
+            "after": 3.7
+          }
+        ],
+        "260": [
+          {
+            "qty": "999",
+            "before": 5.2,
+            "after": 5.2
+          },
+          {
+            "qty": "9999",
+            "before": 4.5,
+            "after": 4.5
+          }
+        ],
+        "360": [
+          {
+            "qty": "999",
+            "before": 47.9,
+            "after": 47.9
+          },
+          {
+            "qty": "9999",
+            "before": 48,
+            "after": 48
+          }
+        ]
       }
     },
     "webkit": {
@@ -1644,6 +1826,97 @@
             "at": [16, 339],
             "seen": [29, 56, 111],
             "wanted": [29, 56, 110]
+          }
+        ]
+      },
+      "fit": {
+        "240": [
+          {
+            "days": "524",
+            "touching": 0,
+            "out": 0
+          },
+          {
+            "days": "6582",
+            "touching": 0,
+            "out": 0
+          },
+          {
+            "days": "2912084",
+            "touching": 0,
+            "out": 0
+          }
+        ],
+        "260": [
+          {
+            "days": "524",
+            "touching": 0,
+            "out": 0
+          },
+          {
+            "days": "6582",
+            "touching": 0,
+            "out": 0
+          },
+          {
+            "days": "2912084",
+            "touching": 0,
+            "out": 0
+          }
+        ],
+        "360": [
+          {
+            "days": "524",
+            "touching": 0,
+            "out": 0
+          },
+          {
+            "days": "6582",
+            "touching": 0,
+            "out": 0
+          },
+          {
+            "days": "2912084",
+            "touching": 0,
+            "out": 0
+          }
+        ]
+      },
+      "fitCart": {
+        "240": [
+          {
+            "qty": "999",
+            "before": 4.3,
+            "after": 4.3
+          },
+          {
+            "qty": "9999",
+            "before": 3.7,
+            "after": 3.7
+          }
+        ],
+        "260": [
+          {
+            "qty": "999",
+            "before": 5.2,
+            "after": 5.2
+          },
+          {
+            "qty": "9999",
+            "before": 4.5,
+            "after": 4.5
+          }
+        ],
+        "360": [
+          {
+            "qty": "999",
+            "before": 48,
+            "after": 48
+          },
+          {
+            "qty": "9999",
+            "before": 48,
+            "after": 48
           }
         ]
       }

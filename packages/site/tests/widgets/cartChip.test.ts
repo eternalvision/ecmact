@@ -196,3 +196,18 @@ describe('<cart-chip>', () => {
     );
   });
 });
+
+describe('the code of <cart-chip> (PL9)', () => {
+  it('holds one pair of marks around its render function, and that function reads alone', async () => {
+    const source = (await import('@site/widgets/cartChip?raw')).default as string;
+    expect(source.match(/\/\/ deck:code/g)).toHaveLength(1);
+    expect(source.match(/\/\/ deck:end/g)).toHaveLength(1);
+    const cut = source.slice(
+      source.indexOf('// deck:code') + '// deck:code'.length,
+      source.indexOf('// deck:end'),
+    );
+    expect(cut).toContain('({ props, emit }) =>');
+    expect(cut).not.toContain('defineWidget');
+    expect(cut.split('\n').length).toBeLessThan(80);
+  });
+});

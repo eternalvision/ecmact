@@ -1,6 +1,14 @@
-import { computed, defineWidget, effect, signal, tags, untracked } from 'ecmact';
+import {
+  computed,
+  defineWidget,
+  effect,
+  signal,
+  tags,
+  untracked,
+  type ReadonlySignal,
+} from 'ecmact';
 import { card, cardCss } from '@site/widgets/card';
-import { controlsCss, stepper } from '@site/widgets/controls';
+import { clamp, controlsCss, stepper } from '@site/widgets/controls';
 import { fontFamily, useFonts, widgetCss } from '@site/widgets/kit';
 import { say, wordAttributes } from '@site/widgets/words';
 
@@ -28,6 +36,15 @@ export const readWhole = (value: string) =>
   /^\d{1,4}$/.test(value.trim()) ? Number(value) : undefined;
 
 const face = `var(--w-font, '${fontFamily('inter-tight')}', 'Inter Tight', ui-sans-serif, system-ui, sans-serif)`;
+
+/**
+ * Makes the bar of the way to free shipping, which the words under it say.
+ *
+ * @param width - The part of the way that is done.
+ * @returns The bar.
+ */
+const bar = (width: ReadonlySignal<string>) =>
+  div({ class: 'bar', 'aria-hidden': 'true' }, div({ class: 'fill', style: { width } }));
 
 const css = `
   .card { gap: 0; padding: 54px 26px 26px; border-radius: var(--w-radius, 130px 130px 34px 34px); background: var(--w-bg, #E9513A); color: var(--w-fg, #2A0B05); box-shadow: var(--w-shadow, 0 34px 60px -24px #3a2a1a66, 0 10px 20px -10px #0000002e); font-family: ${face}; line-height: normal; }
@@ -70,20 +87,13 @@ export const defineCartChip = () =>
       useFonts(['inter-tight']);
       const min = computed(() => readWhole(props.min) ?? usual.min);
       const max = computed(() => Math.max(min.value, readWhole(props.max) ?? usual.max));
-      /**
-       * Keeps a quantity between the limits.
-       *
-       * @param value - The quantity.
-       * @returns The quantity, or the limit it passed.
-       */
-      const limit = (value: number) => Math.min(max.peek(), Math.max(min.peek(), value));
-      const qty = signal(limit(usual.qty));
+      const qty = signal(clamp(usual.qty, min.peek(), max.peek()));
       let settled = qty.peek();
       // the quantity last asked for, by the page or the visitor: a wider limit brings it back.
       let wanted = usual.qty;
       /** Takes the wanted quantity into the limits, which sends no `change`. */
       const settle = () => {
-        settled = limit(wanted);
+        settled = clamp(wanted, min.peek(), max.peek());
         qty.value = settled;
       };
       effect(() => {
@@ -119,13 +129,14 @@ export const defineCartChip = () =>
         const digits = String(qty.value).length;
         return digits > 3 ? 'longest' : digits > 2 ? 'long' : '';
       });
+      // the names and the limits are read in place, so a change of the page rebuilds nothing and keeps the focus.
       const counter = stepper({
-        name: () => props.topLabel,
-        lessName: () => props.lessName,
-        moreName: () => props.moreName,
+        name: computed(() => props.topLabel),
+        lessName: computed(() => props.lessName),
+        moreName: computed(() => props.moreName),
         value: qty,
-        min: () => min.value,
-        max: () => max.value,
+        min,
+        max,
       });
       effect(() => {
         counter.className = `c-step ${size.value}`;
@@ -138,17 +149,7 @@ export const defineCartChip = () =>
             freeAt.value === 0
               ? null
               : [
-                  div(
-                    { class: 'bar', 'aria-hidden': 'true' },
-                    div({
-                      class: 'fill',
-                      style: {
-                        width: computed(
-                          () => `${Math.min(100, (qty.value / freeAt.value) * 100)}%`,
-                        ),
-                      },
-                    }),
-                  ),
+                  bar(computed(() => `${Math.min(100, (qty.value / freeAt.value) * 100)}%`)),
                   p({ class: 'note clamp', title: note }, note),
                 ],
           ),
