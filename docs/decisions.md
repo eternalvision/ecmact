@@ -1155,3 +1155,11 @@ Decided by the session; the owner may reverse each.
 - **Long words of the page.** The copy button and the word under the number end in an ellipsis and repeat the whole text in `title`.
 - **The disabled `+` of `recipe-scale`** (a state the board does not draw) is an outline like `−`, not a light dashed line inside the dark fill.
 - **The check mark** of the two cards names `Lucida Grande` after their face, the font that draws the `✓` of the board on a Mac.
+
+## D243 (2026-12-24) The page agent (#370)
+
+- **A mark of an element is kept before the library reports it** (PO10 said: only for an object a copy told of). `em.X()` marks its element before it is connected (D240). The marks are weak, so an element that is never reported costs nothing.
+- **The interface meets the agent at `__ECMACT_DEVTOOLS__.ecmactOverlay`**, a member of the tool's own (7.1), not one of the hook's contract.
+- **The masking of P12 is in the agent already** (`shared/mask.ts`): no message holds a secret of an address, also of one inside another address.
+- **The tag of the agent carries the root of the project** (`data-root`), which `editorFile` adds to the file of a mark before `/__open-in-editor` (D240).
+- **The stack of an entry holds frame lines only**, at most 50 and 2 000 characters together.
