@@ -454,7 +454,7 @@ export const scrub = ({ range, follow, hold }: ScrubOptions) => {
     drag = undefined;
   };
   return {
-    tabindex: '-1',
+    tabindex: -1,
     /**
      * Takes the pointer that pressed the surface, and gives the range the focus.
      *
