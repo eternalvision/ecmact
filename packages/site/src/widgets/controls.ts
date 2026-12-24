@@ -231,17 +231,17 @@ export const tabs = ({ name, tabs: items, index }: TabsOptions) => {
 /** What the stepper needs. */
 export interface StepperOptions {
   /** The accessible name of the group, such as the thing that is counted. */
-  name: string;
+  name: string | (() => string);
   /** The name of the button that lowers the value. */
-  lessName: string;
+  lessName: string | (() => string);
   /** The name of the button that raises the value. */
-  moreName: string;
+  moreName: string | (() => string);
   /** The value. */
   value: Signal<number>;
-  /** The lowest value. */
-  min: number;
-  /** The highest value. */
-  max: number;
+  /** The lowest value; a getter when it can change. */
+  min: number | (() => number);
+  /** The highest value; a getter when it can change. */
+  max: number | (() => number);
   /** The size of a step; 1 when absent. */
   step?: number;
   /** Writes the value as the text that is shown and announced; the number itself when absent. */
@@ -250,7 +250,8 @@ export interface StepperOptions {
 
 /**
  * Stepper: two named buttons around an `output` that is announced when the value changes. At a limit the button says
- * it is unavailable (`aria-disabled`) and does nothing, and stays where the focus is (C04).
+ * it is unavailable (`aria-disabled`) and does nothing, and stays where the focus is (C04). A name or a limit that is
+ * given as a getter changes in place, so that the focus is not lost.
  *
  * @param options - The names, the value, its limits and the way it is written.
  * @returns The group.
@@ -266,13 +267,25 @@ export const stepper = ({
   format = String,
 }: StepperOptions) => {
   /**
+   * Reads the lowest value of this moment.
+   *
+   * @returns The limit.
+   */
+  const low = () => (typeof min === 'function' ? min() : min);
+  /**
+   * Reads the highest value of this moment.
+   *
+   * @returns The limit.
+   */
+  const high = () => (typeof max === 'function' ? max() : max);
+  /**
    * Makes the handler of one of the two buttons.
    *
    * @param direction - -1 to lower the value, 1 to raise it.
    * @returns The handler.
    */
   const move = (direction: number) => () => {
-    value.value = clamp(value.value + direction * step, min, max);
+    value.value = clamp(value.value + direction * step, low(), high());
   };
   return div(
     { class: 'c-step', role: 'group', 'aria-label': name },
@@ -280,7 +293,7 @@ export const stepper = ({
       {
         type: 'button',
         'aria-label': lessName,
-        'aria-disabled': computed(() => String(value.value <= min)),
+        'aria-disabled': computed(() => String(value.value <= low())),
         onclick: move(-1),
       },
       '−',
@@ -293,7 +306,7 @@ export const stepper = ({
       {
         type: 'button',
         'aria-label': moreName,
-        'aria-disabled': computed(() => String(value.value >= max)),
+        'aria-disabled': computed(() => String(value.value >= high())),
         onclick: move(1),
       },
       '+',

@@ -95,13 +95,15 @@ const css = `
   .card { position: relative; gap: 0; padding: 52px 26px; border-radius: ${radius}; background: var(--w-bg, #0B0B0B); color: var(--w-fg, #FFFFFF); box-shadow: none; font-family: ${face}; line-height: normal; }
   @supports (mask: linear-gradient(#000, #000)) { .card { -webkit-mask: ${mask}; mask: ${mask}; } }
   .label, .foot { padding: 0; margin: 0; font-size: 20px; font-weight: 400; letter-spacing: 0.06em; line-height: 1; text-transform: none; opacity: 1; }
+  .label.clamp, .foot.clamp, .done.clamp { padding-top: 0.15em; margin-top: -0.15em; }
   .body { display: contents; }
-  .count { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; text-align: center; font-family: var(--w-display, ${face}); }
+  .count { display: grid; grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr) auto minmax(min-content, 1fr); align-items: start; text-align: center; font-family: var(--w-display, ${face}); }
   .number, .colon { font-size: 56px; line-height: 0.9; }
+  .number { padding: 0 2px; }
   .colon { color: var(--w-accent, #FF4D2E); }
   .count.long .number, .count.long .colon { font-size: 40px; }
   .count.longest .number, .count.longest .colon { font-size: 26px; }
-  .unit { margin-top: 8px; line-height: 1.2; font-family: ${face}; font-size: 16px; letter-spacing: 0.1em; color: color-mix(in srgb, var(--w-fg, #FFFFFF) 83%, var(--w-bg, #0B0B0B)); overflow-wrap: anywhere; }
+  .unit { contain: inline-size; margin-top: 8px; line-height: 1.2; font-family: ${face}; font-size: 16px; letter-spacing: 0.1em; color: color-mix(in srgb, var(--w-fg, #FFFFFF) 83%, var(--w-bg, #0B0B0B)); overflow-wrap: anywhere; }
   .done { font-family: var(--w-display, ${face}); font-size: 56px; line-height: 0.9; text-align: center; }
 `;
 

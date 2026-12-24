@@ -244,3 +244,29 @@ describe('<launch-countdown>', () => {
     expect(root.querySelector('.paper > .card')).not.toBeNull();
   });
 });
+
+describe('removal', () => {
+  it('stops the timers, the observer and the listener when it is removed (S07)', async () => {
+    const disconnect = vi.fn();
+    let report: (entries: { isIntersecting: boolean }[]) => void = () => {};
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(callback: typeof report) {
+          report = callback;
+        }
+        observe() {}
+        disconnect = disconnect;
+      },
+    );
+    const { element } = await mountWidget('launch-countdown', { to: board });
+    report([{ isIntersecting: true }]);
+    expect(vi.getTimerCount()).toBe(2);
+    const remove = vi.spyOn(document, 'removeEventListener');
+    element.remove();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(disconnect).toHaveBeenCalled();
+    expect(vi.getTimerCount()).toBe(0);
+    expect(remove).toHaveBeenCalledWith('visibilitychange', expect.any(Function));
+  });
+});

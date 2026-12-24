@@ -48,15 +48,16 @@ const css = `
   .label { padding: 0; font-size: 15px; font-weight: 400; letter-spacing: normal; line-height: normal; text-transform: none; opacity: 1; }
   .body { display: contents; }
   .said { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  .said:has(.mid, .long, .longest) { padding-top: 6px; }
   .mark { flex: none; height: 34px; font-family: var(--w-display, ${face}); font-size: 72px; line-height: 0.6; }
   .quote { margin: 0; font-family: var(--w-display, ${face}); font-size: 24px; line-height: 1.2; }
   .quote.clamp { flex: 0 1 auto; min-height: 0; -webkit-line-clamp: 6; line-clamp: 6; }
   .quote.mid { font-size: 18px; }
-  .quote.mid.clamp { -webkit-line-clamp: 8; line-clamp: 8; }
+  .quote.mid.clamp { -webkit-line-clamp: 7; line-clamp: 7; }
   .quote.long { font-size: 15px; line-height: 1.25; }
-  .quote.long.clamp { -webkit-line-clamp: 9; line-clamp: 9; }
+  .quote.long.clamp { -webkit-line-clamp: 8; line-clamp: 8; }
   .quote.longest { font-size: 12px; line-height: 1.2; }
-  .quote.longest.clamp { -webkit-line-clamp: 12; line-clamp: 12; }
+  .quote.longest.clamp { -webkit-line-clamp: 11; line-clamp: 11; }
   .sign { flex: none; padding-top: 14px; border-top: 2px dashed color-mix(in srgb, var(--w-fg, #2E2A24) 40%, transparent); }
   .who { margin: 0; font-size: 15px; line-height: normal; }
   .stars { display: block; margin-top: 4px; font-size: 14px; letter-spacing: 0.2em; line-height: normal; }

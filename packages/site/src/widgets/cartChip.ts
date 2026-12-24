@@ -40,8 +40,8 @@ const css = `
   .c-step button[aria-disabled='true'] { opacity: 0.5; }
   .c-step button:last-of-type[aria-disabled='true'] { border: 2px dashed var(--w-on-accent, #FFFFFF); opacity: 1; }
   .c-step output { flex: 1 1 0; min-width: 0; color: var(--w-accent, #FFFFFF); font-family: var(--w-display, ${face}); font-size: min(96px, calc((100cqi - 96px) * 0.86)); font-weight: 800; line-height: 0.9; letter-spacing: -0.06em; white-space: nowrap; }
-  .c-step.long output { font-size: min(64px, calc((100cqi - 96px) * 0.56)); }
-  .c-step.longest output { font-size: min(48px, calc((100cqi - 96px) * 0.42)); }
+  .c-step.long output { font-size: min(64px, calc((100cqi - 96px) * 0.5)); }
+  .c-step.longest output { font-size: min(48px, calc((100cqi - 96px) * 0.38)); }
   .ship { flex: none; }
   .bar { height: 8px; border-radius: 9px; background: color-mix(in srgb, var(--w-fg, #2A0B05) 20%, transparent); overflow: hidden; }
   .fill { height: 8px; border-radius: 9px; background: var(--w-accent, #FFFFFF); }
@@ -79,33 +79,35 @@ export const defineCartChip = () =>
       const limit = (value: number) => Math.min(max.peek(), Math.max(min.peek(), value));
       const qty = signal(limit(usual.qty));
       let settled = qty.peek();
-      /**
-       * Takes a quantity that the page gave, which sends no `change`.
-       *
-       * @param value - The quantity.
-       */
-      const settle = (value: number) => {
-        settled = limit(value);
+      // the quantity last asked for, by the page or the visitor: a wider limit brings it back.
+      let wanted = usual.qty;
+      /** Takes the wanted quantity into the limits, which sends no `change`. */
+      const settle = () => {
+        settled = limit(wanted);
         qty.value = settled;
       };
       effect(() => {
         const given = readWhole(props.qty);
         untracked(() => {
-          if (given !== undefined) settle(given);
+          if (given === undefined) return;
+          wanted = given;
+          settle();
         });
       });
       effect(() => {
         void min.value;
         void max.value;
         untracked(() => {
-          settle(qty.peek());
+          settle();
         });
       });
       effect(() => {
         const now = qty.value;
         untracked(() => {
-          if (now !== settled) emit('change', { qty: now });
+          if (now === settled) return;
           settled = now;
+          wanted = now;
+          emit('change', { qty: now });
         });
       });
       const freeAt = computed(() => readWhole(props.freeAt) ?? 0);
@@ -117,25 +119,17 @@ export const defineCartChip = () =>
         const digits = String(qty.value).length;
         return digits > 3 ? 'longest' : digits > 2 ? 'long' : '';
       });
-      /**
-       * Makes the stepper with the names and the limits of this moment.
-       *
-       * @returns The group, which keeps the class of the size of its number.
-       */
-      const counter = () => {
-        const group = stepper({
-          name: props.topLabel,
-          lessName: props.lessName,
-          moreName: props.moreName,
-          value: qty,
-          min: min.value,
-          max: max.value,
-        });
-        effect(() => {
-          group.className = `c-step ${size.value}`;
-        });
-        return group;
-      };
+      const counter = stepper({
+        name: () => props.topLabel,
+        lessName: () => props.lessName,
+        moreName: () => props.moreName,
+        value: qty,
+        min: () => min.value,
+        max: () => max.value,
+      });
+      effect(() => {
+        counter.className = `c-step ${size.value}`;
+      });
       return card(
         () => props.topLabel,
         [

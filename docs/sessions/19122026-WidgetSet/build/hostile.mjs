@@ -260,6 +260,28 @@ try {
       html: setPage(`body{background:rgb(${under.join(',')})!important}`),
     },
   ]);
+  // days of three, four and seven digits at the narrow card: no number leaves its column or meets a colon (AC-06).
+  const fitDates = ['2028-06-01', '2045-01-01', '9999-12-31'];
+  const fitPage = (width) =>
+    sessionPage(
+      fitDates.map((to) => ({ tag: 'launch-countdown', attributes: { to } })),
+      { width: 0, script: `${base}/embed/hostile-set.js` },
+    )
+      .replace('width:0px', `width:${width}px`)
+      // the quantity of three and four digits stands between its two buttons and touches neither.
+      .replace(
+        '<script src',
+        '<cart-chip qty="999" max="999" style="width:' +
+          width +
+          'px"></cart-chip><cart-chip qty="9999" max="9999" style="width:' +
+          width +
+          'px"></cart-chip><script src',
+      );
+  const fitWidths = [240, 260, 360];
+  const fitServer = await serveBuilt(
+    setBuild,
+    fitWidths.map((w) => ({ path: `/fit-${w}.html`, html: fitPage(w) })),
+  );
   // a point inside a cut-out of a card, from its top left corner, and the colour of the card there.
   const cutOuts = {
     'testimonial-card': [
@@ -325,10 +347,60 @@ try {
           return { at: [x, y], seen, wanted };
         });
       }
+      record.fit = {};
+      for (const width of fitWidths) {
+        await tab.goto(`${fitServer.origin}${base}/fit-${width}.html`);
+        await tab.evaluate(() => document.fonts.ready);
+        record.fit[width] = await tab.evaluate(() =>
+          [...document.querySelectorAll('launch-countdown')].map((host) => {
+            const parts = [...host.shadowRoot.querySelectorAll('.number, .colon')].map((el) => {
+              const range = document.createRange();
+              range.selectNodeContents(el);
+              return { text: el.textContent, ink: range.getBoundingClientRect() };
+            });
+            const card = host.getBoundingClientRect();
+            const touching = parts.filter(
+              (part, i) => i > 0 && part.ink.left < parts[i - 1].ink.right - 0.5,
+            ).length;
+            const out = parts.filter(
+              (part) => part.ink.left < card.left || part.ink.right > card.right,
+            ).length;
+            return { days: parts[0].text, touching, out };
+          }),
+        );
+        record.fitCart ??= {};
+        record.fitCart[width] = await tab.evaluate(() =>
+          [...document.querySelectorAll('cart-chip')].map((host) => {
+            const root = host.shadowRoot;
+            const [less, more] = [...root.querySelectorAll('button')].map((b) =>
+              b.getBoundingClientRect(),
+            );
+            const range = document.createRange();
+            range.selectNodeContents(root.querySelector('output'));
+            const ink = range.getBoundingClientRect();
+            return {
+              qty: root.querySelector('output').textContent,
+              before: Math.round((ink.left - less.right) * 10) / 10,
+              after: Math.round((more.left - ink.right) * 10) / 10,
+            };
+          }),
+        );
+        for (const { qty, before, after } of record.fitCart[width])
+          if (before < 2 || after < 2)
+            record.problems.push(
+              `cart-chip: ${qty} at ${width}: ${before} and ${after} px of room`,
+            );
+        for (const { days, touching, out } of record.fit[width])
+          if (touching || out)
+            record.problems.push(
+              `launch-countdown: ${days} days at ${width}: ${touching} touching, ${out} outside`,
+            );
+      }
       await context.close();
       await browser.close();
     }
   } finally {
+    fitServer.close();
     setServer.close();
   }
   const problems = Object.entries(engines).flatMap(([e, r]) =>
@@ -337,7 +409,7 @@ try {
   const record = {
     ...(await stamp('hostile')),
     status: 'measured',
-    story: 'US1.1, US1.2, US2.1, US2.2',
+    story: 'US1.1, US1.2, US2.1, US2.2, US2.6',
     args: options,
     tags: [
       'shell-probe (the shell of a card with a placeholder body)',

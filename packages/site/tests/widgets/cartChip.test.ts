@@ -126,6 +126,28 @@ describe('<cart-chip>', () => {
     expect(seen).toEqual([]);
   });
 
+  it('keeps the buttons and the focus when the page changes a limit or a name (no rebuild)', async () => {
+    const { element, root } = await mountWidget('cart-chip');
+    const more = buttons(root)[1] as HTMLButtonElement;
+    more.focus();
+    element.setAttribute('max', '3');
+    element.setAttribute('more-name', 'Add');
+    expect(buttons(root)[1]).toBe(more);
+    expect(root.activeElement).toBe(more);
+    expect(more.getAttribute('aria-label')).toBe('Add');
+    more.click();
+    expect(more.getAttribute('aria-disabled')).toBe('true');
+    element.setAttribute('max', '9');
+    expect(more.getAttribute('aria-disabled')).toBe('false');
+  });
+
+  it('brings the quantity of the page back when a wider limit comes after it', async () => {
+    const { element, root } = await mountWidget('cart-chip');
+    element.setAttribute('qty', '150');
+    element.setAttribute('max', '200');
+    expect(shown(root)).toBe('150');
+  });
+
   it('draws no bar when `free-at` is 0 or not a number', async () => {
     for (const freeAt of ['0', 'soon', '']) {
       const { root } = await mountWidget('cart-chip', { 'free-at': freeAt });
