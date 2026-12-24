@@ -25,7 +25,7 @@ Tests first: 16 tests failed on the empty `readFrame` before the code. The limit
 - The look-up by file answers only when exactly one served module matches.
 - A `?` or `#` in a resolved path is refused: Vite's check would cut the path there.
 - A map or a plugin that makes the reader throw gives a 404, not a 500.
-- `base` was encoded twice in `plugin.ts` (US0.1) and in the first version of `frame.ts`: under a `base` with a space or a non-ASCII letter no host service answered. Fixed, with a case in `plugin.test.ts`.
+- `base` was encoded twice in `plugin.ts` (US0.1) and in the first version of `frame.ts`. US0.3, merged first, fixed `plugin.ts` the same way; `frame.test.ts` asks a marked file over HTTP under a plain `base`, one with a space and a Cyrillic one, with the foreign `Host` and `Origin` under each.
 
 ## Known limits
 

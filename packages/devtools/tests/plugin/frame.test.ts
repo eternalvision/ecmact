@@ -28,6 +28,16 @@ const typed = [
   '',
 ].join('\n');
 
+// a mark on the thrown line moves its column, so both maps have to lead back
+const thrownAfterMark = "export const a = signal(0); if (a === 0) throw new Error('boom');";
+const marked = [
+  "import { signal } from 'ecmact';",
+  'type Removed = number;',
+  '',
+  thrownAfterMark,
+  '',
+].join('\n');
+
 let base: string;
 let root: string;
 let server: ViteDevServer;
@@ -99,6 +109,9 @@ beforeAll(async () => {
   await write('app/package.json', '{ "name": "app", "type": "module" }');
   await write('app/index.html', '<script type="module">throw new Error(1);</script>');
   await write('app/src/typed.ts', typed);
+  await write('app/node_modules/ecmact/package.json', '{ "name": "ecmact", "type": "module" }');
+  await write('app/node_modules/ecmact/index.js', 'export const signal = (value) => value;');
+  await write('app/src/marked.ts', marked);
   await write('app/src/main.ts', "import { fail } from 'linked';\nexport const main = fail;\n");
   await write('app/src/blocked.ts', typed);
   await write('app/src/unserved.ts', typed);
@@ -429,47 +442,68 @@ describe('what is mapped', () => {
 describe('over HTTP', () => {
   const ask = (
     port: number,
+    path: string,
     headers: Record<string, string>,
-    address = '/src/typed.ts',
-  ): Promise<{ status?: number; allow?: string }> => {
-    const path = `/__ecmact-devtools/frame${query(`${origin}${address}`).search}`;
-    return new Promise((resolve) => {
+  ): Promise<{ status?: number; allow?: string; body: string }> =>
+    new Promise((resolve) => {
       request({ host: '127.0.0.1', port, path, headers }, (response) => {
-        response.resume();
-        resolve({
-          status: response.statusCode,
-          allow: response.headers['access-control-allow-origin'],
+        let body = '';
+        response.on('data', (chunk: Buffer) => (body += chunk.toString()));
+        response.on('end', () => {
+          resolve({
+            status: response.statusCode,
+            allow: response.headers['access-control-allow-origin'],
+            body,
+          });
         });
       });
     });
-  };
 
-  it('answers no foreign host and lets no foreign origin read the answer', async () => {
-    vi.stubEnv('VITEST', undefined);
-    const http = await createServer(
-      config({
-        plugins: [createPlugin(root)],
-        server: { host: '127.0.0.1', port: 0, ws: false },
-      }),
-    );
-    vi.unstubAllEnvs();
-    try {
-      await http.listen();
-      const address = http.httpServer?.address();
-      if (!address || typeof address === 'string') throw new Error('no address');
-      await served('/src/typed.ts', http);
-      const local = `127.0.0.1:${address.port}`;
-      await expect(ask(address.port, { Host: local })).resolves.toMatchObject({ status: 200 });
-      await expect(ask(address.port, { Host: 'evil.example' })).resolves.toMatchObject({
-        status: 403,
-      });
-      await expect(ask(address.port, { Host: local }, '/@fs/etc/passwd')).resolves.toMatchObject({
-        status: 404,
-      });
-      const foreign = await ask(address.port, { Host: local, Origin: 'http://evil.example' });
-      expect(foreign.allow).toBeUndefined();
-    } finally {
-      await http.close();
-    }
-  });
+  // Vite holds `base` encoded, and the browser writes it so in the request and in the stack
+  it.each(['/', '/my app/', '/\u043c\u043e\u0439/'])(
+    'maps a marked file under %s, for no foreign host and no foreign origin',
+    async (appBase) => {
+      vi.stubEnv('VITEST', undefined);
+      const http = await createServer(
+        config({
+          base: appBase,
+          plugins: [createPlugin(root)],
+          server: { host: '127.0.0.1', port: 0, ws: false },
+        }),
+      );
+      vi.unstubAllEnvs();
+      try {
+        await http.listen();
+        const address = http.httpServer?.address();
+        if (!address || typeof address === 'string') throw new Error('no address');
+        const { port } = address;
+        const code = await served('/src/marked.ts', http);
+        expect(code).toContain('__ECMACT_DEVTOOLS__');
+        const { line, column } = place(code);
+        const prefix = encodeURI(appBase);
+        const path = (frameAddress: string): string =>
+          `${prefix}__ecmact-devtools/frame${query(`${origin}${frameAddress}`, line, column).search}`;
+        const local = { Host: `127.0.0.1:${port}` };
+        const good = path(`${prefix}src/marked.ts`);
+
+        const answered = await ask(port, good, local);
+        expect(answered.status).toBe(200);
+        expect(JSON.parse(answered.body)).toMatchObject({
+          path: 'src/marked.ts',
+          line: 4,
+          column: thrownAfterMark.indexOf('new Error') + 1,
+        });
+        await expect(ask(port, good, { Host: 'evil.example' })).resolves.toMatchObject({
+          status: 403,
+        });
+        const foreign = await ask(port, good, { ...local, Origin: 'http://evil.example' });
+        expect(foreign.allow).toBeUndefined();
+        await expect(ask(port, path(`${prefix}@fs/etc/passwd`), local)).resolves.toMatchObject({
+          status: 404,
+        });
+      } finally {
+        await http.close();
+      }
+    },
+  );
 });

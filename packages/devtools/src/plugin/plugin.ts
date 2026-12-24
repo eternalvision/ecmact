@@ -62,6 +62,7 @@ const answer = async (
 export const createPlugin = (folder: string, options?: DevtoolsPluginOptions): Plugin => {
   let base = '/';
   let root = '';
+  let cacheDir = '';
   let nonce: string | undefined;
 
   return {
@@ -84,7 +85,7 @@ export const createPlugin = (folder: string, options?: DevtoolsPluginOptions): P
      */
     configResolved(config) {
       resolveOptions(options);
-      ({ base, root } = config);
+      ({ base, root, cacheDir } = config);
       nonce = config.html?.cspNonce;
     },
     /**
@@ -103,7 +104,6 @@ export const createPlugin = (folder: string, options?: DevtoolsPluginOptions): P
          * @param next - The next middleware of Vite.
          */
         (request, response, next) => {
-          // Vite holds `base` encoded
           const prefix = `${base}${services}`;
           if (!request.url?.startsWith(prefix)) {
             next();
@@ -130,13 +130,18 @@ export const createPlugin = (folder: string, options?: DevtoolsPluginOptions): P
           injectTo: 'head-prepend',
         })),
     },
-    /**
-     * Marks a file of the project, before the transforms of Vite.
-     *
-     * @param code - The source of the file.
-     * @param id - The path of the file.
-     * @returns The marked file, or `undefined`.
-     */
-    transform: (code, id) => transformSource(code, id, root),
+    transform: {
+      // before every other transform, also of a `pre` plugin listed earlier, so the places are those of the source
+      order: 'pre',
+      /**
+       * Marks a file of the project, before the transforms of Vite.
+       *
+       * @param code - The source of the file.
+       * @param id - The path of the file.
+       * @returns The marked file, or `undefined`, also for what Vite keeps in its cache.
+       */
+      handler: (code, id) =>
+        id.startsWith(`${cacheDir}/`) ? undefined : transformSource(code, id, root),
+    },
   };
 };
