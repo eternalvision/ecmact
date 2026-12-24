@@ -103,7 +103,8 @@ export const createPlugin = (folder: string, options?: DevtoolsPluginOptions): P
          * @param next - The next middleware of Vite.
          */
         (request, response, next) => {
-          const prefix = `${encodeURI(base)}${services}`;
+          // Vite holds `base` encoded
+          const prefix = `${base}${services}`;
           if (!request.url?.startsWith(prefix)) {
             next();
             return;
