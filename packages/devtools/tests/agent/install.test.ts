@@ -439,6 +439,25 @@ describe('errors', () => {
     expect(refs.map((ref) => ref.deref())).toEqual(Array(5).fill(undefined));
   });
 
+  it('keeps no owner alive for a signal the application still holds', async () => {
+    setFlagsFromString('--expose-gc');
+    const gc = runInNewContext('gc') as () => void;
+    const scope: Scope = new EventTarget();
+    const agent = install(scope)!;
+    const tap = (scope.__ECMACT_DEVTOOLS__ as Hook).attach(copy()) as DevtoolsTap;
+    const state = {};
+    const make = () => {
+      const store = {};
+      tap.store?.(store, { signals: { state } as never });
+      return new WeakRef(store);
+    };
+    const ref = make();
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    gc();
+    expect(ref.deref()).toBeUndefined();
+    expect(agent.ownerOf(state)?.name).toBe('store #1');
+  });
+
   it('lists a thrown string once, though the library reported it (AC-27)', async () => {
     const { scope, tap, got } = page();
     const markup = '<img src=x onerror=alert(1)>';
