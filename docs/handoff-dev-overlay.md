@@ -24,7 +24,7 @@ Risks: the byte identity of the production files is measured with a partial hook
 Carry over from US1.1:
 
 - `readHook` returns nothing; `told` in `signals.ts` already calls `tap?.signal?.`. US1.2 makes `check-hook.ts` require the name of the global in `hook.ts` and both development files.
-- A test that mocks the flag with `flagOn` imports `@em/signals/signals` before the flag.
+- A factory of a mocked flag imports nothing from the circle: a browser hangs otherwise (D238).
 - A real engine cannot load a fresh graph per module, and `hook.ts` is not in the import circle yet.
 
 Not verified: WebKit with the hook in the circle (US1.2), the shortcut on real systems, touch, Rollup and Parcel, Windows paths; the full list is in section 5 of the plan.

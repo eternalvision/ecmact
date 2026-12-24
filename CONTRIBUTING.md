@@ -194,7 +194,7 @@ export const mergeJson = (base: Json, overlay: Json): Json => {
 - **100% coverage** of statements, branches, functions and lines. The run fails if coverage drops.
 - Both are enforced: `npm test` first runs `npm run test:structure`, which fails on a source file without a test and on a test without a source file, except the closed list of `tests/browser/`. Adding a file to `src/` means adding its test in the same change.
 - `packages/playground/tests/browser/` is the one other browser-only folder, with its own closed list: its tests build the playground, serve it with its `_headers` and drive each engine with Playwright.
-- `src/devtools/flag.ts` says whether a copy is a development one; the development build and the `dom-dev` test project swap it for `flagOn.ts`. A source of the library itself is made with `ownSignal` or `ownComputed` of the flag, never with the public `signal` or `computed`, and `test:structure` checks it. A test of development code replaces the flag with `vi.mock('@em/devtools/flag', () => vi.importActual('@em/devtools/flagOn'))`.
+- `src/devtools/flag.ts` says whether a copy is a development one; the development build and the `dom-dev` test project swap it for `flagOn.ts`. A source of the library itself is made with `ownSignal` or `ownComputed` of the flag, never with the public `signal` or `computed`, and `test:structure` checks it. A test of development code switches the flag with a factory that imports nothing, `vi.mock('@em/devtools/flag', () => ({ dev: true }))`: in a browser a factory that imports `flagOn` waits for itself (D238).
 - Shared test helpers live in `tests/helpers.ts`; it is not a test file and is not mirrored.
 
 ### The starter and the package managers

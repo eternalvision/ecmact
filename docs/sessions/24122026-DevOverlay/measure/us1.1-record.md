@@ -37,6 +37,6 @@ the production files hold no hook
 
 A real engine keeps evaluated modules, so no browser run loads a fresh graph per module. The engines run the circle of the flag and the signals module (flag off, and through `vi.mock` flag on); `hook.ts` has only a type import today and is not in the circle yet. A green CI therefore does not close "WebKit with the form of PO2" for the hook's edge: US1.2 adds it.
 
-## For US1.2
+## For US1.2 (D238)
 
-A test that mocks the flag with `flagOn` imports `@em/signals/signals` before `@em/devtools/flag`: entered through the mocked flag, the signals module is given the production one.
+In a browser `vi.mock('@em/devtools/flag', () => vi.importActual('@em/devtools/flagOn'))` never settles: the factory waits for `flagOn`, which imports the signals module, which imports the mocked flag. The Chromium run of the library stood still for 34 minutes on it; happy-dom passed. A factory of a mocked flag imports nothing from the circle.
