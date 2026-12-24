@@ -165,7 +165,7 @@ describe('the host services', () => {
       };
     });
 
-  it.each(['/', '/app/'])('serves the two scripts under %s', async (base) => {
+  it.each(['/', '/app/', '/my app/'])('serves the two scripts under %s', async (base) => {
     await expect(get(`${base}__ecmact-devtools/agent.js`, base)).resolves.toEqual({
       status: 200,
       type: 'text/javascript; charset=utf-8',
