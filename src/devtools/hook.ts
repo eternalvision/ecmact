@@ -1,4 +1,4 @@
-import { ownWarn, version } from '@em/devtools/flag';
+import { dev, ownWarn, version } from '@em/devtools/flag';
 import { untracked } from '@em/signals/signals';
 import type { DevtoolsCopy, DevtoolsHook, DevtoolsInspect, DevtoolsTap } from '@em/types/devtools';
 
@@ -102,8 +102,8 @@ export const readHook = (): DevtoolsTap | undefined => {
 };
 
 /**
- * The tap the copy reports to. This module never reads `dev` while it is evaluated: the flag, the signals module and the
- * hook import each other in a circle, and a graph entered through the flag would read it too early. Every use stands
- * behind `if (dev)`, so a production build drops them.
+ * The tap the copy reports to, of a development copy only (K02): a production copy that is loaded from the source, with
+ * no bundler to drop this line, attaches to nothing. The flag, the signals module and the hook import each other in a
+ * circle, so `dev` comes from a module outside it. Every use of the tap stands behind `if (dev)`.
  */
-export const tap = /* @__PURE__ */ readHook();
+export const tap = dev ? readHook() : undefined;

@@ -46,7 +46,8 @@ describe('the switched flag', () => {
     await expect(modules[path]!()).resolves.toBeDefined();
     const { ownSignal, ownComputed } = await import('@em/devtools/flag');
     expect(ownComputed(() => ownSignal(1).value).value).toBe(1);
-    if (developmentCopy) expect(versions).toEqual([packageJson.version]);
+    // a production copy loaded from the source attaches to nothing
+    expect(versions).toEqual(developmentCopy ? [packageJson.version] : []);
   });
 });
 
@@ -109,6 +110,8 @@ describe.runIf(developmentCopy)('a copy with a tool attached', () => {
     );
     await tick();
 
-    expect(told).toEqual([visible, items]);
+    expect(told).toHaveLength(2);
+    expect(told[0]).toBe(visible);
+    expect(told[1]).toBe(items);
   });
 });

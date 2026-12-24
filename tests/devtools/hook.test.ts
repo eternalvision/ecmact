@@ -184,6 +184,9 @@ describe('the signal records', () => {
       [count, { kind: 'signal' }],
       [double, { kind: 'computed' }],
     ]);
+    // the objects themselves (7.1), which `toEqual` cannot tell apart
+    expect(signals.mock.calls[0]![0]).toBe(count);
+    expect(signals.mock.calls[1]![0]).toBe(double);
     const stop = effect(() => void double.value);
     count.value = 2;
     expect(changes.mock.calls).toEqual([[count], [double]]);

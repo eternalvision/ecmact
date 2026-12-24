@@ -1,5 +1,5 @@
 /// <reference types="node" />
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -119,7 +119,6 @@ for (const path of developmentFiles) {
 const manifest = JSON.parse(read('package.json')) as {
   version: string;
   description: string;
-  keywords: string[];
   repository: { url: string };
 };
 for (const path of developmentFiles) {
@@ -129,43 +128,51 @@ for (const path of developmentFiles) {
   }
 }
 
-/** Attaches to each development file as a tool does, with a signal to tell of (PC-01, PC-02). */
+/** Attaches to a development file as a tool does, or with `broken` as one that fails, and makes a signal to tell of. */
 const attachScript = `
+  const [file, mode] = process.argv.slice(1);
   const seen = [];
   globalThis.__ECMACT_DEVTOOLS__ = {
     protocol: 1,
     attach: (copy) => {
+      if (mode === 'broken') throw new Error('broken tool');
       seen.push(copy.version);
       return { signal: () => seen.push('signal'), change: () => seen.push('change') };
     },
   };
-  const file = process.argv[1];
   const library = file.endsWith('.cjs')
     ? (await import('node:module')).createRequire(file)(file)
     : await import((await import('node:url')).pathToFileURL(file).href);
   library.signal(0).value = 1;
   console.log(seen.join(' '));
 `;
-for (const path of developmentFiles) {
-  const heard = run(
-    repository,
+
+/**
+ * Loads a development file in a process of its own, with a tool on the global.
+ *
+ * @param path - The file, relative to the repository.
+ * @param mode - `working` for a tool that records, `broken` for one whose `attach` throws.
+ * @returns The exit status and what the process printed.
+ */
+const attach = (path: string, mode: 'working' | 'broken') =>
+  spawnSync(
     process.execPath,
-    '--input-type=module',
-    '--eval',
-    attachScript,
-    join(repository, path),
-  ).trim();
-  const expected = `${manifest.version} signal change`;
-  if (heard !== expected) fail(`${path} told a tool "${heard}", not "${expected}"`);
-  // A failed attach is reported while the file is still being evaluated, and must not stop it.
-  run(
-    repository,
-    process.execPath,
-    '--input-type=module',
-    '--eval',
-    attachScript.replace('seen.push(copy.version);', "throw new Error('broken tool');"),
-    join(repository, path),
+    ['--input-type=module', '--eval', attachScript, join(repository, path), mode],
+    { cwd: repository, encoding: 'utf8' },
   );
+
+/** PC-01, PC-02: each development file attaches and names the version; a failed attach is said once and stops nothing. */
+for (const path of developmentFiles.filter((file) => existsSync(join(repository, file)))) {
+  const working = attach(path, 'working');
+  const expected = `${manifest.version} signal change`;
+  if (working.stdout.trim() !== expected) {
+    fail(`${path} told a tool "${working.stdout.trim()}", not "${expected}"\n${working.stderr}`);
+  }
+  const broken = attach(path, 'broken');
+  const warnings = broken.stderr.split('\n').filter((line) => line.includes('"attach"'));
+  if (broken.status !== 0 || broken.stdout.trim() !== '' || warnings.length !== 1) {
+    fail(`${path} did not survive a tool whose attach throws\n${broken.stderr}`);
+  }
 }
 
 /**

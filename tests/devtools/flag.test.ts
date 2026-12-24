@@ -21,6 +21,19 @@ describe('the flag', () => {
     expect(production.ownWarn('nothing to say')).toBeUndefined();
   });
 
+  // AC-07: without this, a setup file that no longer attaches would leave `dom-dev` green with no tap at all
+  it.runIf(inject('copy') === 'development')(
+    'runs with the tool of the setup file attached',
+    () => {
+      const tool = (globalThis as unknown as { __ECMACT_DEVTOOLS__: Record<string, number> })
+        .__ECMACT_DEVTOOLS__;
+      const before = tool.told!;
+      signal(0);
+      expect(tool.attached).toBe(1);
+      expect(tool.told).toBe(before + 1);
+    },
+  );
+
   // AC-07: without this, a broken alias would turn `dom-dev` into a second production run that stays green
   it('is the development one in the project that says so', () => {
     expect(flag.dev).toBe(inject('copy') === 'development');

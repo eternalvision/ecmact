@@ -124,7 +124,7 @@ describe('a component name that another copy owns, in a browser without scoped r
 });
 
 /**
- * Two further copies of the library on this page (AC-09), each entered from another side of the import circle of the
+ * Further copies of the library on this page (AC-09), three of them entered from another side of the import circle of the
  * flag, the signals module and the hook, so that the engine runs that circle. The query makes each a graph of its own.
  */
 const further = {

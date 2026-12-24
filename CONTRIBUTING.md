@@ -101,6 +101,7 @@ src/
     guards.ts             runs beforeEach and beforeEnter guards
     router.ts             createRouter: location, outlet, link, navigate
   devtools/
+    devOff.ts, devOn.ts   the `dev` of the two flags, modules that import nothing
     flag.ts               the switch of the development build, `dev = false`
     flagOn.ts             what the development build puts in its place
     hook.ts               looks for a dev tool on the global object
