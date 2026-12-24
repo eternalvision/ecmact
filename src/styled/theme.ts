@@ -1,6 +1,7 @@
 import { createContext } from '@em/core/context';
 import { tags } from '@em/core/tags';
-import { isSignal, signal, type ReadonlySignal } from '@em/signals/signals';
+import { ownSignal } from '@em/devtools/flag';
+import { isSignal, type ReadonlySignal } from '@em/signals/signals';
 import type { Child, Props } from '@em/types';
 
 /**
@@ -36,7 +37,7 @@ export const ThemeProvider = (
     {
       ...props,
       style: { display: 'contents', ...(style as object) },
-      provide: themeContext.provide(isSignal(theme) ? theme : signal(theme)),
+      provide: themeContext.provide(isSignal(theme) ? theme : ownSignal(theme)),
     },
     ...children,
   );

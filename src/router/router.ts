@@ -9,7 +9,8 @@ import { createHistory, toLocation } from '@em/router/history';
 import { compilePattern, matchPath } from '@em/router/match';
 import { createScroller, type Position } from '@em/router/scroll';
 import { startTransition, transitionsAvailable } from '@em/router/transition';
-import { computed, effect, signal, untracked, type ReadonlySignal } from '@em/signals/signals';
+import { ownComputed, ownSignal } from '@em/devtools/flag';
+import { effect, untracked, type ReadonlySignal } from '@em/signals/signals';
 import { tags } from '@em/core/tags';
 import type { Child, ComponentProps, Props } from '@em/types';
 import { leavePage } from '@em/utils/env';
@@ -245,11 +246,13 @@ export const createRouter = ({
   const depthContext = createContext<{
     depth: number;
     keys: string[];
-    revision: ReturnType<typeof signal<number>>;
+    revision: ReturnType<typeof ownSignal<number>>;
   }>('ecmact:router-depth');
   const ids = new Map<Route, number>();
   const entries = createHistory(mode, base);
-  const location = signal(entries.read() ?? { path: '/', query: new URLSearchParams(), hash: '' });
+  const location = ownSignal(
+    entries.read() ?? { path: '/', query: new URLSearchParams(), hash: '' },
+  );
   let pending = 0;
   const maxRedirects = 10;
   let scroller = scrollRestoration && mode !== 'memory' ? createScroller(base, entries) : undefined;
@@ -423,16 +426,16 @@ export const createRouter = ({
     location.value = entries.read() as RouterLocation;
   };
 
-  const current = computed(() => find(location.value.path));
+  const current = ownComputed(() => find(location.value.path));
 
-  const match = computed<RouteMatch | undefined>(() => {
+  const match = ownComputed<RouteMatch | undefined>(() => {
     const entry = current.value;
     if (!entry) return undefined;
     const { chain } = entry.entry;
     return { route: chain[chain.length - 1], routes: chain, params: entry.params };
   });
 
-  const viewKey = computed(() => `${location.value.path}?${location.value.query.toString()}`);
+  const viewKey = ownComputed(() => `${location.value.path}?${location.value.query.toString()}`);
 
   /**
    * Computes the keys of the rendered routes from the root down to a depth. A view runs once per key.
@@ -637,8 +640,8 @@ export const createRouter = ({
      */
     outlet: (props = {}) => {
       let token = 0;
-      const level = { depth: 0, keys: [] as string[], revision: signal(0) };
-      const shown = signal<Node | undefined>(undefined);
+      const level = { depth: 0, keys: [] as string[], revision: ownSignal(0) };
+      const shown = ownSignal<Node | undefined>(undefined);
       return createFactory('RouterOutlet')(
         {
           shadow: false,

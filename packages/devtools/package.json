@@ -1,0 +1,31 @@
+{
+  "name": "ecmact-devtools",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The dev tools of ECMact: an overlay on the Vite dev server",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "vite build && vite build --mode agent && vite build --mode ui",
+    "typecheck": "tsc",
+    "test": "vitest run --project unit --coverage"
+  },
+  "author": "Alexandr Priadchenko",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eternalvision/ecmact.git",
+    "directory": "packages/devtools"
+  },
+  "peerDependencies": {
+    "vite": "^8.3.6"
+  }
+}

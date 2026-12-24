@@ -1,3 +1,6 @@
+import { dev } from '@em/devtools/flag';
+import { tap } from '@em/devtools/hook';
+
 /**
  * A value that notifies its readers when it changes, and cannot be written by them.
  *
@@ -408,6 +411,19 @@ class Effect implements Listener {
 }
 
 /**
+ * Tells the tool of a development copy about a signal or computed value that the application created.
+ *
+ * @template T - The type of the source.
+ * @param source - The new signal or computed value.
+ * @param kind - Which of the two it is.
+ * @returns The source.
+ */
+const told = <T extends object>(source: T, kind: 'signal' | 'computed') => {
+  tap?.signal?.(source, { kind });
+  return source;
+};
+
+/**
  * Creates a writable signal.
  *
  * @example
@@ -418,7 +434,8 @@ class Effect implements Listener {
  * @param value - The initial value.
  * @returns The signal.
  */
-export const signal = <T>(value: T): Signal<T> => new SignalImpl(value);
+export const signal = <T>(value: T): Signal<T> =>
+  dev ? told(new SignalImpl(value), 'signal') : new SignalImpl(value);
 
 /**
  * Creates a read-only signal derived from other signals. It recomputes lazily when a dependency
@@ -436,7 +453,30 @@ export const signal = <T>(value: T): Signal<T> => new SignalImpl(value);
  * @returns The computed signal.
  */
 export const computed = <T>(fn: () => T, equals?: (a: T, b: T) => boolean): ReadonlySignal<T> =>
-  new ComputedImpl(fn, equals);
+  dev ? told(new ComputedImpl(fn, equals), 'computed') : new ComputedImpl(fn, equals);
+
+/**
+ * The `signal` of the library itself (DO20): a tool is not told about it. The nine modules of the library that need one
+ * import it as `ownSignal` from the flag, which in a production build is the public `signal`.
+ *
+ * @template T - The type of the value.
+ * @param value - The initial value.
+ * @returns The signal.
+ */
+export const silentSignal = <T>(value: T): Signal<T> => new SignalImpl(value);
+
+/**
+ * The `computed` of the library itself (DO20): a tool is not told about it.
+ *
+ * @template T - The type of the derived value.
+ * @param fn - Computes the value from other signals.
+ * @param equals - Makes the signal ignore a recomputed value that it considers the same as the previous one.
+ * @returns The computed signal.
+ */
+export const silentComputed = <T>(
+  fn: () => T,
+  equals?: (a: T, b: T) => boolean,
+): ReadonlySignal<T> => new ComputedImpl(fn, equals);
 
 /**
  * Runs `fn` now and again whenever a signal it read changes, without handing the effect to an owner.

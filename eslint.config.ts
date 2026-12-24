@@ -9,6 +9,7 @@ export default defineConfig([
     '**/dist',
     '**/coverage',
     '**/.test-dist',
+    '**/.dev-dist',
     'packages/*/template',
     '.claude/worktrees',
     '.shuriken',

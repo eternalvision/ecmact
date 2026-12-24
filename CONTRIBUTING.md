@@ -31,10 +31,12 @@ Before submitting a change, run the applicable checks (the scripts are listed be
 | Script                     | Description                                                                                                                                         |
 | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `npm run build`            | Vite library build: ES, CJS and `.d.ts` into `dist/`                                                                                                |
+| `npm run build:dev`        | The development build with the hook of the dev tools into `.dev-dist/` (not published yet)                                                          |
+| `npm run test:hook`        | `build:dev`, then checks that no production file holds the hook (needs `npm run build:all`)                                                         |
 | `npm run build:all`        | The library and every package in `packages/`                                                                                                        |
 | `npm test`                 | Structure check, happy-dom, the three engines, then every package (needs the engines)                                                               |
 | `npm run test:ci`          | `npm test` without the engines                                                                                                                      |
-| `npm run test:dom`         | The library tests in happy-dom, with V8 coverage                                                                                                    |
+| `npm run test:dom`         | The library tests in happy-dom over both copies of the library, with V8 coverage                                                                    |
 | `npm run test:chromium`    | The library tests in headless Chromium, coverage in `coverage/chromium`, then the playground's browser tests                                        |
 | `npm run test:firefox`     | The library tests in headless Firefox, then the playground's browser tests                                                                          |
 | `npm run test:webkit`      | The library tests in headless WebKit, then the playground's browser tests                                                                           |
@@ -65,6 +67,7 @@ The repository is an npm workspace. The library is the root package; tools live 
 | `packages/site/`          | `ecmact-site`       | The public website: documentation and live demos in English and Russian, written with ECMact itself. Private, deployed to Cloudflare Workers (`ecmact.dev`)                                                                                                                           |
 | `workers/`                | (not packages)      | One folder per Cloudflare Worker (`docs`, `starter`, `widget`, `embed`, `hosts`, `play`): `wrangler.jsonc`, `_headers` (`play` has none: its build writes it), and the ignored `dist` that `node scripts/build-worker.mjs <name>` writes. The deploy runs in Workers Builds, not here |
 | `packages/playground/`    | `ecmact-playground` | The playground at `play.ecmact.dev`: an editor with the types of the library and a sandboxed preview. Private                                                                                                                                                                         |
+| `packages/devtools/`      | `ecmact-devtools`   | The dev tools: a Vite plugin that adds an overlay to the dev server. Private until its first release                                                                                                                                                                                  |
 
 Every package follows the same rules: aliases, tests that mirror `src/`, 100% coverage.
 
@@ -96,6 +99,10 @@ src/
     flatten.ts            nested routes turned into a flat list
     guards.ts             runs beforeEach and beforeEnter guards
     router.ts             createRouter: location, outlet, link, navigate
+  devtools/
+    flag.ts               the switch of the development build, `dev = false`
+    flagOn.ts             what the development build puts in its place
+    hook.ts               looks for a dev tool on the global object
   data/resource.ts        async data with loading and error states
   store/
     store.ts              createStore
@@ -157,6 +164,7 @@ Inside `src/` and `tests/` (of every package), import through aliases instead of
 | `@tests/<path>`  | `tests/<path>`                      | `import { tick } from '@tests/helpers';`                                      |
 | `@create/<path>` | `packages/create-ecmact/src/<path>` | `import { run } from '@create/index';` (only inside `packages/create-ecmact`) |
 | `@site/<path>`   | `packages/site/src/<path>`          | `import { brand } from '@site/lib/brand';` (only inside `packages/site`)      |
+| `@dev/<path>`    | `packages/devtools/src/<path>`      | `import { atTop } from '@dev/shared/top';` (only inside `packages/devtools`)  |
 
 - The aliases are defined once per package, in `compilerOptions.paths` of its `tsconfig.json`. Vite and Vitest read them from there (`resolve.tsconfigPaths`), so there is nothing to keep in sync. In `packages/site`, `@em` and `ecmact` both resolve to the library source.
 - ESLint (`no-restricted-imports`) rejects `./` and `../` imports in `src/` and `tests/` of the library and of every package, so new files follow the rule automatically.
@@ -188,6 +196,7 @@ export const mergeJson = (base: Json, overlay: Json): Json => {
 - **100% coverage** of statements, branches, functions and lines. The run fails if coverage drops.
 - Both are enforced: `npm test` first runs `npm run test:structure`, which fails on a source file without a test and on a test without a source file, except the closed list of `tests/browser/`. Adding a file to `src/` means adding its test in the same change.
 - `packages/playground/tests/browser/` is the one other browser-only folder, with its own closed list: its tests build the playground, serve it with its `_headers` and drive each engine with Playwright.
+- `src/devtools/flag.ts` says whether a copy is a development one; the development build and the `dom-dev` test project swap it for `flagOn.ts`. A source of the library itself is made with `ownSignal` or `ownComputed` of the flag, never with the public `signal` or `computed`, and `test:structure` checks it. A test of development code switches the flag with a factory that imports nothing, `vi.mock('@em/devtools/flag', () => ({ dev: true }))`: in a browser a factory that imports `flagOn` waits for itself (D238).
 - Shared test helpers live in `tests/helpers.ts`; it is not a test file and is not mirrored.
 
 ### The starter and the package managers

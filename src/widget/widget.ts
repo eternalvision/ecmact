@@ -3,7 +3,8 @@ import { applyStyleSheets } from '@em/render/applyStyleSheets';
 import { isOwn, markOwn, takenName } from '@em/core/registry';
 import { pause } from '@em/render/bindings';
 import { toNodes } from '@em/render/children';
-import { owned, signal, type Signal } from '@em/signals/signals';
+import { ownSignal } from '@em/devtools/flag';
+import { owned, type Signal } from '@em/signals/signals';
 import type { Child, SheetState } from '@em/types';
 import { warn } from '@em/utils/warn';
 
@@ -117,7 +118,7 @@ export const defineWidget = <A extends WidgetAttributes = Record<never, never>>(
   const widget = class extends HTMLElement {
     static readonly observedAttributes: readonly string[] = [...names.keys()];
     readonly #raw = Object.fromEntries(
-      keys.map((key) => [key, signal<string | null>(null)]),
+      keys.map((key) => [key, ownSignal<string | null>(null)]),
     ) as Record<string, Signal<string | null>>;
     readonly #props = Object.defineProperties(
       {},
