@@ -63,7 +63,7 @@ The plan had this as not verified. A small plugin of the `browser` project (`vit
 
 ## The gate
 
-GATE
+On the tree with `main` at `87d590c` taken in: `npm run lint && npm run format:check && npm run typecheck && npm test` passes. happy-dom (`dom` and `dom-dev`, coverage 100%) 2501 passed and 11 skipped; the library in Chromium, Firefox and WebKit 1369 passed and 12 skipped each; the browser tests of the playground and of `packages/devtools` and the workspaces pass. `npm run test:hook`, `test:llm` and the workspace's `test:build` pass. Other sessions shared the machine: a run that met a taken port 4318 was repeated after it.
 
 ## Review
 
