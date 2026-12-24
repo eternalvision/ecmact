@@ -22,7 +22,11 @@ trace in `index.html`.
 
 `npm run size`, this commit: the agent 73 bytes gzip, the indicator 89, the panel and the fonts not built yet.
 
-Engine jobs in CI (R-P2, limit of the story 12 minutes): filled after the run of the pull request.
+Engine jobs in CI (R-P2, the story reports above 12 minutes), pull request 396 at `522e901` with US0.3 and US1.1 in:
+chromium 2 m 55 s, firefox 3 m 45 s, webkit 5 m 23 s. `check` with `test:build`: Node 22 4 m 39 s, Node 24 3 m 47 s. The
+optional WebKit on macOS passed in 6 m 11 s. All far below the limit.
+
+With US1.1 in `main` the setup runs in its second state: the installed package gets `dist/dev/` and the condition.
 
 ## Choices inside the story
 
