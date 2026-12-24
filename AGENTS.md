@@ -31,6 +31,8 @@ When a file under `src`, `packages/site/src/content` or `packages/site/src/demos
 
 When a file under `workers/` or `scripts/build-worker.mjs` changes, also `node scripts/build-worker.mjs all` (the output is `workers/<name>/dist`; CI runs it per Worker with a Wrangler dry run, D225).
 
+When a file under `src` changes, also `npm run build:all && npm run test:hook` (the production files hold no hook of the dev tools); a story of the hook also runs `node scripts/check-hook.ts --base <merge base>`, which compares the production files and the size rows.
+
 When a file under `src/types` changes, also `npm run build && npm run test:consumer` (it needs the network and is outside the gate).
 
 ## Boundaries (never cross)

@@ -1,7 +1,8 @@
 import { trackAttached } from '@em/core/context';
 import { createElement, isIgnoredKey, splitArgs, type AnyProps } from '@em/core/element';
 import { bind } from '@em/render/bindings';
-import { computed, isSignal, type ReadonlySignal } from '@em/signals/signals';
+import { ownComputed } from '@em/devtools/flag';
+import { isSignal, type ReadonlySignal } from '@em/signals/signals';
 import { inject, isStyleRoot } from '@em/styled/inject';
 import { hash, join, type Interpolation } from '@em/styled/template';
 import { themeContext, type Theme } from '@em/styled/theme';
@@ -204,7 +205,7 @@ const build = (definition: Definition): StyledComponent<string> => {
     const [given, children] = splitArgs(args);
     const props = withAttrs(definition.attrs, given);
     const tag = typeof props.as === 'string' ? props.as : definition.tag;
-    const styles = computed(() => {
+    const styles = ownComputed(() => {
       const resolved = resolve(props);
       const view = { ...resolved, theme: resolved.theme ?? themeContext.use()?.value ?? {} };
       const frames = new Set<string>();

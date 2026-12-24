@@ -1,0 +1,159 @@
+/// <reference types="node" />
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { build } from 'vite';
+
+/** The name of the global property of the hook. Production holds it nowhere (AC-04). */
+const marker = '__ECMACT_DEVTOOLS__';
+
+const repository = fileURLToPath(new URL('..', import.meta.url));
+
+/**
+ * Names the one file of a library build.
+ *
+ * @returns The file name.
+ */
+const outputName = (): string => 'index.js';
+
+/** The two files of the library that run in production. */
+const production = ['dist/index.js', 'dist/index.cjs'];
+
+let failed = false;
+
+/**
+ * Prints a problem and marks the check as failed.
+ *
+ * @param message - The problem.
+ */
+const fail = (message: string): void => {
+  console.error(message);
+  failed = true;
+};
+
+/**
+ * Reads a file that a build should have written.
+ *
+ * @param path - The path, relative to the repository.
+ * @returns The text, or an empty string when the file is missing, which fails the check.
+ */
+const read = (path: string): string => {
+  const full = join(repository, path);
+  if (existsSync(full)) return readFileSync(full, 'utf8');
+  fail(`missing ${path}: run "npm run build:all" and "npm run build:dev" first`);
+  return '';
+};
+
+/**
+ * Builds `src/index.ts` with no setting, as any other build that compiles the source does (DO19).
+ *
+ * @returns The code of the bundle.
+ */
+const buildWithNoSetting = async (): Promise<string> => {
+  const outDir = mkdtempSync(join(tmpdir(), 'ecmact-hook-'));
+  try {
+    await build({
+      configFile: false,
+      logLevel: 'error',
+      root: repository,
+      publicDir: false,
+      resolve: {
+        alias: [
+          { find: /^@em\/(.*)$/, replacement: join(repository, 'src/$1') },
+          { find: /^@em$/, replacement: join(repository, 'src/index.ts') },
+        ],
+      },
+      build: {
+        outDir,
+        lib: { entry: 'src/index.ts', formats: ['es'], fileName: outputName },
+      },
+    });
+    return readFileSync(join(outDir, 'index.js'), 'utf8');
+  } finally {
+    rmSync(outDir, { recursive: true, force: true });
+  }
+};
+
+/** AC-04: the production files hold no hook; only the hook module of the source may name the global. */
+const widgets = 'packages/site/dist';
+const bundle = existsSync(join(repository, widgets))
+  ? (readdirSync(join(repository, widgets), { recursive: true }) as string[])
+      .filter((file) => file.endsWith('ecmact-widgets.js'))
+      .map((file) => join(widgets, file))
+  : [];
+if (bundle.length === 0) fail(`missing the embed bundle ecmact-widgets.js below ${widgets}`);
+for (const path of [...production, ...bundle]) {
+  if (read(path).includes(marker)) fail(`${path} holds ${marker}`);
+}
+if ((await buildWithNoSetting()).includes(marker)) {
+  fail(`a build of src/index.ts with no setting holds ${marker}`);
+}
+const named = (readdirSync(join(repository, 'src'), { recursive: true }) as string[]).filter(
+  (file) => file.endsWith('.ts') && read(`src/${file}`).includes(marker),
+);
+for (const file of named) {
+  if (file !== 'devtools/hook.ts') fail(`src/${file} names ${marker}; only devtools/hook.ts may`);
+}
+// No file of `src` names it before the attach exists. The story that adds it (US1.2) makes `named` required to be the hook
+// module, so that this check cannot switch itself off.
+for (const path of ['.dev-dist/index.js', '.dev-dist/index.cjs']) {
+  const development = read(path);
+  if (named.length > 0 && !development.includes(marker)) fail(`${path} does not hold ${marker}`);
+}
+
+/**
+ * Runs a command and gives back what it prints.
+ *
+ * @param cwd - Where to run it.
+ * @param command - The program.
+ * @param args - Its arguments.
+ * @returns The standard output.
+ */
+const run = (cwd: string, command: string, ...args: string[]): string =>
+  execFileSync(command, args, { cwd, encoding: 'utf8', maxBuffer: 1 << 26 });
+
+/**
+ * AC-05: the two production files and every size row equal those of `ref`, which is built outside the repository from
+ * `git archive`, with the installed packages linked in.
+ *
+ * @param ref - The commit to compare with, usually the merge base.
+ */
+const compare = (ref: string): void => {
+  const work = mkdtempSync(join(tmpdir(), 'ecmact-base-'));
+  try {
+    execFileSync('sh', ['-c', `git archive "$1" | tar -x -C "$2"`, 'sh', ref, work], {
+      cwd: repository,
+    });
+    symlinkSync(join(repository, 'node_modules'), join(work, 'node_modules'));
+    run(work, 'npx', 'vite', 'build', '--logLevel', 'error');
+    // The tree as it is now is built too, so a stale `dist` cannot pass for the base.
+    const current = join(work, 'current');
+    run(repository, 'npx', 'vite', 'build', '--logLevel', 'error', '--outDir', current);
+    for (const path of production) {
+      const equal = readFileSync(join(current, path.replace('dist/', ''))).equals(
+        readFileSync(join(work, path)),
+      );
+      console.log(`${path}: ${equal ? 'identical to' : 'DIFFERS from'} ${ref}`);
+      if (!equal) failed = true;
+    }
+    const before = run(work, process.execPath, 'scripts/size.mjs');
+    const after = run(repository, process.execPath, 'scripts/size.mjs');
+    console.log(after);
+    if (before !== after) fail(`the size rows differ from ${ref}:\n${before}`);
+    else console.log(`size: every row equals ${ref}`);
+  } finally {
+    rmSync(work, { recursive: true, force: true });
+  }
+};
+
+const flag = process.argv.indexOf('--base');
+if (flag !== -1) {
+  const ref = process.argv[flag + 1];
+  if (ref) compare(ref);
+  else fail('--base needs a ref');
+}
+
+if (failed) process.exit(1);
+console.log('the production files hold no hook');
