@@ -28,6 +28,7 @@ const css = [
   rule('.lb{'),
   rule('.hud::before'),
   rule('.hud::after'),
+  rule('.ghost{'),
 ].join('\n');
 const fonts = [
   [/'Chakra Petch'/g, "'ecmact-w-chakra-petch'"],
@@ -53,6 +54,10 @@ const fonts = [
   [/'Bebas Neue'/g, "'ecmact-w-bebas-neue'"],
   [/Bebas Neue/g, 'ecmact-w-bebas-neue'],
   [/Marcellus/g, 'ecmact-w-marcellus'],
+  [/'Unbounded'/g, "'ecmact-w-unbounded'"],
+  [/Unbounded/g, 'ecmact-w-unbounded'],
+  [/'Space Grotesk'/g, "'ecmact-w-space-grotesk'"],
+  [/Space Grotesk/g, 'ecmact-w-space-grotesk'],
 ];
 const cut = (mark, before, after) => {
   const from = lines.findIndex((l) => l.includes(mark));
@@ -105,6 +110,34 @@ const cartBoard = (qty) => {
   );
 };
 
+/** The before-after card of the board's script (`split`, `afterStyle`, `handleStyle`) with the divider here. */
+const compareCard = (split) => {
+  const after = `position:absolute;top:0;bottom:0;right:0;width:${100 - split}%;background:#3D5AFE;border-left:3px solid #fff`;
+  const handle = `position:absolute;top:50%;left:calc(${split}% - 20px);width:40px;height:40px;margin-top:-20px;border-radius:50%;background:#fff;color:#101426;box-shadow:0 6px 16px #10142655;display:grid;place-items:center;font:700 13px/1 Unbounded;pointer-events:none`;
+  return faced(
+    cut('>before-after</p>', 1, 8)
+      .replace('{{afterStyle}}', after)
+      .replace('{{handleStyle}}', handle)
+      .replace('{{split}}', String(split)),
+  );
+};
+
+/** The audio card of the board's script (`wave`): thirty-two bars, the first thirteen lit. */
+const audioCard = () => {
+  const wave = Array.from({ length: 32 }, (_, i) => {
+    const height = Math.round(18 + Math.abs(Math.sin(i * 0.8) * 50 + Math.cos(i * 1.9) * 18));
+    return `<span style="flex:1;border-radius:3px;height:${height}px;background:${i < 13 ? '#FFB8E0' : '#FFB8E055'}"></span>`;
+  }).join('');
+  return faced(cut('>audio-clip</p>', 1, 4).replace(/<sc-for[\s\S]*?<\/sc-for>/, wave));
+};
+
+/** Takes the pointer and the focus off the card, so that nothing is drawn that the board does not draw. */
+const still = async (tab) => {
+  await tab.mouse.move(0, 0);
+  await tab.evaluate(() => document.activeElement?.blur());
+  await tab.waitForTimeout(400);
+};
+
 const story = 'The story that the read meter follows. ';
 const cards = {
   'cart-chip': {
@@ -139,6 +172,35 @@ const cards = {
     act: async (tab) => {
       await tab.waitForTimeout(400);
     },
+  },
+  'before-after': {
+    folder: 'us2.7',
+    file: 'board-vs-widget-before-after.png',
+    markup: () => compareCard(50),
+    attributes: {},
+    act: still,
+  },
+  'before-after-moved': {
+    tag: 'before-after',
+    folder: 'us2.7',
+    file: 'board-vs-widget-before-after-moved.png',
+    markup: () => compareCard(25),
+    attributes: {},
+    act: async (tab) => {
+      const box = await tab.locator('before-after .cmp').boundingBox();
+      await tab.mouse.move(box.x + box.width * 0.6, box.y + box.height / 2);
+      await tab.mouse.down();
+      await tab.mouse.move(box.x + box.width * 0.25, box.y + box.height / 2, { steps: 5 });
+      await tab.mouse.up();
+      await still(tab);
+    },
+  },
+  'audio-clip': {
+    folder: 'us2.7',
+    file: 'board-vs-widget-audio-clip.png',
+    markup: audioCard,
+    attributes: {},
+    act: still,
   },
   'testimonial-card': {
     folder: 'us2.6',
