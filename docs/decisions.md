@@ -1097,3 +1097,11 @@ Owner, 2026-12-22 ("Совсем 1:1"; #253 reopened). The look departures of D2
 - **Q7 (a).** "Search the docs" is not drawn until the site has a search, the link reads "Playground", and hiding lasts until the dev server restarts ("Hide until restart").
 
 This reverses the part of D81 that lists DevTools for the component tree as not planned.
+
+## D234 (2026-12-24) US2.6 is built to its board cards 1:1 (#255)
+
+- **The board over the specification.** `cart-chip` starts at 2 with `free-at` 4, as its card draws it (spec 7.2: 1 and 0); `free-at` of 0 or a word draws no bar. Decided by the session; the owner may reverse.
+- **Stars of the template.** Without `quote`, `testimonial-card` shows the bracketed words and the five stars as the board draws them. This follows from the owner's 1:1 rule, decided by the coordinating session, and replaces row 26 of section 2.6 and that half of AC-03. With a real quote the stars appear only with a `rating`, so the widget invents no review.
+- **States the board does not draw.** A passed moment shows `done-label` in place of the numbers and the date alone below. Three and more digits of days and quantities step down in size, and so does the whole count on a card under 260 px. Long quotes step down and end with an ellipsis, whole in `title`. The perforations are cut by 85%, as the board's squares are drawn, and the shadow sits on a layer under the masked card.
+- **`stepper`** takes its names and limits also as signals, so a change of the page keeps its buttons and the focus.
+- **`clip.mjs`** exits 1 when it finds a cut or an overlap.
