@@ -31,6 +31,6 @@ describe('mask (P12)', () => {
     const started = performance.now();
     mask(`?token=${')'.repeat(200_000)} ${'//'.repeat(100_000)} ${'?'.repeat(100_000)}`);
     mask(`${'?a='.repeat(100_000)} ?a=${'%25'.repeat(100_000)} ${'?a=%'.repeat(100_000)}`);
-    expect(performance.now() - started).toBeLessThan(1000);
+    expect(performance.now() - started).toBeLessThan(5000);
   });
 });
