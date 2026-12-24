@@ -302,6 +302,7 @@ export const serveBuilt = (built, pages) => {
       { prefix: `${base}/embed/fonts/`, root: `${siteRoot}/widget-public/fonts` },
       { prefix: `${base}/embed/`, root: built.dir },
       { prefix: `${base}/fonts/`, root: `${siteRoot}/public/fonts` },
+      { prefix: `${base}/audio/`, root: `${siteRoot}/public/audio` },
     ],
   });
 };

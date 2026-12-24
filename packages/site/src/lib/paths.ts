@@ -49,6 +49,14 @@ export const partAddress = (configured: unknown, path: string) =>
 export const hostsBase = () => partAddress(import.meta.env.VITE_HOSTS_URL, '/hosts/');
 
 /**
+ * Gives the address of the clip that the gallery instance of `audio-clip` plays: a copy that the site serves itself,
+ * from the CC0-1.0 repository `mdn/interactive-examples` (`media/cc0-audio/t-rex-roar.mp3`).
+ *
+ * @returns The path with the base.
+ */
+export const galleryClip = () => withBase('/audio/t-rex-roar.mp3');
+
+/**
  * Tells whether an address belongs to another origin than the page, so that the page cannot read what it shows.
  *
  * @param address - An absolute address or a path.
