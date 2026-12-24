@@ -15,5 +15,6 @@ export const version = '';
  * production graph, where it would move the module up in the bundle.
  *
  * @param _message - The message.
+ * @returns Nothing.
  */
 export const ownWarn = (_message: string): void => undefined;
