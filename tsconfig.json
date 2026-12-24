@@ -19,6 +19,7 @@
     "paths": {
       "@em": ["./src/index.ts"],
       "@em/*": ["./src/*"],
+      "@em-package": ["./package.json"],
       "@tests/*": ["./tests/*"]
     }
   },

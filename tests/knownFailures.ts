@@ -7,6 +7,8 @@ declare module 'vitest' {
   interface ProvidedContext {
     /** The engine of the browser run, set per instance in `vite.config.ts`; absent in the happy-dom run. */
     engine?: Engine;
+    /** Which copy of the library a happy-dom project tests; set for `dom-dev` in `vite.config.ts`. */
+    copy?: 'development';
   }
 }
 

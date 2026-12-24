@@ -1,4 +1,5 @@
-import { batch, onCleanup, signal, untracked, watch } from '@em/signals/signals';
+import { ownSignal } from '@em/devtools/flag';
+import { batch, onCleanup, untracked, watch } from '@em/signals/signals';
 
 /** What the fetcher of a resource receives. */
 export interface ResourceContext {
@@ -57,9 +58,9 @@ export const resource = <T>(
   fetcher: (context: ResourceContext) => T | Promise<T>,
   options: ResourceOptions<T> = {},
 ): Resource<T> => {
-  const data = signal<T | undefined>(options.initial);
-  const error = signal<unknown>(undefined);
-  const loading = signal(false);
+  const data = ownSignal<T | undefined>(options.initial);
+  const error = ownSignal<unknown>(undefined);
+  const loading = ownSignal(false);
   let controller: AbortController | undefined;
   let current = 0;
 

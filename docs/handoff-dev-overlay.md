@@ -1,8 +1,8 @@
 # Handoff: the dev overlay, F4 runs (2026-12-24)
 
-State: #289 (dev tools, layer 1). F1 done: spec 1.2, approved (D233). F2: `docs/plans/2026-12-24-dev-overlay-plan.md` 1.1, written on Fable 5.2, reviewed on Opus 5.6, approved (D234). F3: issues #361 to #389, milestone "Dev tools". The spike is measured in section 3 of the plan and is not committed. US0.1 (#361) and US0.3 (#363, the transform, D240) are done, reviewed together; records in `docs/sessions/24122026-DevOverlay/measure/`.
+State: #289 (dev tools, layer 1). F1 to F3 done: spec 1.2 (D233), plan `docs/plans/2026-12-24-dev-overlay-plan.md` 1.1 (D234), issues #361 to #389. F4 runs. Done: US0.1 (#361, `packages/devtools`), US0.3 (#363, the transform, D240), US1.1 (#365: the flag, `npm run build:dev` into `.dev-dist/`, `dom-dev`, `npm run test:hook`, production files unchanged byte for byte). Records in `docs/sessions/24122026-DevOverlay/measure/`.
 
-Next step: F4 on Sonnet, one story per session: US0.2, US0.4 (`frame.ts` and `sourceMap.ts`, already called by the plugin; its review is its own), US1.1 (#365), then the hook stories.
+Next step: F4 on Sonnet, one story per session: US1.2 (#366, the attach and the signal records), US0.2, US0.4 (`frame.ts` and `sourceMap.ts`, its own review).
 
 From US0.3 (D240): US2.1 adds the root to the mark's file before `/__open-in-editor`; US1.3 and US2.1 handle a mark that arrives before the element is reported.
 
@@ -23,9 +23,15 @@ Learned in the spike (do not repeat):
 
 Risks: the byte identity of the production files is measured with a partial hook, each hook story proves its part; `NODE_ENV=development vite build` ships the hook (R2); the time of an engine job (R-P2).
 
-Not verified: the one-module form in WebKit (the run hangs locally, with the flag off too), the shortcut on real systems, touch, Rollup and Parcel, Windows paths; the full list is in section 5 of the plan.
+Carry over from US1.1:
 
-Decisions (do not reopen): the owner's of 2026-12-20 in #289, D233, DO1 to DO21, B1 to B26, D234, PO1 to PO22.
+- `readHook` returns nothing; `told` in `signals.ts` already calls `tap?.signal?.`. US1.2 makes `check-hook.ts` require the name of the global in `hook.ts` and both development files.
+- A factory of a mocked flag imports nothing from the circle: a browser hangs otherwise (D238).
+- A real engine cannot load a fresh graph per module, and `hook.ts` is not in the import circle yet.
+
+Not verified: WebKit with the hook in the circle (US1.2), the shortcut on real systems, touch, Rollup and Parcel, Windows paths; the full list is in section 5 of the plan.
+
+Decisions (do not reopen): the owner's of 2026-12-20 in #289, D233, DO1 to DO21, B1 to B26, D234, PO1 to PO22, D238, D240.
 
 Prompt for the new session:
 We continue ECMact. Read docs/handoff-dev-overlay.md and the plan docs/plans/2026-12-24-dev-overlay-plan.md. I take <story>.

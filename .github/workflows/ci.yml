@@ -72,6 +72,8 @@ jobs:
         if: needs.changes.outputs.code == 'true'
       - run: npm run build:all
         if: needs.changes.outputs.code == 'true'
+      - run: npm run test:hook
+        if: needs.changes.outputs.code == 'true'
       - run: npm run size --workspace packages/playground
         if: needs.changes.outputs.code == 'true' && matrix.node == 22
       - run: npm run test:llm

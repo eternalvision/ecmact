@@ -1,7 +1,8 @@
 import { trackAttached } from '@em/core/context';
 import { bind, isReactive, read } from '@em/render/bindings';
 import { fill, toNodes } from '@em/render/children';
-import { signal, untracked } from '@em/signals/signals';
+import { ownSignal } from '@em/devtools/flag';
+import { untracked } from '@em/signals/signals';
 import type { Child, Getter } from '@em/types';
 import { warn } from '@em/utils/warn';
 
@@ -139,7 +140,7 @@ export const virtualList = <T>(
   let kind: string | undefined = '';
   let frame = 0;
   let release: () => void;
-  const tick = signal(0);
+  const tick = ownSignal(0);
   fragment.append(start, end);
 
   /** Puts the rows of the rendered range between the two markers, with the spacers that hold the rest. */
