@@ -1,10 +1,10 @@
 # Plan: ECMact dev tools, layer 1: the dev overlay
 
 - Version: 1.1 (24 December 2026)
-- State: draft for the owner's approval
+- State: approved by the owner on 24 December 2026 (D234), with the recommendation of Q-A, Q-B and Q-C
 - Phase: F2. Written on Fable 5.2 (`claude-fable-5-2`). The spike of section 3 ran on Opus 5.6. No code is written in this phase
 - Specification: [2026-12-23-dev-overlay-spec.md](2026-12-23-dev-overlay-spec.md), version 1.2, approved by the owner on 24 December 2026 (D233)
-- Tracker: GitHub Issues of `eternalvision/ecmact`, issue [#289](https://github.com/eternalvision/ecmact/issues/289). The story issues are proposed in section 9 and are not created before the owner's "create"
+- Tracker: GitHub Issues of `eternalvision/ecmact`, issue [#289](https://github.com/eternalvision/ecmact/issues/289). The story issues #361 to #389 were created on 24 December 2026 (section 9), milestone "Dev tools"
 - Materials: the boards in [docs/sessions/20122026-DevOverlay/canvas/](../sessions/20122026-DevOverlay/canvas/), the diagrams and wireframes in [docs/sessions/23122026-DevOverlaySpec/overlay.html](../sessions/23122026-DevOverlaySpec/overlay.html). Records and captures of the stories go to a new folder `docs/sessions/24122026-DevOverlay/`
 - Review: version 1.0 by `sdd-reviewer` on Opus 5.6, nineteen findings; version 1.1 again, fourteen; all worked in (section 13)
 
@@ -516,47 +516,47 @@ Each story changes its own block; the second of two open pull requests takes `ma
 9. The ruleset "Require CI on main": nothing to change, because no job is added. If R-P2 forces a job of its own, its name is added by him.
 10. Look at the first captures beside the boards (US2.2, US2.3) and at the light theme; decide whenever an implementer stops and reports.
 
-## 9. F3 proposal: the issues
+## 9. The issues (F3)
 
-Nothing is created before the owner's "create". Proposed: a milestone "Dev tools" (new), the label `devtools` (new) on every issue, the phase labels `P0` to `P5` (exist). Parent: #289, whose title would become "Dev tools: the overlay". Each description follows the templates of the skill; the estimate and the dependencies are those of the story in section 6. `<n>` is the issue number, written back here.
+Created on 24 December 2026 after the owner's word "Approved, создавай и начинай": the milestone "Dev tools", the label `devtools` on every issue, the phase labels `P0` to `P5`. Parent: #289, now "Dev tools: the overlay". The descriptions name this plan; the estimate and the dependencies are those of the story in section 6.
 
-| Story | Type  | Title                                                             | More labels                   | Branch                            |
-| ----- | ----- | ----------------------------------------------------------------- | ----------------------------- | --------------------------------- |
-| US0.1 | Story | Set up the dev tools workspace and its Vite plugin                | `P0`, `enhancement`           | `feature/<n>-devtools-workspace`  |
-| US0.2 | Story | Test the dev tools in three browsers against a dev server         | `P0`, `browser-tests`         | `feature/<n>-devtools-browser`    |
-| US0.3 | Story | Name signals and components in dev with a source transform        | `P0`, `enhancement`           | `feature/<n>-devtools-transform`  |
-| US0.4 | Story | Map a stack frame to its source line on the dev server            | `P0`, `enhancement`           | `feature/<n>-devtools-frame`      |
-| US1.1 | Story | Build a development copy of the library behind one flag           | `P1`, `enhancement`           | `feature/<n>-hook-build`          |
-| US1.2 | Story | Attach to a dev tools hook and report signals                     | `P1`, `enhancement`           | `feature/<n>-hook-attach`         |
-| US1.3 | Story | Report components, widgets and mounts and answer who reads what   | `P1`, `enhancement`           | `feature/<n>-hook-components`     |
-| US1.4 | Story | Report errors, stores, resources and requests to the hook         | `P1`, `enhancement`           | `feature/<n>-hook-errors-stores`  |
-| US1.5 | Story | Report routers and navigations to the hook                        | `P1`, `enhancement`           | `feature/<n>-hook-routers`        |
-| US2.1 | Story | Collect records and errors in a page agent                        | `P2`, `enhancement`           | `feature/<n>-devtools-agent`      |
-| US2.2 | Story | Show the dev indicator with its states                            | `P2`, `browser-tests`         | `feature/<n>-devtools-indicator`  |
-| US2.3 | Story | Open the dev panel with its tabs and keep its state               | `P2`, `browser-tests`         | `feature/<n>-devtools-panel`      |
-| US2.4 | Story | Fit the dev panel to small screens, themes and a strict policy    | `P2`, `browser-tests`         | `feature/<n>-devtools-panel-fit`  |
-| US2.5 | Story | List errors with their place in the dev panel                     | `P2`, `browser-tests`         | `feature/<n>-devtools-errors`     |
-| US2.6 | Story | Show why the app could not mount                                  | `P2`, `browser-tests`         | `feature/<n>-devtools-failure`    |
-| US2.7 | Story | Show the component tree and the card of a component               | `P2`, `browser-tests`         | `feature/<n>-devtools-components` |
-| US2.8 | Story | Pick a component by clicking it on the page                       | `P2`, `browser-tests`         | `feature/<n>-devtools-picker`     |
-| US2.9 | Story | Show signals, their values and their readers                      | `P2`, `browser-tests`         | `feature/<n>-devtools-signals`    |
-| US3.1 | Story | Ship the development build and the types of the hook              | `P3`, `documentation`         | `feature/<n>-hook-switch-on`      |
-| US3.2 | Task  | Fix the size budgets and check access for the first tools release | `P3`, `browser-tests`         | `feature/<n>-devtools-closing-1`  |
-| US3.3 | Task  | Prepare the release 3.3.0                                         | `P3`, `documentation`         | `feature/<n>-release-3-3-0`       |
-| US3.4 | Task  | Add the release workflow of ecmact-devtools and prepare 0.1.0     | `P3`, `github_actions`        | `feature/<n>-devtools-release`    |
-| US3.5 | Story | Document the dev tools                                            | `P3`, `site`, `documentation` | `feature/<n>-devtools-guide`      |
-| US3.6 | Story | Register the dev tools in the starters                            | `P3`, `enhancement`           | `feature/<n>-devtools-starters`   |
-| US4.1 | Story | Show stores and their last changes                                | `P4`, `browser-tests`         | `feature/<n>-devtools-store`      |
-| US4.2 | Story | Show the route, its params and the history                        | `P4`, `browser-tests`         | `feature/<n>-devtools-router`     |
-| US4.3 | Task  | Close the second tools release and prepare 0.2.0                  | `P4`, `documentation`         | `feature/<n>-devtools-closing-2`  |
-| US5.1 | Story | Show the requests of createHttp                                   | `P5`, `browser-tests`         | `feature/<n>-devtools-network`    |
-| US5.2 | Task  | Close the third tools release and prepare 0.3.0                   | `P5`, `documentation`         | `feature/<n>-devtools-closing-3`  |
+| Issue | Story | Type  | Title                                                             | More labels                   | Branch                            |
+| ----- | ----- | ----- | ----------------------------------------------------------------- | ----------------------------- | --------------------------------- |
+| #361  | US0.1 | Story | Set up the dev tools workspace and its Vite plugin                | `P0`, `enhancement`           | `feature/361-devtools-workspace`  |
+| #362  | US0.2 | Story | Test the dev tools in three browsers against a dev server         | `P0`, `browser-tests`         | `feature/362-devtools-browser`    |
+| #363  | US0.3 | Story | Name signals and components in dev with a source transform        | `P0`, `enhancement`           | `feature/363-devtools-transform`  |
+| #364  | US0.4 | Story | Map a stack frame to its source line on the dev server            | `P0`, `enhancement`           | `feature/364-devtools-frame`      |
+| #365  | US1.1 | Story | Build a development copy of the library behind one flag           | `P1`, `enhancement`           | `feature/365-hook-build`          |
+| #366  | US1.2 | Story | Attach to a dev tools hook and report signals                     | `P1`, `enhancement`           | `feature/366-hook-attach`         |
+| #367  | US1.3 | Story | Report components, widgets and mounts and answer who reads what   | `P1`, `enhancement`           | `feature/367-hook-components`     |
+| #368  | US1.4 | Story | Report errors, stores, resources and requests to the hook         | `P1`, `enhancement`           | `feature/368-hook-errors-stores`  |
+| #369  | US1.5 | Story | Report routers and navigations to the hook                        | `P1`, `enhancement`           | `feature/369-hook-routers`        |
+| #370  | US2.1 | Story | Collect records and errors in a page agent                        | `P2`, `enhancement`           | `feature/370-devtools-agent`      |
+| #371  | US2.2 | Story | Show the dev indicator with its states                            | `P2`, `browser-tests`         | `feature/371-devtools-indicator`  |
+| #372  | US2.3 | Story | Open the dev panel with its tabs and keep its state               | `P2`, `browser-tests`         | `feature/372-devtools-panel`      |
+| #373  | US2.4 | Story | Fit the dev panel to small screens, themes and a strict policy    | `P2`, `browser-tests`         | `feature/373-devtools-panel-fit`  |
+| #374  | US2.5 | Story | List errors with their place in the dev panel                     | `P2`, `browser-tests`         | `feature/374-devtools-errors`     |
+| #375  | US2.6 | Story | Show why the app could not mount                                  | `P2`, `browser-tests`         | `feature/375-devtools-failure`    |
+| #376  | US2.7 | Story | Show the component tree and the card of a component               | `P2`, `browser-tests`         | `feature/376-devtools-components` |
+| #377  | US2.8 | Story | Pick a component by clicking it on the page                       | `P2`, `browser-tests`         | `feature/377-devtools-picker`     |
+| #378  | US2.9 | Story | Show signals, their values and their readers                      | `P2`, `browser-tests`         | `feature/378-devtools-signals`    |
+| #379  | US3.1 | Story | Ship the development build and the types of the hook              | `P3`, `documentation`         | `feature/379-hook-switch-on`      |
+| #380  | US3.2 | Task  | Fix the size budgets and check access for the first tools release | `P3`, `browser-tests`         | `feature/380-devtools-closing-1`  |
+| #381  | US3.3 | Task  | Prepare the release 3.3.0                                         | `P3`, `documentation`         | `feature/381-release-3-3-0`       |
+| #382  | US3.4 | Task  | Add the release workflow of ecmact-devtools and prepare 0.1.0     | `P3`, `github_actions`        | `feature/382-devtools-release`    |
+| #383  | US3.5 | Story | Document the dev tools                                            | `P3`, `site`, `documentation` | `feature/383-devtools-guide`      |
+| #384  | US3.6 | Story | Register the dev tools in the starters                            | `P3`, `enhancement`           | `feature/384-devtools-starters`   |
+| #385  | US4.1 | Story | Show stores and their last changes                                | `P4`, `browser-tests`         | `feature/385-devtools-store`      |
+| #386  | US4.2 | Story | Show the route, its params and the history                        | `P4`, `browser-tests`         | `feature/386-devtools-router`     |
+| #387  | US4.3 | Task  | Close the second tools release and prepare 0.2.0                  | `P4`, `documentation`         | `feature/387-devtools-closing-2`  |
+| #388  | US5.1 | Story | Show the requests of createHttp                                   | `P5`, `browser-tests`         | `feature/388-devtools-network`    |
+| #389  | US5.2 | Task  | Close the third tools release and prepare 0.3.0                   | `P5`, `documentation`         | `feature/389-devtools-closing-3`  |
 
 Three S, twenty M, six L.
 
 ## 10. To decide
 
-Three questions are the owner's. Everything else is decided in section 4 and may be reversed by him.
+Answered by the owner on 24 December 2026 (D234): Q-A (a), Q-B (a), Q-C (a). The options stay as the record. Everything else is decided in section 4 and may be reversed by him.
 
 - **Q-A. May the hook merge into `main` before `v3.2.0`, switched off?** The hook belongs to 3.3.0 (Q3), and 3.2.0 is not tagged yet (#172 to #174 are open). If the hook stories merge first, the package of 3.2.0 differs from one built without them in two places: its source maps `dist/index.js.map` and `dist/index.cjs.map` carry in `sourcesContent` the changed library files, with their guarded calls to the hook and the silent factories (not `hook.ts` itself, which the bundler drops), and `dist/` gains declaration files (`devtools/flag.d.ts`, `devtools/flagOn.d.ts`, `devtools/hook.d.ts`, `types/devtools.d.ts`) while existing ones such as `signals/signals.d.ts` change; none is reachable through `exports`. The two files that run, `dist/index.js` and `dist/index.cjs`, stay identical byte for byte: measured for the flag and a partial hook, and for the complete hook a gate that every hook story has to pass, not a fact yet. (a) Merge switched off, as PO1: track A starts now, and 3.2.0 ships those maps and declaration files. (b) The hook stories wait for the tag `v3.2.0`: 3.2.0 holds nothing of the hook; only US0.1 to US0.4 can run until then, and the agent and everything after it wait with the hook. (c) An integration branch for track A until the tag: nothing in 3.2.0, but the branch drifts from `main` under #240 and the work of 3.2, and the tools on `main` cannot be tested against it. Recommendation: (a), provided the owner accepts those lines in the maps and unreachable declaration files in 3.2.0; nothing that runs and nothing documented changes, and (b) costs the lead of the whole track. If 3.2.0 must hold nothing of 3.3, then (b).
 - **Q-B. What AC-40, AC-45 and AC-55 are checked on, once the starter changes.** The three criteria name the starter of today: the tree "mount #app", `<em-app>`, `<em-logo>`, `<em-counter>` and one row `count`. #172 makes the starter a router app in the light DOM and merges before 3.2.0, so before AC-55 can be recorded; #270 redraws its page. A freshly scaffolded project will then show more components and a row "route". (a) AC-40 and AC-45 run on the fixture of PO19, which keeps the three components; AC-55 is recorded on the scaffolded `base` project of that day: the indicator, its own tree under "mount #app" and its `count` row, with a capture. This departs from the letter of AC-55, so the owner's yes is a decision of his; a session does not edit the specification. (b) The browser tests scaffold the live template: AC-40 and AC-45 follow the starter and are rewritten with #172, #270 and every later change of it, and the two epics block each other. (c) The criteria to the letter: the starter keeps the three components, which contradicts #172. Recommendation: (a).
