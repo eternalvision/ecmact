@@ -1136,3 +1136,11 @@ This reverses the part of D81 that lists DevTools for the component tree as not 
 - **Names follow the table of G07 only:** a declaration, `=`, a class field, a property with a plain key (a private name keeps its `#`). A default value and `??=` give no name.
 - **For US2.1:** the file is relative, and Vite's `/__open-in-editor` resolves it against the working directory, so the tools must add the root before they open it. `mark` must not throw, and the first mark of an object wins (a parameter named `signal` may mark a second time).
 - **For US1.3:** an element is marked when `em.X()` returns, before it is connected. PO10 keeps a mark only for an object already reported, so the agent or the hook has to allow for this.
+
+## D243 (2026-12-24) The page agent (#370)
+
+- **A mark of an element is kept before the library reports it** (PO10 said: only for an object a copy told of). `em.X()` marks its element before it is connected (D240). The marks are weak, so an element that is never reported costs nothing.
+- **The interface meets the agent at `__ECMACT_DEVTOOLS__.overlay`**, a member of the tool's own (7.1), not one of the hook's contract.
+- **The masking of P12 is in the agent already** (`shared/mask.ts`): no message holds a secret of an address, also of one inside another address.
+- **The tag of the agent carries the root of the project** (`data-root`), which `editorFile` adds to the file of a mark before `/__open-in-editor` (D240).
+- **The stack of an entry holds frame lines only**, at most 50 and 2 000 characters together.
