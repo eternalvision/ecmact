@@ -1148,3 +1148,11 @@ This reverses the part of D81 that lists DevTools for the component tree as not 
 - **So** `dev` comes from a module of its own that imports nothing, `devOff.ts` for `flag.ts` and `devOn.ts` for `flagOn.ts`, each re-exported first, and the hook says `tap = dev ? readHook() : undefined`. The build still swaps one module (DO19).
 - **`warn` comes through the flag too**, as `ownWarn`: a production flag has a function that does nothing, `flagOn` hands out `warn`. An import of `warn` in `hook.ts` moved `warn.ts` up in `dist/index.js`, and the production files have to stay the same byte for byte.
 - Set aside: the hook's own `console.warn` (it would ignore `configure({ warnings: false })`); two swapped modules (the fallback of PO2, the owner's).
+
+## D243 (2026-12-24) The page agent (#370)
+
+- **A mark of an element is kept before the library reports it** (PO10 said: only for an object a copy told of). `em.X()` marks its element before it is connected (D240). The marks are weak, so an element that is never reported costs nothing.
+- **The interface meets the agent at `__ECMACT_DEVTOOLS__.ecmactOverlay`**, a member of the tool's own (7.1), not one of the hook's contract.
+- **The masking of P12 is in the agent already** (`shared/mask.ts`): no message holds a secret of an address, also of one inside another address.
+- **The tag of the agent carries the root of the project** (`data-root`), which `editorFile` adds to the file of a mark before `/__open-in-editor` (D240).
+- **The stack of an entry holds frame lines only**, at most 50 and 2 000 characters together.

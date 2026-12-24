@@ -123,7 +123,8 @@ export const createPlugin = (folder: string, options?: DevtoolsPluginOptions): P
         scripts.map((name) => ({
           tag: 'script',
           attrs: {
-            ...(name === 'ui.js' ? { type: 'module' } : {}),
+            // the agent adds the root to the file of a mark before it opens the editor (D240)
+            ...(name === 'ui.js' ? { type: 'module' } : { 'data-root': root }),
             src: `${base}${services}${name}`,
             ...(nonce ? { nonce } : {}),
           },
