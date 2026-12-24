@@ -1122,3 +1122,17 @@ This reverses the part of D81 that lists DevTools for the component tree as not 
 - **Words beyond the specification:** `spoken-text` (`before-after`), `failed-text`, `seek-name`, `time-text` (`audio-clip`).
 - **Events.** A clip that fails while it sounds sends `pause`; `ended` is sent only for a clip that was sounding.
 - **The drag** is `scrub` of `controls.ts` over a range that draws nothing (D183), from 10 to 90 as the board's range; it follows the first finger only.
+
+## D241 (2026-12-24) US2.8: `copy-command`, `contrast-check` and `recipe-scale` (#257)
+
+Decided by the session; the owner may reverse each.
+
+- **The verdicts of `contrast-check`** are drawn in the two fixed colours of the board (black on `#FFE500`, `#FFE500` on black), not in "black and white" as AC-02 and spec 7.2 say: the board draws them so (D223), and the point of the criterion holds, because neither depends on `fg` or `bg`.
+- **Words beyond the specification:** `managers-name`, `line-name` (`copy-command`), `items-name` (`recipe-scale`).
+- **`copyAction`** (the copy pattern of US1.2) takes signals too, has `oncopied`, puts `data-state` on its status line, ignores an answer of the clipboard about a text that is gone, and clears its timer when the widget goes. Its line is a read-only input, so a long command scrolls in it and the selection for a copy by hand works in every engine.
+- **What `copy-command` accepts.** `package` must be an npm name (with a scope and a version or tag), so that markup or a second shell command never reaches the clipboard; a name that begins with `~` or ends like an archive is read by a manager as a path and is refused. `managers` are `npm`, `pnpm`, `yarn` and `bun`. Anything else gives the default. A change of `managers` keeps the manager the visitor chose while the new list has it. The native `copy` of the browser is stopped at the card, so that `copy` reaches the page only from the widget.
+- **What `recipe-scale` accepts.** `items` is a list of one to twenty records; a list with one wrong record is no list, so that no ingredient is lost in silence; more than six scroll, and a list of the page is always a stop of the keyboard, because six long names overflow too and WebKit does not focus a scroller by itself. An amount from 10 on is written whole, a smaller one with up to two decimals (the board rounds to whole numbers only, which would write a third of an egg as 0). The template state is the same.
+- **A colour with transparency** is laid over white, and the text over that. The ratio is written with one decimal, cut down and not rounded when rounding would reach 4.5 or 7 that the pair misses.
+- **Long words of the page.** The copy button and the word under the number end in an ellipsis and repeat the whole text in `title`.
+- **The disabled `+` of `recipe-scale`** (a state the board does not draw) is an outline like `−`, not a light dashed line inside the dark fill.
+- **The check mark** of the two cards names `Lucida Grande` after their face, the font that draws the `✓` of the board on a Mac.
