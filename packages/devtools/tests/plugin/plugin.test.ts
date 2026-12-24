@@ -177,6 +177,14 @@ describe('the host services', () => {
     });
   });
 
+  it('serves the script of its own tag under a `base` that is encoded in the address', async () => {
+    await serve(config(undefined, { base: '/my app/' }), async (_server, origin) => {
+      const text = await (await fetch(`${origin}/my%20app/`)).text();
+      const src = /src="([^"]*agent\.js)"/.exec(text)?.[1];
+      await expect((await fetch(`${origin}${src}`)).text()).resolves.toBe('/* agent */\n');
+    });
+  });
+
   // the list of the scripts is closed, so no other file of the folder or beside it is reachable
   it.each(['nothing.js', '', 'plugin.ts', 'agent.js.map', '..%2fagent.js'])(
     'answers 404 for %j',
