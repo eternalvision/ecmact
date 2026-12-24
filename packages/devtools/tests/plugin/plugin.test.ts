@@ -1,4 +1,4 @@
-import { mkdtemp, rm, writeFile, readFile, readdir } from 'node:fs/promises';
+import { mkdir, mkdtemp, realpath, rm, writeFile, readFile, readdir } from 'node:fs/promises';
 import { get as request } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -233,5 +233,29 @@ describe('the transform', () => {
         server.config.root,
       );
     });
+  });
+
+  it('marks before an earlier `pre` plugin has moved the lines, and leaves the cache of Vite', async () => {
+    const seen: string[] = [];
+    const shift = {
+      name: 'shift',
+      enforce: 'pre' as const,
+      transform: (code: string) => `// moved\n${code}`,
+    };
+    vi.mocked(transformSource).mockImplementation((code, id) => {
+      seen.push(`${id.split('/').slice(-2).join('/')} ${code.split('\n')[0]}`);
+      return undefined;
+    });
+    // as Vite gives the ids: without the links of the system's folder for temporary files
+    const cacheDir = join(await realpath(root), 'cache');
+    await mkdir(cacheDir, { recursive: true });
+    await writeFile(join(cacheDir, 'dep.ts'), 'export const b = 1;\n');
+    const inline = config(undefined, { cacheDir });
+    await serve({ ...inline, plugins: [shift, createPlugin(files)] }, async (server) => {
+      await server.transformRequest('/main.ts');
+      await server.transformRequest('/cache/dep.ts');
+    });
+    expect(seen).toContainEqual(expect.stringMatching(/main\.ts export const a: number = 1;$/));
+    expect(seen.filter((entry) => entry.startsWith('cache/'))).toEqual([]);
   });
 });
