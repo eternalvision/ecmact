@@ -35,6 +35,7 @@ const types = {
   '.jpg': 'image/jpeg',
   '.txt': 'text/plain',
   '.webmanifest': 'application/manifest+json',
+  '.mp3': 'audio/mpeg',
 };
 
 /**
@@ -74,9 +75,21 @@ export const serve = async ({ folders, memory = {} }) => {
       if (path.endsWith('/')) file = join(file, 'index.html');
       try {
         const body = await readFile(file);
-        response.writeHead(200, {
-          'content-type': types[extname(file)] ?? 'application/octet-stream',
-        });
+        const type = types[extname(file)] ?? 'application/octet-stream';
+        // a media element asks for a part of its file (WebKit does not play without the answer 206).
+        const range = type.startsWith('audio/') && /^bytes=(\d+)-(\d*)$/.exec(request.headers.range);
+        if (range) {
+          const from = Number(range[1]);
+          const to = range[2] ? Math.min(Number(range[2]), body.length - 1) : body.length - 1;
+          response.writeHead(206, {
+            'content-type': type,
+            'content-range': `bytes ${from}-${to}/${body.length}`,
+            'accept-ranges': 'bytes',
+            'content-length': to - from + 1,
+          });
+          return response.end(body.subarray(from, to + 1));
+        }
+        response.writeHead(200, { 'content-type': type });
         return response.end(body);
       } catch {
         /* try the next folder, then the SPA fallback */

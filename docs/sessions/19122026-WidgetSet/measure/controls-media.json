@@ -1,0 +1,90 @@
+{
+  "script": "controls",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "e834bac",
+  "at": "2026-12-24T19:41:19.957Z",
+  "status": "measured",
+  "story": "US2.7",
+  "engines": {
+    "chromium": {
+      "seen": {
+        "240px": {
+          "asked": 1,
+          "spoken": "0:01 of 0:02",
+          "line": "0:02 clip"
+        },
+        "260px": {
+          "asked": 1,
+          "spoken": "0:01 of 0:02",
+          "line": "0:02 clip"
+        },
+        "360px": {
+          "asked": 1,
+          "spoken": "0:01 of 0:02",
+          "line": "0:02 clip"
+        },
+        "missing": {
+          "asked": 2
+        },
+        "touch before-after": {
+          "across": 75,
+          "down": 75,
+          "scrolled": 195
+        },
+        "touch audio-clip": {
+          "across": 24,
+          "down": 24,
+          "scrolled": 194
+        }
+      },
+      "problems": []
+    },
+    "firefox": {
+      "seen": {
+        "240px": {
+          "asked": 1,
+          "spoken": "0:01 of 0:02",
+          "line": "0:02 clip"
+        },
+        "260px": {
+          "asked": 1,
+          "spoken": "0:01 of 0:02",
+          "line": "0:02 clip"
+        },
+        "360px": {
+          "asked": 1,
+          "spoken": "0:01 of 0:02",
+          "line": "0:02 clip"
+        },
+        "missing": {
+          "asked": 2
+        }
+      },
+      "problems": []
+    },
+    "webkit": {
+      "seen": {
+        "240px": {
+          "asked": 2,
+          "spoken": "0:01 of 0:02",
+          "line": "0:02 clip"
+        },
+        "260px": {
+          "asked": 2,
+          "spoken": "0:01 of 0:02",
+          "line": "0:02 clip"
+        },
+        "360px": {
+          "asked": 2,
+          "spoken": "0:01 of 0:02",
+          "line": "0:02 clip"
+        },
+        "missing": {
+          "asked": 2
+        }
+      },
+      "problems": []
+    }
+  },
+  "problems": []
+}
