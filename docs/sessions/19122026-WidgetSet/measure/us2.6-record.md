@@ -32,7 +32,7 @@ Board comparisons: `captures/us2.6/board-vs-widget-{cart-chip,cart-chip-free,lau
 
 ## Review
 
-No critical, 4 important, 4 minor. Fixed: three digits of days ran into the colon; accents of the first line were cut; `cart-chip` rebuilt its stepper and lost focus when the page changed a limit or a name; no removal test; narrow, long, launched and dark captures were missing; a `qty` set before a wider `max` stayed clamped. Found while fixing, by eye: three digits of `cart-chip` met the plus button at 240 px; the quote mark of a long quote met the label. Not changed: the attribute `role` of `testimonial-card` is also the ARIA role of the host (the name is the specification's, 7.2; a rename is cheap before US6.2 and is the owner's call).
+No critical, 4 important, 4 minor. Fixed: three digits of days ran into the colon; accents of the first line were cut; `cart-chip` rebuilt its stepper and lost focus when the page changed a limit or a name; no removal test; narrow, long, launched and dark captures were missing; a `qty` set before a wider `max` stayed clamped. Found while fixing, by eye: three digits of `cart-chip` met the plus button at 240 px; the quote mark of a long quote met the label. Not changed: the attribute `role` of `testimonial-card` is also the ARIA role of the host (the name is the specification's, 7.2; a rename is cheap before US6.2 and is the owner's call). Renamed to `job` in US2.7 (D236).
 
 ## Not verified
 

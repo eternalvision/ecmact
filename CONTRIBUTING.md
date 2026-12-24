@@ -67,6 +67,7 @@ The repository is an npm workspace. The library is the root package; tools live 
 | `packages/site/`          | `ecmact-site`       | The public website: documentation and live demos in English and Russian, written with ECMact itself. Private, deployed to Cloudflare Workers (`ecmact.dev`)                                                                                                                           |
 | `workers/`                | (not packages)      | One folder per Cloudflare Worker (`docs`, `starter`, `widget`, `embed`, `hosts`, `play`): `wrangler.jsonc`, `_headers` (`play` has none: its build writes it), and the ignored `dist` that `node scripts/build-worker.mjs <name>` writes. The deploy runs in Workers Builds, not here |
 | `packages/playground/`    | `ecmact-playground` | The playground at `play.ecmact.dev`: an editor with the types of the library and a sandboxed preview. Private                                                                                                                                                                         |
+| `packages/devtools/`      | `ecmact-devtools`   | The dev tools: a Vite plugin that adds an overlay to the dev server. Private until its first release                                                                                                                                                                                  |
 
 Every package follows the same rules: aliases, tests that mirror `src/`, 100% coverage.
 
@@ -163,6 +164,7 @@ Inside `src/` and `tests/` (of every package), import through aliases instead of
 | `@tests/<path>`  | `tests/<path>`                      | `import { tick } from '@tests/helpers';`                                      |
 | `@create/<path>` | `packages/create-ecmact/src/<path>` | `import { run } from '@create/index';` (only inside `packages/create-ecmact`) |
 | `@site/<path>`   | `packages/site/src/<path>`          | `import { brand } from '@site/lib/brand';` (only inside `packages/site`)      |
+| `@dev/<path>`    | `packages/devtools/src/<path>`      | `import { atTop } from '@dev/shared/top';` (only inside `packages/devtools`)  |
 
 - The aliases are defined once per package, in `compilerOptions.paths` of its `tsconfig.json`. Vite and Vitest read them from there (`resolve.tsconfigPaths`), so there is nothing to keep in sync. In `packages/site`, `@em` and `ecmact` both resolve to the library source.
 - ESLint (`no-restricted-imports`) rejects `./` and `../` imports in `src/` and `tests/` of the library and of every package, so new files follow the rule automatically.

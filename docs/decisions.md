@@ -1113,3 +1113,18 @@ This reverses the part of D81 that lists DevTools for the component tree as not 
 - **States the board does not draw.** A passed moment shows `done-label` in place of the numbers and the date alone below. Three and more digits of days and quantities step down in size, and so does the whole count on a card under 260 px. Long quotes step down and end with an ellipsis, whole in `title`. The perforations are cut by 85%, as the board's squares are drawn, and the shadow sits on a layer under the masked card.
 - **`stepper`** takes its names and limits also as signals, so a change of the page keeps its buttons and the focus.
 - **`clip.mjs`** exits 1 when it finds a cut or an overlap.
+
+## D236 (2026-12-24) US2.7: `before-after` and `audio-clip` (#256)
+
+- **The clip is on the site** (owner, "Копия на нашем сайте"). `packages/site/public/audio/t-rex-roar.mp3` is a copy of `media/cc0-audio/t-rex-roar.mp3` of `github.com/mdn/interactive-examples` (CC0-1.0, archived), 39 868 bytes, 2.1 s. `galleryClip()` gives its address under the base path. `audio-clip` names no outside origin; `film` stays in `net.ts`.
+- **`testimonial-card`:** the attribute `role` is now `job`, because `role` on a host is its ARIA role. No alias: the set is not published. Decided by the coordinating session.
+- **The template keeps the board.** "0:42 clip · 1x", the drawn wave and thirteen lit bars; its button and bars do nothing. With a clip the line shows its length only, and "–:––" until the first press, because nothing is read before it. Bars without `peaks` are even.
+- **Words beyond the specification:** `spoken-text` (`before-after`), `failed-text`, `seek-name`, `time-text` (`audio-clip`).
+- **Events.** A clip that fails while it sounds sends `pause`; `ended` is sent only for a clip that was sounding.
+- **The drag** is `scrub` of `controls.ts` over a range that draws nothing (D183), from 10 to 90 as the board's range; it follows the first finger only.
+
+## D238 (2026-12-24) US1.1: a test switches the flag by a factory that imports nothing (#365)
+
+- **PO4 said** that the hook's test files replace the flag module with `flagOn` through `vi.mock`. In a browser a factory that imports `flagOn` never settles, because `flagOn` and the signals module import each other (the circle of PO2); the library's Chromium run stood still on it, and happy-dom hid it.
+- **So** the factory is `() => ({ dev: true })`, and what `flagOn` hands out is checked in `tests/devtools/flagOn.test.ts`, which mocks nothing. The product code is as planned; the real modules load in the engines.
+- **PC-01 is fresh only in happy-dom:** an engine keeps the modules it evaluated. Set aside: a second chromium instance with the alias (the fallback of PO4), which stays open for the later hook stories if a factory is not enough for them.

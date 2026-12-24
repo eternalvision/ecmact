@@ -25,7 +25,8 @@ import { buildControls, controlsPage } from './controlsPage.mjs';
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target set     (the segments of `price-toggle`, US2.3)
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target ask     (the controls of section 02, US2.4 and US2.5)
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target sell    (the controls of section 03, US2.6)
- *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --serve   (only serves the page, for the screen reader pass)
+ *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target media   (the divider and the clip, US2.7)
+ *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --serve  (only serves the page, for the screen reader pass)
  *
  * Run from the repository root, on Node 22. The record goes to `measure/controls.json`.
  */
@@ -1309,6 +1310,387 @@ const sell = async () => {
   }
 };
 
+/**
+ * The two widgets of US2.7 (`--target media`) on a session page, in each engine: the divider and the seek bar by the
+ * keys and the mouse, and by an emulated touch in Chromium (a vertical swipe scrolls the page and takes the drag
+ * back); the values of `split` at and past the ends; no request for the clip before the first press; `play`, `pause`
+ * and `ended`; a missing clip says so and a new press asks again; the template does nothing; a removed element stops.
+ */
+const media = async () => {
+  const { buildSession, sessionPage } = await import('./lib.mjs');
+  const clip = `${base}/audio/t-rex-roar.mp3`;
+  const tags = ['before-after', 'audio-clip'];
+  const widths = [240, 260, 360];
+  const colours = ['#c2185b', '#0277bd'];
+  const picture = (slot, colour) =>
+    `<img slot="${slot}" alt="" src="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" fill="${colour}"/></svg>`)}">`;
+  const items = [
+    { tag: 'before-after' },
+    { tag: 'audio-clip', attributes: { src: clip, label: 'T-rex roar' } },
+  ];
+  const pages = widths.map((w) => ({
+    path: `/media-${w}.html`,
+    html: sessionPage(items, { width: w }).replace(
+      '<script src',
+      '<div style="height:1600px"></div><script src',
+    ),
+  }));
+  pages.push({
+    path: '/media-states.html',
+    html: sessionPage([
+      { tag: 'before-after', attributes: { split: '-5' } },
+      { tag: 'before-after', attributes: { split: '140' } },
+      { tag: 'before-after', attributes: { split: 'half' } },
+      { tag: 'audio-clip' },
+      { tag: 'audio-clip', attributes: { src: `${base}/audio/no-such.mp3` } },
+    ]).replace(
+      '<before-after split="-5"></before-after>',
+      `<before-after split="-5">${picture('before', colours[0])}${picture('after', colours[1])}</before-after>`,
+    ),
+  });
+  const local = await serveBuilt(await buildSession(tags), pages);
+  try {
+    const engines = await eachEngine(async (name, browser) => {
+      const problems = [];
+      const seen = {};
+      const expect = (ok, text) => ok || problems.push(text);
+      const tabKey = name === 'webkit' ? 'Alt+Tab' : 'Tab';
+      const open = async (path, viewport, options = {}) => {
+        const context = await browser.newContext({ viewport, deviceScaleFactor: 2, ...options });
+        const page = await context.newPage();
+        const asked = [];
+        page.on(
+          'request',
+          (r) => r.url().endsWith('.mp3') && asked.push(r.headers().range ?? 'whole'),
+        );
+        page.on('pageerror', (e) => problems.push(String(e)));
+        await page.goto(`${local.origin}${base}/${path}`);
+        await page.waitForFunction(() => document.querySelector('audio-clip')?.shadowRoot);
+        await page.evaluate(() => document.fonts.ready);
+        await page.evaluate(() => {
+          window.__events = [];
+          ['change', 'play', 'pause', 'ended'].forEach((type) =>
+            document.addEventListener(type, (e) => {
+              const tag = e.target.localName;
+              if (tag === 'before-after' || tag === 'audio-clip')
+                window.__events.push(type === 'change' ? e.detail.split : type);
+            }),
+          );
+        });
+        return { context, page, asked };
+      };
+      const events = (page) => page.evaluate(() => window.__events.splice(0));
+      const value = (page, tag) =>
+        page.evaluate(
+          (t) => Number(document.querySelector(t).shadowRoot.querySelector('input').value),
+          tag,
+        );
+      const clipState = (page, index = 0) =>
+        page.evaluate((i) => {
+          const root = document.querySelectorAll('audio-clip')[i].shadowRoot;
+          return {
+            button: root.querySelector('button').getAttribute('aria-label'),
+            line: root.querySelector('.length').textContent,
+            lit: root.querySelectorAll('.bar.on').length,
+            status: root.querySelector('[role="status"]').textContent,
+            spoken: root.querySelector('input').getAttribute('aria-valuetext'),
+          };
+        }, index);
+
+      for (const w of widths) {
+        const { context, page, asked } = await open(`media-${w}.html`, {
+          width: w + 80,
+          height: 800,
+        });
+        const sizes = await page.evaluate(() =>
+          ['.cmp', '.wave', '.play'].map((s) => {
+            const tag = s === '.cmp' ? 'before-after' : 'audio-clip';
+            const r = document
+              .querySelector(tag)
+              .shadowRoot.querySelector(s)
+              .getBoundingClientRect();
+            return { s, w: r.width, h: r.height };
+          }),
+        );
+        sizes
+          .filter((s) => s.w < 44 || s.h < 44)
+          .forEach((s) => problems.push(`${w}px: ${s.s} is ${s.w}x${s.h}`));
+
+        // the instance with the clip, as the gallery shows it: before the first press and after a pause.
+        const shoot = async (state) => {
+          if (w !== 360) return;
+          await mkdir(`${session}/captures/us2.7`, { recursive: true });
+          await page.evaluate(() => {
+            let el = document.activeElement;
+            while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
+            el?.blur();
+          });
+          await page
+            .locator('audio-clip')
+            .screenshot({ path: `${session}/captures/us2.7/clip-${state}-${name}.png` });
+        };
+        await shoot('unread');
+
+        // the keys of the divider.
+        await page.keyboard.press(tabKey);
+        await page.keyboard.press('ArrowRight');
+        expect((await value(page, 'before-after')) === 51, `${w}px: ArrowRight gave no 51`);
+        await page.keyboard.press('Home');
+        expect((await value(page, 'before-after')) === 10, `${w}px: Home gave no 10`);
+        await page.keyboard.press('End');
+        expect((await value(page, 'before-after')) === 90, `${w}px: End gave no 90`);
+        const spoken = await page.evaluate(() =>
+          document
+            .querySelector('before-after')
+            .shadowRoot.querySelector('input')
+            .getAttribute('aria-valuetext'),
+        );
+        expect(spoken === 'Before 90 percent', `${w}px: spoken ${spoken}`);
+        let sent = await events(page);
+        expect(sent.join() === '51,10,90', `${w}px: change sent ${sent.join()}`);
+        const outline = await page.evaluate(
+          () =>
+            getComputedStyle(
+              document.querySelector('before-after').shadowRoot.querySelector('.cmp'),
+            ).outlineStyle,
+        );
+        expect(outline === 'solid', `${w}px: no focus mark on the picture`);
+
+        // the drag of the divider, also past the edge.
+        const box = await page.locator('before-after .cmp').boundingBox();
+        const y = box.y + box.height / 3;
+        await page.mouse.move(box.x + box.width * 0.25, y);
+        await page.mouse.down();
+        expect((await value(page, 'before-after')) === 25, `${w}px: a press at 25% gave no 25`);
+        await page.mouse.move(box.x + box.width * 0.75, y, { steps: 5 });
+        expect((await value(page, 'before-after')) === 75, `${w}px: a drag to 75% gave no 75`);
+        await page.mouse.move(box.x + box.width + 30, y + 250, { steps: 5 });
+        expect((await value(page, 'before-after')) === 90, `${w}px: past the edge gave no 90`);
+        await page.mouse.up();
+        await events(page);
+
+        // the clip: nothing is asked for before the first press.
+        expect(asked.length === 0, `${w}px: the clip was asked before a press`);
+        await page.keyboard.press(tabKey);
+        const bar = await page.evaluate(
+          () => document.querySelector('audio-clip').shadowRoot.activeElement?.type,
+        );
+        if (bar !== 'range') {
+          await page.locator('audio-clip input').focus();
+        }
+        await page.keyboard.press('ArrowRight');
+        await page.keyboard.press('ArrowRight');
+        let state = await clipState(page);
+        expect(state.lit === 2, `${w}px: two arrows lit ${state.lit} bars`);
+        await page.keyboard.press('Home');
+        expect(asked.length === 0, `${w}px: the seek bar asked for the clip`);
+        await page.locator('audio-clip .play').click();
+        await page
+          .waitForFunction(() => window.__events.includes('play'), null, {
+            timeout: 5000,
+          })
+          .catch(() => problems.push(`${w}px: the clip did not play`));
+        // the script makes no sound (`launchSilent`); only WebKit shows that on the element.
+        if (name === 'webkit') {
+          const muted = await page.evaluate(
+            () => document.querySelector('audio-clip').shadowRoot.querySelector('audio').muted,
+          );
+          expect(muted, `${w}px: WebKit plays the clip aloud`);
+        }
+        await page.locator('audio-clip .play').click();
+        await page
+          .waitForFunction(() => window.__events.includes('pause'), null, {
+            timeout: 5000,
+          })
+          .catch(() => problems.push(`${w}px: the clip did not pause`));
+        state = await clipState(page);
+        expect(state.button === 'Play the clip', `${w}px: after pause ${state.button}`);
+        expect(state.line === '0:02 clip', `${w}px: the line is ${state.line}`);
+        await shoot('paused');
+        await page.locator('audio-clip .play').click();
+        await page
+          .waitForFunction(() => window.__events.includes('ended'), null, {
+            timeout: 8000,
+          })
+          .catch(() => problems.push(`${w}px: the clip did not end`));
+        state = await clipState(page);
+        sent = await events(page);
+        expect(sent.join() === 'play,pause,play,ended', `${w}px: sent ${sent.join()}`);
+        expect(state.lit === 32, `${w}px: at the end ${state.lit} bars`);
+        // a seek by a press on the bars.
+        const wave = await page.locator('audio-clip .wave').boundingBox();
+        await page.mouse.click(wave.x + wave.width * 0.5, wave.y + wave.height / 2);
+        state = await clipState(page);
+        expect(state.lit === 16, `${w}px: a press in the middle lit ${state.lit}`);
+        // one load after the press; WebKit asks for the first two bytes before it asks for the file.
+        const loads = asked.filter((range) => range !== 'bytes=0-1');
+        expect(loads.length === 1, `${w}px: the clip was loaded ${loads.length} times: ${asked}`);
+        seen[`${w}px`] = { asked: [...asked], spoken: state.spoken, line: state.line };
+
+        // the removed element stops.
+        await page.locator('audio-clip .play').click();
+        await page
+          .waitForFunction(() => window.__events.includes('play'), null, {
+            timeout: 5000,
+          })
+          .catch(() => problems.push(`${w}px: the clip did not play again`));
+        const stopped = await page.evaluate(async () => {
+          const host = document.querySelector('audio-clip');
+          const sound = host.shadowRoot.querySelector('audio');
+          host.remove();
+          await new Promise((done) => setTimeout(done, 100));
+          return sound.paused && !sound.hasAttribute('src');
+        });
+        expect(stopped, `${w}px: the removed element still plays`);
+        await context.close();
+      }
+
+      const { context, page, asked } = await open('media-states.html', {
+        width: 480,
+        height: 900,
+      });
+      const splits = await page.evaluate(() =>
+        [...document.querySelectorAll('before-after')].map((e) =>
+          Number(e.shadowRoot.querySelector('input').value),
+        ),
+      );
+      expect(splits.join() === '10,90,50', `split of -5, 140 and a word: ${splits.join()}`);
+      // the pictures of the page fill the slots, and a drag over them moves the divider.
+      const pictures = await page.evaluate(() => {
+        const host = document.querySelector('before-after');
+        const cmp = host.shadowRoot.querySelector('.cmp').getBoundingClientRect();
+        return [...host.querySelectorAll('img')].map((img) => {
+          const r = img.getBoundingClientRect();
+          return Math.round(r.width - cmp.width) === 0 && Math.round(r.height - cmp.height) === 0;
+        });
+      });
+      expect(pictures.join() === 'true,true', `the pictures do not fill the slots: ${pictures}`);
+      const first = await page.locator('before-after .cmp').first().boundingBox();
+      await page.mouse.move(first.x + first.width * 0.3, first.y + 40);
+      await page.mouse.down();
+      await page.mouse.move(first.x + first.width * 0.6, first.y + 40, { steps: 5 });
+      await page.mouse.up();
+      const moved = await value(page, 'before-after');
+      expect(moved === 60, `a drag over a picture gave ${moved}`);
+      await page.evaluate(() => document.activeElement?.blur());
+      await mkdir(`${session}/captures/us2.7`, { recursive: true });
+      await page
+        .locator('before-after')
+        .first()
+        .screenshot({ path: `${session}/captures/us2.7/pictures-${name}.png` });
+
+      // the template: the button and the bars do nothing.
+      const template = await clipState(page, 0);
+      await page.locator('audio-clip .play').first().click({ force: true });
+      const bars = await page.locator('audio-clip .wave').first().boundingBox();
+      await page.mouse.click(bars.x + 4, bars.y + bars.height / 2);
+      const after = await clipState(page, 0);
+      expect(
+        JSON.stringify(after) === JSON.stringify(template) && template.lit === 13,
+        `the template changed: ${JSON.stringify(after)}`,
+      );
+      expect(asked.length === 0, 'the page of states asked for a clip before a press');
+
+      // a missing clip.
+      const play = page.locator('audio-clip .play').nth(1);
+      for (const times of [1, 2]) {
+        await play.click();
+        await page
+          .waitForFunction(
+            () =>
+              document.querySelectorAll('audio-clip')[1].shadowRoot.querySelector('.length')
+                .textContent === 'clip unavailable',
+            null,
+            { timeout: 5000 },
+          )
+          .catch(() => problems.push(`press ${times}: no line for a missing clip`));
+        await page.waitForTimeout(300);
+        const state = await clipState(page, 1);
+        expect(
+          state.button === 'Play the clip' && state.status === 'clip unavailable',
+          `press ${times} on a missing clip: ${JSON.stringify(state)}`,
+        );
+      }
+      seen.missing = { asked: asked.length };
+      expect(asked.length >= 2, `a new press asked ${asked.length} times in all`);
+      await context.close();
+
+      // a right-to-left page: the divider still goes the way of the arrow, as it is drawn from the left.
+      const rtl = await open('media-360.html', { width: 440, height: 800 });
+      await rtl.page.evaluate(() => (document.documentElement.dir = 'rtl'));
+      await rtl.page.locator('before-after input').focus();
+      await rtl.page.keyboard.press('ArrowRight');
+      const turned = await value(rtl.page, 'before-after');
+      expect(turned === 51, `ArrowRight on a right-to-left page gave ${turned}`);
+      await rtl.context.close();
+
+      // touch: Chromium only can send a real one.
+      if (name === 'chromium') {
+        const { context, page } = await open(
+          'media-360.html',
+          { width: 440, height: 700 },
+          { hasTouch: true },
+        );
+        const cdp = await context.newCDPSession(page);
+        const swipe = async (from, dx, dy) => {
+          await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] });
+          for (let i = 1; i <= 10; i++) {
+            await cdp.send('Input.dispatchTouchEvent', {
+              type: 'touchMove',
+              touchPoints: [{ x: from.x + (dx * i) / 10, y: from.y + (dy * i) / 10 }],
+            });
+            await page.waitForTimeout(16);
+          }
+          await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+          await page.waitForTimeout(400);
+        };
+        for (const [tag, selector] of [
+          ['before-after', '.cmp'],
+          ['audio-clip', '.wave'],
+        ]) {
+          await page.evaluate(() => window.scrollTo(0, 0));
+          const box = await page.locator(`${tag} ${selector}`).boundingBox();
+          const from = { x: box.x + box.width * 0.25, y: box.y + box.height / 2 };
+          await swipe(from, box.width * 0.5, 0);
+          const across = await value(page, tag);
+          expect(
+            tag === 'before-after' ? across === 75 : across === 24,
+            `touch across ${tag}: ${across}`,
+          );
+          await swipe({ x: box.x + box.width * 0.1, y: from.y }, 0, -150);
+          const down = await value(page, tag);
+          const scrolled = await page.evaluate(() => window.scrollY);
+          expect(scrolled > 0, `a vertical swipe on ${tag} did not scroll the page`);
+          expect(down === across, `a vertical swipe on ${tag} moved ${across} to ${down}`);
+          seen[`touch ${tag}`] = { across, down, scrolled };
+        }
+        await context.close();
+      }
+      return { seen, problems };
+    }, only);
+    const problems = Object.entries(engines).flatMap(([e, r]) =>
+      r.problems.map((p) => `${e} / ${p}`),
+    );
+    const record = {
+      ...(await stamp('controls')),
+      status: 'measured',
+      story: 'US2.7',
+      engines,
+      problems,
+    };
+    console.log(`controls of the media pair: ${problems.length} problems`);
+    problems.forEach((p) => console.log(`  ${p}`));
+    console.log(await writeRecord('controls-media', record));
+    process.exitCode = problems.length ? 1 : 0;
+  } finally {
+    local.close();
+  }
+};
+
+if (options.target === 'media') {
+  await media();
+  process.exit();
+}
 if (options.target === 'sell') {
   await sell();
   process.exit();

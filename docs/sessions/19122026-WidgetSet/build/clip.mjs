@@ -178,6 +178,10 @@ const run = async (origin, paths, tags) => {
                 'after yearly raised spacing',
                 'after refused',
                 'after refused raised spacing',
+                'after clip',
+                'after clip raised spacing',
+                'after lost clip',
+                'after lost clip raised spacing',
               ]
             : []),
         ]) {
@@ -299,6 +303,25 @@ const run = async (origin, paths, tags) => {
             );
             if (refused !== 'true')
               throw new Error(`waitlist-card did not refuse (${variant}, ${width}px)`);
+            await page.evaluate(() => window.scrollTo(0, 0));
+            await page.waitForTimeout(300);
+          }
+          if (variant.startsWith('after clip') || variant.startsWith('after lost clip')) {
+            // `audio-clip` after a press: the length of a clip that was read, or the line of one that cannot be (US2.7).
+            const lost = variant.startsWith('after lost');
+            if (lost)
+              await page.evaluate(() =>
+                document.querySelector('audio-clip').setAttribute('src', '/ecmact/audio/none.mp3'),
+              );
+            await page.locator('audio-clip .play').dispatchEvent('click');
+            const wanted = lost ? 'clip unavailable' : '0:02 clip';
+            await page.waitForFunction(
+              (text) =>
+                document.querySelector('audio-clip').shadowRoot.querySelector('.length')
+                  .textContent === text,
+              wanted,
+              { timeout: 8000 },
+            );
             await page.evaluate(() => window.scrollTo(0, 0));
             await page.waitForTimeout(300);
           }

@@ -1,8 +1,8 @@
-# Handoff: the dev overlay, F4 starts (2026-12-24)
+# Handoff: the dev overlay, F4 runs (2026-12-24)
 
-State: #289 (dev tools, layer 1). F1 to F3 done: spec 1.2 (D233), plan `docs/plans/2026-12-24-dev-overlay-plan.md` 1.1 (D234), issues #361 to #389. F4 runs. US1.1 (#365) is done: `src/devtools/{flag,flagOn,hook}.ts`, `src/types/devtools.ts`, `npm run build:dev` into `.dev-dist/`, the test project `dom-dev`, `npm run test:hook`; the production files are byte for byte those before it. Record: `docs/sessions/24122026-DevOverlay/measure/us1.1-record.md`.
+State: #289 (dev tools, layer 1). F1 to F3 done: spec 1.2 (D233), plan `docs/plans/2026-12-24-dev-overlay-plan.md` 1.1 (D234), issues #361 to #389. F4 runs. US0.1 (#361) is done: `packages/devtools`, record in `docs/sessions/24122026-DevOverlay/measure/us0.1-record.md`. US1.1 (#365) is done: `src/devtools/{flag,flagOn,hook}.ts`, `src/types/devtools.ts`, `npm run build:dev` into `.dev-dist/`, the test project `dom-dev`, `npm run test:hook`; the production files are byte for byte those before it. Record: `us1.1-record.md` beside it.
 
-Next step: F4 on Sonnet, one story per session: US1.2 (#366, the attach and the signal records); US0.1 (#361) runs in its own session, then US0.2 to US0.4.
+Next step: F4 on Sonnet, one story per session: US1.2 (#366, the attach and the signal records); US0.2 to US0.4 (US0.3 and US0.4 change only `transform.ts`, `frame.ts` and `sourceMap.ts`, already called by the plugin). US0.1, US0.3 and US0.4 are reviewed together.
 
 Shape: 29 stories. P0 the workspace, P1 the hook (switched off in `main`), P2 the tools, P3 the switch-on, `ecmact` 3.3.0, `ecmact-devtools` 0.1.0, the guide and the starters, P4 Store and Router (0.2.0), P5 Network (0.3.0).
 
@@ -29,7 +29,7 @@ Carry over from US1.1:
 
 Not verified: WebKit with the hook in the circle (US1.2), the shortcut on real systems, touch, Rollup and Parcel, Windows paths; the full list is in section 5 of the plan.
 
-Decisions (do not reopen): the owner's of 2026-12-20 in #289, D233, DO1 to DO21, B1 to B26, D234, PO1 to PO22.
+Decisions (do not reopen): the owner's of 2026-12-20 in #289, D233, DO1 to DO21, B1 to B26, D234, PO1 to PO22, D238.
 
 Prompt for the new session:
 We continue ECMact. Read docs/handoff-dev-overlay.md and the plan docs/plans/2026-12-24-dev-overlay-plan.md. I take <story>.

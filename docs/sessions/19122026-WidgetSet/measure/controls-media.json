@@ -1,0 +1,90 @@
+{
+  "script": "controls",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "7dc18e2",
+  "at": "2026-12-24T20:24:38.535Z",
+  "status": "measured",
+  "story": "US2.7",
+  "engines": {
+    "chromium": {
+      "seen": {
+        "240px": {
+          "asked": ["bytes=0-"],
+          "spoken": "0:01 of 0:02",
+          "line": "0:02 clip"
+        },
+        "260px": {
+          "asked": ["bytes=0-"],
+          "spoken": "0:01 of 0:02",
+          "line": "0:02 clip"
+        },
+        "360px": {
+          "asked": ["bytes=0-"],
+          "spoken": "0:01 of 0:02",
+          "line": "0:02 clip"
+        },
+        "missing": {
+          "asked": 2
+        },
+        "touch before-after": {
+          "across": 75,
+          "down": 75,
+          "scrolled": 200
+        },
+        "touch audio-clip": {
+          "across": 24,
+          "down": 24,
+          "scrolled": 194
+        }
+      },
+      "problems": []
+    },
+    "firefox": {
+      "seen": {
+        "240px": {
+          "asked": ["bytes=0-"],
+          "spoken": "0:01 of 0:02",
+          "line": "0:02 clip"
+        },
+        "260px": {
+          "asked": ["bytes=0-"],
+          "spoken": "0:01 of 0:02",
+          "line": "0:02 clip"
+        },
+        "360px": {
+          "asked": ["bytes=0-"],
+          "spoken": "0:01 of 0:02",
+          "line": "0:02 clip"
+        },
+        "missing": {
+          "asked": 2
+        }
+      },
+      "problems": []
+    },
+    "webkit": {
+      "seen": {
+        "240px": {
+          "asked": ["bytes=0-1", "bytes=0-39867"],
+          "spoken": "0:01 of 0:02",
+          "line": "0:02 clip"
+        },
+        "260px": {
+          "asked": ["bytes=0-1", "bytes=0-39867"],
+          "spoken": "0:01 of 0:02",
+          "line": "0:02 clip"
+        },
+        "360px": {
+          "asked": ["bytes=0-1", "bytes=0-39867"],
+          "spoken": "0:01 of 0:02",
+          "line": "0:02 clip"
+        },
+        "missing": {
+          "asked": 2
+        }
+      },
+      "problems": []
+    }
+  },
+  "problems": []
+}

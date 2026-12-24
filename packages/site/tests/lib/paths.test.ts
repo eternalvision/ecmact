@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   basePath,
+  galleryClip,
   hostsBase,
   isOtherOrigin,
   partAddress,
@@ -44,6 +45,15 @@ describe('partAddress', () => {
     expect(hostsBase()).toBe('/ecmact/hosts/');
     vi.stubEnv('VITE_HOSTS_URL', 'https://hosts.example/');
     expect(hostsBase()).toBe('https://hosts.example/');
+  });
+});
+
+describe('galleryClip', () => {
+  it('names the copy of the clip under the base of the site', () => {
+    vi.stubEnv('BASE_URL', '/ecmact/');
+    expect(galleryClip()).toBe('/ecmact/audio/t-rex-roar.mp3');
+    vi.stubEnv('BASE_URL', '/');
+    expect(galleryClip()).toBe('/audio/t-rex-roar.mp3');
   });
 });
 

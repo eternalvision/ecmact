@@ -1,0 +1,141 @@
+import { readFile } from 'node:fs/promises';
+import type { ServerResponse } from 'node:http';
+import { join } from 'node:path';
+import type { HtmlTagDescriptor, Plugin, ViteDevServer } from 'vite';
+import { readFrame } from '@dev/plugin/frame';
+import { resolveOptions, type DevtoolsPluginOptions } from '@dev/plugin/options';
+import { transformSource } from '@dev/plugin/transform';
+
+/** The one path of the host services, under the `base` of the dev server. */
+const services = '__ecmact-devtools/';
+
+/** The scripts of the overlay the dev server hands out: no other file of the folder is reachable. */
+const scripts = ['agent.js', 'ui.js'];
+
+/**
+ * Sends one answer of a host service.
+ *
+ * @param response - The response of the request.
+ * @param status - The status.
+ * @param type - The content type.
+ * @param body - The body.
+ */
+const send = (response: ServerResponse, status: number, type: string, body: string): void => {
+  response.writeHead(status, { 'Content-Type': type, 'Cache-Control': 'no-cache' });
+  response.end(body);
+};
+
+/**
+ * Answers a request of a host service: a script of the overlay, or `frame`.
+ *
+ * @param server - The dev server.
+ * @param folder - Where the built scripts lie.
+ * @param name - What follows the path of the services.
+ * @param url - The address of the request.
+ * @param response - The response.
+ */
+const answer = async (
+  server: ViteDevServer,
+  folder: string,
+  name: string,
+  url: URL,
+  response: ServerResponse,
+): Promise<void> => {
+  if (scripts.includes(name)) {
+    const script = await readFile(join(folder, name), 'utf8');
+    send(response, 200, 'text/javascript; charset=utf-8', script);
+    return;
+  }
+  const frame = name === 'frame' ? await readFrame(server, url) : undefined;
+  if (frame) send(response, 200, 'application/json; charset=utf-8', JSON.stringify(frame));
+  else send(response, 404, 'text/plain; charset=utf-8', 'Not found');
+};
+
+/**
+ * The Vite plugin of the dev tools. It acts on the dev server only: `vite build`, `vite preview` and Vitest leave it
+ * out, so none of its hooks runs there.
+ *
+ * @param folder - Where the built scripts of the overlay lie.
+ * @param options - The options of the user.
+ * @returns The plugin.
+ */
+export const createPlugin = (folder: string, options?: DevtoolsPluginOptions): Plugin => {
+  let base = '/';
+  let root = '';
+  let nonce: string | undefined;
+
+  return {
+    name: 'ecmact-devtools',
+    // before the transforms of Vite, so the marks see the source as it is written
+    enforce: 'pre',
+    /**
+     * Only the dev server: not `vite build`, not `vite preview`, not Vitest.
+     *
+     * @param _config - The config of the user.
+     * @param env - What Vite is doing.
+     * @returns Whether the plugin takes part.
+     */
+    apply: (_config, { command, mode, isPreview }) =>
+      command === 'serve' && !isPreview && mode !== 'test' && !process.env.VITEST,
+    /**
+     * Checks the options, so a bad one stops the dev server at its start, and keeps what the tags need.
+     *
+     * @param config - The resolved config.
+     */
+    configResolved(config) {
+      resolveOptions(options);
+      ({ base, root } = config);
+      nonce = config.html?.cspNonce;
+    },
+    /**
+     * Adds the host services. They are registered here and not in the returned callback: after Vite's check of the
+     * host, before `base` is cut off.
+     *
+     * @param server - The dev server.
+     */
+    configureServer(server) {
+      server.middlewares.use(
+        /**
+         * Answers what lies under the path of the services and passes on the rest.
+         *
+         * @param request - The request.
+         * @param response - The response.
+         * @param next - The next middleware of Vite.
+         */
+        (request, response, next) => {
+          const prefix = `${encodeURI(base)}${services}`;
+          if (!request.url?.startsWith(prefix)) {
+            next();
+            return;
+          }
+          const url = new URL(request.url, 'http://localhost');
+          const name = url.pathname.slice(prefix.length);
+          answer(server, folder, name, url, response).catch(next);
+        },
+      );
+    },
+    transformIndexHtml: {
+      // `post` with `base` written here: with `pre` Vite adds `base` twice and moves the lines of inline modules
+      order: 'post',
+      /** @returns The two tags, first in `<head>`: the classic script before every module of the page. */
+      handler: (): HtmlTagDescriptor[] =>
+        scripts.map((name) => ({
+          tag: 'script',
+          attrs: {
+            ...(name === 'ui.js' ? { type: 'module' } : {}),
+            src: `${base}${services}${name}`,
+            ...(nonce ? { nonce } : {}),
+          },
+          injectTo: 'head-prepend',
+        })),
+    },
+    /**
+     * Marks a file of the project, before the transforms of Vite.
+     *
+     * @param code - The source of the file.
+     * @param id - The path of the file.
+     * @returns The marked file, or `undefined`.
+     */
+    transform: (code, id) => transformSource(code, id, root),
+  };
+};
