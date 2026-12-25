@@ -34,7 +34,7 @@ N04, `npm run size --workspace packages/devtools` (gzip level 9):
 | part                           |  bytes |  limit |
 | ------------------------------ | -----: | -----: |
 | classic script (the agent)     |  2 947 |  5 000 |
-| indicator with its ECMact copy | 10 527 | 15 000 |
+| indicator with its ECMact copy | 10 528 | 15 000 |
 
 N03 and N02, `node scripts/bench-hook.mjs --agent` after `npm run build:all`, ns per operation as the median of five runs, load average 11.5 (other sessions ran):
 

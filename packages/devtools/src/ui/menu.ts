@@ -73,7 +73,9 @@ export const Menu = ({
        *
        * @param event - The press.
        */
-      oncontextmenu: (event: Event) => event.preventDefault(),
+      oncontextmenu: (event: Event) => {
+        event.preventDefault();
+      },
       /**
        * Moves and closes by the keyboard and keeps the keys from the page.
        *
