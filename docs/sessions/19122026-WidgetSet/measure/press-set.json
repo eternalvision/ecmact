@@ -1,8 +1,8 @@
 {
   "script": "press",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "86e65eb",
-  "at": "2026-12-24T22:54:16.822Z",
+  "commit": "d390480e",
+  "at": "2026-12-25T14:33:36.446Z",
   "status": "measured",
   "story": "US2.1, US2.2",
   "engines": {
@@ -93,8 +93,18 @@
           "heldOnBare": true,
           "under": []
         },
+        "whats-new": {
+          "controls": 1,
+          "heldOnBare": true,
+          "under": []
+        },
         "contrast-check": {
           "controls": 0,
+          "heldOnBare": true,
+          "under": []
+        },
+        "pomodoro-timer": {
+          "controls": 1,
           "heldOnBare": true,
           "under": []
         },
@@ -103,7 +113,7 @@
           "heldOnBare": true,
           "under": []
         },
-        "keyboardControls": 68
+        "keyboardControls": 73
       },
       "problems": []
     },
@@ -194,8 +204,18 @@
           "heldOnBare": true,
           "under": []
         },
+        "whats-new": {
+          "controls": 1,
+          "heldOnBare": true,
+          "under": []
+        },
         "contrast-check": {
           "controls": 0,
+          "heldOnBare": true,
+          "under": []
+        },
+        "pomodoro-timer": {
+          "controls": 1,
           "heldOnBare": true,
           "under": []
         },
@@ -295,8 +315,18 @@
           "heldOnBare": true,
           "under": []
         },
+        "whats-new": {
+          "controls": 1,
+          "heldOnBare": true,
+          "under": []
+        },
         "contrast-check": {
           "controls": 0,
+          "heldOnBare": true,
+          "under": []
+        },
+        "pomodoro-timer": {
+          "controls": 1,
           "heldOnBare": true,
           "under": []
         },

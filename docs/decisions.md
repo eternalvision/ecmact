@@ -1199,3 +1199,19 @@ Decided by the session; the owner may reverse each.
 - **Hot updates come from `createHotContext` of `/@vite/client`**, imported at run time: `ui.js` is served as built, so it has no `import.meta.hot`.
 - **A click does nothing until US2.3** and `aria-expanded` says `false`.
 - **The count of the indicator is the number of entries** of the list, not of occurrences (AC-24).
+
+## D248 (2026-12-25) US2.9: `whats-new` and `pomodoro-timer` (#258)
+
+Taken by the session; the owner may reverse each. The cards equal the board 1:1 in the template state (D223).
+
+- **The sample label of PL19 is not on the default card.** The board draws "WHATS-NEW", so the sample is told to a screen reader only, as in D232. Where the page set `items` or `src` and the sample stands in (loading, a failed address), the label reads "WHATS-NEW · Sample data" for everyone.
+- **The sample stores nothing and sends no `read`.** Its button still empties the count for the visit.
+- **One value per key, shared by the instances of a page.** An instance with an older list that marks its items read can lower the value of the key.
+- **The timer's label reads "pomodoro-timer"** (Q11) where the board has "focus-timer".
+- **The fresh card says "round 1 of 4".** The board draws "round 2 of 4", which is the card after one round and its break.
+- **A break starts by itself; the next round waits for the visitor.** After the last round the card says it is done, and the button starts over.
+- **Three words beyond the board:** `started-text`, `paused-text` and `ended-text`, for the announcements.
+- **A change of `minutes`, `break` or `rounds` starts the session over.** `minutes` under one second, over 999 or not a number gives 25; `break` accepts 0 (none) to 999, else 5; `rounds` 1 to 99, else 4.
+- **A clock set back lengthens the running phase** by the same amount (an hour back turns 25 minutes into 85); the end is not lost, and a clock that jumps ahead ends what it passed.
+- **The dot glows twice, 4 seconds,** and not under reduced motion.
+- **`findClipped` of `pageTools.mjs` reads the `title` of the box that shortens** (a button around its label, a row around its text behind `›`), not of the text's own element only.

@@ -1,8 +1,8 @@
 {
   "script": "hostile",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "53e7884",
-  "at": "2026-12-24T22:09:46.848Z",
+  "commit": "d390480e",
+  "at": "2026-12-25T14:32:05.433Z",
   "status": "measured",
   "story": "US1.1, US1.2, US2.1, US2.2, US2.6",
   "args": {},
@@ -26,7 +26,9 @@
     "audio-clip",
     "testimonial-card",
     "copy-command",
+    "whats-new",
     "contrast-check",
+    "pomodoro-timer",
     "recipe-scale"
   ],
   "engines": {
@@ -624,6 +626,33 @@
           },
           "differ": []
         },
+        "whats-new": {
+          "clean": {
+            "tag": "whats-new",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "8px",
+            "padding": "26px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-chakra-petch, \"Chakra Petch\", ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(159, 227, 193)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "whats-new",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "8px",
+            "padding": "26px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-chakra-petch, \"Chakra Petch\", ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(159, 227, 193)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
         "contrast-check": {
           "clean": {
             "tag": "contrast-check",
@@ -646,6 +675,33 @@
             "fontFamily": "ecmact-w-archivo-black, \"Archivo Black\", Impact, ui-sans-serif, system-ui, sans-serif",
             "color": "rgb(0, 0, 0)",
             "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "pomodoro-timer": {
+          "clean": {
+            "tag": "pomodoro-timer",
+            "background": "rgb(243, 201, 180)",
+            "radius": "50% 42%",
+            "padding": "44px 34px 36px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, \"Times New Roman\", serif",
+            "color": "rgb(90, 36, 18)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "pomodoro-timer",
+            "background": "rgb(243, 201, 180)",
+            "radius": "50% 42%",
+            "padding": "44px 34px 36px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, \"Times New Roman\", serif",
+            "color": "rgb(90, 36, 18)",
+            "label": "none",
             "width": 260,
             "height": 360
           },
@@ -713,12 +769,12 @@
             "out": 0
           },
           {
-            "days": "6582",
+            "days": "6581",
             "touching": 0,
             "out": 0
           },
           {
-            "days": "2912084",
+            "days": "2912083",
             "touching": 0,
             "out": 0
           }
@@ -730,12 +786,12 @@
             "out": 0
           },
           {
-            "days": "6582",
+            "days": "6581",
             "touching": 0,
             "out": 0
           },
           {
-            "days": "2912084",
+            "days": "2912083",
             "touching": 0,
             "out": 0
           }
@@ -747,12 +803,12 @@
             "out": 0
           },
           {
-            "days": "6582",
+            "days": "6581",
             "touching": 0,
             "out": 0
           },
           {
-            "days": "2912084",
+            "days": "2912083",
             "touching": 0,
             "out": 0
           }
@@ -1391,6 +1447,33 @@
           },
           "differ": []
         },
+        "whats-new": {
+          "clean": {
+            "tag": "whats-new",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "8px",
+            "padding": "26px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-chakra-petch, Chakra Petch, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(159, 227, 193)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "whats-new",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "8px",
+            "padding": "26px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-chakra-petch, Chakra Petch, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(159, 227, 193)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
         "contrast-check": {
           "clean": {
             "tag": "contrast-check",
@@ -1413,6 +1496,33 @@
             "fontFamily": "ecmact-w-archivo-black, Archivo Black, Impact, ui-sans-serif, system-ui, sans-serif",
             "color": "rgb(0, 0, 0)",
             "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "pomodoro-timer": {
+          "clean": {
+            "tag": "pomodoro-timer",
+            "background": "rgb(243, 201, 180)",
+            "radius": "50% 42%",
+            "padding": "44px 34px 36px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, Times New Roman, serif",
+            "color": "rgb(90, 36, 18)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "pomodoro-timer",
+            "background": "rgb(243, 201, 180)",
+            "radius": "50% 42%",
+            "padding": "44px 34px 36px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, Times New Roman, serif",
+            "color": "rgb(90, 36, 18)",
+            "label": "none",
             "width": 260,
             "height": 360
           },
@@ -1480,12 +1590,12 @@
             "out": 0
           },
           {
-            "days": "6582",
+            "days": "6581",
             "touching": 0,
             "out": 0
           },
           {
-            "days": "2912084",
+            "days": "2912083",
             "touching": 0,
             "out": 0
           }
@@ -1497,12 +1607,12 @@
             "out": 0
           },
           {
-            "days": "6582",
+            "days": "6581",
             "touching": 0,
             "out": 0
           },
           {
-            "days": "2912084",
+            "days": "2912083",
             "touching": 0,
             "out": 0
           }
@@ -1514,12 +1624,12 @@
             "out": 0
           },
           {
-            "days": "6582",
+            "days": "6581",
             "touching": 0,
             "out": 0
           },
           {
-            "days": "2912084",
+            "days": "2912083",
             "touching": 0,
             "out": 0
           }
@@ -2158,6 +2268,33 @@
           },
           "differ": []
         },
+        "whats-new": {
+          "clean": {
+            "tag": "whats-new",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "8px",
+            "padding": "26px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-chakra-petch, Chakra Petch, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(159, 227, 193)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "whats-new",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "8px",
+            "padding": "26px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-chakra-petch, Chakra Petch, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(159, 227, 193)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
         "contrast-check": {
           "clean": {
             "tag": "contrast-check",
@@ -2180,6 +2317,33 @@
             "fontFamily": "ecmact-w-archivo-black, Archivo Black, Impact, ui-sans-serif, system-ui, sans-serif",
             "color": "rgb(0, 0, 0)",
             "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "pomodoro-timer": {
+          "clean": {
+            "tag": "pomodoro-timer",
+            "background": "rgb(243, 201, 180)",
+            "radius": "50% 42%",
+            "padding": "44px 34px 36px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, Times New Roman, serif",
+            "color": "rgb(90, 36, 18)",
+            "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "pomodoro-timer",
+            "background": "rgb(243, 201, 180)",
+            "radius": "50% 42%",
+            "padding": "44px 34px 36px",
+            "shadow": "rgba(58, 42, 26, 0.4) 0px 34px 60px -24px, rgba(0, 0, 0, 0.18) 0px 10px 20px -10px",
+            "fontFamily": "ecmact-w-fraunces, Fraunces, ui-serif, Georgia, Times New Roman, serif",
+            "color": "rgb(90, 36, 18)",
+            "label": "none",
             "width": 260,
             "height": 360
           },
@@ -2247,12 +2411,12 @@
             "out": 0
           },
           {
-            "days": "6582",
+            "days": "6581",
             "touching": 0,
             "out": 0
           },
           {
-            "days": "2912084",
+            "days": "2912083",
             "touching": 0,
             "out": 0
           }
@@ -2264,12 +2428,12 @@
             "out": 0
           },
           {
-            "days": "6582",
+            "days": "6581",
             "touching": 0,
             "out": 0
           },
           {
-            "days": "2912084",
+            "days": "2912083",
             "touching": 0,
             "out": 0
           }
@@ -2281,12 +2445,12 @@
             "out": 0
           },
           {
-            "days": "6582",
+            "days": "6581",
             "touching": 0,
             "out": 0
           },
           {
-            "days": "2912084",
+            "days": "2912083",
             "touching": 0,
             "out": 0
           }

@@ -161,7 +161,7 @@ const css = `
   .go { min-height: 44px; max-width: 100%; padding: 0 26px; border: 0; border-radius: 46% 54% 52% 48% / 60% 50% 50% 40%; background: var(--w-accent, #5A2412); color: var(--w-on-accent, #FBE7DC); font-style: italic; font-size: 17px; line-height: 1; overflow: hidden; }
   .word { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-block: 0.2em; margin-block: -0.2em; }
   .card .go:focus-visible { outline: 3px solid var(--w-focus, var(--w-accent, #5A2412)); outline-offset: 2px; }
-  .round { font-size: 14px; line-height: normal; margin: 0; font-style: italic; max-width: 100%; }
+  .round { font-size: 14px; line-height: normal; margin: 0; font-style: italic; box-sizing: border-box; max-width: 100%; padding-inline: 0.2em; }
   .c-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
 `;
 
@@ -213,9 +213,14 @@ export const definePomodoroTimer = () =>
       /** Takes the time of this moment and follows the phases that ended. */
       const tick = () => {
         now.value = Date.now();
-        const { stand: next, ended } = advance(stand.peek(), plan.peek(), now.peek());
+        const before = stand.peek();
+        const { stand: next, ended } = advance(before, plan.peek(), now.peek());
         stand.value = next;
-        if (ended === undefined) return;
+        if (ended === undefined) {
+          // the break is over: the visitor is told whose turn it is.
+          if (before.phase === 'break' && next.phase === 'work') tell(props.roundText, next.round);
+          return;
+        }
         const last = next.phase === 'done';
         tell(last ? props.doneText : props.endedText, ended);
         emit('round', { round: ended });
@@ -232,7 +237,21 @@ export const definePomodoroTimer = () =>
       effect(() => {
         const { running, endAt } = stand.value;
         if (!running) return undefined;
-        const timer = setTimeout(() => untracked(tick), Math.max(0, endAt - Date.now()));
+        let timer: ReturnType<typeof setTimeout>;
+        /**
+         * Sleeps no longer than a timer can: a longer wait would fire at once.
+         *
+         * @param rest - The time to the end.
+         * @returns The handle of the timer.
+         */
+        const sleep = (rest: number) => setTimeout(wait, Math.min(Math.max(0, rest), 2 ** 31 - 1));
+        /** Waits for the end; a clock that was set back gives a longer wait, not a lost end. */
+        const wait = () => {
+          const rest = endAt - Date.now();
+          if (rest > 0) timer = sleep(rest);
+          else untracked(tick);
+        };
+        timer = sleep(endAt - Date.now());
         return () => clearTimeout(timer);
       });
       effect(() => {
@@ -245,12 +264,15 @@ export const definePomodoroTimer = () =>
           if (!running || !seen()) return;
           now.value = Date.now();
           const left = endAt - now.peek();
-          if (left > 0) timer = setTimeout(run, left % 1000 || 1000);
+          // an end that the clock jumped over is followed at once.
+          timer = left > 0 ? setTimeout(run, left % 1000 || 1000) : setTimeout(tick, 0);
         };
         /** Brings the card up to the time when the tab comes back. */
         const back = () => {
+          const before = stand.peek();
           if (!document.hidden) tick();
-          run();
+          // a phase that ended restarts this effect, which arms its own timer.
+          if (stand.peek() === before) run();
         };
         const observer =
           typeof IntersectionObserver === 'undefined'
@@ -287,8 +309,11 @@ export const definePomodoroTimer = () =>
       });
       /** Starts, pauses or resumes; after the last round it starts the session again. */
       const press = () => {
+        const before = stand.peek();
         tick();
+        // a press at the very end of a phase only shows what follows; it acts on nothing that was not seen.
         const current = stand.peek();
+        if (current !== before) return;
         if (current.running) {
           stand.value = { ...current, running: false, left: current.endAt - Date.now() };
           voice.say(props.pausedText);
@@ -298,6 +323,7 @@ export const definePomodoroTimer = () =>
         now.value = Date.now();
         stand.value = { ...next, running: true, endAt: now.peek() + next.left };
         if (next.phase === 'work') tell(props.startedText, next.round);
+        else voice.say(props.breakText);
       };
       const top = computed(() => props.topLabel);
       return card(

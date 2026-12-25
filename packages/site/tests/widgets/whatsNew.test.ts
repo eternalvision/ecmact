@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { defineWhatsNew, newCount, readUpdates } from '@site/widgets/whatsNew';
 import { requestLimitMs } from '@site/widgets/net';
@@ -184,15 +186,16 @@ describe('the card', () => {
   });
 
   it('works where the storage cannot even be named', async () => {
-    vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
-      throw new DOMException('blocked', 'SecurityError');
-    });
     vi.unstubAllGlobals();
     stubNear();
     NearObserver.near = true;
+    const getter = vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+      throw new DOMException('blocked', 'SecurityError');
+    });
     const { root } = await mounted({ items, 'storage-key': nextKey() });
     mark(root).click();
     expect(dot(root).textContent).toBe('0');
+    expect(getter).toHaveBeenCalled();
   });
 
   it('keeps the template for wild items, and an empty list is up to date', async () => {
@@ -223,7 +226,10 @@ describe('the card', () => {
     expect(dot(root).textContent).toBe('3');
     expect(root.querySelector('.fail p')?.textContent).toBeTruthy();
     expect(spoken(root)).toBe(root.querySelector('.fail p')?.textContent);
-    expect(hidden(root)).toBe('Sample data');
+    expect(label(root)).toBe('WHATS-NEW · Sample data');
+    expect(hidden(root)).toBe('');
+    mark(root).click();
+    expect(spoken(root)).toBe('You are up to date');
     stubFetch(() => list);
     const retry = root.querySelector<HTMLButtonElement>('.again button')!;
     expect(retry.title).toBeTruthy();
@@ -233,6 +239,44 @@ describe('the card', () => {
     await vi.advanceTimersByTimeAsync(requestLimitMs);
     expect(titles(root)).toEqual(['›\u00a0Fourth', '›\u00a0Third', '›\u00a0Second']);
     expect(root.querySelector('.fail')).toBeNull();
+    expect(label(root)).toBe('WHATS-NEW');
+    expect(spoken(root)).toBe('');
+  });
+
+  it('says nothing that is no longer true once something is new again', async () => {
+    const { element, root } = await mounted({ items });
+    mark(root).click();
+    expect(spoken(root)).toBe('You are up to date');
+    element.setAttribute('items', JSON.stringify([{ id: 'e', title: 'Fifth' }, ...list]));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(headline(root)).toBe('1 update since your last visit');
+    expect(spoken(root)).toBe('');
+  });
+
+  it('drops the failure line when the data comes back with nothing new', async () => {
+    const { element, root } = await mounted({ items: 'broken' });
+    expect(spoken(root)).toBe('Live data is unavailable');
+    element.setAttribute('items', '[]');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(spoken(root)).toBe('');
+  });
+
+  it('animates the glow twice for two seconds, only with motion allowed, and reads its properties', async () => {
+    const { root } = await mounted();
+    const css = [...(root.adoptedStyleSheets[0]?.cssRules ?? [])]
+      .map((rule) => rule.cssText)
+      .join('');
+    expect(css).toContain('animation: glow 2s ease-in-out 2 alternate');
+    expect(css).toContain('prefers-reduced-motion: no-preference');
+    ['bg', 'fg', 'accent', 'on-accent', 'font', 'radius', 'shadow'].forEach((name) =>
+      expect(css, name).toContain(`var(--w-${name}`),
+    );
+    // the simulated CSSOM drops a shorthand with nested variables, so the focus ring is read in the source.
+    const source = readFileSync(
+      resolve(import.meta.dirname, '../../src/widgets/whatsNew.ts'),
+      'utf8',
+    );
+    expect(source).toContain('outline: 3px solid var(--w-focus');
   });
 
   it('follows a change of items, of the key and of every word', async () => {

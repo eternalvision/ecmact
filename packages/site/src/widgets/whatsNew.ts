@@ -1,4 +1,4 @@
-import { computed, defineWidget, effect, signal, tags, type Signal } from 'ecmact';
+import { computed, defineWidget, effect, signal, tags, untracked, type Signal } from 'ecmact';
 import { card, cardCss } from '@site/widgets/card';
 import { action, controlsCss } from '@site/widgets/controls';
 import { hiTechBoardFrame, hiTechCss, hiTechFace, useHiTech } from '@site/widgets/hiTech';
@@ -142,8 +142,9 @@ const css = `
 
 /**
  * Registers `<whats-new>`: a card of the hi-tech family that shows the three newest of the items of a list (at most
- * twenty are read), how many are new since the last visit, and a button that marks them read. Without data it shows
- * a sample, and a screen reader is told so. Marking as read sends `read` for data of the page; with `storage-key` the
+ * twenty are read), how many are new since the last visit, and a button that marks them read. Without `items` and
+ * `src` it shows the sample of the board and tells a screen reader so; where the page asked for data and the sample
+ * stands in for it, while loading and after a failure, the label says the sample word to everyone. Marking as read sends `read` for data of the page; with `storage-key` the
  * id of the newest item read is kept under `ecmact-whats-new:<key>` in `localStorage`, and nothing else is kept
  * anywhere. A storage that is blocked or full says nothing: the mark holds for the view of the page. When the data
  * cannot be read the card keeps the sample, says so in one line and offers a retry.
@@ -185,6 +186,18 @@ export const defineWhatsNew = () =>
       const said = signal('');
       const voice = announcer(said);
       effect(() => voice.stop);
+      // the line says only what is true now: a failure when it comes, nothing once something is new again.
+      effect(() => {
+        const line = feed.state.value === 'unavailable' ? words.value.unavailable : '';
+        untracked(() => voice.say(line));
+      });
+      effect(() => {
+        if (count.value > 0 && feed.state.peek() !== 'unavailable') untracked(() => voice.say(''));
+      });
+      /** Whether the page asked for data and the sample stands in for it, which every visitor is told. */
+      const standIn = computed(
+        () => sample.value && (props.items.trim() !== '' || props.src.trim() !== ''),
+      );
       /** Marks every item read: nothing happens when none is new. */
       const markRead = () => {
         if (count.value === 0) return;
@@ -204,9 +217,12 @@ export const defineWhatsNew = () =>
         button.title = props.cta;
         button.setAttribute('aria-disabled', String(count.value === 0));
       });
-      const label = computed(() => props.topLabel);
+      const label = computed(() =>
+        standIn.value ? `${props.topLabel} · ${words.value.sample}` : props.topLabel,
+      );
       /** Asks the address again and keeps the focus on the card. */
       const again = () => {
+        voice.say('');
         feed.retry();
         button.focus();
       };
@@ -255,10 +271,8 @@ export const defineWhatsNew = () =>
               : null,
           ),
           button,
-          span({ class: 'c-vh' }, () => (sample.value ? words.value.sample : '')),
-          span({ class: 'c-vh', role: 'status' }, () =>
-            feed.state.value === 'unavailable' ? words.value.unavailable : said.value,
-          ),
+          span({ class: 'c-vh' }, () => (sample.value && !standIn.value ? words.value.sample : '')),
+          span({ class: 'c-vh', role: 'status' }, said),
         ],
       );
     },

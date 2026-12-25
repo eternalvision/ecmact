@@ -35,6 +35,8 @@ const grounds = {
   'copy-command': '#05080A',
   'contrast-check': '#FFE500',
   'recipe-scale': '#E3DCC6',
+  'whats-new': '#1D2420',
+  'pomodoro-timer': '#F3C9B4',
 };
 
 const local = await serveBuilt(await buildDeckSet(builtSetTags, setAttributes, grounds), [

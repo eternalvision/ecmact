@@ -146,6 +146,22 @@ export const setAttributes = {
   'copy-command': { package: `@scope/${'long-'.repeat(10)}pkg`, managers: 'npm,pnpm,yarn,bun' },
   // the eight-digit form of the pair of the board, which `contrast.mjs` can still measure.
   'contrast-check': { fg: '#000000FF', bg: '#FFE500FF' },
+  // twenty items with a word, a sentence and a right-to-left run that cannot fit, so that twenty are new (US2.9).
+  'whats-new': {
+    items: JSON.stringify(
+      Array.from({ length: 20 }, (_, at) => ({
+        id: `item-${at}`,
+        title: [
+          'Pneumonoultramicroscopicsilicovolcanoconiosis',
+          'A very long sentence that keeps going well past the end of any line a card could hold for it',
+          'نص طويل جدا يستمر إلى ما بعد نهاية أي سطر يمكن أن تحمله البطاقة',
+        ][at % 3],
+      })),
+    ),
+    'storage-key': 'session',
+  },
+  // the longest round and the most rounds that can be asked for.
+  'pomodoro-timer': { minutes: '999', rounds: '99' },
   // seven ingredients with long names and the largest amounts, for the most servings.
   'recipe-scale': {
     items: JSON.stringify(

@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   advance,
@@ -280,6 +282,98 @@ describe('the card', () => {
     await pass(minute);
     expect(caption(root)).toBe('rest');
     expect(said(root)).toBe('end of 1');
+  });
+
+  it('keeps the end of a round when the clock is set back, and takes one that it jumped over', async () => {
+    const { root, rounds } = await mounted({ minutes: '1' });
+    go(root).click();
+    await pass(1000);
+    vi.setSystemTime(Date.now() - 20);
+    await pass(2 * minute);
+    expect(rounds).toEqual([{ round: 1 }]);
+    await pass(5 * minute);
+    go(root).click();
+    await pass(0);
+    // a machine that slept: the clock moved on and the timers kept their remaining time.
+    vi.setSystemTime(Date.now() + 10 * minute);
+    // the next second draws the time, and the end that it finds past is followed right after.
+    await pass(2000);
+    expect(rounds).toEqual([{ round: 1 }, { round: 2 }]);
+    expect(caption(root)).toBe('round 3 of 4');
+  });
+
+  it('keeps the end of a round of a card that is not seen, whatever the clock does', async () => {
+    const { root, rounds } = await mounted({ minutes: '1' });
+    go(root).click();
+    NearObserver.say(false);
+    await pass(1000);
+    vi.setSystemTime(Date.now() - 20);
+    await pass(minute);
+    expect(rounds).toEqual([{ round: 1 }]);
+  });
+
+  it('sleeps through a clock that was set back by a month, and leaves no timer behind', async () => {
+    const { element, root } = await mounted({ minutes: '1' });
+    go(root).click();
+    NearObserver.say(false);
+    await pass(1000);
+    vi.setSystemTime(Date.now() - 30 * 24 * 60 * minute);
+    await pass(minute);
+    const armed = vi.spyOn(globalThis, 'setTimeout');
+    await pass(1000);
+    expect(armed).not.toHaveBeenCalled();
+    element.remove();
+    await pass(0);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('leaves no timer when it is removed right after the tab comes back past an end', async () => {
+    const { element, root } = await mounted({ minutes: '1' });
+    go(root).click();
+    hide(true);
+    vi.setSystemTime(Date.now() + 2 * minute);
+    hide(false);
+    element.remove();
+    await pass(0);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('only shows what follows when it is pressed at the very end of a round', async () => {
+    const { root, done } = await mounted({ minutes: '1', rounds: '1' });
+    go(root).click();
+    await pass(0);
+    vi.setSystemTime(start + minute);
+    go(root).click();
+    expect(done).toHaveBeenCalledTimes(1);
+    expect(caption(root)).toBe('done for now');
+  });
+
+  it('tells a resumed break and the turn that follows it', async () => {
+    const { root } = await mounted({ minutes: '1', break: '1' });
+    go(root).click();
+    await pass(minute);
+    go(root).click();
+    go(root).click();
+    await pass(0);
+    expect(said(root)).toBe('break');
+    await pass(2 * minute);
+    expect(said(root)).toBe('round 2 of 4');
+  });
+
+  it('reads the custom properties that it documents', async () => {
+    const { root } = await mounted();
+    const css = [...(root.adoptedStyleSheets[0]?.cssRules ?? [])]
+      .map((rule) => rule.cssText)
+      .join('');
+    ['bg', 'fg', 'accent', 'on-accent', 'font', 'display', 'radius', 'shadow'].forEach((name) =>
+      expect(css, name).toContain(`var(--w-${name}`),
+    );
+    // the simulated CSSOM drops a shorthand with nested variables, so the focus ring is read in the source.
+    const source = readFileSync(
+      resolve(import.meta.dirname, '../../src/widgets/pomodoroTimer.ts'),
+      'utf8',
+    );
+    expect(source).toContain('outline: 3px solid var(--w-focus');
   });
 
   it('keeps to its template state with wild attributes, and stops everything when it leaves', async () => {
