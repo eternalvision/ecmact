@@ -39,6 +39,7 @@ const engineModules = {
     query: '?ecmact-copy=records',
   }),
   quiet: import.meta.glob<typeof import('@em')>('/src/index.ts', { query: '?ecmact-copy=quiet' }),
+  early: import.meta.glob<typeof import('@em')>('/src/index.ts', { query: '?ecmact-copy=early' }),
 };
 const source = engine ? engineModules : modules;
 
@@ -149,6 +150,25 @@ describe.runIf(development)('the element records', () => {
     expect(seen).toEqual(['component', 'connected']);
   });
 
+  // the report comes first, so a binding that fails while the component comes back does not hide it
+  it('tells of a component whose connection throws', () => {
+    const broken = library.signal(false);
+    const card = library.em.RecordFails(
+      library.tags.p(() => {
+        if (broken.value) throw new Error('broken binding');
+        return 'x';
+      }),
+    ) as unknown as HTMLElement & { connectedCallback(): void; disconnectedCallback(): void };
+    document.body.append(card);
+    card.remove();
+    return tick().then(() => {
+      broken.value = true;
+      records = [];
+      expect(() => card.connectedCallback()).toThrow('broken binding');
+      expect(told(card)).toEqual(['connected']);
+    });
+  });
+
   it('tells nothing about a component that `disconnected` without having connected', () => {
     const card = library.em.RecordNever() as unknown as { disconnectedCallback(): void };
     card.disconnectedCallback();
@@ -225,6 +245,8 @@ describe.runIf(development)('the element records', () => {
     };
     tap = { component: broken, connected: broken, disconnected: broken, mount: broken };
     const card = library.em.RecordThrows('x');
+    library.mount(document.body, card);
+    card.remove();
     library.mount(document.body, card);
     card.remove();
     expect(card.shadowRoot!.textContent).toBe('x');
@@ -316,6 +338,38 @@ describe.runIf(development)('the inspect functions', () => {
     expect(told).toEqual([derived]);
   });
 
+  it('walks a computed value of the library once, however many paths lead to it', () => {
+    const tone = library.signal('red');
+    const left = graph.silentComputed(() => tone.value);
+    const right = graph.silentComputed(() => tone.value);
+    const top = graph.silentComputed(() => left.value + right.value);
+    const node = document.createTextNode('');
+    bindings.bind(node, () => void (node.data = top.value + top.value));
+    expect(inspect().sources(node)).toEqual([tone]);
+    expect(inspect().readers(tone)).toEqual({ nodes: [node], sources: [], effects: 0 });
+  });
+
+  it('gives no readers for what is no source of this copy', () => {
+    const foreign = { subs: new Set([{}]) };
+    expect(inspect().readers(foreign)).toEqual({ nodes: [], sources: [], effects: 0 });
+  });
+
+  it('follows a binding through a pause and a resume', async () => {
+    const tone = library.signal('red');
+    const text = library.tags.p(() => tone.value);
+    const card = library.em.RecordPause(text);
+    document.body.append(card);
+    const node = text.firstChild!;
+    expect(inspect().sources(node)).toEqual([tone]);
+    card.remove();
+    await tick();
+    expect(inspect().sources(node)).toEqual([]);
+    expect(inspect().readers(tone).nodes).toEqual([]);
+    document.body.append(card);
+    expect(inspect().sources(node)).toEqual([tone]);
+    expect(inspect().readers(tone).nodes).toEqual([node]);
+  });
+
   it('adds nothing for a computed value that never ran and for a node without bindings', () => {
     const node = document.createTextNode('');
     expect(inspect().sources(node)).toEqual([]);
@@ -355,7 +409,27 @@ describe.runIf(development)('a silent tool', () => {
     const quiet = await load(engine ? engineModules.quiet : modules.index);
     const tone = quiet.signal('red');
     const text = quiet.tags.p(() => tone.value);
-    quiet.mount(document.body, text);
+    const card = quiet.em.RecordQuiet(text);
+    quiet.mount(document.body, card);
+    card.remove();
     expect(copies[0]!.inspect.sources(text.firstChild!)).toEqual([]);
+  });
+});
+
+// The inspect functions answer only after `attach` returned: the two modules they stand in are still being evaluated
+describe.runIf(development)('a tool that asks inside `attach`', () => {
+  it('leaves the copy unobserved and the library loaded, and the copy says so once', async () => {
+    const log = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const seen: unknown[] = [];
+    install((next) => {
+      next.inspect.sources(document.body);
+      return { mount: (...args: unknown[]) => void seen.push(args) };
+    });
+    if (!engine) vi.resetModules();
+    const early = await load(engine ? engineModules.early : modules.index);
+    early.mount(document.body, 'x');
+    expect(document.body.textContent).toBe('x');
+    expect(seen).toEqual([]);
+    expect(log).toHaveBeenCalledTimes(1);
   });
 });

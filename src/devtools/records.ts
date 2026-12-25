@@ -7,7 +7,7 @@ import type { DevtoolsTap } from '@em/types/devtools';
 /** What `component` says about an element. */
 type ComponentInfo = Parameters<NonNullable<DevtoolsTap['component']>>[1];
 
-/** The props each component was made with, from the `em` call. */
+/** The props each component was made with, from the `em` call, until a tool was told of the component. */
 const propsOf = new WeakMap<Element, object>();
 /** The elements a tool was told of, once each. */
 const reported = new WeakSet<Element>();
@@ -21,7 +21,7 @@ const connected = new WeakSet<Element>();
  * @param props - The object the `em` call received.
  */
 export const keepProps = (element: Element, props: object) => {
-  propsOf.set(element, props);
+  if (tap) propsOf.set(element, props);
 };
 
 /**
@@ -31,12 +31,14 @@ export const keepProps = (element: Element, props: object) => {
  * @param info - What `component` says about it.
  */
 const report = (element: Element, info: ComponentInfo) => {
+  if (!tap) return;
   if (!reported.has(element)) {
     reported.add(element);
-    tap?.component?.(element, info);
+    tap.component?.(element, info);
+    propsOf.delete(element);
   }
   connected.add(element);
-  tap?.connected?.(element);
+  tap.connected?.(element);
 };
 
 /**

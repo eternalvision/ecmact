@@ -20,7 +20,10 @@ const members = [
   'request',
 ] as const;
 
-/** The questions a tool can ask. Each one asks the signals module when it is called, not before: the two stand in a circle. */
+/**
+ * The questions a tool can ask. Each one asks the signals module when it is called, not before: the two stand in a circle.
+ * So they answer only after `attach` returned; a call inside it throws, and the copy stays unobserved.
+ */
 const inspect: DevtoolsInspect = {
   /**
    * The value of a source, read without subscribing and without computing.

@@ -495,6 +495,7 @@ export const readersOf = (source: object): ReturnType<DevtoolsInspect['readers']
   const nodes = new Set<Node>();
   const computeds = new Set<object>();
   const effects = new Set<Listener>();
+  const seen = new Set<Listener>();
   /**
    * Visits the listeners of a source.
    *
@@ -504,7 +505,10 @@ export const readersOf = (source: object): ReturnType<DevtoolsInspect['readers']
     listeners.forEach((listener) => {
       if (listener instanceof ComputedImpl) {
         if (known.has(listener)) computeds.add(listener);
-        else visit(listener.subs);
+        else if (!seen.has(listener)) {
+          seen.add(listener);
+          visit(listener.subs);
+        }
         return;
       }
       const node = nodeOf.get(listener);
@@ -512,7 +516,8 @@ export const readersOf = (source: object): ReturnType<DevtoolsInspect['readers']
       else effects.add(listener);
     });
   };
-  visit((source as Partial<Source>).subs ?? new Set());
+  // a source of another copy has readers this copy cannot name, so it gets no answer, as from `read`
+  if (source instanceof SignalImpl || source instanceof ComputedImpl) visit(source.subs);
   return { nodes: [...nodes], sources: [...computeds], effects: effects.size };
 };
 
@@ -526,6 +531,7 @@ export const readersOf = (source: object): ReturnType<DevtoolsInspect['readers']
  */
 export const sourcesOf = (node: Node): object[] => {
   const found = new Set<object>();
+  const seen = new Set<Source>();
   /**
    * Visits what a listener or a computed value of the library reads.
    *
@@ -534,7 +540,10 @@ export const sourcesOf = (node: Node): object[] => {
   const visit = (deps: Set<Source>) => {
     deps.forEach((source) => {
       if (known.has(source)) found.add(source);
-      else if (source instanceof ComputedImpl) visit(source.deps);
+      else if (source instanceof ComputedImpl && !seen.has(source)) {
+        seen.add(source);
+        visit(source.deps);
+      }
     });
   };
   tied.get(node)?.forEach((listener) => visit(listener.deps));

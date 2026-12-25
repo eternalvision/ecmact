@@ -88,10 +88,11 @@ export class Component extends Base {
    * collected, to stop them when the component leaves.
    */
   connectedCallback() {
+    // first: a binding that throws below must not hide a component that is in the document
+    if (dev) reportComponent(this);
     resume(this);
     notifyAttached();
     if (this.#internals) this.#syncField();
-    if (dev) reportComponent(this);
     this.#scope = captureScope(this);
     const [cleanup, dispose] = owned(() => guard(this, 'mounted', () => this.#mounted?.(this)));
     /**
