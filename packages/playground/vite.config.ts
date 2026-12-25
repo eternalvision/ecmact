@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runnerImport, type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
@@ -9,7 +10,8 @@ import { headers } from './src/build/headers.ts';
 import { inlineScriptHashes, previewPage, shellPage } from './src/build/preview.ts';
 import { readDeclarations, runtimeHash, typesJson } from './src/build/runtime.ts';
 
-const library = fileURLToPath(new URL('../../dist/', import.meta.url));
+// The browser tests name a build of their own, so runs at the same time do not share one folder.
+const library = process.env.PLAY_LIBRARY ?? fileURLToPath(new URL('../../dist/', import.meta.url));
 const entry = (name: string): string => fileURLToPath(new URL(name, import.meta.url));
 const rootPackage = JSON.parse(
   readFileSync(new URL('../../package.json', import.meta.url), 'utf8'),
@@ -49,7 +51,7 @@ const playgroundAssets = (): Plugin => {
     apply: 'build',
     buildStart: async () => {
       bridge = await bridgeScript(entry('src/bridge.ts'), target);
-      runtime = readFileSync(`${library}index.js`, 'utf8');
+      runtime = readFileSync(join(library, 'index.js'), 'utf8');
       types = typesJson(readDeclarations(library));
       folder = `runtime/${runtimeHash(runtime, types)}`;
     },
@@ -79,8 +81,8 @@ const playgroundAssets = (): Plugin => {
         const runtimeFiles = [`/${folder}/index.js`, `/${folder}/types.json`];
         asset(`${folder}/index.js`, runtime);
         // `index.js` names its map, so a missing one would be a cached 404 for a year.
-        if (existsSync(`${library}index.js.map`)) {
-          asset(`${folder}/index.js.map`, readFileSync(`${library}index.js.map`, 'utf8'));
+        if (existsSync(join(library, 'index.js.map'))) {
+          asset(`${folder}/index.js.map`, readFileSync(join(library, 'index.js.map'), 'utf8'));
           runtimeFiles.push(`/${folder}/index.js.map`);
         }
         asset(`${folder}/types.json`, types);

@@ -8,7 +8,7 @@ The playground at `play.ecmact.dev`: the specification is `docs/plans/2026-12-20
 `npm run build` in the root first (the playground takes the library from `dist/`), then
 `npm run build --workspace packages/playground`. The build writes `dist/` with the shell, `preview.html`, the runtime
 and the declarations under `runtime/<hash>/`, and `_headers`. `PLAY_ORIGIN` (default `https://play.ecmact.dev`) is the
-origin of the policies.
+origin of the policies; `PLAY_LIBRARY` (default the root `dist/`) is the folder of the library's build.
 
 ## The preview
 
@@ -64,7 +64,7 @@ because a blocked tab cannot be seen. The bar that refuses a long link has the e
 `npm run size --workspace packages/playground` (after a build) prints the gzip size, level 9, of the shell without
 Monaco, of the first load on the main thread, of the editor worker, of the TypeScript worker and of the runtime, and
 exits with 1 when one of the four budgets of `scripts/size.mjs` (PG15) is over. `npm test` runs it after the unit
-tests when a build (`dist` or `.test-dist`) exists and says so when none does. A breach goes to the owner with
+tests when a build in `dist` exists and says so when none does. A breach goes to the owner with
 options: delay the worker until idle, drop languages of Monaco, or accept it.
 
 ## Accessibility
@@ -78,5 +78,5 @@ findings in Monaco are listed in `docs/sessions/20122026-Playground/measure/us4.
 
 - `npm test --workspace packages/playground`: the unit tests, 100% coverage of `src`.
 - `npm run test:chromium`, `test:firefox`, `test:webkit` in the root: they also run `tests/browser/` against a build
-  served on `localhost:4317` with its `_headers`, and a second origin on `127.0.0.1:4318`. The files of
-  `tests/browser/` are a closed list checked by `npm run test:structure`.
+  served on `localhost` with its `_headers`, and a second origin on `127.0.0.1`, both on free ports. The files
+  of `tests/browser/` are a closed list checked by `npm run test:structure`.
