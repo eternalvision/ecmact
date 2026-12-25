@@ -7,8 +7,8 @@ import { launchEngine, openPage } from '@dev-tests/browser/page';
 import { environment, fixture, program, serveFixture, type Served } from '@dev-tests/browser/setup';
 
 /** The lowest Vite of the peer range. */
-const vite = program('vite-8-3-6', 'bin/vite.js');
-const env = { FIXTURE_CACHE: 'node_modules/.vite-8-3-6' };
+const vite = program('vite-8-3-7', 'bin/vite.js');
+const env = { FIXTURE_CACHE: 'node_modules/.vite-8-3-7' };
 
 let browser: Browser;
 let server: Served;
@@ -22,10 +22,10 @@ afterAll(async () => {
   await server?.stop();
 });
 
-describe('Vite 8.3.6', () => {
+describe('Vite 8.3.7', () => {
   it('is the version of the alias', () => {
-    const own = readFileSync(program('vite-8-3-6', 'package.json'), 'utf8');
-    expect((JSON.parse(own) as { version: string }).version).toBe('8.3.6');
+    const own = readFileSync(program('vite-8-3-7', 'package.json'), 'utf8');
+    expect((JSON.parse(own) as { version: string }).version).toBe('8.3.7');
   });
 
   it('serves the fixture with both scripts', async () => {

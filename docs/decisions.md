@@ -1170,3 +1170,10 @@ Decided by the session; the owner may reverse each.
 - **The masking of P12 is in the agent already** (`shared/mask.ts`): no message holds a secret of an address, also of one inside another address.
 - **The tag of the agent carries the root of the project** (`data-root`), which `editorFile` adds to the file of a mark before `/__open-in-editor` (D240).
 - **The stack of an entry holds frame lines only**, at most 50 and 2 000 characters together.
+
+## D244 (2026-12-25) The lowest Vite is 8.3.7 (#289)
+
+- **The owner decided** that the peer range of the dev tools, the starters of `create-ecmact` and the project the playground exports ask for `vite` `^8.3.7`, not `^8.3.6`.
+- **Why:** GHSA-p4f5-76q4-ffq7 (critical, remote code execution through a dev server that is open to the network) affects Vite 8.3.0 to 8.3.6 and is fixed in 8.3.7; 8.4.x is not in the affected ranges.
+- **New projects get it** with the next release of `create-ecmact`, which is the owner's.
+- Records of what was measured on 8.3.6 (the spike, D239, `docs/sessions`) stay as they were written.
