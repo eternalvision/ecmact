@@ -1,12 +1,12 @@
 # Handoff: the dev overlay, F4 runs (2026-12-25)
 
-State: #289 (dev tools, layer 1). F1 to F3 done: spec 1.2.1 (D233), plan 1.1 (D234), issues #361 to #389. Done: US0.1 to US0.4 (#361 to #364; D239, D240), US1.1 (#365), US1.2 (#366: the attach, `signal` and `change`, `bench:hook`, D242), US2.1 (#370, the page agent, D243), US2.2 (#371, the indicator, D247). Records: `docs/sessions/24122026-DevOverlay/measure/`. The lowest Vite is 8.3.7 (D244).
+State: #289 (dev tools, layer 1). F1 to F3 done: spec 1.2.1 (D233), plan 1.1 (D234), issues #361 to #389. Done: US0.1 to US0.4 (#361 to #364; D239, D240), US1.1 (#365), US1.2 (#366; D242), US1.3 (#367; D246), US2.1 (#370, the page agent; D243), US2.2 (#371, the indicator; D247). Records: `docs/sessions/24122026-DevOverlay/measure/`. The lowest Vite is 8.3.7 (D244).
 
-Next step: F4 on Sonnet, one story per session: US1.3 (#367, components and the inspect functions), US2.3 (the panel; the click of the indicator and the shortcut are its seam, `ui/host.ts`). When US1.3 and US1.4 merge, extend AC-65 in `tests/browser/plugin.test.ts` with components and `report`. US2.5 asks `frame` only for addresses of the dev server's origin; the limits of `frame` are in its record.
+Next step: F4 on Sonnet, one story per session: US1.4 (#368), US1.5 (#369), US2.3 (the panel; the indicator's click and the shortcut are its seam, `ui/host.ts`). When US1.4 merges, extend AC-65 with `report`. US2.5 asks `frame` only for addresses of the dev server's origin; the limits of `frame` are in its record.
 
-US2.2: the overlay is `<ecmact-devtools-overlay>` (prefix `ecmact-devtools`); `ecmact` is aliased to `src` only in the `ui` build and the `ui` test project.
+US2.2: the overlay is `<ecmact-devtools-overlay>`; `ecmact` is aliased to `src` only in the `ui` build and test project.
 
-From US2.1: the interface connects through `__ECMACT_DEVTOOLS__.ecmactOverlay.connect` (`shared/messages.ts`); `agent.js` is 2.95 kB gzip of 5 (D245). US1.3 allows for a mark before the element is reported (D240).
+From US2.1: the interface connects through `__ECMACT_DEVTOOLS__.ecmactOverlay.connect` (`shared/messages.ts`); `agent.js` is 2.95 kB gzip of 5 (D245).
 
 Answers of the owner (D234):
 
@@ -24,14 +24,14 @@ Risks: byte identity (each hook story proves its part); `NODE_ENV=development vi
 
 Carry over from US1.1 and US1.2:
 
-- A factory of a mocked flag imports nothing from the circle of flag, signals and hook (D238); hook tests also hand out `version` and `ownWarn`.
-- `inspect` is empty until US1.3; a call inside `attach` runs before the signals module, so test that it at worst leaves the copy unobserved.
+- A mocked flag imports nothing from the circle (D238); a test that loads components takes a real copy, as `records.test.ts` does.
+- US1.4 and US1.5 hand out the library's signals of a store, a router and a resource: add them to `known` of `signals.ts`, or `sources` and `readers` leave them out (AC-73).
+- In `change` the readers are not invalidated yet: `read` of a computed value may still say `fresh`; ask later.
 - The hook may import only what leaves the production bundle as it is: check with `check-hook.ts --base`.
-- A further development copy in a browser run: a module imported with `?ecmact-copy=<name>`.
 
 Not verified: section 5 of the plan and the records.
 
-Do not reopen: the owner's of 2026-12-20 in #289, D233, DO1 to DO21, B1 to B26, D234, PO1 to PO22, D238, D240, D242, D243 to D245.
+Do not reopen: the owner's of 2026-12-20 in #289, D233, DO1 to DO21, B1 to B26, D234, PO1 to PO22, D238, D240, D242, D243 to D247.
 
 Prompt for the new session:
 We continue ECMact. Read docs/handoff-dev-overlay.md and the plan docs/plans/2026-12-24-dev-overlay-plan.md. I take <story>.

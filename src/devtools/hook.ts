@@ -1,5 +1,5 @@
 import { dev, ownWarn, version } from '@em/devtools/flag';
-import { untracked } from '@em/signals/signals';
+import { readersOf, readSource, sourcesOf, untracked } from '@em/signals/signals';
 import type { DevtoolsCopy, DevtoolsHook, DevtoolsInspect, DevtoolsTap } from '@em/types/devtools';
 
 /** The members of a tap that a copy calls. */
@@ -20,26 +20,32 @@ const members = [
   'request',
 ] as const;
 
-/** The questions a tool can ask. They have no answer yet: the component records bring them. */
+/**
+ * The questions a tool can ask. Each one asks the signals module when it is called, not before: the two stand in a circle.
+ * So they answer only after `attach` returned; a call inside it throws, and the copy stays unobserved.
+ */
 const inspect: DevtoolsInspect = {
   /**
-   * Answers nothing yet.
+   * The value of a source, read without subscribing and without computing.
    *
-   * @returns No value, as of a source that never ran.
+   * @param source - A signal or a computed value.
+   * @returns The value and whether it is current.
    */
-  read: () => ({ value: undefined, state: 'never' }),
+  read: (source) => readSource(source),
   /**
-   * Answers nothing yet.
+   * Who reads a source now.
    *
-   * @returns No readers.
+   * @param source - A signal or a computed value.
+   * @returns The nodes, the computed values and the number of effects of no node.
    */
-  readers: () => ({ nodes: [], sources: [], effects: 0 }),
+  readers: (source) => readersOf(source),
   /**
-   * Answers nothing yet.
+   * What the bindings of one node read now.
    *
-   * @returns No sources.
+   * @param node - A node.
+   * @returns The sources.
    */
-  sources: () => [],
+  sources: (node) => sourcesOf(node),
 };
 
 /** This copy, as it is told to a tool. */

@@ -62,6 +62,35 @@ let batchDepth = 0;
 let flushing = false;
 const pending = new Set<Effect>();
 
+/** The sources a tool was told of, the only ones `sources` and `readers` name (7.3). Filled with a tool attached only. */
+const known = new WeakSet<object>();
+/** The node each effect of a binding writes to, and the effects of each node. Filled with a tool attached only. */
+const nodeOf = new WeakMap<Listener, Node>();
+const tied = new WeakMap<Node, Set<Listener>>();
+/**
+ * Reads a computed value as it is, through its private fields. The first computed value of a development copy sets it:
+ * only code inside the class can read them, and a method of the class would stay in the production files.
+ */
+let computedState: ((source: object) => SourceState | undefined) | undefined;
+
+/** What `read` answers about a source, as `DevtoolsInspect` says it, spelled out: a declaration may name no `ReturnType`. */
+interface SourceState {
+  /** The value, or the last one of a stale computed value. */
+  value: unknown;
+  /** Whether the value is current. */
+  state: 'fresh' | 'stale' | 'never';
+}
+
+/** What `readers` answers about a source. */
+interface SourceReaders {
+  /** The nodes of the bindings. */
+  nodes: Node[];
+  /** The computed values. */
+  sources: object[];
+  /** How many effects of no node. */
+  effects: number;
+}
+
 /**
  * Records the active listener as a reader of `source`, so it is notified when the source changes.
  * Does nothing outside of an effect or a computed value.
@@ -246,6 +275,22 @@ class ComputedImpl<T> implements ReadonlySignal<T>, Source, Listener {
   constructor(fn: () => T, equals?: (a: T, b: T) => boolean) {
     this.#fn = fn;
     this.#equals = equals;
+    if (dev) {
+      /**
+       * Reads the state of a computed value.
+       *
+       * @param source - Any source.
+       * @returns The state, or nothing for a source that is not a computed value.
+       */
+      computedState ??= (source) =>
+        // not `instanceof`: a class that names itself is printed with that name in the production files
+        #dirty in source
+          ? {
+              value: source.#value,
+              state: !source.#dirty ? 'fresh' : source.#hasValue ? 'stale' : 'never',
+            }
+          : undefined;
+    }
   }
 
   /**
@@ -408,6 +453,7 @@ class Effect implements Listener {
     unlink(this);
     releaseUnused(this, previous);
     pending.delete(this);
+    if (dev) tied.get(nodeOf.get(this) as Node)?.delete(this);
   }
 }
 
@@ -420,8 +466,102 @@ class Effect implements Listener {
  * @returns The source.
  */
 const told = <T extends object>(source: T, kind: 'signal' | 'computed') => {
-  tap?.signal?.(source, { kind });
+  if (tap) {
+    known.add(source);
+    tap.signal?.(source, { kind });
+  }
   return source;
+};
+
+/**
+ * Ties the effect that is running to the node its binding writes to, so that the inspect functions can answer for the
+ * node. The bindings of a development copy call it on every run.
+ *
+ * @param node - The node of the binding.
+ */
+export const tieNode = (node: Node) => {
+  if (!tap) return;
+  const effect = active as Listener;
+  nodeOf.set(effect, node);
+  const listeners = tied.get(node) ?? new Set<Listener>();
+  tied.set(node, listeners.add(effect));
+};
+
+/**
+ * The value of a source, read without subscribing and without computing: the `read` of the inspect functions.
+ *
+ * @param source - A signal or a computed value of this copy.
+ * @returns The value and whether it is current; no value and `never` for anything else.
+ */
+export const readSource = (source: object): SourceState => {
+  if (source instanceof SignalImpl) return { value: source.peek(), state: 'fresh' };
+  return computedState?.(source) ?? { value: undefined, state: 'never' };
+};
+
+/**
+ * Who reads a source now: the `readers` of the inspect functions. A computed value of the library that no tool was told
+ * of is replaced by its own readers, step by step; a computed value of the application is named as it is.
+ *
+ * @param source - A signal or a computed value of this copy.
+ * @returns The nodes of the bindings, the computed values and the number of effects of no node, each once.
+ */
+export const readersOf = (source: object): SourceReaders => {
+  const nodes = new Set<Node>();
+  const computeds = new Set<object>();
+  const effects = new Set<Listener>();
+  const seen = new Set<Listener>();
+  /**
+   * Visits the listeners of a source.
+   *
+   * @param listeners - The listeners of a signal or a computed value.
+   */
+  const visit = (listeners: Set<Listener>) => {
+    listeners.forEach((listener) => {
+      if (listener instanceof ComputedImpl) {
+        if (known.has(listener)) computeds.add(listener);
+        else if (!seen.has(listener)) {
+          seen.add(listener);
+          visit(listener.subs);
+        }
+        return;
+      }
+      const node = nodeOf.get(listener);
+      if (node) nodes.add(node);
+      else effects.add(listener);
+    });
+  };
+  // a source of another copy has readers this copy cannot name, so it gets no answer, as from `read`
+  if (source instanceof SignalImpl || source instanceof ComputedImpl) visit(source.subs);
+  return { nodes: [...nodes], sources: [...computeds], effects: effects.size };
+};
+
+/**
+ * What the bindings of one node read now: the `sources` of the inspect functions. A computed value of the library that no
+ * tool was told of is replaced by what it reads, along the links it has, and a plain signal of the library is left out.
+ * Nothing is computed.
+ *
+ * @param node - A node.
+ * @returns The sources, each once.
+ */
+export const sourcesOf = (node: Node): object[] => {
+  const found = new Set<object>();
+  const seen = new Set<Source>();
+  /**
+   * Visits what a listener or a computed value of the library reads.
+   *
+   * @param deps - The sources it reads.
+   */
+  const visit = (deps: Set<Source>) => {
+    deps.forEach((source) => {
+      if (known.has(source)) found.add(source);
+      else if (source instanceof ComputedImpl && !seen.has(source)) {
+        seen.add(source);
+        visit(source.deps);
+      }
+    });
+  };
+  tied.get(node)?.forEach((listener) => visit(listener.deps));
+  return [...found];
 };
 
 /**

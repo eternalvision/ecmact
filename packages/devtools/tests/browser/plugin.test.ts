@@ -61,7 +61,10 @@ const watchCopies = (page: Page) =>
         protocol: 1,
         attach: (copy: { version: string }) => {
           told.copies.push(copy.version);
-          return { signal: () => void told.signals++ };
+          return {
+            signal: () => void told.signals++,
+            component: (element: Element) => void told.components.push(element.localName),
+          };
         },
       },
     });
@@ -182,8 +185,9 @@ describe('the dev server of the fixture', () => {
     await page.getByRole('button', { name: 'ECMact dev tools, 1 error' }).waitFor();
     const first = await page.evaluate(() => window.fixtureTool);
     expect(first.copies).toHaveLength(1);
-    // `pressed`; components and `report` join the hook with US1.3 and US1.4
+    // `pressed` and the one component of the app, none of the overlay's own; `report` joins the hook with US1.4
     expect(first.signals).toBe(1);
+    expect(first.components).toEqual(['em-broken']);
     const [version] = await page.evaluate(
       () =>
         new Promise<string[]>((resolve) => {

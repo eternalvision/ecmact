@@ -25,7 +25,11 @@ The browser cases run in Chromium, Firefox and WebKit on the dev server of the f
 | AC-59 | `node scripts/bench-hook.mjs --agent`, below                                                                                                           |
 | G11   | `indicator.test.ts`: under `default-src 'self'; require-trusted-types-for 'script'` the states and the menu raise no violation                         |
 
-AC-65 on the real build: on this `main` the development build reports only `signal` and `change` (US1.3 and US1.4 are open), so the case shows both tools taking the copy and the first tool getting the signal; the error reaches the agent through the window, without element or phase. Components and `report` join this case when US1.3 and US1.4 are merged.
+AC-65 on the real build: with US1.3 in `main` the development build reports `signal`, `change` and the components (`report` is US1.4), so the case shows both tools taking the copy, the first tool getting the app's signal and its one component and none of the overlay's, and the error reaching the agent through the window, without element or phase. `report` joins this case with US1.4.
+
+## A reload in CI
+
+`browsers / firefox` failed once on AC-20 at 1440 px: the page of the comparison server navigated during the measurement. The tools were not involved. That server watched the same fixture folder as the other; AC-19 saves `src/app.ts`, and Vite keeps a full reload nobody listens to and sends it to the first client. Reproduced with a cold server (two navigations instead of one); the comparison server now watches nothing.
 
 ## Numbers
 
