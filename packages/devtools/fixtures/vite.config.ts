@@ -27,6 +27,9 @@ export default defineConfig({
   plugins: [tailwindcss(), strictPolicy, process.env.FIXTURE_PLUGIN === 'off' ? [] : devtools()],
   // one folder per Vite version, so two servers never share pre-bundled files
   cacheDir: process.env.FIXTURE_CACHE ?? 'node_modules/.vite',
+  // the comparison server watches nothing: tests save files of this folder, and a server without a client keeps the
+  // full reload and gives it to the first page that connects
+  server: { watch: process.env.FIXTURE_PLUGIN === 'off' ? null : undefined },
   // in one pass at the start, so the library and the app share one copy and no page reloads later
   optimizeDeps: { include: ['ecmact', 'ecmact-3-1-2', 'fixture-library'] },
   build: {
