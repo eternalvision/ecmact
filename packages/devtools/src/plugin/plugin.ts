@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import type { ServerResponse } from 'node:http';
 import { join } from 'node:path';
@@ -5,6 +6,7 @@ import type { HtmlTagDescriptor, Plugin, ViteDevServer } from 'vite';
 import { readFrame } from '@dev/plugin/frame';
 import { resolveOptions, type DevtoolsPluginOptions } from '@dev/plugin/options';
 import { transformSource } from '@dev/plugin/transform';
+import { formatShortcut } from '@dev/shared/shortcut';
 
 /** The one path of the host services, under the `base` of the dev server. */
 const services = '__ecmact-devtools/';
@@ -64,6 +66,10 @@ export const createPlugin = (folder: string, options?: DevtoolsPluginOptions): P
   let root = '';
   let cacheDir = '';
   let nonce: string | undefined;
+  /** What the tag of the interface says besides its address. */
+  let settings: Record<string, string> = {};
+  /** Told apart from the start before it: "Hide until restart" lasts as long as the server (PO13). */
+  const start = randomUUID();
 
   return {
     name: 'ecmact-devtools',
@@ -84,7 +90,13 @@ export const createPlugin = (folder: string, options?: DevtoolsPluginOptions): P
      * @param config - The resolved config.
      */
     configResolved(config) {
-      resolveOptions(options);
+      const { corner, shortcut } = resolveOptions(options);
+      settings = {
+        'data-ecmact-devtools': '',
+        'data-corner': corner,
+        ...(shortcut ? { 'data-shortcut': formatShortcut(shortcut) } : {}),
+        'data-start': start,
+      };
       ({ base, root, cacheDir } = config);
       nonce = config.html?.cspNonce;
     },
@@ -124,7 +136,7 @@ export const createPlugin = (folder: string, options?: DevtoolsPluginOptions): P
           tag: 'script',
           attrs: {
             // the agent adds the root to the file of a mark before it opens the editor (D240)
-            ...(name === 'ui.js' ? { type: 'module' } : { 'data-root': root }),
+            ...(name === 'ui.js' ? { type: 'module', ...settings } : { 'data-root': root }),
             src: `${base}${services}${name}`,
             ...(nonce ? { nonce } : {}),
           },

@@ -1,12 +1,10 @@
+import { corners, type Corner } from '@dev/shared/corner';
 import { parseShortcut, type Shortcut } from '@dev/shared/shortcut';
-
-/** Where the indicator can start. */
-const corners = ['bottom-left', 'bottom-right', 'top-left', 'top-right'] as const;
 
 /** The options of the plugin. */
 export interface DevtoolsPluginOptions {
   /** Where the indicator starts. The developer's own choice in the browser wins. */
-  corner?: (typeof corners)[number];
+  corner?: Corner;
   /** The shortcut that opens the panel, such as `Alt+Shift+E` (the default), or `false` for none. */
   shortcut?: string | false;
 }
@@ -14,7 +12,7 @@ export interface DevtoolsPluginOptions {
 /** The options of the plugin, checked and with the defaults filled in. */
 export interface ResolvedOptions {
   /** Where the indicator starts. */
-  corner: (typeof corners)[number];
+  corner: Corner;
   /** The shortcut that opens the panel, or `false` for none. */
   shortcut: Shortcut | false;
 }

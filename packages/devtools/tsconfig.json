@@ -19,6 +19,7 @@
     "paths": {
       "@dev/*": ["./src/*"],
       "@em/*": ["../../src/*"],
+      "ecmact": ["../../src/index.ts"],
       "@dev-tests/*": ["./tests/*"]
     }
   },

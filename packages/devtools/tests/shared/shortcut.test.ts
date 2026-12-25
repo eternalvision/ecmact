@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseShortcut } from '@dev/shared/shortcut';
+import { formatShortcut, parseShortcut } from '@dev/shared/shortcut';
 
 describe('parseShortcut', () => {
   it('reads the default', () => {
@@ -37,4 +37,11 @@ describe('parseShortcut', () => {
   ])('refuses %j', (value) => {
     expect(parseShortcut(value)).toBeUndefined();
   });
+});
+
+it('writes a shortcut in one form, the modifiers in one order', () => {
+  expect(formatShortcut(parseShortcut('e+alt') ?? parseShortcut('alt+shift+e')!)).toBe(
+    'Alt+Shift+E',
+  );
+  expect(formatShortcut(parseShortcut('meta+shift+alt+ctrl+1')!)).toBe('Ctrl+Alt+Shift+Meta+1');
 });

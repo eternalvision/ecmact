@@ -136,7 +136,9 @@ describe('the tags', () => {
     expect(tags[0]).toMatch(
       /^<script data-root="[^"]*ecmact-devtools-app-[^"]*" src="\/__ecmact-devtools\/agent\.js">$/,
     );
-    expect(tags[1]).toBe('<script type="module" src="/__ecmact-devtools/ui.js">');
+    expect(tags[1]).toMatch(
+      /^<script type="module" data-ecmact-devtools="" data-corner="bottom-left" data-shortcut="Alt\+Shift\+E" data-start="[0-9a-f-]{36}" src="\/__ecmact-devtools\/ui\.js">$/,
+    );
     expect(tags.slice(2).join()).toContain('/@vite/client');
   });
 
@@ -145,6 +147,18 @@ describe('the tags', () => {
     expect(text).toContain('src="/app/__ecmact-devtools/agent.js"');
     expect(text).toContain('src="/app/__ecmact-devtools/ui.js"');
     expect(text).not.toContain('/app/app/');
+  });
+
+  it('tells the interface the corner, the shortcut and which start of the server this is', async () => {
+    const tag = async (options?: DevtoolsPluginOptions): Promise<string> =>
+      headOf(await html(config(options)))[1] as string;
+    const first = await tag({ corner: 'top-right', shortcut: 'ctrl+alt+meta+shift+k' });
+    expect(first).toContain('data-corner="top-right"');
+    expect(first).toContain('data-shortcut="Ctrl+Alt+Shift+Meta+K"');
+    const none = await tag({ shortcut: false });
+    expect(none).not.toContain('data-shortcut');
+    const start = /data-start="([^"]+)"/;
+    expect(start.exec(none)?.[1]).not.toBe(start.exec(first)?.[1]);
   });
 
   it('gives the tags the nonce of `html.cspNonce`', async () => {

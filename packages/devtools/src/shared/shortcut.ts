@@ -31,3 +31,12 @@ export const parseShortcut = (value: string): Shortcut | undefined => {
   }
   return shortcut;
 };
+
+/**
+ * Writes a shortcut in one form, such as `Alt+Shift+E`, whatever way it was typed.
+ *
+ * @param shortcut - The shortcut.
+ * @returns The text, which `parseShortcut` reads back.
+ */
+export const formatShortcut = ({ ctrl, alt, shift, meta, key }: Shortcut): string =>
+  [ctrl && 'Ctrl', alt && 'Alt', shift && 'Shift', meta && 'Meta', key].filter(Boolean).join('+');

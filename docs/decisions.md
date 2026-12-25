@@ -1183,3 +1183,12 @@ Decided by the session; the owner may reverse each.
 - **The owner decided** that the limit of N04 for the classic script (`agent.js`) is 5 kB gzip, not 3. The other limits of N04 stay.
 - **Why:** 3 kB was an estimate made before any code. After US2.1 the script is 2.95 kB, and the components, the signals, the store, the router and the network still add to it. It loads on the dev server only.
 - 5 kB is an estimate too. US3.2 still fixes the budget at the measured number plus 10% (PO14), and a number above 5 kB goes to the owner.
+
+## D247 (2026-12-25) The indicator (#371)
+
+- **The button is dark in both palettes**, as both boards draw it; the menu, which no board draws (B5), and the ring of focus follow the palette (B15).
+- **A full reload is carried in `sessionStorage`** (`ecmact:devtools:reload`), a key beside those of 7.5: the page cannot tell a reload of Vite from any other.
+- **The plugin tells the interface by attributes of its tag**: `data-corner`, `data-shortcut`, `data-start` (the id of this start, PO13).
+- **Hot updates come from `createHotContext` of `/@vite/client`**, imported at run time: `ui.js` is served as built, so it has no `import.meta.hot`.
+- **A click does nothing until US2.3** and `aria-expanded` says `false`.
+- **The count of the indicator is the number of entries** of the list, not of occurrences (AC-24).

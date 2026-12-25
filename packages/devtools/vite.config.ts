@@ -30,16 +30,24 @@ const scriptBuild = (name: keyof typeof scripts): UserConfig => ({
   },
 });
 
+/** The interface is built with its own production copy of the library, from the source (PO12). */
+const library = { find: /^ecmact$/, replacement: entry('../../src/index.ts') };
+
 export default defineConfig(({ mode }) => ({
   publicDir: false,
-  resolve: { tsconfigPaths: true },
+  resolve: { tsconfigPaths: true, alias: mode === 'ui' ? [library] : [] },
   ...(mode === 'agent' || mode === 'ui'
     ? scriptBuild(mode)
     : {
         plugins: [
           dts({
             entryRoot: 'src',
-            include: ['src/index.ts', 'src/plugin', 'src/shared/shortcut.ts'],
+            include: [
+              'src/index.ts',
+              'src/plugin',
+              'src/shared/corner.ts',
+              'src/shared/shortcut.ts',
+            ],
             tsconfigPath: 'tsconfig.json',
           }),
         ],
@@ -56,7 +64,17 @@ export default defineConfig(({ mode }) => ({
     projects: [
       {
         extends: true as const,
-        test: { name: 'unit', include: ['tests/**/*.test.ts'], exclude: ['tests/browser/**'] },
+        test: {
+          name: 'unit',
+          include: ['tests/**/*.test.ts'],
+          exclude: ['tests/browser/**', 'tests/ui/**'],
+        },
+      },
+      {
+        // the alias stands here alone: the transform tests run files that import a stand-in `ecmact`
+        extends: true as const,
+        resolve: { alias: [library] },
+        test: { name: 'ui', include: ['tests/ui/**/*.test.ts'] },
       },
       {
         extends: true as const,
