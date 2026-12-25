@@ -160,6 +160,7 @@ export const findClipped = () => {
             t.top < r.top - 1)
         ) {
           cut = {
+            box: a,
             self: a === el,
             by: `${a.localName}${a.className ? '.' + String(a.className).split(' ')[0] : ''}`,
             over: Math.round(
@@ -186,12 +187,18 @@ export const findClipped = () => {
         cut = { by: 'line-clamp', over: el.scrollHeight - el.clientHeight };
       // L06 lets a text be shortened with an ellipsis when it stays whole for assistive technology and in its title:
       // an element that shortens itself, and says all of its text in `title`, is not reported (D206).
+      // the title may stand on the box that shortens: a button around its label, a row around its text behind a
+      // list mark, which the title leaves out (US2.9).
+      const titled = el.closest('[title]');
+      const said = node.textContent.replace(/^\s*›\s+/, '').trim();
       if (
         cut &&
-        (cut.self || cut.by === 'ellipsis' || cut.by === 'line-clamp') &&
-        (el.getAttribute('title') ?? '').trim() === node.textContent.trim()
+        titled &&
+        (cut.self || cut.by === 'ellipsis' || cut.by === 'line-clamp' || cut.box === titled) &&
+        titled.getAttribute('title').trim() === said
       )
         cut = null;
+      if (cut) delete cut.box;
       if (cut)
         out.push({
           text: node.textContent.trim().slice(0, 40),

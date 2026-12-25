@@ -316,7 +316,14 @@ if (target === 'planted') {
     {
       path: '/session.html',
       html: sessionPage([
-        ...builtSetTags.map((tag) => ({ tag, attributes: setAttributes[tag] })),
+        ...builtSetTags.map((tag) => ({
+          tag,
+          // the updates of `whats-new` come from an address here, with a key, which `clip.mjs` gives as text.
+          attributes:
+            tag === 'whats-new'
+              ? { src: '/ecmact/fixtures/updates.json', 'storage-key': 'session' }
+              : setAttributes[tag],
+        })),
         // the second `uptime-bar` reads the Statuspage fixture, so the request of that format is counted too.
         { tag: 'uptime-bar', attributes: { src: '/ecmact/fixtures/incidents.json' } },
       ]).replace(
@@ -325,6 +332,13 @@ if (target === 'planted') {
       ),
     },
     { path: '/fixtures/status.json', html: status },
+    {
+      path: '/fixtures/updates.json',
+      html: JSON.stringify([
+        { id: 'b', title: 'Dark theme for the docs' },
+        { id: 'a', title: 'Faster first paint' },
+      ]),
+    },
     { path: '/fixtures/incidents.json', html: incidents },
   ]);
   paths = ['/session.html'];

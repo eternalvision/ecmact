@@ -1,8 +1,8 @@
 {
   "script": "requests",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "53e7884",
-  "at": "2026-12-24T22:09:17.256Z",
+  "commit": "d390480e",
+  "at": "2026-12-25T14:31:51.253Z",
   "target": "set",
   "refuse": false,
   "scroll": true,
@@ -12,15 +12,15 @@
         "before": {
           "total": 22,
           "byOrigin": {
-            "http://localhost:58483": 22
+            "http://localhost:55887": 22
           },
           "fonts": 19,
           "fontsAskedTwice": []
         },
         "after": {
-          "total": 26,
+          "total": 27,
           "byOrigin": {
-            "http://localhost:58483": 23,
+            "http://localhost:55887": 24,
             "https://api.github.com": 2,
             "https://api.frankfurter.dev": 1
           },
@@ -49,15 +49,15 @@
         "before": {
           "total": 22,
           "byOrigin": {
-            "http://localhost:58483": 22
+            "http://localhost:55887": 22
           },
           "fonts": 19,
           "fontsAskedTwice": []
         },
         "after": {
-          "total": 26,
+          "total": 27,
           "byOrigin": {
-            "http://localhost:58483": 23,
+            "http://localhost:55887": 24,
             "https://api.github.com": 2,
             "https://api.frankfurter.dev": 1
           },
@@ -86,15 +86,15 @@
         "before": {
           "total": 22,
           "byOrigin": {
-            "http://localhost:58483": 22
+            "http://localhost:55887": 22
           },
           "fonts": 19,
           "fontsAskedTwice": []
         },
         "after": {
-          "total": 26,
+          "total": 27,
           "byOrigin": {
-            "http://localhost:58483": 23,
+            "http://localhost:55887": 24,
             "https://api.github.com": 2,
             "https://api.frankfurter.dev": 1
           },

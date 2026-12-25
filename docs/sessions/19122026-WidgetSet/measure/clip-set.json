@@ -1,8 +1,8 @@
 {
   "script": "clip",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "86e65eb",
-  "at": "2026-12-24T22:52:52.013Z",
+  "commit": "d390480e",
+  "at": "2026-12-25T14:23:11.194Z",
   "target": "set",
   "widths": [240, 260, 300, 360],
   "variants": [

@@ -1,4 +1,5 @@
-import { mkdir, readFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { PNG } from 'pngjs';
 import {
   base,
   buildSession,
@@ -18,6 +19,10 @@ import {
  *
  * With no card the cards of the table below are captured. The picture of each goes to
  * `captures/<story>/board-vs-widget-<card>.png` (for `otp-input`, `board-vs-widget.png`).
+ *
+ * With `PIXELS=<folder>` each card is also compared pixel by pixel, each half drawn alone with its shadow (600 by 800
+ * device pixels): the number of pixels that differ, the largest difference of a channel, the box they lie in and how
+ * many differ by more than 8 are printed, and `<card>.png` in that folder shows them in magenta.
  */
 const source = await readFile(`${session}/canvas/Main.dc.html`, 'utf8');
 const lines = source.split('\n');
@@ -29,6 +34,7 @@ const css = [
   rule('.hud::before'),
   rule('.hud::after'),
   rule('.ghost{'),
+  rule('@keyframes glow'),
 ].join('\n');
 const fonts = [
   [/'Chakra Petch'/g, "'ecmact-w-chakra-petch'"],
@@ -173,8 +179,71 @@ const still = async (tab) => {
   await tab.waitForTimeout(400);
 };
 
+/** The updates card of the board's script (`unread`, `newTitle`, `newDot`) with its three new items. */
+const updatesBoard = () => {
+  const dot =
+    '--g:#9FE3C166;flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 22px/1 Chakra Petch;background:#9FE3C1;color:#0D0F0E;animation:glow 2s ease-in-out infinite alternate';
+  return faced(
+    cut('>WHATS-NEW</p>', 1, 5)
+      .replace('{{newDot}}', dot)
+      .replace('{{unread}}', '3')
+      .replace('{{newTitle}}', '3 updates since your last visit'),
+  );
+};
+
+/** The timer card of the board's script (`focus`, `focusLabel`) before it runs. */
+const timerBoard = (label = 'focus-timer') =>
+  faced(
+    cut('>focus-timer</p>', 2, 4)
+      .replace('focus-timer', label)
+      .replace('{{focus}}', '25:00')
+      .replace('{{focusLabel}}', 'start focus'),
+  );
+
+/** Holds the glow of the board and of the widget at its first frame, which is where it rests. */
+const rest = async (tab) => {
+  await tab.evaluate(() => {
+    const host = document.querySelector('whats-new');
+    [...document.getAnimations(), ...host.shadowRoot.getAnimations()].forEach((animation) => {
+      animation.pause();
+      animation.currentTime = 0;
+    });
+  });
+  await still(tab);
+};
+
 const story = 'The story that the read meter follows. ';
 const cards = {
+  'whats-new': {
+    folder: 'us2.9',
+    file: 'board-vs-widget-whats-new.png',
+    markup: updatesBoard,
+    attributes: {},
+    act: rest,
+  },
+  'pomodoro-timer': {
+    folder: 'us2.9',
+    file: 'board-vs-widget-pomodoro-timer.png',
+    markup: () => timerBoard(),
+    attributes: {},
+    act: still,
+  },
+  'pomodoro-timer-round-2': {
+    tag: 'pomodoro-timer',
+    folder: 'us2.9',
+    file: 'board-vs-widget-pomodoro-timer-round-2.png',
+    // the name of the gallery widget (Q11) in the board's place of `focus-timer`, so that the rest compares.
+    markup: () => timerBoard('pomodoro-timer'),
+    attributes: {},
+    install: true,
+    // a round of 25 minutes and its break of 5 leave the next round waiting.
+    act: async (tab) => {
+      await tab.locator('pomodoro-timer button').click();
+      await tab.clock.runFor(30 * 60_000 + 1000);
+      await tab.mouse.move(0, 0);
+      await tab.evaluate(() => document.activeElement?.blur());
+    },
+  },
   'copy-command': {
     folder: 'us2.8',
     file: 'board-vs-widget-copy-command.png',
@@ -524,6 +593,50 @@ const cards = {
   },
 };
 
+/** Draws one half of the pair alone, with its shadow, and reads the picture. */
+const half = async (tab, shown, hidden, x) => {
+  await tab.evaluate(
+    ([on, off]) => {
+      document.querySelector(on).style.visibility = 'visible';
+      document.querySelector(off).style.visibility = 'hidden';
+    },
+    [shown, hidden],
+  );
+  const pair = await tab.locator('.pair').boundingBox();
+  const picture = await tab.screenshot({
+    clip: { x: pair.x + x, y: pair.y, width: 300, height: 400 },
+    animations: 'allow',
+  });
+  return PNG.sync.read(picture);
+};
+
+/** Compares the two halves pixel by pixel and writes the picture of the differences. */
+const compare = async (tab, name, folder) => {
+  const board = await half(tab, '#board', '#mine', 0);
+  const mine = await half(tab, '#mine', '#board', 300);
+  const out = new PNG({ width: board.width, height: board.height });
+  let count = 0;
+  let large = 0;
+  let max = 0;
+  let box = [Infinity, Infinity, -1, -1];
+  for (let y = 0; y < board.height; y += 1) {
+    for (let x = 0; x < board.width; x += 1) {
+      const at = (y * board.width + x) * 4;
+      const d = Math.max(...[0, 1, 2].map((c) => Math.abs(board.data[at + c] - mine.data[at + c])));
+      // only the differences over 8 are marked: below that lies the dither of a gradient and of a shadow.
+      out.data.set(d > 8 ? [255, 0, 255, 255] : board.data.subarray(at, at + 4), at);
+      if (!d) continue;
+      count += 1;
+      large += d > 8 ? 1 : 0;
+      max = Math.max(max, d);
+      box = [Math.min(box[0], x), Math.min(box[1], y), Math.max(box[2], x), Math.max(box[3], y)];
+    }
+  }
+  await mkdir(folder, { recursive: true });
+  await writeFile(`${folder}/${name}.png`, PNG.sync.write(out));
+  console.log(name, JSON.stringify({ count, max, box, over8: large }));
+};
+
 const wanted = process.argv.slice(2);
 const chosen = Object.entries(cards).filter(
   ([name]) => wanted.length === 0 || wanted.includes(name),
@@ -560,6 +673,7 @@ try {
         });
         await installFixtures(context);
         if (card.time) await context.clock.setFixedTime(new Date(card.time));
+        if (card.install) await context.clock.install();
         const tab = await context.newPage();
         await tab.goto(`${local.origin}${base}/compare-${name}.html`);
         await tab.evaluate(() => document.fonts.ready);
@@ -569,6 +683,7 @@ try {
         await tab
           .locator('.pair')
           .screenshot({ path: `${session}/captures/${card.folder}/${card.file}` });
+        if (process.env.PIXELS) await compare(tab, name, process.env.PIXELS);
         await context.close();
       }
     },

@@ -1890,6 +1890,166 @@ const buildSection = async () => {
   }
 };
 
+/**
+ * The two widgets of US2.9 (`--target daily`) in each engine: the button of `whats-new` by the keyboard, its states
+ * (all read, a failed address), the glow that ends within five seconds and does not run under reduced motion, the
+ * timer by the keyboard with a faked clock (running, paused, a break, done), and both cards at 240 pixels with the
+ * longest values. The states are captured to `captures/us2.9/`.
+ */
+const dailySection = async () => {
+  const { buildSession, sessionPage, installFixtures } = await import('./lib.mjs');
+  const { setAttributes } = await import('./lists.mjs');
+  const tags = ['whats-new', 'pomodoro-timer'];
+  const local = await serveBuilt(await buildSession(tags), [
+    ...tags.map((tag) => ({
+      path: `/daily-${tag}.html`,
+      html: sessionPage([{ tag, attributes: {} }], { width: 260 }),
+    })),
+    ...tags.map((tag) => ({
+      path: `/daily-long-${tag}.html`,
+      html: sessionPage([{ tag, attributes: setAttributes[tag] }], { width: 240 }),
+    })),
+    {
+      path: '/daily-failed.html',
+      html: sessionPage([{ tag: 'whats-new', attributes: { src: '/ecmact/missing.json' } }], {
+        width: 260,
+      }),
+    },
+  ]);
+  await mkdir(`${session}/captures/us2.9`, { recursive: true });
+  try {
+    const engines = await eachEngine(async (name, browser) => {
+      const problems = [];
+      const tabKey = name === 'webkit' ? 'Alt+Tab' : 'Tab';
+      const open = async (path, tag, { install = false, reduced = false } = {}) => {
+        const context = await browser.newContext({
+          viewport: { width: 440, height: 800 },
+          deviceScaleFactor: 2,
+          reducedMotion: reduced ? 'reduce' : 'no-preference',
+        });
+        await installFixtures(context);
+        if (install) await context.clock.install();
+        const page = await context.newPage();
+        await page.goto(`${local.origin}${base}${path}`);
+        await page.waitForFunction((t) => document.querySelector(t)?.shadowRoot, tag);
+        await page.evaluate(() => document.fonts.ready);
+        return { context, page };
+      };
+      const shot = (page, tag, state) =>
+        page.locator(tag).screenshot({ path: `${session}/captures/us2.9/${state}-${name}.png` });
+      const read = (page, tag, selector) =>
+        page.evaluate(
+          ([t, sel]) => document.querySelector(t).shadowRoot.querySelector(sel)?.textContent ?? '',
+          [tag, selector],
+        );
+      const expect = (what, got, want) => {
+        if (got !== want) problems.push(`${what}: ${JSON.stringify(got)}, not ${want}`);
+      };
+      const moving = (page) =>
+        page.evaluate(
+          () =>
+            document
+              .querySelector('whats-new')
+              .shadowRoot.getAnimations()
+              .filter((a) => a.playState === 'running').length,
+        );
+      // the glow runs, ends within five seconds, and does not start under reduced motion.
+      for (const reduced of [false, true]) {
+        const { context, page } = await open('/daily-whats-new.html', 'whats-new', { reduced });
+        await page.waitForTimeout(300);
+        expect(`glow at the start, reduced ${reduced}`, await moving(page), reduced ? 0 : 1);
+        await page.waitForTimeout(4800);
+        expect(`glow after five seconds, reduced ${reduced}`, await moving(page), 0);
+        await context.close();
+      }
+      {
+        const { context, page } = await open('/daily-whats-new.html', 'whats-new');
+        await page.keyboard.press(tabKey);
+        await page.keyboard.press('Enter');
+        expect('the dot after reading', await read(page, 'whats-new', '.dot'), '0');
+        await shot(page, 'whats-new', 'all-read');
+        await context.close();
+      }
+      {
+        const { context, page } = await open('/daily-failed.html', 'whats-new');
+        await page.waitForTimeout(600);
+        const found = await read(page, 'whats-new', '.fail');
+        if (!found) problems.push('the failed address shows no line');
+        await shot(page, 'whats-new', 'failed-address');
+        await context.close();
+      }
+      {
+        const { context, page } = await open('/daily-pomodoro-timer.html', 'pomodoro-timer', {
+          install: true,
+        });
+        const state = async (label, time, caption) => {
+          expect(`${label} button`, await read(page, 'pomodoro-timer', '.go'), label);
+          expect(`${label} time`, await read(page, 'pomodoro-timer', '.time'), time);
+          expect(`${label} caption`, await read(page, 'pomodoro-timer', '.round'), caption);
+        };
+        await page.keyboard.press(tabKey);
+        await page.keyboard.press('Enter');
+        await page.clock.runFor(61_000);
+        await state('pause', '23:59', 'round 1 of 4');
+        await shot(page, 'pomodoro-timer', 'running');
+        await page.keyboard.press('Enter');
+        await page.clock.runFor(5000);
+        await state('resume', '23:59', 'round 1 of 4');
+        await shot(page, 'pomodoro-timer', 'paused');
+        await page.keyboard.press('Space');
+        await page.clock.runFor(24 * 60_000);
+        await state('pause', '04:59', 'break');
+        await shot(page, 'pomodoro-timer', 'break');
+        await page.clock.runFor(5 * 60_000);
+        await state('start focus', '25:00', 'round 2 of 4');
+        for (let round = 2; round <= 4; round += 1) {
+          await page.keyboard.press('Enter');
+          await page.clock.runFor(30 * 60_000);
+        }
+        await state('start focus', '00:00', 'done for now');
+        await shot(page, 'pomodoro-timer', 'done');
+        await context.close();
+      }
+      for (const tag of tags) {
+        const { context, page } = await open(`/daily-long-${tag}.html`, tag);
+        await page.waitForTimeout(5200);
+        const small = await page.evaluate(
+          (t) =>
+            [...document.querySelector(t).shadowRoot.querySelectorAll('button')].filter((b) => {
+              const r = b.getBoundingClientRect();
+              return r.width < 43.5 || r.height < 43.5;
+            }).length,
+          tag,
+        );
+        expect(`${tag} small targets`, small, 0);
+        await shot(page, tag, `longest-240-${tag}`);
+        await context.close();
+      }
+      return { problems };
+    }, only);
+    const problems = Object.entries(engines).flatMap(([e, r]) =>
+      r.problems.map((p) => `${e} / ${p}`),
+    );
+    const record = {
+      ...(await stamp('controls')),
+      status: 'measured',
+      story: 'US2.9',
+      engines,
+      problems,
+    };
+    console.log(`controls daily: ${problems.length} problems`);
+    problems.forEach((p) => console.log(`  ${p}`));
+    console.log(await writeRecord('controls-daily', record));
+    process.exitCode = problems.length ? 1 : 0;
+  } finally {
+    local.close();
+  }
+};
+
+if (options.target === 'daily') {
+  await dailySection();
+  process.exit();
+}
 if (options.target === 'build') {
   await buildSection();
   process.exit();
