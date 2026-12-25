@@ -1,10 +1,10 @@
 # Handoff: the dev overlay, F4 runs (2026-12-25)
 
-State: #289 (dev tools, layer 1). F1 to F3 done: spec 1.2.1 (D233), plan 1.1 (D234), issues #361 to #389. Done: US0.1 to US0.4 (#361 to #364; D239, D240), US1.1 (#365), US1.2 (#366: the attach, `signal` and `change`, `bench:hook`, D242), US2.1 (#370, the page agent, D243). Records: `docs/sessions/24122026-DevOverlay/measure/`. The lowest Vite is 8.3.7 (D244).
+State: #289 (dev tools, layer 1). F1 to F3 done: spec 1.2.1 (D233), plan 1.1 (D234), issues #361 to #389. Done: US0.1 to US0.4 (#361 to #364; D239, D240), US1.1 (#365), US1.2 (#366: the attach, `signal` and `change`, `bench:hook`, D242), US1.3 (#367: components, widgets, `mount`, the inspect functions, D246), US2.1 (#370, the page agent, D243). Records: `docs/sessions/24122026-DevOverlay/measure/`. The lowest Vite is 8.3.7 (D244).
 
-Next step: F4 on Sonnet, one story per session: US1.3 (#367, components and the inspect functions), US2.2 (first run against the real development build). US2.5 asks `frame` only for addresses of the dev server's origin; the limits of `frame` are in its record.
+Next step: F4 on Sonnet, one story per session: US1.4 (#368), US1.5 (#369), US2.2 (first run against the real development build). US2.5 asks `frame` only for addresses of the dev server's origin; the limits of `frame` are in its record.
 
-From US2.1: the interface connects through `__ECMACT_DEVTOOLS__.ecmactOverlay.connect` (`shared/messages.ts`); `agent.js` is 2.95 kB gzip of 5 (D245). US1.3 allows for a mark before the element is reported (D240).
+From US2.1: the interface connects through `__ECMACT_DEVTOOLS__.ecmactOverlay.connect` (`shared/messages.ts`); `agent.js` is 2.95 kB gzip of 5 (D245).
 
 29 stories in phases P0 to P5 (plan, section 1).
 
@@ -26,10 +26,10 @@ Risks: byte identity is measured with a partial hook, each hook story proves its
 
 Carry over from US1.1 and US1.2:
 
-- A factory of a mocked flag imports nothing from the circle of flag, signals and hook (D238); hook tests also hand out `version` and `ownWarn`.
-- `inspect` answers nothing yet. US1.3 fills it; a call made inside `attach` runs before the signals module is evaluated, so test that it at worst leaves the copy unobserved.
+- A mocked flag imports nothing from the circle (D238); a test that loads components takes a real copy, as `records.test.ts` does.
+- US1.4 and US1.5 hand out the library's signals of a store, a router and a resource: add them to `known` of `signals.ts`, or `sources` and `readers` leave them out (AC-73).
+- In `change` the readers are not invalidated yet: `read` of a computed value may still say `fresh`; ask later.
 - The hook may import only what leaves the production bundle as it is: check with `check-hook.ts --base`.
-- A further development copy in a browser run is a module imported with `?ecmact-copy=<name>`.
 
 Not verified: see section 5 of the plan.
 
