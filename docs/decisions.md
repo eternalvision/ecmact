@@ -1177,3 +1177,9 @@ Decided by the session; the owner may reverse each.
 - **Why:** GHSA-p4f5-76q4-ffq7 (critical, remote code execution through a dev server that is open to the network) affects Vite 8.3.0 to 8.3.6 and is fixed in 8.3.7; 8.4.x is not in the affected ranges.
 - **New projects get it** with the next release of `create-ecmact`, which is the owner's.
 - Records of what was measured on 8.3.6 (the spike, D239, `docs/sessions`) stay as they were written.
+
+## D245 (2026-12-25) The page agent may take 5 kB gzip (#289)
+
+- **The owner decided** that the limit of N04 for the classic script (`agent.js`) is 5 kB gzip, not 3. The other limits of N04 stay.
+- **Why:** 3 kB was an estimate made before any code. After US2.1 the script is 2.95 kB, and the components, the signals, the store, the router and the network still add to it. It loads on the dev server only.
+- 5 kB is an estimate too. US3.2 still fixes the budget at the measured number plus 10% (PO14), and a number above 5 kB goes to the owner.
