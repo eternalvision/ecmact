@@ -21,6 +21,8 @@ interface Told {
   copies: string[];
   /** How many signals. */
   signals: number;
+  /** The tags of the components the copies reported. */
+  components: string[];
 }
 
 /** The agent's channel, as far as a test reads it. */
@@ -53,7 +55,6 @@ const watchCopies = (page: Page) =>
       copies: [] as string[],
       signals: 0,
       components: [] as string[],
-      errors: [] as string[],
     };
     Object.assign(window, {
       fixtureTool: told,
