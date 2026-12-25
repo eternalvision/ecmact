@@ -32,6 +32,7 @@ const grounds = {
   'testimonial-card': '#ECE7DF',
   'before-after': '#FFFFFF',
   'audio-clip': '#3B0A45',
+  'qr-share': '#FFFFFF',
   'copy-command': '#05080A',
   'contrast-check': '#FFE500',
   'recipe-scale': '#E3DCC6',
@@ -198,11 +199,23 @@ try {
           { x: box.x + box.w - 6, y: box.y + box.h - 6 },
           { x: box.x + 6, y: box.y + 6 },
         ];
+        // a corner that a state of the widget gave to a control is not bare: the address line of `qr-share` after a
+        // refused copy stands in the lower left (US3.2).
+        const control = (c) => {
+          let el = document.elementFromPoint(c.x, c.y);
+          while (
+            el?.shadowRoot?.elementFromPoint(c.x, c.y) &&
+            el.shadowRoot.elementFromPoint(c.x, c.y) !== el
+          )
+            el = el.shadowRoot.elementFromPoint(c.x, c.y);
+          return Boolean(el?.matches('button, input, textarea, select, a[href]'));
+        };
         return (
           corners.find(
             (c) =>
               c.y < innerHeight - 12 &&
-              document.elementFromPoint(c.x, c.y)?.closest('.deck-slot') === slot,
+              document.elementFromPoint(c.x, c.y)?.closest('.deck-slot') === slot &&
+              !control(c),
           ) ?? corners[0]
         );
       }, tag);

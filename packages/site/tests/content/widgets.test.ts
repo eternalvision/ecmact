@@ -446,6 +446,8 @@ describe('the sources of the widgets keep out the devices of the first build', (
   it('import only from ecmact and the site, and `net.ts` only in the files of the list of importers', () => {
     others.forEach(([path, source]) =>
       [...source.matchAll(/from '([^']+)'/g)].forEach((match) => {
+        // the one exception (R03, D130): the card of the code draws the mark from the geometry of the logo.
+        if (path === '/src/widgets/qrShare.ts' && match[1] === '@site/lib/brand') return;
         expect(match[1], path).toMatch(/^(ecmact|@site\/widgets\/[a-zA-Z]+)$/);
         if (match[1] === '@site/widgets/net') expect(netImporters, path).toContain(path);
       }),

@@ -144,6 +144,11 @@ export const setAttributes = {
   },
   // a package name of sixty characters and the four managers that are known (US2.8).
   'copy-command': { package: `@scope/${'long-'.repeat(10)}pkg`, managers: 'npm,pnpm,yarn,bun' },
+  // the longest address that gets a code, with a label of one long word (US3.2).
+  'qr-share': {
+    href: `https://ecmact.dev/widgets/?q=${'a1b2c3d4e5'.repeat(8)}f6g7h8i9j`,
+    label: 'Pneumonoultramicroscopicsilicovolcanoconiosis',
+  },
   // the eight-digit form of the pair of the board, which `contrast.mjs` can still measure.
   'contrast-check': { fg: '#000000FF', bg: '#FFE500FF' },
   // twenty items with a word, a sentence and a right-to-left run that cannot fit, so that twenty are new (US2.9).

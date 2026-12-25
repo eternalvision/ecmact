@@ -1,8 +1,8 @@
 {
   "script": "press",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "d390480e",
-  "at": "2026-12-25T14:33:36.446Z",
+  "commit": "726dc9c1",
+  "at": "2026-12-25T19:00:31.804Z",
   "status": "measured",
   "story": "US2.1, US2.2",
   "engines": {
@@ -85,6 +85,11 @@
         },
         "testimonial-card": {
           "controls": 0,
+          "heldOnBare": true,
+          "under": []
+        },
+        "qr-share": {
+          "controls": 1,
           "heldOnBare": true,
           "under": []
         },
@@ -199,6 +204,11 @@
           "heldOnBare": true,
           "under": []
         },
+        "qr-share": {
+          "controls": 1,
+          "heldOnBare": true,
+          "under": []
+        },
         "copy-command": {
           "controls": 6,
           "heldOnBare": true,
@@ -307,6 +317,11 @@
         },
         "testimonial-card": {
           "controls": 0,
+          "heldOnBare": true,
+          "under": []
+        },
+        "qr-share": {
+          "controls": 1,
           "heldOnBare": true,
           "under": []
         },

@@ -1,8 +1,8 @@
 {
   "script": "hostile",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "d390480e",
-  "at": "2026-12-25T14:32:05.433Z",
+  "commit": "726dc9c1",
+  "at": "2026-12-25T18:58:58.579Z",
   "status": "measured",
   "story": "US1.1, US1.2, US2.1, US2.2, US2.6",
   "args": {},
@@ -25,6 +25,7 @@
     "before-after",
     "audio-clip",
     "testimonial-card",
+    "qr-share",
     "copy-command",
     "whats-new",
     "contrast-check",
@@ -594,6 +595,33 @@
             "fontFamily": "ecmact-w-marcellus, Marcellus, ui-serif, Georgia, serif",
             "color": "rgb(46, 42, 36)",
             "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "qr-share": {
+          "clean": {
+            "tag": "qr-share",
+            "background": "rgb(255, 255, 255)",
+            "radius": "0px",
+            "padding": "0px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, \"Archivo Black\", Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "qr-share",
+            "background": "rgb(255, 255, 255)",
+            "radius": "0px",
+            "padding": "0px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, \"Archivo Black\", Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
             "width": 260,
             "height": 360
           },
@@ -1420,6 +1448,33 @@
           },
           "differ": []
         },
+        "qr-share": {
+          "clean": {
+            "tag": "qr-share",
+            "background": "rgb(255, 255, 255)",
+            "radius": "0px",
+            "padding": "0px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, Archivo Black, Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "qr-share",
+            "background": "rgb(255, 255, 255)",
+            "radius": "0px",
+            "padding": "0px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, Archivo Black, Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
         "copy-command": {
           "clean": {
             "tag": "copy-command",
@@ -2236,6 +2291,33 @@
             "fontFamily": "ecmact-w-marcellus, Marcellus, ui-serif, Georgia, serif",
             "color": "rgb(46, 42, 36)",
             "label": "none",
+            "width": 260,
+            "height": 360
+          },
+          "differ": []
+        },
+        "qr-share": {
+          "clean": {
+            "tag": "qr-share",
+            "background": "rgb(255, 255, 255)",
+            "radius": "0px",
+            "padding": "0px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, Archivo Black, Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
+            "width": 260,
+            "height": 360
+          },
+          "hostile": {
+            "tag": "qr-share",
+            "background": "rgb(255, 255, 255)",
+            "radius": "0px",
+            "padding": "0px",
+            "shadow": "rgb(0, 0, 0) 10px 10px 0px 0px",
+            "fontFamily": "ecmact-w-archivo-black, Archivo Black, Impact, ui-sans-serif, system-ui, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "label": "uppercase",
             "width": 260,
             "height": 360
           },

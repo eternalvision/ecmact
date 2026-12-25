@@ -172,6 +172,42 @@ const recipeBoard = (serves) => {
   );
 };
 
+/**
+ * The code card of the board's script (`qr`): 441 cells of its sample pattern. `blank` leaves the cells empty and hides
+ * the plate, so that everything but the inside of the frame can be compared.
+ */
+const qrBoard = (blank) => {
+  const finder = (x, y, ox, oy) => {
+    const dx = x - ox;
+    const dy = y - oy;
+    if (dx < -1 || dy < -1 || dx > 7 || dy > 7) return null;
+    if (dx < 0 || dy < 0 || dx > 6 || dy > 6) return false;
+    return Math.max(Math.abs(dx - 3), Math.abs(dy - 3)) !== 2;
+  };
+  const cells = Array.from({ length: 441 }, (_, i) => {
+    const x = i % 21;
+    const y = Math.floor(i / 21);
+    const f = [finder(x, y, 0, 0), finder(x, y, 14, 0), finder(x, y, 0, 14)].find(
+      (v) => v !== null,
+    );
+    const middle = x >= 8 && x <= 12 && y >= 8 && y <= 12;
+    const timing = (x === 6 || y === 6) && !middle;
+    const on =
+      f !== undefined
+        ? f
+        : middle
+          ? false
+          : timing
+            ? (x + y) % 2 === 0
+            : (x * 31 + y * 17 + x * y * 7) % 11 < 5;
+    return `<span style="aspect-ratio:1;background:${on && !blank ? '#000' : 'transparent'}"></span>`;
+  }).join('');
+  const card = faced(cut('>QR-SHARE</p>', 1, 5).replace(/<sc-for[\s\S]*?<\/sc-for>/, cells));
+  return blank
+    ? card.replace('position:absolute;top:50%', 'visibility:hidden;position:absolute;top:50%')
+    : card;
+};
+
 /** Takes the pointer and the focus off the card, so that nothing is drawn that the board does not draw. */
 const still = async (tab) => {
   await tab.mouse.move(0, 0);
@@ -214,6 +250,28 @@ const rest = async (tab) => {
 
 const story = 'The story that the read meter follows. ';
 const cards = {
+  'qr-share': {
+    folder: 'us3.2',
+    file: 'board-vs-widget-qr-share.png',
+    markup: () => qrBoard(false),
+    attributes: { href: 'https://site.com/p/42' },
+    act: still,
+  },
+  'qr-share-frame': {
+    tag: 'qr-share',
+    folder: 'us3.2',
+    file: 'board-vs-widget-qr-share-frame.png',
+    markup: () => qrBoard(true),
+    attributes: { href: 'https://site.com/p/42' },
+    act: async (tab) => {
+      await tab.locator('qr-share').evaluate((host) => {
+        host.shadowRoot.querySelectorAll('.modules, .plate').forEach((node) => {
+          node.style.visibility = 'hidden';
+        });
+      });
+      await still(tab);
+    },
+  },
   'whats-new': {
     folder: 'us2.9',
     file: 'board-vs-widget-whats-new.png',
