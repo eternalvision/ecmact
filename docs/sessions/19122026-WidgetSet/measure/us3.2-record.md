@@ -23,7 +23,9 @@ The smallest module that decoded at 240 px and one device pixel per pixel is 3.0
 
 ## The plate (AC-02)
 
-Drawn in sizes 2 to 6 (25 to 41 modules): the square of the encoder, its white outline of 3 px inside it, the mark 76 % of the black square and at least 16 px. `qrShare.test.ts` counts the codewords under the drawn plate block by block from its own function map, walk and block tables.
+Drawn in sizes 2 to 6 (25 to 41 modules): the square of the encoder, its white outline of 3 px inside it, the mark 76 % of the black square and at least 16 px. `qrShare.test.ts` counts the codewords under the drawn plate block by block from its own function map, walk and block tables. A mark of the host page takes the yellow of the fan where it has no colour of its own, and is fitted to its square.
+
+The 16 px rule is a guard that no address reaches: only size 1 would be under it, and its test hands the card such a code.
 
 ## The bundle (AC-08)
 
@@ -31,9 +33,9 @@ Vite, minified, from the sources, Node 22.21.1:
 
 | Bundle                                          | Minified  | gzip     |
 | ----------------------------------------------- | --------- | -------- |
-| The 22 widgets of the new set that exist        | 161 999 B | 44 865 B |
+| The 22 widgets of the new set that exist        | 162 498 B | 45 020 B |
 | The same without `qr-share`                     | 152 079 B | 41 039 B |
-| What `qr-share` adds (with the encoder)         | 9 920 B   | 3 826 B  |
+| What `qr-share` adds (with the encoder)         | 10 419 B  | 3 981 B  |
 | Of that, `lib/brand.ts` (against an empty stub) | 953 B     | 534 B    |
 
 Against the limit of 80 kB gzip (D115) there is room. The set is not registered or bundled by the site yet.
@@ -57,9 +59,17 @@ Against the limit of 80 kB gzip (D115) there is room. The set is not registered 
 - Two words beyond section 7.2: `top-label` and `address-name`.
 - The line shows the label, or the address without its scheme, as the board does; the whole address is in the line that a refused clipboard shows, and in `copy`.
 - That line has no size until the refusal, then lies over the address; `press.mjs` now takes a corner of the card that no control covers.
+- With `label`, the address stands on the card only in the line of a refused clipboard (the specification lets the label replace it).
+- Without Navigation API in the browser, an empty or relative `href` does not follow a `pushState` of the page.
+- "The reference quotes the constant" (AC-03): the reference of the set is built in US6.1; the JSDoc of `defineQrShare` and of `longestAddress` hold it until then.
 - The check of "COPIED ✓" is drawn with Lucida Grande where Archivo Black has no glyph, as the board does on a Mac.
+
+## Review
+
+`sdd-reviewer` (claude-opus-5-6) found no critical defect, five important and six minor ones. Fixed: a mark of the host page was black on the black plate and cropped when tall; a dark forced colours theme removed the code; the hostile page of the scan was lime around the card, not dark; at 240 px in Firefox the line after a refused clipboard covered the bottom of the code; five mutations of the widget passed its tests; an address was misordered on a right to left page; the card kept the old address after a client-side navigation; a grey hairline ran around the outline of the plate; a test name said more than it asserted; the handoff was over 3 kB. A second pass found what remained: an SVG mark without `fill` was still black, a tall image with size attributes was squashed, three mutations still passed the tests, one test name and the bundle table were stale. All fixed.
 
 ## Not verified
 
+- No real Windows high contrast: forced colours were emulated in Chromium and Firefox.
 - No phone or camera (AC-07).
 - The states that the board does not draw (copied, by hand, too long, no plate) were looked at in captures of the session in Chromium and WebKit, not compared with a drawing.
