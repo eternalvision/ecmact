@@ -26,7 +26,14 @@ const setUp = () => {
   });
   const point = (type: string, x: number, y: number, more: PointerEventInit = {}) =>
     button.dispatchEvent(
-      new PointerEvent(type, { clientX: x, clientY: y, button: 0, pointerId: 1, ...more }),
+      new PointerEvent(type, {
+        clientX: x,
+        clientY: y,
+        button: 0,
+        buttons: 1,
+        pointerId: 1,
+        ...more,
+      }),
     );
   return { button, click, drop, capture, point };
 };
@@ -48,12 +55,52 @@ describe('the button', () => {
     const { button, click, drop, capture, point } = setUp();
     point('pointerdown', 40, 750);
     expect(capture).toHaveBeenCalledWith(1);
-    point('pointermove', 42, 752);
-    point('pointerup', 42, 752);
+    point('pointermove', 43, 750);
+    point('pointerup', 43, 750);
     button.click();
     expect(button.style.transform).toBe('');
     expect(drop).not.toHaveBeenCalled();
     expect(click).toHaveBeenCalledOnce();
+  });
+
+  it('is a drag from 4 px on', () => {
+    const { button, point } = setUp();
+    point('pointerdown', 40, 750);
+    point('pointermove', 44, 750);
+    expect(button.style.transform).toBe('translate(4px, 0px)');
+  });
+
+  it.each(['contextmenu', 'lostpointercapture'])('lets go of the drag on %s', (type) => {
+    const { button, drop, point } = setUp();
+    point('pointerdown', 40, 750);
+    point('pointermove', 900, 100);
+    button.dispatchEvent(new Event(type));
+    point('pointermove', 800, 100);
+    point('pointerup', 800, 100);
+    expect(button.style.transform).toBe('');
+    expect(drop).not.toHaveBeenCalled();
+  });
+
+  it('lets go when a move says nothing is pressed, its release lost', () => {
+    const { button, drop, point } = setUp();
+    point('pointerdown', 40, 750);
+    point('pointermove', 900, 100);
+    point('pointermove', 500, 100, { buttons: 0 });
+    point('pointerup', 500, 100);
+    expect(button.style.transform).toBe('');
+    expect(drop).not.toHaveBeenCalled();
+  });
+
+  it('follows the pointer that started the drag alone', () => {
+    const { button, drop, point } = setUp();
+    point('pointerdown', 40, 750);
+    point('pointerdown', 500, 500, { pointerId: 2 });
+    point('pointermove', 900, 100, { pointerId: 2 });
+    point('pointerup', 900, 100, { pointerId: 2 });
+    expect(button.style.transform).toBe('');
+    point('pointermove', 900, 100);
+    point('pointerup', 900, 100);
+    expect(drop).toHaveBeenCalledWith('top-right');
   });
 
   it('follows the pointer and snaps to the nearest corner without a click', () => {

@@ -91,7 +91,7 @@ export const Indicator = (model: IndicatorModel): HTMLButtonElement =>
        */
       'data-errors': () => model.errors() > 0,
       /**
-       * A right click or a long press opens the menu.
+       * A right click opens the menu, and so does a long press where the browser makes one of it.
        *
        * @param event - The press.
        */

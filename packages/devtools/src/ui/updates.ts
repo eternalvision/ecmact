@@ -26,6 +26,8 @@ interface Client {
 
 /** How long "updated" shows. */
 const shown = 1500;
+/** Vite says an update arrived also when it failed, and the error right after: "updated" waits for that. */
+const settled = 50;
 
 /**
  * The address of the client of Vite: it lies where the services lie, under the `base` of the dev server.
@@ -91,7 +93,7 @@ export const watchUpdates = async ({
   if (storage.get('session', 'reload') !== null) {
     storage.remove('session', 'reload');
     // after the indicator is on the page, so the live region is there before it gets its words
-    timer = setTimeout(() => announce({}));
+    timer = setTimeout(() => announce({}), settled);
   }
 
   try {
@@ -99,9 +101,15 @@ export const watchUpdates = async ({
     const hot = createHotContext('/__ecmact-devtools/ui');
     hot.on('vite:beforeUpdate', () => {
       clearTimeout(timer);
+      // the client may reload by itself here, when its error overlay was open
+      storage.set('session', 'reload', '1');
       set({ updating: true });
     });
-    hot.on('vite:afterUpdate', ({ updates }) => announce({ count: updates?.length }));
+    hot.on('vite:afterUpdate', ({ updates }) => {
+      clearTimeout(timer);
+      storage.remove('session', 'reload');
+      timer = setTimeout(() => announce({ count: updates?.length }), settled);
+    });
     hot.on('vite:beforeFullReload', ({ path: target }) => {
       if (!reloads(target, address, path())) return;
       clearTimeout(timer);

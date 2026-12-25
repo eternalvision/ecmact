@@ -26,7 +26,7 @@ export const draggable = (
   button: HTMLElement,
   { view, click, drop }: { view: Window; click: () => void; drop: (corner: Corner) => void },
 ): void => {
-  let from: { x: number; y: number } | undefined;
+  let from: { x: number; y: number; pointer: number } | undefined;
   let moved = false;
   let dragged = false;
 
@@ -38,19 +38,23 @@ export const draggable = (
   };
 
   button.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0) return;
-    from = { x: event.clientX, y: event.clientY };
+    // a second finger does not take the drag over
+    if (event.button !== 0 || from) return;
+    from = { x: event.clientX, y: event.clientY, pointer: event.pointerId };
     button.setPointerCapture(event.pointerId);
   });
   button.addEventListener('pointermove', (event) => {
-    if (!from) return;
+    if (event.pointerId !== from?.pointer) return;
+    // the release never arrived: nothing is pressed any more
+    if (event.buttons === 0) return reset();
     const x = event.clientX - from.x;
     const y = event.clientY - from.y;
     if (!moved && Math.hypot(x, y) < least) return;
     moved = true;
     button.style.transform = `translate(${x}px, ${y}px)`;
   });
-  button.addEventListener('pointerup', () => {
+  button.addEventListener('pointerup', (event) => {
+    if (event.pointerId !== from?.pointer) return;
     if (moved) {
       const { left, top, width, height } = button.getBoundingClientRect();
       const { clientWidth } = view.document.documentElement;
@@ -61,7 +65,10 @@ export const draggable = (
     }
     reset();
   });
-  button.addEventListener('pointercancel', reset);
+  // the menu takes the press over, and so does whatever takes the capture away
+  for (const type of ['pointercancel', 'lostpointercapture', 'contextmenu']) {
+    button.addEventListener(type, reset);
+  }
   button.addEventListener('click', () => {
     if (!dragged) click();
   });

@@ -55,6 +55,7 @@ describe('the updates of the dev server', () => {
     tell('vite:beforeUpdate');
     expect(last()).toEqual({ updating: true });
     tell('vite:afterUpdate', { updates: [1, 2, 3] });
+    vi.advanceTimersByTime(50);
     expect(last()).toEqual({ updating: false, updated: { count: 3 } });
     vi.advanceTimersByTime(1499);
     expect(last()?.updated).toBeDefined();
@@ -67,10 +68,27 @@ describe('the updates of the dev server', () => {
     tell('vite:afterUpdate', { updates: [1] });
     vi.advanceTimersByTime(1000);
     tell('vite:afterUpdate', { updates: [1, 2] });
-    vi.advanceTimersByTime(1000);
+    vi.advanceTimersByTime(1050);
     expect(last()).toEqual({ updating: false, updated: { count: 2 } });
     vi.advanceTimersByTime(500);
     expect(last()).toEqual({ updating: false });
+  });
+
+  it('never says "updated" for an update that failed', async () => {
+    const { tell, states } = await watch();
+    tell('vite:beforeUpdate');
+    tell('vite:afterUpdate', { updates: [1] });
+    tell('vite:error');
+    await vi.runAllTimersAsync();
+    expect(states).toEqual([{ updating: true }, { updating: false }]);
+  });
+
+  it('carries the reload the client does by itself during an update, and no other update', async () => {
+    const { tell, storage } = await watch();
+    tell('vite:beforeUpdate');
+    expect(storage.get('session', 'reload')).toBe('1');
+    tell('vite:afterUpdate', { updates: [1] });
+    expect(storage.get('session', 'reload')).toBeNull();
   });
 
   it('is at rest when a file does not compile', async () => {
@@ -89,7 +107,7 @@ describe('the updates of the dev server', () => {
 
     const after = await watch();
     expect(after.storage.get('session', 'reload')).toBeNull();
-    await vi.advanceTimersByTimeAsync(0);
+    await vi.advanceTimersByTimeAsync(50);
     expect(after.last()).toEqual({ updating: false, updated: {} });
     await vi.advanceTimersByTimeAsync(1500);
     expect(after.last()).toEqual({ updating: false });

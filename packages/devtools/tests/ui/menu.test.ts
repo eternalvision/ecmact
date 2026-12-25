@@ -69,6 +69,13 @@ describe('the menu of the indicator', () => {
     document.removeEventListener('keydown', outside);
   });
 
+  it('keeps the menu of the browser off itself', async () => {
+    const { items } = await setUp();
+    const event = new MouseEvent('contextmenu', { bubbles: true, cancelable: true });
+    items[0]?.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(true);
+  });
+
   it('takes a corner or the hiding', async () => {
     const { items, choose, hide } = await setUp();
     items[2]?.click();

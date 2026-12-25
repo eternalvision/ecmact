@@ -34,7 +34,7 @@ N04, `npm run size --workspace packages/devtools` (gzip level 9):
 | part                           |  bytes |  limit |
 | ------------------------------ | -----: | -----: |
 | classic script (the agent)     |  2 947 |  5 000 |
-| indicator with its ECMact copy | 10 382 | 15 000 |
+| indicator with its ECMact copy | 10 527 | 15 000 |
 
 N03 and N02, `node scripts/bench-hook.mjs --agent` after `npm run build:all`, ns per operation as the median of five runs, load average 11.5 (other sessions ran):
 
@@ -51,8 +51,14 @@ Not breached. The agent has no `change` member yet, so a write costs nothing mor
 
 `captures/us2.2/indicator-beside-board.png`: Rest, Errors, Updating and Updated of `DevStates.dc.html` beside the built button on a dark and a light page. The button is dark on both, as the boards draw it (`DevPanel.dc.html` gives it literal colours). Differences: the badge is set in the system monospace until the panel brings Geist Mono (US2.4); the menu is not on any board (B5) and is drawn with the tokens of the boards, in the palette of the system; in the light palette the focus ring is `#745f44` (B15).
 
+## Review
+
+`sdd-reviewer` found five important and five minor points; all were agreed and fixed: an open menu lost the keyboard after a press on the button; the menu did not cancel `contextmenu`; a drag could stick after `contextmenu`, a lost `pointerup` or a second pointer; the browser assertions of "updating" (a CSS update satisfied it) and of reduced motion proved nothing; the 4 px threshold was not tested; a failed update and a reload by the client itself were announced wrongly; this record said more about G11 than was checked; a comment promised a long press.
+
 ## Not verified
 
 - The reload flag under refused storage: the indicator then does not say "updated" after a full reload.
-- Touch and a real long press; the safe-area insets on a device; a screen reader.
+- Touch; the safe-area insets on a device; a screen reader.
+- A long press on iOS, which may raise no `contextmenu`, so a phone there may have no menu (US2.4 has the sheet); the menu key on Windows, where the menu of the browser comes on release.
 - `vite:error` in a browser (unit only), Windows paths, `NODE_ENV=development vite build`.
+- Two Chromium cases (AC-19, the arrow of AC-22) failed once in a run at load average 34 and passed in three full runs after it; the cause is not established.

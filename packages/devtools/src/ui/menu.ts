@@ -69,6 +69,12 @@ export const Menu = ({
       'aria-label': 'ECMact dev tools',
       'data-corner': corner,
       /**
+       * Keeps the menu of the browser off ours, also where the menu key raises it on release.
+       *
+       * @param event - The press.
+       */
+      oncontextmenu: (event: Event) => event.preventDefault(),
+      /**
        * Moves and closes by the keyboard and keeps the keys from the page.
        *
        * @param event - The key.

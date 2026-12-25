@@ -129,7 +129,7 @@ describe('the host of the overlay', () => {
     });
     const live = root.querySelector('[role="status"]');
     hot.tell('vite:afterUpdate', { updates: [1] });
-    expect(live?.textContent).toBe('Updated');
+    await vi.waitFor(() => expect(live?.textContent).toBe('Updated'));
     expect(button()?.getAttribute('aria-label')).toBe('ECMact dev tools, updated 1 module');
   });
 
@@ -178,6 +178,19 @@ describe('the host of the overlay', () => {
     expect(menu()).toBeNull();
   });
 
+  it('closes the menu on a press on the button, and takes focus back when asked again', async () => {
+    tag();
+    const { button, menu, root } = await start();
+    const open = () => button()?.dispatchEvent(new MouseEvent('contextmenu', { cancelable: true }));
+    open();
+    await Promise.resolve();
+    button()?.focus();
+    open();
+    expect(root.activeElement).toBe(menu()?.querySelector('[aria-checked="true"]'));
+    button()?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, composed: true }));
+    expect(menu()).toBeNull();
+  });
+
   it('moves the button to the corner a drag ends in', async () => {
     tag();
     const { button } = await start();
@@ -190,7 +203,7 @@ describe('the host of the overlay', () => {
       ['pointerup', 900, 10],
     ] as const) {
       target.dispatchEvent(
-        new PointerEvent(type, { clientX: x, clientY: y, button: 0, pointerId: 1 }),
+        new PointerEvent(type, { clientX: x, clientY: y, button: 0, buttons: 1, pointerId: 1 }),
       );
     }
     expect(target.getAttribute('data-corner')).toBe('top-right');

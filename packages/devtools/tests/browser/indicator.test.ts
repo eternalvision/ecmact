@@ -30,29 +30,56 @@ const fab = (page: Page) => page.locator('button.fab');
  */
 const record = (page: Page) =>
   page.addInitScript(() => {
-    setInterval(() => {
-      const name = document
-        .querySelector('ecmact-devtools-overlay')
-        ?.shadowRoot?.querySelector('button')
-        ?.getAttribute('aria-label');
+    // observed, not sampled: a state that lasts until the reload is not missed
+    const keep = (name: string | null | undefined): void => {
       const kept = JSON.parse(sessionStorage.getItem('test:names') ?? '[]') as string[];
       if (name && kept.at(-1) !== name) {
         sessionStorage.setItem('test:names', JSON.stringify([...kept, name]));
       }
-    }, 10);
+    };
+    new MutationObserver((_, waiting) => {
+      const root = document.querySelector('ecmact-devtools-overlay')?.shadowRoot;
+      if (!root) return;
+      waiting.disconnect();
+      const read = (): void => keep(root.querySelector('button')?.getAttribute('aria-label'));
+      new MutationObserver(read).observe(root, {
+        subtree: true,
+        attributes: true,
+        childList: true,
+      });
+      read();
+    }).observe(document, { subtree: true, childList: true });
   });
 
 const names = (page: Page): Promise<string[]> =>
   page.evaluate(() => JSON.parse(sessionStorage.getItem('test:names') ?? '[]') as string[]);
 
 /**
+ * Opens a page and waits until the client of Vite listens to the server: a file saved before that is not told.
+ *
+ * @param page - The page.
+ * @param url - The address.
+ */
+const connected = async (page: Page, url: string): Promise<void> => {
+  const told = page.waitForEvent('console', (message) => message.text().includes('connected.'));
+  await page.goto(url);
+  await told;
+};
+
+/**
  * Saves a file of the fixture with a line appended and puts it back when the work is done.
  *
+ * @param page - A page of the dev server, which hears of the save.
  * @param file - From the root of the fixture.
  * @param line - The line.
  * @param work - What to check while it is changed.
  */
-const saved = async (file: string, line: string, work: () => Promise<void>): Promise<void> => {
+const saved = async (
+  page: Page,
+  file: string,
+  line: string,
+  work: () => Promise<void>,
+): Promise<void> => {
   const path = join(fixture, file);
   const before = readFileSync(path, 'utf8');
   writeFileSync(path, `${before}\n${line}\n`);
@@ -60,6 +87,9 @@ const saved = async (file: string, line: string, work: () => Promise<void>): Pro
     await work();
   } finally {
     writeFileSync(path, before);
+    // the server tells of this save too: a test that follows must not get it
+    await expect.poll(() => fab(page).getAttribute('data-state')).toBe('updated');
+    await expect.poll(() => fab(page).getAttribute('data-state')).toBe('rest');
   }
 };
 
@@ -67,22 +97,27 @@ describe('the indicator', () => {
   it('reaches each of its five states with the name of each (AC-19)', async () => {
     const page = await browser.newPage();
     await record(page);
-    await page.goto(inject('app'));
+    await connected(page, inject('app'));
     await expect.poll(() => fab(page).getAttribute('aria-label')).toBe('ECMact dev tools');
     expect(await fab(page).getAttribute('aria-expanded')).toBe('false');
     expect(await fab(page).getAttribute('aria-keyshortcuts')).toBe('Alt+Shift+E');
 
-    await saved('src/styles.css', '/* saved */', async () => {
+    await saved(page, 'src/styles.css', '/* saved */', async () => {
       await expect.poll(() => names(page)).toContain('ECMact dev tools, updated 1 module');
     });
     await expect.poll(() => fab(page).getAttribute('data-state')).toBe('rest');
     expect(await page.locator('[role="status"]').textContent()).toBe('');
 
     // the reload of a saved module: in flight before it, done after it, without a number
-    await saved('src/app.ts', '// saved', async () => {
+    await page.evaluate(() => sessionStorage.removeItem('test:names'));
+    await saved(page, 'src/app.ts', '// saved', async () => {
       await expect.poll(() => names(page)).toContain('ECMact dev tools, updated');
     });
-    expect(await names(page)).toContain('ECMact dev tools, updating');
+    const seen = await names(page);
+    expect(seen.indexOf('ECMact dev tools, updating')).toBeGreaterThanOrEqual(0);
+    expect(seen.indexOf('ECMact dev tools, updating')).toBeLessThan(
+      seen.indexOf('ECMact dev tools, updated'),
+    );
     await expect.poll(() => fab(page).getAttribute('data-state')).toBe('rest');
 
     await page.evaluate(() =>
@@ -132,10 +167,10 @@ describe('the indicator', () => {
     const before = (await fab(page).boundingBox())!;
     expect(before).toMatchObject({ x: 24, y: 700 - 24 - 44 });
 
-    // under 4 px it does not move
+    // 3 px are under the threshold: it does not move
     await page.mouse.move(before.x + 22, before.y + 22);
     await page.mouse.down();
-    await page.mouse.move(before.x + 24, before.y + 23);
+    await page.mouse.move(before.x + 25, before.y + 22);
     await page.mouse.up();
     expect(await fab(page).boundingBox()).toEqual(before);
 
@@ -174,21 +209,42 @@ describe('the indicator', () => {
     await page.close();
   });
 
-  it('keeps the arrow of an update still under reduced motion (AC-22)', async () => {
+  it('turns the arrow of an update, and keeps it still under reduced motion (AC-22)', async () => {
     const page = await browser.newPage();
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto(inject('app'));
-    await fab(page).waitFor();
-    const animation = await page.evaluate(() => {
-      const root = document.querySelector('ecmact-devtools-overlay')!.shadowRoot!;
-      const arrow = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      arrow.setAttribute('class', 'spin');
-      root.append(arrow);
-      const name = getComputedStyle(arrow).animationName;
-      arrow.remove();
-      return name;
+    // the update stays in flight while the file it asks for does not come
+    let release = (): void => undefined;
+    const held = new Promise<void>((resolve) => (release = resolve));
+    let hold = false;
+    await page.route('**/src/styles.css*', async (route) => {
+      if (hold) await held;
+      await route.continue();
     });
-    expect(animation).toBe('none');
+    await connected(page, inject('app'));
+    await fab(page).waitFor();
+    const animation = () =>
+      page.locator('.hmr svg').evaluate((arrow) => getComputedStyle(arrow).animationName);
+    hold = true;
+    await saved(page, 'src/styles.css', '/* held */', async () => {
+      await page.locator('.hmr svg').waitFor();
+      expect(await animation()).toBe('spin');
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      expect(await animation()).toBe('none');
+      release();
+      await expect.poll(() => fab(page).getAttribute('data-state')).toBe('rest');
+    });
+    await page.close();
+  });
+
+  it('keeps one menu: a press on the button closes it, asking again opens it with focus', async () => {
+    const page = await browser.newPage();
+    await page.goto(inject('app'));
+    await fab(page).click({ button: 'right' });
+    await fab(page).click();
+    await expect.poll(() => page.locator('.menu').count()).toBe(0);
+    await fab(page).click({ button: 'right' });
+    await fab(page).click({ button: 'right' });
+    await page.keyboard.press('Escape');
+    await expect.poll(() => page.locator('.menu').count()).toBe(0);
     await page.close();
   });
 
@@ -222,6 +278,8 @@ describe('the indicator', () => {
 
   it('works under a strict policy, its menu and states included', async () => {
     const { page, errors, violations } = await openPage(browser, `${inject('app')}/strict.html`);
+    // the client logs `connected.` while the page loads: a reload proves it listens before a file is saved
+    await connected(page, `${inject('app')}/strict.html`);
     await fab(page).waitFor();
     await page.evaluate(() =>
       setTimeout(() => {
@@ -232,8 +290,19 @@ describe('the indicator', () => {
     await fab(page).click({ button: 'right' });
     await page.getByRole('menuitemradio', { name: 'Top left' }).click();
     await expect.poll(() => fab(page).boundingBox()).toMatchObject({ x: 24, y: 24 });
+    const box = (await fab(page).boundingBox())!;
+    await page.mouse.move(box.x + 22, box.y + 22);
+    await page.mouse.down();
+    await page.mouse.move(900, 600, { steps: 4 });
+    await page.mouse.up();
+    await expect.poll(() => fab(page).getAttribute('data-corner')).toBe('bottom-right');
     expect(await violations()).toEqual([]);
     expect(errors).toEqual(['under the policy']);
+    // the states of an update, on both sides of the reload of a saved module
+    await saved(page, 'src/app.ts', '// saved under the policy', async () => {
+      await expect.poll(() => fab(page).getAttribute('data-state')).toBe('updated');
+    });
+    expect(await violations()).toEqual([]);
     await page.close();
   });
 });

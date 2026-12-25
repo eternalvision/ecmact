@@ -75,10 +75,11 @@ export const startOverlay = (
      * @returns Nothing.
      */
     click: () => undefined,
-    /**
-     * @returns Nothing that is read.
-     */
-    menu: () => (menu.value = true),
+    /** Opens the menu; asked while it is open, takes focus back into it. */
+    menu: () => {
+      host.shadowRoot?.querySelector<HTMLElement>('.menu [aria-checked="true"]')?.focus();
+      menu.value = true;
+    },
     drop: move,
   });
 
@@ -129,12 +130,15 @@ export const startOverlay = (
   view.document.documentElement.append(host);
 
   /**
-   * A press that is not in the menu or on the button closes it.
+   * A press anywhere but in the menu closes it, one on the button too: a right click then opens it anew.
    *
    * @param event - The press.
    */
   const outside = (event: Event): void => {
-    if (menu.value && !event.composedPath().includes(host)) close(false);
+    const inside = event
+      .composedPath()
+      .some((node) => node instanceof Element && node.classList.contains('menu'));
+    if (menu.value && !inside) close(false);
   };
   view.document.addEventListener('pointerdown', outside, true);
 
