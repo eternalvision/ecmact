@@ -1,8 +1,8 @@
 {
   "script": "scan",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "fa9966cf",
-  "at": "2026-12-25T18:33:15.439Z",
+  "commit": "726dc9c1",
+  "at": "2026-12-25T19:02:55.578Z",
   "codeSide": 196,
   "summary": {
     "shortest": {

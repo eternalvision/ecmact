@@ -64,7 +64,7 @@ const hostile = `
       text-transform: uppercase !important; border-radius: 0 !important; box-shadow: none !important; filter: contrast(3) !important;
       text-shadow: 2px 2px red !important; word-spacing: 20px !important; text-align: right !important;
       text-indent: 30px !important; }
-  body { background: #0a0a0a !important; }
+  body, .row, qr-share { background: #0a0a0a !important; }
 `;
 
 const html = sessionPage([{ tag: 'qr-share' }], { width: 420 }).replace(
