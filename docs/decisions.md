@@ -1215,3 +1215,12 @@ Taken by the session; the owner may reverse each. The cards equal the board 1:1 
 - **A clock set back lengthens the running phase** by the same amount (an hour back turns 25 minutes into 85); the end is not lost, and a clock that jumps ahead ends what it passed.
 - **The dot glows twice, 4 seconds,** and not under reduced motion.
 - **`findClipped` of `pageTools.mjs` reads the `title` of the box that shortens** (a button around its label, a row around its text behind `›`), not of the text's own element only.
+
+## D250 (2026-12-25) US3.1: the QR encoder (#259)
+
+Taken by the session; the owner may reverse each.
+
+- **The reference encoder is Nayuki's `qrcodegen` 1.8.0**, cross-checked with `qrcode` 8.3.1. `segno` was rejected: it adds a zero byte that the standard does not have (`measure/us3.1-record.md`).
+- **The plate is a centred square of whole modules with an odd side** (3, 5, 5, 7, 7, 9 for sizes 1 to 6, none above). `qrCode` names it as `plate`; US3.2 draws inside it and shrinks or drops it for the 16 pixels of the mark.
+- **The encoder names the mask `maskPattern`**, because the guard of the stylesheets reads `mask:` as CSS.
+- **The automatic mask may differ from the one of `qrcodegen`**, which scores the finder-like rule in another way. Both codes are valid.
