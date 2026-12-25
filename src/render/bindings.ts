@@ -1,4 +1,5 @@
-import { isSignal, watch } from '@em/signals/signals';
+import { dev } from '@em/devtools/flag';
+import { isSignal, tieNode, watch } from '@em/signals/signals';
 import type { Getter } from '@em/types';
 
 /** A piece of the DOM that follows signals: the function that writes it, and how to stop it while it runs. */
@@ -58,6 +59,7 @@ export const bind = (node: Node, write: Binding['run']) => {
     const previous = current;
     current = node;
     try {
+      if (dev) tieNode(node);
       return write();
     } finally {
       current = previous;
