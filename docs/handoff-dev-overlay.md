@@ -11,16 +11,14 @@ From US2.1: the interface connects through `__ECMACT_DEVTOOLS__.ecmactOverlay.co
 Answers of the owner (D234):
 
 - The hook merges before `v3.2.0`, switched off; production files stay byte-identical.
-- AC-40 and AC-45 run on the three-component fixture (PO19); AC-55 on the starter of that day.
+- AC-40, AC-45 on the three-component fixture (PO19); AC-55 on the starter of that day.
 - Sessions merge the stories themselves on green CI and a done review. Tags and npm are the owner's.
 
 Learned in the spike (do not repeat):
 
 - One swapped module, `flag.ts`, is enough. Flag, signals and hook import each other; what the hook reads while it is evaluated comes from outside that circle (D242), PC-01 guards it.
 - Vitest takes the development file, so the plugin excludes Vitest itself; a test server therefore runs outside Vitest's variables.
-- WebKit drops the query of stack addresses; Resource Timing gives it back.
-- Only V8 starts a stack with a header; strip it by no other rule.
-- An alias to the development file gives a second copy; the fixture unpacks a package.
+- WebKit drops the query of stack addresses (Resource Timing has it); only V8 starts a stack with a header.
 
 Risks: byte identity (each hook story proves its part); `NODE_ENV=development vite build` ships the hook (R2); the time of an engine job (R-P2).
 
