@@ -659,13 +659,13 @@ describe('the words of the widgets of the set (S08)', () => {
 });
 
 describe('the storage of the widgets (B06)', () => {
-  it('is touched by no file but those of the closed list, which is empty, and one of the first set', () => {
-    expect(storageFiles).toEqual([]);
+  it('is touched by no file but those of the closed list and one of the first set', () => {
+    expect(storageFiles).toEqual(['/src/widgets/whatsNew.ts']);
     const allowed = [...storageFiles, ...legacyStorage];
     Object.entries(raw)
       .filter(([path]) => !allowed.includes(path))
       .forEach(([path, source]) => expect(storageCalls(source), path).toEqual([]));
-    legacyStorage.forEach((path) => expect(storageCalls(raw[path]!), path).not.toEqual([]));
+    allowed.forEach((path) => expect(storageCalls(raw[path]!), path).not.toEqual([]));
   });
 
   it.each([
