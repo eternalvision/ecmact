@@ -16,7 +16,7 @@
   "scripts": {
     "build": "vite build && vite build --mode agent && vite build --mode ui",
     "typecheck": "tsc",
-    "test": "vitest run --project unit --coverage",
+    "test": "vitest run --project unit --project ui --coverage",
     "test:chromium": "ENGINE=chromium vitest run --project browser",
     "test:firefox": "ENGINE=firefox vitest run --project browser",
     "test:webkit": "ENGINE=webkit vitest run --project browser",

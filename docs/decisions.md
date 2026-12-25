@@ -1190,3 +1190,12 @@ Decided by the session; the owner may reverse each.
 - **PO4 said** that the hook's tests take the switched flag through `vi.mock`. A test that loads components cannot: a mock of the flag or of `devOff` stands in the import circle and an engine stops with `Cannot access 'dev' before initialization`. `tests/devtools/records.test.ts` loads a real development copy, under `dom-dev` through the alias and in an engine through `?ecmact-copy=`; AC-02 stands in `tests/signals/signals.test.ts` under `dom-dev`.
 - **The inspect functions answer only after `attach` returned;** a call inside it throws, and that copy stays unobserved with one warning.
 - **A component is reported at the start of `connectedCallback`,** so a binding that throws afterwards does not hide it.
+
+## D247 (2026-12-25) The indicator (#371)
+
+- **The button is dark in both palettes**, as both boards draw it; the menu, which no board draws (B5), and the ring of focus follow the palette (B15).
+- **A full reload is carried in `sessionStorage`** (`ecmact:devtools:reload`), a key beside those of 7.5: the page cannot tell a reload of Vite from any other.
+- **The plugin tells the interface by attributes of its tag**: `data-corner`, `data-shortcut`, `data-start` (the id of this start, PO13).
+- **Hot updates come from `createHotContext` of `/@vite/client`**, imported at run time: `ui.js` is served as built, so it has no `import.meta.hot`.
+- **A click does nothing until US2.3** and `aria-expanded` says `false`.
+- **The count of the indicator is the number of entries** of the list, not of occurrences (AC-24).

@@ -15,6 +15,62 @@ afterAll(async () => {
   await browser?.close();
 });
 
+/** What the tool of the tests was told. */
+interface Told {
+  /** The versions of the copies that attached. */
+  copies: string[];
+  /** How many signals. */
+  signals: number;
+  /** The tags of the components the copies reported. */
+  components: string[];
+}
+
+/** The agent's channel, as far as a test reads it. */
+interface Hooked {
+  ecmactOverlay: {
+    connect(
+      receive: (message: {
+        type: string;
+        versions?: string[];
+        entries?: { message: string; count: number }[];
+      }) => void,
+    ): void;
+  };
+}
+
+declare global {
+  interface Window {
+    fixtureTool: Told;
+  }
+}
+
+/**
+ * Puts a tool on the global before the agent comes, as a second tool of 7.1 would be.
+ *
+ * @param page - The page, before it is loaded.
+ */
+const watchCopies = (page: Page) =>
+  page.addInitScript(() => {
+    const told = {
+      copies: [] as string[],
+      signals: 0,
+      components: [] as string[],
+    };
+    Object.assign(window, {
+      fixtureTool: told,
+      __ECMACT_DEVTOOLS__: {
+        protocol: 1,
+        attach: (copy: { version: string }) => {
+          told.copies.push(copy.version);
+          return {
+            signal: () => void told.signals++,
+            component: (element: Element) => void told.components.push(element.localName),
+          };
+        },
+      },
+    });
+  });
+
 /**
  * Clicks the counter of a page and waits for its label.
  *
@@ -61,7 +117,98 @@ describe('the dev server of the fixture', () => {
   it('keeps the app working inside a frame of another origin', async () => {
     const { page, errors } = await openPage(browser, inject('other'));
     await counts(page.frameLocator('iframe'));
+    const frame = page.frames().find((other) => other.url().startsWith(inject('app')))!;
+    // AC-13: no indicator and no hook inside a frame
+    expect(
+      await frame.evaluate(() => [
+        '__ECMACT_DEVTOOLS__' in window,
+        document.querySelector('ecmact-devtools-overlay'),
+      ]),
+    ).toEqual([false, null]);
     expect(errors).toEqual([]);
+    await page.close();
+  });
+
+  it('puts the indicator on the page (AC-10)', async () => {
+    const { page, errors } = await openPage(browser, `${inject('app')}/library.html`);
+    await page.getByRole('button', { name: 'ECMact dev tools' }).waitFor();
+    expect(errors).toEqual([]);
+    await page.close();
+  });
+
+  it('draws the same indicator under `configure` with Tailwind, and tells it nothing (AC-16)', async () => {
+    const look = async (path: string) => {
+      const page = await browser.newPage();
+      await watchCopies(page);
+      await page.goto(`${inject('app')}${path}`);
+      await page.locator('button.fab').waitFor();
+      await page.getByRole('button', { name: 'count is 0' }).waitFor();
+      const styles = await page.locator('button.fab').evaluate((button) =>
+        [button, button.querySelector('svg')!].map((element) => {
+          const style = getComputedStyle(element);
+          return [...style]
+            .filter((name) => !name.startsWith('--'))
+            .sort()
+            .map((name) => `${name}: ${style.getPropertyValue(name)}`);
+        }),
+      );
+      const { copies, signals } = await page.evaluate(() => window.fixtureTool);
+      await page.close();
+      return { styles, copies, signals };
+    };
+    const plain = await look('/');
+    const themed = await look('/tailwind.html');
+    expect(themed.styles).toEqual(plain.styles);
+    // one copy is the app's: the overlay's own is a production copy and attaches nowhere
+    expect(themed.copies).toHaveLength(1);
+    // the app has one signal, `count`: none of the overlay's own is told
+    expect([plain.signals, themed.signals]).toEqual([1, 1]);
+  });
+
+  it('shows the indicator and counts errors with ecmact 3.1.2 (AC-17)', async () => {
+    const { page, errors } = await openPage(browser, `${inject('app')}/old.html`);
+    await counts(page);
+    await page.evaluate(() =>
+      setTimeout(() => {
+        throw new Error('old library');
+      }),
+    );
+    await page.getByRole('button', { name: 'ECMact dev tools, 1 error' }).waitFor();
+    expect(errors).toEqual(['old library']);
+    await page.close();
+  });
+
+  it('gives a tool that was there first and the agent the records of a development copy (AC-65)', async () => {
+    const page = await browser.newPage();
+    await watchCopies(page);
+    await page.goto(`${inject('app')}/errors.html`);
+    await page.getByRole('button', { name: 'press me' }).click();
+    await page.getByRole('button', { name: 'ECMact dev tools, 1 error' }).waitFor();
+    const first = await page.evaluate(() => window.fixtureTool);
+    expect(first.copies).toHaveLength(1);
+    // `pressed` and the one component of the app, none of the overlay's own; `report` joins the hook with US1.4
+    expect(first.signals).toBe(1);
+    expect(first.components).toEqual(['em-broken']);
+    const [version] = await page.evaluate(
+      () =>
+        new Promise<string[]>((resolve) => {
+          const agent = (window as unknown as { __ECMACT_DEVTOOLS__: Hooked }).__ECMACT_DEVTOOLS__;
+          agent.ecmactOverlay.connect((message) => {
+            if (message.type === 'copies') resolve(message.versions!);
+          });
+        }),
+    );
+    expect([version]).toEqual(first.copies);
+    const [entry] = await page.evaluate(
+      () =>
+        new Promise<{ message: string; count: number }[]>((resolve) => {
+          const agent = (window as unknown as { __ECMACT_DEVTOOLS__: Hooked }).__ECMACT_DEVTOOLS__;
+          agent.ecmactOverlay.connect((message) => {
+            if (message.type === 'errors') resolve(message.entries!);
+          });
+        }),
+    );
+    expect(entry).toMatchObject({ message: 'the listener broke', count: 1 });
     await page.close();
   });
 
