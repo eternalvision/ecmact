@@ -19,7 +19,16 @@ The first form was not identical: `source instanceof ComputedImpl` inside the co
 
 ## The benchmark of N02 (AC-59)
 
-BENCH
+`npm run bench:hook` (the script run twice after `build` and `build:dev`), source of the branch, load average 5.8 (one-minute) after a busy spell, ns per operation as the median of five runs (lowest to highest run):
+
+| operation | execution | production            | development, no hook | difference |
+| --------- | --------: | --------------------- | -------------------- | ---------: |
+| create    |         1 | 57.0 (53.4 to 59.8)   | 53.1 (51.8 to 59.7)  |       -3.9 |
+| write     |         1 | 103.8 (96.4 to 117.0) | 98.5 (95.9 to 112.7) |       -5.3 |
+| create    |         2 | 53.4 (49.8 to 65.8)   | 55.3 (46.3 to 63.7)  |        2.0 |
+| write     |         2 | 97.3 (94.3 to 100.0)  | 96.4 (95.2 to 101.0) |       -0.9 |
+
+The limit is 15 ns: not breached.
 
 ## How it works
 
