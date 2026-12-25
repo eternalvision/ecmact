@@ -13,7 +13,7 @@ size: every row equals 7c37958
 the production files hold no hook
 ```
 
-`npm run build && npm run llm` leaves `llm/` unchanged; `npm run test:llm` passes. `src/types` is unchanged, so `test:consumer` was not run.
+`npm run build && npm run llm` leaves `llm/` unchanged; `npm run test:llm` passes. `npm run test:consumer` passes. It failed once in CI: the declaration of `signals.ts` named `ReturnType`, which no declaration may; `src/types` is unchanged, so the run had not been made locally.
 
 The first form was not identical: `source instanceof ComputedImpl` inside the constructor made the bundler print `var ComputedImpl = class ComputedImpl`. The brand check `#dirty in source` does not name the class.
 

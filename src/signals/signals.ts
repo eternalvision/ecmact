@@ -1,6 +1,5 @@
 import { dev } from '@em/devtools/flag';
 import { tap } from '@em/devtools/hook';
-import type { DevtoolsInspect } from '@em/types/devtools';
 
 /**
  * A value that notifies its readers when it changes, and cannot be written by them.
@@ -74,8 +73,23 @@ const tied = new WeakMap<Node, Set<Listener>>();
  */
 let computedState: ((source: object) => SourceState | undefined) | undefined;
 
-/** What `read` answers about a source. */
-type SourceState = ReturnType<DevtoolsInspect['read']>;
+/** What `read` answers about a source, as `DevtoolsInspect` says it, spelled out: a declaration may name no `ReturnType`. */
+interface SourceState {
+  /** The value, or the last one of a stale computed value. */
+  value: unknown;
+  /** Whether the value is current. */
+  state: 'fresh' | 'stale' | 'never';
+}
+
+/** What `readers` answers about a source. */
+interface SourceReaders {
+  /** The nodes of the bindings. */
+  nodes: Node[];
+  /** The computed values. */
+  sources: object[];
+  /** How many effects of no node. */
+  effects: number;
+}
 
 /**
  * Records the active listener as a reader of `source`, so it is notified when the source changes.
@@ -491,7 +505,7 @@ export const readSource = (source: object): SourceState => {
  * @param source - A signal or a computed value of this copy.
  * @returns The nodes of the bindings, the computed values and the number of effects of no node, each once.
  */
-export const readersOf = (source: object): ReturnType<DevtoolsInspect['readers']> => {
+export const readersOf = (source: object): SourceReaders => {
   const nodes = new Set<Node>();
   const computeds = new Set<object>();
   const effects = new Set<Listener>();
