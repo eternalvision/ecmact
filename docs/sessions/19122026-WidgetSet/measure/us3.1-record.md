@@ -146,7 +146,7 @@ The library sources are untouched, so its size rows are those of `main`; `npm ru
 
 ## Review
 
-`sdd-reviewer` (claude-opus-5-6) found no defect in `qrCode.ts`: 357 addresses under all eight masks gave the matrices of `qrcodegen`, and `jsqr` read them all. It found gaps in the tests (11 of 22 mutations survived) and three faults in the record and the handoff; all seven findings were accepted and fixed.
+`sdd-reviewer` (claude-opus-5-6) found no defect in `qrCode.ts`: 357 addresses under all eight masks gave the matrices of `qrcodegen`, and `jsqr` read each address back under the mask the encoder chose. It found gaps in the tests (11 of 22 mutations survived) and three faults in the record and the handoff; all seven findings were accepted and fixed.
 
 ## Not verified
 
