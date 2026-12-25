@@ -1,8 +1,8 @@
 {
   "script": "requests",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "f20dc22",
-  "at": "2026-12-23T08:40:31.361Z",
+  "commit": "fa9966cf",
+  "at": "2026-12-25T18:31:08.551Z",
   "target": "set",
   "refuse": false,
   "scroll": false,
@@ -10,19 +10,19 @@
     "chromium": {
       "/session.html": {
         "before": {
-          "total": 17,
+          "total": 22,
           "byOrigin": {
-            "http://localhost:52735": 17
+            "http://localhost:53173": 22
           },
-          "fonts": 14,
+          "fonts": 19,
           "fontsAskedTwice": []
         },
         "after": {
-          "total": 17,
+          "total": 22,
           "byOrigin": {
-            "http://localhost:52735": 17
+            "http://localhost:53173": 22
           },
-          "fonts": 14,
+          "fonts": 19,
           "fontsAskedTwice": []
         },
         "left": [],
@@ -32,19 +32,19 @@
     "firefox": {
       "/session.html": {
         "before": {
-          "total": 17,
+          "total": 22,
           "byOrigin": {
-            "http://localhost:52735": 17
+            "http://localhost:53173": 22
           },
-          "fonts": 14,
+          "fonts": 19,
           "fontsAskedTwice": []
         },
         "after": {
-          "total": 17,
+          "total": 22,
           "byOrigin": {
-            "http://localhost:52735": 17
+            "http://localhost:53173": 22
           },
-          "fonts": 14,
+          "fonts": 19,
           "fontsAskedTwice": []
         },
         "left": [],
@@ -54,19 +54,19 @@
     "webkit": {
       "/session.html": {
         "before": {
-          "total": 17,
+          "total": 22,
           "byOrigin": {
-            "http://localhost:52735": 17
+            "http://localhost:53173": 22
           },
-          "fonts": 14,
+          "fonts": 19,
           "fontsAskedTwice": []
         },
         "after": {
-          "total": 17,
+          "total": 22,
           "byOrigin": {
-            "http://localhost:52735": 17
+            "http://localhost:53173": 22
           },
-          "fonts": 14,
+          "fonts": 19,
           "fontsAskedTwice": []
         },
         "left": [],

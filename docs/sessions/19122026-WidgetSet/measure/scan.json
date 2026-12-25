@@ -1,41 +1,129 @@
 {
   "script": "scan",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "543de83",
-  "at": "2026-12-20T11:39:39.644Z",
-  "status": "skeleton",
-  "makesItWork": "US3.2",
-  "measures": "the rendered code of qr-share decoded back to its address by jsqr",
-  "args": {},
-  "engines": {
-    "chromium": {
-      "opened": true,
-      "title": "ECMact - Widgets for any website, in plain TypeScript",
-      "requests": 9,
-      "left": [
-        "https://img.shields.io/npm/v/ecmact?logo=npm&color=CB3837&label=npm",
-        "https://img.shields.io/npm/dm/ecmact?logo=npm&color=CB3837",
-        "https://img.shields.io/github/actions/workflow/status/eternalvision/ecmact/ci.yml?branch=main&logo=github&label=CI",
-        "https://img.shields.io/npm/l/ecmact"
-      ]
+  "commit": "fa9966cf",
+  "at": "2026-12-25T18:33:15.439Z",
+  "codeSide": 196,
+  "summary": {
+    "shortest": {
+      "bytes": 9,
+      "modules": 25,
+      "plate": true,
+      "captures": 72,
+      "onlyHalved": 0,
+      "failed": []
     },
-    "firefox": {
-      "opened": true,
-      "title": "ECMact - Widgets for any website, in plain TypeScript",
-      "requests": 7,
-      "left": []
+    "usual": {
+      "bytes": 27,
+      "modules": 33,
+      "plate": true,
+      "captures": 72,
+      "onlyHalved": 0,
+      "failed": []
     },
-    "webkit": {
-      "opened": true,
-      "title": "ECMact - Widgets for any website, in plain TypeScript",
-      "requests": 9,
-      "left": [
-        "https://img.shields.io/npm/v/ecmact?logo=npm&color=CB3837&label=npm",
-        "https://img.shields.io/npm/dm/ecmact?logo=npm&color=CB3837",
-        "https://img.shields.io/github/actions/workflow/status/eternalvision/ecmact/ci.yml?branch=main&logo=github&label=CI",
-        "https://img.shields.io/npm/l/ecmact"
-      ]
+    "plated": {
+      "bytes": 52,
+      "modules": 41,
+      "plate": true,
+      "captures": 72,
+      "onlyHalved": 0,
+      "failed": []
+    },
+    "versioned": {
+      "bytes": 66,
+      "modules": 49,
+      "plate": false,
+      "captures": 72,
+      "onlyHalved": 0,
+      "failed": []
+    },
+    "outsideAscii": {
+      "bytes": 93,
+      "modules": 53,
+      "plate": false,
+      "captures": 72,
+      "onlyHalved": 0,
+      "failed": []
+    },
+    "longest": {
+      "bytes": 119,
+      "modules": 57,
+      "plate": false,
+      "captures": 72,
+      "onlyHalved": 3,
+      "failed": []
+    },
+    "full2": {
+      "bytes": 14,
+      "modules": 25,
+      "plate": true,
+      "captures": 72,
+      "onlyHalved": 0,
+      "failed": []
+    },
+    "full3": {
+      "bytes": 24,
+      "modules": 29,
+      "plate": true,
+      "captures": 72,
+      "onlyHalved": 1,
+      "failed": []
+    },
+    "full4": {
+      "bytes": 34,
+      "modules": 33,
+      "plate": true,
+      "captures": 72,
+      "onlyHalved": 0,
+      "failed": []
+    },
+    "full5": {
+      "bytes": 44,
+      "modules": 37,
+      "plate": true,
+      "captures": 72,
+      "onlyHalved": 3,
+      "failed": []
+    },
+    "full6": {
+      "bytes": 58,
+      "modules": 41,
+      "plate": true,
+      "captures": 72,
+      "onlyHalved": 0,
+      "failed": []
+    },
+    "full7": {
+      "bytes": 64,
+      "modules": 45,
+      "plate": false,
+      "captures": 72,
+      "onlyHalved": 0,
+      "failed": []
+    },
+    "full8": {
+      "bytes": 84,
+      "modules": 49,
+      "plate": false,
+      "captures": 72,
+      "onlyHalved": 0,
+      "failed": []
+    },
+    "full9": {
+      "bytes": 98,
+      "modules": 53,
+      "plate": false,
+      "captures": 72,
+      "onlyHalved": 0,
+      "failed": []
+    },
+    "full10": {
+      "bytes": 119,
+      "modules": 57,
+      "plate": false,
+      "captures": 72,
+      "onlyHalved": 6,
+      "failed": []
     }
-  },
-  "results": []
+  }
 }
