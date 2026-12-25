@@ -56,7 +56,7 @@ export const projectOf = (
         type: 'module',
         scripts: { dev: 'vite', build: 'tsc && vite build', preview: 'vite preview' },
         dependencies: { ecmact: /^\d/.test(version) ? `^${version}` : 'latest' },
-        devDependencies: { typescript: '~6.0.3', vite: '^8.3.6' },
+        devDependencies: { typescript: '~6.0.3', vite: '^8.3.7' },
       },
       null,
       2,
