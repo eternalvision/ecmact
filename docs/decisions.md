@@ -1215,3 +1215,10 @@ Taken by the session; the owner may reverse each. The cards equal the board 1:1 
 - **A clock set back lengthens the running phase** by the same amount (an hour back turns 25 minutes into 85); the end is not lost, and a clock that jumps ahead ends what it passed.
 - **The dot glows twice, 4 seconds,** and not under reduced motion.
 - **`findClipped` of `pageTools.mjs` reads the `title` of the box that shortens** (a button around its label, a row around its text behind `›`), not of the text's own element only.
+
+## D249 (2026-12-25) The playground's browser tests take free ports (#403)
+
+- **Both servers listen on port 0** (`localhost` and `127.0.0.1`, two origins as before) and hold the port while the build runs, so no other process can take it between the two. The test files read the origins with `inject`.
+- **Each run builds the library and the playground into `.test-dist/<port>`** and removes it at the end. With shared folders a second run in the same checkout emptied them under the first one (seen on the two Firefox runs: `ENOENT ... dist/core`). `PLAY_LIBRARY` tells the playground's build where the library is.
+- **The size check reads only `dist/`**, replacing that part of D220: the browser run leaves no build to measure, and an old `.test-dist/index.html` would have been measured instead. CI measures after `build:all` as before.
+- **The dev tools tests still share** the root `dist/` and `.test-fixture` between runs of one checkout: not part of #403.

@@ -1,8 +1,8 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { extname, join, sep } from 'node:path';
 import { headersOf, parseHeaders, resolveAsset } from '@play/build/headersFile';
-import { otherOrigin, playOrigin } from '@play-tests/browser/shell';
 
 const types: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -12,33 +12,48 @@ const types: Record<string, string> = {
   '.ttf': 'font/ttf',
 };
 
+/** A server of the tests that listens and does not answer yet. */
+export interface Listening {
+  /** The server. */
+  server: Server;
+  /** Its origin. */
+  origin: string;
+  /** Stops it. */
+  stop: () => Promise<void>;
+}
+
 /**
- * Starts a server on the port of an origin.
+ * Starts a server on a port the system picks, so runs of other sessions never collide. The server holds the port
+ * from here on, and the build can name the origin before there is anything to serve.
  *
- * @param server - The server.
- * @param origin - The origin it answers at.
- * @returns The function that stops it.
+ * @param hostname - The host of its origin.
+ * @returns The server.
  */
-const listen = async (server: Server, origin: string): Promise<() => Promise<void>> => {
-  const { hostname, port } = new URL(origin);
+export const listen = async (hostname: string): Promise<Listening> => {
+  const server = createServer();
   await new Promise<void>((resolve, reject) => {
     server.once('error', reject);
-    server.listen(Number(port), hostname, resolve);
+    server.listen(0, hostname, resolve);
   });
-  return () =>
-    new Promise((resolve) => {
-      server.closeAllConnections();
-      server.close(() => resolve());
-    });
+  const { port } = server.address() as AddressInfo;
+  return {
+    server,
+    origin: `http://${hostname}:${port}`,
+    stop: () =>
+      new Promise((resolve) => {
+        server.closeAllConnections();
+        server.close(() => resolve());
+      }),
+  };
 };
 
 /**
- * Serves a build of the playground at `playOrigin` with its `_headers`, as Workers static assets would (PG6).
+ * Serves a build of the playground with its `_headers`, as Workers static assets would (PG6).
  *
+ * @param playground - The server, at the origin the build was made for.
  * @param dir - The folder of the build.
- * @returns The function that stops the server.
  */
-export const serveAssets = (dir: string): Promise<() => Promise<void>> => {
+export const serveAssets = ({ server, origin }: Listening, dir: string): void => {
   const rules = parseHeaders(readFileSync(join(dir, '_headers'), 'utf8'));
   const files = readdirSync(dir, { recursive: true, encoding: 'utf8' })
     .filter((file) => statSync(join(dir, file)).isFile())
@@ -46,8 +61,8 @@ export const serveAssets = (dir: string): Promise<() => Promise<void>> => {
     // Cloudflare reads this file and does not serve it.
     .filter((file) => file !== '_headers');
 
-  const server = createServer((request, response) => {
-    const { pathname: path, search } = new URL(request.url ?? '/', playOrigin);
+  server.on('request', (request, response) => {
+    const { pathname: path, search } = new URL(request.url ?? '/', origin);
     const answer = resolveAsset(path, files);
     const headers = headersOf(rules, path);
     if (answer.status === 307) {
@@ -66,15 +81,16 @@ export const serveAssets = (dir: string): Promise<() => Promise<void>> => {
     });
     response.end(readFileSync(join(dir, answer.file)));
   });
-
-  return listen(server, playOrigin);
 };
 
 /**
  * A page of another site that frames the preview and posts a run to it until the test reads what came back. The
  * run would post a marker, so a marker in `received` means that the preview ran the code of a stranger (H03).
+ *
+ * @param playOrigin - The origin of the playground.
+ * @returns The page.
  */
-const framing = `<!doctype html>
+const framing = (playOrigin: string): string => `<!doctype html>
 <title>Another site</title>
 <iframe src="${playOrigin}/preview?run=1"></iframe>
 <script>
@@ -85,18 +101,17 @@ const framing = `<!doctype html>
 </script>`;
 
 /**
- * Serves "the other site" at `otherOrigin`, from which the pages that try to use the playground come: `/frame`
- * frames the preview, every other path is an empty page.
+ * Serves "the other site", from which the pages that try to use the playground come: `/frame` frames the preview,
+ * every other path is an empty page.
  *
- * @returns The function that stops it.
+ * @param other - The server.
+ * @param playOrigin - The origin of the playground.
  */
-export const serveOtherSite = (): Promise<() => Promise<void>> =>
-  listen(
-    createServer((request, response) => {
-      response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-      response.end(
-        request.url === '/frame' ? framing : '<!doctype html><title>Another site</title>',
-      );
-    }),
-    otherOrigin,
-  );
+export const serveOtherSite = ({ server }: Listening, playOrigin: string): void => {
+  server.on('request', (request, response) => {
+    response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+    response.end(
+      request.url === '/frame' ? framing(playOrigin) : '<!doctype html><title>Another site</title>',
+    );
+  });
+};

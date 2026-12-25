@@ -1,11 +1,20 @@
 import { execFileSync } from 'node:child_process';
+import { rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { serveAssets, serveOtherSite } from '@play-tests/browser/server';
-import { playOrigin } from '@play-tests/browser/shell';
+import type { TestProject } from 'vitest/node';
+import { listen, serveAssets, serveOtherSite } from '@play-tests/browser/server';
 
 const repository = fileURLToPath(new URL('../../../../', import.meta.url));
 const workspace = fileURLToPath(new URL('../../', import.meta.url));
-const output = '.test-dist';
+
+declare module 'vitest' {
+  export interface ProvidedContext {
+    /** The origin the playground is built for and served from. */
+    playOrigin: string;
+    /** The origin of the other site. */
+    otherOrigin: string;
+  }
+}
 
 /**
  * Builds with npm in a folder, the way a release builds.
@@ -24,17 +33,45 @@ const build = (cwd: string, args: string[] = [], env: Record<string, string> = {
 };
 
 /**
- * Builds the library and the playground for the local origin and serves them (PG4).
+ * Builds the library and the playground for a local origin and serves them (PG4). Each run has ports and a folder
+ * of both builds of its own.
  *
- * @returns The function that stops the servers.
+ * @param project - The browser project.
+ * @returns The function that stops the servers and removes the build.
  */
-export const setup = async (): Promise<() => Promise<void>> => {
-  build(repository);
-  build(workspace, ['--', '--outDir', output], { PLAY_ORIGIN: playOrigin });
-
-  const stops = await Promise.all([serveAssets(`${workspace}${output}`), serveOtherSite()]);
-
-  return async () => {
-    await Promise.all(stops.map((stop) => stop()));
+export const setup = async (project: TestProject): Promise<() => Promise<void>> => {
+  const playground = await listen('localhost');
+  const other = await listen('127.0.0.1').catch(async (error: unknown) => {
+    await playground.stop();
+    throw error;
+  });
+  const output = `.test-dist/${new URL(playground.origin).port}`;
+  const library = `${workspace}${output}/library`;
+  const site = `${workspace}${output}/site`;
+  const remove = (): void => rmSync(`${workspace}${output}`, { recursive: true, force: true });
+  // a run that ends early by an exit leaves no build behind; no run sweeps the folder of another
+  process.once('exit', remove);
+  const stop = async (): Promise<void> => {
+    process.off('exit', remove);
+    await Promise.all([playground.stop(), other.stop()]);
+    remove();
   };
+
+  try {
+    // no trailing slash: with one the declarations plugin writes no `index.d.ts`
+    build(repository, ['--', '--outDir', library]);
+    build(workspace, ['--', '--outDir', site], {
+      PLAY_ORIGIN: playground.origin,
+      PLAY_LIBRARY: library,
+    });
+    serveAssets(playground, site);
+    serveOtherSite(other, playground.origin);
+  } catch (error) {
+    await stop();
+    throw error;
+  }
+
+  project.provide('playOrigin', playground.origin);
+  project.provide('otherOrigin', other.origin);
+  return stop;
 };
