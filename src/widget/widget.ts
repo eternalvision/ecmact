@@ -3,7 +3,8 @@ import { applyStyleSheets } from '@em/render/applyStyleSheets';
 import { isOwn, markOwn, takenName } from '@em/core/registry';
 import { pause } from '@em/render/bindings';
 import { toNodes } from '@em/render/children';
-import { ownSignal } from '@em/devtools/flag';
+import { dev, ownSignal } from '@em/devtools/flag';
+import { reportDisconnected, reportWidget } from '@em/devtools/records';
 import { owned, type Signal } from '@em/signals/signals';
 import type { Child, SheetState } from '@em/types';
 import { warn } from '@em/utils/warn';
@@ -181,6 +182,7 @@ export const defineWidget = <A extends WidgetAttributes = Record<never, never>>(
       );
       this.#dispose = dispose;
       root.replaceChildren(...this.#sheets.sheetNodes, ...nodes);
+      if (dev) reportWidget(this, widget.observedAttributes);
       notifyAttached();
     }
 
@@ -191,6 +193,7 @@ export const defineWidget = <A extends WidgetAttributes = Record<never, never>>(
     disconnectedCallback() {
       queueMicrotask(() => {
         if (this.isConnected || !this.#dispose) return;
+        if (dev) reportDisconnected(this);
         this.#dispose();
         this.#dispose = undefined;
         pause(this);

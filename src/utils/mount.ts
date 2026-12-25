@@ -1,5 +1,7 @@
 import { notifyAttached } from '@em/core/context';
 import { appendChildren } from '@em/render/children';
+import { dev } from '@em/devtools/flag';
+import { tap } from '@em/devtools/hook';
 import type { Child } from '@em/types';
 
 /**
@@ -18,5 +20,6 @@ export const mount = (target: string | Element, ...children: Child[]) => {
   if (!container) throw new Error(`ecmact: mount target "${target}" not found`);
   appendChildren(container, children);
   notifyAttached();
+  if (dev) tap?.mount?.(container, { target });
   return container;
 };

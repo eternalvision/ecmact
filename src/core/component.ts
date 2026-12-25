@@ -2,6 +2,8 @@ import { getConfig } from '@em/core/config';
 import { build, type AnyProps } from '@em/core/element';
 import { captureScope, guard, type Scope } from '@em/core/errors';
 import { notifyAttached } from '@em/core/context';
+import { dev } from '@em/devtools/flag';
+import { keepProps, reportComponent, reportDisconnected } from '@em/devtools/records';
 import { fieldChangeEvent } from '@em/forms/bindControl';
 import {
   disableFromField,
@@ -55,6 +57,7 @@ export class Component extends Base {
    */
   [init](props: AnyProps, children: Child[]) {
     const { css, shadow = getConfig().shadow, field, mounted, unmounted } = props;
+    if (dev) keepProps(this, props);
     this.#mounted = mounted as ComponentProps['mounted'];
     this.#unmounted = unmounted as ComponentProps['unmounted'];
     if (shadow) {
@@ -88,6 +91,7 @@ export class Component extends Base {
     resume(this);
     notifyAttached();
     if (this.#internals) this.#syncField();
+    if (dev) reportComponent(this);
     this.#scope = captureScope(this);
     const [cleanup, dispose] = owned(() => guard(this, 'mounted', () => this.#mounted?.(this)));
     /**
@@ -109,6 +113,7 @@ export class Component extends Base {
    * the component is not put back at once, as it is when it is only moved, it stops following signals.
    */
   disconnectedCallback() {
+    if (dev) reportDisconnected(this);
     const cleanup = this.#cleanup;
     const scope = this.#scope;
     this.#cleanup = undefined;

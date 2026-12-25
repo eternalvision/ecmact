@@ -1,4 +1,4 @@
-import { describe, expect, expectTypeOf, it, vi } from 'vitest';
+import { describe, expect, expectTypeOf, inject, it, vi } from 'vitest';
 import {
   batch,
   computed,
@@ -12,6 +12,8 @@ import {
   type ReadonlySignal,
   type Signal,
 } from '@em/signals/signals';
+import { bind } from '@em/render/bindings';
+import type { DevtoolsCopy } from '@em/types/devtools';
 
 describe('signal', () => {
   it('holds a value', () => {
@@ -855,5 +857,34 @@ describe('owned', () => {
 
   it('onCleanup does nothing without an owner', () => {
     expect(() => onCleanup(() => {})).not.toThrow();
+  });
+});
+
+// AC-02: a development copy only, where the tool of `tests/devTap.ts` holds the copy
+describe.runIf(inject('copy') === 'development')('what a development copy answers', () => {
+  it('reads a computed value that never ran as `never`, without running it', () => {
+    const { copy } = (globalThis as unknown as { __ECMACT_DEVTOOLS__: { copy: DevtoolsCopy } })
+      .__ECMACT_DEVTOOLS__;
+    const source = signal<number | undefined>(1);
+    const compute = vi.fn(() => source.value);
+    const derived = computed(compute);
+    expect(copy.inspect.read(derived)).toEqual({ value: undefined, state: 'never' });
+    expect(compute).not.toHaveBeenCalled();
+    void derived.value;
+    source.value = undefined;
+    void derived.value;
+    source.value = 2;
+    expect(copy.inspect.read(derived)).toEqual({ value: undefined, state: 'stale' });
+    expect(compute).toHaveBeenCalledTimes(2);
+  });
+
+  it('answers the node of a binding for its signal, and the signal for the node', () => {
+    const { copy } = (globalThis as unknown as { __ECMACT_DEVTOOLS__: { copy: DevtoolsCopy } })
+      .__ECMACT_DEVTOOLS__;
+    const source = signal(1);
+    const node = document.createTextNode('');
+    bind(node, () => void (node.data = String(source.value)));
+    expect(copy.inspect.readers(source)).toEqual({ nodes: [node], sources: [], effects: 0 });
+    expect(copy.inspect.sources(node)).toEqual([source]);
   });
 });
