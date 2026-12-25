@@ -1222,3 +1222,12 @@ Taken by the session; the owner may reverse each. The cards equal the board 1:1 
 - **Each run builds the library and the playground into `.test-dist/<port>`** and removes it at the end. With shared folders a second run in the same checkout emptied them under the first one (seen on the two Firefox runs: `ENOENT ... dist/core`). `PLAY_LIBRARY` tells the playground's build where the library is.
 - **The size check reads only `dist/`**, replacing that part of D220: the browser run leaves no build to measure, and an old `.test-dist/index.html` would have been measured instead. CI measures after `build:all` as before.
 - **The dev tools tests still share** the root `dist/` and `.test-fixture` between runs of one checkout: not part of #403.
+
+## D250 (2026-12-25) US3.1: the QR encoder (#259)
+
+Taken by the session; the owner may reverse each.
+
+- **The reference encoder is Nayuki's `qrcodegen` 1.8.0**, cross-checked with `qrcode` 8.3.1. `segno` was rejected: it adds a zero byte that the standard does not have (`measure/us3.1-record.md`).
+- **The plate is a centred square of whole modules with an odd side** (3, 5, 5, 7, 7, 9 for sizes 1 to 6, none above). `qrCode` names it as `plate`; US3.2 draws inside it and shrinks or drops it for the 16 pixels of the mark.
+- **The encoder names the mask `maskPattern`**, because the guard of the stylesheets reads `mask:` as CSS.
+- **The automatic mask may differ from the one of `qrcodegen`**, which scores the finder-like rule in another way. Both codes are valid.
