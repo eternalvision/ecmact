@@ -2,12 +2,12 @@
 
 Parallel: `docs/handoff-claude-plugin.md` (#283), `docs/handoff-playground.md` (#288), `docs/handoff-dev-overlay.md` (#289).
 
-State: epic #240 "the deck", F4 running. Spec 1.2 and plan 1.2 are approved: `docs/plans/2026-12-19-widget-set-spec.md`, `docs/plans/2026-12-20-widget-set-plan.md`. Each deck page is one floating stage (D185 to D191 in `docs/decisions.md`). Wireframes and records are in `docs/sessions/19122026-WidgetSet/`.
+State: epic #240 "the deck", F4. Spec 1.2 and plan 1.2 are approved: `docs/plans/2026-12-19-widget-set-spec.md`, `docs/plans/2026-12-20-widget-set-plan.md`. Each deck page is one floating stage (D185 to D191 in `docs/decisions.md`). Wireframes and records are in `docs/sessions/19122026-WidgetSet/`.
 
 Next:
 
 1. US6.1 AC-12 measures the cost of the stage with the widgets (D200, D201).
-2. All cards of US2.1 to US2.9 match their cards on `canvas/Main.dc.html` 1:1 (owner, 2026-12-22, "Совсем 1:1": contrast too, a failing board colour relaxes `contrast.mjs` for that pair, recorded; D223, D226, D229, D232, D235, D236, D241, D248). P2 and US3.1 (D250) are done; next is US3.2, the card of `qr-share` (#260). Before each story compare `canvas/Main.dc.html` with `project/Main.dc.html` of the design artifact (slug `23ace2d2-a8c0-4ad1-9490-c09414713510`). Method: `build/compareBoard.mjs <card>`; edge-to-edge parts are divs of the widget, not the shell caption (D226).
+2. All cards of US2.1 to US2.9 match their cards on `canvas/Main.dc.html` 1:1 (owner, 2026-12-22, "Совсем 1:1": contrast too, a failing board colour relaxes `contrast.mjs` for that pair, recorded; D223, D226, D229, D232, D235, D236, D241, D248). P2 and US3.1 (D250) are done; next is US3.2, `qr-share` (#260). Before each story compare `canvas/Main.dc.html` with `project/Main.dc.html` of the design artifact (slug `23ace2d2-a8c0-4ad1-9490-c09414713510`). Method: `build/compareBoard.mjs <card>`; edge-to-edge parts are divs of the widget, not the shell caption (D226).
 3. US3.2, P4, P5, US6.1, US7.1 follow; one at a time (all touch `content/widgetSet.ts`).
 
 Each story: a branch from `main`, one PR (title only), Node 22 gate, `sdd-reviewer`, merge when CI is green (D159).

@@ -1,7 +1,7 @@
 import jsQR from 'jsqr';
 import { describe, expect, it } from 'vitest';
 import { penalties, plateOf, qrCode, type QrCode } from '@site/widgets/qrCode';
-import { maskReferences, references } from '@tests/widgets/qrFixtures';
+import { maskReferences, references, sizeReferences } from '@tests/widgets/qrFixtures';
 
 /** The sizes the encoder writes. */
 const sizes = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
@@ -79,6 +79,17 @@ describe('the reference codes (R01, AC-02)', () => {
     expect(rowsOf(code.modules)).toEqual(rows);
   });
 
+  it.each(sizeReferences)('writes $name module for module', ({ address, size, mask, rows }) => {
+    const code = codeOf(address, mask);
+    expect([code.size, code.maskPattern]).toEqual([size, mask]);
+    expect(rowsOf(code.modules)).toEqual(rows);
+  });
+
+  it('has a reference of every size', () => {
+    const covered = [...references, ...sizeReferences].map(({ size }) => size);
+    expect([...new Set(covered)].sort((a, b) => a - b)).toEqual(sizes);
+  });
+
   it.each(maskReferences)('writes a usual address under $name', ({ address, mask, rows }) => {
     expect(rowsOf(codeOf(address, mask).modules)).toEqual(rows);
   });
@@ -113,6 +124,10 @@ describe('the choice of the mask (AC-02)', () => {
     const none = ['11011101011', '1111111', '1010101'];
     none.forEach((row) => expect(penalties(matrix([row]))[2], row).toBe(0));
     expect(penalties(matrix(['101110100001011101']))[2]).toBe(80);
+    // light on one side is enough: only before, only after, and on neither.
+    expect(penalties(matrix(['0000101110101']))[2]).toBe(40);
+    expect(penalties(matrix(['1010111010000']))[2]).toBe(40);
+    expect(penalties(matrix(['10101110101']))[2]).toBe(0);
   });
 
   it('counts every whole step of five percent between the dark share and a half', () => {
@@ -135,7 +150,13 @@ describe('the choice of the mask (AC-02)', () => {
     });
   });
 
-  it('takes the mask with the fewest points, the first of equals', () => {
+  it('takes the lower of two masks with the same points', () => {
+    // masks 2 and 3 tie for the first, masks 5 and 6 for the second.
+    expect(codeOf('tel:30').maskPattern).toBe(2);
+    expect(codeOf('tel:165').maskPattern).toBe(5);
+  });
+
+  it('takes the mask with the fewest points', () => {
     references.forEach(({ address }) => {
       const points = range(8).map((mask) =>
         penalties(codeOf(address, mask).modules).reduce((sum, part) => sum + part),
@@ -284,6 +305,34 @@ describe('the area of the plate (PL10, AC-04)', () => {
     expect(plateOf(holds, taken, oneBlock, 1)).toBe(0);
   });
 
+  it('allows four codewords of a block that corrects eight, and no fifth', () => {
+    const free = range(21).map(() => range(21).map(() => false));
+    /** A square that holds codeword 0 but for a codeword of its own on each corner of the square of three given. */
+    const cornered = (corners: [number, number][]) => {
+      const holds = range(21).map(() => range(21).map(() => 0));
+      corners.forEach(([x, y], index) => (holds[y]![x] = index + 1));
+      return holds;
+    };
+    const corners: [number, number][] = [
+      [9, 9],
+      [11, 9],
+      [9, 11],
+      [11, 11],
+    ];
+    const oneBlock = Array<number>(5).fill(0);
+    expect(plateOf(cornered(corners.slice(0, 3)), free, oneBlock, 1)).toBe(5);
+    expect(plateOf(cornered(corners), free, oneBlock, 1)).toBe(1);
+  });
+
+  it('refuses a square as soon as one block of several loses too much', () => {
+    const holds = range(29).map((y) => range(29).map((x) => y * 29 + x));
+    const free = holds.map((row) => row.map(() => false));
+    // every codeword is of the first block but the one in the middle.
+    const blockOf = Array<number>(29 * 29).fill(0);
+    blockOf[14 * 29 + 14] = 1;
+    expect(plateOf(holds, free, blockOf, 3)).toBe(1);
+  });
+
   it('takes at most five modules of twenty-one and touches no function pattern', () => {
     sizes.forEach((size) => {
       const { plate, modules, isFunction } = codeOf('a'.repeat(capacities[size - 1]!));
@@ -346,6 +395,13 @@ describe('a decoder reads the code (R04, AC-04)', () => {
   it('has a plate to cover in every size up to 6 among the references', () => {
     const covered = references.filter(({ address }) => codeOf(address).plate > 0);
     expect(covered.map(({ size }) => size)).toEqual([1, 2, 4, 6, 6]);
+  });
+});
+
+describe('every size is read by a decoder (AC-01, AC-04)', () => {
+  it.each(sizes)('reads size %i at its capacity, the plate inverted', (size) => {
+    const address = 'a'.repeat(capacities[size - 1]!);
+    expect(decode(codeOf(address), covers.inverted)?.data).toBe(address);
   });
 });
 
