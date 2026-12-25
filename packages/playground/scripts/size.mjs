@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
@@ -13,14 +13,8 @@ const budgets = {
 };
 
 const workspace = fileURLToPath(new URL('..', import.meta.url));
-// the newest of the two builds: `.test-dist` of the browser tests may be older than `dist`, or the other way
-const folder = ['dist', '.test-dist']
-  .filter((name) => existsSync(join(workspace, name, 'index.html')))
-  .sort(
-    (a, b) =>
-      statSync(join(workspace, b, 'index.html')).mtimeMs -
-      statSync(join(workspace, a, 'index.html')).mtimeMs,
-  )[0];
+// only `dist`: a build of the browser tests is removed at the end of its run (D249)
+const folder = existsSync(join(workspace, 'dist', 'index.html')) ? 'dist' : undefined;
 if (!folder && process.argv.includes('--if-built')) {
   console.log('size: no build of the playground here, the budgets are not checked');
   process.exit(0);

@@ -11,11 +11,11 @@ import { expect, inject } from 'vitest';
 import { draftKey } from '@play/draft';
 import type { Engine } from '@tests/knownFailures';
 
-/** The origin the tests build the playground for and serve it from (PG4). */
-export const playOrigin = 'http://localhost:4317';
+/** The origin the tests build the playground for and serve it from (PG4), on a free port of this run. */
+export const playOrigin = inject('playOrigin');
 
 /** Another origin, for the pages that try to use the playground. */
-export const otherOrigin = 'http://127.0.0.1:4318';
+export const otherOrigin = inject('otherOrigin');
 
 /**
  * How each engine is started. Chromium is the full browser and not the headless shell, which an endless loop in the
