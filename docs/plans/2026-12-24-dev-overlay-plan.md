@@ -1,6 +1,7 @@
 # Plan: ECMact dev tools, layer 1: the dev overlay
 
 - Version: 1.1 (24 December 2026)
+- Changed on 25 December 2026: the lowest Vite is 8.3.7 (D244), the limit of the classic script is 5 kB gzip (D245); the specification is 1.2.1
 - State: approved by the owner on 24 December 2026 (D234), with the recommendation of Q-A, Q-B and Q-C
 - Phase: F2. Written on Fable 5.2 (`claude-fable-5-2`). The spike of section 3 ran on Opus 5.6. No code is written in this phase
 - Specification: [2026-12-23-dev-overlay-spec.md](2026-12-23-dev-overlay-spec.md), version 1.2, approved by the owner on 24 December 2026 (D233)
