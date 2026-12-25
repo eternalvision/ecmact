@@ -1231,3 +1231,14 @@ Taken by the session; the owner may reverse each.
 - **The plate is a centred square of whole modules with an odd side** (3, 5, 5, 7, 7, 9 for sizes 1 to 6, none above). `qrCode` names it as `plate`; US3.2 draws inside it and shrinks or drops it for the 16 pixels of the mark.
 - **The encoder names the mask `maskPattern`**, because the guard of the stylesheets reads `mask:` as CSS.
 - **The automatic mask may differ from the one of `qrcodegen`**, which scores the finder-like rule in another way. Both codes are valid.
+
+## D251 (2026-12-25) US3.2: the card of `qr-share` (#260)
+
+- **The ground of the code (owner):** the board gives the code 10 px of white, under the four modules of R02 and AC-01. Asked, the owner answered "Рамка как на доске": the frame is the one of the board, the ground of four modules lies inside it, so the modules, the plate and the mark are smaller than on the board.
+
+Taken by the session; the owner may reverse each.
+
+- **The longest address drawn as a code is 119 bytes**, the capacity of size 10: its module of 3.02 px decoded in `scan.mjs` (`measure/us3.2-record.md`).
+- **The line shows the address without its scheme** (or `label`), as the board does.
+- **Two words beyond the specification:** `top-label` and `address-name`.
+- **The white outline of the plate lies inside the square of the encoder**, so the plate hides no module more than PL10 counted.
