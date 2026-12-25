@@ -1,4 +1,4 @@
-import { computed, defineWidget, tags } from 'ecmact';
+import { computed, defineWidget, effect, signal, tags } from 'ecmact';
 import { brand } from '@site/lib/brand';
 import {
   brutalCss,
@@ -171,10 +171,11 @@ const css = `
   .slot { display: contents; }
   .card .label { flex: none; padding: 14px 22px; border-bottom: 3px solid ${ink}; background: ${accent}; color: ${onAccent}; font-size: 16px; line-height: 1; letter-spacing: normal; }
   .code { position: relative; flex: none; align-self: center; box-sizing: border-box; width: ${codeSide + 6}px; height: ${codeHeight}px; border: 3px solid ${ink}; background: ${paper}; box-shadow: 6px 6px 0 ${ink}; }
+  @media (forced-colors: active) { .code:not(.long) { forced-color-adjust: none; } }
   .modules { display: block; width: 100%; height: 100%; fill: ${ink}; }
-  .plate { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); box-sizing: border-box; display: grid; place-items: center; border: ${outline}px solid ${paper}; background: ${ink}; }
-  .mark { display: grid; place-items: center; overflow: hidden; }
-  .mark ::slotted(*) { max-width: 100%; max-height: 100%; }
+  .plate { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); box-sizing: border-box; display: grid; place-items: center; border: ${outline}px solid ${paper}; background: ${ink}; background-clip: padding-box; fill: ${accent}; color: ${accent}; }
+  .mark { display: grid; grid-template: 100% / 100%; place-items: center; overflow: hidden; }
+  .mark ::slotted(*) { max-width: 100%; max-height: 100%; object-fit: contain; }
   .mark .fill { fill: ${accent}; }
   .mark .ring { fill: none; stroke: ${accent}; }
   .long { display: grid; place-items: center; padding: 16px; overflow: hidden; overflow-wrap: anywhere; text-align: center; font: 700 14px/1.4 var(--w-font, ${brutalFace}); }
@@ -186,7 +187,7 @@ const css = `
   .card .c-btn { flex: none; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 44px; min-height: 44px; padding: 0 14px; border: 0; border-left: 3px solid ${ink}; border-radius: var(--w-control-radius, 0); background: ${ink}; color: ${paper}; font: 400 13px/1 var(--w-font, ${checkFace}); }
   .card .c-btn:focus-visible { outline: 3px solid var(--w-focus, ${accent}); outline-offset: -6px; }
   .card .c-line:focus-visible { outline: 3px solid var(--w-focus, ${ink}); outline-offset: -5px; }
-  .c-hint { position: absolute; bottom: calc(100% + 8px); left: 0; width: 100%; margin: 0; text-align: center; font-size: 12px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; background: ${paper}; }
+  .c-hint { position: absolute; bottom: calc(100% + 4px); left: 0; width: 100%; margin: 0; text-align: center; font-size: 11px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; background: ${paper}; }
   .c-hint:not([data-state='hand']) { width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 `;
 
@@ -195,7 +196,9 @@ const css = `
  * plate in the middle, and the address with a button that copies it, as the board card draws it. The plate is drawn only
  * where the correction of the code can do without what it hides and the mark keeps 16 pixels (R03, R07). An address
  * longer than `longestAddress` bytes of UTF-8 gets no code; the card keeps the address and the button. When the
- * clipboard refuses or is missing, the address is selected and one line says to copy it by hand.
+ * clipboard refuses or is missing, the address is selected and one line says to copy it by hand. Without `href`, or
+ * with a relative one, the card follows `popstate`, `hashchange` and the Navigation API; where the browser has no
+ * Navigation API, a `pushState` of the page is not seen.
  * Attributes: `href` (empty or refused: the address of the page; a relative one is resolved), `label` (empty: the
  * address without its scheme), `mark` (`none` draws no plate) and the words of the table of defaults.
  * Slot: `mark`, a mark of the host page on the plate.
@@ -210,7 +213,26 @@ export const defineQrShare = () =>
     'qr-share',
     ({ props, emit }) => {
       useBrutal();
-      const address = computed(() => readAddress(props.href));
+      // the address of the page changes without a reload where the page routes itself.
+      const here = signal(location.href);
+      effect(() => {
+        /** Reads the address of the page again. */
+        const read = () => {
+          here.value = location.href;
+        };
+        const sources: [EventTarget | undefined, string][] = [
+          [window, 'popstate'],
+          [window, 'hashchange'],
+          [(window as { navigation?: EventTarget }).navigation, 'currententrychange'],
+        ];
+        sources.forEach(([target, type]) => target?.addEventListener(type, read));
+        return () => sources.forEach(([target, type]) => target?.removeEventListener(type, read));
+      });
+      const address = computed(() => {
+        // read for its changes: an empty or relative `href` follows the page.
+        void here.value;
+        return readAddress(props.href);
+      });
       // an address that passes the limit always has a code: the limit is at most the capacity of size 10.
       const code = computed(() =>
         new TextEncoder().encode(address.value).length > longestAddress
@@ -258,10 +280,18 @@ export const defineQrShare = () =>
       const [line, press, hint] = [...action.children] as [HTMLInputElement, Element, Element];
       // the line holds the whole address for a copy by hand; it is reached by the refusal, not by Tab.
       line.tabIndex = -1;
+      // an address reads from the left on a page written from the right too.
+      line.dir = 'ltr';
       /** The text of the address line: the label, or the address without its scheme. */
       const shown = computed(
         () => props.label || address.value.replace(/^[a-z][a-z0-9+.-]*:\/\//i, ''),
       );
+      /**
+       * Says in which direction the line reads: an address from the left, a label as its own text does.
+       *
+       * @returns The direction.
+       */
+      const direction = () => (props.label ? 'auto' : 'ltr');
       const face = card(
         () => props.topLabel,
         [
@@ -271,7 +301,7 @@ export const defineQrShare = () =>
             div(
               { class: 'addr' },
               // the text may be shortened, so its title holds it whole (L06).
-              span({ class: 'url', title: shown }, shown),
+              span({ class: 'url', title: shown, dir: direction }, shown),
               line,
             ),
             press,

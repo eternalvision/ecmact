@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { brand } from '@site/lib/brand';
 import { qrCode, type QrCode } from '@site/widgets/qrCode';
@@ -5,6 +7,12 @@ import { defineQrShare, longestAddress, readAddress } from '@site/widgets/qrShar
 import { mountWidget } from '@tests/widgets/helpers';
 
 defineQrShare();
+
+// the encoder as it is, with a way to hand the card a code that no address gives.
+vi.mock('@site/widgets/qrCode', async (original) => {
+  const actual = await original<typeof import('@site/widgets/qrCode')>();
+  return { ...actual, qrCode: vi.fn(actual.qrCode) };
+});
 
 /** Replaces `fetch` with a function that fails the test (B01): the widget contacts nothing. */
 const noFetch = vi.fn(() => {
@@ -231,7 +239,7 @@ describe('<qr-share>', () => {
     expect(shown(other.root)).toBe('ecmact.dev/b');
   });
 
-  it('follows `href` and `label`, and keeps the whole address in the title', async () => {
+  it('follows `href` and `label`, and keeps the shown text whole in its title, the address in the line', async () => {
     const { element, root } = await mount();
     element.setAttribute('href', 'https://ecmact.dev/x');
     element.setAttribute('label', 'My page');
@@ -363,6 +371,86 @@ describe('<qr-share>', () => {
     },
   );
 
+  it('draws no plate where the mark would be under 16 pixels (AC-05)', async () => {
+    // only size 1 is that small, and no address of the widget has it: the encoder is made to give such a code.
+    const tiny = { ...(qrCode(board) as QrCode), modules: Array(21).fill(Array(21).fill(false)) };
+    vi.mocked(qrCode).mockReturnValueOnce({ ...tiny, plate: 3 });
+    const { root } = await mount();
+    expect(root.querySelector('.modules')).not.toBeNull();
+    expect(root.querySelector('.plate')).toBeNull();
+  });
+
+  it('takes the outline of the plate from the black that the mark stands on (AC-02)', async () => {
+    const side = async (bytes: number) => {
+      const { root } = await mount({ href: addressOf(bytes) });
+      return Number(root.querySelector('.mark svg')!.getAttribute('width'));
+    };
+    // size 6: nine modules of 49 in 196 pixels, less 3 pixels of outline on each side, 76 % of it.
+    expect(await side(58)).toBeCloseTo((36 - 6) * 0.76);
+  });
+
+  it('changes the line of an address that is too long with `long-text`', async () => {
+    const { text } = await mount({ href: addressOf(longestAddress + 1), 'long-text': 'NO CODE' });
+    expect(text()).toContain('NO CODE');
+  });
+
+  it('colours a mark of the host page, fits it and keeps the code in forced colours (AC-06)', () => {
+    const source = readFileSync(
+      resolve(import.meta.dirname, '../../src/widgets/qrShare.ts'),
+      'utf8',
+    );
+    expect(source).toMatch(/\.plate \{.*fill: \$\{accent\}; color: \$\{accent\}; \}/);
+    expect(source).toMatch(/\.mark \{[^}]*grid-template: 100% \/ 100%;/);
+    expect(source).toContain('.code:not(.long) { forced-color-adjust: none; }');
+    expect(source).toContain('outline: 3px solid var(--w-focus');
+    ['paper', 'ink', 'accent', 'onAccent'].forEach((name) =>
+      expect(source, name).toContain(`\${${name}}`),
+    );
+  });
+
+  it('keeps an address left to right and a label in the direction of its text', async () => {
+    const { element, root } = await mount();
+    expect(root.querySelector('.url')!.getAttribute('dir')).toBe('ltr');
+    expect(root.querySelector('input')!.dir).toBe('ltr');
+    element.setAttribute('label', 'My page');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(root.querySelector('.url')!.getAttribute('dir')).toBe('auto');
+  });
+
+  it('follows the address of the page while it is shown, and stops when it leaves', async () => {
+    const before = location.href;
+    const navigation = new EventTarget();
+    vi.stubGlobal('navigation', navigation);
+    const added = [window, navigation].map((target) => vi.spyOn(target, 'addEventListener'));
+    const { element, root } = await mount({});
+    const value = () => root.querySelector('input')!.value;
+    for (const [target, type] of [
+      [window, 'popstate'],
+      [window, 'hashchange'],
+      [navigation, 'currententrychange'],
+    ] as const) {
+      history.pushState(null, '', `/${type}`);
+      target.dispatchEvent(new Event(type));
+      await vi.advanceTimersByTimeAsync(0);
+      expect(value(), type).toBe(location.href);
+      expect(drawn(root), type).toEqual(expected(location.href));
+    }
+    const removed = [window, navigation].map((target) => vi.spyOn(target, 'removeEventListener'));
+    element.remove();
+    await vi.advanceTimersByTimeAsync(0);
+    // the same functions leave as were added, or they would stay on the page.
+    const own = (calls: unknown[][]) =>
+      calls.filter(([type]) =>
+        ['popstate', 'hashchange', 'currententrychange'].includes(type as string),
+      );
+    const left = removed.flatMap((spy) => own(spy.mock.calls));
+    expect(left).toHaveLength(3);
+    expect(left).toEqual(added.flatMap((spy) => own(spy.mock.calls)));
+    added.forEach((spy) => spy.mockRestore());
+    removed.forEach((spy) => spy.mockRestore());
+    history.replaceState(null, '', before);
+  });
+
   it('draws no plate for `mark="none"`, and draws it again without it', async () => {
     const { element, root } = await mount({ href: board, mark: 'none' });
     expect(root.querySelector('.plate')).toBeNull();
@@ -381,7 +469,7 @@ describe('<qr-share>', () => {
     expect(assigned.map((node) => node.textContent)).toEqual(['Z']);
   });
 
-  it('draws the code without a plate where the mark would be under 16 pixels (AC-05)', async () => {
+  it('draws a plate where the code allows one and none in the sizes above 6 (AC-05)', async () => {
     const { root } = await mount({ href: 'https://a' });
     expect((qrCode('https://a/') as QrCode).size).toBe(2);
     expect(root.querySelector('.modules')).not.toBeNull();
@@ -426,6 +514,10 @@ describe('<qr-share>', () => {
       .join('');
     ['bg', 'fg', 'accent', 'on-accent', 'font', 'radius', 'shadow'].forEach((name) =>
       expect(css, name).toContain(`var(--w-${name}`),
+    );
+    // the rules of the widget itself are in the sheet, beside those of the shared card.
+    ['.plate', '.c-btn:focus-visible', '.c-line:focus-visible'].forEach((selector) =>
+      expect(css, selector).toContain(selector),
     );
   });
 });
