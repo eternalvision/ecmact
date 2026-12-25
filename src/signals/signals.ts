@@ -262,6 +262,12 @@ class ComputedImpl<T> implements ReadonlySignal<T>, Source, Listener {
     this.#fn = fn;
     this.#equals = equals;
     if (dev) {
+      /**
+       * Reads the state of a computed value.
+       *
+       * @param source - Any source.
+       * @returns The state, or nothing for a source that is not a computed value.
+       */
       computedState ??= (source) =>
         // not `instanceof`: a class that names itself is printed with that name in the production files
         #dirty in source
