@@ -738,7 +738,7 @@ describe('the shortcut', () => {
   it('uses Command on Apple systems and Control elsewhere, in the hint and in the key', () => {
     agent('Mozilla/5.0 (Macintosh; Intel Mac OS X)');
     expect(isApple()).toBe(true);
-    expect(hotkeyLabel('k')).toBe('⌘ K');
+    expect(hotkeyLabel('k')).toBe('⌘K');
     const focus = vi.fn();
     const stop = bindHotkey('k', focus);
     expect(press({ key: 'k', ctrlKey: true }).defaultPrevented).toBe(false);

@@ -17,6 +17,10 @@ import {
  *
  *   node docs/sessions/19122026-WidgetSet/build/compareBoard.mjs [card ...]
  *
+ * A card with a `size` is a scene of the board and not a card of 260 by 360: the two halves are drawn at that size
+ * (`ask-dock`, whose board is the stage of section 05, 920 by 460). `ENGINES=chromium,firefox,webkit` compares in
+ * more than Chromium.
+ *
  * With no card the cards of the table below are captured. The picture of each goes to
  * `captures/<story>/board-vs-widget-<card>.png` (for `otp-input`, `board-vs-widget.png`).
  *
@@ -208,6 +212,145 @@ const qrBoard = (blank) => {
     : card;
 };
 
+/** The rules of the board that its liquid stage draws with, with the orbs at rest. */
+const sceneCss = [
+  rule('.stage{'),
+  rule('.orb{'),
+  rule('.glass{'),
+  rule('.gbtn{'),
+  rule('.gbtn:hover'),
+  rule('.gbtn:focus-visible'),
+  rule('.ask{'),
+  rule('.ask::placeholder'),
+  rule('.chips{'),
+  rule('.chips::-webkit'),
+  '.orb{animation:none}',
+].join('\n');
+
+/** The index of the board's script (`docsIndex`) and its three scopes. */
+const dockIndex = [
+  ['Signals', 'signal()'],
+  ['Computed values', 'computed()'],
+  ['Effects', 'effect()'],
+  ['Define a widget', 'defineWidget()'],
+  ['Theme a widget', '--w-*'],
+  ['Routing', 'router'],
+  ['Embed on any page', '<script>'],
+];
+const dockScopes = ['Docs', 'Widgets', 'Examples'];
+const dockChips = [
+  ['◎', 'Explain signals', 'signal'],
+  ['▦', 'Build a widget', 'widget'],
+  ['◐', 'Theme with --w-*', 'theme'],
+];
+const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+/** The lines of the liquid stage of section 05 of the board. */
+const dockStage = () => {
+  const from = lines.findIndex((l) => l.includes('05 · liquid'));
+  const start = lines.findIndex((l, at) => at > from && l.startsWith('<div class="stage">'));
+  const end = lines.findIndex((l, at) => at > start && l.startsWith('<div class="pair">'));
+  return lines.slice(start, end).join('\n');
+};
+
+/** The dock of the board in one state: the query of its field and whether the scope list is open. */
+const dockBoard = ({ query = '', open = false } = {}) => {
+  const q = query.toLowerCase();
+  const found = q
+    ? dockIndex.filter(([t, k]) => `${t} ${k}`.toLowerCase().includes(q)).slice(0, 3)
+    : [];
+  const results = found
+    .map(
+      ([t, k]) =>
+        `<button role="option" class="gbtn" style="justify-content:space-between;border:0;background:transparent;color:#F2FBFF;border-radius:18px"><span>${escape(t)}</span><span style="font:500 12px/1 'JetBrains Mono',monospace;color:#5FE3FF">${escape(k)}</span></button>`,
+    )
+    .join('');
+  const chips = dockChips
+    .map(
+      ([icon, t]) =>
+        `<button class="gbtn glass" style="min-height:56px;flex:none">${icon} ${escape(t)}</button>`,
+    )
+    .join('');
+  const options = dockScopes
+    .map(
+      (t, i) =>
+        `<button role="option" class="gbtn" style="border:0;justify-content:flex-start;color:#F2FBFF;border-radius:16px;background:${i === 0 ? '#5FE3FF33' : 'transparent'}">${t}</button>`,
+    )
+    .join('');
+  const hint = !q
+    ? 'Try "signal" or "theme"'
+    : found.length
+      ? `${found.length} in Docs · sample`
+      : 'Nothing yet, press Enter to ask';
+  let html = dockStage()
+    .replace(/<sc-if value="\{\{dockHasResults\}\}">([\s\S]*?)<\/sc-if>/, (_, inside) =>
+      found.length ? inside.replace(/<sc-for[\s\S]*?<\/sc-for>/, results) : '',
+    )
+    .replace(/<sc-for list="\{\{dockChips\}\}"[\s\S]*?<\/sc-for>/, chips)
+    .replace(/<sc-if value="\{\{dockOpen\}\}">([\s\S]*?)<\/sc-if>/, (_, inside) =>
+      open ? inside.replace(/<sc-for[\s\S]*?<\/sc-for>/, options) : '',
+    )
+    .replace('{{dockQuery}}', escape(query))
+    .replace('{{dockHint}}', escape(hint))
+    .replace('{{dockScope}}', 'Docs')
+    .replace('{{dockOpenAria}}', String(open))
+    .replace('{{dockCaret}}', open ? '▲' : '▼');
+  return faced(html);
+};
+
+/** The ground of the board's stage with the widget in the place of the board's dock. */
+const dockMine = () => {
+  const stage = dockStage();
+  const ground = stage.slice(0, stage.indexOf('<sc-if value="{{dockHasResults}}">'));
+  const attributes = {
+    items: JSON.stringify(
+      dockIndex.map(([title, hint]) => ({ title, hint, href: '/a', scope: 'Docs' })),
+    ),
+    scopes: JSON.stringify(dockScopes),
+    suggestions: JSON.stringify(
+      dockChips.map(([icon, t, query]) => ({ label: `${icon} ${t}`, query })),
+    ),
+    hint: 'Try "signal" or "theme"',
+    'count-text': '{n} in {scope} · sample',
+    'clear-name': 'New question',
+    hotkey: 'k',
+    ask: '',
+    clear: '',
+  };
+  const written = Object.entries(attributes)
+    .map(([name, value]) => ` ${name}="${escape(value)}"`)
+    .join('');
+  return faced(
+    `${ground}<div style="position:absolute;left:40px;right:40px;top:40px;bottom:40px;display:flex;flex-direction:column"><ask-dock${written}></ask-dock></div></div>`,
+  );
+};
+
+/** Takes the focus rings off both halves, which the board has only on the one that has the focus. */
+const noRing = (tab) =>
+  tab.evaluate(() => {
+    const style = document.createElement('style');
+    style.textContent = ':focus-visible { outline: 0 !important; }';
+    document.querySelector('ask-dock').shadowRoot.append(style);
+  });
+
+/** The three states of the dock: at rest, with results, and with the scope list open. */
+const dockCard = (file, state, act) => ({
+  tag: 'ask-dock',
+  folder: 'us4.2',
+  file,
+  size: { width: 920, height: 460 },
+  markup: () => dockBoard(state),
+  mine: dockMine,
+  apple: true,
+  attributes: {},
+  act: async (tab) => {
+    await noRing(tab);
+    await act(tab);
+    await tab.mouse.move(0, 0);
+    await tab.waitForTimeout(400);
+  },
+});
+
 /** Takes the pointer and the focus off the card, so that nothing is drawn that the board does not draw. */
 const still = async (tab) => {
   await tab.mouse.move(0, 0);
@@ -250,6 +393,13 @@ const rest = async (tab) => {
 
 const story = 'The story that the read meter follows. ';
 const cards = {
+  'ask-dock': dockCard('board-vs-widget-ask-dock.png', {}, async () => {}),
+  'ask-dock-results': dockCard('board-vs-widget-ask-dock-results.png', { query: 's' }, (tab) =>
+    tab.locator('ask-dock input').fill('s'),
+  ),
+  'ask-dock-scopes': dockCard('board-vs-widget-ask-dock-scopes.png', { open: true }, (tab) =>
+    tab.locator('ask-dock .c-pick > button').click(),
+  ),
   'qr-share': {
     folder: 'us3.2',
     file: 'board-vs-widget-qr-share.png',
@@ -652,7 +802,7 @@ const cards = {
 };
 
 /** Draws one half of the pair alone, with its shadow, and reads the picture. */
-const half = async (tab, shown, hidden, x) => {
+const half = async (tab, shown, hidden, x, size) => {
   await tab.evaluate(
     ([on, off]) => {
       document.querySelector(on).style.visibility = 'visible';
@@ -662,16 +812,18 @@ const half = async (tab, shown, hidden, x) => {
   );
   const pair = await tab.locator('.pair').boundingBox();
   const picture = await tab.screenshot({
-    clip: { x: pair.x + x, y: pair.y, width: 300, height: 400 },
+    clip: { x: pair.x + x, y: pair.y, ...size },
     animations: 'allow',
   });
   return PNG.sync.read(picture);
 };
 
 /** Compares the two halves pixel by pixel and writes the picture of the differences. */
-const compare = async (tab, name, folder) => {
-  const board = await half(tab, '#board', '#mine', 0);
-  const mine = await half(tab, '#mine', '#board', 300);
+const compare = async (tab, name, folder, scene) => {
+  const size = scene ?? { width: 300, height: 400 };
+  const offset = scene ? scene.width + 40 : 300;
+  const board = await half(tab, '#board', '#mine', 0, size);
+  const mine = await half(tab, '#mine', '#board', offset, size);
   const out = new PNG({ width: board.width, height: board.height });
   let count = 0;
   let large = 0;
@@ -701,13 +853,16 @@ const chosen = Object.entries(cards).filter(
 );
 const built = await buildSession([...new Set(chosen.map(([name, card]) => card.tag ?? name))]);
 const pages = chosen.map(([name, card]) => {
-  const widget = sessionPage([{ tag: card.tag ?? name, attributes: card.attributes }], {
-    width: 260,
-  });
+  const widget = card.mine
+    ? sessionPage([], { width: card.size.width }).replace(
+        `<script src=`,
+        `${card.mine()}<script src=`,
+      )
+    : sessionPage([{ tag: card.tag ?? name, attributes: card.attributes }], { width: 260 });
   const html = widget
     .replace(
       '</style>',
-      `${css}.w{margin:0;transform:none!important}#board{line-height:normal}.cap{margin:0}.pair{display:flex;gap:40px;align-items:flex-start;padding:20px;background:#F1F0EC;position:sticky;top:0}</style>`,
+      `${css}${card.size ? faced(sceneCss) : ''}.stage{margin:0;width:920px}.w{margin:0;transform:none!important}#board{line-height:normal}.cap{margin:0}.pair{display:flex;gap:40px;align-items:flex-start;padding:20px;background:#F1F0EC;position:sticky;top:0}</style>`,
     )
     .replace(
       /<body>/,
@@ -723,11 +878,14 @@ const pages = chosen.map(([name, card]) => {
 const local = await serveBuilt(built, pages);
 try {
   await eachEngine(
-    async (_name, browser) => {
+    async (engine, browser) => {
       for (const [name, card] of chosen) {
         const context = await browser.newContext({
-          viewport: { width: 760, height: 460 },
+          viewport: card.size ? { width: 1960, height: 520 } : { width: 760, height: 460 },
           deviceScaleFactor: 2,
+          ...(card.apple
+            ? { userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36' }
+            : {}),
         });
         await installFixtures(context);
         if (card.time) await context.clock.setFixedTime(new Date(card.time));
@@ -738,14 +896,20 @@ try {
         await tab.waitForFunction((t) => document.querySelector(t)?.shadowRoot, card.tag ?? name);
         await card.act(tab);
         await mkdir(`${session}/captures/${card.folder}`, { recursive: true });
-        await tab
-          .locator('.pair')
-          .screenshot({ path: `${session}/captures/${card.folder}/${card.file}` });
-        if (process.env.PIXELS) await compare(tab, name, process.env.PIXELS);
+        await tab.locator('.pair').screenshot({
+          path: `${session}/captures/${card.folder}/${engine === 'chromium' ? card.file : card.file.replace('.png', `-${engine}.png`)}`,
+        });
+        if (process.env.PIXELS)
+          await compare(
+            tab,
+            `${name}${engine === 'chromium' ? '' : `-${engine}`}`,
+            process.env.PIXELS,
+            card.size,
+          );
         await context.close();
       }
     },
-    ['chromium'],
+    (process.env.ENGINES ?? 'chromium').split(','),
   );
 } finally {
   local.close();
