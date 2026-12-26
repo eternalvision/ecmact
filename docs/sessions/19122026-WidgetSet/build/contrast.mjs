@@ -28,6 +28,7 @@ import { collectText, hideText, showText } from './pageTools.mjs';
  * switch track, a filled button), which a story that draws such a control adds when it needs it.
  *
  *   node docs/sessions/19122026-WidgetSet/build/contrast.mjs [--target session|site|planted|controls|stage|set] [--engines chromium,firefox]
+ *   [--tags ask-dock] (with `set`: the dock alone, with its lists open)
  *
  * `controls` shows the page of the twelve control patterns (US1.2) at 360 and 240 pixels, `session` shows the widgets of today from their source with their fonts, `site` reads pages of the built site
  * (run `npm run build --workspace packages/site` first), `planted` reads `fixtures/planted.html`, which holds a pair
@@ -46,9 +47,13 @@ const sitePages = [
 
 /*
  * Widgets whose control border is drawn in the colour of the design board although it is under 3:1 (owner, "Совсем 1:1",
- * 2026-12-22, D217): the idle cell of `otp-input`, #9DFF6A at 33% on #0B0F0C, is 2.63:1. Only that pair is relaxed, to 2.6.
+ * 2026-12-22, D217): the idle cell of `otp-input`, #9DFF6A at 33% on #0B0F0C, is 2.63:1, relaxed to 2.6; the hairline of
+ * the glass buttons of `ask-dock`, #ffffff3d on the glass, is 1.0 to 1.03:1 (D223), relaxed to 1.
  */
-const boardPairs = new Set(['otp-input']);
+const boardPairs = new Map([
+  ['otp-input', 2.6],
+  ['ask-dock', 1],
+]);
 const limitOf = (item) => (item.size >= 24 || (item.size >= 18.66 && item.weight >= 700) ? 3 : 4.5);
 
 /** The 20th percentile of a list, so that one stray pixel of an edge does not decide a measure. */
@@ -134,7 +139,7 @@ const measure = async (page) => {
         element: name,
         text: item.text,
         ratio: Math.round(worst * 100) / 100,
-        limit: boardPairs.has(item.widget) ? 2.6 : 3,
+        limit: boardPairs.get(item.widget) ?? 3,
         opacity: Math.round(item.opacity * 100) / 100,
       });
     }
@@ -267,8 +272,100 @@ const stage = async () => {
   }
 };
 
+/**
+ * `--target set --tags ask-dock` (US4.2): the dock alone, in both tones, at 360 and 240 pixels, at rest, with its
+ * results open and with its scope list open. The placeholder and the typed query have no text node: `glass.mjs`
+ * measures them.
+ */
+const dockAlone = async () => {
+  const { sessionPage } = await import('./lib.mjs');
+  const cases = ['dark', 'light'].flatMap((tone) =>
+    [360, 240].flatMap((width) =>
+      ['rest', 'results', 'scopes'].map((state) => ({ tone, width, state })),
+    ),
+  );
+  const local = await serveSession(
+    ['ask-dock'],
+    cases.map(({ tone, width, state }) => ({
+      path: `/dock-${tone}-${width}-${state}.html`,
+      html: sessionPage(
+        [
+          {
+            tag: 'ask-dock',
+            attributes: {
+              ...setAttributes['ask-dock'],
+              // short chips: a chip that the row hides by scrolling has no ground to be measured against.
+              suggestions:
+                '[{"label":"Signals","query":"signal"},{"label":"Forms","query":"form"}]',
+              tone,
+            },
+          },
+        ],
+        {
+          width,
+        },
+      ).replace('</style>', 'body{padding-top:420px}</style>'),
+    })),
+  );
+  try {
+    const engines = await eachEngine(async (name, browser) => {
+      const context = await browser.newContext({
+        viewport: { width: 480, height: 900 },
+        reducedMotion: 'reduce',
+      });
+      await installFixtures(context);
+      const out = {};
+      for (const { tone, width, state } of cases) {
+        const page = await context.newPage();
+        await page.goto(`${local.origin}${base}/dock-${tone}-${width}-${state}.html`);
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForTimeout(600);
+        if (state === 'results') await page.locator('ask-dock .c-combo input').fill('p');
+        if (state === 'scopes') await page.locator('ask-dock .c-pick > button').click();
+        await page.mouse.move(0, 0);
+        await page.waitForTimeout(300);
+        // what the row of chips does not show whole, it does not show at all to this method.
+        await page.evaluate(() => {
+          const row = document.querySelector('ask-dock').shadowRoot.querySelector('.chips');
+          const view = row.getBoundingClientRect();
+          for (const chip of row.children)
+            if (chip.getBoundingClientRect().right > view.right + 1)
+              chip.style.visibility = 'hidden';
+        });
+        out[`${tone} ${width} ${state}`] = await measure(page);
+        await page.close();
+      }
+      await context.close();
+      return out;
+    }, only);
+    const record = {
+      ...(await stamp('contrast')),
+      target: 'set',
+      tags: ['ask-dock'],
+      limits: 'text 4.5:1 (3:1 large), control border 3:1',
+      engines,
+    };
+    console.log(await writeRecord('contrast-set-ask-dock', record));
+    for (const [name, byCase] of Object.entries(engines)) {
+      const failing = Object.entries(byCase).flatMap(([key, result]) =>
+        result.failing.map((f) => ({ key, ...f })),
+      );
+      const checked = Object.values(byCase).reduce((n, result) => n + result.checked, 0);
+      console.log(name, `${checked} measures, ${failing.length} under the limit`);
+      failing.slice(0, 20).forEach((f) => console.log(`  ${JSON.stringify(f)}`));
+      if (failing.length) process.exitCode = 1;
+    }
+  } finally {
+    local.close();
+  }
+};
+
 if (target === 'stage') {
   await stage();
+  process.exit();
+}
+if (target === 'set' && options.tags === 'ask-dock') {
+  await dockAlone();
   process.exit();
 }
 

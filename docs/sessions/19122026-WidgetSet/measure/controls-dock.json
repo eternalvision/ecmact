@@ -1,0 +1,452 @@
+{
+  "script": "controls",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "1288d161",
+  "at": "2026-12-26T22:44:43.593Z",
+  "status": "measured",
+  "story": "US4.2",
+  "engines": {
+    "chromium": {
+      "targets": {
+        "240 results": {
+          "small": [],
+          "overlaps": [
+            {
+              "pair": "Equality for derived val / Clear the search",
+              "board": true,
+              "height": 17
+            },
+            {
+              "pair": "Equality for derived val / Signals",
+              "board": true,
+              "height": 17
+            },
+            {
+              "pair": "Equality for derived val / Theming",
+              "board": true,
+              "height": 17
+            }
+          ]
+        },
+        "240 scopes": {
+          "small": [],
+          "overlaps": []
+        },
+        "260 results": {
+          "small": [],
+          "overlaps": [
+            {
+              "pair": "Equality for derived val / Clear the search",
+              "board": true,
+              "height": 9
+            },
+            {
+              "pair": "Equality for derived val / Signals",
+              "board": true,
+              "height": 9
+            },
+            {
+              "pair": "Equality for derived val / Theming",
+              "board": true,
+              "height": 9
+            }
+          ]
+        },
+        "260 scopes": {
+          "small": [],
+          "overlaps": []
+        },
+        "360 results": {
+          "small": [],
+          "overlaps": [
+            {
+              "pair": "Equality for derived val / Clear the search",
+              "board": true,
+              "height": 9
+            },
+            {
+              "pair": "Equality for derived val / Signals",
+              "board": true,
+              "height": 9
+            },
+            {
+              "pair": "Equality for derived val / Theming",
+              "board": true,
+              "height": 9
+            },
+            {
+              "pair": "Equality for derived val / Widgets",
+              "board": true,
+              "height": 9
+            }
+          ]
+        },
+        "360 scopes": {
+          "small": [],
+          "overlaps": []
+        }
+      },
+      "shortcut": {
+        "apple": {
+          "hint": "⌘K",
+          "wrong": "",
+          "first": "field",
+          "second": "",
+          "outside": "outside"
+        },
+        "other": {
+          "hint": "Ctrl K",
+          "wrong": "",
+          "first": "field",
+          "second": "",
+          "outside": "outside"
+        }
+      },
+      "tabOrder": [
+        "Clear the search",
+        "Signals",
+        "Theming",
+        "Widgets",
+        "Search the docs",
+        "Search in: Docs",
+        "",
+        "Clear the search"
+      ],
+      "properties": {
+        "--w-fg": {
+          "before": "rgb(242, 251, 255)",
+          "after": "rgb(255, 0, 0)"
+        },
+        "--w-accent": {
+          "before": "rgb(95, 227, 255) 3px 0px 0px 0px inset",
+          "after": "rgb(255, 0, 0) 3px 0px 0px 0px inset"
+        },
+        "--w-font": {
+          "before": "ecmact-w-inter-tight, \"Inter Tight\", sans-serif",
+          "after": "serif"
+        },
+        "--w-radius": {
+          "before": "32px",
+          "after": "3px"
+        },
+        "--w-focus": {
+          "before": "rgb(95, 227, 255)",
+          "after": "rgb(255, 0, 0)"
+        },
+        "--w-glass-tint": {
+          "before": "linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.063) 70%), linear-gradient(rgba(7, 16, 22, 0), rgba(7, 16, 22, 0))",
+          "after": "linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.063) 70%), linear-gradient(rgba(7, 16, 22, 0.81), rgba(7, 16, 22, 0.81))"
+        },
+        "--w-glass-blur": {
+          "before": "blur(22px) saturate(1.7)",
+          "after": "blur(4px) saturate(1.7)"
+        }
+      },
+      "trace": {
+        "entries": 2000,
+        "profile": "Pixel 5, CPU 4x",
+        "runs": [
+          {
+            "longTasks": [],
+            "keyToFrame": [22, 18, 14, 10, 7],
+            "results": 3,
+            "open": true,
+            "requestsWhileTyping": 0
+          },
+          {
+            "longTasks": [],
+            "keyToFrame": [22, 6, 2, 16, 13],
+            "results": 3,
+            "open": true,
+            "requestsWhileTyping": 0
+          },
+          {
+            "longTasks": [],
+            "keyToFrame": [22, 3, 15, 13, 10],
+            "results": 3,
+            "open": true,
+            "requestsWhileTyping": 0
+          }
+        ]
+      },
+      "problems": []
+    },
+    "firefox": {
+      "targets": {
+        "240 results": {
+          "small": [],
+          "overlaps": [
+            {
+              "pair": "Equality for derived val / Clear the search",
+              "board": true,
+              "height": 11
+            },
+            {
+              "pair": "Equality for derived val / Signals",
+              "board": true,
+              "height": 11
+            },
+            {
+              "pair": "Equality for derived val / Theming",
+              "board": true,
+              "height": 11
+            }
+          ]
+        },
+        "240 scopes": {
+          "small": [],
+          "overlaps": []
+        },
+        "260 results": {
+          "small": [],
+          "overlaps": [
+            {
+              "pair": "Equality for derived val / Clear the search",
+              "board": true,
+              "height": 9
+            },
+            {
+              "pair": "Equality for derived val / Signals",
+              "board": true,
+              "height": 9
+            },
+            {
+              "pair": "Equality for derived val / Theming",
+              "board": true,
+              "height": 9
+            }
+          ]
+        },
+        "260 scopes": {
+          "small": [],
+          "overlaps": []
+        },
+        "360 results": {
+          "small": [],
+          "overlaps": [
+            {
+              "pair": "Equality for derived val / Clear the search",
+              "board": true,
+              "height": 9
+            },
+            {
+              "pair": "Equality for derived val / Signals",
+              "board": true,
+              "height": 9
+            },
+            {
+              "pair": "Equality for derived val / Theming",
+              "board": true,
+              "height": 9
+            },
+            {
+              "pair": "Equality for derived val / Widgets",
+              "board": true,
+              "height": 9
+            }
+          ]
+        },
+        "360 scopes": {
+          "small": [],
+          "overlaps": []
+        }
+      },
+      "shortcut": {
+        "apple": {
+          "hint": "⌘K",
+          "wrong": "",
+          "first": "field",
+          "second": "",
+          "outside": "outside"
+        },
+        "other": {
+          "hint": "Ctrl K",
+          "wrong": "",
+          "first": "field",
+          "second": "",
+          "outside": "outside"
+        }
+      },
+      "tabOrder": [
+        "Clear the search",
+        "Signals",
+        "Theming",
+        "Widgets",
+        "Search the docs",
+        "Search in: Docs",
+        "",
+        "Search the docs"
+      ],
+      "properties": {
+        "--w-fg": {
+          "before": "rgb(242, 251, 255)",
+          "after": "rgb(255, 0, 0)"
+        },
+        "--w-accent": {
+          "before": "rgb(95, 227, 255) 3px 0px 0px 0px inset",
+          "after": "rgb(255, 0, 0) 3px 0px 0px 0px inset"
+        },
+        "--w-font": {
+          "before": "ecmact-w-inter-tight, Inter Tight, sans-serif",
+          "after": "serif"
+        },
+        "--w-radius": {
+          "before": "32px",
+          "after": "3px"
+        },
+        "--w-focus": {
+          "before": "rgb(95, 227, 255)",
+          "after": "rgb(255, 0, 0)"
+        },
+        "--w-glass-tint": {
+          "before": "linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.063) 70%), linear-gradient(rgba(7, 16, 22, 0), rgba(7, 16, 22, 0))",
+          "after": "linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.063) 70%), linear-gradient(rgba(7, 16, 22, 0.81), rgba(7, 16, 22, 0.81))"
+        },
+        "--w-glass-blur": {
+          "before": "blur(22px) saturate(1.7)",
+          "after": "blur(4px) saturate(1.7)"
+        }
+      },
+      "problems": []
+    },
+    "webkit": {
+      "targets": {
+        "240 results": {
+          "small": [],
+          "overlaps": [
+            {
+              "pair": "Equality for derived val / Clear the search",
+              "board": true,
+              "height": 11
+            },
+            {
+              "pair": "Equality for derived val / Signals",
+              "board": true,
+              "height": 11
+            },
+            {
+              "pair": "Equality for derived val / Theming",
+              "board": true,
+              "height": 11
+            }
+          ]
+        },
+        "240 scopes": {
+          "small": [],
+          "overlaps": []
+        },
+        "260 results": {
+          "small": [],
+          "overlaps": [
+            {
+              "pair": "Equality for derived val / Clear the search",
+              "board": true,
+              "height": 9
+            },
+            {
+              "pair": "Equality for derived val / Signals",
+              "board": true,
+              "height": 9
+            },
+            {
+              "pair": "Equality for derived val / Theming",
+              "board": true,
+              "height": 9
+            }
+          ]
+        },
+        "260 scopes": {
+          "small": [],
+          "overlaps": []
+        },
+        "360 results": {
+          "small": [],
+          "overlaps": [
+            {
+              "pair": "Equality for derived val / Clear the search",
+              "board": true,
+              "height": 9
+            },
+            {
+              "pair": "Equality for derived val / Signals",
+              "board": true,
+              "height": 9
+            },
+            {
+              "pair": "Equality for derived val / Theming",
+              "board": true,
+              "height": 9
+            },
+            {
+              "pair": "Equality for derived val / Widgets",
+              "board": true,
+              "height": 9
+            }
+          ]
+        },
+        "360 scopes": {
+          "small": [],
+          "overlaps": []
+        }
+      },
+      "shortcut": {
+        "apple": {
+          "hint": "⌘K",
+          "wrong": "",
+          "first": "field",
+          "second": "",
+          "outside": "outside"
+        },
+        "other": {
+          "hint": "Ctrl K",
+          "wrong": "",
+          "first": "field",
+          "second": "",
+          "outside": "outside"
+        }
+      },
+      "tabOrder": [
+        "Clear the search",
+        "Signals",
+        "Theming",
+        "Widgets",
+        "Search the docs",
+        "Search in: Docs",
+        "",
+        "Clear the search"
+      ],
+      "properties": {
+        "--w-fg": {
+          "before": "rgb(242, 251, 255)",
+          "after": "rgb(255, 0, 0)"
+        },
+        "--w-accent": {
+          "before": "rgb(95, 227, 255) 3px 0px 0px 0px inset",
+          "after": "rgb(255, 0, 0) 3px 0px 0px 0px inset"
+        },
+        "--w-font": {
+          "before": "ecmact-w-inter-tight, Inter Tight, sans-serif",
+          "after": "serif"
+        },
+        "--w-radius": {
+          "before": "32px",
+          "after": "3px"
+        },
+        "--w-focus": {
+          "before": "rgb(95, 227, 255)",
+          "after": "rgb(255, 0, 0)"
+        },
+        "--w-glass-tint": {
+          "before": "linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.063) 70%), linear-gradient(rgba(7, 16, 22, 0), rgba(7, 16, 22, 0))",
+          "after": "linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.063) 70%), linear-gradient(rgba(7, 16, 22, 0.81), rgba(7, 16, 22, 0.81))"
+        },
+        "--w-glass-blur": {
+          "before": "blur(22px) saturate(1.7)",
+          "after": "blur(4px) saturate(1.7)"
+        }
+      },
+      "problems": []
+    }
+  },
+  "problems": []
+}

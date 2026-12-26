@@ -23,6 +23,8 @@ import { engineNames } from './lists.mjs';
  *   node docs/sessions/19122026-WidgetSet/build/deck.mjs [--engines chromium,firefox,webkit] [--only layout,walk]
  *   [--no-captures]
  *
+ * `--only dock` (US4.2) checks `ask-dock` on its tile, writes `measure/stage-dock.json` and `captures/us4.2/tile-*`.
+ *
  * Run from the repository root, on Node 22. The record goes to `measure/stage.json`.
  */
 const options = args();
@@ -105,9 +107,348 @@ const surfaces = [
   ['audio-clip', '.wave'],
 ];
 
+/** The stage with `ask-dock` on a liquid tile among plain boxes (US4.2), built once. */
+let dockStage;
+const dockServer = () =>
+  (dockStage ??= (async () => {
+    const index = await readFile(`${session}/build/fixtures/ask-index.json`, 'utf8');
+    const { setAttributes } = await import('./lists.mjs');
+    const plain = {
+      items: index,
+      suggestions: JSON.stringify([
+        { label: 'Signals', query: 'signal' },
+        { label: 'Theming', query: 'theming' },
+      ]),
+      scopes: '["Docs","Widgets","Examples"]',
+      hint: 'Try "signal" or "theme"',
+      hotkey: 'k',
+    };
+    const source = `
+import '/src/styles/site.css';
+import '/src/styles/deck.css';
+import { Stage } from '/src/ui/stage.ts';
+import { defineAskDock } from '/src/widgets/askDock.ts';
+defineAskDock();
+const variants = ${JSON.stringify({ plain, long: setAttributes['ask-dock'], many: { ...plain, max: '12' } })};
+const attributes = variants[new URLSearchParams(location.search).get('variant') ?? 'plain'];
+const slots = Array.from({ length: 16 }, (_, index) => {
+  const tag = index === 8 ? 'ask-dock' : 'x-box-' + index;
+  const element = document.createElement(tag);
+  if (tag === 'ask-dock') Object.entries(attributes).forEach(([k, v]) => element.setAttribute(k, v));
+  return { tag, element, background: '#18140f', ...(tag === 'ask-dock' ? { tile: 'liquid' } : {}) };
+});
+document.getElementById('mount').append(Stage(slots, {
+  crumb: 'ecmact / widgets', headline: ['Widgets.', 'Pick one up.'], lead: 'Pick one up.', columnLead: 'Scroll.',
+  chip: 'list', listHref: '#list', listName: 'Widgets', toolbar: 'Stage', hold: 'Hold still', tidy: 'Tidy up',
+  replay: 'Replay', zoomOut: 'Zoom out', zoomIn: 'Zoom in', grip: (tag) => 'Move ' + tag,
+  moved: (tag, direction) => tag + ' moved ' + direction, edge: (tag) => tag + ' is at the edge',
+}));
+`;
+    const made = await buildEntry(source, 'deck');
+    return serveBuilt(made, [{ path: '/stage.html', html: deckPage() }]);
+  })());
+
+/** The boxes of the tile and of the parts of the dock, and what a press on each part of an open list would reach. */
+const readDock = (page) =>
+  page.evaluate(() => {
+    const host = document.querySelector('ask-dock');
+    const root = host.shadowRoot;
+    const slot = host.closest('.deck-slot');
+    const stage = document.querySelector('.deck-stage');
+    const box = (el) => {
+      const r = el.getBoundingClientRect();
+      return { l: r.left, t: r.top, r: r.right, b: r.bottom };
+    };
+    const tile = box(slot.querySelector('.deck-tile'));
+    const tag = box(slot.querySelector('.deck-tile-tag'));
+    const open = [...root.querySelectorAll('.c-list')].find((l) => !l.hidden);
+    const chips = root.querySelector('.chips').getBoundingClientRect();
+    /** The element that a pointer reaches, looked through the shadow root. */
+    const reach = (x, y) => {
+      const outer = document.elementFromPoint(x, y);
+      return outer === host ? root.elementFromPoint(x, y) : outer;
+    };
+    const options = open
+      ? [...open.querySelectorAll('[role=option]')].map((option) => {
+          const r = option.getBoundingClientRect();
+          const view = open.getBoundingClientRect();
+          // the part of the option that the list shows; under the chips (the board draws it so) only its upper part.
+          const top = Math.max(r.top, view.top);
+          let bottom = Math.min(r.bottom, view.bottom);
+          if (open.classList.contains('results')) bottom = Math.min(bottom, chips.top);
+          if (bottom - top < 4) return { hidden: true };
+          const points = [0.15, 0.5, 0.85].map((fx) => [r.left + r.width * fx, (top + bottom) / 2]);
+          const missed = points
+            .map(([x, y]) => [x, y, reach(x, y)])
+            .filter(([, , el]) => !el || (el !== option && !option.contains(el)))
+            .map(
+              ([x, y, el]) =>
+                `${Math.round(x)},${Math.round(y)} reaches ${el?.className || el?.localName}`,
+            );
+          return { hidden: false, missed, visible: Math.round(bottom - top) };
+        })
+      : [];
+    const parts = Object.fromEntries(
+      ['.chips', '.panel', '.c-combo input', '.row', '.c-pick > button'].map((q) => [
+        q,
+        box(root.querySelector(q)),
+      ]),
+    );
+    const input = root.querySelector('.c-combo input');
+    const ruler = document.createElement('canvas').getContext('2d');
+    ruler.font = getComputedStyle(input).font;
+    const grip = slot.querySelector('.deck-grip').getBoundingClientRect();
+    const at = document.elementFromPoint(grip.left + grip.width / 2, grip.top + grip.height / 2);
+    return {
+      tile,
+      tag,
+      parts,
+      list: open ? box(open) : null,
+      options,
+      stage: box(stage),
+      grip: at?.closest('.deck-grip') ? 'deck-grip' : String(at?.className || at?.localName),
+      placeholder: {
+        text: input.placeholder,
+        needs: Math.round(ruler.measureText(input.placeholder).width),
+        has: input.clientWidth,
+      },
+    };
+  });
+
+/** The problems of a reading: a part that leaves the tile, or a result or a scope that another slot covers. */
+const judgeDock = (read, label) => {
+  const problems = [];
+  const { tile, tag } = read;
+  for (const [name, part] of Object.entries(read.parts))
+    if (part.l < tile.l - 1 || part.r > tile.r + 1 || part.b > tile.b + 1 || part.t < tag.b - 1)
+      problems.push(`${label}: ${name} leaves the tile ${JSON.stringify({ part, tile })}`);
+  if (
+    read.list &&
+    (read.list.l < tile.l - 1 || read.list.r > tile.r + 1 || read.list.b > tile.b + 1)
+  )
+    problems.push(`${label}: the list leaves the sides of the tile ${JSON.stringify(read.list)}`);
+  if (read.list && read.list.t < read.stage.t - 1)
+    problems.push(`${label}: the list is over the top of the stage`);
+  read.options.forEach((option, at) => {
+    if (option.missed?.length) problems.push(`${label}: option ${at} ${option.missed.join('; ')}`);
+  });
+  return problems;
+};
+
 /* ---------------- the checks of one engine ---------------- */
 
 const checks = {
+  /**
+   * US4.2 AC-09: `ask-dock` on its tile of 260 by 360. Nothing of it leaves the tile; the results and the scope list
+   * lie inside the tile or over it and in front of the other slots, at the home place and at two edges of the field; a
+   * press on a chip, on the field or on a result never picks the tile up; a touch inside the results scrolls them and
+   * moves neither the tile nor the field (Chromium, which can send a real touch).
+   */
+  async dock(browser, engine) {
+    const out = { problems: [], readings: {} };
+    const expect = (ok, text) => ok || out.problems.push(text);
+    const server = await dockServer();
+    const folder = `${session}/captures/us4.2`;
+    await mkdir(folder, { recursive: true });
+    const show = async (variant, { motion = 'no-preference', touch = false } = {}) => {
+      const ctx = await browser.newContext({
+        viewport: { width: touch ? 1024 : 1440, height: 900 },
+        deviceScaleFactor: 2,
+        reducedMotion: motion,
+        hasTouch: touch,
+      });
+      const page = await ctx.newPage();
+      page.on('pageerror', (error) => out.problems.push(String(error)));
+      if (touch) await page.addInitScript(fine);
+      await page.goto(`${server.origin}${base}/stage.html?variant=${variant}`);
+      await page.evaluate(() => document.fonts.ready);
+      await settle(page);
+      // a press on a result would open its address: the page takes the pick over, which the widget allows.
+      await page.evaluate(() =>
+        document.querySelector('ask-dock').addEventListener('pick', (e) => e.preventDefault()),
+      );
+      await page.addStyleTag({
+        content: '.deck-hero,.deck-chip,.deck-tools,.deck-map{visibility:hidden}',
+      });
+      const slot = page.locator('.deck-slot:has(ask-dock)');
+      await slot.locator('.deck-grip').focus();
+      await page.waitForTimeout(700);
+      await page.evaluate(() => document.activeElement.blur());
+      await page.waitForTimeout(400);
+      return { ctx, page, slot };
+    };
+    const shot = async (page, name) => {
+      const tile = await page.locator('.deck-slot:has(ask-dock) .deck-tile').boundingBox();
+      await page.screenshot({
+        path: `${folder}/tile-${name}-${engine}.png`,
+        clip: {
+          x: Math.max(0, tile.x - 40),
+          y: Math.max(0, tile.y - 60),
+          width: tile.width + 80,
+          height: tile.height + 100,
+        },
+      });
+    };
+    const place = (page) =>
+      page.evaluate(() => {
+        const slot = document.querySelector('ask-dock').closest('.deck-slot');
+        const stage = document.querySelector('.deck-stage').style;
+        return {
+          held: slot.hasAttribute('data-held'),
+          place: `${slot.style.getPropertyValue('--x')} ${slot.style.getPropertyValue('--y')}`,
+          pan: `${stage.getPropertyValue('--pan-x')} ${stage.getPropertyValue('--pan-y')}`,
+        };
+      });
+    const open = async (page) => {
+      await page.locator('ask-dock .c-combo input').focus();
+      await page.locator('ask-dock .c-combo input').fill('s');
+      await page.waitForTimeout(500);
+    };
+    const openScopes = async (page) => {
+      await page.locator('ask-dock .c-pick > button').click();
+      await page.waitForTimeout(400);
+    };
+    const reading = async (page, label, name) => {
+      const read = await readDock(page);
+      out.readings[label] = read;
+      out.problems.push(...judgeDock(read, label));
+      if (name) await shot(page, name);
+      return read;
+    };
+
+    // the home place, and the first capture of the tile.
+    for (const variant of ['plain', 'long']) {
+      const { ctx, page } = await show(variant);
+      const rest = await reading(
+        page,
+        `${variant} home at rest`,
+        variant === 'plain' ? 'closed' : 'long',
+      );
+      expect(
+        /deck-grip/.test(rest.grip),
+        `${variant}: the grip is covered at rest by ${rest.grip}`,
+      );
+      await open(page);
+      const results = await reading(
+        page,
+        `${variant} home results`,
+        `${variant === 'plain' ? '' : 'long-'}results`,
+      );
+      expect(results.options.length > 0, `${variant}: no results`);
+      await page.keyboard.press('Escape');
+      await openScopes(page);
+      const scopes = await reading(
+        page,
+        `${variant} home scopes`,
+        `${variant === 'plain' ? '' : 'long-'}scopes`,
+      );
+      expect(scopes.options.length > 0, `${variant}: no scopes`);
+      await ctx.close();
+    }
+
+    // two edges of the field, by the arrow keys of the grip.
+    for (const [edge, keys] of [
+      ['top left', ['ArrowLeft', 'ArrowUp']],
+      ['bottom right', ['ArrowRight', 'ArrowDown']],
+    ]) {
+      const { ctx, page, slot } = await show('plain', { motion: 'reduce' });
+      await slot.locator('.deck-grip').focus();
+      for (const key of keys) for (let i = 0; i < 80; i++) await page.keyboard.press(key);
+      await page.waitForTimeout(900);
+      const moved = await place(page);
+      await open(page);
+      await reading(page, `edge ${edge} results`, edge === 'top left' ? 'edge-results' : null);
+      await page.keyboard.press('Escape');
+      await openScopes(page);
+      await reading(page, `edge ${edge} scopes`, edge === 'top left' ? 'edge-scopes' : null);
+      out.readings[`edge ${edge}`] = moved;
+      await ctx.close();
+    }
+
+    // a press on a chip, on the field, on the picker and on a result never picks the tile up, bobbing and held.
+    for (const motion of ['no-preference', 'reduce']) {
+      const { ctx, page } = await show('plain', { motion });
+      const press = async (selector, label) => {
+        const target = page.locator(`ask-dock ${selector}`).first();
+        const box = await target.boundingBox();
+        if (!box) return expect(false, `${motion} ${label}: not on the page`);
+        const from = { x: box.x + box.width / 2, y: box.y + Math.min(box.height / 2, 12) };
+        await page.mouse.move(from.x, from.y);
+        await page.waitForTimeout(500);
+        const before = await place(page);
+        await page.mouse.down();
+        const pressed = await place(page);
+        await page.mouse.move(from.x + 50, from.y + 30, { steps: 6 });
+        const dragged = await place(page);
+        await page.mouse.up();
+        await page.waitForTimeout(300);
+        const after = await place(page);
+        const what = `${motion} ${label}`;
+        expect(!pressed.held && !dragged.held, `${what}: the tile is picked up`);
+        expect(
+          dragged.place === before.place && after.place === before.place,
+          `${what}: the tile moved`,
+        );
+        expect(dragged.pan === before.pan && after.pan === before.pan, `${what}: the field panned`);
+      };
+      await press('.chips .clear', 'clear button');
+      await press('.chips button:nth-child(2)', 'chip');
+      await press('.c-combo input', 'field');
+      await open(page);
+      await press('.results [role=option]', 'result');
+      await open(page);
+      await press('.results', 'result list');
+      await page.keyboard.press('Escape');
+      await press('.c-pick > button', 'picker');
+      // a press released on the button is a click and opens the list: close it before the next one.
+      await page.keyboard.press('Escape');
+      await openScopes(page);
+      await press('.c-pick [role=option]', 'scope');
+      await ctx.close();
+    }
+
+    // a touch inside the list of results scrolls the list only.
+    if (engine === 'chromium') {
+      const { ctx, page } = await show('many', { touch: true });
+      await page.locator('ask-dock .c-combo input').focus();
+      await page.locator('ask-dock .c-combo input').fill('e');
+      await page.waitForTimeout(600);
+      const list = page.locator('ask-dock .results');
+      const box = await list.boundingBox();
+      const state = async () => ({
+        ...(await place(page)),
+        scroll: await list.evaluate((el) => el.scrollTop),
+        page: await page.evaluate(() => window.scrollY),
+        rows: await list.locator('[role=option]').count(),
+      });
+      const before = await state();
+      const cdp = await ctx.newCDPSession(page);
+      const send = (type, points) =>
+        cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points });
+      const from = { x: box.x + box.width / 2, y: box.y + box.height * 0.45 };
+      await send('touchStart', [from]);
+      for (let i = 1; i <= 8; i++) {
+        await send('touchMove', [{ x: from.x, y: from.y - 10 * i }]);
+        await page.waitForTimeout(16);
+      }
+      await send('touchEnd', []);
+      await page.waitForTimeout(600);
+      const after = await state();
+      out.touch = { before, after };
+      expect(before.rows > 3, 'touch: too few results to scroll');
+      expect(
+        after.scroll > before.scroll,
+        `touch: the list did not scroll ${JSON.stringify(out.touch)}`,
+      );
+      expect(
+        after.place === before.place && after.pan === before.pan && after.page === before.page,
+        `touch: the tile, the field or the page moved ${JSON.stringify(out.touch)}`,
+      );
+      await ctx.close();
+    }
+    return out;
+  },
+
   /** AC-01: the layout as the browser draws it, at rest and risen, for 28 and for 17 with switches. */
   async layout(browser) {
     const out = { problems: [] };
@@ -1624,9 +1965,11 @@ try {
   };
   console.log(`deck: ${problems.length} problems`);
   problems.slice(0, 80).forEach((p) => console.log(`  ${p}`));
-  console.log(await writeRecord(wanted ? 'stage-partial' : 'stage', record));
+  const partial = wanted?.join() === 'dock' ? 'stage-dock' : 'stage-partial';
+  console.log(await writeRecord(wanted ? partial : 'stage', record));
   process.exitCode = problems.length ? 1 : 0;
 } finally {
   server.close();
   (await mediaStage)?.close();
+  (await dockStage)?.close();
 }

@@ -1,4 +1,13 @@
-import { computed, each, effect, signal, tags, type ReadonlySignal, type Signal } from 'ecmact';
+import {
+  computed,
+  each,
+  effect,
+  signal,
+  untracked,
+  tags,
+  type ReadonlySignal,
+  type Signal,
+} from 'ecmact';
 import { announcer, moveIndex, safeHref } from '@site/widgets/kit';
 
 const { a, button, div, i, input, label, li, output, p, span, ul } = tags;
@@ -694,9 +703,9 @@ export const textField = ({
 /** What the search field needs. */
 export interface SearchFieldOptions {
   /** The accessible name of the field. */
-  label: string;
+  label: string | ReadonlySignal<string>;
   /** The accessible name of the list of results. */
-  resultsName: string;
+  resultsName: string | ReadonlySignal<string>;
   /** The query. */
   value: Signal<string>;
   /** The words of the results, in order. */
@@ -709,6 +718,14 @@ export interface SearchFieldOptions {
   onchoose: (index: number) => void;
   /** Gets the field, so that a shortcut can move the focus into it. */
   ref?: (field: HTMLInputElement) => void;
+  /** Draws what stands inside a result, when its words are not all of it. */
+  render?: (at: number, text: string) => (Node | string)[];
+  /** Called for Enter in a field that holds a query and has no result. */
+  onempty?: (query: string) => void;
+  /** Classes that the list of results takes besides its own. */
+  listClass?: string;
+  /** Gets the list of results, so that a widget can draw it in another place of its own shadow tree. */
+  listRef?: (list: HTMLUListElement) => void;
 }
 
 /**
@@ -728,6 +745,10 @@ export const searchField = ({
   placeholder,
   onchoose,
   ref,
+  render,
+  onempty,
+  listClass,
+  listRef,
 }: SearchFieldOptions) => {
   const id = makeId('search');
   const open = signal(false);
@@ -772,6 +793,8 @@ export const searchField = ({
     } else if (event.key === 'Enter' && shown.value && active.value >= 0) {
       event.preventDefault();
       choose(active.value);
+    } else if (event.key === 'Enter' && count === 0 && value.value.trim() !== '') {
+      onempty?.(value.value);
     } else if (event.key === 'Escape') {
       if (shown.value) {
         open.value = false;
@@ -805,6 +828,12 @@ export const searchField = ({
       open.value = true;
     },
     /**
+     * Opens the list again over a query that has results, after a press elsewhere closed it.
+     */
+    onclick: () => {
+      if (results.value.length > 0) open.value = true;
+    },
+    /**
      * Closes the list when the focus leaves the field, so a list never stays over the page.
      */
     onblur: () => {
@@ -814,45 +843,49 @@ export const searchField = ({
     onkeydown: onKey,
   });
   ref?.(field);
-  return div(
-    { class: 'c-combo' },
-    field,
-    ul(
-      {
-        class: 'c-list',
-        role: 'listbox',
-        id: `${id}-list`,
-        'aria-label': resultsName,
-        hidden: computed(() => !shown.value),
+  const list: HTMLUListElement = ul(
+    {
+      class: listClass ? `c-list ${listClass}` : 'c-list',
+      role: 'listbox',
+      id: `${id}-list`,
+      // the list is a control of its own, so that a press on it never picks up what holds the widget.
+      tabindex: -1,
+      'aria-label': resultsName,
+      hidden: computed(() => !shown.value),
+      /**
+       * Keeps the focus in the field while the list or a result is pressed.
+       *
+       * @param event - The mouse event.
+       */
+      onmousedown: (event: MouseEvent) => {
+        event.preventDefault();
       },
-      computed(() =>
-        results.value.map((text, at) =>
-          li(
-            {
-              class: 'c-opt',
-              role: 'option',
-              id: `${id}-option-${at}`,
-              'aria-selected': computed(() => String(active.value === at)),
-              /**
-               * Keeps the focus in the field while a result is pressed.
-               *
-               * @param event - The mouse event.
-               */
-              onmousedown: (event: MouseEvent) => {
-                event.preventDefault();
-              },
-              /**
-               * Chooses this result.
-               */
-              onclick: () => {
-                choose(at);
-              },
+    },
+    computed(() =>
+      results.value.map((text, at) =>
+        li(
+          {
+            class: 'c-opt',
+            role: 'option',
+            id: `${id}-option-${at}`,
+            'aria-selected': computed(() => String(active.value === at)),
+            /**
+             * Chooses this result.
+             */
+            onclick: () => {
+              choose(at);
             },
-            text,
-          ),
+          },
+          ...(render ? render(at, text) : [text]),
         ),
       ),
     ),
+  );
+  listRef?.(list);
+  return div(
+    { class: 'c-combo' },
+    field,
+    list,
     liveText(computed(() => (open.value ? countText(results.value.length) : ''))),
   );
 };
@@ -868,19 +901,19 @@ export const isApple = () => /Mac|iPhone|iPad|iPod/.test(navigator.userAgent);
  * Writes the shortcut that applies, for the hint beside a field.
  *
  * @param key - The letter of the shortcut.
- * @returns For example `⌘ K` on Apple systems and `Ctrl K` elsewhere.
+ * @returns For example `⌘K` on Apple systems, as the board writes it, and `Ctrl K` elsewhere.
  */
-export const hotkeyLabel = (key: string) => `${isApple() ? '⌘' : 'Ctrl'} ${key.toUpperCase()}`;
+export const hotkeyLabel = (key: string) => `${isApple() ? '⌘' : 'Ctrl '}${key.toUpperCase()}`;
 
 /**
  * Moves the focus when the shortcut is pressed anywhere on the page: Command and the key on Apple systems, Control
  * and the key elsewhere (C11).
  *
  * @param key - The letter of the shortcut.
- * @param focus - What to do when it is pressed, normally focusing the field.
+ * @param focus - What to do when it is pressed, normally focusing the field; `false` leaves the key to the page.
  * @returns A function that takes the shortcut away again.
  */
-export const bindHotkey = (key: string, focus: () => void) => {
+export const bindHotkey = (key: string, focus: (event: KeyboardEvent) => unknown) => {
   /**
    * Reacts to a key of the page.
    *
@@ -895,8 +928,7 @@ export const bindHotkey = (key: string, focus: () => void) => {
       /^[a-z]$/.test(typed) ? typed !== key.toLowerCase() : event.code !== `Key${key.toUpperCase()}`
     )
       return;
-    event.preventDefault();
-    focus();
+    if (focus(event) !== false) event.preventDefault();
   };
   document.addEventListener('keydown', onKey);
   return () => {
@@ -907,32 +939,40 @@ export const bindHotkey = (key: string, focus: () => void) => {
 /** What the picker needs. */
 export interface PickerOptions {
   /** The accessible name of the picker and of its list. */
-  name: string;
-  /** The words of the options, in order. */
-  options: string[];
+  name: string | ReadonlySignal<string>;
+  /** The words of the options, in order. With none the picker is hidden. */
+  options: string[] | ReadonlySignal<string[]>;
   /** The index of the chosen option. */
   index: Signal<number>;
+  /** Classes that the button takes besides its own. */
+  triggerClass?: string;
+  /** Classes that the list takes besides its own. */
+  listClass?: string;
 }
 
 /**
  * Picker: a `button` with `aria-haspopup="listbox"` and `aria-expanded` that opens a `listbox` of options. Enter, Space
  * and Down open it, the arrows move, Enter chooses, Escape and a press outside close it, and the focus returns to the
- * button (C12).
+ * button (C12). It is built once, while the widget renders, so that what it takes from the page leaves with the
+ * widget; a name or options that change are passed as signals.
  *
  * @param options - The name, the options and the signal that holds the choice.
  * @returns The picker.
  */
-export const picker = ({ name, options, index }: PickerOptions) => {
+export const picker = ({ name, options, index, triggerClass, listClass }: PickerOptions) => {
   const id = makeId('pick');
+  const title = typeof name === 'string' ? signal(name) : name;
+  const words = Array.isArray(options) ? signal(options) : options;
   const open = signal(false);
   const active = signal(0);
   const trigger = button(
     {
       type: 'button',
+      class: triggerClass,
       'aria-haspopup': 'listbox',
       'aria-expanded': computed(() => String(open.value)),
       'aria-controls': `${id}-list`,
-      'aria-label': computed(() => `${name}: ${options[index.value]}`),
+      'aria-label': computed(() => `${title.value}: ${words.value[index.value] ?? ''}`),
       /**
        * Opens or closes the list.
        */
@@ -951,16 +991,16 @@ export const picker = ({ name, options, index }: PickerOptions) => {
         if (!open.value) show();
       },
     },
-    computed(() => options[index.value]),
+    computed(() => words.value[index.value] ?? ''),
   );
   const list = ul(
     {
-      class: 'c-list',
+      class: listClass ? `c-list ${listClass}` : 'c-list',
       role: 'listbox',
       id: `${id}-list`,
       tabindex: -1,
       hidden: computed(() => !open.value),
-      'aria-label': name,
+      'aria-label': title,
       'aria-activedescendant': computed(() => `${id}-option-${active.value}`),
       /**
        * Moves, chooses and closes by key.
@@ -973,7 +1013,7 @@ export const picker = ({ name, options, index }: PickerOptions) => {
           event.key === 'ArrowUp' ||
           event.key === 'Home' ||
           event.key === 'End'
-            ? moveIndex(event.key, active.value, options.length)
+            ? moveIndex(event.key, active.value, words.value.length)
             : undefined;
         if (next !== undefined) active.value = next;
         else if (event.key === 'Enter' || event.key === ' ') index.value = active.value;
@@ -986,22 +1026,24 @@ export const picker = ({ name, options, index }: PickerOptions) => {
         if (event.key === 'Enter' || event.key === ' ') close(true);
       },
     },
-    options.map((text, at) =>
-      li(
-        {
-          class: 'c-opt',
-          role: 'option',
-          id: `${id}-option-${at}`,
-          'aria-selected': computed(() => String(active.value === at)),
-          /**
-           * Chooses this option.
-           */
-          onclick: () => {
-            index.value = at;
-            close(true);
+    computed(() =>
+      words.value.map((text, at) =>
+        li(
+          {
+            class: 'c-opt',
+            role: 'option',
+            id: `${id}-option-${at}`,
+            'aria-selected': computed(() => String(active.value === at)),
+            /**
+             * Chooses this option.
+             */
+            onclick: () => {
+              index.value = at;
+              close(true);
+            },
           },
-        },
-        text,
+          text,
+        ),
       ),
     ),
   );
@@ -1032,7 +1074,21 @@ export const picker = ({ name, options, index }: PickerOptions) => {
     document.removeEventListener('pointerdown', onOutside);
     if (refocus) trigger.focus();
   };
-  const root: HTMLElement = div({ class: 'c-pick' }, trigger, list);
+  // the options can change while the list is open: the active place stays on one of them, and none closes it.
+  effect(() => {
+    const count = words.value.length;
+    untracked(() => {
+      if (count === 0) close(false);
+      else if (active.value >= count) active.value = count - 1;
+    });
+  });
+  // a widget that leaves with its list open takes the listener of the page with it.
+  effect(() => () => document.removeEventListener('pointerdown', onOutside));
+  const root: HTMLElement = div(
+    { class: 'c-pick', hidden: computed(() => words.value.length === 0) },
+    trigger,
+    list,
+  );
   return root;
 };
 

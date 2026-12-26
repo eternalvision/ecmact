@@ -165,6 +165,31 @@ export const setAttributes = {
     ),
     'storage-key': 'session',
   },
+  // an index of long titles and hints, eight chips with long labels and scopes with long names; `p` finds three (US4.2).
+  'ask-dock': {
+    items: JSON.stringify(
+      Array.from({ length: 6 }, (_, at) => ({
+        title: [
+          'Pneumonoultramicroscopicsilicovolcanoconiosis',
+          'Pointer events and a very long sentence that keeps going past the end of the line',
+          'Persistence and DevTools',
+        ][at % 3],
+        hint: at % 2 ? 'Pneumonoultramicroscopicsilicovolcanoconiosis' : 'Guide',
+        href: '/docs/signals',
+        scope: at < 3 ? 'Docs and the very long name of a scope' : 'Widgets',
+      })),
+    ),
+    suggestions: JSON.stringify(
+      Array.from({ length: 8 }, (_, at) => ({
+        label:
+          at === 0 ? 'Pneumonoultramicroscopicsilicovolcanoconiosis' : `A long suggestion ${at}`,
+        query: 'p',
+      })),
+    ),
+    hint: 'Try "Pneumonoultramicroscopicsilicovolcanoconiosis" or "pointer events"',
+    hotkey: 'k',
+    ask: '',
+  },
   // the longest round and the most rounds that can be asked for.
   'pomodoro-timer': { minutes: '999', rounds: '99' },
   // seven ingredients with long names and the largest amounts, for the most servings.

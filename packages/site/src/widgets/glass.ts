@@ -6,11 +6,26 @@ export const glassFonts = ['inter-tight', 'jetbrains-mono'];
 /** The accent of the family, which a page changes with `--w-accent`. */
 export const glassAccent = '#5FE3FF';
 
-/** The text face of the family, with the system stack that draws while the font loads or when the host forbids it. */
-export const glassFace = `'${fontFamily('inter-tight')}', 'Inter Tight', ui-sans-serif, system-ui, sans-serif`;
+/**
+ * The text face of the family. Its fallback is the page's own `Inter Tight` and then `sans-serif`, not a system stack,
+ * so that a symbol that the face does not hold is drawn as on the board.
+ */
+export const glassFace = `'${fontFamily('inter-tight')}', 'Inter Tight', sans-serif`;
 
 /** The face of the small labels, with its system stack. */
 export const glassMono = `'${fontFamily('jetbrains-mono')}', 'JetBrains Mono', ui-monospace, Menlo, monospace`;
+
+/** The colour of the dark glass with nothing behind it, which the registry names as the background of the family. */
+export const glassGround = '#071016';
+
+/**
+ * Writes a `#rrggbb` colour as the three channels of `rgb()`.
+ *
+ * @param hex - The colour.
+ * @returns The channels, separated by spaces.
+ */
+const channelsOf = (hex: string) =>
+  [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16)).join(' ');
 
 /** The colours of one tone of the glass. */
 export interface GlassTone {
@@ -31,7 +46,7 @@ export interface GlassTone {
 /** The two tones (E03): `dark` is light text on dark glass, as the board draws it; `light` is dark text on light glass. */
 export const glassTones: Record<'dark' | 'light', GlassTone> = {
   dark: {
-    base: '7 16 22',
+    base: channelsOf(glassGround),
     floor: 0.84,
     ink: '#F2FBFF',
     muted: '#D6EEF5B3',

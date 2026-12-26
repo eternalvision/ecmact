@@ -1,0 +1,182 @@
+[
+  {
+    "title": "Signals",
+    "hint": "Core",
+    "href": "/docs/signals",
+    "scope": "Docs"
+  },
+  {
+    "title": "Signals in markup",
+    "hint": "Signals",
+    "href": "/docs/signals#signals-in-markup",
+    "scope": "Docs"
+  },
+  {
+    "title": "Equality for derived values",
+    "hint": "Signals",
+    "href": "/docs/signals#equality-for-derived-values",
+    "scope": "Docs"
+  },
+  {
+    "title": "Getting started",
+    "hint": "Guide",
+    "href": "/docs/getting-started",
+    "scope": "Docs"
+  },
+  {
+    "title": "Elements and components",
+    "hint": "Core",
+    "href": "/docs/components",
+    "scope": "Docs"
+  },
+  {
+    "title": "Lifecycle and errors",
+    "hint": "Guide",
+    "href": "/docs/lifecycle",
+    "scope": "Docs"
+  },
+  {
+    "title": "Routing",
+    "hint": "Guide",
+    "href": "/docs/routing",
+    "scope": "Docs"
+  },
+  {
+    "title": "Data fetching",
+    "hint": "Guide",
+    "href": "/docs/data",
+    "scope": "Docs"
+  },
+  {
+    "title": "State management",
+    "hint": "Guide",
+    "href": "/docs/state",
+    "scope": "Docs"
+  },
+  {
+    "title": "Styling",
+    "hint": "Guide",
+    "href": "/docs/styling",
+    "scope": "Docs"
+  },
+  {
+    "title": "Custom properties cross the boundary",
+    "hint": "Theming",
+    "href": "/docs/styling#custom-properties-cross-the-boundary",
+    "scope": "Docs"
+  },
+  {
+    "title": "Forms",
+    "hint": "Guide",
+    "href": "/docs/forms",
+    "scope": "Docs"
+  },
+  {
+    "title": "TypeScript",
+    "hint": "Guide",
+    "href": "/docs/typescript",
+    "scope": "Docs"
+  },
+  {
+    "title": "Trusted Types and html",
+    "hint": "TypeScript",
+    "href": "/docs/typescript#trusted-types-and-html",
+    "scope": "Docs"
+  },
+  {
+    "title": "Embedding as a widget",
+    "hint": "Guide",
+    "href": "/docs/widgets",
+    "scope": "Docs"
+  },
+  {
+    "title": "Security model",
+    "hint": "Guide",
+    "href": "/docs/security",
+    "scope": "Docs"
+  },
+  {
+    "title": "API reference",
+    "hint": "Reference",
+    "href": "/docs/api",
+    "scope": "Docs"
+  },
+  {
+    "title": "ask-dock",
+    "hint": "liquid",
+    "href": "/widgets#ask-dock",
+    "scope": "Widgets"
+  },
+  {
+    "title": "copy-command",
+    "hint": "card",
+    "href": "/widgets#copy-command",
+    "scope": "Widgets"
+  },
+  {
+    "title": "poll-card",
+    "hint": "card",
+    "href": "/widgets#poll-card",
+    "scope": "Widgets"
+  },
+  {
+    "title": "price-toggle",
+    "hint": "card",
+    "href": "/widgets#price-toggle",
+    "scope": "Widgets"
+  },
+  {
+    "title": "contrast-check",
+    "hint": "theme",
+    "href": "/widgets#contrast-check",
+    "scope": "Widgets"
+  },
+  {
+    "title": "uptime-bar",
+    "hint": "status",
+    "href": "/widgets#uptime-bar",
+    "scope": "Widgets"
+  },
+  {
+    "title": "whats-new",
+    "hint": "updates",
+    "href": "/widgets#whats-new",
+    "scope": "Widgets"
+  },
+  {
+    "title": "Exposure",
+    "hint": "signals",
+    "href": "/examples#exposure",
+    "scope": "Examples"
+  },
+  {
+    "title": "Darkroom",
+    "hint": "timer",
+    "href": "/examples#darkroom",
+    "scope": "Examples"
+  },
+  {
+    "title": "Departures",
+    "hint": "data",
+    "href": "/examples#departures",
+    "scope": "Examples"
+  },
+  {
+    "title": "Field book",
+    "hint": "state",
+    "href": "/examples#fieldbook",
+    "scope": "Examples"
+  },
+  {
+    "title": "Switchboard",
+    "hint": "events",
+    "href": "/examples#switchboard",
+    "scope": "Examples"
+  },
+  {
+    "title": "Type case",
+    "hint": "themes",
+    "href": "/examples#typecase",
+    "scope": "Examples"
+  }
+]
