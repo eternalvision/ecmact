@@ -1255,3 +1255,16 @@ Taken by the session; the owner may reverse each.
 - **The floor is a literal in each rule**, not a property, so no value of a page goes under it. `--w-glass-tint` is a number from 0 to 1 that only adds; a broken value drops the gradient and keeps the floor.
 - **The blur of 12 px that the board gives a button on glass is left out**: an inner filter blurs the decoration of the card under it.
 - **Blur is judged from video frames**: a Playwright screenshot of Firefox and WebKit does not draw `backdrop-filter`, so their captures and contrast figures are of the tint alone.
+
+## D253 (2026-12-26) US4.2: the search dock `ask-dock` (#262)
+
+- **The blur on the rows and options (owner):** shown the card with and without it, the owner answered "Добавить blur": the results and the scope options of the dock blur what is behind them by 12 px, as the board does. It amends the line of D252 that leaves the blur out; inside this widget it is kept.
+- **The chips over the third result (owner):** shown that the chips row of the board lies over the lower half of the third result, the owner answered "Оставить 1:1".
+
+Taken by the session; the owner may reverse each.
+
+- **`glassFace` ends in `'Inter Tight', sans-serif`**, without the system stack that US4.1 gave it, so that the icons of the chips come from the same font as on the board.
+- **The hairline of the glass buttons** (1.0 to 1.03:1, the board's colour) is relaxed in `contrast.mjs` for `ask-dock` alone (D223).
+- **A new word, `count-all-text`** ("{n} found"), for an index with no scopes; spec 7.2 and 7.3 do not list it.
+- **At most 20 scopes and 20 results.** An entry whose scope is past the twentieth is found under no choice.
+- **An entry with no scope is found in every scope.**
