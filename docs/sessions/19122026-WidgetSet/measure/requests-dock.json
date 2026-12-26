@@ -1,0 +1,63 @@
+{
+  "script": "requests",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "1288d161",
+  "at": "2026-12-26T22:44:25.828Z",
+  "target": "dock",
+  "engines": {
+    "chromium": {
+      "ask": {
+        "askedFarFromTheWindow": 0,
+        "askedNear": 1,
+        "askedAfterUse": 1,
+        "requestsWhileUsed": ["/ecmact/embed/fonts/jetbrains-mono-latin.woff2"],
+        "results": 3,
+        "left": []
+      },
+      "plain": {
+        "askedFarFromTheWindow": 0,
+        "askedNear": 1,
+        "askedAfterUse": 1,
+        "requestsWhileUsed": ["/ecmact/embed/fonts/jetbrains-mono-latin.woff2"],
+        "results": 3,
+        "left": []
+      }
+    },
+    "firefox": {
+      "ask": {
+        "askedFarFromTheWindow": 0,
+        "askedNear": 1,
+        "askedAfterUse": 1,
+        "requestsWhileUsed": ["/ecmact/embed/fonts/jetbrains-mono-latin.woff2"],
+        "results": 3,
+        "left": []
+      },
+      "plain": {
+        "askedFarFromTheWindow": 0,
+        "askedNear": 1,
+        "askedAfterUse": 1,
+        "requestsWhileUsed": ["/ecmact/embed/fonts/jetbrains-mono-latin.woff2"],
+        "results": 3,
+        "left": []
+      }
+    },
+    "webkit": {
+      "ask": {
+        "askedFarFromTheWindow": 0,
+        "askedNear": 1,
+        "askedAfterUse": 1,
+        "requestsWhileUsed": ["/ecmact/embed/fonts/jetbrains-mono-latin.woff2"],
+        "results": 3,
+        "left": []
+      },
+      "plain": {
+        "askedFarFromTheWindow": 0,
+        "askedNear": 1,
+        "askedAfterUse": 1,
+        "requestsWhileUsed": ["/ecmact/embed/fonts/jetbrains-mono-latin.woff2"],
+        "results": 3,
+        "left": []
+      }
+    }
+  }
+}

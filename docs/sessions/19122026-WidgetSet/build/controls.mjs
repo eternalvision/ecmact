@@ -1,4 +1,4 @@
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import {
   args,
   base,
@@ -27,6 +27,7 @@ import { buildControls, controlsPage } from './controlsPage.mjs';
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target sell    (the controls of section 03, US2.6)
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target media   (the divider and the clip, US2.7)
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target build   (the tabs, the copy and the steppers, US2.8)
+ *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target dock    (the search dock, US4.2)
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --serve  (only serves the page, for the screen reader pass)
  *
  * Run from the repository root, on Node 22. The record goes to `measure/controls.json`.
@@ -2046,8 +2047,523 @@ const dailySection = async () => {
   }
 };
 
+/**
+ * The search dock of US4.2 (`--target dock`), in each engine, at 240, 260 and 360 pixels: the combobox (the list and
+ * the active result named by the field; Down, Up, Enter and Escape; the count announced politely), the scope picker
+ * (Enter, Space, Down, the arrows, Escape, a press outside, the focus back on the button), the chips and the clear
+ * button, the shortcut on an Apple system and elsewhere, two docks and an outside field, `ask`, and the target sizes
+ * with the list open (C10). In Chromium an index of two thousand entries is typed into on the phone profile with the
+ * processor slowed four times, and no task may last over 50 ms (AC-07).
+ */
+const dock = async () => {
+  const { buildSession, installFixtures, require, sessionPage } = await import('./lib.mjs');
+  const index = await readFile(new URL('./fixtures/ask-index.json', import.meta.url), 'utf8');
+  const attributes = {
+    items: index,
+    suggestions: JSON.stringify([
+      { label: 'Signals', query: 'signal' },
+      { label: 'Theming', query: 'theming' },
+      { label: 'Widgets', query: 'widget' },
+    ]),
+    scopes: '["Docs","Widgets","Examples"]',
+    hint: 'Try "signal" or "theme"',
+    hotkey: 'k',
+  };
+  const two = JSON.parse(index);
+  const big = JSON.stringify(
+    Array.from({ length: 2000 }, (_, at) => ({
+      ...two[at % two.length],
+      title: `${two[at % two.length].title} ${at}`,
+    })),
+  );
+  const room = (html) => html.replace('<body>', '<body><div style="height:240px"></div>');
+  const widths = [240, 260, 360];
+  const pages = widths.map((w) => ({
+    path: `/dock-${w}.html`,
+    html: room(sessionPage([{ tag: 'ask-dock', attributes }], { width: w })),
+  }));
+  pages.push(
+    {
+      path: '/dock-two.html',
+      html: room(
+        sessionPage(
+          [
+            { tag: 'ask-dock', attributes },
+            { tag: 'ask-dock', attributes },
+          ],
+          { width: 360 },
+        ),
+      ).replace('<script src', '<input id="outside"><script src'),
+    },
+    {
+      path: '/dock-quiet.html',
+      html: room(
+        sessionPage([{ tag: 'ask-dock', attributes: { ...attributes, hotkey: '' } }], {
+          width: 360,
+        }),
+      ),
+    },
+    {
+      path: '/dock-ask.html',
+      html: room(
+        sessionPage([{ tag: 'ask-dock', attributes: { ...attributes, ask: '' } }], { width: 360 }),
+      ),
+    },
+    {
+      path: '/dock-big.html',
+      html: room(
+        sessionPage(
+          [{ tag: 'ask-dock', attributes: { src: '/ecmact/fixtures/ask-big.json', hotkey: 'k' } }],
+          {
+            width: 360,
+          },
+        ),
+      ),
+    },
+    { path: '/fixtures/ask-big.json', html: big },
+  );
+  const local = await serveBuilt(await buildSession(['ask-dock']), pages);
+  const agents = {
+    apple: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36',
+    other: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+  };
+  try {
+    const engines = await eachEngine(async (name, browser) => {
+      const problems = [];
+      const out = { targets: {}, shortcut: {} };
+      const tabKey = name === 'webkit' ? 'Alt+Tab' : 'Tab';
+      const open = async (path, { agent, viewport = { width: 440, height: 800 } } = {}) => {
+        const context = await browser.newContext({
+          viewport,
+          ...(agent ? { userAgent: agents[agent] } : {}),
+        });
+        const log = await installFixtures(context);
+        const page = await context.newPage();
+        const errors = [];
+        page.on('pageerror', (error) => errors.push(error.message));
+        await page.goto(`${local.origin}${base}${path}`);
+        await page.waitForFunction(() => document.querySelector('ask-dock')?.shadowRoot);
+        await page.evaluate(() => document.fonts.ready);
+        await page.evaluate(() => {
+          window.__events = [];
+          document.querySelectorAll('ask-dock').forEach((host, at) =>
+            ['search', 'pick', 'ask'].forEach((type) =>
+              host.addEventListener(type, (e) => {
+                if (type === 'pick') e.preventDefault();
+                window.__events.push({ type, at, ...e.detail });
+              }),
+            ),
+          );
+        });
+        return { context, page, log, errors };
+      };
+      const state = (page, at = 0) =>
+        page.evaluate((i) => {
+          const root = document.querySelectorAll('ask-dock')[i].shadowRoot;
+          const field = root.querySelector('.c-combo input');
+          const list = root.querySelector('.results');
+          const options = [...list.querySelectorAll('[role=option]')];
+          const activeId = field.getAttribute('aria-activedescendant');
+          return {
+            value: field.value,
+            placeholder: field.placeholder,
+            expanded: field.getAttribute('aria-expanded'),
+            controls: field.getAttribute('aria-controls') === list.id,
+            listHidden: list.hidden,
+            options: options.map((o) => o.textContent),
+            active: activeId ? options.findIndex((o) => o.id === activeId) : -1,
+            selected: options.findIndex((o) => o.getAttribute('aria-selected') === 'true'),
+            status: root.querySelector('.c-combo [role=status]').textContent,
+            polite: root.querySelector('.c-combo [role=status]').getAttribute('aria-live'),
+            line: root.querySelector('.status').textContent,
+            focus: root.activeElement === field ? 'field' : (root.activeElement?.className ?? ''),
+            key: root.querySelector('.key')?.textContent ?? '',
+          };
+        }, at);
+      const events = (page) => page.evaluate(() => window.__events);
+      const sizes = (page) =>
+        page.evaluate(() => {
+          const root = document.querySelector('ask-dock').shadowRoot;
+          const shown = (el) => !el.closest('[hidden]') && el.getBoundingClientRect().width > 0;
+          const boxes = [...root.querySelectorAll('button, input, [role=option]')]
+            .filter(shown)
+            .map((el) => {
+              const r = el.getBoundingClientRect();
+              return {
+                name:
+                  el.getAttribute('aria-label') ||
+                  el.textContent.trim().slice(0, 24) ||
+                  el.localName,
+                kind: el.getAttribute('role') === 'option' ? 'option' : el.localName,
+                chip: !!el.closest('.chips'),
+                layer: el.closest('.results')
+                  ? 'results'
+                  : el.closest('.c-pick .c-list')
+                    ? 'scopes'
+                    : 'dock',
+                x: r.left,
+                y: r.top,
+                w: r.width,
+                h: r.height,
+              };
+            });
+          const small = boxes.filter((b) => b.w < 43.5 || b.h < 43.5);
+          const overlaps = [];
+          boxes.forEach((a, i) =>
+            boxes.slice(i + 1).forEach((b) => {
+              const x = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+              const y = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+              // a chip scrolled out of the row has no box that is drawn.
+              // the scope list is a popup over the dock; the results lie over the chips as the board draws them.
+              const layers = [a.layer, b.layer].sort().join();
+              if (x > 0.5 && y > 0.5 && !layers.includes('scopes'))
+                overlaps.push({
+                  a: a.name,
+                  b: b.name,
+                  board: layers === 'dock,results' && (a.chip || b.chip),
+                  y,
+                });
+              if (x > 0.5 && y > 0.5 && layers === 'scopes,scopes')
+                overlaps.push({ a: a.name, b: b.name, board: false, y });
+            }),
+          );
+          return {
+            small: small.map((b) => `${b.name}: ${b.w.toFixed(1)} x ${b.h.toFixed(1)}`),
+            overlaps: overlaps.map((o) => ({
+              pair: `${o.a} / ${o.b}`,
+              board: o.board,
+              height: o.y,
+            })),
+          };
+        });
+
+      for (const w of widths) {
+        const expect = (ok, text, detail) =>
+          ok || problems.push(`${w}px: ${text}${detail ? ` ${JSON.stringify(detail)}` : ''}`);
+        const { context, page, errors } = await open(`/dock-${w}.html`, { agent: 'apple' });
+        const field = page.locator('ask-dock .c-combo input');
+        let s = await state(page);
+        expect(s.controls && s.expanded === 'false' && s.listHidden, 'at rest', s);
+        expect(s.polite === 'polite', 'the count is not polite', s.polite);
+        await field.focus();
+        await page.keyboard.type('si');
+        s = await state(page);
+        expect(s.expanded === 'true' && !s.listHidden && s.options.length > 0, 'typing', s);
+        expect(
+          /^\d+ in Docs$/.test(s.status) && s.status.startsWith(`${s.options.length} `),
+          'the count announced',
+          s.status,
+        );
+        const count = s.options.length;
+        await page.keyboard.press('ArrowDown');
+        s = await state(page);
+        expect(s.active === 0 && s.selected === 0, 'Down', s);
+        await page.keyboard.press('ArrowUp');
+        s = await state(page);
+        expect(s.active === count - 1 && s.selected === count - 1, 'Up wraps', s);
+        out.targets[`${w} results`] = await sizes(page);
+        await page.keyboard.press('Enter');
+        let sent = (await events(page)).filter((e) => e.type === 'pick');
+        s = await state(page);
+        expect(
+          sent.length === 1 && sent[0].href && sent[0].title && sent[0].scope === 'Docs',
+          'Enter sends pick',
+          sent,
+        );
+        expect(s.listHidden && s.focus === 'field', 'Enter closes the list', s);
+        await page.keyboard.type('g');
+        await page.keyboard.press('Escape');
+        s = await state(page);
+        expect(s.listHidden && s.value === 'sig', 'first Escape closes', s);
+        await page.keyboard.press('Escape');
+        expect((await state(page)).value === '', 'second Escape clears', (await state(page)).value);
+        const search = (await events(page)).filter((e) => e.type === 'search');
+        expect(
+          search.length > 0 && search.every((e) => 'count' in e && e.scope === 'Docs'),
+          'search events',
+          search.slice(0, 2),
+        );
+
+        // the chips and the clear button.
+        await page.locator('ask-dock .chips .gbtn', { hasText: 'Theming' }).click();
+        s = await state(page);
+        expect(s.value === 'theming' && s.focus === 'field' && !s.listHidden, 'a chip', s);
+        await page.locator('ask-dock .clear').click();
+        s = await state(page);
+        expect(s.value === '' && s.focus === 'field' && s.listHidden, 'the clear button', s);
+
+        // the picker.
+        const trigger = page.locator('ask-dock .c-pick > button');
+        const pick = () =>
+          page.evaluate(() => {
+            const root = document.querySelector('ask-dock').shadowRoot;
+            const button = root.querySelector('.c-pick > button');
+            const list = root.querySelector('.c-pick .c-list');
+            return {
+              expanded: button.getAttribute('aria-expanded'),
+              open: !list.hidden,
+              chosen: button.textContent,
+              name: button.getAttribute('aria-label'),
+              focus:
+                root.activeElement === button
+                  ? 'button'
+                  : root.activeElement === list
+                    ? 'list'
+                    : '',
+              active: list.getAttribute('aria-activedescendant')?.split('-').pop(),
+              popup: button.getAttribute('aria-haspopup'),
+            };
+          });
+        await trigger.focus();
+        for (const key of ['Enter', 'Space', 'ArrowDown']) {
+          await page.keyboard.press(key);
+          await page.waitForTimeout(50);
+          const p = await pick();
+          expect(
+            p.open && p.expanded === 'true' && p.focus === 'list',
+            `picker opens by ${key}`,
+            p,
+          );
+          if (key === 'Enter') out.targets[`${w} scopes`] = await sizes(page);
+          await page.keyboard.press('Escape');
+          await page.waitForTimeout(50);
+          const c = await pick();
+          expect(!c.open && c.focus === 'button', `Escape closes after ${key}`, c);
+        }
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(50);
+        await page.keyboard.press('ArrowDown');
+        await page.keyboard.press('End');
+        await page.keyboard.press('Home');
+        await page.keyboard.press('ArrowDown');
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(50);
+        let p = await pick();
+        expect(
+          p.chosen === 'Widgets' && !p.open && p.focus === 'button' && p.popup === 'listbox',
+          'Enter chooses',
+          p,
+        );
+        await trigger.click();
+        await page.mouse.click(2, 2);
+        p = await pick();
+        expect(!p.open, 'a press outside closes', p);
+        await field.focus();
+        await page.keyboard.type('a');
+        s = await state(page);
+        expect(/in Widgets$/.test(s.status), 'the chosen scope is searched', s.status);
+        expect(errors.length === 0, 'page errors', errors);
+        await context.close();
+      }
+
+      // `ask`, and Tab reaches every control.
+      {
+        const { context, page, log } = await open('/dock-ask.html');
+        const s = await state(page);
+        if (!/ask anything/.test(s.placeholder)) problems.push(`ask placeholder ${s.placeholder}`);
+        await page.locator('ask-dock .c-combo input').focus();
+        const before = log.requests.length;
+        await page.keyboard.type('zzzz');
+        await page.keyboard.press('Enter');
+        const sent = (await events(page)).filter((e) => e.type === 'ask');
+        if (sent.length !== 1 || sent[0].query !== 'zzzz')
+          problems.push(`ask sent ${JSON.stringify(sent)}`);
+        if (log.requests.length !== before) problems.push('ask made a request');
+        await context.close();
+        const quiet = await open('/dock-quiet.html');
+        await quiet.page.locator('ask-dock .c-combo input').focus();
+        await quiet.page.keyboard.type('zzzz');
+        await quiet.page.keyboard.press('Enter');
+        if ((await events(quiet.page)).some((e) => e.type === 'ask'))
+          problems.push('without ask, Enter on an empty result sent ask');
+        await quiet.context.close();
+      }
+      {
+        const { context, page } = await open('/dock-360.html');
+        await page.locator('ask-dock .chips .clear').focus();
+        const seen = [];
+        for (let i = 0; i < 8; i++) {
+          seen.push(
+            await page.evaluate(() => {
+              const el = document.querySelector('ask-dock').shadowRoot.activeElement;
+              return el
+                ? el.getAttribute('aria-label') || el.textContent.trim() || el.localName
+                : '';
+            }),
+          );
+          await page.keyboard.press(tabKey);
+        }
+        out.tabOrder = seen;
+        for (const want of [
+          'Clear the search',
+          'Signals',
+          'Theming',
+          'Widgets',
+          'Search the docs',
+          'Search in: Docs',
+        ])
+          if (!seen.includes(want)) problems.push(`Tab does not reach ${want}: ${seen}`);
+        await context.close();
+      }
+
+      // the shortcut on both kinds of system.
+      for (const [system, key, other] of [
+        ['apple', 'Meta+k', 'Control+k'],
+        ['other', 'Control+k', 'Meta+k'],
+      ]) {
+        const { context, page } = await open('/dock-two.html', { agent: system });
+        const hint = (await state(page)).key;
+        await page.keyboard.press(other);
+        const wrong = (await state(page)).focus;
+        await page.keyboard.press(key);
+        const first = (await state(page, 0)).focus;
+        const second = (await state(page, 1)).focus;
+        await page.locator('#outside').focus();
+        await page.keyboard.press(key);
+        const outside = await page.evaluate(() => document.activeElement.id);
+        out.shortcut[system] = { hint, wrong, first, second, outside };
+        if (
+          hint !== (system === 'apple' ? '⌘K' : 'Ctrl K') ||
+          wrong === 'field' ||
+          first !== 'field' ||
+          second === 'field' ||
+          outside !== 'outside'
+        )
+          problems.push(`shortcut ${system}: ${JSON.stringify(out.shortcut[system])}`);
+        await context.close();
+      }
+      {
+        const { context, page } = await open('/dock-quiet.html', { agent: 'apple' });
+        await page.keyboard.press('Meta+k');
+        await page.keyboard.press('Control+k');
+        const s = await state(page);
+        if (s.focus === 'field' || s.key !== '')
+          problems.push(`without hotkey: ${JSON.stringify(s)}`);
+        await context.close();
+      }
+
+      // every documented custom property changes the computed style (W-2).
+      {
+        const { context, page } = await open('/dock-360.html');
+        await page.locator('ask-dock .c-combo input').fill('s');
+        await page.keyboard.press('ArrowDown');
+        out.properties = await page.evaluate(() => {
+          const host = document.querySelector('ask-dock');
+          const root = host.shadowRoot;
+          const read = (selector, name) => getComputedStyle(root.querySelector(selector))[name];
+          const reads = {
+            '--w-fg': ['#ff0000', () => read('.c-pick > button', 'color')],
+            '--w-accent': ['#ff0000', () => read('.results [aria-selected=true]', 'boxShadow')],
+            '--w-font': ['serif', () => read('.c-pick > button', 'fontFamily')],
+            '--w-radius': ['3px', () => read('.panel', 'borderTopLeftRadius')],
+            '--w-focus': ['#ff0000', () => read('.c-combo input', 'outlineColor')],
+            '--w-glass-tint': ['0.97', () => read('.panel', 'backgroundImage')],
+            '--w-glass-blur': ['4px', () => read('.panel', 'backdropFilter')],
+          };
+          return Object.fromEntries(
+            Object.entries(reads).map(([name, [value, get]]) => {
+              const before = get();
+              host.style.setProperty(name, value);
+              const after = get();
+              host.style.removeProperty(name);
+              return [name, { before, after }];
+            }),
+          );
+        });
+        for (const [property, { before, after }] of Object.entries(out.properties))
+          if (before === after) problems.push(`${property} changes nothing (${before})`);
+        await context.close();
+      }
+
+      for (const [kind, found] of Object.entries(out.targets)) {
+        found.small.forEach((t) => problems.push(`${kind}: small target ${t}`));
+        found.overlaps
+          .filter((o) => !o.board)
+          .forEach((o) => problems.push(`${kind}: overlap ${o.pair}`));
+      }
+
+      if (name === 'chromium') {
+        const { devices } = require('playwright');
+        const runs = [];
+        for (let run = 0; run < 3; run++) {
+          const context = await browser.newContext({ ...devices['Pixel 5'] });
+          const log = await installFixtures(context);
+          const page = await context.newPage();
+          const cdp = await context.newCDPSession(page);
+          await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+          await page.goto(`${local.origin}${base}/dock-big.html`);
+          await page.waitForFunction(() =>
+            document.querySelector('ask-dock')?.shadowRoot?.querySelector('.c-pick'),
+          );
+          await page.evaluate(() => document.fonts.ready);
+          await page.locator('ask-dock .c-combo input').focus();
+          await page.waitForTimeout(500);
+          const asked = log.requests.length;
+          await page.evaluate(() => {
+            window.__long = [];
+            window.__frames = [];
+            new PerformanceObserver((list) =>
+              window.__long.push(...list.getEntries().map((e) => Math.round(e.duration))),
+            ).observe({ type: 'longtask' });
+            const root = document.querySelector('ask-dock').shadowRoot;
+            root.querySelector('.c-combo input').addEventListener('keydown', () => {
+              const from = performance.now();
+              requestAnimationFrame(() =>
+                requestAnimationFrame(() =>
+                  window.__frames.push(Math.round(performance.now() - from)),
+                ),
+              );
+            });
+          });
+          await page.keyboard.type('signa', { delay: 200 });
+          await page.waitForTimeout(500);
+          const found = await page.evaluate(() => {
+            const list = document.querySelector('ask-dock').shadowRoot.querySelector('.results');
+            return {
+              longTasks: window.__long,
+              keyToFrame: window.__frames,
+              // the options of the scope picker are options too: only the list of results counts.
+              results: list.querySelectorAll('[role=option]').length,
+              open: !list.hidden,
+            };
+          });
+          runs.push({ ...found, requestsWhileTyping: log.requests.length - asked });
+          await context.close();
+        }
+        out.trace = { entries: 2000, profile: 'Pixel 5, CPU 4x', runs };
+        const worst = Math.max(0, ...runs.flatMap((r) => r.longTasks));
+        if (worst > 50) problems.push(`a task of ${worst} ms while typing`);
+        if (runs.some((r) => r.results !== 3 || !r.open || r.requestsWhileTyping))
+          problems.push(`trace: ${JSON.stringify(runs)}`);
+      }
+      return { ...out, problems };
+    }, only);
+    const problems = Object.entries(engines).flatMap(([e, r]) =>
+      r.problems.map((p) => `${e} / ${p}`),
+    );
+    const record = {
+      ...(await stamp('controls')),
+      status: 'measured',
+      story: 'US4.2',
+      engines,
+      problems,
+    };
+    console.log(`controls of the dock: ${problems.length} problems`);
+    problems.forEach((p) => console.log(`  ${p}`));
+    console.log(JSON.stringify(engines.chromium?.trace?.runs));
+    console.log(await writeRecord('controls-dock', record));
+    process.exitCode = problems.length ? 1 : 0;
+  } finally {
+    local.close();
+  }
+};
+
 if (options.target === 'daily') {
   await dailySection();
+  process.exit();
+}
+if (options.target === 'dock') {
+  await dock();
   process.exit();
 }
 if (options.target === 'build') {

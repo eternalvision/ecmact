@@ -1,0 +1,87 @@
+{
+  "script": "glass",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "474c1977",
+  "at": "2026-12-26T22:14:59.745Z",
+  "grounds": {
+    "white": "#ffffff",
+    "black": "#000000",
+    "grey": "#808080",
+    "orb paper": "#f1f0ec",
+    "orb muted": "#5e564a",
+    "orb line": "#e2dfd6",
+    "board teal": "#0e6b7a",
+    "board amber": "#c9813f",
+    "board blue": "#1b3e8f",
+    "board cyan": "#5fe3ff",
+    "photo": "url(/ecmact/embed/photo.jpg) center / cover"
+  },
+  "board": {
+    "chromium": {
+      "stage clear": {
+        "differ": 0,
+        "over8": 0,
+        "largest": 0
+      },
+      "stage floor": {
+        "differ": 193161,
+        "over8": 192638,
+        "largest": 72
+      },
+      "white clear": {
+        "differ": 0,
+        "over8": 0,
+        "largest": 0
+      },
+      "white floor": {
+        "differ": 193213,
+        "over8": 192963,
+        "largest": 195
+      }
+    },
+    "firefox": {
+      "stage clear": {
+        "differ": 0,
+        "over8": 0,
+        "largest": 0
+      },
+      "stage floor": {
+        "differ": 193098,
+        "over8": 192495,
+        "largest": 65
+      },
+      "white clear": {
+        "differ": 0,
+        "over8": 0,
+        "largest": 0
+      },
+      "white floor": {
+        "differ": 193150,
+        "over8": 192893,
+        "largest": 195
+      }
+    },
+    "webkit": {
+      "stage clear": {
+        "differ": 0,
+        "over8": 0,
+        "largest": 0
+      },
+      "stage floor": {
+        "differ": 193066,
+        "over8": 192353,
+        "largest": 58
+      },
+      "white clear": {
+        "differ": 0,
+        "over8": 0,
+        "largest": 0
+      },
+      "white floor": {
+        "differ": 193118,
+        "over8": 192964,
+        "largest": 196
+      }
+    }
+  }
+}

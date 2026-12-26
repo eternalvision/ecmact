@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import {
   args,
   base,
@@ -22,7 +23,7 @@ import { builtSetTags, hostPages, setAttributes, todayTags } from './lists.mjs';
  * record (AC-08). With `--refuse` even the fixtures are refused, which is how the scripts are shown to run with no
  * network.
  *
- *   node docs/sessions/19122026-WidgetSet/build/requests.mjs [--target site|session|planted|hostdata|set|services] [--refuse] [--scroll]
+ *   node docs/sessions/19122026-WidgetSet/build/requests.mjs [--target site|session|planted|hostdata|set|services|dock] [--refuse] [--scroll]
  *
  * `site` reads `/`, the seven host pages and `/widgets` of the built site, `session` a session page of the widgets of
  * today, `planted` a page that asks for another origin (AC-04), `hostdata` a page with an element that reads a
@@ -154,6 +155,94 @@ if (target === 'hostdata') {
     }
   } finally {
     server.close();
+  }
+  process.exit();
+}
+
+/**
+ * `--target dock` (US4.2): `ask-dock` with `src` at the fixture index, far below the window. The index is asked once,
+ * only when the widget comes near; typing, a chip, a scope and `Enter` on a result that the page takes over ask for
+ * nothing; no other origin is contacted.
+ */
+if (target === 'dock') {
+  const index = await readFile(new URL('./fixtures/ask-index.json', import.meta.url), 'utf8');
+  const local = await serveBuilt(await buildSession(['ask-dock']), [
+    { path: '/fixtures/ask-index.json', html: index },
+    ...Object.entries({ ask: { ask: '' }, plain: {} }).map(([name, extra]) => ({
+      path: `/dock-${name}.html`,
+      html: sessionPage(
+        [
+          {
+            tag: 'ask-dock',
+            attributes: {
+              src: `${base}/fixtures/ask-index.json`,
+              suggestions: '[{"label":"Signals","query":"signal"}]',
+              ...extra,
+            },
+          },
+        ],
+        { width: 320 },
+      ).replace('<body>', '<body><div style="height:3000px"></div>'),
+    })),
+  ]);
+  try {
+    const engines = await eachEngine(async (name, browser) => {
+      const out = {};
+      for (const variant of ['ask', 'plain']) {
+        const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+        const log = await installFixtures(context);
+        const page = await context.newPage();
+        await page.goto(`${local.origin}${base}/dock-${variant}.html`);
+        await page.waitForTimeout(1500);
+        const asked = () =>
+          log.requests.filter((r) => r.url.endsWith('/fixtures/ask-index.json')).length;
+        const far = asked();
+        await page.locator('ask-dock').scrollIntoViewIfNeeded();
+        await page.waitForTimeout(1500);
+        const near = asked();
+        const before = log.requests.length;
+        await page.evaluate(() =>
+          document.querySelector('ask-dock').addEventListener('pick', (e) => e.preventDefault()),
+        );
+        await page.locator('ask-dock .c-combo input').fill('sig');
+        const results = await page.locator('ask-dock .results [role=option]').count();
+        await page.keyboard.press('ArrowDown');
+        await page.keyboard.press('Enter');
+        await page.locator('ask-dock .chips .gbtn', { hasText: 'Signals' }).click();
+        await page.locator('ask-dock .c-pick > button').click();
+        await page.locator('ask-dock .c-pick [role=option]', { hasText: 'Widgets' }).click();
+        await page.locator('ask-dock .c-combo input').fill('zzzz');
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(500);
+        out[variant] = {
+          askedFarFromTheWindow: far,
+          askedNear: near,
+          askedAfterUse: asked(),
+          requestsWhileUsed: log.requests.slice(before).map((r) => r.url.replace(local.origin, '')),
+          results,
+          left: log.requests.filter((r) => !r.local && r.url.startsWith('http')).map((r) => r.url),
+        };
+        await context.close();
+      }
+      return out;
+    }, only);
+    console.log(
+      await writeRecord('requests-dock', { ...(await stamp('requests')), target, engines }),
+    );
+    for (const [name, byVariant] of Object.entries(engines)) {
+      for (const [variant, r] of Object.entries(byVariant)) {
+        console.log(name, variant, JSON.stringify(r));
+        // while the widget is used it may only load its fonts; anything else, its own origin included, fails.
+        const other = r.requestsWhileUsed.filter(
+          (url) => !/\/embed\/fonts\/[^/?]+\.woff2$/.test(url),
+        );
+        if (r.askedFarFromTheWindow !== 0 || r.askedNear !== 1 || r.askedAfterUse !== 1)
+          process.exitCode = 1;
+        if (other.length || r.left.length || !r.results) process.exitCode = 1;
+      }
+    }
+  } finally {
+    local.close();
   }
   process.exit();
 }

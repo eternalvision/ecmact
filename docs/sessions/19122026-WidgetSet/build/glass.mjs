@@ -28,7 +28,10 @@ import { deckPage } from './deckPage.mjs';
  * does not draw `backdrop-filter`: in those engines the contrast is that of the tint alone over the ground, and
  * whether the blur shows is read from the video of the page.
  *
- *   node docs/sessions/19122026-WidgetSet/build/glass.mjs [--only measure,stage,board] [--engines chromium,firefox]
+ *   node docs/sessions/19122026-WidgetSet/build/glass.mjs [--only measure,stage,board,dock] [--engines chromium,firefox]
+ *
+ * `dock` (US4.2) measures `ask-dock` and writes `measure/glass-dock.json`; a run of some parts only never replaces
+ * `measure/glass.json`.
  *
  * Run from the repository root, on Node 22.
  */
@@ -37,7 +40,9 @@ const options = args();
 const only = typeof options.engines === 'string' ? options.engines.split(',') : undefined;
 const parts =
   typeof options.only === 'string' ? options.only.split(',') : ['measure', 'stage', 'board'];
-const out = `${session}/captures/us4.1`;
+// a run of one part keeps the captures and the record of US4.1 apart: the dock and a check of the board go to us4.2.
+const whole = parts.join() === 'measure,stage,board';
+const out = `${session}/captures/${whole ? 'us4.1' : 'us4.2'}`;
 const photo = `${session}/build/fixtures/photo.jpg`;
 
 /** The grounds: the three of E02, the orbs of the liquid tile of US1.4 and those of the board's scene, the photograph. */
@@ -456,6 +461,227 @@ const measure = async (built) => {
   }
 };
 
+/**
+ * The search dock (US4.2, AC-08) over every ground, in both tones, by the default glass and, in the dark tone, by the
+ * glass of the board (`clear`): at rest, with its results open and one of them active, and with its scope list open.
+ * Text is held at 4.5:1; the icon of the clear button, the arrow of the picker and the focus mark at 3:1. The rows of
+ * `clear` are kept as the exception of D252, not scored. The part of a result that the chips paint over (as the board
+ * draws it) and of a text that a scrolled row hides are left out of the samples.
+ */
+const dockProbe = `
+import { defineAskDock } from '/src/widgets/askDock.ts';
+defineAskDock();
+`;
+
+const dockPage = (items, ground, tone, clear) => `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>dock</title>
+<style>html,body{margin:0;height:100%}body{background:${grounds[ground]};font:13px system-ui}
+.row{width:300px;margin:0 auto;padding-top:230px}</style></head><body><div class="row">
+<ask-dock tone="${tone}"${clear ? ' clear' : ''} hotkey="k" hint='Try "signal" or "theme"'
+ suggestions='[{"label":"Signals","query":"signal"},{"label":"Theming","query":"theming"}]'
+ scopes='["Docs","Widgets","Examples"]' items='${items.replace(/'/g, '&#39;')}'></ask-dock></div>
+<script src="${base}/embed/dock.js"></script></body></html>`;
+
+/** The colour and the boxes of every text, of the icon and of the arrow of the picker that are drawn in this state. */
+const dockParts = (page, state) =>
+  page.evaluate((what) => {
+    const root = document.querySelector('ask-dock').shadowRoot;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 1;
+    const g = canvas.getContext('2d', { willReadFrequently: true });
+    const rgba = (css) => {
+      g.clearRect(0, 0, 1, 1);
+      g.fillStyle = css;
+      g.fillRect(0, 0, 1, 1);
+      const d = g.getImageData(0, 0, 1, 1).data;
+      return [d[0], d[1], d[2], d[3] / 255];
+    };
+    const list = root.querySelector('.c-pick .c-list');
+    const scope = what === 'scopes' ? list : root.querySelector('.dock');
+    const results = root.querySelector('.results');
+    const chips = root.querySelector('.chips').getBoundingClientRect();
+    const clipTo = (el, [x, y, w, h]) => {
+      let r = { x, y, right: x + w, bottom: y + h };
+      const inside = (box) => {
+        r = {
+          x: Math.max(r.x, box.left),
+          y: Math.max(r.y, box.top),
+          right: Math.min(r.right, box.right),
+          bottom: Math.min(r.bottom, box.bottom),
+        };
+      };
+      if (el.closest('.results')) {
+        inside(results.getBoundingClientRect());
+        r.bottom = Math.min(r.bottom, chips.top);
+      }
+      if (el.closest('.chips')) inside(chips);
+      return r.right - r.x > 4 && r.bottom - r.y > 4
+        ? [r.x, r.y, r.right - r.x, r.bottom - r.y]
+        : null;
+    };
+    const out = [];
+    for (const el of scope.querySelectorAll('*')) {
+      if (el.closest('[hidden]') || el.closest('.c-vh')) continue;
+      if (what !== 'scopes' && el.closest('.c-pick .c-list')) continue;
+      const nodes = [...el.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
+      const boxes = nodes.flatMap((node) => {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        return [...range.getClientRects()]
+          .map((r) => clipTo(el, [r.x, r.y, r.width, r.height]))
+          .filter(Boolean);
+      });
+      const name =
+        el.className?.baseVal ??
+        `${el.localName}${el.className ? '.' + el.className.split(' ')[0] : ''}`;
+      if (boxes.length)
+        out.push({
+          part: name,
+          text: el.textContent.trim().slice(0, 30),
+          color: rgba(getComputedStyle(el).color),
+          boxes,
+          limit: 4.5,
+        });
+      if (el.localName === 'input') {
+        const r = el.getBoundingClientRect();
+        const s = getComputedStyle(el);
+        const typed = !!el.value;
+        out.push({
+          part: typed ? 'typed query' : 'placeholder',
+          text: el.value || el.placeholder,
+          color: rgba(typed ? s.color : getComputedStyle(el, '::placeholder').color),
+          boxes: [[r.x, r.y + 10, Math.min(r.width, 100), r.height - 20]],
+          limit: 4.5,
+        });
+      }
+      if (el.localName === 'svg') {
+        const r = el.getBoundingClientRect();
+        out.push({
+          part: 'clear icon',
+          color: rgba(getComputedStyle(el).color),
+          boxes: [[r.x + 2, r.y + 2, r.width - 4, r.height - 4]],
+          limit: 3,
+        });
+      }
+      if (el.matches('.c-pick > button')) {
+        const r = el.getBoundingClientRect();
+        out.push({
+          part: 'picker arrow',
+          color: rgba(getComputedStyle(el).color),
+          boxes: [[r.right - 30, r.top + r.height / 2 - 4, 8, 8]],
+          limit: 3,
+        });
+      }
+    }
+    const field = root.querySelector('.c-combo input');
+    if (what === 'results') {
+      const r = field.getBoundingClientRect();
+      const s = getComputedStyle(field);
+      out.push({
+        part: 'focus mark',
+        color: rgba(s.outlineColor),
+        points: [
+          [r.x + r.width / 2, r.y - 4],
+          [r.x + r.width / 2, r.bottom + 4],
+          [r.x - 4, r.y + r.height / 2],
+        ],
+        width: parseFloat(s.outlineWidth),
+        limit: 3,
+      });
+    }
+    return out;
+  }, state);
+
+const hideDockInk = (page, hide) =>
+  page.evaluate((h) => {
+    const root = document.querySelector('ask-dock').shadowRoot;
+    root.getElementById('hide')?.remove();
+    if (!h) return;
+    const style = document.createElement('style');
+    style.id = 'hide';
+    style.textContent =
+      '*, *::before, *::after { color: transparent !important; outline-color: transparent !important; caret-color: transparent !important; transition: none !important; } input::placeholder { color: transparent !important; } svg { visibility: hidden; }';
+    root.append(style);
+  }, hide);
+
+const measureDock = async (page, state) => {
+  const found = await dockParts(page, state);
+  await hideDockInk(page, true);
+  await frame(page);
+  const px = await shoot(page);
+  await hideDockInk(page, false);
+  return found.map(({ color, boxes, points, width, ...row }) => ({
+    ...row,
+    state,
+    ratio: round(
+      points
+        ? width >= 2
+          ? Math.min(...points.map(([x, y]) => ratio(over(color, px(x, y)), px(x, y))))
+          : 0
+        : worstOver(px, color, boxes),
+    ),
+  }));
+};
+
+const dock = async () => {
+  const built = await buildEntry(dockProbe, 'dock');
+  const items = (await readFile(`${session}/build/fixtures/ask-index.json`, 'utf8')).trim();
+  const names = Object.keys(grounds);
+  const cells = names.flatMap((ground, at) =>
+    [
+      ['dark', false],
+      ['light', false],
+      ['dark', true],
+    ].map(([tone, clear]) => ({
+      ground,
+      tone,
+      clear,
+      path: `/dock-${at}-${tone}${clear ? '-clear' : ''}.html`,
+    })),
+  );
+  const server = await serveBuilt(built, [
+    ...cells.map(({ path, ground, tone, clear }) => ({
+      path,
+      html: dockPage(items, ground, tone, clear),
+    })),
+    ...(existsSync(photo) ? [{ path: '/embed/photo.jpg', html: await readFile(photo) }] : []),
+  ]);
+  await mkdir(out, { recursive: true });
+  try {
+    return await eachEngine(async (name, browser) => {
+      const rows = [];
+      for (const { ground, tone, clear, path } of cells) {
+        const page = await open(browser, server.origin, path, {
+          viewport: { width: 340, height: 620 },
+          reducedMotion: 'reduce',
+        });
+        const add = async (state) => {
+          rows.push(
+            ...(await measureDock(page, state)).map((r) => ({ ...r, ground, tone, clear })),
+          );
+          if (name === 'chromium' && (ground === 'white' || ground === 'board teal'))
+            await page.screenshot({
+              path: `${out}/dock-${state}-${ground.replace(' ', '-')}-${tone}${clear ? '-clear' : ''}-${name}.png`,
+            });
+        };
+        await add('rest');
+        await page.locator('ask-dock .c-combo input').fill('signal');
+        await page.keyboard.press('ArrowDown');
+        await frame(page);
+        await add('results');
+        await page.locator('ask-dock .c-pick > button').click();
+        await frame(page);
+        await page.mouse.move(0, 0);
+        await add('scopes');
+        await page.context().close();
+      }
+      return rows;
+    }, only);
+  } finally {
+    server.close();
+  }
+};
+
 /** The probe on a liquid tile of the session stage (AC-07). */
 const stageSource = `
 import '/src/styles/site.css';
@@ -687,7 +913,7 @@ ${kind === 'board' ? rule : ''}</style>${orbs}${
       ? `<div class="b glass">${content}</div>`
       : `<glass-probe></glass-probe><script src="${base}/embed/probe.js"></script>
 <script>customElements.whenDefined('glass-probe').then(()=>{const r=document.querySelector('glass-probe').shadowRoot;
-r.innerHTML='<div class="glass panel" style="position:absolute;left:40px;top:90px;width:380px;height:130px;padding:18px;box-sizing:border-box;border-radius:28px;display:block">${content.replace(/\n/g, '')}</div>';
+r.innerHTML='<div class="glass panel" style="position:absolute;left:40px;top:90px;width:380px;height:130px;padding:18px;box-sizing:border-box;border-radius:28px;display:block;font-family:system-ui">${content.replace(/\n/g, '')}</div>';
 window.__kind='${kind}';
 if(window.__kind==='clear')r.host.setAttribute('clear','');
 });</script>`
@@ -743,7 +969,10 @@ if(window.__kind==='clear')r.host.setAttribute('clear','');
           }
           numbers[`${ground} ${kind}`] = { differ, over8, largest };
         });
-        await writeFile(`${out}/board-${ground}-${name}.png`, PNG.sync.write(sheet));
+        await writeFile(
+          `${out}/${whole ? '' : 'glass-'}board-${ground}-${name}.png`,
+          PNG.sync.write(sheet),
+        );
       }
       return numbers;
     }, only);
@@ -757,6 +986,7 @@ const record = { ...(await stamp('glass')), grounds };
 if (parts.includes('measure')) record.measure = await measure(built);
 if (parts.includes('stage')) record.stage = await stage();
 if (parts.includes('board')) record.board = await board(built);
+if (parts.includes('dock')) record.dock = await dock();
 
 let failed = 0;
 for (const [engine, r] of Object.entries(record.measure ?? {})) {
@@ -798,5 +1028,17 @@ for (const [engine, states] of Object.entries(record.stage ?? {}))
     );
   }
 if (record.board) console.log(JSON.stringify(record.board, null, 1));
-console.log(await writeRecord('glass', record));
+for (const [engine, rows] of Object.entries(record.dock ?? {})) {
+  const scored = rows.filter((r) => !r.clear);
+  const failing = failingOf(scored);
+  const exception = failingOf(rows.filter((r) => r.clear));
+  failed += failing.length;
+  console.log(
+    engine,
+    `dock: ${scored.length} rows, ${failing.length} under the limit; lowest ${Math.min(...scored.map((r) => r.ratio / r.limit)).toFixed(2)} of the limit; clear: ${exception.length} of ${rows.length - scored.length} under (D252)`,
+  );
+  failing.slice(0, 20).forEach((f) => console.log(`  ${line(f)} [${f.state}] ${f.text ?? ''}`));
+}
+// only a run of the whole script replaces the record of US4.1.
+console.log(await writeRecord(whole ? 'glass' : `glass-${parts.join('-')}`, record));
 process.exitCode = failed ? 1 : 0;

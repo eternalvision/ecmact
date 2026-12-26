@@ -33,6 +33,7 @@ import { findClipped, findOverlaps } from './pageTools.mjs';
  * cut by the edge of the card itself, or in a box that shortens its text, is not seen by this.
  *
  *   node docs/sessions/19122026-WidgetSet/build/clip.mjs [--target session|site|planted|set] [--widths 240,300,360] [--engines chromium]
+ *   [--tags ask-dock]
  *
  * `session` builds the widgets of today from their source, `set` those of the new set (once a story has written
  * them), `planted` reads `fixtures/planted.html`, which holds a text cut by its box (AC-04). The record goes to
@@ -43,6 +44,8 @@ const target = options.target ?? 'session';
 const widths =
   typeof options.widths === 'string' ? options.widths.split(',').map(Number) : cardWidths;
 const only = typeof options.engines === 'string' ? options.engines.split(',') : undefined;
+// `--tags ask-dock` checks only these widgets of the set, with their own record; the states that need others are left.
+const chosen = typeof options.tags === 'string' ? options.tags.split(',') : undefined;
 
 /** The raised spacing of WCAG 1.4.12. */
 const spacing =
@@ -168,7 +171,15 @@ const run = async (origin, paths, tags) => {
           'long sentence',
           'right to left',
           'raised spacing',
-          ...(target === 'set'
+          ...(chosen?.includes('ask-dock')
+            ? [
+                'open results',
+                'open results raised spacing',
+                'open scopes',
+                'open scopes raised spacing',
+              ]
+            : []),
+          ...(target === 'set' && !chosen
             ? [
                 'failed',
                 'failed raised spacing',
@@ -325,7 +336,21 @@ const run = async (origin, paths, tags) => {
             await page.evaluate(() => window.scrollTo(0, 0));
             await page.waitForTimeout(300);
           }
-          if (target === 'set' && variant === 'plain') {
+          if (variant.startsWith('open ')) {
+            // the list of the results, or of the scopes, of `ask-dock` open (US4.2).
+            if (variant.startsWith('open results')) {
+              await page.locator('ask-dock .c-combo input').fill('p');
+            } else await page.locator('ask-dock .c-pick > button').click();
+            await page.waitForTimeout(300);
+            const open = await page.evaluate(
+              () =>
+                [
+                  ...document.querySelector('ask-dock').shadowRoot.querySelectorAll('.c-list'),
+                ].filter((list) => !list.hidden && list.querySelector('[role=option]')).length,
+            );
+            if (open !== 1) throw new Error(`no list is open (${variant}, ${width}px)`);
+          }
+          if (target === 'set' && !chosen && variant === 'plain') {
             out.cases[`${width}px cut glyphs`] = await findCutGlyphs(page, tags);
             // the sample of a widget has other letters and a looser layout than the long values of the set.
             const sample = await context.newPage();
@@ -348,7 +373,9 @@ const run = async (origin, paths, tags) => {
             await page.evaluate(() => window.scrollTo(0, 0));
           }
           // the set page holds a long story that the read meter follows: measured at its start, middle and end.
-          for (const place of target === 'set' ? ['start', 'middle', 'end'] : ['start']) {
+          for (const place of target === 'set' && !chosen
+            ? ['start', 'middle', 'end']
+            : ['start']) {
             if (place !== 'start') {
               await page.evaluate((p) => {
                 const room = document.documentElement.scrollHeight - innerHeight;
@@ -391,7 +418,7 @@ if (target === 'planted') {
   server = await serveSite();
   path = ['/widgets', ...hostPages.map((id) => `/hosts/${id}.html`)];
 } else {
-  tags = target === 'set' ? builtSetTags : todayTags;
+  tags = target === 'set' ? (chosen ?? builtSetTags) : todayTags;
   server = await serveSession(tags, [
     {
       path: '/defaults.html',
@@ -412,6 +439,8 @@ if (target === 'planted') {
         { width: 0 },
       )
         .replace('width:0px', 'width:var(--w,360px)')
+        // the list of the results opens above the dock: the page leaves it room.
+        .replace('</style>', chosen ? 'body{padding-top:420px}</style>' : '</style>')
         .replace(
           '<script src',
           `<div id="story" style="min-height:3000px;padding:24px">${'The story that the read meter follows. '.repeat(300)}</div><script src`,
@@ -431,22 +460,27 @@ try {
     ...(await stamp('clip')),
     target,
     widths,
-    variants: [
-      'plain',
-      'long word',
-      'long sentence',
-      'right to left',
-      'raised spacing',
-      'failed',
-      'failed raised spacing',
-      'after retry',
-      'after retry raised spacing',
-      'after yearly',
-      'after yearly raised spacing',
-    ],
+    ...(chosen ? { tags: chosen, variants: Object.keys(Object.values(engines)[0].cases) } : {}),
+    ...(chosen
+      ? {}
+      : {
+          variants: [
+            'plain',
+            'long word',
+            'long sentence',
+            'right to left',
+            'raised spacing',
+            'failed',
+            'failed raised spacing',
+            'after retry',
+            'after retry raised spacing',
+            'after yearly',
+            'after yearly raised spacing',
+          ],
+        }),
     engines,
   };
-  console.log(await writeRecord(`clip-${target}`, record));
+  console.log(await writeRecord(`clip-${target}${chosen ? '-' + chosen.join('-') : ''}`, record));
   for (const [name, byCase] of Object.entries(engines)) {
     const total = Object.values(byCase.cases).reduce((n, list) => n + list.length, 0);
     console.log(

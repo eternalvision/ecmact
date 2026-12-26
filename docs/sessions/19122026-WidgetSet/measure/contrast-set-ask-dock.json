@@ -1,0 +1,2864 @@
+{
+  "script": "contrast",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "1288d161",
+  "at": "2026-12-26T22:51:24.199Z",
+  "target": "set",
+  "tags": ["ask-dock"],
+  "limits": "text 4.5:1 (3:1 large), control border 3:1",
+  "engines": {
+    "chromium": {
+      "dark 360 rest": {
+        "checked": 9,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Forms",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Try \"Pneumonoultramicroscopicsilicovolca",
+            "ratio": 4.92,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 4.98,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.99,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 9.31,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Forms",
+            "ratio": 9.31,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "dark 360 results": {
+        "checked": 15,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Forms",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "3 in Docs and the very long name of a sc",
+            "ratio": 4.92,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 5.05,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.99,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 9.09,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Pneumonoultramicroscopicsilicovolcanocon",
+            "ratio": 9.55,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "dark 360 scopes": {
+        "checked": 11,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Forms",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 4.87,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Try \"Pneumonoultramicroscopicsilicovolca",
+            "ratio": 4.92,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "li.c-opt",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 8.45,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.99,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 9.31,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "dark 240 rest": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 4.92,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Try \"Pneumonoultramicroscopicsilicovolca",
+            "ratio": 4.92,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 2,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 9.31,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 14.31,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "dark 240 results": {
+        "checked": 13,
+        "failing": [
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Persistence and DevTools",
+            "ratio": 1.09,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 1.32,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Persistence and DevTools",
+            "ratio": 1.09,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 1.32,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 4.92,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "3 in Docs and the very long name of a sc",
+            "ratio": 4.92,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.99,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 9.09,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "dark 240 scopes": {
+        "checked": 9,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 4.76,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Try \"Pneumonoultramicroscopicsilicovolca",
+            "ratio": 7.06,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "li.c-opt",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 8.34,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 2,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 9.31,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 14.31,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "light 360 rest": {
+        "checked": 9,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Forms",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 9.65,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Try \"Pneumonoultramicroscopicsilicovolca",
+            "ratio": 9.65,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 17.15,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Forms",
+            "ratio": 17.15,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "light 360 results": {
+        "checked": 15,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Forms",
+            "ratio": 1,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 8.2,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Pneumonoultramicroscopicsilicovolcanocon",
+            "ratio": 8.2,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 8.2,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 9.65,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "light 360 scopes": {
+        "checked": 11,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Forms",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 9.09,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Try \"Pneumonoultramicroscopicsilicovolca",
+            "ratio": 9.65,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "li.c-opt",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 16.14,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 17.15,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "light 240 rest": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 9.65,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Try \"Pneumonoultramicroscopicsilicovolca",
+            "ratio": 9.65,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 17.15,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 17.72,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "light 240 results": {
+        "checked": 13,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 7.25,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 8.2,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Pneumonoultramicroscopicsilicovolcanocon",
+            "ratio": 8.2,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 9.65,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "3 in Docs and the very long name of a sc",
+            "ratio": 9.65,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "light 240 scopes": {
+        "checked": 9,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 9.09,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Try \"Pneumonoultramicroscopicsilicovolca",
+            "ratio": 9.96,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "li.c-opt",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 16.14,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 17.15,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "li.c-opt",
+            "text": "Widgets",
+            "ratio": 17.69,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      }
+    },
+    "firefox": {
+      "dark 360 rest": {
+        "checked": 9,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Forms",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Try \"Pneumonoultramicroscopicsilicovolca",
+            "ratio": 4.84,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 4.96,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.98,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 9.31,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Forms",
+            "ratio": 9.31,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "dark 360 results": {
+        "checked": 15,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Forms",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "3 in Docs and the very long name of a sc",
+            "ratio": 4.83,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 5.01,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 6.25,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Pneumonoultramicroscopicsilicovolcanocon",
+            "ratio": 6.57,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 6.89,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "dark 360 scopes": {
+        "checked": 11,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 4.62,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Forms",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Try \"Pneumonoultramicroscopicsilicovolca",
+            "ratio": 4.84,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "li.c-opt",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 8.14,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.98,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 9.31,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "dark 240 rest": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 4.84,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Try \"Pneumonoultramicroscopicsilicovolca",
+            "ratio": 4.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 2,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 9.31,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 9.72,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "dark 240 results": {
+        "checked": 13,
+        "failing": [
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Persistence and DevTools",
+            "ratio": 1.09,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 1.32,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Persistence and DevTools",
+            "ratio": 1.09,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 1.32,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "3 in Docs and the very long name of a sc",
+            "ratio": 4.84,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 4.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 6.25,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Pneumonoultramicroscopicsilicovolcanocon",
+            "ratio": 6.89,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "dark 240 scopes": {
+        "checked": 9,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 4.56,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Try \"Pneumonoultramicroscopicsilicovolca",
+            "ratio": 6.74,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "li.c-opt",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 8.14,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 2,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 9.31,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 9.72,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "light 360 rest": {
+        "checked": 9,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Forms",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 9.65,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Try \"Pneumonoultramicroscopicsilicovolca",
+            "ratio": 9.65,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 17.15,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Forms",
+            "ratio": 17.15,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "light 360 results": {
+        "checked": 15,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Forms",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 8,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Pneumonoultramicroscopicsilicovolcanocon",
+            "ratio": 8,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 8,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 9.65,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "light 360 scopes": {
+        "checked": 11,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Forms",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 9.01,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Try \"Pneumonoultramicroscopicsilicovolca",
+            "ratio": 9.65,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "li.c-opt",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 16,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 17.15,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "light 240 rest": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 9.65,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Try \"Pneumonoultramicroscopicsilicovolca",
+            "ratio": 9.65,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 17.15,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 17.57,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "light 240 results": {
+        "checked": 13,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 7.25,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 8,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Pneumonoultramicroscopicsilicovolcanocon",
+            "ratio": 8,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 9.65,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "3 in Docs and the very long name of a sc",
+            "ratio": 9.65,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "light 240 scopes": {
+        "checked": 9,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 9.01,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Try \"Pneumonoultramicroscopicsilicovolca",
+            "ratio": 9.89,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "li.c-opt",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 16,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 17.15,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 17.57,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      }
+    },
+    "webkit": {
+      "dark 360 rest": {
+        "checked": 9,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Forms",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Try \"Pneumonoultramicroscopicsilicovolca",
+            "ratio": 4.92,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 5.05,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.99,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 9.42,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Forms",
+            "ratio": 9.42,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "dark 360 results": {
+        "checked": 15,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Forms",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "3 in Docs and the very long name of a sc",
+            "ratio": 4.92,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 5.06,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 6.25,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Pneumonoultramicroscopicsilicovolcanocon",
+            "ratio": 6.65,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 6.89,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "dark 360 scopes": {
+        "checked": 11,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Forms",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 4.65,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Try \"Pneumonoultramicroscopicsilicovolca",
+            "ratio": 4.92,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "li.c-opt",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 8.24,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.99,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 9.42,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "dark 240 rest": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 4.92,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Try \"Pneumonoultramicroscopicsilicovolca",
+            "ratio": 4.98,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 2,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 9.42,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 9.76,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "dark 240 results": {
+        "checked": 13,
+        "failing": [
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Persistence and DevTools",
+            "ratio": 1.09,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 1.32,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Persistence and DevTools",
+            "ratio": 1.09,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 1.32,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 4.98,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "3 in Docs and the very long name of a sc",
+            "ratio": 4.98,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 6.35,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Pneumonoultramicroscopicsilicovolcanocon",
+            "ratio": 6.89,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "dark 240 scopes": {
+        "checked": 9,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 4.59,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Try \"Pneumonoultramicroscopicsilicovolca",
+            "ratio": 6.81,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "li.c-opt",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 8.11,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 2,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 9.42,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 9.76,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "light 360 rest": {
+        "checked": 9,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Forms",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 9.65,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Try \"Pneumonoultramicroscopicsilicovolca",
+            "ratio": 9.65,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 17.15,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Forms",
+            "ratio": 17.15,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "light 360 results": {
+        "checked": 15,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Forms",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 8,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Pneumonoultramicroscopicsilicovolcanocon",
+            "ratio": 8,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 8,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 9.65,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "light 360 scopes": {
+        "checked": 11,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Forms",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 9.01,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Try \"Pneumonoultramicroscopicsilicovolca",
+            "ratio": 9.65,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "li.c-opt",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 16,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 17.15,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "light 240 rest": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 9.65,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Try \"Pneumonoultramicroscopicsilicovolca",
+            "ratio": 9.65,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 17.15,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 17.56,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "light 240 results": {
+        "checked": 13,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 7.25,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Guide",
+            "ratio": 8,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.kind",
+            "text": "Pneumonoultramicroscopicsilicovolcanocon",
+            "ratio": 8,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 9.65,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "3 in Docs and the very long name of a sc",
+            "ratio": 9.65,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "light 240 scopes": {
+        "checked": 9,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 1.01,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 1.03,
+            "limit": 1,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span.key",
+            "text": "⌘K",
+            "ratio": 9.01,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "span",
+            "text": "Try \"Pneumonoultramicroscopicsilicovolca",
+            "ratio": 9.89,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "li.c-opt",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 16,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Signals",
+            "ratio": 17.15,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "ask-dock",
+            "element": "button.gbtn",
+            "text": "Docs and the very long name of a scope",
+            "ratio": 17.56,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      }
+    }
+  }
+}
