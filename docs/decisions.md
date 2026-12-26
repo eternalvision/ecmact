@@ -1242,3 +1242,16 @@ Taken by the session; the owner may reverse each.
 - **The line shows the address without its scheme** (or `label`), as the board does.
 - **Two words beyond the specification:** `top-label` and `address-name`.
 - **The white outline of the plate lies inside the square of the encoder**, so the plate hides no module more than PL10 counted.
+
+## D252 (2026-12-26) US4.1: the glass of the liquid family (#261)
+
+- **The glass of the board and the readable floor (owner):** the glass of the board has no tint under it, and over white its text reads at about 1:1. Shown both, the owner answered "Доска в галерее, tint по умолчанию": the default glass carries the floor of AC-02 (0.84 dark, 0.74 light) and holds its text over any page; the attribute `clear` draws the glass of the board 1:1 and is for the gallery (US4.2, US4.3 and US6.2 set it on their tiles). `clear` departs from AC-03 and E02. On the dark tiles of the gallery its small text reads at 2.7:1 to 3:1 in Chromium, its key at 4.1:1 and its title at 4.4:1, an exception of the kind of D223.
+- **The fixture photograph (owner):** asked before the download, the owner answered "Да, скачать": `build/fixtures/photo.jpg` is committed with `photo.LICENSE.txt` (CC0).
+
+Taken by the session; the owner may reverse each.
+
+- **The entrance of a card is not scored (AC-07):** while the card fades in from nothing its text is under any limit whatever the glass does. The card after its entrance is held to the limits.
+- **`clear` has the dark tone only.** The page that sets it answers for the contrast; the opaque surface of E04 wins over it.
+- **The floor is a literal in each rule**, not a property, so no value of a page goes under it. `--w-glass-tint` is a number from 0 to 1 that only adds; a broken value drops the gradient and keeps the floor.
+- **The blur of 12 px that the board gives a button on glass is left out**: an inner filter blurs the decoration of the card under it.
+- **Blur is judged from video frames**: a Playwright screenshot of Firefox and WebKit does not draw `backdrop-filter`, so their captures and contrast figures are of the tint alone.

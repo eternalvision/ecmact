@@ -1,0 +1,9 @@
+photo.jpg: "Rolling hills" by Bruno Soares (https://unsplash.com/@muringa)
+
+Source:   https://commons.wikimedia.org/wiki/File:Rolling_hills_(Unsplash).jpg
+Original: https://unsplash.com/photos/ISKDP90vvgU
+Licence:  CC0 1.0 Universal Public Domain Dedication (published on Unsplash before 5 June 2017, as the source page says)
+Taken:    2015-01-26
+Fetched:  2026-12-26, 722229 bytes, unchanged
+
+A test fixture of the glass (E02). It is not part of the site bundle.
