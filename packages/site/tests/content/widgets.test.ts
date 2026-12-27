@@ -662,7 +662,7 @@ describe('the words of the widgets of the set (S08)', () => {
 
 describe('the storage of the widgets (B06)', () => {
   it('is touched by no file but those of the closed list and one of the first set', () => {
-    expect(storageFiles).toEqual(['/src/widgets/whatsNew.ts']);
+    expect(storageFiles).toEqual(['/src/widgets/whatsNew.ts', '/src/widgets/readerControls.ts']);
     const allowed = [...storageFiles, ...legacyStorage];
     Object.entries(raw)
       .filter(([path]) => !allowed.includes(path))

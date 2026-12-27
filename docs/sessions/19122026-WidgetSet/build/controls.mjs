@@ -28,6 +28,7 @@ import { buildControls, controlsPage } from './controlsPage.mjs';
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target media   (the divider and the clip, US2.7)
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target build   (the tabs, the copy and the steppers, US2.8)
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target dock    (the search dock, US4.2)
+ *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target liquid  (the notices and the reader bar, US4.3)
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --serve  (only serves the page, for the screen reader pass)
  *
  * Run from the repository root, on Node 22. The record goes to `measure/controls.json`.
@@ -2558,8 +2559,405 @@ const dock = async () => {
   }
 };
 
+/**
+ * `toast-stack` and `reader-controls` (US4.3, AC-02 to AC-07, W-3): the keyboard, the focus, the sizes of the targets,
+ * the custom properties and what a choice does to the page, at 240, 260 and 360 pixels.
+ */
+const liquid = async () => {
+  const { buildSession, installFixtures, sessionPage } = await import('./lib.mjs');
+  const items = JSON.stringify([
+    { id: '1', title: 'Saved', body: 'Your draft is safe.', kind: 'ok' },
+    { id: '2', title: 'Deployed', body: 'Pages finished the build.', kind: 'info' },
+    { id: '3', title: 'New comment', body: 'On the pricing page.', kind: 'warn' },
+  ]);
+  const story =
+    '<div id="story" style="margin:0 0 24px">' +
+    '<p>Sample text of a story.</p>'.repeat(60) +
+    '</div>';
+  const widths = [240, 260, 360];
+  const pages = widths.map((width) => ({
+    path: `/liquid-${width}.html`,
+    html: sessionPage(
+      [
+        { tag: 'toast-stack', attributes: { items } },
+        { tag: 'reader-controls', attributes: { target: '#story', 'storage-key': 'check' } },
+      ],
+      { width },
+    ).replace('<body>', `<body>${story}`),
+  }));
+  const local = await serveBuilt(await buildSession(['toast-stack', 'reader-controls']), pages);
+  try {
+    const engines = await eachEngine(async (name, browser) => {
+      const problems = [];
+      const out = { targets: {}, focus: [], order: [], custom: {} };
+      const expect = (ok, text) => ok || problems.push(text);
+      const tabKey = name === 'webkit' ? 'Alt+Tab' : 'Tab';
+      const open = async (width) => {
+        const context = await browser.newContext({ viewport: { width: 440, height: 800 } });
+        const log = await installFixtures(context);
+        const page = await context.newPage();
+        page.on('pageerror', (error) => problems.push(error.message));
+        await page.goto(`${local.origin}${base}/liquid-${width}.html`);
+        await page.waitForFunction(() => document.querySelector('reader-controls')?.shadowRoot);
+        await page.evaluate(() => document.fonts.ready);
+        await page.evaluate(() => {
+          window.__events = [];
+          document
+            .querySelector('toast-stack')
+            .addEventListener('dismiss', (e) => window.__events.push(e.detail));
+          document
+            .querySelector('reader-controls')
+            .addEventListener('change', (e) => window.__events.push(e.detail));
+        });
+        return { context, page, log };
+      };
+      const focused = (page) =>
+        page.evaluate(() => {
+          let el = document.activeElement;
+          while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
+          const s = getComputedStyle(el);
+          return {
+            host: document.activeElement.localName,
+            name: el.getAttribute('aria-label') || el.textContent.trim().slice(0, 40),
+            role: el.getAttribute('role') || el.localName,
+            ring: s.outlineStyle === 'none' ? 0 : parseFloat(s.outlineWidth),
+          };
+        });
+      // a target is 44 pixels when a press 21.5 pixels from its middle, each way, still reaches it (a scaled card
+      // draws a smaller box, the area that answers is what counts).
+      const sizes = async (page, tag) => {
+        const found = [];
+        const buttons = page.locator(`${tag} button`);
+        for (let at = 0; at < (await buttons.count()); at++)
+          found.push(
+            await buttons.nth(at).evaluate((el) => {
+              el.scrollIntoView({ block: 'center' });
+              const r = el.getBoundingClientRect();
+              const x = r.left + r.width / 2;
+              const y = r.top + r.height / 2;
+              const reaches = [
+                [-21.5, 0],
+                [21.5, 0],
+                [0, -21.5],
+                [0, 21.5],
+              ].every(([dx, dy]) => el.getRootNode().elementFromPoint(x + dx, y + dy) === el);
+              return {
+                name: el.getAttribute('aria-label') || el.textContent.trim(),
+                w: Math.round(r.width),
+                h: Math.round(r.height),
+                reaches,
+              };
+            }),
+          );
+        return found;
+      };
+
+      for (const width of widths) {
+        const { context, page } = await open(width);
+        for (const tag of ['toast-stack', 'reader-controls']) {
+          const found = await sizes(page, tag);
+          out.targets[`${tag} ${width}`] = found;
+          for (const t of found)
+            expect(
+              t.reaches,
+              `${tag} ${width}: "${t.name}" answers under 44 pixels (${t.w} by ${t.h})`,
+            );
+          const wide = await page.evaluate((host) => {
+            const el = document.querySelector(host);
+            return el.scrollWidth - el.clientWidth;
+          }, tag);
+          expect(wide <= 1, `${tag} ${width}: ${wide} pixels wider than its place`);
+        }
+        await context.close();
+      }
+
+      // the keyboard, at 360 pixels.
+      const { context, page, log } = await open(360);
+      const read = () =>
+        page.evaluate(() => {
+          const story = document.querySelector('#story');
+          const root = document.querySelector('reader-controls').shadowRoot;
+          return {
+            size: story.style.fontSize,
+            theme: story.getAttribute('data-reader-theme'),
+            output: root.querySelector('output').textContent,
+            checked: root.querySelector('[aria-checked=true]').textContent,
+            stored: window.localStorage.getItem('ecmact-reader:check'),
+            events: window.__events.length,
+          };
+        });
+      await page.locator('toast-stack button').first().focus();
+      for (let i = 0; i < 9; i++) {
+        const at = await focused(page);
+        if (at.host === 'body') break;
+        out.order.push(`${at.host}: ${at.name}`);
+        expect(at.ring >= 2, `no focus ring on ${at.host} "${at.name}"`);
+        await page.keyboard.press(tabKey);
+      }
+      const names = out.order.join(' | ');
+      for (const wanted of [
+        'Dismiss Saved',
+        'Dismiss Deployed',
+        'Dismiss New comment',
+        'Smaller text',
+        'Larger text',
+        'Night',
+      ])
+        expect(names.includes(wanted), `the Tab key never reaches "${wanted}": ${names}`);
+      expect(!names.includes('Paper'), 'the radio group is more than one stop of the Tab key');
+
+      await page.locator('toast-stack button').nth(1).focus();
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(300);
+      const after = await focused(page);
+      out.focus.push(`after dismiss of the second: ${after.host} "${after.name}"`);
+      expect(after.host === 'toast-stack', `focus fell to ${after.host} after a dismiss`);
+      expect((await page.locator('toast-stack .c-note').count()) === 2, 'the notice stayed');
+      for (let left = 2; left > 0; left--) {
+        await page.locator('toast-stack button').first().focus();
+        await page.keyboard.press('Space');
+        await page.waitForTimeout(200);
+      }
+      const last = await focused(page);
+      out.focus.push(`after the last dismiss: ${last.host} "${last.name}" ${last.role}`);
+      expect(
+        last.host === 'toast-stack' && last.role === 'log',
+        `focus fell to ${last.host} ${last.role}`,
+      );
+      const region = await page.evaluate(() => {
+        const log = document.querySelector('toast-stack').shadowRoot.querySelector('[role=log]');
+        return { live: log.getAttribute('aria-live'), name: log.getAttribute('aria-label') };
+      });
+      expect(
+        region.live === 'polite' && region.name === 'Notifications',
+        `the region is ${JSON.stringify(region)}`,
+      );
+
+      const start = await read();
+      out.start = start;
+      expect(
+        start.size === '' && start.theme === 'night' && start.stored === null,
+        `at the start ${JSON.stringify(start)}`,
+      );
+      await page.locator('reader-controls button[aria-label="Larger text"]').focus();
+      await page.keyboard.press('Enter');
+      const bigger = await read();
+      expect(
+        bigger.size === '112%' && bigger.output === '112%',
+        `after Larger: ${JSON.stringify(bigger)}`,
+      );
+      await page.keyboard.press('Enter');
+      await page.keyboard.press('Enter');
+      const limit = await read();
+      expect(limit.output === '124%', `past the last step: ${limit.output}`);
+      const off = await page
+        .locator('reader-controls button[aria-label="Larger text"]')
+        .getAttribute('aria-disabled');
+      expect(off === 'true', `Larger at the limit: aria-disabled ${off}`);
+      await page.locator('reader-controls [role=radio][aria-checked=true]').focus();
+      const walk = [];
+      for (const key of ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowLeft', 'Home', 'End']) {
+        await page.keyboard.press(key);
+        walk.push((await read()).checked);
+      }
+      out.walk = walk;
+      expect(
+        walk.join() === 'Paper,Sepia,Night,Sepia,Night,Sepia',
+        `the arrows walk ${walk.join()}`,
+      );
+      const chosen = await read();
+      expect(
+        chosen.theme === 'sepia' && chosen.stored === '{"size":124,"theme":"sepia"}',
+        `what is kept: ${JSON.stringify(chosen)}`,
+      );
+      await page.reload();
+      await page.waitForFunction(() => document.querySelector('reader-controls')?.shadowRoot);
+      await page.waitForTimeout(300);
+      await page.evaluate(() => (window.__events = []));
+      const again = await read();
+      out.again = again;
+      expect(
+        again.output === '124%' && again.checked === 'Sepia',
+        `after a reload: ${JSON.stringify(again)}`,
+      );
+
+      const custom = (tag, selector, property, value, prop) =>
+        page.evaluate(
+          ([host, q, name, v, p]) => {
+            const el = document.querySelector(host);
+            const part = () => getComputedStyle(el.shadowRoot.querySelector(q))[p];
+            const before = part();
+            el.style.setProperty(name, v);
+            const after = part();
+            el.style.removeProperty(name);
+            return { before, after };
+          },
+          [tag, selector, property, value, prop],
+        );
+      await page.reload();
+      await page.waitForFunction(() =>
+        document.querySelector('toast-stack')?.shadowRoot?.querySelector('.c-note'),
+      );
+      for (const [tag, selector, property, value, prop] of [
+        ['toast-stack', '.title', '--w-fg', 'rgb(1, 2, 3)', 'color'],
+        ['toast-stack', '.dot.info', '--w-accent', 'rgb(1, 2, 3)', 'backgroundColor'],
+        ['toast-stack', '.title', '--w-font', 'monospace', 'fontFamily'],
+        ['toast-stack', '.c-note', '--w-radius', '3px', 'borderTopLeftRadius'],
+        ['toast-stack', '.c-note', '--w-glass-tint', '0.9', 'backgroundImage'],
+        ['reader-controls', 'output', '--w-fg', 'rgb(1, 2, 3)', 'color'],
+        ['reader-controls', '.fill', '--w-accent', 'rgb(1, 2, 3)', 'backgroundColor'],
+        ['reader-controls', '.c-step button', '--w-font', 'monospace', 'fontFamily'],
+        ['reader-controls', '.bar', '--w-radius', '3px', 'borderTopLeftRadius'],
+        [
+          'reader-controls',
+          '.c-seg',
+          '--w-glass-blur',
+          '3px',
+          name === 'webkit' ? 'webkitBackdropFilter' : 'backdropFilter',
+        ],
+      ]) {
+        const read = await custom(tag, selector, property, value, prop);
+        out.custom[`${tag} ${property}`] = read;
+        expect(read.before !== read.after, `${tag}: ${property} changes nothing (${read.before})`);
+      }
+      // the focus ring takes `--w-focus`; the dismiss buttons take `--w-glass-blur`.
+      for (const [tag, selector] of [
+        ['toast-stack', 'button'],
+        ['reader-controls', '.c-step button'],
+      ]) {
+        const read = await page.evaluate(
+          ([host, q]) => {
+            const el = document.querySelector(host);
+            const button = el.shadowRoot.querySelector(q);
+            button.focus({ focusVisible: true });
+            const before = getComputedStyle(button).outlineColor;
+            el.style.setProperty('--w-focus', 'rgb(1, 2, 3)');
+            const after = getComputedStyle(button).outlineColor;
+            el.style.removeProperty('--w-focus');
+            return { before, after };
+          },
+          [tag, selector],
+        );
+        out.custom[`${tag} --w-focus`] = read;
+        expect(read.before !== read.after, `${tag}: --w-focus changes nothing (${read.before})`);
+      }
+      const blur = await page.evaluate(
+        (prop) => {
+          const el = document.querySelector('toast-stack');
+          const part = () =>
+            getComputedStyle(el.shadowRoot.querySelector('button'), '::before')[prop];
+          const before = part();
+          el.style.setProperty('--w-glass-blur', '3px');
+          const after = part();
+          el.style.removeProperty('--w-glass-blur');
+          return { before, after };
+        },
+        name === 'webkit' ? 'webkitBackdropFilter' : 'backdropFilter',
+      );
+      out.custom['toast-stack --w-glass-blur'] = blur;
+      expect(
+        blur.before !== blur.after,
+        `toast-stack: --w-glass-blur changes nothing (${blur.before})`,
+      );
+      // a step is read from the size the element has of its own, so that a larger one is never smaller.
+      await page.evaluate(() => {
+        window.localStorage.clear();
+      });
+      const sized = () =>
+        page.evaluate(() =>
+          parseFloat(getComputedStyle(document.querySelector('#story')).fontSize),
+        );
+      await page.evaluate(() => {
+        const bar = document.querySelector('reader-controls');
+        bar.setAttribute('target', '');
+        bar.setAttribute('size', '88');
+        bar.setAttribute('size', '100');
+        document.querySelector('#story').style.fontSize = '20px';
+        bar.setAttribute('target', '#story');
+        bar.removeAttribute('storage-key');
+      });
+      await page.waitForTimeout(200);
+      const own = await sized();
+      const larger = page.locator('reader-controls button[aria-label="Larger text"]');
+      await larger.click();
+      const one = await sized();
+      await larger.click();
+      const two = await sized();
+      out.scale = { own, one, two };
+      expect(
+        own === 20 && Math.abs(one - 22.4) < 0.1 && Math.abs(two - 24.8) < 0.1,
+        `sizes of a 20px story: ${JSON.stringify(out.scale)}`,
+      );
+      // the same with a transition on the font size of the story, which would answer with the size it starts from.
+      await page.evaluate(() => {
+        const bar = document.querySelector('reader-controls');
+        bar.setAttribute('target', '');
+        bar.setAttribute('size', '88');
+        bar.setAttribute('size', '100');
+        const story = document.querySelector('#story');
+        story.style.fontSize = '20px';
+        story.style.transition = 'all 0.3s';
+        bar.setAttribute('target', '#story');
+      });
+      await page.waitForTimeout(600);
+      await larger.click();
+      await page.waitForTimeout(600);
+      out.faded = await sized();
+      expect(Math.abs(out.faded - 22.4) < 0.1, `a story that fades: ${out.faded}`);
+
+      // a row that is drawn anew under a pointer that rests on it stays.
+      await page.evaluate(() => {
+        const stack = document.querySelector('toast-stack');
+        stack.setAttribute(
+          'items',
+          '[{"id":"r","title":"Rest","body":"A long line that the page changes."}]',
+        );
+        stack.setAttribute('duration', '5');
+      });
+      await page.locator('toast-stack .c-note').hover();
+      await page.evaluate(() =>
+        document
+          .querySelector('toast-stack')
+          .setAttribute('items', '[{"id":"r","title":"Rest","body":"Changed."}]'),
+      );
+      await page.waitForTimeout(7000);
+      const rested = await page.locator('toast-stack .c-note').count();
+      expect(rested === 1, 'a redrawn row ran out under the pointer');
+      await page.mouse.move(430, 790);
+      await page.waitForTimeout(6500);
+      const left = await page.locator('toast-stack .c-note').count();
+      out.rest = { rested, left };
+      expect(left === 0, 'the row never ran out after the pointer left');
+      const leaks = log.requests.filter((r) => !r.local).map((r) => r.url);
+      expect(leaks.length === 0, `requests outside: ${leaks.join(' ')}`);
+      await context.close();
+      return { ...out, problems };
+    }, only);
+    const problems = Object.entries(engines).flatMap(([e, r]) =>
+      r.problems.map((p) => `${e} / ${p}`),
+    );
+    const record = {
+      ...(await stamp('controls')),
+      status: 'measured',
+      story: 'US4.3',
+      engines,
+      problems,
+    };
+    console.log(`controls of the liquid widgets: ${problems.length} problems`);
+    problems.forEach((p) => console.log(`  ${p}`));
+    console.log(await writeRecord('controls-liquid', record));
+    process.exitCode = problems.length ? 1 : 0;
+  } finally {
+    local.close();
+  }
+};
+
 if (options.target === 'daily') {
   await dailySection();
+  process.exit();
+}
+if (options.target === 'liquid') {
+  await liquid();
   process.exit();
 }
 if (options.target === 'dock') {

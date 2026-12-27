@@ -1,0 +1,773 @@
+{
+  "script": "controls",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "14042e4f",
+  "at": "2026-12-27T22:37:21.349Z",
+  "status": "measured",
+  "story": "US4.3",
+  "engines": {
+    "chromium": {
+      "targets": {
+        "toast-stack 240": [
+          {
+            "name": "Dismiss Saved",
+            "w": 44,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Dismiss Deployed",
+            "w": 43,
+            "h": 43,
+            "reaches": true
+          },
+          {
+            "name": "Dismiss New comment",
+            "w": 41,
+            "h": 41,
+            "reaches": true
+          }
+        ],
+        "reader-controls 240": [
+          {
+            "name": "Smaller text",
+            "w": 46,
+            "h": 48,
+            "reaches": true
+          },
+          {
+            "name": "Larger text",
+            "w": 46,
+            "h": 48,
+            "reaches": true
+          },
+          {
+            "name": "Night",
+            "w": 59,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Paper",
+            "w": 62,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Sepia",
+            "w": 60,
+            "h": 44,
+            "reaches": true
+          }
+        ],
+        "toast-stack 260": [
+          {
+            "name": "Dismiss Saved",
+            "w": 44,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Dismiss Deployed",
+            "w": 43,
+            "h": 43,
+            "reaches": true
+          },
+          {
+            "name": "Dismiss New comment",
+            "w": 41,
+            "h": 41,
+            "reaches": true
+          }
+        ],
+        "reader-controls 260": [
+          {
+            "name": "Smaller text",
+            "w": 46,
+            "h": 48,
+            "reaches": true
+          },
+          {
+            "name": "Larger text",
+            "w": 46,
+            "h": 48,
+            "reaches": true
+          },
+          {
+            "name": "Night",
+            "w": 59,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Paper",
+            "w": 62,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Sepia",
+            "w": 60,
+            "h": 44,
+            "reaches": true
+          }
+        ],
+        "toast-stack 360": [
+          {
+            "name": "Dismiss Saved",
+            "w": 44,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Dismiss Deployed",
+            "w": 43,
+            "h": 43,
+            "reaches": true
+          },
+          {
+            "name": "Dismiss New comment",
+            "w": 41,
+            "h": 41,
+            "reaches": true
+          }
+        ],
+        "reader-controls 360": [
+          {
+            "name": "Smaller text",
+            "w": 46,
+            "h": 48,
+            "reaches": true
+          },
+          {
+            "name": "Larger text",
+            "w": 46,
+            "h": 48,
+            "reaches": true
+          },
+          {
+            "name": "Night",
+            "w": 59,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Paper",
+            "w": 62,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Sepia",
+            "w": 60,
+            "h": 44,
+            "reaches": true
+          }
+        ]
+      },
+      "focus": [
+        "after dismiss of the second: toast-stack \"Dismiss New comment\"",
+        "after the last dismiss: toast-stack \"Notifications\" log"
+      ],
+      "order": [
+        "toast-stack: Dismiss Saved",
+        "toast-stack: Dismiss Deployed",
+        "toast-stack: Dismiss New comment",
+        "reader-controls: Smaller text",
+        "reader-controls: Larger text",
+        "reader-controls: Night"
+      ],
+      "custom": {
+        "toast-stack --w-fg": {
+          "before": "rgb(242, 251, 255)",
+          "after": "rgb(1, 2, 3)"
+        },
+        "toast-stack --w-accent": {
+          "before": "rgb(95, 227, 255)",
+          "after": "rgb(1, 2, 3)"
+        },
+        "toast-stack --w-font": {
+          "before": "ecmact-w-inter-tight, \"Inter Tight\", sans-serif",
+          "after": "monospace"
+        },
+        "toast-stack --w-radius": {
+          "before": "24px",
+          "after": "3px"
+        },
+        "toast-stack --w-glass-tint": {
+          "before": "linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.063) 70%), linear-gradient(rgba(7, 16, 22, 0), rgba(7, 16, 22, 0))",
+          "after": "linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.063) 70%), linear-gradient(rgba(7, 16, 22, 0.376), rgba(7, 16, 22, 0.376))"
+        },
+        "reader-controls --w-fg": {
+          "before": "rgb(242, 251, 255)",
+          "after": "rgb(1, 2, 3)"
+        },
+        "reader-controls --w-accent": {
+          "before": "rgb(95, 227, 255)",
+          "after": "rgb(1, 2, 3)"
+        },
+        "reader-controls --w-font": {
+          "before": "ecmact-w-inter-tight, \"Inter Tight\", sans-serif",
+          "after": "monospace"
+        },
+        "reader-controls --w-radius": {
+          "before": "18px",
+          "after": "3px"
+        },
+        "reader-controls --w-glass-blur": {
+          "before": "blur(12px) saturate(1.5)",
+          "after": "blur(3px) saturate(1.5)"
+        },
+        "toast-stack --w-focus": {
+          "before": "rgb(95, 227, 255)",
+          "after": "rgb(1, 2, 3)"
+        },
+        "reader-controls --w-focus": {
+          "before": "rgb(95, 227, 255)",
+          "after": "rgb(1, 2, 3)"
+        },
+        "toast-stack --w-glass-blur": {
+          "before": "blur(12px) saturate(1.5)",
+          "after": "blur(3px) saturate(1.5)"
+        }
+      },
+      "start": {
+        "size": "",
+        "theme": "night",
+        "output": "100%",
+        "checked": "Night",
+        "stored": null,
+        "events": 3
+      },
+      "walk": ["Paper", "Sepia", "Night", "Sepia", "Night", "Sepia"],
+      "again": {
+        "size": "124%",
+        "theme": "sepia",
+        "output": "124%",
+        "checked": "Sepia",
+        "stored": "{\"size\":124,\"theme\":\"sepia\"}",
+        "events": 0
+      },
+      "scale": {
+        "own": 20,
+        "one": 22.4,
+        "two": 24.8
+      },
+      "faded": 22.4,
+      "rest": {
+        "rested": 1,
+        "left": 0
+      },
+      "problems": []
+    },
+    "firefox": {
+      "targets": {
+        "toast-stack 240": [
+          {
+            "name": "Dismiss Saved",
+            "w": 44,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Dismiss Deployed",
+            "w": 43,
+            "h": 43,
+            "reaches": true
+          },
+          {
+            "name": "Dismiss New comment",
+            "w": 41,
+            "h": 41,
+            "reaches": true
+          }
+        ],
+        "reader-controls 240": [
+          {
+            "name": "Smaller text",
+            "w": 46,
+            "h": 48,
+            "reaches": true
+          },
+          {
+            "name": "Larger text",
+            "w": 46,
+            "h": 48,
+            "reaches": true
+          },
+          {
+            "name": "Night",
+            "w": 59,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Paper",
+            "w": 62,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Sepia",
+            "w": 60,
+            "h": 44,
+            "reaches": true
+          }
+        ],
+        "toast-stack 260": [
+          {
+            "name": "Dismiss Saved",
+            "w": 44,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Dismiss Deployed",
+            "w": 43,
+            "h": 43,
+            "reaches": true
+          },
+          {
+            "name": "Dismiss New comment",
+            "w": 41,
+            "h": 41,
+            "reaches": true
+          }
+        ],
+        "reader-controls 260": [
+          {
+            "name": "Smaller text",
+            "w": 46,
+            "h": 48,
+            "reaches": true
+          },
+          {
+            "name": "Larger text",
+            "w": 46,
+            "h": 48,
+            "reaches": true
+          },
+          {
+            "name": "Night",
+            "w": 59,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Paper",
+            "w": 62,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Sepia",
+            "w": 60,
+            "h": 44,
+            "reaches": true
+          }
+        ],
+        "toast-stack 360": [
+          {
+            "name": "Dismiss Saved",
+            "w": 44,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Dismiss Deployed",
+            "w": 43,
+            "h": 43,
+            "reaches": true
+          },
+          {
+            "name": "Dismiss New comment",
+            "w": 41,
+            "h": 41,
+            "reaches": true
+          }
+        ],
+        "reader-controls 360": [
+          {
+            "name": "Smaller text",
+            "w": 46,
+            "h": 48,
+            "reaches": true
+          },
+          {
+            "name": "Larger text",
+            "w": 46,
+            "h": 48,
+            "reaches": true
+          },
+          {
+            "name": "Night",
+            "w": 59,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Paper",
+            "w": 62,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Sepia",
+            "w": 60,
+            "h": 44,
+            "reaches": true
+          }
+        ]
+      },
+      "focus": [
+        "after dismiss of the second: toast-stack \"Dismiss New comment\"",
+        "after the last dismiss: toast-stack \"Notifications\" log"
+      ],
+      "order": [
+        "toast-stack: Dismiss Saved",
+        "toast-stack: Dismiss Deployed",
+        "toast-stack: Dismiss New comment",
+        "reader-controls: Smaller text",
+        "reader-controls: Larger text",
+        "reader-controls: Night"
+      ],
+      "custom": {
+        "toast-stack --w-fg": {
+          "before": "rgb(242, 251, 255)",
+          "after": "rgb(1, 2, 3)"
+        },
+        "toast-stack --w-accent": {
+          "before": "rgb(95, 227, 255)",
+          "after": "rgb(1, 2, 3)"
+        },
+        "toast-stack --w-font": {
+          "before": "ecmact-w-inter-tight, Inter Tight, sans-serif",
+          "after": "monospace"
+        },
+        "toast-stack --w-radius": {
+          "before": "24px",
+          "after": "3px"
+        },
+        "toast-stack --w-glass-tint": {
+          "before": "linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.063) 70%), linear-gradient(rgba(7, 16, 22, 0), rgba(7, 16, 22, 0))",
+          "after": "linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.063) 70%), linear-gradient(rgba(7, 16, 22, 0.375), rgba(7, 16, 22, 0.375))"
+        },
+        "reader-controls --w-fg": {
+          "before": "rgb(242, 251, 255)",
+          "after": "rgb(1, 2, 3)"
+        },
+        "reader-controls --w-accent": {
+          "before": "rgb(95, 227, 255)",
+          "after": "rgb(1, 2, 3)"
+        },
+        "reader-controls --w-font": {
+          "before": "ecmact-w-inter-tight, Inter Tight, sans-serif",
+          "after": "monospace"
+        },
+        "reader-controls --w-radius": {
+          "before": "18px",
+          "after": "3px"
+        },
+        "reader-controls --w-glass-blur": {
+          "before": "blur(12px) saturate(1.5)",
+          "after": "blur(3px) saturate(1.5)"
+        },
+        "toast-stack --w-focus": {
+          "before": "rgb(95, 227, 255)",
+          "after": "rgb(1, 2, 3)"
+        },
+        "reader-controls --w-focus": {
+          "before": "rgb(95, 227, 255)",
+          "after": "rgb(1, 2, 3)"
+        },
+        "toast-stack --w-glass-blur": {
+          "before": "blur(12px) saturate(1.5)",
+          "after": "blur(3px) saturate(1.5)"
+        }
+      },
+      "start": {
+        "size": "",
+        "theme": "night",
+        "output": "100%",
+        "checked": "Night",
+        "stored": null,
+        "events": 3
+      },
+      "walk": ["Paper", "Sepia", "Night", "Sepia", "Night", "Sepia"],
+      "again": {
+        "size": "124%",
+        "theme": "sepia",
+        "output": "124%",
+        "checked": "Sepia",
+        "stored": "{\"size\":124,\"theme\":\"sepia\"}",
+        "events": 0
+      },
+      "scale": {
+        "own": 20,
+        "one": 22.4,
+        "two": 24.8
+      },
+      "faded": 22.4,
+      "rest": {
+        "rested": 1,
+        "left": 0
+      },
+      "problems": []
+    },
+    "webkit": {
+      "targets": {
+        "toast-stack 240": [
+          {
+            "name": "Dismiss Saved",
+            "w": 44,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Dismiss Deployed",
+            "w": 43,
+            "h": 43,
+            "reaches": true
+          },
+          {
+            "name": "Dismiss New comment",
+            "w": 41,
+            "h": 41,
+            "reaches": true
+          }
+        ],
+        "reader-controls 240": [
+          {
+            "name": "Smaller text",
+            "w": 46,
+            "h": 48,
+            "reaches": true
+          },
+          {
+            "name": "Larger text",
+            "w": 46,
+            "h": 48,
+            "reaches": true
+          },
+          {
+            "name": "Night",
+            "w": 59,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Paper",
+            "w": 62,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Sepia",
+            "w": 60,
+            "h": 44,
+            "reaches": true
+          }
+        ],
+        "toast-stack 260": [
+          {
+            "name": "Dismiss Saved",
+            "w": 44,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Dismiss Deployed",
+            "w": 43,
+            "h": 43,
+            "reaches": true
+          },
+          {
+            "name": "Dismiss New comment",
+            "w": 41,
+            "h": 41,
+            "reaches": true
+          }
+        ],
+        "reader-controls 260": [
+          {
+            "name": "Smaller text",
+            "w": 46,
+            "h": 48,
+            "reaches": true
+          },
+          {
+            "name": "Larger text",
+            "w": 46,
+            "h": 48,
+            "reaches": true
+          },
+          {
+            "name": "Night",
+            "w": 59,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Paper",
+            "w": 62,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Sepia",
+            "w": 60,
+            "h": 44,
+            "reaches": true
+          }
+        ],
+        "toast-stack 360": [
+          {
+            "name": "Dismiss Saved",
+            "w": 44,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Dismiss Deployed",
+            "w": 43,
+            "h": 43,
+            "reaches": true
+          },
+          {
+            "name": "Dismiss New comment",
+            "w": 41,
+            "h": 41,
+            "reaches": true
+          }
+        ],
+        "reader-controls 360": [
+          {
+            "name": "Smaller text",
+            "w": 46,
+            "h": 48,
+            "reaches": true
+          },
+          {
+            "name": "Larger text",
+            "w": 46,
+            "h": 48,
+            "reaches": true
+          },
+          {
+            "name": "Night",
+            "w": 59,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Paper",
+            "w": 62,
+            "h": 44,
+            "reaches": true
+          },
+          {
+            "name": "Sepia",
+            "w": 60,
+            "h": 44,
+            "reaches": true
+          }
+        ]
+      },
+      "focus": [
+        "after dismiss of the second: toast-stack \"Dismiss New comment\"",
+        "after the last dismiss: toast-stack \"Notifications\" log"
+      ],
+      "order": [
+        "toast-stack: Dismiss Saved",
+        "toast-stack: Dismiss Deployed",
+        "toast-stack: Dismiss New comment",
+        "reader-controls: Smaller text",
+        "reader-controls: Larger text",
+        "reader-controls: Night"
+      ],
+      "custom": {
+        "toast-stack --w-fg": {
+          "before": "rgb(242, 251, 255)",
+          "after": "rgb(1, 2, 3)"
+        },
+        "toast-stack --w-accent": {
+          "before": "rgb(95, 227, 255)",
+          "after": "rgb(1, 2, 3)"
+        },
+        "toast-stack --w-font": {
+          "before": "ecmact-w-inter-tight, Inter Tight, sans-serif",
+          "after": "monospace"
+        },
+        "toast-stack --w-radius": {
+          "before": "24px",
+          "after": "3px"
+        },
+        "toast-stack --w-glass-tint": {
+          "before": "linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.063) 70%), linear-gradient(rgba(7, 16, 22, 0), rgba(7, 16, 22, 0))",
+          "after": "linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.063) 70%), linear-gradient(rgba(7, 16, 22, 0.376), rgba(7, 16, 22, 0.376))"
+        },
+        "reader-controls --w-fg": {
+          "before": "rgb(242, 251, 255)",
+          "after": "rgb(1, 2, 3)"
+        },
+        "reader-controls --w-accent": {
+          "before": "rgb(95, 227, 255)",
+          "after": "rgb(1, 2, 3)"
+        },
+        "reader-controls --w-font": {
+          "before": "ecmact-w-inter-tight, Inter Tight, sans-serif",
+          "after": "monospace"
+        },
+        "reader-controls --w-radius": {
+          "before": "18px",
+          "after": "3px"
+        },
+        "reader-controls --w-glass-blur": {
+          "before": "blur(12px) saturate(1.5)",
+          "after": "blur(3px) saturate(1.5)"
+        },
+        "toast-stack --w-focus": {
+          "before": "rgb(95, 227, 255)",
+          "after": "rgb(1, 2, 3)"
+        },
+        "reader-controls --w-focus": {
+          "before": "rgb(95, 227, 255)",
+          "after": "rgb(1, 2, 3)"
+        },
+        "toast-stack --w-glass-blur": {
+          "before": "blur(12px) saturate(1.5)",
+          "after": "blur(3px) saturate(1.5)"
+        }
+      },
+      "start": {
+        "size": "",
+        "theme": "night",
+        "output": "100%",
+        "checked": "Night",
+        "stored": null,
+        "events": 3
+      },
+      "walk": ["Paper", "Sepia", "Night", "Sepia", "Night", "Sepia"],
+      "again": {
+        "size": "124%",
+        "theme": "sepia",
+        "output": "124%",
+        "checked": "Sepia",
+        "stored": "{\"size\":124,\"theme\":\"sepia\"}",
+        "events": 0
+      },
+      "scale": {
+        "own": 20,
+        "one": 22.4,
+        "two": 24.799999
+      },
+      "faded": 22.4,
+      "rest": {
+        "rested": 1,
+        "left": 0
+      },
+      "problems": []
+    }
+  },
+  "problems": []
+}

@@ -190,6 +190,31 @@ export const setAttributes = {
     hotkey: 'k',
     ask: '',
   },
+  // three notices with a word, a sentence and a right-to-left run that cannot fit (US4.3).
+  'toast-stack': {
+    items: JSON.stringify(
+      [
+        'Pneumonoultramicroscopicsilicovolcanoconiosis',
+        'A very long sentence that keeps going well past the end of any line a card could hold for it',
+        'نص طويل جدا يستمر إلى ما بعد نهاية أي سطر يمكن أن تحمله البطاقة',
+      ].map((text, at) => ({
+        id: `n${at}`,
+        title: text,
+        body: text,
+        kind: ['ok', 'info', 'warn'][at],
+      })),
+    ),
+  },
+  // the longest words of the themes and of the lines, the largest steps, the read text of the session page (US4.3).
+  'reader-controls': {
+    target: '#story',
+    themes: 'night,paper,sepia',
+    'theme-labels':
+      'Pneumonoultramicroscopicsilicovolcanoconiosis,A very long name of a theme,Sepia',
+    sizes: '100,1000',
+    'left-text': 'Pneumonoultramicroscopicsilicovolcanoconiosis {n} min left',
+    'read-text': '{n}% read of a very long sentence that keeps going past the end of any line',
+  },
   // the longest round and the most rounds that can be asked for.
   'pomodoro-timer': { minutes: '999', rounds: '99' },
   // seven ingredients with long names and the largest amounts, for the most servings.

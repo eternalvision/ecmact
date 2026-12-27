@@ -1268,3 +1268,16 @@ Taken by the session; the owner may reverse each.
 - **A new word, `count-all-text`** ("{n} found"), for an index with no scopes; spec 7.2 and 7.3 do not list it.
 - **At most 20 scopes and 20 results.** An entry whose scope is past the twentieth is found under no choice.
 - **An entry with no scope is found in every scope.**
+
+## D254 (2026-12-27) US4.3: `toast-stack` and `reader-controls` (#263)
+
+- **The reader bar in Paper (owner):** shown the Paper card of the board beside the widget, where the board keeps the dark glass and AC-04 asks for a tone that fits the theme, the owner answered "clear = доска": with `clear` the bar is the board's in every theme (1:1, the pairs under the limit are the exception of D252); without `clear` the tone follows the theme (light glass in Paper). The widget marks itself with `data-tone`, which the glass reads as `tone`; `tone` given by the page wins.
+
+Taken by the session; the owner may reverse each.
+
+- **`reader-controls` has a `clear` attribute**, which its row of the specification does not list.
+- **The dismiss buttons of the scaled notices** (.97, .94, as on the board) answer in an area of 44 px by an invisible layer.
+- **A notice with no title and no line is left out; a run-out notice also sends `dismiss`.**
+- **The light "ok" dot is `#276c0f`** (3:1 over every ground).
+- **Both widgets hold on a tile of 260 by 360**, so the two-cell tile of Q19 (b) is not proposed.
+- **`noticeList` and `stepper` of `controls.ts` take options** (`draw`, `mark`, `onrow`; `lessMark`, `moreMark`); their defaults are as before.

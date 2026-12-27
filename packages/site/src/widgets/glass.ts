@@ -104,8 +104,11 @@ const tintCss = (tone: GlassTone) => {
         linear-gradient(${extra}, ${extra});`;
 };
 
+// The light tone is the attribute `tone`, or `data-tone` of a widget that chooses its own tone (E03).
+const light = `:host(:is([tone='light'], [data-tone='light']))`;
+
 // The glass of the board, with no tint (D252): the dark tone only, under the attribute `clear`.
-const clear = `:host([clear]:not([tone='light'])) .glass`;
+const clear = `:host([clear]:not([tone='light'], [data-tone='light'])) .glass`;
 
 /**
  * The translucent surface with no tint but the one the page asks for.
@@ -124,7 +127,7 @@ const clearCss = (tone: GlassTone) => {
 /**
  * The rules of the liquid family (E01 to E04), to put after `widgetCss` in the stylesheet of a widget: `.glass` is a
  * panel of glass, `.gbtn` a button on it, `.glass-label` a small label and `.glass-muted` a second line. The tone is
- * the attribute `tone` of the host.
+ * the attribute `tone` of the host; a widget that chooses a tone itself sets `data-tone` on its host.
  *
  * The panel is opaque unless the browser can blur what is behind it and the visitor does not ask for less
  * transparency (the media query lies inside `@supports`, since only there is a filter to take away). The tint is a
@@ -139,7 +142,7 @@ const clearCss = (tone: GlassTone) => {
 export const glassCss = `
   :host {${inkCss(glassTones.dark)}
   }
-  :host([tone='light']) {${inkCss(glassTones.light)}
+  ${light} {${inkCss(glassTones.light)}
   }
   .glass {
     box-sizing: border-box;
@@ -150,7 +153,7 @@ export const glassCss = `
     color: var(--w-fg, var(--glass-ink));
     font-family: var(--w-font, ${glassFace});
   }
-  :host([tone='light']) .glass {
+  ${light} .glass {
     ${opaqueCss(glassTones.light)}
   }
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
@@ -159,7 +162,7 @@ export const glassCss = `
       -webkit-backdrop-filter: blur(var(--w-glass-blur, 22px)) saturate(170%);
       backdrop-filter: blur(var(--w-glass-blur, 22px)) saturate(170%);
     }
-    :host([tone='light']) .glass {
+    ${light} .glass {
       ${tintCss(glassTones.light)}
     }
     ${clear} {
@@ -172,7 +175,7 @@ export const glassCss = `
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
       }
-      :host([tone='light']) .glass {
+      ${light} .glass {
         ${opaqueCss(glassTones.light)}
       }
     }
