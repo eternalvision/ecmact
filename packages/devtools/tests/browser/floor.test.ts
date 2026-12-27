@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import type { Browser } from 'playwright';
 import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest';
 import { launchEngine, openPage } from '@dev-tests/browser/page';
-import { environment, fixture, program, serveFixture, type Served } from '@dev-tests/browser/setup';
+import { environment, program, serveFixture, type Served } from '@dev-tests/browser/setup';
 
 /** The lowest Vite of the peer range. */
 const vite = program('vite-8-3-7', 'bin/vite.js');
@@ -14,7 +14,7 @@ let browser: Browser;
 let server: Served;
 
 beforeAll(async () => {
-  server = await serveFixture('dev', { vite, env });
+  server = await serveFixture(inject('fixture'), 'dev', { vite, env });
   browser = await launchEngine();
 });
 afterAll(async () => {
@@ -45,9 +45,9 @@ describe('Vite 8.3.7', () => {
 
   it('builds the fixture without a trace of the tools', () => {
     // under `dist`, which the dev server of the run does not watch
-    const out = join(fixture, 'dist', 'floor');
+    const out = join(inject('fixture'), 'dist', 'floor');
     execFileSync(process.execPath, [vite, 'build', '--outDir', out], {
-      cwd: fixture,
+      cwd: inject('fixture'),
       env: environment(env),
       stdio: ['ignore', 'ignore', 'inherit'],
     });

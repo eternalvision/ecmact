@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Browser, Page } from 'playwright';
@@ -265,10 +265,10 @@ describe('the dev server of the fixture', () => {
  */
 const standIn = (folder: string, exports: Record<string, unknown>): void => {
   mkdirSync(folder, { recursive: true });
-  const write = (file: string, out: string): void =>
+  const write = (file: string, name: string): void =>
     writeFileSync(
       join(folder, file),
-      `const fs = require('node:fs'); fs.mkdirSync('${out}', { recursive: true }); fs.writeFileSync('${out}/index.js', '${out}');`,
+      `const fs = require('node:fs'); const out = process.env.ECMACT_OUT + '/${name}'; fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(out + '/index.js', '${name}');`,
     );
   write('build.cjs', 'dist');
   write('dev.cjs', '.dev-dist');
@@ -303,6 +303,12 @@ describe('the installed library of the fixture', () => {
     const target = join(work, name, 'installed');
     standIn(join(work, name, 'root'), exports);
     installLibrary(join(work, name, 'root'), target);
+    // the root is only read
+    expect(readdirSync(join(work, name, 'root')).sort()).toEqual([
+      'build.cjs',
+      'dev.cjs',
+      'package.json',
+    ]);
     const read = (file: string): string => readFileSync(join(target, file), 'utf8');
     const entry = (JSON.parse(read('package.json')) as { exports: { '.': object } }).exports['.'];
     return { entry, read };
