@@ -39,6 +39,9 @@ const most = { read: 100, shown: 20 };
 /** The shortest time of a notice that runs out, in seconds (E08). */
 const shortest = 5;
 
+/** The longest time in seconds that a timer of the browser holds. */
+const longest = 2_147_483;
+
 /**
  * Reads the text of a part of a notice.
  *
@@ -134,9 +137,18 @@ export const defineToastStack = () =>
       useGlass();
       const list = computed(() => readToasts(props.items));
       const gone = signal<ReadonlySet<string>>(new Set());
-      // an id stays hidden only while the list holds it, so a page may show it again later.
+      /** The rows that were made: a row is drawn anew only when what it shows changes. */
+      const made = new Map<string, { shows: string; notice: Notice }>();
+      /** The words that each id has announced: a row that is made again with the same words is not announced again. */
+      const announced = new Map<string, string>();
+      // an id stays hidden only while the list holds it, so a page may show it again later, as a new notice.
       effect(() => {
         const held = new Set(list.value.map((toast) => toast.id));
+        [made, announced].forEach((kept) =>
+          kept.forEach((_, id) => {
+            if (!held.has(id)) kept.delete(id);
+          }),
+        );
         const before = gone.peek();
         const next = new Set([...before].filter((id) => held.has(id)));
         if (next.size !== before.size) gone.value = next;
@@ -157,7 +169,7 @@ export const defineToastStack = () =>
 
       const seconds = computed(() => {
         const asked = readNumber(props.duration, 0);
-        return asked > 0 ? Math.max(shortest, asked) : 0;
+        return asked > 0 ? Math.min(longest, Math.max(shortest, asked)) : 0;
       });
       /** The rows that the pointer is on, or that hold the focus. */
       const under = new Set<string>();
@@ -219,8 +231,6 @@ export const defineToastStack = () =>
       const wordOf = (kind: ToastKind) =>
         ({ ok: props.okName, info: props.infoName, warn: props.warnName })[kind];
       const byId = computed(() => new Map(list.value.map((toast) => [toast.id, toast])));
-      /** The rows that were made: a row is drawn anew only when what it shows changes. */
-      const made = new Map<string, { shows: string; notice: Notice }>();
       const rows = computed<Notice[]>(() =>
         shown.value.map((toast) => {
           const shows = JSON.stringify([toast, props.dismissName]);
@@ -282,8 +292,6 @@ export const defineToastStack = () =>
           lines,
         );
       };
-      /** The ids that have had a row: a row that is made again is not announced again. */
-      const announced = new Set<string>();
       /**
        * Watches the pointer and the focus on a row.
        *
@@ -292,8 +300,14 @@ export const defineToastStack = () =>
        */
       const watch = (row: HTMLElement, { id }: Notice) => {
         row.classList.add('glass');
-        if (announced.has(id)) row.setAttribute('aria-live', 'off');
-        announced.add(id);
+        const { title, body, kind } = byId.peek().get(id) as Toast;
+        const words = JSON.stringify([title, body, kind]);
+        if (announced.get(id) === words) row.setAttribute('aria-live', 'off');
+        announced.set(id, words);
+        // the row that this one replaces never says that the pointer or the focus left it.
+        under.delete(id);
+        focused.delete(id);
+        keepTime();
         /**
          * Holds or frees the row and starts or stops its timer.
          *

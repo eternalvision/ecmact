@@ -7,7 +7,7 @@ State: epic #240 "the deck", F4. Spec 1.2 and plan 1.2 are approved: `docs/plans
 Next:
 
 1. US6.1 AC-12 measures the cost of the stage with the widgets (D200, D201).
-2. Cards match `canvas/Main.dc.html` 1:1 (owner, 2026-12-22, "Совсем 1:1": contrast too, a failing board colour relaxes `contrast.mjs` for that pair, recorded; D223, D226, D229, D232, D235, D236, D241, D248). P2, P3, US4.1 (D252) and US4.2 (D253) are done; next is US4.3 (`toast-stack`, `reader-controls`). Before each story compare `canvas/Main.dc.html` with `project/Main.dc.html` of the design artifact (slug `23ace2d2-a8c0-4ad1-9490-c09414713510`). Method: `build/compareBoard.mjs <card>`; edge-to-edge parts are divs of the widget, not the shell caption (D226).
+2. Cards match `canvas/Main.dc.html` 1:1 (owner, 2026-12-22, "Совсем 1:1": contrast too, a failing board colour relaxes `contrast.mjs` for that pair, recorded; D223, D226, D229, D232, D235, D236, D241, D248). P2, P3 and P4 (D252-D254) are done; next is US5.1 (issue #264). Before each story compare `canvas/Main.dc.html` with `project/Main.dc.html` of the design artifact (slug `23ace2d2-a8c0-4ad1-9490-c09414713510`). Method: `build/compareBoard.mjs <card>`; edge-to-edge parts are divs of the widget, not the shell caption (D226).
 3. P4, P5, US6.1, US7.1 follow; one at a time (all touch `content/widgetSet.ts`).
 
 Each story: branch from `main`, PR (title only), Node 22 gate, `sdd-reviewer`, merge on green CI (D159).
@@ -19,10 +19,9 @@ Carry over:
 - PL6, D225 (#285): US6.2 names the faces `https://embed.ecmact.dev/fonts/<file>` in `site.css`.
 - No "STAR IT" or convert button: the board has none (D226).
 - `copyAction`: a second press is silent to a screen reader; `copy` may reach `codeSheet` listeners (unchecked).
-- `qr-share`: the owner scans it with two phones (iOS, Android) before US6.2 (AC-07); US6.1 quotes `longestAddress` in the reference.
+- `qr-share`: the owner scans it on iOS and Android before US6.2 (AC-07); US6.1 quotes `longestAddress`.
 - The owner confirms first captures (V07).
-- US4.3, US6.2 set `clear` on the gallery's liquid tiles (D252).
-- US4.3: a `.c-*` control loses the `.gbtn` focus ring to `controlsCss`; outweigh it as `askDock.ts` does.
+- US6.2 sets `clear` on the gallery's liquid tiles (D252) and insets `reader-controls` and `toast-stack` by 14 px.
 - US6.2: the tile of `ask-dock` gives the inset (the widget has none) and draws no notch or label of the board.
 - `legacyBackdrop` and `legacyNativeControls` in `tests/widgetGuards.ts` leave in US6.2.
 - #285 is deployed (D225): five Workers from `main`; read it before US6.1, US6.2, US7.1, US8.2 (PL34).
@@ -32,4 +31,4 @@ Carry over:
 Open: Q15 postponed (D158); Q16 on a breach in US6.2. Releases and tags need the owner. Elsewhere: #172, #173, #231, #233-#236.
 
 Prompt for the new session:
-We continue ECMact. Read docs/handoff.md and the plan docs/plans/2026-12-20-widget-set-plan.md. I take US4.3.
+We continue ECMact. Read docs/handoff.md and the plan docs/plans/2026-12-20-widget-set-plan.md. I take US5.1.

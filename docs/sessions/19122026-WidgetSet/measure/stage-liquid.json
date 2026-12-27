@@ -1,8 +1,8 @@
 {
   "script": "deck",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "1aec1956",
-  "at": "2026-12-27T21:09:09.248Z",
+  "commit": "edd5dcd3",
+  "at": "2026-12-27T21:43:05.776Z",
   "status": "measured",
   "story": "US1.4",
   "args": {

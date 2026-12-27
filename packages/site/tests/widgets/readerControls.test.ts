@@ -120,13 +120,86 @@ describe('the text size and the theme (AC-03)', () => {
     target.setAttribute('data-reader-theme', 'mine');
     const { element, root } = await mounted();
     await click(larger(root));
-    expect(target.style.fontSize).toBe('112%');
+    // 112% of the 18px of the element, written against the 16px of its parent.
+    expect(target.style.fontSize).toBe('126%');
     await click(smaller(root));
     expect(target.style.fontSize).toBe('18px');
     element.remove();
     await wait();
     expect(target.style.fontSize).toBe('18px');
     expect(target.getAttribute('data-reader-theme')).toBe('mine');
+  });
+
+  it('scales from the size that the element has of its own', async () => {
+    const target = article(100);
+    target.style.fontSize = '20px';
+    vi.spyOn(window, 'getComputedStyle').mockImplementation(
+      (element) =>
+        ({
+          fontSize: (element as HTMLElement).style.fontSize === '100%' ? '16px' : '20px',
+        }) as CSSStyleDeclaration,
+    );
+    const { root } = await mounted();
+    await click(larger(root));
+    expect(target.style.fontSize).toBe('140%');
+    await click(smaller(root));
+    expect(target.style.fontSize).toBe('20px');
+  });
+
+  it('writes the step as it is when the size of the parent cannot be read', async () => {
+    const target = article(100);
+    target.style.fontSize = '20px';
+    vi.spyOn(window, 'getComputedStyle').mockImplementation(
+      (element) =>
+        ({
+          fontSize: (element as HTMLElement).style.fontSize === '100%' ? '' : '20px',
+        }) as CSSStyleDeclaration,
+    );
+    const { root } = await mounted();
+    await click(larger(root));
+    expect(target.style.fontSize).toBe('112%');
+  });
+
+  it('gives the element back when the last of two bars leaves', async () => {
+    const target = article(100);
+    target.style.fontSize = '18px';
+    const first = await mounted({ target: 'article', size: '112' });
+    const second = await mounted({ target: 'article', size: '124' });
+    first.element.remove();
+    await wait();
+    expect(target.getAttribute('data-reader-theme')).toBe('night');
+    second.element.remove();
+    await wait();
+    expect(target.style.fontSize).toBe('18px');
+    expect(target.hasAttribute('data-reader-theme')).toBe(false);
+  });
+
+  it('keeps the wanted size and theme through steps and names that come late', async () => {
+    const target = article(100);
+    localStorage.setItem('ecmact-reader:late', '{"size":150,"theme":"dusk"}');
+    const { element, root } = await mounted();
+    element.setAttribute('storage-key', 'late');
+    await wait();
+    element.setAttribute('sizes', '100,150,200');
+    element.setAttribute('themes', 'day,dusk');
+    await wait();
+    expect(percent(root)).toBe('150%');
+    expect(target.getAttribute('data-reader-theme')).toBe('dusk');
+  });
+
+  it('holds the places inside lists that shrink, and says nothing', async () => {
+    const target = article(100);
+    const errors = vi.spyOn(console, 'error');
+    const { element, root } = await mounted();
+    await click(radios(root)[2]!);
+    element.setAttribute('size', '124');
+    await wait();
+    element.setAttribute('themes', 'a,b');
+    element.setAttribute('sizes', '90,100');
+    await wait();
+    expect(percent(root)).toBe('100%');
+    expect(target.getAttribute('data-reader-theme')).toBe('a');
+    expect(errors).not.toHaveBeenCalled();
   });
 
   it('takes size, theme, sizes, themes and words from the page and follows their change', async () => {
@@ -261,15 +334,22 @@ describe('the storage (AC-05)', () => {
     });
     expect(percent(root)).toBe('124%');
     expect(checked(root)).toBe('Sepia');
-    ['not json', '7', 'null', '{"size":"1","theme":3}', '{"theme":"gone"}'].forEach((value, at) => {
-      localStorage.setItem(`ecmact-reader:bad${at}`, value);
-    });
-    for (let at = 0; at < 5; at++) {
-      element.setAttribute('storage-key', `bad${at}`);
-      await wait();
-      expect(checked(root)).not.toBeUndefined();
-    }
+    element.setAttribute('size', '88');
+    await wait();
+    expect(percent(root)).toBe('88%');
+    expect(localStorage.getItem('ecmact-reader:docs')).toBe('{"size":124,"theme":"sepia"}');
   });
+
+  it.each(['not json', '7', 'null', '{"size":"124","theme":3}', '{"theme":"gone"}'])(
+    'takes nothing from the stored %s',
+    async (value) => {
+      article(10);
+      localStorage.setItem('ecmact-reader:docs', value);
+      const { root } = await mounted({ target: 'article', 'storage-key': 'docs', size: '94' });
+      expect(percent(root)).toBe('94%');
+      expect(checked(root)).toBe('Night');
+    },
+  );
 
   it('works for the visit when the storage throws', async () => {
     const target = article(10);
@@ -331,7 +411,13 @@ describe('the error cases (AC-06)', () => {
     const box = { top: 0, height: 1768 };
     article(2000, box);
     const removed = vi.spyOn(window, 'removeEventListener');
+    const seen = vi.spyOn(NearObserver.prototype, 'disconnect');
+    const changes = vi.spyOn(MutationObserver.prototype, 'disconnect');
     const { element, root } = await mounted();
+    element.setAttribute('target', 'article ');
+    await wait();
+    expect(seen).toHaveBeenCalledTimes(1);
+    expect(changes).toHaveBeenCalledTimes(1);
     const bar = $(root, '.fill');
     element.remove();
     await wait();
@@ -342,5 +428,16 @@ describe('the error cases (AC-06)', () => {
     window.dispatchEvent(new Event('scroll'));
     await wait();
     expect(bar.style.width).toBe('0%');
+    expect(seen).toHaveBeenCalledTimes(2);
+    expect(changes).toHaveBeenCalledTimes(2);
+  });
+
+  it('measures a text that changes in place', async () => {
+    const target = article(2000, { top: 0, height: 1768 });
+    const { root } = await mounted();
+    const before = line(root).textContent;
+    (target.firstChild as Text).data = 'one two';
+    await wait();
+    expect(line(root).textContent).not.toBe(before);
   });
 });

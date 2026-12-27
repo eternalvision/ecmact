@@ -2859,6 +2859,35 @@ const liquid = async () => {
         blur.before !== blur.after,
         `toast-stack: --w-glass-blur changes nothing (${blur.before})`,
       );
+      // a step is read from the size the element has of its own, so that a larger one is never smaller.
+      await page.evaluate(() => {
+        window.localStorage.clear();
+      });
+      const sized = () =>
+        page.evaluate(() =>
+          parseFloat(getComputedStyle(document.querySelector('#story')).fontSize),
+        );
+      await page.evaluate(() => {
+        const bar = document.querySelector('reader-controls');
+        bar.setAttribute('target', '');
+        bar.setAttribute('size', '88');
+        bar.setAttribute('size', '100');
+        document.querySelector('#story').style.fontSize = '20px';
+        bar.setAttribute('target', '#story');
+        bar.removeAttribute('storage-key');
+      });
+      await page.waitForTimeout(200);
+      const own = await sized();
+      const larger = page.locator('reader-controls button[aria-label="Larger text"]');
+      await larger.click();
+      const one = await sized();
+      await larger.click();
+      const two = await sized();
+      out.scale = { own, one, two };
+      expect(
+        own === 20 && Math.abs(one - 22.4) < 0.1 && Math.abs(two - 24.8) < 0.1,
+        `sizes of a 20px story: ${JSON.stringify(out.scale)}`,
+      );
       const leaks = log.requests.filter((r) => !r.local).map((r) => r.url);
       expect(leaks.length === 0, `requests outside: ${leaks.join(' ')}`);
       await context.close();

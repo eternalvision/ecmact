@@ -1,8 +1,8 @@
 {
   "script": "controls",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "56ce0cd8",
-  "at": "2026-12-27T21:28:02.917Z",
+  "commit": "edd5dcd3",
+  "at": "2026-12-27T21:57:33.603Z",
   "status": "measured",
   "story": "US4.3",
   "engines": {
@@ -248,6 +248,11 @@
         "stored": "{\"size\":124,\"theme\":\"sepia\"}",
         "events": 0
       },
+      "scale": {
+        "own": 20,
+        "one": 22.4,
+        "two": 24.8
+      },
       "problems": []
     },
     "firefox": {
@@ -492,6 +497,11 @@
         "stored": "{\"size\":124,\"theme\":\"sepia\"}",
         "events": 0
       },
+      "scale": {
+        "own": 20,
+        "one": 22.4,
+        "two": 24.8
+      },
       "problems": []
     },
     "webkit": {
@@ -735,6 +745,11 @@
         "checked": "Sepia",
         "stored": "{\"size\":124,\"theme\":\"sepia\"}",
         "events": 0
+      },
+      "scale": {
+        "own": 20,
+        "one": 22.4,
+        "two": 24.799999
       },
       "problems": []
     }

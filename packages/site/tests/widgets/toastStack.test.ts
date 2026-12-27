@@ -169,6 +169,40 @@ describe('the log (AC-02)', () => {
     expect(rows(root).map((row) => row.getAttribute('aria-live'))).toEqual([null, 'off', 'off']);
   });
 
+  it('announces a notice again when its words change or its id comes back', async () => {
+    const one = [list[0]!];
+    const { element, root } = await mounted({ items: JSON.stringify(one) });
+    const say = async (value: unknown) => {
+      element.setAttribute('items', JSON.stringify(value));
+      await wait(0);
+    };
+    await say([{ ...one[0], title: 'Upload failed', kind: 'warn' }]);
+    expect(rows(root)[0]!.hasAttribute('aria-live')).toBe(false);
+    element.setAttribute('dismiss-name', 'Close {title}');
+    await wait(0);
+    expect(rows(root)[0]!.getAttribute('aria-live')).toBe('off');
+    await say([]);
+    await say(one);
+    expect(rows(root)[0]!.hasAttribute('aria-live')).toBe(false);
+  });
+
+  it('frees a row that is drawn anew under the pointer', async () => {
+    const { element, root, dismissed } = await mounted({
+      items: JSON.stringify([list[0]]),
+      duration: '5',
+    });
+    fire(rows(root)[0]!, 'pointerenter');
+    element.setAttribute('items', JSON.stringify([{ ...list[0], body: 'Short.' }]));
+    await wait(5000);
+    expect(dismissed).toEqual(['a']);
+  });
+
+  it('keeps a notice with a duration longer than a timer holds', async () => {
+    const { root } = await mounted({ items: JSON.stringify([list[0]]), duration: '9999999' });
+    await wait(60_000);
+    expect(rows(root)).toHaveLength(1);
+  });
+
   it('lets nothing run out without duration', async () => {
     const { root, dismissed } = await mounted();
     await wait(3_600_000);

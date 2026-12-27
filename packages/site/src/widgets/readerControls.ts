@@ -40,6 +40,77 @@ export interface ReaderChoice {
   theme?: string;
 }
 
+/** What an element had before a bar set it, and how many bars set it now. */
+interface Original {
+  /** Its inline font size. */
+  size: string;
+  /** Its theme attribute, or `null`. */
+  theme: string | null;
+  /** The bars that set it. */
+  bars: number;
+}
+
+/** The elements that bars set, so that the last bar to leave gives back what the first one found. */
+const originals = new WeakMap<HTMLElement, Original>();
+
+/**
+ * Reads the font size that an element is drawn with.
+ *
+ * @param element - The element.
+ * @returns The size in pixels.
+ */
+const pixels = (element: HTMLElement) => parseFloat(getComputedStyle(element).fontSize);
+
+/**
+ * Writes a font size in percent of the size that the element has of its own, so that a step larger than 100 is never
+ * smaller than the element was. A percentage is resolved against the parent, hence the ratio of the two.
+ *
+ * @param element - The element.
+ * @param original - Its own inline size.
+ * @param percent - The step.
+ */
+const scale = (element: HTMLElement, original: string, percent: number) => {
+  element.style.fontSize = original;
+  if (percent === 100) return;
+  const own = pixels(element);
+  element.style.fontSize = '100%';
+  const base = pixels(element);
+  const ratio = own > 0 && base > 0 ? own / base : 1;
+  element.style.fontSize = `${Math.round(percent * ratio * 100) / 100}%`;
+};
+
+/**
+ * Takes an element for one bar and remembers what it had.
+ *
+ * @param element - The element.
+ * @returns What it had before the first bar.
+ */
+const take = (element: HTMLElement) => {
+  const original = originals.get(element) ?? {
+    size: element.style.fontSize,
+    theme: element.getAttribute(themeAttribute),
+    bars: 0,
+  };
+  original.bars += 1;
+  originals.set(element, original);
+  return original;
+};
+
+/**
+ * Lets an element go; the last bar gives it its size and attribute back.
+ *
+ * @param element - The element.
+ * @param original - What it had.
+ */
+const giveBack = (element: HTMLElement, original: Original) => {
+  original.bars -= 1;
+  if (original.bars > 0) return;
+  originals.delete(element);
+  element.style.fontSize = original.size;
+  if (original.theme === null) element.removeAttribute(themeAttribute);
+  else element.setAttribute(themeAttribute, original.theme);
+};
+
 /**
  * Reads the steps of the text size: numbers between 1 and 1000, separated by commas, sorted, each once.
  *
@@ -181,7 +252,7 @@ const css = `
  * Registers `<reader-controls>`: a glass bar for an article. A line shows how much of it is read, two buttons make its
  * text smaller and larger with the size in percent between them, a radio group chooses one of three themes, and the
  * last line gives the minutes left and the share read, computed as `read-meter` computes them. It sets the font size
- * of the element that `target` names, in percent (at 100 the element keeps its own size), and `data-reader-theme` on
+ * of the element that `target` names, in percent of the size it has of its own (at 100 it keeps that size), and `data-reader-theme` on
  * it; the colours of a theme are rules of the host page. When the widget leaves the page, or `target` names another
  * element, the element gets its own size and attribute back. Without an element the widget changes nothing and shows
  * no numbers. With `storage-key` the choice is kept under `ecmact-reader:<key>` in `localStorage`; a storage that is
@@ -206,7 +277,7 @@ export const defineReaderControls = () =>
       const themeAt = signal(0);
       /** The places as they were last set here, so that only a choice of the visitor is reported. */
       const known = { size: 0, theme: 0 };
-      /** The choice that holds, which new steps and names keep as far as they can. */
+      /** The choice that is wanted: new steps and names resolve it anew, and do not overwrite it. */
       const kept: { size: number; theme: string } = { size: 100, theme: '' };
       /** The attributes as they were last read: only a change of one takes the choice back. */
       const asked: { size?: string; theme?: string; key?: string } = {};
@@ -231,15 +302,23 @@ export const defineReaderControls = () =>
           kept.theme = stored.theme ?? kept.theme;
         }
         known.size = nearest(steps, kept.size);
-        kept.size = steps[known.size] as number;
         const at = names.indexOf(kept.theme);
         known.theme = at >= 0 ? at : Math.max(0, names.indexOf(theme));
-        kept.theme = names[known.theme] as string;
         sizeAt.value = known.size;
         themeAt.value = known.theme;
       });
-      const size = computed(() => sizes.value[sizeAt.value] as number);
-      const theme = computed(() => themes.value[themeAt.value] as string);
+      // a list that shrank is read before the places are set anew, so the places are held inside it.
+      /**
+       * Reads a step, held inside the list.
+       *
+       * @param at - The place of the step.
+       * @returns The size in percent.
+       */
+      const step = (at: number) => sizes.value[Math.min(at, sizes.value.length - 1)] as number;
+      const size = computed(() => step(sizeAt.value));
+      const theme = computed(
+        () => themes.value[Math.min(themeAt.value, themes.value.length - 1)] as string,
+      );
 
       effect(() => {
         const at = sizeAt.value;
@@ -300,7 +379,11 @@ export const defineReaderControls = () =>
           const element = target.peek();
           if (element && records.some((record) => element.contains(record.target))) moved();
         });
-        changes.observe(document.documentElement, { childList: true, subtree: true });
+        changes.observe(document.documentElement, {
+          childList: true,
+          characterData: true,
+          subtree: true,
+        });
         window.addEventListener('scroll', moved, { passive: true });
         window.addEventListener('resize', moved, { passive: true });
         return () => {
@@ -316,18 +399,12 @@ export const defineReaderControls = () =>
         const percent = size.value;
         const name = theme.value;
         if (!element) return undefined;
-        const before = {
-          size: element.style.fontSize,
-          theme: element.getAttribute(themeAttribute),
-        };
-        if (percent !== 100) element.style.fontSize = `${percent}%`;
+        const original = take(element);
+        // the theme comes first: the rules of the page may give it a size of its own.
         element.setAttribute(themeAttribute, name);
+        scale(element, original.size, percent);
         untracked(measure);
-        return () => {
-          element.style.fontSize = before.size;
-          if (before.theme === null) element.removeAttribute(themeAttribute);
-          else element.setAttribute(themeAttribute, before.theme);
-        };
+        return () => giveBack(element, original);
       });
 
       const outcome = computed(() => {
@@ -362,7 +439,7 @@ export const defineReaderControls = () =>
          * @param at - The place of the step.
          * @returns The text.
          */
-        format: (at) => `${sizes.value[at]}%`,
+        format: (at) => `${step(at)}%`,
       });
       /**
        * Makes the choice of themes anew when its words or the themes change.

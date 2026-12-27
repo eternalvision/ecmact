@@ -58,7 +58,8 @@ The Chromium pixels are subpixel edges of the crosses; the 999 of Firefox lie in
 - Without `clear` the bar takes the light glass in Paper (D254).
 - A run-out notice also sends `dismiss`; a notice with no title and no line is not drawn.
 - The second and third notices keep the board's scale (.97, .94); their dismiss buttons answer in an area of 44 px (an invisible layer), drawn as the board draws them.
-- At 100% the target keeps its own size; a change of `target` or the removal of the widget gives the element its size and attribute back.
+- A step is written in percent of the size the target has of its own (the computed size of the element against its parent's), so a step over 100 is never smaller; at 100% the target keeps its own size. The last bar of an element gives it its size and attribute back.
+- A click on the cross moves the focus to the neighbour, and a row with the focus does not run out (AC-02 as written): with `duration` set, that row stays until the focus leaves it.
 - `reader-controls` has a `clear` attribute, as the family (D252).
 - The focus rings (2 px accent) and the hover states are the family's; the board draws none.
 
@@ -68,9 +69,18 @@ The Chromium pixels are subpixel edges of the crosses; the 999 of Firefox lie in
 - Touch on a real device.
 - The four focus rings by eye.
 
+## Fixes of the review
+
+Each has a test in `toastStack.test.ts` or `readerControls.test.ts`, the size also in `controls.mjs --target liquid` (a story of 20 px: 20, 22.4, 24.8).
+
+- A step over 100 made the text smaller when the element had a size of its own.
+- A notice that came back, or whose words changed, was not announced; a row drawn anew under the pointer never ran out; a `duration` past the limit of a timer ran out at once.
+- Lists that shrank threw in the tone effect; a choice was lost when the key came before the steps and names; two bars on one element left it changed; a text changed in place was not measured.
+- The tests now prove that both observers stop.
+
 ## Size (P01)
 
-Built by `lib.mjs` `buildSession`, gzip level 9: the 25 widgets of the new set built so far 192.69 kB, 53.74 kB gzip (limit 80). The two alone with the library: 57.19 kB, 14.28 kB gzip. The public bundle does not hold the new set until US6.2.
+Built by `lib.mjs` `buildSession`, gzip level 9: the 25 widgets of the new set built so far 193.23 kB, 53.98 kB gzip (limit 80). The two alone with the library: 57.73 kB, 14.51 kB gzip. The public bundle does not hold the new set until US6.2.
 
 ## Fixes made while measuring
 
