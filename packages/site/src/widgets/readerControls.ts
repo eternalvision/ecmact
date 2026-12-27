@@ -142,10 +142,10 @@ const nearest = (sizes: number[], size: number) =>
     0,
   );
 
-// the bar as the board draws it. The buttons are at least 44 pixels high; the themes draw their 40 pixels inside a
-// border that is not painted (section 2.6 row 5). The theme switch has its own blur (D253).
+// the bar as the board draws it. The buttons are at least 44 pixels high; a theme draws its 40 pixels in a layer under
+// its word (section 2.6 row 5). The switch and its buttons have their own blur, as on the board (D253).
 const light = `:host(:is([tone='light'], [data-tone='light']))`;
-const filtered = `.c-seg, .c-step button, .c-seg button[aria-checked='true']`;
+const filtered = `.c-seg, .c-step button, .c-seg button::before`;
 const css = `
   :host { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
   .bar { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: var(--w-radius, 18px); line-height: normal; }
@@ -159,13 +159,15 @@ const css = `
   .c-step output { min-width: 44px; font: 600 13px/1 ${glassMono}; }
   .themes { min-width: 0; max-width: 100%; }
   .c-seg { flex-wrap: nowrap; gap: 0; padding: 4px; border-radius: 999px; background: #00000033; }
-  .c-seg button { min-width: 44px; min-height: 44px; margin: -2px 0; padding: 0 14px; border: 2px solid transparent; border-width: 2px 0; border-radius: 999px; background: transparent; background-clip: padding-box; color: var(--w-fg, var(--glass-ink)); font: 500 13px/1 var(--w-font, ${glassFace}); }
-  .c-seg button:hover { box-shadow: inset 0 0 0 100vmax var(--glass-hover); }
-  .c-seg button[aria-checked='true'] { background: #ffffff33; background-clip: padding-box; color: var(--w-fg, var(--glass-ink)); border-color: transparent; box-shadow: inset 0 1px 0 #ffffff55; }
+  .c-seg button { position: relative; isolation: isolate; min-width: 44px; min-height: 44px; margin: -2px 0; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--w-fg, var(--glass-ink)); font: 500 13px/1 var(--w-font, ${glassFace}); }
+  .c-seg button::before { content: ''; position: absolute; inset: 2px 0; z-index: -1; border-radius: 999px; }
+  .c-seg button:hover::before { box-shadow: inset 0 0 0 100vmax var(--glass-hover); }
+  .c-seg button[aria-checked='true'] { background: transparent; color: var(--w-fg, var(--glass-ink)); border: 0; }
+  .c-seg button[aria-checked='true']::before { background: #ffffff33; box-shadow: inset 0 1px 0 #ffffff55; }
   .c-step button:hover { box-shadow: inset 0 0 0 100vmax var(--glass-hover); }
   .line { margin: 0; color: var(--glass-muted); font: 500 12px/1 ${glassMono}; }
   ${light} .track, ${light} .c-step button, ${light} .c-seg { background-color: #0000000f; }
-  ${light} .c-seg button[aria-checked='true'] { background-color: #ffffffd9; box-shadow: 0 0 0 1px #0000001f; }
+  ${light} .c-seg button[aria-checked='true']::before { background-color: #ffffffd9; box-shadow: 0 0 0 1px #0000001f; }
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     ${filtered} { -webkit-backdrop-filter: blur(var(--w-glass-blur, 12px)) saturate(150%); backdrop-filter: blur(var(--w-glass-blur, 12px)) saturate(150%); }
     @media (prefers-reduced-transparency: reduce) {
@@ -183,7 +185,8 @@ const css = `
  * it; the colours of a theme are rules of the host page. When the widget leaves the page, or `target` names another
  * element, the element gets its own size and attribute back. Without an element the widget changes nothing and shows
  * no numbers. With `storage-key` the choice is kept under `ecmact-reader:<key>` in `localStorage`; a storage that is
- * blocked says nothing. The bar takes the light glass in the Paper theme, unless `tone` is given.
+ * blocked says nothing. The bar takes the light glass in the Paper theme, unless `tone` is given or `clear` is set:
+ * the clear glass is the one of the board and stays dark, and the page that sets it answers for the contrast.
  * Attributes: `target` (a selector), `sizes` (`88,94,100,112,124`), `size` (100), `themes` (`night,paper,sepia`),
  * `theme` (the first), `wpm` (200), `storage-key`, `tone`, `clear` and the words of the table of defaults.
  * Events: `change` (`{ size, theme }`), after a choice of the visitor.
@@ -253,9 +256,13 @@ export const defineReaderControls = () =>
         });
       });
 
-      // the bar answers a light page with the light glass, unless the page chose the tone itself (AC-04).
+      // the bar answers a light page with the light glass, unless the page chose the tone itself (AC-04) or asked for
+      // the glass of the board, which is dark in every theme (D254).
       effect(() => {
-        const own = props.tone.trim() === '' && lightThemes.includes(theme.value.toLowerCase());
+        const own =
+          !props.clear &&
+          props.tone.trim() === '' &&
+          lightThemes.includes(theme.value.toLowerCase());
         if (own) host.setAttribute('data-tone', 'light');
         else host.removeAttribute('data-tone');
       });

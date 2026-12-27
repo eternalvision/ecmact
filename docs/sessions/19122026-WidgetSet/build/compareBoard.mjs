@@ -325,6 +325,120 @@ const dockMine = () => {
   );
 };
 
+/**
+ * The two scenes of the pair after the dock (US4.3), 446 by 440 each: the notices of `toast-stack` and the bar of
+ * `reader-controls`. The board's script gives the notices (`toastData`) and the themes; both halves keep the ground
+ * and the parts of the page, and the widget stands where the board draws the notices or the bar.
+ */
+const scene = { width: 446, height: 440 };
+const pairLines = () => {
+  const from = lines.findIndex((l) => l.startsWith('<div class="pair">'));
+  const second = lines.findIndex((l, at) => at > from + 1 && l.startsWith('<div class="stage" style='));
+  const end = lines.findIndex((l, at) => at > second && l.startsWith('<section'));
+  return {
+    toasts: lines.slice(from + 1, second).join('\n'),
+    // the last `</div>` before the next section closes the pair.
+    reader: lines.slice(second, end).join('\n').trimEnd().replace(/<\/div>$/, ''),
+  };
+};
+
+const notices = [
+  ['Saved', 'Your draft is safe in this browser.', '#9DFF6A', 'ok'],
+  ['Deployed', 'Pages finished the build in 41 s · sample', '#5FE3FF', 'info'],
+  ['New comment', '"Ship it" on the pricing page · sample', '#FFB347', 'warn'],
+];
+
+const toastGround = () =>
+  pairLines().toasts.replace('{{toastNote}}', '3 new').replace('onClick="{{toastAdd}}"', '');
+
+const toastBoard = () =>
+  faced(
+    toastGround().replace(
+      /<sc-for[\s\S]*?<\/sc-for>/,
+      notices
+        .map(
+          ([title, body, c], k) =>
+            `<div class="glass" style="display:flex;align-items:center;gap:14px;border-radius:24px;padding:12px 8px 12px 18px;transform:scale(${1 - k * 0.03})"><span style="flex:none;width:10px;height:10px;border-radius:50%;background:${c};box-shadow:0 0 12px ${c}"></span><div style="flex:1;min-width:0"><p style="margin:0;font:600 15px/1.25 'Inter Tight'">${title}</p><p style="margin:4px 0 0;font:400 13px/1.3 'Inter Tight';color:#D6EEF5CC">${escape(body)}</p></div><button class="gbtn" aria-label="Dismiss" style="width:40px;min-height:40px;padding:0;border:0;background:transparent;color:#F2FBFF"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>`,
+        )
+        .join(''),
+    ),
+  );
+
+const toastMine = () => {
+  const items = JSON.stringify(
+    notices.map(([title, body, , kind], at) => ({ id: String(at), title, body, kind })),
+  );
+  return faced(
+    toastGround().replace(
+      /<div role="log"[\s\S]*?<\/div>\n(?=<div style="position:absolute;left:28px;right:28px;bottom:28px)/,
+      `<div style="position:absolute;left:28px;right:28px;top:72px;display:flex;flex-direction:column"><toast-stack clear items="${escape(items)}"></toast-stack></div>\n`,
+    ),
+  );
+};
+
+/** The themes of the board's script: name, ground, ink and muted ink. */
+const readerThemes = [
+  ['Night', '#071016', '#EAF6FA', '#D6EEF5B3'],
+  ['Paper', '#F1ECE2', '#2A241B', '#5A5248'],
+  ['Sepia', '#3A2A1C', '#F3E3CC', '#D9C3A3'],
+];
+
+const readerGround = (at) => {
+  const [, ground, ink, muted] = readerThemes[at];
+  return pairLines()
+    .reader.replace('{{readerBg}}', ground)
+    .replace('{{readerMuted}}', muted)
+    .replace('{{readerFg}}', ink)
+    .replace('{{readerSize}}', '17px');
+};
+
+const readerBoard = (at) => {
+  const themes = readerThemes
+    .map(
+      ([name], i) =>
+        `<button role="radio" aria-checked="${i === at}" class="gbtn" style="min-height:40px;padding:0 14px;border:0;font-size:13px;color:#F2FBFF;background:${i === at ? '#ffffff33;box-shadow:inset 0 1px 0 #ffffff55;backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%)' : 'transparent'}">${name}</button>`,
+    )
+    .join('');
+  return faced(
+    readerGround(at)
+      .replace(/<sc-for[\s\S]*?<\/sc-for>/, themes)
+      .replace(/onClick="\{\{\w+\}\}"/g, '')
+      .replace('{{readerPct}}', '100%'),
+  );
+};
+
+const readerMine = (at, glass) => {
+  const ground = readerGround(at);
+  const bar = ground.indexOf('<div class="glass"');
+  return faced(
+    `${ground.slice(0, bar)}<div style="position:absolute;left:24px;right:24px;bottom:24px"><reader-controls ${glass} target="#story" theme="${readerThemes[at][0].toLowerCase()}"></reader-controls></div></div>`,
+  );
+};
+
+/** Scrolls the text that the bar reads to the share that the board writes. */
+const read38 = async (tab) => {
+  await tab.evaluate(() => {
+    const target = document.querySelector('#story');
+    const top = target.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo(0, top + 0.385 * (target.offsetHeight - window.innerHeight));
+  });
+  await tab.waitForTimeout(600);
+  await tab.mouse.move(0, 0);
+  await tab.waitForTimeout(300);
+};
+
+const readerCard = (at, file, glass = 'clear') => ({
+  tag: 'reader-controls',
+  folder: 'us4.3',
+  file,
+  size: scene,
+  story: true,
+  markup: () => readerBoard(at),
+  mine: () => readerMine(at, glass),
+  attributes: {},
+  act: read38,
+});
+
 /** Takes the focus rings off both halves, which the board has only on the one that has the focus. */
 const noRing = (tab) =>
   tab.evaluate(() => {
@@ -393,6 +507,23 @@ const rest = async (tab) => {
 
 const story = 'The story that the read meter follows. ';
 const cards = {
+  'toast-stack': {
+    folder: 'us4.3',
+    file: 'board-vs-widget-toast-stack.png',
+    size: scene,
+    markup: toastBoard,
+    mine: toastMine,
+    attributes: {},
+    act: async (tab) => {
+      await tab.mouse.move(0, 0);
+      await tab.waitForTimeout(400);
+    },
+  },
+  'reader-controls': readerCard(0, 'board-vs-widget-reader-controls.png'),
+  'reader-controls-paper': readerCard(1, 'board-vs-widget-reader-controls-paper.png'),
+  // the default glass in the Paper theme, the light one of AC-04, which a host page gets (D254).
+  'reader-controls-paper-default': readerCard(1, 'board-vs-widget-reader-controls-paper-default.png', ''),
+  'reader-controls-sepia': readerCard(2, 'board-vs-widget-reader-controls-sepia.png'),
   'ask-dock': dockCard('board-vs-widget-ask-dock.png', {}, async () => {}),
   'ask-dock-results': dockCard('board-vs-widget-ask-dock-results.png', { query: 's' }, (tab) =>
     tab.locator('ask-dock input').fill('s'),
@@ -862,7 +993,7 @@ const pages = chosen.map(([name, card]) => {
   const html = widget
     .replace(
       '</style>',
-      `${css}${card.size ? faced(sceneCss) : ''}.stage{margin:0;width:920px}.w{margin:0;transform:none!important}#board{line-height:normal}.cap{margin:0}.pair{display:flex;gap:40px;align-items:flex-start;padding:20px;background:#F1F0EC;position:sticky;top:0}</style>`,
+      `${css}${card.size ? faced(sceneCss) : ''}.stage{margin:0;width:${card.size?.width ?? 920}px;height:${card.size?.height ?? 460}px}.w{margin:0;transform:none!important}#board{line-height:normal}.cap{margin:0}.pair{display:flex;gap:40px;align-items:flex-start;padding:20px;background:#F1F0EC;position:sticky;top:0}</style>`,
     )
     .replace(
       /<body>/,

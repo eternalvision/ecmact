@@ -222,6 +222,17 @@ describe('the tone of the bar (AC-04)', () => {
     await wait();
     expect(element.getAttribute('data-tone')).toBeNull();
   });
+
+  it('keeps the dark glass of the board in every theme under clear', async () => {
+    article(10);
+    const { element, root } = await mounted({ target: 'article', theme: 'paper' });
+    expect(element.getAttribute('data-tone')).toBe('light');
+    element.setAttribute('clear', '');
+    await wait();
+    expect(element.getAttribute('data-tone')).toBeNull();
+    await click(radios(root)[1]!);
+    expect(element.getAttribute('data-tone')).toBeNull();
+  });
 });
 
 describe('the storage (AC-05)', () => {

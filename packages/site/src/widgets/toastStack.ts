@@ -80,7 +80,8 @@ interface Countdown {
 }
 
 // the rows as the board draws them: the newest on top, each a little narrower than the one above it. The dismiss
-// button is 44 by 44 pixels and takes the room of the 40 pixels that are drawn (section 2.6 row 5).
+// button is 44 by 44 pixels and takes the room of the 40 pixels that are drawn (section 2.6 row 5), which blur what
+// is behind them, as the board does (D253).
 const css = `
   :host { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }
   .c-notice { gap: 12px; min-height: 44px; line-height: normal; border-radius: var(--w-radius, 24px); }
@@ -99,8 +100,14 @@ const css = `
   :host([tone='light']) .body { color: var(--w-fg, var(--glass-muted)); }
   .title:empty, .body:empty { display: none; }
   .title:empty + .body { margin: 0; }
-  .c-notice .c-note button { flex: none; width: 44px; min-width: 44px; height: 44px; min-height: 44px; margin: -2px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--w-fg, var(--glass-ink)); }
+  .c-notice .c-note button { flex: none; width: 44px; min-width: 44px; height: 44px; min-height: 44px; margin: -2px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--w-fg, var(--glass-ink)); position: relative; isolation: isolate; }
   .c-notice .c-note button:hover { box-shadow: inset 0 0 0 100vmax var(--glass-hover); }
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .c-notice .c-note button::before { content: ''; position: absolute; inset: 2px; z-index: -1; border-radius: inherit; -webkit-backdrop-filter: blur(var(--w-glass-blur, 12px)) saturate(150%); backdrop-filter: blur(var(--w-glass-blur, 12px)) saturate(150%); }
+    @media (prefers-reduced-transparency: reduce) {
+      .c-notice .c-note button::before { -webkit-backdrop-filter: none; backdrop-filter: none; }
+    }
+  }
   .c-notice:focus-visible, .c-notice .c-note button:focus-visible { outline: 2px solid var(--w-focus, var(--glass-accent)); outline-offset: 3px; }
 `;
 
