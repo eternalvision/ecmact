@@ -3,14 +3,14 @@ import { join } from 'node:path';
 import type { Browser, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest';
 import { launchEngine, openPage } from '@dev-tests/browser/page';
-import { fixture, serveFixture, type Served } from '@dev-tests/browser/setup';
+import { serveFixture, type Served } from '@dev-tests/browser/setup';
 
 let browser: Browser;
 /** The same app on a dev server without the plugin, for AC-20. */
 let bare: Served;
 
 beforeAll(async () => {
-  bare = await serveFixture('dev', {
+  bare = await serveFixture(inject('fixture'), 'dev', {
     env: { FIXTURE_PLUGIN: 'off', FIXTURE_CACHE: 'node_modules/.vite-off' },
   });
   browser = await launchEngine();
@@ -80,7 +80,7 @@ const saved = async (
   line: string,
   work: () => Promise<void>,
 ): Promise<void> => {
-  const path = join(fixture, file);
+  const path = join(inject('fixture'), file);
   const before = readFileSync(path, 'utf8');
   writeFileSync(path, `${before}\n${line}\n`);
   try {

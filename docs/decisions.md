@@ -1281,3 +1281,9 @@ Taken by the session; the owner may reverse each.
 - **The light "ok" dot is `#276c0f`** (3:1 over every ground).
 - **Both widgets hold on a tile of 260 by 360**, so the two-cell tile of Q19 (b) is not proposed.
 - **`noticeList` and `stepper` of `controls.ts` take options** (`draw`, `mark`, `onrow`; `lessMark`, `moreMark`); their defaults are as before.
+
+## D255 (2026-12-28) The dev tools tests keep each run in folders of its own (#412)
+
+- **Each run copies the fixtures into `.test-fixture/run-*/app`** and removes the folder at the end. With one folder the dev server of a second run stopped with "Found another Vite dev process for this project". This replaces the last line of D249.
+- **The library and the tools are built into folders of the run**, so a run writes neither the root `dist/` and `.dev-dist` nor the workspace `dist/`. Both Vite configs take `ECMACT_OUT`, the base of the output and of the Vite cache: Vite 8.4 locks `vite build` in the cache folder too, so two runs need two caches. `--outDir`, as in D249, would reach only the last build of a compound script (the tools today, the library after US3.1 of the dev overlay).
+- **The source maps of the installed library are rewritten** to `../src/...`, as a build into the root writes them.

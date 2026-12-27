@@ -11,6 +11,10 @@ const scripts = {
   ui: { entry: 'src/ui/main.ts', format: 'es' },
 } as const;
 
+/** The folder a test run builds into and keeps the Vite cache in, with its build lock (#412). */
+const base = process.env.ECMACT_OUT;
+const outDir = base ? `${base}/dist` : 'dist';
+
 /**
  * The build of one script of the overlay, beside the plugin in `dist`.
  *
@@ -19,6 +23,7 @@ const scripts = {
  */
 const scriptBuild = (name: keyof typeof scripts): UserConfig => ({
   build: {
+    outDir,
     emptyOutDir: false,
     target: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
     lib: {
@@ -34,6 +39,7 @@ const scriptBuild = (name: keyof typeof scripts): UserConfig => ({
 const library = { find: /^ecmact$/, replacement: entry('../../src/index.ts') };
 
 export default defineConfig(({ mode }) => ({
+  ...(base ? { cacheDir: `${base}/.vite` } : {}),
   publicDir: false,
   resolve: { tsconfigPaths: true, alias: mode === 'ui' ? [library] : [] },
   ...(mode === 'agent' || mode === 'ui'
@@ -52,6 +58,7 @@ export default defineConfig(({ mode }) => ({
           }),
         ],
         build: {
+          outDir,
           ssr: true,
           target: 'node22',
           rolldownOptions: {

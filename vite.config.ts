@@ -73,7 +73,14 @@ const libraryCopies = (): Plugin => ({
   },
 });
 
+/**
+ * The folder a test run builds into and keeps the Vite cache in, so that two runs share neither the output nor the
+ * build lock of Vite (#412). A variable, not `--outDir`, which would reach only the last build of a compound script.
+ */
+const base = process.env.ECMACT_OUT;
+
 export default defineConfig(({ mode }) => ({
+  ...(base ? { cacheDir: `${base}/.vite` } : {}),
   publicDir: false,
   resolve: { tsconfigPaths: true, alias: mode === 'hook' ? [switchedFlag] : [] },
   // The declarations of the two builds are the same, so only the production build writes them.
@@ -142,7 +149,7 @@ export default defineConfig(({ mode }) => ({
   },
   build: {
     // The development build (PO3) goes beside `dist`, which `npm run build` alone writes until the switch-on (PO1).
-    outDir: mode === 'hook' ? '.dev-dist' : 'dist',
+    outDir: `${base ? `${base}/` : ''}${mode === 'hook' ? '.dev-dist' : 'dist'}`,
     // The list Vite 8.3.8 resolves its default `baseline-widely-available` to, written out so that a new Vite
     // cannot move the syntax floor of 3.x by itself.
     target: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],

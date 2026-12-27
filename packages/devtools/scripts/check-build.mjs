@@ -2,18 +2,17 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import {
-  environment,
-  fixture,
-  prepareFixture,
-  program,
-  serveFixture,
-} from '../tests/browser/setup.ts';
+import { environment, prepareFixture, program, serveFixture } from '../tests/browser/setup.ts';
 
 /*
  * The checks of a build (G02): `vite build` of the fixture with and without the plugin gives the same files and no
  * trace of the tools, `vite preview` serves no overlay, and the fixture's own tests pass with the plugin in its config.
  */
+
+// a signal ends the check like an exit, which removes the folder of the run
+for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => process.exit(1));
+
+const { fixture } = prepareFixture();
 
 /**
  * Runs a program of the fixture and shows what went wrong.
@@ -66,8 +65,6 @@ const demand = (holds, message) => {
  */
 const sizes = (files) => [...files].map(([name, data]) => `${data.length} ${name}`).join('\n');
 
-prepareFixture();
-
 node([program('typescript', 'bin/tsc'), '-p', '.']);
 console.log('the fixture passes the type check');
 
@@ -88,7 +85,7 @@ for (const args of [[], ['--mode', 'development']]) {
 }
 
 build('dist', []);
-const preview = await serveFixture('preview');
+const preview = await serveFixture(fixture, 'preview');
 try {
   const page = await (await fetch(preview.origin)).text();
   demand(!page.includes('ecmact-devtools'), 'vite preview puts the overlay into the page');
