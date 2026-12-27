@@ -158,14 +158,14 @@ const css = `
   .c-step button[aria-disabled='true'] { border: 0; opacity: 0.45; }
   .c-step output { min-width: 44px; font: 600 13px/1 ${glassMono}; }
   .themes { min-width: 0; max-width: 100%; }
-  .c-seg { flex-wrap: nowrap; gap: 0; padding: 4px; border-radius: 999px; background: #00000033; }
-  .c-seg button { position: relative; isolation: isolate; min-width: 44px; min-height: 44px; margin: -2px 0; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--w-fg, var(--glass-ink)); font: 500 13px/1 var(--w-font, ${glassFace}); }
+  .c-seg { flex-wrap: wrap; gap: 0; padding: 4px; border-radius: 999px; background: #00000033; }
+  .c-seg button { position: relative; isolation: isolate; flex: 0 1 auto; max-width: 100%; min-width: 44px; min-height: 44px; margin: -2px 0; padding: 0 14px; overflow-wrap: anywhere; border: 0; border-radius: 999px; background: transparent; color: var(--w-fg, var(--glass-ink)); font: 500 13px/1 var(--w-font, ${glassFace}); }
   .c-seg button::before { content: ''; position: absolute; inset: 2px 0; z-index: -1; border-radius: 999px; }
   .c-seg button:hover::before { box-shadow: inset 0 0 0 100vmax var(--glass-hover); }
   .c-seg button[aria-checked='true'] { background: transparent; color: var(--w-fg, var(--glass-ink)); border: 0; }
   .c-seg button[aria-checked='true']::before { background: #ffffff33; box-shadow: inset 0 1px 0 #ffffff55; }
   .c-step button:hover { box-shadow: inset 0 0 0 100vmax var(--glass-hover); }
-  .line { margin: 0; color: var(--glass-muted); font: 500 12px/1 ${glassMono}; }
+  .line { margin: 0; overflow-wrap: anywhere; color: var(--glass-muted); font: 500 12px/1 ${glassMono}; }
   ${light} .track, ${light} .c-step button, ${light} .c-seg { background-color: #0000000f; }
   ${light} .c-seg button[aria-checked='true']::before { background-color: #ffffffd9; box-shadow: 0 0 0 1px #0000001f; }
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {

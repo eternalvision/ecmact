@@ -25,6 +25,9 @@ import { engineNames } from './lists.mjs';
  *
  * `--only dock` (US4.2) checks `ask-dock` on its tile, writes `measure/stage-dock.json` and `captures/us4.2/tile-*`.
  *
+ * `--only liquid` (US4.3) checks `toast-stack` and `reader-controls` on their tiles, writes
+ * `measure/stage-liquid.json` and `captures/us4.3/tile-*`.
+ *
  * Run from the repository root, on Node 22. The record goes to `measure/stage.json`.
  */
 const options = args();
@@ -148,6 +151,107 @@ document.getElementById('mount').append(Stage(slots, {
     return serveBuilt(made, [{ path: '/stage.html', html: deckPage() }]);
   })());
 
+/** The stage with `toast-stack` and `reader-controls` on liquid tiles among plain boxes (US4.3), built once. */
+let liquidStage;
+const liquidServer = () =>
+  (liquidStage ??= (async () => {
+    const { setAttributes } = await import('./lists.mjs');
+    const toasts = JSON.stringify([
+      { id: '1', title: 'Saved', body: 'Your draft is safe in this browser.', kind: 'ok' },
+      {
+        id: '2',
+        title: 'Deployed',
+        body: 'Pages finished the build in 41 s · sample',
+        kind: 'info',
+      },
+      {
+        id: '3',
+        title: 'New comment',
+        body: '"Ship it" on the pricing page · sample',
+        kind: 'warn',
+      },
+    ]);
+    const source = `
+import '/src/styles/site.css';
+import '/src/styles/deck.css';
+import { Stage } from '/src/ui/stage.ts';
+import { defineToastStack } from '/src/widgets/toastStack.ts';
+import { defineReaderControls } from '/src/widgets/readerControls.ts';
+defineToastStack();
+defineReaderControls();
+const long = ${JSON.stringify(setAttributes)};
+const variant = new URLSearchParams(location.search).get('variant') ?? 'flush';
+const inset = variant !== 'flush';
+const make = (tag, attributes) => {
+  const element = document.createElement(tag);
+  Object.entries(attributes).forEach(([k, v]) => element.setAttribute(k, v));
+  if (inset) element.setAttribute('clear', '');
+  return element;
+};
+const holder = (child, story) => {
+  const box = document.createElement('div');
+  box.className = 'tile-holder';
+  box.style.cssText = 'display:flex;flex:1;flex-direction:column;justify-content:flex-end;min-height:0;box-sizing:border-box;padding:' + (inset ? '0 14px 14px' : '0');
+  if (story) box.append(story);
+  box.append(child);
+  return box;
+};
+const story = document.createElement('p');
+story.id = 'story';
+story.style.cssText = 'margin:0 0 auto;padding:4px 20px;overflow:hidden;min-height:0;color:#eaf6fa;font:14px/1.45 system-ui';
+story.textContent = 'The stage holds still. A reader sets the size of this text and the theme of the page. Sample text of the tile.';
+const toast = holder(make('toast-stack', variant === 'long' ? long['toast-stack'] : { items: ${JSON.stringify(toasts)} }));
+const reader = holder(make('reader-controls', variant === 'long' ? { ...long['reader-controls'], target: '#story' } : { target: '#story' }), story);
+const slots = Array.from({ length: 16 }, (_, index) => {
+  const mine = { 6: ['toast-stack', toast], 8: ['reader-controls', reader] }[index];
+  const tag = mine?.[0] ?? 'x-box-' + index;
+  return { tag, element: mine?.[1] ?? document.createElement(tag), background: '#18140f', ...(mine ? { tile: 'liquid' } : {}) };
+});
+document.getElementById('mount').append(Stage(slots, {
+  crumb: 'ecmact / widgets', headline: ['Widgets.', 'Pick one up.'], lead: 'Pick one up.', columnLead: 'Scroll.',
+  chip: 'list', listHref: '#list', listName: 'Widgets', toolbar: 'Stage', hold: 'Hold still', tidy: 'Tidy up',
+  replay: 'Replay', zoomOut: 'Zoom out', zoomIn: 'Zoom in', grip: (tag) => 'Move ' + tag,
+  moved: (tag, direction) => tag + ' moved ' + direction, edge: (tag) => tag + ' is at the edge',
+}));
+`;
+    const made = await buildEntry(source, 'deck');
+    return serveBuilt(made, [{ path: '/stage.html', html: deckPage() }]);
+  })());
+
+/** The tile of a widget of US4.3: what of it leaves the tile, what is cut, and what the grip point reaches. */
+const readTile = (page, tag) =>
+  page.evaluate((tag) => {
+    const host = document.querySelector(tag);
+    const root = host.shadowRoot;
+    const slot = host.closest('.deck-slot');
+    const box = (el) => {
+      const r = el.getBoundingClientRect();
+      return { l: r.left, t: r.top, r: r.right, b: r.bottom };
+    };
+    const tile = box(slot.querySelector('.deck-tile'));
+    const label = box(slot.querySelector('.deck-tile-tag'));
+    const parts = [...root.querySelectorAll('.c-notice, .c-note, button, .bar, .line, output')].map(
+      (el) => ({ name: el.className || el.localName, box: box(el) }),
+    );
+    const cut = [...root.querySelectorAll('*')]
+      .filter((el) => el.scrollWidth > el.clientWidth + 1 && !el.classList.contains('c-vh'))
+      .filter(
+        (el) => getComputedStyle(el).overflowX !== 'visible' || el.classList.contains('c-seg'),
+      )
+      .map((el) => `${el.className || el.localName} ${el.scrollWidth}>${el.clientWidth}`);
+    const grip = slot.querySelector('.deck-grip').getBoundingClientRect();
+    const at = document.elementFromPoint(grip.left + grip.width / 2, grip.top + grip.height / 2);
+    return {
+      tile,
+      label,
+      parts,
+      cut,
+      grip: at?.closest('.deck-grip') ? 'deck-grip' : String(at?.className || at?.localName),
+      line: root.querySelector('.line')?.textContent ?? null,
+      story: document.querySelector('#story')?.getBoundingClientRect().height ?? null,
+    };
+  }, tag);
+
 /** The boxes of the tile and of the parts of the dock, and what a press on each part of an open list would reach. */
 const readDock = (page) =>
   page.evaluate(() => {
@@ -238,6 +342,96 @@ const judgeDock = (read, label) => {
 /* ---------------- the checks of one engine ---------------- */
 
 const checks = {
+  /**
+   * US4.3 AC-08 and V08: `toast-stack` and `reader-controls` on a tile of 260 by 360, flush with its edges (the
+   * default glass) and with an inset and `clear` (as the gallery will draw them), and with long values. Every part
+   * stays inside the tile and below its label, nothing is cut, the grip corner stays free, and a press on a button
+   * never picks the tile up.
+   */
+  async liquid(browser, engine) {
+    const out = { problems: [], readings: {} };
+    const server = await liquidServer();
+    const folder = `${session}/captures/us4.3`;
+    await mkdir(folder, { recursive: true });
+    for (const variant of ['flush', 'inset', 'long']) {
+      const ctx = await browser.newContext({
+        viewport: { width: 1440, height: 900 },
+        deviceScaleFactor: 2,
+        reducedMotion: 'reduce',
+      });
+      const page = await ctx.newPage();
+      page.on('pageerror', (error) => out.problems.push(String(error)));
+      await page.goto(`${server.origin}${base}/stage.html?variant=${variant}`);
+      await page.evaluate(() => document.fonts.ready);
+      await settle(page);
+      await page.addStyleTag({
+        content: '.deck-hero,.deck-chip,.deck-tools,.deck-map{visibility:hidden}',
+      });
+      for (const tag of ['toast-stack', 'reader-controls']) {
+        const slot = page.locator(`.deck-slot:has(${tag})`);
+        await slot.locator('.deck-grip').focus();
+        await page.waitForTimeout(700);
+        await page.evaluate(() => document.activeElement.blur());
+        await page.waitForTimeout(400);
+        const label = `${tag} ${variant}`;
+        // the tile hangs at a tilt: its parts are measured upright, the capture is taken as it hangs.
+        const upright = await page.addStyleTag({
+          content: '.deck-rise,.deck-bob{transform:none!important;animation:none!important}',
+        });
+        const read = await readTile(page, tag);
+        await upright.evaluate((style) => style.remove());
+        out.readings[label] = read;
+        // a stack of long notices grows past the tile: its height is the host's matter, its width is not.
+        const tall = tag === 'toast-stack' && variant === 'long';
+        for (const { name, box } of read.parts)
+          if (
+            box.r > box.l &&
+            (box.l < read.tile.l - 1 ||
+              box.r > read.tile.r + 1 ||
+              (box.b > read.tile.b + 1 && !tall) ||
+              box.t < read.label.b - 1)
+          )
+            out.problems.push(`${label}: ${name} leaves the tile ${JSON.stringify(box)}`);
+        for (const cut of read.cut) out.problems.push(`${label}: cut ${cut}`);
+        if (!/deck-grip/.test(read.grip))
+          out.problems.push(`${label}: grip covered by ${read.grip}`);
+        const clip = await slot.locator('.deck-tile').boundingBox();
+        await page.screenshot({
+          path: `${folder}/tile-${tag}-${variant}-${engine}.png`,
+          clip: {
+            x: Math.max(0, clip.x - 40),
+            y: Math.max(0, clip.y - 60),
+            width: clip.width + 80,
+            height: clip.height + 100,
+          },
+        });
+        // a press on a button, dragged away and released there, never picks the tile up or moves it.
+        const place = () =>
+          slot.evaluate((el) => ({
+            held: el.hasAttribute('data-held'),
+            at: `${el.style.getPropertyValue('--x')} ${el.style.getPropertyValue('--y')}`,
+          }));
+        const buttons = page.locator(`${tag} button`);
+        for (let at = 0; at < (await buttons.count()); at++) {
+          const bounds = await buttons.nth(at).boundingBox();
+          if (!bounds) continue;
+          const before = await place();
+          await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+          await page.mouse.down();
+          await page.mouse.move(bounds.x + bounds.width / 2 + 60, bounds.y - 40, { steps: 6 });
+          const dragged = await place();
+          await page.mouse.up();
+          await page.waitForTimeout(200);
+          const after = await place();
+          if (dragged.held || after.at !== before.at)
+            out.problems.push(`${label}: button ${at} picked the tile up or moved it`);
+        }
+      }
+      await ctx.close();
+    }
+    return out;
+  },
+
   /**
    * US4.2 AC-09: `ask-dock` on its tile of 260 by 360. Nothing of it leaves the tile; the results and the scope list
    * lie inside the tile or over it and in front of the other slots, at the home place and at two edges of the field; a
@@ -1965,11 +2159,12 @@ try {
   };
   console.log(`deck: ${problems.length} problems`);
   problems.slice(0, 80).forEach((p) => console.log(`  ${p}`));
-  const partial = wanted?.join() === 'dock' ? 'stage-dock' : 'stage-partial';
+  const partial = { dock: 'stage-dock', liquid: 'stage-liquid' }[wanted?.join()] ?? 'stage-partial';
   console.log(await writeRecord(wanted ? partial : 'stage', record));
   process.exitCode = problems.length ? 1 : 0;
 } finally {
   server.close();
   (await mediaStage)?.close();
   (await dockStage)?.close();
+  (await liquidStage)?.close();
 }
