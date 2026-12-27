@@ -92,7 +92,7 @@ const css = `
   .dot.ok { --dot: #9dff6a; }
   .dot.info { --dot: var(--glass-accent); }
   .dot.warn { --dot: #ffb347; }
-  :host([tone='light']) .dot.ok { --dot: #2e7d12; }
+  :host([tone='light']) .dot.ok { --dot: #276c0f; }
   :host([tone='light']) .dot.warn { --dot: #9a5b00; }
   .text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
   .title { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.25; }

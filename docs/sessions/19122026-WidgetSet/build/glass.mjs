@@ -28,7 +28,7 @@ import { deckPage } from './deckPage.mjs';
  * does not draw `backdrop-filter`: in those engines the contrast is that of the tint alone over the ground, and
  * whether the blur shows is read from the video of the page.
  *
- *   node docs/sessions/19122026-WidgetSet/build/glass.mjs [--only measure,stage,board,dock] [--engines chromium,firefox]
+ *   node docs/sessions/19122026-WidgetSet/build/glass.mjs [--only measure,stage,board,dock,liquid] [--engines chromium,firefox]
  *
  * `dock` (US4.2) measures `ask-dock` and writes `measure/glass-dock.json`; a run of some parts only never replaces
  * `measure/glass.json`.
@@ -42,7 +42,7 @@ const parts =
   typeof options.only === 'string' ? options.only.split(',') : ['measure', 'stage', 'board'];
 // a run of one part keeps the captures and the record of US4.1 apart: the dock and a check of the board go to us4.2.
 const whole = parts.join() === 'measure,stage,board';
-const out = `${session}/captures/${whole ? 'us4.1' : 'us4.2'}`;
+const out = `${session}/captures/${whole ? 'us4.1' : parts.includes('liquid') ? 'us4.3' : 'us4.2'}`;
 const photo = `${session}/build/fixtures/photo.jpg`;
 
 /** The grounds: the three of E02, the orbs of the liquid tile of US1.4 and those of the board's scene, the photograph. */
@@ -682,6 +682,185 @@ const dock = async () => {
   }
 };
 
+/**
+ * `toast-stack` and `reader-controls` (US4.3) over every ground, in both tones, by the default glass and, in the dark
+ * tone, by the glass of the board (`clear`), with one button focused. Text is held at 4.5:1; the dismiss mark, the dot
+ * of a notice and the focus ring at 3:1. The rows of `clear` are kept as the exception of D252, not scored.
+ */
+const liquidProbe = `
+import { defineToastStack } from '/src/widgets/toastStack.ts';
+import { defineReaderControls } from '/src/widgets/readerControls.ts';
+defineToastStack();
+defineReaderControls();
+`;
+
+const liquidToasts = JSON.stringify([
+  { id: '1', title: 'Saved', body: 'Your draft is safe in this browser.', kind: 'ok' },
+  { id: '2', title: 'Deployed', body: 'Pages finished the build in 41 s · sample', kind: 'info' },
+  { id: '3', title: 'New comment', body: '"Ship it" on the pricing page · sample', kind: 'warn' },
+]);
+
+const liquidPage = (tag, ground, tone, clear) => `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>liquid</title>
+<style>html,body{margin:0;height:100%}body{background:${grounds[ground]};font:13px system-ui}
+.row{width:300px;margin:0 auto;padding-top:40px}#story{visibility:hidden;margin:0}</style></head><body><div class="row">
+<p id="story">Sample text that the bar reads.</p>
+<${tag} tone="${tone}"${clear ? ' clear' : ''} ${tag === 'toast-stack' ? `items='${liquidToasts.replace(/'/g, '&#39;')}'` : 'target="#story"'}></${tag}>
+</div><script src="${base}/embed/liquid.js"></script></body></html>`;
+
+/** The colour and the boxes of every text and mark of one widget. */
+const liquidParts = (page, tag) =>
+  page.evaluate((name) => {
+    const root = document.querySelector(name).shadowRoot;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 1;
+    const g = canvas.getContext('2d', { willReadFrequently: true });
+    const rgba = (css) => {
+      g.clearRect(0, 0, 1, 1);
+      g.fillStyle = css;
+      g.fillRect(0, 0, 1, 1);
+      const d = g.getImageData(0, 0, 1, 1).data;
+      return [d[0], d[1], d[2], d[3] / 255];
+    };
+    const out = [];
+    for (const el of root.querySelectorAll('*')) {
+      if (el.closest('[hidden]') || el.closest('.c-vh') || el.localName === 'style') continue;
+      const label = `${el.localName}${typeof el.className === 'string' && el.className ? '.' + el.className.split(' ')[0] : ''}`;
+      const boxes = [...el.childNodes]
+        .filter((n) => n.nodeType === 3 && n.textContent.trim())
+        .flatMap((node) => {
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          return [...range.getClientRects()].map((r) => [r.x, r.y, r.width, r.height]);
+        });
+      if (boxes.length)
+        out.push({
+          part: label,
+          text: el.textContent.trim().slice(0, 30),
+          color: rgba(getComputedStyle(el).color),
+          boxes,
+          limit: 4.5,
+        });
+      if (el.localName === 'svg') {
+        const r = el.getBoundingClientRect();
+        out.push({
+          part: 'dismiss mark',
+          color: rgba(getComputedStyle(el).color),
+          boxes: [[r.x + 2, r.y + 2, r.width - 4, r.height - 4]],
+          limit: 3,
+        });
+      }
+      if (el.classList.contains('dot')) {
+        const r = el.getBoundingClientRect();
+        out.push({
+          part: 'dot',
+          color: rgba(getComputedStyle(el).backgroundColor),
+          boxes: [[r.x + 1, r.y + 1, r.width - 2, r.height - 2]],
+          limit: 3,
+        });
+      }
+    }
+    const button = root.querySelector('button');
+    button.focus({ focusVisible: true });
+    const r = button.getBoundingClientRect();
+    const s = getComputedStyle(button);
+    out.push({
+      part: 'focus ring',
+      color: rgba(s.outlineColor),
+      points: [
+        [r.x + r.width / 2, r.y - 4],
+        [r.x + r.width / 2, r.bottom + 4],
+        [r.x - 4, r.y + r.height / 2],
+      ],
+      width: parseFloat(s.outlineWidth),
+      limit: 3,
+    });
+    return out;
+  }, tag);
+
+const hideLiquidInk = (page, tag, hide) =>
+  page.evaluate(
+    ([name, h]) => {
+      const root = document.querySelector(name).shadowRoot;
+      root.getElementById('hide')?.remove();
+      if (!h) return;
+      const style = document.createElement('style');
+      style.id = 'hide';
+      style.textContent =
+        '*, *::before, *::after { color: transparent !important; outline-color: transparent !important; transition: none !important; } svg, .dot { visibility: hidden !important; }';
+      root.append(style);
+    },
+    [tag, hide],
+  );
+
+const measureLiquid = async (page, tag) => {
+  const found = await liquidParts(page, tag);
+  await hideLiquidInk(page, tag, true);
+  await frame(page);
+  const px = await shoot(page);
+  await hideLiquidInk(page, tag, false);
+  return found.map(({ color, boxes, points, width, ...row }) => ({
+    ...row,
+    ratio: round(
+      points
+        ? width >= 2
+          ? Math.min(...points.map(([x, y]) => ratio(over(color, px(x, y)), px(x, y))))
+          : 0
+        : worstOver(px, color, boxes),
+    ),
+  }));
+};
+
+const liquid = async () => {
+  const built = await buildEntry(liquidProbe, 'liquid');
+  const names = Object.keys(grounds);
+  const cells = ['toast-stack', 'reader-controls'].flatMap((tag) =>
+    names.flatMap((ground, at) =>
+      [
+        ['dark', false],
+        ['light', false],
+        ['dark', true],
+      ].map(([tone, clear]) => ({
+        tag,
+        ground,
+        tone,
+        clear,
+        path: `/${tag}-${at}-${tone}${clear ? '-clear' : ''}.html`,
+      })),
+    ),
+  );
+  const server = await serveBuilt(built, [
+    ...cells.map(({ path, tag, ground, tone, clear }) => ({
+      path,
+      html: liquidPage(tag, ground, tone, clear),
+    })),
+    ...(existsSync(photo) ? [{ path: '/embed/photo.jpg', html: await readFile(photo) }] : []),
+  ]);
+  await mkdir(out, { recursive: true });
+  try {
+    return await eachEngine(async (name, browser) => {
+      const rows = [];
+      for (const { tag, ground, tone, clear, path } of cells) {
+        const page = await open(browser, server.origin, path, {
+          viewport: { width: 340, height: 620 },
+          reducedMotion: 'reduce',
+        });
+        rows.push(
+          ...(await measureLiquid(page, tag)).map((r) => ({ ...r, tag, ground, tone, clear })),
+        );
+        if (name === 'chromium' && (ground === 'white' || ground === 'board teal'))
+          await page.screenshot({
+            path: `${out}/${tag}-${ground.replace(' ', '-')}-${tone}${clear ? '-clear' : ''}-${name}.png`,
+          });
+        await page.context().close();
+      }
+      return rows;
+    }, only);
+  } finally {
+    server.close();
+  }
+};
+
 /** The probe on a liquid tile of the session stage (AC-07). */
 const stageSource = `
 import '/src/styles/site.css';
@@ -987,6 +1166,7 @@ if (parts.includes('measure')) record.measure = await measure(built);
 if (parts.includes('stage')) record.stage = await stage();
 if (parts.includes('board')) record.board = await board(built);
 if (parts.includes('dock')) record.dock = await dock();
+if (parts.includes('liquid')) record.liquid = await liquid();
 
 let failed = 0;
 for (const [engine, r] of Object.entries(record.measure ?? {})) {
@@ -1038,6 +1218,17 @@ for (const [engine, rows] of Object.entries(record.dock ?? {})) {
     `dock: ${scored.length} rows, ${failing.length} under the limit; lowest ${Math.min(...scored.map((r) => r.ratio / r.limit)).toFixed(2)} of the limit; clear: ${exception.length} of ${rows.length - scored.length} under (D252)`,
   );
   failing.slice(0, 20).forEach((f) => console.log(`  ${line(f)} [${f.state}] ${f.text ?? ''}`));
+}
+for (const [engine, rows] of Object.entries(record.liquid ?? {})) {
+  const scored = rows.filter((r) => !r.clear);
+  const failing = failingOf(scored);
+  const exception = failingOf(rows.filter((r) => r.clear));
+  failed += failing.length;
+  console.log(
+    engine,
+    `liquid: ${scored.length} rows, ${failing.length} under the limit; lowest ${Math.min(...scored.map((r) => r.ratio / r.limit)).toFixed(2)} of the limit; clear: ${exception.length} of ${rows.length - scored.length} under (D252)`,
+  );
+  failing.slice(0, 20).forEach((f) => console.log(`  ${line(f)} [${f.tag}] ${f.text ?? ''}`));
 }
 // only a run of the whole script replaces the record of US4.1.
 console.log(await writeRecord(whole ? 'glass' : `glass-${parts.join('-')}`, record));
