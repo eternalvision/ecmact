@@ -76,10 +76,14 @@ const scale = (element: HTMLElement, original: string, percent: number) => {
     style.fontSize = original;
     return;
   }
-  // the shorthand reads as nothing when only some longhands are inline: each one is kept by its name.
-  const transitions = Array.from(style)
-    .filter((name) => name.startsWith('transition'))
-    .map((name) => [name, style.getPropertyValue(name), style.getPropertyPriority(name)] as const);
+  // the shorthand reads as nothing when only some longhands are inline, and the longhands read as nothing when the
+  // shorthand holds a `var()`: the one that says something is kept.
+  const names = style.getPropertyValue('transition')
+    ? ['transition']
+    : Array.from(style).filter((name) => name.startsWith('transition'));
+  const transitions = names.map(
+    (name) => [name, style.getPropertyValue(name), style.getPropertyPriority(name)] as const,
+  );
   style.setProperty('transition', 'none', 'important');
   style.fontSize = original;
   const own = pixels(element);
@@ -420,6 +424,8 @@ export const defineReaderControls = () =>
         untracked(measure);
         /** Reads the size of the element again: a rule of the page may give it another at this width. */
         const again = () => {
+          // one bar at 100 wrote nothing of its own: a size that the page has set since then stays.
+          if (percent === 100 && original.bars === 1) return;
           scale(element, original.size, percent);
         };
         // at every step, so that the bar that wrote last writes last again.

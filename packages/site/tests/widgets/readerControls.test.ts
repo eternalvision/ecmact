@@ -195,6 +195,24 @@ describe('the text size and the theme (AC-03)', () => {
     expect(target.style.transitionProperty).toBe('color');
   });
 
+  it('keeps a transition that is written with a variable', async () => {
+    const target = article(100);
+    target.style.setProperty('transition', 'all var(--t)');
+    const { element, root } = await mounted();
+    await click(larger(root));
+    element.remove();
+    await wait();
+    expect(target.style.getPropertyValue('transition')).toBe('all var(--t)');
+  });
+
+  it('leaves a size that the page set, at 100, after a resize', async () => {
+    const target = article(100);
+    await mounted();
+    target.style.fontSize = '30px';
+    window.dispatchEvent(new Event('resize'));
+    expect(target.style.fontSize).toBe('30px');
+  });
+
   it('lets the bar that wrote last write last after a resize', async () => {
     const target = article(100);
     await mounted({ target: 'article', size: '124' });
