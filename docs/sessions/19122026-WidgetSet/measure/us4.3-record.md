@@ -81,7 +81,7 @@ Each has a test in `toastStack.test.ts` or `readerControls.test.ts`, the size al
 
 ## Size (P01)
 
-Built by `lib.mjs` `buildSession`, gzip level 9: the 25 widgets of the new set built so far 193.23 kB, 53.98 kB gzip (limit 80). The two alone with the library: 57.73 kB, 14.51 kB gzip. The public bundle does not hold the new set until US6.2.
+Built by `lib.mjs` `buildSession`, gzip level 9: the 25 widgets of the new set built so far 193.87 kB, 54.20 kB gzip (limit 80). The two alone with the library: 58.37 kB, 14.75 kB gzip. The public bundle does not hold the new set until US6.2.
 
 ## Fixes made while measuring
 
