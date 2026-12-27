@@ -2820,6 +2820,45 @@ const liquid = async () => {
         out.custom[`${tag} ${property}`] = read;
         expect(read.before !== read.after, `${tag}: ${property} changes nothing (${read.before})`);
       }
+      // the focus ring takes `--w-focus`; the dismiss buttons take `--w-glass-blur`.
+      for (const [tag, selector] of [
+        ['toast-stack', 'button'],
+        ['reader-controls', '.c-step button'],
+      ]) {
+        const read = await page.evaluate(
+          ([host, q]) => {
+            const el = document.querySelector(host);
+            const button = el.shadowRoot.querySelector(q);
+            button.focus({ focusVisible: true });
+            const before = getComputedStyle(button).outlineColor;
+            el.style.setProperty('--w-focus', 'rgb(1, 2, 3)');
+            const after = getComputedStyle(button).outlineColor;
+            el.style.removeProperty('--w-focus');
+            return { before, after };
+          },
+          [tag, selector],
+        );
+        out.custom[`${tag} --w-focus`] = read;
+        expect(read.before !== read.after, `${tag}: --w-focus changes nothing (${read.before})`);
+      }
+      const blur = await page.evaluate(
+        (prop) => {
+          const el = document.querySelector('toast-stack');
+          const part = () =>
+            getComputedStyle(el.shadowRoot.querySelector('button'), '::before')[prop];
+          const before = part();
+          el.style.setProperty('--w-glass-blur', '3px');
+          const after = part();
+          el.style.removeProperty('--w-glass-blur');
+          return { before, after };
+        },
+        name === 'webkit' ? 'webkitBackdropFilter' : 'backdropFilter',
+      );
+      out.custom['toast-stack --w-glass-blur'] = blur;
+      expect(
+        blur.before !== blur.after,
+        `toast-stack: --w-glass-blur changes nothing (${blur.before})`,
+      );
       const leaks = log.requests.filter((r) => !r.local).map((r) => r.url);
       expect(leaks.length === 0, `requests outside: ${leaks.join(' ')}`);
       await context.close();
