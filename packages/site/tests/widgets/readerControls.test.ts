@@ -160,6 +160,29 @@ describe('the text size and the theme (AC-03)', () => {
     expect(target.style.fontSize).toBe('112%');
   });
 
+  it('reads the size again when the window changes, and keeps the transition of the element', async () => {
+    const target = article(100);
+    target.style.fontSize = '20px';
+    target.style.transition = 'all 1s';
+    let own = '20px';
+    vi.spyOn(window, 'getComputedStyle').mockImplementation(
+      (element) =>
+        ({
+          fontSize: (element as HTMLElement).style.fontSize === '100%' ? '16px' : own,
+        }) as CSSStyleDeclaration,
+    );
+    const { element, root } = await mounted();
+    await click(larger(root));
+    own = '24px';
+    window.dispatchEvent(new Event('resize'));
+    expect(target.style.fontSize).toBe('168%');
+    expect(target.style.transition).toBe('all 1s');
+    element.remove();
+    await wait();
+    window.dispatchEvent(new Event('resize'));
+    expect(target.style.fontSize).toBe('20px');
+  });
+
   it('gives the element back when the last of two bars leaves', async () => {
     const target = article(100);
     target.style.fontSize = '18px';

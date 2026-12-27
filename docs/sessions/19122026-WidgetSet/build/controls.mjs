@@ -2888,6 +2888,46 @@ const liquid = async () => {
         own === 20 && Math.abs(one - 22.4) < 0.1 && Math.abs(two - 24.8) < 0.1,
         `sizes of a 20px story: ${JSON.stringify(out.scale)}`,
       );
+      // the same with a transition on the font size of the story, which would answer with the size it starts from.
+      await page.evaluate(() => {
+        const bar = document.querySelector('reader-controls');
+        bar.setAttribute('target', '');
+        bar.setAttribute('size', '88');
+        bar.setAttribute('size', '100');
+        const story = document.querySelector('#story');
+        story.style.fontSize = '20px';
+        story.style.transition = 'all 0.3s';
+        bar.setAttribute('target', '#story');
+      });
+      await page.waitForTimeout(600);
+      await larger.click();
+      await page.waitForTimeout(600);
+      out.faded = await sized();
+      expect(Math.abs(out.faded - 22.4) < 0.1, `a story that fades: ${out.faded}`);
+
+      // a row that is drawn anew under a pointer that rests on it stays.
+      await page.evaluate(() => {
+        const stack = document.querySelector('toast-stack');
+        stack.setAttribute(
+          'items',
+          '[{"id":"r","title":"Rest","body":"A long line that the page changes."}]',
+        );
+        stack.setAttribute('duration', '5');
+      });
+      await page.locator('toast-stack .c-note').hover();
+      await page.evaluate(() =>
+        document
+          .querySelector('toast-stack')
+          .setAttribute('items', '[{"id":"r","title":"Rest","body":"Changed."}]'),
+      );
+      await page.waitForTimeout(7000);
+      const rested = await page.locator('toast-stack .c-note').count();
+      expect(rested === 1, 'a redrawn row ran out under the pointer');
+      await page.mouse.move(430, 790);
+      await page.waitForTimeout(6500);
+      const left = await page.locator('toast-stack .c-note').count();
+      out.rest = { rested, left };
+      expect(left === 0, 'the row never ran out after the pointer left');
       const leaks = log.requests.filter((r) => !r.local).map((r) => r.url);
       expect(leaks.length === 0, `requests outside: ${leaks.join(' ')}`);
       await context.close();

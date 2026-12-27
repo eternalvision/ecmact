@@ -63,20 +63,32 @@ const pixels = (element: HTMLElement) => parseFloat(getComputedStyle(element).fo
 
 /**
  * Writes a font size in percent of the size that the element has of its own, so that a step larger than 100 is never
- * smaller than the element was. A percentage is resolved against the parent, hence the ratio of the two.
+ * smaller than the element was. A percentage is resolved against the parent, hence the ratio of the two. A transition
+ * of the element would answer with the size it starts from, so it is off while the sizes are read.
  *
  * @param element - The element.
  * @param original - Its own inline size.
  * @param percent - The step.
  */
 const scale = (element: HTMLElement, original: string, percent: number) => {
-  element.style.fontSize = original;
-  if (percent === 100) return;
+  const { style } = element;
+  if (percent === 100) {
+    style.fontSize = original;
+    return;
+  }
+  const transition = style.getPropertyValue('transition');
+  const priority = style.getPropertyPriority('transition');
+  style.setProperty('transition', 'none', 'important');
+  style.fontSize = original;
   const own = pixels(element);
-  element.style.fontSize = '100%';
+  style.fontSize = '100%';
   const base = pixels(element);
   const ratio = own > 0 && base > 0 ? own / base : 1;
-  element.style.fontSize = `${Math.round(percent * ratio * 100) / 100}%`;
+  style.fontSize = `${Math.round(percent * ratio * 100) / 100}%`;
+  // read once more, so that the size is in place before the transition is back.
+  pixels(element);
+  style.removeProperty('transition');
+  if (transition) style.setProperty('transition', transition, priority);
 };
 
 /**
@@ -404,7 +416,13 @@ export const defineReaderControls = () =>
         element.setAttribute(themeAttribute, name);
         scale(element, original.size, percent);
         untracked(measure);
-        return () => giveBack(element, original);
+        /** Reads the size of the element again: a rule of the page may give it another at this width. */
+        const again = () => scale(element, original.size, percent);
+        if (percent !== 100) window.addEventListener('resize', again, { passive: true });
+        return () => {
+          window.removeEventListener('resize', again);
+          giveBack(element, original);
+        };
       });
 
       const outcome = computed(() => {

@@ -77,6 +77,7 @@ Each has a test in `toastStack.test.ts` or `readerControls.test.ts`, the size al
 - A notice that came back, or whose words changed, was not announced; a row drawn anew under the pointer never ran out; a `duration` past the limit of a timer ran out at once.
 - Lists that shrank threw in the tone effect; a choice was lost when the key came before the steps and names; two bars on one element left it changed; a text changed in place was not measured.
 - The tests now prove that both observers stop.
+- From the second pass: in Chromium a row drawn anew under a resting pointer ran out (the row is asked before it leaves); a transition on the target hid its size; the ratio now follows a resize. A theme fade of the target is skipped when a step other than 100 is written.
 
 ## Size (P01)
 

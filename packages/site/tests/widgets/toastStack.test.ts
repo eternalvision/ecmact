@@ -182,7 +182,7 @@ describe('the log (AC-02)', () => {
     await wait(0);
     expect(rows(root)[0]!.getAttribute('aria-live')).toBe('off');
     await say([]);
-    await say(one);
+    await say([{ ...one[0], title: 'Upload failed', kind: 'warn' }]);
     expect(rows(root)[0]!.hasAttribute('aria-live')).toBe(false);
   });
 
@@ -194,6 +194,16 @@ describe('the log (AC-02)', () => {
     fire(rows(root)[0]!, 'pointerenter');
     element.setAttribute('items', JSON.stringify([{ ...list[0], body: 'Short.' }]));
     await wait(5000);
+    expect(dismissed).toEqual(['a']);
+  });
+
+  it('asks the row before it runs out, and looks again while it is held', async () => {
+    const { root, dismissed } = await mounted({ items: JSON.stringify([list[0]]), duration: '5' });
+    const under = vi.spyOn(rows(root)[0]!, 'matches').mockReturnValue(true);
+    await wait(7000);
+    expect(dismissed).toEqual([]);
+    under.mockReturnValue(false);
+    await wait(1000);
     expect(dismissed).toEqual(['a']);
   });
 

@@ -39,6 +39,9 @@ const most = { read: 100, shown: 20 };
 /** The shortest time of a notice that runs out, in seconds (E08). */
 const shortest = 5;
 
+/** How long after it ran out a row that is still held is looked at again, in milliseconds. */
+const recheck = 1000;
+
 /** The longest time in seconds that a timer of the browser holds. */
 const longest = 2_147_483;
 
@@ -141,10 +144,12 @@ export const defineToastStack = () =>
       const made = new Map<string, { shows: string; notice: Notice }>();
       /** The words that each id has announced: a row that is made again with the same words is not announced again. */
       const announced = new Map<string, string>();
+      /** The row of each id, as it is drawn now. */
+      const drawn = new Map<string, HTMLElement>();
       // an id stays hidden only while the list holds it, so a page may show it again later, as a new notice.
       effect(() => {
         const held = new Set(list.value.map((toast) => toast.id));
-        [made, announced].forEach((kept) =>
+        [made, announced, drawn].forEach((kept) =>
           kept.forEach((_, id) => {
             if (!held.has(id)) kept.delete(id);
           }),
@@ -176,6 +181,21 @@ export const defineToastStack = () =>
       const focused = new Set<string>();
       const runs = new Map<string, Countdown>();
       /**
+       * Starts the timer of a row. A row that was drawn anew under a still pointer was told nothing of it, so the row
+       * itself is asked before it leaves, and is looked at again while the pointer or the focus is on it (WCAG 2.2.1).
+       *
+       * @param id - Its id.
+       * @param run - The countdown.
+       */
+      const start = (id: string, run: Countdown) => {
+        run.from = Date.now();
+        run.timer = setTimeout(() => {
+          if (!drawn.get(id)?.matches(':hover, :focus-within')) return dismiss(id);
+          run.left = recheck;
+          start(id, run);
+        }, run.left);
+      };
+      /**
        * Stops the timer of a row and keeps what is left of its time.
        *
        * @param run - The countdown.
@@ -190,10 +210,7 @@ export const defineToastStack = () =>
       const keepTime = () => {
         runs.forEach((run, id) => {
           if (under.has(id) || focused.has(id)) pause(run);
-          else if (run.timer === undefined) {
-            run.from = Date.now();
-            run.timer = setTimeout(() => dismiss(id), run.left);
-          }
+          else if (run.timer === undefined) start(id, run);
         });
       };
       let timed = 0;
@@ -300,6 +317,7 @@ export const defineToastStack = () =>
        */
       const watch = (row: HTMLElement, { id }: Notice) => {
         row.classList.add('glass');
+        drawn.set(id, row);
         const { title, body, kind } = byId.peek().get(id) as Toast;
         const words = JSON.stringify([title, body, kind]);
         if (announced.get(id) === words) row.setAttribute('aria-live', 'off');
