@@ -360,12 +360,112 @@ const dockAlone = async () => {
   }
 };
 
+/**
+ * `--target set --tags toast-stack,reader-controls` (US4.3): the two widgets alone in their default glass (no `clear`),
+ * on the grounds of the board, at 360 and 240 pixels. A stack is read in both tones; a reader bar in every theme, with
+ * the tone left to the widget (light in Paper, AC-04) and with `tone` given.
+ */
+const liquidAlone = async () => {
+  const { sessionPage } = await import('./lib.mjs');
+  const grounds = {
+    night: '#071016',
+    paper: '#F1ECE2',
+    sepia: '#3A2A1C',
+    dark: '#071016',
+    light: '#F1ECE2',
+  };
+  const items = JSON.stringify([
+    { id: '1', title: 'Saved', body: 'Your draft is safe in this browser.', kind: 'ok' },
+    { id: '2', title: 'Deployed', body: 'Pages finished the build in 41 s · sample', kind: 'info' },
+    { id: '3', title: 'New comment', body: '"Ship it" on the pricing page · sample', kind: 'warn' },
+  ]);
+  const cases = [360, 240].flatMap((width) => [
+    ...['dark', 'light'].map((tone) => ({
+      name: `toast-stack ${tone} ${width}`,
+      tag: 'toast-stack',
+      attributes: { items, tone },
+      ground: grounds[tone],
+      width,
+    })),
+    ...['night', 'paper', 'sepia'].map((theme) => ({
+      name: `reader-controls ${theme} ${width}`,
+      tag: 'reader-controls',
+      attributes: { target: '#story', theme },
+      ground: grounds[theme],
+      width,
+    })),
+    ...[
+      ['night', 'light', 'light'],
+      ['paper', 'dark', 'dark'],
+    ].map(([theme, tone, ground]) => ({
+      name: `reader-controls ${theme} tone ${tone} ${width}`,
+      tag: 'reader-controls',
+      attributes: { target: '#story', theme, tone },
+      ground: grounds[ground],
+      width,
+    })),
+  ]);
+  const local = await serveSession(
+    ['toast-stack', 'reader-controls'],
+    cases.map(({ tag, attributes, ground, width }, at) => ({
+      path: `/liquid-${at}.html`,
+      html: sessionPage([{ tag, attributes }], { width, background: ground }).replace(
+        '<body>',
+        '<body><p id="story" style="margin:0;visibility:hidden">Sample text that the bar reads.</p>',
+      ),
+    })),
+  );
+  try {
+    const engines = await eachEngine(async (name, browser) => {
+      const context = await browser.newContext({
+        viewport: { width: 480, height: 900 },
+        reducedMotion: 'reduce',
+      });
+      await installFixtures(context);
+      const out = {};
+      for (const [at, { name: key }] of cases.entries()) {
+        const page = await context.newPage();
+        await page.goto(`${local.origin}${base}/liquid-${at}.html`);
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForTimeout(600);
+        out[key] = await measure(page);
+        await page.close();
+      }
+      await context.close();
+      return out;
+    }, only);
+    const record = {
+      ...(await stamp('contrast')),
+      target: 'set',
+      tags: ['toast-stack', 'reader-controls'],
+      limits: 'text 4.5:1 (3:1 large), control border 3:1',
+      engines,
+    };
+    console.log(await writeRecord('contrast-set-toast-stack-reader-controls', record));
+    for (const [name, byCase] of Object.entries(engines)) {
+      const failing = Object.entries(byCase).flatMap(([key, result]) =>
+        result.failing.map((f) => ({ key, ...f })),
+      );
+      const checked = Object.values(byCase).reduce((n, result) => n + result.checked, 0);
+      console.log(name, `${checked} measures, ${failing.length} under the limit`);
+      failing.slice(0, 20).forEach((f) => console.log(`  ${JSON.stringify(f)}`));
+      if (failing.length) process.exitCode = 1;
+    }
+  } finally {
+    local.close();
+  }
+};
+
 if (target === 'stage') {
   await stage();
   process.exit();
 }
 if (target === 'set' && options.tags === 'ask-dock') {
   await dockAlone();
+  process.exit();
+}
+if (target === 'set' && options.tags === 'toast-stack,reader-controls') {
+  await liquidAlone();
   process.exit();
 }
 

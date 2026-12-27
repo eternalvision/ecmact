@@ -1,0 +1,2852 @@
+{
+  "script": "contrast",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "6a875296",
+  "at": "2026-12-27T21:11:21.801Z",
+  "target": "set",
+  "tags": [
+    "toast-stack",
+    "reader-controls"
+  ],
+  "limits": "text 4.5:1 (3:1 large), control border 3:1",
+  "engines": {
+    "chromium": {
+      "toast-stack dark 360": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "Your draft is safe in this browser.",
+            "ratio": 8.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "Pages finished the build in 41 s · sampl",
+            "ratio": 8.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "\"Ship it\" on the pricing page · sample",
+            "ratio": 8.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "Saved",
+            "ratio": 14.47,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "Deployed",
+            "ratio": 14.66,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "New comment",
+            "ratio": 14.66,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "toast-stack light 360": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "Your draft is safe in this browser.",
+            "ratio": 9.57,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "Pages finished the build in 41 s · sampl",
+            "ratio": 9.57,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "\"Ship it\" on the pricing page · sample",
+            "ratio": 9.57,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "Saved",
+            "ratio": 17.11,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "Deployed",
+            "ratio": 17.11,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "New comment",
+            "ratio": 17.11,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls night 360": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 7.32,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 8.99,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 10.77,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 11.28,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 14.84,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 17.08,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 17.35,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls paper 360": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 9.57,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 13.54,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 13.54,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 15.4,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 15.4,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 17.11,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 17.12,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls sepia 360": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 7.08,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 9.22,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 10.64,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 11.13,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 13.98,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 16.89,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 16.93,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls night tone light 360": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 9.57,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 13.54,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 13.54,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 15.4,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 15.4,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 17.11,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 17.12,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls paper tone dark 360": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 7.32,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 9.1,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 10.77,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 11.28,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 14.84,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 17.04,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 17.35,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "toast-stack dark 240": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "Your draft is safe in this browser.",
+            "ratio": 8.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "Pages finished the build in 41 s · sampl",
+            "ratio": 8.87,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "\"Ship it\" on the pricing page · sample",
+            "ratio": 8.87,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "Saved",
+            "ratio": 14.66,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "Deployed",
+            "ratio": 14.66,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "New comment",
+            "ratio": 14.79,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "toast-stack light 240": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "Your draft is safe in this browser.",
+            "ratio": 9.57,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "Pages finished the build in 41 s · sampl",
+            "ratio": 9.57,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "\"Ship it\" on the pricing page · sample",
+            "ratio": 9.57,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "New comment",
+            "ratio": 17,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "Saved",
+            "ratio": 17.11,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "Deployed",
+            "ratio": 17.11,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls night 240": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 7.38,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 9.09,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 10.94,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 11.45,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 14.84,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 17.35,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 17.51,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls paper 240": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 9.57,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 13.54,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 13.54,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 15.4,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 15.4,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 17.11,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 17.12,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls sepia 240": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 7.14,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 9.36,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 10.8,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 11.27,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 13.98,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 16.91,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 17.21,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls night tone light 240": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 9.57,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 13.54,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 13.54,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 15.4,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 15.4,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 17.11,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 17.12,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls paper tone dark 240": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 7.38,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 9.35,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 10.94,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 11.45,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 14.84,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 17.06,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 17.51,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      }
+    },
+    "firefox": {
+      "toast-stack dark 360": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "Your draft is safe in this browser.",
+            "ratio": 8.76,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "Pages finished the build in 41 s · sampl",
+            "ratio": 8.85,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "\"Ship it\" on the pricing page · sample",
+            "ratio": 8.85,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "Saved",
+            "ratio": 14.46,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "Deployed",
+            "ratio": 14.64,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "New comment",
+            "ratio": 14.64,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "toast-stack light 360": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "Your draft is safe in this browser.",
+            "ratio": 9.58,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "Pages finished the build in 41 s · sampl",
+            "ratio": 9.58,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "\"Ship it\" on the pricing page · sample",
+            "ratio": 9.58,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "Saved",
+            "ratio": 17.03,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "Deployed",
+            "ratio": 17.03,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "New comment",
+            "ratio": 17.03,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls night 360": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 7.26,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 8.72,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 11.52,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 11.74,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 14.64,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 16.59,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 16.73,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls paper 360": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 9.58,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 14.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 14.91,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 14.91,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 14.91,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 17.03,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 17.3,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls sepia 360": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 6.99,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 8.52,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 10.91,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 11.21,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 13.94,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 15.94,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 15.97,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls night tone light 360": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 9.58,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 14.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 14.91,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 14.91,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 14.91,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 17.03,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 17.3,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls paper tone dark 360": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 7.26,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 8.83,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 11.52,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 11.74,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 14.64,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 16.42,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 16.73,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "toast-stack dark 240": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "Your draft is safe in this browser.",
+            "ratio": 8.85,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "\"Ship it\" on the pricing page · sample",
+            "ratio": 8.85,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "Pages finished the build in 41 s · sampl",
+            "ratio": 8.94,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "Saved",
+            "ratio": 14.64,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "Deployed",
+            "ratio": 14.64,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "New comment",
+            "ratio": 14.64,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "toast-stack light 240": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "Your draft is safe in this browser.",
+            "ratio": 9.58,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "Pages finished the build in 41 s · sampl",
+            "ratio": 9.58,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "\"Ship it\" on the pricing page · sample",
+            "ratio": 9.58,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "Saved",
+            "ratio": 17.03,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "Deployed",
+            "ratio": 17.03,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "New comment",
+            "ratio": 17.03,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls night 240": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 7.36,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 8.83,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 11.57,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 11.92,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 14.83,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 16.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 17.02,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls paper 240": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 9.58,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 14.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 14.91,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 14.91,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 14.91,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 17.03,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 17.3,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls sepia 240": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 7.11,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 8.65,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 11.04,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 11.38,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 14.13,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 15.97,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 16.33,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls night tone light 240": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 9.58,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 14.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 14.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 14.91,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 14.91,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 17.03,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 17.3,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls paper tone dark 240": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 7.36,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 8.93,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 11.57,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 11.92,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 14.83,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 16.59,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 17.02,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      }
+    },
+    "webkit": {
+      "toast-stack dark 360": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "Pages finished the build in 41 s · sampl",
+            "ratio": 8.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "\"Ship it\" on the pricing page · sample",
+            "ratio": 8.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "Your draft is safe in this browser.",
+            "ratio": 8.99,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "Deployed",
+            "ratio": 14.64,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "New comment",
+            "ratio": 14.64,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "Saved",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "toast-stack light 360": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "Your draft is safe in this browser.",
+            "ratio": 9.58,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "Pages finished the build in 41 s · sampl",
+            "ratio": 9.58,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "\"Ship it\" on the pricing page · sample",
+            "ratio": 9.58,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "Saved",
+            "ratio": 17.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "Deployed",
+            "ratio": 17.12,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "New comment",
+            "ratio": 17.12,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls night 360": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 7.38,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 8.65,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 11.61,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 12,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 14.96,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 16.69,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 16.76,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls paper 360": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 9.58,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 14.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 14.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 14.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 14.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 17.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 17.27,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls sepia 360": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 7.1,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 8.49,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 10.91,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 11.24,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 14.13,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 15.92,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 15.97,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls night tone light 360": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 9.58,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 14.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 14.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 14.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 14.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 17.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 17.27,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls paper tone dark 360": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 7.38,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 8.79,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 11.61,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 12,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 14.96,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 16.52,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 16.76,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "toast-stack dark 240": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "Pages finished the build in 41 s · sampl",
+            "ratio": 8.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "Your draft is safe in this browser.",
+            "ratio": 8.99,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "\"Ship it\" on the pricing page · sample",
+            "ratio": 8.99,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "Deployed",
+            "ratio": 14.64,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "Saved",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "New comment",
+            "ratio": 14.83,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "toast-stack light 240": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "Your draft is safe in this browser.",
+            "ratio": 9.58,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "Pages finished the build in 41 s · sampl",
+            "ratio": 9.58,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.body",
+            "text": "\"Ship it\" on the pricing page · sample",
+            "ratio": 9.58,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "Saved",
+            "ratio": 17.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "New comment",
+            "ratio": 17.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "toast-stack",
+            "element": "p.title",
+            "text": "Deployed",
+            "ratio": 17.12,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls night 240": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 7.43,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 8.79,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 11.65,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 12.18,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 14.96,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 16.76,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 16.93,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls paper 240": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 9.58,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 14.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 14.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 14.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 14.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 17.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 17.27,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls sepia 240": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 7.16,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 8.62,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 10.91,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 11.42,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 14.13,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 15.97,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 16.16,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls night tone light 240": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 9.58,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 14.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 14.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 14.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 14.9,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 17.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 17.27,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "reader-controls paper tone dark 240": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "p.line",
+            "text": "0 min left · 100% read",
+            "ratio": 7.43,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Paper",
+            "ratio": 8.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A−",
+            "ratio": 11.65,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "A+",
+            "ratio": 12.18,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "output",
+            "text": "100%",
+            "ratio": 14.96,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Night",
+            "ratio": 16.69,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "reader-controls",
+            "element": "button",
+            "text": "Sepia",
+            "ratio": 16.93,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      }
+    }
+  }
+}
