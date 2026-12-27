@@ -181,6 +181,19 @@ export const defineToastStack = () =>
       const focused = new Set<string>();
       const runs = new Map<string, Countdown>();
       /**
+       * Says whether the pointer or the focus is on the row of a notice. A screen with no hover leaves `:hover` on what
+       * was tapped last, which would hold a notice for good, so the pointer is asked about only where it hovers.
+       *
+       * @param id - Its id.
+       * @returns Whether it is held.
+       */
+      const onRow = (id: string) =>
+        drawn
+          .get(id)
+          ?.matches(
+            window.matchMedia('(hover: hover)').matches ? ':hover, :focus-within' : ':focus-within',
+          );
+      /**
        * Starts the timer of a row. A row that was drawn anew under a still pointer was told nothing of it, so the row
        * itself is asked before it leaves, and is looked at again while the pointer or the focus is on it (WCAG 2.2.1).
        *
@@ -190,7 +203,7 @@ export const defineToastStack = () =>
       const start = (id: string, run: Countdown) => {
         run.from = Date.now();
         run.timer = setTimeout(() => {
-          if (!drawn.get(id)?.matches(':hover, :focus-within')) return dismiss(id);
+          if (!onRow(id)) return dismiss(id);
           run.left = recheck;
           start(id, run);
         }, run.left);

@@ -76,8 +76,10 @@ const scale = (element: HTMLElement, original: string, percent: number) => {
     style.fontSize = original;
     return;
   }
-  const transition = style.getPropertyValue('transition');
-  const priority = style.getPropertyPriority('transition');
+  // the shorthand reads as nothing when only some longhands are inline: each one is kept by its name.
+  const transitions = Array.from(style)
+    .filter((name) => name.startsWith('transition'))
+    .map((name) => [name, style.getPropertyValue(name), style.getPropertyPriority(name)] as const);
   style.setProperty('transition', 'none', 'important');
   style.fontSize = original;
   const own = pixels(element);
@@ -88,7 +90,7 @@ const scale = (element: HTMLElement, original: string, percent: number) => {
   // read once more, so that the size is in place before the transition is back.
   pixels(element);
   style.removeProperty('transition');
-  if (transition) style.setProperty('transition', transition, priority);
+  transitions.forEach(([name, value, priority]) => style.setProperty(name, value, priority));
 };
 
 /**
@@ -420,7 +422,8 @@ export const defineReaderControls = () =>
         const again = () => {
           scale(element, original.size, percent);
         };
-        if (percent !== 100) window.addEventListener('resize', again, { passive: true });
+        // at every step, so that the bar that wrote last writes last again.
+        window.addEventListener('resize', again, { passive: true });
         return () => {
           window.removeEventListener('resize', again);
           giveBack(element, original);

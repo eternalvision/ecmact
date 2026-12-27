@@ -183,6 +183,26 @@ describe('the text size and the theme (AC-03)', () => {
     expect(target.style.fontSize).toBe('20px');
   });
 
+  it('leaves the transition longhands of the element as they were', async () => {
+    const target = article(100);
+    target.style.transitionDuration = '2s';
+    target.style.transitionProperty = 'color';
+    const { element, root } = await mounted();
+    await click(larger(root));
+    element.remove();
+    await wait();
+    expect(target.style.transitionDuration).toBe('2s');
+    expect(target.style.transitionProperty).toBe('color');
+  });
+
+  it('lets the bar that wrote last write last after a resize', async () => {
+    const target = article(100);
+    await mounted({ target: 'article', size: '124' });
+    await mounted({ target: 'article', size: '100' });
+    window.dispatchEvent(new Event('resize'));
+    expect(target.style.fontSize).toBe('');
+  });
+
   it('gives the element back when the last of two bars leaves', async () => {
     const target = article(100);
     target.style.fontSize = '18px';

@@ -207,6 +207,15 @@ describe('the log (AC-02)', () => {
     expect(dismissed).toEqual(['a']);
   });
 
+  it('does not take the hover of a tap for a pointer on a screen with no hover', async () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    const { root, dismissed } = await mounted({ items: JSON.stringify([list[0]]), duration: '5' });
+    const asked = vi.spyOn(rows(root)[0]!, 'matches').mockReturnValue(false);
+    await wait(5000);
+    expect(asked).toHaveBeenCalledWith(':focus-within');
+    expect(dismissed).toEqual(['a']);
+  });
+
   it('keeps a notice with a duration longer than a timer holds', async () => {
     const { root } = await mounted({ items: JSON.stringify([list[0]]), duration: '9999999' });
     await wait(60_000);
