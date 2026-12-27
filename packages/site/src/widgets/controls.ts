@@ -246,6 +246,10 @@ export interface StepperOptions {
   lessName: string | ReadonlySignal<string>;
   /** The name of the button that raises the value. */
   moreName: string | ReadonlySignal<string>;
+  /** What stands on the button that lowers the value; a minus sign when absent. */
+  lessMark?: string;
+  /** What stands on the button that raises the value; a plus sign when absent. */
+  moreMark?: string;
   /** The value. */
   value: Signal<number>;
   /** The lowest value; a signal when it can change. */
@@ -270,6 +274,8 @@ export const stepper = ({
   name,
   lessName,
   moreName,
+  lessMark = '−',
+  moreMark = '+',
   value,
   min,
   max,
@@ -302,7 +308,7 @@ export const stepper = ({
         'aria-disabled': computed(() => String(value.value <= now(min))),
         onclick: move(-1),
       },
-      '−',
+      lessMark,
     ),
     output(
       { 'aria-live': 'polite' },
@@ -315,7 +321,7 @@ export const stepper = ({
         'aria-disabled': computed(() => String(value.value >= now(max))),
         onclick: move(1),
       },
-      '+',
+      moreMark,
     ),
   );
 };
@@ -1113,13 +1119,19 @@ const noticeKey = (notice: Notice) => notice.id;
 /** What the notice list needs. */
 export interface NoticeListOptions {
   /** The accessible name of the region. */
-  name: string;
+  name: string | ReadonlySignal<string>;
   /** The notices, newest first. */
   items: ReadonlySignal<Notice[]>;
   /** Makes the name of the button of a notice, such as "Dismiss Saved". */
   dismissName: (notice: Notice) => string;
   /** Called with the id of the notice that was dismissed. */
   ondismiss: (id: string) => void;
+  /** Draws what stands before the button, in place of the kind and the title as text. */
+  draw?: (notice: Notice) => Node[];
+  /** Makes what stands on a dismiss button; `×` when absent. */
+  mark?: () => Node | string;
+  /** Called with each new row, for the listeners that a widget adds to it. */
+  onrow?: (row: HTMLElement, notice: Notice) => void;
 }
 
 /**
@@ -1129,39 +1141,63 @@ export interface NoticeListOptions {
  * @param options - The name, the notices and the dismiss.
  * @returns The region.
  */
-export const noticeList = ({ name, items, dismissName, ondismiss }: NoticeListOptions) =>
-  div(
+export const noticeList = ({
+  name,
+  items,
+  dismissName,
+  ondismiss,
+  draw,
+  mark,
+  onrow,
+}: NoticeListOptions) => {
+  /**
+   * Draws the words of a notice.
+   *
+   * @param notice - The notice.
+   * @returns The kind, for assistive technology, and the title.
+   */
+  const words = (notice: Notice) => [
+    notice.kind === undefined ? null : span({ class: 'c-vh' }, `${notice.kind}: `),
+    span(notice.title),
+  ];
+  /**
+   * Draws the row of a notice.
+   *
+   * @param notice - The notice.
+   * @returns The row.
+   */
+  const rowOf = (notice: Notice) => {
+    const row = div(
+      { class: 'c-note' },
+      draw ? draw(notice) : words(notice),
+      button(
+        {
+          type: 'button',
+          'aria-label': dismissName(notice),
+          /**
+           * Moves the focus to a neighbour, or to the region, so it does not fall to the page, then dismisses
+           * this notice.
+           *
+           * @param event - The click event.
+           */
+          onclick: (event: MouseEvent) => {
+            const own = (event.currentTarget as HTMLElement).parentElement as HTMLElement;
+            const near = own.nextElementSibling ?? own.previousElementSibling;
+            ((near?.querySelector('button') ?? own.parentElement) as HTMLElement).focus();
+            ondismiss(notice.id);
+          },
+        },
+        mark ? mark() : '×',
+      ),
+    );
+    onrow?.(row, notice);
+    return row;
+  };
+  return div(
     { class: 'c-notice', role: 'log', 'aria-live': 'polite', 'aria-label': name, tabindex: -1 },
-    each(
-      items,
-      (notice) =>
-        div(
-          { class: 'c-note' },
-          notice.kind === undefined ? null : span({ class: 'c-vh' }, `${notice.kind}: `),
-          span(notice.title),
-          button(
-            {
-              type: 'button',
-              'aria-label': dismissName(notice),
-              /**
-               * Moves the focus to a neighbour, or to the region, so it does not fall to the page, then dismisses
-               * this notice.
-               *
-               * @param event - The click event.
-               */
-              onclick: (event: MouseEvent) => {
-                const row = (event.currentTarget as HTMLElement).parentElement as HTMLElement;
-                const near = row.nextElementSibling ?? row.previousElementSibling;
-                ((near?.querySelector('button') ?? row.parentElement) as HTMLElement).focus();
-                ondismiss(notice.id);
-              },
-            },
-            '×',
-          ),
-        ),
-      { by: noticeKey },
-    ),
+    each(items, rowOf, { by: noticeKey }),
   );
+};
 
 /** What previous and next need. */
 export interface PrevNextOptions {

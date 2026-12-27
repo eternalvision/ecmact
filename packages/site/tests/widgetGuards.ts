@@ -336,7 +336,7 @@ export const nativeControls = (source: string, path = '') => {
 };
 
 /** The files of `src/widgets` that may write to a storage (B06), a closed list; a story of the set adds its own file. */
-export const storageFiles = ['/src/widgets/whatsNew.ts'];
+export const storageFiles = ['/src/widgets/whatsNew.ts', '/src/widgets/readerControls.ts'];
 
 /**
  * Finds the calls of a storage in a source (B06): the local and the session storage, the database, a cookie and the

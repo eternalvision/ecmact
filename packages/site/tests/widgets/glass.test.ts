@@ -20,7 +20,8 @@ const rule = (css: string, selector: string) => {
   expect(start, selector).toBeGreaterThanOrEqual(0);
   return css.slice(start + open.length, css.indexOf('}', start));
 };
-const lightGlass = `:host([tone='light']) .glass`;
+const light = `:host(:is([tone='light'], [data-tone='light']))`;
+const lightGlass = `${light} .glass`;
 const block = (head: string) => {
   const rest = without(glassCss, `${head} {`);
   return glassCss.slice(
@@ -78,7 +79,7 @@ describe('the two tones (E03, AC-03)', () => {
 
   it('draws dark by default and light under tone="light"', () => {
     expect(rule(glassCss, '  :host')).toContain('--glass-ink: #F2FBFF;');
-    expect(rule(glassCss, ":host([tone='light'])")).toContain('--glass-ink: #0B1A22;');
+    expect(rule(glassCss, light)).toContain('--glass-ink: #0B1A22;');
   });
 
   it('keeps the tint of each tone at its floor at least, and lets --w-glass-tint only add to it', () => {
@@ -103,7 +104,7 @@ describe('the two tones (E03, AC-03)', () => {
 });
 
 describe('the glass of the board (attribute clear)', () => {
-  const clear = `:host([clear]:not([tone='light'])) .glass`;
+  const clear = `:host([clear]:not([tone='light'], [data-tone='light'])) .glass`;
 
   it('has no tint but the one that --w-glass-tint adds, for the dark tone, inside @supports', () => {
     expect(block(supports)).toContain(`${clear} {`);
