@@ -417,7 +417,9 @@ export const defineReaderControls = () =>
         scale(element, original.size, percent);
         untracked(measure);
         /** Reads the size of the element again: a rule of the page may give it another at this width. */
-        const again = () => scale(element, original.size, percent);
+        const again = () => {
+          scale(element, original.size, percent);
+        };
         if (percent !== 100) window.addEventListener('resize', again, { passive: true });
         return () => {
           window.removeEventListener('resize', again);
