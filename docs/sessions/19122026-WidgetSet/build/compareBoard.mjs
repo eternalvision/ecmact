@@ -333,12 +333,18 @@ const dockMine = () => {
 const scene = { width: 446, height: 440 };
 const pairLines = () => {
   const from = lines.findIndex((l) => l.startsWith('<div class="pair">'));
-  const second = lines.findIndex((l, at) => at > from + 1 && l.startsWith('<div class="stage" style='));
+  const second = lines.findIndex(
+    (l, at) => at > from + 1 && l.startsWith('<div class="stage" style='),
+  );
   const end = lines.findIndex((l, at) => at > second && l.startsWith('<section'));
   return {
     toasts: lines.slice(from + 1, second).join('\n'),
     // the last `</div>` before the next section closes the pair.
-    reader: lines.slice(second, end).join('\n').trimEnd().replace(/<\/div>$/, ''),
+    reader: lines
+      .slice(second, end)
+      .join('\n')
+      .trimEnd()
+      .replace(/<\/div>$/, ''),
   };
 };
 
@@ -522,7 +528,11 @@ const cards = {
   'reader-controls': readerCard(0, 'board-vs-widget-reader-controls.png'),
   'reader-controls-paper': readerCard(1, 'board-vs-widget-reader-controls-paper.png'),
   // the default glass in the Paper theme, the light one of AC-04, which a host page gets (D254).
-  'reader-controls-paper-default': readerCard(1, 'board-vs-widget-reader-controls-paper-default.png', ''),
+  'reader-controls-paper-default': readerCard(
+    1,
+    'board-vs-widget-reader-controls-paper-default.png',
+    '',
+  ),
   'reader-controls-sepia': readerCard(2, 'board-vs-widget-reader-controls-sepia.png'),
   'ask-dock': dockCard('board-vs-widget-ask-dock.png', {}, async () => {}),
   'ask-dock-results': dockCard('board-vs-widget-ask-dock-results.png', { query: 's' }, (tab) =>

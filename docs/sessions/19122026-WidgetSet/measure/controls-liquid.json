@@ -1,8 +1,8 @@
 {
   "script": "controls",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "d11a5c09",
-  "at": "2026-12-27T21:18:53.155Z",
+  "commit": "56ce0cd8",
+  "at": "2026-12-27T21:28:02.917Z",
   "status": "measured",
   "story": "US4.3",
   "engines": {
@@ -239,14 +239,7 @@
         "stored": null,
         "events": 3
       },
-      "walk": [
-        "Paper",
-        "Sepia",
-        "Night",
-        "Sepia",
-        "Night",
-        "Sepia"
-      ],
+      "walk": ["Paper", "Sepia", "Night", "Sepia", "Night", "Sepia"],
       "again": {
         "size": "124%",
         "theme": "sepia",
@@ -490,14 +483,7 @@
         "stored": null,
         "events": 3
       },
-      "walk": [
-        "Paper",
-        "Sepia",
-        "Night",
-        "Sepia",
-        "Night",
-        "Sepia"
-      ],
+      "walk": ["Paper", "Sepia", "Night", "Sepia", "Night", "Sepia"],
       "again": {
         "size": "124%",
         "theme": "sepia",
@@ -741,14 +727,7 @@
         "stored": null,
         "events": 3
       },
-      "walk": [
-        "Paper",
-        "Sepia",
-        "Night",
-        "Sepia",
-        "Night",
-        "Sepia"
-      ],
+      "walk": ["Paper", "Sepia", "Night", "Sepia", "Night", "Sepia"],
       "again": {
         "size": "124%",
         "theme": "sepia",

@@ -2682,7 +2682,7 @@ const liquid = async () => {
             theme: story.getAttribute('data-reader-theme'),
             output: root.querySelector('output').textContent,
             checked: root.querySelector('[aria-checked=true]').textContent,
-            stored: localStorage.getItem('ecmact-reader:check'),
+            stored: window.localStorage.getItem('ecmact-reader:check'),
             events: window.__events.length,
           };
         });

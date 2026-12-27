@@ -4,16 +4,8 @@
   "commit": "d11a5c09",
   "at": "2026-12-27T21:19:48.289Z",
   "target": "set",
-  "widths": [
-    240,
-    260,
-    300,
-    360
-  ],
-  "tags": [
-    "toast-stack",
-    "reader-controls"
-  ],
+  "widths": [240, 260, 300, 360],
+  "tags": ["toast-stack", "reader-controls"],
   "variants": [
     "240px plain",
     "240px long word",
