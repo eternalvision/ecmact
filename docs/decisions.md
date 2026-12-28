@@ -1307,3 +1307,14 @@ Taken by the session; the owner may reverse each.
 - **`request.method` is in capitals, as sent;** `url` is as sent, with its query and a user in it, and masking it is the tool's job (DO8, P12).
 - **The resource of a data route is told too:** it is a resource (7.2), and `sources` can name the signal behind its data. The application holds only the facade of the route, not the object in the record.
 - Call-site tests take a development copy from `tests/devtools/reportsCopy.ts`, the way of D246.
+
+## D260 (2026-12-28) The panel: open, tabs and state (#372)
+
+- **The panel is `panel.js`, which shares the copy of ECMact of `ui.js`.** The build of the interface keeps what both use in `ui.js`, so there is no third file and no second copy. It is its own element, `<ecmact-devtools-panel>`, so its styles load with it.
+- **Closing gives focus back only while focus is in the tools** (or nowhere). A person who went back to the page and pressed the shortcut keeps their place (P03).
+- **"Hide until restart" closes an open panel** (I07). The shortcut opens it again.
+- **Until US2.4** the theme switch shows and takes the choice without applying or keeping it, and the panel has the box of the board at the bottom left whatever the corner. **Until US2.8** the pick button of the board is not drawn.
+- **Files beyond the list of the plan:** `panel/{empty,styles}.ts`, `shared/panelState.ts`.
+- **The tab list sits 6 px lower inside the same box**: the list scrolls, so it clipped the ring of focus, which the board's CSS does too.
+- The owner accepted the look on the first captures (28 December 2026).
+- **N03 was over its limit in the runs of this story** on a busy machine, with the agent and `src` unchanged. The owner: merge, and measure again in US2.7, US2.9 or US3.2 (28 December 2026).

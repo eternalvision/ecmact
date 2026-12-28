@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatShortcut, parseShortcut } from '@dev/shared/shortcut';
+import { formatShortcut, matchesShortcut, parseShortcut } from '@dev/shared/shortcut';
 
 describe('parseShortcut', () => {
   it('reads the default', () => {
@@ -44,4 +44,43 @@ it('writes a shortcut in one form, the modifiers in one order', () => {
     'Alt+Shift+E',
   );
   expect(formatShortcut(parseShortcut('meta+shift+alt+ctrl+1')!)).toBe('Ctrl+Alt+Shift+Meta+1');
+});
+
+describe('matching a key press', () => {
+  const press = (init: Partial<Parameters<typeof matchesShortcut>[0]>) => ({
+    altKey: true,
+    shiftKey: true,
+    ctrlKey: false,
+    metaKey: false,
+    key: 'E',
+    code: 'KeyE',
+    ...init,
+  });
+  const shortcut = parseShortcut('Alt+Shift+E')!;
+
+  it.each([
+    ['a US layout', {}],
+    ['a Russian layout', { key: 'У' }],
+    ['the accent of macOS', { key: '´' }],
+    ['a dead key', { key: 'Dead' }],
+    ['Dvorak, by the key alone', { code: 'KeyD', key: 'e' }],
+  ])('matches %s', (_name, init) => {
+    expect(matchesShortcut(press(init), shortcut)).toBe(true);
+  });
+
+  it.each([
+    ['without Alt', { altKey: false }],
+    ['without Shift', { shiftKey: false }],
+    ['with Ctrl, as AltGr', { ctrlKey: true }],
+    ['with Meta', { metaKey: true }],
+    ['another key', { key: 'R', code: 'KeyR' }],
+  ])('does not match %s', (_name, init) => {
+    expect(matchesShortcut(press(init), shortcut)).toBe(false);
+  });
+
+  it('matches a digit by its place', () => {
+    expect(
+      matchesShortcut(press({ key: '!', code: 'Digit1' }), parseShortcut('Alt+Shift+1')!),
+    ).toBe(true);
+  });
 });

@@ -32,6 +32,16 @@ const scriptBuild = (name: keyof typeof scripts): UserConfig => ({
       name: 'ecmactDevtools',
       fileName: () => `${name}.js`,
     },
+    // the interface has one more file, the panel, loaded when it first opens (PO11). It takes the copy of ECMact
+    // and what else it shares from `ui.js`, so there is no third file and no second copy
+    ...(name === 'ui'
+      ? {
+          rolldownOptions: {
+            preserveEntrySignatures: 'allow-extension' as const,
+            output: { chunkFileNames: 'panel.js' },
+          },
+        }
+      : {}),
   },
 });
 
@@ -74,14 +84,14 @@ export default defineConfig(({ mode }) => ({
         test: {
           name: 'unit',
           include: ['tests/**/*.test.ts'],
-          exclude: ['tests/browser/**', 'tests/ui/**'],
+          exclude: ['tests/browser/**', 'tests/ui/**', 'tests/panel/**'],
         },
       },
       {
         // the alias stands here alone: the transform tests run files that import a stand-in `ecmact`
         extends: true as const,
         resolve: { alias: [library] },
-        test: { name: 'ui', include: ['tests/ui/**/*.test.ts'] },
+        test: { name: 'ui', include: ['tests/{ui,panel}/**/*.test.ts'] },
       },
       {
         extends: true as const,

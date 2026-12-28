@@ -26,7 +26,7 @@ const draw = ([tag, attributes, children = []]: Shape): SVGElement => {
  * @param children - The shapes.
  * @returns The `svg`.
  */
-const icon = (
+export const icon = (
   viewBox: string,
   size: number,
   attributes: Record<string, string | number>,
@@ -76,10 +76,11 @@ export const mark = (): SVGElement =>
 /**
  * The triangle of an error, the one glyph for it everywhere (B2).
  *
+ * @param fill - Its colour: the dark of the badge of the indicator, unless another is asked.
  * @returns The drawing.
  */
-export const triangle = (): SVGElement =>
-  icon('0 0 24 24', 9, {}, [['path', { d: 'M12 2l11 20H1z', fill: '#1a120a' }]]);
+export const triangle = (fill = '#1a120a'): SVGElement =>
+  icon('0 0 24 24', 9, {}, [['path', { d: 'M12 2l11 20H1z', fill }]]);
 
 /**
  * The arrow of an update in flight, which turns by the class `spin`.
