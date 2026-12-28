@@ -575,6 +575,7 @@ const fixtureRow: WidgetSetRow = {
   properties: [],
   origins: [],
   former: [],
+  gallery: {},
 };
 
 const fixtureSource = `

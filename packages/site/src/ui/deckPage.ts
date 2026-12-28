@@ -1,0 +1,490 @@
+import { tags } from 'ecmact';
+import type { Messages } from '@site/content/messages';
+import type { WidgetSetRow } from '@site/content/widgetSet';
+import { parseInline } from '@site/lib/inline';
+import { renderTable } from '@site/ui/blocks';
+import { CodeBlock } from '@site/ui/codeBlock';
+import { Stage, type StageSlot } from '@site/ui/stage';
+
+const { a, b, button, code, div, h2, h3, li, main, p, section, span, ul } = tags;
+
+/** What a page knows about a visit, for the attributes of the gallery that depend on it. */
+export interface DeckVisit {
+  /** The moment of the visit, in milliseconds. */
+  now: number;
+  /** The address of the page, without its query and anchor. */
+  address: string;
+}
+
+/** What `DeckPage` is built from: the builder reads no registry and no route of its own. */
+export interface DeckPageInput {
+  /** The widgets, in the order of the gallery. */
+  rows: readonly WidgetSetRow[];
+  /** The tags of the first gallery without a successor. */
+  retired: readonly string[];
+  /** The texts, in the language of the page. */
+  copy: Messages['deck'];
+  /** The visit, for the attributes that depend on it. */
+  visit: DeckVisit;
+  /** The longest address that `qr-share` turns into a code. */
+  longestAddress: number;
+}
+
+/** How long before the launch the gallery instance of `launch-countdown` counts to. */
+const fourteenDays = 14 * 24 * 60 * 60 * 1000;
+
+/** The element that stands in a slot until the widget of the slot is mounted: it is never defined, so it is a plain box. */
+const placeholder = 'deck-box';
+
+/** How long the part under the stage waits for the widgets before it is built without them (G09). */
+const patience = 1500;
+
+/**
+ * Runs a part of the page in a task of its own, so that no one task builds the whole page (Q21, D263).
+ *
+ * @param task - The part.
+ */
+const later = (task: () => void) => {
+  setTimeout(task, 0);
+};
+
+/** The sections that the embed block shows as an example of the tags of a host page. */
+const embedTags = ['price-toggle', 'cart-chip'];
+
+/**
+ * Writes the text of an attribute of a tag, with the quotes that its value leaves free.
+ *
+ * @param name - The name.
+ * @param value - The value.
+ * @returns The attribute, such as `days="90"`.
+ */
+const attribute = (name: string, value: string) =>
+  value.includes('"') ? `${name}='${value}'` : `${name}="${value}"`;
+
+/**
+ * Puts the place-holders of the gallery attributes of a row in terms of the visit.
+ *
+ * @param value - The value in the registry.
+ * @param visit - The visit.
+ * @returns The value.
+ */
+const fill = (value: string, visit: DeckVisit) =>
+  value
+    .replace('{in-14-days}', `${new Date(visit.now + fourteenDays).toISOString().slice(0, 16)}Z`)
+    .replace('{address}', visit.address);
+
+/**
+ * Makes the instance of a widget that the gallery shows.
+ *
+ * @param row - The widget.
+ * @param visit - The visit.
+ * @returns The element.
+ */
+const instance = (row: WidgetSetRow, visit: DeckVisit) => {
+  const element = document.createElement(row.tag);
+  element.setAttribute('data-tag', row.tag);
+  Object.entries(row.gallery).forEach(([name, value]) => {
+    element.setAttribute(name, fill(value, visit));
+  });
+  return element;
+};
+
+/**
+ * Names the ground of the tile that a family stands on; the four other families stand on a card.
+ *
+ * @param row - The widget.
+ * @returns The ground, or nothing for a card.
+ */
+const tileOf = (row: WidgetSetRow) =>
+  row.family === 'liquid' || row.family === 'editorial' ? row.family : undefined;
+
+/**
+ * Puts on the two tiles what belongs to the page and not to their widgets (E14): the sample article behind
+ * `reader-controls` and the button that adds a sample notice to `toast-stack`.
+ *
+ * @param tag - The widget of the tile.
+ * @param element - Its element, already on its tile.
+ * @param copy - The texts.
+ */
+const furnish = (tag: string, element: Element, copy: Messages['deck']) => {
+  if (tag === 'reader-controls') {
+    element.before(p({ id: 'deck-article', class: 'deck-article' }, copy.tiles.article));
+  }
+  if (tag === 'toast-stack') {
+    let count = 0;
+    element.after(
+      button(
+        {
+          type: 'button',
+          class: 'deck-notify',
+          /**
+           * Puts a sample notice in front of the others.
+           *
+           * @param event - The press.
+           */
+          onclick: (event: Event) => {
+            // the widget before the button: the box of the slot is replaced by it when it is mounted.
+            const stack = (event.currentTarget as Element).previousElementSibling as Element;
+            count += 1;
+            const items = JSON.parse(stack.getAttribute('items') ?? '[]') as unknown[];
+            const notice = {
+              id: `sample-${count}`,
+              title: 'Saved',
+              body: 'Your draft is safe in this browser.',
+              kind: 'ok',
+            };
+            stack.setAttribute('items', JSON.stringify([notice, ...items]));
+          },
+        },
+        copy.tiles.notify,
+      ),
+    );
+  }
+};
+
+/**
+ * Puts the widget of a slot in the place of its box once its element is defined, each in a task of its own: the public
+ * script defines every widget at once, and twenty-eight upgrades in that one task would hold the page (D263).
+ *
+ * @param row - The widget.
+ * @param box - The box of its slot.
+ * @param visit - The visit.
+ * @returns A promise of the moment the widget is in its slot.
+ */
+const mount = (row: WidgetSetRow, box: Element, visit: DeckVisit) =>
+  customElements.whenDefined(row.tag).then(
+    () =>
+      new Promise<void>((done) => {
+        later(() => {
+          box.replaceWith(instance(row, visit));
+          done();
+        });
+      }),
+  );
+
+/**
+ * Builds the stage of the gallery, with one slot per widget.
+ *
+ * @param input - The widgets, the texts and the visit.
+ * @returns The stage and the moment its widgets are all mounted.
+ */
+const stage = ({ rows, copy, visit }: DeckPageInput) => {
+  const mounts: Promise<void>[] = [];
+  const slots: StageSlot[] = rows.map((row) => ({
+    tag: row.tag,
+    element: document.createElement(placeholder),
+    background: row.background,
+    tile: tileOf(row),
+  }));
+  const element = Stage(slots, {
+    ...copy.widgets,
+    columnLine: copy.column.line,
+    columnLead: copy.column.lead,
+    chip: copy.chip.widgets,
+    listHref: '#list',
+    listName: copy.slots.widgets,
+    toolbar: copy.toolbar,
+    hold: copy.hold,
+    tidy: copy.tidy,
+    replay: copy.replay,
+    zoomOut: copy.zoomOut,
+    zoomIn: copy.zoomIn,
+    /**
+     * Names the grip of a card.
+     *
+     * @param tag - The tag of the card.
+     * @returns The name.
+     */
+    grip: (tag) => copy.grip.replace('{tag}', tag),
+    /**
+     * Says where a card went.
+     *
+     * @param tag - The tag of the card.
+     * @param direction - Where it went.
+     * @returns The sentence.
+     */
+    moved: (tag, direction) =>
+      copy.moved.replace('{tag}', tag).replace('{direction}', copy.directions[direction]),
+    /**
+     * Says that a card is at the edge of the field.
+     *
+     * @param tag - The tag of the card.
+     * @returns The sentence.
+     */
+    edge: (tag) => copy.edge.replace('{tag}', tag),
+  });
+  slots.forEach((slot, index) => {
+    furnish(slot.tag, slot.element, copy);
+    mounts.push(mount(rows[index] as WidgetSetRow, slot.element, visit));
+  });
+  return { element, mounted: Promise.all(mounts) };
+};
+
+/**
+ * Builds the list under the stage (W24): the widgets by section, each with its sentence.
+ *
+ * @param input - The widgets and the texts.
+ * @returns The section.
+ */
+const list = ({ rows, copy }: DeckPageInput) =>
+  section(
+    { id: 'list', class: 'deck-list', tabindex: -1, 'aria-labelledby': 'deck-list-title' },
+    h2({ id: 'deck-list-title' }, copy.listTitle),
+    Object.entries(copy.sections).map(([id, head]) =>
+      div(
+        { class: 'deck-group' },
+        p({ class: 'deck-label' }, head.label),
+        h3(head.heading),
+        head.lead === undefined ? null : p(head.lead),
+        ul(
+          rows
+            .filter((row) => row.section === id)
+            .map((row) =>
+              li(
+                a({ href: `#${row.tag}` }, row.tag),
+                ' ',
+                parseInline(copy.descriptions[row.tag] as string),
+              ),
+            ),
+        ),
+      ),
+    ),
+  );
+
+/**
+ * Builds the note that says which widgets contact which service (N07).
+ *
+ * @param input - The widgets and the texts.
+ * @returns The note.
+ */
+const note = ({ rows, copy }: DeckPageInput) =>
+  div(
+    { class: 'privacy' },
+    p(b(copy.note.title), ' ', copy.note.text),
+    ul(
+      rows
+        .filter((row) => row.origins.length > 0)
+        .map((row) => li(code(`<${row.tag}>`), ' ', parseInline(copy.services[row.tag] as string))),
+    ),
+  );
+
+/**
+ * Writes the two lines of a host page and a theme, with tags of the set.
+ *
+ * @param rows - The widgets.
+ * @returns The source.
+ */
+const hostSource = (rows: readonly WidgetSetRow[]) => {
+  const shown = rows.filter((row) => embedTags.includes(row.tag));
+  const examples: Record<string, string> = {
+    'price-toggle': '<price-toggle monthly="12" yearly="120" currency="EUR"></price-toggle>',
+    'cart-chip': '<cart-chip qty="2" free-at="4"></cart-chip>',
+  };
+  return [
+    '<script src="https://example.com/ecmact-widgets.js"></script>',
+    '',
+    ...shown.map((row) => examples[row.tag]),
+    '',
+    '<style>',
+    '  price-toggle { --w-bg: #0b6b4f; --w-fg: #ffffff; --w-accent: #ffe94a; }',
+    '</style>',
+  ].join('\n');
+};
+
+/**
+ * Builds the block that shows how a host page loads the script and themes a widget.
+ *
+ * @param input - The widgets and the texts.
+ * @returns The block.
+ */
+const embed = ({ rows, copy }: DeckPageInput) =>
+  div(
+    { class: 'embed' },
+    div(h2(copy.embed.title), p({ class: 'muted' }, copy.embed.lead)),
+    CodeBlock({ code: hostSource(rows), language: 'html', title: copy.embed.caption }),
+  );
+
+/**
+ * Writes the sentence of a data attribute or of a word attribute.
+ *
+ * @param row - The widget.
+ * @param name - The attribute.
+ * @param copy - The texts.
+ * @returns The sentence.
+ */
+const attributeText = (row: WidgetSetRow, name: string, copy: Messages['deck']) =>
+  copy.shared[name] ?? (copy.attributes[`${row.tag}.${name}`] as string);
+
+/**
+ * Writes the sentence of a word attribute from the kind that its name says (PL8).
+ *
+ * @param name - The attribute.
+ * @param copy - The texts.
+ * @returns The sentence.
+ */
+const wordText = (name: string, copy: Messages['deck']) =>
+  copy.words[name] ?? (copy.words[name.slice(name.lastIndexOf('-') + 1)] as string);
+
+/**
+ * Builds the table of one widget: its data attributes, its words, its events and its custom properties.
+ *
+ * @param row - The widget.
+ * @param copy - The texts.
+ * @returns The table.
+ */
+const table = (row: WidgetSetRow, copy: Messages['deck']) => {
+  /**
+   * Writes a value as inline code, or the word for an empty one.
+   *
+   * @param text - The value.
+   * @returns The cell.
+   */
+  const value = (text: string) => (text === '' ? copy.empty : `\`${text}\``);
+  return renderTable(
+    {
+      type: 'table',
+      head: [copy.columns.kind, copy.columns.name, copy.columns.default, copy.columns.description],
+      rows: [
+        ...row.attributes.map((item) => [
+          copy.kinds.attribute,
+          `\`${item.name}\``,
+          value(item.default),
+          attributeText(row, item.name, copy),
+        ]),
+        ...row.words.map((item) => [
+          copy.kinds.word,
+          `\`${item.name}\``,
+          value(item.default),
+          wordText(item.name, copy),
+        ]),
+        ...row.events.map((name) => [
+          copy.kinds.event,
+          `\`${name}\``,
+          '',
+          copy.events[`${row.tag}.${name}`] as string,
+        ]),
+        ...row.properties.map((name) => [
+          copy.kinds.property,
+          `\`${name}\``,
+          '',
+          copy.properties[name] as string,
+        ]),
+      ],
+    },
+    row.tag,
+  );
+};
+
+/**
+ * Builds the entry of a widget in the reference (W08): its anchors, its sentence, the tag to copy, what a host policy
+ * has to allow and the table.
+ *
+ * @param row - The widget.
+ * @param input - The texts and the longest address.
+ * @returns The section.
+ */
+const entry = (row: WidgetSetRow, { copy, longestAddress }: DeckPageInput) => {
+  const shown = row.attributes
+    .filter((item) => item.default !== '' && item.default !== 'false')
+    .map((item) => ` ${attribute(item.name, item.default)}`)
+    .join('');
+  const remark = copy.notes[row.tag];
+  return section(
+    { class: 'widget-reference' },
+    row.former.map((id) => span({ id, class: 'anchor', 'aria-hidden': 'true' })),
+    h3({ id: row.tag, tabindex: -1 }, code(`<${row.tag}>`)),
+    p(parseInline(copy.descriptions[row.tag] as string)),
+    remark === undefined ? null : p(parseInline(remark.replace('{n}', String(longestAddress)))),
+    CodeBlock({ code: `<${row.tag}${shown}></${row.tag}>`, language: 'html', title: row.tag }),
+    row.origins.length === 0
+      ? null
+      : div(
+          { class: 'policy' },
+          p(copy.policyLead),
+          p(
+            { class: 'policy-list' },
+            row.origins.map((origin) => code(`connect-src ${origin}`)),
+          ),
+          p({ class: 'muted' }, copy.unavailable[row.tag] as string),
+        ),
+    table(row, copy),
+  );
+};
+
+/**
+ * Builds the head of the reference, with an anchor before it for every retired tag.
+ *
+ * @param input - The retired tags and the texts.
+ * @returns The nodes.
+ */
+const referenceHead = ({ retired, copy }: DeckPageInput) => [
+  ...retired.map((id) => span({ id, class: 'anchor', 'aria-hidden': 'true' })),
+  h2({ id: 'reference', tabindex: -1 }, copy.reference.title),
+  p({ class: 'muted' }, copy.reference.lead),
+];
+
+/**
+ * Fills the part under the stage, one part a task: the list, the note, the embed block, the head of the reference and
+ * its entries (D263).
+ *
+ * @param under - The part of the page under the stage.
+ * @param input - The widgets and the texts.
+ */
+const fillUnder = (under: Element, input: DeckPageInput) => {
+  const parts = [
+    () => [list(input)],
+    () => [note(input)],
+    () => [embed(input)],
+    () => referenceHead(input),
+    ...input.rows.map((row) => () => [entry(row, input)]),
+  ];
+  parts.forEach((part) => {
+    later(() => {
+      under.append(...part());
+    });
+  });
+};
+
+/**
+ * Says which element an anchor of the gallery leads to: the list, the entry of a widget, the entry that succeeded an
+ * old tag, or the top of the reference for a retired one.
+ *
+ * @param hash - The hash of the address, with or without its `#`.
+ * @param rows - The widgets.
+ * @param retired - The retired tags.
+ * @returns The id to scroll to, or nothing for an unknown anchor.
+ */
+export const anchorTarget = (
+  hash: string,
+  rows: readonly WidgetSetRow[],
+  retired: readonly string[],
+) => {
+  const id = hash.replace(/^#/, '');
+  if (id === 'list') return 'list';
+  if (retired.includes(id)) return 'reference';
+  return rows.find((row) => row.tag === id || row.former.includes(id))?.tag;
+};
+
+/**
+ * The gallery page of the widgets (W23, W25): the stage with all of them, the list, the note, the embed block and the
+ * reference. The page is returned with the stage and its boxes; the widgets follow, one a task, then the part under
+ * the stage, one part a task: it waits for them, since every widget that mounts lays out all that is in the page, but
+ * not longer than a script that does not come may hold the reference back (D263). Nothing but the session pages calls
+ * it before the switch.
+ *
+ * @param input - The widgets, the texts, the visit and the longest address.
+ * @returns The page.
+ */
+export const DeckPage = (input: DeckPageInput) => {
+  const under = div({ class: 'wrap deck-under' });
+  const { element, mounted } = stage(input);
+  void Promise.race([
+    mounted,
+    new Promise((done) => {
+      setTimeout(done, patience);
+    }),
+  ]).then(() => {
+    fillUnder(under, input);
+  });
+  return main({ class: 'deck-page' }, element, under);
+};

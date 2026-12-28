@@ -165,6 +165,15 @@ describe('the outline (J07, J08, G02)', () => {
     expect(stage.querySelector('.deck-tools')!.getAttribute('role')).toBe('group');
   });
 
+  it('has a second line of its own for the column where the copy gives one (US6.1 AC-02)', () => {
+    const plain = stageOf();
+    expect(plain.stage.querySelector('.deck-line-column')).toBeNull();
+    plain.host.remove();
+    const host = Stage([], { ...copy, columnLine: 'Scroll through.' });
+    expect(host.querySelector('.deck-line-column')?.textContent).toBe('Scroll through.');
+    expect(host.querySelector('.deck-line')?.textContent).toBe(copy.headline[1]);
+  });
+
   it('puts the grip before the card in each slot, with nothing after the card (D186)', () => {
     const { items, grips } = stageOf();
     expect(grips).toHaveLength(12);

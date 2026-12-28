@@ -135,6 +135,83 @@ export interface Messages {
     themeTitle: string;
     themeLead: string;
   };
+  /** The texts of a deck page of the new set: the stage, the list, the note, the embed block and the reference (PL24). Nothing public reads them before the switch. */
+  deck: {
+    /** The hero panel of the stage of `/widgets`. */
+    widgets: { crumb: string; headline: [string, string]; lead: string };
+    /** The hero panel of the stage of `/examples`. */
+    examples: { crumb: string; headline: [string, string]; lead: string };
+    /** What the column of `/widgets` says instead of the second line and the lead: nothing is picked up there. */
+    column: { line: string; lead: string };
+    /** The name of the toolbar of the stage. */
+    toolbar: string;
+    /** The button that stops the bob. */
+    hold: string;
+    /** The button that puts every card back. */
+    tidy: string;
+    /** The button that runs the entrance again. */
+    replay: string;
+    /** The name of the zoom out button. */
+    zoomOut: string;
+    /** The name of the zoom in button. */
+    zoomIn: string;
+    /** The name of a grip; `{tag}` is the tag of its card. */
+    grip: string;
+    /** What is said after a card was moved; `{tag}` and `{direction}`. */
+    moved: string;
+    /** The words for the four directions of `moved`. */
+    directions: Record<'left' | 'right' | 'up' | 'down', string>;
+    /** What is said when a card is at the edge of the field; `{tag}`. */
+    edge: string;
+    /** The two readings of the link from a stage to its list. */
+    chip: { widgets: string; examples: string };
+    /** The names of the two lists of slots. */
+    slots: { widgets: string; examples: string };
+    /** The head of the list under the stage of `/widgets`. */
+    listTitle: string;
+    /** The heads of the six groups of the list, by section; the two scenes have a lead. */
+    sections: Record<string, { label: string; heading: string; lead?: string }>;
+    /** The note that says once which widgets contact which service (N07). */
+    note: { title: string; text: string };
+    /** For each service widget, by tag, the service and when it is asked. */
+    services: Record<string, string>;
+    /** The block that shows how to load the script and how to theme a widget. */
+    embed: { title: string; caption: string; lead: string };
+    /** The head of the reference. */
+    reference: { title: string; lead: string };
+    /** The heads of the columns of a reference table. */
+    columns: { kind: string; name: string; default: string; description: string };
+    /** The words for the four kinds of row of a reference table. */
+    kinds: { attribute: string; word: string; event: string; property: string };
+    /** What a table shows for an empty default. */
+    empty: string;
+    /** What each widget is, by tag. */
+    descriptions: Record<string, string>;
+    /** What a widget says about its gallery instance or about its use, by tag (B03, E03, R08); `{n}` is the longest address of `qr-share`. */
+    notes: Record<string, string>;
+    /** What each data attribute does, by `tag.attribute`. */
+    attributes: Record<string, string>;
+    /** The three words that every widget with them shares, by attribute. */
+    shared: Record<string, string>;
+    /** What a word attribute is, by the kind that its name says (PL8). */
+    words: Record<string, string>;
+    /** What each event carries, by `tag.event`. */
+    events: Record<string, string>;
+    /** What each custom property does, by name. */
+    properties: Record<string, string>;
+    /** The line before the directives of a host policy. */
+    policyLead: string;
+    /** For each service widget, by tag, what it shows when the service is refused. */
+    unavailable: Record<string, string>;
+    /** The line of a widget that did not load. */
+    notLoaded: string;
+    /** The page's own parts on the tiles: the button that adds a sample notice and the article behind the reader bar. */
+    tiles: { notify: string; article: string };
+    /** The link of a frame of `/examples` in the list. */
+    open: string;
+    /** The line of `/examples` that sends a reader of the list to `/widgets`. */
+    toWidgets: string;
+  };
   /** The titles of the demos, by id. */
   demos: Record<string, { title: string; description: string; hint?: string; note?: string }>;
   /** The home page. */
@@ -635,6 +712,326 @@ const en: Messages = {
     themeTitle: 'Custom properties',
     themeLead:
       "Set them on the widget element or on any ancestor. A widget reads them with its own defaults, so setting none gives its original look. A color that makes text hard to read is the page's choice: the widget keeps 4.5:1 only with its own colors or with values that do.",
+  },
+  deck: {
+    widgets: {
+      crumb: 'ecmact / widgets',
+      headline: ['Twenty-eight widgets.', 'Pick one up.'],
+      lead: 'Every card is live. Pick one up and put it where you like, drag the paper to look around.',
+    },
+    examples: {
+      crumb: 'ecmact / examples',
+      headline: ['Twelve small apps.', 'Read one, open one.'],
+      lead: 'Each card holds the real source of one example. Open it from here, or read it in the list below.',
+    },
+    column: {
+      line: 'Scroll through.',
+      lead: 'Every card is live. Here they stand in one column, and the page scrolls as usual.',
+    },
+    toolbar: 'Stage',
+    hold: 'Hold still',
+    tidy: 'Tidy up',
+    replay: 'Replay',
+    zoomOut: 'Zoom out',
+    zoomIn: 'Zoom in',
+    grip: 'Move {tag} with the arrow keys',
+    moved: '{tag} moved {direction}',
+    directions: { left: 'left', right: 'right', up: 'up', down: 'down' },
+    edge: '{tag} is at the edge of the field',
+    chip: {
+      widgets: '↓ the same twenty-eight as a list',
+      examples: '↓ the twelve examples as a list',
+    },
+    slots: { widgets: 'Twenty-eight widgets', examples: 'Seventeen cards' },
+    listTitle: 'All widgets as a list',
+    sections: {
+      show: { label: '01 · show', heading: 'Numbers people check' },
+      ask: { label: '02 · ask', heading: 'Forms people finish' },
+      sell: { label: '03 · sell', heading: 'Shop, launch, show off' },
+      build: { label: '04 · build', heading: 'For the work itself' },
+      liquid: {
+        label: '05 · liquid',
+        heading: 'Glass over your page',
+        lead: 'ask-dock: a docs search that floats over whatever the page shows. The glass takes its colour from what is under it.',
+      },
+      editorial: {
+        label: '06 · editorial',
+        heading: 'Big type, tilted pictures',
+        lead: 'For travel, food and studio sites: wide display caps with one bold word, film grain, photos thrown on the table, a badge that turns.',
+      },
+    },
+    note: {
+      title: 'Three widgets read live data.',
+      text: 'Each asks its service only when its card comes near the window, and the browser of the visitor then sends that service its address. A host page with a Content Security Policy has to allow the origins that the reference of each widget lists; without them the widget keeps its first state and says so.',
+    },
+    services: {
+      'uptime-bar':
+        'GitHub Status (www.githubstatus.com) for the incidents of the gallery instance, when the card comes near the window.',
+      'repo-pulse':
+        'GitHub (api.github.com) for the stars and the commits, when `repo` is set and the card comes near the window.',
+      'local-price':
+        'Frankfurter (api.frankfurter.dev) for the reference rate, when the card comes near the window.',
+    },
+    embed: {
+      title: 'What every host page does',
+      caption: 'any page',
+      lead: 'The same two lines, whatever the page looks like:',
+    },
+    reference: {
+      title: 'The reference',
+      lead: 'Attributes configure a widget, events carry results out and custom properties set its look. A page that sets a colour is responsible for the contrast it gives. A widget that replaced one of the first set keeps the anchor of the old tag.',
+    },
+    columns: { kind: 'Kind', name: 'Name', default: 'Default', description: 'What it does' },
+    kinds: { attribute: 'attribute', word: 'text', event: 'event', property: 'custom property' },
+    empty: 'empty',
+    descriptions: {
+      'uptime-bar': 'The state of a service day by day, with a headline for today.',
+      'team-clock': 'The local time of each person of a team and the hours that they share.',
+      'repo-pulse': 'The stars of a repository and its commits of the last fourteen weeks.',
+      'read-meter': 'The share of an article that was read and the minutes that are left.',
+      'local-price': 'A price and the same price in the currency of the visitor.',
+      'price-toggle': 'The price of a plan paid by the month or by the year, with one action.',
+      'slot-picker': 'Days and their free times, for booking a call.',
+      'waitlist-card': 'A field for an email address and the place in the line.',
+      'otp-input': 'The cells of a one-time code that takes typing and paste.',
+      'poll-card': 'A question with two to four answers and their shares after the vote.',
+      'consent-card': 'A switch for each kind of cookie and one button that saves.',
+      'cart-chip': 'A quantity with two buttons and the way to free shipping.',
+      'launch-countdown': 'The days, hours and minutes to a moment.',
+      'before-after': 'Two pictures under one divider that the visitor drags.',
+      'audio-clip': 'One sound clip with a row of bars that is its seek bar.',
+      'testimonial-card': 'One quote of a customer on a ticket.',
+      'qr-share': 'A QR code of an address and a button that copies it.',
+      'copy-command':
+        'The install command for the chosen package manager and a button that copies it.',
+      'whats-new': 'The latest updates and how many are new since the last visit.',
+      'contrast-check': 'The contrast of two colours and whether it passes AA and AAA.',
+      'pomodoro-timer': 'A work timer with breaks and a count of rounds.',
+      'recipe-scale': 'Amounts of a recipe for the chosen number of servings.',
+      'ask-dock': 'A search field over a page, with results and a scope.',
+      'toast-stack': 'Notices of the host page as a stack that can be dismissed.',
+      'reader-controls': 'Text size and theme of an article, with the share that was read.',
+      'scroll-badge': 'A round link with text around an arrow.',
+      'big-stat': 'A sentence in large type around one number that counts up.',
+      'photo-stack': 'A stack of tilted photos with a step back and forward.',
+    },
+    notes: {
+      'repo-pulse': 'The gallery instance has no `repo`, so it shows a sample marked "SAMPLE".',
+      'slot-picker': 'The times of the gallery instance are a sample, and the widget says so.',
+      'poll-card': 'The votes of the gallery instance are a sample, and the widget says so.',
+      'whats-new': 'The updates of the gallery instance are a sample, and the widget says so.',
+      'launch-countdown':
+        'The gallery instance counts to a moment fourteen days after the visit and says "sample".',
+      'toast-stack':
+        'The notices of the gallery instance are a sample. `tone="light"` is for a light page, the default `dark` for a dark or a colourful one.',
+      'reader-controls':
+        'The article behind the gallery instance is a sample. Without `tone` the bar takes the tone that fits the theme it set.',
+      'big-stat': 'The number of the gallery instance is a sample, and its note says so.',
+      'ask-dock':
+        'The gallery instance searches nothing yet. `tone="light"` is for a light page, the default `dark` for a dark or a colourful one.',
+      'qr-share':
+        'The code needs dark modules on a light ground. Decoding was verified with `jsqr` at 240 pixels; the longest address is {n} bytes of UTF-8.',
+      'consent-card':
+        'The widget is an interface: it stores nothing and is not a record of consent.',
+      'local-price':
+        'The line in the other currency takes the currency from the language of the browser, not from a location.',
+      'testimonial-card': 'The gallery instance shows bracketed placeholders and no stars.',
+      'audio-clip':
+        'The page sets `src`; a host policy has to allow its origin in `media-src`. The clip of the gallery is a file of this site.',
+      'price-toggle': 'The gallery instance shows bracketed placeholders for the prices.',
+      'waitlist-card': 'The gallery instance shows no number until the page sets `position`.',
+    },
+    attributes: {
+      'uptime-bar.days': 'The number of days the bars cover, 1 to 365.',
+      'uptime-bar.src': 'The address of a JSON feed with the days or with Statuspage incidents.',
+      'uptime-bar.data': 'The same JSON given in the page; empty shows a sample.',
+      'read-meter.target':
+        'The selector of the element that is read; empty takes the first `article`, else `main`.',
+      'read-meter.wpm': 'The words a minute that the time is computed with.',
+      'repo-pulse.repo': 'The repository as `owner/name`; empty shows a sample.',
+      'local-price.amount': 'The price.',
+      'local-price.currency': 'The currency code of the price.',
+      'local-price.to': 'The second currency; empty takes it from the language of the browser.',
+      'team-clock.zones': 'A JSON list of `{ city, zone }`; empty shows three of the study.',
+      'team-clock.hours': 'The hours of a working day, as `HH:MM-HH:MM`.',
+      'price-toggle.monthly': 'The price paid by the month.',
+      'price-toggle.yearly': 'The price paid by the year.',
+      'price-toggle.currency': 'The currency code of the prices.',
+      'price-toggle.plan': 'The chosen period, `monthly` or `yearly`.',
+      'price-toggle.href': 'The address the action opens; empty only fires `start`.',
+      'slot-picker.slots': 'A JSON list of `{ day, times }`; empty shows a sample.',
+      'slot-picker.length': 'The minutes a call lasts.',
+      'slot-picker.zone': 'The time zone of the times; empty takes the zone of the browser.',
+      'waitlist-card.position': 'The place in the line that the page reports; empty draws no line.',
+      'otp-input.length': 'The number of cells of the code.',
+      'otp-input.sent-to': 'Where the code was sent; empty draws no line.',
+      'otp-input.resend': 'The seconds to wait before the code can be sent again.',
+      'poll-card.question': 'The question.',
+      'poll-card.options': 'A JSON list of two to four answers.',
+      'poll-card.votes': 'A JSON list of the votes of the answers; empty shows a sample.',
+      'poll-card.voted': 'The index of the answer the visitor chose before.',
+      'consent-card.categories':
+        'A JSON list of `{ id, label, locked, on }`; empty shows three of the study.',
+      'cart-chip.qty': 'The quantity.',
+      'cart-chip.min': 'The smallest quantity.',
+      'cart-chip.max': 'The largest quantity.',
+      'cart-chip.free-at': 'The quantity from which shipping is free; 0 draws no bar.',
+      'launch-countdown.to': 'The moment as an ISO 8601 date and time.',
+      'before-after.split': 'The place of the divider in percent.',
+      'audio-clip.src': 'The address of the clip; empty shows placeholders.',
+      'audio-clip.label': 'The title of the clip.',
+      'audio-clip.peaks':
+        'A JSON list of up to 64 numbers from 0 to 1 for the heights of the bars.',
+      'testimonial-card.quote': 'The sentence the customer said.',
+      'testimonial-card.name': 'The name of the customer.',
+      'testimonial-card.job': 'The role of the customer.',
+      'testimonial-card.rating': 'Stars out of five; empty draws none.',
+      'qr-share.href': 'The address in the code; empty takes the address of the page.',
+      'qr-share.label': 'The text under the code; empty shows the address without its scheme.',
+      'qr-share.mark':
+        'The mark in the middle of the code; `none` draws no plate, the slot `mark` holds another.',
+      'copy-command.package': 'The name of the package to install.',
+      'copy-command.managers': 'The package managers to offer, separated by commas.',
+      'copy-command.manager': 'The manager chosen at first.',
+      'contrast-check.fg': 'The colour of the text.',
+      'contrast-check.bg': 'The colour behind the text.',
+      'recipe-scale.items':
+        'A JSON list of `{ name, amount, unit }`; empty shows three of the study.',
+      'recipe-scale.base': 'The servings that the amounts are written for.',
+      'recipe-scale.serves': 'The chosen number of servings.',
+      'recipe-scale.min': 'The smallest number of servings.',
+      'recipe-scale.max': 'The largest number of servings.',
+      'whats-new.items': 'A JSON list of `{ id, title }`, newest first; empty shows a sample.',
+      'whats-new.src': 'The address of the same JSON.',
+      'whats-new.storage-key':
+        'A key under which the newest read item is kept; empty stores nothing.',
+      'pomodoro-timer.minutes': 'The minutes of a round of work.',
+      'pomodoro-timer.break': 'The minutes of a break.',
+      'pomodoro-timer.rounds': 'The number of rounds.',
+      'ask-dock.items':
+        'A JSON list of `{ title, hint, href, scope }`; empty has nothing to search.',
+      'ask-dock.src': 'The address of the same JSON.',
+      'ask-dock.scopes': 'The scopes to offer; empty takes those of the items.',
+      'ask-dock.scope': 'The chosen scope.',
+      'ask-dock.suggestions': 'A JSON list of `{ label, query }` for the chips; empty draws none.',
+      'ask-dock.max': 'The largest number of results.',
+      'ask-dock.hotkey': 'A key that with `Ctrl` or `Cmd` moves the focus to the field.',
+      'ask-dock.ask':
+        'Fires `ask` for a query with no result, for a page that has something to answer with.',
+      'ask-dock.tone': 'The tone of the glass, `dark` or `light`.',
+      'ask-dock.clear': 'Clearer glass with less tint.',
+      'toast-stack.items': 'A JSON list of `{ id, title, body, kind }`, newest first.',
+      'toast-stack.max': 'The largest number of notices shown.',
+      'toast-stack.duration':
+        'The seconds a notice stays, at least 5; 0 keeps it until it is dismissed.',
+      'toast-stack.tone': 'The tone of the glass, `dark` or `light`.',
+      'toast-stack.clear': 'Clearer glass with less tint.',
+      'reader-controls.target': 'The selector of the article whose size and theme the bar sets.',
+      'reader-controls.sizes': 'The steps of the text size in percent.',
+      'reader-controls.size': 'The size at first, in percent.',
+      'reader-controls.themes': 'The themes to offer, of `night`, `paper` and `sepia`.',
+      'reader-controls.theme': 'The chosen theme; empty takes the first.',
+      'reader-controls.wpm': 'The words a minute that the time is computed with.',
+      'reader-controls.storage-key':
+        'A key under which the size and the theme are kept; empty stores nothing.',
+      'reader-controls.tone': 'The tone of the glass; empty follows the theme.',
+      'reader-controls.clear': 'Clearer glass with less tint.',
+      'scroll-badge.href': 'The address the badge opens; empty scrolls one window down.',
+      'big-stat.value': 'The number that counts up; empty shows a placeholder.',
+      'big-stat.href': 'The address the button opens; empty only fires `action`.',
+      'big-stat.duration': 'The milliseconds of the count, at most 2000.',
+      'photo-stack.index': 'The photo that is on top at first.',
+    },
+    shared: {
+      'sample-text': 'The word that marks a sample; empty takes it from the language of the page.',
+      'unavailable-text': 'The line shown when the data cannot be read.',
+      'retry-label': 'The text of the button that asks again.',
+    },
+    words: {
+      label: 'The text on a control or a small label.',
+      labels: 'The texts on the controls, separated by commas.',
+      text: 'A line of text.',
+      name: 'A name that only assistive technology reads.',
+      heading: 'The heading of the card.',
+      cta: 'The text of the main button.',
+      note: 'The line under the main content.',
+      hint: 'The hint of the widget.',
+      placeholder: 'The text of an empty field.',
+      stamp: 'The word on the stamp of the card.',
+      before: 'The words before the number.',
+      unit: 'The unit after the number.',
+      after: 'The words after the number.',
+      footer: 'The line at the foot of the card.',
+    },
+    events: {
+      'read-meter.done': 'Fired once when the end of the article is reached.',
+      'local-price.convert':
+        'Fired with `{ from, to, amount, result, rate, date }` when a rate is applied.',
+      'price-toggle.plan': 'Fired with `{ plan, price }` when the period changes.',
+      'price-toggle.start': 'Fired with `{ plan, price }` on the action; it can be cancelled.',
+      'slot-picker.pick': 'Fired with `{ day, time, zone }` when a time is chosen.',
+      'waitlist-card.join': 'Fired with `{ email }` when a well formed address is sent.',
+      'otp-input.complete': 'Fired with `{ code }` when every cell is filled and confirmed.',
+      'otp-input.resend': 'Fired when the visitor asks for another code.',
+      'poll-card.vote': 'Fired with `{ index, option }` on the vote.',
+      'consent-card.save': 'Fired with `{ choices }` on the save button.',
+      'cart-chip.change': 'Fired with `{ qty }` when the quantity changes.',
+      'launch-countdown.done': 'Fired once when the moment passes while the page is open.',
+      'before-after.change': 'Fired with `{ split }` when the divider moves.',
+      'audio-clip.play': 'Fired when the clip starts.',
+      'audio-clip.pause': 'Fired when the clip is paused.',
+      'audio-clip.ended': 'Fired when the clip ends.',
+      'qr-share.copy': 'Fired with `{ href }` when the address is copied.',
+      'copy-command.copy': 'Fired with `{ manager, command }` when the line is copied.',
+      'contrast-check.result': 'Fired with `{ ratio, aa, aaa }` when the colours are compared.',
+      'recipe-scale.change': 'Fired with `{ serves }` when the servings change.',
+      'whats-new.read': 'Fired with `{ id }` when the items are marked read.',
+      'pomodoro-timer.round': 'Fired with `{ round }` when a round ends.',
+      'pomodoro-timer.done': 'Fired when the last round ends.',
+      'ask-dock.search': 'Fired with `{ query, scope, count }` when the results change.',
+      'ask-dock.pick':
+        'Fired with `{ title, href, scope }` when a result is picked; it can be cancelled.',
+      'ask-dock.ask': 'Fired with `{ query, scope }` for a query with no result, with `ask` set.',
+      'toast-stack.dismiss': 'Fired with `{ id }` when a notice is dismissed.',
+      'reader-controls.change': 'Fired with `{ size, theme }` when either changes.',
+      'big-stat.action': 'Fired on the button; it can be cancelled.',
+      'photo-stack.change': 'Fired with `{ index }` when the top photo changes.',
+    },
+    properties: {
+      '--w-bg': 'The ground of the widget.',
+      '--w-fg': 'The colour of the text.',
+      '--w-accent': 'The accent colour.',
+      '--w-on-accent': 'The text on the accent colour.',
+      '--w-font': 'The face of the text.',
+      '--w-display': 'The face of the big element.',
+      '--w-radius': 'The radius of the corners.',
+      '--w-shadow': 'The shadow; `none` removes it.',
+      '--w-focus': 'The colour of the focus mark.',
+      '--w-ok': 'The colour of a day with no incident.',
+      '--w-warn': 'The colour of a degraded day.',
+      '--w-down': 'The colour of a day that was down.',
+      '--w-track': 'The colour of the unread part of the ring.',
+      '--w-control-radius': 'The radius of the corners of the controls.',
+      '--w-glass-tint':
+        'The strength of the tint of the glass; it cannot go under the verified value.',
+      '--w-glass-blur': 'The blur behind the glass.',
+    },
+    policyLead: 'A host page with a Content Security Policy has to allow:',
+    unavailable: {
+      'repo-pulse':
+        'The sample marked "SAMPLE" stays, with a line that says so and a button that asks again.',
+      'local-price':
+        'The price stays alone, with a line that says so and a button that asks again.',
+      'uptime-bar': 'The sample stays, with a line that says so and a button that asks again.',
+    },
+    notLoaded: 'The widget did not load.',
+    tiles: {
+      notify: 'Notify me',
+      article:
+        'Signals hold a value and tell whoever read it when it changes. That is the whole trick: the page updates the one text that depends on the value, and nothing else. (sample article)',
+    },
+    open: 'open',
+    toWidgets: 'The five widgets of the code deck are on [the widget page](/widgets).',
   },
   demos: {
     exposure: {
@@ -1205,6 +1602,326 @@ const ru: Messages = {
     themeTitle: 'Пользовательские свойства',
     themeLead:
       'Их задают на элементе виджета или на любом из его предков. У каждого свойства есть значение по умолчанию, поэтому, если их не задать, виджет сохраняет исходный вид. Цвет, из-за которого текст плохо читается, - выбор страницы: контраст 4.5:1 виджет обеспечивает только со своими цветами или с цветами, которые его дают.',
+  },
+  deck: {
+    widgets: {
+      crumb: 'ecmact / widgets',
+      headline: ['Двадцать восемь виджетов.', 'Возьмите любой.'],
+      lead: 'Все карточки живые. Возьмите любую и поставьте куда хотите, тяните бумагу, чтобы осмотреться.',
+    },
+    examples: {
+      crumb: 'ecmact / examples',
+      headline: ['Двенадцать маленьких приложений.', 'Читайте код, открывайте пример.'],
+      lead: 'В каждой карточке - настоящий код одного примера. Откройте его отсюда или найдите в списке ниже.',
+    },
+    column: {
+      line: 'Листайте.',
+      lead: 'Все карточки живые. Здесь они стоят одним столбцом, и страница прокручивается как обычно.',
+    },
+    toolbar: 'Сцена',
+    hold: 'Замереть',
+    tidy: 'По местам',
+    replay: 'Повторить',
+    zoomOut: 'Уменьшить',
+    zoomIn: 'Увеличить',
+    grip: 'Передвинуть {tag} стрелками',
+    moved: '{tag} сдвинут {direction}',
+    directions: { left: 'влево', right: 'вправо', up: 'вверх', down: 'вниз' },
+    edge: '{tag} у края поля',
+    chip: { widgets: '↓ те же двадцать восемь списком', examples: '↓ двенадцать примеров списком' },
+    slots: { widgets: 'Двадцать восемь виджетов', examples: 'Семнадцать карточек' },
+    listTitle: 'Все виджеты списком',
+    sections: {
+      show: { label: '01 · показать', heading: 'Цифры, на которые смотрят' },
+      ask: { label: '02 · спросить', heading: 'Формы, которые заполняют до конца' },
+      sell: { label: '03 · продать', heading: 'Продать, запустить, показать' },
+      build: { label: '04 · делать', heading: 'Для самой работы' },
+      liquid: {
+        label: '05 · liquid',
+        heading: 'Стекло поверх страницы',
+        lead: 'ask-dock: поиск по документации, плавающий поверх того, что показано на странице. Стекло берёт цвет у того, что под ним.',
+      },
+      editorial: {
+        label: '06 · editorial',
+        heading: 'Крупный шрифт, наклонные снимки',
+        lead: 'Для сайтов о путешествиях, еде и студиях: широкие заглавные с одним жирным словом, киноплёночное зерно, снимки, брошенные на стол, и крутящийся значок.',
+      },
+    },
+    note: {
+      title: 'Три виджета читают живые данные.',
+      text: 'Каждый обращается к своему сервису, только когда карточка подходит к окну, и тогда браузер посетителя отправляет сервису свой адрес. Странице-хосту с Content Security Policy нужно разрешить origin из справки виджета; без этого он остаётся в начальном состоянии и пишет об этом.',
+    },
+    services: {
+      'uptime-bar':
+        'GitHub Status (www.githubstatus.com) за инцидентами для экземпляра галереи, когда карточка подходит к окну.',
+      'repo-pulse':
+        'GitHub (api.github.com) за звёздами и коммитами, когда задан `repo` и карточка подходит к окну.',
+      'local-price':
+        'Frankfurter (api.frankfurter.dev) за справочным курсом, когда карточка подходит к окну.',
+    },
+    embed: {
+      title: 'Что делает каждая страница-хост',
+      caption: 'любая страница',
+      lead: 'Одни и те же две строки на любой странице:',
+    },
+    reference: {
+      title: 'Справка',
+      lead: 'Атрибуты настраивают виджет, события передают результаты наружу, а пользовательские свойства задают вид. За контраст при своих цветах отвечает страница. Виджет, заменивший старый, сохраняет его якорь.',
+    },
+    columns: { kind: 'Вид', name: 'Имя', default: 'По умолчанию', description: 'Что делает' },
+    kinds: { attribute: 'атрибут', word: 'текст', event: 'событие', property: 'свойство' },
+    empty: 'пусто',
+    descriptions: {
+      'uptime-bar': 'Состояние сервиса по дням и строка о сегодняшнем дне.',
+      'team-clock': 'Местное время каждого в команде и общие часы.',
+      'repo-pulse': 'Звёзды репозитория и коммиты за последние четырнадцать недель.',
+      'read-meter': 'Доля прочитанной статьи и сколько минут осталось.',
+      'local-price': 'Цена и та же цена в валюте посетителя.',
+      'price-toggle': 'Цена тарифа за месяц или за год и одна кнопка.',
+      'slot-picker': 'Дни и свободное время в них, чтобы записаться на звонок.',
+      'waitlist-card': 'Поле для адреса почты и место в очереди.',
+      'otp-input': 'Ячейки одноразового кода, принимающие ввод и вставку.',
+      'poll-card': 'Вопрос с двумя-четырьмя ответами и их долями после голоса.',
+      'consent-card': 'Переключатель на каждый вид cookie и одна кнопка сохранения.',
+      'cart-chip': 'Количество с двумя кнопками и путь до бесплатной доставки.',
+      'launch-countdown': 'Дни, часы и минуты до назначенного момента.',
+      'before-after': 'Две картинки под одним разделителем, его перетаскивает посетитель.',
+      'audio-clip': 'Один аудиофрагмент с рядом столбиков вместо ползунка.',
+      'testimonial-card': 'Одна цитата клиента на билете.',
+      'qr-share': 'QR-код адреса и кнопка, копирующая его.',
+      'copy-command': 'Команда установки для выбранного пакетного менеджера и кнопка копирования.',
+      'whats-new': 'Последние обновления и сколько из них новых с прошлого визита.',
+      'contrast-check': 'Контраст двух цветов и проходит ли он AA и AAA.',
+      'pomodoro-timer': 'Рабочий таймер с перерывами и счётом раундов.',
+      'recipe-scale': 'Количества продуктов для выбранного числа порций.',
+      'ask-dock': 'Поле поиска поверх страницы с результатами и областью поиска.',
+      'toast-stack': 'Уведомления страницы-хоста стопкой, каждое можно закрыть.',
+      'reader-controls': 'Размер текста и тема статьи и доля прочитанного.',
+      'scroll-badge': 'Круглая ссылка с текстом вокруг стрелки.',
+      'big-stat': 'Крупная фраза вокруг одного числа, растущего на глазах.',
+      'photo-stack': 'Стопка наклонённых фото с шагом назад и вперёд.',
+    },
+    notes: {
+      'repo-pulse':
+        'В галерее у экземпляра нет `repo`, поэтому показан образец с пометкой "SAMPLE".',
+      'slot-picker': 'Время в экземпляре галереи выдуманное, и виджет это пишет.',
+      'poll-card': 'Голоса в экземпляре галереи выдуманные, и виджет это пишет.',
+      'whats-new': 'Обновления в экземпляре галереи выдуманные, и виджет это пишет.',
+      'launch-countdown':
+        'Экземпляр галереи считает до момента через четырнадцать дней после визита и пишет "sample".',
+      'toast-stack':
+        'Уведомления в экземпляре галереи выдуманные. `tone="light"` для светлой страницы, `dark` по умолчанию - для тёмной или пёстрой.',
+      'reader-controls':
+        'Статья под экземпляром галереи - образец. Без `tone` панель берёт тон, подходящий к выбранной теме.',
+      'big-stat': 'Число в экземпляре галереи выдуманное, это сказано в подписи.',
+      'ask-dock':
+        'Экземпляр галереи пока ничего не ищет. `tone="light"` для светлой страницы, `dark` по умолчанию - для тёмной или пёстрой.',
+      'qr-share':
+        'Коду нужны тёмные модули на светлом фоне. Чтение проверено библиотекой `jsqr` на 240 пикселях; самый длинный адрес - {n} байт в UTF-8.',
+      'consent-card':
+        'Виджет - только интерфейс: он ничего не сохраняет и не является записью согласия.',
+      'local-price':
+        'Строка в другой валюте берёт валюту из языка браузера, а не из местоположения.',
+      'testimonial-card': 'Экземпляр галереи показывает заглушки в скобках без звёзд.',
+      'audio-clip':
+        'Адрес `src` задаёт страница; политика хоста должна разрешить его origin в `media-src`. Файл галереи лежит на этом же сайте.',
+      'price-toggle': 'Экземпляр галереи показывает вместо цен заглушки в скобках.',
+      'waitlist-card': 'Экземпляр галереи не показывает номер, пока страница не задаст `position`.',
+    },
+    attributes: {
+      'uptime-bar.days': 'Число дней на столбиках, от 1 до 365.',
+      'uptime-bar.src': 'Адрес JSON с днями или с инцидентами Statuspage.',
+      'uptime-bar.data': 'Тот же JSON прямо в странице; пустое значение даёт образец.',
+      'read-meter.target':
+        'Селектор читаемого элемента; пустое значение берёт первый `article`, иначе `main`.',
+      'read-meter.wpm': 'Число слов в минуту для расчёта времени.',
+      'repo-pulse.repo': 'Репозиторий в виде `owner/name`; пустое значение даёт образец.',
+      'local-price.amount': 'Цена.',
+      'local-price.currency': 'Код валюты цены.',
+      'local-price.to': 'Вторая валюта; пустое значение берёт её из языка браузера.',
+      'team-clock.zones': 'JSON-список `{ city, zone }`; пустое значение даёт три из макета.',
+      'team-clock.hours': 'Часы рабочего дня в виде `HH:MM-HH:MM`.',
+      'price-toggle.monthly': 'Цена при оплате по месяцам.',
+      'price-toggle.yearly': 'Цена при оплате за год.',
+      'price-toggle.currency': 'Код валюты цен.',
+      'price-toggle.plan': 'Выбранный период: `monthly` или `yearly`.',
+      'price-toggle.href':
+        'Адрес, открываемый кнопкой; при пустом значении только событие `start`.',
+      'slot-picker.slots': 'JSON-список `{ day, times }`; пустое значение даёт образец.',
+      'slot-picker.length': 'Длительность звонка в минутах.',
+      'slot-picker.zone': 'Часовой пояс времени; пустое значение берёт пояс браузера.',
+      'waitlist-card.position':
+        'Место в очереди, сообщённое страницей; при пустом значении строки нет.',
+      'otp-input.length': 'Число ячеек кода.',
+      'otp-input.sent-to': 'Куда отправлен код; при пустом значении строки нет.',
+      'otp-input.resend': 'Сколько секунд ждать до повторной отправки.',
+      'poll-card.question': 'Вопрос.',
+      'poll-card.options': 'JSON-список из двух-четырёх ответов.',
+      'poll-card.votes': 'JSON-список голосов по ответам; пустое значение даёт образец.',
+      'poll-card.voted': 'Номер ответа, выбранного посетителем ранее.',
+      'consent-card.categories':
+        'JSON-список `{ id, label, locked, on }`; пустое значение даёт три из макета.',
+      'cart-chip.qty': 'Количество.',
+      'cart-chip.min': 'Наименьшее количество.',
+      'cart-chip.max': 'Наибольшее количество.',
+      'cart-chip.free-at': 'Количество, с которого доставка бесплатна; при 0 полосы нет.',
+      'launch-countdown.to': 'Момент в виде даты и времени ISO 8601.',
+      'before-after.split': 'Положение разделителя в процентах.',
+      'audio-clip.src': 'Адрес аудиофайла; пустое значение даёт заглушки.',
+      'audio-clip.label': 'Название фрагмента.',
+      'audio-clip.peaks': 'JSON-список до 64 чисел от 0 до 1 для высоты столбиков.',
+      'testimonial-card.quote': 'Слова клиента.',
+      'testimonial-card.name': 'Имя клиента.',
+      'testimonial-card.job': 'Должность клиента.',
+      'testimonial-card.rating': 'Звёзды из пяти; при пустом значении их нет.',
+      'qr-share.href': 'Адрес в коде; пустое значение берёт адрес страницы.',
+      'qr-share.label': 'Подпись под кодом; пустое значение даёт адрес без схемы.',
+      'qr-share.mark': 'Знак в середине кода; `none` убирает плашку, свой знак идёт в слот `mark`.',
+      'copy-command.package': 'Имя устанавливаемого пакета.',
+      'copy-command.managers': 'Предлагаемые менеджеры пакетов через запятую.',
+      'copy-command.manager': 'Менеджер, выбранный сначала.',
+      'contrast-check.fg': 'Цвет текста.',
+      'contrast-check.bg': 'Цвет фона.',
+      'recipe-scale.items':
+        'JSON-список `{ name, amount, unit }`; пустое значение даёт три из макета.',
+      'recipe-scale.base': 'Число порций, для которого записаны количества.',
+      'recipe-scale.serves': 'Выбранное число порций.',
+      'recipe-scale.min': 'Наименьшее число порций.',
+      'recipe-scale.max': 'Наибольшее число порций.',
+      'whats-new.items': 'JSON-список `{ id, title }`, новые сверху; пустое значение даёт образец.',
+      'whats-new.src': 'Адрес того же JSON.',
+      'whats-new.storage-key':
+        'Ключ, под которым хранится последняя прочитанная запись; пустое значение ничего не сохраняет.',
+      'pomodoro-timer.minutes': 'Минуты рабочего раунда.',
+      'pomodoro-timer.break': 'Минуты перерыва.',
+      'pomodoro-timer.rounds': 'Число раундов.',
+      'ask-dock.items':
+        'JSON-список `{ title, hint, href, scope }`; при пустом значении искать нечего.',
+      'ask-dock.src': 'Адрес того же JSON.',
+      'ask-dock.scopes': 'Предлагаемые области; пустое значение берёт их из записей.',
+      'ask-dock.scope': 'Выбранная область.',
+      'ask-dock.suggestions':
+        'JSON-список `{ label, query }` для чипов; при пустом значении их нет.',
+      'ask-dock.max': 'Наибольшее число результатов.',
+      'ask-dock.hotkey': 'Клавиша, вместе с `Ctrl` или `Cmd` переносящая фокус в поле.',
+      'ask-dock.ask':
+        'Включает событие `ask` для запроса без результатов, если странице есть чем ответить.',
+      'ask-dock.tone': 'Тон стекла: `dark` или `light`.',
+      'ask-dock.clear': 'Более прозрачное стекло с меньшим тоном.',
+      'toast-stack.items': 'JSON-список `{ id, title, body, kind }`, новые сверху.',
+      'toast-stack.max': 'Наибольшее число показанных уведомлений.',
+      'toast-stack.duration':
+        'Сколько секунд держится уведомление, не меньше 5; при 0 - пока его не закроют.',
+      'toast-stack.tone': 'Тон стекла: `dark` или `light`.',
+      'toast-stack.clear': 'Более прозрачное стекло с меньшим тоном.',
+      'reader-controls.target': 'Селектор статьи, чей размер и тему задаёт панель.',
+      'reader-controls.sizes': 'Ступени размера текста в процентах.',
+      'reader-controls.size': 'Начальный размер в процентах.',
+      'reader-controls.themes': 'Предлагаемые темы из `night`, `paper` и `sepia`.',
+      'reader-controls.theme': 'Выбранная тема; пустое значение берёт первую.',
+      'reader-controls.wpm': 'Число слов в минуту для расчёта времени.',
+      'reader-controls.storage-key':
+        'Ключ, под которым хранятся размер и тема; пустое значение ничего не сохраняет.',
+      'reader-controls.tone': 'Тон стекла; пустое значение следует за темой.',
+      'reader-controls.clear': 'Более прозрачное стекло с меньшим тоном.',
+      'scroll-badge.href':
+        'Адрес, открываемый значком; при пустом значении прокрутка на одно окно вниз.',
+      'big-stat.value': 'Растущее число; пустое значение даёт заглушку.',
+      'big-stat.href': 'Адрес, открываемый кнопкой; при пустом значении только событие `action`.',
+      'big-stat.duration': 'Длительность счёта в миллисекундах, не больше 2000.',
+      'photo-stack.index': 'Номер фото, лежащего сверху сначала.',
+    },
+    shared: {
+      'sample-text': 'Слово, помечающее образец; пустое значение берёт его из языка страницы.',
+      'unavailable-text': 'Строка, показываемая, когда данные не прочитаны.',
+      'retry-label': 'Текст кнопки повторного запроса.',
+    },
+    words: {
+      label: 'Текст на кнопке или небольшой подписи.',
+      labels: 'Тексты на кнопках через запятую.',
+      text: 'Строка текста.',
+      name: 'Имя, читаемое только вспомогательными технологиями.',
+      heading: 'Заголовок карточки.',
+      cta: 'Текст главной кнопки.',
+      note: 'Строка под основным содержимым.',
+      hint: 'Подсказка виджета.',
+      placeholder: 'Текст пустого поля.',
+      stamp: 'Слово на штампе карточки.',
+      before: 'Слова перед числом.',
+      unit: 'Единица после числа.',
+      after: 'Слова после числа.',
+      footer: 'Строка внизу карточки.',
+    },
+    events: {
+      'read-meter.done': 'Срабатывает один раз, когда достигнут конец статьи.',
+      'local-price.convert':
+        'Срабатывает с `{ from, to, amount, result, rate, date }`, когда курс применён.',
+      'price-toggle.plan': 'Срабатывает с `{ plan, price }` при смене периода.',
+      'price-toggle.start':
+        'Срабатывает с `{ plan, price }` по нажатию кнопки; его можно отменить.',
+      'slot-picker.pick': 'Срабатывает с `{ day, time, zone }` при выборе времени.',
+      'waitlist-card.join': 'Срабатывает с `{ email }` при отправке корректного адреса.',
+      'otp-input.complete':
+        'Срабатывает с `{ code }`, когда все ячейки заполнены и код подтверждён.',
+      'otp-input.resend': 'Срабатывает, когда посетитель просит новый код.',
+      'poll-card.vote': 'Срабатывает с `{ index, option }` при голосе.',
+      'consent-card.save': 'Срабатывает с `{ choices }` по кнопке сохранения.',
+      'cart-chip.change': 'Срабатывает с `{ qty }` при смене количества.',
+      'launch-countdown.done': 'Срабатывает один раз, если момент наступил при открытой странице.',
+      'before-after.change': 'Срабатывает с `{ split }` при движении разделителя.',
+      'audio-clip.play': 'Срабатывает при запуске.',
+      'audio-clip.pause': 'Срабатывает при паузе.',
+      'audio-clip.ended': 'Срабатывает в конце.',
+      'qr-share.copy': 'Срабатывает с `{ href }` при копировании адреса.',
+      'copy-command.copy': 'Срабатывает с `{ manager, command }` при копировании строки.',
+      'contrast-check.result': 'Срабатывает с `{ ratio, aa, aaa }` после сравнения цветов.',
+      'recipe-scale.change': 'Срабатывает с `{ serves }` при смене числа порций.',
+      'whats-new.read': 'Срабатывает с `{ id }`, когда записи отмечены прочитанными.',
+      'pomodoro-timer.round': 'Срабатывает с `{ round }` в конце раунда.',
+      'pomodoro-timer.done': 'Срабатывает в конце последнего раунда.',
+      'ask-dock.search': 'Срабатывает с `{ query, scope, count }` при изменении результатов.',
+      'ask-dock.pick':
+        'Срабатывает с `{ title, href, scope }` при выборе результата; его можно отменить.',
+      'ask-dock.ask':
+        'Срабатывает с `{ query, scope }` для запроса без результатов при заданном `ask`.',
+      'toast-stack.dismiss': 'Срабатывает с `{ id }`, когда уведомление закрыто.',
+      'reader-controls.change': 'Срабатывает с `{ size, theme }` при изменении.',
+      'big-stat.action': 'Срабатывает по кнопке; его можно отменить.',
+      'photo-stack.change': 'Срабатывает с `{ index }` при смене верхнего фото.',
+    },
+    properties: {
+      '--w-bg': 'Фон виджета.',
+      '--w-fg': 'Цвет текста.',
+      '--w-accent': 'Акцентный цвет.',
+      '--w-on-accent': 'Текст на акцентном цвете.',
+      '--w-font': 'Шрифт текста.',
+      '--w-display': 'Шрифт крупного элемента.',
+      '--w-radius': 'Радиус углов.',
+      '--w-shadow': 'Тень; `none` убирает её.',
+      '--w-focus': 'Цвет обводки фокуса.',
+      '--w-ok': 'Цвет дня без инцидентов.',
+      '--w-warn': 'Цвет дня с ухудшением.',
+      '--w-down': 'Цвет дня простоя.',
+      '--w-track': 'Цвет непрочитанной части кольца.',
+      '--w-control-radius': 'Радиус углов элементов управления.',
+      '--w-glass-tint': 'Сила тона стекла; ниже проверенного значения не опускается.',
+      '--w-glass-blur': 'Размытие под стеклом.',
+    },
+    policyLead: 'Странице-хосту с Content Security Policy нужно разрешить:',
+    unavailable: {
+      'repo-pulse':
+        'Остаётся образец с пометкой "SAMPLE", строка об этом и кнопка повторного запроса.',
+      'local-price': 'Остаётся одна цена, строка об этом и кнопка повторного запроса.',
+      'uptime-bar': 'Остаётся образец, строка об этом и кнопка повторного запроса.',
+    },
+    notLoaded: 'Виджет не загрузился.',
+    tiles: {
+      notify: 'Уведомить',
+      article:
+        'Сигнал хранит значение и сообщает о его изменении всем, кто его прочитал. Вот и весь приём: страница обновляет один текст, зависящий от значения, и ничего больше. (статья-образец)',
+    },
+    open: 'открыть',
+    toWidgets: 'Пять виджетов колоды с кодом есть на [странице виджетов](/widgets).',
   },
   demos: {
     exposure: {

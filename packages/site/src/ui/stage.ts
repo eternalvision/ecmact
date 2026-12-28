@@ -104,6 +104,8 @@ export interface StageCopy {
   crumb: string;
   /** The two lines of the headline. */
   headline: readonly [string, string];
+  /** The second line of the headline in the column, which speaks of no dragging, when it differs. */
+  columnLine?: string;
   /** The lead of the stage. */
   lead: string;
   /** The hero text of the column, which speaks of no dragging. */
@@ -273,7 +275,13 @@ export const Stage = (slots: StageSlot[], copy: StageCopy) => {
   const hero = div(
     { class: 'deck-hero' },
     p({ class: 'deck-crumb' }, copy.crumb),
-    h1({ id: 'deck-title' }, copy.headline[0], br(), span(copy.headline[1])),
+    h1(
+      { id: 'deck-title' },
+      copy.headline[0],
+      br(),
+      span({ class: 'deck-line' }, copy.headline[1]),
+      copy.columnLine ? span({ class: 'deck-line-column' }, copy.columnLine) : null,
+    ),
     p({ class: 'deck-lead' }, copy.lead),
     p({ class: 'deck-lead-column' }, copy.columnLead),
   );

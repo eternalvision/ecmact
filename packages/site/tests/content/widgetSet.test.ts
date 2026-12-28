@@ -54,6 +54,7 @@ const row = (tag: string, over: Partial<WidgetSetRow> = {}): WidgetSetRow => ({
   properties: ['--w-bg'],
   origins: [],
   former: [],
+  gallery: {},
   ...over,
 });
 
@@ -123,6 +124,25 @@ describe('the list of the new set (S01, S04)', () => {
     expect(overCount(five, 'section', sectionLimits)).toEqual([
       'section liquid: 5 rows, at most 3',
     ]);
+  });
+
+  it('holds exactly the twenty-eight widgets in the order of section 7.1 (AC-06)', () => {
+    expect(widgetSet.map((item) => item.tag)).toEqual(
+      [
+        'uptime-bar team-clock repo-pulse read-meter local-price price-toggle',
+        'slot-picker waitlist-card otp-input poll-card consent-card',
+        'cart-chip launch-countdown before-after audio-clip testimonial-card qr-share',
+        'copy-command whats-new contrast-check pomodoro-timer recipe-scale',
+        'ask-dock toast-stack reader-controls',
+        'scroll-badge big-stat photo-stack',
+      ].flatMap((line) => line.split(' ')),
+    );
+    expect(families.map((name) => widgetSet.filter((item) => item.family === name).length)).toEqual(
+      [4, 4, 4, 3, 3, 10],
+    );
+    expect(
+      sections.map((name) => widgetSet.filter((item) => item.section === name).length),
+    ).toEqual([6, 5, 6, 5, 3, 3]);
   });
 
   it('gives no two `own` rows the same background or the same main face (L03)', () => {

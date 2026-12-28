@@ -88,6 +88,7 @@ const buildSite = () => {
     SITE_BASE: '/',
     VITE_STARTER_URL: `${ORIGINS.starter}/`,
     VITE_HOSTS_URL: `${ORIGINS.hosts}/`,
+    VITE_EMBED_URL: `${ORIGINS.embed}/`,
   });
 };
 
