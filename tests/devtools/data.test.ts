@@ -18,7 +18,7 @@ describe('the records of data', () => {
     expect(() => {
       tellStoreChange({}, 1, 0);
       tellResponse(attempt, 200);
-      tellFailure(attempt, new Error('x'), false, {});
+      tellFailure(attempt, new Error('x'), false, undefined);
       tellStore({}, undefined, state);
       tellResource({}, state, state, signal(false));
       tellRequest(attempt, 'get', '/x');

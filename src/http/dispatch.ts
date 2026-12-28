@@ -147,7 +147,7 @@ export const dispatch = async (config: HttpRequestConfig): Promise<HttpResponse>
     if (dev) tellResponse(controller, response.status);
     return result;
   } catch (error) {
-    if (dev) tellFailure(controller, error, timedOut, config);
+    if (dev) tellFailure(controller, error, timedOut, config.clarifyTimeoutError);
     if (error instanceof HttpError) throw error;
     if (timedOut) {
       throw new HttpError(

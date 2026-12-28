@@ -285,7 +285,8 @@ describe.runIf(development)('the resource records', () => {
     const text = copy.library.tags.p(() => String(user.data));
     copy.library.mount(document.body, text);
     await flush();
-    expect(copy.inspect.sources(text.firstChild!)).toEqual([data]);
+    expect(copy.inspect.sources(text.firstChild!)).toHaveLength(1);
+    expect(copy.inspect.sources(text.firstChild!)[0]).toBe(data);
     expect(copy.inspect.read(data)).toEqual({ value: 'Ada', state: 'fresh' });
   });
 

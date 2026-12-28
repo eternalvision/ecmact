@@ -405,14 +405,31 @@ describe.runIf(development)('the request records', () => {
     ],
   ])('tells of %s', async (_name, status, fetch, config, code) => {
     const error = await api(fetch, config)
-      .get('/u')
+      .get('/u', { headers: { Authorization: 'Bearer header-secret' } })
       .then(
         () => undefined,
         (reason: unknown) => reason as { code: string },
       );
     expect(error!.code).toBe(code);
-    expect(requests()[1]).toMatchObject({ phase: 'end', status, code });
+    expect(requests()[1]).toStrictEqual({
+      id: requests()[0]!.id,
+      phase: 'end',
+      method: 'GET',
+      url: '/u',
+      status,
+      code,
+      duration: expect.any(Number),
+    });
     expect(requests()).toHaveLength(2);
+  });
+
+  it('tells of a request that is cancelled in flight', async () => {
+    const controller = new AbortController();
+    const pending = api(hanging).get('/u', { signal: controller.signal });
+    await vi.waitFor(() => expect(requests()).toHaveLength(1));
+    controller.abort();
+    await expect(pending).rejects.toThrow('canceled');
+    expect(requests()[1]).toMatchObject({ phase: 'end', code: 'ERR_CANCELED' });
   });
 
   it('tells each attempt of a retry as its own pair', async () => {

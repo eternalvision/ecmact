@@ -146,6 +146,8 @@ describe.runIf(development)('the error records', () => {
       ['error', error, { element, phase, event, handled: true }],
     ]);
     expect(seen).toBe(1);
+    expect(tool.records[0]![1]).toBe(error);
+    expect((tool.records[0]![2] as { element: Element }).element).toBe(element);
   });
 
   // AC-01, K11: without a handler the same error leaves, as before
@@ -157,6 +159,43 @@ describe.runIf(development)('the error records', () => {
     expect(tool.records).toStrictEqual([
       ['error', error, { element, phase, event, handled: false }],
     ]);
+  });
+
+  // AC-01: each phase as the library itself reports it
+  it('tells of each error of a real component once, in its phase', async () => {
+    const errors = ['mounted', 'event', 'cleanup', 'unmounted'].map((phase) => new Error(phase));
+    const [mounted, event, cleanup, unmounted] = errors;
+    /** Makes a hook that throws. */
+    const fail = (error: unknown) => () => {
+      throw error;
+    };
+    const button = copy.library.tags.button({ onclick: fail(event) }, 'go');
+    copy.library.configure({ onError: () => {} });
+    const card = copy.library.em.ReportedCard(
+      {
+        mounted: fail(mounted),
+        unmounted: fail(unmounted),
+      },
+      button,
+    );
+    const stopping = copy.library.em.ReportedCleanup({ mounted: () => fail(cleanup) }, 'x');
+    document.body.append(card, stopping);
+    button.click();
+    card.remove();
+    stopping.remove();
+    await new Promise((done) => setTimeout(done, 0));
+    expect(
+      tool.records.map((entry) => [entry[1], (entry[2] as { phase: string }).phase]),
+    ).toStrictEqual([
+      [mounted, 'mounted'],
+      [event, 'event'],
+      [unmounted, 'unmounted'],
+      [cleanup, 'cleanup'],
+    ]);
+    tool.records.forEach((entry, index) =>
+      expect(entry[1]).toBe([mounted, event, unmounted, cleanup][index]),
+    );
+    copy.library.configure({ onError: undefined });
   });
 
   it('counts the handler of the configuration', () => {
@@ -172,12 +211,14 @@ describe.runIf(development)('the error records', () => {
     const element = document.createElement('div');
     const other = copy.library.signal(0);
     copy.errors.catchErrors(element, () => {});
-    tool.on.error = () => void other.value;
+    let read: number | undefined;
+    tool.on.error = () => void (read = other.value);
     let runs = 0;
     const stop = copy.library.effect(() => {
       runs++;
       copy.errors.report('x', element, 'mounted');
     });
+    expect(read).toBe(0);
     other.value = 1;
     expect(runs).toBe(1);
     stop();

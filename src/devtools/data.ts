@@ -1,6 +1,5 @@
 import { tap } from '@em/devtools/hook';
 import { HttpError, type HttpErrorCode } from '@em/http/error';
-import type { HttpRequestConfig } from '@em/http/types';
 import { handOut, type ReadonlySignal } from '@em/signals/signals';
 
 // What a development copy tells a tool about stores, resources and requests (K08, K15). Every call of this module stands
@@ -74,7 +73,8 @@ const sent = new WeakMap<AbortController, Sent>();
 let requests = 0;
 
 /**
- * Tells of a request that is being sent. Only these fields leave the library, never the config (K08).
+ * Tells of a request that is being sent. Only these fields leave the library, never the config (K08). `url` is as it is
+ * sent, with its query and a user in it: masking it is the tool's job.
  *
  * @param attempt - The abort controller of the attempt.
  * @param method - The method.
@@ -116,17 +116,17 @@ export const tellResponse = (attempt: AbortController, status?: number, code?: H
  * @param attempt - The abort controller of the attempt.
  * @param error - What was caught.
  * @param timedOut - Whether the timeout of the request aborted it.
- * @param config - The request config.
+ * @param clarify - The `clarifyTimeoutError` of the request.
  */
 export const tellFailure = (
   attempt: AbortController,
   error: unknown,
   timedOut: boolean,
-  config: HttpRequestConfig,
+  clarify: boolean | undefined,
 ) => {
   if (error instanceof HttpError) tellResponse(attempt, error.status, error.code);
   else if (timedOut) {
-    tellResponse(attempt, undefined, config.clarifyTimeoutError ? 'ETIMEDOUT' : 'ECONNABORTED');
+    tellResponse(attempt, undefined, clarify ? 'ETIMEDOUT' : 'ECONNABORTED');
   } else {
     tellResponse(attempt, undefined, attempt.signal.aborted ? 'ERR_CANCELED' : 'ERR_NETWORK');
   }

@@ -380,6 +380,8 @@ describe.runIf(development)('the store records', () => {
       ['storeChange', store, { state: store.getState(), previous: initial }],
     ]);
     expect(store.count).toBe(1);
+    expect(tool.records[0]![1]).toBe(store);
+    expect((tool.records[0]![2] as { signals: { state: object } }).signals.state).toBe(store.state);
   });
 
   it('names no store that was given no name, and tells nothing when nothing changes', () => {
@@ -439,7 +441,8 @@ describe.runIf(development)('the store records', () => {
     const store = counter();
     const text = copy.library.tags.p(() => String(store.count));
     copy.library.mount(document.body, text);
-    expect(copy.inspect.sources(text.firstChild!)).toEqual([store.state]);
+    expect(copy.inspect.sources(text.firstChild!)).toHaveLength(1);
+    expect(copy.inspect.sources(text.firstChild!)[0]).toBe(store.state);
     expect(copy.inspect.readers(store.state).nodes).toEqual([text.firstChild]);
   });
 

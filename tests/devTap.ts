@@ -52,10 +52,16 @@ const tool = {
       disconnected: () => {},
       mount: (container: Element) => checked(() => look(container)),
       error: () => {},
-      store: (_store: object, info: { signals: { state: object } }) => ask(info.signals.state),
+      store: (_store: object, info: { signals: { state: object } }) => {
+        void (info.signals.state as { value: unknown }).value;
+        ask(info.signals.state);
+      },
       storeChange: () => {},
       resource: (_resource: object, info: { signals: Record<string, object> }) =>
-        Object.values(info.signals).forEach(ask),
+        Object.values(info.signals).forEach((source) => {
+          void (source as { value: unknown }).value;
+          ask(source);
+        }),
       request: () => {},
     };
   },
