@@ -110,6 +110,7 @@ await render(tile(), 256, 256, 'packages/create-ecmact/template/base/public/favi
 /**
  * Renders the social image as drawn on the sheet of W12 (`screens-1.html`, `.og`): a card of 600 x 315 units drawn at
  * twice the size, with the molten light of the cast panel behind the lockup, the heading and the install line.
+ * The repository keeps one copy and the site serves the other, which `og:image` of its `index.html` names.
  */
 const font = readFileSync(`${root}packages/site/public/fonts/geist-latin.woff2`).toString('base64');
 const card = await browser.newPage({ viewport: { width: 600, height: 315 }, deviceScaleFactor: 2 });
@@ -129,6 +130,7 @@ svg{height:34px;width:auto}
 </style><div class="og"><div class="melt"><i></i><i></i><i></i></div>${lockup(colors.cardMark, colors.cardText)}<h4>Reactive UI right on the DOM</h4><p>npm create ecmact@latest</p></div>`,
 );
 await card.evaluate(() => globalThis.document.fonts.ready);
-await card.screenshot({ path: `${root}public/ecmact.png` });
+for (const dir of ['public', 'packages/site/public'])
+  await card.screenshot({ path: `${root}${dir}/ecmact.png` });
 await card.close();
 await browser.close();

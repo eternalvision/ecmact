@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { PNG } from 'pngjs';
 import { describe, expect, it } from 'vitest';
+import { messages } from '@site/content/messages';
 import { brand } from '@site/lib/brand';
 
 const read = (path: string) => readFileSync(resolve(import.meta.dirname, path));
@@ -297,6 +298,27 @@ describe('public brand images', () => {
     expect(
       read('../../public/ecmact-logo.png').equals(read('../../../../public/ecmact-logo.png')),
     ).toBe(true);
+  });
+
+  it('serves the social card of the repository from the site', () => {
+    expect(read('../../public/ecmact.png').equals(read('../../../../public/ecmact.png'))).toBe(
+      true,
+    );
+  });
+
+  it('names the social card, its size and its text in the head of the site', () => {
+    const head = read('../../index.html').toString();
+    const [width, height] = pngSize('../../public/ecmact.png');
+    [
+      `<meta property="og:image" content="https://ecmact.dev/ecmact.png" />`,
+      `<meta property="og:image:width" content="${width}" />`,
+      `<meta property="og:image:height" content="${height}" />`,
+      `<meta property="og:image:alt" content="ECMact: ${messages.en.home.heroTitle}" />`,
+      `<meta name="twitter:card" content="summary_large_image" />`,
+    ].forEach((tag) => expect(head).toContain(tag));
+    expect(read('../../../../scripts/brand-images.mjs').toString()).toContain(
+      `<h4>${messages.en.home.heroTitle}</h4>`,
+    );
   });
 
   it('keeps the lockup proportion that the logo component draws', () => {
