@@ -1308,3 +1308,4 @@ Taken by the session; the owner may reverse each.
 - **Files beyond the list of the plan:** `panel/{empty,styles}.ts`, `shared/panelState.ts`.
 - **The tab list sits 6 px lower inside the same box**: the list scrolls, so it clipped the ring of focus, which the board's CSS does too.
 - The owner accepted the look on the first captures (28 December 2026).
+- **N03 was over its limit in the runs of this story** on a busy machine, with the agent and `src` unchanged. The owner: merge, and measure again in US2.7, US2.9 or US3.2 (28 December 2026).
