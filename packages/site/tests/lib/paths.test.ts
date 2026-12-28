@@ -44,9 +44,9 @@ describe('partAddress', () => {
 describe('galleryClip', () => {
   it('names the copy of the clip under the base of the site', () => {
     vi.stubEnv('BASE_URL', '/ecmact/');
-    expect(galleryClip()).toBe('/ecmact/audio/t-rex-roar.mp3');
+    expect(galleryClip()).toBe('/ecmact/audio/eagle-has-landed.mp3');
     vi.stubEnv('BASE_URL', '/');
-    expect(galleryClip()).toBe('/audio/t-rex-roar.mp3');
+    expect(galleryClip()).toBe('/audio/eagle-has-landed.mp3');
   });
 });
 

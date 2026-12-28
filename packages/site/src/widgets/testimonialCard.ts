@@ -41,8 +41,8 @@ const face = `var(--w-font, '${fontFamily('marcellus')}', 'Marcellus', ui-serif,
 const radius = 'var(--w-radius, 18px)';
 
 const css = `
-  .paper { position: relative; width: 100%; height: 100%; }
-  .paper::before { content: ''; position: absolute; inset: 0; border-radius: ${radius}; box-shadow: var(--w-shadow, 0 34px 60px -24px #3a2a1a66, 0 10px 20px -10px #0000002e); pointer-events: none; }
+  .paper { position: relative; width: 100%; height: 100%; filter: drop-shadow(0 18px 20px #3a2a1a40) drop-shadow(0 5px 7px #0000001f); }
+  .paper::before { content: ''; position: absolute; inset: 0; border-radius: ${radius}; box-shadow: var(--w-shadow, none); pointer-events: none; }
   .card { position: relative; gap: 0; padding: 26px; border-radius: ${radius}; background: var(--w-bg, #ECE7DF); color: var(--w-fg, #2E2A24); box-shadow: none; font-family: ${face}; line-height: normal; }
   @supports (mask: linear-gradient(#000, #000)) { .card { -webkit-mask: ${mask}; mask: ${mask}; } }
   .label { padding: 0; font-size: 15px; font-weight: 400; letter-spacing: normal; line-height: normal; text-transform: none; opacity: 1; }

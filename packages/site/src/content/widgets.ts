@@ -43,7 +43,7 @@ export interface WidgetRow {
   /** The tags of the widgets of the first gallery and the anchors of the first set that this one succeeds. */
   former: string[];
   /**
-   * The attributes that the instance of the gallery takes. `{in-14-days}` stands for the moment fourteen days after
+   * The attributes that the instance of the gallery takes. `{birthday}` stands for the next 29 May from the day of
    * the visit `{address}` for the address of the page without its query and anchor and `{clip}` for the clip of the
    * gallery; the builder fills them.
    */
@@ -526,7 +526,7 @@ export const widgets: WidgetRow[] = [
     ],
     origins: [],
     former: ['proof-clock', 'countdown-timer'],
-    gallery: { to: '{in-14-days}', 'top-label': 'launch-countdown · sample' },
+    gallery: { to: '{birthday}', label: 'TO MY BIRTHDAY', 'done-label': 'HAPPY BIRTHDAY' },
   },
   {
     tag: 'before-after',
@@ -590,7 +590,12 @@ export const widgets: WidgetRow[] = [
     ],
     origins: [],
     former: ['now-playing'],
-    gallery: { src: '{clip}' },
+    gallery: {
+      src: '{clip}',
+      label: 'Apollo 11 · “The Eagle has landed”',
+      peaks:
+        '[0.06,0.3,0.59,0.39,0.18,0.2,0.69,0.59,0.58,0.34,0.9,0.79,0.12,0.14,0.95,0.71,1,0.63,0.66,0.27,0.7,0.54,0.14,0.37,0.63,0.75,0.73,0.52,0.38,0.2,0.14,0.06]',
+    },
   },
   {
     tag: 'testimonial-card',
@@ -725,11 +730,11 @@ export const widgets: WidgetRow[] = [
     tag: 'contrast-check',
     section: 'build',
     family: 'brutal',
-    background: '#FFE500',
+    background: '#7CF29C',
     face: 'Archivo Black',
     attributes: [
       { name: 'fg', default: '#000000' },
-      { name: 'bg', default: '#FFE500' },
+      { name: 'bg', default: '#7CF29C' },
     ],
     words: [
       { name: 'top-label', default: 'CONTRAST-CHECK' },

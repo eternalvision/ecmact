@@ -3,7 +3,7 @@ import { announce } from '@site/lib/announce';
 import { messages } from '@site/content/messages';
 import { retiredTags, widgets } from '@site/content/widgets';
 import { longestAddress } from '@site/widgets/qrShare';
-import { anchorTarget, DeckPage } from '@site/ui/deckPage';
+import { anchorTarget, DeckPage, galleryElement } from '@site/ui/deckPage';
 
 vi.mock('@site/lib/announce', () => ({ announce: vi.fn() }));
 
@@ -125,10 +125,18 @@ describe('DeckPage (AC-07)', () => {
 
   it('fills the attributes of the gallery from the visit', async () => {
     const page = await pageOf();
-    expect(page.querySelector('launch-countdown')?.getAttribute('to')).toBe('2027-01-11T12:00Z');
+    expect(page.querySelector('launch-countdown')?.getAttribute('to')).toBe('2027-05-29');
     expect(page.querySelector('qr-share')?.getAttribute('href')).toBe(address);
     expect(page.querySelector('uptime-bar')?.getAttribute('src')).toContain('githubstatus.com');
     expect(page.querySelector('audio-clip')?.getAttribute('src')).toBe(clip);
+  });
+
+  it('counts to the birthday of the next year once 29 May is over', () => {
+    const row = widgets.find((widget) => widget.tag === 'launch-countdown')!;
+    const at = (when: Date) =>
+      galleryElement(row, { now: when.getTime(), address, clip }).getAttribute('to');
+    expect(at(new Date(2027, 4, 29, 23, 0))).toBe('2027-05-29');
+    expect(at(new Date(2027, 4, 30, 0, 0))).toBe('2028-05-29');
   });
 
   it('draws the glass of the board on the three liquid tiles (D252)', async () => {

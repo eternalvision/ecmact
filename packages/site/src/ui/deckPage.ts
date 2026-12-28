@@ -32,8 +32,17 @@ export interface DeckPageInput {
   longestAddress: number;
 }
 
-/** How long before the launch the gallery instance of `launch-countdown` counts to. */
-const fourteenDays = 14 * 24 * 60 * 60 * 1000;
+/**
+ * Gives the date that the gallery instance of `launch-countdown` counts to: 29 May of this year where the visitor is,
+ * or of the next year once that day is over.
+ *
+ * @param now - The moment of the visit, in milliseconds.
+ * @returns A date such as `2027-05-29`.
+ */
+const nextBirthday = (now: number) => {
+  const year = new Date(now).getFullYear();
+  return `${now < new Date(year, 4, 30).getTime() ? year : year + 1}-05-29`;
+};
 
 /** The element that stands in a slot until the widget of the slot is mounted: it is never defined, so it is a plain box. */
 const placeholder = 'deck-box';
@@ -72,7 +81,7 @@ const attribute = (name: string, value: string) =>
  */
 const fill = (value: string, visit: DeckVisit) =>
   value
-    .replace('{in-14-days}', `${new Date(visit.now + fourteenDays).toISOString().slice(0, 16)}Z`)
+    .replace('{birthday}', nextBirthday(visit.now))
     .replace('{address}', visit.address)
     .replace('{clip}', visit.clip);
 
