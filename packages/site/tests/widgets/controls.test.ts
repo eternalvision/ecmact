@@ -1002,6 +1002,17 @@ describe('previous and next', () => {
     expect((await key(back!, 'ArrowUp')).defaultPrevented).toBe(false);
     expect(index.value).toBe(0);
   });
+
+  it.each(['altKey', 'ctrlKey', 'metaKey'])(
+    'leaves an arrow with %s to the browser',
+    async (held) => {
+      const { element, index } = make();
+      await put(element);
+      const [back] = all(element, 'button');
+      expect((await key(back!, 'ArrowRight', { [held]: true })).defaultPrevented).toBe(false);
+      expect(index.value).toBe(0);
+    },
+  );
 });
 
 describe('action', () => {

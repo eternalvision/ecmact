@@ -221,6 +221,15 @@ export const setAttributes = {
     label: 'Pneumonoultramicroscopicsilicovolcanoconiosis',
   },
   // the longest round and the most rounds that can be asked for.
+  // twelve digits and a sentence of three lines (US5.2).
+  'big-stat': {
+    before: 'Along the whole',
+    value: '123456789012',
+    unit: 'km',
+    after: 'of the coastline',
+    note: 'the number counts up when the block scrolls in · sample number',
+    cta: 'See the route',
+  },
   'pomodoro-timer': { minutes: '999', rounds: '99' },
   // seven ingredients with long names and the largest amounts, for the most servings.
   'recipe-scale': {

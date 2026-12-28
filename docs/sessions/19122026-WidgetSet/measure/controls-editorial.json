@@ -1,0 +1,321 @@
+{
+  "script": "controls",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "6f6dce25",
+  "at": "2026-12-28T11:27:05.888Z",
+  "target": "editorial",
+  "engines": {
+    "chromium": {
+      "problems": [],
+      "seen": {
+        "240": {
+          "boxes": [
+            {
+              "tag": "big-stat",
+              "l": 48,
+              "t": 129.53125,
+              "r": 221.34375,
+              "b": 173.53125
+            },
+            {
+              "tag": "photo-stack",
+              "l": 48,
+              "t": 422.078125,
+              "r": 92,
+              "b": 466.078125
+            },
+            {
+              "tag": "photo-stack",
+              "l": 102,
+              "t": 422.078125,
+              "r": 146,
+              "b": 466.078125
+            }
+          ],
+          "stops": ["See the route", "Previous photo", "Next photo"],
+          "steps": [
+            "Coast | Coast, 2 / 3",
+            "Cliffs | Cliffs, 3 / 3",
+            "Cottage | Cottage, 1 / 3",
+            "Cliffs | Cliffs, 3 / 3"
+          ],
+          "kept": ["D", "E", "A"]
+        },
+        "260": {
+          "boxes": [
+            {
+              "tag": "big-stat",
+              "l": 48,
+              "t": 136.71875,
+              "r": 221.34375,
+              "b": 180.71875
+            },
+            {
+              "tag": "photo-stack",
+              "l": 162,
+              "t": 406.03125,
+              "r": 206,
+              "b": 450.03125
+            },
+            {
+              "tag": "photo-stack",
+              "l": 216,
+              "t": 406.03125,
+              "r": 260,
+              "b": 450.03125
+            }
+          ],
+          "stops": ["See the route", "Previous photo", "Next photo"],
+          "steps": [
+            "Coast | Coast, 2 / 3",
+            "Cliffs | Cliffs, 3 / 3",
+            "Cottage | Cottage, 1 / 3",
+            "Cliffs | Cliffs, 3 / 3"
+          ],
+          "kept": ["D", "E", "A"]
+        },
+        "360": {
+          "boxes": [
+            {
+              "tag": "big-stat",
+              "l": 48,
+              "t": 167.71875,
+              "r": 221.34375,
+              "b": 211.71875
+            },
+            {
+              "tag": "photo-stack",
+              "l": 236.21875,
+              "t": 500.859375,
+              "r": 293.109375,
+              "b": 544.859375
+            },
+            {
+              "tag": "photo-stack",
+              "l": 303.109375,
+              "t": 500.859375,
+              "r": 360,
+              "b": 544.859375
+            }
+          ],
+          "stops": ["See the route", "Previous photo", "Next photo"],
+          "steps": [
+            "Coast | Coast, 2 / 3",
+            "Cliffs | Cliffs, 3 / 3",
+            "Cottage | Cottage, 1 / 3",
+            "Cliffs | Cliffs, 3 / 3"
+          ],
+          "kept": ["D", "E", "A"]
+        }
+      }
+    },
+    "firefox": {
+      "problems": [],
+      "seen": {
+        "240": {
+          "boxes": [
+            {
+              "tag": "big-stat",
+              "l": 48,
+              "t": 130.53334045410156,
+              "r": 221.85000610351562,
+              "b": 174.53334045410156
+            },
+            {
+              "tag": "photo-stack",
+              "l": 48,
+              "t": 423.08331298828125,
+              "r": 92,
+              "b": 467.08331298828125
+            },
+            {
+              "tag": "photo-stack",
+              "l": 102,
+              "t": 423.08331298828125,
+              "r": 146,
+              "b": 467.08331298828125
+            }
+          ],
+          "stops": ["See the route", "Previous photo", "Next photo"],
+          "steps": [
+            "Coast | Coast, 2 / 3",
+            "Cliffs | Cliffs, 3 / 3",
+            "Cottage | Cottage, 1 / 3",
+            "Cliffs | Cliffs, 3 / 3"
+          ],
+          "kept": ["D", "E", "A"]
+        },
+        "260": {
+          "boxes": [
+            {
+              "tag": "big-stat",
+              "l": 48,
+              "t": 135.73333740234375,
+              "r": 221.85000610351562,
+              "b": 179.73333740234375
+            },
+            {
+              "tag": "photo-stack",
+              "l": 162,
+              "t": 405.04998779296875,
+              "r": 206,
+              "b": 449.04998779296875
+            },
+            {
+              "tag": "photo-stack",
+              "l": 216,
+              "t": 405.04998779296875,
+              "r": 260,
+              "b": 449.04998779296875
+            }
+          ],
+          "stops": ["See the route", "Previous photo", "Next photo"],
+          "steps": [
+            "Coast | Coast, 2 / 3",
+            "Cliffs | Cliffs, 3 / 3",
+            "Cottage | Cottage, 1 / 3",
+            "Cliffs | Cliffs, 3 / 3"
+          ],
+          "kept": ["D", "E", "A"]
+        },
+        "360": {
+          "boxes": [
+            {
+              "tag": "big-stat",
+              "l": 48,
+              "t": 168.23333740234375,
+              "r": 221.85000610351562,
+              "b": 212.23333740234375
+            },
+            {
+              "tag": "photo-stack",
+              "l": 236.23333740234375,
+              "t": 501.3833312988281,
+              "r": 293.1166687011719,
+              "b": 545.3833312988281
+            },
+            {
+              "tag": "photo-stack",
+              "l": 303.1166687011719,
+              "t": 501.3833312988281,
+              "r": 360,
+              "b": 545.3833312988281
+            }
+          ],
+          "stops": ["See the route", "Previous photo", "Next photo"],
+          "steps": [
+            "Coast | Coast, 2 / 3",
+            "Cliffs | Cliffs, 3 / 3",
+            "Cottage | Cottage, 1 / 3",
+            "Cliffs | Cliffs, 3 / 3"
+          ],
+          "kept": ["D", "E", "A"]
+        }
+      }
+    },
+    "webkit": {
+      "problems": [],
+      "seen": {
+        "240": {
+          "boxes": [
+            {
+              "tag": "big-stat",
+              "l": 48,
+              "t": 129.90625,
+              "r": 221.828125,
+              "b": 173.90625
+            },
+            {
+              "tag": "photo-stack",
+              "l": 48,
+              "t": 422.453125,
+              "r": 92,
+              "b": 466.453125
+            },
+            {
+              "tag": "photo-stack",
+              "l": 102,
+              "t": 422.453125,
+              "r": 146,
+              "b": 466.453125
+            }
+          ],
+          "stops": ["See the route", "Previous photo", "Next photo"],
+          "steps": [
+            "Coast | Coast, 2 / 3",
+            "Cliffs | Cliffs, 3 / 3",
+            "Cottage | Cottage, 1 / 3",
+            "Cliffs | Cliffs, 3 / 3"
+          ],
+          "kept": ["D", "E", "A"]
+        },
+        "260": {
+          "boxes": [
+            {
+              "tag": "big-stat",
+              "l": 48,
+              "t": 136.171875,
+              "r": 221.828125,
+              "b": 180.171875
+            },
+            {
+              "tag": "photo-stack",
+              "l": 162,
+              "t": 405.484375,
+              "r": 206,
+              "b": 449.484375
+            },
+            {
+              "tag": "photo-stack",
+              "l": 216,
+              "t": 405.484375,
+              "r": 260,
+              "b": 449.484375
+            }
+          ],
+          "stops": ["See the route", "Previous photo", "Next photo"],
+          "steps": [
+            "Coast | Coast, 2 / 3",
+            "Cliffs | Cliffs, 3 / 3",
+            "Cottage | Cottage, 1 / 3",
+            "Cliffs | Cliffs, 3 / 3"
+          ],
+          "kept": ["D", "E", "A"]
+        },
+        "360": {
+          "boxes": [
+            {
+              "tag": "big-stat",
+              "l": 48,
+              "t": 167.390625,
+              "r": 221.828125,
+              "b": 211.390625
+            },
+            {
+              "tag": "photo-stack",
+              "l": 236.21875,
+              "t": 500.53125,
+              "r": 293.109375,
+              "b": 544.53125
+            },
+            {
+              "tag": "photo-stack",
+              "l": 303.109375,
+              "t": 500.53125,
+              "r": 360,
+              "b": 544.53125
+            }
+          ],
+          "stops": ["See the route", "Previous photo", "Next photo"],
+          "steps": [
+            "Coast | Coast, 2 / 3",
+            "Cliffs | Cliffs, 3 / 3",
+            "Cottage | Cottage, 1 / 3",
+            "Cliffs | Cliffs, 3 / 3"
+          ],
+          "kept": ["D", "E", "A"]
+        }
+      }
+    }
+  }
+}

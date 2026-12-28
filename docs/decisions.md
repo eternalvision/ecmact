@@ -1299,6 +1299,17 @@ Taken by the session; the owner may reverse each.
 - **The widget's own ground** has the board's radius of 40 px and 24 px of padding; the grain stays with the page (E14). US6.2 chooses whether the gallery tile keeps that ground or sets `--w-bg: transparent`.
 - **It holds on a tile of 260 by 360**, so the two-cell tile of Q19 (b) is not proposed.
 
+## D257 (2026-12-28) US5.2: `big-stat` and `photo-stack` (#265)
+
+Taken by the session; the owner may reverse each.
+
+- **`big-stat` has no default words.** Without a number it shows the template "[Before] [Number] [After]" (B04); the number is written as given, with no grouping of thousands.
+- **A long sentence is set smaller in two steps** and each part is cut after two or three lines, whole in its `title` and for assistive technology.
+- **`photo-stack` gains the word attribute `label`** ("Photo stack"), the name of the group of its buttons; the list of section 7.3 of the specification has not got it.
+- **On a right-to-left page left stays left:** the stack and its buttons are not mirrored, the arrow keys match what is seen, and the number keeps the direction of its unit.
+- **Both hold on a tile of 260 by 360**, so the wider tile of Q19 (b) is not proposed. Under a 300 px box the buttons are 44 by 44.
+- **`prevNext` of `widgets/controls.ts`** takes a count that changes, its two marks and a class of its buttons.
+
 ## D258 (2026-12-28) US1.4: stores, resources and requests are told from a module of their own (#368)
 
 - **The plan named** the four call sites only. What needs state between two calls (which stores were told, which request is in flight) is in `src/devtools/data.ts`, as `records.ts` does for elements (D246). `handOut` of `signals.ts` adds the signals of a store and a resource to what `sources` and `readers` name (AC-73); US1.5 takes it for the router.
@@ -1325,3 +1336,4 @@ Taken by the session; the owner may reverse each.
 - **The tab list sits 6 px lower inside the same box**: the list scrolls, so it clipped the ring of focus, which the board's CSS does too.
 - The owner accepted the look on the first captures (28 December 2026).
 - **N03 was over its limit in the runs of this story** on a busy machine, with the agent and `src` unchanged. The owner: merge, and measure again in US2.7, US2.9 or US3.2 (28 December 2026).
+  ||||||| parent of ae1ccc9a (docs: record us5.2 and hand over to us6.1)

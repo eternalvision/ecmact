@@ -7,8 +7,8 @@ State: epic #240 "the deck", F4. Spec 1.2 and plan 1.2 are approved: `docs/plans
 Next:
 
 1. US6.1 AC-12 measures the cost of the stage with the widgets (D200, D201).
-2. Cards match `canvas/Main.dc.html` 1:1 (owner, 2026-12-22, "Совсем 1:1": contrast too, a failing board colour relaxes `contrast.mjs` for that pair, recorded; D223, D226, D229, D232, D235, D236, D241, D248). P2, P3, P4 and US5.1 (D252-D254, D256) are done; next is US5.2 (issue #265), on `widgets/editorial.ts`. Before each story compare `canvas/Main.dc.html` with `project/Main.dc.html` of the design artifact (slug `23ace2d2-a8c0-4ad1-9490-c09414713510`). Method: `build/compareBoard.mjs <card>`; edge-to-edge parts are divs of the widget, not the shell caption (D226).
-3. US5.2, US6.1, US7.1 follow; one at a time.
+2. Cards match `canvas/Main.dc.html` 1:1 (owner, 2026-12-22, "Совсем 1:1": contrast too, a failing board colour relaxes `contrast.mjs` for that pair, recorded; D223, D226, D229, D232, D235, D236, D241, D248). P2 to P5 are done: all 28 widgets are built (US5.1 D256, US5.2 D257). Next is US6.1. Before each story compare `canvas/Main.dc.html` with `project/Main.dc.html` of the design artifact (slug `23ace2d2-a8c0-4ad1-9490-c09414713510`). Method: `build/compareBoard.mjs <card>`; edge-to-edge parts are divs of the widget, not the shell caption (D226).
+3. US6.1, US7.1 follow; one at a time.
 
 Each story: branch from `main`, PR (title only), Node 22 gate, `sdd-reviewer`, merge on green CI (D159).
 
@@ -32,4 +32,4 @@ Carry over:
 Open: Q15 postponed (D158); Q16 on a breach in US6.2. Releases and tags need the owner. Elsewhere: #172, #173, #231, #233-#236.
 
 Prompt for the new session:
-We continue ECMact. Read docs/handoff.md and the plan docs/plans/2026-12-20-widget-set-plan.md. I take US5.2.
+We continue ECMact. Read docs/handoff.md and the plan docs/plans/2026-12-20-widget-set-plan.md. I take US6.1.

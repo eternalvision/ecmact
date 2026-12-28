@@ -1,0 +1,3473 @@
+{
+  "script": "contrast",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "f0c9faec",
+  "at": "2026-12-28T11:04:12.578Z",
+  "target": "set",
+  "tags": ["big-stat", "photo-stack"],
+  "limits": "text 4.5:1 (3:1 large), control border 3:1",
+  "engines": {
+    "chromium": {
+      "big-stat own 360": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "p.ed-note",
+            "text": "the number counts up when the block scro",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "Along the whole",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "b",
+            "text": "km",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.now",
+            "text": "123456789012",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "of the coastline",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "big-stat tile 360": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "p.ed-note",
+            "text": "the number counts up when the block scro",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "Along the whole",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "b",
+            "text": "km",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.now",
+            "text": "123456789012",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "of the coastline",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "big-stat own 260": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "p.ed-note",
+            "text": "the number counts up when the block scro",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "Along the whole",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "b",
+            "text": "km",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.now",
+            "text": "123456789012",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "of the coastline",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "big-stat tile 260": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "p.ed-note",
+            "text": "the number counts up when the block scro",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "Along the whole",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "b",
+            "text": "km",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.now",
+            "text": "123456789012",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "of the coastline",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "big-stat own 240": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "p.ed-note",
+            "text": "the number counts up when the block scro",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "Along the whole",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "b",
+            "text": "km",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.now",
+            "text": "123456789012",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "of the coastline",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "big-stat tile 240": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "p.ed-note",
+            "text": "the number counts up when the block scro",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "Along the whole",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "b",
+            "text": "km",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.now",
+            "text": "123456789012",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "of the coastline",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack own 360": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎1 / 3‎ · photos are colour placeholders",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Cottage",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack own 360 stepped": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎2 / 3‎ · photos are colour placeholders",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Coast",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack tile 360": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎1 / 3‎ · photos are colour placeholders",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Cottage",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack tile 360 stepped": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎2 / 3‎ · photos are colour placeholders",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 16.93,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Coast",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack own 260": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎1 / 3‎ · photos are colour placeholders",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Cottage",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack own 260 stepped": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎2 / 3‎ · photos are colour placeholders",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Coast",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack tile 260": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎1 / 3‎ · photos are colour placeholders",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Cottage",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack tile 260 stepped": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎2 / 3‎ · photos are colour placeholders",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 16.93,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Coast",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack own 240": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎1 / 3‎ · photos are colour placeholders",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Cottage",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack own 240 stepped": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎2 / 3‎ · photos are colour placeholders",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Coast",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack tile 240": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎1 / 3‎ · photos are colour placeholders",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Cottage",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack tile 240 stepped": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎2 / 3‎ · photos are colour placeholders",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Coast",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      }
+    },
+    "firefox": {
+      "big-stat own 360": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "p.ed-note",
+            "text": "the number counts up when the block scro",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "Along the whole",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "b",
+            "text": "km",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.now",
+            "text": "123456789012",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "of the coastline",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "big-stat tile 360": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "p.ed-note",
+            "text": "the number counts up when the block scro",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "Along the whole",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "b",
+            "text": "km",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.now",
+            "text": "123456789012",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "of the coastline",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "big-stat own 260": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "p.ed-note",
+            "text": "the number counts up when the block scro",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "Along the whole",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "b",
+            "text": "km",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.now",
+            "text": "123456789012",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "of the coastline",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "big-stat tile 260": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "p.ed-note",
+            "text": "the number counts up when the block scro",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "Along the whole",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "b",
+            "text": "km",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.now",
+            "text": "123456789012",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "of the coastline",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "big-stat own 240": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "p.ed-note",
+            "text": "the number counts up when the block scro",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "Along the whole",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "b",
+            "text": "km",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.now",
+            "text": "123456789012",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "of the coastline",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "big-stat tile 240": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "p.ed-note",
+            "text": "the number counts up when the block scro",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "Along the whole",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "b",
+            "text": "km",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.now",
+            "text": "123456789012",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "of the coastline",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack own 360": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎1 / 3‎ · photos are colour placeholders",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Cottage",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack own 360 stepped": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎2 / 3‎ · photos are colour placeholders",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Coast",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack tile 360": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎1 / 3‎ · photos are colour placeholders",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Cottage",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack tile 360 stepped": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎2 / 3‎ · photos are colour placeholders",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 16.93,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Coast",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack own 260": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎1 / 3‎ · photos are colour placeholders",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Cottage",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack own 260 stepped": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎2 / 3‎ · photos are colour placeholders",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Coast",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack tile 260": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎1 / 3‎ · photos are colour placeholders",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Cottage",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack tile 260 stepped": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎2 / 3‎ · photos are colour placeholders",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 16.93,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Coast",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack own 240": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎1 / 3‎ · photos are colour placeholders",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Cottage",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack own 240 stepped": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎2 / 3‎ · photos are colour placeholders",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.93,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Coast",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack tile 240": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎1 / 3‎ · photos are colour placeholders",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Cottage",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack tile 240 stepped": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎2 / 3‎ · photos are colour placeholders",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.88,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Coast",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      }
+    },
+    "webkit": {
+      "big-stat own 360": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "p.ed-note",
+            "text": "the number counts up when the block scro",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 4.95,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "Along the whole",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "b",
+            "text": "km",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.now",
+            "text": "123456789012",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "of the coastline",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "big-stat tile 360": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "p.ed-note",
+            "text": "the number counts up when the block scro",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 4.9,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "Along the whole",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "b",
+            "text": "km",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.now",
+            "text": "123456789012",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "of the coastline",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "big-stat own 260": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "p.ed-note",
+            "text": "the number counts up when the block scro",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 4.95,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "Along the whole",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "b",
+            "text": "km",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.now",
+            "text": "123456789012",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "of the coastline",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "big-stat tile 260": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "p.ed-note",
+            "text": "the number counts up when the block scro",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 4.9,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "Along the whole",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "b",
+            "text": "km",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.now",
+            "text": "123456789012",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "of the coastline",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "big-stat own 240": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "p.ed-note",
+            "text": "the number counts up when the block scro",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 4.95,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "Along the whole",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "b",
+            "text": "km",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.now",
+            "text": "123456789012",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "of the coastline",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "big-stat tile 240": {
+        "checked": 7,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "p.ed-note",
+            "text": "the number counts up when the block scro",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 4.9,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "Along the whole",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "b",
+            "text": "km",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.now",
+            "text": "123456789012",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "span.part",
+            "text": "of the coastline",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "big-stat",
+            "element": "button.ed-button",
+            "text": "See the route",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack own 360": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎1 / 3‎ · photos are colour placeholders",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.95,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.95,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Cottage",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack own 360 stepped": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎2 / 3‎ · photos are colour placeholders",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.95,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.95,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Coast",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack tile 360": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎1 / 3‎ · photos are colour placeholders",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.9,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.9,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Cottage",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack tile 360 stepped": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎2 / 3‎ · photos are colour placeholders",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.9,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.9,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 16.93,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Coast",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack own 260": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎1 / 3‎ · photos are colour placeholders",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.95,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.95,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Cottage",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack own 260 stepped": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎2 / 3‎ · photos are colour placeholders",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.95,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.95,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Coast",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack tile 260": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎1 / 3‎ · photos are colour placeholders",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.9,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.9,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Cottage",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack tile 260 stepped": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎2 / 3‎ · photos are colour placeholders",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.9,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.9,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 16.93,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Coast",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack own 240": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎1 / 3‎ · photos are colour placeholders",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.95,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.95,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Cottage",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack own 240 stepped": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎2 / 3‎ · photos are colour placeholders",
+            "ratio": 5.39,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.95,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.95,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Coast",
+            "ratio": 15.86,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack tile 240": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎1 / 3‎ · photos are colour placeholders",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.9,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.9,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Cottage",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "photo-stack tile 240 stepped": {
+        "checked": 6,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-note",
+            "text": "‎2 / 3‎ · photos are colour placeholders",
+            "ratio": 5.02,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 4.9,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "control border",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 4.9,
+            "limit": 3,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "←",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "button.ed-button",
+            "text": "→",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "photo-stack",
+            "element": "p.ed-display",
+            "text": "Coast",
+            "ratio": 14.78,
+            "limit": 3,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      }
+    }
+  }
+}
