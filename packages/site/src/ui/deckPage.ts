@@ -1,6 +1,6 @@
 import { tags } from 'ecmact';
 import type { Messages } from '@site/content/messages';
-import type { WidgetSetRow } from '@site/content/widgetSet';
+import type { WidgetRow } from '@site/content/widgets';
 import { parseInline } from '@site/lib/inline';
 import { renderTable } from '@site/ui/blocks';
 import { CodeBlock } from '@site/ui/codeBlock';
@@ -14,12 +14,14 @@ export interface DeckVisit {
   now: number;
   /** The address of the page, without its query and anchor. */
   address: string;
+  /** The address of the clip that the gallery instance of `audio-clip` plays. */
+  clip: string;
 }
 
 /** What `DeckPage` is built from: the builder reads no registry and no route of its own. */
 export interface DeckPageInput {
   /** The widgets, in the order of the gallery. */
-  rows: readonly WidgetSetRow[];
+  rows: readonly WidgetRow[];
   /** The tags of the first gallery without a successor. */
   retired: readonly string[];
   /** The texts, in the language of the page. */
@@ -71,7 +73,8 @@ const attribute = (name: string, value: string) =>
 const fill = (value: string, visit: DeckVisit) =>
   value
     .replace('{in-14-days}', `${new Date(visit.now + fourteenDays).toISOString().slice(0, 16)}Z`)
-    .replace('{address}', visit.address);
+    .replace('{address}', visit.address)
+    .replace('{clip}', visit.clip);
 
 /**
  * Makes the instance of a widget that the gallery shows.
@@ -80,7 +83,7 @@ const fill = (value: string, visit: DeckVisit) =>
  * @param visit - The visit.
  * @returns The element.
  */
-const instance = (row: WidgetSetRow, visit: DeckVisit) => {
+const instance = (row: WidgetRow, visit: DeckVisit) => {
   const element = document.createElement(row.tag);
   element.setAttribute('data-tag', row.tag);
   Object.entries(row.gallery).forEach(([name, value]) => {
@@ -95,7 +98,7 @@ const instance = (row: WidgetSetRow, visit: DeckVisit) => {
  * @param row - The widget.
  * @returns The ground, or nothing for a card.
  */
-const tileOf = (row: WidgetSetRow) =>
+const tileOf = (row: WidgetRow) =>
   row.family === 'liquid' || row.family === 'editorial' ? row.family : undefined;
 
 /**
@@ -153,7 +156,7 @@ const furnish = (tag: string, element: Element, copy: Messages['deck']) => {
  * @param visit - The visit.
  * @returns A promise of the moment the widget is in its slot.
  */
-const mount = (row: WidgetSetRow, box: Element, visit: DeckVisit) =>
+const mount = (row: WidgetRow, box: Element, visit: DeckVisit) =>
   customElements.whenDefined(row.tag).then(
     () =>
       new Promise<void>((done) => {
@@ -222,7 +225,7 @@ const stage = ({ rows, copy, visit }: DeckPageInput) => {
   });
   slots.forEach((slot, index) => {
     furnish(slot.tag, slot.element, copy);
-    mounts.push(mount(rows[index] as WidgetSetRow, slot.element, visit));
+    mounts.push(mount(rows[index] as WidgetRow, slot.element, visit));
   });
   return { element, mounted: Promise.all(mounts) };
 };
@@ -281,7 +284,7 @@ const note = ({ rows, copy }: DeckPageInput) =>
  * @param rows - The widgets.
  * @returns The source.
  */
-const hostSource = (rows: readonly WidgetSetRow[]) => {
+const hostSource = (rows: readonly WidgetRow[]) => {
   const shown = rows.filter((row) => embedTags.includes(row.tag));
   const examples: Record<string, string> = {
     'price-toggle': '<price-toggle monthly="12" yearly="120" currency="EUR"></price-toggle>',
@@ -319,7 +322,7 @@ const embed = ({ rows, copy }: DeckPageInput) =>
  * @param copy - The texts.
  * @returns The sentence.
  */
-const attributeText = (row: WidgetSetRow, name: string, copy: Messages['deck']) =>
+const attributeText = (row: WidgetRow, name: string, copy: Messages['deck']) =>
   copy.shared[name] ?? (copy.attributes[`${row.tag}.${name}`] as string);
 
 /**
@@ -342,7 +345,7 @@ const wordText = (tag: string, name: string, copy: Messages['deck']) =>
  * @param copy - The texts.
  * @returns The table.
  */
-const table = (row: WidgetSetRow, copy: Messages['deck']) => {
+const table = (row: WidgetRow, copy: Messages['deck']) => {
   /**
    * Writes a value as inline code, or the word for an empty one.
    *
@@ -393,7 +396,7 @@ const table = (row: WidgetSetRow, copy: Messages['deck']) => {
  * @param input - The texts and the longest address.
  * @returns The section.
  */
-const entry = (row: WidgetSetRow, { copy, longestAddress }: DeckPageInput) => {
+const entry = (row: WidgetRow, { copy, longestAddress }: DeckPageInput) => {
   const shown = row.attributes
     .filter((item) => item.default !== '' && item.default !== 'false')
     .map((item) => ` ${attribute(item.name, item.default)}`)
@@ -466,7 +469,7 @@ const fillUnder = (under: Element, input: DeckPageInput) => {
  */
 export const anchorTarget = (
   hash: string,
-  rows: readonly WidgetSetRow[],
+  rows: readonly WidgetRow[],
   retired: readonly string[],
 ) => {
   const id = hash.replace(/^#/, '');
@@ -479,8 +482,7 @@ export const anchorTarget = (
  * The gallery page of the widgets (W23, W25): the stage with all of them, the list, the note, the embed block and the
  * reference. The page is returned with the stage and its boxes; the widgets follow, one a task, then the part under
  * the stage, one part a task: it waits for them, since every widget that mounts lays out all that is in the page, but
- * not longer than a script that does not come may hold the reference back (D263). Nothing but the session pages calls
- * it before the switch.
+ * not longer than a script that does not come may hold the reference back (D263).
  *
  * @param input - The widgets, the texts, the visit and the longest address.
  * @returns The page.

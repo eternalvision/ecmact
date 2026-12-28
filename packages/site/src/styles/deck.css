@@ -1,5 +1,23 @@
 /* The rules of the stage of a deck page (PL7): the field, the slots, the panels and the column. They use tokens only: the tokens of the paper are declared once in `site.css` and are the same in both themes (G08). A card is drawn by its widget, and the page places, tilts, bobs and lifts it (D135, D185). The script writes places, pan, zoom and states as custom properties and attributes (PL27). */
 
+/* The faces of the deck pages (F03, section 7.6): Instrument Serif for a headline, Playfair Display for a Russian one
+   (Q6), Inter Tight for text and JetBrains Mono for labels. A widget brings its own faces in its shadow root. */
+.deck-page {
+  --deck-display: 'Instrument Serif', Georgia, serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: 'Inter Tight', var(--font);
+}
+
+.deck-page:lang(ru) {
+  --deck-display: 'Playfair Display', Georgia, serif;
+}
+
+.deck-hero h1,
+.deck-under h2 {
+  font-family: var(--deck-display);
+  font-weight: 400;
+}
+
 deck-stage {
   display: block;
 }
@@ -166,6 +184,16 @@ deck-stage {
   width: 100%;
 }
 
+/* The dock, the notices and the reader bar stand 14 pixels in from the edges of their tiles (US4.2, US4.3). */
+.deck-tile > :is(ask-dock, toast-stack, reader-controls):not(.deck-tile-tag) {
+  width: auto;
+  margin: 0 14px;
+}
+
+.deck-tile > :is(ask-dock, reader-controls):not(.deck-tile-tag) {
+  margin-bottom: 14px;
+}
+
 .deck-tile-tag {
   display: flex;
   flex: none;
@@ -319,8 +347,14 @@ deck-stage {
 
 .deck-hero h1 {
   margin: 0;
-  font-size: 40px;
-  line-height: 1;
+  font-size: 50px;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.deck-hero h1 .deck-line,
+.deck-hero h1 .deck-line-column {
+  font-style: italic;
 }
 
 .deck-hero p {

@@ -91,7 +91,7 @@ describe('the link check of the guides (validatePage)', () => {
       '/docs/limitations#limits-described-on-other-pages',
       '/docs/limitations#design-limits',
       '/examples#exposure',
-      '/widgets#row-counter',
+      '/widgets#cart-chip',
     );
     expect(validatePage(page, 'limitations')).toEqual([]);
   });

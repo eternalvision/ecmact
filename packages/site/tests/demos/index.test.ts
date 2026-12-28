@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { findDoc } from '@site/content/docs/index';
+import { retiredTags, widgets } from '@site/content/widgets';
 import { defineAll } from '@site/widgets/index';
 import { inventory } from '@tests/inventory';
 import { axes, monoLabels, overLimits, tooAlike } from '@tests/looks';
@@ -535,7 +536,7 @@ describe('the looks of the examples', () => {
     });
   });
 
-  it('close the sets: fourteen values more on control and on motion for the widgets, none on another axis (PL23)', () => {
+  it('close the sets: fourteen values more on control and on motion, none on another axis (PL23)', () => {
     expect(Object.fromEntries(axes.map((axis) => [axis, styleAxes[axis].length]))).toEqual({
       shape: 13,
       palette: 9,
@@ -598,35 +599,14 @@ describe('the looks of the examples', () => {
     expect(overLimits(looks, dark, labels)).toEqual([]);
     expect(labels).toEqual([]);
     expect(dark.sort()).toEqual(['darkroom', 'gels']);
-    expect(
-      overLimits(
-        {
-          ...looks,
-          a: { ...looks.exposure!, shape: 'sharp' },
-          b: { ...looks.exposure!, shape: 'sharp' },
-          c: { ...looks.exposure!, shape: 'sharp' },
-          d: { ...looks.exposure!, shape: 'sharp' },
-        },
-        dark,
-      ),
-    ).toEqual(['sharp corners']);
-    expect(overLimits(looks, ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'])).toEqual([
-      'dark stages',
+    expect(overLimits({ ...looks, a: { ...looks.exposure!, shape: 'sharp' } }, dark)).toEqual([
+      'sharp corners',
     ]);
-    expect(
-      overLimits(
-        {
-          ...looks,
-          a: { ...looks.exposure!, type: 'mono' },
-          b: { ...looks.exposure!, type: 'mono' },
-          c: { ...looks.exposure!, type: 'mono' },
-          d: { ...looks.exposure!, type: 'mono' },
-        },
-        [],
-      ),
-    ).toEqual(['monospace']);
-    expect(overLimits(looks, [], ['a', 'b', 'c'])).toEqual([]);
-    expect(overLimits(looks, [], ['a', 'b', 'c', 'd'])).toEqual(['uppercase monospace labels']);
+    expect(overLimits(looks, ['a', 'b', 'c'])).toEqual(['dark stages']);
+    expect(overLimits({ ...looks, a: { ...looks.exposure!, type: 'mono' } }, [])).toEqual([
+      'monospace',
+    ]);
+    expect(overLimits(looks, [], ['a'])).toEqual(['uppercase monospace labels']);
     expect(
       monoLabels({
         a: 'a { font: 12px ui-monospace, monospace; text-transform: uppercase; }',
@@ -917,17 +897,25 @@ describe('the compatibility inventory', () => {
     inventory.demoIds.forEach((id) => expect(findDemo(id), id).toBeDefined());
   });
 
-  it('lists five former widget tags, and the widget that replaced each is registered', () => {
-    expect(Object.keys(inventory.widgetTags)).toHaveLength(5);
+  it('lists twenty-seven former widget tags: none is registered, and each successor is', () => {
+    expect(Object.keys(inventory.widgetTags)).toHaveLength(27);
     defineAll();
     Object.entries(inventory.widgetTags).forEach(([former, successor]) => {
       expect(customElements.get(former), former).toBeUndefined();
-      expect(customElements.get(successor), successor).toBeDefined();
+      if (successor !== '') expect(customElements.get(successor), successor).toBeDefined();
     });
   });
 
-  it('lists four host pages and every one is still a file of the site', () => {
-    expect(inventory.hosts).toHaveLength(4);
+  it('lists the same former tags as the gallery keeps anchors for, with the same successors', () => {
+    const listed = [
+      ...widgets.flatMap((row) => row.former.map((id) => [id, row.tag])),
+      ...retiredTags.map((id) => [id, '']),
+    ];
+    expect(Object.fromEntries(listed)).toEqual(inventory.widgetTags);
+  });
+
+  it('lists seven host pages and every one is still a file of the site', () => {
+    expect(inventory.hosts).toHaveLength(7);
     inventory.hosts.forEach((host) =>
       expect(existsSync(repo(`packages/site/public${host}`)), host).toBe(true),
     );

@@ -2,7 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   basePath,
   galleryClip,
-  hostsBase,
   isOtherOrigin,
   partAddress,
   starterRoute,
@@ -39,12 +38,6 @@ describe('partAddress', () => {
     expect(partAddress('https://hosts.example/', '/hosts/')).toBe('https://hosts.example/');
     expect(partAddress(undefined, '/hosts/')).toBe('/ecmact/hosts/');
     expect(partAddress('', '/hosts/')).toBe('/ecmact/hosts/');
-  });
-
-  it('gives the host pages their base', () => {
-    expect(hostsBase()).toBe('/ecmact/hosts/');
-    vi.stubEnv('VITE_HOSTS_URL', 'https://hosts.example/');
-    expect(hostsBase()).toBe('https://hosts.example/');
   });
 });
 

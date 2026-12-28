@@ -11,9 +11,13 @@ describe('defineAll', () => {
 
   it('observes the attributes that the reference lists, in the same order', () => {
     defineAll();
-    widgets.forEach(({ tag, attributes }) => {
+    widgets.forEach(({ tag, attributes, words }) => {
       const element = customElements.get(tag) as unknown as { observedAttributes: string[] };
-      expect(element.observedAttributes).toEqual(attributes.map((attribute) => attribute.name));
+      const data = attributes.map((attribute) => attribute.name);
+      expect(element.observedAttributes.filter((name) => data.includes(name))).toEqual(data);
+      expect([...element.observedAttributes].sort()).toEqual(
+        [...data, ...words.map((word) => word.name)].sort(),
+      );
     });
   });
 });

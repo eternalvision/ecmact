@@ -38,7 +38,7 @@ describe('metaFor', () => {
 
   it('describes the widget gallery', () => {
     expect(metaFor('/widgets').title).toBe('Widgets - ECMact');
-    expect(metaFor('/widgets').description).toContain('hostile CSS');
+    expect(metaFor('/widgets').description).toContain('on one stage');
   });
 
   it('describes a documentation page by its own title and summary', () => {

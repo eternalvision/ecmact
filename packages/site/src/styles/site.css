@@ -36,6 +36,110 @@
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
+/* The faces of the deck pages (F03): the files the widgets script serves on the embed Worker (D225), so that a face a
+   page and a widget share is downloaded once. Only the deck pages ask for them. */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://embed.ecmact.dev/fonts/instrument-serif-latin-italic-400.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://embed.ecmact.dev/fonts/instrument-serif-latin-400.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('https://embed.ecmact.dev/fonts/playfair-display-latin-italic.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('https://embed.ecmact.dev/fonts/playfair-display-cyrillic-italic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('https://embed.ecmact.dev/fonts/playfair-display-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('https://embed.ecmact.dev/fonts/playfair-display-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('https://embed.ecmact.dev/fonts/inter-tight-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('https://embed.ecmact.dev/fonts/inter-tight-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('https://embed.ecmact.dev/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('https://embed.ecmact.dev/fonts/jetbrains-mono-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
 /* The identity is bronze on ink. Dark is the base; light follows the system or a choice. Both themes use the same token names. */
 :root {
   --font: Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -2055,7 +2159,6 @@ body:has(.starter-dialog[open]) {
   }
 }
 
-.widgets-page > h2,
 .embed h2 {
   font-size: 1.5rem;
   letter-spacing: -0.03em;
@@ -2123,70 +2226,6 @@ body:has(.starter-dialog[open]) {
   gap: 0.3rem 0.8rem;
 }
 
-/* A host page is a card: its head holds the title, the tags of its widgets and the pill, and the frame fills the rest (W10). */
-.host {
-  margin: 0.6rem 0;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--panel);
-  overflow: hidden;
-}
-
-.host-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.8rem 1.5rem;
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--line);
-}
-
-.host-head > div {
-  flex: 1 1 24rem;
-  min-width: 0;
-  display: grid;
-  gap: 0.35rem;
-}
-
-.host-head h2 {
-  font-size: 1.0625rem;
-  letter-spacing: -0.02em;
-}
-
-.host-head p {
-  margin: 0;
-  font-size: 0.84rem;
-}
-
-.host-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 0.8rem;
-}
-
-.host-tags code {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--muted);
-  font-size: 0.78rem;
-}
-
-.pill.sm {
-  padding: 7px 14px;
-  font-size: 13.5px;
-}
-
-.host-frame {
-  display: block;
-  width: 100%;
-  height: 44rem;
-  border: 0;
-  color-scheme: light;
-  background: Canvas;
-}
-
 /* The embed snippet sits beside its heading and lead, one under the other on a narrow screen. */
 .embed {
   display: grid;
@@ -2204,12 +2243,6 @@ body:has(.starter-dialog[open]) {
 @media (max-width: 760px) {
   .embed {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 640px) {
-  .host-frame {
-    height: 52rem;
   }
 }
 

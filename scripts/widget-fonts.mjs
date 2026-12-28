@@ -15,7 +15,7 @@ import path from 'node:path';
  * source address. For each new family the script asks the Google Fonts css2 endpoint with the exact axes the boards
  * use, keeps the `latin` and `cyrillic` subsets, downloads each woff2 file once, checks that the family is under the
  * SIL Open Font License in the public repository google/fonts, and copies its `OFL.txt`. A file is committed as it is
- * served, never edited or renamed inside (Alfa Slab One, Josefin Sans, Marcellus, Italiana, Forum and Playfair Display reserve their names). A family is written whole or
+ * served, never edited or renamed inside (Marcellus, Italiana, Forum and Playfair Display reserve their names). A family is written whole or
  * not at all: on any failure the script stops with nothing of that family in the folder, the record or the manifest; the families before it are already written whole to all three.
  * Nothing is sent but the family names; nothing is fetched at build time or at run time.
  */

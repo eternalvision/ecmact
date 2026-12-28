@@ -42,13 +42,6 @@ export const partAddress = (configured: unknown, path: string) =>
   typeof configured === 'string' && configured !== '' ? configured : withBase(path);
 
 /**
- * Gives the address of the host pages: `hosts.ecmact.dev` in a production build, ending in a slash.
- *
- * @returns The address.
- */
-export const hostsBase = () => partAddress(import.meta.env.VITE_HOSTS_URL, '/hosts/');
-
-/**
  * Gives the address of the clip that the gallery instance of `audio-clip` plays: a copy that the site serves itself,
  * from the CC0-1.0 repository `mdn/interactive-examples` (`media/cc0-audio/t-rex-roar.mp3`).
  *

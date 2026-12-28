@@ -1,25 +1,31 @@
-import { defineBlogRoll } from '@site/widgets/blogRoll';
-import { defineClueBox } from '@site/widgets/clueBox';
-import { defineCodeSheet } from '@site/widgets/codeSheet';
-import { defineFeedLamp } from '@site/widgets/feedLamp';
-import { defineFilmStrip } from '@site/widgets/filmStrip';
-import { defineFretMap } from '@site/widgets/fretMap';
-import { defineLinkTree } from '@site/widgets/linkTree';
-import { defineMarketChart } from '@site/widgets/marketChart';
-import { defineMailSlip } from '@site/widgets/mailSlip';
-import { defineMorseKey } from '@site/widgets/morseKey';
-import { defineMoonDial } from '@site/widgets/moonDial';
-import { defineNameBadge } from '@site/widgets/nameBadge';
-import { defineNewsWire } from '@site/widgets/newsWire';
-import { definePrintQuote } from '@site/widgets/printQuote';
-import { defineProofClock } from '@site/widgets/proofClock';
-import { defineNowPlaying } from '@site/widgets/nowPlaying';
-import { definePinPad } from '@site/widgets/pinPad';
-import { defineProjectCard } from '@site/widgets/projectCard';
-import { defineRateSwap } from '@site/widgets/rateSwap';
-import { defineRowCounter } from '@site/widgets/rowCounter';
-import { defineSkyFeed } from '@site/widgets/skyFeed';
-import { defineWeatherStrip } from '@site/widgets/weatherStrip';
+import { defineUptimeBar } from '@site/widgets/uptimeBar';
+import { defineTeamClock } from '@site/widgets/teamClock';
+import { defineRepoPulse } from '@site/widgets/repoPulse';
+import { defineReadMeter } from '@site/widgets/readMeter';
+import { defineLocalPrice } from '@site/widgets/localPrice';
+import { definePriceToggle } from '@site/widgets/priceToggle';
+import { defineSlotPicker } from '@site/widgets/slotPicker';
+import { defineWaitlistCard } from '@site/widgets/waitlistCard';
+import { defineOtpInput } from '@site/widgets/otpInput';
+import { definePollCard } from '@site/widgets/pollCard';
+import { defineConsentCard } from '@site/widgets/consentCard';
+import { defineCartChip } from '@site/widgets/cartChip';
+import { defineLaunchCountdown } from '@site/widgets/launchCountdown';
+import { defineBeforeAfter } from '@site/widgets/beforeAfter';
+import { defineAudioClip } from '@site/widgets/audioClip';
+import { defineTestimonialCard } from '@site/widgets/testimonialCard';
+import { defineQrShare } from '@site/widgets/qrShare';
+import { defineCopyCommand } from '@site/widgets/copyCommand';
+import { defineWhatsNew } from '@site/widgets/whatsNew';
+import { defineContrastCheck } from '@site/widgets/contrastCheck';
+import { definePomodoroTimer } from '@site/widgets/pomodoroTimer';
+import { defineRecipeScale } from '@site/widgets/recipeScale';
+import { defineAskDock } from '@site/widgets/askDock';
+import { defineToastStack } from '@site/widgets/toastStack';
+import { defineReaderControls } from '@site/widgets/readerControls';
+import { defineScrollBadge } from '@site/widgets/scrollBadge';
+import { defineBigStat } from '@site/widgets/bigStat';
+import { definePhotoStack } from '@site/widgets/photoStack';
 
 /**
  * Registers every widget of the gallery, each once. The script that host pages load calls it; calling it again
@@ -27,28 +33,34 @@ import { defineWeatherStrip } from '@site/widgets/weatherStrip';
  */
 export const defineAll = () => {
   const widgets: [string, () => unknown][] = [
-    ['print-quote', definePrintQuote],
-    ['moon-dial', defineMoonDial],
-    ['proof-clock', defineProofClock],
-    ['row-counter', defineRowCounter],
-    ['feed-lamp', defineFeedLamp],
-    ['morse-key', defineMorseKey],
-    ['fret-map', defineFretMap],
-    ['clue-box', defineClueBox],
-    ['blog-roll', defineBlogRoll],
-    ['news-wire', defineNewsWire],
-    ['name-badge', defineNameBadge],
-    ['link-tree', defineLinkTree],
-    ['market-chart', defineMarketChart],
-    ['sky-feed', defineSkyFeed],
-    ['rate-swap', defineRateSwap],
-    ['project-card', defineProjectCard],
-    ['pin-pad', definePinPad],
-    ['weather-strip', defineWeatherStrip],
-    ['code-sheet', defineCodeSheet],
-    ['mail-slip', defineMailSlip],
-    ['now-playing', defineNowPlaying],
-    ['film-strip', defineFilmStrip],
+    ['uptime-bar', defineUptimeBar],
+    ['team-clock', defineTeamClock],
+    ['repo-pulse', defineRepoPulse],
+    ['read-meter', defineReadMeter],
+    ['local-price', defineLocalPrice],
+    ['price-toggle', definePriceToggle],
+    ['slot-picker', defineSlotPicker],
+    ['waitlist-card', defineWaitlistCard],
+    ['otp-input', defineOtpInput],
+    ['poll-card', definePollCard],
+    ['consent-card', defineConsentCard],
+    ['cart-chip', defineCartChip],
+    ['launch-countdown', defineLaunchCountdown],
+    ['before-after', defineBeforeAfter],
+    ['audio-clip', defineAudioClip],
+    ['testimonial-card', defineTestimonialCard],
+    ['qr-share', defineQrShare],
+    ['copy-command', defineCopyCommand],
+    ['whats-new', defineWhatsNew],
+    ['contrast-check', defineContrastCheck],
+    ['pomodoro-timer', definePomodoroTimer],
+    ['recipe-scale', defineRecipeScale],
+    ['ask-dock', defineAskDock],
+    ['toast-stack', defineToastStack],
+    ['reader-controls', defineReaderControls],
+    ['scroll-badge', defineScrollBadge],
+    ['big-stat', defineBigStat],
+    ['photo-stack', definePhotoStack],
   ];
   widgets.forEach(([name, define]) => {
     if (!customElements.get(name)) define();

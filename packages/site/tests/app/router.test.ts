@@ -36,7 +36,7 @@ describe('createSiteRouter', () => {
 
   it('shows the widget gallery', () => {
     const { router, outlet } = open('/ecmact/widgets');
-    expect(outlet.querySelector('h1')?.textContent).toBe('Widgets');
+    expect(outlet.querySelector('h1')?.textContent).toContain('Twenty-eight widgets.');
     router.dispose();
   });
 

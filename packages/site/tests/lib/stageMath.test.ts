@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { widgetSet } from '@site/content/widgetSet';
+import { widgets } from '@site/content/widgets';
 import {
   cardSize,
   clampPan,
@@ -300,7 +300,7 @@ describe('the grip (J05)', () => {
   it('takes the ink of the paper that stands out more, at 3:1 at least as drawn at rest', () => {
     expect(gripInk('#ffffff').token).toBe('--paper-ink');
     expect(gripInk('#000000').token).toBe('--paper');
-    for (const ground of [...grounds, ...widgetSet.map((row) => row.background)]) {
+    for (const ground of [...grounds, ...widgets.map((row) => row.background)]) {
       expect(gripInk(ground).contrast, ground).toBeGreaterThanOrEqual(3);
     }
   });

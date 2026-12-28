@@ -659,6 +659,12 @@ const faces = () =>
     ),
   );
 
+/** The faces that every page of the site may ask for. */
+const geist = () => faces().filter((rule) => rule['font-family']!.startsWith("'Geist"));
+
+/** The faces of the deck pages, at the address of the embed Worker. */
+const deck = () => faces().filter((rule) => !rule['font-family']!.startsWith("'Geist"));
+
 const latin =
   'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
 const cyrillic = 'U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116';
@@ -705,17 +711,38 @@ describe('no other origin (F02)', () => {
     const withoutText = pageHtml.replace(/<noscript\s*>[\s\S]*?<\/noscript\s*>/, '');
     expect(withoutText).not.toBe(pageHtml);
     expect(foreignAddresses(withoutText)).toEqual([]);
-    expect(foreignAddresses(pageHtml)).toEqual(['https://github.com/eternalvision/ecmact.']);
+    expect(foreignAddresses(pageHtml)).toEqual([
+      'https://github.com/eternalvision/ecmact.',
+      'https://github.com/eternalvision/ecmact#readme',
+    ]);
   });
 
-  it('site.css names no address of another origin, in a comment or out of it', () => {
-    expect(foreignAddresses(cssText)).toEqual([]);
+  it('index.html says in its noscript text where the widgets can be read, and links the README (AC-13)', () => {
+    const [, line] = /<noscript\s*>([\s\S]*?)<\/noscript\s*>/.exec(pageHtml)!;
+    const text = line!
+      .replace(/<[^>]+>/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    expect(text).toBe(
+      'ECMact documentation needs JavaScript. The source is at https://github.com/eternalvision/ecmact. ' +
+        'The widgets and their source can be read in the README of the repository.',
+    );
+    expect(line).toMatch(
+      /<a href="https:\/\/github\.com\/eternalvision\/ecmact#readme">README of the repository<\/a\s*>/,
+    );
+  });
+
+  it('site.css names no other origin than the font folder of the embed Worker (D225)', () => {
+    const addresses = foreignAddresses(cssText);
+    expect(addresses.length).toBeGreaterThan(0);
+    for (const address of addresses)
+      expect(address).toMatch(/^https:\/\/embed\.ecmact\.dev\/fonts\//);
   });
 });
 
 describe('font faces (F01, F03)', () => {
   it('declares Geist and Geist Mono, latin and cyrillic, swapped in, with their ranges', () => {
-    const rules = faces();
+    const rules = geist();
     expect(rules.map((rule) => [rule['font-family'], rule['unicode-range']])).toEqual([
       ["'Geist'", latin],
       ["'Geist'", cyrillic],
@@ -735,7 +762,7 @@ describe('font faces (F01, F03)', () => {
   });
 
   it('points each face at a woff2 file of the site that exists', () => {
-    const sources = faces().map((rule) => rule['src']);
+    const sources = geist().map((rule) => rule['src']);
     expect(sources).toEqual([
       "url('/fonts/geist-latin.woff2') format('woff2')",
       "url('/fonts/geist-cyrillic.woff2') format('woff2')",
@@ -746,6 +773,34 @@ describe('font faces (F01, F03)', () => {
       const file = /url\('\/fonts\/([^']+)'\)/.exec(source!)![1]!;
       expect(statSync(resolve(fontsDir, file)).size).toBeGreaterThan(10000);
       expect(readFileSync(resolve(fontsDir, file)).subarray(0, 4).toString()).toBe('wOF2');
+    }
+  });
+
+  it('declares the four families of the deck pages at the files the widgets script serves (PL6, PL34)', () => {
+    const manifest = JSON.parse(
+      readFileSync(
+        resolve(siteDir, '../../docs/sessions/19122026-WidgetSet/measure/fonts.json'),
+      ).toString(),
+    ) as object;
+    const rules = deck();
+    expect([...new Set(rules.map((rule) => rule['font-family']))]).toEqual([
+      "'Instrument Serif'",
+      "'Playfair Display'",
+      "'Inter Tight'",
+      "'JetBrains Mono'",
+    ]);
+    const files = rules.map(
+      (rule) =>
+        /^url\('https:\/\/embed\.ecmact\.dev\/fonts\/([\w-]+\.woff2)'\) format\('woff2'\)$/.exec(
+          rule['src']!,
+        )?.[1],
+    );
+    expect(files).toHaveLength(10);
+    const recorded = JSON.stringify(manifest);
+    for (const [index, file] of files.entries()) {
+      expect(recorded).toContain(file!);
+      expect(statSync(resolve(siteDir, 'widget-public/fonts', file!)).size).toBeGreaterThan(1000);
+      expect(rules[index]!['font-display']).toBe('swap');
     }
   });
 
