@@ -135,4 +135,4 @@ The project has:
 <a id="next-step"></a>
 ## Next step
 
-[Tooling and testing](tooling.md#create-ecmact) covers the widget template and the tests of a widget. [Security](security.md) explains what the embedding page has to trust. The [gallery](https://ecmact.dev/widgets) embeds twenty-two widgets into seven unrelated sites with hostile stylesheets and lists their attributes, events and custom properties, for example [row-counter](https://ecmact.dev/widgets#row-counter).
+[Tooling and testing](tooling.md#create-ecmact) covers the widget template and the tests of a widget. [Security](security.md) explains what the embedding page has to trust. The [gallery](https://ecmact.dev/widgets) shows twenty-eight live widgets on one stage and lists the attributes, events and custom properties of each, for example [cart-chip](https://ecmact.dev/widgets#cart-chip).
