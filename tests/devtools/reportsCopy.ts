@@ -3,7 +3,7 @@ import { inject, vi } from 'vitest';
 import type { DevtoolsCopy, DevtoolsTap } from '@em/types/devtools';
 
 /**
- * A development copy with a tool that records, for the tests of the call sites (US1.4). It is made as in
+ * A development copy with a tool that records, for the tests of the call sites (US1.4, US1.5). It is made as in
  * `records.test.ts` (D246): under `dom-dev` the alias supplies the switched flag, in an engine a query makes a copy of its
  * own. Under `dom` there is no development copy.
  */
@@ -29,7 +29,7 @@ const source = engine ? engineModules : modules;
 /** Loads the one module of a glob. */
 const load = <T>(glob: Record<string, () => Promise<T>>) => Object.values(glob)[0]!();
 
-/** The members the tool has: those of US1.4 and `signal`, so that a test sees the library's own signals are not told. */
+/** The members the tool has: those of US1.4 and US1.5, and `signal`, so that a test sees the library's own signals are not told. */
 const members = [
   'signal',
   'error',
@@ -37,6 +37,9 @@ const members = [
   'storeChange',
   'resource',
   'request',
+  'router',
+  'navigation',
+  'routerDisposed',
 ] as const satisfies (keyof DevtoolsTap)[];
 
 /** What the tool was told, as `[member, ...arguments]`, and what a member does besides. */

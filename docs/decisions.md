@@ -1308,6 +1308,13 @@ Taken by the session; the owner may reverse each.
 - **The resource of a data route is told too:** it is a resource (7.2), and `sources` can name the signal behind its data. The application holds only the facade of the route, not the object in the record.
 - Call-site tests take a development copy from `tests/devtools/reportsCopy.ts`, the way of D246.
 
+## D259 (2026-12-28) US1.5: routers are reported from a module of their own, a navigation before the write (#369)
+
+- **The plan named** `router.ts` and `match.ts`, and AC-63 in `tests/router/router.test.ts`. The records are in `src/devtools/routers.ts`, their tests in `tests/devtools/routers.test.ts`, as D246 did for elements. In an engine a test file that already holds `router-outlet` of the library cannot hold a second copy with an outlet of its own, where the engine has no scoped registries.
+- **`navigation` is sent before `location` is written,** after the history has the entry. A reader that throws cannot lose the record (AC-75), and a view that navigates while it is rendered cannot put its record before the one that caused it. A tool that reads `location` inside the call sees the old value; the record carries the new one.
+- **The `location` of a record** is read from the history for the report: it equals the value of the signal and is not the same object, except for `load`, which takes the value itself.
+- **The inspect functions learn the handed-out signals** through `handOut` of `signals.ts`.
+
 ## D260 (2026-12-28) The panel: open, tabs and state (#372)
 
 - **The panel is `panel.js`, which shares the copy of ECMact of `ui.js`.** The build of the interface keeps what both use in `ui.js`, so there is no third file and no second copy. It is its own element, `<ecmact-devtools-panel>`, so its styles load with it.

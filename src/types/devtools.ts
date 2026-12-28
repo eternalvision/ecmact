@@ -67,7 +67,10 @@ export interface DevtoolsTap {
     router: object,
     info: { signals: { location: ReadonlySignal<RouterLocation>; match: ReadonlySignal<unknown> } },
   ): void;
-  /** The router committed a location, the first one included, also when a reader throws. */
+  /**
+   * The router committed a location, the first one included, also when a reader throws. It is sent before the `location`
+   * signal is written, so read the location from the record.
+   */
   navigation?(
     router: object,
     info: {

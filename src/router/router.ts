@@ -9,7 +9,8 @@ import { createHistory, toLocation } from '@em/router/history';
 import { compilePattern, matchPath } from '@em/router/match';
 import { createScroller, type Position } from '@em/router/scroll';
 import { startTransition, transitionsAvailable } from '@em/router/transition';
-import { ownComputed, ownSignal } from '@em/devtools/flag';
+import { dev, ownComputed, ownSignal } from '@em/devtools/flag';
+import { reportNavigation, reportRouter, reportRouterDisposed } from '@em/devtools/routers';
 import { effect, untracked, type ReadonlySignal } from '@em/signals/signals';
 import { tags } from '@em/core/tags';
 import type { Child, ComponentProps, Props } from '@em/types';
@@ -506,6 +507,14 @@ export const createRouter = ({
       scroller?.leave(replaced, true);
       entries.write(replaced, stateOf(), target);
       next(asked && transitionsAvailable());
+      // before the write, so a reader that throws or navigates neither loses nor reorders the record
+      if (dev)
+        reportNavigation(
+          router,
+          replaced ? 'replace' : 'push',
+          entries.read() as RouterLocation,
+          find,
+        );
       synchronize();
       owe(scroll ? url.hash : undefined);
       /**
@@ -557,6 +566,7 @@ export const createRouter = ({
       const to = scroller?.enter(true);
       if (decision === true) {
         next(viewTransition && transitionsAvailable());
+        if (dev) reportNavigation(router, 'pop', entries.read(), find);
         synchronize();
         owe(to);
         applyScroll();
@@ -587,6 +597,7 @@ export const createRouter = ({
      * Stops following back and forward, and the scroll listeners.
      */
     dispose: () => {
+      if (dev) reportRouterDisposed(router);
       unlisten();
       scroller?.dispose();
       scroller = undefined;
@@ -773,6 +784,10 @@ export const createRouter = ({
     },
   };
 
+  if (dev) {
+    reportRouter(router, { location, match });
+    reportNavigation(router, 'load', location.peek(), find);
+  }
   const initial = check(location.value);
   /**
    * Follows a redirect from a guard of the first location. Cancelling has no effect there: there is nowhere to go back to.
