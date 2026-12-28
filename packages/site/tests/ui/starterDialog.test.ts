@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { disposeRouters, holdFrames, makeRouter, resetLocale, useLocale } from '@tests/helpers';
-import { Header } from '@site/ui/header';
+import { Dock } from '@site/ui/dock';
 import { openStarter, starterAddress, StarterLink } from '@site/ui/starterDialog';
 
 /** Makes the page in a frame readable, as a page of this site is, or not, as an error page is. */
@@ -323,18 +323,18 @@ describe('openStarter, closing (L03)', () => {
     expect(document.activeElement).toBe(opener);
   });
 
-  it('gives the focus to the menu button when the control is not visible any more', () => {
+  it('gives the focus to the Starter link of the dock when the control is not visible any more', () => {
     const router = makeRouter('/docs');
-    const header = Header(router);
-    document.body.append(header);
-    const link = header.querySelector<HTMLAnchorElement>('a[aria-haspopup="dialog"]')!;
-    vi.spyOn(link, 'getClientRects').mockReturnValue([] as unknown as DOMRectList);
-    openStarter(link);
+    const dock = Dock(router);
+    const opener = document.createElement('button');
+    document.body.append(dock, opener);
+    vi.spyOn(opener, 'getClientRects').mockReturnValue([] as unknown as DOMRectList);
+    openStarter(opener);
     dialog()!.querySelector<HTMLButtonElement>('button.starter-close')!.click();
-    expect(document.activeElement).toBe(header.querySelector('button.menu'));
+    expect(document.activeElement).toBe(dock.querySelector('a[aria-haspopup="dialog"]'));
   });
 
-  it('gives the focus to nothing when there is neither control nor menu button', () => {
+  it('gives the focus to nothing when there is neither control nor dock', () => {
     const opener = document.createElement('button');
     openStarter(opener);
     expect(() =>

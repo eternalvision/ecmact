@@ -22,7 +22,7 @@ deck-stage {
   display: block;
 }
 
-/* The stage is as high as what the header leaves, never less than 480 pixels, and is a window onto a field larger than it. It is no scroll container: `clip` where the browser has it. */
+/* The stage is as high as what the dock leaves, never less than 480 pixels, and is a window onto a field larger than it. It is no scroll container: `clip` where the browser has it. */
 .deck-stage {
   --pan-x: 0px;
   --pan-y: 0px;
@@ -31,11 +31,10 @@ deck-stage {
   container-type: inline-size;
   position: relative;
   box-sizing: border-box;
-  height: calc(100vh - var(--header));
+  height: calc(100vh - var(--dock));
   min-height: 480px;
   overflow: hidden;
   overflow: clip;
-  scroll-margin-top: var(--header);
   background-color: var(--ink);
   background-image: radial-gradient(
     color-mix(in srgb, var(--text) 14%, transparent) 1.2px,
@@ -741,10 +740,6 @@ body:has(.deck-dialog[open]) {
   padding: 28px 28px 40px;
 }
 
-.deck-list {
-  scroll-margin-top: var(--header);
-}
-
 .deck-group ul {
   margin: 0 0 24px;
   padding: 0;
@@ -768,10 +763,6 @@ body:has(.deck-dialog[open]) {
 .deck-under h2 {
   font-size: 1.5rem;
   letter-spacing: -0.03em;
-}
-
-.deck-under .widget-reference h3 {
-  scroll-margin-top: var(--header);
 }
 
 /* The sample article behind the reader bar and the button that adds a sample notice are parts of the page on their tiles (E14). */

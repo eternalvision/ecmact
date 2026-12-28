@@ -54,7 +54,6 @@ const stageOf = (
   stage.setPointerCapture = vi.fn();
   stage.releasePointerCapture = vi.fn();
   stage.hasPointerCapture = () => true;
-  stage.style.scrollMarginTop = '76px';
   document.body.append(host);
   const items = [...stage.querySelectorAll<HTMLElement>('.deck-slot')];
   /** Reads a custom property of an element. */
@@ -448,7 +447,7 @@ describe('the field (J02, J03, J11)', () => {
     const view = stageOf({ height: 800 });
     const before = view.pan();
     expect(wheel(view.stage, { deltaY: 40, ctrlKey: true }).defaultPrevented).toBe(false);
-    view.stage.getBoundingClientRect = () => new DOMRect(0, 20, 1440, 800);
+    view.stage.getBoundingClientRect = () => new DOMRect(0, -20, 1440, 800);
     expect(wheel(view.stage, { deltaY: 40 }).defaultPrevented).toBe(false);
     view.stage.getBoundingClientRect = () => new DOMRect(0, 200, 1440, 800);
     expect(wheel(view.stage, { deltaY: 40 }).defaultPrevented).toBe(false);
@@ -574,21 +573,12 @@ describe('the keyboard (J05, J06)', () => {
     expect(view.pan()).not.toEqual(before);
   });
 
-  it('takes a header of no height where none is declared', () => {
-    const view = stageOf();
-    view.stage.style.scrollMarginTop = '';
-    view.stage.getBoundingClientRect = () => new DOMRect(0, 0, 1440, 824);
-    window.scrollTo = vi.fn() as typeof window.scrollTo;
-    view.grips[1]!.focus();
-    expect(window.scrollTo).toHaveBeenCalledWith({ left: 0, top: 0, behavior: 'instant' });
-  });
-
-  it('brings the top of a half shown stage to the header first', () => {
+  it('brings the top of a half shown stage to the top of the window first', () => {
     const view = stageOf();
     window.scrollTo = vi.fn() as typeof window.scrollTo;
     view.stage.getBoundingClientRect = () => new DOMRect(0, 500, 1440, 824);
     view.grips[1]!.focus();
-    expect(window.scrollTo).toHaveBeenCalledWith({ left: 0, top: 424, behavior: 'instant' });
+    expect(window.scrollTo).toHaveBeenCalledWith({ left: 0, top: 500, behavior: 'instant' });
   });
 
   it('pans when the focus moves between two elements of one shadow root', () => {

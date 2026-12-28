@@ -429,13 +429,6 @@ export const Stage = (slots: StageSlot[], copy: StageCopy) => {
   };
 
   /**
-   * The height of the header over the stage, from the scroll margin that the stylesheet gives it.
-   *
-   * @returns The height.
-   */
-  const header = () => parseFloat(getComputedStyle(stage).scrollMarginTop) || 0;
-
-  /**
    * Tells whether the whole stage is inside the window at a scroll position of the document.
    *
    * @param moved - How far the document is scrolled from the position to ask about.
@@ -443,7 +436,7 @@ export const Stage = (slots: StageSlot[], copy: StageCopy) => {
    */
   const whole = (moved = 0) => {
     const box = stage.getBoundingClientRect();
-    return box.top + moved >= header() - 1 && box.bottom + moved <= window.innerHeight + 1;
+    return box.top + moved >= -1 && box.bottom + moved <= window.innerHeight + 1;
   };
 
   /** Keeps the lower panels in the part of the stage that the window shows, and never over the hero panel. */
@@ -683,7 +676,7 @@ export const Stage = (slots: StageSlot[], copy: StageCopy) => {
     if (whole(window.scrollY - lastScroll.y)) {
       window.scrollTo({ left: lastScroll.x, top: lastScroll.y, behavior: 'instant' });
     } else {
-      const at = window.scrollY + stage.getBoundingClientRect().top - header();
+      const at = window.scrollY + stage.getBoundingClientRect().top;
       window.scrollTo({ left: window.scrollX, top: at, behavior: 'instant' });
       lastScroll = { x: window.scrollX, y: at };
     }

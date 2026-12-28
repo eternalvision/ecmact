@@ -238,7 +238,7 @@ describe('stylesheet themes', () => {
     ) as Record<string, string>;
   };
 
-  const darkSelector = ":root, .code, .cast, .site-header[data-home='true'], .stage";
+  const darkSelector = ':root, .code, .cast, .dock, .stage';
   const lightSystemSelector = ":root:not([data-theme='dark'])";
   const lightSelector = ":root[data-theme='light']";
 
@@ -380,7 +380,8 @@ describe('stylesheet themes', () => {
       '--font',
       '--mono',
       '--radius',
-      '--header',
+      '--dock',
+      '--grow',
       '--i',
       '--open',
       '--unlit',
@@ -408,15 +409,9 @@ describe('stylesheet themes', () => {
     );
   });
 
-  it('gives the code card, the cast panel, the bar over it and the stage the dark set under both themes (A07)', () => {
+  it('gives the code card, the cast panel, the dock and the stage the dark set under both themes (A07)', () => {
     const rule = rules().find((candidate) => candidate.selector === darkSelector)!;
-    expect(rule.selector.split(', ')).toEqual([
-      ':root',
-      '.code',
-      '.cast',
-      ".site-header[data-home='true']",
-      '.stage',
-    ]);
+    expect(rule.selector.split(', ')).toEqual([':root', '.code', '.cast', '.dock', '.stage']);
     expect(rule.body).toContain('color-scheme: dark;');
     names.forEach((name) => expect(rule.body, name).toContain(`${name}:`));
     // No other rule declares a token, so nothing can reach the scopes from outside the three blocks.
@@ -868,25 +863,40 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     return new RegExp(`(?:^|\\})\\s*${escaped}\\s*\\{([^{}]*)\\}`).exec(sheetText)?.[1] ?? '';
   };
 
-  it('draws the bar as the rounded panel of W01 and W07', () => {
-    const bar = body('.bar');
-    expect(bar).toContain('border-radius: 18px');
-    expect(bar).toContain('background: var(--panel)');
-    expect(bar).toContain('border: 1px solid var(--line)');
+  it('draws the dock as one drop fixed at the bottom, above the page, with a back under its items', () => {
+    const dock = body('.dock');
+    expect(dock).toContain('position: fixed');
+    expect(dock).toContain('bottom: 12px');
+    expect(dock).toContain('border-radius: 32px');
+    expect(body('.dock-back')).toContain('z-index: -1');
+    expect(body('.dock-back')).toContain('pointer-events: none');
+    expect(body('.dock-back')).toContain('var(--cast-ink)');
   });
 
-  it('moves the links and both controls into the menu below 860 px (C02)', () => {
-    const block = /@media \(max-width: 860px\) \{([\s\S]*?)\n\}\n/.exec(sheetText)?.[1] ?? '';
-    expect(block).toMatch(/\.menu \{\s*display: inline-grid;/);
-    expect(block).toMatch(/\.nav \{[^}]*display: none;[^}]*position: absolute;/);
-    expect(block).toMatch(/\.nav\[data-open='true'\] \{\s*display: grid;/);
-    expect(body('.menu')).toContain('display: none');
+  it('gives every page room for the dock, at its end and for what takes the focus', () => {
+    expect(body(':root')).toContain('--dock: 96px');
+    expect(body('body')).toContain('padding-bottom: var(--dock)');
+    expect(body('html')).toContain('scroll-padding-bottom: var(--dock)');
   });
 
-  it('keeps every control at least 24 px by 24 px (A03)', () => {
-    const ib = body('.ib');
-    expect(Number(/min-width: (\d+)px/.exec(ib)?.[1])).toBeGreaterThanOrEqual(24);
-    expect(Number(/height: (\d+)px/.exec(ib)?.[1])).toBeGreaterThanOrEqual(24);
+  it('keeps every item of the dock at least 44 px by 44 px and changes only the size of what it shows (A03)', () => {
+    const item = body('.dock-nav > *');
+    expect(item).toContain('min-width: 44px');
+    expect(item).toContain('height: 44px');
+    expect(item).toContain('--grow: 0.82');
+    expect(body('.dock-nav > * > *')).toContain('transform: scale(var(--grow))');
+    expect(sheetText).toMatch(
+      /\.dock \.dock-nav:hover > \*,\s*\.dock \.dock-nav:has\(:focus-visible\) > \* \{\s*--grow: 1;/,
+    );
+    expect(sheetText).toMatch(
+      /@media \(prefers-reduced-motion: no-preference\) \{\s*\.dock-nav > \* > \* \{\s*transition: transform 0\.18s ease;/,
+    );
+  });
+
+  it('draws the current section of the dock large', () => {
+    expect(sheetText).toMatch(
+      /\.dock-nav > a\[aria-current='page'\],\s*\.dock-nav > a\[data-current='true'\] \{[^}]*--grow: 1\.22;/,
+    );
   });
 
   it('has pills, solid and ghost, and no square button of the old look (C03)', () => {
@@ -900,34 +910,6 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
   it('marks the focus on the controls with the focus token, not by removing the outline (A02)', () => {
     expect(body(':focus-visible')).toContain('outline: 2px solid var(--focus)');
     expect(sheetText).not.toMatch(/outline:\s*(none|0)/);
-  });
-
-  it('draws the mark of the current section and the icon of the menu button', () => {
-    expect(body(".nav > a[data-current='true']")).toBeDefined();
-    expect(sheetText).toMatch(
-      /\.nav > a\[aria-current='page'\],\s*\.nav > a\[data-current='true'\] \{[^}]*inset 0 -2px 0 var\(--bronze\)/,
-    );
-    expect(sheetText).toMatch(
-      /\.menu\[aria-expanded='false'\] \.icon-menu,\s*\.menu\[aria-expanded='true'\] \.icon-close \{\s*display: block;/,
-    );
-    expect(body('.menu svg')).toContain('display: none');
-  });
-
-  it('keeps the bar in an opaque band, so the page does not show around it', () => {
-    expect(body('.site-header')).toContain('background: var(--ink)');
-  });
-
-  it('draws the footer as the panel with a line above (W08)', () => {
-    const footer = body('.site-footer');
-    expect(footer).toContain('background: var(--panel)');
-    expect(footer).toContain('border-top: 1px solid var(--line)');
-  });
-
-  it('lays the bar over the top of the cast panel on the home page, and keeps its place in the document (C01)', () => {
-    const header = body(".site-header[data-home='true']");
-    expect(header).toContain('position: absolute');
-    expect(header).toContain('background: transparent');
-    expect(body(".site-header[data-home='true'] .bar")).toContain('background: color-mix(');
   });
 
   it('keeps the lights of the cast panel under the text, hidden to the pointer, and fades them out above the code card (A01, M08)', () => {
@@ -971,17 +953,15 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     expect(body('.pause')).toContain('bottom: calc(var(--fade) + 12px)');
     // `--ink` is the dark inside the scope of the panel, so the page colour is read at the root, where it is the theme's.
     expect(body(':root')).toContain('--page: var(--ink)');
-    expect(body(":root, .code, .cast, .site-header[data-home='true'], .stage")).not.toContain(
-      '--page',
-    );
+    expect(body(':root, .code, .cast, .dock, .stage')).not.toContain('--page');
     expect(body(":root[data-theme='light']")).not.toContain('--page');
   });
 
-  it('marks the focus on the cast panel and on the bar over it with the two tones of the ring (A02)', () => {
-    expect(sheetText).toContain('outline: 2px solid var(--cast-ring)');
+  it('marks the focus on the cast panel with the two tones of the ring, and in the dock with the ring (A02)', () => {
     expect(sheetText).toMatch(
-      /\.cast :focus-visible,\s*\.site-header\[data-home='true'\] :focus-visible \{[^}]*box-shadow: 0 0 0 5px var\(--cast-ink\)/,
+      /\.cast :focus-visible \{[^}]*box-shadow: 0 0 0 5px var\(--cast-ink\)/,
     );
+    expect(body('.dock :focus-visible')).toContain('outline: 2px solid var(--cast-ring)');
   });
 
   it('tilts the code card on a wide screen by the scroll (the tilt goes from 1 to 0, upright without it) and lays it flat below 860 px (H01, H09, D125)', () => {

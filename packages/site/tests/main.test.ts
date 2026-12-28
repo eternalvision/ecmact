@@ -15,6 +15,6 @@ describe('main', () => {
     window.history.replaceState(null, '', '/ecmact/');
     document.body.innerHTML = '<div id="app"></div>';
     await import('@site/main');
-    expect(document.querySelector('#app header.site-header')).not.toBeNull();
+    expect(document.querySelector('#app header.dock')).not.toBeNull();
   });
 });

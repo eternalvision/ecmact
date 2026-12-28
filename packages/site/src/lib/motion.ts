@@ -55,6 +55,9 @@ export const fanOpen = (value: number) => Math.min(1, Math.max(0, 1.4 * value - 
 export const tiltOf = (scrolled: number, height: number) =>
   Math.min(1, Math.max(0, 1 - scrolled / (0.4 * height)));
 
+/** The event of the window that says the pause choice was changed in this tab; another tab is told by `storage`. */
+export const motionEvent = 'ecmact-site-motion-change';
+
 /**
  * Reads the choice of the pause control. A storage that cannot be reached reads as "not paused".
  *
@@ -81,6 +84,7 @@ export const writePaused = (paused: boolean) => {
   } catch {
     // The choice lasts for this visit only.
   }
+  window.dispatchEvent(new Event(motionEvent));
 };
 
 /**

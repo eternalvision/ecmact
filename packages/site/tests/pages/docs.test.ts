@@ -404,12 +404,11 @@ describe('the back of a docs page (AC-01, D221)', () => {
     localStorage.clear();
   });
 
-  it('paints the footer above the back, and the callouts on the page colour, and prints no back', () => {
+  it('paints the callouts on the page colour, and prints no back', () => {
     const sheetText = readFileSync(
       resolve(import.meta.dirname, '../../src/styles/site.css'),
       'utf8',
     );
-    expect(sheetText).toMatch(/\.site-footer \{\s*position: relative;/);
     expect(sheetText).toMatch(/\.callout \{[^}]*var\(--patina\) 10%, var\(--page\)/);
     expect(sheetText).toMatch(/\.callout-warning \{[^}]*var\(--bronze\) 12%, var\(--page\)/);
     expect(sheetText).toMatch(/@media print \{\s*\.docs-back \{\s*display: none;/);

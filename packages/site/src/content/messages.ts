@@ -2,16 +2,14 @@ import { currentLocale, type Locale } from '@site/lib/i18n';
 
 /** Every piece of text of the interface that is not documentation: one set per language. */
 export interface Messages {
-  /** The links of the header. */
+  /** The links of the dock. */
   nav: {
     docs: string;
     widgets: string;
     starter: string;
-    menu: string;
-    close: string;
     label: string;
   };
-  /** The buttons of the header. */
+  /** The mark and the buttons of the dock. */
   chrome: {
     home: string;
     theme: string;
@@ -20,24 +18,6 @@ export interface Messages {
     themeDark: string;
     language: string;
     languageName: string;
-  };
-  /** The footer. */
-  footer: {
-    tagline: string;
-    selfMade: string;
-    source: string;
-    learn: string;
-    build: string;
-    project: string;
-    gettingStarted: string;
-    components: string;
-    signals: string;
-    routing: string;
-    state: string;
-    http: string;
-    widgets: string;
-    issues: string;
-    security: string;
   };
   /** The documentation pages. */
   docs: {
@@ -195,8 +175,6 @@ const en: Messages = {
     docs: 'Docs',
     widgets: 'Widgets',
     starter: 'Starter',
-    menu: 'Menu',
-    close: 'Close',
     label: 'Main',
   },
   chrome: {
@@ -207,23 +185,6 @@ const en: Messages = {
     themeDark: 'Dark',
     language: 'Switch the language',
     languageName: 'RU',
-  },
-  footer: {
-    tagline: 'Widgets for any website, in plain TypeScript. MIT licensed.',
-    selfMade: 'This site is written with ECMact itself. ',
-    source: 'Read its source.',
-    learn: 'Learn',
-    build: 'Build',
-    project: 'Project',
-    gettingStarted: 'Getting started',
-    components: 'Components',
-    signals: 'Signals',
-    routing: 'Routing',
-    state: 'State management',
-    http: 'HTTP client',
-    widgets: 'Widgets',
-    issues: 'Issues',
-    security: 'Security',
   },
   docs: {
     navLabel: 'Documentation',
@@ -643,8 +604,6 @@ const ru: Messages = {
     docs: 'Документация',
     widgets: 'Виджеты',
     starter: 'Стартер',
-    menu: 'Меню',
-    close: 'Закрыть',
     label: 'Основная',
   },
   chrome: {
@@ -655,23 +614,6 @@ const ru: Messages = {
     themeDark: 'Тёмная',
     language: 'Сменить язык',
     languageName: 'EN',
-  },
-  footer: {
-    tagline: 'Виджеты для любого сайта на чистом TypeScript. Лицензия MIT.',
-    selfMade: 'Этот сайт написан на самом ECMact. ',
-    source: 'Читать его исходники.',
-    learn: 'Изучать',
-    build: 'Строить',
-    project: 'Проект',
-    gettingStarted: 'Быстрый старт',
-    components: 'Компоненты',
-    signals: 'Сигналы',
-    routing: 'Роутинг',
-    state: 'Управление состоянием',
-    http: 'HTTP-клиент',
-    widgets: 'Виджеты',
-    issues: 'Issues',
-    security: 'Безопасность',
   },
   docs: {
     navLabel: 'Документация',

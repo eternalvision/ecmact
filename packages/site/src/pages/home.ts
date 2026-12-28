@@ -1,11 +1,10 @@
 import { effect, em, signal, tags, type Router, type Signal } from 'ecmact';
 import { text } from '@site/content/messages';
 import { create, entryName, source } from '@site/demos/estimate';
-import { followInternalLinks } from '@site/lib/links';
+import { external, followInternalLinks } from '@site/lib/links';
 import { readPaused, startCast, startMotion, writePaused } from '@site/lib/motion';
 import { CodeBlock } from '@site/ui/codeBlock';
 import { copyButton } from '@site/ui/copyButton';
-import { external } from '@site/ui/header';
 import { svg } from '@site/ui/logo';
 import { draw, fanElement, fanSize, fanWidgets, loadWhenNear } from '@site/ui/showcase';
 import { StarterLink } from '@site/ui/starterDialog';

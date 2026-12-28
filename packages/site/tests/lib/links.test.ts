@@ -1,6 +1,6 @@
 import { createRouter, type Router } from 'ecmact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { followInternalLinks, scrollToHash } from '@site/lib/links';
+import { external, followInternalLinks, outside, scrollToHash } from '@site/lib/links';
 
 let router: Router;
 let container: HTMLElement;
@@ -138,5 +138,23 @@ describe('followInternalLinks to a section', () => {
   it('calls the fallback when the address names no section', async () => {
     const fallback = withFallback('/docs/signals');
     await vi.waitFor(() => expect(fallback).toHaveBeenCalledOnce());
+  });
+});
+
+describe('outside', () => {
+  it('makes a link to another site that opens in a new tab', () => {
+    const anchor = outside('https://x.test', 'X', 'btn');
+    expect(anchor.getAttribute('href')).toBe('https://x.test');
+    expect(anchor.getAttribute('target')).toBe('_blank');
+    expect(anchor.getAttribute('rel')).toBe('noreferrer');
+    expect(anchor.className).toBe('btn');
+    expect(outside('https://x.test', 'X').className).toBe('');
+  });
+});
+
+describe('external', () => {
+  it('points at the repository and npm', () => {
+    expect(external.github).toBe('https://github.com/eternalvision/ecmact');
+    expect(external.npm).toBe('https://www.npmjs.com/package/ecmact');
   });
 });

@@ -6,7 +6,7 @@ import { messages } from '@site/content/messages';
 import { entryName, source } from '@site/demos/estimate';
 import { fanWidgets } from '@site/ui/showcase';
 import { home } from '@site/pages/home';
-import { external } from '@site/ui/header';
+import { external } from '@site/lib/links';
 import { disposeRouters, makeRouter, resetLocale, useLocale } from '@tests/helpers';
 
 const execCommand = document.execCommand;

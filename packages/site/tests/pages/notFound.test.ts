@@ -6,8 +6,7 @@ import { disposeRouters, makeRouter, resetLocale, useLocale } from '@tests/helpe
 import { WidgetFrame } from '@site/ui/widgetFrame';
 import { notFound } from '@site/pages/notFound';
 import { widgetsPage } from '@site/pages/widgets';
-import { Footer } from '@site/ui/footer';
-import { Header } from '@site/ui/header';
+import { Dock } from '@site/ui/dock';
 
 afterEach(() => {
   disposeRouters();
@@ -91,10 +90,10 @@ describe('the calm views (M06)', () => {
     expect(source).not.toMatch(/['"]scroll['"]|onscroll|scrollend/i);
   });
 
-  it('has no animation, and no transition over 200 ms, in any rule of the page, the bar or the footer', () => {
+  it('has no animation, and no transition over 200 ms, in any rule of the page or the dock', () => {
     const router = makeRouter('/nope');
     const page = notFound(router);
-    document.body.append(Header(router), page, Footer(router));
+    document.body.append(page, Dock(router));
     const classes = new Set(
       [...document.body.querySelectorAll('[class]')].flatMap((element) => [...element.classList]),
     );
@@ -115,7 +114,7 @@ describe('the calm views (M06)', () => {
 
   it('has no animation, and no transition over 200 ms, in any rule of the widget frame of a guide', () => {
     const router = makeRouter('/docs/signals');
-    document.body.append(Header(router), WidgetFrame('slot-picker')!, Footer(router));
+    document.body.append(WidgetFrame('slot-picker')!, Dock(router));
     const classes = new Set(
       [...document.body.querySelectorAll('[class]')].flatMap((element) => [...element.classList]),
     );

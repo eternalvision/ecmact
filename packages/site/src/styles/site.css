@@ -145,7 +145,8 @@
   --font: Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --radius: 6px;
-  --header: 76px;
+  /* The room the dock takes at the bottom of the window: every page ends above it. */
+  --dock: 96px;
   /* The colour of the page, read where `--ink` is the dark of the scopes (the shader of the cast panel dissolves its end into it, and the fallback veil ends in it). */
   --page: var(--ink);
   /* The two inks of the deck pages that are the same in both themes: the ground and the text of a tile, and the two inks a grip is drawn in. The ground of the stage follows the theme (D270). */
@@ -155,11 +156,11 @@
   --paper-line: #e2dfd6;
 }
 
-/* The dark set: the base, and the scope of the code card, the cast panel and the header bar over it and the stage of an example, in both themes (A07, X03). The cast tokens are the lights of the panel and its focus ring (7.1). */
+/* The dark set: the base, and the scope of the code card, the cast panel, the dock and the stage of an example, in both themes (A07, X03). The cast tokens are the lights of the panel and its focus ring (7.1). */
 :root,
 .code,
 .cast,
-.site-header[data-home='true'],
+.dock,
 .stage {
   color-scheme: dark;
   --ink: #0d0b09;
@@ -297,12 +298,14 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header) + 1rem);
+  scroll-padding-top: 1rem;
+  scroll-padding-bottom: var(--dock);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  padding-bottom: var(--dock);
   font-family: var(--font);
   line-height: 1.6;
   color: var(--text);
@@ -377,32 +380,162 @@ pre code {
   display: block;
 }
 
-.site-header {
-  position: sticky;
-  top: 0;
+/* The dock: a drop of dark liquid fixed at the bottom of every page, in both themes. The canvas and the gradient under it are its back; the items stand on it. */
+.dock {
+  position: fixed;
   z-index: 20;
-  height: var(--header);
-  padding-top: 10px;
-  background: var(--ink);
+  right: 0;
+  bottom: 12px;
+  left: 0;
+  width: fit-content;
+  max-width: calc(100% - 16px);
+  margin-inline: auto;
+  padding: 9px;
+  border: 1px solid color-mix(in srgb, var(--cast-glow) 34%, var(--cast-ink));
+  border-radius: 32px;
+  isolation: isolate;
+  color: var(--cast-text);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--cast-ring) 28%, transparent),
+    0 18px 40px -14px color-mix(in srgb, var(--cast-ink) 80%, transparent);
 }
 
-.bar {
-  position: relative;
-  height: 56px;
+/* The gradient of the back is what shows without WebGL: three still drops, dark enough for the text over them. */
+.dock-back {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  /* The radius of the dock inside its border: `inherit` would take it from the component between them. */
+  border-radius: 31px;
+  background:
+    radial-gradient(
+      45% 120% at 18% 100%,
+      color-mix(in srgb, var(--cast-mid) 55%, var(--cast-ink)),
+      transparent 72%
+    ),
+    radial-gradient(40% 130% at 60% 0%, var(--cast-deep), transparent 70%),
+    radial-gradient(
+      35% 110% at 90% 90%,
+      color-mix(in srgb, var(--cast-mid) 45%, var(--cast-ink)),
+      transparent 70%
+    ),
+    var(--cast-ink);
+  pointer-events: none;
+}
+
+.dock-gl {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.dock.has-gl .dock-gl {
+  display: block;
+}
+
+em-liquid-back {
+  display: contents;
+}
+
+.dock-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 22px;
-  padding: 10px 12px 10px 18px;
-  border-radius: 18px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  font-size: 15px;
+  justify-content: center;
+  gap: 2px;
+}
+
+/* Every item keeps one box of at least 44px; only what it shows changes size, so nothing moves under the pointer. */
+.dock-nav > * {
+  --grow: 0.82;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cast-text);
+  font: 500 16px/1 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dock-nav > .logo,
+.dock-nav > button,
+.dock-nav > a[target] {
+  padding: 0 6px;
+}
+
+.dock-nav > * > * {
+  transform: scale(var(--grow));
+}
+
+.dock-nav > a[aria-current='page'],
+.dock-nav > a[data-current='true'] {
+  --grow: 1.22;
+  position: relative;
+  font-weight: 650;
+}
+
+/* The bead under the current item. */
+.dock-nav > a[aria-current='page']::after,
+.dock-nav > a[data-current='true']::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--cast-vein);
+}
+
+/* The pointer or the keyboard on the dock brings every item to its full size. */
+.dock .dock-nav:hover > *,
+.dock .dock-nav:has(:focus-visible) > * {
+  --grow: 1;
+}
+
+.dock .dock-nav > :hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dock-nav > * > * {
+    transition: transform 0.18s ease;
+  }
+}
+
+.dock :focus-visible {
+  outline: 2px solid var(--cast-ring);
+  outline-offset: -2px;
+}
+
+@media (max-width: 480px) {
+  :root {
+    --dock: 144px;
+  }
+
+  .dock-nav > * {
+    padding: 0 9px;
+    font-size: 15px;
+  }
+}
+
+@media print {
+  .dock {
+    display: none;
+  }
 }
 
 .logo {
   display: inline-flex;
   align-items: center;
-  margin-right: auto;
   color: var(--wordmark);
 }
 
@@ -461,72 +594,10 @@ pre code {
   }
 }
 
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-}
-
-.nav > a {
-  padding: 4px 2px;
-  color: var(--muted);
-  text-decoration: none;
-}
-
-.nav > a:hover {
-  color: var(--text);
-}
-
-.nav > a[aria-current='page'],
-.nav > a[data-current='true'] {
-  color: var(--text);
-  box-shadow: inset 0 -2px 0 var(--bronze);
-}
-
-.ctl {
-  display: flex;
-  gap: 6px;
-  padding-left: 14px;
-  border-left: 1px solid var(--line);
-}
-
-/* The square control of the bar: the language, the theme and the menu. */
-.ib {
-  display: inline-grid;
-  place-items: center;
-  min-width: 36px;
-  height: 36px;
-  padding: 0 9px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--panel-2);
-  color: var(--text);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.ib:hover {
-  border-color: var(--bronze);
-}
-
+/* The controls of the dock: the language and the theme. */
 .ib svg {
-  width: 18px;
-  height: 18px;
-}
-
-.menu {
-  display: none;
-}
-
-.menu svg {
-  display: none;
-}
-
-.menu[aria-expanded='false'] .icon-menu,
-.menu[aria-expanded='true'] .icon-close {
-  display: block;
+  width: 20px;
+  height: 20px;
 }
 
 .code-copy,
@@ -608,24 +679,7 @@ pre code {
   text-decoration: none;
 }
 
-/* The home page (H01 to H13): the cast panel with the bar over its top edge, the word reveal, the fan and the closing call. The markup is the final state: every word lit, the fan open, the closing call in place. The motion of US3.2 (the scroll script sets `data-motion` and its states) only takes words away and closes the fan, so a page without it is whole. */
-.site-header[data-home='true'] {
-  position: absolute;
-  inset: 0 0 auto;
-  height: auto;
-  padding-top: 32px;
-  background: transparent;
-}
-
-.site-header[data-home='true'] .wrap {
-  width: min(64rem, 100% - 64px);
-}
-
-.site-header[data-home='true'] .bar {
-  background: color-mix(in srgb, var(--panel) 78%, transparent);
-  backdrop-filter: blur(10px);
-}
-
+/* The home page (H01 to H13): the cast panel the word reveal, the fan and the closing call. The markup is the final state: every word lit, the fan open, the closing call in place. The motion of US3.2 (the scroll script sets `data-motion` and its states) only takes words away and closes the fan, so a page without it is whole. */
 /* The panel has no background of its own: its back (`.cast-back`) holds the dark, the shader and the CSS lights, and the last `--fade` of the panel ends in the colour of the page, so that the glow ends in the next section without an edge, in both themes. With the shader (`has-gl`) the shader dissolves its own picture into the page colour across that strip (D127); the CSS lights have no such pass, so a veil that goes from clear to the colour of the page covers the strip for them. A veil, not a mask: a mask over the canvas made the engines draw it in a second pass and cost a long task now and then (record of US3.3). Nothing but the back stands in that strip: the padding keeps the code card and the pause control above it (A01). */
 .cast {
   /* In px only: the shader reads it as a number of pixels (D127). */
@@ -790,15 +844,14 @@ em-motion-control {
   }
 }
 
-.cast :focus-visible,
-.site-header[data-home='true'] :focus-visible {
+.cast :focus-visible {
   outline: 2px solid var(--cast-ring);
   outline-offset: 2px;
   box-shadow: 0 0 0 5px var(--cast-ink);
 }
 
 .cast-copy {
-  padding: 146px 20px 0;
+  padding: 96px 20px 0;
   text-align: center;
 }
 
@@ -1420,7 +1473,7 @@ em-motion-control {
 
 .skip-link:focus {
   position: fixed;
-  top: calc(var(--header) + 8px);
+  top: 8px;
   left: 16px;
   z-index: 30;
   padding: 11px 20px;
@@ -1434,8 +1487,8 @@ em-motion-control {
 .sidebar,
 .toc {
   position: sticky;
-  top: var(--header);
-  max-height: calc(100vh - var(--header));
+  top: 0;
+  max-height: calc(100vh - var(--dock));
   margin-inline: -6px;
   padding: 17px 6px;
   overflow-y: auto;
@@ -1756,52 +1809,6 @@ tr:last-child td {
   margin: 0;
 }
 
-.site-footer {
-  position: relative;
-  margin-top: 4rem;
-  padding: 48px 0 40px;
-  border-top: 1px solid var(--line);
-  background: var(--panel);
-  font-size: 14px;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 32px;
-}
-
-.footer-grid > div {
-  display: grid;
-  gap: 0;
-  align-content: start;
-}
-
-.footer-grid strong {
-  margin-bottom: 10px;
-}
-
-.footer-grid p {
-  margin: 0 0 8px;
-  color: var(--muted);
-}
-
-.footer-grid a {
-  padding: 3px 0;
-  color: var(--muted);
-  text-decoration: none;
-}
-
-.footer-grid p a {
-  color: var(--bronze);
-  text-decoration: underline;
-}
-
-.footer-grid a:hover {
-  color: var(--text);
-  text-decoration: underline;
-}
-
 /* G05: below 1100px the sections move to a disclosure under the title; below 860px the topics fold as well. */
 @media (max-width: 1099px) {
   .docs {
@@ -1842,14 +1849,8 @@ tr:last-child td {
 }
 
 @media (max-width: 860px) {
-  .site-header[data-home='true'] {
-    padding-top: 28px;
-  }
-  .site-header[data-home='true'] .wrap {
-    width: calc(100% - 52px);
-  }
   .cast-copy {
-    padding-top: 104px;
+    padding-top: 72px;
   }
   .float {
     width: auto;
@@ -1877,47 +1878,6 @@ tr:last-child td {
   }
   .closing {
     padding-block: 56px 64px;
-  }
-  .menu {
-    display: inline-grid;
-  }
-  .logo {
-    margin-right: 0;
-  }
-  .bar .menu {
-    margin-left: auto;
-  }
-  .nav {
-    display: none;
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 0;
-    right: 0;
-    gap: 0;
-    padding: 8px;
-    border-radius: 16px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-  }
-  .nav[data-open='true'] {
-    display: grid;
-  }
-  .nav > a {
-    padding: 12px 14px;
-    border-radius: 10px;
-    color: var(--text);
-    font-size: 16px;
-  }
-  .nav > a[aria-current='page'],
-  .nav > a[data-current='true'] {
-    background: color-mix(in srgb, var(--bronze) 16%, transparent);
-    box-shadow: inset 2px 0 0 var(--bronze);
-  }
-  .ctl {
-    margin-top: 6px;
-    padding: 10px 14px 4px;
-    border-left: 0;
-    border-top: 1px solid var(--line);
   }
 }
 
@@ -1955,12 +1915,6 @@ tr:last-child td {
 }
 
 @media (max-width: 820px) {
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-  .footer-grid > :first-child {
-    grid-column: 1 / -1;
-  }
   .nf {
     padding: 72px 0 90px;
   }
