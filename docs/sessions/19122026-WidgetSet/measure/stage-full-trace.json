@@ -1,0 +1,61 @@
+{
+  "script": "deck",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "c8227a83",
+  "at": "2026-12-28T20:07:47.743Z",
+  "status": "measured",
+  "story": "US6.1",
+  "args": {
+    "page": "full",
+    "only": "trace",
+    "engines": "chromium"
+  },
+  "gzip": {
+    "stageMath.ts": 2434,
+    "stage.ts with stageMath.ts and what it imports": 11337,
+    "deck.css": 2994
+  },
+  "engines": {
+    "chromium": {
+      "trace": {
+        "problems": ["entrance: a task of 126 ms", "column: a task of 71 ms"],
+        "entrance": {
+          "frames": 209,
+          "missedShare": 0,
+          "longestTask": 126,
+          "longTasks": 0,
+          "longestTaskWhileBuilt": 126
+        },
+        "pan": {
+          "frames": 643,
+          "missedShare": 0.012,
+          "longestTask": 0,
+          "longTasks": 0
+        },
+        "zoom": {
+          "frames": 263,
+          "missedShare": 0,
+          "longestTask": 0,
+          "longTasks": 0
+        },
+        "drag": {
+          "frames": 122,
+          "missedShare": 0,
+          "longestTask": 0,
+          "longTasks": 0
+        },
+        "column": {
+          "frames": 5214,
+          "missedShare": 0.002,
+          "longestTask": 71,
+          "longTasks": 1,
+          "scrolledTo": 63913
+        }
+      }
+    }
+  },
+  "problems": [
+    "chromium / trace: entrance: a task of 126 ms",
+    "chromium / trace: column: a task of 71 ms"
+  ]
+}

@@ -1,6 +1,6 @@
 import { args, base, eachEngine, installFixtures, serveBuilt, stamp, writeRecord } from './lib.mjs';
 import { builtSetTags, engineNames, setAttributes } from './lists.mjs';
-import { buildDeckSet, deckPage } from './deckPage.mjs';
+import { buildDeckPage, buildDeckSet, deckPage, fullPage } from './deckPage.mjs';
 
 /*
  * The press check on the session stage (plan, section 2) for the widgets of the new set: the real widgets stand on the
@@ -10,6 +10,9 @@ import { buildDeckSet, deckPage } from './deckPage.mjs';
  * card; the top right 44 by 44 pixels of the card, the grip corner, holds no text and no control.
  *
  *   node docs/sessions/19122026-WidgetSet/build/press.mjs [--engines chromium,firefox,webkit]
+ *
+ * `--page full` runs it on the session page of the builder (US6.1, `ui/deckPage.ts`), with the attributes of the
+ * gallery; its record goes to `measure/press-full.json`.
  *
  * Run from the repository root, on Node 22. The record goes to `measure/press-set.json`.
  */
@@ -40,9 +43,11 @@ const grounds = {
   'pomodoro-timer': '#F3C9B4',
 };
 
-const local = await serveBuilt(await buildDeckSet(builtSetTags, setAttributes, grounds), [
-  { path: '/stage.html', html: deckPage() },
-]);
+const full = options.page === 'full';
+const local = await serveBuilt(
+  full ? await buildDeckPage() : await buildDeckSet(builtSetTags, setAttributes, grounds),
+  [{ path: '/stage.html', html: full ? fullPage() : deckPage() }],
+);
 try {
   const engines = await eachEngine(async (name, browser) => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -90,13 +95,16 @@ try {
           })
           .map((e) => {
             const r = e.getBoundingClientRect();
-            return {
-              name: e.className || e.localName,
-              x: r.left + r.width / 2,
-              y: r.top + r.height / 2,
-              w: r.width,
-              h: r.height,
-            };
+            // a layer of the control may reach past its box: the glass buttons of `toast-stack` on a scaled notice.
+            const x = r.left + r.width / 2;
+            const y = r.top + r.height / 2;
+            const hit = [
+              [-21.5, 0],
+              [21.5, 0],
+              [0, -21.5],
+              [0, 21.5],
+            ].every(([dx, dy]) => root.elementFromPoint(x + dx, y + dy) === e);
+            return { name: e.className || e.localName, x, y, w: r.width, h: r.height, hit };
           });
         const overlap = (a, b) =>
           a.left < b.right - 0.5 &&
@@ -177,7 +185,8 @@ try {
       }
       // a press on every control holds no card
       for (const c of info.controls) {
-        if (c.w < 43.5 || c.h < 43.5) problems.push(`${tag}: ${c.name} is ${c.w} by ${c.h}`);
+        if ((c.w < 43.5 || c.h < 43.5) && !c.hit)
+          problems.push(`${tag}: ${c.name} is ${c.w} by ${c.h}`);
         await page.mouse.move(c.x, c.y);
         await page.mouse.down();
         if (await held()) problems.push(`${tag}: a press on ${c.name} holds the card`);
@@ -187,17 +196,23 @@ try {
       // the lower left corner of the card; the lower right or the upper left (both are padding, nothing is drawn
       // there) when the first is covered by the toolbar or another card, or lies within 12 pixels of the lower edge of
       // the window, where the press of a mouse is not reliable.
-      // the stage pans in its own time after the last control took the focus: the press waits until it rests.
-      await page.waitForTimeout(500);
+      // the stage pans in its own time after the last control took the focus: the press waits until it rests. A link of
+      // a widget (the badge) may have scrolled the document: the page goes back and the card is brought in again.
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+      await slot.locator('.deck-grip').focus();
+      await page.waitForTimeout(700);
+      await page.evaluate(() => document.activeElement.blur());
       const bare = await page.evaluate((tag) => {
         const slot = document.querySelector(tag).closest('.deck-slot');
         // the box is read again: a control that focuses a field has the stage pan the card into view.
         const r = slot.getBoundingClientRect();
         const box = { x: r.x, y: r.y, w: r.width, h: r.height };
+        // a tile has a round corner of 28 pixels: its corner points stand further in.
+        const d = slot.querySelector('.deck-tile') ? 16 : 6;
         const corners = [
-          { x: box.x + 6, y: box.y + box.h - 6 },
-          { x: box.x + box.w - 6, y: box.y + box.h - 6 },
-          { x: box.x + 6, y: box.y + 6 },
+          { x: box.x + d, y: box.y + box.h - d },
+          { x: box.x + box.w - d, y: box.y + box.h - d },
+          { x: box.x + d, y: box.y + d },
         ];
         // a corner that a state of the widget gave to a control is not bare: the address line of `qr-share` after a
         // refused copy stands in the lower left (US3.2).
@@ -271,10 +286,10 @@ try {
   console.log(`press check of the set: ${problems.length} problems`);
   problems.forEach((p) => console.log(`  ${p}`));
   console.log(
-    await writeRecord('press-set', {
+    await writeRecord(full ? 'press-full' : 'press-set', {
       ...(await stamp('press')),
       status: 'measured',
-      story: 'US2.1, US2.2',
+      story: full ? 'US6.1' : 'US2.1, US2.2',
       engines,
       problems,
     }),

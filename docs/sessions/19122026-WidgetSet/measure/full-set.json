@@ -1,0 +1,554 @@
+{
+  "script": "full",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "c8227a83",
+  "at": "2026-12-28T20:12:54.705Z",
+  "status": "measured",
+  "story": "US6.1",
+  "engines": {
+    "chromium": {
+      "layout": {
+        "slots": 28,
+        "touching": [],
+        "tiles": [
+          {
+            "tag": "ask-dock",
+            "tile": {
+              "w": 260,
+              "h": 360
+            },
+            "host": {
+              "w": 260,
+              "h": 316
+            },
+            "outside": [],
+            "covered": [],
+            "scroll": {
+              "w": 0,
+              "h": 0
+            },
+            "spills": 0,
+            "label": true
+          },
+          {
+            "tag": "toast-stack",
+            "tile": {
+              "w": 260,
+              "h": 360
+            },
+            "host": {
+              "w": 260,
+              "h": 256
+            },
+            "outside": [],
+            "covered": [],
+            "scroll": {
+              "w": 0,
+              "h": 0
+            },
+            "spills": 0,
+            "label": true
+          },
+          {
+            "tag": "reader-controls",
+            "tile": {
+              "w": 260,
+              "h": 360
+            },
+            "host": {
+              "w": 260,
+              "h": 166
+            },
+            "outside": [],
+            "covered": [],
+            "scroll": {
+              "w": 0,
+              "h": 0
+            },
+            "spills": 0,
+            "label": true
+          },
+          {
+            "tag": "scroll-badge",
+            "tile": {
+              "w": 260,
+              "h": 360
+            },
+            "host": {
+              "w": 260,
+              "h": 172
+            },
+            "outside": [],
+            "covered": [],
+            "scroll": {
+              "w": 0,
+              "h": 0
+            },
+            "spills": 0,
+            "label": true
+          },
+          {
+            "tag": "big-stat",
+            "tile": {
+              "w": 260,
+              "h": 360
+            },
+            "host": {
+              "w": 260,
+              "h": 275
+            },
+            "outside": [],
+            "covered": [],
+            "scroll": {
+              "w": 0,
+              "h": 0
+            },
+            "spills": 0,
+            "label": true
+          },
+          {
+            "tag": "photo-stack",
+            "tile": {
+              "w": 260,
+              "h": 360
+            },
+            "host": {
+              "w": 260,
+              "h": 302
+            },
+            "outside": [],
+            "covered": [],
+            "scroll": {
+              "w": 0,
+              "h": 0
+            },
+            "spills": 0,
+            "label": true
+          }
+        ],
+        "orbs": [],
+        "grain": [
+          {
+            "own": "none",
+            "before": "url(\"data:image/svg+xml,%3Csvg xmlns='ht",
+            "after": "none",
+            "inside": false
+          },
+          {
+            "own": "none",
+            "before": "url(\"data:image/svg+xml,%3Csvg xmlns='ht",
+            "after": "none",
+            "inside": false
+          },
+          {
+            "own": "none",
+            "before": "url(\"data:image/svg+xml,%3Csvg xmlns='ht",
+            "after": "none",
+            "inside": false
+          }
+        ],
+        "article": true,
+        "notify": true
+      },
+      "bobChecked": 28,
+      "drag": {
+        "before-after": "75",
+        "audio-clip": "24"
+      },
+      "grip": {
+        "uptime-bar": 5.61,
+        "team-clock": 5.16,
+        "repo-pulse": 4.06,
+        "read-meter": 3.91,
+        "local-price": 3.69,
+        "price-toggle": 3.9,
+        "slot-picker": 5.38,
+        "waitlist-card": 3.8,
+        "otp-input": 5.56,
+        "poll-card": 3.91,
+        "consent-card": 3.34,
+        "cart-chip": 5.41,
+        "launch-countdown": 5.54,
+        "before-after": 4.06,
+        "audio-clip": 4.97,
+        "testimonial-card": 3.83,
+        "qr-share": 3.8,
+        "copy-command": 5.62,
+        "whats-new": 5.08,
+        "contrast-check": 4.06,
+        "pomodoro-timer": 3.91,
+        "recipe-scale": 3.7,
+        "ask-dock": 5.36,
+        "toast-stack": 5.36,
+        "reader-controls": 5.39,
+        "scroll-badge": 5.25,
+        "big-stat": 5.27,
+        "photo-stack": 5.27
+      },
+      "problems": []
+    },
+    "firefox": {
+      "layout": {
+        "slots": 28,
+        "touching": [],
+        "tiles": [
+          {
+            "tag": "ask-dock",
+            "tile": {
+              "w": 260,
+              "h": 360
+            },
+            "host": {
+              "w": 260,
+              "h": 316
+            },
+            "outside": [],
+            "covered": [],
+            "scroll": {
+              "w": 0,
+              "h": 0
+            },
+            "spills": 0,
+            "label": true
+          },
+          {
+            "tag": "toast-stack",
+            "tile": {
+              "w": 260,
+              "h": 360
+            },
+            "host": {
+              "w": 260,
+              "h": 256
+            },
+            "outside": [],
+            "covered": [],
+            "scroll": {
+              "w": 0,
+              "h": 0
+            },
+            "spills": 0,
+            "label": true
+          },
+          {
+            "tag": "reader-controls",
+            "tile": {
+              "w": 260,
+              "h": 360
+            },
+            "host": {
+              "w": 260,
+              "h": 166
+            },
+            "outside": [],
+            "covered": [],
+            "scroll": {
+              "w": 0,
+              "h": 0
+            },
+            "spills": 0,
+            "label": true
+          },
+          {
+            "tag": "scroll-badge",
+            "tile": {
+              "w": 260,
+              "h": 360
+            },
+            "host": {
+              "w": 260,
+              "h": 172
+            },
+            "outside": [],
+            "covered": [],
+            "scroll": {
+              "w": 0,
+              "h": 0
+            },
+            "spills": 0,
+            "label": true
+          },
+          {
+            "tag": "big-stat",
+            "tile": {
+              "w": 260,
+              "h": 360
+            },
+            "host": {
+              "w": 260,
+              "h": 274
+            },
+            "outside": [],
+            "covered": [],
+            "scroll": {
+              "w": 0,
+              "h": 0
+            },
+            "spills": 0,
+            "label": true
+          },
+          {
+            "tag": "photo-stack",
+            "tile": {
+              "w": 260,
+              "h": 360
+            },
+            "host": {
+              "w": 260,
+              "h": 302
+            },
+            "outside": [],
+            "covered": [],
+            "scroll": {
+              "w": 0,
+              "h": 0
+            },
+            "spills": 0,
+            "label": true
+          }
+        ],
+        "orbs": [],
+        "grain": [
+          {
+            "own": "none",
+            "before": "url(\"data:image/svg+xml,%3Csvg xmlns='ht",
+            "after": "none",
+            "inside": false
+          },
+          {
+            "own": "none",
+            "before": "url(\"data:image/svg+xml,%3Csvg xmlns='ht",
+            "after": "none",
+            "inside": false
+          },
+          {
+            "own": "none",
+            "before": "url(\"data:image/svg+xml,%3Csvg xmlns='ht",
+            "after": "none",
+            "inside": false
+          }
+        ],
+        "article": true,
+        "notify": true
+      },
+      "bobChecked": 28,
+      "drag": {
+        "before-after": "75",
+        "audio-clip": "24"
+      },
+      "grip": {
+        "uptime-bar": 5.61,
+        "team-clock": 5.16,
+        "repo-pulse": 4.06,
+        "read-meter": 3.91,
+        "local-price": 3.69,
+        "price-toggle": 3.9,
+        "slot-picker": 5.38,
+        "waitlist-card": 3.8,
+        "otp-input": 5.53,
+        "poll-card": 3.91,
+        "consent-card": 3.34,
+        "cart-chip": 5.41,
+        "launch-countdown": 5.54,
+        "before-after": 4.06,
+        "audio-clip": 4.97,
+        "testimonial-card": 3.83,
+        "qr-share": 3.8,
+        "copy-command": 5.61,
+        "whats-new": 5.07,
+        "contrast-check": 4.06,
+        "pomodoro-timer": 3.91,
+        "recipe-scale": 3.7,
+        "ask-dock": 5.36,
+        "toast-stack": 5.36,
+        "reader-controls": 5.39,
+        "scroll-badge": 5.27,
+        "big-stat": 5.25,
+        "photo-stack": 5.27
+      },
+      "problems": []
+    },
+    "webkit": {
+      "layout": {
+        "slots": 28,
+        "touching": [],
+        "tiles": [
+          {
+            "tag": "ask-dock",
+            "tile": {
+              "w": 260,
+              "h": 360
+            },
+            "host": {
+              "w": 260,
+              "h": 316
+            },
+            "outside": [],
+            "covered": [],
+            "scroll": {
+              "w": 0,
+              "h": 0
+            },
+            "spills": 0,
+            "label": true
+          },
+          {
+            "tag": "toast-stack",
+            "tile": {
+              "w": 260,
+              "h": 360
+            },
+            "host": {
+              "w": 260,
+              "h": 256
+            },
+            "outside": [],
+            "covered": [],
+            "scroll": {
+              "w": 0,
+              "h": 0
+            },
+            "spills": 0,
+            "label": true
+          },
+          {
+            "tag": "reader-controls",
+            "tile": {
+              "w": 260,
+              "h": 360
+            },
+            "host": {
+              "w": 260,
+              "h": 166
+            },
+            "outside": [],
+            "covered": [],
+            "scroll": {
+              "w": 0,
+              "h": 0
+            },
+            "spills": 0,
+            "label": true
+          },
+          {
+            "tag": "scroll-badge",
+            "tile": {
+              "w": 260,
+              "h": 360
+            },
+            "host": {
+              "w": 260,
+              "h": 172
+            },
+            "outside": [],
+            "covered": [],
+            "scroll": {
+              "w": 0,
+              "h": 0
+            },
+            "spills": 0,
+            "label": true
+          },
+          {
+            "tag": "big-stat",
+            "tile": {
+              "w": 260,
+              "h": 360
+            },
+            "host": {
+              "w": 260,
+              "h": 274
+            },
+            "outside": [],
+            "covered": [],
+            "scroll": {
+              "w": 0,
+              "h": 0
+            },
+            "spills": 0,
+            "label": true
+          },
+          {
+            "tag": "photo-stack",
+            "tile": {
+              "w": 260,
+              "h": 360
+            },
+            "host": {
+              "w": 260,
+              "h": 302
+            },
+            "outside": [],
+            "covered": [],
+            "scroll": {
+              "w": 0,
+              "h": 0
+            },
+            "spills": 0,
+            "label": true
+          }
+        ],
+        "orbs": [],
+        "grain": [
+          {
+            "own": "none",
+            "before": "url(\"data:image/svg+xml,%3Csvg xmlns='ht",
+            "after": "none",
+            "inside": false
+          },
+          {
+            "own": "none",
+            "before": "url(\"data:image/svg+xml,%3Csvg xmlns='ht",
+            "after": "none",
+            "inside": false
+          },
+          {
+            "own": "none",
+            "before": "url(\"data:image/svg+xml,%3Csvg xmlns='ht",
+            "after": "none",
+            "inside": false
+          }
+        ],
+        "article": true,
+        "notify": true
+      },
+      "bobChecked": 28,
+      "drag": {
+        "before-after": "75",
+        "audio-clip": "24"
+      },
+      "grip": {
+        "uptime-bar": 5.61,
+        "team-clock": 5.16,
+        "repo-pulse": 4.06,
+        "read-meter": 3.91,
+        "local-price": 3.69,
+        "price-toggle": 3.9,
+        "slot-picker": 5.38,
+        "waitlist-card": 3.8,
+        "otp-input": 5.53,
+        "poll-card": 3.91,
+        "consent-card": 3.34,
+        "cart-chip": 5.41,
+        "launch-countdown": 5.54,
+        "before-after": 4.06,
+        "audio-clip": 4.97,
+        "testimonial-card": 3.83,
+        "qr-share": 3.8,
+        "copy-command": 5.61,
+        "whats-new": 5.08,
+        "contrast-check": 4.06,
+        "pomodoro-timer": 3.91,
+        "recipe-scale": 3.7,
+        "ask-dock": 5.38,
+        "toast-stack": 5.38,
+        "reader-controls": 5.39,
+        "scroll-badge": 5.25,
+        "big-stat": 5.25,
+        "photo-stack": 5.25
+      },
+      "problems": []
+    }
+  },
+  "problems": []
+}

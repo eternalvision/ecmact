@@ -137,3 +137,54 @@ export const deckPage = () => `<!doctype html>
 <body><header class="bar">header of the site, 76 px</header><div id="mount"></div>
 <section id="list"><h2>The list</h2><a href="#x">a link after the stage</a></section>
 <script src="${base}/embed/deck.js"></script></body></html>`;
+
+/**
+ * Builds the script of the session page of the builder (US6.1, AC-09): `DeckPage` of `ui/deckPage.ts` with the rows,
+ * the texts and the twenty-eight widgets of the new set, as the gallery will call it. `?lang=ru` gives the Russian
+ * page. The gallery clip is given to `audio-clip` here, which the gallery gets in US6.2.
+ *
+ * @returns {Promise<{dir: string, file: string, css: string}>} The build.
+ */
+export const buildDeckPage = async () => {
+  const { names, setTags } = await import('./lists.mjs');
+  const imports = setTags.map(
+    (tag) => `import { ${names(tag).define} } from '/src/widgets/${names(tag).file}.ts';`,
+  );
+  return buildEntry(
+    `
+import '/src/styles/site.css';
+import '/src/styles/deck.css';
+import { messages } from '/src/content/messages.ts';
+import { retiredTags, widgetSet } from '/src/content/widgetSet.ts';
+import { galleryClip } from '/src/lib/paths.ts';
+import { DeckPage } from '/src/ui/deckPage.ts';
+import { longestAddress } from '/src/widgets/qrShare.ts';
+${imports.join('\n')}
+${setTags.map((tag) => `${names(tag).define}();`).join('\n')}
+
+const lang = new URLSearchParams(location.search).get('lang') === 'ru' ? 'ru' : 'en';
+document.documentElement.lang = lang;
+const page = DeckPage({
+  // the clip of the gallery instance is given to the row here.
+  rows: widgetSet.map((row) =>
+    row.tag === 'audio-clip' ? { ...row, gallery: { ...row.gallery, src: galleryClip() } } : row,
+  ),
+  retired: retiredTags,
+  copy: messages[lang].deck,
+  visit: { now: Date.now(), address: location.origin + location.pathname },
+  longestAddress,
+});
+document.getElementById('mount').append(page);
+`,
+    'deck',
+  );
+};
+
+/** The HTML of the session page of the builder, under a bar of the height of the header of the site. */
+export const fullPage = () => `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>gallery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="${base}/embed/deck.css">
+<style>body{margin:0}.bar{height:76px;background:#17120c;color:#c6ad88;display:flex;align-items:center;padding:0 24px}</style>
+</head><body><header class="bar">header of the site, 76 px</header><div id="mount"></div>
+<script src="${base}/embed/deck.js"></script></body></html>`;

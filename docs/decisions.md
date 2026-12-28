@@ -1336,4 +1336,28 @@ Taken by the session; the owner may reverse each.
 - **The tab list sits 6 px lower inside the same box**: the list scrolls, so it clipped the ring of focus, which the board's CSS does too.
 - The owner accepted the look on the first captures (28 December 2026).
 - **N03 was over its limit in the runs of this story** on a busy machine, with the agent and `src` unchanged. The owner: merge, and measure again in US2.7, US2.9 or US3.2 (28 December 2026).
-  ||||||| parent of ae1ccc9a (docs: record us5.2 and hand over to us6.1)
+
+## D261 (2026-12-28) US6.1: the grip of `launch-countdown` stands on a plate (#266)
+
+The owner chose it from two captures. On the orange of the card the dots of the grip had a contrast of 1.2:1 (G02 asks 3:1). `deck.css` draws a plate of 28 by 28 under the grip of this card only: 5.5:1. The card stays as the board draws it (D235), only the stage differs. Not chosen: a change of the card.
+
+## D262 (2026-12-28) US6.1: the gallery shows two notices of `toast-stack` (#266)
+
+The owner chose `max="2"` in the gallery attributes: with three notices the widget is 269 px in a slot of 256 and covers the button "Notify me". A new notice now takes the place of the oldest; the button stays at the bottom, as on the board.
+
+## D263 (2026-12-28) US6.1: a deck page is built in steps; Q21 (c) (#266)
+
+The trace of AC-12 found one task of about 600 ms at the load of the stage with the processor slowed four times (limit 50 ms; US1.4 had 76 ms with plain boxes, D200). The owner chose "По частям".
+
+- The stage stands with a box per slot; each widget takes its box in a task of its own once its element is defined; the list, the note, the embed block, the head of the reference and each entry follow, one a task, after the widgets or after 1.5 s without the script.
+- What is left, accepted by the owner: the task that makes the stage and its first layout. Recorded runs after the change: 129, 122 and 126 ms at the entrance (plain boxes on the same machine: 110 and 79 ms), and one task of 71 ms in one of the three scrolls of the column. On a busier machine earlier runs gave 116 to 184 ms, and 50 to 128 ms once in a pan. The record holds them.
+- For US6.2: the part under the stage is not in the page when the route returns it, so a hash of the address is followed only after that part is built.
+
+## D264 (2026-12-28) US6.1: what differs from the plan (#266)
+
+- `ui/stage.ts` (not in the list of files) takes an optional `columnLine`: US1.4 gave the column no second line of its own.
+- The rows of `content/widgetSet.ts` are reordered to section 7.1 of the specification.
+- `scripts/build-worker.mjs` (not in the list) gives `VITE_EMBED_URL` to the build of the site: the address of the script of the widgets comes from the build (PL34).
+- One line in `tests/content/widgets.test.ts` (not in the list): the new member of a row.
+- The two drags of AC-09 are run by `build/full.mjs`, not by `controls.mjs`.
+- The `src` of `audio-clip` is set by the session page only (D236 leaves it to US6.2).
