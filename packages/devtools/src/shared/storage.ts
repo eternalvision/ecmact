@@ -2,7 +2,7 @@
 export type Area = 'local' | 'session';
 
 /** The keys the overlay keeps, under its prefix (7.5 of the specification). */
-export type Key = 'corner' | 'theme' | 'hidden' | 'reload';
+export type Key = 'corner' | 'theme' | 'hidden' | 'reload' | 'panel';
 
 /** What keeps the values of the overlay. It never throws: a refused storage leaves the value in memory. */
 export interface Kept {

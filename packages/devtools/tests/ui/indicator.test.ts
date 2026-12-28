@@ -24,6 +24,7 @@ const setUp = (shortcut?: string) => {
   const errors = signal(0);
   const updates = signal<UpdateState>({ updating: false });
   const corner = signal<'bottom-left' | 'top-right'>('bottom-left');
+  const expanded = signal(false);
   const click = vi.fn();
   const menu = vi.fn();
   const drop = vi.fn();
@@ -33,12 +34,13 @@ const setUp = (shortcut?: string) => {
     updates: () => updates.value,
     corner: () => corner.value,
     shortcut,
+    expanded: () => expanded.value,
     click,
     menu,
     drop,
   });
   document.body.replaceChildren(button);
-  return { button, errors, updates, corner, click, menu, drop };
+  return { button, errors, updates, corner, expanded, click, menu, drop };
 };
 
 describe('the indicator', () => {
@@ -52,6 +54,12 @@ describe('the indicator', () => {
     expect(button.getAttribute('data-corner')).toBe('bottom-left');
     expect(button.getAttribute('data-state')).toBe('rest');
     expect(button.querySelector('.badge, .hmr')).toBeNull();
+  });
+
+  it('says whether the panel is open', () => {
+    const { button, expanded } = setUp();
+    expanded.value = true;
+    expect(button.getAttribute('aria-expanded')).toBe('true');
   });
 
   it('says no shortcut when there is none', () => {

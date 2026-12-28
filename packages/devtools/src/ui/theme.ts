@@ -3,6 +3,9 @@ import type { Kept } from '@dev/shared/storage';
 /** The two palettes of the boards. */
 export type Theme = 'dark' | 'light';
 
+/** What the theme switch of the panel offers: a palette, or what the system prefers (P05). */
+export type ThemeChoice = Theme | 'auto';
+
 /**
  * The palette that shows: the kept choice, or what the system prefers.
  *
@@ -49,6 +52,8 @@ export const tokens = `
     --panel: #18140f;
     --panel-2: #211b15;
     --line: #2e261d;
+    --line-2: #3a3128;
+    --on: #1a120a;
     --text: #efe6d8;
     --muted: #a89c8c;
     --hot: #c6ad88;
@@ -60,6 +65,8 @@ export const tokens = `
     --panel: #ffffff;
     --panel-2: #ebe7e1;
     --line: #d9d2c7;
+    --line-2: #d9d2c7;
+    --on: #fff8ef;
     --text: #1c1712;
     --muted: #62584c;
     --hot: #745f44;

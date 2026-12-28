@@ -9,7 +9,9 @@ beforeEach(() => {
   document.head.innerHTML = '';
   delete (window as { __ECMACT_DEVTOOLS__?: unknown }).__ECMACT_DEVTOOLS__;
 });
+const running: (() => void)[] = [];
 afterEach(() => {
+  for (const stop of running.splice(0)) stop();
   for (const host of document.querySelectorAll('ecmact-devtools-overlay')) host.remove();
 });
 
@@ -56,6 +58,7 @@ const address = 'http://localhost:5173/__ecmact-devtools/ui.js';
 
 const start = async (load = client().load) => {
   const stop = startOverlay(window, address, load);
+  running.push(stop);
   await Promise.resolve();
   const host = document.querySelector('ecmact-devtools-overlay');
   const root = host?.shadowRoot as ShadowRoot;
@@ -133,11 +136,10 @@ describe('the host of the overlay', () => {
     expect(button()?.getAttribute('aria-label')).toBe('ECMact dev tools, updated 1 module');
   });
 
-  it('does nothing on a click yet, and reloads for the page it is on only', async () => {
+  it('reloads for the page it is on only', async () => {
     tag();
     const hot = client();
     const { button } = await start(hot.load);
-    button()?.click();
     await vi.waitFor(() => {
       hot.tell('vite:beforeFullReload', { path: '/other.html' });
       expect(button()?.getAttribute('data-state')).toBe('rest');
@@ -243,5 +245,214 @@ describe('the host of the overlay', () => {
     document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, composed: true }));
     expect(menu()).not.toBeNull();
     tell({ type: 'errors', entries: [] });
+  });
+});
+
+describe('the panel of the overlay', () => {
+  beforeEach(() => {
+    document.body.innerHTML = '';
+  });
+
+  /** Starts an overlay with the shortcut of the option and finds the parts of its panel. */
+  const withPanel = async (attributes: Record<string, string> = {}) => {
+    tag({ 'data-shortcut': 'Alt+Shift+E', ...attributes });
+    const tell = agent();
+    const overlay = await start();
+    const panel = () => overlay.root.querySelector('ecmact-devtools-panel')?.shadowRoot ?? null;
+    const find = <T extends Element = HTMLElement>(selector: string) =>
+      panel()?.querySelector<T>(selector) ?? null;
+    const selected = () => find<HTMLElement>('[role="tab"][aria-selected="true"]');
+    const shown = () => vi.waitFor(() => expect(panel()).not.toBeNull());
+    return { ...overlay, tell, panel, find, selected, shown };
+  };
+
+  const shortcut = (init: KeyboardEventInit = {}) => {
+    const event = new KeyboardEvent('keydown', {
+      key: 'E',
+      code: 'KeyE',
+      altKey: true,
+      shiftKey: true,
+      bubbles: true,
+      composed: true,
+      cancelable: true,
+      ...init,
+    });
+    (document.activeElement ?? document.body).dispatchEvent(event);
+    return event;
+  };
+
+  const field = () => {
+    const input = document.body.appendChild(document.createElement('input'));
+    input.focus();
+    return input;
+  };
+
+  const state = () => JSON.parse(sessionStorage.getItem('ecmact:devtools:panel') ?? 'null');
+
+  it('is not on the page until the shortcut, which gives its selected tab focus', async () => {
+    const { panel, selected, shown, button, root, host } = await withPanel();
+    expect(panel()).toBeNull();
+    const input = field();
+    expect(shortcut().defaultPrevented).toBe(true);
+    await shown();
+    await vi.waitFor(() => expect(selected()?.textContent).toBe('Components'));
+    await vi.waitFor(() => expect(document.activeElement).toBe(host));
+    expect(button()?.getAttribute('aria-expanded')).toBe('true');
+    expect(state()).toEqual({ open: true, tab: 'components' });
+
+    selected()?.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, composed: true }),
+    );
+    expect(root.querySelector('ecmact-devtools-panel')).toBeNull();
+    expect(document.activeElement).toBe(input);
+    expect(button()?.getAttribute('aria-expanded')).toBe('false');
+    expect(state()).toEqual({ open: false, tab: 'components' });
+  });
+
+  it('opens and closes by the shortcut, once while it is held, and not with Ctrl', async () => {
+    const { panel, shown } = await withPanel();
+    expect(shortcut({ ctrlKey: true }).defaultPrevented).toBe(false);
+    shortcut();
+    await shown();
+    expect(shortcut({ repeat: true }).defaultPrevented).toBe(true);
+    expect(panel()).not.toBeNull();
+    shortcut();
+    expect(panel()).toBeNull();
+    // the module is there now: it opens at once
+    shortcut();
+    expect(panel()).not.toBeNull();
+  });
+
+  it('has no shortcut when the option turned it off', async () => {
+    tag();
+    const { button } = await start();
+    expect(shortcut().defaultPrevented).toBe(false);
+    expect(button()?.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('opens and closes on a click and by its close button, and gives the button focus back', async () => {
+    const { button, root, find, selected, shown, panel } = await withPanel();
+    button()?.focus();
+    button()?.click();
+    await shown();
+    await vi.waitFor(() => expect(root.activeElement?.localName).toBe('ecmact-devtools-panel'));
+    find<HTMLButtonElement>('button[aria-label="Close dev tools (Esc)"]')?.click();
+    expect(panel()).toBeNull();
+    expect(root.activeElement).toBe(button());
+
+    button()?.click();
+    await shown();
+    await vi.waitFor(() => expect(selected()).not.toBeNull());
+    button()?.click();
+    expect(panel()).toBeNull();
+  });
+
+  it('closes on Esc from the indicator and leaves other keys alone', async () => {
+    const { button, shown, panel } = await withPanel();
+    button()?.click();
+    await shown();
+    const key = (name: string) =>
+      button()?.dispatchEvent(
+        new KeyboardEvent('keydown', {
+          key: name,
+          bubbles: true,
+          composed: true,
+          cancelable: true,
+        }),
+      );
+    expect(key('a')).toBe(true);
+    expect(panel()).not.toBeNull();
+    expect(key('Escape')).toBe(false);
+    expect(panel()).toBeNull();
+    expect(key('Escape')).toBe(true);
+  });
+
+  it('leaves focus on the page when the person took it there', async () => {
+    const { shown } = await withPanel();
+    field();
+    shortcut();
+    await shown();
+    const other = field();
+    shortcut();
+    expect(document.activeElement).toBe(other);
+  });
+
+  it('gives the button focus when what had it is gone', async () => {
+    const { shown, button, root } = await withPanel();
+    const input = field();
+    shortcut();
+    await shown();
+    input.remove();
+    shortcut();
+    expect(root.activeElement).toBe(button());
+  });
+
+  it('opens by the shortcut while the indicator is hidden (I07)', async () => {
+    localStorage.setItem('ecmact:devtools:hidden', 'first');
+    const { button, shown, panel } = await withPanel();
+    expect(button()).toBeNull();
+    shortcut();
+    await shown();
+    expect(panel()).not.toBeNull();
+  });
+
+  it('comes back after a reload as it was, without taking focus (P06)', async () => {
+    sessionStorage.setItem('ecmact:devtools:panel', '{"open":true,"tab":"signals"}');
+    const { selected, shown } = await withPanel();
+    await shown();
+    await Promise.resolve();
+    expect(selected()?.textContent).toBe('Signals');
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it('keeps the chosen tab and follows the agent', async () => {
+    const { tell, find, selected, shown, button } = await withPanel();
+    button()?.click();
+    await shown();
+    expect(find('.empty')?.textContent).toBe(
+      'This tab needs the development build of ECMact 3.3 or newer.',
+    );
+    expect(find('.version')).toBeNull();
+    tell({ type: 'copies', versions: ['3.3.0', '3.3.0'] });
+    expect(find('.version')?.textContent).toBe('ecmact 3.3.0 +1');
+    find<HTMLElement>('#tab-errors')?.click();
+    expect(selected()?.id).toBe('tab-errors');
+    expect(state()).toEqual({ open: true, tab: 'errors' });
+    tell({ type: 'errors', entries: [entry(1)] });
+    expect(find('#tab-errors .count')?.textContent).toBe('1');
+    expect(find('.empty')).toBeNull();
+  });
+
+  it('shows the kept theme as chosen, and another one once chosen', async () => {
+    localStorage.setItem('ecmact:devtools:theme', 'light');
+    const { find, shown, button, host } = await withPanel();
+    button()?.click();
+    await shown();
+    const pressed = () => find('.theme [aria-pressed="true"]')?.textContent;
+    expect(pressed()).toBe('Light');
+    find<HTMLButtonElement>('.theme button:nth-child(2)')?.click();
+    expect(pressed()).toBe('Dark');
+    // the palettes follow the switch with US2.4
+    expect(host?.getAttribute('data-theme')).toBe('light');
+  });
+
+  it('closes again when the panel cannot be loaded', async () => {
+    tag();
+    const load = vi.fn(() => Promise.reject(new Error('the server stopped')));
+    const stop = startOverlay(window, address, client().load, load);
+    const root = document.querySelector('ecmact-devtools-overlay')?.shadowRoot;
+    const button = root?.querySelector<HTMLButtonElement>('button.fab');
+    button?.click();
+    await vi.waitFor(() => expect(button?.getAttribute('aria-expanded')).toBe('false'));
+    button?.click();
+    expect(load).toHaveBeenCalledTimes(2);
+    stop();
+  });
+
+  it('listens to the shortcut no longer after stop', async () => {
+    const { stop, panel } = await withPanel();
+    stop();
+    expect(shortcut().defaultPrevented).toBe(false);
+    expect(panel()).toBeNull();
   });
 });

@@ -1,0 +1,243 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { Browser, Page } from 'playwright';
+import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest';
+import { launchEngine, openPage } from '@dev-tests/browser/page';
+
+/** The version of the library of this commit, which the development copy names (PC-02). */
+const { version } = JSON.parse(
+  readFileSync(new URL('../../../../package.json', import.meta.url), 'utf8'),
+) as { version: string };
+
+let browser: Browser;
+
+beforeAll(async () => {
+  browser = await launchEngine();
+});
+afterAll(async () => {
+  await browser?.close();
+});
+
+const fab = (page: Page) => page.locator('button.fab');
+const panel = (page: Page) => page.getByRole('region', { name: 'ECMact dev tools' });
+const tab = (page: Page, name: RegExp | string) => page.getByRole('tab', { name });
+
+/**
+ * What has focus, inside every shadow root: the tag, the text and the value.
+ *
+ * @param page - The page.
+ * @returns Such as `button:Components`.
+ */
+const focused = (page: Page): Promise<string> =>
+  page.evaluate(() => {
+    let element = document.activeElement;
+    while (element?.shadowRoot?.activeElement) element = element.shadowRoot.activeElement;
+    if (element === document.body || !element) return 'body';
+    return `${element.localName}:${element.id || element.textContent}`;
+  });
+
+/**
+ * Opens the app with a text field of its own, which has focus.
+ *
+ * @param path - The page of the fixture.
+ * @returns The page and its errors.
+ */
+const withField = async (path = '/') => {
+  const opened = await openPage(browser, `${inject('app')}${path}`);
+  await fab(opened.page).waitFor();
+  await opened.page.evaluate(() => {
+    const field = document.body.appendChild(document.createElement('input'));
+    field.id = 'field';
+    field.value = 'text';
+    field.focus();
+  });
+  return opened;
+};
+
+/**
+ * Sends the key event a layout or a system would, to what has focus.
+ *
+ * @param page - The page.
+ * @param init - The key, its code and its modifiers.
+ * @returns Whether the event was cancelled.
+ */
+const send = (
+  page: Page,
+  init: { key: string; code: string; altKey: boolean; shiftKey: boolean; ctrlKey?: boolean },
+): Promise<boolean> =>
+  page.evaluate(
+    (options) =>
+      !document.activeElement!.dispatchEvent(
+        new KeyboardEvent('keydown', {
+          bubbles: true,
+          composed: true,
+          cancelable: true,
+          ...options,
+        }),
+      ),
+    init,
+  );
+
+describe('the panel', () => {
+  it('opens by the shortcut with focus on the selected tab, and Esc gives it back (AC-34)', async () => {
+    const { page, errors } = await withField();
+    const requested: string[] = [];
+    page.on('request', (request) => requested.push(new URL(request.url()).pathname));
+    expect(await panel(page).count()).toBe(0);
+    expect(await page.locator('ecmact-devtools-panel').count()).toBe(0);
+    expect(requested).not.toContain('/__ecmact-devtools/panel.js');
+
+    await page.keyboard.press('Alt+Shift+E');
+    await panel(page).waitFor();
+    await expect.poll(() => focused(page)).toBe('button:tab-components');
+    expect(requested).toContain('/__ecmact-devtools/panel.js');
+    expect(await fab(page).getAttribute('aria-expanded')).toBe('true');
+    await page.keyboard.press('Escape');
+    await expect.poll(() => panel(page).count()).toBe(0);
+    expect(await focused(page)).toBe('input:field');
+    // the shortcut typed nothing into the field
+    expect(await page.locator('#field').inputValue()).toBe('text');
+
+    for (const key of ['У', '´', 'Dead']) {
+      const init = { key, code: 'KeyE', altKey: true, shiftKey: true };
+      expect(await send(page, init)).toBe(true);
+      await expect.poll(() => focused(page)).toBe('button:tab-components');
+      await page.keyboard.press('Escape');
+      expect(await focused(page)).toBe('input:field');
+    }
+    const altGr = { key: 'E', code: 'KeyE', altKey: true, shiftKey: true, ctrlKey: true };
+    expect(await send(page, altGr)).toBe(false);
+    expect(await panel(page).count()).toBe(0);
+    expect(errors).toEqual([]);
+    await page.close();
+  });
+
+  it('moves between its tabs by the arrows, Home and End (AC-34)', async () => {
+    const { page } = await withField();
+    await page.keyboard.press('Alt+Shift+E');
+    await panel(page).waitFor();
+    for (const [key, id] of [
+      ['ArrowRight', 'signals'],
+      ['ArrowRight', 'errors'],
+      ['ArrowRight', 'components'],
+      ['ArrowLeft', 'errors'],
+      ['Home', 'components'],
+      ['End', 'errors'],
+    ] as const) {
+      await expect.poll(() => focused(page)).toContain('button:tab-');
+      await page.keyboard.press(key);
+      await expect.poll(() => focused(page)).toBe(`button:tab-${id}`);
+      expect(await page.locator(`#tab-${id}`).getAttribute('aria-selected')).toBe('true');
+    }
+    await page.close();
+  });
+
+  it('shows the empty states of the board and names the copy in its footer', async () => {
+    const { page } = await withField();
+    await fab(page).click();
+    await expect.poll(() => panel(page).textContent()).toContain('Nothing mounted yet');
+    await tab(page, 'Signals').click();
+    await panel(page).getByText('A signal shows here once it is created.').waitFor();
+    await tab(page, 'Errors').click();
+    await panel(page).getByText('No errors').waitFor();
+    await panel(page).getByText(`ecmact ${version}`, { exact: true }).waitFor();
+    expect(await panel(page).getByRole('link').allTextContents()).toEqual(['Docs', 'Playground ↗']);
+    await page.evaluate(() =>
+      setTimeout(() => {
+        throw new Error('counted on the tab');
+      }),
+    );
+    await expect.poll(() => tab(page, /Errors/).textContent()).toBe('Errors1');
+    await panel(page).getByRole('button', { name: 'Close dev tools (Esc)' }).click();
+    await expect.poll(() => panel(page).count()).toBe(0);
+    await page.close();
+  });
+
+  it('comes back after the reload of a saved module, and takes no focus (AC-36)', async () => {
+    const page = await browser.newPage();
+    const told = page.waitForEvent('console', (message) => message.text().includes('connected.'));
+    await page.goto(inject('app'));
+    await told;
+    await fab(page).click();
+    await tab(page, 'Signals').click();
+    await page.evaluate(() => Object.assign(window, { before: true }));
+    const path = join(inject('fixture'), 'src/app.ts');
+    const source = readFileSync(path, 'utf8');
+    writeFileSync(path, `${source}\n// saved for the panel\n`);
+    try {
+      await page.waitForFunction(() => !('before' in window));
+      await panel(page).waitFor();
+      expect(await tab(page, 'Signals').getAttribute('aria-selected')).toBe('true');
+      expect(await focused(page)).toBe('body');
+    } finally {
+      writeFileSync(path, source);
+      // the server tells of this save too: a test that follows must not get it
+      await expect.poll(() => fab(page).getAttribute('data-state')).toBe('updated');
+      await expect.poll(() => fab(page).getAttribute('data-state')).toBe('rest');
+      await page.close();
+    }
+  });
+
+  it('opens on a drag of 3 px, which is a click (AC-21)', async () => {
+    const { page } = await openPage(browser, inject('app'));
+    const box = (await fab(page).boundingBox())!;
+    await page.mouse.move(box.x + 22, box.y + 22);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 25, box.y + 22);
+    await page.mouse.up();
+    await panel(page).waitFor();
+    expect(await fab(page).boundingBox()).toEqual(box);
+    await page.close();
+  });
+
+  it('opens when storage throws (AC-22)', async () => {
+    const page = await browser.newPage();
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.addInitScript(() => {
+      for (const name of ['localStorage', 'sessionStorage']) {
+        Object.defineProperty(window, name, {
+          get() {
+            throw new DOMException('refused', 'SecurityError');
+          },
+        });
+      }
+    });
+    await page.goto(inject('app'));
+    await fab(page).click();
+    await panel(page).waitFor();
+    expect(errors).toEqual([]);
+    await page.close();
+  });
+
+  it('opens by the shortcut while the indicator is hidden (AC-23)', async () => {
+    const { page } = await withField();
+    await fab(page).click({ button: 'right' });
+    await page.getByRole('menuitem', { name: 'Hide until restart' }).click();
+    await expect.poll(() => fab(page).count()).toBe(0);
+    await page.locator('#field').focus();
+    await page.keyboard.press('Alt+Shift+E');
+    await panel(page).waitFor();
+    await page.keyboard.press('Escape');
+    expect(await focused(page)).toBe('input:field');
+    await page.close();
+  });
+
+  it('says on Components and Signals that they need ECMact 3.3 (AC-70)', async () => {
+    const { page, errors } = await openPage(browser, `${inject('app')}/old.html`);
+    await fab(page).click();
+    const sentence = 'This tab needs the development build of ECMact 3.3 or newer.';
+    await panel(page).getByText(sentence).waitFor();
+    await tab(page, 'Signals').click();
+    await panel(page).getByText(sentence).waitFor();
+    await tab(page, 'Errors').click();
+    await panel(page).getByText('No errors').waitFor();
+    expect(
+      await panel(page)
+        .getByText(/^ecmact \d/)
+        .count(),
+    ).toBe(0);
+    expect(errors).toEqual([]);
+    await page.close();
+  });
+});

@@ -11,8 +11,11 @@ import { formatShortcut } from '@dev/shared/shortcut';
 /** The one path of the host services, under the `base` of the dev server. */
 const services = '__ecmact-devtools/';
 
-/** The scripts of the overlay the dev server hands out: no other file of the folder is reachable. */
+/** The scripts of the overlay a tag of the page asks for, in the order of the page. */
 const scripts = ['agent.js', 'ui.js'];
+
+/** What the dev server hands out: those, and the panel the interface loads. No other file of the folder is reachable. */
+const served = [...scripts, 'panel.js'];
 
 /**
  * Sends one answer of a host service.
@@ -43,7 +46,7 @@ const answer = async (
   url: URL,
   response: ServerResponse,
 ): Promise<void> => {
-  if (scripts.includes(name)) {
+  if (served.includes(name)) {
     const script = await readFile(join(folder, name), 'utf8');
     send(response, 200, 'text/javascript; charset=utf-8', script);
     return;
