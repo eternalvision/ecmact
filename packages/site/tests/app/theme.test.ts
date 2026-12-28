@@ -594,7 +594,7 @@ describe('stylesheet themes', () => {
 
   describe('the tokens of the stage (G08)', () => {
     const stage = () => tokens(':root');
-    const names = ['--paper', '--paper-ink', '--paper-muted', '--paper-line', '--paper-focus'];
+    const names = ['--paper', '--paper-ink', '--paper-muted', '--paper-line'];
 
     it('declares the paper of the study and its inks once, in the rule that holds no theme', () => {
       expect(Object.keys(stage()).sort()).toEqual([...names].sort());
@@ -611,11 +611,10 @@ describe('stylesheet themes', () => {
       });
     });
 
-    it('keeps the inks readable on the paper, and the focus ring and the dashed box visible (A02)', () => {
+    it('keeps the inks readable on each other (A02)', () => {
       const { '--paper': paper, '--paper-ink': ink, '--paper-muted': muted } = stage();
       expect(contrast(ink!, paper!)).toBeGreaterThanOrEqual(7);
       expect(contrast(muted!, paper!)).toBeGreaterThanOrEqual(4.5);
-      expect(contrast(stage()['--paper-focus']!, paper!)).toBeGreaterThanOrEqual(3);
       expect(contrast(muted!, stage()['--paper-line']!)).toBeGreaterThanOrEqual(4.5);
     });
   });

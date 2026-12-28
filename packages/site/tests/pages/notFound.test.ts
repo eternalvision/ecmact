@@ -147,7 +147,7 @@ describe('the calm views (M06)', () => {
     const named = [...deck.matchAll(/animation(?:-name)?:\s*([\w-]+)/g)].map(([, name]) => name!);
     expect(named.length).toBeGreaterThan(3);
     named.forEach((name) =>
-      expect(['deck-rise', 'deck-arrive', 'deck-bob', 'deck-floor', 'none']).toContain(name),
+      expect(['deck-rise', 'deck-arrive', 'deck-glass', 'deck-bob', 'deck-floor', 'none']).toContain(name),
     );
   });
 

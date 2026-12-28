@@ -1,4 +1,4 @@
-/* The rules of the stage of a deck page (PL7): the field, the slots, the panels and the column. They use tokens only: the tokens of the paper are declared once in `site.css` and are the same in both themes (G08). A card is drawn by its widget, and the page places, tilts, bobs and lifts it (D135, D185). The script writes places, pan, zoom and states as custom properties and attributes (PL27). */
+/* The rules of the stage of a deck page (PL7): the field, the slots, the panels and the column. The ground, the panels and the minimap take the tokens of the theme of the site (D270); a tile and a grip keep the two inks of `site.css`, which are the same in both themes. A card is drawn by its widget, and the page places, tilts, bobs and lifts it (D135, D185). The script writes places, pan, zoom and states as custom properties and attributes (PL27). */
 
 /* The faces of the deck pages (F03, section 7.6): Instrument Serif for a headline, Playfair Display for a Russian one
    (Q6), Inter Tight for text and JetBrains Mono for labels. A widget brings its own faces in its shadow root. */
@@ -36,15 +36,14 @@ deck-stage {
   overflow: hidden;
   overflow: clip;
   scroll-margin-top: var(--header);
-  background-color: var(--paper);
+  background-color: var(--ink);
   background-image: radial-gradient(
-    color-mix(in srgb, var(--paper-ink) 14%, transparent) 1.2px,
+    color-mix(in srgb, var(--text) 14%, transparent) 1.2px,
     transparent 1.7px
   );
   background-position: var(--pan-x) var(--pan-y);
   background-size: calc(28px * var(--zoom)) calc(28px * var(--zoom));
-  color: var(--paper-ink);
-  color-scheme: light;
+  color: var(--text);
   cursor: grab;
   touch-action: none;
   -webkit-user-select: none;
@@ -99,7 +98,7 @@ deck-stage {
   border-radius: 50%;
   background: radial-gradient(
     closest-side,
-    color-mix(in srgb, var(--paper-ink) 34%, transparent),
+    color-mix(in srgb, var(--paper-ink) 45%, transparent),
     transparent
   );
   opacity: 0.6;
@@ -121,7 +120,7 @@ deck-stage {
 }
 
 .deck-slot[data-held] .deck-rise {
-  filter: drop-shadow(0 34px 28px color-mix(in srgb, var(--paper-ink) 34%, transparent));
+  filter: drop-shadow(0 34px 28px color-mix(in srgb, var(--paper-ink) 45%, transparent));
   transform: rotate(0deg) scale(1.05);
 }
 
@@ -309,9 +308,9 @@ deck-stage {
   position: absolute;
   z-index: 2147483100;
   box-sizing: border-box;
-  border: 1px solid var(--paper-line);
-  background: var(--paper);
-  color: var(--paper-ink);
+  border: 1px solid var(--line);
+  background: var(--ink);
+  color: var(--text);
   cursor: auto;
 }
 
@@ -320,7 +319,7 @@ deck-stage {
   .deck-chip,
   .deck-tools,
   .deck-map {
-    background: color-mix(in srgb, var(--paper) 86%, transparent);
+    background: color-mix(in srgb, var(--ink) 86%, transparent);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
     backdrop-filter: blur(18px) saturate(140%);
   }
@@ -331,7 +330,7 @@ deck-stage {
   .deck-chip,
   .deck-tools,
   .deck-map {
-    background: var(--paper);
+    background: var(--ink);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -363,7 +362,7 @@ deck-stage {
 
 .deck-hero .deck-crumb {
   margin: 0 0 12px;
-  color: var(--paper-muted);
+  color: var(--muted);
   font: 12px/1 var(--mono);
 }
 
@@ -389,30 +388,30 @@ deck-stage {
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--paper-ink);
+  color: var(--text);
   font: inherit;
   font-size: 14px;
   cursor: pointer;
 }
 
 .deck-tool:hover {
-  background: var(--paper-line);
+  background: var(--line);
 }
 
 .deck-hold[aria-pressed='true'] {
-  background: var(--paper-ink);
-  color: var(--paper);
+  background: var(--text);
+  color: var(--ink);
 }
 
 .deck-tool[aria-disabled='true'] {
-  color: var(--paper-muted);
+  color: var(--muted);
   cursor: default;
   opacity: 0.6;
 }
 
 .deck-percent {
   min-width: 44px;
-  color: var(--paper-muted);
+  color: var(--muted);
   font: 12px/1 var(--mono);
   text-align: center;
 }
@@ -433,7 +432,7 @@ deck-stage {
 
 .deck-tool:focus-visible,
 .deck-chip:focus-visible {
-  outline: 2px solid var(--paper-focus);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -468,15 +467,15 @@ deck-stage {
 }
 
 .deck-mark {
-  background: color-mix(in srgb, var(--paper-ink) 26%, transparent);
+  background: color-mix(in srgb, var(--text) 26%, transparent);
 }
 
 .deck-mark[data-held] {
-  background: var(--paper-muted);
+  background: var(--muted);
 }
 
 .deck-frame {
-  border: 1px solid var(--paper-muted);
+  border: 1px solid var(--muted);
 }
 
 /* Under reduced motion there is nothing to hold and nothing to replay (M03). */
@@ -511,6 +510,16 @@ deck-stage {
     animation: deck-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay) backwards;
   }
 
+  .deck-stage:not([data-column]):not([data-arrived]) .deck-rise::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: 20px;
+    pointer-events: none;
+    animation: deck-glass 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay) both;
+  }
+
   .deck-stage:not([data-column]) .deck-bob {
     animation: deck-bob var(--period) ease-in-out calc(var(--phase) * -1) infinite paused;
   }
@@ -536,23 +545,43 @@ deck-stage {
     opacity: 1;
     animation: deck-arrive 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
+
+  .deck-stage[data-column] .deck-slot[data-wait][data-seen] .deck-rise::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: 20px;
+    pointer-events: none;
+    animation: deck-glass 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
 }
 
 @keyframes deck-rise {
   from {
-    filter: blur(10px);
+    filter: blur(26px);
     opacity: 0;
-    scale: 0.88;
-    translate: 0 70px;
   }
 }
 
 @keyframes deck-arrive {
   from {
-    filter: blur(8px);
+    filter: blur(20px);
     opacity: 0;
-    scale: 0.92;
-    translate: 0 50px;
+  }
+}
+
+/* The glass over a card that appears: it blurs what stands behind the card and leaves with the blur of the card (D269). It is gone once the stage has arrived. */
+@keyframes deck-glass {
+  from {
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
+  }
+
+  to {
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
+    visibility: hidden;
   }
 }
 

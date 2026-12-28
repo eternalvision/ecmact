@@ -795,7 +795,6 @@ describe('deck.css', () => {
     const tokens = new Set(plain.match(/var\(--paper[\w-]*/g));
     expect([...tokens].sort()).toEqual([
       'var(--paper',
-      'var(--paper-focus',
       'var(--paper-ink',
       'var(--paper-line',
       'var(--paper-muted',
@@ -819,6 +818,7 @@ describe('deck.css', () => {
     expect([...sheet.matchAll(/@keyframes ([\w-]+)/g)].map(([, name]) => name)).toEqual([
       'deck-rise',
       'deck-arrive',
+      'deck-glass',
       'deck-bob',
       'deck-floor',
     ]);
@@ -839,7 +839,7 @@ describe('deck.css', () => {
 
   it('draws the panels opaque outside @supports and where less transparency is asked (J09)', () => {
     expect(sheet).toContain('@supports (backdrop-filter: blur(1px))');
-    expect(inside('prefers-reduced-transparency: reduce')).toContain('background: var(--paper);');
+    expect(inside('prefers-reduced-transparency: reduce')).toContain('background: var(--ink);');
   });
 
   it('is no scroll container, and its field orbs and grain stand still (J06, E14)', () => {
