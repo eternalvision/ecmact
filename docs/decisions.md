@@ -1287,3 +1287,13 @@ Taken by the session; the owner may reverse each.
 - **Each run copies the fixtures into `.test-fixture/run-*/app`** and removes the folder at the end. With one folder the dev server of a second run stopped with "Found another Vite dev process for this project". This replaces the last line of D249.
 - **The library and the tools are built into folders of the run**, so a run writes neither the root `dist/` and `.dev-dist` nor the workspace `dist/`. Both Vite configs take `ECMACT_OUT`, the base of the output and of the Vite cache: Vite 8.4 locks `vite build` in the cache folder too, so two runs need two caches. `--outDir`, as in D249, would reach only the last build of a compound script (the tools today, the library after US3.1 of the dev overlay).
 - **The source maps of the installed library are rewritten** to `../src/...`, as a build into the root writes them.
+
+## D260 (2026-12-28) The panel: open, tabs and state (#372)
+
+- **The panel is `panel.js`, which shares the copy of ECMact of `ui.js`.** The build of the interface keeps what both use in `ui.js`, so there is no third file and no second copy. It is its own element, `<ecmact-devtools-panel>`, so its styles load with it.
+- **Closing gives focus back only while focus is in the tools** (or nowhere). A person who went back to the page and pressed the shortcut keeps their place (P03).
+- **"Hide until restart" closes an open panel** (I07). The shortcut opens it again.
+- **Until US2.4** the theme switch shows and takes the choice without applying or keeping it, and the panel has the box of the board at the bottom left whatever the corner. **Until US2.8** the pick button of the board is not drawn.
+- **Files beyond the list of the plan:** `panel/{empty,styles}.ts`, `shared/panelState.ts`.
+- **The tab list sits 6 px lower inside the same box**: the list scrolls, so it clipped the ring of focus, which the board's CSS does too.
+- The owner accepted the look on the first captures (28 December 2026).
