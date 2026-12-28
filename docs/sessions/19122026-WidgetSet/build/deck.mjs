@@ -5,6 +5,7 @@ import {
   eachEngine,
   gz,
   require,
+  installFixtures,
   ringRatio,
   serveBuilt,
   session,
@@ -12,7 +13,7 @@ import {
   stamp,
   writeRecord,
 } from './lib.mjs';
-import { buildDeck, buildDeckSet, deckPage } from './deckPage.mjs';
+import { buildDeck, buildDeckPage, buildDeckSet, deckPage, fullPage } from './deckPage.mjs';
 import { engineNames } from './lists.mjs';
 
 /*
@@ -33,6 +34,9 @@ import { engineNames } from './lists.mjs';
  * `--only liquid` (US4.3) checks `toast-stack` and `reader-controls` on their tiles, writes
  * `measure/stage-liquid.json` and `captures/us4.3/tile-*`.
  *
+ * `--page full --only trace` (US6.1 AC-12) runs the two traces on the session page of the builder, with the
+ * twenty-eight widgets and the fixtures of the services; its record goes to `measure/stage-full-trace.json`.
+ *
  * Run from the repository root, on Node 22. The record goes to `measure/stage.json`.
  */
 const options = args();
@@ -40,8 +44,13 @@ const engines = typeof options.engines === 'string' ? options.engines.split(',')
 const wanted = typeof options.only === 'string' ? options.only.split(',') : null;
 const captureFolder = `${session}/captures/us1.4`;
 
-const built = await buildDeck();
-const server = await serveBuilt(built, [{ path: '/stage.html', html: deckPage() }]);
+const full = options.page === 'full';
+if (full && wanted?.join() !== 'trace')
+  throw new Error('--page full runs the trace alone: --only trace');
+const built = await (full ? buildDeckPage() : buildDeck());
+const server = await serveBuilt(built, [
+  { path: '/stage.html', html: full ? fullPage() : deckPage() },
+]);
 const url = (query = '') => `${server.origin}${base}/stage.html${query}`;
 
 /** Opens a stage page in a fresh context. */
@@ -2468,6 +2477,7 @@ const trace = async (browser) => {
   {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     await ctx.addInitScript(watch);
+    if (full) await installFixtures(ctx);
     const page = await ctx.newPage();
     const cdp = await ctx.newCDPSession(page);
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
@@ -2509,12 +2519,22 @@ const trace = async (browser) => {
     await page.locator('.deck-tidy').click();
     await page.waitForTimeout(900);
     const card = await page.locator('.deck-slot[data-view] .deck-card').nth(3).boundingBox();
+    // a real widget has controls where a plain box has none: the drag starts near the lower left corner of the card.
+    const from = full
+      ? { x: card.x + 12, y: card.y + card.height - 12 }
+      : { x: card.x + 130, y: card.y + 80 };
+    const places = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('.deck-slot')].map((s) => s.getAttribute('style')).join(),
+      );
+    const before = await places();
     await frames(page, 'drag');
-    await page.mouse.move(card.x + 130, card.y + 80);
+    await page.mouse.move(from.x, from.y);
     await page.mouse.down();
     for (let i = 0; i < 30; i++)
-      await page.mouse.move(card.x + 130 + (i % 2 ? 250 : -100), card.y + 80 + i * 3, { steps: 4 });
+      await page.mouse.move(from.x + (i % 2 ? 250 : -100), from.y + i * 3, { steps: 4 });
     await page.mouse.up();
+    if (before === (await places())) out.problems.push('drag: no card moved');
     out.drag = await report(page);
     await ctx.close();
   }
@@ -2526,6 +2546,7 @@ const trace = async (browser) => {
       viewport: { width: 390, height: 844 },
     });
     await ctx.addInitScript(watch);
+    if (full) await installFixtures(ctx);
     const page = await ctx.newPage();
     const cdp = await ctx.newCDPSession(page);
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
@@ -2691,7 +2712,7 @@ try {
   const record = {
     ...(await stamp('deck')),
     status: 'measured',
-    story: 'US1.4',
+    story: full ? 'US6.1' : 'US1.4',
     args: options,
     gzip: await sizes(),
     engines: results,
@@ -2706,7 +2727,7 @@ try {
       editorial: 'stage-editorial',
       pair: 'stage-pair',
     }[wanted?.join()] ?? 'stage-partial';
-  console.log(await writeRecord(wanted ? partial : 'stage', record));
+  console.log(await writeRecord(full ? 'stage-full-trace' : wanted ? partial : 'stage', record));
   process.exitCode = problems.length ? 1 : 0;
 } finally {
   server.close();

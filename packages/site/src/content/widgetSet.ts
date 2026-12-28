@@ -36,7 +36,24 @@ export interface WidgetSetRow {
   origins: string[];
   /** The tags of the widgets of the first gallery and the anchors of the first set that this one succeeds. */
   former: string[];
+  /**
+   * The attributes that the instance of the gallery takes. `{in-14-days}` stands for the moment fourteen days after
+   * the visit and `{address}` for the address of the page without its query and anchor; the builder fills them.
+   */
+  gallery: Record<string, string>;
 }
+
+/** The tags of the first gallery that no widget of the set succeeds: their anchors lead to the top of the reference. */
+export const retiredTags = [
+  'morse-key',
+  'fret-map',
+  'clue-box',
+  'name-badge',
+  'market-chart',
+  'sky-feed',
+  'weather-strip',
+  'film-strip',
+];
 
 /** The most rows the set may hold by family, in the order of `families`; the set ends at exactly these (S01). */
 export const familyLimits: Record<Family, number> = {
@@ -59,8 +76,8 @@ export const sectionLimits: Record<Section, number> = {
 };
 
 /**
- * The widgets of the new set. Each widget story adds its row; nothing but the tests reads the list before the switch
- * (V03).
+ * The twenty-eight widgets of the set, in the order of the gallery (section 7.1 of the specification). Nothing but the
+ * tests reads the list before the switch (V03).
  */
 export const widgetSet: WidgetSetRow[] = [
   {
@@ -108,36 +125,40 @@ export const widgetSet: WidgetSetRow[] = [
     ],
     origins: ['https://www.githubstatus.com'],
     former: ['feed-lamp'],
+    gallery: { src: 'https://www.githubstatus.com/api/v2/incidents.json' },
   },
   {
-    tag: 'read-meter',
+    tag: 'team-clock',
     section: 'show',
-    family: 'organic',
-    background: '#DDE5CF',
-    face: 'Fraunces',
+    family: 'own',
+    background: '#16205A',
+    face: 'Instrument Serif',
     attributes: [
-      { name: 'target', default: '' },
-      { name: 'wpm', default: '200' },
+      { name: 'zones', default: '' },
+      { name: 'hours', default: '06:00-22:00' },
     ],
     words: [
-      { name: 'top-label', default: 'read-meter' },
-      { name: 'left-text', default: '{n} min left' },
-      { name: 'total-text', default: 'of {a} {n} min read' },
-      { name: 'done-text', default: 'read to the end' },
+      { name: 'top-label', default: 'team-clock' },
+      { name: 'count-text', default: '{n} of {total}' },
+      { name: 'awake-text', default: 'awake now' },
+      { name: 'away-text', default: 'away' },
+      { name: 'overlap-text', default: 'overlap {from}–{to} {zone}' },
+      { name: 'no-overlap-text', default: 'no shared hours' },
+      { name: 'zones-name', default: 'Local time of the team' },
     ],
-    events: ['done'],
+    events: [],
     properties: [
       '--w-bg',
       '--w-fg',
       '--w-accent',
-      '--w-track',
       '--w-font',
       '--w-display',
       '--w-radius',
       '--w-shadow',
     ],
     origins: [],
-    former: [],
+    former: ['moon-dial', 'weather-now'],
+    gallery: {},
   },
   {
     tag: 'repo-pulse',
@@ -173,6 +194,38 @@ export const widgetSet: WidgetSetRow[] = [
     ],
     origins: ['https://api.github.com'],
     former: ['project-card', 'repo-card'],
+    gallery: {},
+  },
+  {
+    tag: 'read-meter',
+    section: 'show',
+    family: 'organic',
+    background: '#DDE5CF',
+    face: 'Fraunces',
+    attributes: [
+      { name: 'target', default: '' },
+      { name: 'wpm', default: '200' },
+    ],
+    words: [
+      { name: 'top-label', default: 'read-meter' },
+      { name: 'left-text', default: '{n} min left' },
+      { name: 'total-text', default: 'of {a} {n} min read' },
+      { name: 'done-text', default: 'read to the end' },
+    ],
+    events: ['done'],
+    properties: [
+      '--w-bg',
+      '--w-fg',
+      '--w-accent',
+      '--w-track',
+      '--w-font',
+      '--w-display',
+      '--w-radius',
+      '--w-shadow',
+    ],
+    origins: [],
+    former: [],
+    gallery: {},
   },
   {
     tag: 'local-price',
@@ -205,38 +258,7 @@ export const widgetSet: WidgetSetRow[] = [
     ],
     origins: ['https://api.frankfurter.dev'],
     former: ['rate-swap'],
-  },
-  {
-    tag: 'team-clock',
-    section: 'show',
-    family: 'own',
-    background: '#16205A',
-    face: 'Instrument Serif',
-    attributes: [
-      { name: 'zones', default: '' },
-      { name: 'hours', default: '06:00-22:00' },
-    ],
-    words: [
-      { name: 'top-label', default: 'team-clock' },
-      { name: 'count-text', default: '{n} of {total}' },
-      { name: 'awake-text', default: 'awake now' },
-      { name: 'away-text', default: 'away' },
-      { name: 'overlap-text', default: 'overlap {from}–{to} {zone}' },
-      { name: 'no-overlap-text', default: 'no shared hours' },
-      { name: 'zones-name', default: 'Local time of the team' },
-    ],
-    events: [],
-    properties: [
-      '--w-bg',
-      '--w-fg',
-      '--w-accent',
-      '--w-font',
-      '--w-display',
-      '--w-radius',
-      '--w-shadow',
-    ],
-    origins: [],
-    former: ['moon-dial', 'weather-now'],
+    gallery: {},
   },
   {
     tag: 'price-toggle',
@@ -273,6 +295,7 @@ export const widgetSet: WidgetSetRow[] = [
     ],
     origins: [],
     former: ['print-quote', 'price-calculator'],
+    gallery: {},
   },
   {
     tag: 'slot-picker',
@@ -306,6 +329,7 @@ export const widgetSet: WidgetSetRow[] = [
     ],
     origins: [],
     former: [],
+    gallery: {},
   },
   {
     tag: 'waitlist-card',
@@ -336,6 +360,7 @@ export const widgetSet: WidgetSetRow[] = [
     ],
     origins: [],
     former: ['mail-slip'],
+    gallery: {},
   },
   {
     tag: 'otp-input',
@@ -370,6 +395,7 @@ export const widgetSet: WidgetSetRow[] = [
     ],
     origins: [],
     former: ['pin-pad'],
+    gallery: { 'sent-to': '+420 ••• •• 21' },
   },
   {
     tag: 'poll-card',
@@ -402,6 +428,7 @@ export const widgetSet: WidgetSetRow[] = [
     ],
     origins: [],
     former: ['poll-widget'],
+    gallery: {},
   },
   {
     tag: 'consent-card',
@@ -430,6 +457,7 @@ export const widgetSet: WidgetSetRow[] = [
     ],
     origins: [],
     former: [],
+    gallery: {},
   },
   {
     tag: 'cart-chip',
@@ -463,6 +491,7 @@ export const widgetSet: WidgetSetRow[] = [
     ],
     origins: [],
     former: ['row-counter'],
+    gallery: {},
   },
   {
     tag: 'launch-countdown',
@@ -491,6 +520,7 @@ export const widgetSet: WidgetSetRow[] = [
     ],
     origins: [],
     former: ['proof-clock', 'countdown-timer'],
+    gallery: { to: '{in-14-days}', 'top-label': 'launch-countdown · sample' },
   },
   {
     tag: 'before-after',
@@ -519,6 +549,7 @@ export const widgetSet: WidgetSetRow[] = [
     ],
     origins: [],
     former: [],
+    gallery: {},
   },
   {
     tag: 'audio-clip',
@@ -553,6 +584,7 @@ export const widgetSet: WidgetSetRow[] = [
     ],
     origins: [],
     former: ['now-playing'],
+    gallery: {},
   },
   {
     tag: 'testimonial-card',
@@ -574,6 +606,7 @@ export const widgetSet: WidgetSetRow[] = [
     properties: ['--w-bg', '--w-fg', '--w-font', '--w-display', '--w-radius', '--w-shadow'],
     origins: [],
     former: [],
+    gallery: {},
   },
   {
     tag: 'qr-share',
@@ -608,6 +641,7 @@ export const widgetSet: WidgetSetRow[] = [
     ],
     origins: [],
     former: ['link-tree'],
+    gallery: { href: '{address}' },
   },
   {
     tag: 'copy-command',
@@ -640,69 +674,8 @@ export const widgetSet: WidgetSetRow[] = [
       '--w-focus',
     ],
     origins: [],
-    former: [],
-  },
-  {
-    tag: 'contrast-check',
-    section: 'build',
-    family: 'brutal',
-    background: '#FFE500',
-    face: 'Archivo Black',
-    attributes: [
-      { name: 'fg', default: '#000000' },
-      { name: 'bg', default: '#FFE500' },
-    ],
-    words: [
-      { name: 'top-label', default: 'CONTRAST-CHECK' },
-      { name: 'on-text', default: '{fg} ON {bg}' },
-      { name: 'pass-name', default: 'passes' },
-      { name: 'fail-name', default: 'fails' },
-    ],
-    events: ['result'],
-    properties: [
-      '--w-bg',
-      '--w-fg',
-      '--w-accent',
-      '--w-font',
-      '--w-display',
-      '--w-radius',
-      '--w-shadow',
-    ],
-    origins: [],
-    former: [],
-  },
-  {
-    tag: 'recipe-scale',
-    section: 'build',
-    family: 'organic',
-    background: '#E3DCC6',
-    face: 'Fraunces',
-    attributes: [
-      { name: 'items', default: '' },
-      { name: 'base', default: '4' },
-      { name: 'serves', default: '4' },
-      { name: 'min', default: '1' },
-      { name: 'max', default: '12' },
-    ],
-    words: [
-      { name: 'top-label', default: 'recipe-scale' },
-      { name: 'serves-text', default: 'serving|servings' },
-      { name: 'fewer-name', default: 'Fewer servings' },
-      { name: 'more-name', default: 'More servings' },
-      { name: 'items-name', default: 'Ingredients' },
-    ],
-    events: ['change'],
-    properties: [
-      '--w-bg',
-      '--w-fg',
-      '--w-on-accent',
-      '--w-font',
-      '--w-radius',
-      '--w-shadow',
-      '--w-focus',
-    ],
-    origins: [],
-    former: [],
+    former: ['code-sheet'],
+    gallery: {},
   },
   {
     tag: 'whats-new',
@@ -739,7 +712,38 @@ export const widgetSet: WidgetSetRow[] = [
       '--w-focus',
     ],
     origins: [],
+    former: ['news-wire', 'blog-roll'],
+    gallery: {},
+  },
+  {
+    tag: 'contrast-check',
+    section: 'build',
+    family: 'brutal',
+    background: '#FFE500',
+    face: 'Archivo Black',
+    attributes: [
+      { name: 'fg', default: '#000000' },
+      { name: 'bg', default: '#FFE500' },
+    ],
+    words: [
+      { name: 'top-label', default: 'CONTRAST-CHECK' },
+      { name: 'on-text', default: '{fg} ON {bg}' },
+      { name: 'pass-name', default: 'passes' },
+      { name: 'fail-name', default: 'fails' },
+    ],
+    events: ['result'],
+    properties: [
+      '--w-bg',
+      '--w-fg',
+      '--w-accent',
+      '--w-font',
+      '--w-display',
+      '--w-radius',
+      '--w-shadow',
+    ],
+    origins: [],
     former: [],
+    gallery: {},
   },
   {
     tag: 'pomodoro-timer',
@@ -778,6 +782,41 @@ export const widgetSet: WidgetSetRow[] = [
     ],
     origins: [],
     former: [],
+    gallery: {},
+  },
+  {
+    tag: 'recipe-scale',
+    section: 'build',
+    family: 'organic',
+    background: '#E3DCC6',
+    face: 'Fraunces',
+    attributes: [
+      { name: 'items', default: '' },
+      { name: 'base', default: '4' },
+      { name: 'serves', default: '4' },
+      { name: 'min', default: '1' },
+      { name: 'max', default: '12' },
+    ],
+    words: [
+      { name: 'top-label', default: 'recipe-scale' },
+      { name: 'serves-text', default: 'serving|servings' },
+      { name: 'fewer-name', default: 'Fewer servings' },
+      { name: 'more-name', default: 'More servings' },
+      { name: 'items-name', default: 'Ingredients' },
+    ],
+    events: ['change'],
+    properties: [
+      '--w-bg',
+      '--w-fg',
+      '--w-on-accent',
+      '--w-font',
+      '--w-radius',
+      '--w-shadow',
+      '--w-focus',
+    ],
+    origins: [],
+    former: [],
+    gallery: {},
   },
   {
     tag: 'ask-dock',
@@ -825,6 +864,11 @@ export const widgetSet: WidgetSetRow[] = [
     ],
     origins: [],
     former: [],
+    gallery: {
+      hint: 'Try "signal" or "theme"',
+      suggestions:
+        '[{"label":"Signals","query":"signal"},{"label":"Widgets","query":"widget"},{"label":"Theming","query":"theme"}]',
+    },
   },
   {
     tag: 'toast-stack',
@@ -858,6 +902,11 @@ export const widgetSet: WidgetSetRow[] = [
     ],
     origins: [],
     former: [],
+    gallery: {
+      max: '2',
+      items:
+        '[{"id":"saved","title":"Saved","body":"Your draft is safe in this browser.","kind":"ok"},{"id":"deployed","title":"Deployed","body":"Pages finished the build in 41 s · sample","kind":"info"},{"id":"comment","title":"New comment","body":"\\"Ship it\\" on the pricing page · sample","kind":"warn"}]',
+    },
   },
   {
     tag: 'reader-controls',
@@ -896,6 +945,7 @@ export const widgetSet: WidgetSetRow[] = [
     ],
     origins: [],
     former: [],
+    gallery: { target: '#deck-article' },
   },
   {
     tag: 'scroll-badge',
@@ -912,6 +962,7 @@ export const widgetSet: WidgetSetRow[] = [
     properties: ['--w-bg', '--w-fg', '--w-font', '--w-radius', '--w-focus'],
     origins: [],
     former: [],
+    gallery: {},
   },
   {
     tag: 'big-stat',
@@ -935,6 +986,14 @@ export const widgetSet: WidgetSetRow[] = [
     properties: ['--w-bg', '--w-fg', '--w-font', '--w-display', '--w-radius', '--w-focus'],
     origins: [],
     former: [],
+    gallery: {
+      before: 'Along',
+      value: '6226',
+      unit: 'km',
+      after: 'of coastline',
+      note: 'the number counts up when the block scrolls in · sample number',
+      cta: 'See the route',
+    },
   },
   {
     tag: 'photo-stack',
@@ -954,5 +1013,6 @@ export const widgetSet: WidgetSetRow[] = [
     properties: ['--w-bg', '--w-fg', '--w-font', '--w-display', '--w-radius', '--w-focus'],
     origins: [],
     former: [],
+    gallery: {},
   },
 ];

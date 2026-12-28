@@ -245,6 +245,28 @@ deck-stage {
   outline-offset: -6px;
 }
 
+/* The ticket of `launch-countdown` is cut through under its corner, so its dots stand on a plate of the ink of the paper (the owner, D261). */
+.deck-slot:has([data-tag='launch-countdown']) .deck-grip {
+  opacity: 1;
+}
+
+.deck-slot:has([data-tag='launch-countdown']) .deck-grip::before {
+  position: absolute;
+  z-index: -1;
+  inset: 8px;
+  border-radius: 8px;
+  background: var(--paper-ink);
+  content: '';
+}
+
+.deck-slot:has([data-tag='launch-countdown']) .deck-grip svg {
+  opacity: var(--grip-rest, 0.55);
+}
+
+.deck-slot:has([data-tag='launch-countdown']) .deck-grip:is(:hover, :focus-visible) svg {
+  opacity: 1;
+}
+
 .deck-card :focus-visible,
 .deck-switch :focus-visible,
 .deck-tile :focus-visible {
@@ -311,7 +333,8 @@ deck-stage {
   font: 12px/1 var(--mono);
 }
 
-.deck-lead-column {
+.deck-lead-column,
+.deck-line-column {
   display: none;
 }
 
@@ -541,8 +564,13 @@ deck-stage {
   backdrop-filter: none;
 }
 
-.deck-stage[data-column] .deck-lead {
+.deck-stage[data-column] .deck-lead,
+.deck-stage[data-column] .deck-line:not(:only-of-type) {
   display: none;
+}
+
+.deck-stage[data-column] .deck-line-column {
+  display: inline;
 }
 
 .deck-stage[data-column] .deck-lead-column {
@@ -591,4 +619,105 @@ deck-stage {
   position: static;
   margin-top: 20px;
   transform: none;
+}
+
+/* Under the stage, on the paper: the list, the note, the embed block and the reference (W25). The paper stays still (V04). */
+.deck-under {
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+.deck-list {
+  scroll-margin-top: var(--header);
+}
+
+.deck-group ul {
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.deck-group li {
+  margin: 0 0 8px;
+}
+
+.deck-group li a {
+  font: 14px/1.4 var(--mono);
+}
+
+.deck-label {
+  margin: 32px 0 4px;
+  color: var(--muted);
+  font: 13px/1.4 var(--mono);
+}
+
+.deck-under h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+}
+
+.deck-under .widget-reference h3 {
+  scroll-margin-top: var(--header);
+}
+
+/* The sample article behind the reader bar and the button that adds a sample notice are parts of the page on their tiles (E14). */
+.deck-tile > .deck-article {
+  width: auto;
+}
+
+.deck-article {
+  box-sizing: border-box;
+  flex: 1;
+  min-height: 0;
+  margin: 0 12px;
+  padding: 4px 8px;
+  overflow: hidden;
+  border-radius: 14px;
+  color: var(--paper);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.deck-article[data-reader-theme='paper'] {
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+
+.deck-article[data-reader-theme='sepia'] {
+  background: color-mix(in srgb, var(--paper) 78%, var(--paper-muted));
+  color: var(--paper-ink);
+}
+
+.deck-tile > .deck-notify {
+  flex: none;
+  width: auto;
+  min-height: 44px;
+}
+
+.deck-notify {
+  align-self: flex-end;
+  margin: 0 16px 16px auto;
+  padding: 0 18px;
+  border: 1px solid color-mix(in srgb, var(--paper) 30%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 14%, transparent);
+  color: var(--paper);
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+}
+
+.deck-notify:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
+
+/* A sentence of the reference keeps a readable width on a phone; the table scrolls sideways. */
+.deck-under .widget-reference td:last-child {
+  min-width: 16em;
+}
+
+.deck-tile > .deck-notify:disabled {
+  opacity: 0.55;
+  cursor: default;
 }
