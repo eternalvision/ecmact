@@ -125,9 +125,8 @@ describe('the namespace `deck` (US6.1)', () => {
   it('names the number of the registry in words', () => {
     expect(widgets).toHaveLength(28);
     const [en, ru] = [messages.en.deck, messages.ru.deck];
-    expect([en.widgets.headline[0], en.chip.widgets, en.slots.widgets]).toEqual([
+    expect([en.widgets.headline[0], en.slots.widgets]).toEqual([
       'Twenty-eight widgets.',
-      '↓ the same twenty-eight as a list',
       'Twenty-eight widgets',
     ]);
     expect(ru.widgets.headline[0]).toBe('Двадцать восемь виджетов.');

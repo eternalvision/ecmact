@@ -5,13 +5,16 @@ import { motionKey } from '@site/lib/motion';
 import { paperInks, slotBox } from '@site/lib/stageMath';
 import { Stage, type StageCopy, type StageSlot } from '@site/ui/stage';
 
+const opened = vi.fn<(id: string) => void>();
+
 const copy: StageCopy = {
   crumb: 'ecmact / widgets',
   headline: ['Twelve widgets.', 'Pick one up.'],
   lead: 'Drag the paper.',
   columnLead: 'Scroll through.',
-  chip: '↓ the same twelve as a list',
-  listHref: '#list',
+  all: 'All widgets',
+  about: (tag) => `About ${tag}`,
+  open: (id) => opened(id),
   listName: 'Twelve widgets',
   toolbar: 'Stage',
   hold: 'Hold still',
@@ -140,11 +143,10 @@ afterEach(() => {
 });
 
 describe('the outline (J07, J08, G02)', () => {
-  it('holds the hero, the chip, the toolbar, the list and the minimap, in this order', () => {
+  it('holds the hero, the toolbar, the list and the minimap, in this order', () => {
     const { stage } = stageOf();
     expect([...stage.children].map((part) => part.className)).toEqual([
       'deck-hero',
-      'deck-chip',
       'deck-tools',
       'deck-field',
       'deck-map',
@@ -153,8 +155,8 @@ describe('the outline (J07, J08, G02)', () => {
     expect(stage.querySelectorAll('h1')).toHaveLength(1);
     expect(stage.querySelector('.deck-field')!.getAttribute('aria-label')).toBe('Twelve widgets');
     expect(stage.querySelector('.deck-map')!.getAttribute('aria-hidden')).toBe('true');
-    expect(stage.querySelector('.deck-chip')!.getAttribute('href')).toBe('#list');
     expect([...stage.querySelector('.deck-tools')!.children].map((e) => e.textContent)).toEqual([
+      'All widgets',
       'Hold still',
       'Tidy up',
       'Replay',
@@ -178,7 +180,11 @@ describe('the outline (J07, J08, G02)', () => {
     const { items, grips } = stageOf();
     expect(grips).toHaveLength(12);
     const rise = items[0]!.querySelector('.deck-rise')!;
-    expect([...rise.children].map((e) => e.className)).toEqual(['deck-grip', 'deck-card']);
+    expect([...rise.children].map((e) => e.className)).toEqual([
+      'deck-grip',
+      'deck-card',
+      'deck-info',
+    ]);
     expect(grips[0]!.getAttribute('aria-label')).toBe('Move x-card-0 with the arrow keys');
     expect(rise.querySelector('.deck-card > x-card-0')!.getAttribute('data-tag')).toBe('x-card-0');
     expect(items[0]!.querySelector('a')).toBeNull();
@@ -406,7 +412,7 @@ describe('the field (J02, J03, J11)', () => {
 
   it('takes no press on a panel for a drag', () => {
     const view = stageOf();
-    for (const part of ['.deck-hero', '.deck-chip', '.deck-tools']) {
+    for (const part of ['.deck-hero', '.deck-tools']) {
       pointer(view.stage.querySelector(part)!, 'pointerdown');
       expect(view.stage.hasAttribute('data-panning')).toBe(false);
     }
@@ -651,24 +657,15 @@ describe('the keyboard (J05, J06)', () => {
     expect(view.items.every((_, index) => view.layer(index) === '0')).toBe(true);
   });
 
-  it('moves the focus to the list by the chip', () => {
-    const list = document.createElement('section');
-    list.id = 'list';
-    list.scrollIntoView = vi.fn();
-    document.body.append(list);
+  it('opens the list by its button and the reference of a card by its own', () => {
+    opened.mockClear();
     const view = stageOf();
-    const chip = view.stage.querySelector<HTMLAnchorElement>('.deck-chip')!;
-    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
-    chip.dispatchEvent(click);
-    expect(click.defaultPrevented).toBe(true);
-    expect(document.activeElement).toBe(list);
-    list.setAttribute('tabindex', '0');
-    chip.click();
-    expect(list.getAttribute('tabindex')).toBe('0');
-    list.remove();
-    const plain = new MouseEvent('click', { bubbles: true, cancelable: true });
-    chip.dispatchEvent(plain);
-    expect(plain.defaultPrevented).toBe(false);
+    view.button('all').click();
+    view.items[1]!.querySelector<HTMLButtonElement>('.deck-info')!.click();
+    expect(opened.mock.calls).toEqual([['list'], ['x-card-1']]);
+    expect(view.items[1]!.querySelector('.deck-info')!.getAttribute('aria-label')).toBe(
+      'About x-card-1',
+    );
   });
 
   it('stands the lower panels at the edge of the window and never over the hero', () => {

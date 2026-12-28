@@ -25,8 +25,11 @@ const enter = (hash = '') => {
   return page;
 };
 
-/** The ids of the elements that were scrolled to. */
-let scrolled: string[];
+/** What the dialog of the page shows: the id of its head, or nothing while it is closed. */
+const shown = (page: HTMLElement) =>
+  page.querySelector<HTMLDialogElement>('.deck-dialog')!.open
+    ? page.querySelector('.deck-under .widget-reference h3, .deck-under h2')?.id
+    : undefined;
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -34,10 +37,6 @@ beforeEach(() => {
   (window as unknown as { happyDOM: { settings: Record<string, boolean> } }).happyDOM.settings[
     'handleDisabledFileLoadingAsSuccess'
   ] = true;
-  scrolled = [];
-  vi.spyOn(Element.prototype, 'scrollIntoView').mockImplementation(function (this: Element) {
-    scrolled.push(this.id);
-  });
 });
 
 afterEach(async () => {
@@ -56,61 +55,44 @@ describe('widgets page', () => {
     await settle();
     expect(added()).toHaveLength(1);
     expect(page.querySelectorAll('.deck-slot')).toHaveLength(28);
-    expect(page.querySelectorAll('.widget-reference')).toHaveLength(28);
   });
 
   it('fills the address of the page without its anchor into the gallery', async () => {
     const page = enter('#qr-share');
     await settle();
-    expect(page.querySelector('#list')).not.toBeNull();
-    expect(page.textContent).toContain('qr-share');
+    expect(shown(page)).toBe('qr-share');
   });
 
   it('speaks Russian', async () => {
     await useLocale('ru');
-    const page = enter();
+    const page = enter('#list');
     await settle();
     expect(page.querySelector('#reference')?.textContent).toBe(messages.ru.deck.reference.title);
     expect(page.textContent).not.toContain('`');
   });
 
-  it('scrolls nowhere without an anchor, or with one that names nothing', async () => {
-    enter();
-    enter('#nothing-of-this');
+  it('opens nothing without an anchor, or with one that names nothing', async () => {
+    const plain = enter();
     await settle();
-    expect(scrolled).toEqual([]);
-  });
-
-  it('lands on the entry of a widget once the part under the stage is there (AC-05)', async () => {
-    const page = enter('#cart-chip');
-    expect(page.querySelector('#cart-chip')).toBeNull();
+    expect(shown(plain)).toBeUndefined();
+    const unknown = enter('#nothing-of-this');
     await settle();
-    expect(scrolled).toEqual(['cart-chip']);
-  });
-
-  it('goes on waiting while other parts of the page arrive', async () => {
-    const page = enter('#cart-chip');
-    await vi.advanceTimersByTimeAsync(0);
-    page.append(document.createElement('div'));
-    await vi.advanceTimersByTimeAsync(0);
-    expect(scrolled).toEqual([]);
-    await settle();
-    expect(scrolled).toEqual(['cart-chip']);
+    expect(shown(unknown)).toBeUndefined();
   });
 
   it.each(widgets.flatMap((row) => row.former.map((old) => [old, row.tag])))(
-    'lands the old anchor %s on %s',
+    'answers the old anchor %s with %s (AC-05)',
     async (old, tag) => {
-      enter(`#${old}`);
+      const page = enter(`#${old}`);
       await settle();
-      expect(scrolled).toEqual([tag]);
+      expect(shown(page)).toBe(tag);
     },
   );
 
-  it.each(retiredTags)('lands the old anchor %s on the top of the reference', async (old) => {
-    enter(`#${old}`);
+  it.each(retiredTags)('answers the old anchor %s with the list', async (old) => {
+    const page = enter(`#${old}`);
     await settle();
-    expect(scrolled).toEqual(['reference']);
+    expect(page.querySelector('.deck-under #list')).not.toBeNull();
   });
 });
 

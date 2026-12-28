@@ -109,6 +109,10 @@ export interface Messages {
     edge: string;
     /** The link from the stage to its list. */
     chip: { widgets: string };
+    /** The name of the button of the reference of a card. */
+    about: string;
+    /** The button that closes the dialog of the reference. */
+    close: string;
     /** The name of the list of slots. */
     slots: { widgets: string };
     /** The head of the list under the stage of `/widgets`. */
@@ -288,7 +292,9 @@ const en: Messages = {
     moved: '{tag} moved {direction}',
     directions: { left: 'left', right: 'right', up: 'up', down: 'down' },
     edge: '{tag} is at the edge of the field',
-    chip: { widgets: '↓ the same twenty-eight as a list' },
+    chip: { widgets: 'All widgets' },
+    about: 'About {tag}',
+    close: 'Close',
     slots: { widgets: 'Twenty-eight widgets' },
     listTitle: 'All widgets as a list',
     sections: {
@@ -369,8 +375,7 @@ const en: Messages = {
       'poll-card': 'The votes of the gallery instance are a sample, and the widget says so.',
       'whats-new':
         'The updates of the gallery instance are a sample, and the widget says so to assistive technology.',
-      'launch-countdown':
-        'The gallery instance counts to a moment fourteen days after the visit and says "sample".',
+      'launch-countdown': 'The gallery instance counts to 29 May.',
       'toast-stack':
         'The notices of the gallery instance are a sample. `tone="light"` is for a light page, the default `dark` for a dark or a colorful one.',
       'reader-controls':
@@ -387,7 +392,7 @@ const en: Messages = {
       'testimonial-card':
         'The gallery instance shows bracketed placeholders and five sample stars.',
       'audio-clip':
-        'The page sets `src`; a host policy has to allow its origin in `media-src`. The clip of the gallery is a file of this site.',
+        'The page sets `src`; a host policy has to allow its origin in `media-src`. The gallery plays "The Eagle has landed" of Apollo 11, a recording of NASA that this site serves itself.',
       'price-toggle': 'The gallery instance shows bracketed placeholders for the prices.',
       'waitlist-card':
         'The gallery instance shows the placeholder `[N]` until the page sets `position`.',
@@ -735,7 +740,9 @@ const ru: Messages = {
     moved: '{tag} сдвинут {direction}',
     directions: { left: 'влево', right: 'вправо', up: 'вверх', down: 'вниз' },
     edge: '{tag} у края поля',
-    chip: { widgets: '↓ те же двадцать восемь списком' },
+    chip: { widgets: 'Все виджеты' },
+    about: 'О виджете {tag}',
+    close: 'Закрыть',
     slots: { widgets: 'Двадцать восемь виджетов' },
     listTitle: 'Все виджеты списком',
     sections: {
@@ -821,8 +828,7 @@ const ru: Messages = {
       'poll-card': 'Голоса в экземпляре галереи выдуманные, и виджет это пишет.',
       'whats-new':
         'Обновления в экземпляре галереи выдуманные, и виджет сообщает это вспомогательным технологиям.',
-      'launch-countdown':
-        'Экземпляр галереи считает до момента через четырнадцать дней после визита и пишет "sample".',
+      'launch-countdown': 'Экземпляр галереи считает до 29 мая.',
       'toast-stack':
         'Уведомления в экземпляре галереи выдуманные. `tone="light"` для светлой страницы, `dark` по умолчанию - для тёмной или пёстрой.',
       'reader-controls':
@@ -838,7 +844,7 @@ const ru: Messages = {
         'Строка в другой валюте берёт валюту из языка браузера, а не из местоположения.',
       'testimonial-card': 'Экземпляр галереи показывает заглушки в скобках и пять звёзд-образцов.',
       'audio-clip':
-        'Адрес `src` задаёт страница; политика хоста должна разрешить его origin в `media-src`. Файл галереи лежит на этом же сайте.',
+        'Адрес `src` задаёт страница; политика хоста должна разрешить его origin в `media-src`. В галерее звучит "The Eagle has landed" с Apollo 11 - запись NASA, она лежит на этом же сайте.',
       'price-toggle': 'Экземпляр галереи показывает вместо цен заглушки в скобках.',
       'waitlist-card':
         'Пока страница не задала `position`, экземпляр галереи показывает заглушку `[N]`.',

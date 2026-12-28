@@ -1,6 +1,5 @@
 import { effect, em, signal, tags } from 'ecmact';
 import { announce } from '@site/lib/announce';
-import { scrollToHash } from '@site/lib/links';
 import { readPaused, writePaused } from '@site/lib/motion';
 import {
   cardSize,
@@ -27,7 +26,7 @@ import {
   type Size,
 } from '@site/lib/stageMath';
 
-const { a, br, button, div, h1, li, p, section, span, ul } = tags;
+const { br, button, div, h1, li, p, section, span, ul } = tags;
 
 /** The narrowest stage; a narrower page shows the column (J12, Q23). */
 const columnBelow = 760;
@@ -110,10 +109,21 @@ export interface StageCopy {
   lead: string;
   /** The hero text of the column, which speaks of no dragging. */
   columnLead: string;
-  /** The text of the link to the list. */
-  chip: string;
-  /** The anchor of the list. */
-  listHref: string;
+  /** The button that opens the list of all widgets. */
+  all: string;
+  /**
+   * The name of the button that opens what there is to know about a card.
+   *
+   * @param tag - The tag of the card.
+   * @returns The name.
+   */
+  about: (tag: string) => string;
+  /**
+   * Opens what there is to know.
+   *
+   * @param id - The tag of a card, or `list`.
+   */
+  open: (id: string) => void;
   /** The name of the list of slots, which says how many cards it holds. */
   listName: string;
   /** The name of the toolbar. */
@@ -165,7 +175,7 @@ interface Drag {
 }
 
 /**
- * Builds the stage of a deck page (section 7.13 of the specification): the hero panel, the chip, the toolbar, the
+ * Builds the stage of a deck page (section 7.13 of the specification): the hero panel, the toolbar, the
  * field of slots and the minimap. It keeps its state in signals, writes it to the document as custom properties and
  * attributes, and answers the pointer and the keys (PL26 to PL29). The order of the nodes never changes.
  *
@@ -207,6 +217,7 @@ export const Stage = (slots: StageSlot[], copy: StageCopy) => {
   const tool = (className: string, name: string | undefined, text: string) =>
     button({ type: 'button', class: `deck-tool ${className}`, 'aria-label': name }, text);
 
+  const allButton = tool('deck-all', undefined, copy.all);
   const holdButton = tool('deck-hold', undefined, copy.hold);
   const tidyButton = tool('deck-tidy', undefined, copy.tidy);
   const replayButton = tool('deck-replay', undefined, copy.replay);
@@ -254,6 +265,21 @@ export const Stage = (slots: StageSlot[], copy: StageCopy) => {
           { class: 'deck-rise' },
           at(grips, index),
           body,
+          button(
+            {
+              type: 'button',
+              class: 'deck-info',
+              'aria-label': copy.about(slot.tag),
+              'aria-haspopup': 'dialog',
+              /**
+               * Opens the reference of the card.
+               *
+               * @returns Nothing.
+               */
+              onclick: () => copy.open(slot.tag),
+            },
+            span({ 'aria-hidden': 'true' }, '</>'),
+          ),
           slot.switch ? div({ class: 'deck-switch' }, slot.switch) : null,
         ),
       ),
@@ -285,9 +311,9 @@ export const Stage = (slots: StageSlot[], copy: StageCopy) => {
     p({ class: 'deck-lead' }, copy.lead),
     p({ class: 'deck-lead-column' }, copy.columnLead),
   );
-  const chip = a({ class: 'deck-chip', href: copy.listHref }, copy.chip);
   const tools = div(
     { class: 'deck-tools', role: 'group', 'aria-label': copy.toolbar },
+    allButton,
     holdButton,
     tidyButton,
     replayButton,
@@ -298,14 +324,13 @@ export const Stage = (slots: StageSlot[], copy: StageCopy) => {
   const stage: HTMLElement = section(
     { class: 'deck-stage', 'aria-labelledby': 'deck-title' },
     hero,
-    chip,
     tools,
     list,
     map,
   );
 
   /** The panels that show at the lower edge, which follow the edge of the window. */
-  const lower = [chip, tools, map];
+  const lower = [tools, map];
 
   /**
    * Reads the size of the stage now.
@@ -515,7 +540,7 @@ export const Stage = (slots: StageSlot[], copy: StageCopy) => {
       centre(event);
       return;
     }
-    if ([hero, chip, tools].some((panel) => path.includes(panel))) return;
+    if ([hero, tools].some((panel) => path.includes(panel))) return;
     let origin = pan.value;
     let card: number | null = null;
     if (index >= 0) {
@@ -861,13 +886,7 @@ export const Stage = (slots: StageSlot[], copy: StageCopy) => {
     on(replayButton, 'click', replay);
     on(outButton, 'click', () => step(-1));
     on(inButton, 'click', () => step(1));
-    on(chip, 'click', (event: MouseEvent) => {
-      const target = document.getElementById(copy.listHref.slice(1));
-      if (!target) return;
-      event.preventDefault();
-      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-      scrollToHash(copy.listHref);
-    });
+    on(allButton, 'click', () => copy.open('list'));
     dock();
 
     let seen: IntersectionObserver | undefined;

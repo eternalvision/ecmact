@@ -6,7 +6,7 @@ import { renderTable } from '@site/ui/blocks';
 import { CodeBlock } from '@site/ui/codeBlock';
 import { Stage, type StageSlot } from '@site/ui/stage';
 
-const { a, b, button, code, div, h2, h3, li, main, p, section, span, ul } = tags;
+const { a, b, button, code, dialog, div, h2, h3, li, main, p, section, span, ul } = tags;
 
 /** What a page knows about a visit, for the attributes of the gallery that depend on it. */
 export interface DeckVisit {
@@ -46,9 +46,6 @@ const nextBirthday = (now: number) => {
 
 /** The element that stands in a slot until the widget of the slot is mounted: it is never defined, so it is a plain box. */
 const placeholder = 'deck-box';
-
-/** How long the part under the stage waits for the widgets before it is built without them (G09). */
-const patience = 1500;
 
 /**
  * Runs a part of the page in a task of its own, so that no one task builds the whole page (Q21, D263).
@@ -185,10 +182,10 @@ const mount = (row: WidgetRow, box: Element, visit: DeckVisit) =>
  * Builds the stage of the gallery, with one slot per widget.
  *
  * @param input - The widgets, the texts and the visit.
- * @returns The stage and the moment its widgets are all mounted.
+ * @param open - Opens the reference of a widget, or the list of all.
+ * @returns The stage.
  */
-const stage = ({ rows, copy, visit }: DeckPageInput) => {
-  const mounts: Promise<void>[] = [];
+const stage = ({ rows, copy, visit }: DeckPageInput, open: (id: string) => void) => {
   const slots: StageSlot[] = rows.map((row) => ({
     tag: row.tag,
     element: document.createElement(placeholder),
@@ -199,8 +196,15 @@ const stage = ({ rows, copy, visit }: DeckPageInput) => {
     ...copy.widgets,
     columnLine: copy.column.line,
     columnLead: copy.column.lead,
-    chip: copy.chip.widgets,
-    listHref: '#list',
+    all: copy.chip.widgets,
+    /**
+     * Names the button of the reference of a card.
+     *
+     * @param tag - The tag of the card.
+     * @returns The name.
+     */
+    about: (tag) => copy.about.replace('{tag}', tag),
+    open,
     listName: copy.slots.widgets,
     toolbar: copy.toolbar,
     hold: copy.hold,
@@ -234,9 +238,9 @@ const stage = ({ rows, copy, visit }: DeckPageInput) => {
   });
   slots.forEach((slot, index) => {
     furnish(slot.tag, slot.element, copy);
-    mounts.push(mount(rows[index] as WidgetRow, slot.element, visit));
+    void mount(rows[index] as WidgetRow, slot.element, visit);
   });
-  return { element, mounted: Promise.all(mounts) };
+  return element;
 };
 
 /**
@@ -446,35 +450,89 @@ const referenceHead = ({ retired, copy }: DeckPageInput) => [
 ];
 
 /**
- * Fills the part under the stage, one part a task: the list, the note, the embed block, the head of the reference and
- * its entries (D263).
+ * Builds what the dialog shows for an anchor: the list with the note, the embed block and the head of the reference,
+ * or the entry of one widget.
  *
- * @param under - The part of the page under the stage.
+ * @param id - `list`, `reference` or a tag.
  * @param input - The widgets and the texts.
+ * @returns The nodes.
  */
-const fillUnder = (under: Element, input: DeckPageInput) => {
-  const parts = [
-    () => [list(input)],
-    () => [note(input)],
-    () => [embed(input)],
-    () => referenceHead(input),
-    ...input.rows.map((row) => () => [entry(row, input)]),
-  ];
-  parts.forEach((part) => {
-    later(() => {
-      if (under.isConnected) under.append(...part());
-    });
-  });
+const sheet = (id: string, input: DeckPageInput) => {
+  const row = input.rows.find((item) => item.tag === id);
+  if (row) return [entry(row, input)];
+  return [list(input), note(input), embed(input), referenceHead(input)].flat();
 };
 
 /**
- * Says which element an anchor of the gallery leads to: the list, the entry of a widget, the entry that succeeded an
- * old tag, or the top of the reference for a retired one.
+ * Makes the dialog of the page. It is filled on each opening and keeps the hash of the address at what it shows, so an
+ * address can be copied from it.
+ *
+ * @param input - The widgets and the texts.
+ * @returns The dialog and the function that opens it on an anchor.
+ */
+const reference = (input: DeckPageInput) => {
+  const body = div({ class: 'deck-under' });
+  const close = button(
+    { type: 'button', class: 'deck-close', 'aria-label': input.copy.close },
+    '✕',
+  );
+  const root = dialog(
+    { class: 'deck-dialog', 'aria-label': input.copy.reference.title },
+    close,
+    body,
+  );
+  /** Takes the dialog out of the address. */
+  const forget = () => {
+    const { pathname, search } = window.location;
+    window.history.replaceState(window.history.state, '', `${pathname}${search}`);
+  };
+  /** Closes the dialog. */
+  const shut = () => {
+    if (typeof root.close === 'function') root.close();
+    else {
+      root.removeAttribute('open');
+      forget();
+    }
+  };
+  /**
+   * Shows an anchor in the dialog.
+   *
+   * @param id - `list`, `reference` or a tag.
+   */
+  const open = (id: string) => {
+    body.replaceChildren(...sheet(id, input));
+    window.history.replaceState(window.history.state, '', `#${id}`);
+    if (!root.open) {
+      if (typeof root.showModal === 'function') root.showModal();
+      else root.setAttribute('open', '');
+    }
+    root.scrollTop = 0;
+    close.focus();
+  };
+  root.addEventListener('close', forget);
+  close.addEventListener('click', shut);
+  root.addEventListener('click', (event: MouseEvent) => {
+    // a press on the backdrop is a press on the dialog itself.
+    if (event.target === root) {
+      shut();
+      return;
+    }
+    const link = (event.target as Element).closest('.deck-list a');
+    if (!link) return;
+    event.preventDefault();
+    open((link.getAttribute('href') as string).slice(1));
+  });
+  return { root, open };
+};
+
+/**
+ * Says what an anchor of the gallery shows: the list, the reference of a widget, of the widget that succeeded an old tag,
+ * or the head of the reference for a retired one.
  *
  * @param hash - The hash of the address, with or without its `#`.
  * @param rows - The widgets.
  * @param retired - The retired tags.
- * @returns The id to scroll to, or nothing for an unknown anchor.
+ * @returns The id to show, or nothing for an unknown anchor.
  */
 export const anchorTarget = (
   hash: string,
@@ -488,24 +546,18 @@ export const anchorTarget = (
 };
 
 /**
- * The gallery page of the widgets (W23, W25): the stage with all of them, the list, the note, the embed block and the
- * reference. The page is returned with the stage and its boxes; the widgets follow, one a task, then the part under
- * the stage, one part a task: it waits for them, since every widget that mounts lays out all that is in the page, but
- * not longer than a script that does not come may hold the reference back (D263).
+ * The gallery page of the widgets (D269): the stage with all of them and a dialog with the list and the reference. The
+ * page is returned with the stage and its boxes; the widgets follow, one a task.
  *
  * @param input - The widgets, the texts, the visit and the longest address.
+ * @param hash - The hash of the address of the visit, which opens the dialog on what it names.
  * @returns The page.
  */
-export const DeckPage = (input: DeckPageInput) => {
-  const under = div({ class: 'wrap deck-under' });
-  const { element, mounted } = stage(input);
-  void Promise.race([
-    mounted,
-    new Promise((done) => {
-      setTimeout(done, patience);
-    }),
-  ]).then(() => {
-    fillUnder(under, input);
-  });
-  return main({ class: 'deck-page' }, element, under);
+export const DeckPage = (input: DeckPageInput, hash = '') => {
+  const { root, open } = reference(input);
+  const element = stage(input, open);
+  const id = anchorTarget(hash, input.rows, input.retired);
+  // the router puts the page in the document after this returns, and a dialog opens only there.
+  if (id !== undefined) later(() => (root.isConnected ? open(id) : undefined));
+  return main({ class: 'deck-page' }, element, root);
 };
