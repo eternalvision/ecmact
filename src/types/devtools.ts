@@ -57,7 +57,10 @@ export interface DevtoolsTap {
   error?(error: unknown, info: ErrorInfo & { handled: boolean }): void;
   /** A store exists, before any `storeChange` of it. */
   store?(store: object, info: { name?: string; signals: { state: ReadonlySignal<unknown> } }): void;
-  /** The state of a store changed, also when a reader throws. */
+  /**
+   * The state of a store changed, also when a reader throws. Called before the readers are told: `state` and `previous`
+   * are in the info, the state signal still holds the previous one.
+   */
   storeChange?(store: object, info: { state: unknown; previous: unknown }): void;
   /** A router was created, before its first `navigation`. */
   router?(
@@ -86,7 +89,10 @@ export interface DevtoolsTap {
       };
     },
   ): void;
-  /** A request was sent, and again when it settled; each attempt of a retry is its own pair. */
+  /**
+   * A request was sent, and again when it settled; each attempt of a retry is its own pair. `url` is as it is sent,
+   * with its query and a user in it: masking it is the tool's job.
+   */
   request?(info: {
     id: number;
     phase: 'start' | 'end';

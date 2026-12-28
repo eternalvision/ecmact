@@ -51,6 +51,18 @@ const tool = {
       connected: (element: Element) => checked(() => look(element)),
       disconnected: () => {},
       mount: (container: Element) => checked(() => look(container)),
+      error: () => {},
+      store: (_store: object, info: { signals: { state: object } }) => {
+        void (info.signals.state as { value: unknown }).value;
+        ask(info.signals.state);
+      },
+      storeChange: () => {},
+      resource: (_resource: object, info: { signals: Record<string, object> }) =>
+        Object.values(info.signals).forEach((source) => {
+          void (source as { value: unknown }).value;
+          ask(source);
+        }),
+      request: () => {},
     };
   },
 };

@@ -1,4 +1,5 @@
-import { ownComputed, ownSignal } from '@em/devtools/flag';
+import { tellStore, tellStoreChange } from '@em/devtools/data';
+import { dev, ownComputed, ownSignal } from '@em/devtools/flag';
 import { batch, type ReadonlySignal } from '@em/signals/signals';
 import { devtools, type DevtoolsOptions } from '@em/store/devtools';
 import { persist, type PersistApi, type PersistOptions } from '@em/store/persist';
@@ -166,6 +167,8 @@ export const createBase = <T>(creator: StateCreator<T>): StoreApi<T> => {
         ? next
         : { ...state, ...(next as object) }
     ) as T;
+    // before the readers: one that throws does not hide the change, and a change a reader makes is told after this one
+    if (dev) tellStoreChange(store, state, previous);
     batch(() => {
       mirror.value = state;
     });
@@ -380,5 +383,6 @@ export const createStore = <S extends object, A extends object = Record<never, n
       },
     });
   });
+  if (dev) tellStore(store, settings.name, store.state);
   return store as unknown as Store<S, A>;
 };

@@ -1,4 +1,5 @@
-import { ownSignal } from '@em/devtools/flag';
+import { tellResource } from '@em/devtools/data';
+import { dev, ownSignal } from '@em/devtools/flag';
 import { batch, onCleanup, untracked, watch } from '@em/signals/signals';
 
 /** What the fetcher of a resource receives. */
@@ -107,7 +108,7 @@ export const resource = <T>(
   };
   onCleanup(dispose);
 
-  return {
+  const handle: Resource<T> = {
     /**
      * Reads the latest result.
      *
@@ -151,4 +152,6 @@ export const resource = <T>(
     },
     dispose,
   };
+  if (dev) tellResource(handle, data, error, loading);
+  return handle;
 };
