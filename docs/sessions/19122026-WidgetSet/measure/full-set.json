@@ -1,8 +1,8 @@
 {
   "script": "full",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "c8227a83",
-  "at": "2026-12-28T20:12:54.705Z",
+  "commit": "6f678e38",
+  "at": "2026-12-28T21:11:39.758Z",
   "status": "measured",
   "story": "US6.1",
   "engines": {
@@ -126,7 +126,7 @@
             "label": true
           }
         ],
-        "orbs": [],
+        "orbs": [0, 0, 0],
         "grain": [
           {
             "own": "none",
@@ -307,7 +307,7 @@
             "label": true
           }
         ],
-        "orbs": [],
+        "orbs": [0, 0, 0],
         "grain": [
           {
             "own": "none",
@@ -488,7 +488,7 @@
             "label": true
           }
         ],
-        "orbs": [],
+        "orbs": [0, 0, 0],
         "grain": [
           {
             "own": "none",

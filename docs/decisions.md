@@ -1350,7 +1350,7 @@ The owner chose `max="2"` in the gallery attributes: with three notices the widg
 The trace of AC-12 found one task of about 600 ms at the load of the stage with the processor slowed four times (limit 50 ms; US1.4 had 76 ms with plain boxes, D200). The owner chose "По частям".
 
 - The stage stands with a box per slot; each widget takes its box in a task of its own once its element is defined; the list, the note, the embed block, the head of the reference and each entry follow, one a task, after the widgets or after 1.5 s without the script.
-- What is left, accepted by the owner: the task that makes the stage and its first layout. Recorded runs after the change: 129, 122 and 126 ms at the entrance (plain boxes on the same machine: 110 and 79 ms), and one task of 71 ms in one of the three scrolls of the column. On a busier machine earlier runs gave 116 to 184 ms, and 50 to 128 ms once in a pan. The record holds them.
+- What is left, accepted by the owner: the task that makes the stage and its first layout. Recorded runs after the change: 129, 122 and 126 ms at the entrance (plain boxes on the same machine: 110 and 79 ms), and one task of 71 ms in one of the three scrolls of the column. On a busier machine other runs gave 116 to 184 ms, and 50 to 128 ms once in a pan. The record holds them.
 - For US6.2: the part under the stage is not in the page when the route returns it, so a hash of the address is followed only after that part is built.
 
 ## D264 (2026-12-28) US6.1: what differs from the plan (#266)
@@ -1361,3 +1361,4 @@ The trace of AC-12 found one task of about 600 ms at the load of the stage with 
 - One line in `tests/content/widgets.test.ts` (not in the list): the new member of a row.
 - The two drags of AC-09 are run by `build/full.mjs`, not by `controls.mjs`.
 - The `src` of `audio-clip` is set by the session page only (D236 leaves it to US6.2).
+- `pages/moved.html` links `/widgets`, not the relative link of PL11: the old host pages are served from `hosts.ecmact.dev` (D225, PL34), and `hostPage` of `build-worker.mjs` rewrites that literal. It still throws for a page without the script tag: US6.2 has to let it pass.

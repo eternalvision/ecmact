@@ -20,6 +20,7 @@ US6.2 carries over:
 - Faces from `https://embed.ecmact.dev/fonts/` in `site.css` (PL6, D225, PL34).
 - `legacyBackdrop` and `legacyNativeControls` in `tests/widgetGuards.ts` leave.
 - The owner scans `qr-share` on iOS and Android first (AC-07).
+- `hostPage` of `build-worker.mjs` throws for a page without the widgets script: let `pages/moved.html` pass.
 - `ask-dock` index is US6.3.
 
 Keep:

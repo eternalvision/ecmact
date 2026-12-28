@@ -144,10 +144,12 @@ const readLayout = () => {
       label: label.offsetWidth > 0,
     };
   });
-  const orbs = [...document.querySelectorAll('.deck-tile-liquid [data-tag]')].flatMap((host) =>
-    [...(host.shadowRoot?.querySelectorAll('[class*="orb"]') ?? [])].map(
-      (node) => node.getAnimations().length,
-    ),
+  // the orbs of the board are a background of the tile (`deck.css`): neither it nor its layers may move.
+  const orbs = [...document.querySelectorAll('.deck-tile-liquid')].map(
+    (tile) =>
+      [null, '::before', '::after'].filter(
+        (layer) => getComputedStyle(tile, layer).animationName !== 'none',
+      ).length,
   );
   const grain = [...document.querySelectorAll('.deck-tile-editorial')].map((tile) => ({
     own: getComputedStyle(tile).backgroundImage.slice(0, 40),
@@ -321,9 +323,20 @@ const capture = async (browser) => {
   {
     const { ctx, page } = await open(browser, { width: 390, height: 844 });
     await page.screenshot({ path: `${captureFolder}/column-390.png` });
+    // a card of the column rises when it comes near the window: the page is scrolled through before the capture.
+    const end = await page.evaluate(
+      () => document.querySelector('.deck-under').getBoundingClientRect().top + window.scrollY,
+    );
+    for (let y = 0; y < end; y += 500) {
+      await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y);
+      await page.waitForTimeout(150);
+    }
+    await page.waitForTimeout(1500);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     await page.screenshot({
       path: `${captureFolder}/column-390-full.png`,
       fullPage: true,
+      clip: { x: 0, y: 0, width: 390, height: Math.ceil(end) },
       scale: 'css',
     });
     await ctx.close();
