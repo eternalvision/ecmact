@@ -841,6 +841,12 @@ body:has(.deck-dialog[open]) {
   overflow-wrap: anywhere;
 }
 
+.deck-under .widget-reference td:nth-child(3) code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
 .deck-tile > .deck-notify:disabled {
   opacity: 0.55;
   cursor: default;
