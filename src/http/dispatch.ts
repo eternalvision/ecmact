@@ -107,7 +107,7 @@ export const dispatch = async (config: HttpRequestConfig): Promise<HttpResponse>
   if (config.signal?.aborted) controller.abort();
   config.signal?.addEventListener('abort', forward);
 
-  if (dev) tellRequest(controller, method, url);
+  if (dev) tellRequest(controller.signal, method, url);
   const started = performance.now();
   try {
     const send = config.fetch ?? globalThis.fetch;
@@ -144,10 +144,10 @@ export const dispatch = async (config: HttpRequestConfig): Promise<HttpResponse>
         result,
       );
     }
-    if (dev) tellResponse(controller, response.status);
+    if (dev) tellResponse(controller.signal, response.status);
     return result;
   } catch (error) {
-    if (dev) tellFailure(controller, error, timedOut, config.clarifyTimeoutError);
+    if (dev) tellFailure(controller.signal, error, timedOut, config.clarifyTimeoutError);
     if (error instanceof HttpError) throw error;
     if (timedOut) {
       throw new HttpError(

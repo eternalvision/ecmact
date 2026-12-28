@@ -13,7 +13,7 @@ import { signal } from '@em/signals/signals';
 // without one, or for what a tool was never told of, can throw.
 describe('the records of data', () => {
   it('takes a change of a store no tool was told of, and the end of a request that was never sent', () => {
-    const attempt = new AbortController();
+    const attempt = new AbortController().signal;
     const state = signal(0);
     expect(() => {
       tellStoreChange({}, 1, 0);
