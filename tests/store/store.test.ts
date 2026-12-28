@@ -1,8 +1,9 @@
-import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
 import { createJSONStorage, type StateStorage } from '@em/store/persist';
 import { createBase, createStore } from '@em/store/store';
 import { effect } from '@em/signals/signals';
 import { shallow } from '@em/store/shallow';
+import { development, loadCopy, tool } from '@tests/devtools/reportsCopy';
 
 interface Counter {
   count: number;
@@ -345,5 +346,115 @@ describe('createStore', () => {
     expect(send.mock.calls.map(([action]) => action.type)).toEqual(['inner', 'outer']);
     store.setState({ count: 3 });
     expect(send).toHaveBeenLastCalledWith({ type: 'anonymous' }, expect.anything());
+  });
+});
+
+describe.runIf(development)('the store records', () => {
+  let copy: Awaited<ReturnType<typeof loadCopy>>;
+  beforeAll(async () => {
+    if (development) copy = await loadCopy();
+  });
+  beforeEach(() => {
+    tool.reset();
+    copy.warnings.resetWarnings();
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+    document.body.replaceChildren();
+  });
+
+  const counter = (options = {}) =>
+    copy.library.createStore(
+      { count: 0 },
+      (set) => ({ inc: () => set((state) => ({ count: state.count + 1 })) }),
+      options,
+    );
+
+  // AC-01
+  it('tells of a store, then of each change an action makes, with no signal of the store', () => {
+    const store = counter({ devtools: { name: 'counter' } });
+    const initial = store.getState();
+    store.inc();
+    expect(tool.records).toStrictEqual([
+      ['store', store, { name: 'counter', signals: { state: store.state } }],
+      ['storeChange', store, { state: store.getState(), previous: initial }],
+    ]);
+    expect(store.count).toBe(1);
+  });
+
+  it('names no store that was given no name, and tells nothing when nothing changes', () => {
+    const store = counter({ devtools: true });
+    store.setState(store.getState(), true);
+    expect(tool.records).toHaveLength(1);
+    expect((tool.records[0]![2] as { name?: string }).name).toBeUndefined();
+  });
+
+  it('tells a change that a reader makes after the one it answers', () => {
+    const store = counter();
+    store.subscribe((state) => {
+      if (state.count === 1) store.inc();
+    });
+    store.inc();
+    expect(
+      tool.records.slice(1).map((entry) => (entry[2] as { state: { count: number } }).state.count),
+    ).toEqual([1, 2]);
+  });
+
+  // AC-67
+  it('tells no change for what `persist` read back while the store was created', () => {
+    const storage = {
+      getItem: () => ({ state: { count: 7 }, version: 0 }),
+      setItem: () => {},
+      removeItem: () => {},
+    };
+    const store = counter({ persist: { name: 'records', storage } });
+    expect(store.count).toBe(7);
+    expect(tool.records.map((entry) => entry[0])).toEqual(['store']);
+    store.setState({ count: 8 });
+    expect(tool.records[1]).toStrictEqual([
+      'storeChange',
+      store,
+      { state: store.getState(), previous: expect.objectContaining({ count: 7 }) },
+    ]);
+  });
+
+  // AC-75
+  it('tells of a change whose effect throws, and lets the error leave', () => {
+    const store = counter();
+    const initial = store.getState();
+    const stop = copy.library.effect(() => {
+      if (store.count > 0) throw new Error('broken effect');
+    });
+    expect(() => store.inc()).toThrow('broken effect');
+    expect(tool.records[1]).toStrictEqual([
+      'storeChange',
+      store,
+      { state: store.getState(), previous: initial },
+    ]);
+    stop();
+  });
+
+  // AC-73
+  it('names the state signal as the source of a node bound to a field', () => {
+    const store = counter();
+    const text = copy.library.tags.p(() => String(store.count));
+    copy.library.mount(document.body, text);
+    expect(copy.inspect.sources(text.firstChild!)).toEqual([store.state]);
+    expect(copy.inspect.readers(store.state).nodes).toEqual([text.firstChild]);
+  });
+
+  // AC-03
+  it('keeps the store working when the members throw, and warns once a member', () => {
+    const log = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const broken = () => {
+      throw new Error('broken tool');
+    };
+    tool.on = { store: broken, storeChange: broken };
+    const store = counter();
+    counter();
+    store.inc();
+    store.inc();
+    expect(store.count).toBe(2);
+    expect(log).toHaveBeenCalledTimes(2);
   });
 });

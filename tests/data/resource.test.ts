@@ -1,7 +1,8 @@
-import { describe, expect, expectTypeOf, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
 import { effect, signal, tags } from '@em';
 import { resource, type Resource } from '@em/data/resource';
 import { owned } from '@em/signals/signals';
+import { development, loadCopy, tool } from '@tests/devtools/reportsCopy';
 
 const deferred = <T>() => {
   let resolve!: (value: T) => void;
@@ -249,5 +250,55 @@ describe('resource', () => {
     const user = resource(async () => ({ id: 1 }));
     expectTypeOf(user).toEqualTypeOf<Resource<{ id: number }>>();
     expectTypeOf(user.data).toEqualTypeOf<{ id: number } | undefined>();
+  });
+});
+
+describe.runIf(development)('the resource records', () => {
+  let copy: Awaited<ReturnType<typeof loadCopy>>;
+  beforeAll(async () => {
+    if (development) copy = await loadCopy();
+  });
+  beforeEach(() => {
+    tool.reset();
+    copy.warnings.resetWarnings();
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+    document.body.replaceChildren();
+  });
+
+  // AC-01
+  it('tells of a resource with its three signals, and of none of them as a signal of the application', () => {
+    const user = copy.library.resource(() => 'Ada');
+    expect(tool.records).toHaveLength(1);
+    const [member, told, info] = tool.records[0] as [string, object, { signals: object }];
+    expect(member).toBe('resource');
+    expect(told).toBe(user);
+    expect(Object.keys(info)).toEqual(['signals']);
+    expect(Object.keys(info.signals)).toEqual(['data', 'error', 'loading']);
+  });
+
+  // AC-73
+  it('names the data signal as the source of a node bound to `user.data`', async () => {
+    const user = copy.library.resource(() => 'Ada');
+    const { data } = (tool.records[0]![2] as { signals: { data: object } }).signals;
+    const text = copy.library.tags.p(() => String(user.data));
+    copy.library.mount(document.body, text);
+    await flush();
+    expect(copy.inspect.sources(text.firstChild!)).toEqual([data]);
+    expect(copy.inspect.read(data)).toEqual({ value: 'Ada', state: 'fresh' });
+  });
+
+  // AC-03
+  it('keeps the resource working when the member throws', async () => {
+    const log = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    tool.on.resource = () => {
+      throw new Error('broken tool');
+    };
+    const user = copy.library.resource(() => 'Ada');
+    copy.library.resource(() => 'Grace');
+    await flush();
+    expect(user.data).toBe('Ada');
+    expect(log).toHaveBeenCalledTimes(1);
   });
 });

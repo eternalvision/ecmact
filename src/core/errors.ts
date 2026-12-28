@@ -1,4 +1,6 @@
 import { getConfig, type ErrorHandler, type ErrorPhase } from '@em/core/config';
+import { dev } from '@em/devtools/flag';
+import { tap } from '@em/devtools/hook';
 
 const handlers = new WeakMap<Node, ErrorHandler>();
 
@@ -57,6 +59,7 @@ export const report = (
   scope?: Scope,
 ) => {
   const handler = (scope ? scope.handler : findHandler(element)) ?? getConfig().onError;
+  if (dev) tap?.error?.(error, { element, phase, event, handled: Boolean(handler) });
   if (!handler) throw error;
   handler(error, { element, phase, event });
 };

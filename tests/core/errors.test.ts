@@ -1,7 +1,8 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { configure } from '@em';
 import { resetConfig } from '@em/core/config';
 import { captureScope, catchErrors, guard, report } from '@em/core/errors';
+import { development, loadCopy, tool } from '@tests/devtools/reportsCopy';
 
 afterEach(() => {
   resetConfig();
@@ -117,5 +118,83 @@ describe('guard', () => {
     });
     expect(result).toBeUndefined();
     expect(handler.mock.calls[0][1]).toEqual({ element, phase: 'cleanup', event: undefined });
+  });
+});
+
+describe.runIf(development)('the error records', () => {
+  let copy: Awaited<ReturnType<typeof loadCopy>>;
+  beforeAll(async () => {
+    if (development) copy = await loadCopy();
+  });
+  beforeEach(() => {
+    tool.reset();
+    copy.warnings.resetWarnings();
+  });
+  afterEach(() => vi.restoreAllMocks());
+
+  const phases = ['mounted', 'unmounted', 'cleanup', 'event'] as const;
+
+  // AC-01
+  it.each(phases)('tells of an error in the %s phase before its handler runs', (phase) => {
+    const element = document.createElement('div');
+    const event = phase === 'event' ? 'click' : undefined;
+    const error = new Error(phase);
+    let seen = 0;
+    copy.errors.catchErrors(element, () => void (seen = tool.records.length));
+    copy.errors.report(error, element, phase, event);
+    expect(tool.records).toStrictEqual([
+      ['error', error, { element, phase, event, handled: true }],
+    ]);
+    expect(seen).toBe(1);
+  });
+
+  // AC-01, K11: without a handler the same error leaves, as before
+  it.each(phases)('tells of an error in the %s phase that nothing takes', (phase) => {
+    const element = document.createElement('div');
+    const event = phase === 'event' ? 'click' : undefined;
+    const error = new Error(phase);
+    expect(() => copy.errors.report(error, element, phase, event)).toThrow(error);
+    expect(tool.records).toStrictEqual([
+      ['error', error, { element, phase, event, handled: false }],
+    ]);
+  });
+
+  it('counts the handler of the configuration', () => {
+    const element = document.createElement('div');
+    copy.library.configure({ onError: () => {} });
+    copy.errors.report('oops', element, 'mounted');
+    expect(tool.records[0]![2]).toMatchObject({ handled: true });
+    copy.library.configure({ onError: undefined });
+  });
+
+  // AC-66
+  it('subscribes the running effect to nothing a tool reads', () => {
+    const element = document.createElement('div');
+    const other = copy.library.signal(0);
+    copy.errors.catchErrors(element, () => {});
+    tool.on.error = () => void other.value;
+    let runs = 0;
+    const stop = copy.library.effect(() => {
+      runs++;
+      copy.errors.report('x', element, 'mounted');
+    });
+    other.value = 1;
+    expect(runs).toBe(1);
+    stop();
+  });
+
+  // AC-03
+  it('keeps the handling when the member throws, and warns once', () => {
+    const log = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const element = document.createElement('div');
+    const handler = vi.fn();
+    copy.errors.catchErrors(element, handler);
+    tool.on.error = () => {
+      throw new Error('broken tool');
+    };
+    copy.errors.report('a', element, 'mounted');
+    copy.errors.report('b', element, 'mounted');
+    expect(handler).toHaveBeenCalledTimes(2);
+    expect(log).toHaveBeenCalledTimes(1);
   });
 });

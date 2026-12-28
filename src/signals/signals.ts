@@ -474,6 +474,16 @@ const told = <T extends object>(source: T, kind: 'signal' | 'computed') => {
 };
 
 /**
+ * Tells the inspect functions of sources of the library itself that a tool is handed, those of a store, a router or a
+ * resource, so that `sources` and `readers` name them (AC-73). Called with a tool attached only.
+ *
+ * @param sources - The sources.
+ */
+export const handOut = (...sources: object[]) => {
+  sources.forEach((source) => known.add(source));
+};
+
+/**
  * Ties the effect that is running to the node its binding writes to, so that the inspect functions can answer for the
  * node. The bindings of a development copy call it on every run.
  *
