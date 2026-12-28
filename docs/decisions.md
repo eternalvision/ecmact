@@ -1386,3 +1386,25 @@ The trace of AC-12 found one task of about 600 ms at the load of the stage with 
 - The owner: "widgets и examples объедени в одно ... содержимое страницы examples вообще затри и удали эти examples". Asked how far, he chose everything with the live demos: "все вместе полностью, виджеты в widgets становятся примерами в docs". The page `/examples`, the atlas, the demo files, the demos of the guides and the examples of the playground go; the guides show widgets of the gallery in their place; old addresses lead to `/widgets`. The estimate of the home page stays.
 - The menu at the bottom of the window instead of the header and the footer (one element at rest, a liquid shader, light noise, the colors of the brand) and a contents widget on every page: asked how, "Сразу в этой ветке". Set aside: a prototype first and a story of their own.
 - Takes back Q3 (the examples are not touched) and US7.1 (the stage of `/examples`) of the plan 1.2.
+
+## D269 (2026-12-28) Second round of feedback on the built branch of US6.2 (#267)
+
+The owner, on captures of the branch:
+
+1. A widget appears by a change of its opacity and blur, with a backdrop blur.
+2. The paper of the stage becomes black and white in place of the warm white.
+3. The list and the reference under the stage go: the stage always fills the page, and each widget has a button that opens its information in a dialog or on a route of its own.
+4. The left menu of the guides is a widget that unfolds like the one on the right, with a search of its own.
+5. The flags have round corners; the language of a first visit is always English.
+6. `launch-countdown` counts to 29 May, his birthday, of this year or the next.
+7. `contrast-check` leaves the yellow that another widget has.
+8. `audio-clip` plays a sound of NASA and says which sound it is.
+9. The notches of `testimonial-card` show their edges, at rest and picked up: they must be cut through.
+10. `copy-command` gets a look of its own: its card looks like those of `otp-input` and `whats-new`.
+
+Items 6 to 10 change widgets against the design board, by his word.
+
+## D270 (2026-12-28) The sound of `audio-clip` and the ground of the stage (#267)
+
+- The sound: "The Eagle has landed" of Apollo 11, from https://www.nasa.gov/historical-sounds/ (`569462main_eagle_has_landed.mp3`), chosen by the owner over the beep of Sputnik and "one small step", with his yes to the download.
+- The paper of the stage takes the colors of the site, in place of the warm white of D133: asked between black with white dots and a ground that follows the theme, "в цветовой гамме сайта".
