@@ -1380,3 +1380,9 @@ The trace of AC-12 found one task of about 600 ms at the load of the stage with 
 - The fan of the home page holds the widgets themselves, with no card around them and no example: the twenty-two that are cards. Replaces the drawing of D266; the home page has its first headline and line above the fan again.
 - The header: the link to GitHub is its mark, the language control shows the flag of the other language, the theme control that follows the system shows a sun and a moon.
 - The band behind the docs pages climbs and leaves in 60 seconds instead of 190 (D221).
+
+## D268 (2026-12-28) The old examples go entirely, and the chrome of the site is redesigned, in the branch of US6.2 (#267)
+
+- The owner: "widgets и examples объедени в одно ... содержимое страницы examples вообще затри и удали эти examples". Asked how far, he chose everything with the live demos: "все вместе полностью, виджеты в widgets становятся примерами в docs". The page `/examples`, the atlas, the demo files, the demos of the guides and the examples of the playground go; the guides show widgets of the gallery in their place; old addresses lead to `/widgets`. The estimate of the home page stays.
+- The menu at the bottom of the window instead of the header and the footer (one element at rest, a liquid shader, light noise, the colors of the brand) and a contents widget on every page: asked how, "Сразу в этой ветке". Set aside: a prototype first and a story of their own.
+- Takes back Q3 (the examples are not touched) and US7.1 (the stage of `/examples`) of the plan 1.2.
