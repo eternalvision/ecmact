@@ -1,16 +1,22 @@
 import { tap } from '@em/devtools/hook';
 import type { RouterLocation } from '@em/router/router';
-import { handOut } from '@em/signals/signals';
-import type { DevtoolsTap } from '@em/types/devtools';
+import { handOut, type ReadonlySignal } from '@em/signals/signals';
 
 // What a development copy tells a tool about routers (K14). Every call of this module stands behind `dev`, so a
 // production build drops it.
 
-/** What `router` says about a router: the signals it hands out. */
-type RouterInfo = Parameters<NonNullable<DevtoolsTap['router']>>[1];
+// The types of the parameters are spelled out: a declaration may name no `Parameters` and no `NonNullable`.
 
-/** What `navigation` says about a committed location. */
-type NavigationInfo = Parameters<NonNullable<DevtoolsTap['navigation']>>[1];
+/** The signals that `router` hands out. */
+interface RouterSignals {
+  /** The `location` of the router. */
+  location: ReadonlySignal<RouterLocation>;
+  /** The `match` of the router. */
+  match: ReadonlySignal<unknown>;
+}
+
+/** How the router got to a committed location, as `navigation` says it. */
+type NavigationKind = 'load' | 'push' | 'replace' | 'pop';
 
 /** What the router found for a path: the pattern of the matched route and the parameters. */
 interface Found {
@@ -26,7 +32,7 @@ interface Found {
  * @param router - The router.
  * @param signals - Its `location` and `match`.
  */
-export const reportRouter = (router: object, signals: RouterInfo['signals']) => {
+export const reportRouter = (router: object, signals: RouterSignals) => {
   if (!tap) return;
   handOut(signals.location, signals.match);
   tap.router?.(router, { signals });
@@ -42,7 +48,7 @@ export const reportRouter = (router: object, signals: RouterInfo['signals']) => 
  */
 export const reportNavigation = (
   router: object,
-  kind: NavigationInfo['kind'],
+  kind: NavigationKind,
   location: RouterLocation,
   find: (path: string) => Found | undefined,
 ) => {
