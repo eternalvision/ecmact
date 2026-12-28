@@ -1001,7 +1001,7 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     expect(sheetText).toMatch(
       /@media \(min-width: 861px\) \{\s*\.cards\[data-stacked\] \.cd:not\(:last-child\) \{\s*pointer-events: none;/,
     );
-    expect(body('.cd:focus')).toContain('z-index: 3');
+    expect(body('.cd:focus-within')).toContain('z-index: 3');
     expect(body('.fan')).toContain('overflow-x: clip');
     const block = /@media \(max-width: 860px\) \{([\s\S]*?)\n\}\n/.exec(sheetText)?.[1] ?? '';
     expect(block).toMatch(/\.cards \{[^}]*overflow-x: auto;[^}]*scroll-snap-type: x mandatory;/);

@@ -4,6 +4,7 @@ import { mount } from 'ecmact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { messages } from '@site/content/messages';
 import { entryName, source } from '@site/demos/estimate';
+import { widgets } from '@site/content/widgets';
 import { home } from '@site/pages/home';
 import { external } from '@site/ui/header';
 import { disposeRouters, makeRouter, resetLocale, useLocale } from '@tests/helpers';
@@ -17,8 +18,6 @@ afterEach(() => {
   disposeRouters();
   document.body.replaceChildren();
 });
-
-const fanTags = ['team-clock', 'price-toggle', 'whats-new', 'cart-chip', 'slot-picker'];
 
 describe('home', () => {
   const build = () => {
@@ -40,9 +39,7 @@ describe('home', () => {
       [...page.querySelectorAll('h1, h2, h3, h4')].map((heading) => heading.localName),
     ).toEqual(['h1', 'h2', 'h2']);
     expect(page.querySelectorAll('h1')).toHaveLength(1);
-    expect(page.querySelector('.fan h2')?.textContent).toBe(
-      'Widgets that keep their look on any page',
-    );
+    expect(page.querySelector('.fan h2')?.textContent).toBe(messages.en.home.fanTitle);
     expect(page.querySelector('.closing h2')?.textContent).toBe('Start a project');
   });
 
@@ -149,27 +146,36 @@ describe('home', () => {
     expect(reveal.querySelector('[aria-hidden]')).toBeNull();
   });
 
-  it('opens the fan of five widget cards, each leading to its entry in the gallery (H05)', () => {
+  it('opens the fan of five cards drawn for the visit, each leading to the place of what it shows (H05)', () => {
+    // the lowest number draws the first five of the list.
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    const tags = widgets.slice(0, 5).map((row) => row.tag);
     const { page, router } = build();
     const fan = page.querySelector('.fan')!;
-    expect(fan.querySelector('h2 + p')?.textContent).toBe(
-      'Each one is a custom element with its own Shadow DOM.',
+    expect(fan.querySelector('h2 + p')?.textContent).toBe(messages.en.home.fanLine);
+    const cards = [...fan.querySelectorAll<HTMLElement>('.cards > .cd')];
+    const links = cards.map((card) => card.querySelector<HTMLAnchorElement>('a.showcase-link')!);
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(
+      tags.map((tag) => `/widgets#${tag}`),
     );
-    const cards = [...fan.querySelectorAll<HTMLAnchorElement>('.cards > a.cd')];
-    expect(cards.map((card) => card.querySelector('code')?.textContent)).toEqual(
-      fanTags.map((tag) => `<${tag}>`),
-    );
-    expect(cards.map((card) => card.getAttribute('href'))).toEqual(
-      fanTags.map((tag) => `/widgets#${tag}`),
-    );
+    cards.forEach((card, index) => {
+      expect(card.querySelector('.showcase-preview')!.querySelector(tags[index]!)).not.toBeNull();
+      expect(card.style.getPropertyValue('--i')).toBe(`${index - 2}`);
+    });
     expect(fan.querySelector('.cards')?.getAttribute('role')).toBe('group');
-    expect(fan.querySelector('.cards')?.getAttribute('aria-label')).toBe(
-      'Widgets, each a link to its entry in the gallery',
-    );
-    cards.forEach((card, index) => expect(card.style.getPropertyValue('--i')).toBe(`${index - 2}`));
-    cards[1]!.click();
+    expect(fan.querySelector('.cards')?.getAttribute('aria-label')).toBe(messages.en.home.fanLabel);
+    links[1]!.click();
     expect(router.location.value.path).toBe('/widgets');
-    expect(router.location.value.hash).toBe('#price-toggle');
+    expect(router.location.value.hash).toBe(`#${tags[1]}`);
+  });
+
+  it('draws other cards for another visit, examples among them', () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.999);
+    const { page } = build();
+    const kinds = [...page.querySelectorAll('.cards .showcase')].map((card) =>
+      card.getAttribute('data-kind'),
+    );
+    expect(kinds).toEqual(['example', 'example', 'example', 'example', 'example']);
   });
 
   it('has the closing call with the guide, the starter, the install line and the four badges (H07)', () => {
@@ -280,20 +286,6 @@ describe('home motion (US3.2)', () => {
     return page;
   };
 
-  it('draws each card of the fan as a drawing that holds no text and is hidden from assistive technology (H05, H06, A04)', () => {
-    const page = build();
-    const cards = [...page.querySelectorAll('.cards > a.cd')];
-    expect(cards.map((card) => card.querySelector('.art')?.className)).toEqual(
-      fanTags.map((tag) => `art ${tag}`),
-    );
-    cards.forEach((card) => {
-      const art = card.querySelector('.art')!;
-      expect(art.getAttribute('aria-hidden')).toBe('true');
-      expect(art.textContent).toBe('');
-      expect(card.textContent).toBe(`<${card.getAttribute('href')!.slice(9)}>`);
-    });
-  });
-
   it('has a pause control in the cast panel: a button with its state in aria-pressed, named in the language (M09, AC-04)', () => {
     const page = build();
     const control = page.querySelector<HTMLButtonElement>('.cast button.pause')!;
@@ -399,9 +391,7 @@ describe('home in Russian', () => {
     expect(
       words.filter((word) => word.classList.contains('hot')).map((w) => w.textContent),
     ).toEqual(['только', 'читает.', 'ничего']);
-    expect(page.querySelector('.fan h2')?.textContent).toBe(
-      'Виджеты, которые сохраняют свой вид на любой странице',
-    );
+    expect(page.querySelector('.fan h2')?.textContent).toBe(messages.ru.home.fanTitle);
     expect(page.querySelector('.closing h2')?.textContent).toBe('Начать проект');
     const [guide, starter] = [...page.querySelectorAll('.closing .acts a')];
     expect([guide!.textContent, starter!.textContent]).toEqual([

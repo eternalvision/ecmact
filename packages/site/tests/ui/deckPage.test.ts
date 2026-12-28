@@ -336,13 +336,13 @@ describe('anchorTarget', () => {
 });
 
 describe('the builder reads nothing of its own (AC-07)', () => {
-  it('imports neither the registry nor a route, and only the route of the gallery calls it', () => {
+  it('imports neither the registry nor a route, and only the route of the gallery calls it, and the fan of the home page borrows how it makes a widget', () => {
     const source = everything['/src/ui/deckPage.ts']!;
     expect(source).not.toMatch(/import (?!type)[^;]*content\/widgets/);
     expect(source).not.toMatch(/@site\/(pages|app|routes)/);
     const callers = Object.entries(everything).filter(
       ([path, code]) => path !== '/src/ui/deckPage.ts' && code.includes('ui/deckPage'),
     );
-    expect(callers.map(([path]) => path)).toEqual(['/src/pages/widgets.ts']);
+    expect(callers.map(([path]) => path)).toEqual(['/src/pages/widgets.ts', '/src/ui/showcase.ts']);
   });
 });

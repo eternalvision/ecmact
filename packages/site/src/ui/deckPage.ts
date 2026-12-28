@@ -83,7 +83,7 @@ const fill = (value: string, visit: DeckVisit) =>
  * @param visit - The visit.
  * @returns The element.
  */
-const instance = (row: WidgetRow, visit: DeckVisit) => {
+export const galleryElement = (row: WidgetRow, visit: DeckVisit) => {
   const element = document.createElement(row.tag);
   element.setAttribute('data-tag', row.tag);
   Object.entries(row.gallery).forEach(([name, value]) => {
@@ -98,7 +98,7 @@ const instance = (row: WidgetRow, visit: DeckVisit) => {
  * @param row - The widget.
  * @returns The ground, or nothing for a card.
  */
-const tileOf = (row: WidgetRow) =>
+export const tileOf = (row: WidgetRow) =>
   row.family === 'liquid' || row.family === 'editorial' ? row.family : undefined;
 
 /**
@@ -109,7 +109,7 @@ const tileOf = (row: WidgetRow) =>
  * @param element - Its element, already on its tile.
  * @param copy - The texts.
  */
-const furnish = (tag: string, element: Element, copy: Messages['deck']) => {
+export const furnish = (tag: string, element: Element, copy: Messages['deck']) => {
   if (tag === 'reader-controls') {
     element.before(p({ id: 'deck-article', class: 'deck-article' }, copy.tiles.article));
   }
@@ -163,7 +163,7 @@ const mount = (row: WidgetRow, box: Element, visit: DeckVisit) =>
         later(() => {
           // a page that was left builds nothing.
           if (box.isConnected) {
-            const widget = instance(row, visit);
+            const widget = galleryElement(row, visit);
             box.replaceWith(widget);
             widget.parentElement?.querySelector('.deck-notify')?.removeAttribute('disabled');
           }

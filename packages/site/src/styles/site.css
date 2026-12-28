@@ -950,30 +950,21 @@ em-motion-control {
   position: absolute;
   top: 0;
   left: 50%;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  gap: 14px;
   width: var(--cw);
   height: 296px;
   margin-left: calc(var(--cw) / -2);
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: var(--panel);
   color: var(--text);
-  text-align: left;
-  text-decoration: none;
   transform-origin: 50% 140%;
   transform: rotate(calc(var(--i) * 7deg * var(--open, 1)))
     translateX(calc(var(--i) * var(--step) * var(--open, 1)));
-  box-shadow: 0 24px 50px -24px var(--cast-ink);
+  filter: drop-shadow(0 18px 24px var(--cast-ink));
 }
 
-.cd:hover {
-  border-color: var(--bronze);
+.cd:hover .showcase {
+  outline: 1px solid var(--bronze);
 }
 
-.cd:focus {
+.cd:focus-within {
   z-index: 3;
 }
 

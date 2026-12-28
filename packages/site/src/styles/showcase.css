@@ -1,0 +1,59 @@
+/* What stands on the five cards of the fan on the home page: a live widget or a live example, drawn at its own size and scaled into the card. The preview is inert and hidden from assistive technology; the link over it is the one target of the card. */
+
+.showcase {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.showcase-fit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(var(--fit, 0.8));
+}
+
+/* A widget has the size of its card in the gallery and draws its own ground. */
+.showcase[data-kind='widget'] .showcase-fit {
+  display: grid;
+  width: 260px;
+  height: 360px;
+}
+
+/* A box of the size of the card, until the script of the widgets has drawn into it. */
+.showcase[data-kind='widget'] .showcase-fit > :not(:defined) {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+}
+
+.showcase[data-kind='example'] {
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.showcase[data-kind='example'] .showcase-fit {
+  --fit: 0.5;
+
+  width: 420px;
+}
+
+.showcase-name {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 10px 14px;
+  background: var(--panel);
+  font-size: 14px;
+  text-align: center;
+}
+
+.showcase-link {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+}

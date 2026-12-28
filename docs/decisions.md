@@ -1368,3 +1368,9 @@ The trace of AC-12 found one task of about 600 ms at the load of the stage with 
 - The owner, testing the built branch of US6.2: "вообще я хотел чтобы это полотно было бесконечным". Asked what infinite means: the cards repeat in every direction (after the last comes the first again, no empty paper). Set aside: the same group of cards on paper without edges.
 - Asked when: after the switch of `/widgets`, as a story of its own. US6.2 publishes the bounded field of the specification 1.2 and the prototype.
 - To settle in its specification before any code: J02 and J16 (the wheel no longer reaches a limit, so the page under the stage is reached by the chip, the keyboard and the scroll bar), the minimap (J11), the Tab walk (J07), "Tidy up", and how one element per widget fills a window larger than the field at 40%.
+
+## D266 (2026-12-28) The fan of the home page shows live widgets and examples, drawn at random (#267)
+
+- The owner, on the five drawn cards of the fan: "мне не нравится абсолютно ... из всех наших новых примеров и виджетов рандомно именно их и пихай". Every visit draws five of all twenty-eight widgets and all examples that run on their own; each card runs, is inert, and leads to its entry.
+- Changes the specification: the home page now asks for the script of the widgets (when the fan comes near the window), and for the services of a widget such as `repo-pulse` when it is drawn. The drawings of H05 and H06 are gone.
+- New copy above the fan, in both languages, to be confirmed by the owner.

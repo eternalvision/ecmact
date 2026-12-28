@@ -7,14 +7,12 @@ import { CodeBlock } from '@site/ui/codeBlock';
 import { copyButton } from '@site/ui/copyButton';
 import { external } from '@site/ui/header';
 import { svg } from '@site/ui/logo';
+import { draw, fanSize, loadWhenNear, pieces, Showcase } from '@site/ui/showcase';
 import { StarterLink } from '@site/ui/starterDialog';
 
 const { a, button, canvas, code, div, h1, h2, img, main, p, section, span } = tags;
 
 const install = 'npm create ecmact@latest';
-
-/** The widgets of the fan, in the order they are laid out from the left. */
-const fan = ['team-clock', 'price-toggle', 'whats-new', 'cart-chip', 'slot-picker'];
 
 /** The badges: the picture, its width (shields.io draws them 20 px high), the text, and where it leads. */
 const badges = [
@@ -187,27 +185,28 @@ const reveal = () => {
 };
 
 /**
- * The fan of five widgets, laid open. Each card names its widget and leads to its entry in the gallery.
+ * The fan of five cards, laid open: widgets and examples drawn at random for this visit, each running and each leading
+ * to its own place.
  *
  * @param router - The router.
  * @returns The section.
  */
-const widgetFan = (router: Router) =>
-  section(
+const widgetFan = (router: Router) => {
+  const picked = draw(pieces, fanSize);
+  const fan = section(
     { class: 'fan' },
     h2(m().fanTitle),
     p(m().fanLine),
     div(
       { class: 'cards', role: 'group', 'aria-label': m().fanLabel },
-      fan.map((tag, index) =>
-        router.link(
-          { to: `/widgets#${tag}`, class: 'cd', style: { '--i': String(index - 2) } },
-          span({ class: `art ${tag}`, 'aria-hidden': 'true' }),
-          code(`<${tag}>`),
-        ),
+      picked.map((piece, index) =>
+        div({ class: 'cd', style: { '--i': String(index - 2) } }, Showcase(router, piece)),
       ),
     ),
   );
+  if (picked.some((piece) => 'widget' in piece)) loadWhenNear(fan);
+  return fan;
+};
 
 /**
  * One badge: the picture over its own text, with a fixed size and lazy loading. When the service does not
