@@ -44,6 +44,8 @@ The limit is 15 ns: not breached. A run at load 7 with a busy spell before it re
 
 `npm run lint && npm run format:check && npm run typecheck && npm test`: happy-dom (`dom` and `dom-dev`, coverage 100%) 2545 passed and 51 skipped; the library in Chromium (coverage 100%), Firefox and WebKit 1409 passed and 14 skipped each; the browser tests of the playground and of `packages/devtools` and the workspaces pass. At a load average of about 48 six browser tests of the playground failed in Firefox; `npm run test:firefox` on a quieter machine passed whole. `test:hook`, `test:llm` and `test:consumer` pass.
 
+After `main` (`384de67`, #414) was merged in, the whole gate passed again in one run: 2545 and 51 skipped in happy-dom, the same numbers in the three engines, and `check-hook.ts --base 384de67` with both production files identical and every size row equal.
+
 The Firefox test `scrolls to the top without a transition when the lazy view fails` did not fail in any run.
 
 ## Review
