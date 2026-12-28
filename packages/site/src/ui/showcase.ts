@@ -89,17 +89,27 @@ const widgetPreview = (row: WidgetRow) => {
  * @returns The element.
  */
 export const Showcase = (router: Router, piece: Piece) => {
-  const widget = 'widget' in piece ? piece.widget : undefined;
-  const demo = 'demo' in piece ? piece.demo : undefined;
-  const title = demo ? (text().demos[demo.id]?.title ?? demo.title) : `<${widget!.tag}>`;
-  const fit = div({ class: 'showcase-fit' }, demo ? demo.create() : widgetPreview(widget!));
+  const { title, to, content } =
+    'widget' in piece
+      ? {
+          title: `<${piece.widget.tag}>`,
+          to: `/widgets#${piece.widget.tag}`,
+          content: widgetPreview(piece.widget),
+        }
+      : {
+          title: text().demos[piece.demo.id]?.title ?? piece.demo.title,
+          to: `/examples#${piece.demo.id}`,
+          content: piece.demo.create(),
+        };
+  const example = 'demo' in piece;
+  const fit = div({ class: 'showcase-fit' }, content);
   const preview = div({ class: 'showcase-preview', 'aria-hidden': 'true', inert: true }, fit);
   const box = div(
-    { class: 'showcase', 'data-kind': widget ? 'widget' : 'example' },
+    { class: 'showcase', 'data-kind': example ? 'example' : 'widget' },
     preview,
-    demo && span({ class: 'showcase-name', 'aria-hidden': 'true' }, title),
+    example && span({ class: 'showcase-name', 'aria-hidden': 'true' }, title),
     router.link({
-      to: widget ? `/widgets#${widget.tag}` : `/examples#${demo!.id}`,
+      to,
       class: 'showcase-link',
       'aria-label': title,
     }),
