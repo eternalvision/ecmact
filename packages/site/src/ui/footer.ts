@@ -30,7 +30,6 @@ export const Footer = (router: Router) => {
         router.link({ to: '/docs/getting-started' }, m.gettingStarted),
         router.link({ to: '/docs/components' }, m.components),
         router.link({ to: '/docs/signals' }, m.signals),
-        router.link({ to: '/examples' }, m.examples),
       ),
       div(
         strong(m.build),

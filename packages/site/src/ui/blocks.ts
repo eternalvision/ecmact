@@ -1,11 +1,10 @@
 import { tags } from 'ecmact';
 import { text } from '@site/content/messages';
 import type { Block, HeadingBlock, TableBlock } from '@site/content/types';
-import { findDemo } from '@site/demos/index';
 import { anchorIds, headingAliases } from '@site/lib/anchors';
 import { parseInline } from '@site/lib/inline';
 import { CodeBlock } from '@site/ui/codeBlock';
-import { DemoFrame } from '@site/ui/demoFrame';
+import { WidgetFrame } from '@site/ui/widgetFrame';
 
 const { aside, div, li, p, span, strong, table, tbody, td, th, thead, tr } = tags;
 
@@ -84,7 +83,8 @@ export const renderTable = (block: TableBlock, labelledBy?: string) => {
 
 /**
  * Renders the blocks of a page into DOM nodes and collects the headings. A heading has the id of its text and an
- * empty `span` for each of its aliases, so that an old link still lands on it. Demos that do not exist are left out.
+ * empty `span` for each of its aliases, so that an old link still lands on it. A widget that has no source to show is left
+ * out.
  *
  * @param blocks - The blocks.
  * @param here - The path of the guide that the blocks belong to, so that its code does not link to itself.
@@ -107,7 +107,7 @@ export const renderBlocks = (blocks: Block[], here?: string): Rendered => {
    * Renders one block.
    *
    * @param block - The block.
-   * @returns The node, or `undefined` for a demo that does not exist.
+   * @returns The node, or `undefined` for a widget that has no source to show.
    */
   const render = (block: Block): Node | undefined => {
     switch (block.type) {
@@ -142,10 +142,8 @@ export const renderBlocks = (blocks: Block[], here?: string): Rendered => {
           here,
           play: block.play,
         });
-      case 'demo': {
-        const demo = findDemo(block.id);
-        return demo && DemoFrame(demo);
-      }
+      case 'widget':
+        return WidgetFrame(block.tag);
       case 'callout':
         return aside(
           { class: `callout callout-${block.tone}` },

@@ -38,7 +38,6 @@ This is the reference of ecmact 3.1.2.
 - [Limitations](https://ecmact.dev/llm/limitations.md): Where ECMact fits, what it does not do, and the known issues with their fix versions.
 - [API reference](https://ecmact.dev/llm/api.md): Every export of the package, each with a link to the page that explains it.
 
-## Types and examples
+## Types
 
 - [Types](https://ecmact.dev/llm/types.md): The public declarations with their documentation comments.
-- [Examples](https://ecmact.dev/llm/examples.md): The source of the live examples.

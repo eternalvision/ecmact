@@ -206,4 +206,4 @@ The button counts the clicks, `/` shows `Shop`, and `/products` shows `Loading..
 <a id="next-step"></a>
 ## Next step
 
-The [pocket atlas](https://ecmact.dev/examples#atlas) is an island with a page per place, built with nested routes, a guard and a lazy view. [Components](components.md) covers the views that routes show.
+[Components](components.md) covers the views that routes show.

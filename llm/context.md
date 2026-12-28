@@ -72,4 +72,4 @@ The provided value itself is fixed. To make a context reactive, provide a **sign
 <a id="next-step"></a>
 ## Next step
 
-Open the [lighting plot](https://ecmact.dev/examples#gels), where nested zones of a stage each put a gel in front of their lamps, or read [Themes](styled.md#themes), which are built on context.
+Read [Themes](styled.md#themes), which are built on context.

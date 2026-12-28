@@ -256,13 +256,6 @@ mount('#app', card);
 
 `each(items, render, options)` renders one node per item and keeps the list in step with the data. Put it among the children of any element: the nodes are placed right there, with no wrapper.
 
-The demo is a band's running order: a keyed list in a store, with a bar that adds up the minutes against the curfew. The arrows move a song, **✓** marks it as played, **×** removes it, and the form adds a song.
-
-[Example: Setlist for tonight](examples.md#setlist)
-
-1. Press **↓** on **Opening drone**. The song moves below **Harbour lights**.
-2. Press `-5` four times. The bar reads `SET 26' · CURFEW 25' · OVER BY 1'`.
-
 A keyed list in its smallest form:
 
 ```ts title="src/main.ts"
@@ -429,4 +422,4 @@ For `closedby` the check is `'closedBy' in HTMLDialogElement.prototype`, and the
 <a id="next-step"></a>
 ## Next step
 
-Make the values change in [Signals](signals.md). The [setlist](https://ecmact.dev/examples#setlist) shows a keyed list in a larger example.
+Make the values change in [Signals](signals.md).

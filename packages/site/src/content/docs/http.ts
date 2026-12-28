@@ -1,4 +1,4 @@
-import { code, demo, h2, h3, ol, p, table, ul } from '@site/content/builders';
+import { code, h2, h3, p, table, ul } from '@site/content/builders';
 import type { DocPage } from '@site/content/types';
 
 /** The HTTP client: createHttp, config, errors, interceptors, retries. */
@@ -9,16 +9,6 @@ export const page: DocPage = {
     'Send requests with an axios-style client on fetch, and handle interceptors, cancellation, timeouts, retries and typed errors.',
   group: 'Application',
   blocks: [
-    p(
-      'The demo is a telephone exchange with four lines, and a call on each line ends in a different way. The client is `createHttp({ fetch, retry: { retries: 2, delay: 300 } })` with a made-up `fetch`, so the demo needs no network. A response interceptor writes the log under the lines. Its full source is in the [gallery](/examples#switchboard).',
-    ),
-    demo('switchboard'),
-    ol(
-      'Press **Clear**. The line answers after a moment, and the log shows `GET /line/1 ... 200` with the time in milliseconds.',
-      'Press **Slow**, then press it again. The line never answers, and the second press pulls the plug: the log shows `GET /line/2 ... ERR_CANCELED, nothing retried.`',
-      'Press **Crackly**. Two attempts fail with noise, and the third is answered: `GET /line/3 ... failed, failed, 200 on attempt 3 of 3.`',
-      'Press **Dead**. Every attempt gets `503`, and after two retries the call is refused: `GET /line/4 ... 503, 503, 503: refused with status 503 after 2 retries. HttpError.`',
-    ),
     p(
       '`createHttp` makes a client used like axios: the same method shortcuts, config, interceptors and errors, on top of `fetch`. It has no dependencies and runs wherever `fetch` does: browsers, Node 18 and newer, workers.',
     ),
@@ -272,8 +262,6 @@ await api.post('/orders', { product: 'book' }, {
       'Retries are built in, and axios has nothing like them.',
     ),
     h2('Next step'),
-    p(
-      'The [library card catalogue](/examples#catalog) is a search that borrows books and meets a closing desk and a rate limit. It uses a request interceptor, a response interceptor and a signal that cancels the older search.',
-    ),
+    p('Show the answer of a request in the markup with [Data fetching](/docs/data).'),
   ],
 };

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { callout, code, demo, h2, h3, ol, p, table, ul } from '@site/content/builders';
+import { callout, code, h2, h3, ol, p, table, ul, widget } from '@site/content/builders';
 import type { Block } from '@site/content/types';
 import { renderBlocks } from '@site/ui/blocks';
 import { resetLocale, useLocale } from '@tests/helpers';
@@ -119,14 +119,14 @@ describe('renderBlocks', () => {
     expect(host.querySelectorAll('ol li')).toHaveLength(2);
   });
 
-  it('renders code blocks and demos as components', () => {
-    const { host } = render(code('ts', 'const a = 1;', 'file.ts'), demo('counter'));
+  it('renders code blocks and widgets as components', () => {
+    const { host } = render(code('ts', 'const a = 1;', 'file.ts'), widget('slot-picker'));
     expect(host.querySelector('.code-title')?.textContent).toBe('file.ts');
     expect(host.querySelector('.demo')).not.toBeNull();
   });
 
-  it('skips a demo that does not exist', () => {
-    const { nodes } = render(demo('missing'));
+  it('skips a widget with no source to show', () => {
+    const { nodes } = render(widget('missing'));
     expect(nodes).toHaveLength(0);
   });
 

@@ -1,4 +1,4 @@
-import { callout, code, demo, h2, h3, ol, p, table, ul } from '@site/content/builders';
+import { callout, code, h2, h3, p, table, ul } from '@site/content/builders';
 import type { DocPage } from '@site/content/types';
 
 /** Elements and components: the factories, props, children, events, lists and mounting. */
@@ -297,14 +297,6 @@ mount('#app', card);
     p(
       '`each(items, render, options)` renders one node per item and keeps the list in step with the data. Put it among the children of any element: the nodes are placed right there, with no wrapper.',
     ),
-    p(
-      "The demo is a band's running order: a keyed list in a store, with a bar that adds up the minutes against the curfew. The arrows move a song, **✓** marks it as played, **×** removes it, and the form adds a song.",
-    ),
-    demo('setlist'),
-    ol(
-      'Press **↓** on **Opening drone**. The song moves below **Harbour lights**.',
-      "Press `-5` four times. The bar reads `SET 26' · CURFEW 25' · OVER BY 1'`.",
-    ),
     p('A keyed list in its smallest form:'),
     code(
       'ts',
@@ -488,8 +480,6 @@ mount('#app', opener, settings);
       "For `closedby` the check is `'closedBy' in HTMLDialogElement.prototype`, and the fallback is a click handler on the dialog.",
     ),
     h2('Next step'),
-    p(
-      'Make the values change in [Signals](/docs/signals). The [setlist](/examples#setlist) shows a keyed list in a larger example.',
-    ),
+    p('Make the values change in [Signals](/docs/signals).'),
   ],
 };

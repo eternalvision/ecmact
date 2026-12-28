@@ -1,5 +1,3 @@
-import type { DemoGroup } from '@site/demos/index';
-import { demoTitles, groupTitles } from '@site/demos/titles';
 import { currentLocale, type Locale } from '@site/lib/i18n';
 
 /** Every piece of text of the interface that is not documentation: one set per language. */
@@ -7,7 +5,6 @@ export interface Messages {
   /** The links of the header. */
   nav: {
     docs: string;
-    examples: string;
     widgets: string;
     starter: string;
     menu: string;
@@ -35,7 +32,6 @@ export interface Messages {
     gettingStarted: string;
     components: string;
     signals: string;
-    examples: string;
     routing: string;
     state: string;
     http: string;
@@ -66,18 +62,9 @@ export interface Messages {
     copyLabel: string;
     run: string;
     stage: string;
-    guide: string;
-    open: string;
+    gallery: string;
     play: string;
   };
-  /** The gallery: its title, its lead and the tasks it is grouped by. */
-  examples: {
-    title: string;
-    lead: string;
-    groups: Record<DemoGroup, { title: string; lead: string }>;
-  };
-  /** The page of the example that runs on its own address, the atlas. */
-  atlas: { title: string; lead: string; back: string; source: string };
   /** The page for an unknown address. */
   notFound: { title: string; lead: string; home: string; docs: string };
   /** The starter dialog and the page `/starter-preview`. */
@@ -98,8 +85,6 @@ export interface Messages {
   deck: {
     /** The hero panel of the stage of `/widgets`. */
     widgets: { crumb: string; headline: [string, string]; lead: string };
-    /** The hero panel of the stage of `/examples`. */
-    examples: { crumb: string; headline: [string, string]; lead: string };
     /** What the column of `/widgets` says instead of the second line and the lead: nothing is picked up there. */
     column: { line: string; lead: string };
     /** The name of the toolbar of the stage. */
@@ -122,10 +107,10 @@ export interface Messages {
     directions: Record<'left' | 'right' | 'up' | 'down', string>;
     /** What is said when a card is at the edge of the field; `{tag}`. */
     edge: string;
-    /** The two readings of the link from a stage to its list. */
-    chip: { widgets: string; examples: string };
-    /** The names of the two lists of slots. */
-    slots: { widgets: string; examples: string };
+    /** The link from the stage to its list. */
+    chip: { widgets: string };
+    /** The name of the list of slots. */
+    slots: { widgets: string };
     /** The head of the list under the stage of `/widgets`. */
     listTitle: string;
     /** The heads of the six groups of the list, by section; the two scenes have a lead. */
@@ -166,13 +151,7 @@ export interface Messages {
     notLoaded: string;
     /** The page's own parts on the tiles: the button that adds a sample notice and the article behind the reader bar. */
     tiles: { notify: string; article: string };
-    /** The link of a frame of `/examples` in the list. */
-    open: string;
-    /** The line of `/examples` that sends a reader of the list to `/widgets`. */
-    toWidgets: string;
   };
-  /** The titles of the demos, by id. */
-  demos: Record<string, { title: string; description: string; hint?: string; note?: string }>;
   /** The home page. */
   home: {
     heroTitle: string;
@@ -198,10 +177,6 @@ export interface Messages {
   meta: {
     tagline: string;
     summary: string;
-    examplesTitle: string;
-    examplesDescription: string;
-    atlasTitle: string;
-    atlasDescription: string;
     widgetsTitle: string;
     widgetsDescription: string;
     starterDescription: string;
@@ -214,7 +189,6 @@ export interface Messages {
 const en: Messages = {
   nav: {
     docs: 'Docs',
-    examples: 'Examples',
     widgets: 'Widgets',
     starter: 'Starter',
     menu: 'Menu',
@@ -240,7 +214,6 @@ const en: Messages = {
     gettingStarted: 'Getting started',
     components: 'Components',
     signals: 'Signals',
-    examples: 'Examples',
     routing: 'Routing',
     state: 'State management',
     http: 'HTTP client',
@@ -274,37 +247,8 @@ const en: Messages = {
     copyLabel: 'Copy to the clipboard',
     run: 'Run',
     stage: 'Live example',
-    guide: 'Guide',
-    open: 'Runs on its own page',
+    gallery: 'See it in the gallery',
     play: 'Open in playground',
-  },
-  examples: {
-    title: 'Examples',
-    lead: 'Each example runs on its own stage and needs no network. The tab of each file next to Run shows the exact source that runs, ready to copy.',
-    groups: {
-      state: {
-        title: groupTitles.state.en,
-        lead: 'Values that change, and the texts and rows that update with them.',
-      },
-      interface: {
-        title: groupTitles.interface.en,
-        lead: 'Styling, forms and context: what a visitor sees and touches.',
-      },
-      requests: {
-        title: groupTitles.requests.en,
-        lead: 'Calls to a server that can be slow, wrong or gone. Every server here is a function inside the example.',
-      },
-      lifecycle: {
-        title: groupTitles.lifecycle.en,
-        lead: 'What happens when a part appears, changes and leaves, and how routes pick the page.',
-      },
-    },
-  },
-  atlas: {
-    title: 'Pocket atlas',
-    lead: 'This example is a branch of the routes of this site, so it has its own address. Move around the island, reload the page and press Back.',
-    back: 'Back to the examples',
-    source: 'The source of this example',
   },
   starter: {
     close: 'Close',
@@ -330,11 +274,6 @@ const en: Messages = {
       headline: ['Twenty-eight widgets.', 'Pick one up.'],
       lead: 'Every card is live. Pick one up and put it where you like, drag the paper to look around.',
     },
-    examples: {
-      crumb: 'ecmact / examples',
-      headline: ['Twelve small apps.', 'Read one, open one.'],
-      lead: 'Each card holds the real source of one example. Open it from here, or read it in the list below.',
-    },
     column: {
       line: 'Scroll through.',
       lead: 'Every card is live. Here they stand in one column, and the page scrolls as usual.',
@@ -349,11 +288,8 @@ const en: Messages = {
     moved: '{tag} moved {direction}',
     directions: { left: 'left', right: 'right', up: 'up', down: 'down' },
     edge: '{tag} is at the edge of the field',
-    chip: {
-      widgets: '↓ the same twenty-eight as a list',
-      examples: '↓ the twelve examples as a list',
-    },
-    slots: { widgets: 'Twenty-eight widgets', examples: 'Seventeen cards' },
+    chip: { widgets: '↓ the same twenty-eight as a list' },
+    slots: { widgets: 'Twenty-eight widgets' },
     listTitle: 'All widgets as a list',
     sections: {
       show: { label: '01 · show', heading: 'Numbers people check' },
@@ -661,77 +597,6 @@ const en: Messages = {
       article:
         'Signals hold a value and tell whoever read it when it changes. That is the whole trick: the page updates the one text that depends on the value, and nothing else. (sample article)',
     },
-    open: 'open',
-    toWidgets: 'The five widgets of the code deck are on [the widget page](/widgets).',
-  },
-  demos: {
-    exposure: {
-      title: demoTitles.exposure.en,
-      description:
-        'Aperture, shutter and ISO are three signals; the exposure value is computed from them.',
-      hint: 'try the keys',
-    },
-    setlist: {
-      title: demoTitles.setlist.en,
-      description: "A band's running order: reorder the songs and keep an eye on the curfew.",
-      hint: 'move a song',
-      note: 'A moved row keeps its focus from 3.0.1 (#34). In 3.0.0 the focus is lost.',
-    },
-    fieldbook: {
-      title: demoTitles.fieldbook.en,
-      description: "A bird-watcher's tally that is still there after a reload.",
-      hint: 'add a sighting, then reload',
-    },
-    typecase: {
-      title: demoTitles.typecase.en,
-      description: 'Set a headline, choose the ink and the stock, pull a proof.',
-      hint: 'try the inks',
-    },
-    customs: {
-      title: demoTitles.customs.en,
-      description: 'Shadow DOM fields that a native form validates, submits and resets.',
-      hint: 'leave a field wrong',
-      note: 'A field whose own input is disabled, like the arrival date while in transit, is left out of FormData from 3.0.1 (#31). In 3.0.0 it is still sent.',
-    },
-    gels: {
-      title: demoTitles.gels.en,
-      description: 'Nested zones of a stage, each able to put a gel in front of its lamps.',
-      hint: 'cycle the gels',
-    },
-    switchboard: {
-      title: demoTitles.switchboard.en,
-      description: 'Four lines, four fates of a request: answered, canceled, retried, refused.',
-      hint: 'plug into a line',
-    },
-    catalog: {
-      title: demoTitles.catalog.en,
-      description:
-        'Search the drawer, borrow a book, and meet a desk that closes and a rate limit.',
-      hint: 'type, borrow, close the desk',
-    },
-    departures: {
-      title: demoTitles.departures.en,
-      description:
-        'A board that shows the departures of the chosen harbor and drops an answer it no longer needs.',
-      hint: 'switch harbors quickly',
-    },
-    darkroom: {
-      title: demoTitles.darkroom.en,
-      description:
-        'A print goes through developer, stop bath and fixer; every hook leaves a line in the log.',
-      hint: 'move the print',
-    },
-    seedpacket: {
-      title: demoTitles.seedpacket.en,
-      description:
-        'A custom element that a page configures with attributes and hears through an event.',
-      hint: 'edit the attributes',
-    },
-    atlas: {
-      title: demoTitles.atlas.en,
-      description: 'An island with a page per place: nested routes, a guard and a lazy view.',
-      hint: 'a preview',
-    },
   },
   home: {
     heroTitle: 'Reactive UI right on the DOM',
@@ -757,12 +622,6 @@ const en: Messages = {
     tagline: 'Widgets for any website, in plain TypeScript',
     summary:
       'ECMact builds embeddable widgets and reactive interfaces in plain TypeScript: isolated styles, typed attributes and one script tag, with signals, a store, an HTTP client and a router built in. No runtime dependencies, no compiler.',
-    examplesTitle: 'Examples',
-    examplesDescription:
-      'Live ECMact demos with their source: signals, stores, styled components, an HTTP client and forms.',
-    atlasTitle: 'Pocket atlas',
-    atlasDescription:
-      'An ECMact example that is a branch of the routes of this site: nested routes, a guard, a lazy view and a query.',
     widgetsTitle: 'Widgets',
     widgetsDescription:
       'Twenty-eight live ECMact widgets on one stage, each with its reference, from one script tag.',
@@ -777,7 +636,6 @@ const en: Messages = {
 const ru: Messages = {
   nav: {
     docs: 'Документация',
-    examples: 'Примеры',
     widgets: 'Виджеты',
     starter: 'Стартер',
     menu: 'Меню',
@@ -803,7 +661,6 @@ const ru: Messages = {
     gettingStarted: 'Быстрый старт',
     components: 'Компоненты',
     signals: 'Сигналы',
-    examples: 'Примеры',
     routing: 'Роутинг',
     state: 'Управление состоянием',
     http: 'HTTP-клиент',
@@ -837,37 +694,8 @@ const ru: Messages = {
     copyLabel: 'Копировать в буфер обмена',
     run: 'Запуск',
     stage: 'Живой пример',
-    guide: 'Руководство',
-    open: 'Работает на своей странице',
+    gallery: 'Смотреть в галерее',
     play: 'Открыть в песочнице',
-  },
-  examples: {
-    title: 'Примеры',
-    lead: 'Каждый пример работает на своей сцене и не требует сети. Вкладка файла рядом с «Запуском» показывает исходник, который выполняется; его можно скопировать.',
-    groups: {
-      state: {
-        title: groupTitles.state.ru,
-        lead: 'Меняющиеся значения, а также тексты и строки, которые обновляются вместе с ними.',
-      },
-      interface: {
-        title: groupTitles.interface.ru,
-        lead: 'Стили, формы и контекст: то, что посетитель видит и трогает.',
-      },
-      requests: {
-        title: groupTitles.requests.ru,
-        lead: 'Обращения к серверу, который отвечает медленно, неверно или не отвечает вовсе. Каждый сервер здесь - функция внутри примера.',
-      },
-      lifecycle: {
-        title: groupTitles.lifecycle.ru,
-        lead: 'Что происходит, когда часть появляется, меняется и уходит, и как роутер выбирает страницу.',
-      },
-    },
-  },
-  atlas: {
-    title: 'Карманный атлас',
-    lead: 'Этот пример - ветка маршрутов сайта, поэтому у него свой адрес. Пройдитесь по острову, перезагрузите страницу и нажмите «Назад».',
-    back: 'Назад к примерам',
-    source: 'Исходник этого примера',
   },
   starter: {
     close: 'Закрыть',
@@ -893,11 +721,6 @@ const ru: Messages = {
       headline: ['Двадцать восемь виджетов.', 'Возьмите любой.'],
       lead: 'Все карточки живые. Возьмите любую и поставьте куда хотите, тяните бумагу, чтобы осмотреться.',
     },
-    examples: {
-      crumb: 'ecmact / examples',
-      headline: ['Двенадцать маленьких приложений.', 'Читайте код, открывайте пример.'],
-      lead: 'В каждой карточке - настоящий код одного примера. Откройте его отсюда или найдите в списке ниже.',
-    },
     column: {
       line: 'Листайте.',
       lead: 'Все карточки живые. Здесь они стоят одним столбцом, и страница прокручивается как обычно.',
@@ -912,8 +735,8 @@ const ru: Messages = {
     moved: '{tag} сдвинут {direction}',
     directions: { left: 'влево', right: 'вправо', up: 'вверх', down: 'вниз' },
     edge: '{tag} у края поля',
-    chip: { widgets: '↓ те же двадцать восемь списком', examples: '↓ двенадцать примеров списком' },
-    slots: { widgets: 'Двадцать восемь виджетов', examples: 'Семнадцать карточек' },
+    chip: { widgets: '↓ те же двадцать восемь списком' },
+    slots: { widgets: 'Двадцать восемь виджетов' },
     listTitle: 'Все виджеты списком',
     sections: {
       show: { label: '01 · показать', heading: 'Цифры, на которые смотрят' },
@@ -1223,79 +1046,6 @@ const ru: Messages = {
       article:
         'Сигнал хранит значение и сообщает о его изменении всем, кто его прочитал. Вот и весь приём: страница обновляет один текст, зависящий от значения, и ничего больше. (статья-образец)',
     },
-    open: 'открыть',
-    toWidgets: 'Пять виджетов колоды с кодом есть на [странице виджетов](/widgets).',
-  },
-  demos: {
-    exposure: {
-      title: demoTitles.exposure.ru,
-      description:
-        'Диафрагма, выдержка и ISO - три сигнала; значение экспозиции вычисляется из них.',
-      hint: 'понажимайте клавиши',
-    },
-    setlist: {
-      title: demoTitles.setlist.ru,
-      description:
-        'Порядок выступления группы: переставляйте песни и следите за комендантским часом.',
-      hint: 'переставьте песню',
-      note: 'Переставленная строка сохраняет фокус с версии 3.0.1 (#34). В 3.0.0 фокус теряется.',
-    },
-    fieldbook: {
-      title: demoTitles.fieldbook.ru,
-      description: 'Счёт наблюдений орнитолога: после перезагрузки он сохраняется.',
-      hint: 'добавьте наблюдение и перезагрузите страницу',
-    },
-    typecase: {
-      title: demoTitles.typecase.ru,
-      description: 'Задайте заголовок, выберите краску и бумагу, сделайте оттиск.',
-      hint: 'попробуйте краски',
-    },
-    customs: {
-      title: demoTitles.customs.ru,
-      description: 'Поля в Shadow DOM, которые нативная форма проверяет, отправляет и сбрасывает.',
-      hint: 'оставьте поле неверным',
-      note: 'Поле, чей собственный input отключён, как дата прибытия при пересадке, исключается из FormData с версии 3.0.1 (#31). В 3.0.0 оно всё ещё отправляется.',
-    },
-    gels: {
-      title: demoTitles.gels.ru,
-      description:
-        'Вложенные зоны сцены, и каждая может поставить светофильтр перед своими приборами.',
-      hint: 'листайте светофильтры',
-    },
-    switchboard: {
-      title: demoTitles.switchboard.ru,
-      description: 'Четыре линии, четыре судьбы запроса: ответ, отмена, повтор, отказ.',
-      hint: 'подключитесь к линии',
-    },
-    catalog: {
-      title: demoTitles.catalog.ru,
-      description: 'Поиск по ящику, выдача книги, закрывающаяся стойка и лимит запросов.',
-      hint: 'введите запрос, возьмите книгу, закройте стойку',
-    },
-    departures: {
-      title: demoTitles.departures.ru,
-      description:
-        'Табло показывает отправления выбранной гавани и отбрасывает ответ, который уже не нужен.',
-      hint: 'быстро переключайте гавани',
-    },
-    darkroom: {
-      title: demoTitles.darkroom.ru,
-      description:
-        'Отпечаток проходит проявитель, стоп-ванну и фиксаж; каждый хук оставляет строку в журнале.',
-      hint: 'переместите отпечаток',
-    },
-    seedpacket: {
-      title: demoTitles.seedpacket.ru,
-      description:
-        'Кастомный элемент: страница настраивает его атрибутами и получает от него событие.',
-      hint: 'измените атрибуты',
-    },
-    atlas: {
-      title: demoTitles.atlas.ru,
-      description:
-        'Остров со страницей на каждое место: вложенные маршруты, гард и ленивое представление.',
-      hint: 'предпросмотр',
-    },
   },
   home: {
     heroTitle: 'Реактивный UI прямо на DOM',
@@ -1322,12 +1072,6 @@ const ru: Messages = {
     tagline: 'Виджеты для любого сайта на чистом TypeScript',
     summary:
       'ECMact - библиотека на чистом TypeScript для встраиваемых виджетов и реактивных интерфейсов. Стили изолированы, атрибуты типизированы, подключение - один тег script, а сигналы, стор, HTTP-клиент и роутер встроены. Runtime-зависимостей и компилятора нет.',
-    examplesTitle: 'Примеры',
-    examplesDescription:
-      'Живые демо ECMact с исходниками: сигналы, сторы, styled-компоненты, HTTP-клиент и формы.',
-    atlasTitle: 'Карманный атлас',
-    atlasDescription:
-      'Пример ECMact - ветка маршрутов самого сайта: вложенные маршруты, гард, ленивое представление и query.',
     widgetsTitle: 'Виджеты',
     widgetsDescription:
       'Двадцать восемь живых виджетов ECMact на одной сцене, у каждого своя справка, один тег script на всех.',

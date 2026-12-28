@@ -235,8 +235,6 @@ mount(
       'The button counts the clicks, `/` shows `Shop`, and `/products` shows `Loading...` and then `Loaded` when the request to `/api/products` ends. See [State](/docs/state) and [HTTP client](/docs/http).',
     ),
     h2('Next step'),
-    p(
-      'The [pocket atlas](/examples#atlas) is an island with a page per place, built with nested routes, a guard and a lazy view. [Components](/docs/components) covers the views that routes show.',
-    ),
+    p('[Components](/docs/components) covers the views that routes show.'),
   ],
 };

@@ -1,5 +1,4 @@
 import type { DocGroup, DocPage } from '@site/content/types';
-import { renderExamples, type Example } from '@site/llm/examples';
 import { referenceUrl } from '@site/llm/links';
 import { renderFull, renderIndex, type PackageFacts } from '@site/llm/llms';
 import { renderManifest, type FileFacts } from '@site/llm/manifest';
@@ -15,27 +14,19 @@ export interface ReferenceInput extends PackageFacts {
   pages: DocPage[];
   /** The groups of the sidebar. */
   groups: DocGroup[];
-  /** The examples of the registry. */
-  examples: Example[];
-  /** The groups of the examples. */
-  exampleGroups: readonly string[];
   /** The entries of the guide `api` by area. */
   areas: Record<string, { name: string }[]>;
 }
 
 /**
- * Makes the files of the reference that need no build: the guides, the examples and `llms.txt`.
+ * Makes the files of the reference that need no build: the guides and `llms.txt`.
  *
  * @param input - The sources.
  * @returns The text of each file by its name.
  */
 export const textFiles = (input: ReferenceInput): Map<string, string> =>
   new Map([
-    ...input.pages.map((page): [string, string] => [
-      `${page.slug}.md`,
-      renderPage(page, input.examples),
-    ]),
-    ['examples.md', renderExamples(input.examples, input.exampleGroups)],
+    ...input.pages.map((page): [string, string] => [`${page.slug}.md`, renderPage(page)]),
     ['llms.txt', renderIndex(input, input.pages, input.groups)],
   ]);
 
@@ -60,9 +51,8 @@ export const allFiles = (
     renderFull([
       ...input.pages.map((page): [string, string] => [
         `${page.slug}.md`,
-        renderPage(page, input.examples, referenceUrl),
+        renderPage(page, referenceUrl),
       ]),
-      ['examples.md', renderExamples(input.examples, input.exampleGroups, referenceUrl)],
       ['types.md', types],
     ]),
   );

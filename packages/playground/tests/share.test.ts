@@ -61,11 +61,9 @@ describe('decode: what comes back (AC-19)', () => {
     }
   });
 
-  it('round-trips the thirteen sources of the gallery, as they open in the editor', async () => {
-    expect(playable).toHaveLength(13);
+  it('round-trips the source of the example, as it opens in the editor', async () => {
+    expect(playable).toHaveLength(1);
     for (const example of playable) {
-      const code = `${example.source}\n\nmount('#app', create());\n`;
-      expect(await decode(await encode(code)), example.id).toEqual({ ok: true, code });
       expect(await decode(await encode(example.source)), example.id).toEqual({
         ok: true,
         code: example.source,

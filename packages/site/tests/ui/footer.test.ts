@@ -28,7 +28,7 @@ describe('Footer', () => {
     );
     expect(groups).toEqual([
       ['Read its source.'],
-      ['Getting started', 'Components', 'Signals', 'Examples'],
+      ['Getting started', 'Components', 'Signals'],
       ['Routing', 'State management', 'HTTP client', 'Widgets'],
       ['GitHub', 'npm', 'Issues', 'Security'],
     ]);

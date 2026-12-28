@@ -153,4 +153,4 @@ ECMact writes a warning with `console.warn` for usage that is almost certainly a
 <a id="next-step"></a>
 ## Next step
 
-Open the [darkroom trays](https://ecmact.dev/examples#darkroom) example, where every hook leaves a line in a log.
+Keep the state that outlives one element in a [store](state.md).

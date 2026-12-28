@@ -1,10 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { demos, groups } from '@site/demos/index';
 import { source as estimateText } from '@site/demos/estimateSource';
 import { groupTitles, playable } from '@site/demos/playable';
-import { messages } from '@site/content/messages';
 
 /** The folder of the site's `src`. */
 const srcRoot = resolve(import.meta.dirname, '../../src');
@@ -39,39 +37,21 @@ const graph = (file: string, seen = new Set<string>()): string[] => {
 };
 
 describe('playable', () => {
-  it('lists estimate first and then the twelve demos in the order of the registry', () => {
-    expect(playable.map((item) => item.id)).toEqual(['estimate', ...demos.map((demo) => demo.id)]);
+  it('lists estimate alone, in its own group, with the text of the home page', () => {
+    expect(playable).toHaveLength(1);
+    expect(playable[0]).toMatchObject({
+      id: 'estimate',
+      group: 'start',
+      answers: [],
+      source: estimateText,
+    });
+    expect(Object.keys(groupTitles)).toEqual(['start']);
   });
 
-  it('holds every demo equal to the registry: group, answers, source and the English title', () => {
-    demos.forEach((demo, index) => {
-      const item = playable[index + 1]!;
-      expect(item.group, demo.id).toBe(demo.group);
-      expect(item.answers, demo.id).toEqual(demo.answers);
-      expect(item.source, demo.id).toBe(demo.files[0]!.source);
-      expect(item.title.en, demo.id).toBe(demo.title);
-    });
-  });
-
-  it('gives estimate its own group and the text of the home page', () => {
-    expect(playable[0]).toMatchObject({ group: 'start', answers: [], source: estimateText });
-  });
-
-  it('has both titles for every example and every group, equal to the site messages', () => {
-    playable.forEach((item) => {
-      expect(item.title.en.length, item.id).toBeGreaterThan(0);
-      expect(item.title.ru.length, item.id).toBeGreaterThan(0);
-    });
-    demos.forEach((demo) => {
-      const item = playable.find((entry) => entry.id === demo.id)!;
-      expect(messages.en.demos[demo.id]!.title).toBe(item.title.en);
-      expect(messages.ru.demos[demo.id]!.title).toBe(item.title.ru);
-    });
-    groups.forEach((group) => {
-      expect(messages.en.examples.groups[group].title).toBe(groupTitles[group].en);
-      expect(messages.ru.examples.groups[group].title).toBe(groupTitles[group].ru);
-    });
-    expect(Object.keys(groupTitles)).toEqual(['start', ...groups]);
+  it('has both titles for the example and its group', () => {
+    expect(playable[0]!.title).toEqual({ en: 'Estimate', ru: 'Оценка' });
+    expect(groupTitles.start!.en.length).toBeGreaterThan(0);
+    expect(groupTitles.start!.ru.length).toBeGreaterThan(0);
   });
 
   it('imports nothing that runs the library', () => {
@@ -81,9 +61,7 @@ describe('playable', () => {
       expect(specifier).not.toMatch(/^ecmact/);
       expect(specifier).not.toMatch(/^@em\//);
       expect(specifier).not.toMatch(/content\/messages/);
-      expect(specifier).not.toMatch(
-        /demos\/(index|estimate|atlas|customs|darkroom|departures|exposure|fieldbook|gels|seedpacket|setlist|switchboard|typecase|catalog)$/,
-      );
+      expect(specifier).not.toMatch(/demos\/estimate$/);
     });
   });
 });

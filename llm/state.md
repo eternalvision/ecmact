@@ -2,14 +2,6 @@
 
 > Keep the state of an interface in one store whose fields and actions are plain properties, and make it survive a reload.
 
-The demo is a bird-watcher notebook. One `createStore` call holds the birds and their counts, and a `persist` option, version 2, converts a notebook saved by version 1. Its full source is in the [gallery](https://ecmact.dev/examples#fieldbook).
-
-[Example: Field notebook](examples.md#fieldbook)
-
-1. Press `+` next to a bird, or type a name into the `another bird` field and press **write it down**. The tally marks grow, and the line at the bottom ends with `Written in pencil: reload the page and it stays.`
-2. Reload the page. The counts are still there, and the line at the bottom still says `Written in pencil`.
-3. Press **tear out the page**. The first page is back with Wren 7, Curlew 2 and Heron 1, the storage is cleared, and the line at the bottom reads `10 seen so far. Add a sighting, then reload the page.`
-
 `createStore(initial, actions, options)` makes a store from its initial values and the actions that change them. Both become properties of the store: `counter.count` reads a value and `counter.inc()` calls an action. Types are inferred from the two arguments.
 
 Put this complete file in `src/main.ts` of an app with `<div id="app"></div>` in its `index.html` (`npm create ecmact@latest` makes one, see [Tooling and testing](tooling.md)). It is a counter store with three actions and the markup that reads it:

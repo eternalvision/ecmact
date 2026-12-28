@@ -194,8 +194,6 @@ mount(
     ),
     p('`configure({ warnings: false })` turns the warnings off, for example in production builds.'),
     h2('Next step'),
-    p(
-      'Open the [darkroom trays](/examples#darkroom) example, where every hook leaves a line in a log.',
-    ),
+    p('Keep the state that outlives one element in a [store](/docs/state).'),
   ],
 };

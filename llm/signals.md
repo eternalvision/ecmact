@@ -2,14 +2,14 @@
 
 > A signal holds a value, and only the text, attribute or style that reads it updates when the value changes.
 
-The example is the top plate of a camera: aperture, shutter and ISO are three signals, and the exposure value (EV) is computed from them. The counter beside each readout shows how many times its text was made.
+The example is `<slot-picker>`, a widget of the gallery. The chosen day and time are two signals. The free times and the line under them are `computed` from those signals and the list of days.
 
-[Example: Exposure triangle](examples.md#exposure)
+[Widget: `<slot-picker>`](https://ecmact.dev/widgets#slot-picker)
 
-1. Press `+` next to the aperture. The counters of the aperture and the EV go to `x2`; the shutter and the ISO stay at `x1`.
-2. Switch **EV lock** on and press `+` again. The shutter moves the other way in the same `batch`, so the EV keeps its number and its counter goes up by one, not two.
+1. Press **Wed 14**. The line under the times now names `Wed 14` and keeps the time `14:00`.
+2. Press **09:30**. The line reads `30 min call · Wed 14, 09:30 CET`.
 
-An `effect` writes the line under the EV: it records each new value.
+When the list of days changes, a `batch` sets the day and the time together. An `effect` reads both and sends the `pick` event after a press.
 
 <a id="the-api"></a>
 ## The API
@@ -109,4 +109,4 @@ The console shows `position { x: 0, y: 0 }` once, nothing when `pressed` changes
 <a id="next-step"></a>
 ## Next step
 
-Lists and everything else that can be reactive are in [Elements and components](components.md). Shared state goes into a [store](state.md). The [setlist](https://ecmact.dev/examples#setlist) uses signals in a larger example.
+Lists and everything else that can be reactive are in [Elements and components](components.md). Shared state goes into a [store](state.md).

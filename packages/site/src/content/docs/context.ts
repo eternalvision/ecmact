@@ -84,8 +84,6 @@ mount('#app', section({ provide: Locale.provide('cs') }, panel), p(() => Locale.
       'The provided value itself is fixed. To make a context reactive, provide a **signal**, as the first example does. The functions that read the signal run again when it changes.',
     ),
     h2('Next step'),
-    p(
-      'Open the [lighting plot](/examples#gels), where nested zones of a stage each put a gel in front of their lamps, or read [Themes](/docs/styled#themes), which are built on context.',
-    ),
+    p('Read [Themes](/docs/styled#themes), which are built on context.'),
   ],
 };

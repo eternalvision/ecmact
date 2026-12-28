@@ -149,9 +149,7 @@ mount(
       ['Async data with loading and error states', '[Data fetching](/docs/data)'],
       ['Custom elements for embedding in other sites', '[Widgets](/docs/widgets)'],
     ),
-    p(
-      'Every example with a **Run** panel in these docs is live ECMact code. The [examples](/examples) page has them all.',
-    ),
+    p('The widgets of the [gallery](/widgets) are built with ECMact and run live.'),
     h2('Requirements'),
     ul(
       'The floor of 3.x is the set of Baseline widely available features at the release of 3.0.0, and the library itself calls nothing above it. Newer features, such as scoped custom element registries and Trusted Types, are used only where the browser has them, so the minimum browser does not rise within 3.x. No polyfills are included.',

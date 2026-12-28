@@ -12,7 +12,7 @@ describe('content types', () => {
 
   it('tell blocks apart by their type', () => {
     expectTypeOf<Block['type']>().toEqualTypeOf<
-      'h2' | 'h3' | 'p' | 'ul' | 'ol' | 'code' | 'demo' | 'callout' | 'table'
+      'h2' | 'h3' | 'p' | 'ul' | 'ol' | 'code' | 'widget' | 'callout' | 'table'
     >();
   });
 });

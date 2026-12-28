@@ -50,14 +50,12 @@ describe('Header', () => {
     expect(links.map((a) => a.textContent || a.getAttribute('aria-label'))).toEqual([
       'Docs',
       'Widgets',
-      'Examples',
       'Starter',
       'GitHub',
     ]);
     expect(links.map((a) => a.getAttribute('href'))).toEqual([
       '/docs',
       '/widgets',
-      '/examples',
       '/starter-preview',
       external.github,
     ]);
@@ -95,7 +93,6 @@ describe('Header', () => {
         ?.getAttribute('data-current');
     expect(current('Docs')).toBe('true');
     expect(current('Widgets')).toBe('false');
-    expect(current('Examples')).toBe('false');
     expect(header.querySelector('.nav a[aria-current="page"]')).toBeNull();
   });
 
@@ -157,7 +154,7 @@ describe('Header', () => {
     document.body.append(header);
     const docs = header.querySelector('.nav > a')!;
     expect(docs.getAttribute('data-current')).toBe('true');
-    await router.navigate('/examples');
+    await router.navigate('/widgets');
     expect(docs.getAttribute('data-current')).toBe('false');
     expect(header.querySelectorAll('.nav > a[data-current="true"]')).toHaveLength(1);
   });
@@ -193,7 +190,7 @@ describe('Header in Russian', () => {
     const labels = [...header.querySelectorAll('.nav > a')].map(
       (a) => a.textContent || a.getAttribute('aria-label'),
     );
-    expect(labels).toEqual(['Документация', 'Виджеты', 'Примеры', 'Стартер', 'GitHub']);
+    expect(labels).toEqual(['Документация', 'Виджеты', 'Стартер', 'GitHub']);
     expect(header.querySelector('.menu')?.getAttribute('aria-label')).toBe('Меню');
     expect(header.querySelector('nav.nav')?.getAttribute('aria-label')).toBe('Основная');
     expect([...header.querySelectorAll('.nav .ctl .ib')].map((ib) => ib.textContent)).toEqual([

@@ -204,7 +204,6 @@ export const Header = (router: Router) => {
           },
           section('/docs', m.docs),
           section('/widgets', m.widgets),
-          section('/examples', m.examples),
           StarterLink(router, m.starter),
           githubLink(),
           div({ class: 'ctl' }, LanguageToggle(), ThemeToggle()),

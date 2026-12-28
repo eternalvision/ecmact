@@ -74,12 +74,12 @@ export const code = (
 });
 
 /**
- * Embeds a live demo.
+ * Embeds a live widget of the gallery.
  *
- * @param id - The id of the demo.
+ * @param tag - The tag of the widget.
  * @returns The block.
  */
-export const demo = (id: string): Block => ({ type: 'demo', id });
+export const widget = (tag: string): Block => ({ type: 'widget', tag });
 
 /**
  * Writes a highlighted remark.

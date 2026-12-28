@@ -3,21 +3,6 @@
  * while the gallery is rewritten. The stories #54 to #58 reuse it.
  */
 export const inventory = {
-  /** The twelve ids of the old demos, which the guides and links use. */
-  demoIds: [
-    'counter',
-    'todo',
-    'styled',
-    'store',
-    'form',
-    'context',
-    'http',
-    'github',
-    'posts',
-    'weather',
-    'lifecycle',
-    'widget',
-  ],
   /** The twenty-seven tags of the widgets before the deck, with the widget that succeeded each, or none (7.1); the gallery keeps an anchor for each. */
   widgetTags: {
     'feed-lamp': 'uptime-bar',

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { callout, code, demo, h2, h3, ol, p, table, ul } from '@site/content/builders';
+import { callout, code, h2, h3, ol, p, table, ul, widget } from '@site/content/builders';
 import { localize, texts, withAddressesOf } from '@site/content/localize';
 import type { DocPage } from '@site/content/types';
 import { factProblems, facts, voiceProblems } from '@tests/content/translation';
@@ -16,7 +16,7 @@ const page: DocPage = {
     ul('a', 'b'),
     ol('c'),
     code('ts', 'const a = 1;', 'file.ts'),
-    demo('counter'),
+    widget('slot-picker'),
     callout('tip', 'Tip'),
     table(['H1', 'H2'], ['r1c1', 'r1c2'], ['r2c1', 'r2c2']),
   ],

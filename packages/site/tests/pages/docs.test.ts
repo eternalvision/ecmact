@@ -3,7 +3,6 @@ import { resolve } from 'node:path';
 import { mount } from 'ecmact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { docs, docsFor, findDoc } from '@site/content/docs/index';
-import { findDemo } from '@site/demos/index';
 import { docsPage } from '@site/pages/docs';
 import { startDocsCast } from '@site/lib/docsCast';
 import { disposeRouters, makeRouter, resetLocale, useLocale } from '@tests/helpers';
@@ -163,7 +162,7 @@ describe.each(locales)('the addresses of the pages in %s', (locale) => {
     expect(slugs).toHaveLength(19);
   });
 
-  it.each(slugs)('%s keeps its heading ids, its demos and its sidebar link', async (slug) => {
+  it.each(slugs)('%s keeps its heading ids, its widgets and its sidebar link', async (slug) => {
     await useLocale(locale);
     const router = makeRouter(`/docs/${slug}`);
     const page = docsPage(router, findDoc(slug, locale)!);
@@ -184,24 +183,20 @@ describe.each(locales)('the addresses of the pages in %s', (locale) => {
     ).toEqual(ids.length > 1 ? ids : []);
     ids.forEach((id) => expect(page.querySelector(`#${id}`)?.localName).toMatch(/^h[23]$/));
     expect(
-      [...page.querySelectorAll('article .demo .code-title')].map((title) =>
-        title.textContent?.replace(/\.ts$/, ''),
-      ),
-    ).toEqual(expected.demos.map((id) => findDemo(id)?.id));
+      [...page.querySelectorAll('article .demo h3')].map((title) => title.textContent),
+    ).toEqual(expected.widgets.map((tag) => `<${tag}>`));
     expect(page.querySelector('.sidebar a[aria-current="page"]')?.getAttribute('href')).toBe(
       `/docs/${slug}`,
     );
   });
 });
 
-describe('the guide http', () => {
-  it.each(['en', 'ru'] as const)('runs the telephone exchange in %s', async (locale) => {
+describe('the guide signals', () => {
+  it.each(['en', 'ru'] as const)('shows the slot picker in %s', async (locale) => {
     await useLocale(locale);
-    const { page } = open('http');
-    expect(page.querySelector('article .demo h3')?.textContent).toBe(
-      locale === 'en' ? 'Telephone exchange' : 'Телефонная станция',
-    );
-    expect(page.querySelector('article .demo em-switchboard')).not.toBeNull();
+    const { page } = open('signals');
+    expect(page.querySelector('article .demo h3')?.textContent).toBe('<slot-picker>');
+    expect(page.querySelector('article .demo slot-picker')).not.toBeNull();
     await resetLocale();
   });
 });

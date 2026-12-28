@@ -11,7 +11,7 @@ describe('linkAddress', () => {
   });
 
   it('makes any other page of the site absolute, and keeps other addresses', () => {
-    expect(linkAddress('/examples#atlas')).toBe('https://ecmact.dev/examples#atlas');
+    expect(linkAddress('/widgets#cart-chip')).toBe('https://ecmact.dev/widgets#cart-chip');
     expect(linkAddress('/widgets')).toBe('https://ecmact.dev/widgets');
     expect(linkAddress('https://github.com/x')).toBe('https://github.com/x');
   });

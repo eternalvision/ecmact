@@ -1,4 +1,4 @@
-import { code, demo, h2, ol, p, table, ul } from '@site/content/builders';
+import { code, h2, p, table, ul } from '@site/content/builders';
 import type { DocPage } from '@site/content/types';
 
 /** The store: createStore, fields and actions, selectors, persistence and DevTools. */
@@ -9,15 +9,6 @@ export const page: DocPage = {
     'Keep the state of an interface in one store whose fields and actions are plain properties, and make it survive a reload.',
   group: 'Application',
   blocks: [
-    p(
-      'The demo is a bird-watcher notebook. One `createStore` call holds the birds and their counts, and a `persist` option, version 2, converts a notebook saved by version 1. Its full source is in the [gallery](/examples#fieldbook).',
-    ),
-    demo('fieldbook'),
-    ol(
-      'Press `+` next to a bird, or type a name into the `another bird` field and press **write it down**. The tally marks grow, and the line at the bottom ends with `Written in pencil: reload the page and it stays.`',
-      'Reload the page. The counts are still there, and the line at the bottom still says `Written in pencil`.',
-      'Press **tear out the page**. The first page is back with Wren 7, Curlew 2 and Heron 1, the storage is cleared, and the line at the bottom reads `10 seen so far. Add a sighting, then reload the page.`',
-    ),
     p(
       '`createStore(initial, actions, options)` makes a store from its initial values and the actions that change them. Both become properties of the store: `counter.count` reads a value and `counter.inc()` calls an action. Types are inferred from the two arguments.',
     ),

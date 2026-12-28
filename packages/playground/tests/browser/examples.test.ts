@@ -16,23 +16,6 @@ import {
   waitText,
 } from '@play-tests/browser/shell';
 
-/** The thirteen examples in the order of the menu (X01). */
-const ids = [
-  'estimate',
-  'exposure',
-  'setlist',
-  'fieldbook',
-  'typecase',
-  'customs',
-  'gels',
-  'switchboard',
-  'catalog',
-  'departures',
-  'darkroom',
-  'seedpacket',
-  'atlas',
-];
-
 let browser: Browser;
 
 /**
@@ -49,54 +32,45 @@ beforeAll(async () => {
 
 afterAll(() => browser.close());
 
-describe('the examples of the gallery (X01 to X04, AC-11, AC-12, AC-24, AC-25, AC-26)', () => {
-  it('shows ?example=gels as a running demo, and runs the changed code on the key (AC-11, AC-12)', async () => {
-    const { page, errors, violations } = await openShell(browser, '/?lang=en&example=gels');
+describe('the example of the site (X01 to X04, AC-11, AC-12, AC-24, AC-25, AC-26)', () => {
+  it('shows ?example=estimate as a running demo, and runs the changed code on the key (AC-11, AC-12)', async () => {
+    const { page, errors, violations } = await openShell(browser, '/?lang=en&example=estimate');
     const frame = page.frameLocator('.preview iframe');
 
-    await waitSome(frame.getByText('Usher', { exact: true }));
-    expect(await page.locator('[data-slot="examples"] select').inputValue()).toBe('gels');
+    await waitSome(frame.getByRole('button', { name: 'Add an hour', exact: true }));
+    expect(await page.locator('[data-slot="examples"] select').inputValue()).toBe('estimate');
     // Monaco's find widget selects the match wherever it is, even below the visible lines
     await page.locator('.view-lines').click();
     await page.keyboard.press((await isMac(page)) ? 'Meta+F' : 'Control+F');
-    await page.keyboard.insertText("'Usher");
+    await page.keyboard.insertText('Add an hour');
     await page.keyboard.press('Enter');
     await page.keyboard.press('Escape');
     await page.keyboard.press('ArrowRight');
     await page.keyboard.insertText('s');
     await press(page);
-    await waitSome(frame.getByText('Ushers', { exact: true }));
+    await waitSome(frame.getByRole('button', { name: 'Add an hours', exact: true }));
     expect(await violations()).toEqual([]);
     expect(errors).toEqual([]);
     await page.close();
   });
 
-  it('runs each of the thirteen in a real frame: a node in #app and no error (AC-24)', async () => {
-    // a first visit: no draft, so no code of the person's is in the way of an example
+  it('runs in a real frame: a node in #app and no error (AC-24)', async () => {
+    // a first visit: no draft, so no code of the person's is in the way of the example
     const { page, errors } = await openShell(browser, '/?lang=en', null);
-    const select = page.locator('[data-slot="examples"] select');
-    const frame = page.frameLocator('.preview iframe');
-
-    for (const id of ids) {
-      // an untouched example is replaced without a question, and the new run takes the old frame away
-      await select.selectOption(id);
-      await waitSome(frame.locator('#app > *'));
-      await page.waitForTimeout(300);
-      expect(await page.locator('.console .lines li[data-level="error"]').count(), id).toBe(0);
-    }
-    expect(errors).toEqual([]);
-    await page.close();
-  }, 240_000);
-
-  it('keeps the tally of fieldbook in memory and gives the browser error for storage (AC-18)', async () => {
-    const { page } = await openShell(browser, '/?lang=en&example=fieldbook');
     const frame = page.frameLocator('.preview iframe');
 
     await waitSome(frame.locator('#app > *'));
-    // the tally is kept in memory: a click counts, and the page says the storage is blocked
-    await frame.getByRole('button', { name: 'One more Wren' }).click();
-    await waitSome(frame.getByRole('img', { name: '8 Wren' }));
-    await waitSome(frame.getByText('Storage is blocked', { exact: false }));
+    await page.waitForTimeout(300);
+    expect(await page.locator('.console .lines li[data-level="error"]').count()).toBe(0);
+    expect(errors).toEqual([]);
+    await page.close();
+  });
+
+  it('gives the browser error for storage in the preview (AC-18)', async () => {
+    const { page } = await openShell(browser, '/?lang=en&example=estimate');
+    const frame = page.frameLocator('.preview iframe');
+
+    await waitSome(frame.locator('#app > *'));
     await page.locator('.view-lines').click();
     await page.keyboard.press((await isMac(page)) ? 'Meta+ArrowDown' : 'Control+End');
     await page.keyboard.press('Enter');
@@ -111,7 +85,7 @@ describe('the examples of the gallery (X01 to X04, AC-11, AC-12, AC-24, AC-25, A
     await page.close();
   });
 
-  it('titles the menu in the language of the shell: thirteen entries in the groups (AC-25)', async () => {
+  it('titles the menu in the language of the shell: one entry in its group (AC-25)', async () => {
     const english = await openShell(browser, '/?lang=en');
     const select = english.page.locator('[data-slot="examples"] select');
 
@@ -119,32 +93,23 @@ describe('the examples of the gallery (X01 to X04, AC-11, AC-12, AC-24, AC-25, A
       await select
         .locator('optgroup')
         .evaluateAll((all) => all.map((g) => (g as HTMLOptGroupElement).label)),
-    ).toEqual([
-      'Start',
-      'State and signals',
-      'Interface',
-      'Requests and data',
-      'Lifecycle, widgets and routes',
-    ]);
-    expect(await select.locator('optgroup option').count()).toBe(13);
-    expect(await select.locator('option[value="exposure"]').innerText()).toBe('Exposure triangle');
+    ).toEqual(['Start']);
+    expect(await select.locator('optgroup option').count()).toBe(1);
+    expect(await select.locator('option[value="estimate"]').innerText()).toBe('Estimate');
     await english.page.close();
 
     const russian = await openPage(browser, `${playOrigin}/?lang=ru`);
     await russian.page.waitForSelector('[data-slot="examples"] select');
     const menu = russian.page.locator('[data-slot="examples"] select');
     expect(await menu.locator('optgroup').first().getAttribute('label')).toBe('Начало');
-    expect(await menu.locator('option[value="exposure"]').innerText()).toBe(
-      'Треугольник экспозиции',
-    );
-    expect(await menu.locator('optgroup option').count()).toBe(13);
+    expect(await menu.locator('option[value="estimate"]').innerText()).toBe('Оценка');
+    expect(await menu.locator('optgroup option').count()).toBe(1);
     await russian.page.close();
   });
 
-  it('opens exposure for the old id counter, and tells an unknown id and a hostile one as text (AC-26, AC-05)', async () => {
+  it('tells the id of a removed example, an unknown one and a hostile one as text (AC-26, AC-05)', async () => {
     const old = await openShell(browser, '/?lang=en&example=counter');
-    expect(await old.page.locator('[data-slot="examples"] select').inputValue()).toBe('exposure');
-    await waitSome(old.page.frameLocator('.preview iframe').locator('#app > *'));
+    await waitText(old.page.locator('.notice'), 'There is no example counter');
     await old.page.close();
 
     const unknown = await openShell(browser, '/?lang=en&example=nope');
@@ -165,12 +130,6 @@ describe('the examples of the gallery (X01 to X04, AC-11, AC-12, AC-24, AC-25, A
     expect(await hostile.violations()).toEqual([]);
     expect(hostile.errors).toEqual([]);
     await hostile.page.close();
-  });
-
-  it('opens atlas with its teaser (edge of US2.1)', async () => {
-    const { page } = await openShell(browser, '/?lang=en&example=atlas');
-    await waitSome(page.frameLocator('.preview iframe').locator('#app > *'));
-    await page.close();
   });
 });
 
@@ -218,11 +177,10 @@ describe('the narrow layout: Run switches to the Result tab (US2.1, owner item)'
 });
 
 describe('code that opening an example would lose (D213)', () => {
-  it('asks before it replaces edited code, keeps it on no, replaces it on yes', async () => {
-    const { page } = await openShell(browser, '/?lang=en&example=gels');
-    const frame = page.frameLocator('.preview iframe');
+  it('asks before it replaces the code of the person, keeps it on no, replaces it on yes', async () => {
+    // the draft opens, and the menu shows no example
+    const { page } = await openShell(browser);
     const select = page.locator('[data-slot="examples"] select');
-    await waitSome(frame.getByText('Usher', { exact: true }));
     await setCode(page, "console.log('mine');");
 
     await select.selectOption('estimate');
@@ -232,7 +190,7 @@ describe('code that opening an example would lose (D213)', () => {
     await expect.poll(() => editorText(page)).toContain("console.log('mine');");
     await answer(page, 'replace', 'Keep my code');
     await expect.poll(() => editorText(page)).toContain("console.log('mine');");
-    expect(await select.inputValue()).toBe('gels');
+    expect(await select.inputValue()).toBe('');
 
     await select.selectOption('estimate');
     await answer(page, 'replace', 'Replace');
@@ -243,7 +201,7 @@ describe('code that opening an example would lose (D213)', () => {
   });
 
   it('puts the example back with Reset, which is the way to choose the same example again', async () => {
-    const { page } = await openShell(browser, '/?lang=en&example=gels');
+    const { page } = await openShell(browser, '/?lang=en&example=estimate');
     const select = page.locator('[data-slot="examples"] select');
     await waitSome(page.frameLocator('.preview iframe').locator('#app > *'));
     const original = await editorText(page);
@@ -253,7 +211,7 @@ describe('code that opening an example would lose (D213)', () => {
     await answer(page, 'reset', 'Reset');
 
     await expect.poll(() => editorText(page)).not.toContain("console.log('mine');");
-    expect(await select.inputValue()).toBe('gels');
+    expect(await select.inputValue()).toBe('estimate');
     expect((await editorText(page)).slice(0, 40)).toBe(original.slice(0, 40));
     expect(await page.locator('.preview iframe').count()).toBe(0);
     await page.close();

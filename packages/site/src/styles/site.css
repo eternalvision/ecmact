@@ -1101,19 +1101,6 @@ em-motion-control {
   color: var(--muted);
 }
 
-.section-lead {
-  color: var(--muted);
-  max-width: 44rem;
-  margin-top: -0.6rem;
-}
-
-.demo-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-  gap: 1.2rem;
-  align-items: start;
-}
-
 /* The frame of an example (W09): a card of the site around a stage that is not redrawn. */
 .demo {
   display: grid;
@@ -1160,22 +1147,6 @@ em-motion-control {
   overflow: hidden;
 }
 
-.demo-since {
-  font-size: 0.85rem;
-}
-
-.demo-group + .demo-group {
-  margin-top: 2.5rem;
-}
-
-.demo-group > h2 {
-  font-size: 1.25rem;
-}
-
-.demo-group > .section-lead {
-  margin: 0.4rem 0 1rem;
-}
-
 /* The stage is a demonstration as a whole: its content carries its own palette, and the frame gives it a fixed one, so it looks the same in both themes (X03). */
 .demo-run {
   border: 1px solid var(--line);
@@ -1202,6 +1173,20 @@ em-motion-control {
   overflow-x: auto;
   background: var(--code);
   color: var(--code-text);
+}
+
+/* A widget keeps its own size, in the middle of the stage; a box of that size holds its place until the script of the widgets has drawn into it. */
+.demo .stage {
+  display: flex;
+  justify-content: safe center;
+  padding: 1.2rem;
+}
+
+.demo .stage > :not(:defined) {
+  width: 260px;
+  height: 360px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
 }
 
 /* The tabs are a segmented control: a rounded track and a raised selected tab (W09). */
@@ -2243,14 +2228,8 @@ body:has(.starter-dialog[open]) {
   }
 }
 
-.demo-guide a,
-.demo-open a,
-.demo-play a {
+.demo-guide a {
   color: var(--hot-text);
-}
-
-.demo-back a {
-  color: var(--text);
 }
 
 /* The tooltip of a name in code (D128): one popover for the whole document, in the top layer, so no clipped box cuts it. It follows the theme, and the text keeps 4.5:1 on `--panel` in both. */

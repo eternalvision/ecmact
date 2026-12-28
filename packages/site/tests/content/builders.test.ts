@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { callout, code, demo, h2, h3, ol, p, table, ul } from '@site/content/builders';
+import { callout, code, h2, h3, ol, p, table, ul, widget } from '@site/content/builders';
 
 describe('builders', () => {
   it('build the blocks of a page', () => {
@@ -10,7 +10,7 @@ describe('builders', () => {
     expect(p('c')).toEqual({ type: 'p', text: 'c' });
     expect(ul('x', 'y')).toEqual({ type: 'ul', items: ['x', 'y'] });
     expect(ol('x')).toEqual({ type: 'ol', items: ['x'] });
-    expect(demo('counter')).toEqual({ type: 'demo', id: 'counter' });
+    expect(widget('slot-picker')).toEqual({ type: 'widget', tag: 'slot-picker' });
     expect(callout('tip', 't')).toEqual({ type: 'callout', tone: 'tip', text: 't' });
     expect(table(['A', 'B'], ['1', '2'], ['3', '4'])).toEqual({
       type: 'table',

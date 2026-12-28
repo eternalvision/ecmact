@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { mount } from 'ecmact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { disposeRouters, makeRouter, resetLocale, useLocale } from '@tests/helpers';
-import { atlasPage, examples } from '@site/pages/examples';
+import { WidgetFrame } from '@site/ui/widgetFrame';
 import { notFound } from '@site/pages/notFound';
 import { widgetsPage } from '@site/pages/widgets';
 import { Footer } from '@site/ui/footer';
@@ -69,8 +69,7 @@ describe('the calm views (M06)', () => {
   const root = resolve(import.meta.dirname, '../..');
   const views = [
     'src/pages/notFound.ts',
-    'src/pages/examples.ts',
-    'src/ui/demoFrame.ts',
+    'src/ui/widgetFrame.ts',
     'src/pages/starterPreview.ts',
     'src/ui/starterDialog.ts',
   ];
@@ -114,11 +113,9 @@ describe('the calm views (M06)', () => {
     });
   });
 
-  it('has no animation, and no transition over 200 ms, in any rule of the examples and their frame', () => {
-    const router = makeRouter('/examples');
-    const stage = document.createElement('p');
-    document.body.append(Header(router), examples(router), Footer(router));
-    document.body.append(atlasPage(router, stage));
+  it('has no animation, and no transition over 200 ms, in any rule of the widget frame of a guide', () => {
+    const router = makeRouter('/docs/signals');
+    document.body.append(Header(router), WidgetFrame('slot-picker')!, Footer(router));
     const classes = new Set(
       [...document.body.querySelectorAll('[class]')].flatMap((element) => [...element.classList]),
     );

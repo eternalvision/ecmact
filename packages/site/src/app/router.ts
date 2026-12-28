@@ -1,18 +1,16 @@
 import { createRouter, type Route, type RouteContext, type Router } from 'ecmact';
 import { docs, findDoc } from '@site/content/docs/index';
-import { atlasRoute } from '@site/demos/atlas';
 import { currentLocale } from '@site/lib/i18n';
 import { basePath, starterRoute } from '@site/lib/paths';
 import { docsPage } from '@site/pages/docs';
-import { atlasPage, examples } from '@site/pages/examples';
 import { home } from '@site/pages/home';
 import { notFound } from '@site/pages/notFound';
 import { starterPreview } from '@site/pages/starterPreview';
 import { widgetsPage } from '@site/pages/widgets';
 
 /**
- * Lists the routes of the site: the home page, the examples, the branch of the atlas example, the starter page, the documentation
- * and the redirect from `/docs` to the first page of the documentation.
+ * Lists the routes of the site: the home page, the gallery of widgets, the starter page, the documentation, the
+ * redirect from `/docs` to the first page of the documentation and the one from the old examples to the gallery.
  *
  * @param router - Returns the router that the pages link with. It is a function, because the routes are needed to create the router.
  * @returns The routes.
@@ -24,21 +22,6 @@ export const siteRoutes = (router: () => Router): Route[] => {
    * @returns The page.
    */
   const homeView = () => home(router());
-
-  /**
-   * Shows the gallery of demos.
-   *
-   * @returns The page.
-   */
-  const examplesView = () => examples(router());
-
-  /**
-   * Shows the atlas, the example that is a branch of these routes, in its own page.
-   *
-   * @param stage - The map of the atlas, which its route made.
-   * @returns The page.
-   */
-  const atlasView = (stage: Node) => atlasPage(router(), stage);
 
   /**
    * Shows the gallery of widgets.
@@ -73,6 +56,18 @@ export const siteRoutes = (router: () => Router): Route[] => {
   };
 
   /**
+   * Sends the addresses of the old examples to the gallery of widgets and keeps the query, so `?lang=ru` survives.
+   * The hash named an example and is dropped.
+   *
+   * @param to - Where the navigation was going.
+   * @returns The path to go to instead.
+   */
+  const toWidgets = ({ query }: RouteContext) => {
+    const search = query.toString();
+    return `/widgets${search ? `?${search}` : ''}`;
+  };
+
+  /**
    * Shows a documentation page, or the not found page for a slug that does not exist.
    *
    * @param context - The matched parameters.
@@ -85,8 +80,7 @@ export const siteRoutes = (router: () => Router): Route[] => {
 
   return [
     { path: '/', view: homeView },
-    { path: '/examples', view: examplesView },
-    atlasRoute(atlasView),
+    { path: '/examples/*', view: notFoundView, beforeEnter: toWidgets },
     { path: '/widgets', view: widgetsView },
     { path: starterRoute, view: starterView },
     { path: '/docs', view: notFoundView, beforeEnter: firstDoc },
@@ -95,7 +89,7 @@ export const siteRoutes = (router: () => Router): Route[] => {
 };
 
 /**
- * Creates the router of the site: the home page, the examples, the documentation and a page for anything else.
+ * Creates the router of the site: the home page, the widgets, the documentation and a page for anything else.
  * `/docs` redirects to the first page of the documentation.
  *
  * @returns The router.

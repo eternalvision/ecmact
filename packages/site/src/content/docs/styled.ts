@@ -1,4 +1,4 @@
-import { callout, code, demo, h2, ol, p, table, ul } from '@site/content/builders';
+import { callout, code, h2, p, table, ul } from '@site/content/builders';
 import type { DocPage } from '@site/content/types';
 
 /** Styled components: tagged templates, attrs, extending, as, keyframes and themes. */
@@ -9,15 +9,6 @@ export const page: DocPage = {
     'Write CSS in a tagged template and get an element with a generated class, with props, signals, themes and animations.',
   group: 'Core',
   blocks: [
-    p(
-      'The demo is a wood-type poster. Its ink and stock are one theme signal, every styled element restyles from it, and each choice plays a `keyframes` animation.',
-    ),
-    demo('typecase'),
-    ol(
-      'Press the red swatch in the first group of three. The poster turns red and fades in once, as the proof plays.',
-      'Press the yellow swatch, the last in the second group. The poster text and the area around the poster turn lemon, and the last line reads `Set in Red ink on Lemon stock.`',
-      'Press **Pull a proof**. The animation plays again with the same colors.',
-    ),
     p(
       '`styled` turns a CSS template into a function, and calling it returns the element itself: `Button(...)` returns a `<button>`. The API is modeled on styled-components, but the React library of that name is not involved.',
     ),
@@ -185,9 +176,7 @@ mount(
 `,
       'src/main.ts',
     ),
-    p(
-      'The button is blue. A click writes a new theme, and the button turns pink. The poster at the top of the page works the same way, with an ink and a stock in the theme.',
-    ),
+    p('The button is blue. A click writes a new theme, and the button turns pink.'),
     ul(
       'A provider inside another replaces the theme for its own subtree.',
       'The `theme` prop of one element overrides the theme from the provider.',
@@ -203,8 +192,6 @@ mount(
       '`withConfig` and `shouldForwardProp` are not provided: `$`-prefixed props cover the same need.',
     ),
     h2('Next step'),
-    p(
-      'Open the [wood-type poster](/examples#typecase) in the gallery to read its whole source, or continue with [Styling](/docs/styling) for the `style` and `class` props.',
-    ),
+    p('Continue with [Styling](/docs/styling) for the `style` and `class` props.'),
   ],
 };

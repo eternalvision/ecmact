@@ -129,7 +129,7 @@ mount(
 | Async data with loading and error states | [Data fetching](data.md) |
 | Custom elements for embedding in other sites | [Widgets](widgets.md) |
 
-Every example with a **Run** panel in these docs is live ECMact code. The [examples](https://ecmact.dev/examples) page has them all.
+The widgets of the [gallery](https://ecmact.dev/widgets) are built with ECMact and run live.
 
 <a id="requirements"></a>
 ## Requirements

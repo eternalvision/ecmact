@@ -2,14 +2,6 @@
 
 > Write CSS in a tagged template and get an element with a generated class, with props, signals, themes and animations.
 
-The demo is a wood-type poster. Its ink and stock are one theme signal, every styled element restyles from it, and each choice plays a `keyframes` animation.
-
-[Example: Wood-type poster](examples.md#typecase)
-
-1. Press the red swatch in the first group of three. The poster turns red and fades in once, as the proof plays.
-2. Press the yellow swatch, the last in the second group. The poster text and the area around the poster turn lemon, and the last line reads `Set in Red ink on Lemon stock.`
-3. Press **Pull a proof**. The animation plays again with the same colors.
-
 `styled` turns a CSS template into a function, and calling it returns the element itself: `Button(...)` returns a `<button>`. The API is modeled on styled-components, but the React library of that name is not involved.
 
 A button in two variants. The page needs `<div id="app"></div>`, and the file goes into the entry module:
@@ -154,7 +146,7 @@ mount(
 );
 ```
 
-The button is blue. A click writes a new theme, and the button turns pink. The poster at the top of the page works the same way, with an ink and a stock in the theme.
+The button is blue. A click writes a new theme, and the button turns pink.
 
 - A provider inside another replaces the theme for its own subtree.
 - The `theme` prop of one element overrides the theme from the provider.
@@ -173,4 +165,4 @@ The button is blue. A click writes a new theme, and the button turns pink. The p
 <a id="next-step"></a>
 ## Next step
 
-Open the [wood-type poster](https://ecmact.dev/examples#typecase) in the gallery to read its whole source, or continue with [Styling](styling.md) for the `style` and `class` props.
+Continue with [Styling](styling.md) for the `style` and `class` props.

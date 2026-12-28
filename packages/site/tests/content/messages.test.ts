@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { messages, text } from '@site/content/messages';
 import { retiredTags, widgets } from '@site/content/widgets';
-import { demos, groups } from '@site/demos/index';
 import { resetLocale, useLocale } from '@tests/helpers';
 
 const shape = (value: unknown): unknown =>
@@ -29,43 +28,6 @@ describe('messages', () => {
         expect(value.trim()).not.toBe(''),
       ),
     );
-  });
-
-  it('describe every demo in both languages', () => {
-    demos.forEach((demo) => {
-      expect(messages.en.demos[demo.id]?.title, demo.id).toBe(demo.title);
-      expect(messages.en.demos[demo.id]?.description, demo.id).toBe(demo.description);
-      expect(messages.ru.demos[demo.id]?.title, demo.id).toBeTruthy();
-    });
-    expect(Object.keys(messages.ru.demos).sort()).toEqual(demos.map((demo) => demo.id).sort());
-    demos.forEach((demo) => {
-      expect(messages.en.demos[demo.id]?.hint, demo.id).toBe(messages.en.demos[demo.id]?.hint);
-      expect(typeof messages.ru.demos[demo.id]?.hint, demo.id).toBe(
-        typeof messages.en.demos[demo.id]?.hint,
-      );
-      expect(typeof messages.ru.demos[demo.id]?.note, demo.id).toBe(
-        typeof messages.en.demos[demo.id]?.note,
-      );
-    });
-  });
-
-  it('name the version that brought the behavior an example shows', () => {
-    ['en', 'ru'].forEach((locale) => {
-      const { setlist, customs } = messages[locale as 'en' | 'ru'].demos;
-      expect(setlist?.note, locale).toContain('3.0.1');
-      expect(customs?.note, locale).toContain('3.0.1');
-    });
-  });
-
-  it('give every task of the gallery a title and a lead in both languages', () => {
-    ['en', 'ru'].forEach((locale) =>
-      groups.forEach((group) => {
-        const copy = messages[locale as 'en' | 'ru'].examples.groups[group];
-        expect(copy.title, `${locale} ${group}`).toBeTruthy();
-        expect(copy.lead, `${locale} ${group}`).toBeTruthy();
-      }),
-    );
-    expect(Object.keys(messages.en.examples.groups).sort()).toEqual([...groups].sort());
   });
 
   it('are Russian where the text is Russian', () => {
@@ -169,13 +131,12 @@ describe('the namespace `deck` (US6.1)', () => {
       'Twenty-eight widgets',
     ]);
     expect(ru.widgets.headline[0]).toBe('Двадцать восемь виджетов.');
-    expect(en.examples.headline[0]).toBe('Twelve small apps.');
   });
 
   it('names no drag, paper or picking up in a text of a column (AC-02)', () => {
     both.forEach((deck) => {
-      [deck.column.line, deck.column.lead, ...deck.examples.headline, deck.examples.lead].forEach(
-        (value) => expect(value).not.toMatch(/drag|paper|pick|тян|тащ|бумаг|возьм|берит/i),
+      [deck.column.line, deck.column.lead].forEach((value) =>
+        expect(value).not.toMatch(/drag|paper|pick|тян|тащ|бумаг|возьм|берит/i),
       );
     });
   });

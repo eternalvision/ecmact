@@ -70,27 +70,26 @@ const pageWith = (...links: string[]): DocPage => ({
 });
 
 describe('the link check of the guides (validatePage)', () => {
-  it('reports a fragment that points at nothing, and the id of an old demo', () => {
+  it('reports a fragment that points at nothing, and a link to the old examples', () => {
     const page = pageWith(
       '/docs/limitations#nope',
-      '/examples#nope',
+      '/examples',
       '/widgets#nope',
-      '/examples#counter',
+      '/examples#exposure',
     );
     expect(validatePage(page, 'limitations')).toEqual([
       'broken link /docs/limitations#nope',
-      'broken link /examples#nope',
+      'broken link /examples',
       'broken link /widgets#nope',
-      'broken link /examples#counter',
+      'broken link /examples',
     ]);
   });
 
-  it('accepts a heading id, an alias, a current demo id and a current widget tag', () => {
+  it('accepts a heading id, an alias and a current widget tag', () => {
     const page = pageWith(
       '/docs/limitations#limits-described-on-other-pages-and-known-issues',
       '/docs/limitations#limits-described-on-other-pages',
       '/docs/limitations#design-limits',
-      '/examples#exposure',
       '/widgets#cart-chip',
     );
     expect(validatePage(page, 'limitations')).toEqual([]);
@@ -186,7 +185,7 @@ describe('the README', () => {
 
   it('links only to pages and sections of the site that exist', () => {
     // `/llms.txt` is a file that the build of the site serves (L01), not a page of the app.
-    const known = new Set(['/', '/examples', '/widgets', '/llms.txt']);
+    const known = new Set(['/', '/widgets', '/llms.txt']);
     const problems: string[] = [];
     for (const link of readme.matchAll(/\]\(https:\/\/ecmact\.dev([^)#]*)(?:#([^)]*))?\)/g)) {
       const path = (link[1] as string) || '/';

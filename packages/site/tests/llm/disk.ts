@@ -6,7 +6,6 @@ import { dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { api } from '@site/content/api';
 import { docsFor, groups } from '@site/content/docs/index';
-import { demos, groups as exampleGroups } from '@site/demos/index';
 import type { ReferenceInput } from '@site/llm/reference';
 
 const repository = join(dirname(fileURLToPath(import.meta.url)), '../../../..');
@@ -42,8 +41,6 @@ export const referenceInput = (): ReferenceInput => {
     description,
     pages: docsFor('en'),
     groups,
-    examples: demos,
-    exampleGroups,
     areas: api,
   };
 };

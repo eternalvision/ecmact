@@ -104,7 +104,7 @@ describe('start', () => {
     document.body.append(target);
     const { router, stop } = start('#app');
     stop();
-    await router.navigate('/examples');
+    await router.navigate('/widgets');
     expect(document.title).toContain('ECMact');
   });
 });

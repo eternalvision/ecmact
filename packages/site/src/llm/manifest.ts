@@ -15,7 +15,6 @@ const kilobyte = 1024;
 /** The largest size of each file that is not a guide, in kilobytes. */
 const budgets: Record<string, number> = {
   'types.md': 200,
-  'examples.md': 150,
   'llms-full.txt': 600,
   'llms.txt': 12,
   'manifest.json': 8,

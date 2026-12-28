@@ -67,5 +67,5 @@ export const translation: string[] = [
   '`undefined`, `null` и `false` не предупреждают: так выключают проп (`disabled: isBusy && true`, `onclick: enabled ? handler : undefined`).',
   '`configure({ warnings: false })` отключает предупреждения, например в сборках для продакшена.',
   'Следующий шаг',
-  'Откройте пример [кюветы фотолаборатории](/examples#darkroom), где каждый хук оставляет строку в журнале.',
+  'Состояние, которое должно пережить один элемент, держите в [сторе](/docs/state).',
 ];

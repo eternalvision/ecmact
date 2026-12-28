@@ -43,12 +43,12 @@ export interface CodeBlock {
   play?: true;
 }
 
-/** A live demo with its source. */
-export interface DemoBlock {
-  /** Marks the block as a demo. */
-  type: 'demo';
-  /** The id of the demo in the registry. */
-  id: string;
+/** A live widget of the gallery with its source file. */
+export interface WidgetBlock {
+  /** Marks the block as a widget. */
+  type: 'widget';
+  /** The tag of the widget. */
+  tag: string;
 }
 
 /** A highlighted remark. */
@@ -73,7 +73,7 @@ export interface TableBlock {
 
 /** One piece of a documentation page. */
 export type Block =
-  HeadingBlock | ParagraphBlock | ListBlock | CodeBlock | DemoBlock | CalloutBlock | TableBlock;
+  HeadingBlock | ParagraphBlock | ListBlock | CodeBlock | WidgetBlock | CalloutBlock | TableBlock;
 
 /** The groups of the sidebar, in order. */
 export type DocGroup = 'Start' | 'Core' | 'Application' | 'Delivery' | 'Reference';
