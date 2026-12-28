@@ -6,6 +6,7 @@ import {
   eachEngine,
   installFixtures,
   ratio,
+  ringRatio,
   serve,
   serveBuilt,
   serveSession,
@@ -28,7 +29,7 @@ import { collectText, hideText, showText } from './pageTools.mjs';
  * switch track, a filled button), which a story that draws such a control adds when it needs it.
  *
  *   node docs/sessions/19122026-WidgetSet/build/contrast.mjs [--target session|site|planted|controls|stage|set] [--engines chromium,firefox]
- *   [--tags ask-dock] (with `set`: the dock alone, with its lists open)
+ *   [--tags ask-dock] (with `set`: the dock alone, with its lists open; `scroll-badge`: the badge alone, with its ring)
  *
  * `controls` shows the page of the twelve control patterns (US1.2) at 360 and 240 pixels, `session` shows the widgets of today from their source with their fonts, `site` reads pages of the built site
  * (run `npm run build --workspace packages/site` first), `planted` reads `fixtures/planted.html`, which holds a pair
@@ -456,6 +457,91 @@ const liquidAlone = async () => {
   }
 };
 
+/**
+ * `--target set --tags scroll-badge` (US5.1): the badge alone on its own ground and with `--w-bg: transparent` on the
+ * ground of a tile, at 360, 260 and 240 pixels, with the default, a long and a Russian text; the ring of the arrow too.
+ */
+const editorialAlone = async () => {
+  const { sessionPage } = await import('./lib.mjs');
+  const cases = [360, 260, 240].flatMap((width) =>
+    [
+      ['default', {}],
+      ['long', setAttributes['scroll-badge']],
+      ['russian', { text: 'ЛИСТАЙТЕ ДАЛЬШЕ' }],
+    ].flatMap(([kind, attributes]) => [
+      { name: `${kind} own ${width}`, attributes, ground: '#ffffff', width, style: '' },
+      {
+        name: `${kind} tile ${width}`,
+        attributes,
+        ground: '#18140f',
+        width,
+        style: '--w-bg:transparent',
+      },
+    ]),
+  );
+  const local = await serveSession(
+    ['scroll-badge'],
+    cases.map(({ attributes, ground, width, style }, at) => ({
+      path: `/badge-${at}.html`,
+      html: sessionPage([{ tag: 'scroll-badge', attributes: { ...attributes, style } }], {
+        width,
+        background: ground,
+      }),
+    })),
+  );
+  try {
+    const rings = {};
+    const engines = await eachEngine(async (name, browser) => {
+      const context = await browser.newContext({
+        viewport: { width: 480, height: 600 },
+        reducedMotion: 'reduce',
+      });
+      await installFixtures(context);
+      const out = {};
+      for (const [at, { name: key }] of cases.entries()) {
+        const page = await context.newPage();
+        await page.goto(`${local.origin}${base}/badge-${at}.html`);
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForTimeout(600);
+        out[key] = await measure(page);
+        rings[`${name} ${key}`] = await ringRatio(page);
+        await page.close();
+      }
+      await context.close();
+      return out;
+    }, only);
+    const record = {
+      ...(await stamp('contrast')),
+      target: 'set',
+      tags: ['scroll-badge'],
+      limits: 'text 4.5:1 (3:1 large), control border and the ring of the arrow 3:1',
+      rings,
+      engines,
+    };
+    console.log(await writeRecord('contrast-set-scroll-badge', record));
+    for (const [name, byCase] of Object.entries(engines)) {
+      const failing = Object.entries(byCase).flatMap(([key, result]) =>
+        result.failing.map((f) => ({ key, ...f })),
+      );
+      const checked = Object.values(byCase).reduce((n, result) => n + result.checked, 0);
+      const ringsHere = Object.entries(rings).filter(([key]) => key.startsWith(`${name} `));
+      const lowest = Math.min(...ringsHere.map(([, value]) => value.worst));
+      console.log(
+        name,
+        `${checked} measures, ${failing.length} under the limit, lowest ring ${lowest}:1`,
+      );
+      failing.slice(0, 10).forEach((f) => console.log(`  ${JSON.stringify(f)}`));
+      if (failing.length || !(lowest >= 3)) process.exitCode = 1;
+    }
+  } finally {
+    local.close();
+  }
+};
+
+if (target === 'set' && options.tags === 'scroll-badge') {
+  await editorialAlone();
+  process.exit();
+}
 if (target === 'stage') {
   await stage();
   process.exit();

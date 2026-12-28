@@ -1,0 +1,259 @@
+{
+  "script": "deck",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "466529ea",
+  "at": "2026-12-28T09:05:08.422Z",
+  "status": "measured",
+  "story": "US1.4",
+  "args": {
+    "only": "editorial"
+  },
+  "gzip": {
+    "stageMath.ts": 2434,
+    "stage.ts with stageMath.ts and what it imports": 11321,
+    "deck.css": 2614
+  },
+  "engines": {
+    "chromium": {
+      "editorial": {
+        "problems": [],
+        "readings": {
+          "own": {
+            "name": "SCROLL TO EXPLORE",
+            "turn": "matrix(1, 0, 0, 1, 0, 0)",
+            "over": 1,
+            "keyed": 1
+          },
+          "clear": {
+            "name": "SCROLL TO EXPLORE",
+            "turn": "matrix(1, 0, 0, 1, 0, 0)",
+            "over": 1,
+            "keyed": 1
+          },
+          "long": {
+            "name": "Pneumonoultramicroscopicsilicovolcanoconiosis",
+            "turn": "matrix(1, 0, 0, 1, 0, 0)",
+            "over": 1,
+            "keyed": 1
+          },
+          "russian": {
+            "name": "ЛИСТАЙТЕ ДАЛЬШЕ",
+            "turn": "matrix(1, 0, 0, 1, 0, 0)",
+            "over": 1,
+            "keyed": 1
+          },
+          "own reduced": {
+            "name": "SCROLL TO EXPLORE",
+            "turn": "none",
+            "ring": {
+              "worst": 3.27,
+              "low": 3.27
+            },
+            "over": 0,
+            "keyed": 0
+          },
+          "clear reduced": {
+            "name": "SCROLL TO EXPLORE",
+            "turn": "none",
+            "ring": {
+              "worst": 3.24,
+              "low": 3.27
+            },
+            "over": 0,
+            "keyed": 0
+          },
+          "long reduced": {
+            "name": "Pneumonoultramicroscopicsilicovolcanoconiosis",
+            "turn": "none",
+            "over": 0,
+            "keyed": 0
+          },
+          "russian reduced": {
+            "name": "ЛИСТАЙТЕ ДАЛЬШЕ",
+            "turn": "none",
+            "over": 0,
+            "keyed": 0
+          }
+        },
+        "properties": {
+          "before": {
+            "--w-bg": "rgb(12, 11, 10)",
+            "--w-fg": "rgb(237, 230, 218)",
+            "--w-font": "ecmact-w-syne, ecmact-w-unbounded, Syne, sans-serif",
+            "--w-radius": "40px",
+            "--w-focus": "rgb(237, 230, 218)"
+          },
+          "after": {
+            "--w-bg": "rgb(255, 0, 0)",
+            "--w-fg": "rgb(0, 0, 255)",
+            "--w-font": "monospace",
+            "--w-radius": "3px",
+            "--w-focus": "rgb(0, 255, 0)"
+          }
+        },
+        "faces": ["italiana", "forum", "syne", "unbounded"]
+      }
+    },
+    "firefox": {
+      "editorial": {
+        "problems": [],
+        "readings": {
+          "own": {
+            "name": "SCROLL TO EXPLORE",
+            "turn": "matrix(1, 0, 0, 1, 0, 0)",
+            "over": 1,
+            "keyed": 1
+          },
+          "clear": {
+            "name": "SCROLL TO EXPLORE",
+            "turn": "matrix(1, 0, 0, 1, 0, 0)",
+            "over": 1,
+            "keyed": 1
+          },
+          "long": {
+            "name": "Pneumonoultramicroscopicsilicovolcanoconiosis",
+            "turn": "matrix(1, 0, 0, 1, 0, 0)",
+            "over": 1,
+            "keyed": 1
+          },
+          "russian": {
+            "name": "ЛИСТАЙТЕ ДАЛЬШЕ",
+            "turn": "matrix(1, 0, 0, 1, 0, 0)",
+            "over": 1,
+            "keyed": 1
+          },
+          "own reduced": {
+            "name": "SCROLL TO EXPLORE",
+            "turn": "none",
+            "ring": {
+              "worst": 3.27,
+              "low": 3.27
+            },
+            "over": 0,
+            "keyed": 0
+          },
+          "clear reduced": {
+            "name": "SCROLL TO EXPLORE",
+            "turn": "none",
+            "ring": {
+              "worst": 3.19,
+              "low": 3.25
+            },
+            "over": 0,
+            "keyed": 0
+          },
+          "long reduced": {
+            "name": "Pneumonoultramicroscopicsilicovolcanoconiosis",
+            "turn": "none",
+            "over": 0,
+            "keyed": 0
+          },
+          "russian reduced": {
+            "name": "ЛИСТАЙТЕ ДАЛЬШЕ",
+            "turn": "none",
+            "over": 0,
+            "keyed": 0
+          }
+        },
+        "properties": {
+          "before": {
+            "--w-bg": "rgb(12, 11, 10)",
+            "--w-fg": "rgb(237, 230, 218)",
+            "--w-font": "ecmact-w-syne, ecmact-w-unbounded, Syne, sans-serif",
+            "--w-radius": "40px",
+            "--w-focus": "rgb(237, 230, 218)"
+          },
+          "after": {
+            "--w-bg": "rgb(255, 0, 0)",
+            "--w-fg": "rgb(0, 0, 255)",
+            "--w-font": "monospace",
+            "--w-radius": "3px",
+            "--w-focus": "rgb(0, 255, 0)"
+          }
+        },
+        "faces": ["italiana", "forum", "syne", "unbounded"]
+      }
+    },
+    "webkit": {
+      "editorial": {
+        "problems": [],
+        "readings": {
+          "own": {
+            "name": "SCROLL TO EXPLORE",
+            "turn": "matrix(1, 0, 0, 1, 0, 0)",
+            "over": 1,
+            "keyed": 1
+          },
+          "clear": {
+            "name": "SCROLL TO EXPLORE",
+            "turn": "matrix(1, 0, 0, 1, 0, 0)",
+            "over": 1,
+            "keyed": 1
+          },
+          "long": {
+            "name": "Pneumonoultramicroscopicsilicovolcanoconiosis",
+            "turn": "matrix(1, 0, 0, 1, 0, 0)",
+            "over": 1,
+            "keyed": 1
+          },
+          "russian": {
+            "name": "ЛИСТАЙТЕ ДАЛЬШЕ",
+            "turn": "matrix(1, 0, 0, 1, 0, 0)",
+            "over": 1,
+            "keyed": 1
+          },
+          "own reduced": {
+            "name": "SCROLL TO EXPLORE",
+            "turn": "none",
+            "ring": {
+              "worst": 3.27,
+              "low": 3.27
+            },
+            "over": 0,
+            "keyed": 0
+          },
+          "clear reduced": {
+            "name": "SCROLL TO EXPLORE",
+            "turn": "none",
+            "ring": {
+              "worst": 3.23,
+              "low": 3.26
+            },
+            "over": 0,
+            "keyed": 0
+          },
+          "long reduced": {
+            "name": "Pneumonoultramicroscopicsilicovolcanoconiosis",
+            "turn": "none",
+            "over": 0,
+            "keyed": 0
+          },
+          "russian reduced": {
+            "name": "ЛИСТАЙТЕ ДАЛЬШЕ",
+            "turn": "none",
+            "over": 0,
+            "keyed": 0
+          }
+        },
+        "properties": {
+          "before": {
+            "--w-bg": "rgb(12, 11, 10)",
+            "--w-fg": "rgb(237, 230, 218)",
+            "--w-font": "ecmact-w-syne, ecmact-w-unbounded, Syne, sans-serif",
+            "--w-radius": "40px",
+            "--w-focus": "rgb(237, 230, 218)"
+          },
+          "after": {
+            "--w-bg": "rgb(255, 0, 0)",
+            "--w-fg": "rgb(0, 0, 255)",
+            "--w-font": "monospace",
+            "--w-radius": "3px",
+            "--w-focus": "rgb(0, 255, 0)"
+          }
+        },
+        "faces": ["italiana", "forum", "syne", "unbounded"]
+      }
+    }
+  },
+  "problems": []
+}

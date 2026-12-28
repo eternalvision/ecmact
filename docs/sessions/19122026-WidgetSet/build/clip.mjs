@@ -3,6 +3,7 @@ import {
   args,
   base,
   eachEngine,
+  emptyArc,
   installFixtures,
   serve,
   serveSession,
@@ -160,6 +161,66 @@ const findCutGlyphs = async (page, tags) => {
   return found;
 };
 
+/** The widest arc of the ring of `scroll-badge` that may hold no letter, in degrees. */
+const widestGap = 60;
+
+/** The default words on the ring, which the board cuts. */
+const defaultRing = 'SCROLL TO EXPLORE · SCROLL TO EXPLORE ·';
+
+/**
+ * The words of `scroll-badge` run on a path, and an engine gives such a text a box that is not the box of its glyphs
+ * (Firefox far wider than the ring). So the ring is judged by its pixels: the badge drawn as it is and with the
+ * overflow of its drawing shown must be the same (US5.1).
+ *
+ * @param {import('playwright').Page} page - A page with the badge drawn.
+ * @returns {Promise<{ tag: string, text: string, by: string, pixels: number }[]>} The cut, or nothing.
+ */
+const findCutRing = async (page, gapsAllowed) => {
+  const host = page.locator('scroll-badge');
+  await host.scrollIntoViewIfNeeded();
+  const r = await host.boundingBox();
+  const clip = { x: r.x - 8, y: r.y - 8, width: r.width + 16, height: r.height + 16 };
+  const cut = await page.screenshot({ clip });
+  const show = (overflow) =>
+    page.evaluate((value) => {
+      const root = document.querySelector('scroll-badge').shadowRoot;
+      root.querySelector('svg').style.overflow = value;
+    }, overflow);
+  await show('visible');
+  const whole = await page.screenshot({ clip });
+  await show('');
+  const judge = await page.context().newPage();
+  const differ = (one, other) =>
+    judge.evaluate(changedPixels, [one.toString('base64'), other.toString('base64')]);
+  const pixels = await differ(cut, whole);
+  const found =
+    pixels > fewPixels ? [{ tag: 'scroll-badge', text: 'ring', by: 'svg', pixels }] : [];
+  // words on every side of the ring; the raised spacing of WCAG is tighter than the board's, which leaves the default
+  // words short of the end of the circle with nothing lost, so it is not asked there; nor of joined characters, whose
+  // ring is left part empty rather than cut.
+  const arc = await emptyArc(page);
+  if (!gapsAllowed && arc > widestGap)
+    found.push({ tag: 'scroll-badge', text: 'ring', by: 'empty arc', arc });
+  // other words than the default are written whole, so their last mark is drawn: without it the picture changes.
+  const content = await page.evaluate(() => {
+    const ring = document.querySelector('scroll-badge').shadowRoot.querySelector('textPath');
+    return ring.textContent;
+  });
+  if (content !== defaultRing) {
+    const write = (value) =>
+      page.evaluate((v) => {
+        document.querySelector('scroll-badge').shadowRoot.querySelector('textPath').textContent = v;
+      }, value);
+    await write(content.replace(/\S(\s*)$/u, '$1'));
+    const without = await page.screenshot({ clip });
+    await write(content);
+    if ((await differ(cut, without)) === 0)
+      found.push({ tag: 'scroll-badge', text: 'ring', by: 'last mark not drawn' });
+  }
+  await judge.close();
+  return found;
+};
+
 const run = async (origin, paths, tags) => {
   return async (_name, browser) => {
     const out = { cases: {}, left: [] };
@@ -171,6 +232,8 @@ const run = async (origin, paths, tags) => {
           'long sentence',
           'right to left',
           'raised spacing',
+          // words of joined characters, which an engine spaces on a path otherwise than in a plain text (US5.1).
+          ...(tags.includes('scroll-badge') ? ['Hindi', 'Thai'] : []),
           ...(chosen?.includes('ask-dock')
             ? [
                 'open results',
@@ -219,6 +282,8 @@ const run = async (origin, paths, tags) => {
                 'long word': longValues.word,
                 'long sentence': longValues.sentence,
                 'right to left': longValues.rtl,
+                Hindi: 'नीचे स्क्रॉल करें',
+                Thai: 'เลื่อนลงเพื่อสำรวจ',
               }[variant];
               if (value)
                 for (const a of attrs)
@@ -386,7 +451,15 @@ const run = async (origin, paths, tags) => {
             out.cases[
               `${paths.length > 1 ? path + ' ' : ''}${width}px ${variant}${place === 'start' ? '' : ' ' + place}`
             ] = [
-              ...(await page.evaluate(`(${findClipped.toString()})()`)),
+              ...(await page.evaluate(`(${findClipped.toString()})()`)).filter(
+                (found) => !found.element.startsWith('textPath'),
+              ),
+              ...(tags.includes('scroll-badge')
+                ? await findCutRing(
+                    page,
+                    variant.endsWith('raised spacing') || ['Hindi', 'Thai'].includes(variant),
+                  )
+                : []),
               // every card of the set is checked for overlap, not only those of the last story (US2.3).
               ...(await page.evaluate(`(${findOverlaps.toString()})()`)),
             ];
