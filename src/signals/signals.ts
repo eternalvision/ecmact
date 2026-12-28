@@ -474,6 +474,15 @@ const told = <T extends object>(source: T, kind: 'signal' | 'computed') => {
 };
 
 /**
+ * Lets `sources` and `readers` name signals that a `store`, a `router` or a `resource` hands out to a tool (7.3).
+ *
+ * @param signals - The signals.
+ */
+export const handOut = (...signals: object[]) => {
+  signals.forEach((source) => known.add(source));
+};
+
+/**
  * Ties the effect that is running to the node its binding writes to, so that the inspect functions can answer for the
  * node. The bindings of a development copy call it on every run.
  *

@@ -1287,3 +1287,10 @@ Taken by the session; the owner may reverse each.
 - **Each run copies the fixtures into `.test-fixture/run-*/app`** and removes the folder at the end. With one folder the dev server of a second run stopped with "Found another Vite dev process for this project". This replaces the last line of D249.
 - **The library and the tools are built into folders of the run**, so a run writes neither the root `dist/` and `.dev-dist` nor the workspace `dist/`. Both Vite configs take `ECMACT_OUT`, the base of the output and of the Vite cache: Vite 8.4 locks `vite build` in the cache folder too, so two runs need two caches. `--outDir`, as in D249, would reach only the last build of a compound script (the tools today, the library after US3.1 of the dev overlay).
 - **The source maps of the installed library are rewritten** to `../src/...`, as a build into the root writes them.
+
+## D259 (2026-12-28) US1.5: routers are reported from a module of their own, a navigation before the write (#369)
+
+- **The plan named** `router.ts` and `match.ts`, and AC-63 in `tests/router/router.test.ts`. The records are in `src/devtools/routers.ts`, their tests in `tests/devtools/routers.test.ts`, as D246 did for elements. In an engine a test file that already holds `router-outlet` of the library cannot hold a second copy with an outlet of its own, where the engine has no scoped registries.
+- **`navigation` is sent before `location` is written,** after the history has the entry. A reader that throws cannot lose the record (AC-75), and a view that navigates while it is rendered cannot put its record before the one that caused it. A tool that reads `location` inside the call sees the old value; the record carries the new one.
+- **The `location` of a record** is read from the history for the report: it equals the value of the signal and is not the same object.
+- **The inspect functions learn the handed-out signals** through `handOut` of `signals.ts`.
