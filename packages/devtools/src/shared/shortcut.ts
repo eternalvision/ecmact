@@ -40,3 +40,35 @@ export const parseShortcut = (value: string): Shortcut | undefined => {
  */
 export const formatShortcut = ({ ctrl, alt, shift, meta, key }: Shortcut): string =>
   [ctrl && 'Ctrl', alt && 'Alt', shift && 'Shift', meta && 'Meta', key].filter(Boolean).join('+');
+
+/** What of a key event a shortcut is matched against. */
+export interface KeyPress {
+  /** Alt is held. */
+  altKey: boolean;
+  /** Shift is held. */
+  shiftKey: boolean;
+  /** Control is held. */
+  ctrlKey: boolean;
+  /** Meta is held. */
+  metaKey: boolean;
+  /** The character of the key, under the layout. */
+  key: string;
+  /** The place of the key. */
+  code: string;
+}
+
+/**
+ * Says whether a key press is the shortcut (DO10): exactly its modifiers, and either the place of its key on a US
+ * keyboard or a key that types it, so a Russian layout and the dead keys of macOS match as well as Dvorak does.
+ *
+ * @param press - The key event.
+ * @param shortcut - The shortcut.
+ * @returns Whether it matches.
+ */
+export const matchesShortcut = (press: KeyPress, shortcut: Shortcut): boolean => {
+  const { alt, shift, ctrl, meta, key } = shortcut;
+  if (press.altKey !== alt || press.shiftKey !== shift) return false;
+  if (press.ctrlKey !== ctrl || press.metaKey !== meta) return false;
+  const code = /[0-9]/.test(key) ? `Digit${key}` : `Key${key}`;
+  return press.code === code || press.key.toUpperCase() === key;
+};

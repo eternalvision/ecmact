@@ -19,7 +19,9 @@ export interface IndicatorModel {
   corner: () => Corner;
   /** The shortcut that opens the panel, in the form of the option, unless there is none. */
   shortcut?: string;
-  /** A click: opens the panel. */
+  /** Whether the panel is open. */
+  expanded: () => boolean;
+  /** A click: opens or closes the panel. */
   click: () => void;
   /** Asks for the menu. */
   menu: () => void;
@@ -33,7 +35,7 @@ export interface IndicatorModel {
  * @param errors - How many.
  * @returns The number, or `99+`.
  */
-const counted = (errors: number): string => (errors > most ? `${most}+` : String(errors));
+export const counted = (errors: number): string => (errors > most ? `${most}+` : String(errors));
 
 /**
  * The name a screen reader says: the state in words, so it never shows by colour alone (I02, I03).
@@ -70,8 +72,10 @@ export const Indicator = (model: IndicatorModel): HTMLButtonElement =>
        * @returns The name.
        */
       'aria-label': () => accessibleName(model.errors(), model.updates()),
-      // the panel comes with US2.3, which tells the truth here
-      'aria-expanded': 'false',
+      /**
+       * @returns Whether the panel is open.
+       */
+      'aria-expanded': () => String(model.expanded()),
       ...(model.shortcut ? { 'aria-keyshortcuts': model.shortcut.replace('Ctrl', 'Control') } : {}),
       /**
        * @returns The corner.
