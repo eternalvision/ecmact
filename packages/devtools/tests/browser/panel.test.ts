@@ -112,6 +112,21 @@ describe('the panel', () => {
     await page.close();
   });
 
+  it('keeps Esc after a click on a button or on an empty part of the panel', async () => {
+    const { page } = await withField();
+    for (const target of [
+      () => panel(page).getByRole('button', { name: 'Dark' }).click(),
+      () => panel(page).getByText('ecmact / dev tools').click(),
+    ]) {
+      await page.keyboard.press('Alt+Shift+E');
+      await expect.poll(() => focused(page)).toBe('button:tab-components');
+      await target();
+      await page.keyboard.press('Escape');
+      await expect.poll(() => panel(page).count()).toBe(0);
+    }
+    await page.close();
+  });
+
   it('moves between its tabs by the arrows, Home and End (AC-34)', async () => {
     const { page } = await withField();
     await page.keyboard.press('Alt+Shift+E');
@@ -212,10 +227,21 @@ describe('the panel', () => {
 
   it('opens by the shortcut while the indicator is hidden (AC-23)', async () => {
     const { page } = await withField();
+    await fab(page).click();
+    await panel(page).waitFor();
     await fab(page).click({ button: 'right' });
     await page.getByRole('menuitem', { name: 'Hide until restart' }).click();
     await expect.poll(() => fab(page).count()).toBe(0);
-    await page.locator('#field').focus();
+    // hidden: nothing is drawn, the panel neither, also after a reload (I07)
+    expect(await panel(page).count()).toBe(0);
+    await page.reload();
+    await page.getByRole('button', { name: 'count is 0' }).waitFor();
+    expect(await panel(page).count()).toBe(0);
+    await page.evaluate(() => {
+      const field = document.body.appendChild(document.createElement('input'));
+      field.id = 'field';
+      field.focus();
+    });
     await page.keyboard.press('Alt+Shift+E');
     await panel(page).waitFor();
     await page.keyboard.press('Escape');

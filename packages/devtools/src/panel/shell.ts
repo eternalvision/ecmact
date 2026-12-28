@@ -111,6 +111,8 @@ export const Shell = (model: PanelModel): HTMLElement => {
    * @param event - The key.
    */
   const move = (event: KeyboardEvent): void => {
+    // Alt+Left and its like stay the browser's
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     const at = buttons.indexOf(event.target as HTMLButtonElement);
     const next: Record<string, number> = {
       ArrowRight: at + 1,
@@ -130,6 +132,8 @@ export const Shell = (model: PanelModel): HTMLElement => {
     {
       class: 'panel',
       'aria-label': 'ECMact dev tools',
+      // a click on an empty part, or on a button in Safari, keeps focus inside, so Esc still closes
+      tabindex: -1,
       /**
        * Keeps the keys of the panel from the page and closes it on Esc (P01).
        *

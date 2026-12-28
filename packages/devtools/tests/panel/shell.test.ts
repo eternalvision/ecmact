@@ -22,6 +22,8 @@ describe('the panel', () => {
     expect(section.localName).toBe('section');
     expect(section.getAttribute('aria-label')).toBe('ECMact dev tools');
     expect(section.querySelector('header')?.textContent).toBe('ecmact / dev tools');
+    // a click on an empty part keeps focus inside, so Esc still closes
+    expect(section.getAttribute('tabindex')).toBe('-1');
     expect([...section.querySelectorAll('[role="tab"]')].map((tab) => tab.textContent)).toEqual([
       'Components',
       'Signals',
@@ -61,6 +63,17 @@ describe('the panel', () => {
     }
     expect(places()).toEqual(['0', '-1', '-1']);
     expect(key(tab('components'), 'a').defaultPrevented).toBe(false);
+    // an arrow with a modifier stays the browser's, such as Alt+Left for Back
+    for (const modifier of ['altKey', 'ctrlKey', 'metaKey']) {
+      const event = new KeyboardEvent('keydown', {
+        key: 'ArrowLeft',
+        bubbles: true,
+        cancelable: true,
+        [modifier]: true,
+      });
+      tab('components').dispatchEvent(event);
+      expect(event.defaultPrevented).toBe(false);
+    }
   });
 
   it('keeps its keys from the page and closes on Esc and by the cross', () => {

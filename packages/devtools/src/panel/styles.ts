@@ -32,6 +32,9 @@ export const panelStyles = `
     margin: 0;
     cursor: pointer;
   }
+  .panel:focus {
+    outline: none;
+  }
   .panel :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 3px;
@@ -40,7 +43,7 @@ export const panelStyles = `
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 14px 12px 10px 20px;
+    padding: 14px 12px 4px 20px;
   }
   .title {
     flex: 1;
@@ -66,7 +69,8 @@ export const panelStyles = `
     display: flex;
     flex: none;
     gap: 4px;
-    padding: 0 16px 14px;
+    /* the list scrolls, so it clips: the top holds the ring of focus of a tab */
+    padding: 6px 16px 14px;
     overflow-x: auto;
   }
   .pill {

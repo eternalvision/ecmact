@@ -81,6 +81,8 @@ export const startOverlay = (
    * @param focus - Whether the selected tab takes focus: not when a reload brings the panel back (P06).
    */
   const openPanel = (focus: boolean): void => {
+    // the shortcut over an open menu: the menu goes, and the button stands for where focus was
+    if (focus && menu.value) close(true);
     from = focus ? focused(view.document) : null;
     take = focus;
     open.value = true;
@@ -124,9 +126,10 @@ export const startOverlay = (
     storage.set('local', 'corner', next);
   };
 
-  /** Draws nothing until the dev server starts again (PO13). */
+  /** Draws nothing until the dev server starts again (PO13), an open panel neither (I07). */
   const hide = (): void => {
     menu.value = false;
+    if (open.value) closePanel();
     hidden.value = true;
     storage.set('local', 'hidden', start);
   };

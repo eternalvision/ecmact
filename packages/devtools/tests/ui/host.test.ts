@@ -396,6 +396,27 @@ describe('the panel of the overlay', () => {
     expect(panel()).not.toBeNull();
   });
 
+  it('closes with "Hide until restart", which draws nothing (I07)', async () => {
+    const { button, menu, shown, panel } = await withPanel();
+    button()?.click();
+    await shown();
+    button()?.dispatchEvent(new MouseEvent('contextmenu', { cancelable: true }));
+    menu()?.querySelectorAll('button')[4]?.click();
+    expect(panel()).toBeNull();
+    expect(state()).toMatchObject({ open: false });
+  });
+
+  it('closes the menu when the shortcut opens the panel, and gives the button focus back', async () => {
+    const { button, menu, shown, root } = await withPanel();
+    button()?.dispatchEvent(new MouseEvent('contextmenu', { cancelable: true }));
+    await Promise.resolve();
+    shortcut();
+    expect(menu()).toBeNull();
+    await shown();
+    shortcut();
+    expect(root.activeElement).toBe(button());
+  });
+
   it('comes back after a reload as it was, without taking focus (P06)', async () => {
     sessionStorage.setItem('ecmact:devtools:panel', '{"open":true,"tab":"signals"}');
     const { selected, shown } = await withPanel();
