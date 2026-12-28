@@ -752,7 +752,7 @@ const en: Messages = {
       liquid: {
         label: '05 · liquid',
         heading: 'Glass over your page',
-        lead: 'ask-dock: a docs search that floats over whatever the page shows. The glass takes its colour from what is under it.',
+        lead: 'ask-dock: a docs search that floats over whatever the page shows. The glass takes its color from what is under it.',
       },
       editorial: {
         label: '06 · editorial',
@@ -779,7 +779,7 @@ const en: Messages = {
     },
     reference: {
       title: 'The reference',
-      lead: 'Attributes configure a widget, events carry results out and custom properties set its look. A page that sets a colour is responsible for the contrast it gives. A widget that replaced one of the first set keeps the anchor of the old tag.',
+      lead: 'Attributes configure a widget, events carry results out and custom properties set its look. A page that sets a color is responsible for the contrast it gives. A widget that replaced one of the first set keeps the anchor of the old tag.',
     },
     columns: { kind: 'Kind', name: 'Name', default: 'Default', description: 'What it does' },
     kinds: { attribute: 'attribute', word: 'text', event: 'event', property: 'custom property' },
@@ -805,7 +805,7 @@ const en: Messages = {
       'copy-command':
         'The install command for the chosen package manager and a button that copies it.',
       'whats-new': 'The latest updates and how many are new since the last visit.',
-      'contrast-check': 'The contrast of two colours and whether it passes AA and AAA.',
+      'contrast-check': 'The contrast of two colors and whether it passes AA and AAA.',
       'pomodoro-timer': 'A work timer with breaks and a count of rounds.',
       'recipe-scale': 'Amounts of a recipe for the chosen number of servings.',
       'ask-dock': 'A search field over a page, with results and a scope.',
@@ -817,33 +817,40 @@ const en: Messages = {
     },
     notes: {
       'repo-pulse': 'The gallery instance has no `repo`, so it shows a sample marked "SAMPLE".',
-      'slot-picker': 'The times of the gallery instance are a sample, and the widget says so.',
+      'slot-picker':
+        'The times of the gallery instance are a sample, and the widget says so to assistive technology.',
       'poll-card': 'The votes of the gallery instance are a sample, and the widget says so.',
-      'whats-new': 'The updates of the gallery instance are a sample, and the widget says so.',
+      'whats-new':
+        'The updates of the gallery instance are a sample, and the widget says so to assistive technology.',
       'launch-countdown':
         'The gallery instance counts to a moment fourteen days after the visit and says "sample".',
       'toast-stack':
-        'The notices of the gallery instance are a sample. `tone="light"` is for a light page, the default `dark` for a dark or a colourful one.',
+        'The notices of the gallery instance are a sample. `tone="light"` is for a light page, the default `dark` for a dark or a colorful one.',
       'reader-controls':
         'The article behind the gallery instance is a sample. Without `tone` the bar takes the tone that fits the theme it set.',
       'big-stat': 'The number of the gallery instance is a sample, and its note says so.',
       'ask-dock':
-        'The gallery instance searches nothing yet. `tone="light"` is for a light page, the default `dark` for a dark or a colourful one.',
+        'The gallery instance searches nothing yet. `tone="light"` is for a light page, the default `dark` for a dark or a colorful one.',
       'qr-share':
         'The code needs dark modules on a light ground. Decoding was verified with `jsqr` at 240 pixels; the longest address is {n} bytes of UTF-8.',
       'consent-card':
         'The widget is an interface: it stores nothing and is not a record of consent.',
       'local-price':
         'The line in the other currency takes the currency from the language of the browser, not from a location.',
-      'testimonial-card': 'The gallery instance shows bracketed placeholders and no stars.',
+      'testimonial-card':
+        'The gallery instance shows bracketed placeholders and five sample stars.',
       'audio-clip':
         'The page sets `src`; a host policy has to allow its origin in `media-src`. The clip of the gallery is a file of this site.',
       'price-toggle': 'The gallery instance shows bracketed placeholders for the prices.',
-      'waitlist-card': 'The gallery instance shows no number until the page sets `position`.',
+      'waitlist-card':
+        'The gallery instance shows the placeholder `[N]` until the page sets `position`.',
+      'before-after': 'The page passes its two pictures in the slots `before` and `after`.',
+      'photo-stack': 'The page passes its pictures in the slot `photo`.',
     },
     attributes: {
       'uptime-bar.days': 'The number of days the bars cover, 1 to 365.',
-      'uptime-bar.src': 'The address of a JSON feed with the days or with Statuspage incidents.',
+      'uptime-bar.src':
+        'The address of a JSON feed with the days or with Statuspage incidents; a host policy allows its origin in `connect-src`.',
       'uptime-bar.data': 'The same JSON given in the page; empty shows a sample.',
       'read-meter.target':
         'The selector of the element that is read; empty takes the first `article`, else `main`.',
@@ -852,26 +859,29 @@ const en: Messages = {
       'local-price.amount': 'The price.',
       'local-price.currency': 'The currency code of the price.',
       'local-price.to': 'The second currency; empty takes it from the language of the browser.',
-      'team-clock.zones': 'A JSON list of `{ city, zone }`; empty shows three of the study.',
-      'team-clock.hours': 'The hours of a working day, as `HH:MM-HH:MM`.',
+      'team-clock.zones':
+        'A JSON list of up to 8 `{ city, zone }`; empty or a longer list shows three sample places.',
+      'team-clock.hours': 'The hours in which a person counts as awake, as `HH:MM-HH:MM`.',
       'price-toggle.monthly': 'The price paid by the month.',
       'price-toggle.yearly': 'The price paid by the year.',
       'price-toggle.currency': 'The currency code of the prices.',
       'price-toggle.plan': 'The chosen period, `monthly` or `yearly`.',
       'price-toggle.href': 'The address the action opens; empty only fires `start`.',
-      'slot-picker.slots': 'A JSON list of `{ day, times }`; empty shows a sample.',
+      'slot-picker.slots':
+        'A JSON list of up to 4 `{ day, times }` with up to 6 times each; empty or a longer list shows a sample.',
       'slot-picker.length': 'The minutes a call lasts.',
       'slot-picker.zone': 'The time zone of the times; empty takes the zone of the browser.',
-      'waitlist-card.position': 'The place in the line that the page reports; empty draws no line.',
+      'waitlist-card.position':
+        'The place in the line that the page reports; empty shows the placeholder `[N]`.',
       'otp-input.length': 'The number of cells of the code.',
       'otp-input.sent-to': 'Where the code was sent; empty draws no line.',
       'otp-input.resend': 'The seconds to wait before the code can be sent again.',
       'poll-card.question': 'The question.',
       'poll-card.options': 'A JSON list of two to four answers.',
       'poll-card.votes': 'A JSON list of the votes of the answers; empty shows a sample.',
-      'poll-card.voted': 'The index of the answer the visitor chose before.',
+      'poll-card.voted': 'The index, from 0, of the answer the visitor chose before.',
       'consent-card.categories':
-        'A JSON list of `{ id, label, locked, on }`; empty shows three of the study.',
+        'A JSON list of up to 3 `{ id, label, locked, on }`; empty or a longer list shows three sample categories.',
       'cart-chip.qty': 'The quantity.',
       'cart-chip.min': 'The smallest quantity.',
       'cart-chip.max': 'The largest quantity.',
@@ -893,16 +903,17 @@ const en: Messages = {
       'copy-command.package': 'The name of the package to install.',
       'copy-command.managers': 'The package managers to offer, separated by commas.',
       'copy-command.manager': 'The manager chosen at first.',
-      'contrast-check.fg': 'The colour of the text.',
-      'contrast-check.bg': 'The colour behind the text.',
+      'contrast-check.fg': 'The color of the text.',
+      'contrast-check.bg': 'The color behind the text.',
       'recipe-scale.items':
-        'A JSON list of `{ name, amount, unit }`; empty shows three of the study.',
+        'A JSON list of `{ name, amount, unit }`; empty shows three sample ingredients.',
       'recipe-scale.base': 'The servings that the amounts are written for.',
       'recipe-scale.serves': 'The chosen number of servings.',
       'recipe-scale.min': 'The smallest number of servings.',
       'recipe-scale.max': 'The largest number of servings.',
       'whats-new.items': 'A JSON list of `{ id, title }`, newest first; empty shows a sample.',
-      'whats-new.src': 'The address of the same JSON.',
+      'whats-new.src':
+        'The address of the same JSON; a host policy allows its origin in `connect-src`.',
       'whats-new.storage-key':
         'A key under which the newest read item is kept; empty stores nothing.',
       'pomodoro-timer.minutes': 'The minutes of a round of work.',
@@ -910,7 +921,8 @@ const en: Messages = {
       'pomodoro-timer.rounds': 'The number of rounds.',
       'ask-dock.items':
         'A JSON list of `{ title, hint, href, scope }`; empty has nothing to search.',
-      'ask-dock.src': 'The address of the same JSON.',
+      'ask-dock.src':
+        'The address of the same JSON; a host policy allows its origin in `connect-src`.',
       'ask-dock.scopes': 'The scopes to offer; empty takes those of the items.',
       'ask-dock.scope': 'The chosen scope.',
       'ask-dock.suggestions': 'A JSON list of `{ label, query }` for the chips; empty draws none.',
@@ -919,28 +931,32 @@ const en: Messages = {
       'ask-dock.ask':
         'Fires `ask` for a query with no result, for a page that has something to answer with.',
       'ask-dock.tone': 'The tone of the glass, `dark` or `light`.',
-      'ask-dock.clear': 'Clearer glass with less tint.',
+      'ask-dock.clear':
+        'Glass with no tint, in the dark tone only; the page answers for the contrast.',
       'toast-stack.items': 'A JSON list of `{ id, title, body, kind }`, newest first.',
       'toast-stack.max': 'The largest number of notices shown.',
       'toast-stack.duration':
         'The seconds a notice stays, at least 5; 0 keeps it until it is dismissed.',
       'toast-stack.tone': 'The tone of the glass, `dark` or `light`.',
-      'toast-stack.clear': 'Clearer glass with less tint.',
+      'toast-stack.clear':
+        'Glass with no tint, in the dark tone only; the page answers for the contrast.',
       'reader-controls.target': 'The selector of the article whose size and theme the bar sets.',
       'reader-controls.sizes': 'The steps of the text size in percent.',
       'reader-controls.size': 'The size at first, in percent.',
-      'reader-controls.themes': 'The themes to offer, of `night`, `paper` and `sepia`.',
+      'reader-controls.themes':
+        'Up to six theme names; the bar sets `data-reader-theme` on the article, and the page styles it.',
       'reader-controls.theme': 'The chosen theme; empty takes the first.',
       'reader-controls.wpm': 'The words a minute that the time is computed with.',
       'reader-controls.storage-key':
         'A key under which the size and the theme are kept; empty stores nothing.',
       'reader-controls.tone': 'The tone of the glass; empty follows the theme.',
-      'reader-controls.clear': 'Clearer glass with less tint.',
+      'reader-controls.clear':
+        'Glass with no tint, in the dark tone only; the page answers for the contrast.',
       'scroll-badge.href': 'The address the badge opens; empty scrolls one window down.',
       'big-stat.value': 'The number that counts up; empty shows a placeholder.',
       'big-stat.href': 'The address the button opens; empty only fires `action`.',
       'big-stat.duration': 'The milliseconds of the count, at most 2000.',
-      'photo-stack.index': 'The photo that is on top at first.',
+      'photo-stack.index': 'The index, from 0, of the photo that is on top at first.',
     },
     shared: {
       'sample-text': 'The word that marks a sample; empty takes it from the language of the page.',
@@ -962,16 +978,20 @@ const en: Messages = {
       unit: 'The unit after the number.',
       after: 'The words after the number.',
       footer: 'The line at the foot of the card.',
+      'toast-stack.label': 'A name that only assistive technology reads.',
+      'photo-stack.label': 'A name that only assistive technology reads.',
+      'scroll-badge.label': 'A name that only assistive technology reads.',
     },
     events: {
-      'read-meter.done': 'Fired once when the end of the article is reached.',
+      'read-meter.done': 'Fired each time the end of the article is reached.',
       'local-price.convert':
         'Fired with `{ from, to, amount, result, rate, date }` when a rate is applied.',
       'price-toggle.plan': 'Fired with `{ plan, price }` when the period changes.',
       'price-toggle.start': 'Fired with `{ plan, price }` on the action; it can be cancelled.',
       'slot-picker.pick': 'Fired with `{ day, time, zone }` when a time is chosen.',
       'waitlist-card.join': 'Fired with `{ email }` when a well formed address is sent.',
-      'otp-input.complete': 'Fired with `{ code }` when every cell is filled and confirmed.',
+      'otp-input.complete':
+        'Fired with `{ code }` when the last cell is filled, and again on the button or Enter.',
       'otp-input.resend': 'Fired when the visitor asks for another code.',
       'poll-card.vote': 'Fired with `{ index, option }` on the vote.',
       'consent-card.save': 'Fired with `{ choices }` on the save button.',
@@ -983,7 +1003,7 @@ const en: Messages = {
       'audio-clip.ended': 'Fired when the clip ends.',
       'qr-share.copy': 'Fired with `{ href }` when the address is copied.',
       'copy-command.copy': 'Fired with `{ manager, command }` when the line is copied.',
-      'contrast-check.result': 'Fired with `{ ratio, aa, aaa }` when the colours are compared.',
+      'contrast-check.result': 'Fired with `{ ratio, aa, aaa }` when the colors are compared.',
       'recipe-scale.change': 'Fired with `{ serves }` when the servings change.',
       'whats-new.read': 'Fired with `{ id }` when the items are marked read.',
       'pomodoro-timer.round': 'Fired with `{ round }` when a round ends.',
@@ -999,21 +1019,21 @@ const en: Messages = {
     },
     properties: {
       '--w-bg': 'The ground of the widget.',
-      '--w-fg': 'The colour of the text.',
-      '--w-accent': 'The accent colour.',
-      '--w-on-accent': 'The text on the accent colour.',
+      '--w-fg': 'The color of the text.',
+      '--w-accent': 'The accent color.',
+      '--w-on-accent': 'The text on the accent color.',
       '--w-font': 'The face of the text.',
       '--w-display': 'The face of the big element.',
       '--w-radius': 'The radius of the corners.',
       '--w-shadow': 'The shadow; `none` removes it.',
-      '--w-focus': 'The colour of the focus mark.',
-      '--w-ok': 'The colour of a day with no incident.',
-      '--w-warn': 'The colour of a degraded day.',
-      '--w-down': 'The colour of a day that was down.',
-      '--w-track': 'The colour of the unread part of the ring.',
+      '--w-focus': 'The color of the focus mark.',
+      '--w-ok': 'The color of a day with no incident.',
+      '--w-warn': 'The color of a degraded day.',
+      '--w-down': 'The color of a day that was down.',
+      '--w-track': 'The color of the unread part of the ring.',
       '--w-control-radius': 'The radius of the corners of the controls.',
       '--w-glass-tint':
-        'The strength of the tint of the glass; it cannot go under the verified value.',
+        'The strength of the tint of the glass; without `clear` it cannot go under the verified value.',
       '--w-glass-blur': 'The blur behind the glass.',
     },
     policyLead: 'A host page with a Content Security Policy has to allow:',
@@ -1669,7 +1689,12 @@ const ru: Messages = {
       lead: 'Атрибуты настраивают виджет, события передают результаты наружу, а пользовательские свойства задают вид. За контраст при своих цветах отвечает страница. Виджет, заменивший старый, сохраняет его якорь.',
     },
     columns: { kind: 'Вид', name: 'Имя', default: 'По умолчанию', description: 'Что делает' },
-    kinds: { attribute: 'атрибут', word: 'текст', event: 'событие', property: 'свойство' },
+    kinds: {
+      attribute: 'атрибут',
+      word: 'текст',
+      event: 'событие',
+      property: 'пользовательское свойство',
+    },
     empty: 'пусто',
     descriptions: {
       'uptime-bar': 'Состояние сервиса по дням и строка о сегодняшнем дне.',
@@ -1704,9 +1729,11 @@ const ru: Messages = {
     notes: {
       'repo-pulse':
         'В галерее у экземпляра нет `repo`, поэтому показан образец с пометкой "SAMPLE".',
-      'slot-picker': 'Время в экземпляре галереи выдуманное, и виджет это пишет.',
+      'slot-picker':
+        'Время в экземпляре галереи выдуманное, и виджет сообщает это вспомогательным технологиям.',
       'poll-card': 'Голоса в экземпляре галереи выдуманные, и виджет это пишет.',
-      'whats-new': 'Обновления в экземпляре галереи выдуманные, и виджет это пишет.',
+      'whats-new':
+        'Обновления в экземпляре галереи выдуманные, и виджет сообщает это вспомогательным технологиям.',
       'launch-countdown':
         'Экземпляр галереи считает до момента через четырнадцать дней после визита и пишет "sample".',
       'toast-stack':
@@ -1722,118 +1749,127 @@ const ru: Messages = {
         'Виджет - только интерфейс: он ничего не сохраняет и не является записью согласия.',
       'local-price':
         'Строка в другой валюте берёт валюту из языка браузера, а не из местоположения.',
-      'testimonial-card': 'Экземпляр галереи показывает заглушки в скобках без звёзд.',
+      'testimonial-card': 'Экземпляр галереи показывает заглушки в скобках и пять звёзд-образцов.',
       'audio-clip':
         'Адрес `src` задаёт страница; политика хоста должна разрешить его origin в `media-src`. Файл галереи лежит на этом же сайте.',
       'price-toggle': 'Экземпляр галереи показывает вместо цен заглушки в скобках.',
-      'waitlist-card': 'Экземпляр галереи не показывает номер, пока страница не задаст `position`.',
+      'waitlist-card':
+        'Пока страница не задала `position`, экземпляр галереи показывает заглушку `[N]`.',
+      'before-after': 'Две свои картинки страница передаёт в слоты `before` и `after`.',
+      'photo-stack': 'Свои фото страница передаёт в слот `photo`.',
     },
     attributes: {
       'uptime-bar.days': 'Число дней на столбиках, от 1 до 365.',
-      'uptime-bar.src': 'Адрес JSON с днями или с инцидентами Statuspage.',
-      'uptime-bar.data': 'Тот же JSON прямо в странице; пустое значение даёт образец.',
+      'uptime-bar.src':
+        'Адрес JSON с днями или с инцидентами Statuspage; политика хоста разрешает его origin в `connect-src`.',
+      'uptime-bar.data': 'Тот же JSON прямо в странице. Если не задан, показан образец.',
       'read-meter.target':
-        'Селектор читаемого элемента; пустое значение берёт первый `article`, иначе `main`.',
+        'Селектор читаемого элемента. Если не задан, это первый `article`, иначе `main`.',
       'read-meter.wpm': 'Число слов в минуту для расчёта времени.',
-      'repo-pulse.repo': 'Репозиторий в виде `owner/name`; пустое значение даёт образец.',
+      'repo-pulse.repo': 'Репозиторий в виде `owner/name`. Если не задан, показан образец.',
       'local-price.amount': 'Цена.',
       'local-price.currency': 'Код валюты цены.',
-      'local-price.to': 'Вторая валюта; пустое значение берёт её из языка браузера.',
-      'team-clock.zones': 'JSON-список `{ city, zone }`; пустое значение даёт три из макета.',
-      'team-clock.hours': 'Часы рабочего дня в виде `HH:MM-HH:MM`.',
+      'local-price.to': 'Вторая валюта. Если не задана, она берётся из языка браузера.',
+      'team-clock.zones':
+        'JSON-список до 8 `{ city, zone }`. Если он не задан или длиннее, показаны три места-образца.',
+      'team-clock.hours': 'Часы, в которые человек считается бодрствующим, в виде `HH:MM-HH:MM`.',
       'price-toggle.monthly': 'Цена при оплате по месяцам.',
       'price-toggle.yearly': 'Цена при оплате за год.',
       'price-toggle.currency': 'Код валюты цен.',
       'price-toggle.plan': 'Выбранный период: `monthly` или `yearly`.',
       'price-toggle.href':
-        'Адрес, открываемый кнопкой; при пустом значении только событие `start`.',
-      'slot-picker.slots': 'JSON-список `{ day, times }`; пустое значение даёт образец.',
+        'Адрес, который открывает кнопка. Если не задан, срабатывает только событие `start`.',
+      'slot-picker.slots':
+        'JSON-список до 4 `{ day, times }`, до 6 значений времени в каждом. Если он не задан или длиннее, показан образец.',
       'slot-picker.length': 'Длительность звонка в минутах.',
-      'slot-picker.zone': 'Часовой пояс времени; пустое значение берёт пояс браузера.',
+      'slot-picker.zone': 'Часовой пояс времени. Если не задан, это пояс браузера.',
       'waitlist-card.position':
-        'Место в очереди, сообщённое страницей; при пустом значении строки нет.',
+        'Место в очереди, которое сообщает страница. Если не задано, показана заглушка `[N]`.',
       'otp-input.length': 'Число ячеек кода.',
-      'otp-input.sent-to': 'Куда отправлен код; при пустом значении строки нет.',
+      'otp-input.sent-to': 'Куда отправлен код. Если не задано, этой строки нет.',
       'otp-input.resend': 'Сколько секунд ждать до повторной отправки.',
       'poll-card.question': 'Вопрос.',
       'poll-card.options': 'JSON-список из двух-четырёх ответов.',
-      'poll-card.votes': 'JSON-список голосов по ответам; пустое значение даёт образец.',
-      'poll-card.voted': 'Номер ответа, выбранного посетителем ранее.',
+      'poll-card.votes': 'JSON-список голосов по ответам. Если не задан, показан образец.',
+      'poll-card.voted': 'Индекс ответа, выбранного посетителем ранее, начиная с 0.',
       'consent-card.categories':
-        'JSON-список `{ id, label, locked, on }`; пустое значение даёт три из макета.',
+        'JSON-список до 3 `{ id, label, locked, on }`. Если он не задан или длиннее, показаны три категории-образца.',
       'cart-chip.qty': 'Количество.',
       'cart-chip.min': 'Наименьшее количество.',
       'cart-chip.max': 'Наибольшее количество.',
       'cart-chip.free-at': 'Количество, с которого доставка бесплатна; при 0 полосы нет.',
       'launch-countdown.to': 'Момент в виде даты и времени ISO 8601.',
       'before-after.split': 'Положение разделителя в процентах.',
-      'audio-clip.src': 'Адрес аудиофайла; пустое значение даёт заглушки.',
+      'audio-clip.src': 'Адрес аудиофайла. Если не задан, показаны заглушки.',
       'audio-clip.label': 'Название фрагмента.',
       'audio-clip.peaks': 'JSON-список до 64 чисел от 0 до 1 для высоты столбиков.',
       'testimonial-card.quote': 'Слова клиента.',
       'testimonial-card.name': 'Имя клиента.',
       'testimonial-card.job': 'Должность клиента.',
-      'testimonial-card.rating': 'Звёзды из пяти; при пустом значении их нет.',
-      'qr-share.href': 'Адрес в коде; пустое значение берёт адрес страницы.',
-      'qr-share.label': 'Подпись под кодом; пустое значение даёт адрес без схемы.',
+      'testimonial-card.rating': 'Звёзды из пяти. Если значение пустое, звёзд нет.',
+      'qr-share.href': 'Адрес в коде. Если не задан, это адрес страницы.',
+      'qr-share.label': 'Подпись под кодом. Если не задана, это адрес без схемы.',
       'qr-share.mark': 'Знак в середине кода; `none` убирает плашку, свой знак идёт в слот `mark`.',
       'copy-command.package': 'Имя устанавливаемого пакета.',
       'copy-command.managers': 'Предлагаемые менеджеры пакетов через запятую.',
-      'copy-command.manager': 'Менеджер, выбранный сначала.',
+      'copy-command.manager': 'Менеджер, выбранный по умолчанию.',
       'contrast-check.fg': 'Цвет текста.',
       'contrast-check.bg': 'Цвет фона.',
       'recipe-scale.items':
-        'JSON-список `{ name, amount, unit }`; пустое значение даёт три из макета.',
+        'JSON-список `{ name, amount, unit }`. Если не задан, показаны три продукта-образца.',
       'recipe-scale.base': 'Число порций, для которого записаны количества.',
       'recipe-scale.serves': 'Выбранное число порций.',
       'recipe-scale.min': 'Наименьшее число порций.',
       'recipe-scale.max': 'Наибольшее число порций.',
-      'whats-new.items': 'JSON-список `{ id, title }`, новые сверху; пустое значение даёт образец.',
-      'whats-new.src': 'Адрес того же JSON.',
+      'whats-new.items':
+        'JSON-список `{ id, title }`, новые сверху. Если не задан, показан образец.',
+      'whats-new.src': 'Адрес того же JSON; политика хоста разрешает его origin в `connect-src`.',
       'whats-new.storage-key':
-        'Ключ, под которым хранится последняя прочитанная запись; пустое значение ничего не сохраняет.',
+        'Ключ, под которым хранится последняя прочитанная запись. Если не задан, ничего не сохраняется.',
       'pomodoro-timer.minutes': 'Минуты рабочего раунда.',
       'pomodoro-timer.break': 'Минуты перерыва.',
       'pomodoro-timer.rounds': 'Число раундов.',
-      'ask-dock.items':
-        'JSON-список `{ title, hint, href, scope }`; при пустом значении искать нечего.',
-      'ask-dock.src': 'Адрес того же JSON.',
-      'ask-dock.scopes': 'Предлагаемые области; пустое значение берёт их из записей.',
+      'ask-dock.items': 'JSON-список `{ title, hint, href, scope }`. Если не задан, искать нечего.',
+      'ask-dock.src': 'Адрес того же JSON; политика хоста разрешает его origin в `connect-src`.',
+      'ask-dock.scopes': 'Предлагаемые области. Если не заданы, они берутся из записей.',
       'ask-dock.scope': 'Выбранная область.',
-      'ask-dock.suggestions':
-        'JSON-список `{ label, query }` для чипов; при пустом значении их нет.',
+      'ask-dock.suggestions': 'JSON-список `{ label, query }` для чипов. Если не задан, чипов нет.',
       'ask-dock.max': 'Наибольшее число результатов.',
       'ask-dock.hotkey': 'Клавиша, вместе с `Ctrl` или `Cmd` переносящая фокус в поле.',
       'ask-dock.ask':
         'Включает событие `ask` для запроса без результатов, если странице есть чем ответить.',
       'ask-dock.tone': 'Тон стекла: `dark` или `light`.',
-      'ask-dock.clear': 'Более прозрачное стекло с меньшим тоном.',
+      'ask-dock.clear': 'Стекло без тона, только в тёмном варианте; за контраст отвечает страница.',
       'toast-stack.items': 'JSON-список `{ id, title, body, kind }`, новые сверху.',
       'toast-stack.max': 'Наибольшее число показанных уведомлений.',
       'toast-stack.duration':
         'Сколько секунд держится уведомление, не меньше 5; при 0 - пока его не закроют.',
       'toast-stack.tone': 'Тон стекла: `dark` или `light`.',
-      'toast-stack.clear': 'Более прозрачное стекло с меньшим тоном.',
+      'toast-stack.clear':
+        'Стекло без тона, только в тёмном варианте; за контраст отвечает страница.',
       'reader-controls.target': 'Селектор статьи, чей размер и тему задаёт панель.',
       'reader-controls.sizes': 'Ступени размера текста в процентах.',
       'reader-controls.size': 'Начальный размер в процентах.',
-      'reader-controls.themes': 'Предлагаемые темы из `night`, `paper` и `sepia`.',
-      'reader-controls.theme': 'Выбранная тема; пустое значение берёт первую.',
+      'reader-controls.themes':
+        'До шести названий тем; панель ставит статье `data-reader-theme`, а оформляет тему страница.',
+      'reader-controls.theme': 'Выбранная тема. Если не задана, это первая.',
       'reader-controls.wpm': 'Число слов в минуту для расчёта времени.',
       'reader-controls.storage-key':
-        'Ключ, под которым хранятся размер и тема; пустое значение ничего не сохраняет.',
-      'reader-controls.tone': 'Тон стекла; пустое значение следует за темой.',
-      'reader-controls.clear': 'Более прозрачное стекло с меньшим тоном.',
+        'Ключ, под которым хранятся размер и тема. Если не задан, ничего не сохраняется.',
+      'reader-controls.tone': 'Тон стекла. Если не задан, тон зависит от темы.',
+      'reader-controls.clear':
+        'Стекло без тона, только в тёмном варианте; за контраст отвечает страница.',
       'scroll-badge.href':
-        'Адрес, открываемый значком; при пустом значении прокрутка на одно окно вниз.',
-      'big-stat.value': 'Растущее число; пустое значение даёт заглушку.',
-      'big-stat.href': 'Адрес, открываемый кнопкой; при пустом значении только событие `action`.',
+        'Адрес, который открывает значок. Если не задан, страница прокручивается на одно окно вниз.',
+      'big-stat.value': 'Растущее число. Если не задано, показана заглушка.',
+      'big-stat.href':
+        'Адрес, который открывает кнопка. Если не задан, срабатывает только событие `action`.',
       'big-stat.duration': 'Длительность счёта в миллисекундах, не больше 2000.',
-      'photo-stack.index': 'Номер фото, лежащего сверху сначала.',
+      'photo-stack.index': 'Индекс фото, которое сначала лежит сверху, начиная с 0.',
     },
     shared: {
-      'sample-text': 'Слово, помечающее образец; пустое значение берёт его из языка страницы.',
-      'unavailable-text': 'Строка, показываемая, когда данные не прочитаны.',
+      'sample-text': 'Слово, которое помечает образец. Если не задано, берётся по языку страницы.',
+      'unavailable-text': 'Строка на случай, когда данные не удалось прочитать.',
       'retry-label': 'Текст кнопки повторного запроса.',
     },
     words: {
@@ -1851,9 +1887,12 @@ const ru: Messages = {
       unit: 'Единица после числа.',
       after: 'Слова после числа.',
       footer: 'Строка внизу карточки.',
+      'toast-stack.label': 'Имя, читаемое только вспомогательными технологиями.',
+      'photo-stack.label': 'Имя, читаемое только вспомогательными технологиями.',
+      'scroll-badge.label': 'Имя, читаемое только вспомогательными технологиями.',
     },
     events: {
-      'read-meter.done': 'Срабатывает один раз, когда достигнут конец статьи.',
+      'read-meter.done': 'Срабатывает каждый раз, когда достигнут конец статьи.',
       'local-price.convert':
         'Срабатывает с `{ from, to, amount, result, rate, date }`, когда курс применён.',
       'price-toggle.plan': 'Срабатывает с `{ plan, price }` при смене периода.',
@@ -1862,7 +1901,7 @@ const ru: Messages = {
       'slot-picker.pick': 'Срабатывает с `{ day, time, zone }` при выборе времени.',
       'waitlist-card.join': 'Срабатывает с `{ email }` при отправке корректного адреса.',
       'otp-input.complete':
-        'Срабатывает с `{ code }`, когда все ячейки заполнены и код подтверждён.',
+        'Срабатывает с `{ code }`, когда заполнена последняя ячейка, и ещё раз по кнопке или Enter.',
       'otp-input.resend': 'Срабатывает, когда посетитель просит новый код.',
       'poll-card.vote': 'Срабатывает с `{ index, option }` при голосе.',
       'consent-card.save': 'Срабатывает с `{ choices }` по кнопке сохранения.',
@@ -1904,7 +1943,7 @@ const ru: Messages = {
       '--w-down': 'Цвет дня простоя.',
       '--w-track': 'Цвет непрочитанной части кольца.',
       '--w-control-radius': 'Радиус углов элементов управления.',
-      '--w-glass-tint': 'Сила тона стекла; ниже проверенного значения не опускается.',
+      '--w-glass-tint': 'Сила тона стекла; без `clear` не опускается ниже проверенного значения.',
       '--w-glass-blur': 'Размытие под стеклом.',
     },
     policyLead: 'Странице-хосту с Content Security Policy нужно разрешить:',

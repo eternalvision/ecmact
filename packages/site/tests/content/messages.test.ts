@@ -143,7 +143,11 @@ describe('the namespace `deck` (US6.1)', () => {
             .map(([tag, name]) => `${tag}.${name}`),
         ),
       );
-      expect(sorted(Object.keys(deck.words))).toEqual(
+      // a key with a tag in front is the word of one widget, where the sentence of its kind would be wrong.
+      const own = Object.keys(deck.words).filter((key) => key.includes('.'));
+      const pairs = widgetSet.flatMap((row) => row.words.map((item) => `${row.tag}.${item.name}`));
+      expect(own.filter((key) => !pairs.includes(key))).toEqual([]);
+      expect(sorted(Object.keys(deck.words).filter((key) => !key.includes('.')))).toEqual(
         sorted(wordNames.map((name) => kindOf(deck.words, name))),
       );
       expect(sorted(Object.keys(deck.events))).toEqual(

@@ -711,3 +711,13 @@ deck-stage {
   outline: 2px solid var(--paper);
   outline-offset: 3px;
 }
+
+/* A sentence of the reference keeps a readable width on a phone; the table scrolls sideways. */
+.deck-under .widget-reference td:last-child {
+  min-width: 16em;
+}
+
+.deck-tile > .deck-notify:disabled {
+  opacity: 0.55;
+  cursor: default;
+}

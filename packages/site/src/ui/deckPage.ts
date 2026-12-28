@@ -117,6 +117,8 @@ const furnish = (tag: string, element: Element, copy: Messages['deck']) => {
         {
           type: 'button',
           class: 'deck-notify',
+          // until the widget is in its slot there is nothing to add a notice to.
+          disabled: true,
           /**
            * Puts a sample notice in front of the others.
            *
@@ -156,7 +158,12 @@ const mount = (row: WidgetSetRow, box: Element, visit: DeckVisit) =>
     () =>
       new Promise<void>((done) => {
         later(() => {
-          box.replaceWith(instance(row, visit));
+          // a page that was left builds nothing.
+          if (box.isConnected) {
+            const widget = instance(row, visit);
+            box.replaceWith(widget);
+            widget.parentElement?.querySelector('.deck-notify')?.removeAttribute('disabled');
+          }
           done();
         });
       }),
@@ -318,12 +325,15 @@ const attributeText = (row: WidgetSetRow, name: string, copy: Messages['deck']) 
 /**
  * Writes the sentence of a word attribute from the kind that its name says (PL8).
  *
+ * @param tag - The widget.
  * @param name - The attribute.
  * @param copy - The texts.
  * @returns The sentence.
  */
-const wordText = (name: string, copy: Messages['deck']) =>
-  copy.words[name] ?? (copy.words[name.slice(name.lastIndexOf('-') + 1)] as string);
+const wordText = (tag: string, name: string, copy: Messages['deck']) =>
+  copy.words[`${tag}.${name}`] ??
+  copy.words[name] ??
+  (copy.words[name.slice(name.lastIndexOf('-') + 1)] as string);
 
 /**
  * Builds the table of one widget: its data attributes, its words, its events and its custom properties.
@@ -355,7 +365,7 @@ const table = (row: WidgetSetRow, copy: Messages['deck']) => {
           copy.kinds.word,
           `\`${item.name}\``,
           value(item.default),
-          wordText(item.name, copy),
+          wordText(row.tag, item.name, copy),
         ]),
         ...row.events.map((name) => [
           copy.kinds.event,
@@ -440,7 +450,7 @@ const fillUnder = (under: Element, input: DeckPageInput) => {
   ];
   parts.forEach((part) => {
     later(() => {
-      under.append(...part());
+      if (under.isConnected) under.append(...part());
     });
   });
 };
