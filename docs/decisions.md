@@ -1292,5 +1292,5 @@ Taken by the session; the owner may reverse each.
 
 - **The plan named** `router.ts` and `match.ts`, and AC-63 in `tests/router/router.test.ts`. The records are in `src/devtools/routers.ts`, their tests in `tests/devtools/routers.test.ts`, as D246 did for elements. In an engine a test file that already holds `router-outlet` of the library cannot hold a second copy with an outlet of its own, where the engine has no scoped registries.
 - **`navigation` is sent before `location` is written,** after the history has the entry. A reader that throws cannot lose the record (AC-75), and a view that navigates while it is rendered cannot put its record before the one that caused it. A tool that reads `location` inside the call sees the old value; the record carries the new one.
-- **The `location` of a record** is read from the history for the report: it equals the value of the signal and is not the same object.
+- **The `location` of a record** is read from the history for the report: it equals the value of the signal and is not the same object, except for `load`, which takes the value itself.
 - **The inspect functions learn the handed-out signals** through `handOut` of `signals.ts`.

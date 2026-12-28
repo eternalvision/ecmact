@@ -2,6 +2,7 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, inject, it, vi } from 'vitest';
 import type { Route, Router, RouterLocation, RouterOptions } from '@em/router/router';
 import type { DevtoolsCopy } from '@em/types/devtools';
+import { tick } from '@tests/helpers';
 
 const page = (text: string) => {
   const element = document.createElement('p');
@@ -261,6 +262,35 @@ describe.runIf(development)('what a router tells a tool', () => {
     library.mount(document.body, link);
     expect(inspect.sources(link)).toEqual([router.location]);
     expect(inspect.readers(router.location).nodes).toEqual([link]);
+  });
+
+  it('names `match` as what a binding of it reads', () => {
+    const router = create({ routes: [{ path: '*', view }] });
+    const node = library.tags.p(() => String(router.match.value?.route.path));
+    library.mount(document.body, node);
+    expect(inspect.sources(node.firstChild!)).toEqual([router.match]);
+  });
+
+  // the history holds no route: the router commits no location then (hash mode), and nothing is told
+  it('tells nothing where the fragment stops being a route while a guard is awaited', async () => {
+    let release: ((decision: boolean) => void) | undefined;
+    let held = false;
+    const router = create({
+      history: 'hash',
+      routes: [],
+      beforeEach: () =>
+        held ? new Promise<boolean>((done) => void (release = done)) : (true as const),
+    });
+    await router.navigate('/a');
+    await router.navigate('/b');
+    records = [];
+    held = true;
+    window.history.back();
+    await vi.waitFor(() => expect(release).toBeDefined());
+    window.history.replaceState(null, '', '#section');
+    release!(true);
+    await tick();
+    expect(records).toEqual([]);
   });
 
   // AC-03

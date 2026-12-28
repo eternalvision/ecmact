@@ -566,7 +566,7 @@ export const createRouter = ({
       const to = scroller?.enter(true);
       if (decision === true) {
         next(viewTransition && transitionsAvailable());
-        if (dev) reportNavigation(router, 'pop', entries.read() as RouterLocation, find);
+        if (dev) reportNavigation(router, 'pop', entries.read(), find);
         synchronize();
         owe(to);
         applyScroll();

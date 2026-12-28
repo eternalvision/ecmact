@@ -51,6 +51,15 @@ const tool = {
       connected: (element: Element) => checked(() => look(element)),
       disconnected: () => {},
       mount: (container: Element) => checked(() => look(container)),
+      router: (_router: object, info: { signals: { location: object; match: object } }) => {
+        const { location, match } = info.signals;
+        void (location as { value: unknown }).value;
+        ask(location);
+        ask(match);
+      },
+      navigation: (_router: object, info: { location: { path: string } }) =>
+        checked(() => void info.location.path),
+      routerDisposed: () => {},
     };
   },
 };
