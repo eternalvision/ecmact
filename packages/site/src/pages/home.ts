@@ -7,7 +7,7 @@ import { CodeBlock } from '@site/ui/codeBlock';
 import { copyButton } from '@site/ui/copyButton';
 import { external } from '@site/ui/header';
 import { svg } from '@site/ui/logo';
-import { draw, fanSize, loadWhenNear, pieces, Showcase } from '@site/ui/showcase';
+import { draw, fanElement, fanSize, fanWidgets, loadWhenNear } from '@site/ui/showcase';
 import { StarterLink } from '@site/ui/starterDialog';
 
 const { a, button, canvas, code, div, h1, h2, img, main, p, section, span } = tags;
@@ -185,26 +185,23 @@ const reveal = () => {
 };
 
 /**
- * The fan of five cards, laid open: widgets and examples drawn at random for this visit, each running and each leading
- * to its own place.
+ * The fan of five widgets, laid open: drawn at random for this visit, each the element itself, running.
  *
- * @param router - The router.
  * @returns The section.
  */
-const widgetFan = (router: Router) => {
-  const picked = draw(pieces, fanSize);
+const widgetFan = () => {
   const fan = section(
     { class: 'fan' },
     h2(m().fanTitle),
     p(m().fanLine),
     div(
       { class: 'cards', role: 'group', 'aria-label': m().fanLabel },
-      picked.map((piece, index) =>
-        div({ class: 'cd', style: { '--i': String(index - 2) } }, Showcase(router, piece)),
+      draw(fanWidgets, fanSize).map((row, index) =>
+        div({ class: 'cd', style: { '--i': String(index - 2) } }, fanElement(row)),
       ),
     ),
   );
-  if (picked.some((piece) => 'widget' in piece)) loadWhenNear(fan);
+  loadWhenNear(fan);
   return fan;
 };
 
@@ -291,7 +288,7 @@ export const home = (router: Router) => {
       };
     }),
     reveal(),
-    widgetFan(router),
+    widgetFan(),
     closing(router),
   );
   followInternalLinks(page, router);

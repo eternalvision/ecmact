@@ -109,7 +109,7 @@ export const tileOf = (row: WidgetRow) =>
  * @param element - Its element, already on its tile.
  * @param copy - The texts.
  */
-export const furnish = (tag: string, element: Element, copy: Messages['deck']) => {
+const furnish = (tag: string, element: Element, copy: Messages['deck']) => {
   if (tag === 'reader-controls') {
     element.before(p({ id: 'deck-article', class: 'deck-article' }, copy.tiles.article));
   }

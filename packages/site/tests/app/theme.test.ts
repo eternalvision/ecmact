@@ -997,7 +997,7 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     expect(body('.cd').replace(/\s+/g, ' ')).toContain(
       'transform: rotate(calc(var(--i) * 7deg * var(--open, 1))) translateX(calc(var(--i) * var(--step) * var(--open, 1)))',
     );
-    expect(body('.cards')).toContain('--step: min(128px, 11vw)');
+    expect(body('.cards')).toContain('--step: min(200px, 15vw)');
     expect(sheetText).toMatch(
       /@media \(min-width: 861px\) \{\s*\.cards\[data-stacked\] \.cd:not\(:last-child\) \{\s*pointer-events: none;/,
     );

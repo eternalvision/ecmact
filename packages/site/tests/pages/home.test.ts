@@ -4,7 +4,7 @@ import { mount } from 'ecmact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { messages } from '@site/content/messages';
 import { entryName, source } from '@site/demos/estimate';
-import { widgets } from '@site/content/widgets';
+import { fanWidgets } from '@site/ui/showcase';
 import { home } from '@site/pages/home';
 import { external } from '@site/ui/header';
 import { disposeRouters, makeRouter, resetLocale, useLocale } from '@tests/helpers';
@@ -146,36 +146,19 @@ describe('home', () => {
     expect(reveal.querySelector('[aria-hidden]')).toBeNull();
   });
 
-  it('opens the fan of five cards drawn for the visit, each leading to the place of what it shows (H05)', () => {
+  it('opens the fan of five widgets drawn for the visit, each the element itself (H05)', () => {
     // the lowest number draws the first five of the list.
     vi.spyOn(Math, 'random').mockReturnValue(0);
-    const tags = widgets.slice(0, 5).map((row) => row.tag);
-    const { page, router } = build();
+    const { page } = build();
     const fan = page.querySelector('.fan')!;
     expect(fan.querySelector('h2 + p')?.textContent).toBe(messages.en.home.fanLine);
     const cards = [...fan.querySelectorAll<HTMLElement>('.cards > .cd')];
-    const links = cards.map((card) => card.querySelector<HTMLAnchorElement>('a.showcase-link')!);
-    expect(links.map((link) => link.getAttribute('href'))).toEqual(
-      tags.map((tag) => `/widgets#${tag}`),
+    expect(cards.map((card) => [...card.children].map((child) => child.localName))).toEqual(
+      fanWidgets.slice(0, 5).map((row) => [row.tag]),
     );
-    cards.forEach((card, index) => {
-      expect(card.querySelector('.showcase-preview')!.querySelector(tags[index]!)).not.toBeNull();
-      expect(card.style.getPropertyValue('--i')).toBe(`${index - 2}`);
-    });
+    cards.forEach((card, index) => expect(card.style.getPropertyValue('--i')).toBe(`${index - 2}`));
     expect(fan.querySelector('.cards')?.getAttribute('role')).toBe('group');
     expect(fan.querySelector('.cards')?.getAttribute('aria-label')).toBe(messages.en.home.fanLabel);
-    links[1]!.click();
-    expect(router.location.value.path).toBe('/widgets');
-    expect(router.location.value.hash).toBe(`#${tags[1]}`);
-  });
-
-  it('draws other cards for another visit, examples among them', () => {
-    vi.spyOn(Math, 'random').mockReturnValue(0.999);
-    const { page } = build();
-    const kinds = [...page.querySelectorAll('.cards .showcase')].map((card) =>
-      card.getAttribute('data-kind'),
-    );
-    expect(kinds).toEqual(['example', 'example', 'example', 'example', 'example']);
   });
 
   it('has the closing call with the guide, the starter, the install line and the four badges (H07)', () => {

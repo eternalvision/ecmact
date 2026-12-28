@@ -76,7 +76,7 @@ export const DemoFrame = (demo: Demo) => {
     );
 
   return section(
-    { class: 'demo', id: demo.id, 'aria-label': copy.title },
+    { class: 'demo', 'aria-label': copy.title },
     header(
       { class: 'demo-head' },
       h3(copy.title),
