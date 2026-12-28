@@ -12,7 +12,7 @@ type Rgb = [number, number, number];
 export const docsContrast = 5.1;
 
 /** The seconds the band takes to rise from the bottom of the window to the very top and out of it (D221). */
-export const docsRise = 190;
+export const docsRise = 60;
 
 /** The size of the canvas as a share of the window, on each side: the band is soft, so a quarter of the pixels is enough (D221). */
 export const docsScale = 0.5;

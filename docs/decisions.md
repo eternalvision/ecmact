@@ -1374,3 +1374,9 @@ The trace of AC-12 found one task of about 600 ms at the load of the stage with 
 - The owner, on the five drawn cards of the fan: "мне не нравится абсолютно ... из всех наших новых примеров и виджетов рандомно именно их и пихай". Every visit draws five of all twenty-eight widgets and all examples that run on their own; each card runs, is inert, and leads to its entry.
 - Changes the specification: the home page now asks for the script of the widgets (when the fan comes near the window), and for the services of a widget such as `repo-pulse` when it is drawn. The drawings of H05 and H06 are gone.
 - New copy above the fan, in both languages, to be confirmed by the owner.
+
+## D267 (2026-12-28) Owner feedback on the built branch of US6.2 (#267)
+
+- The fan of the home page holds the widgets themselves, with no card around them and no example: the twenty-two that are cards. Replaces the drawing of D266; the home page has its first headline and line above the fan again.
+- The header: the link to GitHub is its mark, the language control shows the flag of the other language, the theme control that follows the system shows a sun and a moon.
+- The band behind the docs pages climbs and leaves in 60 seconds instead of 190 (D221).

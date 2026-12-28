@@ -197,8 +197,8 @@ describe('the docs shader (AC-01)', () => {
     expect(docsFragment).toContain('#error');
   });
 
-  it('is slower than the home band and still draws between the first and the last frame of the rise', () => {
-    expect(docsRise).toBeGreaterThanOrEqual(120);
+  it('rises and leaves within about a minute, and still draws between the first and the last frame of the rise', () => {
+    expect(docsRise).toBeLessThanOrEqual(60);
     expect(docsStill).toBeGreaterThan(0);
     expect(docsStill).toBeLessThan(docsRise);
     expect(docsScale).toBeLessThanOrEqual(1);

@@ -14,9 +14,8 @@ describe('LanguageToggle', () => {
     document.body.append(button);
     expect(button.localName).toBe('button');
     expect(button.className).toBe('ib');
-    expect(button.textContent).toBe('RU');
+    expect(button.querySelector('svg.flag')?.getAttribute('data-flag')).toBe('ru');
     expect(button.lang).toBe('');
-    expect(button.querySelector('span')?.lang).toBe('ru');
     expect(button.getAttribute('aria-label')).toBe('Switch the language: RU');
     button.click();
     expect(currentLocale()).toBe('ru');
@@ -25,9 +24,8 @@ describe('LanguageToggle', () => {
   it('is in the language it offers to leave', async () => {
     await useLocale('ru');
     const toggle = LanguageToggle();
-    expect(toggle.textContent).toBe('EN');
+    expect(toggle.querySelector('svg.flag')?.getAttribute('data-flag')).toBe('en');
     expect(toggle.getAttribute('aria-label')).toBe('Сменить язык: EN');
     expect(toggle.lang).toBe('');
-    expect(toggle.querySelector('span')?.lang).toBe('en');
   });
 });

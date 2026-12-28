@@ -556,6 +556,12 @@ pre code {
   border-color: var(--bronze);
 }
 
+/* The flag of the language control, with an edge so that its white stripe holds on a light ground. */
+.flag {
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
 .theme-toggle svg {
   display: none;
 }

@@ -6,9 +6,11 @@ const svgNamespace = 'http://www.w3.org/2000/svg';
 
 /** The parts of the drawing of each state, in a 24 by 24 box: the element name and its attributes. */
 const drawings: Record<'system' | 'light' | 'dark', [string, Record<string, string>][]> = {
+  // a sun and a moon together: the theme follows the system.
   system: [
-    ['circle', { cx: '12', cy: '12', r: '9' }],
-    ['path', { d: 'M12 3a9 9 0 0 1 0 18z', fill: 'currentColor', stroke: 'none' }],
+    ['circle', { cx: '8', cy: '8', r: '3' }],
+    ['path', { d: 'M8 1.5v1.5M1.5 8H3M3.4 3.4l1.1 1.1M12.6 3.4l-1.1 1.1M3.4 12.6l1.1-1.1' }],
+    ['path', { d: 'M22 16.2A6.5 6.5 0 1 1 14.8 9a5 5 0 0 0 7.2 7.2z' }],
   ],
   light: [
     ['circle', { cx: '12', cy: '12', r: '4' }],
