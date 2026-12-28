@@ -1207,12 +1207,18 @@ export interface PrevNextOptions {
   prevName: string;
   /** The name of the button that goes on. */
   nextName: string;
-  /** How many items there are. */
-  count: number;
+  /** How many items there are; a signal is followed. With fewer than two, the buttons move nothing. */
+  count: number | ReadonlySignal<number>;
   /** The index of the item that shows. */
   index: Signal<number>;
   /** Gives the words that announce an item, such as its title. */
   titleOf: (index: number) => string;
+  /** The mark on the button that goes back. */
+  prevMark?: string;
+  /** The mark on the button that goes on. */
+  nextMark?: string;
+  /** A class of each of the two buttons, for the look of a widget. */
+  buttonClass?: string;
 }
 
 /**
@@ -1222,7 +1228,17 @@ export interface PrevNextOptions {
  * @param options - The names, the count, the position and the titles.
  * @returns The group.
  */
-export const prevNext = ({ name, prevName, nextName, count, index, titleOf }: PrevNextOptions) => {
+export const prevNext = ({
+  name,
+  prevName,
+  nextName,
+  count,
+  index,
+  titleOf,
+  prevMark = '‹',
+  nextMark = '›',
+  buttonClass,
+}: PrevNextOptions) => {
   const spoken = signal('');
   const speech = announcer(spoken);
   /**
@@ -1231,7 +1247,9 @@ export const prevNext = ({ name, prevName, nextName, count, index, titleOf }: Pr
    * @param direction - -1 for the previous item, 1 for the next.
    */
   const go = (direction: number) => {
-    index.value = (index.value + direction + count) % count;
+    const total = typeof count === 'number' ? count : count.peek();
+    if (total < 2) return;
+    index.value = (index.value + direction + total) % total;
     speech.say(titleOf(index.value));
   };
   /** Goes to the previous item. */
@@ -1254,12 +1272,17 @@ export const prevNext = ({ name, prevName, nextName, count, index, titleOf }: Pr
        */
       onkeydown: (event: KeyboardEvent) => {
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        // with a modifier the arrows are the browser's own, such as back a page
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         event.preventDefault();
         go(event.key === 'ArrowLeft' ? -1 : 1);
       },
     },
-    button({ type: 'button', 'aria-label': prevName, onclick: goBack }, '‹'),
-    button({ type: 'button', 'aria-label': nextName, onclick: goOn }, '›'),
+    button(
+      { type: 'button', class: buttonClass, 'aria-label': prevName, onclick: goBack },
+      prevMark,
+    ),
+    button({ type: 'button', class: buttonClass, 'aria-label': nextName, onclick: goOn }, nextMark),
     liveText(spoken),
   );
 };
