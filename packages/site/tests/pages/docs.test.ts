@@ -333,12 +333,14 @@ describe('the layout of a guide (G01 to G05, G09)', () => {
   });
 
   it('is a calm view: only the table of contents watches the scroll, and no guide file animates (M06)', () => {
-    ['src/pages/docs.ts', 'src/ui/sidebar.ts', 'src/ui/toc.ts'].forEach((file) => {
-      const source = readFileSync(resolve(root, file), 'utf8');
-      expect(source).not.toMatch(
-        /animation|keyframes|requestAnimationFrame|addEventListener\('scroll'/,
-      );
-    });
+    ['src/pages/docs.ts', 'src/ui/sidebar.ts', 'src/ui/foldCard.ts', 'src/ui/toc.ts'].forEach(
+      (file) => {
+        const source = readFileSync(resolve(root, file), 'utf8');
+        expect(source).not.toMatch(
+          /animation|keyframes|requestAnimationFrame|addEventListener\('scroll'/,
+        );
+      },
+    );
     ['src/pages/docs.ts', 'src/ui/sidebar.ts'].forEach((file) => {
       expect(readFileSync(resolve(root, file), 'utf8')).not.toContain('IntersectionObserver');
     });

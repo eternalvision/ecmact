@@ -23,6 +23,8 @@ export interface Messages {
   docs: {
     navLabel: string;
     onThisPage: string;
+    search: string;
+    noTopics: string;
     pagerLabel: string;
     edit: string;
     /** The label of the control that pauses the band behind the page. */
@@ -189,6 +191,8 @@ const en: Messages = {
   docs: {
     navLabel: 'Documentation',
     onThisPage: 'On this page',
+    search: 'Search the topics',
+    noTopics: 'No topic matches',
     pagerLabel: 'Previous and next page',
     edit: 'Edit this page on GitHub',
     pause: 'Pause motion',
@@ -618,6 +622,8 @@ const ru: Messages = {
   docs: {
     navLabel: 'Документация',
     onThisPage: 'На этой странице',
+    search: 'Поиск по темам',
+    noTopics: 'Ни одна тема не подходит',
     pagerLabel: 'Предыдущая и следующая страница',
     edit: 'Править эту страницу на GitHub',
     pause: 'Остановить движение',

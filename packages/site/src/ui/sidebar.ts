@@ -1,19 +1,45 @@
-import { tags, type Router } from 'ecmact';
+import { effect, signal, tags, type Router } from 'ecmact';
 import { docsFor, groups } from '@site/content/docs/index';
 import { text } from '@site/content/messages';
-import { openWhen } from '@site/lib/disclosure';
+import type { DocPage } from '@site/content/types';
 import { currentLocale } from '@site/lib/i18n';
+import { foldCard } from '@site/ui/foldCard';
 
-const { details, div, li, nav, strong, summary, ul } = tags;
+const { div, input, li, nav, p, strong, ul } = tags;
 
-/** The width from which the topics stay open: the exact complement of the `max-width: 860px` rules of the stylesheet. */
+/** The width from which the topics are open: the exact complement of the `max-width: 860px` rules of the stylesheet. */
 export const topicsWide = '(width > 860px)';
 
 /**
- * The navigation of the documentation: every page, by group, as lists under the title of the group. The router
- * marks the current page with `aria-current`. Below 860 px the lists sit in a closed `details` named "Topics"
- * with the current page in its summary, so the article starts on the first screen; on a wide one it stays open and
- * its summary is hidden.
+ * Makes a text comparable with a query: in lower case, without the marks of inline code and bold, and with the
+ * Russian `ё` as `е`, which readers rarely type.
+ *
+ * @param value - The text.
+ * @returns The comparable text.
+ */
+export const searchable = (value: string) =>
+  value.toLowerCase().replace(/[`*]/g, '').replace(/ё/g, 'е').trim();
+
+/**
+ * Tells whether a page answers a query: by its title or by one of its headings.
+ *
+ * @param page - The page.
+ * @param query - The query, as `searchable` makes it.
+ * @returns `true` when it does, and for an empty query.
+ */
+export const matchesTopic = (page: DocPage, query: string) =>
+  [
+    page.title,
+    ...page.blocks.flatMap((block) =>
+      block.type === 'h2' || block.type === 'h3' ? [block.text] : [],
+    ),
+  ].some((value) => searchable(value).includes(query));
+
+/**
+ * The navigation of the documentation: a card with a search field and every page, by group, under the title of the
+ * group. The search keeps the pages whose title or whose headings hold the words, hides the groups left empty and says
+ * when nothing is left; `Escape` clears it. The router marks the current page with `aria-current`. The card is open
+ * from 861 px and folded below it, so the article starts on the first screen; following a topic there folds it again.
  *
  * @param router - The router.
  * @returns The `nav` element.
@@ -22,32 +48,91 @@ export const Sidebar = (router: Router) => {
   const m = text().docs;
   const pages = docsFor(currentLocale());
   const current = pages.find((page) => router.location.value.path === `/docs/${page.slug}`);
-  return nav(
-    { class: 'sidebar', 'aria-label': m.navLabel },
-    details(
-      {
-        class: 'sidebar-topics',
-        /**
-         * Opens the details from 861 px and closes them below it.
-         *
-         * @param element - The details element.
-         */
-        ref: (element: HTMLDetailsElement) => {
-          openWhen(element, topicsWide);
-        },
-      },
-      summary(current ? `${m.topics}: ${current.title}` : m.topics),
-      groups.map((group) =>
-        div(
-          { class: 'sidebar-group' },
-          strong({ class: 'sidebar-title' }, m.groups[group]),
-          ul(
-            pages
-              .filter((page) => page.group === group)
-              .map((page) => li(router.link({ to: `/docs/${page.slug}` }, page.title))),
-          ),
-        ),
-      ),
+  const query = signal('');
+
+  /**
+   * Tells whether a page stays under the query.
+   *
+   * @param page - The page.
+   * @returns `true` when it does.
+   */
+  const found = (page: DocPage) => matchesTopic(page, searchable(query.value));
+
+  const items = pages.map((page) => ({
+    page,
+    item: li(router.link({ to: `/docs/${page.slug}` }, page.title)),
+  }));
+  const sections = groups.map((group) => ({
+    group,
+    section: div(
+      { class: 'sidebar-group' },
+      strong({ class: 'sidebar-title' }, m.groups[group]),
+      ul(items.filter(({ page }) => page.group === group).map(({ item }) => item)),
     ),
+  }));
+  const nothing = p({ class: 'sidebar-none', role: 'status' });
+  effect(() => {
+    items.forEach(({ page, item }) => {
+      item.hidden = !found(page);
+    });
+    sections.forEach(({ group, section }) => {
+      section.hidden = !pages.some((page) => page.group === group && found(page));
+    });
+    nothing.textContent = pages.some(found) ? '' : m.noTopics;
+  });
+
+  const card = foldCard({
+    name: 'topics',
+    title: m.topics,
+    note: current?.title,
+    openOn: topicsWide,
+    body: [
+      input({
+        type: 'search',
+        class: 'sidebar-search',
+        'aria-label': m.search,
+        placeholder: m.search,
+        autocomplete: 'off',
+        spellcheck: false,
+        /**
+         * Filters the topics by what is typed.
+         *
+         * @param event - The input.
+         */
+        oninput: (event: Event) => {
+          query.value = (event.target as HTMLInputElement).value;
+        },
+        /**
+         * Clears the search on `Escape`.
+         *
+         * @param event - The key.
+         */
+        onkeydown: (event: KeyboardEvent) => {
+          if (event.key !== 'Escape') return;
+          event.preventDefault();
+          (event.target as HTMLInputElement).value = '';
+          query.value = '';
+        },
+      }),
+      nothing,
+      sections.map(({ section }) => section),
+    ],
+  });
+
+  return nav(
+    {
+      class: 'sidebar',
+      'aria-label': m.navLabel,
+      /**
+       * Folds the card again after a topic was followed on a narrow screen, so the new page starts at its top.
+       *
+       * @param event - The click.
+       */
+      onclick: (event: MouseEvent) => {
+        const link = (event.target as Element).closest('a');
+        if (link && !window.matchMedia(topicsWide).matches) card.set(false);
+      },
+    },
+    card.element,
   );
 };

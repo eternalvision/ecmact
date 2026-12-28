@@ -1491,9 +1491,99 @@ em-motion-control {
   max-height: calc(100vh - var(--dock));
   margin-inline: -6px;
   padding: 17px 6px;
-  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
   font-size: 0.875rem;
+}
+
+/* The card of the topics and the card of the sections (and of the home page): one family, quiet, bronze on the panel. */
+.fold {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+}
+
+.fold-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: 600 0.875rem/1.3 var(--font);
+  text-align: left;
+  cursor: pointer;
+}
+
+.fold-head:focus-visible {
+  outline-offset: -3px;
+  border-radius: 14px;
+}
+
+.fold-title {
+  flex: none;
+}
+
+.fold-note {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fold[data-open='true'] .fold-note {
+  visibility: hidden;
+}
+
+.fold-chevron {
+  flex: none;
+  margin-left: auto;
+  color: var(--bronze);
+}
+
+.fold[data-open='true'] .fold-chevron {
+  transform: rotate(180deg);
+}
+
+.fold-body {
+  min-height: 0;
+  overflow-y: auto;
   scrollbar-width: thin;
+  padding: 10px 8px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.sidebar-search {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  margin-bottom: 12px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--page);
+  color: var(--text);
+  font: inherit;
+}
+
+.sidebar-none {
+  padding-inline: 12px;
+  color: var(--muted);
+}
+
+.sidebar-none:empty {
+  display: none;
 }
 
 .sidebar-group + .sidebar-group {
@@ -1515,6 +1605,7 @@ em-motion-control {
 
 .toc {
   font-size: 0.8125rem;
+  overflow-y: auto;
 }
 
 .toc-title {
@@ -1755,10 +1846,6 @@ tr:last-child td {
   font-size: 0.9rem;
 }
 
-.sidebar-topics > summary {
-  display: none;
-}
-
 .page-simple {
   padding: 3rem 0 4rem;
   display: grid;
@@ -1809,7 +1896,7 @@ tr:last-child td {
   margin: 0;
 }
 
-/* G05: below 1100px the sections move to a disclosure under the title; below 860px the topics fold as well. */
+/* G05: below 1100px the sections move after the article, folded; below 860px the topics fold as well. */
 @media (max-width: 1099px) {
   .docs {
     grid-template-columns: 13rem minmax(0, 1fr);
@@ -1897,17 +1984,8 @@ tr:last-child td {
     position: static;
     max-height: none;
     overflow: visible;
-  }
-  .sidebar-topics > summary {
-    display: block;
-    padding: 10px 14px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    font-weight: 650;
-    cursor: pointer;
-  }
-  .sidebar-topics[open] > summary {
-    margin-bottom: 14px;
+    padding: 0;
+    margin-inline: 0;
   }
   .prose > h1 {
     font-size: 2rem;

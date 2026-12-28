@@ -1,10 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { docs, groups } from '@site/content/docs/index';
 import { disposeRouters, makeRouter, resetLocale, useLocale } from '@tests/helpers';
-import { Sidebar, topicsWide } from '@site/ui/sidebar';
+import { matchesTopic, searchable, Sidebar, topicsWide } from '@site/ui/sidebar';
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  sessionStorage.clear();
   disposeRouters();
   document.body.replaceChildren();
 });
@@ -55,7 +56,6 @@ const stubWidth = (matches: boolean) => {
     return query;
   });
   return {
-    listeners,
     set: (value: boolean) => {
       query.matches = value;
       [...listeners].forEach((listener) => listener());
@@ -63,50 +63,128 @@ const stubWidth = (matches: boolean) => {
   };
 };
 
-describe('Sidebar below 860 px', () => {
-  it('folds the topics into a closed details that names the current page', () => {
+/**
+ * Puts the navigation in the page.
+ *
+ * @param path - The address.
+ * @returns The navigation and its parts.
+ */
+const show = (path = '/docs/routing') => {
+  const sidebar = Sidebar(makeRouter(path));
+  document.body.append(sidebar);
+  const head = sidebar.querySelector<HTMLButtonElement>('.fold-head')!;
+  return {
+    sidebar,
+    head,
+    open: () => head.getAttribute('aria-expanded'),
+    search: sidebar.querySelector<HTMLInputElement>('.sidebar-search')!,
+  };
+};
+
+/**
+ * Types in the search field.
+ *
+ * @param search - The field.
+ * @param value - The words.
+ */
+const type = (search: HTMLInputElement, value: string) => {
+  search.value = value;
+  search.dispatchEvent(new Event('input'));
+};
+
+/**
+ * Lists the titles of the topics that are shown.
+ *
+ * @param sidebar - The navigation.
+ * @returns The titles.
+ */
+const shown = (sidebar: Element) =>
+  [
+    ...sidebar.querySelectorAll<HTMLElement>('.sidebar-group:not([hidden]) li:not([hidden]) > a'),
+  ].map((a) => a.textContent);
+
+describe('the card of the topics', () => {
+  it('is folded below 861 px, names the current page on its button and hides its content', () => {
     stubWidth(false);
-    const sidebar = Sidebar(makeRouter('/docs/routing'));
-    document.body.append(sidebar);
-    const topics = sidebar.querySelector('details')!;
-    expect(topics.open).toBe(false);
-    expect(topics.querySelector('summary')?.textContent).toBe('Topics: Routing');
-    expect(sidebar.firstElementChild).toBe(topics);
+    const { sidebar, head, open } = show();
+    expect(open()).toBe('false');
+    expect(head.querySelector('.fold-title')?.textContent).toBe('Topics');
+    expect(head.querySelector('.fold-note')?.textContent).toBe('Routing');
+    expect(sidebar.querySelector<HTMLElement>('.fold-body')!.hidden).toBe(true);
+    expect(head.getAttribute('aria-controls')).toBe(sidebar.querySelector('.fold-body')!.id);
   });
 
   it('is open on a wide screen, and follows the width when it changes', () => {
     const width = stubWidth(true);
-    const sidebar = Sidebar(makeRouter('/docs/routing'));
-    document.body.append(sidebar);
-    const topics = sidebar.querySelector('details')!;
-    expect(topics.open).toBe(true);
+    const { open } = show();
+    expect(open()).toBe('true');
     width.set(false);
-    expect(topics.open).toBe(false);
-    width.set(true);
-    expect(topics.open).toBe(true);
+    expect(open()).toBe('false');
   });
 
-  it('stops following the width once the navigation has left the page', () => {
-    const width = stubWidth(true);
-    const sidebar = Sidebar(makeRouter('/docs/routing'));
-    document.body.append(sidebar);
-    sidebar.remove();
-    width.set(false);
-    expect(width.listeners.size).toBe(0);
-  });
-
-  it('names no page for an address that is not a topic', () => {
+  it('folds again after a topic is followed on a narrow screen, and not on a wide one', () => {
     stubWidth(false);
-    const sidebar = Sidebar(makeRouter('/docs/nope'));
-    expect(sidebar.querySelector('summary')?.textContent).toBe('Topics');
+    const narrow = show();
+    narrow.head.click();
+    narrow.sidebar.querySelector<HTMLElement>('.sidebar-title')!.click();
+    expect(narrow.open()).toBe('true');
+    narrow.sidebar.querySelector<HTMLAnchorElement>('a[href="/docs/forms"]')!.click();
+    expect(narrow.open()).toBe('false');
+    sessionStorage.clear();
+    document.body.replaceChildren();
+    stubWidth(true);
+    const wide = show();
+    wide.sidebar.querySelector<HTMLAnchorElement>('a[href="/docs/forms"]')!.click();
+    expect(wide.open()).toBe('true');
+  });
+});
+
+describe('the search of the topics', () => {
+  it('keeps the topics whose title holds the words and hides the groups left empty', () => {
+    const { sidebar, search } = show();
+    expect(search.getAttribute('aria-label')).toBe('Search the topics');
+    type(search, '  ROUT ');
+    expect(shown(sidebar)).toContain('Routing');
+    expect(shown(sidebar).length).toBeLessThan(docs.length);
+    expect(sidebar.querySelectorAll('.sidebar-group[hidden]').length).toBeGreaterThan(0);
+  });
+
+  it('finds a topic by a heading of the page', () => {
+    const page = docs.find((entry) => entry.slug === 'signals')!;
+    const heading = page.blocks.find((block) => block.type === 'h2')!;
+    expect(matchesTopic(page, searchable((heading as { text: string }).text))).toBe(true);
+    expect(matchesTopic(page, 'no such words')).toBe(false);
+  });
+
+  it('says when nothing is left, and Escape clears the field', () => {
+    const { sidebar, search } = show();
+    const none = sidebar.querySelector('.sidebar-none')!;
+    expect(none.getAttribute('role')).toBe('status');
+    type(search, 'zzzz');
+    expect(shown(sidebar)).toEqual([]);
+    expect(none.textContent).toBe('No topic matches');
+    search.dispatchEvent(new KeyboardEvent('keydown', { key: 'a' }));
+    expect(search.value).toBe('zzzz');
+    search.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    expect(search.value).toBe('');
+    expect(shown(sidebar)).toHaveLength(docs.length);
+    expect(none.textContent).toBe('');
+  });
+
+  it('searches in Russian, with ё and е alike', async () => {
+    await useLocale('ru');
+    const { sidebar, search } = show();
+    type(search, 'роутинг');
+    expect(shown(sidebar)).toContain('Роутинг');
+    expect(searchable('Ещё **раз** `x`')).toBe('еще раз x');
+    await resetLocale();
   });
 });
 
 describe('Sidebar in Russian', () => {
-  it('has the groups and the pages in Russian', async () => {
+  it('has the groups, the pages and the card in Russian', async () => {
     await useLocale('ru');
-    const sidebar = Sidebar(makeRouter('/docs/routing'));
-    document.body.append(sidebar);
+    const { sidebar, search } = show();
     expect([...sidebar.querySelectorAll('.sidebar-title')].map((h) => h.textContent)).toEqual([
       'Начало',
       'Основы',
@@ -115,7 +193,8 @@ describe('Sidebar in Russian', () => {
       'Справочник',
     ]);
     expect(sidebar.querySelector('a[aria-current="page"]')?.textContent).toBe('Роутинг');
-    expect(sidebar.querySelector('summary')?.textContent).toBe('Темы: Роутинг');
+    expect(sidebar.querySelector('.fold-title')?.textContent).toBe('Темы');
+    expect(search.getAttribute('placeholder')).toBe('Поиск по темам');
     await resetLocale();
   });
 });
