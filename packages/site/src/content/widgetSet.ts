@@ -897,4 +897,20 @@ export const widgetSet: WidgetSetRow[] = [
     origins: [],
     former: [],
   },
+  {
+    tag: 'scroll-badge',
+    section: 'editorial',
+    family: 'editorial',
+    background: '#0C0B0A',
+    face: 'Syne',
+    attributes: [{ name: 'href', default: '' }],
+    words: [
+      { name: 'text', default: 'SCROLL TO EXPLORE' },
+      { name: 'label', default: '' },
+    ],
+    events: [],
+    properties: ['--w-bg', '--w-fg', '--w-font', '--w-radius', '--w-focus'],
+    origins: [],
+    former: [],
+  },
 ];

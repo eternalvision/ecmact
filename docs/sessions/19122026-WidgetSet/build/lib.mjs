@@ -453,3 +453,87 @@ export const skeleton = async ({ script, story, measures }) => {
     server.close();
   }
 };
+
+/**
+ * The ratio of the ring of the arrow against the pixels just outside and just inside it: the border colour, mixed
+ * with its alpha over the pixel beside it. The ring is drawn by a span and not by a control, so `measure` does not
+ * read it (US5.1 AC-06).
+ */
+export const ringRatio = async (page, host = 'scroll-badge') => {
+  const ring = await page.evaluate((tag) => {
+    const arrow = document.querySelector(tag).shadowRoot.querySelector('.arrow');
+    const box = arrow.getBoundingClientRect();
+    const style = getComputedStyle(arrow);
+    const colour = style.borderTopColor;
+    const drawn =
+      style.borderTopStyle === 'solid' &&
+      parseFloat(style.borderTopWidth) >= 1 &&
+      style.opacity === '1' &&
+      style.visibility === 'visible';
+    return { drawn, x: box.x + box.width / 2, y: box.y + box.height / 2, r: box.width / 2, colour };
+  }, host);
+  // a ring that is not drawn has no contrast.
+  if (!ring.drawn) return { worst: 0, low: 0 };
+  const shot = PNG.sync.read(await page.screenshot());
+  const dpr = shot.width / page.viewportSize().width;
+  // `rgb()` counts to 255 and `color(srgb ...)` to 1.
+  const scale = ring.colour.startsWith('color(') ? 255 : 1;
+  const numbers = ring.colour.match(/[\d.]+/g).map(Number);
+  const [r, g, b] = numbers.slice(0, 3).map((value) => value * scale);
+  const alpha = numbers[3] ?? 1;
+  const all = [];
+  for (let angle = 0; angle < 360; angle += 3) {
+    for (const radius of [ring.r + 2, ring.r - 3]) {
+      const x = Math.round((ring.x + radius * Math.cos((angle * Math.PI) / 180)) * dpr);
+      const y = Math.round((ring.y + radius * Math.sin((angle * Math.PI) / 180)) * dpr);
+      const at = (y * shot.width + x) * 4;
+      const ground = [shot.data[at], shot.data[at + 1], shot.data[at + 2]];
+      const mixed = [r, g, b].map((c, i) => c * alpha + ground[i] * (1 - alpha));
+      all.push(ratio(mixed, ground));
+    }
+  }
+  all.sort((a, b) => a - b);
+  const round = (value) => Math.round(value * 100) / 100;
+  // the lowest, and the 20th percentile, which one light speck of a film grain does not decide.
+  return { worst: round(all[0]), low: round(all[Math.floor(all.length * 0.2)]) };
+};
+
+/**
+ * The largest arc of the ring of words of `scroll-badge` with no glyph on it, in degrees: the band the letters stand in,
+ * in a shot with the words and in one without them. Words that fall off their path are drawn in neither shot of the
+ * overflow check, so only this sees an empty or a part empty ring (US5.1).
+ */
+export const emptyArc = async (page) => {
+  const box = await page.locator('scroll-badge .badge').boundingBox();
+  const hide = (value) =>
+    page.evaluate((v) => {
+      const root = document.querySelector('scroll-badge').shadowRoot;
+      root.querySelector('.turn text:not(.probe)').style.visibility = v;
+    }, value);
+  const whole = PNG.sync.read(await page.screenshot());
+  await hide('hidden');
+  const bare = PNG.sync.read(await page.screenshot());
+  await hide('');
+  const dpr = whole.width / page.viewportSize().width;
+  const unit = box.width / 120;
+  const inked = [];
+  for (let angle = 0; angle < 360; angle += 1) {
+    let ink = false;
+    for (let radius = 47; radius <= 53 && !ink; radius += 0.5) {
+      const x = box.x + box.width / 2 + radius * unit * Math.cos((angle * Math.PI) / 180);
+      const y = box.y + box.height / 2 + radius * unit * Math.sin((angle * Math.PI) / 180);
+      const at = (Math.round(y * dpr) * whole.width + Math.round(x * dpr)) * 4;
+      ink = [0, 1, 2].some((i) => Math.abs(whole.data[at + i] - bare.data[at + i]) > 24);
+    }
+    inked.push(ink);
+  }
+  if (!inked.includes(true)) return 360;
+  let run = 0;
+  let most = 0;
+  // twice round, so that an arc over the start is counted whole.
+  for (const ink of [...inked, ...inked]) {
+    run = ink ? 0 : run + 1;
+    most = Math.max(most, run);
+  }
+  return most;
+};
