@@ -18,7 +18,7 @@ afterEach(() => {
   document.body.replaceChildren();
 });
 
-const fanTags = ['moon-dial', 'print-quote', 'feed-lamp', 'row-counter', 'clue-box'];
+const fanTags = ['team-clock', 'price-toggle', 'whats-new', 'cart-chip', 'slot-picker'];
 
 describe('home', () => {
   const build = () => {
@@ -169,7 +169,7 @@ describe('home', () => {
     cards.forEach((card, index) => expect(card.style.getPropertyValue('--i')).toBe(`${index - 2}`));
     cards[1]!.click();
     expect(router.location.value.path).toBe('/widgets');
-    expect(router.location.value.hash).toBe('#print-quote');
+    expect(router.location.value.hash).toBe('#price-toggle');
   });
 
   it('has the closing call with the guide, the starter, the install line and the four badges (H07)', () => {

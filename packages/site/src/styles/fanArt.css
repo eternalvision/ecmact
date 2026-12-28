@@ -1,4 +1,4 @@
-/* The drawings on the five cards of the fan on the home page (H05). Each is a picture of a widget in its own look, so its colours are the widget's palette (the looks of the gallery), not tokens of the site, and the same in both themes. The drawings hold no text and are hidden from assistive technology. */
+/* The drawings on the five cards of the fan on the home page (H05). Each is a picture of a widget in its own look, so its colours are the widget's palette (the cards of the gallery board), not tokens of the site, and the same in both themes. The drawings hold no text and are hidden from assistive technology. */
 
 .art {
   display: block;
@@ -6,53 +6,71 @@
   border-radius: 12px;
 }
 
-.art.moon-dial {
+.art.team-clock {
+  border-radius: 24px;
   background:
-    radial-gradient(circle at 50% 50%, #f2ead0 0 5px, #a9b8ff 6px 9px, transparent 12px),
-    repeating-radial-gradient(circle at 50% 50%, transparent 0 24px, #2b3772 24px 25px),
-    radial-gradient(circle at 50% 42%, #24306e 0, transparent 70%),
-    linear-gradient(180deg, #0b1236, #060a24);
+    radial-gradient(circle at 16% 56%, #ffb347 0 5px, #ffb34755 6px, transparent 13px),
+    radial-gradient(circle at 16% 70%, #f6e3a8 0 5px, #f6e3a855 6px, transparent 13px),
+    radial-gradient(circle at 16% 42%, transparent 0 4px, #f6e3a8 4px 5px, transparent 6px),
+    linear-gradient(#f6e3a8, #f6e3a8) 14% 16% / 34% 7px no-repeat,
+    linear-gradient(#f6e3a8, #f6e3a8) 17% 25% / 70% 7px no-repeat,
+    linear-gradient(#f6e3a880, #f6e3a880) 50% 42% / 36% 3px no-repeat,
+    linear-gradient(#f6e3a880, #f6e3a880) 50% 56% / 36% 3px no-repeat,
+    linear-gradient(#f6e3a880, #f6e3a880) 50% 70% / 36% 3px no-repeat,
+    linear-gradient(160deg, #16205a, #070b24);
 }
 
-.art.print-quote {
+.art.price-toggle {
+  border-radius: 20px 20px 20px 34px;
   background:
-    linear-gradient(#fff, #fff) 12% 68% / 22% 46% no-repeat,
-    linear-gradient(#3d0f5e, #3d0f5e) 11% 67% / 24% 48% no-repeat,
-    linear-gradient(#fff, #fff) 39% 52% / 22% 62% no-repeat,
-    linear-gradient(#3d0f5e, #3d0f5e) 38% 51% / 24% 64% no-repeat,
-    linear-gradient(#fff, #fff) 66% 36% / 22% 78% no-repeat,
-    linear-gradient(#3d0f5e, #3d0f5e) 65% 35% / 24% 80% no-repeat,
-    linear-gradient(#ff3f7f, #ff3f7f) 12% 12% / 40% 4% no-repeat,
-    #ffcfe3;
+    linear-gradient(#2533d9, #2533d9) 17% 15% / 34% 11% no-repeat,
+    linear-gradient(#e2dff2, #e2dff2) 50% 14% / 80% 16% no-repeat,
+    linear-gradient(#2533d9, #2533d9) 24% 49% / 62% 16% no-repeat,
+    linear-gradient(#2533d9, #2533d9) 20% 62% / 70% 4px no-repeat,
+    linear-gradient(#2533d9, #2533d9) 50% 90% / 80% 15% no-repeat,
+    #f2efe6;
 }
 
-.art.feed-lamp {
+.art.whats-new {
+  border-radius: 6px;
   background:
-    radial-gradient(circle at 26% 34%, #3cf2b4 0 6px, #3cf2b455 7px, transparent 46px),
-    linear-gradient(#9aa6c4, #9aa6c4) 50% 30% / 40% 3px no-repeat,
-    linear-gradient(#9aa6c455, #9aa6c455) 50% 44% / 40% 3px no-repeat,
-    linear-gradient(#ffb648, #ffb648) 12% 66% / 76% 2px no-repeat,
-    linear-gradient(#9aa6c455, #9aa6c455) 12% 78% / 76% 2px no-repeat,
-    linear-gradient(#9aa6c455, #9aa6c455) 12% 90% / 56% 2px no-repeat,
-    linear-gradient(180deg, #0d1222, #070a14);
+    radial-gradient(circle at 25% 30%, #9fe3c1 0 17px, #9fe3c144 18px, transparent 34px),
+    linear-gradient(#e4f7ec, #e4f7ec) 76% 25% / 40% 5px no-repeat,
+    linear-gradient(#e4f7ec, #e4f7ec) 70% 36% / 32% 5px no-repeat,
+    linear-gradient(#c5e9d5, #c5e9d5) 26% 55% / 66% 3px no-repeat,
+    linear-gradient(#c5e9d5, #c5e9d5) 30% 65% / 72% 3px no-repeat,
+    linear-gradient(#c5e9d5, #c5e9d5) 22% 75% / 54% 3px no-repeat,
+    linear-gradient(#9fe3c1, #9fe3c1) 50% 86% / 82% 1px no-repeat,
+    linear-gradient(#9fe3c1, #9fe3c1) 50% 95% / 82% 1px no-repeat,
+    linear-gradient(180deg, #1d2420, #0d0f0e);
 }
 
-.art.row-counter {
-  border-radius: 40px 34px 42px 36px;
+.art.cart-chip {
+  border-radius: 90px 90px 20px 20px;
   background:
-    radial-gradient(circle at 78% 18%, #ffc61a 0 9px, transparent 10px),
-    radial-gradient(circle at 50% 58%, #ff4b2b 0 34%, transparent 35%), #2d43ff;
+    radial-gradient(circle at 19% 49%, transparent 0 10px, #2a0b05 11px 13px, transparent 14px),
+    radial-gradient(circle at 81% 49%, #2a0b05 0 13px, transparent 14px),
+    linear-gradient(#fff, #fff) 50% 40% / 20% 5px no-repeat,
+    linear-gradient(#fff, #fff) 54% 49% / 5px 20% no-repeat,
+    linear-gradient(#fff, #fff) 50% 59% / 20% 5px no-repeat,
+    linear-gradient(#fff, #fff) 19% 84% / 40% 6px no-repeat,
+    linear-gradient(#2a0b0533, #2a0b0533) 50% 84% / 76% 6px no-repeat,
+    #e9513a;
 }
 
-.art.clue-box {
-  border-radius: 20px 3px 20px 3px;
+.art.slot-picker {
+  border-radius: 28px;
   background:
-    linear-gradient(#0f4633, #0f4633) 56% 20% / 18px 18px no-repeat,
-    linear-gradient(#0f4633, #0f4633) 74% 38% / 18px 18px no-repeat,
-    linear-gradient(#0f4633, #0f4633) 38% 56% / 18px 18px no-repeat,
-    repeating-linear-gradient(90deg, #0f463344 0 1px, transparent 1px 18px),
-    repeating-linear-gradient(0deg, #0f463344 0 1px, transparent 1px 18px),
-    #e3efd9;
+    linear-gradient(#f2c230, #f2c230) 37% 16% / 17% 18% no-repeat,
+    linear-gradient(#8a6e1c, #8a6e1c) 12% 16% / 17% 18% no-repeat,
+    linear-gradient(#8a6e1c, #8a6e1c) 63% 16% / 17% 18% no-repeat,
+    linear-gradient(#8a6e1c, #8a6e1c) 88% 16% / 17% 18% no-repeat,
+    linear-gradient(#8a6e1c, #8a6e1c) 17% 52% / 36% 13% no-repeat,
+    linear-gradient(#8a6e1c, #8a6e1c) 83% 52% / 36% 13% no-repeat,
+    linear-gradient(#f2c230, #f2c230) 17% 70% / 36% 13% no-repeat,
+    linear-gradient(#8a6e1c, #8a6e1c) 83% 70% / 36% 13% no-repeat,
+    linear-gradient(#e6ddc2, #e6ddc2) 20% 89% / 66% 4px no-repeat,
+    #1c1c1c;
 }
 
 .cd code {

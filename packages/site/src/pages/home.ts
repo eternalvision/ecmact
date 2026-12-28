@@ -14,7 +14,7 @@ const { a, button, canvas, code, div, h1, h2, img, main, p, section, span } = ta
 const install = 'npm create ecmact@latest';
 
 /** The widgets of the fan, in the order they are laid out from the left. */
-const fan = ['moon-dial', 'print-quote', 'feed-lamp', 'row-counter', 'clue-box'];
+const fan = ['team-clock', 'price-toggle', 'whats-new', 'cart-chip', 'slot-picker'];
 
 /** The badges: the picture, its width (shields.io draws them 20 px high), the text, and where it leads. */
 const badges = [
