@@ -538,6 +538,80 @@ const editorialAlone = async () => {
   }
 };
 
+/**
+ * `--target set --tags big-stat,photo-stack` (US5.2): the two on their own ground and with `--w-bg: transparent` on
+ * the ground of a tile, at 360, 260 and 240 pixels, with the long values; `photo-stack` after a step too.
+ */
+const editorialPair = async () => {
+  const { sessionPage } = await import('./lib.mjs');
+  const tags = ['big-stat', 'photo-stack'];
+  const cases = tags.flatMap((tag) =>
+    [360, 260, 240].flatMap((width) => [
+      { name: `${tag} own ${width}`, tag, ground: '#ffffff', width, style: '' },
+      { name: `${tag} tile ${width}`, tag, ground: '#18140f', width, style: '--w-bg:transparent' },
+    ]),
+  );
+  const local = await serveSession(
+    tags,
+    cases.map(({ tag, ground, width, style }, at) => ({
+      path: `/pair-${at}.html`,
+      html: sessionPage([{ tag, attributes: { ...(setAttributes[tag] ?? {}), style } }], {
+        width,
+        background: ground,
+      }),
+    })),
+  );
+  try {
+    const engines = await eachEngine(async (name, browser) => {
+      const context = await browser.newContext({
+        viewport: { width: 480, height: 700 },
+        reducedMotion: 'reduce',
+      });
+      await installFixtures(context);
+      const out = {};
+      for (const [at, { name: key, tag }] of cases.entries()) {
+        const page = await context.newPage();
+        await page.goto(`${local.origin}${base}/pair-${at}.html`);
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForTimeout(600);
+        out[key] = await measure(page);
+        if (tag === 'photo-stack') {
+          await page.locator('photo-stack button').nth(1).click();
+          await page.waitForTimeout(300);
+          out[`${key} stepped`] = await measure(page);
+        }
+        await page.close();
+      }
+      await context.close();
+      return out;
+    }, only);
+    const record = {
+      ...(await stamp('contrast')),
+      target: 'set',
+      tags,
+      limits: 'text 4.5:1 (3:1 large), control border 3:1',
+      engines,
+    };
+    console.log(await writeRecord('contrast-set-big-stat-photo-stack', record));
+    for (const [name, byCase] of Object.entries(engines)) {
+      const failing = Object.entries(byCase).flatMap(([key, result]) =>
+        result.failing.map((f) => ({ key, ...f })),
+      );
+      const checked = Object.values(byCase).reduce((n, result) => n + result.checked, 0);
+      console.log(name, `${checked} measures, ${failing.length} under the limit`);
+      failing.slice(0, 12).forEach((f) => console.log(`  ${JSON.stringify(f)}`));
+      if (failing.length) process.exitCode = 1;
+    }
+  } finally {
+    local.close();
+  }
+};
+
+if (target === 'set' && options.tags === 'big-stat,photo-stack') {
+  await editorialPair();
+  process.exit();
+}
+
 if (target === 'set' && options.tags === 'scroll-badge') {
   await editorialAlone();
   process.exit();

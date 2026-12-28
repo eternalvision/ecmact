@@ -29,6 +29,7 @@ import { buildControls, controlsPage } from './controlsPage.mjs';
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target build   (the tabs, the copy and the steppers, US2.8)
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target dock    (the search dock, US4.2)
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target liquid  (the notices and the reader bar, US4.3)
+ *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --target editorial (the buttons of US5.2)
  *   node docs/sessions/19122026-WidgetSet/build/controls.mjs --serve  (only serves the page, for the screen reader pass)
  *
  * Run from the repository root, on Node 22. The record goes to `measure/controls.json`.
@@ -2952,6 +2953,154 @@ const liquid = async () => {
   }
 };
 
+/**
+ * The buttons of `big-stat` and `photo-stack` (US5.2): at 240, 260 and 360 pixels every one is 44 by 44 or more and
+ * none overlaps, the keyboard reaches each and it has a focus mark; Enter and Space press it; a press on the action is
+ * sent once; the arrows step the stack and the new title and place are said.
+ */
+const editorialControls = async () => {
+  const { buildSession, sessionPage } = await import('./lib.mjs');
+  const tags = ['big-stat', 'photo-stack'];
+  const widths = [240, 260, 360];
+  const items = [
+    {
+      tag: 'big-stat',
+      attributes: { value: '6226', unit: 'km', before: 'Along', cta: 'See the route' },
+    },
+    { tag: 'photo-stack' },
+  ];
+  const local = await serveBuilt(
+    await buildSession(tags),
+    widths.map((w) => ({ path: `/pair-${w}.html`, html: sessionPage(items, { width: w }) })),
+  );
+  try {
+    const engines = await eachEngine(async (name, browser) => {
+      const problems = [];
+      const seen = {};
+      const tabKey = name === 'webkit' ? 'Alt+Tab' : 'Tab';
+      for (const w of widths) {
+        const context = await browser.newContext({ viewport: { width: w + 80, height: 900 } });
+        const page = await context.newPage();
+        page.on('pageerror', (error) => problems.push(String(error)));
+        await page.goto(`${local.origin}${base}/pair-${w}.html`);
+        await page.evaluate(() => document.fonts.ready);
+        await page.evaluate(() => {
+          window.__events = [];
+          ['action', 'change'].forEach((type) =>
+            document.addEventListener(type, () => window.__events.push(type)),
+          );
+        });
+        const boxes = await page.evaluate(() =>
+          ['big-stat', 'photo-stack'].flatMap((tag) =>
+            [...document.querySelector(tag).shadowRoot.querySelectorAll('button')].map((el) => {
+              const r = el.getBoundingClientRect();
+              return { tag, l: r.left, t: r.top, r: r.right, b: r.bottom };
+            }),
+          ),
+        );
+        boxes.forEach((box, at) => {
+          if (box.r - box.l < 44 || box.b - box.t < 44)
+            problems.push(`${w}px: target ${at} is ${box.r - box.l}x${box.b - box.t}`);
+          boxes.slice(at + 1).forEach((other) => {
+            if (box.l < other.r && other.l < box.r && box.t < other.b && other.t < box.b)
+              problems.push(`${w}px: targets overlap`);
+          });
+        });
+        const focused = () =>
+          page.evaluate(() => {
+            const el = document.activeElement?.shadowRoot?.activeElement;
+            return (
+              el && {
+                name: el.getAttribute('aria-label') ?? el.textContent,
+                outline: getComputedStyle(el).outlineStyle,
+              }
+            );
+          });
+        const said = () =>
+          page.evaluate(() => {
+            const root = document.querySelector('photo-stack').shadowRoot;
+            return [
+              root.querySelector('.title').textContent,
+              root.querySelector('[role=status]').textContent,
+            ];
+          });
+        const stops = [];
+        for (let at = 0; at < 3; at += 1) {
+          await page.keyboard.press(tabKey);
+          const stop = await focused();
+          stops.push(stop?.name);
+          if (stop?.outline !== 'solid') problems.push(`${w}px: no focus mark on ${stop?.name}`);
+          if (at === 0) {
+            await page.keyboard.press('Enter');
+            await page.keyboard.press('Space');
+          }
+        }
+        if (stops.join() !== 'See the route,Previous photo,Next photo')
+          problems.push(`${w}px: the keyboard reaches ${stops.join()}`);
+        const steps = [];
+        for (const key of ['Enter', 'Space', 'ArrowRight', 'ArrowLeft']) {
+          await page.keyboard.press(key);
+          steps.push((await said()).join(' | '));
+        }
+        const expected = [
+          'Coast | Coast, 2 / 3',
+          'Cliffs | Cliffs, 3 / 3',
+          'Cottage | Cottage, 1 / 3',
+          'Cliffs | Cliffs, 3 / 3',
+        ];
+        if (steps.join() !== expected.join()) problems.push(`${w}px: steps ${steps.join(' ; ')}`);
+        const sent = await page.evaluate(() => window.__events);
+        if (sent.filter((type) => type === 'action').length !== 2)
+          problems.push(`${w}px: action sent ${sent}`);
+        if (sent.filter((type) => type === 'change').length !== 4)
+          problems.push(`${w}px: change sent ${sent}`);
+        // five pictures that take the focus: the one that goes out of sight hands it on, and the arrows go on.
+        await page.evaluate(() => {
+          const stack = document.querySelector('photo-stack');
+          ['A', 'B', 'C', 'D', 'E'].forEach((title) => {
+            const link = document.createElement('a');
+            link.slot = 'photo';
+            link.href = '#';
+            link.dataset.title = title;
+            stack.append(link);
+          });
+        });
+        await page.waitForTimeout(200);
+        await page.evaluate(() =>
+          document.querySelector('photo-stack a[data-photo-place="0"]').focus(),
+        );
+        const kept = [];
+        for (let at = 0; at < 3; at += 1) {
+          await page.keyboard.press('ArrowRight');
+          await page.waitForTimeout(100);
+          kept.push((await said())[0]);
+        }
+        if (kept.join() !== 'D,E,A') problems.push(`${w}px: from a focused picture ${kept.join()}`);
+        seen[w] = { boxes, stops, steps, kept };
+        await context.close();
+      }
+      return { problems, seen };
+    }, only);
+    console.log(
+      await writeRecord('controls-editorial', {
+        ...(await stamp('controls')),
+        target: 'editorial',
+        engines,
+      }),
+    );
+    for (const [name, result] of Object.entries(engines)) {
+      console.log(name, result.problems.length, result.problems.slice(0, 10));
+      if (result.problems.length) process.exitCode = 1;
+    }
+  } finally {
+    local.close();
+  }
+};
+
+if (options.target === 'editorial') {
+  await editorialControls();
+  process.exit();
+}
 if (options.target === 'daily') {
   await dailySection();
   process.exit();

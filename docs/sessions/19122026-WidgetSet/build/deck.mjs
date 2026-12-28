@@ -28,6 +28,8 @@ import { engineNames } from './lists.mjs';
  *
  * `--only editorial` (US5.1) checks `scroll-badge` on its tile, writes `measure/stage-editorial.json` and
  * `captures/us5.1/tile-*`.
+ * `--only pair` (US5.2) checks `big-stat` and `photo-stack` on their tiles, writes `measure/stage-pair.json` and
+ * `captures/us5.2/tile-*`.
  * `--only liquid` (US4.3) checks `toast-stack` and `reader-controls` on their tiles, writes
  * `measure/stage-liquid.json` and `captures/us4.3/tile-*`.
  *
@@ -501,9 +503,265 @@ const judgeDock = (read, label) => {
   return problems;
 };
 
+/** The stage with `big-stat` and `photo-stack` on editorial tiles among plain boxes (US5.2), built once. */
+let pairStage;
+const pairServer = () =>
+  (pairStage ??= (async () => {
+    const { setAttributes } = await import('./lists.mjs');
+    const variants = {
+      gallery: {
+        value: '6226',
+        unit: 'km',
+        before: 'Along',
+        after: 'of coastline',
+        note: 'the number counts up when the block scrolls in · sample number',
+        cta: 'See the route',
+      },
+      long: setAttributes['big-stat'],
+      // far more words than three lines hold, which the widget shortens (AC-05).
+      overlong: {
+        ...setAttributes['big-stat'],
+        before: 'Along the whole of the northern and the western',
+        after: 'of coastline that the surveyors have walked',
+      },
+    };
+    const source = `
+import '/src/styles/site.css';
+import '/src/styles/deck.css';
+import { Stage } from '/src/ui/stage.ts';
+import { defineBigStat } from '/src/widgets/bigStat.ts';
+import { definePhotoStack } from '/src/widgets/photoStack.ts';
+defineBigStat();
+definePhotoStack();
+const variants = ${JSON.stringify(variants)};
+const given = variants[new URLSearchParams(location.search).get('variant') ?? 'gallery'];
+const tile = (tag, attributes, pictures = []) => {
+  const element = document.createElement(tag);
+  Object.entries(attributes).forEach(([k, v]) => element.setAttribute(k, v));
+  element.style.setProperty('--w-bg', 'transparent');
+  element.append(...pictures);
+  const holder = document.createElement('div');
+  holder.style.cssText = 'display:flex;flex:1;flex-direction:column;justify-content:center;min-height:0';
+  holder.append(element);
+  return { tag, element: holder, background: '#18140f', tile: 'editorial' };
+};
+const pictures = new URLSearchParams(location.search).get('variant') !== 'long' ? [] :
+  [['Cottage', '#5C7A4E'], ['Coast', '#2F4F63'], ['Cliffs', '#6E5D3E']].map(([alt, colour]) => {
+    const image = document.createElement('img');
+    image.slot = 'photo';
+    image.alt = alt;
+    image.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="220" height="160"><rect width="220" height="160" fill="' + colour + '"/></svg>');
+    return image;
+  });
+const slots = Array.from({ length: 28 }, (_, index) =>
+  index === 27 ? tile('big-stat', given)
+  : index === 13 ? tile('photo-stack', {}, pictures)
+  : { tag: 'x-box-' + index, element: document.createElement('x-box-' + index), background: '#18140f' },
+);
+document.getElementById('mount').append(Stage(slots, {
+  crumb: 'ecmact / widgets', headline: ['Widgets.', 'Pick one up.'], lead: 'Pick one up.', columnLead: 'Scroll.',
+  chip: 'list', listHref: '#list', listName: 'Widgets', toolbar: 'Stage', hold: 'Hold still', tidy: 'Tidy up',
+  replay: 'Replay', zoomOut: 'Zoom out', zoomIn: 'Zoom in', grip: (tag) => 'Move ' + tag,
+  moved: (tag, direction) => tag + ' moved ' + direction, edge: (tag) => tag + ' is at the edge',
+}));
+`;
+    const made = await buildEntry(source, 'deck');
+    return serveBuilt(made, [{ path: '/stage.html', html: deckPage() }]);
+  })());
+
+/** What of a widget of US5.2 leaves its tile or reaches under the grip, and the words it shows now. */
+const readPair = (page, tag) =>
+  page.evaluate((tag) => {
+    const host = document.querySelector(tag);
+    const root = host.shadowRoot;
+    const slot = host.closest('.deck-slot');
+    const box = (el) => {
+      const r = el.getBoundingClientRect();
+      return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height };
+    };
+    const tile = box(slot.querySelector('.deck-tile'));
+    const label = box(slot.querySelector('.deck-tile-tag'));
+    const grip = slot.querySelector('.deck-grip').getBoundingClientRect();
+    const parts = [
+      ...root.querySelectorAll(
+        '.sentence .part, .sentence b, .note, .act, button, .title, .ed-note, .field',
+      ),
+      ...host.querySelectorAll('img'),
+    ]
+      .filter((el) => getComputedStyle(el).visibility !== 'hidden')
+      .map((el) => ({ name: el.className || el.localName, box: box(el) }));
+    const at = document.elementFromPoint(grip.left + grip.width / 2, grip.top + grip.height / 2);
+    return {
+      tile,
+      label,
+      parts,
+      under: parts
+        .filter((p) => p.box.r > grip.left && p.box.t < grip.bottom && p.box.l < grip.right)
+        .map((p) => p.name),
+      grip: at?.closest('.deck-grip') ? 'deck-grip' : String(at?.className || at?.localName),
+      now: root.querySelector('.now')?.textContent ?? null,
+      title: root.querySelector('.title')?.textContent ?? null,
+      // the width of the number while it counts, and nothing after.
+      width: root.querySelector('.number[data-counting]')?.getBoundingClientRect().width ?? null,
+      // the home place and the move of the grip, not the lift and the order that a focus changes.
+      place: `${slot.style.getPropertyValue('--x')} ${slot.style.getPropertyValue('--y')}`,
+      css: slot.style.cssText,
+    };
+  }, tag);
+
+/** The running animations of the three photos of a `photo-stack`: the fields of its tree, or the page's pictures. */
+const moving = (page) =>
+  page.evaluate(async () => {
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    const host = document.querySelector('photo-stack');
+    const slotted = document.getAnimations().filter((a) => host.contains(a.effect.target));
+    return [...host.shadowRoot.getAnimations(), ...slotted].filter(
+      (a) => a.effect.target.hasAttribute('data-photo-place') && a.playState === 'running',
+    ).length;
+  });
+
+/** A part of a tile widget that leaves the tile or rises over its label. */
+const judgePair = (read, label) => [
+  ...read.parts
+    .filter(
+      ({ box }) =>
+        box.l < read.tile.l - 1 ||
+        box.r > read.tile.r + 1 ||
+        box.b > read.tile.b + 1 ||
+        box.t < read.label.b - 1,
+    )
+    .map(
+      ({ name, box }) =>
+        `${label}: ${name} leaves the tile ${JSON.stringify(box)} ${JSON.stringify(read.tile)}`,
+    ),
+  ...read.under.map((name) => `${label}: ${name} under the grip`),
+  ...(read.grip === 'deck-grip' ? [] : [`${label}: the grip point reaches ${read.grip}`]),
+];
+
 /* ---------------- the checks of one engine ---------------- */
 
 const checks = {
+  /**
+   * US5.2 AC-04, AC-06 and V08: `big-stat` and `photo-stack` on editorial tiles of a stage of twenty-eight. The number
+   * does not count before its tile is in the stage, counts once when the tile is panned into view (the grip takes the
+   * focus) and stays at its end after that; under reduced motion it stands at its end at once. The arrow keys of
+   * `photo-stack` change the photo and leave the tile; the arrow keys of the grip move the tile and leave the photo.
+   * Both widgets stay inside their tiles, with the long values too.
+   */
+  async pair(browser, engine) {
+    const out = { problems: [], readings: {} };
+    const server = await pairServer();
+    const folder = `${session}/captures/us5.2`;
+    await mkdir(folder, { recursive: true });
+    const webkit = browser.browserType().name() === 'webkit';
+    for (const reduced of [false, true]) {
+      for (const variant of ['gallery', 'long', 'overlong']) {
+        const ctx = await browser.newContext({
+          viewport: { width: 900, height: 560 },
+          reducedMotion: reduced ? 'reduce' : 'no-preference',
+        });
+        const page = await ctx.newPage();
+        await page.goto(`${server.origin}${base}/stage.html?variant=${variant}`);
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForTimeout(3100);
+        const label = `${variant}${reduced ? ' reduced' : ''}`;
+        const inView = () =>
+          page.evaluate(() => {
+            const r = document.querySelector('big-stat').getBoundingClientRect();
+            const s = document.querySelector('.deck-stage').getBoundingClientRect();
+            const h = Math.max(
+              0,
+              Math.min(r.bottom, s.bottom, innerHeight) - Math.max(r.top, s.top, 0),
+            );
+            const w = Math.max(
+              0,
+              Math.min(r.right, s.right, window.innerWidth) - Math.max(r.left, s.left, 0),
+            );
+            return (h * w) / (r.width * r.height);
+          });
+        const before = await readPair(page, 'big-stat');
+        const shownBefore = await inView();
+        if (shownBefore >= 0.5)
+          out.problems.push(`${label}: big-stat starts in view (${shownBefore})`);
+        if (!reduced && before.now !== '0')
+          out.problems.push(`${label}: counted before in view: ${before.now}`);
+        if (reduced && before.now === '0')
+          out.problems.push(`${label}: not at its end under reduced motion`);
+        // the focus of the grip pans the tile into view.
+        await page.locator('.deck-slot:has(big-stat) .deck-grip').focus();
+        const seen = [];
+        const widths = [];
+        for (let i = 0; i < 12; i += 1) {
+          await page.waitForTimeout(100);
+          const { now, width } = await readPair(page, 'big-stat');
+          seen.push(now);
+          if (width !== null) widths.push(width);
+        }
+        if (!reduced && !widths.length)
+          out.problems.push(`${label}: no width was read in the count`);
+        if (widths.length && Math.max(...widths) - Math.min(...widths) > 1)
+          out.problems.push(`${label}: the digits change their width: ${widths.join(',')}`);
+        await page.waitForTimeout(2000);
+        const after = await readPair(page, 'big-stat');
+        const final = variant === 'gallery' ? '6226' : '123456789012';
+        if (after.now !== final) out.problems.push(`${label}: ends at ${after.now}`);
+        if (!reduced && !seen.some((v) => v !== '0' && v !== final))
+          out.problems.push(`${label}: no count was seen: ${seen.join(',')}`);
+        out.problems.push(...judgePair(after, `${label} big-stat`));
+        out.readings[label] = {
+          shownBefore,
+          shownAfter: await inView(),
+          before: before.now,
+          seen,
+          widths,
+        };
+        await page.locator('.deck-slot:has(big-stat)').screenshot({
+          path: `${folder}/tile-big-stat-${label.replace(' ', '-')}-${engine}.png`,
+        });
+        // once: away from it and back, the number stays.
+        await page.locator('.deck-slot .deck-grip').first().focus();
+        await page.waitForTimeout(600);
+        await page.locator('.deck-slot:has(big-stat) .deck-grip').focus();
+        await page.waitForTimeout(300);
+        const again = await readPair(page, 'big-stat');
+        if (again.now !== final) out.problems.push(`${label}: counts again: ${again.now}`);
+
+        await page.locator('.deck-slot:has(photo-stack) .deck-grip').focus();
+        await page.waitForTimeout(900);
+        const rest = await readPair(page, 'photo-stack');
+        out.problems.push(...judgePair(rest, `${label} photo-stack`));
+        await page.locator('.deck-slot:has(photo-stack)').screenshot({
+          path: `${folder}/tile-photo-stack-${label.replace(' ', '-')}-${engine}.png`,
+        });
+        // Tab from the grip to the previous and next buttons; WebKit needs Alt.
+        const tab = webkit ? 'Alt+Tab' : 'Tab';
+        await page.keyboard.press(tab);
+        await page.keyboard.press('ArrowRight');
+        const motion = await moving(page);
+        await page.waitForTimeout(900);
+        const stepped = await readPair(page, 'photo-stack');
+        if (stepped.title !== 'Coast')
+          out.problems.push(`${label}: the arrow did not change the photo: ${stepped.title}`);
+        if (stepped.place !== rest.place)
+          out.problems.push(`${label}: the arrow in the widget moved the tile`);
+        if (reduced && motion) out.problems.push(`${label}: the photos move under reduced motion`);
+        if (!reduced && !motion) out.problems.push(`${label}: the photos do not move`);
+        await page.locator('.deck-slot:has(photo-stack)').screenshot({
+          path: `${folder}/tile-photo-stack-stepped-${label.replace(' ', '-')}-${engine}.png`,
+        });
+        await page.locator('.deck-slot:has(photo-stack) .deck-grip').focus();
+        await page.keyboard.press('ArrowRight');
+        await page.waitForTimeout(600);
+        const moved = await readPair(page, 'photo-stack');
+        if (moved.title !== 'Coast')
+          out.problems.push(`${label}: the key of the grip changed the photo`);
+        if (moved.place === stepped.place)
+          out.problems.push(`${label}: the key of the grip did not move the tile`);
+        await ctx.close();
+      }
+    }
+    return out;
+  },
   /**
    * US5.1 AC-04, AC-05, AC-07 and V08: `scroll-badge` on an editorial tile of 260 by 360, with its own ground, with
    * `--w-bg: transparent` on the grain of the tile, with long and with Russian words. The badge is whole inside the
@@ -2442,8 +2700,12 @@ try {
   console.log(`deck: ${problems.length} problems`);
   problems.slice(0, 80).forEach((p) => console.log(`  ${p}`));
   const partial =
-    { dock: 'stage-dock', liquid: 'stage-liquid', editorial: 'stage-editorial' }[wanted?.join()] ??
-    'stage-partial';
+    {
+      dock: 'stage-dock',
+      liquid: 'stage-liquid',
+      editorial: 'stage-editorial',
+      pair: 'stage-pair',
+    }[wanted?.join()] ?? 'stage-partial';
   console.log(await writeRecord(wanted ? partial : 'stage', record));
   process.exitCode = problems.length ? 1 : 0;
 } finally {
@@ -2452,4 +2714,5 @@ try {
   (await dockStage)?.close();
   (await liquidStage)?.close();
   (await editorialStage)?.close();
+  (await pairStage)?.close();
 }

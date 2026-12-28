@@ -39,9 +39,14 @@ const css = [
   rule('.hud::after'),
   rule('.ghost{'),
   rule('@keyframes glow'),
+  rule('.disp{'),
+  rule('.disp b{'),
+  rule('.ghost-btn{'),
+  rule('.photo{'),
 ].join('\n');
 const fonts = [
   [/Syne/g, 'ecmact-w-syne'],
+  [/Italiana/g, 'ecmact-w-italiana'],
   [/'Chakra Petch'/g, "'ecmact-w-chakra-petch'"],
   [/Chakra Petch/g, 'ecmact-w-chakra-petch'],
   [/'Fraunces'/g, "'ecmact-w-fraunces'"],
@@ -541,8 +546,90 @@ const badgeCard = (file, scrolled) => ({
   },
 });
 
+/**
+ * A part of the editorial block of the board, in the column that the board gives it at 1440 pixels (396 and 516), on
+ * its ground without the grain, with the 24 pixels of the widget around it. The caption with the name of the widget
+ * belongs to the board, not to the widget (D226).
+ */
+const editorialPart = (name, last, gap, column, fill) => {
+  const from = lines.findIndex((l) => l.includes(`>${name}</span>`));
+  // up to the line of `last`, the final part of the column.
+  const end = lines.findIndex((l, at) => at > from && l.includes(last));
+  const inside = lines.slice(from + 1, end + 1).join('\n');
+  return faced(
+    `<div style="box-sizing:border-box;width:${column + 48}px;padding:24px;background:#0C0B0A;color:#EDE6DA;line-height:normal"><div style="display:flex;flex-direction:column;gap:${gap}px">${fill(inside)}</div></div>`,
+  );
+};
+
+const statBoard = () =>
+  editorialPart('big-stat', 'statReplay', 22, 396, (inside) =>
+    inside
+      .replace('{{statValue}}', '6226')
+      .replace('clamp(40px,4.6vw,60px)', '60px')
+      .replace(' onClick="{{statReplay}}"', ''),
+  );
+
+/** The photo stack of the board's script (`photos`) with the picture at this place on top. */
+const stackBoard = (ph) => {
+  const fields = [
+    [
+      'linear-gradient(180deg,#9FB7C9 0%,#D9E2E6 38%,#3E5C4C 39%,#5F7A52 70%,#8A9A6A 100%)',
+      'Cottage',
+    ],
+    ['linear-gradient(180deg,#B9C7D1 0%,#E7DCC6 45%,#2E4A5C 46%,#1D3442 100%)', 'Coast'],
+    ['linear-gradient(180deg,#C9D3DA 0%,#8FA3B0 40%,#4B5A3E 41%,#6B5B3E 100%)', 'Cliffs'],
+  ];
+  const photos = [0, 1, 2]
+    .map((k) => {
+      const [ground] = fields[(ph + k) % 3];
+      return `<div class="photo" style="background:${ground};left:${[120, 30, 220][k]}px;top:${[40, 90, 110][k]}px;z-index:${3 - k};transform:rotate(${[-4, -11, 8][k]}deg)${k ? ' scale(.92)' : ''}"></div>`;
+    })
+    .join('');
+  return editorialPart('photo-stack', '{{photoCount}}', 18, 516, (inside) =>
+    inside
+      .replace(/<sc-for[\s\S]*?<\/sc-for>/, photos)
+      .replace('{{photoTitle}}', fields[ph][1])
+      .replace('{{photoCount}}', `${ph + 1} / 3`)
+      .replace(/ onClick="\{\{\w+\}\}"/g, ''),
+  );
+};
+
+/** `big-stat` once it has counted. */
+const statCard = {
+  tag: 'big-stat',
+  folder: 'us5.2',
+  file: 'board-vs-widget-big-stat.png',
+  size: { width: 444, height: 380 },
+  markup: statBoard,
+  mine: () =>
+    '<big-stat style="--w-radius:0;width:444px" value="6226" unit="km" before="Along" after="of coastline" note="the number counts up when the block scrolls in · sample number" cta="See the route"></big-stat>',
+  attributes: {},
+  act: async (tab) => {
+    await tab.waitForTimeout(1800);
+  },
+};
+
+/** `photo-stack` with its placeholders, at rest or after one step. */
+const stackCard = (file, stepped) => ({
+  tag: 'photo-stack',
+  folder: 'us5.2',
+  file,
+  size: { width: 564, height: 464 },
+  markup: () => stackBoard(stepped ? 1 : 0),
+  mine: () => '<photo-stack style="--w-radius:0;width:564px"></photo-stack>',
+  attributes: {},
+  act: async (tab) => {
+    if (stepped) await tab.locator('photo-stack button').nth(1).click();
+    await still(tab);
+    await tab.waitForTimeout(400);
+  },
+});
+
 const story = 'The story that the read meter follows. ';
 const cards = {
+  'big-stat': statCard,
+  'photo-stack': stackCard('board-vs-widget-photo-stack.png', false),
+  'photo-stack-stepped': stackCard('board-vs-widget-photo-stack-stepped.png', true),
   'scroll-badge': badgeCard('board-vs-widget-scroll-badge.png', false),
   'scroll-badge-turned': badgeCard('board-vs-widget-scroll-badge-turned.png', true),
   'toast-stack': {
@@ -1035,7 +1122,7 @@ const pages = chosen.map(([name, card]) => {
   const html = widget
     .replace(
       '</style>',
-      `${css}${card.size ? faced(sceneCss) : ''}.stage{margin:0;width:${card.size?.width ?? 920}px;height:${card.size?.height ?? 460}px}.w{margin:0;transform:none!important}#board{line-height:normal}.cap{margin:0}.pair{display:flex;gap:40px;align-items:flex-start;padding:20px;background:#F1F0EC;position:sticky;top:0}</style>`,
+      `${faced(css)}${card.size ? faced(sceneCss) : ''}.stage{margin:0;width:${card.size?.width ?? 920}px;height:${card.size?.height ?? 460}px}.w{margin:0;transform:none!important}#board{line-height:normal}.cap{margin:0}.pair{display:flex;gap:40px;align-items:flex-start;padding:20px;background:#F1F0EC;position:sticky;top:0}</style>`,
     )
     .replace(
       /<body>/,
