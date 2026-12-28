@@ -5,6 +5,7 @@ import {
   eachEngine,
   gz,
   require,
+  ringRatio,
   serveBuilt,
   session,
   buildEntry,
@@ -25,6 +26,8 @@ import { engineNames } from './lists.mjs';
  *
  * `--only dock` (US4.2) checks `ask-dock` on its tile, writes `measure/stage-dock.json` and `captures/us4.2/tile-*`.
  *
+ * `--only editorial` (US5.1) checks `scroll-badge` on its tile, writes `measure/stage-editorial.json` and
+ * `captures/us5.1/tile-*`.
  * `--only liquid` (US4.3) checks `toast-stack` and `reader-controls` on their tiles, writes
  * `measure/stage-liquid.json` and `captures/us4.3/tile-*`.
  *
@@ -218,6 +221,165 @@ document.getElementById('mount').append(Stage(slots, {
     return serveBuilt(made, [{ path: '/stage.html', html: deckPage() }]);
   })());
 
+/** The stage with `scroll-badge` on an editorial tile among plain boxes (US5.1), built once. */
+let editorialStage;
+const editorialServer = () =>
+  (editorialStage ??= (async () => {
+    const { setAttributes } = await import('./lists.mjs');
+    const variants = {
+      own: {},
+      clear: { style: '--w-bg:transparent' },
+      long: setAttributes['scroll-badge'],
+      russian: { text: 'ЛИСТАЙТЕ ДАЛЬШЕ' },
+    };
+    const source = `
+import '/src/styles/site.css';
+import '/src/styles/deck.css';
+import { Stage } from '/src/ui/stage.ts';
+import { defineScrollBadge } from '/src/widgets/scrollBadge.ts';
+import { editorialCss, useEditorial } from '/src/widgets/editorial.ts';
+import { widgetCss } from '/src/widgets/kit.ts';
+defineScrollBadge();
+if (new URLSearchParams(location.search).has('block')) {
+  // the shared rule with an English and a Russian line, as the block of US0.3 (F04, AC-02).
+  useEditorial();
+  const host = document.createElement('div');
+  document.getElementById('mount').replaceChildren(host);
+  host.style.cssText = 'display:block;width:1080px;margin:0 auto';
+  const root = host.attachShadow({ mode: 'open' });
+  root.innerHTML = '<style>' + widgetCss(editorialCss) + '.ed{padding:64px 56px 72px;text-align:center}.ed-display{margin:0 auto 56px;max-width:15ch;font-size:54px}</style><div class="ed">'
+    + '<p class="ed-display">We make <b>small</b> tools for people who <b>build</b> on the web</p>'
+    + '<p class="ed-display">Мы делаем <b>маленькие</b> инструменты для тех, кто <b>строит</b> в вебе</p>'
+    + '<button class="ed-button">See the route</button> <button class="ed-button">Смотреть маршрут</button>'
+    + '<p class="ed-note">A note · заметка</p></div>';
+}
+const variants = ${JSON.stringify(variants)};
+const element = document.createElement('scroll-badge');
+Object.entries(variants[new URLSearchParams(location.search).get('variant') ?? 'own']).forEach(([k, v]) => element.setAttribute(k, v));
+const holder = document.createElement('div');
+holder.style.cssText = 'display:flex;flex:1;flex-direction:column;justify-content:center;min-height:0';
+holder.append(element);
+const slots = Array.from({ length: 16 }, (_, index) =>
+  index === 8
+    ? { tag: 'scroll-badge', element: holder, background: '#18140f', tile: 'editorial' }
+    : { tag: 'x-box-' + index, element: document.createElement('x-box-' + index), background: '#18140f' },
+);
+if (!new URLSearchParams(location.search).has('block')) document.getElementById('mount').append(Stage(slots, {
+  crumb: 'ecmact / widgets', headline: ['Widgets.', 'Pick one up.'], lead: 'Pick one up.', columnLead: 'Scroll.',
+  chip: 'list', listHref: '#list', listName: 'Widgets', toolbar: 'Stage', hold: 'Hold still', tidy: 'Tidy up',
+  replay: 'Replay', zoomOut: 'Zoom out', zoomIn: 'Zoom in', grip: (tag) => 'Move ' + tag,
+  moved: (tag, direction) => tag + ' moved ' + direction, edge: (tag) => tag + ' is at the edge',
+}));
+`;
+    const made = await buildEntry(source, 'deck');
+    return serveBuilt(made, [{ path: '/stage.html', html: deckPage() }]);
+  })());
+
+/** W-2: each documented custom property changes what is drawn. */
+const editorialProperties = async (browser, server, problems) => {
+  const ctx = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    reducedMotion: 'reduce',
+  });
+  const page = await ctx.newPage();
+  await page.goto(`${server.origin}${base}/stage.html?variant=own`);
+  const read = () =>
+    page.evaluate(() => {
+      const root = document.querySelector('scroll-badge').shadowRoot;
+      const style = (selector) => getComputedStyle(root.querySelector(selector));
+      return {
+        '--w-bg': style('.ed').backgroundColor,
+        '--w-fg': style('.ed').color,
+        '--w-font': style('.turn text').fontFamily,
+        '--w-radius': style('.ed').borderTopLeftRadius,
+        '--w-focus': style('a').outlineColor,
+      };
+    });
+  await settle(page);
+  await page.locator('.deck-slot:has(scroll-badge) .deck-grip').focus();
+  await page.keyboard.press(browser.browserType().name() === 'webkit' ? 'Alt+Tab' : 'Tab');
+  const before = await read();
+  await page.evaluate(() => {
+    const host = document.querySelector('scroll-badge');
+    Object.entries({
+      '--w-bg': 'red',
+      '--w-fg': 'blue',
+      '--w-font': 'monospace',
+      '--w-radius': '3px',
+      '--w-focus': 'lime',
+    }).forEach(([name, value]) => host.style.setProperty(name, value));
+  });
+  const after = await read();
+  // each against its own value: the outline falls back to the ink, so a change alone would not show `--w-focus`.
+  const asked = {
+    '--w-bg': 'rgb(255, 0, 0)',
+    '--w-fg': 'rgb(0, 0, 255)',
+    '--w-font': 'monospace',
+    '--w-radius': '3px',
+    '--w-focus': 'rgb(0, 255, 0)',
+  };
+  const same = Object.keys(before).filter((name) => after[name] !== asked[name]);
+  if (same.length) problems.push(`properties without effect: ${same}`);
+  await ctx.close();
+  return { before, after };
+};
+
+/** AC-02: the shared rule with an English and a Russian line, and the faces that drew them. */
+const editorialBlock = async (browser, server, engine, problems) => {
+  const ctx = await browser.newContext({ viewport: { width: 1180, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto(`${server.origin}${base}/stage.html?block=1`);
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(800);
+  const loaded = await page.evaluate(() =>
+    [...document.fonts].filter((face) => face.status === 'loaded').map((face) => face.family),
+  );
+  const faces = ['italiana', 'forum', 'syne', 'unbounded'].filter((key) =>
+    loaded.some((family) => family.includes(key)),
+  );
+  if (faces.length !== 4) problems.push(`faces loaded: ${faces}`);
+  await mkdir(`${session}/captures/us5.1`, { recursive: true });
+  await page
+    .locator('#mount > div')
+    .screenshot({ path: `${session}/captures/us5.1/block-russian-${engine}.png` });
+  // the label of a filled button stays where the ground of the widget is transparent (US5.2 uses the button).
+  await page.evaluate(() =>
+    document.querySelector('#mount > div').style.setProperty('--w-bg', 'transparent'),
+  );
+  const button = page.locator('.ed-button').first();
+  await button.hover();
+  const label = await button.evaluate((node) => getComputedStyle(node).color);
+  if (/[,/]\s*0\)$/.test(label) || label === 'transparent')
+    problems.push(`filled button without a label on a transparent ground: ${label}`);
+  await ctx.close();
+  return faces;
+};
+
+/** What the badge does now: its running animations, its angle and where its parts stand on its tile. */
+const readBadge = (page) =>
+  page.evaluate(() => {
+    const host = document.querySelector('scroll-badge');
+    const root = host.shadowRoot;
+    const slot = host.closest('.deck-slot');
+    const box = (el) => {
+      const r = el.getBoundingClientRect();
+      return { l: r.left, t: r.top, r: r.right, b: r.bottom };
+    };
+    const grip = slot.querySelector('.deck-grip').getBoundingClientRect();
+    const at = document.elementFromPoint(grip.left + grip.width / 2, grip.top + grip.height / 2);
+    const link = root.querySelector('a');
+    return {
+      tile: box(slot.querySelector('.deck-tile')),
+      label: box(slot.querySelector('.deck-tile-tag')),
+      parts: [root.querySelector('.ed'), link].map((el) => box(el)),
+      running: root.getAnimations().filter((a) => a.playState === 'running').length,
+      turn: getComputedStyle(root.querySelector('.turn')).transform,
+      focused: root.activeElement === link,
+      name: link.getAttribute('aria-label'),
+      grip: at?.closest('.deck-grip') ? 'deck-grip' : String(at?.className || at?.localName),
+    };
+  });
+
 /** The tile of a widget of US4.3: what of it leaves the tile, what is cut, and what the grip point reaches. */
 const readTile = (page, tag) =>
   page.evaluate((tag) => {
@@ -342,6 +504,126 @@ const judgeDock = (read, label) => {
 /* ---------------- the checks of one engine ---------------- */
 
 const checks = {
+  /**
+   * US5.1 AC-04, AC-05, AC-07 and V08: `scroll-badge` on an editorial tile of 260 by 360, with its own ground, with
+   * `--w-bg: transparent` on the grain of the tile, with long and with Russian words. The badge is whole inside the
+   * tile and below its label, the grip corner is free, nothing runs at rest, it turns under the pointer and the
+   * keyboard focus only, never under reduced motion, and a press on it never picks the tile up. The ring of the arrow
+   * keeps 3:1 on the grain.
+   */
+  async editorial(browser, engine) {
+    const out = { problems: [], readings: {} };
+    const server = await editorialServer();
+    const folder = `${session}/captures/us5.1`;
+    await mkdir(folder, { recursive: true });
+    for (const reduced of [false, true]) {
+      for (const variant of ['own', 'clear', 'long', 'russian']) {
+        const ctx = await browser.newContext({
+          viewport: { width: 1440, height: 900 },
+          deviceScaleFactor: 2,
+          reducedMotion: reduced ? 'reduce' : 'no-preference',
+        });
+        const page = await ctx.newPage();
+        page.on('pageerror', (error) => out.problems.push(String(error)));
+        await page.goto(`${server.origin}${base}/stage.html?variant=${variant}`);
+        await page.evaluate(() => document.fonts.ready);
+        await settle(page);
+        await page.addStyleTag({
+          content: '.deck-hero,.deck-chip,.deck-tools,.deck-map{visibility:hidden}',
+        });
+        const slot = page.locator('.deck-slot:has(scroll-badge)');
+        await slot.locator('.deck-grip').focus();
+        await page.waitForTimeout(700);
+        await page.evaluate(() => document.activeElement.blur());
+        await page.waitForTimeout(400);
+        const label = `${variant}${reduced ? ' reduced' : ''}`;
+        const upright = await page.addStyleTag({
+          content: '.deck-rise,.deck-bob{transform:none!important;animation:none!important}',
+        });
+        const rest = await readBadge(page);
+        for (const part of rest.parts)
+          if (
+            part.l < rest.tile.l - 1 ||
+            part.r > rest.tile.r + 1 ||
+            part.b > rest.tile.b + 1 ||
+            part.t < rest.label.b - 1
+          )
+            out.problems.push(`${label}: leaves the tile ${JSON.stringify(part)}`);
+        if (!/deck-grip/.test(rest.grip))
+          out.problems.push(`${label}: grip covered by ${rest.grip}`);
+        if (rest.running) out.problems.push(`${label}: ${rest.running} running at rest`);
+        // measured under reduced motion only, where the tile stands still while its pixels are read.
+        const ring =
+          reduced && (variant === 'clear' || variant === 'own') ? await ringRatio(page) : undefined;
+        if (ring && !(ring.worst >= 3)) out.problems.push(`${label}: ring ${JSON.stringify(ring)}`);
+        // the tile hangs at a tilt: its parts are measured upright, the capture is taken as it hangs.
+        await upright.evaluate((style) => (style.disabled = true));
+        // taking the rule away starts the entrance again.
+        await settle(page);
+        const clip = await slot.locator('.deck-tile').boundingBox();
+        if (!reduced)
+          await page.screenshot({
+            path: `${folder}/tile-${variant}-${engine}.png`,
+            clip: {
+              x: Math.max(0, clip.x - 40),
+              y: Math.max(0, clip.y - 60),
+              width: clip.width + 80,
+              height: clip.height + 100,
+            },
+          });
+        // a bobbing tile is never still enough for a hover: it is upright again for the rest.
+        await upright.evaluate((style) => (style.disabled = false));
+        const link = page.locator('scroll-badge a');
+        await link.hover();
+        await page.waitForTimeout(400);
+        const over = await readBadge(page);
+        await page.mouse.move(2, 2);
+        await page.waitForTimeout(200);
+        const left = await readBadge(page);
+        await slot.locator('.deck-grip').focus();
+        // WebKit puts links in the Tab order only with Alt, as Safari does.
+        await page.keyboard.press(engine === 'webkit' ? 'Alt+Tab' : 'Tab');
+        await page.waitForTimeout(400);
+        const keyed = await readBadge(page);
+        await page.evaluate(() => document.activeElement.blur());
+        const expected = reduced ? 0 : 1;
+        if (!keyed.focused) out.problems.push(`${label}: Tab from the grip missed the link`);
+        if (over.running !== expected) out.problems.push(`${label}: ${over.running} under pointer`);
+        if (keyed.running !== expected) out.problems.push(`${label}: ${keyed.running} with focus`);
+        if (left.running) out.problems.push(`${label}: still running once the pointer left`);
+        if (reduced && rest.turn !== 'none') out.problems.push(`${label}: turned ${rest.turn}`);
+        // a press on the link, dragged away and released there, never picks the tile up or moves it.
+        const place = () =>
+          slot.evaluate((el) => ({
+            held: el.hasAttribute('data-held'),
+            at: `${el.style.getPropertyValue('--x')} ${el.style.getPropertyValue('--y')}`,
+          }));
+        const bounds = await link.boundingBox();
+        const before = await place();
+        await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+        await page.mouse.down();
+        await page.mouse.move(bounds.x + bounds.width / 2 + 60, bounds.y - 40, { steps: 6 });
+        const dragged = await place();
+        await page.mouse.up();
+        await page.waitForTimeout(200);
+        const after = await place();
+        if (dragged.held || after.at !== before.at)
+          out.problems.push(`${label}: the link picked the tile up or moved it`);
+        out.readings[label] = {
+          name: rest.name,
+          turn: rest.turn,
+          ring,
+          over: over.running,
+          keyed: keyed.running,
+        };
+        await ctx.close();
+      }
+    }
+    out.properties = await editorialProperties(browser, server, out.problems);
+    out.faces = await editorialBlock(browser, server, engine, out.problems);
+    return out;
+  },
+
   /**
    * US4.3 AC-08 and V08: `toast-stack` and `reader-controls` on a tile of 260 by 360, flush with its edges (the
    * default glass) and with an inset and `clear` (as the gallery will draw them), and with long values. Every part
@@ -2159,7 +2441,9 @@ try {
   };
   console.log(`deck: ${problems.length} problems`);
   problems.slice(0, 80).forEach((p) => console.log(`  ${p}`));
-  const partial = { dock: 'stage-dock', liquid: 'stage-liquid' }[wanted?.join()] ?? 'stage-partial';
+  const partial =
+    { dock: 'stage-dock', liquid: 'stage-liquid', editorial: 'stage-editorial' }[wanted?.join()] ??
+    'stage-partial';
   console.log(await writeRecord(wanted ? partial : 'stage', record));
   process.exitCode = problems.length ? 1 : 0;
 } finally {
@@ -2167,4 +2451,5 @@ try {
   (await mediaStage)?.close();
   (await dockStage)?.close();
   (await liquidStage)?.close();
+  (await editorialStage)?.close();
 }

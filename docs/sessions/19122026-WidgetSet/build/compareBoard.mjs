@@ -41,6 +41,7 @@ const css = [
   rule('@keyframes glow'),
 ].join('\n');
 const fonts = [
+  [/Syne/g, 'ecmact-w-syne'],
   [/'Chakra Petch'/g, "'ecmact-w-chakra-petch'"],
   [/Chakra Petch/g, 'ecmact-w-chakra-petch'],
   [/'Fraunces'/g, "'ecmact-w-fraunces'"],
@@ -511,8 +512,39 @@ const rest = async (tab) => {
   await still(tab);
 };
 
+/** The size of the badge and the 24 pixels of the widget's ground around it. */
+const badge = { width: 172, height: 172 };
+
+/** The badge of the board's editorial block, at an angle, on the ground of the board without its grain. */
+const badgeBoard = (angle) => {
+  const ring = lines.find((l) =>
+    l.startsWith('<div style="position:relative;width:124px;height:124px"><svg'),
+  );
+  return faced(
+    `<div style="box-sizing:border-box;width:172px;height:172px;padding:24px;background:#0C0B0A;color:#EDE6DA">${ring.replace('animation:spin 22s linear infinite', `transform:rotate(${angle}deg)`)}</div>`,
+  );
+};
+
+/** The badge at rest, or after a scroll of 500 pixels, which turns it by 100 degrees. */
+const badgeCard = (file, scrolled) => ({
+  tag: 'scroll-badge',
+  folder: 'us5.1',
+  file,
+  size: badge,
+  story: scrolled,
+  markup: () => badgeBoard(scrolled ? 100 : 0),
+  mine: () => '<scroll-badge style="--w-radius:0"></scroll-badge>',
+  attributes: {},
+  act: async (tab) => {
+    if (scrolled) await tab.evaluate(() => window.scrollTo(0, 500));
+    await tab.waitForTimeout(600);
+  },
+});
+
 const story = 'The story that the read meter follows. ';
 const cards = {
+  'scroll-badge': badgeCard('board-vs-widget-scroll-badge.png', false),
+  'scroll-badge-turned': badgeCard('board-vs-widget-scroll-badge-turned.png', true),
   'toast-stack': {
     folder: 'us4.3',
     file: 'board-vs-widget-toast-stack.png',

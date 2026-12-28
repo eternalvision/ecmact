@@ -215,6 +215,11 @@ export const setAttributes = {
     'left-text': 'Pneumonoultramicroscopicsilicovolcanoconiosis {n} min left',
     'read-text': '{n}% read of a very long sentence that keeps going past the end of any line',
   },
+  // two hundred characters on the ring and a long name (US5.1).
+  'scroll-badge': {
+    text: 'Pneumonoultramicroscopicsilicovolcanoconiosis '.repeat(5).slice(0, 200),
+    label: 'Pneumonoultramicroscopicsilicovolcanoconiosis',
+  },
   // the longest round and the most rounds that can be asked for.
   'pomodoro-timer': { minutes: '999', rounds: '99' },
   // seven ingredients with long names and the largest amounts, for the most servings.
