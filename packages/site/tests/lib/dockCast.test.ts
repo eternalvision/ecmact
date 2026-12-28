@@ -1,8 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { luminance } from '@site/lib/docsCast';
-import { dockCap, dockContrast, dockFragment, dockStill, startDockCast } from '@site/lib/dockCast';
+import { dockCap, dockContrast, startDockCast } from '@site/lib/dockCast';
+import { dockStill } from '@site/lib/dockShader';
 import { openContext } from '@site/lib/gl';
-import { castNoise, motionKey, writePaused } from '@site/lib/motion';
+import { motionKey, writePaused } from '@site/lib/motion';
 
 vi.mock('@site/lib/gl', () => ({ openContext: vi.fn() }));
 
@@ -61,21 +62,12 @@ const tokens: Record<string, string> = {
   '--cast-text': '#f4ebde',
 };
 
-describe('the colour cap and the shader of the dock', () => {
+describe('the colour cap of the dock', () => {
   it('holds the liquid low enough that the text keeps the contrast', () => {
     const text: [number, number, number] = [0.85, 0.79, 0.71];
     const cap = dockCap(text);
     expect((luminance(text) + 0.05) / (cap + 0.05)).toBeCloseTo(dockContrast);
     expect(dockContrast).toBeGreaterThan(4.5);
-  });
-
-  it('has the shared noise, a grain under the cap, a pointer and no colour of its own', () => {
-    expect(dockFragment).toContain(castNoise);
-    expect(dockFragment).toContain('fract(sin(');
-    expect(dockFragment).toContain('lin *= min(1.0, uCap / max(lum, 0.00001))');
-    expect(dockFragment).toContain('uniform vec2 uPointer');
-    expect(dockFragment).toContain('#error');
-    expect(dockFragment).not.toMatch(/#[0-9a-f]{6}/i);
   });
 });
 
