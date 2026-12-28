@@ -1299,6 +1299,15 @@ Taken by the session; the owner may reverse each.
 - **The widget's own ground** has the board's radius of 40 px and 24 px of padding; the grain stays with the page (E14). US6.2 chooses whether the gallery tile keeps that ground or sets `--w-bg: transparent`.
 - **It holds on a tile of 260 by 360**, so the two-cell tile of Q19 (b) is not proposed.
 
+## D258 (2026-12-28) US1.4: stores, resources and requests are told from a module of their own (#368)
+
+- **The plan named** the four call sites only. What needs state between two calls (which stores were told, which request is in flight) is in `src/devtools/data.ts`, as `records.ts` does for elements (D246). `handOut` of `signals.ts` adds the signals of a store and a resource to what `sources` and `readers` name (AC-73); US1.5 takes it for the router.
+- **`storeChange` is told before the readers,** so a reader that throws hides nothing (AC-75) and a change a reader makes is told after the one it answers. While the member runs, the state signal still holds the previous state.
+- **`store` is told when `createStore` returns,** after what `persist` reads back at once (AC-67).
+- **`request.method` is in capitals, as sent;** `url` is as sent, with its query and a user in it, and masking it is the tool's job (DO8, P12).
+- **The resource of a data route is told too:** it is a resource (7.2), and `sources` can name the signal behind its data. The application holds only the facade of the route, not the object in the record.
+- Call-site tests take a development copy from `tests/devtools/reportsCopy.ts`, the way of D246.
+
 ## D260 (2026-12-28) The panel: open, tabs and state (#372)
 
 - **The panel is `panel.js`, which shares the copy of ECMact of `ui.js`.** The build of the interface keeps what both use in `ui.js`, so there is no third file and no second copy. It is its own element, `<ecmact-devtools-panel>`, so its styles load with it.

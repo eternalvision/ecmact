@@ -1,10 +1,11 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { libraryDefaults, mergeConfig } from '@em/http/config';
 import { dispatch } from '@em/http/dispatch';
 import { CanceledError, HttpError } from '@em/http/error';
 import type { HttpRequestConfig } from '@em/http/types';
 import { pageDocument, pageLocation } from '@em/utils/env';
 import { fake, json, reply } from '@tests/http/helpers';
+import { development, loadCopy, tool } from '@tests/devtools/reportsCopy';
 
 vi.mock('@em/utils/env', { spy: true });
 
@@ -305,5 +306,153 @@ describe('dispatch errors', () => {
     const { fetch } = fake();
     await send({ url: '/a', timeout: 100, fetch });
     await vi.advanceTimersByTimeAsync(200);
+  });
+});
+
+describe.runIf(development)('the request records', () => {
+  let copy: Awaited<ReturnType<typeof loadCopy>>;
+  beforeAll(async () => {
+    if (development) copy = await loadCopy();
+  });
+  beforeEach(() => {
+    tool.reset();
+    copy.warnings.resetWarnings();
+  });
+  afterEach(() => vi.restoreAllMocks());
+
+  /** The second argument of each `request` record. */
+  const requests = () =>
+    tool.records
+      .filter((entry) => entry[0] === 'request')
+      .map((entry) => entry[1] as Record<string, unknown>);
+
+  const api = (fetch: typeof globalThis.fetch, config = {}) =>
+    copy.library.createHttp({ fetch, ...config });
+
+  /** A fetch that answers only when its signal aborts, at once for one that already is. */
+  const hanging = ((_url: string, init: RequestInit) =>
+    new Promise((_resolve, reject) => {
+      const abort = () => reject(new DOMException('a', 'AbortError'));
+      if (init.signal!.aborted) abort();
+      init.signal!.addEventListener('abort', abort);
+    })) as typeof globalThis.fetch;
+
+  const answer = (status: number) =>
+    (() => Promise.resolve(new Response('{}', { status }))) as typeof globalThis.fetch;
+
+  // AC-06, K08
+  it('tells nothing but the seven fields, of a request with a header and a body', async () => {
+    await api(answer(200)).post(
+      '/u',
+      { password: 'body-secret' },
+      { headers: { Authorization: 'Bearer header-secret' }, baseURL: 'https://a.test' },
+    );
+    const [start, end] = requests();
+    expect(Object.keys(start!)).toEqual(['id', 'phase', 'method', 'url']);
+    expect(Object.keys(end!)).toEqual([
+      'id',
+      'phase',
+      'method',
+      'url',
+      'status',
+      'code',
+      'duration',
+    ]);
+    expect(JSON.stringify(requests())).not.toMatch(/secret|authorization/i);
+  });
+
+  // AC-01
+  it('tells of a request that succeeds', async () => {
+    await api(answer(200)).get('/u', { params: { p: 1 } });
+    const [start, end] = requests();
+    expect(start).toStrictEqual({
+      id: start!.id,
+      phase: 'start',
+      method: 'GET',
+      url: '/u?p=1',
+    });
+    expect(end).toStrictEqual({
+      id: start!.id,
+      phase: 'end',
+      method: 'GET',
+      url: '/u?p=1',
+      status: 200,
+      code: undefined,
+      duration: expect.any(Number),
+    });
+    expect(requests()).toHaveLength(2);
+  });
+
+  // AC-01: the code is the code of the error the request rejects with
+  it.each([
+    ['a failed status', 404, answer(404), {}, 'ERR_BAD_REQUEST'],
+    ['a server error', 500, answer(500), {}, 'ERR_BAD_RESPONSE'],
+    ['a timeout', undefined, hanging, { timeout: 1 }, 'ECONNABORTED'],
+    [
+      'a clarified timeout',
+      undefined,
+      hanging,
+      { timeout: 1, clarifyTimeoutError: true },
+      'ETIMEDOUT',
+    ],
+    ['a cancellation', undefined, hanging, { signal: AbortSignal.abort() }, 'ERR_CANCELED'],
+    [
+      'a network failure',
+      undefined,
+      (() => Promise.reject(new TypeError('offline'))) as typeof globalThis.fetch,
+      {},
+      'ERR_NETWORK',
+    ],
+  ])('tells of %s', async (_name, status, fetch, config, code) => {
+    const error = await api(fetch, config)
+      .get('/u', { headers: { Authorization: 'Bearer header-secret' } })
+      .then(
+        () => undefined,
+        (reason: unknown) => reason as { code: string },
+      );
+    expect(error!.code).toBe(code);
+    expect(requests()[1]).toStrictEqual({
+      id: requests()[0]!.id,
+      phase: 'end',
+      method: 'GET',
+      url: '/u',
+      status,
+      code,
+      duration: expect.any(Number),
+    });
+    expect(requests()).toHaveLength(2);
+  });
+
+  it('tells of a request that is cancelled in flight', async () => {
+    const controller = new AbortController();
+    const pending = api(hanging).get('/u', { signal: controller.signal });
+    await vi.waitFor(() => expect(requests()).toHaveLength(1));
+    controller.abort();
+    await expect(pending).rejects.toThrow('canceled');
+    expect(requests()[1]).toMatchObject({ phase: 'end', code: 'ERR_CANCELED' });
+  });
+
+  it('tells each attempt of a retry as its own pair', async () => {
+    await expect(api(answer(500), { retry: { retries: 1, delay: 0 } }).get('/u')).rejects.toThrow();
+    const ids = requests().map((request) => request.id);
+    expect(requests().map((request) => request.phase)).toEqual(['start', 'end', 'start', 'end']);
+    expect(ids[0]).toBe(ids[1]);
+    expect(ids[2]).toBe(ids[3]);
+    expect(ids[2]).not.toBe(ids[0]);
+  });
+
+  it('tells nothing of a request that is not sent', async () => {
+    await expect(api(answer(200)).get('')).rejects.toThrow('url is required');
+    expect(requests()).toEqual([]);
+  });
+
+  // AC-03
+  it('keeps the request working when the member throws, and warns once', async () => {
+    const log = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    tool.on.request = () => {
+      throw new Error('broken tool');
+    };
+    await expect(api(answer(200)).get('/u').data).resolves.toEqual({});
+    expect(log).toHaveBeenCalledTimes(1);
   });
 });
