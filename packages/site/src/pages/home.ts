@@ -8,6 +8,10 @@ import { copyButton } from '@site/ui/copyButton';
 import { svg } from '@site/ui/logo';
 import { draw, fanElement, fanSize, fanWidgets, loadWhenNear } from '@site/ui/showcase';
 import { StarterLink } from '@site/ui/starterDialog';
+import { Toc } from '@site/ui/toc';
+
+/** The ids of the headings of the home page, which its card of the sections links to. */
+const homeSections = { hero: 'home-top', fan: 'home-widgets', closing: 'home-start' };
 
 const { a, button, canvas, code, div, h1, h2, img, main, p, section, span } = tags;
 
@@ -150,7 +154,7 @@ const cast = (router: Router, paused: Signal<boolean>, run: () => () => void) =>
     ),
     div(
       { class: 'cast-copy' },
-      h1(m().heroTitle),
+      h1({ id: homeSections.hero, tabindex: -1 }, m().heroTitle),
       p({ class: 'lead' }, m().lead),
       div(
         { class: 'acts' },
@@ -191,7 +195,7 @@ const reveal = () => {
 const widgetFan = () => {
   const fan = section(
     { class: 'fan' },
-    h2(m().fanTitle),
+    h2({ id: homeSections.fan, tabindex: -1 }, m().fanTitle),
     p(m().fanLine),
     div(
       { class: 'cards', role: 'group', 'aria-label': m().fanLabel },
@@ -243,7 +247,7 @@ const badgeRow = () =>
 const closing = (router: Router) =>
   section(
     { class: 'closing' },
-    h2(m().closingTitle),
+    h2({ id: homeSections.closing, tabindex: -1 }, m().closingTitle),
     installLine(),
     div(
       { class: 'acts' },
@@ -251,6 +255,32 @@ const closing = (router: Router) =>
       StarterLink(router, m().tryStarter, 'pill solid'),
     ),
     badgeRow(),
+  );
+
+/**
+ * The card of the sections of the home page, on the right from 1100 px and not shown below it, folded until the
+ * visitor unfolds it, so that it covers nothing of the page.
+ *
+ * @returns The navigation element.
+ */
+const homeContents = () =>
+  Toc(
+    [
+      { id: homeSections.hero, text: m().heroTitle, level: 2 },
+      { id: homeSections.fan, text: m().fanTitle, level: 2 },
+      { id: homeSections.closing, text: m().closingTitle, level: 2 },
+    ],
+    {
+      name: 'home',
+      openOn: 'not all',
+      className: 'home-contents',
+      /**
+       * Finds the last thing of the page.
+       *
+       * @returns The element.
+       */
+      endOf: () => document.querySelector('.closing')?.lastElementChild,
+    },
   );
 
 /**
@@ -289,6 +319,7 @@ export const home = (router: Router) => {
     reveal(),
     widgetFan(),
     closing(router),
+    homeContents(),
   );
   followInternalLinks(page, router);
   return page;

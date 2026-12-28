@@ -1,6 +1,26 @@
 import { afterEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { Toc, sectionsWide, tocId } from '@site/ui/toc';
 
+/**
+ * A media query list with a fixed answer.
+ *
+ * @param matches - The answer.
+ * @returns The list.
+ */
+const media = (matches: boolean) => ({
+  matches,
+  addEventListener: () => undefined,
+  removeEventListener: () => undefined,
+});
+
+/**
+ * Reads what the button of the card says.
+ *
+ * @param toc - The table of contents.
+ * @returns `true` or `false`, as text.
+ */
+const expanded = (toc: Element) => toc.querySelector('.fold-head')!.getAttribute('aria-expanded');
+
 const headings = [
   { id: 'a', text: 'A', level: 2 as const },
   { id: 'b', text: 'B', level: 3 as const },
@@ -101,6 +121,8 @@ const marked = (toc: HTMLElement) =>
 
 afterEach(() => {
   vi.useRealTimers();
+  vi.restoreAllMocks();
+  sessionStorage.clear();
   vi.unstubAllGlobals();
   document.body.replaceChildren();
 });
@@ -118,26 +140,68 @@ describe('Toc', () => {
     expect(items.map((item) => item.className)).toEqual(['', 'toc-sub', '']);
   });
 
-  it('has a title that a skip link can focus, in the summary of the disclosure', () => {
-    const title = Toc(headings).querySelector('details > summary > .toc-title')!;
-    expect(title.id).toBe(tocId);
-    expect(title.getAttribute('tabindex')).toBe('-1');
-    expect(title.textContent).toBe('On this page');
+  it('is a navigation that a skip link can focus, with a button that says what it unfolds', () => {
+    const toc = Toc(headings);
+    expect(toc.id).toBe(tocId);
+    expect(toc.getAttribute('tabindex')).toBe('-1');
+    expect(toc.querySelector('.fold-title')?.textContent).toBe('On this page');
+    const head = toc.querySelector('.fold-head')!;
+    expect(head.getAttribute('aria-controls')).toBe(toc.querySelector('.fold-body')!.id);
   });
 
-  it('is open from 1100 px and closed below it', () => {
-    vi.stubGlobal('matchMedia', (query: string) => ({
-      matches: query === sectionsWide,
-      addEventListener: () => undefined,
-      removeEventListener: () => undefined,
-    }));
-    expect(Toc(headings).querySelector('details')?.open).toBe(true);
-    vi.stubGlobal('matchMedia', () => ({
-      matches: false,
-      addEventListener: () => undefined,
-      removeEventListener: () => undefined,
-    }));
-    expect(Toc(headings).querySelector('details')?.open).toBe(false);
+  it('is open from 1100 px and folded below it', () => {
+    vi.stubGlobal('matchMedia', (query: string) => media(query === sectionsWide));
+    expect(expanded(Toc(headings))).toBe('true');
+    vi.stubGlobal('matchMedia', () => media(false));
+    expect(expanded(Toc(headings))).toBe('false');
+  });
+
+  it('writes the headings without the marks of the inline markup', () => {
+    const toc = Toc([{ id: 'x', text: 'The **`computed`** value', level: 2 }]);
+    expect(toc.querySelector('a')?.textContent).toBe('The computed value');
+  });
+});
+
+describe('Toc says how far the page is read', () => {
+  /**
+   * Gives the page a height and a scroll position.
+   *
+   * @param height - The height of the document.
+   * @param scrolled - How far the window has scrolled.
+   */
+  const scroll = (height: number, scrolled: number) => {
+    vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(height);
+    vi.stubGlobal('innerHeight', 500);
+    vi.stubGlobal('scrollY', scrolled);
+    window.dispatchEvent(new Event('scroll'));
+  };
+
+  it('follows the scroll, holds the share between 0 and 100, and counts a short page as read', async () => {
+    vi.useFakeTimers();
+    const toc = Toc(headings);
+    document.body.append(toc);
+    await vi.advanceTimersByTimeAsync(0);
+    const read = toc.querySelector<HTMLProgressElement>('progress')!;
+    expect(read.getAttribute('aria-label')).toBe('How much of the page is read');
+    scroll(1500, 500);
+    expect(read.value).toBe(50);
+    scroll(1500, 9000);
+    expect(read.value).toBe(100);
+    scroll(1500, -20);
+    expect(read.value).toBe(0);
+    scroll(400, 0);
+    expect(read.value).toBe(100);
+  });
+
+  it('stops measuring once the list has left the page', async () => {
+    vi.useFakeTimers();
+    const toc = Toc(headings);
+    document.body.append(toc);
+    await vi.advanceTimersByTimeAsync(0);
+    toc.remove();
+    const removed = vi.spyOn(window, 'removeEventListener');
+    scroll(1500, 500);
+    expect(removed.mock.calls.map((call) => call[0])).toContain('resize');
   });
 });
 
@@ -260,18 +324,25 @@ describe('Toc marks the section being read', () => {
   });
 });
 
-describe('the sections title', () => {
-  it('opens the list when a skip link moves the focus to it', () => {
-    vi.stubGlobal('matchMedia', () => ({
-      matches: false,
-      addEventListener: () => undefined,
-      removeEventListener: () => undefined,
-    }));
+describe('the skip link to the sections', () => {
+  it('unfolds the card when the focus lands on the navigation, not on something inside it', () => {
+    vi.stubGlobal('matchMedia', () => media(false));
     const toc = Toc(headings);
     document.body.append(toc);
-    const box = toc.querySelector('details')!;
-    expect(box.open).toBe(false);
-    toc.querySelector<HTMLElement>(`#${tocId}`)!.focus();
-    expect(box.open).toBe(true);
+    toc.querySelector<HTMLElement>('.fold-head')!.focus();
+    expect(expanded(toc)).toBe('false');
+    toc.querySelector<HTMLElement>('.fold-head')!.blur();
+    toc.focus();
+    expect(expanded(toc)).toBe('true');
+  });
+
+  it('names the heading being read beside the title', async () => {
+    vi.useFakeTimers();
+    const observer = stubObserver();
+    const toc = await mountToc({ a: 300, b: 900, c: 1500 }, observer);
+    expect(toc.querySelector('.fold-note')?.textContent).toBe('A');
+    observer.place({ a: -900, b: -800, c: 100 });
+    observer.headings.callback([]);
+    expect(toc.querySelector('.fold-note')?.textContent).toBe('C');
   });
 });

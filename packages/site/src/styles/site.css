@@ -679,6 +679,29 @@ em-liquid-back {
   text-decoration: none;
 }
 
+/* The card of the sections of the home page: folded at the top right corner until the visitor unfolds it, and only where there is room beside the content. */
+.toc.home-contents {
+  display: none;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  width: 15rem;
+  max-height: calc(100vh - var(--dock) - 20px);
+  margin: 0;
+  padding: 0;
+}
+
+.home-contents .fold-note {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .toc.home-contents {
+    display: block;
+  }
+}
+
 /* The home page (H01 to H13): the cast panel the word reveal, the fan and the closing call. The markup is the final state: every word lit, the fan open, the closing call in place. The motion of US3.2 (the scroll script sets `data-motion` and its states) only takes words away and closes the fan, so a page without it is whole. */
 /* The panel has no background of its own: its back (`.cast-back`) holds the dark, the shader and the CSS lights, and the last `--fade` of the panel ends in the colour of the page, so that the glow ends in the next section without an edge, in both themes. With the shader (`has-gl`) the shader dissolves its own picture into the page colour across that strip (D127); the CSS lights have no such pass, so a veil that goes from clear to the colour of the page covers the strip for them. A veil, not a mask: a mask over the canvas made the engines draw it in a second pass and cost a long task now and then (record of US3.3). Nothing but the back stands in that strip: the padding keeps the code card and the pause control above it (A01). */
 .cast {
@@ -1605,17 +1628,38 @@ em-motion-control {
 
 .toc {
   font-size: 0.8125rem;
-  overflow-y: auto;
 }
 
-.toc-title {
+/* How far the page is read: a bronze thread under the button, which stays while the card is folded. */
+.toc-read {
   display: block;
-  font-weight: 650;
+  width: calc(100% - 28px);
+  height: 3px;
+  margin: 0 14px 10px;
+  border: 0;
+  border-radius: 2px;
+  appearance: none;
+  background: var(--line);
+}
+
+.toc-read::-webkit-progress-bar {
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.toc-read::-webkit-progress-value {
+  border-radius: 2px;
+  background: var(--bronze);
+}
+
+.toc-read::-moz-progress-bar {
+  border-radius: 2px;
+  background: var(--bronze);
 }
 
 .sidebar ul,
 .toc ul {
-  margin: 6px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
   line-height: 1.5;
@@ -1664,19 +1708,6 @@ em-motion-control {
 
 .toc .toc-sub a {
   padding-left: 24px;
-}
-
-.toc-title:focus-visible {
-  outline-offset: 2px;
-}
-
-.toc-box > summary {
-  list-style: none;
-  cursor: default;
-}
-
-.toc-box > summary::-webkit-details-marker {
-  display: none;
 }
 
 .docs > article {
@@ -1914,15 +1945,6 @@ tr:last-child td {
   }
   .docs > .sidebar {
     grid-row: 1 / span 2;
-  }
-  .toc-box > summary {
-    padding: 10px 14px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    cursor: pointer;
-  }
-  .toc-box[open] > summary {
-    margin-bottom: 8px;
   }
 }
 

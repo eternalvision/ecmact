@@ -27,13 +27,14 @@ describe('home', () => {
     return { page, router };
   };
 
-  it('has the four blocks of H07 in order and no other, with one h1 and its sections headed in order (H10)', () => {
+  it('has the four blocks of H07 in order and the card of the sections after them, with one h1 and its sections headed in order (H10)', () => {
     const { page } = build();
     expect([...page.children].map((block) => block.className)).toEqual([
       'cast',
       'reveal',
       'fan',
       'closing',
+      'toc home-contents',
     ]);
     expect(
       [...page.querySelectorAll('h1, h2, h3, h4')].map((heading) => heading.localName),
@@ -41,6 +42,15 @@ describe('home', () => {
     expect(page.querySelectorAll('h1')).toHaveLength(1);
     expect(page.querySelector('.fan h2')?.textContent).toBe(messages.en.home.fanTitle);
     expect(page.querySelector('.closing h2')?.textContent).toBe('Start a project');
+  });
+
+  it('lists its three headings in a folded card that links to each, from the right from 1100 px', () => {
+    const { page } = build();
+    const toc = page.querySelector('.home-contents')!;
+    expect(toc.querySelector('.fold-head')?.getAttribute('aria-expanded')).toBe('false');
+    const hrefs = [...toc.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+    expect(hrefs).toEqual(['#home-top', '#home-widgets', '#home-start']);
+    hrefs.forEach((href) => expect(page.querySelector(href!)).not.toBeNull());
   });
 
   it('has the cast panel with the prototype copy, the main action and the install line (H01, H02)', () => {

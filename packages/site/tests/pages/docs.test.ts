@@ -50,7 +50,7 @@ describe('docsPage', () => {
       page.querySelector(link.getAttribute('href') as string),
     );
     expect(article).toBe(page.querySelector('article h1'));
-    expect(sections).toBe(page.querySelector('.toc-title'));
+    expect(sections).toBe(page.querySelector('.toc'));
     expect(page.firstElementChild?.className).toBe('skip-links');
   });
 
@@ -139,7 +139,7 @@ describe('docsPage in Russian', () => {
       'Управление состоянием →',
     ]);
     expect(page.querySelector('.edit a')?.textContent).toBe('Править эту страницу на GitHub');
-    expect(page.querySelector('.toc .toc-title')?.textContent).toBe('На этой странице');
+    expect(page.querySelector('.toc .fold-title')?.textContent).toBe('На этой странице');
     expect([...page.querySelectorAll('.skip-link')].map((link) => link.textContent)).toEqual([
       'Перейти к статье',
       'Перейти к разделам страницы',
@@ -252,10 +252,11 @@ describe('the skip link to the sections', () => {
       removeEventListener: () => undefined,
     }));
     const { page } = open('routing');
-    const box = page.querySelector<HTMLDetailsElement>('.toc-box')!;
-    expect(box.open).toBe(false);
+    const head = page.querySelector('.toc .fold-head')!;
+    expect(head.getAttribute('aria-expanded')).toBe('false');
     page.querySelector<HTMLElement>('#docs-toc')!.focus();
-    expect(box.open).toBe(true);
+    expect(head.getAttribute('aria-expanded')).toBe('true');
+    sessionStorage.clear();
     vi.unstubAllGlobals();
   });
 });
@@ -336,9 +337,8 @@ describe('the layout of a guide (G01 to G05, G09)', () => {
     ['src/pages/docs.ts', 'src/ui/sidebar.ts', 'src/ui/foldCard.ts', 'src/ui/toc.ts'].forEach(
       (file) => {
         const source = readFileSync(resolve(root, file), 'utf8');
-        expect(source).not.toMatch(
-          /animation|keyframes|requestAnimationFrame|addEventListener\('scroll'/,
-        );
+        expect(source).not.toMatch(/animation|keyframes|requestAnimationFrame/);
+        if (!file.endsWith('toc.ts')) expect(source).not.toMatch(/addEventListener\('scroll'/);
       },
     );
     ['src/pages/docs.ts', 'src/ui/sidebar.ts'].forEach((file) => {
