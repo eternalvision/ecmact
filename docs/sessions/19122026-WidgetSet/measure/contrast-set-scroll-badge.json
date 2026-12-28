@@ -1,0 +1,1585 @@
+{
+  "script": "contrast",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "466529ea",
+  "at": "2026-12-28T09:01:11.775Z",
+  "target": "set",
+  "tags": ["scroll-badge"],
+  "limits": "text 4.5:1 (3:1 large), control border and the ring of the arrow 3:1",
+  "rings": {
+    "chromium default own 360": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "chromium default tile 360": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "chromium long own 360": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "chromium long tile 360": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "chromium russian own 360": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "chromium russian tile 360": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "chromium default own 260": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "chromium default tile 260": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "chromium long own 260": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "chromium long tile 260": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "chromium russian own 260": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "chromium russian tile 260": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "chromium default own 240": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "chromium default tile 240": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "chromium long own 240": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "chromium long tile 240": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "chromium russian own 240": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "chromium russian tile 240": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "firefox default own 360": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "firefox default tile 360": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "firefox long own 360": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "firefox long tile 360": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "firefox russian own 360": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "firefox russian tile 360": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "firefox default own 260": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "firefox default tile 260": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "firefox long own 260": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "firefox long tile 260": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "firefox russian own 260": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "firefox russian tile 260": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "firefox default own 240": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "firefox default tile 240": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "firefox long own 240": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "firefox long tile 240": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "firefox russian own 240": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "firefox russian tile 240": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "webkit default own 360": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "webkit default tile 360": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "webkit long own 360": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "webkit long tile 360": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "webkit russian own 360": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "webkit russian tile 360": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "webkit default own 260": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "webkit default tile 260": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "webkit long own 260": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "webkit long tile 260": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "webkit russian own 260": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "webkit russian tile 260": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "webkit default own 240": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "webkit default tile 240": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "webkit long own 240": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "webkit long tile 240": {
+      "worst": 3.32,
+      "low": 3.32
+    },
+    "webkit russian own 240": {
+      "worst": 3.27,
+      "low": 3.27
+    },
+    "webkit russian tile 240": {
+      "worst": 3.32,
+      "low": 3.32
+    }
+  },
+  "engines": {
+    "chromium": {
+      "default own 360": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "SCROLL TO EXPLORE · SCROLL TO EXPLORE ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "default tile 360": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "SCROLL TO EXPLORE · SCROLL TO EXPLORE ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "long own 360": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "Pneumonoultramicroscopicsilico… ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "long tile 360": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "Pneumonoultramicroscopicsilico… ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "russian own 360": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "ЛИСТАЙТЕ ДАЛЬШЕ ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "russian tile 360": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "ЛИСТАЙТЕ ДАЛЬШЕ ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "default own 260": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "SCROLL TO EXPLORE · SCROLL TO EXPLORE ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "default tile 260": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "SCROLL TO EXPLORE · SCROLL TO EXPLORE ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "long own 260": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "Pneumonoultramicroscopicsilico… ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "long tile 260": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "Pneumonoultramicroscopicsilico… ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "russian own 260": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "ЛИСТАЙТЕ ДАЛЬШЕ ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "russian tile 260": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "ЛИСТАЙТЕ ДАЛЬШЕ ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "default own 240": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "SCROLL TO EXPLORE · SCROLL TO EXPLORE ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "default tile 240": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "SCROLL TO EXPLORE · SCROLL TO EXPLORE ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "long own 240": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "Pneumonoultramicroscopicsilico… ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "long tile 240": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "Pneumonoultramicroscopicsilico… ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "russian own 240": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "ЛИСТАЙТЕ ДАЛЬШЕ ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "russian tile 240": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "ЛИСТАЙТЕ ДАЛЬШЕ ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      }
+    },
+    "firefox": {
+      "default own 360": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "SCROLL TO EXPLORE · SCROLL TO EXPLORE ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "default tile 360": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "SCROLL TO EXPLORE · SCROLL TO EXPLORE ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "long own 360": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "Pneumonoultramicroscopicsilico… ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "long tile 360": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "Pneumonoultramicroscopicsilico… ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "russian own 360": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "ЛИСТАЙТЕ ДАЛЬШЕ ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "russian tile 360": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "ЛИСТАЙТЕ ДАЛЬШЕ ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "default own 260": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "SCROLL TO EXPLORE · SCROLL TO EXPLORE ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "default tile 260": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "SCROLL TO EXPLORE · SCROLL TO EXPLORE ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "long own 260": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "Pneumonoultramicroscopicsilico… ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "long tile 260": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "Pneumonoultramicroscopicsilico… ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "russian own 260": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "ЛИСТАЙТЕ ДАЛЬШЕ ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "russian tile 260": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "ЛИСТАЙТЕ ДАЛЬШЕ ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "default own 240": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "SCROLL TO EXPLORE · SCROLL TO EXPLORE ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "default tile 240": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "SCROLL TO EXPLORE · SCROLL TO EXPLORE ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "long own 240": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "Pneumonoultramicroscopicsilico… ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "long tile 240": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "Pneumonoultramicroscopicsilico… ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "russian own 240": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "ЛИСТАЙТЕ ДАЛЬШЕ ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "russian tile 240": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "ЛИСТАЙТЕ ДАЛЬШЕ ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      }
+    },
+    "webkit": {
+      "default own 360": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "SCROLL TO EXPLORE · SCROLL TO EXPLORE ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "default tile 360": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "SCROLL TO EXPLORE · SCROLL TO EXPLORE ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "long own 360": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "Pneumonoultramicroscopicsilicov… ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "long tile 360": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "Pneumonoultramicroscopicsilicov… ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "russian own 360": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "ЛИСТАЙТЕ ДАЛЬШЕ ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "russian tile 360": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "ЛИСТАЙТЕ ДАЛЬШЕ ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "default own 260": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "SCROLL TO EXPLORE · SCROLL TO EXPLORE ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "default tile 260": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "SCROLL TO EXPLORE · SCROLL TO EXPLORE ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "long own 260": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "Pneumonoultramicroscopicsilicov… ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "long tile 260": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "Pneumonoultramicroscopicsilicov… ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "russian own 260": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "ЛИСТАЙТЕ ДАЛЬШЕ ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "russian tile 260": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "ЛИСТАЙТЕ ДАЛЬШЕ ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "default own 240": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "SCROLL TO EXPLORE · SCROLL TO EXPLORE ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "default tile 240": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "SCROLL TO EXPLORE · SCROLL TO EXPLORE ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "long own 240": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "Pneumonoultramicroscopicsilicov… ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "long tile 240": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "Pneumonoultramicroscopicsilicov… ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "russian own 240": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "ЛИСТАЙТЕ ДАЛЬШЕ ·",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 15.86,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      },
+      "russian tile 240": {
+        "checked": 2,
+        "failing": [],
+        "worst": [
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "textpath.[object",
+            "text": "ЛИСТАЙТЕ ДАЛЬШЕ ·",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          },
+          {
+            "kind": "text",
+            "widget": "scroll-badge",
+            "element": "span.arrow",
+            "text": "↓",
+            "ratio": 14.78,
+            "limit": 4.5,
+            "opacity": 1
+          }
+        ],
+        "transparentFill": []
+      }
+    }
+  }
+}
