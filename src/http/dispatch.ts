@@ -1,3 +1,5 @@
+import { tellFailure, tellRequest, tellResponse } from '@em/devtools/data';
+import { dev } from '@em/devtools/flag';
 import { readBody, toList } from '@em/http/body';
 import { defaultValidateStatus } from '@em/http/config';
 import { CanceledError, HttpError } from '@em/http/error';
@@ -105,6 +107,7 @@ export const dispatch = async (config: HttpRequestConfig): Promise<HttpResponse>
   if (config.signal?.aborted) controller.abort();
   config.signal?.addEventListener('abort', forward);
 
+  if (dev) tellRequest(controller.signal, method, url);
   const started = performance.now();
   try {
     const send = config.fetch ?? globalThis.fetch;
@@ -141,8 +144,10 @@ export const dispatch = async (config: HttpRequestConfig): Promise<HttpResponse>
         result,
       );
     }
+    if (dev) tellResponse(controller.signal, response.status);
     return result;
   } catch (error) {
+    if (dev) tellFailure(controller.signal, error, timedOut, config.clarifyTimeoutError);
     if (error instanceof HttpError) throw error;
     if (timedOut) {
       throw new HttpError(

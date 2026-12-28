@@ -474,12 +474,13 @@ const told = <T extends object>(source: T, kind: 'signal' | 'computed') => {
 };
 
 /**
- * Lets `sources` and `readers` name signals that a `store`, a `router` or a `resource` hands out to a tool (7.3).
+ * Tells the inspect functions of sources of the library itself that a tool is handed, those of a store, a router or a
+ * resource, so that `sources` and `readers` name them (AC-73). Called with a tool attached only.
  *
- * @param signals - The signals.
+ * @param sources - The sources.
  */
-export const handOut = (...signals: object[]) => {
-  signals.forEach((source) => known.add(source));
+export const handOut = (...sources: object[]) => {
+  sources.forEach((source) => known.add(source));
 };
 
 /**

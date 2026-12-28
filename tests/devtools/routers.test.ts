@@ -3,6 +3,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, inject, it, vi } fr
 import type { Route, Router, RouterLocation, RouterOptions } from '@em/router/router';
 import type { DevtoolsCopy } from '@em/types/devtools';
 import { tick } from '@tests/helpers';
+import { development, loadCopy, tool } from '@tests/devtools/reportsCopy';
 
 const page = (text: string) => {
   const element = document.createElement('p');
@@ -10,56 +11,14 @@ const page = (text: string) => {
   return element;
 };
 
-/**
- * A development copy with a recording tool (K14). Under `dom-dev` the alias supplies the switched flag; in an engine a query
- * makes a copy of its own, as in `tests/devtools/records.test.ts`. Under `dom` there is no development copy.
- */
-const development = inject('engine') !== undefined || inject('copy') === 'development';
-const copies = {
-  plain: {
-    index: import.meta.glob<typeof import('@em')>('/src/index.ts'),
-    warn: import.meta.glob<typeof import('@em/utils/warn')>('/src/utils/warn.ts'),
-  },
-  engine: {
-    index: import.meta.glob<typeof import('@em')>('/src/index.ts', {
-      query: '?ecmact-copy=router',
-    }),
-    warn: import.meta.glob<typeof import('@em/utils/warn')>('/src/utils/warn.ts', {
-      query: '?ecmact-copy=router',
-    }),
-    quiet: import.meta.glob<typeof import('@em')>('/src/index.ts', {
-      query: '?ecmact-copy=silent-router',
-    }),
-  },
-};
-
 describe.runIf(development)('what a router tells a tool', () => {
   let library: typeof import('@em');
   let warnings: typeof import('@em/utils/warn');
   let inspect: DevtoolsCopy['inspect'];
-  let tap: Record<string, (...args: unknown[]) => void> = {};
-  let records: unknown[][] = [];
-
-  const load = <T>(glob: Record<string, () => Promise<T>>) => Object.values(glob)[0]!();
+  const { records } = tool;
 
   beforeAll(async () => {
-    vi.stubGlobal('__ECMACT_DEVTOOLS__', {
-      protocol: 1,
-      attach: (copy: DevtoolsCopy) => {
-        inspect = copy.inspect;
-        return Object.fromEntries(
-          ['router', 'navigation', 'routerDisposed'].map((name) => [
-            name,
-            (...args: unknown[]) => tap[name]?.(...args),
-          ]),
-        );
-      },
-    });
-    const source = inject('engine') === undefined ? copies.plain : copies.engine;
-    if (inject('engine') === undefined) vi.resetModules();
-    library = await load(source.index);
-    warnings = await load(source.warn);
-    vi.unstubAllGlobals();
+    ({ library, warnings, inspect } = await loadCopy());
   });
 
   const created: Router[] = [];
@@ -72,13 +31,7 @@ describe.runIf(development)('what a router tells a tool', () => {
 
   beforeEach(() => {
     window.history.replaceState(null, '', '/');
-    records = [];
-    tap = Object.fromEntries(
-      ['router', 'navigation', 'routerDisposed'].map((name) => [
-        name,
-        (...args: unknown[]) => void records.push([name, ...args]),
-      ]),
-    );
+    tool.reset();
     warnings.resetWarnings();
   });
 
@@ -121,7 +74,7 @@ describe.runIf(development)('what a router tells a tool', () => {
       location: router.location.value,
       match: { pattern: '/', params: {} },
     });
-    records = [];
+    records.length = 0;
     await router.navigate('/docs/signals?ref=readme#top');
     await router.navigate('/docs/signals?ref=readme#top');
     await router.navigate('/docs/signals', { replace: true });
@@ -138,7 +91,7 @@ describe.runIf(development)('what a router tells a tool', () => {
     const { location } = records[0]![2] as { location: RouterLocation };
     expect(location.query.get('ref')).toBe('readme');
     expect(location.hash).toBe('#top');
-    records = [];
+    records.length = 0;
     router.dispose();
     expect(records).toEqual([['routerDisposed', router]]);
   });
@@ -212,7 +165,7 @@ describe.runIf(development)('what a router tells a tool', () => {
         { path: '/to', view },
       ],
     });
-    records = [];
+    records.length = 0;
     await router.navigate('/from');
     expect(navigations().map(([kind, path]) => [kind, path])).toEqual([
       ['push', '/from'],
@@ -244,7 +197,7 @@ describe.runIf(development)('what a router tells a tool', () => {
     await router.navigate('/b');
     decision = false;
     await router.navigate('/c');
-    records = [];
+    records.length = 0;
     const cancelled = vi.spyOn(window.history, 'replaceState');
     window.history.back();
     await vi.waitFor(() => expect(cancelled).toHaveBeenCalled());
@@ -283,7 +236,7 @@ describe.runIf(development)('what a router tells a tool', () => {
     });
     await router.navigate('/a');
     await router.navigate('/b');
-    records = [];
+    records.length = 0;
     held = true;
     window.history.back();
     await vi.waitFor(() => expect(release).toBeDefined());
@@ -299,7 +252,7 @@ describe.runIf(development)('what a router tells a tool', () => {
     const broken = () => {
       throw new Error('broken tool');
     };
-    tap = { router: broken, navigation: broken, routerDisposed: broken };
+    tool.on = { router: broken, navigation: broken, routerDisposed: broken };
     const router = shown({ routes: [{ path: '*', view: () => page(window.location.pathname) }] });
     await router.navigate('/a');
     await router.navigate('/b');
@@ -310,11 +263,18 @@ describe.runIf(development)('what a router tells a tool', () => {
 });
 
 // A tool that stays silent is told of nothing, so its router reports nothing and keeps working
+const silent = {
+  plain: import.meta.glob<typeof import('@em')>('/src/index.ts'),
+  engine: import.meta.glob<typeof import('@em')>('/src/index.ts', {
+    query: '?ecmact-copy=silent-router',
+  }),
+};
+
 describe.runIf(development)('a router under a silent tool', () => {
   it('navigates and is disposed', async () => {
     vi.stubGlobal('__ECMACT_DEVTOOLS__', { protocol: 1, attach: () => undefined });
     if (inject('engine') === undefined) vi.resetModules();
-    const glob = inject('engine') === undefined ? copies.plain.index : copies.engine.quiet;
+    const glob = inject('engine') === undefined ? silent.plain : silent.engine;
     const quiet = await Object.values(glob)[0]!();
     vi.unstubAllGlobals();
     const router = quiet.createRouter({ history: 'memory', routes: [] });

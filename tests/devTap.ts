@@ -60,6 +60,18 @@ const tool = {
       navigation: (_router: object, info: { location: { path: string } }) =>
         checked(() => void info.location.path),
       routerDisposed: () => {},
+      error: () => {},
+      store: (_store: object, info: { signals: { state: object } }) => {
+        void (info.signals.state as { value: unknown }).value;
+        ask(info.signals.state);
+      },
+      storeChange: () => {},
+      resource: (_resource: object, info: { signals: Record<string, object> }) =>
+        Object.values(info.signals).forEach((source) => {
+          void (source as { value: unknown }).value;
+          ask(source);
+        }),
+      request: () => {},
     };
   },
 };

@@ -23,6 +23,8 @@ interface Told {
   signals: number;
   /** The tags of the components the copies reported. */
   components: string[];
+  /** The messages of the errors the copies reported. */
+  errors: string[];
 }
 
 /** The agent's channel, as far as a test reads it. */
@@ -55,6 +57,7 @@ const watchCopies = (page: Page) =>
       copies: [] as string[],
       signals: 0,
       components: [] as string[],
+      errors: [] as string[],
     };
     Object.assign(window, {
       fixtureTool: told,
@@ -65,6 +68,7 @@ const watchCopies = (page: Page) =>
           return {
             signal: () => void told.signals++,
             component: (element: Element) => void told.components.push(element.localName),
+            error: (error: Error) => void told.errors.push(error.message),
           };
         },
       },
@@ -186,9 +190,10 @@ describe('the dev server of the fixture', () => {
     await page.getByRole('button', { name: 'ECMact dev tools, 1 error' }).waitFor();
     const first = await page.evaluate(() => window.fixtureTool);
     expect(first.copies).toHaveLength(1);
-    // `pressed` and the one component of the app, none of the overlay's own; `report` joins the hook with US1.4
+    // `pressed` and the one component of the app, none of the overlay's own
     expect(first.signals).toBe(1);
     expect(first.components).toEqual(['em-broken']);
+    expect(first.errors).toEqual(['the listener broke']);
     const [version] = await page.evaluate(
       () =>
         new Promise<string[]>((resolve) => {
