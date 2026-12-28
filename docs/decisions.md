@@ -1408,3 +1408,10 @@ Items 6 to 10 change widgets against the design board, by his word.
 
 - The sound: "The Eagle has landed" of Apollo 11, from https://www.nasa.gov/historical-sounds/ (`569462main_eagle_has_landed.mp3`), chosen by the owner over the beep of Sputnik and "one small step", with his yes to the download.
 - The paper of the stage takes the colors of the site, in place of the warm white of D133: asked between black with white dots and a ground that follows the theme, "в цветовой гамме сайта".
+
+## D271 (2026-12-29) How D269 was built (#267)
+
+- The reference of a widget opens in a dialog, not on a route of its own: the hash of the address stays what it was, so every old anchor still answers. A retired anchor, `#list` and `#reference` open the list.
+- The button of the reference is a disc on the bottom right corner of each card. The toolbar has "All widgets".
+- `copy-command` leaves the `hi-tech` family for a look of its own, a label maker: the family limits are now 3 `hi-tech` and 11 `own`, in place of 4 and 10 of section 7.1.
+- The stage follows the theme. A tile and a grip keep their two inks.

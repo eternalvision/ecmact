@@ -91,7 +91,7 @@ describe('the registry of the widgets (S01, S04)', () => {
     expect(families).toEqual(['brutal', 'hi-tech', 'organic', 'liquid', 'editorial', 'own']);
     expect(Object.keys(familyLimits)).toEqual([...families]);
     expect(Object.keys(sectionLimits)).toEqual([...sections]);
-    expect(Object.values(familyLimits)).toEqual([4, 4, 4, 3, 3, 10]);
+    expect(Object.values(familyLimits)).toEqual([4, 3, 4, 3, 3, 11]);
     expect(Object.values(sectionLimits)).toEqual([6, 5, 6, 5, 3, 3]);
     expect(Object.values(familyLimits).reduce((a, b) => a + b)).toBe(28);
     expect(Object.values(sectionLimits).reduce((a, b) => a + b)).toBe(28);
@@ -154,7 +154,7 @@ describe('the registry of the widgets (S01, S04)', () => {
       ].flatMap((line) => line.split(' ')),
     );
     expect(families.map((name) => widgets.filter((item) => item.family === name).length)).toEqual([
-      4, 4, 4, 3, 3, 10,
+      4, 3, 4, 3, 3, 11,
     ]);
     expect(sections.map((name) => widgets.filter((item) => item.section === name).length)).toEqual([
       6, 5, 6, 5, 3, 3,

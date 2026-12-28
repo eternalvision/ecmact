@@ -65,11 +65,11 @@ export const retiredTags = [
 /** The most rows the set may hold by family, in the order of `families`; the set ends at exactly these (S01). */
 export const familyLimits: Record<Family, number> = {
   brutal: 4,
-  'hi-tech': 4,
+  'hi-tech': 3,
   organic: 4,
   liquid: 3,
   editorial: 3,
-  own: 10,
+  own: 11,
 };
 
 /** The most rows the set may hold by section, in the order of `sections`; the set ends at exactly these. */
@@ -657,9 +657,9 @@ export const widgets: WidgetRow[] = [
   {
     tag: 'copy-command',
     section: 'build',
-    family: 'hi-tech',
-    background: '#05080A',
-    face: 'Chakra Petch',
+    family: 'own',
+    background: '#D6D0C2',
+    face: 'Archivo Black',
     attributes: [
       { name: 'package', default: 'ecmact' },
       { name: 'managers', default: 'npm,pnpm,bun' },
