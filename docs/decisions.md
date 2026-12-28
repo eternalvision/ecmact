@@ -1362,3 +1362,9 @@ The trace of AC-12 found one task of about 600 ms at the load of the stage with 
 - The two drags of AC-09 are run by `build/full.mjs`, not by `controls.mjs`.
 - The `src` of `audio-clip` is set by the session page only (D236 leaves it to US6.2).
 - `pages/moved.html` links `/widgets`, not the relative link of PL11: the old host pages are served from `hosts.ecmact.dev` (D225, PL34), and `hostPage` of `build-worker.mjs` rewrites that literal. It still throws for a page without the script tag: US6.2 has to let it pass.
+
+## D265 (2026-12-28) The canvas of the deck becomes infinite, after the flip
+
+- The owner, testing the built branch of US6.2: "вообще я хотел чтобы это полотно было бесконечным". Asked what infinite means: the cards repeat in every direction (after the last comes the first again, no empty paper). Set aside: the same group of cards on paper without edges.
+- Asked when: after the switch of `/widgets`, as a story of its own. US6.2 publishes the bounded field of the specification 1.2 and the prototype.
+- To settle in its specification before any code: J02 and J16 (the wheel no longer reaches a limit, so the page under the stage is reached by the chip, the keyboard and the scroll bar), the minimap (J11), the Tab walk (J07), "Tidy up", and how one element per widget fills a window larger than the field at 40%.
