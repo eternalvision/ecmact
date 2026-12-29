@@ -1450,5 +1450,5 @@ By the owner's word, after seeing D272:
 
 ## D277 (2026-12-29) The dock lights its items instead of growing them; the grey palette is a later task (#267, #424)
 
-- The owner: no item of the dock changes its size, at rest or under the pointer. The item under the pointer or the keyboard casts a shadow of light and its two neighbours a weaker one; while the dock is left alone the same falls on the item of the current section.
+- The owner: no item of the dock changes its size, at rest or under the pointer. The word or the mark of the item under the pointer or the keyboard glows and its two neighbours glow weaker, with no box around any item and no border around the dock; while the dock is left alone the same falls on the item of the current section. A first form with a lit box was turned down.
 - The owner: the site moves to a grey palette after US6.2, darker than the five greys tried first (`#dedede`, `#b5b5b5`, `#868686`, `#585858`, `#151515`). Task #424. Nothing of the colours is in this branch.
