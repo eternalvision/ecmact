@@ -469,7 +469,7 @@ const sheet = (id: string, input: DeckPageInput) => {
  * address can be copied from it.
  *
  * @param input - The widgets and the texts.
- * @returns The dialog and the function that opens it on an anchor.
+ * @returns The dialog and the functions that open it on an anchor and close it.
  */
 const reference = (input: DeckPageInput) => {
   const body = div({ class: 'deck-under' });
