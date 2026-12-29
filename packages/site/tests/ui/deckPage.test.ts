@@ -418,6 +418,8 @@ describe('anchorTarget', () => {
 
   it('knows the list, the twenty-eight entries and the twenty-seven old anchors', () => {
     expect(target('#list')).toBe('list');
+    // the head of the reference stands under the list in the dialog, so its anchor opens the dialog too (D271).
+    expect(target('#reference')).toBe('reference');
     widgets.forEach((row) => expect(target(`#${row.tag}`)).toBe(row.tag));
     const successors = widgets.flatMap((row) => row.former.map((id) => [id, row.tag]));
     successors.forEach(([id, tag]) => expect(target(`#${id}`)).toBe(tag));

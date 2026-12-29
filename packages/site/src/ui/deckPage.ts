@@ -541,7 +541,7 @@ export const anchorTarget = (
 ) => {
   const id = hash.replace(/^#/, '');
   if (id === 'list') return 'list';
-  if (retired.includes(id)) return 'reference';
+  if (id === 'reference' || retired.includes(id)) return 'reference';
   return rows.find((row) => row.tag === id || row.former.includes(id))?.tag;
 };
 
