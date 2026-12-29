@@ -1,9 +1,9 @@
 {
   "script": "public",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "86f879a4",
-  "at": "2026-12-29T11:18:57.180Z",
-  "failed": 0,
+  "commit": "833d7bd8",
+  "at": "2026-12-29T14:36:17.473Z",
+  "failed": 6,
   "layout": {
     "chromium": {
       "chromium en light 1440x900": {
@@ -588,9 +588,9 @@
       "webkit en light 760x556": {
         "tags": 28,
         "plain": 0,
-        "column": false,
-        "gap": 44.8,
-        "pair": [24, 25],
+        "column": true,
+        "gap": 22.9,
+        "pair": [9, 10],
         "cut": [],
         "under": 0,
         "header": 0,
@@ -826,7 +826,7 @@
       "held": {
         "before": 28,
         "after": 0,
-        "shift": 0.0008776483731995885,
+        "shift": 0.0008776483731995884,
         "errors": []
       },
       "fonts": {
@@ -946,17 +946,17 @@
   "requests": {
     "chromium": {
       "en": {
-        "first": [5, 23],
-        "last": [10, 23],
+        "first": [6, 23],
+        "last": [11, 23],
         "scripts": 1,
         "fonts": [
           "/fonts/jetbrains-mono-latin.woff2",
           "/fonts/inter-tight-latin.woff2",
-          "/fonts/instrument-serif-latin-400.woff2",
-          "/fonts/instrument-serif-latin-italic-400.woff2",
           "/fonts/archivo-black-latin-400.woff2",
           "/fonts/space-mono-latin-700.woff2",
           "/fonts/space-mono-latin-400.woff2",
+          "/fonts/instrument-serif-latin-400.woff2",
+          "/fonts/instrument-serif-latin-italic-400.woff2",
           "/fonts/chakra-petch-latin-700.woff2",
           "/fonts/chakra-petch-latin-500.woff2",
           "/fonts/familjen-grotesk-latin.woff2",
@@ -975,16 +975,12 @@
         ]
       },
       "ru": {
-        "first": [5, 28],
-        "last": [12, 28],
+        "first": [7, 24],
+        "last": [13, 24],
         "scripts": 1,
         "fonts": [
           "/fonts/jetbrains-mono-latin.woff2",
           "/fonts/inter-tight-cyrillic.woff2",
-          "/fonts/playfair-display-cyrillic.woff2",
-          "/fonts/playfair-display-cyrillic-italic.woff2",
-          "/fonts/playfair-display-latin.woff2",
-          "/fonts/playfair-display-latin-italic.woff2",
           "/fonts/inter-tight-latin.woff2",
           "/fonts/archivo-black-latin-400.woff2",
           "/fonts/space-mono-latin-700.woff2",
@@ -1013,13 +1009,11 @@
     },
     "firefox": {
       "en": {
-        "first": [6, 26],
-        "last": [8, 26],
+        "first": [7, 24],
+        "last": [9, 24],
         "scripts": 1,
         "fonts": [
           "/fonts/jetbrains-mono-latin.woff2",
-          "/fonts/instrument-serif-latin-400.woff2",
-          "/fonts/instrument-serif-latin-italic-400.woff2",
           "/fonts/inter-tight-latin.woff2",
           "/fonts/chakra-petch-latin-700.woff2",
           "/fonts/chakra-petch-latin-500.woff2",
@@ -1045,15 +1039,11 @@
         ]
       },
       "ru": {
-        "first": [7, 29],
-        "last": [10, 29],
+        "first": [10, 25],
+        "last": [11, 25],
         "scripts": 1,
         "fonts": [
           "/fonts/jetbrains-mono-latin.woff2",
-          "/fonts/playfair-display-latin.woff2",
-          "/fonts/playfair-display-cyrillic.woff2",
-          "/fonts/playfair-display-latin-italic.woff2",
-          "/fonts/playfair-display-cyrillic-italic.woff2",
           "/fonts/inter-tight-latin.woff2",
           "/fonts/inter-tight-cyrillic.woff2",
           "/fonts/chakra-petch-latin-700.woff2",
@@ -1084,25 +1074,21 @@
     },
     "webkit": {
       "en": {
-        "first": [6, 26],
-        "last": [11, 26],
+        "first": [7, 22],
+        "last": [12, 22],
         "scripts": 1,
         "fonts": [
           "/fonts/jetbrains-mono-latin.woff2",
-          "/fonts/instrument-serif-latin-400.woff2",
-          "/fonts/instrument-serif-latin-italic-400.woff2",
           "/fonts/inter-tight-latin.woff2",
           "/fonts/chakra-petch-latin-700.woff2",
           "/fonts/chakra-petch-latin-500.woff2",
           "/fonts/instrument-serif-latin-400.woff2",
           "/fonts/instrument-serif-latin-italic-400.woff2",
-          "/fonts/jetbrains-mono-latin.woff2",
           "/fonts/archivo-black-latin-400.woff2",
           "/fonts/space-mono-latin-700.woff2",
           "/fonts/space-mono-latin-400.woff2",
           "/fonts/courier-prime-latin-400.woff2",
           "/fonts/fraunces-latin.woff2",
-          "/fonts/inter-tight-latin.woff2",
           "/fonts/fraunces-latin-italic-400.woff2",
           "/fonts/bricolage-grotesque-latin-w100.woff2",
           "/fonts/familjen-grotesk-latin.woff2",
@@ -1116,17 +1102,13 @@
         ]
       },
       "ru": {
-        "first": [7, 29],
-        "last": [13, 29],
+        "first": [9, 25],
+        "last": [14, 25],
         "scripts": 1,
         "fonts": [
           "/fonts/jetbrains-mono-latin.woff2",
-          "/fonts/playfair-display-latin.woff2",
-          "/fonts/playfair-display-latin-italic.woff2",
           "/fonts/inter-tight-latin.woff2",
           "/fonts/inter-tight-cyrillic.woff2",
-          "/fonts/playfair-display-cyrillic.woff2",
-          "/fonts/playfair-display-cyrillic-italic.woff2",
           "/fonts/chakra-petch-latin-700.woff2",
           "/fonts/chakra-petch-latin-500.woff2",
           "/fonts/instrument-serif-latin-400.woff2",
@@ -1157,32 +1139,32 @@
   "fonts": {
     "chromium": {
       "en": {
-        "hits": 4,
-        "twice": []
+        "hits": 22,
+        "twice": ["/fonts/inter-tight-latin.woff2"]
       },
       "ru": {
-        "hits": 7,
-        "twice": []
+        "hits": 23,
+        "twice": ["/fonts/inter-tight-latin.woff2"]
       }
     },
     "firefox": {
       "en": {
-        "hits": 4,
-        "twice": []
+        "hits": 23,
+        "twice": ["/fonts/jetbrains-mono-latin.woff2", "/fonts/inter-tight-latin.woff2"]
       },
       "ru": {
-        "hits": 7,
-        "twice": []
+        "hits": 24,
+        "twice": ["/fonts/jetbrains-mono-latin.woff2", "/fonts/inter-tight-latin.woff2"]
       }
     },
     "webkit": {
       "en": {
-        "hits": 4,
+        "hits": 21,
         "twice": []
       },
       "ru": {
-        "hits": 7,
-        "twice": []
+        "hits": 24,
+        "twice": ["/fonts/jetbrains-mono-latin.woff2", "/fonts/inter-tight-latin.woff2"]
       }
     }
   },
