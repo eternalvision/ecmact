@@ -321,7 +321,7 @@ export const startGrain = () => {
   };
 
   /**
-   * Follows the pause control of the dock and of the pages.
+   * Follows the pause choice, made on the dock, by "Hold still" of the stage or in another tab.
    *
    * @param event - The event, whose detail is the choice.
    */

@@ -36,7 +36,7 @@ const githubLink = () => {
 
 /**
  * The pause control of the dock, which stops everything that moves by itself and keeps the choice (WCAG 2.2.2). The
- * pause controls of the home page and of the docs share the choice.
+ * "Hold still" control of the stage shares the choice.
  *
  * @returns The button, and the hidden element that keeps it in step with the other pause controls.
  */

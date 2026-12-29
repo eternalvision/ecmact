@@ -8,7 +8,7 @@ const widgetsConfig = fileURLToPath(new URL('./vite.widgets.config.ts', import.m
 const widgetFonts = fileURLToPath(new URL('./widget-public/fonts/', import.meta.url));
 
 /**
- * Keeps the widgets bundle that the host pages in `public/hosts` load, `embed/ecmact-widgets.js`, in step with the
+ * Keeps the widgets bundle that the pages of the site load, `embed/ecmact-widgets.js`, in step with the
  * site: every production build also builds it, so a plain `vite build` cannot ship a site without it, and the dev
  * server answers that address with a script that loads the widgets from source, so the gallery works while developing.
  * The dev server also answers the font addresses `.../embed/fonts/<file>` from `widget-public/fonts/` (PL6), for the
