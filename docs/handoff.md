@@ -8,7 +8,7 @@ US6.1 (#266) is done; the owner confirmed its copy on 2026-12-28.
 
 US6.2 (#267): built on `feature/267-gallery-flip`, not pushed; the first review's findings are fixed (D265 to D276). Record: `measure/us6.2-record.md`.
 
-The grey palette without borders (D278, #424) is in the same branch; the colours of `lib/brand.ts` are open.
+The grey palette without borders (D278, #424) is in the same branch; the colours of `lib/brand.ts` are open. The owner's list on it is D279 (Cormorant Garamond italic, the calm fan, grey thin scrollbars); its review findings are fixed.
 
 Left in US6.2:
 
