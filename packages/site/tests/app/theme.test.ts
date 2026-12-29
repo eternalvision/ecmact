@@ -422,6 +422,10 @@ describe('stylesheet themes', () => {
     const blocks = [darkSelector, lightSystemSelector, lightSelector];
     // the one exception: a surface with the grain gradient lifts its dim colours over it (D272).
     const lifted = '.code.has-grain, .fold.has-grain, .table-wrap.has-grain';
+    // the cap of the gradient is set by `--bronze-hot`, so the darker bronze of a link is lifted to it too.
+    expect(rules().find((candidate) => candidate.selector === lifted)!.body).toContain(
+      '--bronze: var(--grain-text)',
+    );
     rules()
       .filter((candidate) => ![...blocks, lifted].includes(candidate.selector))
       .forEach((candidate) => {

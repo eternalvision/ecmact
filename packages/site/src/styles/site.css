@@ -1153,6 +1153,7 @@ canvas.grain {
 .table-wrap.has-grain {
   color: var(--text);
   --muted: var(--grain-text);
+  --bronze: var(--grain-text);
   --tok-comment: var(--grain-text);
   --tok-punctuation: var(--grain-text);
 }
