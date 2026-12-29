@@ -215,9 +215,9 @@ const retired = [
 ].map((match) => match[1]);
 
 const report = {};
-let failures = 0;
+let failed = 0;
 const check = (name, ok, detail = '') => {
-  if (!ok) failures += 1;
+  if (!ok) failed += 1;
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${name} ${detail}`);
 };
 
@@ -1057,6 +1057,6 @@ for (const mode of modes) {
 }
 server.close();
 const name = typeof options.only === 'string' ? options.only.replaceAll(',', '-') : 'public';
-await writeRecord(`us6.2-${name}`, { ...(await stamp('public')), failures, ...report });
-console.log(failures ? `${failures} FAILED` : 'all checks ok');
-process.exit(failures ? 1 : 0);
+await writeRecord(`us6.2-${name}`, { ...(await stamp('public')), failed, ...report });
+console.log(failed ? `${failed} FAILED` : 'all checks ok');
+process.exit(failed ? 1 : 0);

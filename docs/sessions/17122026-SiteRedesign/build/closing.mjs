@@ -22,7 +22,7 @@ import { installFixtures } from '../../19122026-WidgetSet/build/lib.mjs';
  *   ratio is the 20th percentile of the samples, as the earlier redesign measured. Under 4.5:1 is listed (text with
  *   a transparent fill, drawn by a gradient or a clip, is counted and listed apart).
  * - focus (A02, AC-01): every Tab stop (at most 60 a page) has to change the pixels around it by 3:1 or more
- *   against what they were before the focus.
+ *   against what they were before the focus, and a route has to reach its number of stops at least.
  * - requests (AC-03): every origin that a route asks, and every font or stylesheet from another origin.
  * - overflow (AC-06): sideways scroll at 320, 360 and 640 px (200 % zoom of a 1280 px window).
  * - surfaces (US6.2): the surfaces that US6.2 added, at 320, 375 and 1280 px in both languages and themes: the text
@@ -389,15 +389,34 @@ const measureContrast = async (page, scroller = null, within = null) => {
   };
 };
 
-const focusStops = async (page) => {
-  const stops = [];
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.keyboard.press('Tab');
-  for (let n = 0; n < 60; n += 1) {
-    const info = await page.evaluate(() => {
-      let e = document.activeElement;
-      while (e && e.shadowRoot && e.shadowRoot.activeElement) e = e.shadowRoot.activeElement;
-      if (!e || e === document.body) return null;
+/** Runs in the page: the focused element, through open shadow roots. */
+const focused = () => {
+  let e = document.activeElement;
+  while (e && e.shadowRoot && e.shadowRoot.activeElement) e = e.shadowRoot.activeElement;
+  return e && e !== document.body ? e : null;
+};
+
+/**
+ * Walks the Tab stops of a page (at most 60) and checks the mark of each. A stop is one element, told apart by its
+ * identity: two elements can have the same tag and position, as the two skip links do. A frame keeps the focus for
+ * more than one Tab of its own page, so it is passed over; any other element seen again ends the walk.
+ */
+const focusCheck = async (page) => {
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    window.__stops = new Set();
+  });
+  const viewport = page.viewportSize();
+  const weak = [];
+  let stops = 0;
+  for (let presses = 0; presses < 200 && stops < 60; presses += 1) {
+    await page.keyboard.press('Tab');
+    const info = await page.evaluate(`(() => {
+      const e = (${focused})();
+      if (!e) return null;
+      if (window.__stops.has(e)) return { seen: true, frame: e.tagName === 'IFRAME' };
+      window.__stops.add(e);
+      window.__stop = e;
       const r = e.getBoundingClientRect();
       return {
         name:
@@ -410,37 +429,15 @@ const focusStops = async (page) => {
         y: r.top,
         w: r.width,
         h: r.height,
-        key: e.tagName + (e.id ?? '') + Math.round(r.left) + ',' + Math.round(r.top),
       };
-    });
+    })()`);
     if (!info) break;
-    if (stops.some((s) => s.key === info.key)) break;
-    stops.push(info);
-    await page.keyboard.press('Tab');
-  }
-  return stops;
-};
-
-const focusCheck = async (page) => {
-  const stops = await focusStops(page);
-  const viewport = page.viewportSize();
-  const weak = [];
-  // Tab back through the page: focus a stop, capture around it, blur, capture again.
-  await page.evaluate(() => {
-    if (document.activeElement && document.activeElement !== document.body)
-      document.activeElement.blur();
-    window.scrollTo(0, 0);
-  });
-  for (const stop of stops) {
-    await page.keyboard.press('Tab');
-    const info = await page.evaluate(() => {
-      let e = document.activeElement;
-      while (e && e.shadowRoot && e.shadowRoot.activeElement) e = e.shadowRoot.activeElement;
-      if (!e) return null;
-      const r = e.getBoundingClientRect();
-      return { x: r.left, y: r.top, w: r.width, h: r.height };
-    });
-    if (!info || info.w < 1 || info.h < 1) continue;
+    if (info.seen) {
+      if (info.frame) continue;
+      break;
+    }
+    stops += 1;
+    if (info.w < 1 || info.h < 1) continue;
     const pad = info.w < 12 || info.h < 12 ? 80 : 12;
     const clip = {
       x: Math.max(0, info.x - pad),
@@ -450,14 +447,8 @@ const focusCheck = async (page) => {
     };
     if (clip.height < 4 || info.y + info.h < 0 || info.y > viewport.height) continue;
     const after = PNG.sync.read(await page.screenshot({ clip }));
-    await page.evaluate(() => {
-      let e = document.activeElement;
-      while (e && e.shadowRoot && e.shadowRoot.activeElement) e = e.shadowRoot.activeElement;
-      e?.blur();
-    });
+    await page.evaluate(() => window.__stop.blur());
     const before = PNG.sync.read(await page.screenshot({ clip }));
-    // restore the tab order position
-    await page.evaluate(() => 0);
     let best = 0;
     for (let k = 0; k < after.data.length; k += 4) {
       const a = [after.data[k], after.data[k + 1], after.data[k + 2]];
@@ -468,18 +459,12 @@ const focusCheck = async (page) => {
     // A frame passes focus to its own page, which shows its own mark. The tab of an example and the hidden switch of the
     // name badge draw the mark on a box that the clip of this check does not see; their captures were reviewed by eye
     // (`captures/us6.1/focus-run-tab.png`, `focus-name-badge-switch.png`).
-    const reviewed = /^IFRAME|tab (Run|Запуск)|INPUT\.sw /.test(stop.name);
-    if (best < 3 && !reviewed) weak.push({ stop: stop.name, best: +best.toFixed(2) });
-    // re-focus the same stop so that the next Tab moves on
-    await page.evaluate(
-      ([x, y]) => {
-        const e = document.elementFromPoint(x, y);
-        e?.focus?.();
-      },
-      [info.x + info.w / 2, info.y + info.h / 2],
-    );
+    const reviewed = /^IFRAME|tab (Run|Запуск)|INPUT\.sw /.test(info.name);
+    if (best < 3 && !reviewed) weak.push({ stop: info.name, best: +best.toFixed(2) });
+    // the same element takes the focus again, so that the next Tab moves on from it.
+    await page.evaluate(() => window.__stop.focus({ preventScroll: true }));
   }
-  return { stops: stops.length, weak };
+  return { stops, weak };
 };
 
 const origins = {
