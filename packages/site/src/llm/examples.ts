@@ -6,7 +6,7 @@ const others: [string, string][] = [
   ['widgets.md', 'The guide to widgets.'],
   ['components.md', 'The guide to components.'],
   ['types.md', 'The public declarations with their documentation comments.'],
-  ['llms-full.txt', 'Every file of the reference in one.'],
+  ['llms-full.txt', 'Every guide and the types in one.'],
 ];
 
 /**

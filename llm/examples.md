@@ -8,4 +8,4 @@ Other files of this reference:
 - [widgets.md](https://ecmact.dev/llm/widgets.md): The guide to widgets.
 - [components.md](https://ecmact.dev/llm/components.md): The guide to components.
 - [types.md](https://ecmact.dev/llm/types.md): The public declarations with their documentation comments.
-- [llms-full.txt](https://ecmact.dev/llm/llms-full.txt): Every file of the reference in one.
+- [llms-full.txt](https://ecmact.dev/llm/llms-full.txt): Every guide and the types in one.
