@@ -1447,3 +1447,8 @@ By the owner's word, after seeing D272:
 
 - The owner: the tiles of `scroll-badge`, `big-stat` and `photo-stack` get `--w-bg: transparent` on the stage of the site, not in the widgets, so their own dark ground is no block on the tile. Captures before and after: `captures/us6.2/tile-*.png`.
 - The owner confirmed the new sentence of the pages without JavaScript.
+
+## D277 (2026-12-29) The dock lights its items instead of growing them; the grey palette is a later task (#267, #424)
+
+- The owner: no item of the dock changes its size, at rest or under the pointer. The item under the pointer or the keyboard casts a shadow of light and its two neighbours a weaker one; while the dock is left alone the same falls on the item of the current section.
+- The owner: the site moves to a grey palette after US6.2, darker than the five greys tried first (`#dedede`, `#b5b5b5`, `#868686`, `#585858`, `#151515`). Task #424. Nothing of the colours is in this branch.
