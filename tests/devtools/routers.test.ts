@@ -224,8 +224,8 @@ describe.runIf(development)('what a router tells a tool', () => {
     expect(inspect.sources(node.firstChild!)).toEqual([router.match]);
   });
 
-  // the history holds no route: the router commits no location then (hash mode), and nothing is told
-  it('tells nothing where the fragment stops being a route while a guard is awaited', async () => {
+  // the history holds no route: the router commits the location its guard was asked about (hash mode, #420)
+  it('tells of the checked location where the fragment stops being a route while a guard is awaited', async () => {
     let release: ((decision: boolean) => void) | undefined;
     let held = false;
     const router = create({
@@ -243,7 +243,7 @@ describe.runIf(development)('what a router tells a tool', () => {
     window.history.replaceState(null, '', '#section');
     release!(true);
     await tick();
-    expect(records).toEqual([]);
+    expect(navigations().map(([kind, path]) => [kind, path])).toEqual([['pop', '/a']]);
   });
 
   // AC-03

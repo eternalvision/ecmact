@@ -420,11 +420,12 @@ export const createRouter = ({
     return runGuards(guards, { ...target, params: found?.params ?? {}, router }, location.value);
   };
   /**
-   * Copies the location of the history into the `location` signal. It is called after a write and after a traversal
-   * that was checked, where the history holds a route.
+   * Writes the `location` signal. It is called after a write and after a traversal that was checked.
+   *
+   * @param to - The location the history holds, or the one that was checked where it holds no route any more.
    */
-  const synchronize = () => {
-    location.value = entries.read() as RouterLocation;
+  const synchronize = (to = entries.read() as RouterLocation) => {
+    location.value = to;
   };
 
   const current = ownComputed(() => find(location.value.path));
@@ -566,9 +567,13 @@ export const createRouter = ({
       const to = scroller?.enter(true);
       if (decision === true) {
         next(viewTransition && transitionsAvailable());
-        if (dev) reportNavigation(router, 'pop', entries.read(), find);
-        synchronize();
-        owe(to);
+        // a fragment that is no route may have come while the guard decided: it changes nothing, so the checked
+        // location is committed and the window stays where the fragment took it
+        const read = entries.read();
+        const entered = read ?? target;
+        if (dev) reportNavigation(router, 'pop', entered, find);
+        synchronize(entered);
+        owe(read && to);
         applyScroll();
       } else {
         void go(decision, { replace: true }, 1);
