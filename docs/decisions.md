@@ -1323,7 +1323,7 @@ Taken by the session; the owner may reverse each.
 
 - **The plan named** `router.ts` and `match.ts`, and AC-63 in `tests/router/router.test.ts`. The records are in `src/devtools/routers.ts`, their tests in `tests/devtools/routers.test.ts`, as D246 did for elements. In an engine a test file that already holds `router-outlet` of the library cannot hold a second copy with an outlet of its own, where the engine has no scoped registries.
 - **`navigation` is sent before `location` is written,** after the history has the entry. A reader that throws cannot lose the record (AC-75), and a view that navigates while it is rendered cannot put its record before the one that caused it. A tool that reads `location` inside the call sees the old value; the record carries the new one.
-- **The `location` of a record** is read from the history for the report: it equals the value of the signal and is not the same object, except for `load`, which takes the value itself.
+- **The `location` of a record** is read from the history for the report: it equals the value of the signal and is not the same object, except for `load`, which takes the value itself. Since #420 a traversal whose fragment stopped being a route while a guard decided commits and reports the checked location, which is then the same object in both.
 - **The inspect functions learn the handed-out signals** through `handOut` of `signals.ts`.
 
 ## D260 (2026-12-28) The panel: open, tabs and state (#372)
@@ -1375,11 +1375,14 @@ The trace of AC-12 found one task of about 600 ms at the load of the stage with 
 - Changes the specification: the home page now asks for the script of the widgets (when the fan comes near the window), and for the services of a widget such as `repo-pulse` when it is drawn. The drawings of H05 and H06 are gone.
 - New copy above the fan, in both languages, to be confirmed by the owner.
 
-## D267 (2026-12-28) Owner feedback on the built branch of US6.2 (#267)
+## D267 (2026-12-29) US2.4: the sheet and the look of the panel on a small screen (#373)
 
-- The fan of the home page holds the widgets themselves, with no card around them and no example: the twenty-two that are cards. Replaces the drawing of D266; the home page has its first headline and line above the fan again.
-- The header: the link to GitHub is its mark, the language control shows the flag of the other language, the theme control that follows the system shows a sun and a moon.
-- The band behind the docs pages climbs and leaves in 60 seconds instead of 190 (D221).
+- **The footer of the sheet is as `DevStates.dc.html` draws it**: the copy and "Playground ↗", without "Docs" (the owner). P05 names "Docs" in the footer of the panel; it stays on the desktop panel. B16 gains this line.
+- **The grip bar is drawn in the muted colour**, not in the line colour of the board (the owner): the board's `#3A3128` on `#18140F` has a contrast of about 1.4:1, and N06 asks 3:1 of a glyph.
+- **A drag of 40 px down closes the sheet**; under 4 px it is a tap, between them it springs back.
+- **The button of the indicator is not drawn under the sheet** while it stands in a bottom corner: it would take focus unseen. In a top corner it stays.
+- **The palettes are data in `ui/theme.ts`**, and the stylesheet is made from them, so AC-61 computes what is drawn.
+- **Files beyond the list of the plan:** `plugin/plugin.ts` serves the two fonts, and `vite.config.ts` copies them and `OFL.txt` into `dist`.
 
 ## D268 (2026-12-28) The old examples go entirely, and the chrome of the site is redesigned, in the branch of US6.2 (#267)
 
@@ -1477,3 +1480,10 @@ The calls of the owner on the built branch, after D278:
 - Each heading of a guide has a `#` at its left that copies the link to the section.
 - Fonts: Cormorant Garamond Italic for the headline and the headings, Inter for the text and the interface, Geist Mono for code, all served from the site with their OFL notices; the widgets keep their own. This replaces Geist sans; `geist-latin.woff2` stays for `scripts/brand-images.mjs`.
 - The starter of `create-ecmact` takes the grey tokens, as its test asks; its widget accent is `#666666`. The brand images, the favicons and `lib/brand.ts` keep their bronze (open).
+
+## D280 (2026-12-28) Owner feedback on the built branch of US6.2 (#267)
+
+- The fan of the home page holds the widgets themselves, with no card around them and no example: the twenty-two that are cards. Replaces the drawing of D266; the home page has its first headline and line above the fan again.
+- The header: the link to GitHub is its mark, the language control shows the flag of the other language, the theme control that follows the system shows a sun and a moon.
+- The band behind the docs pages climbs and leaves in 60 seconds instead of 190 (D221).
+- Numbered D267 in the branch; renumbered when `main` brought its own D267.

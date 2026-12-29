@@ -43,16 +43,16 @@ export const reportRouter = (router: object, signals: RouterSignals) => {
  *
  * @param router - The router.
  * @param kind - How the router got there.
- * @param location - The location, or nothing where the history holds no route: then nothing is told.
+ * @param location - The location.
  * @param find - The matching of the router, which calls no function of the user.
  */
 export const reportNavigation = (
   router: object,
   kind: NavigationKind,
-  location: RouterLocation | undefined,
+  location: RouterLocation,
   find: (path: string) => Found | undefined,
 ) => {
-  if (!tap?.navigation || !location) return;
+  if (!tap?.navigation) return;
   const found = find(location.path);
   tap.navigation(router, {
     kind,

@@ -196,6 +196,10 @@ export const startOverlay = (
             keep();
           },
           /**
+           * @returns The corner of the button.
+           */
+          corner: () => corner.value,
+          /**
            * @returns The number of errors.
            */
           errors: () => errors.value,
@@ -208,12 +212,15 @@ export const startOverlay = (
            */
           theme: () => choice.value,
           /**
-           * The switch shows the choice; the palettes follow it with US2.4.
+           * Keeps the choice and shows its palette.
            *
            * @param next - The choice.
-           * @returns The choice.
            */
-          choose: (next) => (choice.value = next),
+          choose: (next) => {
+            choice.value = next;
+            storage.set('local', 'theme', next);
+            watching.update();
+          },
           close: closePanel,
           /**
            * @returns Whether the selected tab takes focus, once.
@@ -293,7 +300,7 @@ export const startOverlay = (
   };
   view.document.addEventListener('pointerdown', outside, true);
 
-  const stopTheme = watchTheme(view, storage, (next) => (theme.value = next));
+  const watching = watchTheme(view, storage, (next) => (theme.value = next));
 
   const channel = (view as Scope).__ECMACT_DEVTOOLS__?.ecmactOverlay?.connect(
     (message: AgentMessage) => {
@@ -323,7 +330,7 @@ export const startOverlay = (
   return () => {
     view.removeEventListener('keydown', press, true);
     view.document.removeEventListener('pointerdown', outside, true);
-    stopTheme();
+    watching.stop();
     channel?.close();
   };
 };

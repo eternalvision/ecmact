@@ -20,6 +20,7 @@ export interface RouterHistory {
   /**
    * Resolves a target against the address the application is on: a relative target (`?tab=b`, `#top`, `x`) is read
    * from the location of the router, and not from the address of the document, where the mode keeps it elsewhere.
+   * In the hash mode this also holds while the fragment is no route.
    *
    * @param to - The target: a path with the base, a relative reference or a URL.
    * @returns The absolute URL. For a page URL that holds the location of the router, its path, query and hash are those of the router.
@@ -130,15 +131,29 @@ const resolveIn = (to: string, address: string) =>
  * @returns The history.
  */
 const windowHistory = (base: string, prefix: '' | '#'): RouterHistory => {
+  /** The route the hash mode read or wrote last: relative targets start from it while the fragment is no route. */
+  let last = '/';
   /**
-   * Resolves a target against the address of the page, or against the fragment, where the location is one.
+   * Tells the route the fragment holds, and keeps it.
+   *
+   * @returns The path, the query and the hash; nothing for a fragment that is not a path.
+   */
+  const route = () => {
+    const fragment = window.location.hash.slice(1);
+    if (fragment !== '' && !fragment.startsWith('/')) return undefined;
+    last = fragment || '/';
+    return last;
+  };
+  /**
+   * Resolves a target against the address of the page, or against the fragment, where the location is one. Where
+   * the fragment is no route, the route read or written last stands for it.
    *
    * @param to - The target.
    * @returns The absolute URL; the URL of the page itself is read as the fragment it holds.
    */
   const resolve = (to: string) => {
     if (!prefix) return new URL(to, window.location.href).href;
-    const url = new URL(resolveIn(to, window.location.hash.slice(1) || '/'));
+    const url = new URL(resolveIn(to, route() ?? last));
     const fragment = url.hash.slice(1);
     return url.pathname === window.location.pathname &&
       url.search === window.location.search &&
@@ -154,8 +169,8 @@ const windowHistory = (base: string, prefix: '' | '#'): RouterHistory => {
      */
     read: () => {
       if (!prefix) return toLocation(window.location, base);
-      const fragment = window.location.hash.slice(1);
-      return fragment === '' || fragment.startsWith('/') ? parse(fragment || '/') : undefined;
+      const address = route();
+      return address === undefined ? undefined : parse(address);
     },
     /**
      * Tells the address of the page.
@@ -176,6 +191,7 @@ const windowHistory = (base: string, prefix: '' | '#'): RouterHistory => {
      */
     write: (replace, state, address) => {
       window.history[replace ? 'replaceState' : 'pushState'](state, '', prefix + address);
+      last = address;
     },
     /**
      * Overwrites the address and the state of the entry the browser is on.
@@ -185,6 +201,7 @@ const windowHistory = (base: string, prefix: '' | '#'): RouterHistory => {
      */
     restore: (state, address) => {
       window.history.replaceState(state, '', prefix + address);
+      last = address;
     },
     /**
      * Reads the state of the entry.

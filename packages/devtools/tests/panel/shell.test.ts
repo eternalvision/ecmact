@@ -131,4 +131,19 @@ describe('the panel', () => {
     await Promise.resolve();
     expect(document.activeElement?.id).toBe('tab-errors');
   });
+
+  it('stands by the corner of the indicator and follows it', () => {
+    const { section, corner } = setUp();
+    expect(section.getAttribute('data-corner')).toBe('bottom-left');
+    corner.value = 'top-right';
+    expect(section.getAttribute('data-corner')).toBe('top-right');
+  });
+
+  it('begins with the grip of the sheet, which closes it', () => {
+    const { section, close } = setUp();
+    const grip = section.firstElementChild as HTMLButtonElement;
+    expect(grip.getAttribute('aria-label')).toBe('Close dev tools');
+    grip.click();
+    expect(close).toHaveBeenCalledTimes(1);
+  });
 });

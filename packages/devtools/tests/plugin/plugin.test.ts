@@ -30,6 +30,12 @@ beforeAll(async () => {
   await writeFile(join(root, 'main.ts'), 'export const a: number = 1;\n');
   await writeFile(join(files, 'agent.js'), '/* agent */\n');
   await writeFile(join(files, 'ui.js'), '/* ui */\n');
+  // bytes that no text is made of: a font read as text would come out longer
+  await writeFile(
+    join(files, 'geist-latin.woff2'),
+    Uint8Array.from([0x77, 0x4f, 0x46, 0x32, 0xff]),
+  );
+  await writeFile(join(files, 'geist-mono-latin.woff2'), 'wOF2');
 });
 
 afterAll(async () => {
@@ -190,6 +196,18 @@ describe('the host services', () => {
     await expect(get(`${base}__ecmact-devtools/ui.js?v=1`, base)).resolves.toMatchObject({
       status: 200,
       body: '/* ui */\n',
+    });
+  });
+
+  it('serves the two fonts of the panel as the bytes they are', async () => {
+    await serve(config(), async (_server, origin) => {
+      const response = await fetch(`${origin}/__ecmact-devtools/geist-latin.woff2`);
+      expect(response.headers.get('content-type')).toBe('font/woff2');
+      expect([...new Uint8Array(await response.arrayBuffer())]).toEqual([
+        0x77, 0x4f, 0x46, 0x32, 0xff,
+      ]);
+      const mono = await fetch(`${origin}/__ecmact-devtools/geist-mono-latin.woff2`);
+      expect(mono.status).toBe(200);
     });
   });
 

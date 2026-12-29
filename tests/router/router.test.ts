@@ -3221,7 +3221,11 @@ describe('history modes', () => {
   const typeHash = async (hash: string) => {
     const done = popped();
     window.location.hash = hash;
-    if (inject('engine') === undefined) window.dispatchEvent(new PopStateEvent('popstate'));
+    if (inject('engine') === undefined) {
+      // a browser gives the new entry no state, and happy-dom keeps the old one
+      window.history.replaceState(null, '');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    }
     await done;
     await flush();
   };
@@ -3386,6 +3390,194 @@ describe('history modes', () => {
       document.body.append(link);
       click(link);
       expect(at()).toEqual(['/users/1', 'a', '#top', '#/users/1?tab=a#top']);
+    });
+  });
+
+  describe('a fragment that is no route while a guard decides (#420)', () => {
+    /** Starts a router on `/b`, after `/a`, whose guard answers only when the test tells it to. */
+    const hold = async (options: Partial<RouterOptions> = { history: 'hash' }) => {
+      let holding = false;
+      const answers: ((decision: boolean | string) => void)[] = [];
+      const guard = vi.fn(() =>
+        holding ? new Promise<boolean | string>((done) => answers.push(done)) : true,
+      );
+      const shown = show({ beforeEach: guard, ...options });
+      await flush();
+      await shown.router.navigate('/a');
+      await shown.router.navigate('/b');
+      holding = true;
+      /** Answers one held guard; the guards that run after it decide at once. */
+      const answer = async (decision: boolean | string, index = 0) => {
+        holding = false;
+        answers[index](decision);
+        await flush();
+      };
+      /** Makes the guards that run from now on wait again. */
+      const wait = () => {
+        holding = true;
+      };
+      return { ...shown, guard, answer, wait };
+    };
+
+    /** The path of the router, the text of the outlet and the fragment of the address. */
+    const state = ({ router, outlet }: ReturnType<typeof show>) => [
+      router.location.value?.path,
+      outlet.textContent,
+      location.hash,
+    ];
+
+    it('commits the location a back was checked for, and leaves the address', async () => {
+      const held = await hold();
+      await back(held.router);
+      await typeHash('#section');
+      expect(held.guard).toHaveBeenCalledTimes(4);
+      expect(state(held)).toEqual(['/b', 'b', '#section']);
+      await held.answer(true);
+      expect(state(held)).toEqual(['/a', 'a', '#section']);
+    });
+
+    it('puts the old location back into the address when that guard cancels', async () => {
+      const held = await hold();
+      await back(held.router);
+      await typeHash('#section');
+      await held.answer(false);
+      expect(state(held)).toEqual(['/b', 'b', '#/b']);
+    });
+
+    it('replaces the entry when that guard redirects', async () => {
+      const held = await hold();
+      await back(held.router);
+      await typeHash('#section');
+      await held.answer('/login');
+      expect(state(held)).toEqual(['/login', 'login', '#/login']);
+    });
+
+    it('resolves a relative redirect of that guard from where the back was going (#427)', async () => {
+      const held = await hold();
+      await back(held.router);
+      await typeHash('#section');
+      await held.answer('?tab=b');
+      expect(state(held)).toEqual(['/a', 'a', '#/a?tab=b']);
+    });
+
+    it('does not scroll away from where the fragment took the window', async () => {
+      vi.mocked(pageSessionStorage).mockReturnValue(undefined);
+      const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+      const held = await hold({ history: 'hash', scrollRestoration: true });
+      await back(held.router);
+      await typeHash('#section');
+      scrollTo.mockClear();
+      await held.answer(true);
+      expect(state(held)).toEqual(['/a', 'a', '#section']);
+      expect(scrollTo).not.toHaveBeenCalled();
+      expect((history.state as { ecmact?: string }).ecmact).toEqual(expect.any(String));
+    });
+
+    it('restores the position of an entry that holds no route', async () => {
+      vi.mocked(pageSessionStorage).mockReturnValue(undefined);
+      const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+      const held = await hold({ history: 'hash', scrollRestoration: true });
+      await back(held.router);
+      await typeHash('#section');
+      await held.answer(true);
+      vi.spyOn(window, 'scrollY', 'get').mockReturnValue(700);
+      await held.router.navigate('/c');
+      held.wait();
+      let done = popped();
+      window.history.go(-2);
+      await done;
+      done = popped();
+      window.history.forward();
+      await done;
+      scrollTo.mockClear();
+      await held.answer(true, 1);
+      expect(state(held)).toEqual(['/a', 'a', '#section']);
+      expect(scrollTo).toHaveBeenLastCalledWith(0, 700);
+    });
+
+    it('finishes a pending navigate, which writes its own address', async () => {
+      const held = await hold();
+      const done = held.router.navigate('/c');
+      await typeHash('#section');
+      await held.answer(true);
+      expect(await done).toBe(true);
+      expect(state(held)).toEqual(['/c', 'c', '#/c']);
+    });
+
+    it('keeps the fragment when the guard of a pending navigate cancels', async () => {
+      const held = await hold();
+      const done = held.router.navigate('/c');
+      await typeHash('#section');
+      await held.answer(false);
+      expect(await done).toBe(false);
+      expect(state(held)).toEqual(['/b', 'b', '#section']);
+    });
+
+    it('follows the redirect of the guard of a pending navigate', async () => {
+      const held = await hold();
+      const done = held.router.navigate('/c');
+      await typeHash('#section');
+      await held.answer('/login');
+      expect(await done).toBe(true);
+      expect(state(held)).toEqual(['/login', 'login', '#/login']);
+    });
+
+    it('drops the pending decision when the fragment is a route again', async () => {
+      const held = await hold();
+      await back(held.router);
+      await typeHash('#section');
+      await typeHash('#/c');
+      await held.answer(true, 1);
+      expect(state(held)).toEqual(['/c', 'c', '#/c']);
+      await held.answer(true, 0);
+      expect(state(held)).toEqual(['/c', 'c', '#/c']);
+    });
+
+    it('cannot happen to the path router, where every fragment is part of a route', async () => {
+      const held = await hold({});
+      await back(held.router);
+      await typeHash('#section');
+      await held.answer(true, 1);
+      await held.answer(true, 0);
+      expect(held.router.location.value.path).toBe('/a');
+      expect(held.router.location.value.hash).toBe('#section');
+      expect(held.outlet.textContent).toBe('a');
+    });
+  });
+
+  describe('a relative target after a plain anchor (#427)', () => {
+    /** Starts a hash router on `/b?x=1` and follows a plain anchor from there. */
+    const anchored = async (options: Partial<RouterOptions> = {}) => {
+      const shown = show({ history: 'hash', ...options });
+      await shown.router.navigate('/b?x=1');
+      await typeHash('#section');
+      return shown;
+    };
+
+    it('navigates from the location of the router', async () => {
+      const { router, outlet } = await anchored();
+      await router.navigate('?tab=b');
+      expect(location.hash).toBe('#/b?tab=b');
+      expect(outlet.textContent).toBe('b');
+    });
+
+    it('keeps the query for a target that is only a hash', async () => {
+      const { router } = await anchored();
+      await router.navigate('#top');
+      expect(location.hash).toBe('#/b?x=1#top');
+    });
+
+    it('gives a link the location of the router', async () => {
+      const { router } = await anchored();
+      expect(router.link({ to: '?tab=b' }).getAttribute('href')).toBe('#/b?tab=b');
+    });
+
+    it('follows a relative redirect of a guard from the location of the router', async () => {
+      const { router } = await anchored({
+        beforeEach: ({ path }) => (path === '/c' ? '?tab=b' : true),
+      });
+      await router.navigate('/c');
+      expect(location.hash).toBe('#/b?tab=b');
     });
   });
 
