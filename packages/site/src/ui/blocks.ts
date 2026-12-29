@@ -4,6 +4,7 @@ import type { Block, HeadingBlock, TableBlock } from '@site/content/types';
 import { anchorIds, headingAliases } from '@site/lib/anchors';
 import { parseInline } from '@site/lib/inline';
 import { CodeBlock } from '@site/ui/codeBlock';
+import { headingLink } from '@site/ui/headingLink';
 import { WidgetFrame } from '@site/ui/widgetFrame';
 
 const { aside, div, li, p, span, strong, table, tbody, td, th, thead, tr } = tags;
@@ -85,8 +86,8 @@ export const renderTable = (block: TableBlock, labelledBy?: string) => {
 };
 
 /**
- * Renders the blocks of a page into DOM nodes and collects the headings. A heading has the id of its text and an
- * empty `span` for each of its aliases, so that an old link still lands on it. A widget that has no source to show is left
+ * Renders the blocks of a page into DOM nodes and collects the headings. A heading has the id of its text, a `#` that
+ * copies the link to it and an empty `span` for each of its aliases, so that an old link still lands on it. A widget that has no source to show is left
  * out.
  *
  * @param blocks - The blocks.
@@ -124,12 +125,17 @@ export const renderBlocks = (blocks: Block[], here?: string): Rendered => {
           text: block.text.replace(/`/g, ''),
           level: block.type === 'h2' ? 2 : 3,
         });
+        const content = parseInline(block.text);
+        const title = content
+          .map((part) => (typeof part === 'string' ? part : part.textContent))
+          .join('');
         return tags[block.type](
-          { id, tabindex: -1 },
+          { id, tabindex: -1, 'aria-label': title },
+          headingLink(id, title),
           (aliases[at] as string[]).map((alias) =>
             span({ id: alias, class: 'anchor', tabindex: -1 }),
           ),
-          parseInline(block.text),
+          content,
         );
       }
       case 'p':

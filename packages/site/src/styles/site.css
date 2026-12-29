@@ -1576,6 +1576,51 @@ canvas.grain {
   line-height: 1.2;
 }
 
+/* The `#` of a heading sits in the gutter at its left, so the text keeps its column. What it says after a copy floats above it. */
+.prose > :is(h2, h3) {
+  position: relative;
+}
+
+.heading-link {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  color: var(--muted);
+  font: 500 1rem/1 var(--mono);
+  text-decoration: none;
+}
+
+.heading-link::before {
+  content: '#';
+}
+
+.heading-link:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.heading-link:focus-visible {
+  outline-offset: 0;
+  border-radius: 4px;
+}
+
+.heading-link:not([data-note=''])::after {
+  content: attr(data-note);
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--ink);
+  font: 600 0.75rem/1.4 var(--font);
+  white-space: nowrap;
+}
+
 .prose > h1:focus-visible {
   outline-offset: 6px;
 }

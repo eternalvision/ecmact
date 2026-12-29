@@ -81,6 +81,39 @@ describe('renderBlocks', () => {
     ]);
   });
 
+  it('gives each section heading a link that copies its address and says so', async () => {
+    vi.useFakeTimers();
+    const writeText = vi.fn(async () => {});
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    const { host } = render(h2('Read `it`'), h3('Sub'));
+    const heading = host.querySelector('h2')!;
+    const link = heading.querySelector<HTMLAnchorElement>('.heading-link')!;
+    expect(heading.getAttribute('aria-label')).toBe('Read it');
+    expect(heading.textContent).toBe('Read it');
+    expect(link.getAttribute('href')).toBe('#read-it');
+    expect(link.getAttribute('aria-label')).toBe('Copy a link to the section: Read it');
+    expect(host.querySelectorAll('h3 .heading-link')).toHaveLength(1);
+    expect(link.dataset.note).toBe('');
+    link.click();
+    await vi.advanceTimersByTimeAsync(20);
+    expect(writeText).toHaveBeenCalledWith(new URL('#read-it', window.location.href).href);
+    expect(link.dataset.note).toBe('Link copied');
+    expect(document.querySelector('.sr-status')?.textContent).toBe('Link copied');
+    await vi.advanceTimersByTimeAsync(1500);
+    expect(link.dataset.note).toBe('');
+    vi.useRealTimers();
+  });
+
+  it('says when the address could not be copied', async () => {
+    vi.stubGlobal('navigator', {});
+    const execCommand = document.execCommand;
+    document.execCommand = vi.fn(() => false);
+    const link = render(h2('A')).host.querySelector<HTMLAnchorElement>('.heading-link')!;
+    link.click();
+    await vi.waitFor(() => expect(link.dataset.note).toBe('Not copied'));
+    document.execCommand = execCommand;
+  });
+
   it('gives a heading without letters a fallback id', () => {
     const { headings } = render(h2('???'));
     expect(headings[0]?.id).toBe('section');

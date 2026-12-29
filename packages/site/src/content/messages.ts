@@ -33,6 +33,9 @@ export interface Messages {
     skipToc: string;
     table: string;
     topics: string;
+    headingLink: string;
+    headingCopied: string;
+    headingFailed: string;
     groups: Record<'Start' | 'Core' | 'Application' | 'Delivery' | 'Reference', string>;
     callouts: Record<'note' | 'tip' | 'warning', string>;
   };
@@ -198,6 +201,9 @@ const en: Messages = {
     skipToc: 'Skip to the sections of this page',
     table: 'Table',
     topics: 'Topics',
+    headingLink: 'Copy a link to the section',
+    headingCopied: 'Link copied',
+    headingFailed: 'Not copied',
     groups: {
       Start: 'Start',
       Core: 'Core',
@@ -627,6 +633,9 @@ const ru: Messages = {
     skipToc: 'Перейти к разделам страницы',
     table: 'Таблица',
     topics: 'Темы',
+    headingLink: 'Скопировать ссылку на раздел',
+    headingCopied: 'Ссылка скопирована',
+    headingFailed: 'Не скопировано',
     groups: {
       Start: 'Начало',
       Core: 'Основы',
