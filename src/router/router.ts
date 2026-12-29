@@ -421,10 +421,13 @@ export const createRouter = ({
   };
   /**
    * Copies the location of the history into the `location` signal. It is called after a write and after a traversal
-   * that was checked, where the history holds a route.
+   * that was checked.
+   *
+   * @param checked - The location the guards of a traversal were asked about: it is used where the history holds no
+   * route any more, as a fragment that is no route came while they decided.
    */
-  const synchronize = () => {
-    location.value = entries.read() as RouterLocation;
+  const synchronize = (checked?: RouterLocation) => {
+    location.value = (entries.read() ?? checked) as RouterLocation;
   };
 
   const current = ownComputed(() => find(location.value.path));
@@ -566,8 +569,9 @@ export const createRouter = ({
       const to = scroller?.enter(true);
       if (decision === true) {
         next(viewTransition && transitionsAvailable());
-        if (dev) reportNavigation(router, 'pop', entries.read(), find);
-        synchronize();
+        // read again for the write: a reader of the report may navigate
+        if (dev) reportNavigation(router, 'pop', entries.read() ?? target, find);
+        synchronize(target);
         owe(to);
         applyScroll();
       } else {
