@@ -3452,6 +3452,14 @@ describe('history modes', () => {
       expect(state(held)).toEqual(['/login', 'login', '#/login']);
     });
 
+    it('resolves a relative redirect of that guard from where the back was going (#427)', async () => {
+      const held = await hold();
+      await back(held.router);
+      await typeHash('#section');
+      await held.answer('?tab=b');
+      expect(state(held)).toEqual(['/a', 'a', '#/a?tab=b']);
+    });
+
     it('does not scroll away from where the fragment took the window', async () => {
       vi.mocked(pageSessionStorage).mockReturnValue(undefined);
       const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
@@ -3534,6 +3542,42 @@ describe('history modes', () => {
       expect(held.router.location.value.path).toBe('/a');
       expect(held.router.location.value.hash).toBe('#section');
       expect(held.outlet.textContent).toBe('a');
+    });
+  });
+
+  describe('a relative target after a plain anchor (#427)', () => {
+    /** Starts a hash router on `/b?x=1` and follows a plain anchor from there. */
+    const anchored = async (options: Partial<RouterOptions> = {}) => {
+      const shown = show({ history: 'hash', ...options });
+      await shown.router.navigate('/b?x=1');
+      await typeHash('#section');
+      return shown;
+    };
+
+    it('navigates from the location of the router', async () => {
+      const { router, outlet } = await anchored();
+      await router.navigate('?tab=b');
+      expect(location.hash).toBe('#/b?tab=b');
+      expect(outlet.textContent).toBe('b');
+    });
+
+    it('keeps the query for a target that is only a hash', async () => {
+      const { router } = await anchored();
+      await router.navigate('#top');
+      expect(location.hash).toBe('#/b?x=1#top');
+    });
+
+    it('gives a link the location of the router', async () => {
+      const { router } = await anchored();
+      expect(router.link({ to: '?tab=b' }).getAttribute('href')).toBe('#/b?tab=b');
+    });
+
+    it('follows a relative redirect of a guard from the location of the router', async () => {
+      const { router } = await anchored({
+        beforeEach: ({ path }) => (path === '/c' ? '?tab=b' : true),
+      });
+      await router.navigate('/c');
+      expect(location.hash).toBe('#/b?tab=b');
     });
   });
 

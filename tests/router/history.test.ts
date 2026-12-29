@@ -124,6 +124,26 @@ describe('hash history', () => {
     expect(entries.href('mailto:a@b.c')).toBe('mailto:a@b.c');
   });
 
+  it('resolves against the route it read or wrote last where the fragment is no route', () => {
+    history.replaceState(null, '', '/page.html#section');
+    const entries = createHistory('hash', '');
+    const path = () => {
+      const { pathname, search } = new URL(entries.resolve('?tab=b'));
+      return pathname + search;
+    };
+    expect(path()).toBe('/?tab=b');
+    history.replaceState(null, '', '#/users/1');
+    entries.read();
+    history.replaceState(null, '', '#section');
+    expect(path()).toBe('/users/1?tab=b');
+    entries.write(false, null, '/a');
+    history.replaceState(null, '', '#section');
+    expect(path()).toBe('/a?tab=b');
+    entries.restore(null, '/b');
+    history.replaceState(null, '', '#section');
+    expect(path()).toBe('/b?tab=b');
+  });
+
   it('follows popstate, and stops', () => {
     const entries = createHistory('hash', '');
     const handler = vi.fn();
