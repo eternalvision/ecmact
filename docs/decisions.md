@@ -1421,3 +1421,12 @@ Items 6 to 10 change widgets against the design board, by his word.
 - Chosen by the owner: a grain gradient, after the effect of that name of shaders.paper.design, for the dock and for the code blocks. The GLSL is our own; no package and no code of that project is used.
 - The dock draws it live. Every code block shows one picture, rendered once by WebGL, which drifts only while the block is hovered or holds the focus: one context, and no motion under code that is being read.
 - The comment and punctuation colours of the code go from `#8c8072` to `#b3a695`, so that the picture can show and the code keeps 4.5:1 over it.
+
+## D273 (2026-12-29) One grain gradient for many surfaces, and the stage without its headline (#267)
+
+By the owner's word, after seeing D272:
+
+- The grain gradient is behind the dock, every code block, the two cards of the docs and every table, live and leaning towards the pointer, each with a light and a speed of its own, chosen by chance. It replaces the one still picture of the code blocks of D272. One WebGL context draws them all.
+- Those surfaces take the dark set in both themes, and their dim colours are lifted to `--bronze-hot`, so that the gradient can be bright enough to see and the text keeps 4.5:1.
+- The dock has a pause button (WCAG 2.2.2), and it shares its choice with the other pause controls.
+- On the stage the headline panel is not shown (it stays for assistive technology), the minimap stands at the top left and the toolbar at the top right.

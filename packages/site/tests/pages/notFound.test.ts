@@ -103,10 +103,7 @@ describe('the calm views (M06)', () => {
     );
     expect(rules.length).toBeGreaterThan(20);
     rules.forEach((match) => {
-      // the one animation a code block has: the drift of its grain while it is hovered.
-      expect(match[2]!.replace(/animation: code-drift[^;]*;/, ''), match[1]).not.toMatch(
-        /animation/,
-      );
+      expect(match[2], match[1]).not.toMatch(/animation/);
       [...match[2]!.matchAll(/transition:[^;]*/g)].forEach((transition) =>
         [...transition[0].matchAll(/([\d.]+)(m?s)/g)].forEach((time) =>
           expect(Number(time[1]) * (time[2] === 's' ? 1000 : 1), match[1]).toBeLessThanOrEqual(200),
@@ -129,10 +126,7 @@ describe('the calm views (M06)', () => {
     );
     expect(rules.length).toBeGreaterThan(20);
     rules.forEach((match) => {
-      // the one animation a code block has: the drift of its grain while it is hovered.
-      expect(match[2]!.replace(/animation: code-drift[^;]*;/, ''), match[1]).not.toMatch(
-        /animation/,
-      );
+      expect(match[2], match[1]).not.toMatch(/animation/);
       [...match[2]!.matchAll(/transition:[^;]*/g)].forEach((transition) =>
         [...transition[0].matchAll(/([\d.]+)(m?s)/g)].forEach((time) =>
           expect(Number(time[1]) * (time[2] === 's' ? 1000 : 1), match[1]).toBeLessThanOrEqual(200),
@@ -180,10 +174,7 @@ describe('the calm views (M06)', () => {
     );
     expect(rules.length).toBeGreaterThan(15);
     rules.forEach((match) => {
-      // the one animation a code block has: the drift of its grain while it is hovered.
-      expect(match[2]!.replace(/animation: code-drift[^;]*;/, ''), match[1]).not.toMatch(
-        /animation/,
-      );
+      expect(match[2], match[1]).not.toMatch(/animation/);
       [...match[2]!.matchAll(/transition:[^;]*/g)].forEach((transition) =>
         [...transition[0].matchAll(/([\d.]+)(m?s)/g)].forEach((time) =>
           expect(Number(time[1]) * (time[2] === 's' ? 1000 : 1), match[1]).toBeLessThanOrEqual(200),

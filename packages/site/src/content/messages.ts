@@ -8,6 +8,7 @@ export interface Messages {
     widgets: string;
     starter: string;
     label: string;
+    pause: string;
   };
   /** The mark and the buttons of the dock. */
   chrome: {
@@ -179,6 +180,7 @@ const en: Messages = {
     widgets: 'Widgets',
     starter: 'Starter',
     label: 'Main',
+    pause: 'Pause motion',
   },
   chrome: {
     home: 'ECMact, home',
@@ -611,6 +613,7 @@ const ru: Messages = {
     widgets: 'Виджеты',
     starter: 'Стартер',
     label: 'Основная',
+    pause: 'Остановить движение',
   },
   chrome: {
     home: 'ECMact, главная',

@@ -27,7 +27,6 @@ deck-stage {
   --pan-x: 0px;
   --pan-y: 0px;
   --zoom: 1;
-  --below: 0px;
   container-type: inline-size;
   position: relative;
   box-sizing: border-box;
@@ -335,9 +334,15 @@ deck-stage {
 .deck-hero {
   top: 24px;
   left: 24px;
-  max-width: 420px;
-  padding: 22px 26px;
-  border-radius: 28px;
+}
+
+/* On the stage the headline is for assistive technology and for the outline of the page only (D273). */
+.deck-stage:not([data-column]) > .deck-hero {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .deck-hero h1 {
@@ -368,8 +373,8 @@ deck-stage {
 }
 
 .deck-tools {
-  bottom: calc(24px + var(--below));
-  left: 24px;
+  top: 24px;
+  right: 24px;
   display: flex;
   align-items: center;
   gap: 2px;
@@ -420,8 +425,8 @@ deck-stage {
 }
 
 .deck-map {
-  right: 24px;
-  bottom: calc(24px + var(--below));
+  top: 24px;
+  left: 24px;
   overflow: hidden;
   border-radius: 16px;
   cursor: pointer;

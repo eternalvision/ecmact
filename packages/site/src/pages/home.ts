@@ -2,7 +2,7 @@ import { effect, em, signal, tags, type Router, type Signal } from 'ecmact';
 import { text } from '@site/content/messages';
 import { create, entryName, source } from '@site/demos/estimate';
 import { external, followInternalLinks } from '@site/lib/links';
-import { readPaused, startCast, startMotion, writePaused } from '@site/lib/motion';
+import { followPause, readPaused, startCast, startMotion, writePaused } from '@site/lib/motion';
 import { CodeBlock } from '@site/ui/codeBlock';
 import { copyButton } from '@site/ui/copyButton';
 import { svg } from '@site/ui/logo';
@@ -322,5 +322,6 @@ export const home = (router: Router) => {
     homeContents(),
   );
   followInternalLinks(page, router);
+  followPause(page, paused);
   return page;
 };

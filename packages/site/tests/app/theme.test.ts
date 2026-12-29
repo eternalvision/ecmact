@@ -238,7 +238,7 @@ describe('stylesheet themes', () => {
     ) as Record<string, string>;
   };
 
-  const darkSelector = ':root, .code, .cast, .dock, .stage';
+  const darkSelector = ':root, .code, .cast, .dock, .fold, .table-wrap, .stage';
   const lightSystemSelector = ":root:not([data-theme='dark'])";
   const lightSelector = ":root[data-theme='light']";
 
@@ -375,7 +375,7 @@ describe('stylesheet themes', () => {
 
   it('uses only declared tokens', () => {
     const used = new Set([...stylesheet.matchAll(/var\((--[\w-]+)/g)].map((match) => match[1]));
-    // `--i` is the place of a card in the fan, set by the page on the card itself; `--open` is the share of the fan that is open, set by the scroll script on the cards; `--step` and `--cw` are the step and the width of a card; `--tilt` is how far the code card lies back, set by the scroll script on the card; `--page` is the colour of the page for the scopes where `--ink` is the dark; `--fade` is the height of the strip where the back of the cast panel fades out; `--tip-arrow` is how far along the tooltip of a name in code its arrow sits, set by the script, `--rise` is the way the tooltip rises when it opens, and `--code-grain` is the picture behind the code blocks, set by `codeGrain.ts`.
+    // `--i` is the place of a card in the fan, set by the page on the card itself; `--open` is the share of the fan that is open, set by the scroll script on the cards; `--step` and `--cw` are the step and the width of a card; `--tilt` is how far the code card lies back, set by the scroll script on the card; `--page` is the colour of the page for the scopes where `--ink` is the dark; `--fade` is the height of the strip where the back of the cast panel fades out; `--tip-arrow` is how far along the tooltip of a name in code its arrow sits, set by the script, `--rise` is the way the tooltip rises when it opens, and `--grain-text` is the dimmest text colour of a surface with the grain gradient.
     const others = new Set([
       '--font',
       '--mono',
@@ -392,7 +392,7 @@ describe('stylesheet themes', () => {
       '--page',
       '--tip-arrow',
       '--rise',
-      '--code-grain',
+      '--grain-text',
     ]);
     used.forEach((name) => {
       expect(names.includes(name!) || others.has(name!), name).toBe(true);
@@ -412,13 +412,23 @@ describe('stylesheet themes', () => {
 
   it('gives the code card, the cast panel, the dock and the stage the dark set under both themes (A07)', () => {
     const rule = rules().find((candidate) => candidate.selector === darkSelector)!;
-    expect(rule.selector.split(', ')).toEqual([':root', '.code', '.cast', '.dock', '.stage']);
+    expect(rule.selector.split(', ')).toEqual([
+      ':root',
+      '.code',
+      '.cast',
+      '.dock',
+      '.fold',
+      '.table-wrap',
+      '.stage',
+    ]);
     expect(rule.body).toContain('color-scheme: dark;');
     names.forEach((name) => expect(rule.body, name).toContain(`${name}:`));
     // No other rule declares a token, so nothing can reach the scopes from outside the three blocks.
     const blocks = [darkSelector, lightSystemSelector, lightSelector];
+    // the one exception: a surface with the grain gradient lifts its dim colours over it (D272).
+    const lifted = '.code.has-grain, .fold.has-grain, .table-wrap.has-grain';
     rules()
-      .filter((candidate) => !blocks.includes(candidate.selector))
+      .filter((candidate) => ![...blocks, lifted].includes(candidate.selector))
       .forEach((candidate) => {
         names.forEach((name) => {
           expect(candidate.body, `${candidate.selector} declares ${name}`).not.toMatch(
@@ -510,8 +520,8 @@ describe('stylesheet themes', () => {
       '--tok-type': '#e9d3b4',
       '--tok-number': '#e8a76d',
       '--tok-attribute': '#e8a76d',
-      '--tok-comment': '#b3a695',
-      '--tok-punctuation': '#b3a695',
+      '--tok-comment': '#8c8072',
+      '--tok-punctuation': '#8c8072',
       '--code-text': '#e9e0d2',
     };
     expect(dark).toMatchObject(expected);
@@ -869,9 +879,9 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     expect(dock).toContain('position: fixed');
     expect(dock).toContain('bottom: 12px');
     expect(dock).toContain('border-radius: 32px');
-    expect(body('.dock-back')).toContain('z-index: -1');
-    expect(body('.dock-back')).toContain('pointer-events: none');
-    expect(body('.dock-back')).toContain('var(--cast-ink)');
+    expect(dock).toContain('var(--cast-ink)');
+    expect(body('canvas.grain')).toContain('z-index: -1');
+    expect(body('canvas.grain')).toContain('pointer-events: none');
   });
 
   it('gives every page room for the dock, at its end and for what takes the focus', () => {
@@ -954,7 +964,7 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     expect(body('.pause')).toContain('bottom: calc(var(--fade) + 12px)');
     // `--ink` is the dark inside the scope of the panel, so the page colour is read at the root, where it is the theme's.
     expect(body(':root')).toContain('--page: var(--ink)');
-    expect(body(':root, .code, .cast, .dock, .stage')).not.toContain('--page');
+    expect(body(':root, .code, .cast, .dock, .fold, .table-wrap, .stage')).not.toContain('--page');
     expect(body(":root[data-theme='light']")).not.toContain('--page');
   });
 

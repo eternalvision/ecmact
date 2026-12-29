@@ -1,3 +1,4 @@
+import type { Signal } from 'ecmact';
 import { openContext } from '@site/lib/gl';
 
 /** The key under which the pause control of the home page keeps its choice. */
@@ -84,7 +85,27 @@ export const writePaused = (paused: boolean) => {
   } catch {
     // The choice lasts for this visit only.
   }
-  window.dispatchEvent(new Event(motionEvent));
+  window.dispatchEvent(new CustomEvent(motionEvent, { detail: paused }));
+};
+
+/**
+ * Keeps a pause control in step with the others: a choice made on one of them reaches the signal of this one. It stops
+ * listening once the element has left the page.
+ *
+ * @param element - The element the control stands in.
+ * @param paused - What the control shows.
+ */
+export const followPause = (element: Element, paused: Signal<boolean>) => {
+  /**
+   * Takes the choice over.
+   *
+   * @param event - The event, whose detail is the choice.
+   */
+  const onPause = (event: Event) => {
+    if (!element.isConnected) window.removeEventListener(motionEvent, onPause);
+    else paused.value = (event as CustomEvent<boolean>).detail;
+  };
+  window.addEventListener(motionEvent, onPause);
 };
 
 /**

@@ -329,9 +329,6 @@ export const Stage = (slots: StageSlot[], copy: StageCopy) => {
     map,
   );
 
-  /** The panels that show at the lower edge, which follow the edge of the window. */
-  const lower = [tools, map];
-
   /**
    * Reads the size of the stage now.
    */
@@ -387,7 +384,7 @@ export const Stage = (slots: StageSlot[], copy: StageCopy) => {
    */
   const panels = (): Rect[] => {
     const own = stage.getBoundingClientRect();
-    return [hero, ...lower]
+    return [tools, map]
       .map((panel) => panel.getBoundingClientRect())
       .filter((box) => box.width > 0 && box.height > 0)
       .map((box) => ({
@@ -439,14 +436,6 @@ export const Stage = (slots: StageSlot[], copy: StageCopy) => {
     return box.top + moved >= -1 && box.bottom + moved <= window.innerHeight + 1;
   };
 
-  /** Keeps the lower panels in the part of the stage that the window shows, and never over the hero panel. */
-  const dock = () => {
-    const own = stage.getBoundingClientRect();
-    const room = own.height - hero.offsetHeight - 160;
-    const under = Math.max(0, Math.min(own.bottom - window.innerHeight, room));
-    stage.style.setProperty('--below', `${column.value ? 0 : under}px`);
-  };
-
   /** Decides between the stage and the column (J12) and holds the pan inside its limits (J15). */
   const layout = () => {
     const narrow = stage.clientWidth < columnBelow || window.matchMedia(coarseQuery).matches;
@@ -462,7 +451,6 @@ export const Stage = (slots: StageSlot[], copy: StageCopy) => {
         : startPan(size.value, field, zoom.value);
       started = true;
     }
-    dock();
   };
 
   /**
@@ -857,7 +845,6 @@ export const Stage = (slots: StageSlot[], copy: StageCopy) => {
       'scroll',
       () => {
         lastScroll = { x: window.scrollX, y: window.scrollY };
-        dock();
       },
       { passive: true },
     );
@@ -880,7 +867,6 @@ export const Stage = (slots: StageSlot[], copy: StageCopy) => {
     on(outButton, 'click', () => step(-1));
     on(inButton, 'click', () => step(1));
     on(allButton, 'click', () => copy.open('list'));
-    dock();
 
     let seen: IntersectionObserver | undefined;
     if (column.value && typeof IntersectionObserver === 'function') {

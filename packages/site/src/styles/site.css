@@ -161,6 +161,8 @@
 .code,
 .cast,
 .dock,
+.fold,
+.table-wrap,
 .stage {
   color-scheme: dark;
   --ink: #0d0b09;
@@ -187,8 +189,8 @@
   --tok-type: #e9d3b4;
   --tok-number: #e8a76d;
   --tok-attribute: #e8a76d;
-  --tok-comment: #b3a695;
-  --tok-punctuation: #b3a695;
+  --tok-comment: #8c8072;
+  --tok-punctuation: #8c8072;
   --cast-ink: #0b0806;
   --cast-text: #f4ebde;
   --cast-muted: #d8c9b4;
@@ -231,8 +233,8 @@
     --tok-type: #e9d3b4;
     --tok-number: #e8a76d;
     --tok-attribute: #e8a76d;
-    --tok-comment: #b3a695;
-    --tok-punctuation: #b3a695;
+    --tok-comment: #8c8072;
+    --tok-punctuation: #8c8072;
     --cast-ink: #0b0806;
     --cast-text: #f4ebde;
     --cast-muted: #d8c9b4;
@@ -274,8 +276,8 @@
   --tok-type: #e9d3b4;
   --tok-number: #e8a76d;
   --tok-attribute: #e8a76d;
-  --tok-comment: #b3a695;
-  --tok-punctuation: #b3a695;
+  --tok-comment: #8c8072;
+  --tok-punctuation: #8c8072;
   --cast-ink: #0b0806;
   --cast-text: #f4ebde;
   --cast-muted: #d8c9b4;
@@ -394,48 +396,19 @@ pre code {
   border: 1px solid color-mix(in srgb, var(--cast-glow) 34%, var(--cast-ink));
   border-radius: 32px;
   isolation: isolate;
-  color: var(--cast-text);
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--cast-ring) 28%, transparent),
-    0 18px 40px -14px color-mix(in srgb, var(--cast-ink) 80%, transparent);
-}
-
-/* The gradient of the back is what shows without WebGL: three still drops, dark enough for the text over them. */
-.dock-back {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
   overflow: hidden;
-  /* The radius of the dock inside its border: `inherit` would take it from the component between them. */
-  border-radius: 31px;
+  /* What shows without WebGL: still drops, dark enough for the text over them. */
   background:
     radial-gradient(
       45% 120% at 18% 100%,
       color-mix(in srgb, var(--cast-mid) 55%, var(--cast-ink)),
       transparent 72%
     ),
-    radial-gradient(40% 130% at 60% 0%, var(--cast-deep), transparent 70%),
-    radial-gradient(
-      35% 110% at 90% 90%,
-      color-mix(in srgb, var(--cast-mid) 45%, var(--cast-ink)),
-      transparent 70%
-    ),
-    var(--cast-ink);
-  pointer-events: none;
-}
-
-.dock-gl {
-  display: none;
-  width: 100%;
-  height: 100%;
-}
-
-.dock.has-gl .dock-gl {
-  display: block;
-}
-
-em-liquid-back {
-  display: contents;
+    radial-gradient(40% 130% at 60% 0%, var(--cast-deep), transparent 70%), var(--cast-ink);
+  color: var(--cast-text);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--cast-ring) 28%, transparent),
+    0 18px 40px -14px color-mix(in srgb, var(--cast-ink) 80%, transparent);
 }
 
 .dock-nav {
@@ -1304,23 +1277,50 @@ em-motion-control {
   min-width: 0;
 }
 
-/* The grain gradient behind the code: one picture for every block (`codeGrain.ts`). It is still, and drifts while the block is hovered or holds the focus. */
-.code {
-  background-image: var(--code-grain, none);
-  background-size: max(100%, 640px) max(160%, 400px);
+/* The grain gradient behind the code, the cards of the docs and the tables, and in the dock (`grainCast.ts`, D272). Its canvas lies over the ground of the surface and under what the surface holds. */
+.code,
+.fold,
+.table-wrap {
+  position: relative;
+  isolation: isolate;
+  --grain-text: var(--bronze-hot);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .code:hover,
-  .code:focus-within {
-    animation: code-drift 9s ease-in-out infinite alternate;
-  }
+.dock {
+  --grain-text: var(--cast-text);
 }
 
-@keyframes code-drift {
-  to {
-    background-position: 100% 100%;
-  }
+/* The button of the dock shows what a press does: pause, or go on. */
+.dock-pause .icon-run,
+.dock-pause[aria-pressed='true'] .icon-pause {
+  display: none;
+}
+
+.dock-pause[aria-pressed='true'] .icon-run {
+  display: inline;
+}
+
+canvas.grain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* The dim colours are lifted over the gradient, so that it can be bright enough to be seen. */
+.code.has-grain,
+.fold.has-grain,
+.table-wrap.has-grain {
+  color: var(--text);
+  --muted: var(--grain-text);
+  --tok-comment: var(--grain-text);
+  --tok-punctuation: var(--grain-text);
+}
+
+.table-wrap.has-grain th {
+  background: transparent;
 }
 
 .code-bar {

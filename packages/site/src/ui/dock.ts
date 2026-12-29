@@ -1,13 +1,13 @@
-import { em, tags, type Router } from 'ecmact';
+import { signal, tags, type Router } from 'ecmact';
 import { text } from '@site/content/messages';
-import { startDockCast } from '@site/lib/dockCast';
 import { external } from '@site/lib/links';
+import { followPause, readPaused, writePaused } from '@site/lib/motion';
 import { LanguageToggle } from '@site/ui/languageToggle';
 import { Logo, svg } from '@site/ui/logo';
 import { StarterLink } from '@site/ui/starterDialog';
 import { ThemeToggle } from '@site/ui/themeToggle';
 
-const { a, canvas, div, header, nav, span } = tags;
+const { a, button, header, nav, span } = tags;
 
 /** The mark of GitHub, in a 16 by 16 box. */
 const githubMark =
@@ -35,25 +35,49 @@ const githubLink = () => {
 };
 
 /**
- * The liquid under the items of the dock: the canvas of the shader, with the CSS gradient of the back under it where
- * the shader is not drawn. It draws while it is in the document and stops when it leaves.
+ * The pause control of the dock, which stops everything that moves by itself and keeps the choice (WCAG 2.2.2). The
+ * pause controls of the home page and of the docs share the choice.
  *
- * @returns The element.
+ * @returns The button.
  */
-const liquid = () =>
-  em.LiquidBack(
-    {
-      shadow: false,
-      /**
-       * Runs the liquid while the dock is in the document.
-       *
-       * @param host - The component, inside the dock.
-       * @returns The function that stops it.
-       */
-      mounted: (host) => startDockCast(host.closest('.dock') as HTMLElement).stop,
-    },
-    div({ class: 'dock-back', 'aria-hidden': 'true' }, canvas({ class: 'dock-gl' })),
+const pauseControl = () => {
+  const paused = signal(readPaused());
+  const mark = svg('svg', {
+    viewBox: '0 0 24 24',
+    width: '18',
+    height: '18',
+    fill: 'currentColor',
+    'aria-hidden': 'true',
+    focusable: 'false',
+  });
+  mark.append(
+    svg('path', { class: 'icon-pause', d: 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z' }),
+    svg('path', { class: 'icon-run', d: 'M8 5l11 7-11 7z' }),
   );
+  const control = button(
+    {
+      type: 'button',
+      class: 'ib dock-pause',
+      'aria-label': text().nav.pause,
+      /**
+       * Tells assistive technology whether the motion is paused.
+       *
+       * @returns `true` or `false`, as text.
+       */
+      'aria-pressed': () => String(paused.value),
+      /**
+       * Stops what moves, or lets it go on, and keeps the choice.
+       */
+      onclick: () => {
+        paused.value = !paused.value;
+        writePaused(paused.value);
+      },
+    },
+    mark,
+  );
+  followPause(control, paused);
+  return control;
+};
 
 /**
  * The dock: the one piece of chrome of the site, a drop fixed at the bottom of every page with the mark, the links,
@@ -101,7 +125,6 @@ export const Dock = (router: Router) => {
 
   return header(
     { class: 'dock' },
-    liquid(),
     nav(
       { class: 'dock-nav', 'aria-label': m.label },
       Logo(router),
@@ -109,6 +132,7 @@ export const Dock = (router: Router) => {
       section('/widgets', m.widgets),
       StarterLink(router, word(m.starter)),
       githubLink(),
+      pauseControl(),
       LanguageToggle(),
       ThemeToggle(),
     ),

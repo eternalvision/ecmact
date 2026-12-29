@@ -5,7 +5,7 @@ import type { DocPage } from '@site/content/types';
 import { startDocsCast } from '@site/lib/docsCast';
 import { currentLocale } from '@site/lib/i18n';
 import { external, followInternalLinks, outside } from '@site/lib/links';
-import { readPaused, writePaused } from '@site/lib/motion';
+import { followPause, readPaused, writePaused } from '@site/lib/motion';
 import { renderBlocks } from '@site/ui/blocks';
 import { Sidebar } from '@site/ui/sidebar';
 import { SkipLinks } from '@site/ui/skipLinks';
@@ -106,7 +106,7 @@ export const docsPage = (router: Router, page: DocPage) => {
   const sections = headings.length > 1;
   const paused = signal(readPaused());
 
-  return main(
+  const view: HTMLElement = main(
     {
       class: 'wrap docs',
       /**
@@ -165,4 +165,6 @@ export const docsPage = (router: Router, page: DocPage) => {
     sections ? Toc(headings) : span(),
     docsBack(paused),
   );
+  followPause(view, paused);
+  return view;
 };

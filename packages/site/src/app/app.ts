@@ -2,7 +2,7 @@ import { effect, mount } from 'ecmact';
 import { createSiteRouter } from '@site/app/router';
 import { watchTheme } from '@site/app/theme';
 import { announcer } from '@site/lib/announce';
-import { startCodeGrain } from '@site/lib/codeGrain';
+import { startGrain } from '@site/lib/grainCast';
 import {
   applyLocale,
   localeStore,
@@ -41,7 +41,7 @@ export const start = (target: string | Element) => {
 
   const stopTheme = watchTheme();
   const stopTips = watchCodeTips();
-  const stopGrain = startCodeGrain();
+  const stopGrain = startGrain();
   const stopLocale = localeStore.watch((state) => state.locale, render, { fireImmediately: true });
   const stopMeta = effect(() => applyMeta(metaFor(router.location.value.path, localeStore.locale)));
   return {

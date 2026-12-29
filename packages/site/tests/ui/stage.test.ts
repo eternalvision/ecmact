@@ -590,7 +590,7 @@ describe('the keyboard (J05, J06)', () => {
     /** Where a control stands on the screen: a field point, moved by the pan of the stage. */
     const at = (y: number) => () => new DOMRect(300, 76 + view.pan().y + y, 100, 44);
     // a panel over the whole upper part, so that the slot does not fit what is free.
-    view.stage.querySelector('.deck-hero')!.getBoundingClientRect = () =>
+    view.stage.querySelector('.deck-map')!.getBoundingClientRect = () =>
       new DOMRect(0, 76, 1440, 250);
     first!.getBoundingClientRect = at(150);
     second!.getBoundingClientRect = at(470);
@@ -610,6 +610,7 @@ describe('the keyboard (J05, J06)', () => {
 
   it('takes the part of the stage below the window as not free', () => {
     const view = stageOf({ height: 480 });
+    window.dispatchEvent(new Event('scroll'));
     const card = view.items[0]!.querySelector('x-card-0')!;
     card.setAttribute('tabindex', '0');
     card.getBoundingClientRect = () => new DOMRect(600, 76 + view.pan().y + 440, 100, 44);
@@ -656,16 +657,6 @@ describe('the keyboard (J05, J06)', () => {
     expect(view.items[1]!.querySelector('.deck-info')!.getAttribute('aria-label')).toBe(
       'About x-card-1',
     );
-  });
-
-  it('stands the lower panels at the edge of the window and never over the hero', () => {
-    const view = stageOf({ height: 480 });
-    view.stage.getBoundingClientRect = () => new DOMRect(0, 476, 1440, 480);
-    window.dispatchEvent(new Event('scroll'));
-    expect(view.stage.style.getPropertyValue('--below')).toBe('56px');
-    view.stage.getBoundingClientRect = () => new DOMRect(0, 4000, 1440, 480);
-    window.dispatchEvent(new Event('scroll'));
-    expect(view.stage.style.getPropertyValue('--below')).toBe('320px');
   });
 });
 

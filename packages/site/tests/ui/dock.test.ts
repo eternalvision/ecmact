@@ -1,11 +1,9 @@
 import { mount } from 'ecmact';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { disposeRouters, makeRouter, resetLocale, useLocale } from '@tests/helpers';
-import { startDockCast } from '@site/lib/dockCast';
+import { motionKey, writePaused } from '@site/lib/motion';
 import { external } from '@site/lib/links';
 import { Dock } from '@site/ui/dock';
-
-vi.mock('@site/lib/dockCast', () => ({ startDockCast: vi.fn(() => ({ stop: vi.fn() })) }));
 
 afterEach(async () => {
   disposeRouters();
@@ -43,6 +41,7 @@ describe('Dock', () => {
       'Widgets',
       'Starter',
       'GitHub',
+      'Pause motion',
       'Switch the language: RU',
       'Change the color theme: Auto',
     ]);
@@ -57,7 +56,6 @@ describe('Dock', () => {
       expect(item.firstElementChild).not.toBeNull();
       expect(item.getAttribute('tabindex')).toBeNull();
     });
-    expect(dock.querySelector('.dock-back')?.getAttribute('aria-hidden')).toBe('true');
   });
 
   it('marks the home mark on the home page', () => {
@@ -88,13 +86,21 @@ describe('Dock', () => {
     );
   });
 
-  it('runs the liquid while it is in the document and stops it when it leaves', () => {
-    vi.mocked(startDockCast).mockClear();
+  it('pauses what moves, keeps the choice and follows the other pause controls (WCAG 2.2.2)', () => {
     const { dock } = show('/');
-    expect(startDockCast).toHaveBeenCalledWith(dock);
-    const { stop } = vi.mocked(startDockCast).mock.results[0]!.value;
+    const pause = dock.querySelector<HTMLButtonElement>('.dock-pause')!;
+    expect(pause.getAttribute('aria-pressed')).toBe('false');
+    pause.click();
+    expect(pause.getAttribute('aria-pressed')).toBe('true');
+    expect(localStorage.getItem(motionKey)).toBe('paused');
+    pause.click();
+    expect(localStorage.getItem(motionKey)).toBeNull();
+    writePaused(true);
+    expect(pause.getAttribute('aria-pressed')).toBe('true');
+    // a dock that left the page stops listening.
     dock.remove();
-    expect(stop).toHaveBeenCalledTimes(1);
+    writePaused(false);
+    expect(pause.getAttribute('aria-pressed')).toBe('true');
   });
 
   it('is in Russian', async () => {
