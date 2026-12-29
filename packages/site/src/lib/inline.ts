@@ -5,8 +5,12 @@ const { a, code, strong } = tags;
 
 const pattern = /(`[^`]+`|\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/;
 
+/** The longest code, in characters, that a line never breaks: it fits the text column of a screen 320px wide. */
+export const inlineCodeWhole = 30;
+
 /**
- * Turns a piece of text with light markup into nodes: `code`, **bold** and [links](/docs/routing). A link that
+ * Turns a piece of text with light markup into nodes: `code`, **bold** and [links](/docs/routing). Short code stays
+ * on one line; longer code is one box that wraps at its spaces. A link that
  * starts with a slash stays inside the site; it gets the base path and a marker, so that the page can follow it
  * without a reload. Nothing is ever parsed as HTML.
  *
@@ -21,7 +25,11 @@ export const parseInline = (text: string): (Node | string)[] =>
     .split(pattern)
     .filter((part) => part !== '')
     .map((part) => {
-      if (part.startsWith('`')) return code(part.slice(1, -1));
+      if (part.startsWith('`')) {
+        const source = part.slice(1, -1);
+        const fit = source.length > inlineCodeWhole ? 'code-long' : 'code-whole';
+        return code({ class: fit }, source);
+      }
       if (part.startsWith('**')) return strong(part.slice(2, -2));
       const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
       if (!link) return part;

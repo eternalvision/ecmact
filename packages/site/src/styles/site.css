@@ -394,6 +394,21 @@ pre code {
   font-size: inherit;
 }
 
+/* Code in a sentence or a cell is not broken inside an expression. A long one is a box of its own that wraps at its spaces, and inside a word only where nothing else fits. */
+code.code-whole {
+  white-space: nowrap;
+}
+
+code.code-long {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+td code.code-long {
+  min-width: 16ch;
+}
+
 .wrap {
   width: min(72rem, 100% - 2.5rem);
   margin-inline: auto;

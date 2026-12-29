@@ -19,7 +19,7 @@ describe('parseInline', () => {
 
   it('turns backticks into code and double stars into strong', () => {
     expect(render('use `signal()` and **care**').innerHTML).toBe(
-      'use <code>signal()</code> and <strong>care</strong>',
+      'use <code class="code-whole">signal()</code> and <strong>care</strong>',
     );
   });
 
@@ -51,5 +51,17 @@ describe('parseInline', () => {
 
   it('works for an empty string', () => {
     expect(parseInline('')).toEqual([]);
+  });
+});
+
+describe('the line breaks of inline code', () => {
+  it('keeps a short expression whole and lets a long one wrap as one box', () => {
+    const [short] = parseInline('`provide: [provide(Ctx, v)]`') as HTMLElement[];
+    const [long] = parseInline(
+      '`createStore(devtools(persist(combine(a, b), p), d))`',
+    ) as HTMLElement[];
+    expect(short!.className).toBe('code-whole');
+    expect(long!.className).toBe('code-long');
+    expect(short!.textContent).toBe('provide: [provide(Ctx, v)]');
   });
 });
