@@ -39,7 +39,7 @@ N03 was not measured: `src/agent` is unchanged.
 
 The gate of `AGENTS.md`, `npm run build:all` and `npm run test:build --workspace packages/devtools` passed on 29 December 2026 at the code of the review fixes, load average 16 to 35: in each of Chromium, Firefox and WebKit 44 browser cases of the tools; 380 unit and ui tests of the tools at 100% coverage. `vite build` of the fixture has the same sizes with and without the plugin.
 
-Under load, before the fixes, a run of the gate failed on two cases of the indicator in Chromium (AC-19, the arrow of AC-22), as one run did in Firefox; both files passed alone and in the last gate. US2.2 saw the same at load 34.
+Two cases of the indicator (AC-19, the arrow of AC-22) failed in some local runs and then in all three engines of the first CI run. The cause was not load: the plugin's case with the Tailwind page puts a stylesheet into the server that scanned `styles.css`, and saving that file then reloaded the page instead of updating it. The same order of the files fails on `main`; there the indicator's file ran first, because Vitest without a cache orders files by size, and this story made `panel.test.ts` the largest. `fixtures/src/tailwind.css` now scans the `.ts` files only; after that change the files pass in that order in the three engines. A run of one file, or a run with a cache, had hidden it.
 
 ## Look
 

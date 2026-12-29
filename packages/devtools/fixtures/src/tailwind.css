@@ -1,4 +1,6 @@
-@import 'tailwindcss';
+/* only the classes of the fixture's modules: a scanned stylesheet, saved, reloads the page instead of updating it */
+@import 'tailwindcss' source(none);
+@source './**/*.ts';
 
 @theme {
   --font-sans: var(--font);
