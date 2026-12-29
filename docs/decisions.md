@@ -1437,3 +1437,13 @@ By the owner's word, after seeing D272:
 - The band behind the docs pages (D221) with its CSS lights and its grain (D224), and the shader and the drifting lights of the home panel (M01 to M09) go. The panel of the home page is flat, painted with the `--ink` of its dark scope: in the dark theme it cannot be told from the page (the owner saw the seam of `--cast-ink` against it and asked why the colour differs), in the light theme it is a dark panel with all four corners rounded. The veil into the page colour goes with the lights.
 - The grain gradient of D272 and D273 stays on the dock, the code blocks, the two cards of the docs and the tables. The scroll motion, the reveal and the fan of the home page stay.
 - The pause buttons of the home page and of the docs pages go, since they stopped only what is removed; the pause of the dock stays.
+
+## D275 (2026-12-29) `llm/examples.md` stays as a short note (#267)
+
+- The examples went with D268, and `llm/examples.md` went with them. The Claude Code plugin (PL21 of its plan, D207) reads `https://ecmact.dev/llm/examples.md`, so the address keeps answering.
+- The file is generated: it says that the examples are now the widgets, points to `/widgets` and to the other files of the reference. It lists no example, so `list_examples` of the plugin finds none until the plugin follows.
+
+## D276 (2026-12-29) Two more calls on the built branch of US6.2 (#267)
+
+- The owner: the tiles of `scroll-badge`, `big-stat` and `photo-stack` get `--w-bg: transparent` on the stage of the site, not in the widgets, so their own dark ground is no block on the tile. Captures before and after: `captures/us6.2/tile-*.png`.
+- The owner confirmed the new sentence of the pages without JavaScript.
