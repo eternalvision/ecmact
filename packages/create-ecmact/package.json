@@ -15,7 +15,7 @@
     "node": ">=20.19.0"
   },
   "scripts": {
-    "build": "vite build",
+    "build": "node ../../node_modules/vite/bin/vite.js build",
     "typecheck": "tsc",
     "test": "vitest run --coverage",
     "prepublishOnly": "npm run build"

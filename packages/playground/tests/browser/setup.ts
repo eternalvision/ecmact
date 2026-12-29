@@ -59,8 +59,10 @@ export const setup = async (project: TestProject): Promise<() => Promise<void>> 
 
   try {
     // no trailing slash: with one the declarations plugin writes no `index.d.ts`
-    build(repository, ['--', '--outDir', library]);
+    // one folder of the Vite cache per run: `vite build` locks it
+    build(repository, ['--', '--outDir', library], { ECMACT_OUT: `${workspace}${output}` });
     build(workspace, ['--', '--outDir', site], {
+      ECMACT_OUT: `${workspace}${output}`,
       PLAY_ORIGIN: playground.origin,
       PLAY_LIBRARY: library,
     });
