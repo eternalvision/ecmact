@@ -400,6 +400,26 @@ describe('the dialog of the reference (D269)', () => {
     expect(window.location.hash).toBe('#cart-chip');
   });
 
+  it('opens at an anchor that the address gets while the page is open, and not after it was left', async () => {
+    const page = await pageOf();
+    /** Changes the address as typing into it does. */
+    const go = (hash: string) => {
+      window.history.replaceState(null, '', hash);
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    };
+    go('#nothing-of-this');
+    expect(dialogOf(page).open).toBe(false);
+    go('#now-playing');
+    expect(dialogOf(page).open).toBe(true);
+    expect(page.querySelector('.widget-reference h3')?.id).toBe('audio-clip');
+    expect(window.location.hash).toBe('#audio-clip');
+    page.querySelector<HTMLButtonElement>('.deck-close')!.click();
+    await settle();
+    page.remove();
+    go('#list');
+    expect(dialogOf(page).open).toBe(false);
+  });
+
   it('opens and closes in a browser without modal dialogs', async () => {
     const page = await pageOf();
     const root = dialogOf(page);
