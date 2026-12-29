@@ -55,6 +55,7 @@ describe('textFiles', () => {
   it('has a file per guide and the index', () => {
     expect([...textFiles(input).keys()]).toEqual([
       ...input.pages.map((page) => `${page.slug}.md`),
+      'examples.md',
       'llms.txt',
     ]);
   });

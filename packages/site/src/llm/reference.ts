@@ -1,4 +1,5 @@
 import type { DocGroup, DocPage } from '@site/content/types';
+import { renderExamples } from '@site/llm/examples';
 import { referenceUrl } from '@site/llm/links';
 import { renderFull, renderIndex, type PackageFacts } from '@site/llm/llms';
 import { renderManifest, type FileFacts } from '@site/llm/manifest';
@@ -19,7 +20,7 @@ export interface ReferenceInput extends PackageFacts {
 }
 
 /**
- * Makes the files of the reference that need no build: the guides and `llms.txt`.
+ * Makes the files of the reference that need no build: the guides, `examples.md` and `llms.txt`.
  *
  * @param input - The sources.
  * @returns The text of each file by its name.
@@ -27,6 +28,7 @@ export interface ReferenceInput extends PackageFacts {
 export const textFiles = (input: ReferenceInput): Map<string, string> =>
   new Map([
     ...input.pages.map((page): [string, string] => [`${page.slug}.md`, renderPage(page)]),
+    ['examples.md', renderExamples()],
     ['llms.txt', renderIndex(input, input.pages, input.groups)],
   ]);
 

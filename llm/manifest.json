@@ -28,6 +28,11 @@
       "sha256": "b57b917aa1ce11a05368929cd1bc10305a8daaf22e188463bc24a9bfa3320eee"
     },
     {
+      "path": "examples.md",
+      "bytes": 600,
+      "sha256": "3bdf48e13e77a63af109b14d25c630bb854c4e800829e87d04345cd4c5f292c1"
+    },
+    {
       "path": "forms.md",
       "bytes": 6439,
       "sha256": "9828158d639eaa3d8ba6137a01b67eddfee85bdc6267f781261e942e07293927"
