@@ -58,9 +58,15 @@ describe('widgets page', () => {
   });
 
   it('fills the address of the page without its anchor into the gallery', async () => {
+    // the public script defines the widgets; here only the one whose attribute is read.
+    if (!customElements.get('qr-share'))
+      customElements.define('qr-share', class extends HTMLElement {});
     const page = enter('#qr-share');
     await settle();
     expect(shown(page)).toBe('qr-share');
+    expect(page.querySelector('.deck-slot qr-share')?.getAttribute('href')).toBe(
+      `${window.location.origin}/widgets`,
+    );
   });
 
   it('speaks Russian', async () => {
