@@ -1487,3 +1487,8 @@ The calls of the owner on the built branch, after D278:
 - The header: the link to GitHub is its mark, the language control shows the flag of the other language, the theme control that follows the system shows a sun and a moon.
 - The band behind the docs pages climbs and leaves in 60 seconds instead of 190 (D221).
 - Numbered D267 in the branch; renumbered when `main` brought its own D267.
+
+## D281 (2026-12-29) Two calls before the pull request of US6.2 (#267)
+
+- The owner: `workers/embed/_headers` sends `Cache-Control: public, max-age=604800` for `/fonts/*`, so that a font is asked once (AC-08). A week, because the file names carry no hash.
+- The owner accepted that WebKit at 760px shows the column and not the stage, where the styled scrollbar takes 8px (AC-03).
