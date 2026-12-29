@@ -278,11 +278,13 @@ describe('the layout of a guide (G01 to G05, G09)', () => {
     expect(docs).toContain('gap: 40px');
   });
 
-  it('marks the current topic with a tint and a 2px bar, and a section with a bronze line (G02, G03)', () => {
+  it('marks the current topic and the current section with a tint and a weight, with no bar (G02, G03, D278)', () => {
     const topic = rule(".sidebar a[aria-current='page']");
     expect(topic).toContain('color-mix(in srgb, var(--bronze) 16%, transparent)');
-    expect(topic).toContain('inset 2px 0 0 var(--bronze)');
-    expect(rule(".toc a[aria-current='location']")).toContain('border-left-color: var(--bronze)');
+    expect(topic).toContain('font-weight: 650');
+    const section = rule(".toc a[aria-current='location']");
+    expect(section).toContain('color-mix(in srgb, var(--bronze) 16%, transparent)');
+    expect(section).toContain('font-weight: 650');
   });
 
   it('sets the type of G04', () => {

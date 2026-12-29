@@ -6,7 +6,7 @@ export type ThemeMode = 'system' | 'light' | 'dark';
 const order: ThemeMode[] = ['system', 'light', 'dark'];
 
 /** The page colour of each theme: the `theme-color` of the browser bar follows the theme in use. */
-export const themeColors = { dark: '#0d0b09', light: '#f3f1ee' } as const;
+export const themeColors = { dark: '#0a0a0a', light: '#b5b5b5' } as const;
 
 /**
  * Tells whether a stored value is one of the three modes.

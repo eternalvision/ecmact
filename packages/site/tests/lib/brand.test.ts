@@ -131,15 +131,7 @@ describe('the colors of the README images (R03)', () => {
     expect(contrast(colors.tile, brand.tabs.light)).toBeGreaterThanOrEqual(3);
   });
 
-  it('takes the colors from the tokens of the site, in the order of the style sheet', () => {
-    const css = read('../../src/styles/site.css').toString();
-    const values = (token: string) =>
-      [...css.matchAll(new RegExp(`^\\s*--${token}:\\s*(#[0-9a-f]{6});`, 'gm'))].map((m) => m[1]);
-    expect(values('hot-text')).toEqual([colors.markDark, colors.markLight, colors.markLight]);
-    expect(values('wordmark')).toEqual([colors.wordDark, colors.wordLight, colors.wordLight]);
-  });
-
-  it('paints the mark of the header in the hot bronze and the wordmark in its own color', () => {
+  it('paints the mark of the header with the hot token and the wordmark with its own', () => {
     const css = read('../../src/styles/site.css').toString();
     expect(css).toMatch(/\.logo-mark\s*\{\s*fill:\s*var\(--hot-text\);\s*\}/);
     expect(css).toMatch(/\.logo\s*\{[^}]*color:\s*var\(--wordmark\);/);

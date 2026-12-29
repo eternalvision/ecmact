@@ -29,7 +29,7 @@ vec3 toLin(vec3 c) { return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), 
 vec3 toSrgb(vec3 c) { return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), c)); }`;
 
 /**
- * The fragment shader: soft bands of warm light bent by noise, whose transitions break up into grain. The grain moves
+ * The fragment shader: soft bands of light bent by noise, whose transitions break up into grain. The grain moves
  * the value before the colour is chosen, so the edges are stippled and not blurred. The luminance of every pixel,
  * grain included, is held under `uCap` by easing it towards the cap, so text over the picture keeps its contrast.
  */
@@ -79,10 +79,10 @@ void main() {
   gl_FragColor = vec4(toSrgb(lin), 1.0);
 }`;
 
-/** The tokens the program reads, with the uniform that each fills. */
+/** The tokens the program reads, with the uniform that each fills. The base is a shade above the page, so a surface has a shape without a border (D278). */
 export const grainTokens = [
-  ['uBase', '--cast-ink'],
-  ['uDeep', '--cast-deep'],
-  ['uMid', '--cast-mid'],
-  ['uVein', '--cast-vein'],
+  ['uBase', '--cast-deep'],
+  ['uDeep', '--cast-mid'],
+  ['uMid', '--cast-vein'],
+  ['uVein', '--cast-glow'],
 ] as const;

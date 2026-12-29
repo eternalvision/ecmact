@@ -140,7 +140,7 @@
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
-/* The identity is bronze on ink. Dark is the base; light follows the system or a choice. Both themes use the same token names. */
+/* The identity is a grey ramp on a near black ink (D278). Dark is the base; light follows the system or a choice. Both themes use the same token names, which keep the names of the concept. */
 :root {
   --font: Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
@@ -156,127 +156,128 @@
   --paper-line: #e2dfd6;
 }
 
-/* The dark set: the base, and the scope of the code card, the cast panel, the dock and the stage of an example, in both themes (A07, X03). The cast tokens are the colours of the home panel and of the dock. */
+/* The dark set: the base, and the scope of the code card, the cast panel, the dock, the stage of an example and the tooltip of a name in code, in both themes (A07, X03). The cast tokens are the colours of the home panel and of the dock. */
 :root,
 .code,
 .cast,
 .dock,
 .fold,
 .table-wrap,
-.stage {
+.stage,
+.tip {
   color-scheme: dark;
-  --ink: #0d0b09;
-  --panel: #18140f;
-  --panel-2: #211b15;
-  --line: #2e261d;
-  --text: #efe6d8;
-  --muted: #a89c8c;
-  --bronze: #a98f6c;
-  --bronze-hot: #c6ad88;
-  --bronze-hover: #c6ad88;
-  --hot-text: #c6ad88;
-  --wordmark: #c6ad88;
-  --unlit: 0.38;
-  --focus: #c6ad88;
-  --on-bronze: #1a120a;
-  --patina: #5f9c8f;
-  --code: #15110d;
-  --code-text: #e9e0d2;
-  --tok-keyword: #f2b66b;
-  --tok-tag: #f2b66b;
-  --tok-string: #9fc7bb;
-  --tok-function: #e9d3b4;
-  --tok-type: #e9d3b4;
-  --tok-number: #e8a76d;
-  --tok-attribute: #e8a76d;
-  --tok-comment: #8c8072;
-  --tok-punctuation: #8c8072;
-  --cast-ink: #0b0806;
-  --cast-text: #f4ebde;
-  --cast-muted: #d8c9b4;
-  --cast-deep: #6b2d12;
-  --cast-mid: #b0651f;
-  --cast-vein: #f2b66b;
-  --cast-glow: #ffcf8a;
-  --cast-ring: #fff6e6;
+  --ink: #0a0a0a;
+  --panel: #111111;
+  --panel-2: #181818;
+  --line: #2e2e2e;
+  --text: #dedede;
+  --muted: #9a9a9a;
+  --bronze: #b5b5b5;
+  --bronze-hot: #dedede;
+  --bronze-hover: #dedede;
+  --hot-text: #dedede;
+  --wordmark: #dedede;
+  --unlit: 0.4;
+  --focus: #dedede;
+  --on-bronze: #0a0a0a;
+  --patina: #868686;
+  --code: #0a0a0a;
+  --code-text: #dedede;
+  --tok-keyword: #ffffff;
+  --tok-tag: #ffffff;
+  --tok-string: #b5b5b5;
+  --tok-function: #dedede;
+  --tok-type: #dedede;
+  --tok-number: #b5b5b5;
+  --tok-attribute: #b5b5b5;
+  --tok-comment: #868686;
+  --tok-punctuation: #868686;
+  --cast-ink: #070707;
+  --cast-text: #dedede;
+  --cast-muted: #b5b5b5;
+  --cast-deep: #1c1c1c;
+  --cast-mid: #333333;
+  --cast-vein: #585858;
+  --cast-glow: #b5b5b5;
+  --cast-ring: #ffffff;
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme='dark']) {
     color-scheme: light;
-    --ink: #f3f1ee;
-    --panel: #ffffff;
-    --panel-2: #ebe7e1;
-    --line: #d9d2c7;
-    --text: #1c1712;
-    --muted: #62584c;
-    --bronze: #745f44;
-    --bronze-hot: #a98f6c;
-    --bronze-hover: #574833;
-    --hot-text: #745f44;
-    --wordmark: #3a2e1f;
-    --unlit: 0.47;
-    --focus: #745f44;
-    --on-bronze: #fff8ef;
-    --patina: #326a60;
-    --code: #1a1510;
-    --code-text: #e9e0d2;
-    --tok-keyword: #f2b66b;
-    --tok-tag: #f2b66b;
-    --tok-string: #9fc7bb;
-    --tok-function: #e9d3b4;
-    --tok-type: #e9d3b4;
-    --tok-number: #e8a76d;
-    --tok-attribute: #e8a76d;
-    --tok-comment: #8c8072;
-    --tok-punctuation: #8c8072;
-    --cast-ink: #0b0806;
-    --cast-text: #f4ebde;
-    --cast-muted: #d8c9b4;
-    --cast-deep: #6b2d12;
-    --cast-mid: #b0651f;
-    --cast-vein: #f2b66b;
-    --cast-glow: #ffcf8a;
-    --cast-ring: #fff6e6;
+    --ink: #b5b5b5;
+    --panel: #c4c4c4;
+    --panel-2: #a8a8a8;
+    --line: #868686;
+    --text: #0a0a0a;
+    --muted: #2e2e2e;
+    --bronze: #2e2e2e;
+    --bronze-hot: #585858;
+    --bronze-hover: #0a0a0a;
+    --hot-text: #0a0a0a;
+    --wordmark: #0a0a0a;
+    --unlit: 0.5;
+    --focus: #0a0a0a;
+    --on-bronze: #dedede;
+    --patina: #2e2e2e;
+    --code: #0a0a0a;
+    --code-text: #dedede;
+    --tok-keyword: #ffffff;
+    --tok-tag: #ffffff;
+    --tok-string: #b5b5b5;
+    --tok-function: #dedede;
+    --tok-type: #dedede;
+    --tok-number: #b5b5b5;
+    --tok-attribute: #b5b5b5;
+    --tok-comment: #868686;
+    --tok-punctuation: #868686;
+    --cast-ink: #070707;
+    --cast-text: #dedede;
+    --cast-muted: #b5b5b5;
+    --cast-deep: #1c1c1c;
+    --cast-mid: #333333;
+    --cast-vein: #585858;
+    --cast-glow: #b5b5b5;
+    --cast-ring: #ffffff;
   }
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --ink: #f3f1ee;
-  --panel: #ffffff;
-  --panel-2: #ebe7e1;
-  --line: #d9d2c7;
-  --text: #1c1712;
-  --muted: #62584c;
-  --bronze: #745f44;
-  --bronze-hot: #a98f6c;
-  --bronze-hover: #574833;
-  --hot-text: #745f44;
-  --wordmark: #3a2e1f;
-  --unlit: 0.47;
-  --focus: #745f44;
-  --on-bronze: #fff8ef;
-  --patina: #326a60;
-  --code: #1a1510;
-  --code-text: #e9e0d2;
-  --tok-keyword: #f2b66b;
-  --tok-tag: #f2b66b;
-  --tok-string: #9fc7bb;
-  --tok-function: #e9d3b4;
-  --tok-type: #e9d3b4;
-  --tok-number: #e8a76d;
-  --tok-attribute: #e8a76d;
-  --tok-comment: #8c8072;
-  --tok-punctuation: #8c8072;
-  --cast-ink: #0b0806;
-  --cast-text: #f4ebde;
-  --cast-muted: #d8c9b4;
-  --cast-deep: #6b2d12;
-  --cast-mid: #b0651f;
-  --cast-vein: #f2b66b;
-  --cast-glow: #ffcf8a;
-  --cast-ring: #fff6e6;
+  --ink: #b5b5b5;
+  --panel: #c4c4c4;
+  --panel-2: #a8a8a8;
+  --line: #868686;
+  --text: #0a0a0a;
+  --muted: #2e2e2e;
+  --bronze: #2e2e2e;
+  --bronze-hot: #585858;
+  --bronze-hover: #0a0a0a;
+  --hot-text: #0a0a0a;
+  --wordmark: #0a0a0a;
+  --unlit: 0.5;
+  --focus: #0a0a0a;
+  --on-bronze: #dedede;
+  --patina: #2e2e2e;
+  --code: #0a0a0a;
+  --code-text: #dedede;
+  --tok-keyword: #ffffff;
+  --tok-tag: #ffffff;
+  --tok-string: #b5b5b5;
+  --tok-function: #dedede;
+  --tok-type: #dedede;
+  --tok-number: #b5b5b5;
+  --tok-attribute: #b5b5b5;
+  --tok-comment: #868686;
+  --tok-punctuation: #868686;
+  --cast-ink: #070707;
+  --cast-text: #dedede;
+  --cast-muted: #b5b5b5;
+  --cast-deep: #1c1c1c;
+  --cast-mid: #333333;
+  --cast-vein: #585858;
+  --cast-glow: #b5b5b5;
+  --cast-ring: #ffffff;
 }
 
 *,
@@ -340,12 +341,10 @@ code {
   padding: 0.12em 0.4em;
   border-radius: 6px;
   background: var(--panel-2);
-  border: 1px solid var(--line);
 }
 
 pre code {
   padding: 0;
-  border: 0;
   background: none;
   font-size: inherit;
 }
@@ -387,10 +386,10 @@ pre code {
   background:
     radial-gradient(
       45% 120% at 18% 100%,
-      color-mix(in srgb, var(--cast-mid) 55%, var(--cast-ink)),
+      color-mix(in srgb, var(--cast-mid) 55%, var(--cast-deep)),
       transparent 72%
     ),
-    radial-gradient(40% 130% at 60% 0%, var(--cast-deep), transparent 70%), var(--cast-ink);
+    radial-gradient(40% 130% at 60% 0%, var(--cast-mid), transparent 70%), var(--cast-deep);
   color: var(--cast-text);
   box-shadow: 0 18px 40px -14px color-mix(in srgb, var(--cast-ink) 80%, transparent);
 }
@@ -426,39 +425,26 @@ pre code {
   padding: 0 6px;
 }
 
+/* The current item is told by its weight alone (D278). */
 .dock-nav > a[aria-current='page'],
 .dock-nav > a[data-current='true'] {
-  position: relative;
   font-weight: 650;
 }
 
-/* The bead under the current item. */
-.dock-nav > a[aria-current='page']::after,
-.dock-nav > a[data-current='true']::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: calc(50% - 2px);
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--cast-vein);
-}
-
-/* The fish eye: what an item shows grows the nearer the pointer is to it (`--grow`, set by `dock.ts`), and the item of the keyboard grows with its two neighbours. */
+/* The fish eye: what an item shows grows the nearer the pointer is to it (`--grow`, set by `dock.ts`), and the item of the keyboard grows with its two neighbours while the pointer is not on the dock. `--peak` is the most an item may grow, so that a long word does not reach the next one. */
 @media (prefers-reduced-motion: no-preference) {
   .dock-nav > * > * {
     transform: scale(var(--grow, 1));
     transition: transform 0.12s ease-out;
   }
 
-  .dock .dock-nav > :focus-visible > * {
-    transform: scale(1.35);
+  .dock:not(:hover) .dock-nav > :focus-visible > * {
+    transform: scale(var(--peak, 1.35));
   }
 
-  .dock .dock-nav > :focus-visible + * > *,
-  .dock .dock-nav > :has(+ :focus-visible) > * {
-    transform: scale(1.15);
+  .dock:not(:hover) .dock-nav > :focus-visible + * > *,
+  .dock:not(:hover) .dock-nav > :has(+ :focus-visible) > * {
+    transform: scale(min(1.15, var(--peak, 1.35)));
   }
 }
 
@@ -557,15 +543,14 @@ pre code {
   font: inherit;
   font-size: 0.85rem;
   padding: 0.3rem 0.7rem;
-  border: 1px solid var(--muted);
+  border: 0;
   border-radius: 4px;
-  background: var(--ink);
+  background: var(--panel-2);
   color: var(--text);
   cursor: pointer;
 }
 
 .install .code-copy {
-  border-color: var(--line);
   border-radius: 8px;
   background: var(--panel-2);
   font-size: 13px;
@@ -574,7 +559,7 @@ pre code {
 .code-copy:hover,
 .code-play:hover,
 .tab:hover {
-  border-color: var(--bronze);
+  background: var(--line);
 }
 
 /* The flag of the language control, with an edge so that its white stripe holds on a light ground. */
@@ -592,20 +577,17 @@ pre code {
   display: block;
 }
 
-/* The buttons are pills: solid bronze for the main action of a view, ghost for the others (W05). */
+/* The buttons are pills: solid `--bronze` for the main action of a view, a quieter shade for the others (W05). */
 .pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 11px 20px;
+  padding: 12px 21px;
   border-radius: 999px;
-  border: 1px solid transparent;
   font-weight: 600;
   font-size: 15px;
   text-decoration: none;
-  transition:
-    background 0.15s,
-    border-color 0.15s;
+  transition: background 0.15s;
 }
 
 .pill.solid {
@@ -619,13 +601,11 @@ pre code {
 }
 
 .pill.ghost {
-  border-color: var(--line);
-  background: var(--panel);
+  background: var(--line);
   color: var(--text);
 }
 
 .pill.ghost:hover {
-  border-color: var(--bronze);
   background: var(--panel-2);
   text-decoration: none;
 }
@@ -714,14 +694,13 @@ scroll-motion {
 
 .code-card {
   overflow: hidden;
-  border: 1px solid var(--line);
   border-radius: 16px;
-  background: var(--code);
+  background: var(--panel-2);
+  box-shadow: 0 30px 60px -28px var(--cast-ink);
   text-align: left;
 }
 
 .code-card .code {
-  border: 0;
   border-radius: 0;
 }
 
@@ -744,15 +723,14 @@ scroll-motion {
   align-items: center;
   gap: 14px;
   padding: 14px 16px;
-  border-top: 1px solid var(--line);
   background: var(--panel);
 }
 
 .code-card .estimate button {
   padding: 6px 14px;
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: 8px;
-  background: var(--panel-2);
+  background: var(--line);
   color: var(--text);
   font: inherit;
   font-size: 14px;
@@ -760,7 +738,7 @@ scroll-motion {
 }
 
 .code-card .estimate button:hover {
-  border-color: var(--bronze);
+  background: color-mix(in srgb, var(--line) 80%, var(--text));
 }
 
 .code-card .estimate output {
@@ -916,7 +894,7 @@ scroll-motion {
 
 .badge-text {
   display: block;
-  border: 1px solid var(--line);
+  background: var(--panel-2);
   border-radius: 3px;
   font-size: 11px;
   line-height: 18px;
@@ -946,7 +924,6 @@ scroll-motion {
   align-items: center;
   gap: 14px;
   padding: 8px 8px 8px 16px;
-  border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--panel);
   max-width: 100%;
@@ -955,7 +932,6 @@ scroll-motion {
 
 .install code {
   background: none;
-  border: 0;
   padding: 0;
   font-size: 1rem;
   overflow-x: auto;
@@ -983,9 +959,9 @@ scroll-motion {
   grid-template-columns: minmax(0, 1fr);
   gap: 0.9rem;
   padding: 1.1rem;
-  border: 1px solid var(--line);
   border-radius: 18px;
   background: var(--panel);
+  box-shadow: 0 18px 40px -28px var(--cast-ink);
   min-width: 0;
 }
 
@@ -1005,8 +981,9 @@ scroll-motion {
 .demo-notes {
   display: grid;
   gap: 0.4rem;
-  padding-left: 0.9rem;
-  border-left: 2px solid var(--line);
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  background: var(--panel-2);
 }
 
 .demo-note {
@@ -1025,9 +1002,8 @@ scroll-motion {
 
 /* The stage is a demonstration as a whole: its content carries its own palette, and the frame gives it a fixed one, so it looks the same in both themes (X03). */
 .demo-run {
-  border: 1px solid var(--line);
   border-radius: 14px;
-  background: var(--panel);
+  background: var(--panel-2);
   overflow: hidden;
 }
 
@@ -1037,7 +1013,6 @@ scroll-motion {
   justify-content: space-between;
   gap: 0.25rem 0.75rem;
   padding: 0.55rem 0.9rem;
-  border-bottom: 1px solid var(--line);
   color: var(--muted);
   font-family: var(--mono);
   font-size: 0.75rem;
@@ -1061,8 +1036,8 @@ scroll-motion {
 .demo .stage > :not(:defined) {
   width: 260px;
   height: 360px;
-  border: 1px solid var(--line);
   border-radius: 20px;
+  background: var(--panel-2);
 }
 
 /* The tabs are a segmented control: a rounded track and a raised selected tab (W09). */
@@ -1076,7 +1051,6 @@ scroll-motion {
 }
 
 .tabs .tab {
-  border-color: transparent;
   border-radius: 9px;
   background: transparent;
   color: var(--muted);
@@ -1084,15 +1058,14 @@ scroll-motion {
 }
 
 .tabs .tab:hover {
-  border-color: var(--line);
   color: var(--text);
 }
 
 .tabs .tab[aria-selected='true'] {
-  background: var(--panel);
-  border-color: var(--line);
+  background: var(--line);
   color: var(--text);
-  box-shadow: 0 1px 0 var(--line);
+  font-weight: 650;
+  box-shadow: 0 2px 6px -2px var(--cast-ink);
 }
 
 .code {
@@ -1100,9 +1073,8 @@ scroll-motion {
   max-width: 100%;
   border-radius: 16px;
   overflow: hidden;
-  background: var(--code);
+  background: var(--panel-2);
   color: var(--text);
-  border: 1px solid var(--line);
   min-width: 0;
 }
 
@@ -1112,7 +1084,7 @@ scroll-motion {
 .table-wrap {
   position: relative;
   isolation: isolate;
-  --grain-text: var(--bronze-hot);
+  --grain-text: var(--cast-muted);
 }
 
 .dock {
@@ -1149,17 +1121,13 @@ canvas.grain {
   --tok-punctuation: var(--grain-text);
 }
 
-.table-wrap.has-grain th {
-  background: transparent;
-}
-
 .code-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding: 0.45rem 0.7rem 0.45rem 1rem;
-  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--cast-ink) 45%, transparent);
   color: var(--tok-punctuation);
   font-family: var(--mono);
   font-size: 0.8rem;
@@ -1167,10 +1135,14 @@ canvas.grain {
 
 .code .code-copy,
 .code .code-play {
-  background: transparent;
+  background: var(--panel-2);
   color: var(--code-text);
-  border-color: var(--muted);
   padding: 0.15rem 0.6rem;
+}
+
+.code .code-copy:hover,
+.code .code-play:hover {
+  background: var(--line);
 }
 
 .code-play {
@@ -1320,15 +1292,14 @@ canvas.grain {
   font-size: 0.875rem;
 }
 
-/* The card of the topics and the card of the sections (and of the home page): one family, quiet, bronze on the panel. */
+/* The card of the topics and the card of the sections (and of the home page): one family, quiet, on a shade above the page. */
 .fold {
   display: flex;
   flex-direction: column;
   min-height: 0;
   overflow: clip;
-  border: 1px solid var(--line);
   border-radius: 18px;
-  background: var(--panel);
+  background: var(--panel-2);
   color: var(--text);
 }
 
@@ -1385,7 +1356,6 @@ canvas.grain {
   overflow-y: auto;
   scrollbar-width: thin;
   padding: 10px 8px 12px;
-  border-top: 1px solid var(--line);
 }
 
 .sidebar-search {
@@ -1394,7 +1364,7 @@ canvas.grain {
   min-height: 40px;
   margin-bottom: 12px;
   padding: 0 12px;
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: 10px;
   background: var(--ink);
   color: var(--text);
@@ -1431,7 +1401,7 @@ canvas.grain {
   font-size: 0.8125rem;
 }
 
-/* How far the page is read: a bronze thread under the button, which stays while the card is folded. */
+/* How far the page is read: a thread under the button, which stays while the card is folded. */
 .toc-read {
   display: block;
   width: calc(100% - 28px);
@@ -1489,22 +1459,23 @@ canvas.grain {
   outline-offset: 1px;
 }
 
-/* G02: the current topic has a tint of bronze and a 2px bar. */
+/* G02: the current topic has a tint and a heavier weight. */
 .sidebar a[aria-current='page'] {
   color: var(--text);
   background: color-mix(in srgb, var(--bronze) 16%, transparent);
-  box-shadow: inset 2px 0 0 var(--bronze);
+  font-weight: 650;
 }
 
-/* G03: the section in view has the bronze line. */
+/* G03: the section in view has a tint and a heavier weight. */
 .toc a {
   padding: 3px 0 3px 12px;
-  border-left: 1px solid var(--line);
+  border-radius: 8px;
 }
 
 .toc a[aria-current='location'] {
   color: var(--text);
-  border-left-color: var(--bronze);
+  background: color-mix(in srgb, var(--bronze) 16%, transparent);
+  font-weight: 650;
 }
 
 .toc .toc-sub a {
@@ -1586,15 +1557,10 @@ canvas.grain {
   line-height: 1.8;
 }
 
-.prose .demo {
-  background: var(--ink);
-}
-
 .table-wrap {
   overflow-x: auto;
-  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--panel);
+  background: var(--panel-2);
   color: var(--text);
 }
 
@@ -1614,26 +1580,25 @@ td {
   text-align: left;
   padding: 0.65rem 1rem;
   vertical-align: top;
-  border-bottom: 1px solid var(--line);
+}
+
+/* The rows are told apart by their shade, not by lines; a darker shade keeps the contrast of the text over it. */
+tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--cast-ink) 35%, transparent);
 }
 
 th {
-  background: var(--panel);
+  background: color-mix(in srgb, var(--cast-ink) 65%, transparent);
   font: 650 0.75rem var(--mono);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-tr:last-child td {
-  border-bottom: 0;
-}
-
 .callout {
   display: grid;
   gap: 0.25rem;
   padding: 14px 16px;
-  border: 1px solid color-mix(in srgb, var(--patina) 45%, transparent);
   border-radius: 12px;
   background: color-mix(in srgb, var(--patina) 10%, var(--page));
 }
@@ -1646,7 +1611,6 @@ tr:last-child td {
 }
 
 .callout-warning {
-  border-color: color-mix(in srgb, var(--bronze) 55%, transparent);
   background: color-mix(in srgb, var(--bronze) 12%, var(--page));
 }
 
@@ -1663,8 +1627,8 @@ tr:last-child td {
 
 .pager-link {
   padding: 0.7rem 1rem;
-  border: 1px solid var(--line);
   border-radius: var(--radius);
+  background: var(--panel-2);
   color: var(--text);
   text-decoration: none;
   font-weight: 650;
@@ -1672,8 +1636,7 @@ tr:last-child td {
 }
 
 .pager-link:hover {
-  border-color: var(--bronze);
-  background: var(--panel);
+  background: var(--line);
 }
 
 .edit {
@@ -1836,11 +1799,11 @@ tr:last-child td {
   height: calc(100% - 120px);
   max-width: none;
   max-height: none;
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: 20px;
   background: var(--panel);
   color: var(--text);
-  box-shadow: 0 40px 100px -30px color-mix(in srgb, var(--text) 20%, transparent);
+  box-shadow: 0 40px 100px -30px color-mix(in srgb, var(--cast-ink) 80%, transparent);
   overflow: hidden;
 }
 
@@ -1863,7 +1826,7 @@ body:has(.starter-dialog[open]) {
   align-items: center;
   gap: 12px;
   padding: 12px 14px 12px 20px;
-  border-bottom: 1px solid var(--line);
+  background: var(--panel-2);
 }
 
 .starter-head h2 {
@@ -1965,8 +1928,9 @@ body:has(.starter-dialog[open]) {
 
 .preview-page .frame-box {
   height: 520px;
-  border: 1px solid var(--line);
   border-radius: 18px;
+  background: var(--panel-2);
+  box-shadow: 0 18px 40px -20px var(--cast-ink);
   overflow: hidden;
 }
 
@@ -1974,7 +1938,6 @@ body:has(.starter-dialog[open]) {
   .starter-dialog {
     width: 100%;
     height: 100%;
-    border: 0;
     border-radius: 0;
   }
   .starter-head {
@@ -2022,7 +1985,6 @@ body:has(.starter-dialog[open]) {
   gap: 0.5rem;
   margin: 0 0 1.8rem;
   padding: 14px 16px;
-  border: 1px solid color-mix(in srgb, var(--patina) 50%, transparent);
   border-radius: 12px;
   background: color-mix(in srgb, var(--patina) 10%, transparent);
   font-size: 0.875rem;
@@ -2047,9 +2009,8 @@ body:has(.starter-dialog[open]) {
   display: grid;
   gap: 0.4rem;
   padding: 10px 14px;
-  border-left: 3px solid var(--patina);
   background: color-mix(in srgb, var(--patina) 8%, transparent);
-  border-radius: 0 10px 10px 0;
+  border-radius: 10px;
   font-size: 0.875rem;
 }
 
@@ -2087,7 +2048,7 @@ body:has(.starter-dialog[open]) {
   color: var(--hot-text);
 }
 
-/* The tooltip of a name in code (D128): one popover for the whole document, in the top layer, so no clipped box cuts it. It follows the theme, and the text keeps 4.5:1 on `--panel` in both. */
+/* The tooltip of a name in code (D128): one popover for the whole document, in the top layer, so no clipped box cuts it. It is the inverse of the code it points into, light on dark, in both themes (D278): it has the dark set, whose `--text` is its ground and whose `--ink` its text. */
 .tip {
   position: fixed;
   inset: auto;
@@ -2095,15 +2056,16 @@ body:has(.starter-dialog[open]) {
   box-sizing: border-box;
   width: max-content;
   max-width: min(22rem, calc(100% - 16px));
-  padding: 0.65rem 0.8rem;
+  padding: 0.9rem 1.1rem;
   overflow: visible;
-  color: var(--text);
-  background: var(--panel);
-  border: 1px solid var(--bronze);
-  border-radius: var(--radius);
-  box-shadow: 0 12px 28px -14px color-mix(in srgb, var(--text) 45%, transparent);
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--text);
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 20px 48px -12px color-mix(in srgb, var(--cast-ink) 70%, transparent);
   font-size: 0.8125rem;
-  line-height: 1.5;
+  line-height: 1.55;
   pointer-events: auto;
 }
 
@@ -2118,20 +2080,19 @@ body:has(.starter-dialog[open]) {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.15rem 0.6rem;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.4rem;
   flex-shrink: 0;
 }
 
 .tip-name {
-  color: var(--hot-text);
   font-family: var(--mono);
-  font-size: 0.8125rem;
-  font-weight: 650;
+  font-size: 0.875rem;
+  font-weight: 700;
 }
 
 .tip-area {
-  color: var(--muted);
-  font-size: 0.75rem;
+  color: var(--cast-vein);
+  font-size: 0.6875rem;
 }
 
 /* When the tooltip fits on neither side the script gives `.tip` a max-height; the text scrolls and the arrow stays. */
@@ -2144,8 +2105,8 @@ body:has(.starter-dialog[open]) {
 .tip-text code {
   padding: 0.05rem 0.3rem;
   font-size: 0.75rem;
-  background: var(--panel-2);
-  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink) 9%, var(--text));
+  border-radius: 4px;
   overflow-wrap: anywhere;
 }
 
@@ -2156,21 +2117,16 @@ body:has(.starter-dialog[open]) {
   left: var(--tip-arrow, 50%);
   width: 10px;
   height: 10px;
-  background: var(--panel);
-  border: 1px solid var(--bronze);
+  background: var(--text);
   transform: translateX(-50%) rotate(45deg);
 }
 
 .tip[data-side='above']::before {
-  bottom: -6px;
-  border-top: 0;
-  border-left: 0;
+  bottom: -5px;
 }
 
 .tip[data-side='below']::before {
-  top: -6px;
-  border-right: 0;
-  border-bottom: 0;
+  top: -5px;
 }
 
 /* A short fade and a rise of 4px on opening; none with reduced motion or with the motion paused. */

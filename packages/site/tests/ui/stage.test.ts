@@ -826,7 +826,7 @@ describe('deck.css', () => {
 
   it('draws the panels opaque outside @supports and where less transparency is asked (J09)', () => {
     expect(sheet).toContain('@supports (backdrop-filter: blur(1px))');
-    expect(inside('prefers-reduced-transparency: reduce')).toContain('background: var(--ink);');
+    expect(inside('prefers-reduced-transparency: reduce')).toContain('background: var(--panel-2);');
   });
 
   it('is no scroll container, and its field orbs and grain stand still (J06, E14)', () => {

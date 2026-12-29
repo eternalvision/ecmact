@@ -12,8 +12,8 @@ const storageKey = 'ecmact-site-theme';
 const addMetas = () => {
   document.head.insertAdjacentHTML(
     'beforeend',
-    '<meta name="theme-color" content="#f3f1ee" media="(prefers-color-scheme: light)">' +
-      '<meta name="theme-color" content="#0d0b09" media="(prefers-color-scheme: dark)">',
+    '<meta name="theme-color" content="#b5b5b5" media="(prefers-color-scheme: light)">' +
+      '<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">',
   );
 };
 
@@ -238,7 +238,16 @@ describe('stylesheet themes', () => {
     ) as Record<string, string>;
   };
 
-  const darkSelector = ':root, .code, .cast, .dock, .fold, .table-wrap, .stage';
+  /**
+   * Reads the body of the first rule with exactly this selector.
+   *
+   * @param selector - The selector, as written.
+   * @returns The body.
+   */
+  const body = (selector: string) =>
+    rules().find((rule) => rule.selector === selector.replace(/\s+/g, ' '))!.body;
+
+  const darkSelector = ':root, .code, .cast, .dock, .fold, .table-wrap, .stage, .tip';
   const lightSystemSelector = ":root:not([data-theme='dark'])";
   const lightSelector = ":root[data-theme='light']";
 
@@ -315,8 +324,8 @@ describe('stylesheet themes', () => {
     expect(stylesheet).toMatch(
       /@media \(prefers-color-scheme: light\) \{\s*:root:not\(\[data-theme='dark'\]\)/,
     );
-    expect(dark['--ink']).toBe('#0d0b09');
-    expect(light['--ink']).toBe('#f3f1ee');
+    expect(dark['--ink']).toBe('#0a0a0a');
+    expect(light['--ink']).toBe('#b5b5b5');
     expect(system).toEqual(light);
   });
 
@@ -347,7 +356,6 @@ describe('stylesheet themes', () => {
   });
 
   it('sets color-scheme with the theme', () => {
-    const body = (selector: string) => rules().find((rule) => rule.selector === selector)!.body;
     expect(body(darkSelector)).toContain('color-scheme: dark;');
     expect(body(lightSelector)).toContain('color-scheme: light;');
     expect(body(lightSystemSelector)).toContain('color-scheme: light;');
@@ -379,6 +387,8 @@ describe('stylesheet themes', () => {
       '--dock',
       // `--grow` is the size of what an item of the dock shows, set by the dock while the pointer is on it.
       '--grow',
+      // `--peak` is the most an item of the dock may grow, set by the dock when the focus arrives in it.
+      '--peak',
       '--i',
       '--open',
       '--unlit',
@@ -408,20 +418,19 @@ describe('stylesheet themes', () => {
 
   it('fills the search field of the topics card with the ink of the card, so the typed text reads in both themes', () => {
     // the field stands in a card of the dark set: `--page` is the page of the theme, light under the light text of the card.
-    const body = rules().find((candidate) => candidate.selector === '.sidebar-search')!.body;
-    expect(body).toContain('background: var(--ink);');
+    expect(body('.sidebar-search')).toContain('background: var(--ink);');
   });
 
   it.each(['.fold', '.table-wrap'])(
     'gives %s its own ground and text of the dark set, so it reads without the gradient',
     (selector) => {
       // the dark set is scoped on it, and the inherited colour of the page is the dark text of the light theme.
-      const body = rules()
+      const joined = rules()
         .filter((candidate) => candidate.selector === selector)
         .map((candidate) => candidate.body)
         .join(';');
-      expect(body).toContain('background: var(--panel);');
-      expect(body).toMatch(/(^|;|\s)color: var\(--text\);/);
+      expect(joined).toContain('background: var(--panel-2);');
+      expect(joined).toMatch(/(^|;|\s)color: var\(--text\);/);
     },
   );
 
@@ -433,7 +442,7 @@ describe('stylesheet themes', () => {
     expect(deck.match(/--w-bg:\s*transparent/g)).toHaveLength(1);
   });
 
-  it('gives the code card, the cast panel, the dock and the stage the dark set under both themes (A07)', () => {
+  it('gives the code card, the cast panel, the dock, the stage and the code tooltip the dark set under both themes (A07)', () => {
     const rule = rules().find((candidate) => candidate.selector === darkSelector)!;
     expect(rule.selector.split(', ')).toEqual([
       ':root',
@@ -443,6 +452,7 @@ describe('stylesheet themes', () => {
       '.fold',
       '.table-wrap',
       '.stage',
+      '.tip',
     ]);
     expect(rule.body).toContain('color-scheme: dark;');
     names.forEach((name) => expect(rule.body, name).toContain(`${name}:`));
@@ -450,7 +460,7 @@ describe('stylesheet themes', () => {
     const blocks = [darkSelector, lightSystemSelector, lightSelector];
     // the one exception: a surface with the grain gradient lifts its dim colours over it (D272).
     const lifted = '.code.has-grain, .fold.has-grain, .table-wrap.has-grain';
-    // the cap of the gradient is set by `--bronze-hot`, so the darker bronze of a link is lifted to it too.
+    // the cap of the gradient is set by `--cast-muted`, so the darker colours are lifted to it too.
     expect(rules().find((candidate) => candidate.selector === lifted)!.body).toContain(
       '--bronze: var(--grain-text)',
     );
@@ -473,7 +483,7 @@ describe('stylesheet themes', () => {
       const rule = rules().find((candidate) => candidate.selector === selector)!;
       const alpha = Number(/--unlit:\s*([\d.]+);/.exec(rule.body)![1]);
       const systemRule = rules().find((candidate) => candidate.selector === lightSystemSelector)!;
-      expect(/--unlit:\s*([\d.]+);/.exec(systemRule.body)![1]).toBe('0.47');
+      expect(/--unlit:\s*([\d.]+);/.exec(systemRule.body)![1]).toBe('0.5');
       const mix = (ink: string, page: string) =>
         '#' +
         [1, 3, 5]
@@ -486,9 +496,8 @@ describe('stylesheet themes', () => {
           })
           .join('');
       expect(contrast(mix(t['--text']!, t['--ink']!), t['--ink']!)).toBeGreaterThanOrEqual(3);
-      expect(alpha).toBe(name === 'dark' ? 0.38 : 0.47);
-      // A marked word in the hot colour would fall to 2:1, so it keeps the text colour until it is lit.
-      expect(contrast(mix(t['--hot-text']!, t['--ink']!), t['--ink']!)).toBeLessThan(3);
+      expect(alpha).toBe(name === 'dark' ? 0.4 : 0.5);
+      // A marked word keeps the text colour until it is lit.
       expect(
         rules().find(
           (candidate) => candidate.selector === ".home[data-motion='live'] .reveal .hot:not(.on)",
@@ -537,42 +546,42 @@ describe('stylesheet themes', () => {
     },
   );
 
-  it('keeps the code colours of the plan, the same in both themes (PL18)', () => {
+  it('keeps the code colours of D278, the same in both themes', () => {
     const { dark, light } = themes();
     const expected = {
-      '--tok-keyword': '#f2b66b',
-      '--tok-tag': '#f2b66b',
-      '--tok-string': '#9fc7bb',
-      '--tok-function': '#e9d3b4',
-      '--tok-type': '#e9d3b4',
-      '--tok-number': '#e8a76d',
-      '--tok-attribute': '#e8a76d',
-      '--tok-comment': '#8c8072',
-      '--tok-punctuation': '#8c8072',
-      '--code-text': '#e9e0d2',
+      '--tok-keyword': '#ffffff',
+      '--tok-tag': '#ffffff',
+      '--tok-string': '#b5b5b5',
+      '--tok-function': '#dedede',
+      '--tok-type': '#dedede',
+      '--tok-number': '#b5b5b5',
+      '--tok-attribute': '#b5b5b5',
+      '--tok-comment': '#868686',
+      '--tok-punctuation': '#868686',
+      '--code-text': '#dedede',
+      '--code': '#0a0a0a',
     };
     expect(dark).toMatchObject(expected);
     expect(light).toMatchObject(expected);
   });
 
-  it('holds the value of every token of section 7.1 in both themes', () => {
+  it('holds the value of every token of D278 in both themes', () => {
     const { dark, light } = themes();
     const table: Record<string, [string, string]> = {
-      '--ink': ['#0d0b09', '#f3f1ee'],
-      '--panel': ['#18140f', '#ffffff'],
-      '--panel-2': ['#211b15', '#ebe7e1'],
-      '--line': ['#2e261d', '#d9d2c7'],
-      '--text': ['#efe6d8', '#1c1712'],
-      '--muted': ['#a89c8c', '#62584c'],
-      '--bronze': ['#a98f6c', '#745f44'],
-      '--bronze-hot': ['#c6ad88', '#a98f6c'],
-      '--bronze-hover': ['#c6ad88', '#574833'],
-      '--hot-text': ['#c6ad88', '#745f44'],
-      '--wordmark': ['#c6ad88', '#3a2e1f'],
-      '--focus': ['#c6ad88', '#745f44'],
-      '--on-bronze': ['#1a120a', '#fff8ef'],
-      '--patina': ['#5f9c8f', '#326a60'],
-      '--code': ['#15110d', '#1a1510'],
+      '--ink': ['#0a0a0a', '#b5b5b5'],
+      '--panel': ['#111111', '#c4c4c4'],
+      '--panel-2': ['#181818', '#a8a8a8'],
+      '--line': ['#2e2e2e', '#868686'],
+      '--text': ['#dedede', '#0a0a0a'],
+      '--muted': ['#9a9a9a', '#2e2e2e'],
+      '--bronze': ['#b5b5b5', '#2e2e2e'],
+      '--bronze-hot': ['#dedede', '#585858'],
+      '--bronze-hover': ['#dedede', '#0a0a0a'],
+      '--hot-text': ['#dedede', '#0a0a0a'],
+      '--wordmark': ['#dedede', '#0a0a0a'],
+      '--focus': ['#dedede', '#0a0a0a'],
+      '--on-bronze': ['#0a0a0a', '#dedede'],
+      '--patina': ['#868686', '#2e2e2e'],
     };
     Object.entries(table).forEach(([name, [d, l]]) => {
       expect(dark[name], `${name} dark`).toBe(d);
@@ -580,20 +589,59 @@ describe('stylesheet themes', () => {
     });
   });
 
-  it('holds the cast tokens of section 7.1, the same in both themes', () => {
+  it('holds the cast tokens of D278, the same in both themes', () => {
     const { dark, light } = themes();
     const cast = {
-      '--cast-ink': '#0b0806',
-      '--cast-text': '#f4ebde',
-      '--cast-muted': '#d8c9b4',
-      '--cast-deep': '#6b2d12',
-      '--cast-mid': '#b0651f',
-      '--cast-vein': '#f2b66b',
-      '--cast-glow': '#ffcf8a',
-      '--cast-ring': '#fff6e6',
+      '--cast-ink': '#070707',
+      '--cast-text': '#dedede',
+      '--cast-muted': '#b5b5b5',
+      '--cast-deep': '#1c1c1c',
+      '--cast-mid': '#333333',
+      '--cast-vein': '#585858',
+      '--cast-glow': '#b5b5b5',
+      '--cast-ring': '#ffffff',
     };
     expect(dark).toMatchObject(cast);
     expect(light).toMatchObject(cast);
+  });
+
+  it('keeps every code colour that is not lifted over the gradient as light as the text the cap is set by', () => {
+    const { dark } = themes();
+    const lifted = ['--tok-comment', '--tok-punctuation'];
+    expect(body('.code,\n.fold,\n.table-wrap')).toContain('--grain-text: var(--cast-muted);');
+    Object.keys(dark)
+      .filter((token) => token.startsWith('--tok-') && !lifted.includes(token))
+      .forEach((token) => {
+        expect(contrast(dark[token]!, '#000000'), token).toBeGreaterThanOrEqual(
+          contrast(dark['--cast-muted']!, '#000000'),
+        );
+      });
+  });
+
+  it('keeps the tooltip of a name in code light on dark, with its text at 4.5:1 (D278)', () => {
+    const { dark } = themes();
+    expect(body('.tip')).toContain('background: var(--text);');
+    expect(body('.tip')).toContain('color: var(--ink);');
+    expect(body('.tip')).toContain('border-radius: 14px;');
+    expect(body('.tip-area')).toContain('color: var(--cast-vein);');
+    ['--ink', '--cast-vein'].forEach((ink) =>
+      expect(contrast(dark[ink]!, dark['--text']!), ink).toBeGreaterThanOrEqual(4.5),
+    );
+  });
+
+  it('draws no border line anywhere in the site, the ring of the spinner apart (D278)', () => {
+    const lines = ['site.css', 'deck.css', 'showcase.css'].flatMap(
+      (file) =>
+        readFileSync(resolve(siteDir, 'src/styles', file))
+          .toString()
+          .match(
+            /(?<![\w-])border(?:-(?:top|right|bottom|left))?(?:-(?:color|width|style))?:[^;]+;/g,
+          ) ?? [],
+    );
+    expect(lines.filter((line) => !/:\s*(0|none);/.test(line))).toEqual([
+      'border: 3px solid var(--line);',
+      'border-top-color: var(--bronze);',
+    ]);
   });
 
   it('keeps the text of the cast panel at 4.5:1 on its base, and the two tones of the ring at 3:1 (A01, A02)', () => {
@@ -924,16 +972,26 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
       /@media \(prefers-reduced-motion: no-preference\) \{\s*\.dock-nav > \* > \* \{\s*transform: scale\(var\(--grow, 1\)\);/,
     );
     expect(sheetText).toMatch(
-      /\.dock \.dock-nav > :focus-visible > \* \{\s*transform: scale\(1\.35\);/,
+      /\.dock:not\(:hover\) \.dock-nav > :focus-visible > \* \{\s*transform: scale\(var\(--peak, 1\.35\)\);/,
+    );
+    expect(sheetText).toMatch(
+      /\.dock:not\(:hover\) \.dock-nav > :focus-visible \+ \* > \*,\s*\.dock:not\(:hover\) \.dock-nav > :has\(\+ :focus-visible\) > \* \{\s*transform: scale\(min\(1\.15, var\(--peak, 1\.35\)\)\);/,
     );
     expect(body('.dock')).not.toMatch(/border:|inset/);
+  });
+
+  it('tells the current item of the dock by its weight alone, with no bead (D278)', () => {
+    expect(sheetText).toMatch(
+      /\.dock-nav > a\[aria-current='page'\],\s*\.dock-nav > a\[data-current='true'\] \{\s*font-weight: 650;\s*\}/,
+    );
+    expect(sheetText).not.toMatch(/\.dock-nav > a[^{]*::after/);
   });
 
   it('has pills, solid and ghost, and no square button of the old look (C03)', () => {
     expect(body('.pill')).toContain('border-radius: 999px');
     expect(body('.pill.solid')).toContain('background: var(--bronze)');
     expect(body('.pill.solid:hover')).toContain('background: var(--bronze-hover)');
-    expect(body('.pill.ghost')).toContain('border-color: var(--line)');
+    expect(body('.pill.ghost')).toContain('background: var(--line)');
     expect(sheetText).not.toMatch(/\.button\b/);
   });
 
@@ -954,7 +1012,9 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     );
     // `--ink` is the dark inside the scope of the panel, so the page colour is read at the root, where it is the theme's.
     expect(body(':root')).toContain('--page: var(--ink)');
-    expect(body(':root, .code, .cast, .dock, .fold, .table-wrap, .stage')).not.toContain('--page');
+    expect(body(':root, .code, .cast, .dock, .fold, .table-wrap, .stage, .tip')).not.toContain(
+      '--page',
+    );
     expect(body(":root[data-theme='light']")).not.toContain('--page');
   });
 

@@ -745,9 +745,9 @@ describe('the style of the tooltip', () => {
   });
 
   it('uses the tokens of the theme, and no colour of its own', () => {
-    const block = css.slice(css.indexOf('.tip {'));
-    expect(block).toMatch(/color: var\(--text\);/);
-    expect(block).toMatch(/background: var\(--panel\);/);
+    const block = css.slice(css.indexOf('.tip {\n  position'));
+    expect(block).toMatch(/color: var\(--ink\);/);
+    expect(block).toMatch(/background: var\(--text\);/);
     expect(block.slice(0, block.indexOf('@media'))).not.toMatch(/#[0-9a-f]{3,8}\b|rgb\(/i);
   });
 

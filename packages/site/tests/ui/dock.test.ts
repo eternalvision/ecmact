@@ -123,13 +123,33 @@ describe('Dock', () => {
     /** Moves a pointer to the middle of the second item. */
     const move = (pointerType: string) =>
       row.dispatchEvent(
-        new PointerEvent('pointermove', { clientX: 122, clientY: 22, pointerType }),
+        new PointerEvent('pointermove', { bubbles: true, clientX: 122, clientY: 22, pointerType }),
       );
+    /** Gives what the second item shows a width, as a long word has. */
+    const widen = (width: string) =>
+      ((items[1]!.firstElementChild as HTMLElement).style.width = width);
     move('touch');
     expect(sizes().every((size) => size === '')).toBe(true);
     move('mouse');
     expect(sizes().slice(0, 4)).toEqual(['1.081', '1.350', '1.081', '1.000']);
-    row.dispatchEvent(new PointerEvent('pointerleave'));
+    dock.dispatchEvent(new PointerEvent('pointerleave'));
     expect(sizes().every((size) => size === '')).toBe(true);
+    // a word of 100px grows by 16px at most.
+    widen('100px');
+    move('mouse');
+    expect(sizes()[1]).toBe('1.160');
+  });
+
+  it('tells the style sheet how much each item may grow when the focus arrives', () => {
+    const { dock } = show('/');
+    const items = [...dock.querySelector('.dock-nav')!.children] as HTMLElement[];
+    (items[1]!.firstElementChild as HTMLElement).style.width = '100px';
+    (items[2]!.firstElementChild as HTMLElement).style.width = '20px';
+    items[1]!.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    expect(items.slice(0, 3).map((item) => item.style.getPropertyValue('--peak'))).toEqual([
+      '1.350',
+      '1.160',
+      '1.350',
+    ]);
   });
 });

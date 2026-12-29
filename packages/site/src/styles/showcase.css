@@ -8,7 +8,6 @@
 
 .cd > :not(:defined) {
   box-sizing: border-box;
-  border: 1px solid var(--line);
   border-radius: 20px;
   background: var(--panel);
 }

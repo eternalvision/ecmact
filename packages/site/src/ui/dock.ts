@@ -81,26 +81,52 @@ const pauseControl = () => {
 /** How much an item right under the pointer grows. */
 const growth = 0.35;
 
+/** The most pixels by which what an item shows may get wider, so that a long word does not reach the next item. */
+const widening = 16;
+
 /** How far from the pointer an item still grows, in pixels. */
 const reach = 130;
 
 /**
+ * Lists the items of the dock.
+ *
+ * @param dock - The `header` of the dock.
+ * @returns The items, in order.
+ */
+const itemsOf = (dock: EventTarget | null) => [
+  ...(dock as Element).querySelectorAll<HTMLElement>('.dock-nav > *'),
+];
+
+/**
+ * The most that what an item shows may grow: by the factor of the fish eye, and by no more pixels than `widening`. The
+ * width is the one of its layout, which a transform does not change.
+ *
+ * @param item - The item.
+ * @returns The scale.
+ */
+const peakOf = (item: HTMLElement) => {
+  const width = parseFloat(getComputedStyle(item.firstElementChild as Element).width);
+  return width > 0 ? Math.min(1 + growth, 1 + widening / width) : 1 + growth;
+};
+
+/**
  * Sizes what every item shows by the distance of the pointer to it, as a fish eye does. A finger is no pointer that
- * hovers, so touch leaves the sizes alone.
+ * hovers, so touch leaves the sizes alone. Every box is read before any size is written.
  *
  * @param event - The move of the pointer over the dock.
  */
 const magnify = (event: PointerEvent) => {
   if (event.pointerType === 'touch') return;
-  for (const item of (event.currentTarget as Element).children) {
+  const sizes = itemsOf(event.currentTarget).map((item) => {
     const box = item.getBoundingClientRect();
     const away = Math.hypot(
       event.clientX - box.left - box.width / 2,
       event.clientY - box.top - box.height / 2,
     );
     const near = Math.max(0, 1 - away / reach);
-    (item as HTMLElement).style.setProperty('--grow', (1 + growth * near).toFixed(3));
-  }
+    return { item, grow: 1 + (peakOf(item) - 1) * near };
+  });
+  for (const { item, grow } of sizes) item.style.setProperty('--grow', grow.toFixed(3));
 };
 
 /**
@@ -109,8 +135,17 @@ const magnify = (event: PointerEvent) => {
  * @param event - The pointer leaving the dock.
  */
 const settle = (event: PointerEvent) => {
-  for (const item of (event.currentTarget as Element).children)
-    (item as HTMLElement).style.removeProperty('--grow');
+  for (const item of itemsOf(event.currentTarget)) item.style.removeProperty('--grow');
+};
+
+/**
+ * Tells the style sheet how much each item may grow, before the keyboard grows one of them and its neighbours.
+ *
+ * @param event - The focus arriving in the dock.
+ */
+const cap = (event: FocusEvent) => {
+  const peaks = itemsOf(event.currentTarget).map((item) => ({ item, peak: peakOf(item) }));
+  for (const { item, peak } of peaks) item.style.setProperty('--peak', peak.toFixed(3));
 };
 
 /**
@@ -160,9 +195,9 @@ export const Dock = (router: Router) => {
   const pause = pauseControl();
 
   return header(
-    { class: 'dock' },
+    { class: 'dock', onpointermove: magnify, onpointerleave: settle, onfocusin: cap },
     nav(
-      { class: 'dock-nav', 'aria-label': m.label, onpointermove: magnify, onpointerleave: settle },
+      { class: 'dock-nav', 'aria-label': m.label },
       Logo(router),
       section('/docs', m.docs),
       section('/widgets', m.widgets),
