@@ -399,13 +399,32 @@ describe('the first frame and the smoke ring', () => {
   });
 
   it('leans no surface that has no box, which the observer may still report as seen', () => {
+    let next!: FrameRequestCallback;
+    vi.stubGlobal('requestAnimationFrame', (frame: FrameRequestCallback) => {
+      next = frame;
+      return 1;
+    });
     const hidden = surface('code');
-    hidden.getBoundingClientRect = () => new DOMRect(0, 0, 0, 0);
+    // one the pointer is not to move either, being far below the window.
+    surface('code', window.innerHeight + grainAhead + 1);
     start();
-    FakeObserver.all[1]!.callback([{ target: hidden, isIntersecting: true }]);
-    paint.drawImage.mockClear();
-    window.dispatchEvent(new PointerEvent('pointermove', { clientX: 1, clientY: 1 }));
-    expect(paint.drawImage).not.toHaveBeenCalled();
+    // no width, and then a width with no height.
+    for (const width of [0, 400]) {
+      hidden.getBoundingClientRect = () => new DOMRect(0, 0, width, 0);
+      window.dispatchEvent(new PointerEvent('pointermove', { clientX: 1, clientY: 1 }));
+    }
+    fake.gl.uniform2f.mockClear();
+    fake.gl.uniform1f.mockClear();
+    next(1000);
+    next(1100);
+    /** The values the frames gave a uniform. */
+    const given = (mock: ReturnType<typeof vi.fn>, name: string) =>
+      mock.mock.calls.filter((call) => call[0] === name).map((call) => call.slice(1));
+    expect(given(fake.gl.uniform2f, 'uPointer')).toEqual([
+      [0.5, 0.5],
+      [0.5, 0.5],
+    ]);
+    expect(given(fake.gl.uniform1f, 'uPull')).toEqual([[0], [0]]);
   });
 
   it('draws nothing new while the context is lost', async () => {

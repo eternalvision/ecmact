@@ -15,6 +15,7 @@ import { copyText } from '@site/lib/clipboard';
 export const headingLink = (id: string, title: string) => {
   const m = text().docs;
   const note = signal('');
+  let timer: ReturnType<typeof setTimeout> | undefined;
   return tags.a({
     class: 'heading-link',
     href: `#${id}`,
@@ -32,7 +33,8 @@ export const headingLink = (id: string, title: string) => {
       const address = new URL(`#${id}`, window.location.href).href;
       note.value = (await copyText(address)) ? m.headingCopied : m.headingFailed;
       announce(note.value);
-      setTimeout(() => (note.value = ''), 1500);
+      clearTimeout(timer);
+      timer = setTimeout(() => (note.value = ''), 1500);
     },
   });
 };

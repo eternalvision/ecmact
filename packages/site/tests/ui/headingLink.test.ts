@@ -41,6 +41,19 @@ describe('headingLink', () => {
     expect(link.getAttribute('data-note')).toBe('');
   });
 
+  it('keeps the note of a second press for its whole time', async () => {
+    vi.useFakeTimers();
+    vi.spyOn(clipboard, 'copyText').mockResolvedValue(true);
+    const link = show();
+    link.click();
+    await vi.advanceTimersByTimeAsync(1000);
+    link.click();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(link.getAttribute('data-note')).toBe(text().docs.headingCopied);
+    await vi.advanceTimersByTimeAsync(500);
+    expect(link.getAttribute('data-note')).toBe('');
+  });
+
   it('says when the address could not be copied', async () => {
     vi.useFakeTimers();
     vi.spyOn(clipboard, 'copyText').mockResolvedValue(false);

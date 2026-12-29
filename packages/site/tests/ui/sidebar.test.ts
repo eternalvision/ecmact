@@ -138,6 +138,58 @@ describe('the groups of the topics', () => {
   });
 });
 
+describe('the groups the reader opened', () => {
+  const expanded = (sidebar: Element, group: string) =>
+    [...sidebar.querySelectorAll<HTMLButtonElement>('button.sidebar-title')]
+      .find((button) => button.textContent === group)!
+      .getAttribute('aria-expanded');
+  const press = (sidebar: Element, group: string) =>
+    [...sidebar.querySelectorAll<HTMLButtonElement>('button.sidebar-title')]
+      .find((button) => button.textContent === group)!
+      .click();
+
+  it('stay open on the next topic, until they are folded', () => {
+    const first = show('/docs/routing').sidebar;
+    press(first, 'Start');
+    const next = show('/docs/signals').sidebar;
+    expect(expanded(next, 'Start')).toBe('true');
+    expect(expanded(next, 'Application')).toBe('false');
+    press(next, 'Start');
+    expect(expanded(show('/docs/routing').sidebar, 'Start')).toBe('false');
+  });
+
+  it('are not changed by a press on a title during a search', () => {
+    const { sidebar, search } = show('/docs/routing');
+    type(search, 'getting');
+    press(sidebar, 'Start');
+    press(sidebar, 'Application');
+    type(search, '');
+    expect(expanded(sidebar, 'Start')).toBe('false');
+    expect(expanded(sidebar, 'Application')).toBe('true');
+  });
+
+  it('still unfold where the storage cannot be reached', () => {
+    const denied = () => {
+      throw new Error('denied');
+    };
+    vi.stubGlobal('sessionStorage', {
+      getItem: denied,
+      setItem: denied,
+      removeItem: denied,
+      clear: () => {},
+    });
+    const { sidebar } = show('/docs/routing');
+    press(sidebar, 'Start');
+    expect(expanded(sidebar, 'Start')).toBe('true');
+  });
+
+  it('include the group of the current page behind a trailing slash', () => {
+    const { sidebar } = show('/docs/routing/');
+    expect(expanded(sidebar, 'Application')).toBe('true');
+    expect(sidebar.querySelector('.fold-note')?.textContent).toBe('Routing');
+  });
+});
+
 describe('the card of the topics', () => {
   it('is folded below 861 px, names the current page on its button and hides its content', () => {
     stubWidth(false);

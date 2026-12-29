@@ -3,7 +3,7 @@ import { docsFor, groups } from '@site/content/docs/index';
 import { text } from '@site/content/messages';
 import type { DocGroup, DocPage } from '@site/content/types';
 import { currentLocale } from '@site/lib/i18n';
-import { foldCard } from '@site/ui/foldCard';
+import { foldCard, foldKey } from '@site/ui/foldCard';
 
 const { button, div, input, li, nav, p, ul } = tags;
 
@@ -36,8 +36,47 @@ export const matchesTopic = (page: DocPage, query: string) =>
   ].some((value) => searchable(value).includes(query));
 
 /**
+ * The key under which an unfolded group is kept for the tab session.
+ *
+ * @param group - The group.
+ * @returns The key.
+ */
+const groupKey = (group: DocGroup) => foldKey(`topics-${group.toLowerCase()}`);
+
+/**
+ * Tells whether the reader unfolded a group earlier. A storage that cannot be reached reads as "not".
+ *
+ * @param group - The group.
+ * @returns `true` when the group was unfolded.
+ */
+const wasOpened = (group: DocGroup) => {
+  try {
+    return sessionStorage.getItem(groupKey(group)) === 'open';
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * Keeps that the reader unfolded a group, and drops it when the group is folded. A storage that cannot be reached keeps
+ * nothing.
+ *
+ * @param group - The group.
+ * @param open - Whether the group is unfolded.
+ */
+const keepOpened = (group: DocGroup, open: boolean) => {
+  try {
+    if (open) sessionStorage.setItem(groupKey(group), 'open');
+    else sessionStorage.removeItem(groupKey(group));
+  } catch {
+    // The choice lasts for this page only.
+  }
+};
+
+/**
  * The navigation of the documentation: a card with a search field and every page, by group, under the title of the
- * group, which unfolds and folds it; the group of the current page is open. The search keeps the pages whose title or
+ * group, which unfolds and folds it; the group of the current page is open, and so is every group the reader unfolded in
+ * this tab. The search keeps the pages whose title or
  * whose headings hold the words, shows them also in a folded group, hides the groups left empty and says when nothing
  * is left; `Escape` clears it. The router marks the current page with `aria-current`. The card is open
  * from 861 px and folded below it, so the article starts on the first screen; following a topic there folds it again.
@@ -48,7 +87,8 @@ export const matchesTopic = (page: DocPage, query: string) =>
 export const Sidebar = (router: Router) => {
   const m = text().docs;
   const pages = docsFor(currentLocale());
-  const current = pages.find((page) => router.location.value.path === `/docs/${page.slug}`);
+  const path = router.location.value.path.replace(/\/$/, '');
+  const current = pages.find((page) => path === `/docs/${page.slug}`);
   const query = signal('');
 
   /**
@@ -59,7 +99,9 @@ export const Sidebar = (router: Router) => {
    */
   const found = (page: DocPage) => matchesTopic(page, searchable(query.value));
 
-  const opened = new Map(groups.map((group) => [group, signal(group === current?.group)]));
+  const opened = new Map(
+    groups.map((group) => [group, signal(group === current?.group || wasOpened(group))]),
+  );
 
   /**
    * Tells whether the pages of a group are shown: when it was unfolded, and always while searching, so that no match
@@ -100,11 +142,14 @@ export const Sidebar = (router: Router) => {
              */
             'aria-expanded': () => String(unfolded(group)),
             /**
-             * Unfolds or folds the group.
+             * Unfolds or folds the group and keeps the choice. During a search every group is shown, so a press
+             * changes nothing.
              */
             onclick: () => {
+              if (searchable(query.value) !== '') return;
               const open = opened.get(group) as Signal<boolean>;
               open.value = !open.value;
+              keepOpened(group, open.value);
             },
           },
           m.groups[group],

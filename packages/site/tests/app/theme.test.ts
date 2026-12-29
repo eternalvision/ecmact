@@ -863,7 +863,7 @@ describe('font faces (F01, F03)', () => {
     }
   });
 
-  it('declares the four families of the deck pages at the files the widgets script serves (PL6, PL34)', () => {
+  it('declares the two families of the deck pages at the files the widgets script serves (PL6, PL34)', () => {
     const manifest = JSON.parse(
       readFileSync(
         resolve(siteDir, '../../docs/sessions/19122026-WidgetSet/measure/fonts.json'),
@@ -871,8 +871,6 @@ describe('font faces (F01, F03)', () => {
     ) as object;
     const rules = deck();
     expect([...new Set(rules.map((rule) => rule['font-family']))]).toEqual([
-      "'Instrument Serif'",
-      "'Playfair Display'",
       "'Inter Tight'",
       "'JetBrains Mono'",
     ]);
@@ -882,7 +880,7 @@ describe('font faces (F01, F03)', () => {
           rule['src']!,
         )?.[1],
     );
-    expect(files).toHaveLength(10);
+    expect(files).toHaveLength(4);
     const recorded = JSON.stringify(manifest);
     for (const [index, file] of files.entries()) {
       expect(recorded).toContain(file!);
@@ -1086,11 +1084,15 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
 
   it('animates only the card under the pointer or the focus, and not under reduced motion (D279)', () => {
     const block =
-      /@media \(prefers-reduced-motion: no-preference\) \{\s*\.cd \{([\s\S]*?)\n\}\n/.exec(
+      /@media \(prefers-reduced-motion: no-preference\) \{\s*\.cd > \* \{([\s\S]*?)\n\}\n/.exec(
         sheetText,
       )?.[1] ?? '';
     expect(block).toContain('animation: cd-arrive');
     expect(block).not.toContain(':not(');
+    // the card that is the target keeps still, or its edge leaves the pointer and the animation starts over.
+    expect(sheetText).not.toMatch(
+      /\.cd:(?:hover|focus-within) \{[^}]*(?:scale|animation|transform)/,
+    );
     expect(sheetText).toMatch(/@keyframes cd-arrive \{\s*from \{\s*opacity: 0\.35;/);
     expect(body('.cd')).not.toContain('opacity');
   });
@@ -1099,6 +1101,23 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     expect(body('::-webkit-scrollbar-thumb')).toContain('var(--muted)');
     expect(sheetText).toContain('@supports not selector(::-webkit-scrollbar)');
     expect(body('.code pre')).toContain('white-space: pre-wrap');
+  });
+
+  it('fits the headline of the home page at 320px', () => {
+    expect(body('.cast-copy h1')).toContain('font-size: clamp(min(58px, 14.5vw), 9vw, 118px)');
+  });
+
+  it('keeps the arrow of a topic group out of the name of its button', () => {
+    expect(body('.sidebar-title::after')).toContain("content: '\\203A' / ''");
+  });
+
+  it('draws outlines and no canvas under forced colours', () => {
+    const block = /@media \(forced-colors: active\) \{([\s\S]*?)\n\}\n/.exec(sheetText)?.[1] ?? '';
+    expect(block).toMatch(/canvas\.grain \{\s*display: none;/);
+    expect(block).toContain('ButtonText');
+    expect(block).toContain('Highlight');
+    expect(block).toContain("[aria-selected='true']");
+    expect(block).toContain("[aria-current='page']");
   });
 
   it('hides a part of the closing call only under data-rise and only where translate is supported (M10, AC-06)', () => {

@@ -36,7 +36,6 @@ export interface CodeBlockProps {
  */
 export const highlighted = (code: string, language: Language, here?: string) =>
   pre(
-    { tabindex: 0 },
     codeTag(
       { class: `language-${language}` },
       (language === 'ts'

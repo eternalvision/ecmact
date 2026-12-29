@@ -57,68 +57,6 @@
 /* The faces of the deck pages (F03): the files the widgets script serves on the embed Worker (D225), so that a face a
    page and a widget share is downloaded once. Only the deck pages ask for them. */
 @font-face {
-  font-family: 'Instrument Serif';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url('https://embed.ecmact.dev/fonts/instrument-serif-latin-italic-400.woff2') format('woff2');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: 'Instrument Serif';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('https://embed.ecmact.dev/fonts/instrument-serif-latin-400.woff2') format('woff2');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: 'Playfair Display';
-  font-style: italic;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url('https://embed.ecmact.dev/fonts/playfair-display-latin-italic.woff2') format('woff2');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: 'Playfair Display';
-  font-style: italic;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url('https://embed.ecmact.dev/fonts/playfair-display-cyrillic-italic.woff2') format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-
-@font-face {
-  font-family: 'Playfair Display';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url('https://embed.ecmact.dev/fonts/playfair-display-latin.woff2') format('woff2');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: 'Playfair Display';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url('https://embed.ecmact.dev/fonts/playfair-display-cyrillic.woff2') format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-
-@font-face {
   font-family: 'Inter Tight';
   font-style: normal;
   font-weight: 400 800;
@@ -754,7 +692,8 @@ scroll-motion {
 .cast-copy h1 {
   max-width: 14ch;
   margin: 0 auto;
-  font-size: clamp(58px, 9vw, 118px);
+  /* Below 400px the smallest size follows the width, so that a long word fits. */
+  font-size: clamp(min(58px, 14.5vw), 9vw, 118px);
   line-height: 0.95;
 }
 
@@ -908,19 +847,19 @@ scroll-motion {
   z-index: 3;
 }
 
-/* At rest every card is sharp and opaque. The one that the pointer or the keyboard is on comes above the others and arrives there: it starts faint and blurred and ends sharp. The other cards are not touched, only the wrapper changes, and with reduced motion nothing of it happens. */
+/* At rest every card is sharp and opaque. The one that the pointer or the keyboard is on comes above the others and arrives there: it starts faint and blurred and ends sharp. The other cards are not touched, and with reduced motion nothing of it happens. The widget in the wrapper is what grows and blurs: the wrapper is the target of the pointer and keeps its box, so its edge never leaves the pointer and starts the animation over. */
 @media (prefers-reduced-motion: no-preference) {
-  .cd {
+  .cd > * {
     transition: scale 0.3s ease;
   }
 
-  .cd:focus-within {
+  .cd:focus-within > * {
     scale: 1.04;
     animation: cd-arrive 0.35s ease-out;
   }
 
   @media (hover: hover) {
-    .cd:hover {
+    .cd:hover > * {
       scale: 1.04;
       animation: cd-arrive 0.35s ease-out;
     }
@@ -930,7 +869,7 @@ scroll-motion {
 @keyframes cd-arrive {
   from {
     opacity: 0.35;
-    filter: blur(6px) var(--cd-shade);
+    filter: blur(6px);
   }
 }
 
@@ -1303,10 +1242,6 @@ canvas.grain {
   tab-size: 2;
 }
 
-.code pre:focus-visible {
-  outline-offset: -3px;
-}
-
 /* The name of a documented export inside a code card: the colour of its token, a dotted underline (W05). */
 .code-link {
   color: inherit;
@@ -1539,6 +1474,8 @@ canvas.grain {
 
 .sidebar-title::after {
   content: '\203A';
+  /* The empty alternative keeps the arrow out of the name of the button, where the browser reads it. */
+  content: '\203A' / '';
   flex: none;
   font-size: 1.125rem;
   line-height: 1;
@@ -2432,4 +2369,26 @@ body:has(.starter-dialog[open]) {
 
 .tip[data-side='below']:popover-open {
   --rise: -4px;
+}
+
+/* Forced colours paint over every ground: the pictures behind the surfaces would only hide their text, and what is told by a shade is told by a line. */
+@media (forced-colors: active) {
+  canvas.grain {
+    display: none;
+  }
+
+  button:not(:focus-visible),
+  .pill:not(:focus-visible) {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+
+  .tabs .tab[aria-selected='true']:not(:focus-visible),
+  .dock-nav > a[aria-current='page']:not(:focus-visible),
+  .dock-nav > a[data-current='true']:not(:focus-visible),
+  .sidebar a[aria-current='page']:not(:focus-visible),
+  .toc a[aria-current='location']:not(:focus-visible) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }

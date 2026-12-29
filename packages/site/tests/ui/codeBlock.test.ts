@@ -15,7 +15,7 @@ describe('highlighted', () => {
   it('wraps tokens in spans by kind and keeps plain text bare', () => {
     const pre = highlighted("const a = 'x';", 'ts');
     expect(pre.localName).toBe('pre');
-    expect(pre.getAttribute('tabindex')).toBe('0');
+    expect(pre.hasAttribute('tabindex')).toBe(false);
     expect(pre.querySelector('code')?.className).toBe('language-ts');
     expect(pre.querySelector('.tok-keyword')?.textContent).toBe('const');
     expect(pre.querySelector('.tok-string')?.textContent).toBe("'x'");

@@ -35,6 +35,20 @@ describe('copyButton', () => {
     expect(inner.querySelector('path')!.getAttribute('d')).toBe(ready);
   });
 
+  it('keeps the check of a second press for its whole time', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('navigator', { clipboard: { writeText: async () => {} } });
+    const button = copyButton('x', 'c');
+    document.body.append(button);
+    button.click();
+    await vi.advanceTimersByTimeAsync(1000);
+    button.click();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(button.dataset.state).toBe('copied');
+    await vi.advanceTimersByTimeAsync(500);
+    expect(button.dataset.state).toBe('copy');
+  });
+
   it('says so when copying fails', async () => {
     vi.useFakeTimers();
     vi.stubGlobal('navigator', {});

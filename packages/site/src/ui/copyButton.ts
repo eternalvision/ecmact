@@ -50,6 +50,7 @@ const icon = (state: CopyState) => {
 export const copyButton = (content: string, className: string, name?: string) => {
   const m = text().code;
   const state = signal<CopyState>('copy');
+  let timer: ReturnType<typeof setTimeout> | undefined;
   return tags.button(
     {
       class: className,
@@ -68,7 +69,8 @@ export const copyButton = (content: string, className: string, name?: string) =>
         const done = await copyText(content);
         state.value = done ? 'copied' : 'failed';
         announce(done ? m.copied : m.failed);
-        setTimeout(() => (state.value = 'copy'), 1500);
+        clearTimeout(timer);
+        timer = setTimeout(() => (state.value = 'copy'), 1500);
       },
     },
     () => icon(state.value),
