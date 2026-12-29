@@ -25,7 +25,7 @@ export const loadFonts = (document: Document, address: string): void => {
   try {
     for (const { family, file } of faces) {
       // a name in a variable: a literal would have the build take the file into the script
-      const source = `url(${new URL(file, address).href})`;
+      const source = `url("${new URL(file, address).href}")`;
       const face = new FontFace(family, source, {
         weight: '400 700',
         display: 'swap',

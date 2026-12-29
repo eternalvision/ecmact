@@ -10,7 +10,7 @@ const closing = 40;
  * @returns The button, the first child of the box it drags.
  */
 export const Grip = (close: () => void): HTMLButtonElement => {
-  let from: { y: number; pointer: number } | undefined;
+  let from: { x: number; y: number; pointer: number } | undefined;
   let dragged = false;
 
   const button = tags.button({
@@ -37,7 +37,7 @@ export const Grip = (close: () => void): HTMLButtonElement => {
 
   button.addEventListener('pointerdown', (event) => {
     if (event.button !== 0 || from) return;
-    from = { y: event.clientY, pointer: event.pointerId };
+    from = { x: event.clientX, y: event.clientY, pointer: event.pointerId };
     button.setPointerCapture(event.pointerId);
   });
   button.addEventListener('pointermove', (event) => {
@@ -49,8 +49,9 @@ export const Grip = (close: () => void): HTMLButtonElement => {
   button.addEventListener('pointerup', (event) => {
     if (event.pointerId !== from?.pointer) return;
     const by = event.clientY - from.y;
+    const moved = Math.hypot(event.clientX - from.x, by);
     reset();
-    if (Math.abs(by) < 4) return;
+    if (moved < 4) return;
     // the click that follows the release belongs to the drag; none may come, so this does not last
     dragged = true;
     setTimeout(() => (dragged = false));
@@ -102,6 +103,10 @@ export const sheetStyles = `
       border: 0;
       background: transparent;
       touch-action: none;
+    }
+    /* at the edge of a box that clips */
+    .panel .grip:focus-visible {
+      outline-offset: -2px;
     }
     /* the board draws the bar in its line colour, which no one can see (N06) */
     .grip::before {

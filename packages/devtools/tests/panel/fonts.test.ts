@@ -37,11 +37,11 @@ describe('the fonts', () => {
     expect(made.map(({ family, source }) => [family, source])).toEqual([
       [
         'ecmact-devtools-sans',
-        'url(http://localhost:5173/app/__ecmact-devtools/geist-latin.woff2)',
+        'url("http://localhost:5173/app/__ecmact-devtools/geist-latin.woff2")',
       ],
       [
         'ecmact-devtools-mono',
-        'url(http://localhost:5173/app/__ecmact-devtools/geist-mono-latin.woff2)',
+        'url("http://localhost:5173/app/__ecmact-devtools/geist-mono-latin.woff2")',
       ],
     ]);
     expect(made[0]!.descriptors).toMatchObject({ weight: '400 700', display: 'swap' });
@@ -59,14 +59,16 @@ describe('the fonts', () => {
   });
 
   it('leaves the fonts of the system when the policy of the page refuses a file', async () => {
-    const load = vi.fn(async () => {
+    let loads = 0;
+    // a plain function: a mock takes the rejection of what it returns by itself
+    faces(async () => {
+      loads += 1;
       throw new DOMException('refused', 'NetworkError');
     });
-    faces(load);
     loadFonts(page().document, address);
-    await Promise.resolve();
-    // the rejection is taken: the run would fail on an unhandled one
-    expect(load).toHaveBeenCalledTimes(2);
+    // the rejection is taken: the run fails on an unhandled one
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(loads).toBe(2);
   });
 
   it('throws nothing where the browser has no way to add a face', () => {

@@ -98,9 +98,9 @@ export const styles = `${tokens}
       animation: none;
     }
   }
-  /* the sheet of the panel lies over the corner of the button, which then takes no focus unseen */
+  /* the sheet of the panel lies over a bottom corner, where the button then takes no focus unseen */
   @media not all and (min-width: 600px) {
-    ecmact-devtools-panel ~ .fab {
+    ecmact-devtools-panel ~ .fab[data-corner^='bottom'] {
       visibility: hidden;
     }
   }

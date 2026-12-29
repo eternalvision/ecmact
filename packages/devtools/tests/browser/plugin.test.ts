@@ -255,6 +255,8 @@ describe('the dev server of the fixture', () => {
     const { page, errors, violations } = await openPage(browser, `${inject('app')}/strict.html`);
     const origins = new Set<string>();
     page.on('request', (request) => origins.add(new URL(request.url()).origin));
+    // the load of the page with its two scripts is part of the session
+    await page.reload();
     await page.locator('button.fab').click();
     const panel = page.getByRole('region', { name: 'ECMact dev tools' });
     for (const tab of ['Signals', 'Errors', 'Components']) {

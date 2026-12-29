@@ -65,6 +65,14 @@ describe('the grip of the sheet', () => {
     }
   });
 
+  it('takes a drag to the side for no tap', () => {
+    const { close, grip, pointer } = setUp();
+    pointer('pointerdown', 100);
+    pointer('pointerup', 100, { clientX: 200 });
+    grip.click();
+    expect(close).not.toHaveBeenCalled();
+  });
+
   it('forgets a drag the browser takes away, another pointer and another button', () => {
     const { close, sheet, pointer } = setUp();
     pointer('pointerdown', 100, { button: 2 });
@@ -92,5 +100,7 @@ describe('the grip of the sheet', () => {
   it('is drawn only below 600 px, where the sheet takes the place of the box', () => {
     expect(sheetStyles).toContain('@media not all and (min-width: 600px)');
     expect(sheetStyles).toContain('height: min(380px, 60%)');
+    // the bar in a colour that is seen, not the line colour of the board (N06)
+    expect(sheetStyles).toMatch(/\.grip::before \{[^}]*background: var\(--muted\);/);
   });
 });
