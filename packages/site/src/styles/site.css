@@ -868,7 +868,9 @@ scroll-motion {
   transform-origin: 50% 140%;
   transform: rotate(calc(var(--i) * 7deg * var(--open, 1)))
     translateX(calc(var(--i) * var(--step) * var(--open, 1)));
-  filter: drop-shadow(0 18px 24px var(--cast-ink));
+  /* A light shade: the cards lie on each other and are not to darken each other. */
+  --cd-shade: drop-shadow(0 8px 18px color-mix(in srgb, var(--cast-ink) 28%, transparent));
+  filter: var(--cd-shade);
 }
 
 .cd:hover {
@@ -879,42 +881,35 @@ scroll-motion {
   z-index: 3;
 }
 
-/* The card that the pointer or the keyboard is on comes forward, and the others step back: fainter and blurred. Only the wrappers change, so the widgets stay as they are and work. With reduced motion nothing of it happens. The focus is inside the shadow root of a widget, which `:has()` does not follow, so the row asks for `:focus-within`. */
+/* At rest every card is sharp and opaque. The one that the pointer or the keyboard is on comes above the others and arrives there: it starts faint and blurred and ends sharp. The other cards are not touched, only the wrapper changes, and with reduced motion nothing of it happens. */
 @media (prefers-reduced-motion: no-preference) {
   .cd {
-    filter: blur(0) drop-shadow(0 18px 24px var(--cast-ink));
-    transition:
-      opacity 0.3s ease,
-      filter 0.3s ease,
-      scale 0.3s ease;
+    transition: scale 0.3s ease;
   }
 
-  .cards:focus-within .cd:not(:focus-within) {
-    opacity: 0.4;
-    filter: blur(4px) drop-shadow(0 18px 24px var(--cast-ink));
-  }
-
-  .cards .cd:focus-within {
-    scale: 1.05;
+  .cd:focus-within {
+    scale: 1.04;
+    animation: cd-arrive 0.35s ease-out;
   }
 
   @media (hover: hover) {
-    .cards:has(.cd:hover) .cd:not(:hover) {
-      opacity: 0.4;
-      filter: blur(4px) drop-shadow(0 18px 24px var(--cast-ink));
-    }
-
-    .cards .cd:hover {
-      opacity: 1;
-      filter: blur(0) drop-shadow(0 18px 24px var(--cast-ink));
-      scale: 1.05;
-    }
-
-    .cards:has(.cd:hover) .cd:focus-within:not(:hover) {
-      scale: 1;
-      z-index: 1;
+    .cd:hover {
+      scale: 1.04;
+      animation: cd-arrive 0.35s ease-out;
     }
   }
+}
+
+@keyframes cd-arrive {
+  from {
+    opacity: 0.35;
+    filter: blur(6px) var(--cd-shade);
+  }
+}
+
+/* The card under the pointer is over a card that only keeps the focus. */
+.cards:has(.cd:hover) .cd:focus-within:not(:hover) {
+  z-index: 2;
 }
 
 /* While the cards lie on each other a covered card is not a target of its own (H11): only the top one is. */

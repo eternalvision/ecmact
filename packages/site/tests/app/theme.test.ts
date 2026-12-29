@@ -400,6 +400,8 @@ describe('stylesheet themes', () => {
       '--tip-arrow',
       '--rise',
       '--grain-text',
+      // `--cd-shade` is the shade of a card of the fan, set on the card and used also where it arrives.
+      '--cd-shade',
     ]);
     used.forEach((name) => {
       expect(names.includes(name!) || others.has(name!), name).toBe(true);
@@ -1079,6 +1081,23 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     const block = /@media \(max-width: 860px\) \{([\s\S]*?)\n\}\n/.exec(sheetText)?.[1] ?? '';
     expect(block).toMatch(/\.cards \{[^}]*overflow-x: auto;[^}]*scroll-snap-type: x mandatory;/);
     expect(block).toMatch(/\.cd \{[^}]*position: static;[^}]*transform: none;/);
+  });
+
+  it('animates only the card under the pointer or the focus, and not under reduced motion (D279)', () => {
+    const block =
+      /@media \(prefers-reduced-motion: no-preference\) \{\s*\.cd \{([\s\S]*?)\n\}\n/.exec(
+        sheetText,
+      )?.[1] ?? '';
+    expect(block).toContain('animation: cd-arrive');
+    expect(block).not.toContain(':not(');
+    expect(sheetText).toMatch(/@keyframes cd-arrive \{\s*from \{\s*opacity: 0\.35;/);
+    expect(body('.cd')).not.toContain('opacity');
+  });
+
+  it('styles every scrollbar, and leaves none to scroll code sideways (D279)', () => {
+    expect(body('::-webkit-scrollbar-thumb')).toContain('var(--muted)');
+    expect(sheetText).toContain('@supports not selector(::-webkit-scrollbar)');
+    expect(body('.code pre')).toContain('white-space: pre-wrap');
   });
 
   it('hides a part of the closing call only under data-rise and only where translate is supported (M10, AC-06)', () => {
