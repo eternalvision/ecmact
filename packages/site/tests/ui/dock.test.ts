@@ -1,5 +1,5 @@
 import { mount } from 'ecmact';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { disposeRouters, makeRouter, resetLocale, useLocale } from '@tests/helpers';
 import { motionKey, writePaused } from '@site/lib/motion';
 import { external } from '@site/lib/links';
@@ -53,7 +53,7 @@ describe('Dock', () => {
       external.github,
     ]);
     dock.querySelectorAll('.dock-nav > *').forEach((item) => {
-      expect(item.textContent || item.firstElementChild).toBeTruthy();
+      expect(item.firstElementChild).not.toBeNull();
       expect(item.getAttribute('tabindex')).toBeNull();
     });
   });
@@ -109,5 +109,27 @@ describe('Dock', () => {
     expect(dock.querySelector('nav')?.getAttribute('aria-label')).toBe('Основная');
     expect(names(dock).slice(1, 4)).toEqual(['Документация', 'Виджеты', 'Стартер']);
     expect(dock.querySelector('.flag')?.getAttribute('data-flag')).toBe('en');
+  });
+
+  it('grows the items by the distance of the pointer, like a fish eye, and settles them', () => {
+    const { dock } = show('/');
+    const row = dock.querySelector('.dock-nav')!;
+    const items = [...row.children] as HTMLElement[];
+    items.forEach((item, place) => {
+      vi.spyOn(item, 'getBoundingClientRect').mockReturnValue(new DOMRect(place * 100, 0, 44, 44));
+    });
+    /** The sizes of the items. */
+    const sizes = () => items.map((item) => item.style.getPropertyValue('--grow'));
+    /** Moves a pointer to the middle of the second item. */
+    const move = (pointerType: string) =>
+      row.dispatchEvent(
+        new PointerEvent('pointermove', { clientX: 122, clientY: 22, pointerType }),
+      );
+    move('touch');
+    expect(sizes().every((size) => size === '')).toBe(true);
+    move('mouse');
+    expect(sizes().slice(0, 4)).toEqual(['1.081', '1.350', '1.081', '1.000']);
+    row.dispatchEvent(new PointerEvent('pointerleave'));
+    expect(sizes().every((size) => size === '')).toBe(true);
   });
 });

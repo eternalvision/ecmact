@@ -7,7 +7,7 @@ import { Logo, svg } from '@site/ui/logo';
 import { StarterLink } from '@site/ui/starterDialog';
 import { ThemeToggle } from '@site/ui/themeToggle';
 
-const { a, button, header, nav } = tags;
+const { a, button, header, nav, span } = tags;
 
 /** The mark of GitHub, in a 16 by 16 box. */
 const githubMark =
@@ -78,16 +78,59 @@ const pauseControl = () => {
   return { control, follow: followPause(paused) };
 };
 
+/** How much an item right under the pointer grows. */
+const growth = 0.35;
+
+/** How far from the pointer an item still grows, in pixels. */
+const reach = 130;
+
+/**
+ * Sizes what every item shows by the distance of the pointer to it, as a fish eye does. A finger is no pointer that
+ * hovers, so touch leaves the sizes alone.
+ *
+ * @param event - The move of the pointer over the dock.
+ */
+const magnify = (event: PointerEvent) => {
+  if (event.pointerType === 'touch') return;
+  for (const item of (event.currentTarget as Element).children) {
+    const box = item.getBoundingClientRect();
+    const away = Math.hypot(
+      event.clientX - box.left - box.width / 2,
+      event.clientY - box.top - box.height / 2,
+    );
+    const near = Math.max(0, 1 - away / reach);
+    (item as HTMLElement).style.setProperty('--grow', (1 + growth * near).toFixed(3));
+  }
+};
+
+/**
+ * Gives every item its own size again.
+ *
+ * @param event - The pointer leaving the dock.
+ */
+const settle = (event: PointerEvent) => {
+  for (const item of (event.currentTarget as Element).children)
+    (item as HTMLElement).style.removeProperty('--grow');
+};
+
 /**
  * The dock: the one piece of chrome of the site, a drop fixed at the bottom of every page with the mark, the links,
- * the repository, the language control and the theme control. Every item has one size and is
- * always in the document; the style sheet lights the highlighted item and its neighbours.
+ * the repository, the language control and the theme control. Every item is always in the
+ * document, and what it shows grows as the pointer comes near.
  *
  * @param router - The router.
  * @returns The `header` element.
  */
 export const Dock = (router: Router) => {
   const m = text().nav;
+
+  /**
+   * Makes the text of a link an element of its own, which the style sheet scales while the link keeps its size.
+   *
+   * @param label - The text.
+   * @returns The element.
+   */
+  const word = (label: string) => span({ class: 'dock-word' }, label);
 
   /**
    * Makes a link to a section of the site. The router marks a link only while its path is exactly the current
@@ -111,7 +154,7 @@ export const Dock = (router: Router) => {
           return String(path === to || path.startsWith(`${to}/`));
         },
       },
-      label,
+      word(label),
     );
 
   const pause = pauseControl();
@@ -119,11 +162,11 @@ export const Dock = (router: Router) => {
   return header(
     { class: 'dock' },
     nav(
-      { class: 'dock-nav', 'aria-label': m.label },
+      { class: 'dock-nav', 'aria-label': m.label, onpointermove: magnify, onpointerleave: settle },
       Logo(router),
       section('/docs', m.docs),
       section('/widgets', m.widgets),
-      StarterLink(router, m.starter),
+      StarterLink(router, word(m.starter)),
       githubLink(),
       pause.control,
       LanguageToggle(),

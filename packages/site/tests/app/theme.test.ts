@@ -377,6 +377,8 @@ describe('stylesheet themes', () => {
       '--mono',
       '--radius',
       '--dock',
+      // `--grow` is the size of what an item of the dock shows, set by the dock while the pointer is on it.
+      '--grow',
       '--i',
       '--open',
       '--unlit',
@@ -914,22 +916,15 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     expect(body('html')).toContain('scroll-padding-bottom: var(--dock)');
   });
 
-  it('keeps every item of the dock at least 44 px by 44 px and never changes its size (A03)', () => {
+  it('keeps every item of the dock at least 44 px by 44 px and changes only the size of what it shows (A03)', () => {
     const item = body('.dock-nav > *');
     expect(item).toContain('min-width: 44px');
     expect(item).toContain('height: 44px');
-    expect(sheetText).not.toMatch(/--grow|transform: scale\(var/);
-  });
-
-  it('lights the word or the mark of the highlighted item and its neighbours, with no box or border (A03)', () => {
     expect(sheetText).toMatch(
-      /\.dock \.dock-nav > :is\(:hover, :focus-visible\) \{\s*text-shadow:/,
+      /@media \(prefers-reduced-motion: no-preference\) \{\s*\.dock-nav > \* > \* \{\s*transform: scale\(var\(--grow, 1\)\);/,
     );
     expect(sheetText).toMatch(
-      /\.dock \.dock-nav > :is\(:hover, :focus-visible\) > \* \{\s*filter: drop-shadow/,
-    );
-    expect(sheetText).toMatch(
-      /\.dock \.dock-nav > :has\(\+ :is\(:hover, :focus-visible\)\) \{\s*text-shadow: 0 0 12px/,
+      /\.dock \.dock-nav > :focus-visible > \* \{\s*transform: scale\(1\.35\);/,
     );
     expect(body('.dock')).not.toMatch(/border:|inset/);
   });
