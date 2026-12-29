@@ -1,3 +1,5 @@
 /*
   Access-Control-Allow-Origin: *
   X-Content-Type-Options: nosniff
+/fonts/*
+  Cache-Control: public, max-age=604800

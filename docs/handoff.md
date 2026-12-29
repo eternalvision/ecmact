@@ -6,7 +6,7 @@ State: epic #240 "the deck", F4. Spec 1.2 and plan 1.2 are approved: `docs/plans
 
 US6.1 (#266) is done; the owner confirmed its copy on 2026-12-28.
 
-US6.2 (#267): built on `feature/267-gallery-flip`, not pushed. The grey palette (D278, #424) and the owner's list on it (D279) are in the branch; the review findings are fixed. The evidence was made again on the final code: `measure/us6.2-record.md`. Sizes are within the limits. Not clean: AC-03 one row (WebKit at 760px shows the column, the styled scrollbar takes 8px), AC-08 (two font files asked twice; production sends `max-age=0` too, so the repeat is a 304 there), AC-11 (`closing.mjs` has 10 FAIL rows: contrast, stop counts, one surface; `focus` finds 42 stops on `/docs/state` and the script asks 45, likely the folded groups).
+US6.2 (#267): built on `feature/267-gallery-flip`, not pushed. The grey palette (D278, #424) and the owner's list on it (D279) are in the branch; the review findings are fixed. The evidence was made again on the final code: `measure/us6.2-record.md`. Sizes are within the limits. Not clean: AC-08 (two font files asked twice; the branch gives `/fonts/*` on embed a week of cache, to check after the deploy), AC-11 (`closing.mjs` has 10 FAIL rows: contrast, stop counts, one surface; `focus` finds 42 stops on `/docs/state` and the script asks 45, likely the folded groups). The owner accepted the column at 760px in WebKit (AC-03).
 
 Left in US6.2:
 
