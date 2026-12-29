@@ -1,0 +1,422 @@
+{
+  "script": "public",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "fd162093",
+  "at": "2026-12-29T00:19:26.623Z",
+  "failures": {
+    "chromium": {
+      "refused": {
+        "before": 28,
+        "shift": 0,
+        "errors": []
+      },
+      "missing": {
+        "before": 28,
+        "shift": 0,
+        "errors": []
+      },
+      "held": {
+        "before": 0,
+        "after": 0,
+        "shift": 0,
+        "errors": []
+      },
+      "fonts": {
+        "errors": []
+      }
+    }
+  },
+  "layout": {
+    "chromium": {
+      "chromium en light 1440x900": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 1,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "chromium en light 1280x600": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 1,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "chromium en light 1024x768": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 1,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "chromium en light 760x556": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 1,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "chromium en light 759x800": {
+        "tags": 28,
+        "plain": 0,
+        "column": true,
+        "gap": 22.9,
+        "pair": [9, 10],
+        "cut": [],
+        "under": 1,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "chromium en light 640x760": {
+        "tags": 28,
+        "plain": 0,
+        "column": true,
+        "gap": 22.9,
+        "pair": [9, 10],
+        "cut": [],
+        "under": 1,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "chromium en light 360x760": {
+        "tags": 28,
+        "plain": 0,
+        "column": true,
+        "gap": 22.9,
+        "pair": [9, 10],
+        "cut": [],
+        "under": 1,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "chromium en light 320x640": {
+        "tags": 28,
+        "plain": 0,
+        "column": true,
+        "gap": 22.9,
+        "pair": [9, 10],
+        "cut": [],
+        "under": 1,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "chromium en dark 1440x900": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 1,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "chromium ru light 1440x900": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 1,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Двадцать восемь виджетов.Возьмите любой.Листайте.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "chromium ru dark 1440x900": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 1,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Двадцать восемь виджетов.Возьмите любой.Листайте.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      }
+    }
+  },
+  "walk": {
+    "chromium": {
+      "seen": 28,
+      "hidden": [],
+      "left": true,
+      "scrolled": 0
+    }
+  },
+  "anchors": {
+    "chromium": {
+      "asked": 57,
+      "former": 19,
+      "retired": 8,
+      "missed": [
+        "morse-key->reference at {\"open\":true,\"top\":2060.0625}",
+        "fret-map->reference at {\"open\":true,\"top\":2060.0625}",
+        "clue-box->reference at {\"open\":true,\"top\":2060.0625}",
+        "name-badge->reference at {\"open\":true,\"top\":2060.0625}",
+        "market-chart->reference at {\"open\":true,\"top\":2060.0625}",
+        "sky-feed->reference at {\"open\":true,\"top\":2060.0625}",
+        "weather-strip->reference at {\"open\":true,\"top\":2060.0625}",
+        "film-strip->reference at {\"open\":true,\"top\":2060.0625}",
+        "reference->reference at {\"open\":false}"
+      ]
+    }
+  },
+  "noscript": {
+    "chromium": {
+      "/": true,
+      "/widgets": true,
+      "/examples": true
+    }
+  },
+  "services": {
+    "chromium": {
+      "stage": {
+        "atStart": {
+          "github": true,
+          "rates": true
+        },
+        "later": ["api.frankfurter.dev"],
+        "errors": []
+      },
+      "column": {
+        "atStart": {
+          "github": true,
+          "rates": true
+        },
+        "later": ["api.frankfurter.dev"],
+        "errors": []
+      },
+      "fetchFails": {
+        "drawn": 28,
+        "errors": []
+      }
+    }
+  },
+  "requests": {
+    "chromium": {
+      "en": {
+        "first": [5, 23],
+        "last": [6, 23],
+        "scripts": 1,
+        "fonts": [
+          "/fonts/jetbrains-mono-latin.woff2",
+          "/fonts/inter-tight-latin.woff2",
+          "/fonts/instrument-serif-latin-400.woff2",
+          "/fonts/instrument-serif-latin-italic-400.woff2",
+          "/fonts/archivo-black-latin-400.woff2",
+          "/fonts/space-mono-latin-700.woff2",
+          "/fonts/space-mono-latin-400.woff2",
+          "/fonts/chakra-petch-latin-700.woff2",
+          "/fonts/chakra-petch-latin-500.woff2",
+          "/fonts/fraunces-latin-italic-400.woff2",
+          "/fonts/fraunces-latin.woff2",
+          "/fonts/familjen-grotesk-latin.woff2",
+          "/fonts/bricolage-grotesque-latin-w100.woff2",
+          "/fonts/inter-tight-latin.woff2",
+          "/fonts/marcellus-latin-400.woff2",
+          "/fonts/space-grotesk-latin.woff2",
+          "/fonts/unbounded-latin.woff2",
+          "/fonts/courier-prime-latin-400.woff2",
+          "/fonts/courier-prime-latin-700.woff2",
+          "/fonts/bebas-neue-latin-400.woff2",
+          "/fonts/syne-latin.woff2",
+          "/fonts/italiana-latin-400.woff2"
+        ],
+        "twice": ["/fonts/inter-tight-latin.woff2"]
+      },
+      "ru": {
+        "first": [5, 28],
+        "last": [8, 28],
+        "scripts": 1,
+        "fonts": [
+          "/fonts/jetbrains-mono-latin.woff2",
+          "/fonts/inter-tight-cyrillic.woff2",
+          "/fonts/playfair-display-cyrillic.woff2",
+          "/fonts/playfair-display-cyrillic-italic.woff2",
+          "/fonts/playfair-display-latin.woff2",
+          "/fonts/playfair-display-latin-italic.woff2",
+          "/fonts/inter-tight-latin.woff2",
+          "/fonts/archivo-black-latin-400.woff2",
+          "/fonts/space-mono-latin-700.woff2",
+          "/fonts/space-mono-latin-400.woff2",
+          "/fonts/instrument-serif-latin-400.woff2",
+          "/fonts/instrument-serif-latin-italic-400.woff2",
+          "/fonts/chakra-petch-latin-700.woff2",
+          "/fonts/chakra-petch-latin-500.woff2",
+          "/fonts/courier-prime-latin-400.woff2",
+          "/fonts/courier-prime-latin-700.woff2",
+          "/fonts/fraunces-latin-italic-400.woff2",
+          "/fonts/fraunces-latin.woff2",
+          "/fonts/familjen-grotesk-latin.woff2",
+          "/fonts/bricolage-grotesque-latin-w100.woff2",
+          "/fonts/inter-tight-latin.woff2",
+          "/fonts/marcellus-latin-400.woff2",
+          "/fonts/space-grotesk-latin.woff2",
+          "/fonts/unbounded-latin.woff2",
+          "/fonts/bebas-neue-latin-400.woff2",
+          "/fonts/syne-latin.woff2",
+          "/fonts/italiana-latin-400.woff2"
+        ],
+        "twice": ["/fonts/inter-tight-latin.woff2"]
+      },
+      "/": [],
+      "/docs/getting-started": []
+    }
+  },
+  "pause": {
+    "chromium": {
+      "homePaused": "true",
+      "stillKept": null,
+      "released": "",
+      "running": 74
+    }
+  }
+}
