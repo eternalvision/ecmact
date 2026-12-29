@@ -23,14 +23,18 @@ export const grainReach = 140;
 const reducedQuery = '(prefers-reduced-motion: reduce)';
 
 /**
- * Reads a colour of a token, as the six digits of a hex colour.
+ * Reads a colour of a token, as a hex colour of six or three digits: the minifier of the build shortens `#333333` to
+ * `#333`.
  *
  * @param value - The value of the custom property.
  * @returns The three channels from 0 to 1, or `undefined` where the value is not such a colour.
  */
 export const parseColour = (value: string): Rgb | undefined => {
-  const match = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(value.trim());
-  return match ? (match.slice(1).map((channel) => parseInt(channel, 16) / 255) as Rgb) : undefined;
+  const match = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(value.trim());
+  if (!match) return undefined;
+  const hex = match[1] as string;
+  const full = hex.length === 3 ? hex.replace(/./g, '$&$&') : hex;
+  return [0, 2, 4].map((at) => parseInt(full.slice(at, at + 2), 16) / 255) as Rgb;
 };
 
 /**
@@ -97,7 +101,7 @@ interface Surface {
  * Reads the colours of the gradient and of the dimmest text from a surface.
  *
  * @param element - The surface.
- * @returns The colours and the cap, or `undefined` where a token is missing or is not a six digit hex colour.
+ * @returns The colours and the cap, or `undefined` where a token is missing or is not a hex colour.
  */
 const readLook = (element: Element) => {
   const style = getComputedStyle(element);

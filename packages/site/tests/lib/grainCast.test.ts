@@ -302,9 +302,10 @@ describe('startGrain', () => {
 });
 
 describe('the colours of the tokens', () => {
-  it('reads a six digit colour of a token and nothing else', () => {
+  it('reads a hex colour of a token, short or long as the build writes it, and nothing else', () => {
     expect(parseColour(' #6B2d12 ')).toEqual([0x6b / 255, 0x2d / 255, 0x12 / 255]);
-    expect(parseColour('#fff')).toBeUndefined();
+    expect(parseColour('#333')).toEqual([0.2, 0.2, 0.2]);
+    expect(parseColour('#ffff')).toBeUndefined();
     expect(parseColour('')).toBeUndefined();
     expect(parseColour('rgb(1, 2, 3)')).toBeUndefined();
   });
