@@ -405,6 +405,12 @@ describe('stylesheet themes', () => {
     );
   });
 
+  it('fills the search field of the topics card with the ink of the card, so the typed text reads in both themes', () => {
+    // the field stands in a card of the dark set: `--page` is the page of the theme, light under the light text of the card.
+    const body = rules().find((candidate) => candidate.selector === '.sidebar-search')!.body;
+    expect(body).toContain('background: var(--ink);');
+  });
+
   it('gives the code card, the cast panel, the dock and the stage the dark set under both themes (A07)', () => {
     const rule = rules().find((candidate) => candidate.selector === darkSelector)!;
     expect(rule.selector.split(', ')).toEqual([

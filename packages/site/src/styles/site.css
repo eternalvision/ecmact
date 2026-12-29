@@ -1404,7 +1404,7 @@ canvas.grain {
   padding: 0 12px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: var(--page);
+  background: var(--ink);
   color: var(--text);
   font: inherit;
 }
