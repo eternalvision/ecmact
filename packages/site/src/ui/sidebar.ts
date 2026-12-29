@@ -115,7 +115,14 @@ export const Sidebar = (router: Router) => {
 
   const items = pages.map((page) => ({
     page,
-    item: li(router.link({ to: `/docs/${page.slug}` }, page.title)),
+    // the router marks a link whose address is that of the page as it stands, so the current topic takes the one with
+    // the trailing slash that the reader came by.
+    item: li(
+      router.link(
+        { to: page === current ? router.location.value.path : `/docs/${page.slug}` },
+        page.title,
+      ),
+    ),
   }));
   const sections = groups.map((group) => {
     const id = `topics-${group.toLowerCase()}`;

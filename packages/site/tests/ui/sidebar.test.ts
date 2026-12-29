@@ -187,6 +187,8 @@ describe('the groups the reader opened', () => {
     const { sidebar } = show('/docs/routing/');
     expect(expanded(sidebar, 'Application')).toBe('true');
     expect(sidebar.querySelector('.fold-note')?.textContent).toBe('Routing');
+    const current = sidebar.querySelectorAll('a[aria-current="page"]');
+    expect([...current].map((a) => a.textContent)).toEqual(['Routing']);
   });
 });
 
