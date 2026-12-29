@@ -1,14 +1,14 @@
-# Handoff: the dev overlay, F4 runs (2026-12-28)
+# Handoff: the dev overlay, F4 runs (2026-12-29)
 
-State: #289 (dev tools, layer 1). F1 to F3 done: spec 1.2.1 (D233), plan 1.1 (D234), issues #361 to #389. Done: US0.1 to US0.4 (D239, D240), US1.1 (#365), US1.2 (#366; D242), US1.3 (#367; D246), US1.4 (#368, errors, stores, resources, requests; D258), US1.5 (#369, routers; D259), US2.1 (#370, the page agent; D243), US2.2 (#371, the indicator; D247), US2.3 (#372, the panel; D260). Records: `docs/sessions/24122026-DevOverlay/measure/`. The lowest Vite is 8.3.7 (D244).
+State: #289 (dev tools, layer 1). F1 to F3 done: spec 1.2.1 (D233), plan 1.1 (D234), issues #361 to #389. Done: US0.1 to US0.4, US1.1 to US1.5 (the hook), US2.1 (page agent), US2.2 (indicator), US2.3 (panel), US2.4 (size, sheet, theme, fonts, CSP; D267). Records: `docs/sessions/24122026-DevOverlay/measure/`. The lowest Vite is 8.3.7 (D244).
 
-Next step: F4 on Sonnet, one story per session: US2.4 (panel size, sheet, theme, fonts, CSP). US2.5 asks `frame` only for addresses of the dev server's origin.
+Next step: F4 on Sonnet, one story per session: US2.5 (Errors). It asks `frame` only for addresses of the dev server's origin.
 
 US2.2: the overlay is `<ecmact-devtools-overlay>`; `ecmact` is aliased to `src` only in the `ui` build and test project.
 
-US2.3: `panel.js` imports from `ui.js`; a tab goes to `panel/tabs/`, its data through `PanelModel`. The theme switch does nothing until US2.4.
+US2.3: `panel.js` imports from `ui.js`; a tab goes to `panel/tabs/`, its data through `PanelModel`. The palettes and the sheet are in `ui/theme.ts`, `panel/sheet.ts`.
 
-From US2.1: the interface connects through `__ECMACT_DEVTOOLS__.ecmactOverlay.connect` (`shared/messages.ts`); `agent.js` 2.95 kB of 5 (D245), `ui.js` 11.4 of 15, `panel.js` 2.5 of 30.
+From US2.1: the interface connects through `__ECMACT_DEVTOOLS__.ecmactOverlay.connect` (`shared/messages.ts`); `agent.js` 2.95 kB of 5 (D245), `ui.js` 11.4 of 15, `panel.js` 3.8 of 30 (US2.4).
 
 Answers of the owner (D234):
 
@@ -36,7 +36,7 @@ N03 was over its limit in US2.3: measure again (US2.7, US2.9 or US3.2).
 
 Not verified: section 5 of the plan and the records.
 
-Do not reopen: the owner's of 2026-12-20 in #289, D233, DO1 to DO21, B1 to B26, D234, PO1 to PO22, D238, D240, D242, D243 to D247, D258, D259, D260.
+Do not reopen: the owner's of 2026-12-20 in #289, D233, DO1 to DO21, B1 to B26, D234, PO1 to PO22, D238, D240, D242, D243 to D247, D258, D259, D260, D267.
 
 Prompt for the new session:
 We continue ECMact. Read docs/handoff-dev-overlay.md and the plan docs/plans/2026-12-24-dev-overlay-plan.md. I take <story>.
