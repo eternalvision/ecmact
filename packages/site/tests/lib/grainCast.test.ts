@@ -408,9 +408,12 @@ describe('the first frame and the smoke ring', () => {
     // one the pointer is not to move either, being far below the window.
     surface('code', window.innerHeight + grainAhead + 1);
     start();
-    // no width, and then a width with no height.
-    for (const width of [0, 400]) {
-      hidden.getBoundingClientRect = () => new DOMRect(0, 0, width, 0);
+    // a height with no width, and then a width with no height.
+    for (const [width, height] of [
+      [0, 400],
+      [400, 0],
+    ]) {
+      hidden.getBoundingClientRect = () => new DOMRect(0, 0, width, height);
       window.dispatchEvent(new PointerEvent('pointermove', { clientX: 1, clientY: 1 }));
     }
     fake.gl.uniform2f.mockClear();
