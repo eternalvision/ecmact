@@ -1295,7 +1295,7 @@ canvas.grain {
   grid-template-columns: 15rem minmax(0, 43rem) 13rem;
   justify-content: center;
   gap: 40px;
-  padding: 40px 0 72px;
+  padding: 0 0 72px;
   align-items: start;
 }
 
@@ -1563,7 +1563,32 @@ canvas.grain {
 }
 
 .docs > article {
-  padding: 0;
+  padding: 40px 0 0;
+}
+
+/* The two cards run down to the dock and scroll inside: from their sticky top, 17px under the window, to 12px above its foot's dock. The article alone has the top room of the page, so a card stands at the same place before and after the scroll. */
+@media (min-width: 861px) {
+  .docs > .sidebar {
+    height: calc(100vh - var(--dock) + 12px);
+    max-height: none;
+    padding-bottom: 0;
+  }
+}
+
+@media (min-width: 1100px) {
+  .docs > .toc {
+    height: calc(100vh - var(--dock) + 12px);
+    max-height: none;
+    padding-bottom: 0;
+  }
+}
+
+.docs .fold[data-open='true'] {
+  flex: 1;
+}
+
+.docs .fold-body {
+  flex: 1;
 }
 
 .prose {
@@ -1814,6 +1839,9 @@ th {
     grid-template-columns: 13rem minmax(0, 1fr);
     gap: 32px;
   }
+  .docs .toc .fold[data-open='true'] {
+    flex: none;
+  }
   .toc {
     grid-column: 2;
     position: static;
@@ -1876,6 +1904,9 @@ th {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     padding-top: 16px;
+  }
+  .docs > article {
+    padding-top: 0;
   }
   .toc,
   .docs > article,
