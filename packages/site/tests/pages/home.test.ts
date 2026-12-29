@@ -219,6 +219,12 @@ describe('home', () => {
       expect(image.getAttribute('width')).toMatch(/^\d+$/);
       expect(image.getAttribute('height')).toBe('20');
       expect(image.getAttribute('loading')).toBe('lazy');
+      const query = new URL(image.src).searchParams;
+      expect([query.get('style'), query.get('color'), query.get('labelColor')]).toEqual([
+        'flat',
+        '585858',
+        '2e2e2e',
+      ]);
     });
   });
 

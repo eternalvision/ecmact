@@ -16,28 +16,26 @@ const { a, code, div, h1, h2, img, main, p, section, span } = tags;
 
 const install = 'npm create ecmact@latest';
 
+/** The colours of the badges, those of the site (D279): the flat style, grey on both halves. */
+const flat = 'style=flat&color=585858&labelColor=2e2e2e&logoColor=dedede';
+
 /** The badges: the picture, its width (shields.io draws them 20 px high), the text, and where it leads. */
 const badges = [
   [
-    'https://img.shields.io/npm/v/ecmact?logo=npm&color=CB3837&label=npm',
+    `https://img.shields.io/npm/v/ecmact?${flat}&logo=npm&label=npm`,
     97,
     'npm version',
     external.npm,
   ],
+  [`https://img.shields.io/npm/dm/ecmact?${flat}&logo=npm`, 161, 'npm downloads', external.npm],
   [
-    'https://img.shields.io/npm/dm/ecmact?logo=npm&color=CB3837',
-    161,
-    'npm downloads',
-    external.npm,
-  ],
-  [
-    'https://img.shields.io/github/actions/workflow/status/eternalvision/ecmact/ci.yml?branch=main&logo=github&label=CI',
+    `https://img.shields.io/github/actions/workflow/status/eternalvision/ecmact/ci.yml?${flat}&branch=main&logo=github&label=CI`,
     91,
     'CI status',
     `${external.github}/actions`,
   ],
   [
-    'https://img.shields.io/npm/l/ecmact',
+    `https://img.shields.io/npm/l/ecmact?${flat}`,
     78,
     'MIT license',
     `${external.github}/blob/main/LICENSE`,
