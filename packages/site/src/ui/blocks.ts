@@ -35,13 +35,16 @@ export interface Rendered {
  * @param labelledBy - The id of the heading above the table, if there is one.
  */
 const watchOverflow = (wrap: HTMLElement, labelledBy?: string) => {
+  const grid = wrap.firstElementChild as HTMLElement;
+
   /**
-   * Gives the wrapper or takes from it the focus and the region role. Stops watching a wrapper that left the page.
+   * Gives the wrapper or takes from it the focus and the region role. Stops watching a wrapper that left the page. The
+   * width that counts is the table's: the canvas of the gradient can be wider for a moment after the window narrows.
    */
   const update = () => {
     if (!wrap.isConnected) {
       observer?.disconnect();
-    } else if (wrap.scrollWidth > wrap.clientWidth) {
+    } else if (grid.offsetWidth > wrap.clientWidth) {
       wrap.setAttribute('tabindex', '0');
       wrap.setAttribute('role', 'region');
       if (labelledBy) wrap.setAttribute('aria-labelledby', labelledBy);
@@ -55,7 +58,7 @@ const watchOverflow = (wrap: HTMLElement, labelledBy?: string) => {
   const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(update) : undefined;
   if (observer) {
     observer.observe(wrap);
-    observer.observe(wrap.firstElementChild as Element);
+    observer.observe(grid);
   } else {
     // Without observers the table is judged once, when it is in place.
     requestAnimationFrame(update);

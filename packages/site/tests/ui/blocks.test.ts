@@ -37,15 +37,18 @@ const stubResizeObserver = () => {
 };
 
 /**
- * Gives an element the sizes that layout would.
+ * Gives a table wrapper the sizes that layout would.
  *
- * @param element - The element.
+ * @param element - The wrapper.
  * @param client - Its visible width.
- * @param scroll - The width of its content.
+ * @param width - The width of its table.
  */
-const resize = (element: HTMLElement, client: number, scroll: number) => {
+const resize = (element: HTMLElement, client: number, width: number) => {
   Object.defineProperty(element, 'clientWidth', { configurable: true, value: client });
-  Object.defineProperty(element, 'scrollWidth', { configurable: true, value: scroll });
+  Object.defineProperty(element.querySelector('table')!, 'offsetWidth', {
+    configurable: true,
+    value: width,
+  });
 };
 
 const render = (...blocks: Block[]) => renderAt(undefined, ...blocks);
@@ -166,7 +169,19 @@ describe('renderBlocks', () => {
       expect(wrap.hasAttribute(name)).toBe(false),
     );
     expect(watch.observed).toContain(wrap);
-    expect(watch.observed).toContain(wrap.firstElementChild);
+    expect(watch.observed).toContain(wrap.querySelector('table'));
+  });
+
+  it('is no Tab stop for a canvas of the gradient that is still as wide as the wider window', () => {
+    const watch = stubResizeObserver();
+    const { host } = render(table(['A'], ['x']));
+    const wrap = host.querySelector<HTMLElement>('.table-wrap')!;
+    wrap.prepend(document.createElement('canvas'));
+    resize(wrap, 300, 300);
+    Object.defineProperty(wrap, 'scrollWidth', { configurable: true, value: 900 });
+    watch.fire();
+    expect(wrap.hasAttribute('tabindex')).toBe(false);
+    expect(watch.observed).toContain(wrap.querySelector('table'));
   });
 
   it('judges a table once, in place, where the page has no ResizeObserver', () => {
