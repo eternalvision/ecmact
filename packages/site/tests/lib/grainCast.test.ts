@@ -1,7 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { luminance } from '@site/lib/docsCast';
 import { openContext } from '@site/lib/gl';
-import { grainCap, grainContrast, grainLimit, startGrain } from '@site/lib/grainCast';
+import {
+  grainCap,
+  grainContrast,
+  grainLimit,
+  luminance,
+  parseColour,
+  startGrain,
+} from '@site/lib/grainCast';
 import { grainTokens } from '@site/lib/grainShader';
 import { motionKey, writePaused } from '@site/lib/motion';
 
@@ -292,5 +298,21 @@ describe('startGrain', () => {
     vi.stubGlobal('IntersectionObserver', undefined);
     startGrain()();
     expect(one.querySelector('canvas')).toBeNull();
+  });
+});
+
+describe('the colours of the tokens', () => {
+  it('reads a six digit colour of a token and nothing else', () => {
+    expect(parseColour(' #6B2d12 ')).toEqual([0x6b / 255, 0x2d / 255, 0x12 / 255]);
+    expect(parseColour('#fff')).toBeUndefined();
+    expect(parseColour('')).toBeUndefined();
+    expect(parseColour('rgb(1, 2, 3)')).toBeUndefined();
+  });
+
+  it('measures the relative luminance of WCAG', () => {
+    expect(luminance([0, 0, 0])).toBe(0);
+    expect(luminance([1, 1, 1])).toBeCloseTo(1);
+    expect(luminance([0.02, 0.02, 0.02])).toBeCloseTo(0.02 / 12.92);
+    expect(luminance([0.5, 0.5, 0.5])).toBeCloseTo(0.214, 3);
   });
 });

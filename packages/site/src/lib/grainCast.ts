@@ -1,7 +1,6 @@
-import { luminance } from '@site/lib/docsCast';
 import { openContext } from '@site/lib/gl';
-import { grainFragment, grainTokens } from '@site/lib/grainShader';
-import { castVertex, motionEvent, motionKey, parseColour, readPaused } from '@site/lib/motion';
+import { grainFragment, grainTokens, grainVertex } from '@site/lib/grainShader';
+import { motionEvent, motionKey, readPaused } from '@site/lib/motion';
 
 /** The red, green and blue of a colour, each from 0 to 1. */
 type Rgb = [number, number, number];
@@ -22,6 +21,30 @@ export const grainStep = 30;
 export const grainReach = 140;
 
 const reducedQuery = '(prefers-reduced-motion: reduce)';
+
+/**
+ * Reads a colour of a token, as the six digits of a hex colour.
+ *
+ * @param value - The value of the custom property.
+ * @returns The three channels from 0 to 1, or `undefined` where the value is not such a colour.
+ */
+export const parseColour = (value: string): Rgb | undefined => {
+  const match = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(value.trim());
+  return match ? (match.slice(1).map((channel) => parseInt(channel, 16) / 255) as Rgb) : undefined;
+};
+
+/**
+ * The relative luminance of a colour, as WCAG defines it.
+ *
+ * @param colour - The colour, each channel from 0 to 1.
+ * @returns A number from 0 (black) to 1 (white).
+ */
+export const luminance = (colour: Rgb) => {
+  const [red, green, blue] = colour.map((channel) =>
+    channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4,
+  ) as Rgb;
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+};
 
 /**
  * The luminance the gradient may have so that the dimmest text of a surface keeps `grainContrast`.
@@ -156,7 +179,7 @@ export const startGrain = () => {
    */
   const build = () => {
     const program = gl.createProgram();
-    const vertex = compile(gl.VERTEX_SHADER, castVertex);
+    const vertex = compile(gl.VERTEX_SHADER, grainVertex);
     const fragment = compile(gl.FRAGMENT_SHADER, grainFragment);
     if (!program || !vertex || !fragment) {
       gl.deleteProgram(program);

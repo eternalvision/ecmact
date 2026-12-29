@@ -1430,3 +1430,10 @@ By the owner's word, after seeing D272:
 - Those surfaces take the dark set in both themes, and their dim colours are lifted to `--bronze-hot`, so that the gradient can be bright enough to see and the text keeps 4.5:1.
 - The dock has a pause button (WCAG 2.2.2), and it shares its choice with the other pause controls.
 - On the stage the headline panel is not shown (it stays for assistive technology), the minimap stands at the top left and the toolbar at the top right.
+
+## D274 (2026-12-29) No shader behind a page (#267)
+
+- The owner, on `/docs` and `/` of the built branch: "убери с бекграундов страниц шейдер, оставь только у блоков кода и в меню и вдругих местах но у http://localhost:5310/docs и на http://localhost:5310/ убери".
+- The band behind the docs pages (D221) with its CSS lights and its grain (D224), and the shader and the drifting lights of the home panel (M01 to M09) go. The panel of the home page is a flat `--cast-ink` with rounded corners; the veil into the page colour goes with the lights.
+- The grain gradient of D272 and D273 stays on the dock, the code blocks, the two cards of the docs and the tables. The scroll motion, the reveal and the fan of the home page stay.
+- The pause buttons of the home page and of the docs pages go, since they stopped only what is removed; the pause of the dock stays.

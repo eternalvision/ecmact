@@ -1,11 +1,10 @@
-import { effect, em, signal, tags, type Router, type Signal } from 'ecmact';
+import { em, tags, type Router } from 'ecmact';
 import { text } from '@site/content/messages';
 import { create, entryName, source } from '@site/demos/estimate';
 import { external, followInternalLinks } from '@site/lib/links';
-import { followPause, readPaused, startCast, startMotion, writePaused } from '@site/lib/motion';
+import { startMotion } from '@site/lib/motion';
 import { CodeBlock } from '@site/ui/codeBlock';
 import { copyButton } from '@site/ui/copyButton';
-import { svg } from '@site/ui/logo';
 import { draw, fanElement, fanSize, fanWidgets, loadWhenNear } from '@site/ui/showcase';
 import { StarterLink } from '@site/ui/starterDialog';
 import { Toc } from '@site/ui/toc';
@@ -13,7 +12,7 @@ import { Toc } from '@site/ui/toc';
 /** The ids of the headings of the home page, which its card of the sections links to. */
 const homeSections = { hero: 'home-top', fan: 'home-widgets', closing: 'home-start' };
 
-const { a, button, canvas, code, div, h1, h2, img, main, p, section, span } = tags;
+const { a, code, div, h1, h2, img, main, p, section, span } = tags;
 
 const install = 'npm create ecmact@latest';
 
@@ -79,79 +78,15 @@ const codeCard = () =>
   );
 
 /**
- * Draws the icon of the pause control: two bars, hidden from assistive technology.
- *
- * @returns The svg element.
- */
-const pauseIcon = () => {
-  const root = svg('svg', { viewBox: '0 0 16 16', 'aria-hidden': 'true', focusable: 'false' });
-  root.append(
-    svg('rect', { x: '3.5', y: '3', width: '3', height: '10', rx: '1' }),
-    svg('rect', { x: '9.5', y: '3', width: '3', height: '10', rx: '1' }),
-  );
-  return root;
-};
-
-/**
- * The pause control of the cast panel: a button that stops what moves by itself, with its state in `aria-pressed`.
- * It sits in a component that runs the scroll motion and the light of the cast panel while the page is in the document
- * and stops them when the page leaves.
- *
- * @param paused - Whether the motion is paused.
- * @param run - Starts the motion and the light of the page and returns the function that stops them.
- * @returns The element.
- */
-const pauseControl = (paused: Signal<boolean>, run: () => () => void) =>
-  em.MotionControl(
-    {
-      shadow: false,
-      /**
-       * Runs the scroll motion and the light of the cast panel while the page is in the document.
-       *
-       * @returns The function that stops them.
-       */
-      mounted: run,
-    },
-    button(
-      {
-        type: 'button',
-        class: 'pause',
-        /**
-         * Tells assistive technology whether the motion is paused.
-         *
-         * @returns `true` or `false`.
-         */
-        'aria-pressed': () => String(paused.value),
-        /**
-         * Pauses what moves by itself, or lets it go on, and keeps the choice.
-         */
-        onclick: () => {
-          paused.value = !paused.value;
-          writePaused(paused.value);
-        },
-      },
-      pauseIcon(),
-      m().pause,
-    ),
-  );
-
-/**
- * The cast panel: the canvas of the shader, the CSS lights that show where the shader does not, the promise, the main
- * action, the install command, the code card and the pause control. The header bar sits over its top edge (C01).
+ * The dark panel at the top of the page: the promise, the main action, the install command and the code card. It has a
+ * flat ground of its own (D274).
  *
  * @param router - The router.
- * @param paused - Whether the motion is paused.
- * @param run - Starts the scroll motion and the light of the page and returns the function that stops them.
  * @returns The section.
  */
-const cast = (router: Router, paused: Signal<boolean>, run: () => () => void) =>
+const hero = (router: Router) =>
   section(
     { class: 'cast' },
-    div(
-      { class: 'cast-back', 'aria-hidden': 'true' },
-      canvas({ class: 'cast-gl', 'aria-hidden': 'true' }),
-      div({ class: 'melt', 'aria-hidden': 'true' }, span(), span(), span()),
-    ),
     div(
       { class: 'cast-copy' },
       h1({ id: homeSections.hero, tabindex: -1 }, m().heroTitle),
@@ -163,7 +98,6 @@ const cast = (router: Router, paused: Signal<boolean>, run: () => () => void) =>
       ),
     ),
     div({ class: 'float' }, codeCard()),
-    pauseControl(paused, run),
   );
 
 /**
@@ -284,44 +218,31 @@ const homeContents = () =>
   );
 
 /**
- * The home page of the site: the cast panel, the word reveal, the fan and the closing call. The words light and the
- * fan opens by the scroll position, and the closing call rises once; the pause control stops what moves by itself.
+ * The home page of the site: the dark panel, the word reveal, the fan and the closing call. The words light and the
+ * fan opens by the scroll position, and the closing call rises once. The scroll motion runs in a component of its own,
+ * while the page is in the document.
  *
  * @param router - The router.
  * @returns The page.
  */
 export const home = (router: Router) => {
-  const paused = signal(readPaused());
   const page: HTMLElement = main(
-    {
-      class: 'home',
-      /**
-       * Tells the stylesheet whether the lights may drift.
-       *
-       * @returns `true` or `false`.
-       */
-      'data-paused': () => String(paused.value),
-    },
-    cast(router, paused, () => {
-      const stopScroll = startMotion(page);
-      const light = startCast(page, () => paused.value);
-      const follow = effect(() => {
-        // The pause control changes what the band does: one still frame at rest, or the band moving again.
-        void paused.value;
-        light.refresh();
-      });
-      return () => {
-        follow();
-        light.stop();
-        stopScroll();
-      };
-    }),
+    { class: 'home' },
+    hero(router),
     reveal(),
     widgetFan(),
     closing(router),
     homeContents(),
+    em.ScrollMotion({
+      shadow: false,
+      /**
+       * Runs the scroll motion while the page is in the document.
+       *
+       * @returns The function that stops it.
+       */
+      mounted: () => startMotion(page),
+    }),
   );
   followInternalLinks(page, router);
-  followPause(page, paused);
   return page;
 };

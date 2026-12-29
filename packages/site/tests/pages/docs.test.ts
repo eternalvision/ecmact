@@ -4,18 +4,12 @@ import { mount } from 'ecmact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { docs, docsFor, findDoc } from '@site/content/docs/index';
 import { docsPage } from '@site/pages/docs';
-import { startDocsCast } from '@site/lib/docsCast';
 import { disposeRouters, makeRouter, resetLocale, useLocale } from '@tests/helpers';
 import { baseline } from '@tests/pages/docAnchors';
 import { topicsWide } from '@site/ui/sidebar';
 import { sectionsWide } from '@site/ui/toc';
 
-vi.mock('@site/lib/docsCast', () => ({
-  startDocsCast: vi.fn(() => ({ refresh: () => {}, stop: () => {} })),
-}));
-
 afterEach(() => {
-  vi.mocked(startDocsCast).mockReset();
   vi.useRealTimers();
   disposeRouters();
   document.body.replaceChildren();
@@ -349,70 +343,21 @@ describe('the layout of a guide (G01 to G05, G09)', () => {
   });
 });
 
-describe('the back of a docs page (AC-01, D221)', () => {
-  it('holds one hidden layer with one canvas, and takes no place in the grid of the page', () => {
-    const stop = vi.fn();
-    vi.mocked(startDocsCast).mockReturnValue({ refresh: vi.fn(), stop });
-    const page = docsPage(makeRouter('/docs/routing'), findDoc('routing')!);
-    mount(document.body, page);
-    expect(page.querySelectorAll('.docs-back')).toHaveLength(1);
-    expect(page.querySelectorAll('canvas')).toHaveLength(1);
-    const back = page.querySelector('.docs-back')!;
-    expect(back.getAttribute('aria-hidden')).toBe('true');
-    expect(back.querySelector('canvas.docs-gl')).not.toBeNull();
-    expect(back.parentElement).not.toBe(page);
-    expect(back.parentElement?.parentElement).toBe(page);
+describe('the back of a docs page (D274)', () => {
+  it('has no layer behind it: no canvas and no pause control of its own', () => {
+    const { page } = open('routing');
+    expect(page.querySelectorAll('canvas')).toHaveLength(0);
+    expect(page.querySelector('.docs-back')).toBeNull();
+    expect(page.querySelector('.docs-pause')).toBeNull();
+    expect(page.querySelector('.edit a')?.getAttribute('href')).toContain('/docs/routing.ts');
   });
 
-  it('starts the band on the page while it is in the document, and stops it when it leaves', () => {
-    const stop = vi.fn();
-    vi.mocked(startDocsCast).mockReturnValue({ refresh: vi.fn(), stop });
-    const page = docsPage(makeRouter('/docs/routing'), findDoc('routing')!);
-    mount(document.body, page);
-    expect(startDocsCast).toHaveBeenCalledTimes(1);
-    expect(startDocsCast).toHaveBeenCalledWith(page, expect.any(Function));
-    expect(stop).not.toHaveBeenCalled();
-    document.body.replaceChildren();
-    expect(stop).toHaveBeenCalledTimes(1);
-  });
-
-  it('has a pause control in the page that keeps the shared choice and refreshes the band (WCAG 2.2.2)', () => {
-    const refresh = vi.fn();
-    vi.mocked(startDocsCast).mockReturnValue({ refresh, stop: vi.fn() });
-    localStorage.clear();
-    const page = docsPage(makeRouter('/docs/routing'), findDoc('routing')!);
-    mount(document.body, page);
-    const control = page.querySelector<HTMLButtonElement>('button.docs-pause')!;
-    expect(control.textContent).toBe('Pause motion');
-    expect(control.getAttribute('aria-pressed')).toBe('false');
-    const isPaused = vi.mocked(startDocsCast).mock.calls[0]![1]!;
-    expect(isPaused()).toBe(false);
-    const calls = refresh.mock.calls.length;
-    control.click();
-    expect(control.getAttribute('aria-pressed')).toBe('true');
-    expect(localStorage.getItem('ecmact-site-motion')).toBe('paused');
-    expect(isPaused()).toBe(true);
-    expect(refresh.mock.calls.length).toBeGreaterThan(calls);
-    control.click();
-    expect(localStorage.getItem('ecmact-site-motion')).toBeNull();
-    localStorage.clear();
-  });
-
-  it('starts paused where the home page kept the choice', () => {
-    localStorage.setItem('ecmact-site-motion', 'paused');
-    const page = docsPage(makeRouter('/docs/routing'), findDoc('routing')!);
-    mount(document.body, page);
-    expect(page.querySelector('.docs-pause')?.getAttribute('aria-pressed')).toBe('true');
-    localStorage.clear();
-  });
-
-  it('paints the callouts on the page colour, and prints no back', () => {
+  it('paints the callouts on the page colour', () => {
     const sheetText = readFileSync(
       resolve(import.meta.dirname, '../../src/styles/site.css'),
       'utf8',
     );
     expect(sheetText).toMatch(/\.callout \{[^}]*var\(--patina\) 10%, var\(--page\)/);
     expect(sheetText).toMatch(/\.callout-warning \{[^}]*var\(--bronze\) 12%, var\(--page\)/);
-    expect(sheetText).toMatch(/@media print \{\s*\.docs-back \{\s*display: none;/);
   });
 });

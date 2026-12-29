@@ -299,12 +299,8 @@ describe('stylesheet themes', () => {
     '--cast-deep',
     '--cast-mid',
     '--cast-vein',
-    '--cast-light',
     '--cast-glow',
     '--cast-ring',
-    '--docs-deep',
-    '--docs-mid',
-    '--docs-vein',
   ];
 
   it('paints the stage of an example from the dark set, the same in every theme (X03)', () => {
@@ -375,7 +371,7 @@ describe('stylesheet themes', () => {
 
   it('uses only declared tokens', () => {
     const used = new Set([...stylesheet.matchAll(/var\((--[\w-]+)/g)].map((match) => match[1]));
-    // `--i` is the place of a card in the fan, set by the page on the card itself; `--open` is the share of the fan that is open, set by the scroll script on the cards; `--step` and `--cw` are the step and the width of a card; `--tilt` is how far the code card lies back, set by the scroll script on the card; `--page` is the colour of the page for the scopes where `--ink` is the dark; `--fade` is the height of the strip where the back of the cast panel fades out; `--tip-arrow` is how far along the tooltip of a name in code its arrow sits, set by the script, `--rise` is the way the tooltip rises when it opens, and `--grain-text` is the dimmest text colour of a surface with the grain gradient.
+    // `--i` is the place of a card in the fan, set by the page on the card itself; `--open` is the share of the fan that is open, set by the scroll script on the cards; `--step` and `--cw` are the step and the width of a card; `--tilt` is how far the code card lies back, set by the scroll script on the card; `--page` is the colour of the page for the scopes where `--ink` is the dark; `--tip-arrow` is how far along the tooltip of a name in code its arrow sits, set by the script, `--rise` is the way the tooltip rises when it opens, and `--grain-text` is the dimmest text colour of a surface with the grain gradient.
     const others = new Set([
       '--font',
       '--mono',
@@ -387,7 +383,6 @@ describe('stylesheet themes', () => {
       '--unlit',
       '--step',
       '--cw',
-      '--fade',
       '--tilt',
       '--page',
       '--tip-arrow',
@@ -562,7 +557,6 @@ describe('stylesheet themes', () => {
       '--cast-deep': '#6b2d12',
       '--cast-mid': '#b0651f',
       '--cast-vein': '#f2b66b',
-      '--cast-light': '#c97a2c',
       '--cast-glow': '#ffcf8a',
       '--cast-ring': '#fff6e6',
     };
@@ -923,45 +917,15 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     expect(sheetText).not.toMatch(/outline:\s*(none|0)/);
   });
 
-  it('keeps the lights of the cast panel under the text, hidden to the pointer, and fades them out above the code card (A01, M08)', () => {
-    const melt = body('.melt');
-    expect(melt).toContain('z-index: -1');
-    expect(melt).toContain('pointer-events: none');
-    expect(melt).toMatch(/mask-image: linear-gradient\(\s*to top,\s*var\(--cast-ink\) 0%,/);
-    expect(sheetText).toMatch(
-      /\.home:not\(\[data-paused='true'\]\) \.melt span:nth-child\(1\) \{[^}]*animation: drift 15s/,
-    );
-    expect(sheetText).toMatch(/span:nth-child\(2\) \{[^}]*animation: drift 19s/);
-    expect(sheetText).toMatch(/span:nth-child\(3\) \{[^}]*animation: drift 23s/);
-    expect(sheetText).not.toMatch(/\n\.melt[^{]*\{[^}]*animation/);
-    expect(sheetText).toMatch(
-      /@media \(prefers-reduced-motion: reduce\) \{\s*\.melt span \{\s*animation: none !important;/,
-    );
+  it('gives the cast panel a flat ground of its own tokens, with no gradient and nothing that moves (D274)', () => {
     const cast = body('.cast');
-    expect(cast).toContain('border-radius: 28px 28px 0 0');
-    expect(cast).not.toContain('background');
+    expect(cast).toContain('background: var(--cast-ink)');
+    expect(cast).toContain('border-radius: 28px');
     expect(cast).toContain('isolation: isolate');
-  });
-
-  it('veils the last strip of the cast panel with a gradient to the colour of the page, so that the glow has no edge, and keeps the content above the strip (owner, D125)', () => {
-    const cast = body('.cast');
-    expect(cast).toContain('--fade: 160px');
-    expect(cast).toContain('padding-bottom: calc(var(--fade) + 40px)');
-    const back = body('.cast-back').replace(/\s+/g, ' ');
-    expect(back).toContain('background: var(--cast-ink)');
-    expect(back).toContain('z-index: -1');
-    expect(back).toContain('pointer-events: none');
-    expect(back).not.toContain('mask');
-    const veil = body('.cast::after').replace(/\s+/g, ' ');
-    expect(veil).toContain('position: absolute');
-    expect(veil).toContain('inset: auto 0 0');
-    expect(veil).toContain('height: var(--fade)');
-    expect(veil).toContain('z-index: -1');
-    expect(veil).toContain('pointer-events: none');
-    expect(veil).toMatch(/linear-gradient\( to bottom, transparent,/);
-    expect(veil).toMatch(/, var\(--page\) \)/);
-    expect(body('.cast.has-gl::after').replace(/\s+/g, ' ')).toContain('display: none');
-    expect(body('.pause')).toContain('bottom: calc(var(--fade) + 12px)');
+    expect(cast).not.toMatch(/gradient|animation|--fade/);
+    expect(sheetText).not.toMatch(
+      /\.melt|\.cast-gl|\.cast-back|\.cast::after|\.docs-back|\.docs-gl/,
+    );
     // `--ink` is the dark inside the scope of the panel, so the page colour is read at the root, where it is the theme's.
     expect(body(':root')).toContain('--page: var(--ink)');
     expect(body(':root, .code, .cast, .dock, .fold, .table-wrap, .stage')).not.toContain('--page');
@@ -1026,38 +990,5 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
         new RegExp(`${selector.replace('.', '\\.')}(?![\\w-])`),
       ),
     );
-  });
-});
-
-const grainStyles = resolve(import.meta.dirname, '../../src/styles');
-const grainText = readFileSync(resolve(grainStyles, 'grain.css')).toString();
-const grainSheet = grainText.replace(/\/\*[\s\S]*?\*\//g, '');
-
-describe('the grain of the docs back (D224), none in the code blocks (D228)', () => {
-  it('has one rule, the layer of the docs back, and none for a code block', () => {
-    expect(grainSheet.match(/[^{}]+\{/g)?.map((rule) => rule.trim())).toEqual([
-      '.docs-back::after {',
-    ]);
-    expect(grainSheet).not.toContain('.code');
-    expect(grainSheet).not.toContain('background-image');
-    expect(grainSheet).not.toContain('--tok-');
-    expect(grainSheet.replace(/url\("data:[^"]*"\)/g, '')).not.toContain('url(');
-  });
-
-  it('is a layer of the docs back at the resolution of the screen, not a grain of the shader (D224)', () => {
-    const layer = grainSheet.slice(grainSheet.indexOf('.docs-back::after {'));
-    expect(layer).toContain('background: var(--text);');
-    expect(layer).toMatch(/(^|\s)mask-image:\s*url\("data:image\/svg\+xml,/);
-    expect(layer).toMatch(/-webkit-mask-image:\s*url\("data:image\/svg\+xml,/);
-    expect(layer).toContain('feTurbulence');
-    expect(layer).toContain('mask-size: 160px 160px;');
-  });
-
-  it('is imported by the entry module after the stylesheet of the site, which it must not be part of', () => {
-    const main = readFileSync(resolve(import.meta.dirname, '../../src/main.ts')).toString();
-    expect(main.indexOf("'@site/styles/grain.css'")).toBeGreaterThan(
-      main.indexOf("'@site/styles/site.css'"),
-    );
-    expect(readFileSync(resolve(grainStyles, 'site.css')).toString()).not.toContain('feTurbulence');
   });
 });

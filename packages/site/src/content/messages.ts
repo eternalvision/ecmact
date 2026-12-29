@@ -29,8 +29,6 @@ export interface Messages {
     read: string;
     pagerLabel: string;
     edit: string;
-    /** The label of the control that pauses the band behind the page. */
-    pause: string;
     skipArticle: string;
     skipToc: string;
     table: string;
@@ -159,7 +157,6 @@ export interface Messages {
     guide: string;
     tryStarter: string;
     badgesLabel: string;
-    pause: string;
   };
   /** The title and the description of the pages that are not documentation. */
   meta: {
@@ -199,7 +196,6 @@ const en: Messages = {
     read: 'How much of the page is read',
     pagerLabel: 'Previous and next page',
     edit: 'Edit this page on GitHub',
-    pause: 'Pause motion',
     skipArticle: 'Skip to the article',
     skipToc: 'Skip to the sections of this page',
     table: 'Table',
@@ -590,7 +586,6 @@ const en: Messages = {
     guide: 'Read the guide',
     tryStarter: 'Try the starter',
     badgesLabel: 'Project status',
-    pause: 'Pause motion',
   },
   meta: {
     tagline: 'Widgets for any website, in plain TypeScript',
@@ -632,7 +627,6 @@ const ru: Messages = {
     read: 'Сколько страницы прочитано',
     pagerLabel: 'Предыдущая и следующая страница',
     edit: 'Править эту страницу на GitHub',
-    pause: 'Остановить движение',
     skipArticle: 'Перейти к статье',
     skipToc: 'Перейти к разделам страницы',
     table: 'Таблица',
@@ -1026,7 +1020,6 @@ const ru: Messages = {
     guide: 'Читать руководство',
     tryStarter: 'Попробовать стартер',
     badgesLabel: 'Состояние проекта',
-    pause: 'Остановить движение',
   },
   meta: {
     tagline: 'Виджеты для любого сайта на чистом TypeScript',
