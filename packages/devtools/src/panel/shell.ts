@@ -1,7 +1,9 @@
 import { tags } from 'ecmact';
+import { Grip } from '@dev/panel/sheet';
 import { ComponentsTab } from '@dev/panel/tabs/components';
 import { ErrorsTab } from '@dev/panel/tabs/errors';
 import { SignalsTab } from '@dev/panel/tabs/signals';
+import type { Corner } from '@dev/shared/corner';
 import { tabs, type Tab } from '@dev/shared/panelState';
 import { icon, triangle } from '@dev/ui/icons';
 import { counted } from '@dev/ui/indicator';
@@ -13,6 +15,8 @@ export interface PanelModel {
   tab: () => Tab;
   /** Selects a tab. */
   select: (tab: Tab) => void;
+  /** The corner of the indicator, beside which the panel stands. */
+  corner: () => Corner;
   /** The number of errors. */
   errors: () => number;
   /** The versions of the attached copies, none without one. */
@@ -135,6 +139,10 @@ export const Shell = (model: PanelModel): HTMLElement => {
       // a click on an empty part, or on a button in Safari, keeps focus inside, so Esc still closes
       tabindex: -1,
       /**
+       * @returns The corner it stands by.
+       */
+      'data-corner': () => model.corner(),
+      /**
        * Keeps the keys of the panel from the page and closes it on Esc (P01).
        *
        * @param event - The key.
@@ -146,6 +154,7 @@ export const Shell = (model: PanelModel): HTMLElement => {
         model.close();
       },
     },
+    Grip(model.close),
     tags.header(
       tags.span({ class: 'title' }, 'ecmact / dev tools'),
       tags.button(
@@ -186,9 +195,17 @@ export const Shell = (model: PanelModel): HTMLElement => {
         const further = more.length > 0 ? ` +${more.length}` : '';
         return tags.span({ class: 'version' }, `ecmact ${first}${further}`);
       },
-      tags.a({ href: 'https://ecmact.dev/docs', target: '_blank', rel: 'noreferrer' }, 'Docs'),
       tags.a(
-        { href: 'https://play.ecmact.dev', target: '_blank', rel: 'noreferrer' },
+        { class: 'docs', href: 'https://ecmact.dev/docs', target: '_blank', rel: 'noreferrer' },
+        'Docs',
+      ),
+      tags.a(
+        {
+          class: 'playground',
+          href: 'https://play.ecmact.dev',
+          target: '_blank',
+          rel: 'noreferrer',
+        },
         'Playground ↗',
       ),
       tags.div(

@@ -7,3 +7,8 @@ it('keeps the host out of the page and stands still under reduced motion', () =>
   expect(styles).toContain('(prefers-reduced-motion: reduce)');
   expect(styles).toContain('env(safe-area-inset-bottom, 0px)');
 });
+
+it('takes the button away under the sheet, which lies over its corner', () => {
+  expect(styles).toContain('@media not all and (min-width: 600px)');
+  expect(styles).toContain('ecmact-devtools-panel ~ .fab');
+});

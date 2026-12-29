@@ -1,6 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import dts from 'vite-plugin-dts';
-import type { UserConfig } from 'vite';
+import type { Plugin, UserConfig } from 'vite';
 import { defineConfig } from 'vitest/config';
 
 const entry = (name: string): string => fileURLToPath(new URL(name, import.meta.url));
@@ -15,6 +16,21 @@ const scripts = {
 const base = process.env.ECMACT_OUT;
 const outDir = base ? `${base}/dist` : 'dist';
 
+/** The fonts of the panel and their licence, taken from the site as they are (PO11). */
+const panelFonts: Plugin = {
+  name: 'ecmact-devtools-fonts',
+  /** Adds the files to the build of the interface. */
+  generateBundle() {
+    for (const fileName of ['geist-latin.woff2', 'geist-mono-latin.woff2', 'OFL.txt']) {
+      this.emitFile({
+        type: 'asset',
+        fileName,
+        source: readFileSync(entry(`../site/public/fonts/${fileName}`)),
+      });
+    }
+  },
+};
+
 /**
  * The build of one script of the overlay, beside the plugin in `dist`.
  *
@@ -22,6 +38,7 @@ const outDir = base ? `${base}/dist` : 'dist';
  * @returns The config of the build.
  */
 const scriptBuild = (name: keyof typeof scripts): UserConfig => ({
+  plugins: name === 'ui' ? [panelFonts] : [],
   build: {
     outDir,
     emptyOutDir: false,

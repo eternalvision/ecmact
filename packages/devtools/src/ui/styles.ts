@@ -98,6 +98,12 @@ export const styles = `${tokens}
       animation: none;
     }
   }
+  /* the sheet of the panel lies over the corner of the button, which then takes no focus unseen */
+  @media not all and (min-width: 600px) {
+    ecmact-devtools-panel ~ .fab {
+      visibility: hidden;
+    }
+  }
   .menu {
     position: fixed;
     display: flex;

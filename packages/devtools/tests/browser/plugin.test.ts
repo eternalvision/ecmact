@@ -251,6 +251,33 @@ describe('the dev server of the fixture', () => {
     await page.close();
   });
 
+  it('opens the panel under a strict policy, with no other origin asked (AC-18)', async () => {
+    const { page, errors, violations } = await openPage(browser, `${inject('app')}/strict.html`);
+    const origins = new Set<string>();
+    page.on('request', (request) => origins.add(new URL(request.url()).origin));
+    await page.locator('button.fab').click();
+    const panel = page.getByRole('region', { name: 'ECMact dev tools' });
+    for (const tab of ['Signals', 'Errors', 'Components']) {
+      await panel.getByRole('tab', { name: tab }).click();
+    }
+    await panel.getByRole('button', { name: 'Light' }).click();
+    // the fonts come from the dev server, which the policy allows
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            [...document.fonts].filter(
+              (face) => face.family.includes('ecmact-devtools') && face.status === 'loaded',
+            ).length,
+        ),
+      )
+      .toBe(2);
+    expect([...origins]).toEqual([inject('app')]);
+    expect(await violations()).toEqual([]);
+    expect(errors).toEqual([]);
+    await page.close();
+  });
+
   it('serves the app under a strict policy', async () => {
     const { headers } = await fetch(`${inject('app')}/strict.html`);
     expect(headers.get('content-security-policy')).toContain("require-trusted-types-for 'script'");
