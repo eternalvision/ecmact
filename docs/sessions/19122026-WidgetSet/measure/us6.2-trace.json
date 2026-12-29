@@ -1,15 +1,15 @@
 {
   "script": "public",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "fc3a040c",
-  "at": "2026-12-29T09:09:58.752Z",
-  "failures": 0,
+  "commit": "bf947eca",
+  "at": "2026-12-29T11:24:26.834Z",
+  "failed": 0,
   "trace": [
     {
       "entrance": {
-        "over": [284, 101, 54, 129, 58, 110],
-        "longest": 284,
-        "all": ["90:284", "439:101", "542:54", "825:129", "982:58", "1055:110"]
+        "over": [305, 94, 58, 195, 59, 112],
+        "longest": 305,
+        "all": ["83:305", "452:94", "548:58", "818:195", "1037:59", "1109:112"]
       },
       "pan": {
         "over": [],
@@ -19,7 +19,7 @@
       "zoom": {
         "over": [],
         "longest": 0,
-        "missed": 0.026
+        "missed": 0.016
       },
       "drag": {
         "over": [],
@@ -34,19 +34,46 @@
     },
     {
       "entrance": {
-        "over": [137, 68, 115, 128],
-        "longest": 137,
-        "all": ["36:137", "199:68", "500:115", "671:128"]
+        "over": [120, 61, 95, 105],
+        "longest": 120,
+        "all": ["29:120", "182:61", "435:95", "579:105"]
       },
       "pan": {
         "over": [],
         "longest": 0,
+        "missed": 0.007
+      },
+      "zoom": {
+        "over": [],
+        "longest": 0,
+        "missed": 0.021
+      },
+      "drag": {
+        "over": [56],
+        "longest": 56,
+        "missed": 0.034
+      },
+      "column": {
+        "over": [],
+        "longest": 0,
+        "missed": 0
+      }
+    },
+    {
+      "entrance": {
+        "over": [130, 65, 109, 110],
+        "longest": 130,
+        "all": ["30:130", "186:65", "472:109", "638:110"]
+      },
+      "pan": {
+        "over": [63],
+        "longest": 63,
         "missed": 0.006
       },
       "zoom": {
         "over": [],
         "longest": 0,
-        "missed": 0.031
+        "missed": 0.016
       },
       "drag": {
         "over": [],
@@ -61,24 +88,78 @@
     },
     {
       "entrance": {
-        "over": [148, 79, 123, 118],
-        "longest": 148,
-        "all": ["34:148", "211:79", "528:123", "709:118"]
+        "over": [120, 62, 95, 104, 54],
+        "longest": 120,
+        "all": ["28:120", "180:62", "449:95", "593:104", "4910:54"]
       },
       "pan": {
         "over": [],
         "longest": 0,
-        "missed": 0.006
+        "missed": 0.018
       },
       "zoom": {
-        "over": [],
-        "longest": 0,
-        "missed": 0.026
+        "over": [67],
+        "longest": 67,
+        "missed": 0.056
       },
       "drag": {
         "over": [],
         "longest": 0,
         "missed": 0
+      },
+      "column": {
+        "over": [],
+        "longest": 0,
+        "missed": 0
+      }
+    },
+    {
+      "entrance": {
+        "over": [142, 78, 112, 109],
+        "longest": 142,
+        "all": ["35:142", "206:78", "512:112", "679:109"]
+      },
+      "pan": {
+        "over": [],
+        "longest": 0,
+        "missed": 0.007
+      },
+      "zoom": {
+        "over": [51, 124, 64, 116],
+        "longest": 124,
+        "missed": 0.092
+      },
+      "drag": {
+        "over": [],
+        "longest": 0,
+        "missed": 0.006
+      },
+      "column": {
+        "over": [],
+        "longest": 0,
+        "missed": 0
+      }
+    },
+    {
+      "entrance": {
+        "over": [120, 60, 99, 118, 52],
+        "longest": 120,
+        "all": ["28:120", "171:60", "428:99", "575:118", "1273:52"]
+      },
+      "pan": {
+        "over": [52],
+        "longest": 52,
+        "missed": 0.011
+      },
+      "zoom": {
+        "over": [60, 81, 59],
+        "longest": 81,
+        "missed": 0.101
+      },
+      "drag": {
+        "over": [102],
+        "longest": 102,
+        "missed": 0.029
       },
       "column": {
         "over": [],

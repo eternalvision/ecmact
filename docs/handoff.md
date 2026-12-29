@@ -6,14 +6,14 @@ State: epic #240 "the deck", F4. Spec 1.2 and plan 1.2 are approved: `docs/plans
 
 US6.1 (#266) is done; the owner confirmed its copy on 2026-12-28.
 
-US6.2 (#267): built on `feature/267-gallery-flip`, not pushed. The owner's changes are D265 to D274. Record: `measure/us6.2-record.md`.
+US6.2 (#267): built on `feature/267-gallery-flip`, not pushed; the first review's findings are fixed (D265 to D276). Record: `measure/us6.2-record.md`.
 
 Left in US6.2:
 
-- The owner: AC-19 is not met (tasks of 137 to 319 ms at the entrance; options in the record, recommended: accept as in D263); scan `qr-share` on iOS and Android; tablet check; new fan copy (D266); the inner box of the editorial tiles.
+- The owner: AC-19 is still not met after a second measurement (longest entrance task 120 to 305 ms; pan, zoom and drag over 50 ms in some runs; options in the record); scan `qr-share` on iOS and Android; tablet check; new fan copy (D266).
 - Then the root gate, `sdd-reviewer`, PR, merge on green CI (D159), the public addresses (AC-17).
 
-Found, not this story: a route redirect replaces the history entry (`src/router/router.ts:204`), so Back after the `/docs` link leaves the site; `/docs/tooling` scrolls sideways at 320px. Both are on `main`.
+Found, not this story: a route redirect replaces the history entry (`src/router/router.ts:204`; the GitHub issue is opened); `/docs/tooling` scrolls sideways at 320px; the focus ring of `cart-chip` reads 1.5 on its ground (`widgets/controls.ts:80`). All are on `main`. The plugin's `list_examples` finds no examples in the new `llm/examples.md` (D275).
 
 Next: US6.2 to merge, then US7.1; one at a time. D268 takes back parts of US7.1: read it first. Later story: the infinite wrap-around canvas (D265), specification first.
 
