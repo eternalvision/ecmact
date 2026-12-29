@@ -523,7 +523,7 @@ const reference = (input: DeckPageInput) => {
     event.preventDefault();
     open((link.getAttribute('href') as string).slice(1));
   });
-  return { root, open };
+  return { root, open, shut };
 };
 
 /**
@@ -555,18 +555,20 @@ export const anchorTarget = (
  * @returns The page.
  */
 export const DeckPage = (input: DeckPageInput, hash = '') => {
-  const { root, open } = reference(input);
+  const { root, open, shut } = reference(input);
   const element = stage(input, open);
   const id = anchorTarget(hash, input.rows, input.retired);
   // the router puts the page in the document after this returns, and a dialog opens only there.
   if (id !== undefined) later(() => (root.isConnected ? open(id) : undefined));
   const anchors = whileConnected(() => {
     /**
-     * Opens the dialog at an anchor that the address got while the page is open, such as an old one typed into it.
+     * Opens the dialog at an anchor that the address got while the page is open, such as an old one typed into it,
+     * and closes it when the address loses the anchor, as going back does.
      */
     const follow = () => {
       const target = anchorTarget(window.location.hash, input.rows, input.retired);
       if (target !== undefined) open(target);
+      else if (!window.location.hash && root.open) shut();
     };
     window.addEventListener('hashchange', follow);
     return () => {

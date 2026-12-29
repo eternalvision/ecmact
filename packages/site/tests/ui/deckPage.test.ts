@@ -413,8 +413,9 @@ describe('the dialog of the reference (D269)', () => {
     expect(dialogOf(page).open).toBe(true);
     expect(page.querySelector('.widget-reference h3')?.id).toBe('audio-clip');
     expect(window.location.hash).toBe('#audio-clip');
-    page.querySelector<HTMLButtonElement>('.deck-close')!.click();
+    go(window.location.pathname);
     await settle();
+    expect(dialogOf(page).open).toBe(false);
     page.remove();
     go('#list');
     expect(dialogOf(page).open).toBe(false);
