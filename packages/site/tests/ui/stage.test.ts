@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { motionKey } from '@site/lib/motion';
+import { motionKey, writePaused } from '@site/lib/motion';
 import { paperInks, slotBox } from '@site/lib/stageMath';
 import { Stage, type StageCopy, type StageSlot } from '@site/ui/stage';
 
@@ -246,6 +246,15 @@ describe('the start (J02, M04, M06)', () => {
     expect(stage.hasAttribute('data-still')).toBe(true);
     button('hold').click();
     expect(localStorage.getItem(motionKey)).toBeNull();
+    expect(stage.hasAttribute('data-still')).toBe(false);
+  });
+
+  it('follows a pause that another control of the page sets, such as the one of the dock (D188, D273)', () => {
+    const { stage, button } = stageOf();
+    writePaused(true);
+    expect(stage.hasAttribute('data-still')).toBe(true);
+    expect(button('hold').getAttribute('aria-pressed')).toBe('true');
+    writePaused(false);
     expect(stage.hasAttribute('data-still')).toBe(false);
   });
 });

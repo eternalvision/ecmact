@@ -1,6 +1,6 @@
 import { effect, em, signal, tags } from 'ecmact';
 import { announce } from '@site/lib/announce';
-import { readPaused, writePaused } from '@site/lib/motion';
+import { motionEvent, readPaused, writePaused } from '@site/lib/motion';
 import {
   cardSize,
   clampPan,
@@ -861,6 +861,10 @@ export const Stage = (slots: StageSlot[], copy: StageCopy) => {
     on(holdButton, 'click', () => {
       still.value = !still.value;
       writePaused(still.value);
+    });
+    // the dock and the other controls set the same pause (D188).
+    on(window, motionEvent, (event: CustomEvent<boolean>) => {
+      still.value = event.detail;
     });
     on(tidyButton, 'click', tidy);
     on(replayButton, 'click', replay);
