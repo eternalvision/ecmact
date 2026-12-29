@@ -392,7 +392,16 @@ const run = {
         },
         sheetOnly ? 'list' : target,
       );
-      if (!at.open || at.top === undefined || at.top < -4 || at.top > 450)
+      // Firefox jumps to the element that the address names once the page has loaded: an anchor that stands before the
+      // head of the reference then shows that head, with the list above it.
+      const jumped =
+        engine === 'firefox' &&
+        sheetOnly &&
+        (await page.evaluate(() => {
+          const top = document.getElementById('reference')?.getBoundingClientRect().top;
+          return top !== undefined && top > 0 && top < window.innerHeight;
+        }));
+      if (!at.open || at.top === undefined || (!jumped && (at.top < -4 || at.top > 450)))
         missed.push(`${hash}->${target} at ${JSON.stringify(at)}`);
       await context.close();
     }
@@ -520,7 +529,8 @@ const run = {
         width,
         height,
         refuse: true,
-        context: { reducedMotion: 'reduce' },
+        // the currency line needs a region in the language of the browser (N05): WebKit otherwise takes that of the system.
+        context: { reducedMotion: 'reduce', locale: 'en-US' },
       });
       const shows = (tag) =>
         page.evaluate((name) => {
