@@ -3393,6 +3393,60 @@ describe('history modes', () => {
     });
   });
 
+  describe('an address that starts with two slashes', () => {
+    it.each(['//evil.example/x', '/\\evil.example/x'])(
+      'keeps a relative target of the hash router on the origin of the page: #%s',
+      async (address) => {
+        vi.mocked(leavePage).mockImplementation(() => {});
+        window.history.replaceState(null, '', `/#${address}`);
+        const { router } = show({ history: 'hash' });
+        expect(router.link({ to: '?tab=b' }).getAttribute('href')).toBe('#//evil.example/x?tab=b');
+        expect(await router.navigate('?tab=b')).toBe(true);
+        expect(leavePage).not.toHaveBeenCalled();
+        expect(location.pathname + location.hash).toBe('/#//evil.example/x?tab=b');
+      },
+    );
+
+    it.each(['//evil.example/x', '/\\evil.example/x'])(
+      'keeps the URL of the page and a fragment target on the origin of the page: #%s',
+      async (address) => {
+        vi.mocked(leavePage).mockImplementation(() => {});
+        window.history.replaceState(null, '', `/#${address}`);
+        const { router } = show({ history: 'hash' });
+        expect(await router.navigate(location.href)).toBe(true);
+        expect(router.location.value.path).toBe('//evil.example/x');
+        await router.navigate('/');
+        expect(router.link({ to: `#${address}` }).getAttribute('href')).toBe('#//evil.example/x');
+        expect(await router.navigate(`#${address}`)).toBe(true);
+        expect(router.location.value.path).toBe('//evil.example/x');
+        expect(leavePage).not.toHaveBeenCalled();
+      },
+    );
+
+    it('keeps a relative redirect of a guard on the origin of the page', async () => {
+      vi.mocked(leavePage).mockImplementation(() => {});
+      window.history.replaceState(null, '', '/#//evil.example/x');
+      const { router } = show({
+        history: 'hash',
+        beforeEach: (to) => to.query.has('tab') || '?tab=b',
+      });
+      await flush();
+      expect(leavePage).not.toHaveBeenCalled();
+      expect(router.location.value.path).toBe('//evil.example/x');
+      expect(location.hash).toBe('#//evil.example/x?tab=b');
+    });
+
+    it('keeps a relative target of the memory router on the origin of the page', async () => {
+      vi.mocked(leavePage).mockImplementation(() => {});
+      const { router } = show({ history: 'memory' });
+      await router.navigate('/.//evil.example/x');
+      expect(await router.navigate('?tab=b')).toBe(true);
+      expect(leavePage).not.toHaveBeenCalled();
+      expect(router.location.value.path).toBe('//evil.example/x');
+      expect(router.location.value.query.get('tab')).toBe('b');
+    });
+  });
+
   describe('a fragment that is no route while a guard decides (#420)', () => {
     /** Starts a router on `/b`, after `/a`, whose guard answers only when the test tells it to. */
     const hold = async (options: Partial<RouterOptions> = { history: 'hash' }) => {

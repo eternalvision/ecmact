@@ -124,6 +124,15 @@ describe('hash history', () => {
     expect(entries.href('mailto:a@b.c')).toBe('mailto:a@b.c');
   });
 
+  it('resolves against a kept route that starts with two slashes on the origin of the page', () => {
+    history.replaceState(null, '', '/page.html#//evil.example/x');
+    const entries = createHistory('hash', '');
+    entries.read();
+    history.replaceState(null, '', '#section');
+    const { origin, pathname } = new URL(entries.resolve('?tab=b'));
+    expect([origin, pathname]).toEqual([location.origin, '//evil.example/x']);
+  });
+
   it('resolves against the route it read or wrote last where the fragment is no route', () => {
     history.replaceState(null, '', '/page.html#section');
     const entries = createHistory('hash', '');
