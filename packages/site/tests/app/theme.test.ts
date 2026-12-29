@@ -424,6 +424,14 @@ describe('stylesheet themes', () => {
     },
   );
 
+  it('takes the ground of the editorial widgets away on their tiles of the stage, and nowhere else (D276)', () => {
+    const deck = readFileSync(resolve(siteDir, 'src/styles/deck.css')).toString();
+    expect(deck).toContain(
+      '.deck-tile > :is(scroll-badge, big-stat, photo-stack) {\n  --w-bg: transparent;\n}',
+    );
+    expect(deck.match(/--w-bg:\s*transparent/g)).toHaveLength(1);
+  });
+
   it('gives the code card, the cast panel, the dock and the stage the dark set under both themes (A07)', () => {
     const rule = rules().find((candidate) => candidate.selector === darkSelector)!;
     expect(rule.selector.split(', ')).toEqual([

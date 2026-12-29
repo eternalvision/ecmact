@@ -231,6 +231,11 @@ deck-stage {
   pointer-events: none;
 }
 
+/* The editorial widgets draw a ground of their own, which shows as an inner box on the tile: the stage takes it away, so the tile is their ground (D276). */
+.deck-tile > :is(scroll-badge, big-stat, photo-stack) {
+  --w-bg: transparent;
+}
+
 .deck-switch {
   position: absolute;
   top: 380px;
