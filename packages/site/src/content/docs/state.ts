@@ -174,7 +174,7 @@ export const cart = createStore(
     ul(
       'The initial state is not written: the key appears after the first change.',
       'With a synchronous storage the state is read while the store is created. With an asynchronous one it arrives later: wait for `store.persist.hasHydrated()` or `onFinishHydration`.',
-      'When `getStorage` throws, as it does where `localStorage` is blocked, `createJSONStorage` returns `undefined` and the store works without saving. The notebook demo wraps each storage call. A storage that throws on write does not break it, and the notebook says it will not be kept.',
+      'When `getStorage` throws, as it does where `localStorage` is blocked, `createJSONStorage` returns `undefined` and the store works without saving.',
     ),
     p(
       'A persisted store has a `persist` property with `rehydrate()`, `hasHydrated()`, `clearStorage()`, `onHydrate(listener)`, `onFinishHydration(listener)`, `getOptions()` and `setOptions(options)`.',
