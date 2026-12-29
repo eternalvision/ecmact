@@ -453,8 +453,22 @@ describe('the panel of the overlay', () => {
     expect(pressed()).toBe('Light');
     find<HTMLButtonElement>('.theme button:nth-child(2)')?.click();
     expect(pressed()).toBe('Dark');
-    // the palettes follow the switch with US2.4
-    expect(host?.getAttribute('data-theme')).toBe('light');
+    expect(host?.getAttribute('data-theme')).toBe('dark');
+    expect(localStorage.getItem('ecmact:devtools:theme')).toBe('dark');
+    // Auto follows the system again
+    find<HTMLButtonElement>('.theme button:nth-child(1)')?.click();
+    expect(localStorage.getItem('ecmact:devtools:theme')).toBe('auto');
+    expect(host?.getAttribute('data-theme')).toBe(
+      window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark',
+    );
+  });
+
+  it('opens the panel by the corner of the button', async () => {
+    localStorage.setItem('ecmact:devtools:corner', 'top-right');
+    const { find, shown, button } = await withPanel();
+    button()?.click();
+    await shown();
+    expect(find('section.panel')?.getAttribute('data-corner')).toBe('top-right');
   });
 
   it('closes again when the panel cannot be loaded', async () => {

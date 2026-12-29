@@ -14,8 +14,14 @@ const services = '__ecmact-devtools/';
 /** The scripts of the overlay a tag of the page asks for, in the order of the page. */
 const scripts = ['agent.js', 'ui.js'];
 
-/** What the dev server hands out: those, and the panel the interface loads. No other file of the folder is reachable. */
-const served = [...scripts, 'panel.js'];
+/** The fonts of the panel, which it asks for when it first opens (DO11). */
+const fonts = ['geist-latin.woff2', 'geist-mono-latin.woff2'];
+
+/**
+ * What the dev server hands out: those, the panel the interface loads and its fonts. No other file of the folder is
+ * reachable.
+ */
+const served = [...scripts, 'panel.js', ...fonts];
 
 /**
  * Sends one answer of a host service.
@@ -25,13 +31,18 @@ const served = [...scripts, 'panel.js'];
  * @param type - The content type.
  * @param body - The body.
  */
-const send = (response: ServerResponse, status: number, type: string, body: string): void => {
+const send = (
+  response: ServerResponse,
+  status: number,
+  type: string,
+  body: string | Buffer,
+): void => {
   response.writeHead(status, { 'Content-Type': type, 'Cache-Control': 'no-cache' });
   response.end(body);
 };
 
 /**
- * Answers a request of a host service: a script of the overlay, or `frame`.
+ * Answers a request of a host service: a file of the overlay, or `frame`.
  *
  * @param server - The dev server.
  * @param folder - Where the built scripts lie.
@@ -47,8 +58,8 @@ const answer = async (
   response: ServerResponse,
 ): Promise<void> => {
   if (served.includes(name)) {
-    const script = await readFile(join(folder, name), 'utf8');
-    send(response, 200, 'text/javascript; charset=utf-8', script);
+    const type = fonts.includes(name) ? 'font/woff2' : 'text/javascript; charset=utf-8';
+    send(response, 200, type, await readFile(join(folder, name)));
     return;
   }
   const frame = name === 'frame' ? await readFrame(server, url) : undefined;

@@ -1,7 +1,9 @@
+import { sheetStyles } from '@dev/panel/sheet';
+
 /**
  * The stylesheet of the panel, adopted by its own shadow root: the box, the tabs, the empty states and the footer of
- * the board `DevPanel.dc.html`, in the tokens of the host. The size and the place of the board are for a desktop;
- * following the corner, the small viewport and the sheet come with US2.4.
+ * the board `DevPanel.dc.html`, in the tokens of the host. The box of the board stands beside the corner of the
+ * indicator and never leaves less than 24 px to the edges of the viewport (P02); the sheet of a narrow one follows.
  */
 export const panelStyles = `
   :host {
@@ -16,6 +18,11 @@ export const panelStyles = `
     bottom: calc(84px + env(safe-area-inset-bottom, 0px));
     width: 452px;
     height: 596px;
+    max-width: calc(100% - 48px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+    /* 84 px to the side of the button and 24 px to the far edge */
+    max-height: calc(100% - 108px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    color-scheme: var(--scheme);
+    animation: pop 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -26,6 +33,25 @@ export const panelStyles = `
     font: 400 13px/normal var(--sans);
     text-align: left;
     box-shadow: 0 40px 80px -30px #000000cc, 0 12px 24px -12px #00000066;
+  }
+  .panel[data-corner$='right'] {
+    right: calc(24px + env(safe-area-inset-right, 0px));
+    left: auto;
+  }
+  .panel[data-corner^='top'] {
+    top: calc(84px + env(safe-area-inset-top, 0px));
+    bottom: auto;
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .panel {
+      animation: none;
+    }
   }
   button {
     appearance: none;
@@ -177,4 +203,4 @@ export const panelStyles = `
     background: var(--hot);
     color: var(--on);
   }
-`;
+  ${sheetStyles}`;

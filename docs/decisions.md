@@ -1362,3 +1362,12 @@ The trace of AC-12 found one task of about 600 ms at the load of the stage with 
 - The two drags of AC-09 are run by `build/full.mjs`, not by `controls.mjs`.
 - The `src` of `audio-clip` is set by the session page only (D236 leaves it to US6.2).
 - `pages/moved.html` links `/widgets`, not the relative link of PL11: the old host pages are served from `hosts.ecmact.dev` (D225, PL34), and `hostPage` of `build-worker.mjs` rewrites that literal. It still throws for a page without the script tag: US6.2 has to let it pass.
+
+## D267 (2026-12-29) US2.4: the sheet and the look of the panel on a small screen (#373)
+
+- **The footer of the sheet is as `DevStates.dc.html` draws it**: the copy and "Playground ↗", without "Docs" (the owner). P05 names "Docs" in the footer of the panel; it stays on the desktop panel. B16 gains this line.
+- **The grip bar is drawn in the muted colour**, not in the line colour of the board (the owner): the board's `#3A3128` on `#18140F` has a contrast of about 1.4:1, and N06 asks 3:1 of a glyph.
+- **A drag of 40 px down closes the sheet**; under 4 px it is a tap, between them it springs back.
+- **The button of the indicator is not drawn under the sheet** while it stands in a bottom corner: it would take focus unseen. In a top corner it stays.
+- **The palettes are data in `ui/theme.ts`**, and the stylesheet is made from them, so AC-61 computes what is drawn.
+- **Files beyond the list of the plan:** `plugin/plugin.ts` serves the two fonts, and `vite.config.ts` copies them and `OFL.txt` into `dist`.

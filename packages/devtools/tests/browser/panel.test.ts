@@ -267,3 +267,206 @@ describe('the panel', () => {
     await page.close();
   });
 });
+
+/** The rectangle of an element, after the entrance of the panel has run. */
+const box = async (selector: ReturnType<typeof panel>) => {
+  await selector.waitFor();
+  await selector.evaluate((element) =>
+    Promise.all(element.getAnimations().map((animation) => animation.finished)),
+  );
+  return (await selector.boundingBox())!;
+};
+
+/**
+ * Opens the app at a size of the viewport, with its panel open.
+ *
+ * @param width - Of the viewport.
+ * @param height - Of the viewport.
+ * @returns The page and its errors.
+ */
+const atSize = async (width: number, height: number) => {
+  const opened = await openPage(browser, inject('app'));
+  await opened.page.setViewportSize({ width, height });
+  await fab(opened.page).click();
+  await panel(opened.page).waitFor();
+  return opened;
+};
+
+describe('the size of the panel', () => {
+  it('leaves the page as it was and usable beside it (AC-35)', async () => {
+    const { page, errors } = await openPage(browser, inject('app'));
+    // the app of the fixture stands at the top left: the panel goes to the other side, so the button stays outside it
+    await fab(page).click({ button: 'right' });
+    await page.getByRole('menuitemradio', { name: 'Bottom right' }).click();
+    const app = page.locator('#app');
+    const before = await app.boundingBox();
+    await fab(page).click();
+    expect(await box(panel(page))).toEqual({ x: 804, y: 40, width: 452, height: 596 });
+    expect(await app.boundingBox()).toEqual(before);
+    await page.getByRole('button', { name: 'count is 0' }).click();
+    await page.getByRole('button', { name: 'count is 1' }).waitFor();
+    expect(errors).toEqual([]);
+    await page.close();
+  });
+
+  it('fits a small viewport beside its button (AC-35)', async () => {
+    const { page } = await atSize(700, 400);
+    expect(await box(panel(page))).toEqual({ x: 24, y: 24, width: 452, height: 292 });
+    await page.close();
+  });
+
+  it('follows the corner of the button', async () => {
+    const { page } = await atSize(1000, 800);
+    await fab(page).click({ button: 'right' });
+    await page.getByRole('menuitemradio', { name: 'Top right' }).click();
+    expect(await box(panel(page))).toEqual({ x: 524, y: 84, width: 452, height: 596 });
+    await page.close();
+  });
+
+  it('is a sheet below 600 px, 240 px high at 500 by 400 (AC-35)', async () => {
+    const { page } = await atSize(500, 400);
+    expect(await box(panel(page))).toEqual({ x: 0, y: 160, width: 500, height: 240 });
+    // as the board draws it: no header, no switch and no Docs, the grip instead of the cross
+    expect(await panel(page).getByRole('link').allTextContents()).toContain('Playground ↗');
+    expect(await panel(page).getByRole('link').count()).toBe(1);
+    expect(await panel(page).getByRole('group', { name: 'Panel theme' }).count()).toBe(0);
+    expect(await panel(page).getByText('ecmact / dev tools').isVisible()).toBe(false);
+    // the button lies under the sheet, where it could take focus unseen
+    expect(await fab(page).isVisible()).toBe(false);
+    await page.close();
+  });
+
+  it('leaves a button in a top corner beside the sheet', async () => {
+    const { page } = await atSize(500, 640);
+    await panel(page).getByRole('button', { name: 'Close dev tools' }).click();
+    await fab(page).click({ button: 'right' });
+    await page.getByRole('menuitemradio', { name: 'Top right' }).click();
+    await fab(page).click();
+    await panel(page).waitFor();
+    expect(await fab(page).isVisible()).toBe(true);
+    await page.close();
+  });
+
+  it('closes by a tap on the grip and by a drag down, and its tabs scroll (AC-37)', async () => {
+    const context = await browser.newContext({
+      viewport: { width: 360, height: 640 },
+      hasTouch: true,
+    });
+    const page = await context.newPage();
+    await page.goto(inject('app'));
+    const grip = panel(page).getByRole('button', { name: 'Close dev tools' });
+
+    await fab(page).tap();
+    expect(await box(panel(page))).toEqual({ x: 0, y: 260, width: 360, height: 380 });
+    expect((await grip.boundingBox())!.height).toBeGreaterThanOrEqual(24);
+    await grip.tap();
+    await expect.poll(() => panel(page).count()).toBe(0);
+    await expect.poll(() => focused(page)).toContain('button:');
+    expect(await fab(page).isVisible()).toBe(true);
+
+    await fab(page).tap();
+    const at = await box(panel(page));
+    await page.mouse.move(180, at.y + 12);
+    await page.mouse.down();
+    await page.mouse.move(180, at.y + 112, { steps: 4 });
+    await page.mouse.up();
+    await expect.poll(() => panel(page).count()).toBe(0);
+
+    await fab(page).tap();
+    await panel(page).waitFor();
+    await page.setViewportSize({ width: 200, height: 640 });
+    const list = panel(page).getByRole('tablist');
+    // a script scrolls a hidden overflow too; a finger needs `auto`. 200 px stands in: three tabs fit into 360
+    expect(await list.evaluate((element) => getComputedStyle(element).overflowX)).toBe('auto');
+    const scrolled = await list.evaluate((element) => {
+      element.scrollLeft = 1000;
+      return [element.scrollWidth > element.clientWidth, element.scrollLeft > 0];
+    });
+    expect(scrolled).toEqual([true, true]);
+    await context.close();
+  });
+});
+
+describe('the look of the panel', () => {
+  /** The palette of the panel as it shows: the ground of the box. */
+  const ground = (page: Page) =>
+    panel(page).evaluate((element) => getComputedStyle(element).backgroundColor);
+
+  it('keeps a chosen palette over the one of the system, also after a reload (AC-39)', async () => {
+    const page = await browser.newPage({ colorScheme: 'dark' });
+    await page.goto(inject('app'));
+    await fab(page).click();
+    await panel(page).waitFor();
+    expect(await ground(page)).toBe('rgb(24, 20, 15)');
+    await panel(page).getByRole('button', { name: 'Light' }).click();
+    await expect.poll(() => ground(page)).toBe('rgb(255, 255, 255)');
+    await page.reload();
+    await expect.poll(() => ground(page)).toBe('rgb(255, 255, 255)');
+    await panel(page).getByRole('button', { name: 'Auto' }).click();
+    await expect.poll(() => ground(page)).toBe('rgb(24, 20, 15)');
+    await page.emulateMedia({ colorScheme: 'light' });
+    await expect.poll(() => ground(page)).toBe('rgb(255, 255, 255)');
+    await page.close();
+  });
+
+  it('appears without its entrance under reduced motion (P09)', async () => {
+    const page = await browser.newPage({ reducedMotion: 'reduce' });
+    await page.goto(inject('app'));
+    await fab(page).click();
+    await panel(page).waitFor();
+    expect(await panel(page).evaluate((element) => getComputedStyle(element).animationName)).toBe(
+      'none',
+    );
+    await page.close();
+  });
+
+  it('takes the fonts of the board from the dev server when it first opens (DO11)', async () => {
+    const { page, errors } = await openPage(browser, inject('app'));
+    const loaded = () =>
+      page.evaluate(() =>
+        [...document.fonts]
+          .filter((face) => face.family.includes('ecmact-devtools') && face.status === 'loaded')
+          .map((face) => face.family.replaceAll('"', ''))
+          .sort(),
+      );
+    expect(await loaded()).toEqual([]);
+    await fab(page).click();
+    await expect.poll(loaded).toEqual(['ecmact-devtools-mono', 'ecmact-devtools-sans']);
+    for (const [selector, family] of [
+      ['section.panel', 'ecmact-devtools-sans'],
+      ['.title', 'ecmact-devtools-mono'],
+    ] as const) {
+      const used = await page
+        .locator(selector)
+        .evaluate((element) => getComputedStyle(element).fontFamily);
+      expect(used.replaceAll('"', '')).toMatch(new RegExp(`^${family},`));
+    }
+    expect(errors).toEqual([]);
+    await page.close();
+  });
+});
+
+describe('the fonts of the panel', () => {
+  it('give way to the fonts of the system when they are refused', async () => {
+    const page = await browser.newPage();
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.route('**/*.woff2', (route) => route.abort());
+    await page.goto(inject('app'));
+    await fab(page).click();
+    await panel(page).waitFor();
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            [...document.fonts].filter(
+              (face) => face.family.includes('ecmact-devtools') && face.status === 'error',
+            ).length,
+        ),
+      )
+      .toBe(2);
+    await panel(page).getByText('Nothing mounted yet').waitFor();
+    expect(errors).toEqual([]);
+    await page.close();
+  });
+});
