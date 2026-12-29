@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { luminance } from '@site/lib/docsCast';
 import { dockCap, dockContrast, startDockCast } from '@site/lib/dockCast';
-import { dockStill } from '@site/lib/dockShader';
+import { grainStill } from '@site/lib/grainShader';
 import { openContext } from '@site/lib/gl';
 import { motionKey, writePaused } from '@site/lib/motion';
 
@@ -206,7 +206,7 @@ describe('startDockCast', () => {
     start();
     run(1000);
     expect(frames.size).toBe(0);
-    expect(given(fake.gl.uniform1f, 'uTime').at(-1)).toEqual([dockStill]);
+    expect(given(fake.gl.uniform1f, 'uTime').at(-1)).toEqual([grainStill]);
     expect(given(fake.gl.uniform1f, 'uPull').at(-1)).toEqual([0]);
   });
 

@@ -1,5 +1,5 @@
 import { luminance } from '@site/lib/docsCast';
-import { dockFragment, dockStill, dockTokens } from '@site/lib/dockShader';
+import { grainFragment, grainStill, grainTokens } from '@site/lib/grainShader';
 import { openContext } from '@site/lib/gl';
 import { castVertex, motionEvent, motionKey, parseColour, readPaused } from '@site/lib/motion';
 
@@ -25,11 +25,11 @@ const reducedQuery = '(prefers-reduced-motion: reduce)';
  */
 export const dockCap = (text: Rgb) => (luminance(text) + 0.05) / dockContrast - 0.05;
 
-/** The uniforms of the runner; those of the colours are named by `dockTokens`. */
-const dockUniforms = ['uTime', 'uRes', 'uPointer', 'uPull', 'uCap'] as const;
+/** The uniforms of the runner; those of the colours are named by `grainTokens`. */
+const dockUniforms = ['uTime', 'uRes', 'uPointer', 'uPull', 'uCap', 'uGain'] as const;
 
 /** The name of a uniform of the program. */
-type DockUniform = (typeof dockUniforms)[number] | (typeof dockTokens)[number][0];
+type DockUniform = (typeof dockUniforms)[number] | (typeof grainTokens)[number][0];
 
 /**
  * Reads the tokens of the liquid and of the text from the dock, whose scope holds the dark set in both themes.
@@ -39,7 +39,7 @@ type DockUniform = (typeof dockUniforms)[number] | (typeof dockTokens)[number][0
  */
 const readLook = (element: HTMLElement) => {
   const style = getComputedStyle(element);
-  const colours = dockTokens.map(
+  const colours = grainTokens.map(
     ([uniform, token]) => [uniform, parseColour(style.getPropertyValue(token))] as const,
   );
   const text = parseColour(style.getPropertyValue('--cast-text'));
@@ -106,7 +106,7 @@ export const startDockCast = (root: HTMLElement, isPaused: () => boolean = readP
   const build = () => {
     const program = gl.createProgram();
     const vertex = compile(gl.VERTEX_SHADER, castVertex);
-    const fragment = compile(gl.FRAGMENT_SHADER, dockFragment);
+    const fragment = compile(gl.FRAGMENT_SHADER, grainFragment);
     if (!program || !vertex || !fragment) {
       gl.deleteProgram(program);
       gl.deleteShader(vertex);
@@ -129,7 +129,7 @@ export const startDockCast = (root: HTMLElement, isPaused: () => boolean = readP
     gl.enableVertexAttribArray(place);
     gl.vertexAttribPointer(place, 2, gl.FLOAT, false, 0, 0);
     uniforms = Object.fromEntries(
-      [...dockUniforms, ...dockTokens.map(([uniform]) => uniform)].map((name) => [
+      [...dockUniforms, ...grainTokens.map(([uniform]) => uniform)].map((name) => [
         name,
         gl.getUniformLocation(program, name),
       ]),
@@ -138,6 +138,7 @@ export const startDockCast = (root: HTMLElement, isPaused: () => boolean = readP
       gl.uniform3f(uniforms[uniform], red, green, blue),
     );
     gl.uniform1f(uniforms.uCap, look.cap);
+    gl.uniform1f(uniforms.uGain, 1);
     return true;
   };
 
@@ -153,7 +154,7 @@ export const startDockCast = (root: HTMLElement, isPaused: () => boolean = readP
    */
   const paint = () => {
     const rest = still();
-    gl.uniform1f(uniforms.uTime, rest ? dockStill : clock);
+    gl.uniform1f(uniforms.uTime, rest ? grainStill : clock);
     gl.uniform2f(uniforms.uPointer, lean.x, lean.y);
     gl.uniform1f(uniforms.uPull, rest ? 0 : lean.pull);
     gl.drawArrays(gl.TRIANGLES, 0, 3);

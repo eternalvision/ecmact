@@ -1415,3 +1415,9 @@ Items 6 to 10 change widgets against the design board, by his word.
 - The button of the reference is a disc on the bottom right corner of each card. The toolbar has "All widgets".
 - `copy-command` leaves the `hi-tech` family for a look of its own, a label maker: the family limits are now 3 `hi-tech` and 11 `own`, in place of 4 and 10 of section 7.1.
 - The stage follows the theme. A tile and a grip keep their two inks.
+
+## D272 (2026-12-29) The grain gradient (#267)
+
+- Chosen by the owner: a grain gradient, after the effect of that name of shaders.paper.design, for the dock and for the code blocks. The GLSL is our own; no package and no code of that project is used.
+- The dock draws it live. Every code block shows one picture, rendered once by WebGL, which drifts only while the block is hovered or holds the focus: one context, and no motion under code that is being read.
+- The comment and punctuation colours of the code go from `#8c8072` to `#b3a695`, so that the picture can show and the code keeps 4.5:1 over it.

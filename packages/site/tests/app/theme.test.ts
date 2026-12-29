@@ -375,7 +375,7 @@ describe('stylesheet themes', () => {
 
   it('uses only declared tokens', () => {
     const used = new Set([...stylesheet.matchAll(/var\((--[\w-]+)/g)].map((match) => match[1]));
-    // `--i` is the place of a card in the fan, set by the page on the card itself; `--open` is the share of the fan that is open, set by the scroll script on the cards; `--step` and `--cw` are the step and the width of a card; `--tilt` is how far the code card lies back, set by the scroll script on the card; `--page` is the colour of the page for the scopes where `--ink` is the dark; `--fade` is the height of the strip where the back of the cast panel fades out; `--tip-arrow` is how far along the tooltip of a name in code its arrow sits, set by the script, and `--rise` is the way the tooltip rises when it opens.
+    // `--i` is the place of a card in the fan, set by the page on the card itself; `--open` is the share of the fan that is open, set by the scroll script on the cards; `--step` and `--cw` are the step and the width of a card; `--tilt` is how far the code card lies back, set by the scroll script on the card; `--page` is the colour of the page for the scopes where `--ink` is the dark; `--fade` is the height of the strip where the back of the cast panel fades out; `--tip-arrow` is how far along the tooltip of a name in code its arrow sits, set by the script, `--rise` is the way the tooltip rises when it opens, and `--code-grain` is the picture behind the code blocks, set by `codeGrain.ts`.
     const others = new Set([
       '--font',
       '--mono',
@@ -392,6 +392,7 @@ describe('stylesheet themes', () => {
       '--page',
       '--tip-arrow',
       '--rise',
+      '--code-grain',
     ]);
     used.forEach((name) => {
       expect(names.includes(name!) || others.has(name!), name).toBe(true);
@@ -509,8 +510,8 @@ describe('stylesheet themes', () => {
       '--tok-type': '#e9d3b4',
       '--tok-number': '#e8a76d',
       '--tok-attribute': '#e8a76d',
-      '--tok-comment': '#8c8072',
-      '--tok-punctuation': '#8c8072',
+      '--tok-comment': '#b3a695',
+      '--tok-punctuation': '#b3a695',
       '--code-text': '#e9e0d2',
     };
     expect(dark).toMatchObject(expected);

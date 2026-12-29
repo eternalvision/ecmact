@@ -187,8 +187,8 @@
   --tok-type: #e9d3b4;
   --tok-number: #e8a76d;
   --tok-attribute: #e8a76d;
-  --tok-comment: #8c8072;
-  --tok-punctuation: #8c8072;
+  --tok-comment: #b3a695;
+  --tok-punctuation: #b3a695;
   --cast-ink: #0b0806;
   --cast-text: #f4ebde;
   --cast-muted: #d8c9b4;
@@ -231,8 +231,8 @@
     --tok-type: #e9d3b4;
     --tok-number: #e8a76d;
     --tok-attribute: #e8a76d;
-    --tok-comment: #8c8072;
-    --tok-punctuation: #8c8072;
+    --tok-comment: #b3a695;
+    --tok-punctuation: #b3a695;
     --cast-ink: #0b0806;
     --cast-text: #f4ebde;
     --cast-muted: #d8c9b4;
@@ -274,8 +274,8 @@
   --tok-type: #e9d3b4;
   --tok-number: #e8a76d;
   --tok-attribute: #e8a76d;
-  --tok-comment: #8c8072;
-  --tok-punctuation: #8c8072;
+  --tok-comment: #b3a695;
+  --tok-punctuation: #b3a695;
   --cast-ink: #0b0806;
   --cast-text: #f4ebde;
   --cast-muted: #d8c9b4;
@@ -1302,6 +1302,25 @@ em-motion-control {
   color: var(--text);
   border: 1px solid var(--line);
   min-width: 0;
+}
+
+/* The grain gradient behind the code: one picture for every block (`codeGrain.ts`). It is still, and drifts while the block is hovered or holds the focus. */
+.code {
+  background-image: var(--code-grain, none);
+  background-size: max(100%, 640px) max(160%, 400px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .code:hover,
+  .code:focus-within {
+    animation: code-drift 9s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes code-drift {
+  to {
+    background-position: 100% 100%;
+  }
 }
 
 .code-bar {
