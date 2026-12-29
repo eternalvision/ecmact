@@ -114,6 +114,15 @@ export const toLocation = (
 const parse = (address: string) => toLocation(new URL(`http://app${address}`), '');
 
 /**
+ * Makes an address safe to resolve against a URL: one that starts with two slashes, or a slash and a backslash,
+ * would name a host there, so a fragment such as `#//example.com` could move the target to another origin.
+ *
+ * @param address - The path, the query and the hash, starting with `/`.
+ * @returns A reference that is read as a path, the same text for every other address.
+ */
+const asPath = (address: string) => address.replace(/^(?=\/[/\\])/, '/.');
+
+/**
  * Resolves a target against the location of the router, which a mode keeps apart from the address of the document.
  *
  * @param to - The target.
@@ -121,7 +130,7 @@ const parse = (address: string) => toLocation(new URL(`http://app${address}`), '
  * @returns The absolute URL.
  */
 const resolveIn = (to: string, address: string) =>
-  new URL(to, new URL(address, window.location.href)).href;
+  new URL(to, new URL(asPath(address), window.location.href)).href;
 
 /**
  * Makes a history that keeps its location in the address of the page, with the History API.
@@ -158,7 +167,7 @@ const windowHistory = (base: string, prefix: '' | '#'): RouterHistory => {
     return url.pathname === window.location.pathname &&
       url.search === window.location.search &&
       fragment.startsWith('/')
-      ? new URL(fragment, url).href
+      ? new URL(asPath(fragment), url).href
       : url.href;
   };
   return {
