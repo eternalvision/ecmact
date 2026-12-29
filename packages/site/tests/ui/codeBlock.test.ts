@@ -34,15 +34,12 @@ describe('CodeBlock', () => {
     expect(block.querySelector('.code-copy')).not.toBeNull();
   });
 
-  it('shows a note beside the title only when there is one', () => {
-    const note = CodeBlock({
-      code: 'a',
-      language: 'ts',
-      title: 'main.ts',
-      note: 'runs in the page',
-    });
-    expect(note.querySelector('.code-title + .code-note')?.textContent).toBe('runs in the page');
-    expect(CodeBlock({ code: 'a', language: 'ts' }).querySelector('.code-note')).toBeNull();
+  it('keeps a hidden title for the name of the copy button and shows none', () => {
+    const block = CodeBlock({ code: 'a', language: 'ts', title: 'main.ts', hideTitle: true });
+    expect(block.querySelector('.code-title')).toBeNull();
+    expect(block.querySelector('.code-copy')?.getAttribute('aria-label')).toBe(
+      'Copy to the clipboard: main.ts',
+    );
   });
 
   it('uses the language as the title when there is none', () => {

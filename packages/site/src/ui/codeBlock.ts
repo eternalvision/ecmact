@@ -17,8 +17,8 @@ export interface CodeBlockProps {
   language: Language;
   /** A file name or caption above the code. */
   title?: string;
-  /** A short note beside the title, such as where the code runs. */
-  note?: string;
+  /** Keeps the title for the name of the copy button and does not show it. */
+  hideTitle?: boolean;
   /** The path of the guide that shows the block: its own names stay text, since a link to the page it is on only scrolls to the top. */
   here?: string;
   /** Adds the link "Open in playground" with the code (D178). The block must be a complete module that imports only from `ecmact`. */
@@ -88,16 +88,16 @@ const playLink = (code: string, name: string) => {
 /**
  * A block of code with a title and a copy button.
  *
- * @param props - The code, the language, the title, the note, the guide that shows it and whether it opens in the playground.
+ * @param props - The code, the language, the title and whether it is shown, the guide that shows the code and whether it
+ *   opens in the playground.
  * @returns The `figure` element.
  */
-export const CodeBlock = ({ code, language, title, note, here, play }: CodeBlockProps) =>
+export const CodeBlock = ({ code, language, title, hideTitle, here, play }: CodeBlockProps) =>
   figure(
     { class: 'code' },
     figcaption(
       { class: 'code-bar' },
-      span({ class: 'code-title' }, title ?? language),
-      note === undefined ? undefined : span({ class: 'code-note' }, note),
+      hideTitle === true ? undefined : span({ class: 'code-title' }, title ?? language),
       play === true && playLinks.enabled ? playLink(code, title ?? language) : undefined,
       copyButton(code, 'code-copy', title ?? language),
     ),

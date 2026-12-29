@@ -42,7 +42,6 @@ describe('home messages', () => {
     'lead',
     'start',
     'installName',
-    'cardNote',
     'exampleLabel',
     'exampleResult',
     'exampleSample',

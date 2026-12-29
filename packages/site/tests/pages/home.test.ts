@@ -78,8 +78,8 @@ describe('home', () => {
     const card = page.querySelector('.cast .float .code-card')!;
     expect(card.getAttribute('role')).toBe('group');
     expect(card.getAttribute('aria-label')).toBe('A runnable ECMact example');
-    expect(card.querySelector('.code-title')?.textContent).toBe(entryName);
-    expect(card.querySelector('.code-note')?.textContent).toBe('runs in the page');
+    expect(card.querySelector('.code-title, .code-note')).toBeNull();
+    expect(card.querySelector('.code-copy')?.getAttribute('aria-label')).toContain(entryName);
     expect(card.querySelector('pre')?.textContent).toBe(source);
     const run = card.querySelector('.run')!;
     expect(run.getAttribute('aria-label')).toBe('Result');
@@ -134,7 +134,7 @@ describe('home', () => {
     const { page } = build();
     const copy = page.querySelector<HTMLButtonElement>('.cast .install .code-copy')!;
     copy.click();
-    await vi.waitFor(() => expect(copy.textContent).toBe('Failed'));
+    await vi.waitFor(() => expect(copy.dataset.state).toBe('failed'));
     await vi.waitFor(() =>
       expect(document.querySelector('.sr-status')?.textContent).toBe('Failed'),
     );
@@ -312,7 +312,6 @@ describe('home in Russian', () => {
     expect(page.querySelector('h1')?.textContent).toBe('Реактивный UI прямо на DOM');
     expect(page.querySelector('.lead')?.textContent).toBe(messages.ru.home.lead);
     expect(page.querySelector('.acts a')?.textContent).toBe('Начать');
-    expect(page.querySelector('.code-note')?.textContent).toBe('работает на этой странице');
     expect(page.querySelector('.run')?.getAttribute('aria-label')).toBe('Результат');
     expect(page.querySelector('.try-sample')?.textContent).toBe(
       'Пример данных: условные $49 в час.',

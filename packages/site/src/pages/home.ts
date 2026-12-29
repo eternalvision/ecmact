@@ -64,7 +64,8 @@ const installLine = () =>
   );
 
 /**
- * The code card: the source of the example as `main.ts`, and under it the example running, labeled as sample data.
+ * The code card: the source of the example, named `main.ts` on its copy button, and under it the example running,
+ * labeled as sample data.
  * The displayed source is checked against the running example by its test.
  *
  * @returns The element.
@@ -72,7 +73,7 @@ const installLine = () =>
 const codeCard = () =>
   div(
     { class: 'code-card', role: 'group', 'aria-label': m().exampleLabel },
-    CodeBlock({ code: source, language: 'ts', title: entryName, note: m().cardNote }),
+    CodeBlock({ code: source, language: 'ts', title: entryName, hideTitle: true }),
     div({ class: 'run', role: 'group', 'aria-label': m().exampleResult }, create()),
     p({ class: 'try-sample' }, m().exampleSample),
   );

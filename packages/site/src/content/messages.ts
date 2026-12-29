@@ -38,7 +38,6 @@ export interface Messages {
   };
   /** The code blocks and the demo frames. */
   code: {
-    copy: string;
     copied: string;
     failed: string;
     copyLabel: string;
@@ -144,7 +143,6 @@ export interface Messages {
     lead: string;
     start: string;
     installName: string;
-    cardNote: string;
     exampleLabel: string;
     exampleResult: string;
     exampleSample: string;
@@ -210,7 +208,6 @@ const en: Messages = {
     callouts: { note: 'Note', tip: 'Tip', warning: 'Warning' },
   },
   code: {
-    copy: 'Copy',
     copied: 'Copied',
     failed: 'Failed',
     copyLabel: 'Copy to the clipboard',
@@ -573,7 +570,6 @@ const en: Messages = {
     lead: "Typed elements, signals and Web Components in one small package. Build a page, or embed a widget in someone else's.",
     start: 'Get started',
     installName: 'install command',
-    cardNote: 'runs in the page',
     exampleLabel: 'A runnable ECMact example',
     exampleResult: 'Result',
     exampleSample: 'Sample data: an illustrative $49 per hour.',
@@ -641,7 +637,6 @@ const ru: Messages = {
     callouts: { note: 'Заметка', tip: 'Совет', warning: 'Внимание' },
   },
   code: {
-    copy: 'Копировать',
     copied: 'Скопировано',
     failed: 'Не вышло',
     copyLabel: 'Копировать в буфер обмена',
@@ -1006,7 +1001,6 @@ const ru: Messages = {
     lead: 'Типизированные элементы, сигналы и Web Components в одном небольшом пакете. Соберите страницу или встройте виджет в чужую.',
     start: 'Начать',
     installName: 'команда установки',
-    cardNote: 'работает на этой странице',
     exampleLabel: 'Работающий пример ECMact',
     exampleResult: 'Результат',
     exampleSample: 'Пример данных: условные $49 в час.',

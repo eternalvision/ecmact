@@ -709,14 +709,6 @@ scroll-motion {
   line-height: 1.8;
 }
 
-.code-title + .code-note {
-  margin-left: auto;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .code-card .estimate {
   display: flex;
   flex-wrap: wrap;
@@ -1137,6 +1129,9 @@ canvas.grain {
 .code .code-play {
   background: var(--panel-2);
   color: var(--code-text);
+}
+
+.code .code-play {
   padding: 0.15rem 0.6rem;
 }
 
@@ -1162,6 +1157,20 @@ canvas.grain {
 .code-bar .code-play,
 .code-bar .code-copy {
   white-space: nowrap;
+}
+
+/* The copy button shows an icon, so it is a square of 32px; it stays at the end of the bar, also with no title beside it. */
+.code-copy {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+}
+
+.code-bar > .code-copy:only-child {
+  margin-left: auto;
 }
 
 .code pre {
