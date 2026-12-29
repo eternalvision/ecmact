@@ -1121,7 +1121,9 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     // the logo follows the link colour, and the search field, which has no border of its own, gets a line.
     expect(block).toMatch(/\.logo-mark \{\s*fill: LinkText;/);
     expect(block).toMatch(/data-pulse='0'\] \{\s*fill: none;\s*stroke: LinkText;/);
-    expect(block).toMatch(/\.sidebar-search:not\(:focus-visible\) \{\s*outline: 1px solid ButtonText;|\.sidebar-search:not\(:focus-visible\),?[^{]*\{[^}]*ButtonText/);
+    expect(block).toMatch(
+      /\.sidebar-search:not\(:focus-visible\) \{\s*outline: 1px solid ButtonText;/,
+    );
   });
 
   it('hides a part of the closing call only under data-rise and only where translate is supported (M10, AC-06)', () => {
