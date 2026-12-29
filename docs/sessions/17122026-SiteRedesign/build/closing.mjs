@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { chromium } from 'playwright';
 import { PNG } from 'pngjs';
+import { installFixtures } from '../../19122026-WidgetSet/build/lib.mjs';
 
 /*
  * The closing pass of US6.1 (#214), the browser part. Run from the repository root after
@@ -10,11 +11,11 @@ import { PNG } from 'pngjs';
  *
  *   node docs/sessions/17122026-SiteRedesign/build/closing.mjs [contrast|focus|requests|overflow|calm|failing] [route-filter]
  *
- * With no mode it runs all of them. It serves `packages/site/dist` under `/ecmact/`, answers `img.shields.io` from
- * a fixture and refuses nothing else, and records every request. The routes are the home page, the examples, the
- * atlas, the widgets, the nineteen guides, the starter preview, a not-found address and the seven host pages, in
- * English and Russian (`?lang=`), in both themes (the stored choice). The numbers go to
- * `captures/us6.1/closing.json`.
+ * With no mode it runs all of them. It serves `packages/site/dist` at the root, or reads the site at `SITE_ORIGIN`
+ * (a `vite preview` of a build made with `VITE_EMBED_URL=https://embed.ecmact.dev/`), answers `embed.ecmact.dev` from
+ * `packages/site/dist/embed` and the services and `img.shields.io` from fixtures, and records every request. The routes are the home page, the widgets, the nineteen guides, the starter preview, a not-found address and the seven old host
+ * addresses, in English and Russian (`?lang=`), in both themes (the stored choice). Since US6.2 of the widget set the
+ * numbers go to `docs/sessions/19122026-WidgetSet/captures/us6.2/closing.json`.
  *
  * - contrast (A01, AC-01): per route, language and theme, at 1280 px, the text is made transparent and the page is
  *   captured tile by tile; for every visible text node the colour is composited over the pixels behind it and the
@@ -23,12 +24,17 @@ import { PNG } from 'pngjs';
  * - focus (A02, AC-01): every Tab stop (at most 60 a page) has to change the pixels around it by 3:1 or more
  *   against what they were before the focus.
  * - requests (AC-03): every origin that a route asks, and every font or stylesheet from another origin.
- * - overflow (AC-06): sideways scroll at 360 px and at 640 px (200 % zoom of a 1280 px window).
- * - calm (AC-02): the animations that run on the calm routes outside the examples and the widgets.
+ * - overflow (AC-06): sideways scroll at 320, 360 and 640 px (200 % zoom of a 1280 px window).
+ * - surfaces (US6.2): the surfaces that US6.2 added, at 320, 375 and 1280 px in both languages and themes: the text
+ *   over the grain gradient (the dock, apart and with nothing over it), in the chrome of the stage and in the reference dialog against the pixels behind it, and sideways scroll. Each surface
+ *   has a light of its own by chance, so at 375 px it is loaded a second time with motion allowed.
+ * - calm (AC-02; deck M06): the animations that run on the calm routes outside the examples and the widgets. On a
+ *   route with a stage only the bob and the floor shadow of the cards run at rest, and nothing runs with "Hold still"
+ *   pressed or under reduced motion.
  * - failing (AC-05): WebGL off, the observers removed, reduced motion: every route is complete and has no error.
  */
 const root = 'packages/site/dist';
-const out = 'docs/sessions/17122026-SiteRedesign/captures/us6.1';
+const out = 'docs/sessions/19122026-WidgetSet/captures/us6.2';
 const types = {
   '.html': 'text/html',
   '.js': 'text/javascript',
@@ -53,7 +59,7 @@ const server = createServer(async (request, response) => {
     response.end();
   }
 }).listen(0);
-const base = `http://localhost:${server.address().port}/ecmact`;
+const base = process.env.SITE_ORIGIN ?? `http://localhost:${server.address().port}`;
 await mkdir(out, { recursive: true });
 
 const slugs = [
@@ -80,9 +86,7 @@ const slugs = [
 const hosts = ['cafe', 'kids', 'newsroom', 'portfolio', 'terminal', 'travel', 'zine'];
 const routes = [
   { id: 'home', path: '/', calm: false },
-  { id: 'examples', path: '/examples', calm: true },
-  { id: 'atlas', path: '/examples/atlas', calm: true },
-  { id: 'widgets', path: '/widgets', calm: true },
+  { id: 'widgets', path: '/widgets', calm: true, stage: true },
   ...slugs.map((slug) => ({ id: `docs-${slug}`, path: `/docs/${slug}`, calm: true })),
   { id: 'starter-preview', path: '/starter-preview', calm: true },
   { id: 'not-found', path: '/no-such-page', calm: true },
@@ -98,7 +102,7 @@ const wanted = routes.filter((route) => !only || route.id.includes(only));
 const modes =
   process.argv[2] && process.argv[2] !== 'all'
     ? [process.argv[2]]
-    : ['contrast', 'focus', 'requests', 'overflow', 'calm', 'failing', 'fonts'];
+    : ['contrast', 'focus', 'requests', 'overflow', 'calm', 'failing', 'fonts', 'surfaces'];
 
 const lum = ([r, g, b]) => {
   const f = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
@@ -126,13 +130,27 @@ const answerBadges = async (context) => {
   );
 };
 
+/** Answers the address of the script and the fonts of the widgets from the build, and the services from fixtures. */
+const answerOutside = async (context) => {
+  await installFixtures(context);
+  await answerBadges(context);
+  await context.route('https://embed.ecmact.dev/**', async (route) => {
+    const { pathname } = new URL(route.request().url());
+    await route.fulfill({
+      headers: { 'access-control-allow-origin': '*' },
+      contentType: types[extname(pathname)],
+      body: await readFile(join('packages/site/dist/embed', pathname)),
+    });
+  });
+};
+
 const open = async (browser, route, lang, theme, options = {}) => {
   const context = await browser.newContext({
     viewport: options.viewport ?? { width: 1280, height: 800 },
     colorScheme: theme,
     reducedMotion: options.motion ?? 'reduce',
   });
-  await answerBadges(context);
+  await answerOutside(context);
   await context.addInitScript((mode) => {
     try {
       window.localStorage.setItem(
@@ -159,7 +177,7 @@ const open = async (browser, route, lang, theme, options = {}) => {
 };
 
 /** Runs in the page: the visible text nodes of the viewport, shadow roots included. */
-const gather = (scrolled) => {
+const gather = (within) => {
   const found = [];
   const effective = (el) => {
     let o = 1;
@@ -182,6 +200,12 @@ const gather = (scrolled) => {
       const cs = getComputedStyle(el);
       if (cs.display === 'none' || cs.visibility === 'hidden') continue;
       if (el.closest('[aria-hidden="true"],[hidden],script,style,noscript,canvas,svg')) continue;
+      // a scope is read across shadow roots, so a widget inside one belongs to it.
+      if (within) {
+        let n = el;
+        while (n && !n.matches(within)) n = n.parentElement || n.getRootNode().host;
+        if (!n) continue;
+      }
       for (const n of el.childNodes) {
         if (n.nodeType !== 3 || !n.textContent.trim()) continue;
         const range = document.createRange();
@@ -198,9 +222,6 @@ const gather = (scrolled) => {
           continue;
         // a text cut by the edge of the tile is measured in the tile that holds it whole (the tiles overlap by 80 px)
         if (r.height < 70 && (r.top < 0 || r.bottom > innerHeight)) continue;
-        // under the floating header (and its shadow) a text is measured in the tile before, where it is lower
-        if (scrolled && r.height < 70 && r.top < 100 && !el.closest('header,.site-header'))
-          continue;
         const cx = Math.min(window.innerWidth - 1, Math.max(0, r.left + r.width / 2));
         const cy = Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2));
         const hit = deep(cx, cy);
@@ -232,7 +253,6 @@ const gather = (scrolled) => {
             }
           }
         }
-        if (scrolled) box.top = Math.max(box.top, 100);
         // a text that a scroller cuts to a sliver is judged where it stands whole
         if (box.right - box.left < 0.4 * r.width) continue;
         if (box.bottom - box.top < 1) continue;
@@ -296,15 +316,25 @@ const parseColor = (s) => {
     : { rgb: v.slice(0, 3), a: v[3] ?? 1 };
 };
 
-const measureContrast = async (page) => {
-  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+const measureContrast = async (page, scroller = null, within = null) => {
+  const height = await page.evaluate(
+    (name) => (name ? document.querySelector(name) : document.documentElement).scrollHeight,
+    scroller,
+  );
   const viewport = page.viewportSize();
+  const step = scroller
+    ? await page.evaluate((name) => document.querySelector(name).clientHeight - 100, scroller)
+    : viewport.height - 160;
   const rows = new Map();
   const gradients = new Set();
-  for (let top = 0; top < height; top += viewport.height - 160) {
-    await page.evaluate((y) => window.scrollTo(0, y), top);
+  for (let top = 0; top < height; top += step) {
+    await page.evaluate(
+      ([y, name]) => (name ? (document.querySelector(name).scrollTop = y) : window.scrollTo(0, y)),
+      [top, scroller],
+    );
     await page.waitForTimeout(120);
-    const { found } = await page.evaluate(gather, top > 0);
+    const { found } = await page.evaluate(gather, within);
+    if (!found.length) continue;
     await page.evaluate(hide, true);
     await page.evaluate(
       () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
@@ -456,11 +486,10 @@ const origins = {
   allowed: [
     'localhost',
     'img.shields.io',
-    'api.exchange.coinbase.com',
-    'public.api.bsky.app',
-    'cdn.bsky.app',
-    'spotify-widget.eternalvision.cc',
-    'interactive-examples.mdn.mozilla.net',
+    'embed.ecmact.dev',
+    'api.github.com',
+    'api.frankfurter.dev',
+    'www.githubstatus.com',
   ],
 };
 
@@ -474,6 +503,8 @@ if (modes.includes('contrast')) {
     for (const lang of route.plain ? ['en'] : langs)
       for (const theme of themes) {
         const { page, context } = await open(browser, route, lang, theme);
+        // the fixed dock would lie over the foot of every tile; its own text is judged by `surfaces`.
+        await page.addStyleTag({ content: '.dock{visibility:hidden}' });
         const result = await measureContrast(page);
         const key = `${route.id} ${lang} ${theme}`;
         report.contrast[key] = result;
@@ -532,7 +563,12 @@ if (modes.includes('requests')) {
         if (!/^https?:/.test(url)) continue;
         const host = new URL(url).hostname;
         hostsSeen.add(host);
-        if ((type === 'font' || type === 'stylesheet') && host !== 'localhost') foreign.push(url);
+        // the guide `signals` carries a live widget, which brings its faces from the embed Worker (PL34).
+        const deckFace =
+          (route.stage || route.id === 'docs-signals') &&
+          url.startsWith('https://embed.ecmact.dev/fonts/');
+        if ((type === 'font' || type === 'stylesheet') && host !== 'localhost' && !deckFace)
+          foreign.push(url);
       }
       const unknown = [...hostsSeen].filter((h) => !origins.allowed.includes(h));
       const key = `${route.id} ${lang}`;
@@ -551,7 +587,7 @@ if (modes.includes('overflow')) {
   for (const route of wanted)
     for (const lang of route.plain ? ['en'] : langs)
       for (const theme of themes)
-        for (const width of [360, 640]) {
+        for (const width of [320, 360, 640]) {
           const { page, context } = await open(browser, route, lang, theme, {
             viewport: { width, height: 760 },
           });
@@ -573,7 +609,7 @@ if (modes.includes('overflow')) {
 
 if (modes.includes('calm')) {
   report.calm = report.calm ?? {};
-  for (const route of wanted.filter((r) => r.calm))
+  for (const route of wanted.filter((r) => r.calm && !r.stage))
     for (const lang of langs) {
       const { page, context } = await open(browser, route, lang, 'dark', {
         motion: 'no-preference',
@@ -613,6 +649,122 @@ if (modes.includes('calm')) {
       );
       await context.close();
     }
+}
+
+if (modes.includes('calm')) {
+  // deck M01, M05, M06: the stage is the one place of a calm route with motion of its own (PL32).
+  report.stage = report.stage ?? {};
+  const running = (page) =>
+    page.evaluate(() =>
+      document
+        .getAnimations()
+        .filter((animation) => animation.playState === 'running')
+        .map((animation) => animation.animationName ?? animation.transitionProperty ?? ''),
+    );
+  for (const route of wanted.filter((r) => r.stage))
+    for (const lang of langs)
+      for (const theme of themes) {
+        const key = `${route.id} ${lang} ${theme}`;
+        const { page, context } = await open(browser, route, lang, theme, {
+          motion: 'no-preference',
+          settle: 6000,
+        });
+        const rest = await running(page);
+        const loose = rest.filter((name) => !['deck-bob', 'deck-floor'].includes(name));
+        await page.locator('.deck-hold').click();
+        await page.mouse.move(0, 0);
+        await page.waitForTimeout(600);
+        const held = await running(page);
+        await context.close();
+        const calm = await open(browser, route, lang, theme, { motion: 'reduce', settle: 2500 });
+        const reduced = await running(calm.page);
+        await calm.context.close();
+        report.stage[key] = { rest: [...new Set(rest)], held, reduced };
+        note(
+          `calm-stage ${key}`,
+          loose.length === 0 && rest.length > 0 && held.length === 0 && reduced.length === 0,
+          `rest ${rest.length} (${loose.length} other), held ${held.length}, reduced ${reduced.length}`,
+        );
+      }
+}
+
+if (modes.includes('surfaces')) {
+  report.surfaces = report.surfaces ?? {};
+  const pages = [
+    { id: 'home', path: '/' },
+    { id: 'widgets', path: '/widgets' },
+    { id: 'dialog-list', path: '/widgets', hash: '#list', scroller: '.deck-dialog' },
+    { id: 'dialog-entry', path: '/widgets', hash: '#poll-card', scroller: '.deck-dialog' },
+    { id: 'docs-components', path: '/docs/components' },
+    { id: 'docs-comparison', path: '/docs/comparison' },
+    { id: 'docs-limitations', path: '/docs/limitations' },
+    { id: 'docs-tooling', path: '/docs/tooling' },
+    { id: 'docs-widgets', path: '/docs/widgets' },
+  ].filter((item) => !only || item.id.includes(only));
+  for (const item of pages)
+    for (const lang of langs)
+      for (const theme of themes)
+        for (const [width, height] of [
+          [320, 640],
+          [375, 812],
+          [1280, 800],
+        ])
+          for (const motion of width === 375 ? ['reduce', 'no-preference'] : ['reduce']) {
+            const { page, context, errors } = await open(browser, item, lang, theme, {
+              viewport: { width, height },
+              motion,
+              settle: 1500,
+            });
+            if (item.hash) {
+              await page.evaluate((hash) => {
+                window.location.hash = hash;
+              }, item.hash);
+              await page.reload({ waitUntil: 'load' });
+              await page.waitForTimeout(3500);
+            }
+            const grain = await page.evaluate(() => {
+              const canvases = [...document.querySelectorAll('canvas.grain')];
+              const painted = canvases.filter((canvas) => {
+                if (!canvas.width || !canvas.height) return false;
+                const data = canvas
+                  .getContext('2d')
+                  .getImageData(0, 0, canvas.width, canvas.height).data;
+                const first = data.slice(0, 3).join();
+                for (let k = 4; k < data.length; k += 400)
+                  if (data.slice(k, k + 3).join() !== first) return true;
+                return false;
+              });
+              return { canvases: canvases.length, painted: painted.length };
+            });
+            const sideways = await page.evaluate((name) => {
+              const root = name ? document.querySelector(name) : document.documentElement;
+              return root.scrollWidth - root.clientWidth;
+            }, item.scroller ?? null);
+            const hidden = await page.addStyleTag({ content: '.dock{visibility:hidden}' });
+            const surfaceText = await measureContrast(
+              page,
+              item.scroller,
+              '.code, .fold, .table-wrap, .deck-dialog, .deck-tools, .deck-chip, .deck-map',
+            );
+            await hidden.evaluate((style) => style.remove());
+            // a modal dialog lies over the dock, so there is nothing of the dock to read under it.
+            const dockText = item.scroller
+              ? { texts: 0, low: [], gradient: [] }
+              : await measureContrast(page, null, '.dock');
+            const contrast = {
+              texts: surfaceText.texts + dockText.texts,
+              low: [...surfaceText.low, ...dockText.low],
+              gradient: [...surfaceText.gradient, ...dockText.gradient],
+            };
+            const key = `${item.id} ${lang} ${theme} ${width} ${motion === 'reduce' ? 'still' : 'moving'}`;
+            report.surfaces[key] = { grain, sideways, ...contrast, errors };
+            note(
+              `surfaces ${key}`,
+              contrast.low.length === 0 && sideways <= 0 && errors.length === 0,
+              `${contrast.texts} texts, ${contrast.low.length} low, sideways ${sideways}, grain ${grain.painted}/${grain.canvases} ${JSON.stringify(contrast.low).slice(0, 400)}`,
+            );
+            await context.close();
+          }
 }
 
 if (modes.includes('failing')) {
@@ -676,16 +828,17 @@ if (modes.includes('failing')) {
 if (modes.includes('fonts')) {
   // V06: with the font files of the widget looks refused, every look stays readable and nothing is thrown.
   report.fonts = report.fonts ?? {};
-  for (const route of wanted.filter((r) => r.id.startsWith('host-'))) {
+  for (const route of wanted.filter((r) => r.stage)) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
-    await context.route('**/embed/fonts/**', (request) => request.abort());
+    await answerOutside(context);
+    await context.route('https://embed.ecmact.dev/fonts/**', (request) => request.abort());
     await context.route('https://img.shields.io/**', (request) => request.abort());
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', (error) => errors.push(String(error)));
     let refused = 0;
     page.on('requestfailed', (request) => {
-      if (request.url().includes('/embed/fonts/')) refused += 1;
+      if (request.url().includes('/fonts/')) refused += 1;
     });
     await page.addInitScript(() => {
       window.addEventListener('unhandledrejection', (event) =>
