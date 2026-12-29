@@ -411,6 +411,19 @@ describe('stylesheet themes', () => {
     expect(body).toContain('background: var(--ink);');
   });
 
+  it.each(['.fold', '.table-wrap'])(
+    'gives %s its own ground and text of the dark set, so it reads without the gradient',
+    (selector) => {
+      // the dark set is scoped on it, and the inherited colour of the page is the dark text of the light theme.
+      const body = rules()
+        .filter((candidate) => candidate.selector === selector)
+        .map((candidate) => candidate.body)
+        .join(';');
+      expect(body).toContain('background: var(--panel);');
+      expect(body).toMatch(/(^|;|\s)color: var\(--text\);/);
+    },
+  );
+
   it('gives the code card, the cast panel, the dock and the stage the dark set under both themes (A07)', () => {
     const rule = rules().find((candidate) => candidate.selector === darkSelector)!;
     expect(rule.selector.split(', ')).toEqual([
