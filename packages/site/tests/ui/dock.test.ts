@@ -53,7 +53,7 @@ describe('Dock', () => {
       external.github,
     ]);
     dock.querySelectorAll('.dock-nav > *').forEach((item) => {
-      expect(item.firstElementChild).not.toBeNull();
+      expect(item.textContent || item.firstElementChild).toBeTruthy();
       expect(item.getAttribute('tabindex')).toBeNull();
     });
   });

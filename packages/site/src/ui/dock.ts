@@ -7,7 +7,7 @@ import { Logo, svg } from '@site/ui/logo';
 import { StarterLink } from '@site/ui/starterDialog';
 import { ThemeToggle } from '@site/ui/themeToggle';
 
-const { a, button, header, nav, span } = tags;
+const { a, button, header, nav } = tags;
 
 /** The mark of GitHub, in a 16 by 16 box. */
 const githubMark =
@@ -80,22 +80,14 @@ const pauseControl = () => {
 
 /**
  * The dock: the one piece of chrome of the site, a drop fixed at the bottom of every page with the mark, the links,
- * the repository, the language control and the theme control. The link of the section the visitor is in is drawn
- * large and the rest small, until the pointer or the keyboard is on the dock. Every item is always in the document.
+ * the repository, the language control and the theme control. Every item has one size and is
+ * always in the document; the style sheet lights the highlighted item and its neighbours.
  *
  * @param router - The router.
  * @returns The `header` element.
  */
 export const Dock = (router: Router) => {
   const m = text().nav;
-
-  /**
-   * Makes the text of a link an element of its own, which the style sheet scales while the link keeps its size.
-   *
-   * @param label - The text.
-   * @returns The element.
-   */
-  const word = (label: string) => span({ class: 'dock-word' }, label);
 
   /**
    * Makes a link to a section of the site. The router marks a link only while its path is exactly the current
@@ -119,7 +111,7 @@ export const Dock = (router: Router) => {
           return String(path === to || path.startsWith(`${to}/`));
         },
       },
-      word(label),
+      label,
     );
 
   const pause = pauseControl();
@@ -131,7 +123,7 @@ export const Dock = (router: Router) => {
       Logo(router),
       section('/docs', m.docs),
       section('/widgets', m.widgets),
-      StarterLink(router, word(m.starter)),
+      StarterLink(router, m.starter),
       githubLink(),
       pause.control,
       LanguageToggle(),

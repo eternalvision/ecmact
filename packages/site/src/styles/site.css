@@ -406,9 +406,8 @@ pre code {
   gap: 2px;
 }
 
-/* Every item keeps one box of at least 44px; only what it shows changes size, so nothing moves under the pointer. */
+/* Every item keeps one box of at least 44px and one size; the highlight is a shadow, so nothing moves under the pointer. */
 .dock-nav > * {
-  --grow: 0.82;
   display: inline-grid;
   place-items: center;
   box-sizing: border-box;
@@ -430,13 +429,8 @@ pre code {
   padding: 0 6px;
 }
 
-.dock-nav > * > * {
-  transform: scale(var(--grow));
-}
-
 .dock-nav > a[aria-current='page'],
 .dock-nav > a[data-current='true'] {
-  --grow: 1.22;
   position: relative;
   font-weight: 650;
 }
@@ -454,20 +448,32 @@ pre code {
   background: var(--cast-vein);
 }
 
-/* The pointer or the keyboard on the dock brings every item to its full size. */
-.dock .dock-nav:hover > *,
-.dock .dock-nav:has(:focus-visible) > * {
-  --grow: 1;
+/* The highlighted item casts a light and its two neighbours a weaker one: the item under the pointer or the keyboard, and the current one while the dock is left alone. */
+.dock .dock-nav:not(:hover, :has(:focus-visible)) > :is([aria-current='page'], [data-current='true']),
+.dock .dock-nav > :is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--cast-glow) 14%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--cast-ring) 30%, transparent),
+    0 0 18px color-mix(in srgb, var(--cast-glow) 55%, transparent);
 }
 
-.dock .dock-nav > :hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.dock
+  .dock-nav:not(:hover, :has(:focus-visible))
+  > :is([aria-current='page'], [data-current='true'])
+  + *,
+.dock
+  .dock-nav:not(:hover, :has(:focus-visible))
+  > :has(+ :is([aria-current='page'], [data-current='true'])),
+.dock .dock-nav > :is(:hover, :focus-visible) + *,
+.dock .dock-nav > :has(+ :is(:hover, :focus-visible)) {
+  box-shadow: 0 0 14px color-mix(in srgb, var(--cast-glow) 22%, transparent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .dock-nav > * > * {
-    transition: transform 0.18s ease;
+  .dock-nav > * {
+    transition:
+      box-shadow 0.18s ease,
+      background-color 0.18s ease;
   }
 }
 

@@ -377,7 +377,6 @@ describe('stylesheet themes', () => {
       '--mono',
       '--radius',
       '--dock',
-      '--grow',
       '--i',
       '--open',
       '--unlit',
@@ -915,23 +914,19 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     expect(body('html')).toContain('scroll-padding-bottom: var(--dock)');
   });
 
-  it('keeps every item of the dock at least 44 px by 44 px and changes only the size of what it shows (A03)', () => {
+  it('keeps every item of the dock at least 44 px by 44 px and never changes its size (A03)', () => {
     const item = body('.dock-nav > *');
     expect(item).toContain('min-width: 44px');
     expect(item).toContain('height: 44px');
-    expect(item).toContain('--grow: 0.82');
-    expect(body('.dock-nav > * > *')).toContain('transform: scale(var(--grow))');
-    expect(sheetText).toMatch(
-      /\.dock \.dock-nav:hover > \*,\s*\.dock \.dock-nav:has\(:focus-visible\) > \* \{\s*--grow: 1;/,
-    );
-    expect(sheetText).toMatch(
-      /@media \(prefers-reduced-motion: no-preference\) \{\s*\.dock-nav > \* > \* \{\s*transition: transform 0\.18s ease;/,
-    );
+    expect(sheetText).not.toMatch(/--grow|transform: scale\(var/);
   });
 
-  it('draws the current section of the dock large', () => {
+  it('lights the highlighted item of the dock with a shadow, and its neighbours with a weaker one', () => {
     expect(sheetText).toMatch(
-      /\.dock-nav > a\[aria-current='page'\],\s*\.dock-nav > a\[data-current='true'\] \{[^}]*--grow: 1\.22;/,
+      /\.dock \.dock-nav > :is\(:hover, :focus-visible\) \{[^}]*box-shadow:[^;]*0 0 18px/,
+    );
+    expect(sheetText).toMatch(
+      /\.dock \.dock-nav > :is\(:hover, :focus-visible\) \+ \*,\s*\.dock \.dock-nav > :has\(\+ :is\(:hover, :focus-visible\)\) \{\s*box-shadow: 0 0 14px/,
     );
   });
 
