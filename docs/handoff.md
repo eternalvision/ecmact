@@ -10,9 +10,8 @@ US6.2 (#267): built on `feature/267-gallery-flip`, not pushed. The owner's chang
 
 Left in US6.2:
 
-- AC-19 traces, grain cost, captures and recording (AC-20), Firefox and WebKit, `closing.mjs surfaces` for the dialog and the docs pages. Lid open, on power; commands at the end of the record.
-- The root gate, `sdd-reviewer`, PR, merge on green CI (D159), then the public addresses (AC-17).
-- The owner: scan `qr-share` on iOS and Android, tablet check, new fan copy (D266), the widget contrast rows of the record.
+- The owner: AC-19 is not met (tasks of 137 to 319 ms at the entrance; options in the record, recommended: accept as in D263); scan `qr-share` on iOS and Android; tablet check; new fan copy (D266); the inner box of the editorial tiles.
+- Then the root gate, `sdd-reviewer`, PR, merge on green CI (D159), the public addresses (AC-17).
 
 Found, not this story: a route redirect replaces the history entry (`src/router/router.ts:204`), so Back after the `/docs` link leaves the site; `/docs/tooling` scrolls sideways at 320px. Both are on `main`.
 
@@ -30,4 +29,4 @@ Keep:
 Open: Q15 postponed (D158); Q16 on a breach. Releases and tags need the owner. Elsewhere: #172, #173, #231, #233-#236.
 
 Prompt for the new session:
-We continue ECMact. Read docs/handoff.md and docs/sessions/19122026-WidgetSet/measure/us6.2-record.md. Finish the evidence of US6.2.
+We continue ECMact. Read docs/handoff.md and docs/sessions/19122026-WidgetSet/measure/us6.2-record.md. The owner's answer on AC-19 first, then the gate, review and PR of US6.2.
