@@ -30,7 +30,10 @@ const counter = createStore({ count: 0, step: 1 }, (set, get) => ({
 
 mount(
   '#app',
-  button({ onclick: () => counter.inc() }, () => \`count is \${counter.count}\`),
+  button(
+    { onclick: () => counter.inc() },
+    () => \`count is \${counter.count}\`,
+  ),
   button({ onclick: () => counter.reset() }, 'Reset'),
   button({ onclick: () => counter.double() }, 'Double'),
   p(() => (counter.count % 2 === 0 ? 'even' : 'odd')),
@@ -87,13 +90,21 @@ mount(
       `
 import { createStore, shallow } from 'ecmact';
 
-const cart = createStore({ items: [] as { title: string; price: number }[], coupon: '' }, (set) => ({
-  add: (title: string, price: number) =>
-    set((state) => ({ items: [...state.items, { title, price }] })),
-}));
+const cart = createStore(
+  { items: [] as { title: string; price: number }[], coupon: '' },
+  (set) => ({
+    add: (title: string, price: number) =>
+      set((state) => ({ items: [...state.items, { title, price }] })),
+  }),
+);
 
-const total = cart.select((state) => state.items.reduce((sum, item) => sum + item.price, 0));
-const titles = cart.select((state) => state.items.map((item) => item.title), shallow);
+const total = cart.select((state) =>
+  state.items.reduce((sum, item) => sum + item.price, 0),
+);
+const titles = cart.select(
+  (state) => state.items.map((item) => item.title),
+  shallow,
+);
 
 const stop = cart.watch(
   (state) => state.items.length,
@@ -127,7 +138,8 @@ import { createJSONStorage, createStore } from 'ecmact';
 export const cart = createStore(
   { items: [] as string[], open: false },
   (set) => ({
-    add: (item: string) => set((state) => ({ items: [...state.items, item] })),
+    add: (item: string) =>
+      set((state) => ({ items: [...state.items, item] })),
     toggle: () => set((state) => ({ open: !state.open })),
   }),
   {
@@ -139,7 +151,6 @@ export const cart = createStore(
     devtools: { name: 'cart' },
   },
 );
-
 `,
       'src/cart-persisted.ts',
     ),

@@ -61,7 +61,12 @@ const name = signal('world');
 mount(
   '#app',
   h1(
-    { style: { color: () => (name.value === 'world' ? 'gray' : 'teal') }, title: name },
+    {
+      style: {
+        color: () => (name.value === 'world' ? 'gray' : 'teal'),
+      },
+      title: name,
+    },
     () => `Hello, ${name.value}`,
   ),
   input({ bind: name }),
@@ -96,7 +101,10 @@ import { computed, effect, shallow, signal } from 'ecmact';
 
 const pointer = signal({ x: 0, y: 0, pressed: false });
 
-const position = computed(() => ({ x: pointer.value.x, y: pointer.value.y }), shallow);
+const position = computed(
+  () => ({ x: pointer.value.x, y: pointer.value.y }),
+  shallow,
+);
 
 effect(() => console.log('position', position.value));
 

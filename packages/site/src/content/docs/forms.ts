@@ -34,8 +34,16 @@ mount(
   input({ placeholder: 'Name', bind: name }),
   input({ type: 'number', bind: age }),
   label(input({ type: 'checkbox', bind: agree }), ' I agree'),
-  select({ bind: plan }, option({ value: 'free' }, 'Free'), option({ value: 'pro' }, 'Pro')),
-  p(() => \`\${name.value}, \${age.value}, \${plan.value}, \${agree.value ? 'agreed' : 'not agreed'}\`),
+  select(
+    { bind: plan },
+    option({ value: 'free' }, 'Free'),
+    option({ value: 'pro' }, 'Pro'),
+  ),
+  p(
+    () =>
+      \`\${name.value}, \${age.value}, \${plan.value}, \` +
+      (agree.value ? 'agreed' : 'not agreed'),
+  ),
 );
 `,
       'src/main.ts',
@@ -78,7 +86,10 @@ mount(
   '#app',
   input({
     value: query,
-    oninput: (event) => (query.value = (event.target as HTMLInputElement).value.toUpperCase()),
+    oninput: (event) =>
+      (query.value = (
+        event.target as HTMLInputElement
+      ).value.toUpperCase()),
   }),
   button({ onclick: () => (query.value = '') }, 'Clear'),
 );
@@ -108,7 +119,10 @@ const email = em.EmailField(
   input({ type: 'email', required: true }),
 );
 
-const agree = em.AgreeField({ field: true, name: 'agree' }, input({ type: 'checkbox', value: 'yes' }));
+const agree = em.AgreeField(
+  { field: true, name: 'agree' },
+  input({ type: 'checkbox', value: 'yes' }),
+);
 
 mount(
   '#app',
@@ -116,7 +130,9 @@ mount(
     {
       onsubmit: (event) => {
         event.preventDefault();
-        const data = new FormData(event.currentTarget as HTMLFormElement);
+        const data = new FormData(
+          event.currentTarget as HTMLFormElement,
+        );
         console.log(Object.fromEntries(data));
       },
     },

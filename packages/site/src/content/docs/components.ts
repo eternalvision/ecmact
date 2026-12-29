@@ -70,7 +70,9 @@ const details = p('Shown only while the panel is open.');
 mount(
   '#app',
   section(
-    button({ onclick: () => (open.value = !open.value) }, () => (open.value ? 'Hide' : 'Show')),
+    button({ onclick: () => (open.value = !open.value) }, () =>
+      open.value ? 'Hide' : 'Show',
+    ),
     () => (open.value ? details : null),
     p('Unread: ', unread),
   ),
@@ -194,7 +196,8 @@ import { mount, tags } from 'ecmact';
 const { div, input } = tags;
 
 const search = input({
-  oninput: (event) => console.log((event.target as HTMLInputElement).value),
+  oninput: (event) =>
+    console.log((event.target as HTMLInputElement).value),
   onkeydown: (event) => {
     if (event.key === 'Enter') console.log('submit');
   },
@@ -202,8 +205,14 @@ const search = input({
 
 const area = div(
   {
-    onwheel: { handler: (event) => console.log(event.deltaY), passive: true },
-    onclick: { handler: () => console.log('first click only'), once: true },
+    onwheel: {
+      handler: (event) => console.log(event.deltaY),
+      passive: true,
+    },
+    onclick: {
+      handler: () => console.log('first click only'),
+      once: true,
+    },
   },
   'Click or scroll here',
 );
@@ -232,7 +241,10 @@ mount(
   '#app',
   form(
     input({ ref: (element) => (field = element) }),
-    button({ type: 'button', onclick: () => field.focus() }, 'Focus the field'),
+    button(
+      { type: 'button', onclick: () => field.focus() },
+      'Focus the field',
+    ),
   ),
 );
 `,
@@ -269,7 +281,12 @@ const { h2, p } = tags;
 const card = em.UserCard(
   {
     css: \`
-      :host { display: block; padding: 16px; border: 1px solid #d0d7e2; border-radius: 12px; }
+      :host {
+        display: block;
+        padding: 16px;
+        border: 1px solid #d0d7e2;
+        border-radius: 12px;
+      }
       h2 { margin: 0; }
     \`,
   },
@@ -318,7 +335,10 @@ mount(
   button(
     {
       onclick: () => {
-        todos.value = [...todos.value, { id: todos.value.length + 1, title: 'Ship it' }];
+        todos.value = [
+          ...todos.value,
+          { id: todos.value.length + 1, title: 'Ship it' },
+        ];
       },
     },
     'Add',
@@ -392,7 +412,10 @@ const { button, dialog, h2, p } = tags;
 
 mount(
   '#app',
-  button({ command: 'show-modal', commandfor: 'settings' }, 'Open settings'),
+  button(
+    { command: 'show-modal', commandfor: 'settings' },
+    'Open settings',
+  ),
   dialog(
     { id: 'settings', closedby: 'closerequest' },
     h2('Settings'),
@@ -424,7 +447,8 @@ mount(
   button({ command: '--refresh', commandfor: 'panel' }, 'Refresh'),
   div({
     id: 'panel',
-    oncommand: (event) => console.log(event.command, event.source?.localName),
+    oncommand: (event) =>
+      console.log(event.command, event.source?.localName),
   }),
 );
 `,
@@ -444,7 +468,10 @@ import { mount, tags } from 'ecmact';
 const { button, dialog, form } = tags;
 
 const page = form(
-  button({ type: 'button', command: 'show-modal', commandfor: 'help' }, 'Help'),
+  button(
+    { type: 'button', command: 'show-modal', commandfor: 'help' },
+    'Help',
+  ),
   dialog({ id: 'help' }, 'Help text'),
 );
 

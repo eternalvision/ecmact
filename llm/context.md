@@ -7,7 +7,13 @@ A context hands a value to the elements below a provider: any element provides i
 An accent color for a subtree, where the paragraph reads the color and the button changes it:
 
 ```ts title="src/main.ts"
-import { createContext, mount, signal, tags, type Signal } from 'ecmact';
+import {
+  createContext,
+  mount,
+  signal,
+  tags,
+  type Signal,
+} from 'ecmact';
 
 const { button, div, p } = tags;
 
@@ -19,7 +25,10 @@ mount(
   '#app',
   div(
     { provide: Accent.provide(color) },
-    p({ style: { color: () => Accent.use()?.value } }, 'I have the accent color'),
+    p(
+      { style: { color: () => Accent.use()?.value } },
+      'I have the accent color',
+    ),
     button({ onclick: () => (color.value = '#d6336c') }, 'Change it'),
   ),
 );
@@ -57,7 +66,11 @@ const panel = em.Panel(
   p(() => `Locale: ${Locale.use()}`),
 );
 
-mount('#app', section({ provide: Locale.provide('cs') }, panel), p(() => Locale.use()));
+mount(
+  '#app',
+  section({ provide: Locale.provide('cs') }, panel),
+  p(() => Locale.use()),
+);
 ```
 
 The first paragraph reads `Locale: cs`, and the console shows `mounted with cs`. The last paragraph has no provider above it and shows the fallback, `en`.

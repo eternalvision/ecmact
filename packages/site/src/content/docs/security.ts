@@ -44,19 +44,24 @@ import { tags } from 'ecmact';
 const { a, div } = tags;
 
 // Raw HTML from outside: sanitize it before it reaches \`html\`.
-export const Article = (markup: string) => div({ html: DOMPurify.sanitize(markup) });
+export const Article = (markup: string) =>
+  div({ html: DOMPurify.sanitize(markup) });
 
-// A URL from outside: allow only the schemes you expect. \`undefined\` removes the attribute.
+// A URL from outside: allow only the schemes you expect.
+// \`undefined\` removes the attribute.
 const safeHref = (value: string) => {
   try {
     const url = new URL(value, location.href);
-    return ['http:', 'https:', 'mailto:'].includes(url.protocol) ? url.href : undefined;
+    return ['http:', 'https:', 'mailto:'].includes(url.protocol)
+      ? url.href
+      : undefined;
   } catch {
     return undefined;
   }
 };
 
-export const UserLink = (value: string, label: string) => a({ href: safeHref(value) }, label);
+export const UserLink = (value: string, label: string) =>
+  a({ href: safeHref(value) }, label);
 `,
     ),
     h2('Trusted Types'),
@@ -77,18 +82,25 @@ import { tags } from 'ecmact';
 
 const { div } = tags;
 
-// A policy of the page. Its createHTML is where untrusted markup is sanitized.
+// A policy of the page. Its createHTML is where
+// untrusted markup is sanitized.
 // The policy is undefined in a browser without Trusted Types.
 const policy = window.trustedTypes?.createPolicy('app-html', {
   createHTML: (markup) => DOMPurify.sanitize(markup),
 });
 
 export const Article = (markup: string) =>
-  div({ html: policy ? policy.createHTML(markup) : DOMPurify.sanitize(markup) });
+  div({
+    html: policy
+      ? policy.createHTML(markup)
+      : DOMPurify.sanitize(markup),
+  });
 
 // DOMPurify can also return the TrustedHTML itself.
 export const Note = (markup: string) =>
-  div({ html: DOMPurify.sanitize(markup, { RETURN_TRUSTED_TYPE: true }) });
+  div({
+    html: DOMPurify.sanitize(markup, { RETURN_TRUSTED_TYPE: true }),
+  });
 `,
     ),
     p(

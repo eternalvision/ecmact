@@ -33,7 +33,10 @@ defineWidget(
     return [
       input({ type: 'number', min: 1, bind: quantity }),
       button(
-        { disabled: () => props.soldOut, onclick: () => emit('add', { total: total() }) },
+        {
+          disabled: () => props.soldOut,
+          onclick: () => emit('add', { total: total() }),
+        },
         () => \`Add \${props.label} for \${total()}\`,
       ),
     ];
@@ -42,7 +45,11 @@ defineWidget(
     attributes: { price: 0, label: 'Product', soldOut: false },
     css: \`
       :host { display: inline-flex; gap: 8px; }
-      button { font: inherit; background: var(--widget-accent, #1665e0); color: white; }
+      button {
+        font: inherit;
+        background: var(--widget-accent, #1665e0);
+        color: white;
+      }
     \`,
   },
 );
@@ -59,7 +66,9 @@ defineWidget(
 <price-widget price="49" label="Pro plan"></price-widget>
 
 <script>
-  document.addEventListener('add', (event) => console.log(event.detail.total));
+  document.addEventListener('add', (event) =>
+    console.log(event.detail.total),
+  );
 </script>
 `,
       'the page that embeds it',

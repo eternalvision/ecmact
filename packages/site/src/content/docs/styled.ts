@@ -34,7 +34,10 @@ const Button = styled.button<{ $primary?: boolean }>\`
 
 mount(
   '#app',
-  Button({ $primary: true, onclick: () => console.log('saved') }, 'Save'),
+  Button(
+    { $primary: true, onclick: () => console.log('saved') },
+    'Save',
+  ),
   Button('Cancel'),
 );
 `,
@@ -92,8 +95,16 @@ mount(
   '#app',
   Field(),
   DangerButton('Delete'),
-  Button({ as: 'span', title: 'Not a button' }, 'A span with the same styles'),
-  Button({ css: 'margin-left: 8px; &:focus-visible { outline: 2px solid; }' }, 'More'),
+  Button(
+    { as: 'span', title: 'Not a button' },
+    'A span with the same styles',
+  ),
+  Button(
+    {
+      css: 'margin-left: 8px; &:focus-visible { outline: 2px solid; }',
+    },
+    'More',
+  ),
 );
 `,
       'src/main.ts',
@@ -170,7 +181,10 @@ mount(
   '#app',
   ThemeProvider(
     { theme },
-    Button({ onclick: () => (theme.value = { accent: '#d6336c' }) }, 'Change the theme'),
+    Button(
+      { onclick: () => (theme.value = { accent: '#d6336c' }) },
+      'Change the theme',
+    ),
   ),
 );
 `,

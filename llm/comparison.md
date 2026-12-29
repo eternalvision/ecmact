@@ -25,7 +25,10 @@ defineWidget(
   'hello-counter',
   ({ props }) => {
     const count = signal(0);
-    return tags.button({ onclick: () => count.value++ }, () => `${props.label}: ${count.value}`);
+    return tags.button(
+      { onclick: () => count.value++ },
+      () => `${props.label}: ${count.value}`,
+    );
   },
   { attributes: { label: 'Clicks' }, css: 'button { font: inherit; }' },
 );
@@ -51,7 +54,10 @@ customElements.define(
       van.add(
         this.attachShadow({ mode: 'open' }),
         style('button { font: inherit; }'),
-        button({ onclick: () => ++count.val }, () => `${this.label.val}: ${count.val}`),
+        button(
+          { onclick: () => ++count.val },
+          () => `${this.label.val}: ${count.val}`,
+        ),
       );
     }
   },
@@ -76,7 +82,9 @@ class HelloCounter extends LitElement {
   }
 
   render() {
-    return html`<button @click=${() => this.count++}>${this.label}: ${this.count}</button>`;
+    return html`<button @click=${() => this.count++}>
+      ${this.label}: ${this.count}
+    </button>`;
   }
 }
 

@@ -17,7 +17,13 @@ export const page: DocPage = {
     code(
       'ts',
       `
-import { createContext, mount, signal, tags, type Signal } from 'ecmact';
+import {
+  createContext,
+  mount,
+  signal,
+  tags,
+  type Signal,
+} from 'ecmact';
 
 const { button, div, p } = tags;
 
@@ -29,7 +35,10 @@ mount(
   '#app',
   div(
     { provide: Accent.provide(color) },
-    p({ style: { color: () => Accent.use()?.value } }, 'I have the accent color'),
+    p(
+      { style: { color: () => Accent.use()?.value } },
+      'I have the accent color',
+    ),
     button({ onclick: () => (color.value = '#d6336c') }, 'Change it'),
   ),
 );
@@ -68,7 +77,11 @@ const panel = em.Panel(
   p(() => \`Locale: \${Locale.use()}\`),
 );
 
-mount('#app', section({ provide: Locale.provide('cs') }, panel), p(() => Locale.use()));
+mount(
+  '#app',
+  section({ provide: Locale.provide('cs') }, panel),
+  p(() => Locale.use()),
+);
 `,
       'src/main.ts',
     ),

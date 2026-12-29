@@ -44,7 +44,12 @@ npm run dev
       `
       Logo(),
       h1('Hello from my app.'),
-      p({ class: 'hint' }, 'Edit ', code('src/app.ts'), ' and save to see your changes.'),
+      p(
+        { class: 'hint' },
+        'Edit ',
+        code('src/app.ts'),
+        ' and save to see your changes.',
+      ),
 `,
       'src/app.ts, excerpt',
     ),
@@ -119,7 +124,10 @@ const count = signal(0);
 mount(
   '#app',
   h1('Hello, ECMact'),
-  button({ onclick: () => count.value++ }, () => \`Clicked \${count.value} times\`),
+  button(
+    { onclick: () => count.value++ },
+    () => \`Clicked \${count.value} times\`,
+  ),
 );
 `,
       'src/main.ts',

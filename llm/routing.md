@@ -16,7 +16,10 @@ const { h1, nav, p } = tags;
 const router = createRouter({
   routes: [
     { path: '/', view: () => h1('Home') },
-    { path: '/users/:id', view: ({ params }) => h1(`User ${params.id}`) },
+    {
+      path: '/users/:id',
+      view: ({ params }) => h1(`User ${params.id}`),
+    },
     { path: '/files/*', view: ({ params }) => p(params['*']) },
   ],
   notFound: () => h1('Not found'),
@@ -24,7 +27,11 @@ const router = createRouter({
 
 mount(
   '#app',
-  nav(router.link({ to: '/' }, 'Home'), ' ', router.link({ to: '/users/1' }, 'User 1')),
+  nav(
+    router.link({ to: '/' }, 'Home'),
+    ' ',
+    router.link({ to: '/users/1' }, 'User 1'),
+  ),
   router.outlet(),
 );
 ```
@@ -55,7 +62,10 @@ const { h1 } = tags;
 const router = createRouter({
   routes: [
     { path: '/', view: () => h1('Home') },
-    { path: '/settings', view: async () => (await import('./settings')).settingsView() },
+    {
+      path: '/settings',
+      view: async () => (await import('./settings')).settingsView(),
+    },
   ],
 });
 ```
@@ -86,7 +96,10 @@ const { h1, p } = tags;
 const router = createRouter({
   routes: [
     { path: '/', view: () => h1('Home') },
-    { path: '/search', view: ({ query }) => h1(`Results for ${query.get('q') ?? ''}`) },
+    {
+      path: '/search',
+      view: ({ query }) => h1(`Results for ${query.get('q') ?? ''}`),
+    },
   ],
 });
 
@@ -146,10 +159,15 @@ const { h1 } = tags;
 const session = signal<{ admin: boolean } | null>(null);
 
 const router = createRouter({
-  beforeEach: (to) => (to.path.startsWith('/admin') && !session.value ? '/login' : true),
+  beforeEach: (to) =>
+    to.path.startsWith('/admin') && !session.value ? '/login' : true,
   routes: [
     { path: '/', view: () => h1('Home') },
-    { path: '/admin', view: () => h1('Admin'), beforeEnter: () => session.value?.admin || '/' },
+    {
+      path: '/admin',
+      view: () => h1('Admin'),
+      beforeEnter: () => session.value?.admin || '/',
+    },
     { path: '/login', view: () => h1('Sign in') },
   ],
 });
@@ -174,7 +192,13 @@ Nobody is signed in, so the visit to `/admin` is redirected and the page shows `
 The router, a store and the HTTP client come from `ecmact` and run on the same signals. This whole file shows them together: a cart button that reads the store, and a route that reads a resource from the client.
 
 ```ts title="src/main.ts"
-import { createHttp, createRouter, createStore, mount, tags } from 'ecmact';
+import {
+  createHttp,
+  createRouter,
+  createStore,
+  mount,
+  tags,
+} from 'ecmact';
 
 const api = createHttp({ baseURL: '/api', retry: 2 });
 const cart = createStore({ count: 0 }, (set) => ({
@@ -188,7 +212,9 @@ const router = createRouter({
       path: '/products',
       view: () => {
         const products = api.resource('/products');
-        return tags.p(() => (products.loading ? 'Loading...' : 'Loaded'));
+        return tags.p(() =>
+          products.loading ? 'Loading...' : 'Loaded',
+        );
       },
     },
   ],

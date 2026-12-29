@@ -34,7 +34,12 @@ Keep the dev server running, open `src/app.ts` and change the heading text:
 ```ts title="src/app.ts, excerpt"
       Logo(),
       h1('Hello from my app.'),
-      p({ class: 'hint' }, 'Edit ', code('src/app.ts'), ' and save to see your changes.'),
+      p(
+        { class: 'hint' },
+        'Edit ',
+        code('src/app.ts'),
+        ' and save to see your changes.',
+      ),
 ```
 
 Save the file, and the heading on the page reads **Hello from my app.** Next, open `src/components/counter.ts` and change the button label. The label is a function that reads a signal, so it changes with the count:
@@ -105,7 +110,10 @@ const count = signal(0);
 mount(
   '#app',
   h1('Hello, ECMact'),
-  button({ onclick: () => count.value++ }, () => `Clicked ${count.value} times`),
+  button(
+    { onclick: () => count.value++ },
+    () => `Clicked ${count.value} times`,
+  ),
 );
 ```
 
@@ -231,7 +239,10 @@ defineWidget(
   'hello-counter',
   ({ props }) => {
     const count = signal(0);
-    return tags.button({ onclick: () => count.value++ }, () => `${props.label}: ${count.value}`);
+    return tags.button(
+      { onclick: () => count.value++ },
+      () => `${props.label}: ${count.value}`,
+    );
   },
   { attributes: { label: 'Clicks' }, css: 'button { font: inherit; }' },
 );
@@ -257,7 +268,10 @@ customElements.define(
       van.add(
         this.attachShadow({ mode: 'open' }),
         style('button { font: inherit; }'),
-        button({ onclick: () => ++count.val }, () => `${this.label.val}: ${count.val}`),
+        button(
+          { onclick: () => ++count.val },
+          () => `${this.label.val}: ${count.val}`,
+        ),
       );
     }
   },
@@ -282,7 +296,9 @@ class HelloCounter extends LitElement {
   }
 
   render() {
-    return html`<button @click=${() => this.count++}>${this.label}: ${this.count}</button>`;
+    return html`<button @click=${() => this.count++}>
+      ${this.label}: ${this.count}
+    </button>`;
   }
 }
 
@@ -421,7 +437,9 @@ const details = p('Shown only while the panel is open.');
 mount(
   '#app',
   section(
-    button({ onclick: () => (open.value = !open.value) }, () => (open.value ? 'Hide' : 'Show')),
+    button({ onclick: () => (open.value = !open.value) }, () =>
+      open.value ? 'Hide' : 'Show',
+    ),
     () => (open.value ? details : null),
     p('Unread: ', unread),
   ),
@@ -524,7 +542,8 @@ import { mount, tags } from 'ecmact';
 const { div, input } = tags;
 
 const search = input({
-  oninput: (event) => console.log((event.target as HTMLInputElement).value),
+  oninput: (event) =>
+    console.log((event.target as HTMLInputElement).value),
   onkeydown: (event) => {
     if (event.key === 'Enter') console.log('submit');
   },
@@ -532,8 +551,14 @@ const search = input({
 
 const area = div(
   {
-    onwheel: { handler: (event) => console.log(event.deltaY), passive: true },
-    onclick: { handler: () => console.log('first click only'), once: true },
+    onwheel: {
+      handler: (event) => console.log(event.deltaY),
+      passive: true,
+    },
+    onclick: {
+      handler: () => console.log('first click only'),
+      once: true,
+    },
   },
   'Click or scroll here',
 );
@@ -559,7 +584,10 @@ mount(
   '#app',
   form(
     input({ ref: (element) => (field = element) }),
-    button({ type: 'button', onclick: () => field.focus() }, 'Focus the field'),
+    button(
+      { type: 'button', onclick: () => field.focus() },
+      'Focus the field',
+    ),
   ),
 );
 ```
@@ -596,7 +624,12 @@ const { h2, p } = tags;
 const card = em.UserCard(
   {
     css: `
-      :host { display: block; padding: 16px; border: 1px solid #d0d7e2; border-radius: 12px; }
+      :host {
+        display: block;
+        padding: 16px;
+        border: 1px solid #d0d7e2;
+        border-radius: 12px;
+      }
       h2 { margin: 0; }
     `,
   },
@@ -643,7 +676,10 @@ mount(
   button(
     {
       onclick: () => {
-        todos.value = [...todos.value, { id: todos.value.length + 1, title: 'Ship it' }];
+        todos.value = [
+          ...todos.value,
+          { id: todos.value.length + 1, title: 'Ship it' },
+        ];
       },
     },
     'Add',
@@ -708,7 +744,10 @@ const { button, dialog, h2, p } = tags;
 
 mount(
   '#app',
-  button({ command: 'show-modal', commandfor: 'settings' }, 'Open settings'),
+  button(
+    { command: 'show-modal', commandfor: 'settings' },
+    'Open settings',
+  ),
   dialog(
     { id: 'settings', closedby: 'closerequest' },
     h2('Settings'),
@@ -738,7 +777,8 @@ mount(
   button({ command: '--refresh', commandfor: 'panel' }, 'Refresh'),
   div({
     id: 'panel',
-    oncommand: (event) => console.log(event.command, event.source?.localName),
+    oncommand: (event) =>
+      console.log(event.command, event.source?.localName),
   }),
 );
 ```
@@ -756,7 +796,10 @@ import { mount, tags } from 'ecmact';
 const { button, dialog, form } = tags;
 
 const page = form(
-  button({ type: 'button', command: 'show-modal', commandfor: 'help' }, 'Help'),
+  button(
+    { type: 'button', command: 'show-modal', commandfor: 'help' },
+    'Help',
+  ),
   dialog({ id: 'help' }, 'Help text'),
 );
 
@@ -856,7 +899,12 @@ const name = signal('world');
 mount(
   '#app',
   h1(
-    { style: { color: () => (name.value === 'world' ? 'gray' : 'teal') }, title: name },
+    {
+      style: {
+        color: () => (name.value === 'world' ? 'gray' : 'teal'),
+      },
+      title: name,
+    },
     () => `Hello, ${name.value}`,
   ),
   input({ bind: name }),
@@ -891,7 +939,10 @@ import { computed, effect, shallow, signal } from 'ecmact';
 
 const pointer = signal({ x: 0, y: 0, pressed: false });
 
-const position = computed(() => ({ x: pointer.value.x, y: pointer.value.y }), shallow);
+const position = computed(
+  () => ({ x: pointer.value.x, y: pointer.value.y }),
+  shallow,
+);
 
 effect(() => console.log('position', position.value));
 
@@ -971,10 +1022,16 @@ mount(
     li({ class: 'todo' }, 'Plain text'),
     li({ class: ['todo', urgent && 'urgent'] }, 'A list'),
     li(
-      { class: ['todo', { done }], onclick: () => (done.value = !done.value) },
+      {
+        class: ['todo', { done }],
+        onclick: () => (done.value = !done.value),
+      },
       'An object of switches inside a list',
     ),
-    li({ class: () => (done.value ? 'todo done' : 'todo') }, 'A function'),
+    li(
+      { class: () => (done.value ? 'todo done' : 'todo') },
+      'A function',
+    ),
   ),
 );
 ```
@@ -1061,7 +1118,14 @@ import { em, mount, tags } from 'ecmact';
 
 const badge = em.Badge(
   {
-    css: 'span { padding: 4px 10px; border-radius: 999px; background: var(--accent, #1665e0); color: white; }',
+    css: `
+      span {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--accent, #1665e0);
+        color: white;
+      }
+    `,
   },
   tags.span('New'),
 );
@@ -1091,7 +1155,10 @@ const { button } = tags;
 configure({ styles: [tailwind] });
 
 const actions = em.Actions(
-  button({ class: 'rounded-lg bg-red-500 px-4 py-2 text-white md:px-8' }, 'Delete'),
+  button(
+    { class: 'rounded-lg bg-red-500 px-4 py-2 text-white md:px-8' },
+    'Delete',
+  ),
 );
 
 mount('#app', actions);
@@ -1121,7 +1188,10 @@ const { p } = tags;
 configure({ shadow: false });
 
 const plain = em.Notice(p('Styled by the page'));
-const isolated = em.Notice({ shadow: true, css: 'p { color: teal; }' }, p('Styled by itself'));
+const isolated = em.Notice(
+  { shadow: true, css: 'p { color: teal; }' },
+  p('Styled by itself'),
+);
 
 mount('#app', plain, isolated);
 ```
@@ -1188,7 +1258,10 @@ const Button = styled.button<{ $primary?: boolean }>`
 
 mount(
   '#app',
-  Button({ $primary: true, onclick: () => console.log('saved') }, 'Save'),
+  Button(
+    { $primary: true, onclick: () => console.log('saved') },
+    'Save',
+  ),
   Button('Cancel'),
 );
 ```
@@ -1242,8 +1315,16 @@ mount(
   '#app',
   Field(),
   DangerButton('Delete'),
-  Button({ as: 'span', title: 'Not a button' }, 'A span with the same styles'),
-  Button({ css: 'margin-left: 8px; &:focus-visible { outline: 2px solid; }' }, 'More'),
+  Button(
+    { as: 'span', title: 'Not a button' },
+    'A span with the same styles',
+  ),
+  Button(
+    {
+      css: 'margin-left: 8px; &:focus-visible { outline: 2px solid; }',
+    },
+    'More',
+  ),
 );
 ```
 
@@ -1306,7 +1387,10 @@ mount(
   '#app',
   ThemeProvider(
     { theme },
-    Button({ onclick: () => (theme.value = { accent: '#d6336c' }) }, 'Change the theme'),
+    Button(
+      { onclick: () => (theme.value = { accent: '#d6336c' }) },
+      'Change the theme',
+    ),
   ),
 );
 ```
@@ -1357,7 +1441,10 @@ const time = signal(new Date().toLocaleTimeString());
 const clock = em.Clock(
   {
     mounted: () => {
-      const timer = setInterval(() => (time.value = new Date().toLocaleTimeString()), 1000);
+      const timer = setInterval(
+        () => (time.value = new Date().toLocaleTimeString()),
+        1000,
+      );
       return () => clearInterval(timer);
     },
     unmounted: () => console.log('the clock left the page'),
@@ -1436,13 +1523,17 @@ import { configure, mount, tags } from 'ecmact';
 const { button, section } = tags;
 
 configure({
-  onError: (error, info) => console.error(info.phase, info.element.localName, error),
+  onError: (error, info) =>
+    console.error(info.phase, info.element.localName, error),
 });
 
 mount(
   '#app',
   section(
-    { error: (error, { phase, event }) => console.warn(`${phase} ${event ?? ''}`, error) },
+    {
+      error: (error, { phase, event }) =>
+        console.warn(`${phase} ${event ?? ''}`, error),
+    },
     button(
       {
         onclick: () => {
@@ -1502,7 +1593,13 @@ A context hands a value to the elements below a provider: any element provides i
 An accent color for a subtree, where the paragraph reads the color and the button changes it:
 
 ```ts title="src/main.ts"
-import { createContext, mount, signal, tags, type Signal } from 'ecmact';
+import {
+  createContext,
+  mount,
+  signal,
+  tags,
+  type Signal,
+} from 'ecmact';
 
 const { button, div, p } = tags;
 
@@ -1514,7 +1611,10 @@ mount(
   '#app',
   div(
     { provide: Accent.provide(color) },
-    p({ style: { color: () => Accent.use()?.value } }, 'I have the accent color'),
+    p(
+      { style: { color: () => Accent.use()?.value } },
+      'I have the accent color',
+    ),
     button({ onclick: () => (color.value = '#d6336c') }, 'Change it'),
   ),
 );
@@ -1552,7 +1652,11 @@ const panel = em.Panel(
   p(() => `Locale: ${Locale.use()}`),
 );
 
-mount('#app', section({ provide: Locale.provide('cs') }, panel), p(() => Locale.use()));
+mount(
+  '#app',
+  section({ provide: Locale.provide('cs') }, panel),
+  p(() => Locale.use()),
+);
 ```
 
 The first paragraph reads `Locale: cs`, and the console shows `mounted with cs`. The last paragraph has no provider above it and shows the fallback, `en`.
@@ -1599,8 +1703,16 @@ mount(
   input({ placeholder: 'Name', bind: name }),
   input({ type: 'number', bind: age }),
   label(input({ type: 'checkbox', bind: agree }), ' I agree'),
-  select({ bind: plan }, option({ value: 'free' }, 'Free'), option({ value: 'pro' }, 'Pro')),
-  p(() => `${name.value}, ${age.value}, ${plan.value}, ${agree.value ? 'agreed' : 'not agreed'}`),
+  select(
+    { bind: plan },
+    option({ value: 'free' }, 'Free'),
+    option({ value: 'pro' }, 'Pro'),
+  ),
+  p(
+    () =>
+      `${name.value}, ${age.value}, ${plan.value}, ` +
+      (agree.value ? 'agreed' : 'not agreed'),
+  ),
 );
 ```
 
@@ -1634,7 +1746,10 @@ mount(
   '#app',
   input({
     value: query,
-    oninput: (event) => (query.value = (event.target as HTMLInputElement).value.toUpperCase()),
+    oninput: (event) =>
+      (query.value = (
+        event.target as HTMLInputElement
+      ).value.toUpperCase()),
   }),
   button({ onclick: () => (query.value = '') }, 'Clear'),
 );
@@ -1663,7 +1778,10 @@ const email = em.EmailField(
   input({ type: 'email', required: true }),
 );
 
-const agree = em.AgreeField({ field: true, name: 'agree' }, input({ type: 'checkbox', value: 'yes' }));
+const agree = em.AgreeField(
+  { field: true, name: 'agree' },
+  input({ type: 'checkbox', value: 'yes' }),
+);
 
 mount(
   '#app',
@@ -1671,7 +1789,9 @@ mount(
     {
       onsubmit: (event) => {
         event.preventDefault();
-        const data = new FormData(event.currentTarget as HTMLFormElement);
+        const data = new FormData(
+          event.currentTarget as HTMLFormElement,
+        );
         console.log(Object.fromEntries(data));
       },
     },
@@ -1725,7 +1845,10 @@ const { h1, nav, p } = tags;
 const router = createRouter({
   routes: [
     { path: '/', view: () => h1('Home') },
-    { path: '/users/:id', view: ({ params }) => h1(`User ${params.id}`) },
+    {
+      path: '/users/:id',
+      view: ({ params }) => h1(`User ${params.id}`),
+    },
     { path: '/files/*', view: ({ params }) => p(params['*']) },
   ],
   notFound: () => h1('Not found'),
@@ -1733,7 +1856,11 @@ const router = createRouter({
 
 mount(
   '#app',
-  nav(router.link({ to: '/' }, 'Home'), ' ', router.link({ to: '/users/1' }, 'User 1')),
+  nav(
+    router.link({ to: '/' }, 'Home'),
+    ' ',
+    router.link({ to: '/users/1' }, 'User 1'),
+  ),
   router.outlet(),
 );
 ```
@@ -1764,7 +1891,10 @@ const { h1 } = tags;
 const router = createRouter({
   routes: [
     { path: '/', view: () => h1('Home') },
-    { path: '/settings', view: async () => (await import('./settings')).settingsView() },
+    {
+      path: '/settings',
+      view: async () => (await import('./settings')).settingsView(),
+    },
   ],
 });
 ```
@@ -1795,7 +1925,10 @@ const { h1, p } = tags;
 const router = createRouter({
   routes: [
     { path: '/', view: () => h1('Home') },
-    { path: '/search', view: ({ query }) => h1(`Results for ${query.get('q') ?? ''}`) },
+    {
+      path: '/search',
+      view: ({ query }) => h1(`Results for ${query.get('q') ?? ''}`),
+    },
   ],
 });
 
@@ -1855,10 +1988,15 @@ const { h1 } = tags;
 const session = signal<{ admin: boolean } | null>(null);
 
 const router = createRouter({
-  beforeEach: (to) => (to.path.startsWith('/admin') && !session.value ? '/login' : true),
+  beforeEach: (to) =>
+    to.path.startsWith('/admin') && !session.value ? '/login' : true,
   routes: [
     { path: '/', view: () => h1('Home') },
-    { path: '/admin', view: () => h1('Admin'), beforeEnter: () => session.value?.admin || '/' },
+    {
+      path: '/admin',
+      view: () => h1('Admin'),
+      beforeEnter: () => session.value?.admin || '/',
+    },
     { path: '/login', view: () => h1('Sign in') },
   ],
 });
@@ -1883,7 +2021,13 @@ Nobody is signed in, so the visit to `/admin` is redirected and the page shows `
 The router, a store and the HTTP client come from `ecmact` and run on the same signals. This whole file shows them together: a cart button that reads the store, and a route that reads a resource from the client.
 
 ```ts title="src/main.ts"
-import { createHttp, createRouter, createStore, mount, tags } from 'ecmact';
+import {
+  createHttp,
+  createRouter,
+  createStore,
+  mount,
+  tags,
+} from 'ecmact';
 
 const api = createHttp({ baseURL: '/api', retry: 2 });
 const cart = createStore({ count: 0 }, (set) => ({
@@ -1897,7 +2041,9 @@ const router = createRouter({
       path: '/products',
       view: () => {
         const products = api.resource('/products');
-        return tags.p(() => (products.loading ? 'Loading...' : 'Loaded'));
+        return tags.p(() =>
+          products.loading ? 'Loading...' : 'Loaded',
+        );
       },
     },
   ],
@@ -1940,7 +2086,10 @@ const counter = createStore({ count: 0, step: 1 }, (set, get) => ({
 
 mount(
   '#app',
-  button({ onclick: () => counter.inc() }, () => `count is ${counter.count}`),
+  button(
+    { onclick: () => counter.inc() },
+    () => `count is ${counter.count}`,
+  ),
   button({ onclick: () => counter.reset() }, 'Reset'),
   button({ onclick: () => counter.double() }, 'Double'),
   p(() => (counter.count % 2 === 0 ? 'even' : 'odd')),
@@ -1976,13 +2125,21 @@ A cart store with a total and a list of titles made by `select`, and a watcher o
 ```ts title="src/cart.ts"
 import { createStore, shallow } from 'ecmact';
 
-const cart = createStore({ items: [] as { title: string; price: number }[], coupon: '' }, (set) => ({
-  add: (title: string, price: number) =>
-    set((state) => ({ items: [...state.items, { title, price }] })),
-}));
+const cart = createStore(
+  { items: [] as { title: string; price: number }[], coupon: '' },
+  (set) => ({
+    add: (title: string, price: number) =>
+      set((state) => ({ items: [...state.items, { title, price }] })),
+  }),
+);
 
-const total = cart.select((state) => state.items.reduce((sum, item) => sum + item.price, 0));
-const titles = cart.select((state) => state.items.map((item) => item.title), shallow);
+const total = cart.select((state) =>
+  state.items.reduce((sum, item) => sum + item.price, 0),
+);
+const titles = cart.select(
+  (state) => state.items.map((item) => item.title),
+  shallow,
+);
 
 const stop = cart.watch(
   (state) => state.items.length,
@@ -2013,7 +2170,8 @@ import { createJSONStorage, createStore } from 'ecmact';
 export const cart = createStore(
   { items: [] as string[], open: false },
   (set) => ({
-    add: (item: string) => set((state) => ({ items: [...state.items, item] })),
+    add: (item: string) =>
+      set((state) => ({ items: [...state.items, item] })),
     toggle: () => set((state) => ({ open: !state.open })),
   }),
   {
@@ -2086,9 +2244,14 @@ interface User {
   name: string;
 }
 
-const api = createHttp({ baseURL: 'https://api.example.com', timeout: 5000 });
+const api = createHttp({
+  baseURL: 'https://api.example.com',
+  timeout: 5000,
+});
 
-const response = await api.get<User[]>('/users', { params: { page: 1 } });
+const response = await api.get<User[]>('/users', {
+  params: { page: 1 },
+});
 console.log(response.status, response.data);
 
 const users = await api.get<User[]>('/users').data;
@@ -2183,7 +2346,8 @@ export const loadUser = async (id: number) => {
   } catch (error) {
     if (isCancel(error)) return undefined;
     if (isHttpError(error)) {
-      if (error.response) console.log(error.status, error.response.data);
+      if (error.response)
+        console.log(error.status, error.response.data);
       else console.log(error.code);
     }
     throw error;
@@ -2219,13 +2383,17 @@ const session = {
 
 api.interceptors.request.use((config) => ({
   ...config,
-  headers: { ...config.headers, Authorization: `Bearer ${session.token}` },
+  headers: {
+    ...config.headers,
+    Authorization: `Bearer ${session.token}`,
+  },
 }));
 
 const id = api.interceptors.response.use(
   (response) => response,
   async (error) => {
-    if (isHttpError(error) && error.status === 401) await session.refresh();
+    if (isHttpError(error) && error.status === 401)
+      await session.refresh();
     throw error;
   },
 );
@@ -2251,9 +2419,17 @@ controller.abort();
 await pending.catch((error: unknown) => console.log(isCancel(error)));
 
 await api.get('/flaky', { retry: 3 });
-await api.post('/orders', { product: 'book' }, {
-  retry: { retries: 2, delay: 500, retryOn: (error) => error.status === 503 },
-});
+await api.post(
+  '/orders',
+  { product: 'book' },
+  {
+    retry: {
+      retries: 2,
+      delay: 500,
+      retryOn: (error) => error.status === 503,
+    },
+  },
+);
 ```
 
 The first call is cancelled and logs `true`. The second is tried up to four times. The third is repeated twice, and only after a `503`.
@@ -2306,12 +2482,26 @@ const { button, li, p, ul } = tags;
 const api = createHttp({ baseURL: '/api' });
 const page = signal(1);
 
-const users = api.resource<User[]>(() => `/users?page=${page.value}`, { initial: [] });
+const users = api.resource<User[]>(() => `/users?page=${page.value}`, {
+  initial: [],
+});
 
 mount(
   '#app',
-  p(() => (users.loading ? 'Loading...' : users.error ? 'Could not load' : `Page ${page.value}`)),
-  ul(each(() => users.data ?? [], (user) => li(user.name), { by: (user) => user.id })),
+  p(() =>
+    users.loading
+      ? 'Loading...'
+      : users.error
+        ? 'Could not load'
+        : `Page ${page.value}`,
+  ),
+  ul(
+    each(
+      () => users.data ?? [],
+      (user) => li(user.name),
+      { by: (user) => user.id },
+    ),
+  ),
   button({ onclick: () => page.value++ }, 'Next page'),
 );
 ```
@@ -2335,14 +2525,22 @@ const { button, div } = tags;
 const id = signal(1);
 
 const user = resource<{ name: string }>(async ({ signal: aborted }) => {
-  const response = await fetch(`/api/users/${id.value}`, { signal: aborted });
+  const response = await fetch(`/api/users/${id.value}`, {
+    signal: aborted,
+  });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return (await response.json()) as { name: string };
 });
 
 mount(
   '#app',
-  div(() => (user.loading ? 'Loading...' : user.error ? 'Failed' : user.data?.name)),
+  div(() =>
+    user.loading
+      ? 'Loading...'
+      : user.error
+        ? 'Failed'
+        : user.data?.name,
+  ),
   button({ onclick: () => id.value++ }, 'Next user'),
   button({ onclick: () => user.refetch() }, 'Reload'),
 );
@@ -2400,7 +2598,10 @@ defineWidget(
     return [
       input({ type: 'number', min: 1, bind: quantity }),
       button(
-        { disabled: () => props.soldOut, onclick: () => emit('add', { total: total() }) },
+        {
+          disabled: () => props.soldOut,
+          onclick: () => emit('add', { total: total() }),
+        },
         () => `Add ${props.label} for ${total()}`,
       ),
     ];
@@ -2409,7 +2610,11 @@ defineWidget(
     attributes: { price: 0, label: 'Product', soldOut: false },
     css: `
       :host { display: inline-flex; gap: 8px; }
-      button { font: inherit; background: var(--widget-accent, #1665e0); color: white; }
+      button {
+        font: inherit;
+        background: var(--widget-accent, #1665e0);
+        color: white;
+      }
     `,
   },
 );
@@ -2422,7 +2627,9 @@ A page that embeds the widget loads the script, writes the element with its attr
 <price-widget price="49" label="Pro plan"></price-widget>
 
 <script>
-  document.addEventListener('add', (event) => console.log(event.detail.total));
+  document.addEventListener('add', (event) =>
+    console.log(event.detail.total),
+  );
 </script>
 ```
 
@@ -2623,7 +2830,10 @@ const { button } = tags;
 
 export const Counter = () => {
   const count = signal(0);
-  return button({ onclick: () => count.value++ }, () => `count is ${count.value}`);
+  return button(
+    { onclick: () => count.value++ },
+    () => `count is ${count.value}`,
+  );
 };
 ```
 
@@ -2691,7 +2901,10 @@ import { tags } from 'ecmact';
 const { a, div, input } = tags;
 
 const link = a({ href: '/docs', target: '_blank' }, 'Docs');
-const field = input({ type: 'email', oninput: (event) => console.log(event.target) });
+const field = input({
+  type: 'email',
+  oninput: (event) => console.log(event.target),
+});
 
 console.log(link.href, field.value);
 
@@ -2755,18 +2968,30 @@ const link = ExternalLink({ href: 'https://example.com' }, 'Example');
 Stores, context and widgets in one file:
 
 ```ts
-import { createContext, createStore, defineWidget, tags, type Signal, type Store } from 'ecmact';
+import {
+  createContext,
+  createStore,
+  defineWidget,
+  tags,
+  type Signal,
+  type Store,
+} from 'ecmact';
 
 const cart = createStore({ items: [] as string[] }, (set) => ({
-  add: (item: string) => set((state) => ({ items: [...state.items, item] })),
+  add: (item: string) =>
+    set((state) => ({ items: [...state.items, item] })),
 }));
 
-const sameCart: Store<{ items: string[] }, { add: (item: string) => void }> = cart;
+const sameCart: Store<
+  { items: string[] },
+  { add: (item: string) => void }
+> = cart;
 
 const Accent = createContext<Signal<string>>('accent');
 const Locale = createContext('locale', 'en');
 
-const readAccent = (node: Node): string | undefined => Accent.use(node)?.value;
+const readAccent = (node: Node): string | undefined =>
+  Accent.use(node)?.value;
 const readLocale = (node: Node): string => Locale.use(node);
 
 defineWidget(
@@ -2818,9 +3043,12 @@ import { tags } from 'ecmact';
 
 const { div } = tags;
 
-// DOMPurify returns a TrustedHTML here, so html takes it without a cast.
+// DOMPurify returns a TrustedHTML here,
+// so html takes it without a cast.
 export const Note = (markup: string) =>
-  div({ html: DOMPurify.sanitize(markup, { RETURN_TRUSTED_TYPE: true }) });
+  div({
+    html: DOMPurify.sanitize(markup, { RETURN_TRUSTED_TYPE: true }),
+  });
 ```
 
 Without the global, `html` takes only strings. When the package is installed but its global is not loaded, a value typed with the class of `trusted-types/lib` is a compile error on `html`. DOMPurify returns that type for `RETURN_TRUSTED_TYPE: true`, and loading the global fixes it. A number, a plain object and an array are compile errors in every setup.
@@ -2874,19 +3102,24 @@ import { tags } from 'ecmact';
 const { a, div } = tags;
 
 // Raw HTML from outside: sanitize it before it reaches `html`.
-export const Article = (markup: string) => div({ html: DOMPurify.sanitize(markup) });
+export const Article = (markup: string) =>
+  div({ html: DOMPurify.sanitize(markup) });
 
-// A URL from outside: allow only the schemes you expect. `undefined` removes the attribute.
+// A URL from outside: allow only the schemes you expect.
+// `undefined` removes the attribute.
 const safeHref = (value: string) => {
   try {
     const url = new URL(value, location.href);
-    return ['http:', 'https:', 'mailto:'].includes(url.protocol) ? url.href : undefined;
+    return ['http:', 'https:', 'mailto:'].includes(url.protocol)
+      ? url.href
+      : undefined;
   } catch {
     return undefined;
   }
 };
 
-export const UserLink = (value: string, label: string) => a({ href: safeHref(value) }, label);
+export const UserLink = (value: string, label: string) =>
+  a({ href: safeHref(value) }, label);
 ```
 
 <a id="trusted-types"></a>
@@ -2904,18 +3137,25 @@ import { tags } from 'ecmact';
 
 const { div } = tags;
 
-// A policy of the page. Its createHTML is where untrusted markup is sanitized.
+// A policy of the page. Its createHTML is where
+// untrusted markup is sanitized.
 // The policy is undefined in a browser without Trusted Types.
 const policy = window.trustedTypes?.createPolicy('app-html', {
   createHTML: (markup) => DOMPurify.sanitize(markup),
 });
 
 export const Article = (markup: string) =>
-  div({ html: policy ? policy.createHTML(markup) : DOMPurify.sanitize(markup) });
+  div({
+    html: policy
+      ? policy.createHTML(markup)
+      : DOMPurify.sanitize(markup),
+  });
 
 // DOMPurify can also return the TrustedHTML itself.
 export const Note = (markup: string) =>
-  div({ html: DOMPurify.sanitize(markup, { RETURN_TRUSTED_TYPE: true }) });
+  div({
+    html: DOMPurify.sanitize(markup, { RETURN_TRUSTED_TYPE: true }),
+  });
 ```
 
 In TypeScript the example needs the global of `@types/trusted-types`. The setup is in [TypeScript](https://ecmact.dev/llm/typescript.md#trusted-types-and-html). The string fallback is reached only where the browser has no Trusted Types: on a page that enforces them, a string throws.

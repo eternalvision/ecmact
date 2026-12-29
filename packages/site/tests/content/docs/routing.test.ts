@@ -21,7 +21,7 @@ describe('docs: routing', () => {
     expect(sample?.type === 'code' ? sample.title : '').toBe('src/main.ts');
     const source = sample?.type === 'code' ? sample.code : '';
     const imported = /import \{([^}]*)\} from 'ecmact'/.exec(source)?.[1] ?? '';
-    const names = imported.split(',').map((name) => name.trim());
+    const names = imported.split(',').flatMap((name) => name.trim() || []);
     expect(names).toEqual(expect.arrayContaining(['createRouter', 'createStore', 'createHttp']));
     expect(apiNames()).toEqual(expect.arrayContaining(names));
   });

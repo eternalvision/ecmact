@@ -37,12 +37,26 @@ const { button, li, p, ul } = tags;
 const api = createHttp({ baseURL: '/api' });
 const page = signal(1);
 
-const users = api.resource<User[]>(() => \`/users?page=\${page.value}\`, { initial: [] });
+const users = api.resource<User[]>(() => \`/users?page=\${page.value}\`, {
+  initial: [],
+});
 
 mount(
   '#app',
-  p(() => (users.loading ? 'Loading...' : users.error ? 'Could not load' : \`Page \${page.value}\`)),
-  ul(each(() => users.data ?? [], (user) => li(user.name), { by: (user) => user.id })),
+  p(() =>
+    users.loading
+      ? 'Loading...'
+      : users.error
+        ? 'Could not load'
+        : \`Page \${page.value}\`,
+  ),
+  ul(
+    each(
+      () => users.data ?? [],
+      (user) => li(user.name),
+      { by: (user) => user.id },
+    ),
+  ),
   button({ onclick: () => page.value++ }, 'Next page'),
 );
 `,
@@ -71,14 +85,22 @@ const { button, div } = tags;
 const id = signal(1);
 
 const user = resource<{ name: string }>(async ({ signal: aborted }) => {
-  const response = await fetch(\`/api/users/\${id.value}\`, { signal: aborted });
+  const response = await fetch(\`/api/users/\${id.value}\`, {
+    signal: aborted,
+  });
   if (!response.ok) throw new Error(\`HTTP \${response.status}\`);
   return (await response.json()) as { name: string };
 });
 
 mount(
   '#app',
-  div(() => (user.loading ? 'Loading...' : user.error ? 'Failed' : user.data?.name)),
+  div(() =>
+    user.loading
+      ? 'Loading...'
+      : user.error
+        ? 'Failed'
+        : user.data?.name,
+  ),
   button({ onclick: () => id.value++ }, 'Next user'),
   button({ onclick: () => user.refetch() }, 'Reload'),
 );

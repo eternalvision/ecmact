@@ -16,9 +16,14 @@ interface User {
   name: string;
 }
 
-const api = createHttp({ baseURL: 'https://api.example.com', timeout: 5000 });
+const api = createHttp({
+  baseURL: 'https://api.example.com',
+  timeout: 5000,
+});
 
-const response = await api.get<User[]>('/users', { params: { page: 1 } });
+const response = await api.get<User[]>('/users', {
+  params: { page: 1 },
+});
 console.log(response.status, response.data);
 
 const users = await api.get<User[]>('/users').data;
@@ -113,7 +118,8 @@ export const loadUser = async (id: number) => {
   } catch (error) {
     if (isCancel(error)) return undefined;
     if (isHttpError(error)) {
-      if (error.response) console.log(error.status, error.response.data);
+      if (error.response)
+        console.log(error.status, error.response.data);
       else console.log(error.code);
     }
     throw error;
@@ -149,13 +155,17 @@ const session = {
 
 api.interceptors.request.use((config) => ({
   ...config,
-  headers: { ...config.headers, Authorization: `Bearer ${session.token}` },
+  headers: {
+    ...config.headers,
+    Authorization: `Bearer ${session.token}`,
+  },
 }));
 
 const id = api.interceptors.response.use(
   (response) => response,
   async (error) => {
-    if (isHttpError(error) && error.status === 401) await session.refresh();
+    if (isHttpError(error) && error.status === 401)
+      await session.refresh();
     throw error;
   },
 );
@@ -181,9 +191,17 @@ controller.abort();
 await pending.catch((error: unknown) => console.log(isCancel(error)));
 
 await api.get('/flaky', { retry: 3 });
-await api.post('/orders', { product: 'book' }, {
-  retry: { retries: 2, delay: 500, retryOn: (error) => error.status === 503 },
-});
+await api.post(
+  '/orders',
+  { product: 'book' },
+  {
+    retry: {
+      retries: 2,
+      delay: 500,
+      retryOn: (error) => error.status === 503,
+    },
+  },
+);
 ```
 
 The first call is cancelled and logs `true`. The second is tried up to four times. The third is repeated twice, and only after a `503`.

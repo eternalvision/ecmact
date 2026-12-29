@@ -75,10 +75,16 @@ mount(
     li({ class: 'todo' }, 'Plain text'),
     li({ class: ['todo', urgent && 'urgent'] }, 'A list'),
     li(
-      { class: ['todo', { done }], onclick: () => (done.value = !done.value) },
+      {
+        class: ['todo', { done }],
+        onclick: () => (done.value = !done.value),
+      },
       'An object of switches inside a list',
     ),
-    li({ class: () => (done.value ? 'todo done' : 'todo') }, 'A function'),
+    li(
+      { class: () => (done.value ? 'todo done' : 'todo') },
+      'A function',
+    ),
   ),
 );
 `,
@@ -172,7 +178,14 @@ import { em, mount, tags } from 'ecmact';
 
 const badge = em.Badge(
   {
-    css: 'span { padding: 4px 10px; border-radius: 999px; background: var(--accent, #1665e0); color: white; }',
+    css: \`
+      span {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--accent, #1665e0);
+        color: white;
+      }
+    \`,
   },
   tags.span('New'),
 );
@@ -207,7 +220,10 @@ const { button } = tags;
 configure({ styles: [tailwind] });
 
 const actions = em.Actions(
-  button({ class: 'rounded-lg bg-red-500 px-4 py-2 text-white md:px-8' }, 'Delete'),
+  button(
+    { class: 'rounded-lg bg-red-500 px-4 py-2 text-white md:px-8' },
+    'Delete',
+  ),
 );
 
 mount('#app', actions);
@@ -239,7 +255,10 @@ const { p } = tags;
 configure({ shadow: false });
 
 const plain = em.Notice(p('Styled by the page'));
-const isolated = em.Notice({ shadow: true, css: 'p { color: teal; }' }, p('Styled by itself'));
+const isolated = em.Notice(
+  { shadow: true, css: 'p { color: teal; }' },
+  p('Styled by itself'),
+);
 
 mount('#app', plain, isolated);
 `,

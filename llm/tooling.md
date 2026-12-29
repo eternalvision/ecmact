@@ -103,7 +103,10 @@ const { button } = tags;
 
 export const Counter = () => {
   const count = signal(0);
-  return button({ onclick: () => count.value++ }, () => `count is ${count.value}`);
+  return button(
+    { onclick: () => count.value++ },
+    () => `count is ${count.value}`,
+  );
 };
 ```
 
