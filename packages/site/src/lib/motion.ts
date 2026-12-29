@@ -1,4 +1,5 @@
 import type { Signal } from 'ecmact';
+import { whileConnected } from '@site/lib/whileConnected';
 
 /** The key under which the pause controls of the site keep their choice. */
 export const motionKey = 'ecmact-site-motion';
@@ -50,7 +51,7 @@ export const fanOpen = (value: number) => Math.min(1, Math.max(0, 1.4 * value - 
 export const tiltOf = (scrolled: number, height: number) =>
   Math.min(1, Math.max(0, 1 - scrolled / (0.4 * height)));
 
-/** The event of the window that says the pause choice was changed in this tab; another tab is told by `storage`. */
+/** The event of the window that says the pause choice was changed, in this tab or in another one. */
 export const motionEvent = 'ecmact-site-motion-change';
 
 /**
@@ -83,24 +84,40 @@ export const writePaused = (paused: boolean) => {
 };
 
 /**
- * Keeps a pause control in step with the others: a choice made on one of them reaches the signal of this one. It stops
- * listening once the element has left the page.
+ * Tells the controls of this tab that another tab changed the pause choice. The site listens once, here, so the dock,
+ * the stage and the gradient agree.
  *
- * @param element - The element the control stands in.
- * @param paused - What the control shows.
+ * @param event - The change of the storage.
  */
-export const followPause = (element: Element, paused: Signal<boolean>) => {
-  /**
-   * Takes the choice over.
-   *
-   * @param event - The event, whose detail is the choice.
-   */
-  const onPause = (event: Event) => {
-    if (!element.isConnected) window.removeEventListener(motionEvent, onPause);
-    else paused.value = (event as CustomEvent<boolean>).detail;
-  };
-  window.addEventListener(motionEvent, onPause);
+const onStorage = (event: StorageEvent) => {
+  if (event.key !== motionKey && event.key !== null) return;
+  window.dispatchEvent(new CustomEvent(motionEvent, { detail: readPaused() }));
 };
+
+window.addEventListener('storage', onStorage);
+
+/**
+ * Keeps a pause control in step with the others: a choice made on one of them reaches the signal of this one. It
+ * listens only while the element that it returns is in the page.
+ *
+ * @param paused - What the control shows.
+ * @returns The element to put beside the control.
+ */
+export const followPause = (paused: Signal<boolean>) =>
+  whileConnected(() => {
+    /**
+     * Takes the choice over.
+     *
+     * @param event - The event, whose detail is the choice.
+     */
+    const onPause = (event: Event) => {
+      paused.value = (event as CustomEvent<boolean>).detail;
+    };
+    window.addEventListener(motionEvent, onPause);
+    return () => {
+      window.removeEventListener(motionEvent, onPause);
+    };
+  });
 
 /**
  * Finds a part of the page that the motion needs.

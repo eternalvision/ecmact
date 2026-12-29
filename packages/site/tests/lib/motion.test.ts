@@ -3,12 +3,15 @@ import {
   fanOpen,
   isLit,
   motionKey,
+  followPause,
+  motionEvent,
   progress,
   readPaused,
   tiltOf,
   startMotion,
   writePaused,
 } from '@site/lib/motion';
+import { signal } from 'ecmact';
 
 /** The number of words that are lit at a progress. */
 const litAt = (total: number, value: number) =>
@@ -78,6 +81,33 @@ describe('the pause choice (M09)', () => {
     writePaused(false);
     expect(localStorage.getItem('ecmact-site-motion')).toBeNull();
     expect(readPaused()).toBe(false);
+  });
+
+  it('tells the controls of this tab when another tab changed the choice, and only then', () => {
+    const heard = vi.fn();
+    const listener = (event: Event) => heard((event as CustomEvent<boolean>).detail);
+    window.addEventListener(motionEvent, listener);
+    window.dispatchEvent(new StorageEvent('storage', { key: 'other' }));
+    expect(heard).not.toHaveBeenCalled();
+    localStorage.setItem(motionKey, 'paused');
+    window.dispatchEvent(new StorageEvent('storage', { key: motionKey }));
+    localStorage.clear();
+    window.dispatchEvent(new StorageEvent('storage', { key: null }));
+    expect(heard.mock.calls).toEqual([[true], [false]]);
+    window.removeEventListener(motionEvent, listener);
+  });
+
+  it('keeps a control in step while its element is in the page, and stops as soon as it leaves', () => {
+    const paused = signal(false);
+    const removed = vi.spyOn(window, 'removeEventListener');
+    const element = followPause(paused);
+    document.body.append(element);
+    writePaused(true);
+    expect(paused.value).toBe(true);
+    element.remove();
+    expect(removed).toHaveBeenCalledWith(motionEvent, expect.any(Function));
+    writePaused(false);
+    expect(paused.value).toBe(true);
   });
 
   it('reads and writes nothing, and throws nothing, when the storage throws', () => {

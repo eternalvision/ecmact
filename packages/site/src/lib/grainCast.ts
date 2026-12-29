@@ -1,6 +1,6 @@
 import { openContext } from '@site/lib/gl';
 import { grainFragment, grainTokens, grainVertex } from '@site/lib/grainShader';
-import { motionEvent, motionKey, readPaused } from '@site/lib/motion';
+import { motionEvent, readPaused } from '@site/lib/motion';
 
 /** The red, green and blue of a colour, each from 0 to 1. */
 type Rgb = [number, number, number];
@@ -330,17 +330,6 @@ export const startGrain = () => {
     refresh();
   };
 
-  /**
-   * Follows the pause choice that another tab of the site changed.
-   *
-   * @param event - The event.
-   */
-  const onStorage = (event: StorageEvent) => {
-    if (event.key !== motionKey && event.key !== null) return;
-    paused = readPaused();
-    refresh();
-  };
-
   const seen = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       const surface = surfaces.get(entry.target);
@@ -458,7 +447,6 @@ export const startGrain = () => {
   source.addEventListener('webglcontextrestored', onRestored);
   document.addEventListener('visibilitychange', refresh);
   window.addEventListener('pointermove', onPointer, { passive: true });
-  window.addEventListener('storage', onStorage);
   window.addEventListener(motionEvent, onPause);
   reduced.addEventListener('change', refresh);
   changed.observe(document.body, { childList: true, subtree: true });
@@ -476,7 +464,6 @@ export const startGrain = () => {
     source.removeEventListener('webglcontextrestored', onRestored);
     document.removeEventListener('visibilitychange', refresh);
     window.removeEventListener('pointermove', onPointer);
-    window.removeEventListener('storage', onStorage);
     window.removeEventListener(motionEvent, onPause);
     reduced.removeEventListener('change', refresh);
     gl.getExtension('WEBGL_lose_context')?.loseContext();

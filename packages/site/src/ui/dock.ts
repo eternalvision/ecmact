@@ -38,7 +38,7 @@ const githubLink = () => {
  * The pause control of the dock, which stops everything that moves by itself and keeps the choice (WCAG 2.2.2). The
  * pause controls of the home page and of the docs share the choice.
  *
- * @returns The button.
+ * @returns The button, and the hidden element that keeps it in step with the other pause controls.
  */
 const pauseControl = () => {
   const paused = signal(readPaused());
@@ -75,8 +75,7 @@ const pauseControl = () => {
     },
     mark,
   );
-  followPause(control, paused);
-  return control;
+  return { control, follow: followPause(paused) };
 };
 
 /**
@@ -123,6 +122,8 @@ export const Dock = (router: Router) => {
       word(label),
     );
 
+  const pause = pauseControl();
+
   return header(
     { class: 'dock' },
     nav(
@@ -132,9 +133,10 @@ export const Dock = (router: Router) => {
       section('/widgets', m.widgets),
       StarterLink(router, word(m.starter)),
       githubLink(),
-      pauseControl(),
+      pause.control,
       LanguageToggle(),
       ThemeToggle(),
     ),
+    pause.follow,
   );
 };
