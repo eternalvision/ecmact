@@ -208,6 +208,18 @@ describe.runIf(development)('what a router tells a tool', () => {
     expect(navigations()[0]!.slice(0, 2)).toEqual(['replace', '/z']);
   });
 
+  it('keeps the navigation a reader of the report makes during a traversal', async () => {
+    const router = create({ routes: [{ path: '*', view }] });
+    await router.navigate('/a');
+    await router.navigate('/b');
+    tool.on.navigation = (_router: never, record: never) => {
+      if ((record as { kind: string }).kind === 'pop') void router.navigate('/c');
+    };
+    window.history.back();
+    await vi.waitFor(() => expect(window.location.pathname).toBe('/c'));
+    expect(router.location.value.path).toBe('/c');
+  });
+
   // AC-73
   it('names `location` as what a link reads', () => {
     const router = create({ routes: [] });

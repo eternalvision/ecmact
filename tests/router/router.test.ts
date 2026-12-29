@@ -3221,7 +3221,11 @@ describe('history modes', () => {
   const typeHash = async (hash: string) => {
     const done = popped();
     window.location.hash = hash;
-    if (inject('engine') === undefined) window.dispatchEvent(new PopStateEvent('popstate'));
+    if (inject('engine') === undefined) {
+      // a browser gives the new entry no state, and happy-dom keeps the old one
+      window.history.replaceState(null, '');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    }
     await done;
     await flush();
   };
@@ -3408,7 +3412,11 @@ describe('history modes', () => {
         answers[index](decision);
         await flush();
       };
-      return { ...shown, guard, answer };
+      /** Makes the guards that run from now on wait again. */
+      const wait = () => {
+        holding = true;
+      };
+      return { ...shown, guard, answer, wait };
     };
 
     /** The path of the router, the text of the outlet and the fragment of the address. */
@@ -3455,6 +3463,28 @@ describe('history modes', () => {
       expect(state(held)).toEqual(['/a', 'a', '#section']);
       expect(scrollTo).not.toHaveBeenCalled();
       expect((history.state as { ecmact?: string }).ecmact).toEqual(expect.any(String));
+    });
+
+    it('restores the position of an entry that holds no route', async () => {
+      vi.mocked(pageSessionStorage).mockReturnValue(undefined);
+      const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+      const held = await hold({ history: 'hash', scrollRestoration: true });
+      await back(held.router);
+      await typeHash('#section');
+      await held.answer(true);
+      vi.spyOn(window, 'scrollY', 'get').mockReturnValue(700);
+      await held.router.navigate('/c');
+      held.wait();
+      let done = popped();
+      window.history.go(-2);
+      await done;
+      done = popped();
+      window.history.forward();
+      await done;
+      scrollTo.mockClear();
+      await held.answer(true, 1);
+      expect(state(held)).toEqual(['/a', 'a', '#section']);
+      expect(scrollTo).toHaveBeenLastCalledWith(0, 700);
     });
 
     it('finishes a pending navigate, which writes its own address', async () => {
