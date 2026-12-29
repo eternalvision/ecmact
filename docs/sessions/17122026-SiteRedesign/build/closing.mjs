@@ -84,17 +84,19 @@ const slugs = [
   'limitations',
 ];
 const hosts = ['cafe', 'kids', 'newsroom', 'portfolio', 'terminal', 'travel', 'zine'];
+// `stops` is the number of Tab stops a route has at least, so that a walk that ends early fails.
 const routes = [
-  { id: 'home', path: '/', calm: false },
-  { id: 'widgets', path: '/widgets', calm: true, stage: true },
-  ...slugs.map((slug) => ({ id: `docs-${slug}`, path: `/docs/${slug}`, calm: true })),
-  { id: 'starter-preview', path: '/starter-preview', calm: true },
-  { id: 'not-found', path: '/no-such-page', calm: true },
+  { id: 'home', path: '/', calm: false, stops: 25 },
+  { id: 'widgets', path: '/widgets', calm: true, stage: true, stops: 50 },
+  ...slugs.map((slug) => ({ id: `docs-${slug}`, path: `/docs/${slug}`, calm: true, stops: 45 })),
+  { id: 'starter-preview', path: '/starter-preview', calm: true, stops: 8 },
+  { id: 'not-found', path: '/no-such-page', calm: true, stops: 8 },
   ...hosts.map((host) => ({
     id: `host-${host}`,
     path: `/hosts/${host}.html`,
     calm: false,
     plain: true,
+    stops: 1,
   })),
 ];
 const only = process.argv[3] ?? null;
@@ -527,7 +529,7 @@ if (modes.includes('focus')) {
         report.focus[key] = result;
         note(
           `focus ${key}`,
-          result.weak.length === 0 && result.stops > 0,
+          result.weak.length === 0 && result.stops >= route.stops,
           `${result.stops} stops, ${result.weak.length} weak ${JSON.stringify(result.weak).slice(0, 300)}`,
         );
         await context.close();
