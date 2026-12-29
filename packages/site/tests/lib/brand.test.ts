@@ -145,6 +145,11 @@ describe('the colors of the README images (R03)', () => {
     const inside = new Set<string>();
     blocks.forEach(([, query, body]) => {
       if (!body?.includes('.logo-node')) return;
+      // forced colours recolour the nodes and animate nothing.
+      if (query?.startsWith('(forced-colors')) {
+        expect(body).not.toMatch(/animation/);
+        return;
+      }
       expect(query).toMatch(/^\(prefers-reduced-motion: no-preference\)( and \(hover: hover\))? $/);
       [...body.matchAll(/([^{}]+)\{([^{}]*)\}/g)].forEach(([, selector, rule]) => {
         const hover = (query ?? '').includes('hover: hover');
