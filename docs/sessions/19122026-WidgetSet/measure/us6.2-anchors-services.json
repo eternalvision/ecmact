@@ -28,16 +28,12 @@
     "chromium": {
       "stage": {
         "atStart": [],
-        "later": [
-          "api.frankfurter.dev"
-        ],
+        "later": ["api.frankfurter.dev"],
         "errors": []
       },
       "column": {
         "atStart": [],
-        "later": [
-          "api.frankfurter.dev"
-        ],
+        "later": ["api.frankfurter.dev"],
         "errors": []
       },
       "fetchFails": {
@@ -48,16 +44,12 @@
     "firefox": {
       "stage": {
         "atStart": [],
-        "later": [
-          "api.frankfurter.dev"
-        ],
+        "later": ["api.frankfurter.dev"],
         "errors": []
       },
       "column": {
         "atStart": [],
-        "later": [
-          "api.frankfurter.dev"
-        ],
+        "later": ["api.frankfurter.dev"],
         "errors": []
       },
       "fetchFails": {
@@ -68,16 +60,12 @@
     "webkit": {
       "stage": {
         "atStart": [],
-        "later": [
-          "api.frankfurter.dev"
-        ],
+        "later": ["api.frankfurter.dev"],
         "errors": []
       },
       "column": {
         "atStart": [],
-        "later": [
-          "api.frankfurter.dev"
-        ],
+        "later": ["api.frankfurter.dev"],
         "errors": []
       },
       "fetchFails": {

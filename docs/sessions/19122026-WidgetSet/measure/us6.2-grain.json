@@ -63,9 +63,7 @@
       "frames": 118,
       "mean": 42.1,
       "missed": 1,
-      "over": [
-        53
-      ]
+      "over": [53]
     },
     {
       "headless": true,
@@ -77,9 +75,7 @@
       "frames": 118,
       "mean": 42.4,
       "missed": 1,
-      "over": [
-        53
-      ]
+      "over": [53]
     },
     {
       "headless": true,

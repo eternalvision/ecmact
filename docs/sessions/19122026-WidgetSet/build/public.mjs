@@ -174,7 +174,7 @@ const readStage = (page) =>
       gap: Math.round(gap * 10) / 10,
       pair,
       cut,
-      under: document.querySelectorAll('.deck-page > :not(deck-stage, dialog)').length,
+      under: document.querySelectorAll('.deck-page > :not(deck-stage, dialog, [hidden])').length,
       header: document.querySelectorAll('.site-header, .site-footer').length,
       dock: document.querySelectorAll('header.dock').length,
       info: document.querySelectorAll('.deck-info').length,

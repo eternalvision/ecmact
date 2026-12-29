@@ -1,8 +1,816 @@
 {
   "script": "public",
   "system": "darwin arm64, node v22.21.1",
-  "commit": "b4824023",
-  "at": "2026-12-29T08:54:18.096Z",
+  "commit": "86f879a4",
+  "at": "2026-12-29T11:18:57.180Z",
+  "failed": 0,
+  "layout": {
+    "chromium": {
+      "chromium en light 1440x900": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "chromium en light 1280x600": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "chromium en light 1024x768": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "chromium en light 760x556": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "chromium en light 759x800": {
+        "tags": 28,
+        "plain": 0,
+        "column": true,
+        "gap": 22.9,
+        "pair": [9, 10],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "chromium en light 640x760": {
+        "tags": 28,
+        "plain": 0,
+        "column": true,
+        "gap": 22.9,
+        "pair": [9, 10],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "chromium en light 360x760": {
+        "tags": 28,
+        "plain": 0,
+        "column": true,
+        "gap": 22.9,
+        "pair": [9, 10],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "chromium en light 320x640": {
+        "tags": 28,
+        "plain": 0,
+        "column": true,
+        "gap": 22.9,
+        "pair": [9, 10],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "chromium en dark 1440x900": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "chromium ru light 1440x900": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Двадцать восемь виджетов.Возьмите любой.Листайте.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "chromium ru dark 1440x900": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Двадцать восемь виджетов.Возьмите любой.Листайте.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      }
+    },
+    "firefox": {
+      "firefox en light 1440x900": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "firefox en light 1280x600": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "firefox en light 1024x768": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "firefox en light 760x556": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "firefox en light 759x800": {
+        "tags": 28,
+        "plain": 0,
+        "column": true,
+        "gap": 22.9,
+        "pair": [9, 10],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "firefox en light 640x760": {
+        "tags": 28,
+        "plain": 0,
+        "column": true,
+        "gap": 22.9,
+        "pair": [9, 10],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "firefox en light 360x760": {
+        "tags": 28,
+        "plain": 0,
+        "column": true,
+        "gap": 22.9,
+        "pair": [4, 5],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "firefox en light 320x640": {
+        "tags": 28,
+        "plain": 0,
+        "column": true,
+        "gap": 22.9,
+        "pair": [4, 5],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "firefox en dark 1440x900": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "firefox ru light 1440x900": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Двадцать восемь виджетов.Возьмите любой.Листайте.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "firefox ru dark 1440x900": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Двадцать восемь виджетов.Возьмите любой.Листайте.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      }
+    },
+    "webkit": {
+      "webkit en light 1440x900": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "webkit en light 1280x600": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "webkit en light 1024x768": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "webkit en light 760x556": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "webkit en light 759x800": {
+        "tags": 28,
+        "plain": 0,
+        "column": true,
+        "gap": 22.9,
+        "pair": [9, 10],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "webkit en light 640x760": {
+        "tags": 28,
+        "plain": 0,
+        "column": true,
+        "gap": 22.9,
+        "pair": [9, 10],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "webkit en light 360x760": {
+        "tags": 28,
+        "plain": 0,
+        "column": true,
+        "gap": 22.9,
+        "pair": [9, 10],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "webkit en light 320x640": {
+        "tags": 28,
+        "plain": 0,
+        "column": true,
+        "gap": 22.9,
+        "pair": [9, 10],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "webkit en dark 1440x900": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "webkit ru light 1440x900": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Двадцать восемь виджетов.Возьмите любой.Листайте.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      },
+      "webkit ru dark 1440x900": {
+        "tags": 28,
+        "plain": 0,
+        "column": false,
+        "gap": 44.8,
+        "pair": [24, 25],
+        "cut": [],
+        "under": 0,
+        "header": 0,
+        "dock": 1,
+        "info": 28,
+        "sideways": 0,
+        "headline": "Двадцать восемь виджетов.Возьмите любой.Листайте.",
+        "errors": [],
+        "all": {
+          "open": true,
+          "list": 28,
+          "entries": 0,
+          "heading": "",
+          "sideways": 0,
+          "top": 24
+        }
+      }
+    }
+  },
+  "walk": {
+    "chromium": {
+      "seen": 28,
+      "hidden": [],
+      "left": true,
+      "scrolled": 0
+    },
+    "firefox": {
+      "seen": 28,
+      "hidden": [],
+      "left": true,
+      "scrolled": 0
+    },
+    "webkit": {
+      "seen": 28,
+      "hidden": [],
+      "left": true,
+      "scrolled": 0
+    }
+  },
+  "anchors": {
+    "chromium": {
+      "asked": 57,
+      "former": 19,
+      "retired": 8,
+      "missed": []
+    },
+    "firefox": {
+      "asked": 3,
+      "former": 19,
+      "retired": 8,
+      "missed": []
+    },
+    "webkit": {
+      "asked": 3,
+      "former": 19,
+      "retired": 8,
+      "missed": []
+    }
+  },
   "failures": {
     "chromium": {
       "refused": {
@@ -68,912 +876,6 @@
       }
     }
   },
-  "layout": {
-    "chromium": {
-      "chromium en light 1440x900": {
-        "tags": 28,
-        "plain": 0,
-        "column": false,
-        "gap": 44.8,
-        "pair": [
-          24,
-          25
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "chromium en light 1280x600": {
-        "tags": 28,
-        "plain": 0,
-        "column": false,
-        "gap": 44.8,
-        "pair": [
-          24,
-          25
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "chromium en light 1024x768": {
-        "tags": 28,
-        "plain": 0,
-        "column": false,
-        "gap": 44.8,
-        "pair": [
-          24,
-          25
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "chromium en light 760x556": {
-        "tags": 28,
-        "plain": 0,
-        "column": false,
-        "gap": 44.8,
-        "pair": [
-          24,
-          25
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "chromium en light 759x800": {
-        "tags": 28,
-        "plain": 0,
-        "column": true,
-        "gap": 22.9,
-        "pair": [
-          9,
-          10
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "chromium en light 640x760": {
-        "tags": 28,
-        "plain": 0,
-        "column": true,
-        "gap": 22.9,
-        "pair": [
-          9,
-          10
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "chromium en light 360x760": {
-        "tags": 28,
-        "plain": 0,
-        "column": true,
-        "gap": 22.9,
-        "pair": [
-          9,
-          10
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "chromium en light 320x640": {
-        "tags": 28,
-        "plain": 0,
-        "column": true,
-        "gap": 22.9,
-        "pair": [
-          9,
-          10
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "chromium en dark 1440x900": {
-        "tags": 28,
-        "plain": 0,
-        "column": false,
-        "gap": 44.8,
-        "pair": [
-          24,
-          25
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "chromium ru light 1440x900": {
-        "tags": 28,
-        "plain": 0,
-        "column": false,
-        "gap": 44.8,
-        "pair": [
-          24,
-          25
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Двадцать восемь виджетов.Возьмите любой.Листайте.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "chromium ru dark 1440x900": {
-        "tags": 28,
-        "plain": 0,
-        "column": false,
-        "gap": 44.8,
-        "pair": [
-          24,
-          25
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Двадцать восемь виджетов.Возьмите любой.Листайте.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      }
-    },
-    "firefox": {
-      "firefox en light 1440x900": {
-        "tags": 28,
-        "plain": 0,
-        "column": false,
-        "gap": 44.8,
-        "pair": [
-          24,
-          25
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "firefox en light 1280x600": {
-        "tags": 28,
-        "plain": 0,
-        "column": false,
-        "gap": 44.8,
-        "pair": [
-          24,
-          25
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "firefox en light 1024x768": {
-        "tags": 28,
-        "plain": 0,
-        "column": false,
-        "gap": 44.8,
-        "pair": [
-          24,
-          25
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "firefox en light 760x556": {
-        "tags": 28,
-        "plain": 0,
-        "column": false,
-        "gap": 44.8,
-        "pair": [
-          24,
-          25
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "firefox en light 759x800": {
-        "tags": 28,
-        "plain": 0,
-        "column": true,
-        "gap": 22.9,
-        "pair": [
-          9,
-          10
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "firefox en light 640x760": {
-        "tags": 28,
-        "plain": 0,
-        "column": true,
-        "gap": 22.9,
-        "pair": [
-          9,
-          10
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "firefox en light 360x760": {
-        "tags": 28,
-        "plain": 0,
-        "column": true,
-        "gap": 22.9,
-        "pair": [
-          4,
-          5
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "firefox en light 320x640": {
-        "tags": 28,
-        "plain": 0,
-        "column": true,
-        "gap": 22.9,
-        "pair": [
-          4,
-          5
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "firefox en dark 1440x900": {
-        "tags": 28,
-        "plain": 0,
-        "column": false,
-        "gap": 44.8,
-        "pair": [
-          24,
-          25
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "firefox ru light 1440x900": {
-        "tags": 28,
-        "plain": 0,
-        "column": false,
-        "gap": 44.8,
-        "pair": [
-          24,
-          25
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Двадцать восемь виджетов.Возьмите любой.Листайте.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "firefox ru dark 1440x900": {
-        "tags": 28,
-        "plain": 0,
-        "column": false,
-        "gap": 44.8,
-        "pair": [
-          24,
-          25
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Двадцать восемь виджетов.Возьмите любой.Листайте.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      }
-    },
-    "webkit": {
-      "webkit en light 1440x900": {
-        "tags": 28,
-        "plain": 0,
-        "column": false,
-        "gap": 44.8,
-        "pair": [
-          24,
-          25
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "webkit en light 1280x600": {
-        "tags": 28,
-        "plain": 0,
-        "column": false,
-        "gap": 44.8,
-        "pair": [
-          24,
-          25
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "webkit en light 1024x768": {
-        "tags": 28,
-        "plain": 0,
-        "column": false,
-        "gap": 44.8,
-        "pair": [
-          24,
-          25
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "webkit en light 760x556": {
-        "tags": 28,
-        "plain": 0,
-        "column": false,
-        "gap": 44.8,
-        "pair": [
-          24,
-          25
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "webkit en light 759x800": {
-        "tags": 28,
-        "plain": 0,
-        "column": true,
-        "gap": 22.9,
-        "pair": [
-          9,
-          10
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "webkit en light 640x760": {
-        "tags": 28,
-        "plain": 0,
-        "column": true,
-        "gap": 22.9,
-        "pair": [
-          9,
-          10
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "webkit en light 360x760": {
-        "tags": 28,
-        "plain": 0,
-        "column": true,
-        "gap": 22.9,
-        "pair": [
-          9,
-          10
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "webkit en light 320x640": {
-        "tags": 28,
-        "plain": 0,
-        "column": true,
-        "gap": 22.9,
-        "pair": [
-          9,
-          10
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "webkit en dark 1440x900": {
-        "tags": 28,
-        "plain": 0,
-        "column": false,
-        "gap": 44.8,
-        "pair": [
-          24,
-          25
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Twenty-eight widgets.Pick one up.Scroll through.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "webkit ru light 1440x900": {
-        "tags": 28,
-        "plain": 0,
-        "column": false,
-        "gap": 44.8,
-        "pair": [
-          24,
-          25
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Двадцать восемь виджетов.Возьмите любой.Листайте.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      },
-      "webkit ru dark 1440x900": {
-        "tags": 28,
-        "plain": 0,
-        "column": false,
-        "gap": 44.8,
-        "pair": [
-          24,
-          25
-        ],
-        "cut": [],
-        "under": 0,
-        "header": 0,
-        "dock": 1,
-        "info": 28,
-        "sideways": 0,
-        "headline": "Двадцать восемь виджетов.Возьмите любой.Листайте.",
-        "errors": [],
-        "all": {
-          "open": true,
-          "list": 28,
-          "entries": 0,
-          "heading": "",
-          "sideways": 0,
-          "top": 24
-        }
-      }
-    }
-  },
-  "walk": {
-    "chromium": {
-      "seen": 28,
-      "hidden": [],
-      "left": true,
-      "scrolled": 0
-    },
-    "firefox": {
-      "seen": 28,
-      "hidden": [],
-      "left": true,
-      "scrolled": 0
-    },
-    "webkit": {
-      "seen": 28,
-      "hidden": [],
-      "left": true,
-      "scrolled": 0
-    }
-  },
-  "anchors": {
-    "chromium": {
-      "asked": 57,
-      "former": 19,
-      "retired": 8,
-      "missed": []
-    },
-    "firefox": {
-      "asked": 3,
-      "former": 19,
-      "retired": 8,
-      "missed": []
-    },
-    "webkit": {
-      "asked": 3,
-      "former": 19,
-      "retired": 8,
-      "missed": []
-    }
-  },
   "noscript": {
     "chromium": {
       "/": true,
@@ -995,16 +897,12 @@
     "chromium": {
       "stage": {
         "atStart": [],
-        "later": [
-          "api.frankfurter.dev"
-        ],
+        "later": ["api.frankfurter.dev"],
         "errors": []
       },
       "column": {
         "atStart": [],
-        "later": [
-          "api.frankfurter.dev"
-        ],
+        "later": ["api.frankfurter.dev"],
         "errors": []
       },
       "fetchFails": {
@@ -1015,16 +913,12 @@
     "firefox": {
       "stage": {
         "atStart": [],
-        "later": [
-          "api.frankfurter.dev"
-        ],
+        "later": ["api.frankfurter.dev"],
         "errors": []
       },
       "column": {
         "atStart": [],
-        "later": [
-          "api.frankfurter.dev"
-        ],
+        "later": ["api.frankfurter.dev"],
         "errors": []
       },
       "fetchFails": {
@@ -1035,16 +929,12 @@
     "webkit": {
       "stage": {
         "atStart": [],
-        "later": [
-          "api.frankfurter.dev"
-        ],
+        "later": ["api.frankfurter.dev"],
         "errors": []
       },
       "column": {
         "atStart": [],
-        "later": [
-          "api.frankfurter.dev"
-        ],
+        "later": ["api.frankfurter.dev"],
         "errors": []
       },
       "fetchFails": {
@@ -1056,14 +946,8 @@
   "requests": {
     "chromium": {
       "en": {
-        "first": [
-          5,
-          23
-        ],
-        "last": [
-          10,
-          23
-        ],
+        "first": [5, 23],
+        "last": [10, 23],
         "scripts": 1,
         "fonts": [
           "/fonts/jetbrains-mono-latin.woff2",
@@ -1091,14 +975,8 @@
         ]
       },
       "ru": {
-        "first": [
-          5,
-          27
-        ],
-        "last": [
-          12,
-          27
-        ],
+        "first": [5, 28],
+        "last": [12, 28],
         "scripts": 1,
         "fonts": [
           "/fonts/jetbrains-mono-latin.woff2",
@@ -1115,15 +993,16 @@
           "/fonts/instrument-serif-latin-italic-400.woff2",
           "/fonts/chakra-petch-latin-700.woff2",
           "/fonts/chakra-petch-latin-500.woff2",
-          "/fonts/courier-prime-latin-400.woff2",
-          "/fonts/courier-prime-latin-700.woff2",
-          "/fonts/fraunces-latin-italic-400.woff2",
-          "/fonts/fraunces-latin.woff2",
           "/fonts/familjen-grotesk-latin.woff2",
           "/fonts/bricolage-grotesque-latin-w100.woff2",
+          "/fonts/fraunces-latin-italic-400.woff2",
+          "/fonts/fraunces-latin.woff2",
+          "/fonts/inter-tight-latin.woff2",
           "/fonts/marcellus-latin-400.woff2",
           "/fonts/space-grotesk-latin.woff2",
           "/fonts/unbounded-latin.woff2",
+          "/fonts/courier-prime-latin-400.woff2",
+          "/fonts/courier-prime-latin-700.woff2",
           "/fonts/bebas-neue-latin-400.woff2",
           "/fonts/syne-latin.woff2",
           "/fonts/italiana-latin-400.woff2"
@@ -1134,14 +1013,8 @@
     },
     "firefox": {
       "en": {
-        "first": [
-          7,
-          26
-        ],
-        "last": [
-          8,
-          26
-        ],
+        "first": [6, 26],
+        "last": [8, 26],
         "scripts": 1,
         "fonts": [
           "/fonts/jetbrains-mono-latin.woff2",
@@ -1172,14 +1045,8 @@
         ]
       },
       "ru": {
-        "first": [
-          8,
-          29
-        ],
-        "last": [
-          10,
-          29
-        ],
+        "first": [7, 29],
+        "last": [10, 29],
         "scripts": 1,
         "fonts": [
           "/fonts/jetbrains-mono-latin.woff2",
@@ -1217,14 +1084,8 @@
     },
     "webkit": {
       "en": {
-        "first": [
-          6,
-          26
-        ],
-        "last": [
-          11,
-          26
-        ],
+        "first": [6, 26],
+        "last": [11, 26],
         "scripts": 1,
         "fonts": [
           "/fonts/jetbrains-mono-latin.woff2",
@@ -1255,14 +1116,8 @@
         ]
       },
       "ru": {
-        "first": [
-          7,
-          29
-        ],
-        "last": [
-          13,
-          29
-        ],
+        "first": [7, 29],
+        "last": [13, 29],
         "scripts": 1,
         "fonts": [
           "/fonts/jetbrains-mono-latin.woff2",
