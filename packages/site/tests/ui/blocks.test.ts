@@ -114,6 +114,18 @@ describe('renderBlocks', () => {
     document.execCommand = execCommand;
   });
 
+  it('names the column of every cell and the roles of a table', () => {
+    const { host } = render({
+      type: 'table',
+      head: ['Name', 'What `it` does'],
+      rows: [['a', 'b']],
+    });
+    const cells = [...host.querySelectorAll('td')];
+    expect(cells.map((cell) => cell.dataset.label)).toEqual(['Name', 'What it does']);
+    expect(host.querySelector('table')!.getAttribute('role')).toBe('table');
+    expect(cells[0]!.getAttribute('role')).toBe('cell');
+  });
+
   it('gives a heading without letters a fallback id', () => {
     const { headings } = render(h2('???'));
     expect(headings[0]?.id).toBe('section');

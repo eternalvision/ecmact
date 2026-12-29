@@ -1068,7 +1068,7 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     expect(block).toMatch(/\.float \{[^}]*transform: none;/);
   });
 
-  it('opens the fan from the middle card on a wide screen and lays it as a snap row below 860 px (H05, H09)', () => {
+  it('opens the fan from the middle card on a wide screen and stacks it below 860 px, with no sideways scroll (H05, D279)', () => {
     expect(body('.cd').replace(/\s+/g, ' ')).toContain(
       'transform: rotate(calc(var(--i) * 7deg * var(--open, 1))) translateX(calc(var(--i) * var(--step) * var(--open, 1)))',
     );
@@ -1079,7 +1079,8 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     expect(body('.cd:focus-within')).toContain('z-index: 3');
     expect(body('.fan')).toContain('overflow-x: clip');
     const block = /@media \(max-width: 860px\) \{([\s\S]*?)\n\}\n/.exec(sheetText)?.[1] ?? '';
-    expect(block).toMatch(/\.cards \{[^}]*overflow-x: auto;[^}]*scroll-snap-type: x mandatory;/);
+    expect(block).toMatch(/\.cards \{[^}]*flex-wrap: wrap;/);
+    expect(block).not.toContain('overflow-x');
     expect(block).toMatch(/\.cd \{[^}]*position: static;[^}]*transform: none;/);
   });
 

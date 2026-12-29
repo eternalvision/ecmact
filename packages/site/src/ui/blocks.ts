@@ -74,11 +74,34 @@ const watchOverflow = (wrap: HTMLElement, labelledBy?: string) => {
  * @returns A wrapper that scrolls sideways, with the table.
  */
 export const renderTable = (block: TableBlock, labelledBy?: string) => {
+  // a narrow screen lays the rows out as blocks, which takes the roles of the table from some browsers: they are named.
+  const names = block.head.map((cell) =>
+    parseInline(cell)
+      .map((part) => (typeof part === 'string' ? part : part.textContent))
+      .join(''),
+  );
   const wrap = div(
     { class: 'table-wrap' },
     table(
-      thead(tr(block.head.map((cell) => th(parseInline(cell))))),
-      tbody(block.rows.map((row) => tr(row.map((cell) => td(parseInline(cell)))))),
+      { role: 'table' },
+      thead(
+        { role: 'rowgroup' },
+        tr(
+          { role: 'row' },
+          block.head.map((cell) => th({ role: 'columnheader' }, parseInline(cell))),
+        ),
+      ),
+      tbody(
+        { role: 'rowgroup' },
+        block.rows.map((row) =>
+          tr(
+            { role: 'row' },
+            row.map((cell, at) =>
+              td({ role: 'cell', 'data-label': names[at] as string }, parseInline(cell)),
+            ),
+          ),
+        ),
+      ),
     ),
   );
   watchOverflow(wrap, labelledBy);
