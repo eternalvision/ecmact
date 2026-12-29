@@ -921,13 +921,17 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     expect(sheetText).not.toMatch(/--grow|transform: scale\(var/);
   });
 
-  it('lights the highlighted item of the dock with a shadow, and its neighbours with a weaker one', () => {
+  it('lights the word or the mark of the highlighted item and its neighbours, with no box or border (A03)', () => {
     expect(sheetText).toMatch(
-      /\.dock \.dock-nav > :is\(:hover, :focus-visible\) \{[^}]*box-shadow:[^;]*0 0 18px/,
+      /\.dock \.dock-nav > :is\(:hover, :focus-visible\) \{\s*text-shadow:/,
     );
     expect(sheetText).toMatch(
-      /\.dock \.dock-nav > :is\(:hover, :focus-visible\) \+ \*,\s*\.dock \.dock-nav > :has\(\+ :is\(:hover, :focus-visible\)\) \{\s*box-shadow: 0 0 14px/,
+      /\.dock \.dock-nav > :is\(:hover, :focus-visible\) > \* \{\s*filter: drop-shadow/,
     );
+    expect(sheetText).toMatch(
+      /\.dock \.dock-nav > :has\(\+ :is\(:hover, :focus-visible\)\) \{\s*text-shadow: 0 0 12px/,
+    );
+    expect(body('.dock')).not.toMatch(/border:|inset/);
   });
 
   it('has pills, solid and ghost, and no square button of the old look (C03)', () => {

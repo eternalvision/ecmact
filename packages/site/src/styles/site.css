@@ -380,7 +380,6 @@ pre code {
   max-width: calc(100% - 16px);
   margin-inline: auto;
   padding: 9px;
-  border: 1px solid color-mix(in srgb, var(--cast-glow) 34%, var(--cast-ink));
   border-radius: 32px;
   isolation: isolate;
   overflow: hidden;
@@ -394,7 +393,6 @@ pre code {
     radial-gradient(40% 130% at 60% 0%, var(--cast-deep), transparent 70%), var(--cast-ink);
   color: var(--cast-text);
   box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--cast-ring) 28%, transparent),
     0 18px 40px -14px color-mix(in srgb, var(--cast-ink) 80%, transparent);
 }
 
@@ -448,32 +446,40 @@ pre code {
   background: var(--cast-vein);
 }
 
-/* The highlighted item casts a light and its two neighbours a weaker one: the item under the pointer or the keyboard, and the current one while the dock is left alone. */
+/* The highlighted item lights its own word or mark and its two neighbours a weaker one, with no box around them: the item under the pointer or the keyboard, and the current one while the dock is left alone. */
 .dock .dock-nav:not(:hover, :has(:focus-visible)) > :is([aria-current='page'], [data-current='true']),
 .dock .dock-nav > :is(:hover, :focus-visible) {
-  background: color-mix(in srgb, var(--cast-glow) 14%, transparent);
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--cast-ring) 30%, transparent),
-    0 0 18px color-mix(in srgb, var(--cast-glow) 55%, transparent);
+  text-shadow:
+    0 0 6px var(--cast-ring),
+    0 0 16px var(--cast-glow);
 }
 
-.dock
-  .dock-nav:not(:hover, :has(:focus-visible))
-  > :is([aria-current='page'], [data-current='true'])
-  + *,
-.dock
-  .dock-nav:not(:hover, :has(:focus-visible))
-  > :has(+ :is([aria-current='page'], [data-current='true'])),
+.dock .dock-nav:not(:hover, :has(:focus-visible)) > :is([aria-current='page'], [data-current='true']) > *,
+.dock .dock-nav > :is(:hover, :focus-visible) > * {
+  filter: drop-shadow(0 0 4px var(--cast-ring)) drop-shadow(0 0 10px var(--cast-glow));
+}
+
+.dock .dock-nav:not(:hover, :has(:focus-visible)) > :is([aria-current='page'], [data-current='true']) + *,
+.dock .dock-nav:not(:hover, :has(:focus-visible)) > :has(+ :is([aria-current='page'], [data-current='true'])),
 .dock .dock-nav > :is(:hover, :focus-visible) + *,
 .dock .dock-nav > :has(+ :is(:hover, :focus-visible)) {
-  box-shadow: 0 0 14px color-mix(in srgb, var(--cast-glow) 22%, transparent);
+  text-shadow: 0 0 12px var(--cast-glow);
+}
+
+.dock .dock-nav:not(:hover, :has(:focus-visible)) > :is([aria-current='page'], [data-current='true']) + * > *,
+.dock .dock-nav:not(:hover, :has(:focus-visible)) > :has(+ :is([aria-current='page'], [data-current='true'])) > *,
+.dock .dock-nav > :is(:hover, :focus-visible) + * > *,
+.dock .dock-nav > :has(+ :is(:hover, :focus-visible)) > * {
+  filter: drop-shadow(0 0 6px var(--cast-glow));
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .dock-nav > * {
-    transition:
-      box-shadow 0.18s ease,
-      background-color 0.18s ease;
+    transition: text-shadow 0.18s ease;
+  }
+
+  .dock-nav > * > * {
+    transition: filter 0.18s ease;
   }
 }
 
