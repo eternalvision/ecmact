@@ -8,6 +8,8 @@ US6.1 (#266) is done; the owner confirmed its copy on 2026-12-28.
 
 US6.2 (#267): built on `feature/267-gallery-flip`, not pushed; the first review's findings are fixed (D265 to D276). Record: `measure/us6.2-record.md`.
 
+The grey palette without borders (D278, #424) is in the same branch; the colours of `lib/brand.ts` are open.
+
 Left in US6.2:
 
 - The owner: AC-19 is still not met after a second measurement (longest entrance task 120 to 305 ms; pan, zoom and drag over 50 ms in some runs; options in the record); scan `qr-share` on iOS and Android; tablet check; new fan copy (D266).

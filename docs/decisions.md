@@ -1452,3 +1452,11 @@ By the owner's word, after seeing D272:
 
 - The owner: the dock is a fish eye. What an item shows grows the nearer the pointer is, up to 1.35, and the item of the keyboard grows with its two neighbours; its box keeps its size. There is no border around the dock and no box around an item, under reduced motion nothing grows, and the current section keeps its bead. A lit box and then a glow of the words were tried first and turned down.
 - The owner: the site moves to a grey palette after US6.2, darker than the five greys tried first (`#dedede`, `#b5b5b5`, `#868686`, `#585858`, `#151515`). Task #424. Nothing of the colours is in this branch.
+
+## D278 (2026-12-29) The site is dark grey now, with no borders (#424, #267)
+
+- The owner, after trying the palette live: the grey palette moves into the branch of US6.2 now, which closes #424 and replaces the "later task" of D277. The values are in `packages/site/src/styles/site.css`. The widgets and their tiles keep the colours of the board.
+- No borders in the chrome of the site: a shade or a soft shadow tells surfaces apart, focus outlines stay. The bead under the current item of the dock goes, and its weight of 650 is the cue. The fish eye stays at 1.35, and a long word grows by 16px at most.
+- The tooltip of a name in code is light on dark, with no border and a radius of 14px.
+- Code colours, chosen in the implementation: the ground of code, cards and tables is `--panel-2`, the grain takes the cast tones one step up (`--cast-deep` to `--cast-glow`) so a surface has a shape on the page, and the text the cap is set by is `--cast-muted`. `--unlit` is 0.4 in the dark theme and 0.5 in the light one, to keep 3:1.
+- The identity of `lib/brand.ts` (favicon, README images, the starter) keeps its bronze: not decided.
