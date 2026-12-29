@@ -1,4 +1,5 @@
 import { effect, signal, tags, type Child, type Signal } from 'ecmact';
+import { whileConnected } from '@site/lib/whileConnected';
 import { svg } from '@site/ui/logo';
 
 const { button, div, span } = tags;
@@ -27,6 +28,8 @@ export interface FoldCard {
   open: Signal<boolean>;
   /** Unfolds or folds the card and keeps the choice. */
   set: (open: boolean) => void;
+  /** Folds the card without a choice of the visitor: a kept "open" is dropped, so the next card follows the width. */
+  fold: () => void;
 }
 
 /**
@@ -78,8 +81,8 @@ const chevron = () => {
 /**
  * A card of the brand that unfolds and folds from its button, which says so by `aria-expanded`. While the visitor has
  * not chosen, it is open where the media query matches and follows the width; after a choice it keeps the choice for
- * the tab session, on every page that shows a card of the same name. It stops listening once the card has left the
- * page.
+ * the tab session, on every page that shows a card of the same name. It listens to the width only while the card is
+ * in the page.
  *
  * @param input - The name, the texts, the query and the content.
  * @returns The card, its state and the function that changes it.
@@ -98,6 +101,18 @@ export const foldCard = ({ name, title, note, openOn, strip, body }: FoldCardInp
     open.value = next;
     try {
       sessionStorage.setItem(foldKey(name), next ? 'open' : 'folded');
+    } catch {
+      // The choice lasts for this page only.
+    }
+  };
+
+  /**
+   * Folds the card without keeping a choice.
+   */
+  const fold = () => {
+    open.value = false;
+    try {
+      if (readChoice(name) === true) sessionStorage.removeItem(foldKey(name));
     } catch {
       // The choice lasts for this page only.
     }
@@ -138,18 +153,22 @@ export const foldCard = ({ name, title, note, openOn, strip, body }: FoldCardInp
     ),
     strip,
     content,
+    whileConnected(() => {
+      /**
+       * Follows the width while the visitor has not chosen.
+       */
+      const onChange = () => {
+        if (readChoice(name) === undefined) open.value = media.matches;
+      };
+      media.addEventListener('change', onChange);
+      return () => {
+        media.removeEventListener('change', onChange);
+      };
+    }),
   );
   effect(() => {
     content.hidden = !open.value;
   });
 
-  /**
-   * Follows the width while the visitor has not chosen, and stops once the card has left the page.
-   */
-  const onChange = () => {
-    if (!element.isConnected) media.removeEventListener('change', onChange);
-    else if (readChoice(name) === undefined) open.value = media.matches;
-  };
-  media.addEventListener('change', onChange);
-  return { element, open, set };
+  return { element, open, set, fold };
 };

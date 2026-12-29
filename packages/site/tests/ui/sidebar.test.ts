@@ -1,7 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { docs, groups } from '@site/content/docs/index';
 import { disposeRouters, makeRouter, resetLocale, useLocale } from '@tests/helpers';
+import { foldKey } from '@site/ui/foldCard';
 import { matchesTopic, searchable, Sidebar, topicsWide } from '@site/ui/sidebar';
+import { createRouter, mount } from 'ecmact';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -136,6 +138,26 @@ describe('the card of the topics', () => {
     const wide = show();
     wide.sidebar.querySelector<HTMLAnchorElement>('a[href="/docs/forms"]')!.click();
     expect(wide.open()).toBe('true');
+  });
+});
+
+describe('following a topic on a narrow screen', () => {
+  it('shows the next page with the topics folded and keeps no choice of the visitor', async () => {
+    stubWidth(false);
+    const router = createRouter({
+      routes: [{ path: '/docs/:slug', view: () => Sidebar(router) }],
+    });
+    window.history.replaceState(null, '', '/docs/signals');
+    router.navigate('/docs/signals');
+    mount(document.body, router.outlet());
+    const head = () => document.querySelector<HTMLButtonElement>('.sidebar .fold-head')!;
+    head().click();
+    const before = head();
+    document.querySelector<HTMLAnchorElement>('.sidebar a[href="/docs/forms"]')!.click();
+    expect(head()).not.toBe(before);
+    expect(head().getAttribute('aria-expanded')).toBe('false');
+    expect(sessionStorage.getItem(foldKey('topics'))).toBeNull();
+    router.dispose();
   });
 });
 

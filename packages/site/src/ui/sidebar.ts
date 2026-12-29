@@ -124,13 +124,21 @@ export const Sidebar = (router: Router) => {
       class: 'sidebar',
       'aria-label': m.navLabel,
       /**
-       * Folds the card again after a topic was followed on a narrow screen, so the new page starts at its top.
+       * Folds the card again when a topic is followed on a narrow screen, so the new page starts at its top, without
+       * keeping that as the choice of the visitor. It listens before the link does: the link builds the next page at
+       * once, and its card reads the kept choice.
        *
-       * @param event - The click.
+       * @param element - The navigation.
        */
-      onclick: (event: MouseEvent) => {
-        const link = (event.target as Element).closest('a');
-        if (link && !window.matchMedia(topicsWide).matches) card.set(false);
+      ref: (element) => {
+        element.addEventListener(
+          'click',
+          (event) => {
+            const link = (event.target as Element).closest('a');
+            if (link && !window.matchMedia(topicsWide).matches) card.fold();
+          },
+          true,
+        );
       },
     },
     card.element,

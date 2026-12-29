@@ -80,13 +80,29 @@ describe('foldCard', () => {
     expect(show().open()).toBe('false');
   });
 
-  it('stops following the width once it has left the page', () => {
+  it('listens to the width only while it is in the page, without waiting for a change to stop', () => {
     const width = stubWidth(true);
     const { card } = show();
+    expect(width.listeners.size).toBe(1);
     card.element.remove();
-    width.set(false);
     expect(width.listeners.size).toBe(0);
+    width.set(false);
     expect(card.open.value).toBe(true);
+  });
+
+  it('folds without keeping a choice, drops a kept open and leaves a kept folded', () => {
+    const width = stubWidth(false);
+    const { card, head } = show();
+    head.click();
+    expect(sessionStorage.getItem(foldKey('demo'))).toBe('open');
+    card.fold();
+    expect(card.open.value).toBe(false);
+    expect(sessionStorage.getItem(foldKey('demo'))).toBeNull();
+    width.set(true);
+    expect(card.open.value).toBe(true);
+    card.set(false);
+    card.fold();
+    expect(sessionStorage.getItem(foldKey('demo'))).toBe('folded');
   });
 
   it('works for the page where the storage throws', () => {
@@ -99,9 +115,12 @@ describe('foldCard', () => {
         throw new Error('blocked');
       },
     });
-    const { head, open } = show();
+    const { card, head, open } = show();
     expect(open()).toBe('true');
     head.click();
+    expect(open()).toBe('false');
+    head.click();
+    card.fold();
     expect(open()).toBe('false');
   });
 });
