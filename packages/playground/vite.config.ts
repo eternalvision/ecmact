@@ -125,7 +125,11 @@ const examplesData = (): Plugin => {
   };
 };
 
+/** The folder a test run keeps the Vite cache in, so that two runs do not share the build lock of Vite (#428). */
+const base = process.env.ECMACT_OUT;
+
 export default defineConfig({
+  ...(base ? { cacheDir: `${base}/.vite` } : {}),
   plugins: [playgroundAssets(), examplesData()],
   resolve: { tsconfigPaths: true },
   build: {

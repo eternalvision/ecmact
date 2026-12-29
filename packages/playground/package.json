@@ -5,8 +5,8 @@
   "description": "The playground of ECMact at play.ecmact.dev: an editor with the types of the library and a sandboxed preview",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "node ../../node_modules/vite/bin/vite.js",
+    "build": "node ../../node_modules/vite/bin/vite.js build",
     "typecheck": "tsc",
     "test": "vitest run --project unit --coverage && node scripts/size.mjs --if-built",
     "test:chromium": "ENGINE=chromium vitest run --project browser",

@@ -21,8 +21,8 @@
     "llm/manifest.json"
   ],
   "scripts": {
-    "build": "vite build",
-    "build:dev": "vite build --mode hook",
+    "build": "node node_modules/vite/bin/vite.js build",
+    "build:dev": "node node_modules/vite/bin/vite.js build --mode hook",
     "test:hook": "npm run build:dev && node scripts/check-hook.ts",
     "typecheck": "tsc && tsc -p tsconfig.node.json && npm run typecheck --workspaces --if-present",
     "test": "npm run test:structure && npm run test:dom && npm run test:browsers && npm run test --workspaces --if-present",

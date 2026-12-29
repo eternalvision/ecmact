@@ -274,6 +274,24 @@ for (const [issue, found] of uses) {
   }
 }
 
+// The dev tools install their floor Vite beside the root one with the same bin name, so `vite` by name runs either (#428). Only the scripts of the manifests are read.
+const manifests = [
+  repository,
+  ...readdirSync(join(repository, 'packages')).map((name) => join(repository, 'packages', name)),
+].map((folder) => join(folder, 'package.json'));
+for (const path of manifests.filter((manifest) => existsSync(manifest))) {
+  const { scripts = {} } = JSON.parse(readFileSync(path, 'utf8')) as {
+    scripts?: Record<string, string>;
+  };
+  for (const [name, command] of Object.entries(scripts)) {
+    if (/(^|[\s;&|(])(\S*\.bin\/)?vite(?=$|[\s;&|)])/.test(command)) {
+      fail(
+        `the script "${name}" of ${relative(repository, path)} runs "vite" by name: run node_modules/vite/bin/vite.js`,
+      );
+    }
+  }
+}
+
 if (failed) process.exit(1);
 
 console.log(`tests mirror src: ${total} files in ${roots.length} packages`);

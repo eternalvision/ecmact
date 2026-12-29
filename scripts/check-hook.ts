@@ -21,6 +21,9 @@ const outputName = (): string => 'index.js';
 /** The two files of the library that run in production. */
 const production = ['dist/index.js', 'dist/index.cjs'];
 
+/** The root Vite by its path: `node_modules/.bin/vite` may link the floor Vite of the dev tools (#428). */
+const vite = join(repository, 'node_modules/vite/bin/vite.js');
+
 let failed = false;
 
 /**
@@ -188,10 +191,10 @@ const compare = (ref: string): void => {
       cwd: repository,
     });
     symlinkSync(join(repository, 'node_modules'), join(work, 'node_modules'));
-    run(work, 'npx', 'vite', 'build', '--logLevel', 'error');
+    run(work, process.execPath, vite, 'build', '--logLevel', 'error');
     // The tree as it is now is built too, so a stale `dist` cannot pass for the base.
     const current = join(work, 'current');
-    run(repository, 'npx', 'vite', 'build', '--logLevel', 'error', '--outDir', current);
+    run(repository, process.execPath, vite, 'build', '--logLevel', 'error', '--outDir', current);
     for (const path of production) {
       const equal = readFileSync(join(current, path.replace('dist/', ''))).equals(
         readFileSync(join(work, path)),
