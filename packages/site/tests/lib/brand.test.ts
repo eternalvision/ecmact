@@ -260,9 +260,17 @@ describe('the starter', () => {
   });
 
   it('defines its wordmark color in both schemes, like the site', () => {
-    const css = read(`${template}/src/styles.css`).toString();
-    const values = [...css.matchAll(/--wordmark:\s*(#[0-9a-f]{6});/g)].map((m) => m[1]);
-    expect(values).toEqual([brand.colors.wordDark, brand.colors.wordLight]);
+    /** The values of `--wordmark` in a stylesheet, the dark one first. */
+    const wordmarks = (path: string) =>
+      [
+        ...read(path)
+          .toString()
+          .matchAll(/--wordmark:\s*(#[0-9a-f]{6});/g),
+      ].map((m) => m[1]);
+    // the site is grey (D278) while the identity keeps its colours (D279): the starter follows the site.
+    expect([...new Set(wordmarks(`${template}/src/styles.css`))]).toEqual([
+      ...new Set(wordmarks('../../src/styles/site.css')),
+    ]);
   });
 
   it('ships the app icon as its favicon, rendered by npm run brand:images', () => {
