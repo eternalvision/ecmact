@@ -802,19 +802,24 @@
   },
   "focus": {
     "home en light": {
-      "stops": 35,
+      "stops": 33,
       "weak": []
     },
     "home en dark": {
-      "stops": 35,
-      "weak": []
+      "stops": 33,
+      "weak": [
+        {
+          "stop": "BUTTON. One less",
+          "best": 1.5
+        }
+      ]
     },
     "home ru light": {
-      "stops": 31,
+      "stops": 34,
       "weak": []
     },
     "home ru dark": {
-      "stops": 33,
+      "stops": 37,
       "weak": []
     },
     "widgets en light": {
