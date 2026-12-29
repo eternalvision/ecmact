@@ -1,21 +1,17 @@
 /* The rules of the stage of a deck page (PL7): the field, the slots, the panels and the column. The ground, the panels and the minimap take the tokens of the theme of the site (D270); a tile and a grip keep the two inks of `site.css`, which are the same in both themes. A card is drawn by its widget, and the page places, tilts, bobs and lifts it (D135, D185). The script writes places, pan, zoom and states as custom properties and attributes (PL27). */
 
-/* The faces of the deck pages (F03, section 7.6): Instrument Serif for a headline, Playfair Display for a Russian one
-   (Q6), Inter Tight for text and JetBrains Mono for labels. A widget brings its own faces in its shadow root. */
+/* The faces of the deck pages (F03, section 7.6): the display face of the site for a headline (D279), Inter Tight for
+   text and JetBrains Mono for labels. A widget brings its own faces in its shadow root. */
 .deck-page {
-  --deck-display: 'Instrument Serif', Georgia, serif;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   font-family: 'Inter Tight', var(--font);
 }
 
-.deck-page:lang(ru) {
-  --deck-display: 'Playfair Display', Georgia, serif;
-}
-
 .deck-hero h1,
 .deck-under h2 {
-  font-family: var(--deck-display);
-  font-weight: 400;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 600;
 }
 
 deck-stage {
@@ -351,14 +347,9 @@ deck-stage {
 
 .deck-hero h1 {
   margin: 0;
-  font-size: 50px;
+  font-size: 60px;
   line-height: 0.95;
   letter-spacing: -0.02em;
-}
-
-.deck-hero h1 .deck-line,
-.deck-hero h1 .deck-line-column {
-  font-style: italic;
 }
 
 .deck-hero p {
@@ -771,8 +762,7 @@ body:has(.deck-dialog[open]) {
 }
 
 .deck-under h2 {
-  font-size: 1.5rem;
-  letter-spacing: -0.03em;
+  font-size: 2.1rem;
 }
 
 /* The sample article behind the reader bar and the button that adds a sample notice are parts of the page on their tiles (E14). */

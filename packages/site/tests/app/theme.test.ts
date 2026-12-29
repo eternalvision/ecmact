@@ -382,6 +382,7 @@ describe('stylesheet themes', () => {
     // `--i` is the place of a card in the fan, set by the page on the card itself; `--open` is the share of the fan that is open, set by the scroll script on the cards; `--step` and `--cw` are the step and the width of a card; `--tilt` is how far the code card lies back, set by the scroll script on the card; `--page` is the colour of the page for the scopes where `--ink` is the dark; `--tip-arrow` is how far along the tooltip of a name in code its arrow sits, set by the script, `--rise` is the way the tooltip rises when it opens, and `--grain-text` is the dimmest text colour of a surface with the grain gradient.
     const others = new Set([
       '--font',
+      '--display',
       '--mono',
       '--radius',
       '--dock',
@@ -739,10 +740,10 @@ const faces = () =>
   );
 
 /** The faces that every page of the site may ask for. */
-const geist = () => faces().filter((rule) => rule['font-family']!.startsWith("'Geist"));
+const served = () => faces().filter((rule) => rule['src']!.startsWith("url('/fonts/"));
 
 /** The faces of the deck pages, at the address of the embed Worker. */
-const deck = () => faces().filter((rule) => !rule['font-family']!.startsWith("'Geist"));
+const deck = () => faces().filter((rule) => !rule['src']!.startsWith("url('/fonts/"));
 
 const latin =
   'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
@@ -781,7 +782,7 @@ describe('foreignAddresses', () => {
   it('lets the own origin and a path of the site pass', () => {
     expect(foreignAddresses(`<link href="${own}/ecmact/">`)).toEqual([]);
     expect(foreignAddresses(`<link href="${own.toUpperCase()}/ecmact/">`)).toEqual([]);
-    expect(foreignAddresses("url('/fonts/geist-latin.woff2')")).toEqual([]);
+    expect(foreignAddresses("url('/fonts/inter-latin.woff2')")).toEqual([]);
   });
 });
 
@@ -820,34 +821,39 @@ describe('no other origin (F02)', () => {
 });
 
 describe('font faces (F01, F03)', () => {
-  it('declares Geist and Geist Mono, latin and cyrillic, swapped in, with their ranges', () => {
-    const rules = geist();
+  it('declares Inter, the display italic and Geist Mono, latin and cyrillic, swapped in, with their ranges', () => {
+    const rules = served();
     expect(rules.map((rule) => [rule['font-family'], rule['unicode-range']])).toEqual([
-      ["'Geist'", latin],
-      ["'Geist'", cyrillic],
+      ["'Inter'", latin],
+      ["'Inter'", cyrillic],
+      ["'Cormorant Garamond'", latin],
+      ["'Cormorant Garamond'", cyrillic],
       ["'Geist Mono'", latin],
       ["'Geist Mono'", cyrillic],
     ]);
-    expect(rules.map((rule) => rule['font-weight'])).toEqual([
-      '400 700',
-      '400 700',
-      '400 700',
-      '400 700',
+    expect(rules.map((rule) => [rule['font-weight'], rule['font-style']])).toEqual([
+      ['400 700', 'normal'],
+      ['400 700', 'normal'],
+      ['500 600', 'italic'],
+      ['500 600', 'italic'],
+      ['400 700', 'normal'],
+      ['400 700', 'normal'],
     ]);
-    for (const rule of rules) {
-      expect(rule['font-display']).toBe('swap');
-      expect(rule['font-style']).toBe('normal');
-    }
+    for (const rule of rules) expect(rule['font-display']).toBe('swap');
   });
 
   it('points each face at a woff2 file of the site that exists', () => {
-    const sources = geist().map((rule) => rule['src']);
-    expect(sources).toEqual([
-      "url('/fonts/geist-latin.woff2') format('woff2')",
-      "url('/fonts/geist-cyrillic.woff2') format('woff2')",
-      "url('/fonts/geist-mono-latin.woff2') format('woff2')",
-      "url('/fonts/geist-mono-cyrillic.woff2') format('woff2')",
-    ]);
+    const sources = served().map((rule) => rule['src']);
+    expect(sources).toEqual(
+      [
+        'inter-latin',
+        'inter-cyrillic',
+        'cormorant-garamond-latin-italic',
+        'cormorant-garamond-cyrillic-italic',
+        'geist-mono-latin',
+        'geist-mono-cyrillic',
+      ].map((name) => `url('/fonts/${name}.woff2') format('woff2')`),
+    );
     for (const source of sources) {
       const file = /url\('\/fonts\/([^']+)'\)/.exec(source!)![1]!;
       expect(statSync(resolve(fontsDir, file)).size).toBeGreaterThan(10000);
@@ -883,16 +889,33 @@ describe('font faces (F01, F03)', () => {
     }
   });
 
-  it('keeps the exact files that Google Fonts served (Geist 1.800, Geist Mono 1.701)', () => {
+  it('keeps the exact files that Google Fonts served', () => {
     const hashes = Object.fromEntries(
-      ['geist-latin', 'geist-cyrillic', 'geist-mono-latin', 'geist-mono-cyrillic'].map((name) => {
+      [
+        'inter-latin',
+        'inter-cyrillic',
+        'cormorant-garamond-latin-italic',
+        'cormorant-garamond-cyrillic-italic',
+        'geist-latin',
+        'geist-mono-latin',
+        'geist-mono-cyrillic',
+      ].map((name) => {
         const bytes = readFileSync(resolve(fontsDir, `${name}.woff2`));
         return [name, [bytes.length, createHash('sha256').update(bytes).digest('hex')]];
       }),
     );
     expect(hashes).toEqual({
+      'inter-latin': [48260, 'b7d69bafd0704aab5f420a560e89d7d1d9794670d298c0f9c643313cc15fbe38'],
+      'inter-cyrillic': [18540, 'b79dfca183e19e3577c90b4add05baa6a75716d5e58bf61af6630a7412f57602'],
+      'cormorant-garamond-latin-italic': [
+        39304,
+        'e6d6d1d73858aa9b66f3a3539f9dec22faab2276e61ad1d813bc04dd59c9c122',
+      ],
+      'cormorant-garamond-cyrillic-italic': [
+        21264,
+        '3170a883f1968a2d1135259e40fd88508da70c20337e491f171f9405d0749053',
+      ],
       'geist-latin': [29288, '9b6f5ff45b278c744b5f379a2c4ecbaf858a842b8eaf82ac8d21b699ca16c608'],
-      'geist-cyrillic': [14900, '6129fc8571c3e0cb0a4c41f5160c974a843b055009dc4ad8858bd808e18a2d86'],
       'geist-mono-latin': [
         23108,
         '5f3d6ad60f29d6cb708414ec6887163d63bf197377ef5417d2483ff31ace6c3b',
@@ -904,18 +927,19 @@ describe('font faces (F01, F03)', () => {
     });
   });
 
-  it('sets the stacks in Geist and Geist Mono, with no IBM Plex Mono', () => {
-    expect(sheetText).toMatch(/--font:\s*Geist,/);
+  it('sets text in Inter, headings in the display italic and code in Geist Mono, with no IBM Plex Mono', () => {
+    expect(sheetText).toMatch(/--font:\s*Inter,/);
+    expect(sheetText).toMatch(/--display:\s*'Cormorant Garamond',/);
     expect(sheetText).toMatch(/--mono:\s*'Geist Mono',\s*ui-monospace/);
     expect(cssText).not.toContain('IBM Plex');
   });
 
-  it('preloads only the Latin file of Geist, so the English page asks for no Cyrillic', () => {
+  it('preloads only the Latin file of Inter, so the English page asks for no Cyrillic', () => {
     const links = (pageHtml.match(/<link\s[^>]*rel="preload"[^>]*>/g) ?? []).map((link) =>
       link.replace(/\s+/g, ' '),
     );
     expect(links).toEqual([
-      '<link rel="preload" as="font" type="font/woff2" crossorigin href="%BASE_URL%fonts/geist-latin.woff2" />',
+      '<link rel="preload" as="font" type="font/woff2" crossorigin href="%BASE_URL%fonts/inter-latin.woff2" />',
     ]);
   });
 });
@@ -924,6 +948,15 @@ describe('licence (F04)', () => {
   it('ships OFL.txt beside the font files, naming the Geist project', () => {
     const licence = readFileSync(resolve(fontsDir, 'OFL.txt')).toString();
     expect(licence).toContain('The Geist Project Authors');
+    expect(licence).toContain('SIL OPEN FONT LICENSE Version 1.1');
+  });
+
+  it.each([
+    ['OFL-inter.txt', 'The Inter Project Authors'],
+    ['OFL-cormorant-garamond.txt', 'The Cormorant Project Authors'],
+  ])('ships %s beside the font files, naming its authors', (file, authors) => {
+    const licence = readFileSync(resolve(fontsDir, file)).toString();
+    expect(licence).toContain(authors);
     expect(licence).toContain('SIL OPEN FONT LICENSE Version 1.1');
   });
 

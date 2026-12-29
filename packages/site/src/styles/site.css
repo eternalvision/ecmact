@@ -1,20 +1,38 @@
-/* Geist and Geist Mono are served from this site (public/fonts), as the latin and cyrillic subsets of Google Fonts with their unicode ranges. The pager arrows are outside the latin range, so the system stack draws them (PL17). */
+/* Inter (text), Cormorant Garamond italic (display) and Geist Mono (code) are served from this site (public/fonts), as the latin and cyrillic subsets of Google Fonts with their unicode ranges (D279). The pager arrows are outside the latin range, so the system stack draws them (PL17). */
 @font-face {
-  font-family: 'Geist';
+  font-family: 'Inter';
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url('/fonts/geist-latin.woff2') format('woff2');
+  src: url('/fonts/inter-latin.woff2') format('woff2');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'Geist';
+  font-family: 'Inter';
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url('/fonts/geist-cyrillic.woff2') format('woff2');
+  src: url('/fonts/inter-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin-italic.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-cyrillic-italic.woff2') format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 @font-face {
@@ -142,7 +160,8 @@
 
 /* The identity is a grey ramp on a near black ink (D278). Dark is the base; light follows the system or a choice. Both themes use the same token names, which keep the names of the concept. */
 :root {
-  --font: Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --radius: 6px;
   /* The room the dock takes at the bottom of the window: every page ends above it. */
@@ -333,6 +352,32 @@ h3 {
 
 p {
   margin: 0;
+}
+
+/* The display face (D279): Cormorant Garamond italic for the headings that are read as a title, never for code, a control, the menu or body text. Its x-height is small, so those headings are set larger than the text face would be. A name in code inside one stays upright in the mono face. */
+.cast-copy h1,
+.reveal p,
+.fan h2,
+.closing h2,
+.prose > h1,
+.prose > h2,
+.prose > h3,
+.starter-head h2,
+.starter-failed h3,
+.preview-page h1,
+.page-simple h1,
+.nf h1 {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.prose > :is(h2, h3) code,
+.prose > h1 code {
+  font-style: normal;
+  font-size: 0.68em;
 }
 
 code {
@@ -661,12 +706,10 @@ scroll-motion {
 }
 
 .cast-copy h1 {
-  max-width: 13ch;
+  max-width: 14ch;
   margin: 0 auto;
-  font-size: clamp(46px, 7.5vw, 96px);
-  font-weight: 600;
-  line-height: 0.98;
-  letter-spacing: -0.055em;
+  font-size: clamp(58px, 9vw, 118px);
+  line-height: 0.95;
 }
 
 .cast-copy .lead {
@@ -749,13 +792,11 @@ scroll-motion {
 }
 
 .reveal p {
-  max-width: 22ch;
+  max-width: 24ch;
   margin: 0 auto;
   text-align: center;
-  font-size: clamp(32px, 4.7vw, 60px);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.045em;
+  font-size: clamp(40px, 6vw, 78px);
+  line-height: 1.05;
 }
 
 .reveal .hot {
@@ -782,8 +823,7 @@ scroll-motion {
 }
 
 .fan h2 {
-  font-size: 28px;
-  font-weight: 600;
+  font-size: clamp(36px, 4vw, 46px);
 }
 
 .fan > p {
@@ -834,8 +874,7 @@ scroll-motion {
 
 .closing h2 {
   margin: 0 0 22px;
-  font-size: clamp(32px, 3.4vw, 44px);
-  font-weight: 600;
+  font-size: clamp(42px, 4.6vw, 60px);
 }
 
 .closing .acts {
@@ -1515,10 +1554,8 @@ canvas.grain {
 }
 
 .prose > h1 {
-  font-size: 2.4rem;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font-size: 3.4rem;
+  line-height: 1.05;
 }
 
 .prose .lead {
@@ -1529,18 +1566,14 @@ canvas.grain {
 
 .prose > h2 {
   margin-top: 1.6rem;
-  font-size: 1.35rem;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  font-size: 2.1rem;
+  line-height: 1.15;
 }
 
 .prose > h3 {
   margin-top: 0.6rem;
-  font-size: 1.0625rem;
-  font-weight: 650;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  font-size: 1.55rem;
+  line-height: 1.2;
 }
 
 .prose > h1:focus-visible {
@@ -1660,10 +1693,8 @@ th {
 }
 
 .page-simple h1 {
-  font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 690;
+  font-size: clamp(2.6rem, 6vw, 4rem);
   line-height: 1.04;
-  letter-spacing: -0.05em;
 }
 
 .nf {
@@ -1684,9 +1715,7 @@ th {
 
 .nf h1 {
   margin: 8px 0;
-  font-size: 34px;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-size: 48px;
 }
 
 .nf p {
@@ -1785,7 +1814,7 @@ th {
     margin-inline: 0;
   }
   .prose > h1 {
-    font-size: 2rem;
+    font-size: 2.8rem;
   }
 }
 
@@ -1840,7 +1869,7 @@ body:has(.starter-dialog[open]) {
 
 .starter-head h2 {
   margin: 0 auto 0 0;
-  font-size: 16px;
+  font-size: 24px;
 }
 
 .starter-out,
@@ -1926,8 +1955,7 @@ body:has(.starter-dialog[open]) {
 
 .preview-page h1 {
   margin: 0 0 6px;
-  font-size: 40px;
-  letter-spacing: -0.035em;
+  font-size: 54px;
 }
 
 .preview-page p {
@@ -1955,7 +1983,7 @@ body:has(.starter-dialog[open]) {
     padding: 10px 12px;
   }
   .preview-page h1 {
-    font-size: 30px;
+    font-size: 42px;
   }
 }
 
@@ -1969,8 +1997,7 @@ body:has(.starter-dialog[open]) {
 }
 
 .embed h2 {
-  font-size: 1.5rem;
-  letter-spacing: -0.03em;
+  font-size: 2.1rem;
 }
 
 /* The reference of a widget: its tag, what it is, then its table (W10). */

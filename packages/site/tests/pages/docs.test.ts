@@ -288,10 +288,10 @@ describe('the layout of a guide (G01 to G05, G09)', () => {
   });
 
   it('sets the type of G04', () => {
-    expect(rule('.prose > h1')).toContain('font-size: 2.4rem');
+    expect(rule('.prose > h1')).toContain('font-size: 3.4rem');
     expect(rule('.prose .lead')).toContain('font-size: 1.15rem');
     expect(rule('.prose .lead')).toContain('color: var(--muted)');
-    expect(rule('.prose > h2')).toContain('font-size: 1.35rem');
+    expect(rule('.prose > h2')).toContain('font-size: 2.1rem');
     expect(rule('.prose')).toContain('font-size: 1rem');
     expect(rule('.prose')).toContain('line-height: 1.6');
     expect(rule('code')).toContain('background: var(--panel-2)');
