@@ -716,8 +716,12 @@ scroll-motion {
 }
 
 .cast-copy {
-  padding: 96px 20px 0;
+  position: relative;
+  isolation: isolate;
+  padding: 96px 20px 32px;
   text-align: center;
+  /* The smoke ring behind it (`grainCast.ts`, D279): its dimmest text is the lead. */
+  --grain-text: var(--cast-muted);
 }
 
 .cast-copy h1 {
@@ -744,7 +748,7 @@ scroll-motion {
 
 .float {
   width: min(36rem, 100% - 40px);
-  margin: 44px auto 48px;
+  margin: 12px auto 48px;
   /* The card lies back 14 degrees at the top of the page and stands upright as the scroll goes on: the motion sets `--tilt` from 1 to 0 (US3.2); without it, and under reduced motion, it stands upright. */
   transform: perspective(1200px) rotateX(calc(14deg * var(--tilt, 0)));
   transform-origin: bottom;

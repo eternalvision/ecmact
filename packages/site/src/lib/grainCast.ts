@@ -1,12 +1,25 @@
 import { openContext } from '@site/lib/gl';
 import { grainFragment, grainTokens, grainVertex } from '@site/lib/grainShader';
 import { motionEvent, readPaused } from '@site/lib/motion';
+import { skyFragment } from '@site/lib/skyShader';
 
 /** The red, green and blue of a colour, each from 0 to 1. */
 type Rgb = [number, number, number];
 
-/** The elements that have the grain gradient behind their content: the dock, the code blocks, the two cards of the docs and the tables. */
-export const grainSurfaces = '.dock, .code, .fold, .table-wrap';
+/** The element that has the smoke ring behind its content and not the grain: the copy of the panel at the top of the home page. */
+export const skySurface = '.cast-copy';
+
+/** The elements that have a picture behind their content: the dock, the code blocks, the two cards of the docs, the tables and the top of the home page. */
+export const grainSurfaces = `.dock, .code, .fold, .table-wrap, ${skySurface}`;
+
+/** The speed of the smoke ring, which is calm behind the headline. */
+export const skySpeed = 0.5;
+
+/** The share of its size the smoke ring is drawn at: it is soft, so a smaller picture stretched is the same to the eye. */
+export const skyScale = 0.6;
+
+/** How far outside the window, in pixels, a new surface is already drawn, so that it does not appear a frame late. */
+export const grainAhead = 200;
 
 /** The contrast the text of a surface keeps over the gradient, with a margin over the 4.5:1 that is asked for. */
 export const grainContrast = 4.7;
@@ -87,6 +100,8 @@ interface Surface {
   time: number;
   /** How fast its time runs. */
   speed: number;
+  /** Whether it is drawn by the smoke ring. */
+  sky: boolean;
   /** Whether it is in the window. */
   visible: boolean;
   /** Whether it waits for a frame although the motion is still. */
@@ -105,8 +120,14 @@ interface Surface {
  */
 const readLook = (element: Element) => {
   const style = getComputedStyle(element);
+  const ringed = element.matches(skySurface);
   const colours = grainTokens.map(
-    ([uniform, token]) => [uniform, parseColour(style.getPropertyValue(token))] as const,
+    // the smoke ring ends in the ground of its panel, the ink, and not a shade above it.
+    ([uniform, token]) =>
+      [
+        uniform,
+        parseColour(style.getPropertyValue(ringed && uniform === 'uBase' ? '--ink' : token)),
+      ] as const,
   );
   const text = parseColour(style.getPropertyValue('--grain-text'));
   if (!text || colours.some(([, colour]) => !colour)) return undefined;
@@ -129,11 +150,31 @@ const sizeOf = ({ element, canvas }: Surface) => {
   return { width: wide, height: element.clientHeight };
 };
 
+/** One program of the context, with the places of its uniforms. */
+interface Program {
+  /** The linked program. */
+  program: WebGLProgram;
+  /** The places of the uniforms, by name. */
+  uniforms: Record<string, WebGLUniformLocation | null>;
+}
+
 /**
- * Draws the grain gradient behind every surface of the page with one WebGL context: each frame is drawn there and
- * copied to the canvas of a surface. Every surface has its own light and speed, chosen by chance, and leans towards
- * the pointer. It follows the surfaces that pages add and remove, and draws those in the window while the tab is
- * shown. Under reduced motion and while the motion is paused each surface is one still frame. Where WebGL, an
+ * Tells whether an element is in the window or close enough to it to be drawn at once.
+ *
+ * @param element - The element.
+ * @returns `true` when it is.
+ */
+const near = (element: Element) => {
+  const box = element.getBoundingClientRect();
+  return box.width > 0 && box.bottom > -grainAhead && box.top < window.innerHeight + grainAhead;
+};
+
+/**
+ * Draws the grain gradient behind every surface of the page, and the smoke ring behind the top of the home page, with
+ * one WebGL context: each frame is drawn there and copied to the canvas of a surface. Every surface has its own light,
+ * and every grain its own speed, chosen by chance; the grain leans towards the pointer. It follows the surfaces that
+ * pages add and remove: a new surface in the window has its first frame before the browser paints it, so that a change
+ * of page does not blink. It draws those in the window while the tab is shown. Under reduced motion and while the motion is paused each surface is one still frame. Where WebGL, an
  * observer or a token is missing, or the program does not build, the surfaces keep their flat ground.
  *
  * @returns A function that stops the drawing and takes the canvases away.
@@ -156,7 +197,8 @@ export const startGrain = () => {
   source.height = grainLimit;
   const gl = openContext(source);
   if (!gl) return idle;
-  let uniforms: Record<string, WebGLUniformLocation | null> = {};
+  let grain: Program | undefined;
+  let sky: Program | undefined;
   let lost = false;
 
   /**
@@ -177,19 +219,20 @@ export const startGrain = () => {
   };
 
   /**
-   * Builds the program and the triangle. Nothing is logged where it fails.
+   * Builds one program on the shared triangle. Nothing is logged where it fails.
    *
-   * @returns `true` when the program is ready to draw.
+   * @param code - The source of its fragment shader.
+   * @returns The program, or `undefined` where it did not build.
    */
-  const build = () => {
+  const link = (code: string): Program | undefined => {
     const program = gl.createProgram();
     const vertex = compile(gl.VERTEX_SHADER, grainVertex);
-    const fragment = compile(gl.FRAGMENT_SHADER, grainFragment);
+    const fragment = compile(gl.FRAGMENT_SHADER, code);
     if (!program || !vertex || !fragment) {
       gl.deleteProgram(program);
       gl.deleteShader(vertex);
       gl.deleteShader(fragment);
-      return false;
+      return undefined;
     }
     gl.attachShader(program, vertex);
     gl.attachShader(program, fragment);
@@ -198,18 +241,32 @@ export const startGrain = () => {
     gl.deleteShader(fragment);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
       gl.deleteProgram(program);
-      return false;
+      return undefined;
     }
-    gl.useProgram(program);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    // both programs have the one attribute, which therefore has the same place in each.
     const place = gl.getAttribLocation(program, 'p');
     gl.enableVertexAttribArray(place);
     gl.vertexAttribPointer(place, 2, gl.FLOAT, false, 0, 0);
-    uniforms = Object.fromEntries(
-      grainUniforms.map((name) => [name, gl.getUniformLocation(program, name)]),
-    );
-    return true;
+    return {
+      program,
+      uniforms: Object.fromEntries(
+        grainUniforms.map((name) => [name, gl.getUniformLocation(program, name)]),
+      ),
+    };
+  };
+
+  /**
+   * Builds the triangle and the programs. Without the grain nothing is drawn; without the smoke ring its surface keeps
+   * the flat ground.
+   *
+   * @returns `true` when the grain is ready to draw.
+   */
+  const build = () => {
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    grain = link(grainFragment);
+    sky = grain && link(skyFragment);
+    return grain !== undefined;
   };
 
   if (!build()) {
@@ -217,20 +274,11 @@ export const startGrain = () => {
     return idle;
   }
 
-  /**
-   * The place of a uniform of the program.
-   *
-   * @param name - Its name.
-   * @returns The place, or `null`.
-   */
-  const at = (name: string) => uniforms[name] as WebGLUniformLocation | null;
-
   const surfaces = new Map<Element, Surface>();
   const reduced = window.matchMedia(reducedQuery);
   let paused = readPaused();
   let raf = 0;
   let last = 0;
-  let found = 0;
 
   /**
    * Tells whether every surface is in its still state: reduced motion, or the motion paused.
@@ -246,8 +294,18 @@ export const startGrain = () => {
    */
   const draw = (surface: Surface) => {
     const size = sizeOf(surface);
-    if (!size.width || !size.height) return;
-    const scale = Math.min(1, grainLimit / Math.max(size.width, size.height));
+    const used = surface.sky ? sky : grain;
+    if (!used || !size.width || !size.height) return;
+    const scale =
+      Math.min(1, grainLimit / Math.max(size.width, size.height)) * (surface.sky ? skyScale : 1);
+    /**
+     * The place of a uniform of the program in use.
+     *
+     * @param name - Its name.
+     * @returns The place, or `null`.
+     */
+    const at = (name: string) => used.uniforms[name] as WebGLUniformLocation | null;
+    gl.useProgram(used.program);
     const width = Math.max(1, Math.round(size.width * scale));
     const height = Math.max(1, Math.round(size.height * scale));
     const { canvas, paint, lean } = surface;
@@ -334,13 +392,16 @@ export const startGrain = () => {
     refresh();
   };
 
-  const seen = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      const surface = surfaces.get(entry.target);
-      if (surface) surface.visible = entry.isIntersecting;
-    }
-    kick();
-  });
+  const seen = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const surface = surfaces.get(entry.target);
+        if (surface) surface.visible = entry.isIntersecting;
+      }
+      kick();
+    },
+    { rootMargin: `${grainAhead}px` },
+  );
   const resized = new ResizeObserver((entries) => {
     for (const entry of entries) {
       const surface = surfaces.get(entry.target);
@@ -355,6 +416,8 @@ export const startGrain = () => {
    * @param element - The surface.
    */
   const add = (element: HTMLElement) => {
+    const isSky = element.matches(skySurface);
+    if (isSky && !sky) return;
     const look = readLook(element);
     const canvas = document.createElement('canvas');
     const paint = look && canvas.getContext('2d');
@@ -370,7 +433,8 @@ export const startGrain = () => {
       ...look,
       seed: [Math.random(), Math.random(), Math.random(), Math.random()],
       time: Math.random() * 600,
-      speed: 0.6 + Math.random() * 0.9,
+      speed: isSky ? skySpeed : 0.6 + Math.random() * 0.9,
+      sky: isSky,
       visible: false,
       dirty: true,
       aim: { x: 0.5, y: 0.5, pull: 0 },
@@ -378,6 +442,11 @@ export const startGrain = () => {
     });
     seen.observe(element);
     resized.observe(element);
+    // the first frame now, before the browser paints the surface; the observer confirms what is in the window.
+    const surface = surfaces.get(element) as Surface;
+    if (lost || !near(element)) return;
+    surface.visible = true;
+    draw(surface);
   };
 
   /**
@@ -397,15 +466,18 @@ export const startGrain = () => {
    * Takes in the surfaces that are new on the page and lets go of those that left it.
    */
   const scan = () => {
-    found = 0;
     for (const surface of surfaces.values()) if (!surface.element.isConnected) remove(surface);
     for (const element of document.querySelectorAll<HTMLElement>(grainSurfaces))
       if (!surfaces.has(element)) add(element);
     kick();
   };
 
-  const changed = new MutationObserver(() => {
-    found ||= requestAnimationFrame(scan);
+  // a mutation is told before the next paint; one that moves only text, as a clock does, asks for no look.
+  const changed = new MutationObserver((records) => {
+    const moved = records.some(({ addedNodes, removedNodes }) =>
+      [...addedNodes, ...removedNodes].some((node) => node instanceof Element),
+    );
+    if (moved) scan();
   });
 
   /**
@@ -458,7 +530,6 @@ export const startGrain = () => {
 
   return () => {
     if (raf) cancelAnimationFrame(raf);
-    if (found) cancelAnimationFrame(found);
     raf = 0;
     changed.disconnect();
     for (const surface of surfaces.values()) remove(surface);

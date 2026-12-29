@@ -1,11 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { openContext } from '@site/lib/gl';
 import {
+  grainAhead,
   grainCap,
   grainContrast,
   grainLimit,
   luminance,
   parseColour,
+  skyScale,
   startGrain,
 } from '@site/lib/grainCast';
 import { grainTokens } from '@site/lib/grainShader';
@@ -138,7 +140,7 @@ describe('startGrain', () => {
     localStorage.clear();
     const tokens = [...grainTokens.map(([, token]) => token), '--grain-text'];
     const style = document.createElement('style');
-    style.textContent = `.code, .fold, .dock, .table-wrap { ${tokens.map((token) => `${token}: #c0b29d;`).join(' ')} }`;
+    style.textContent = `.code, .fold, .dock, .table-wrap, .cast-copy { ${tokens.map((token) => `${token}: #c0b29d;`).join(' ')} --ink: #101010; }`;
     document.head.append(style);
     vi.stubGlobal('IntersectionObserver', FakeObserver);
     vi.stubGlobal('ResizeObserver', FakeObserver);
@@ -174,7 +176,10 @@ describe('startGrain', () => {
     start();
     expect(one.firstElementChild?.matches('canvas.grain[aria-hidden="true"]')).toBe(true);
     expect(one.classList.contains('has-grain')).toBe(true);
-    expect(frames.size).toBe(0);
+    // a surface in the window has its first frame at once, with no wait for the observer.
+    expect(paint.drawImage).toHaveBeenCalledTimes(2);
+    paint.drawImage.mockClear();
+    fake.gl.uniform4f.mockClear();
     see(one);
     see(two);
     tick();
@@ -298,6 +303,122 @@ describe('startGrain', () => {
     vi.stubGlobal('IntersectionObserver', undefined);
     startGrain()();
     expect(one.querySelector('canvas')).toBeNull();
+  });
+});
+
+describe('the first frame and the smoke ring', () => {
+  let paint: { drawImage: ReturnType<typeof vi.fn> };
+  let fake: ReturnType<typeof fakeGl>;
+  let stops: (() => void)[];
+  let frames: number;
+
+  /** Puts a surface at a height in the page. */
+  const surface = (className: string, top = 0) => {
+    const element = document.createElement('div');
+    element.className = className;
+    Object.defineProperty(element, 'clientWidth', { configurable: true, value: 400 });
+    Object.defineProperty(element, 'clientHeight', { configurable: true, value: 200 });
+    element.getBoundingClientRect = () => new DOMRect(0, top, 400, 200);
+    document.body.append(element);
+    return element;
+  };
+
+  const start = () => {
+    vi.mocked(openContext).mockReturnValue(fake.gl as unknown as WebGLRenderingContext);
+    stops.push(startGrain());
+  };
+
+  beforeEach(() => {
+    stops = [];
+    frames = 0;
+    fake = fakeGl();
+    FakeObserver.all = [];
+    const style = document.createElement('style');
+    const tokens = [...grainTokens.map(([, token]) => token), '--grain-text'];
+    style.textContent = `.code, .cast-copy { ${tokens.map((token) => `${token}: #c0b29d;`).join(' ')} --ink: #333333; }`;
+    document.head.append(style);
+    vi.stubGlobal('IntersectionObserver', FakeObserver);
+    vi.stubGlobal('ResizeObserver', FakeObserver);
+    vi.stubGlobal('requestAnimationFrame', () => (frames += 1));
+    vi.stubGlobal('cancelAnimationFrame', () => undefined);
+    paint = { drawImage: vi.fn() };
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(paint as never);
+  });
+
+  afterEach(() => {
+    stops.forEach((stop) => stop());
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+    vi.mocked(openContext).mockReset();
+    document.body.replaceChildren();
+    document.head.querySelector('style')?.remove();
+  });
+
+  it('draws a new surface in the window before any frame, and not one far below it', async () => {
+    start();
+    surface('code');
+    surface('code', window.innerHeight + grainAhead + 1);
+    await new Promise((done) => setTimeout(done));
+    expect(paint.drawImage).toHaveBeenCalledTimes(1);
+  });
+
+  it('looks again only when elements come or go, not when a text changes', async () => {
+    const one = surface('code');
+    start();
+    // the canvas that the start put in is itself a mutation: let it be told first.
+    await new Promise((done) => setTimeout(done));
+    const query = vi.spyOn(document, 'querySelectorAll');
+    one.append('tick');
+    await new Promise((done) => setTimeout(done));
+    expect(query).not.toHaveBeenCalled();
+    one.append(document.createElement('p'));
+    await new Promise((done) => setTimeout(done));
+    expect(query).toHaveBeenCalled();
+  });
+
+  it('draws the top of the home page with a program of its own, ending in the ink', () => {
+    const hero = surface('cast-copy');
+    start();
+    expect(hero.querySelector('canvas.grain')).not.toBeNull();
+    expect(fake.gl.createProgram).toHaveBeenCalledTimes(2);
+    const base = fake.gl.uniform3f.mock.calls.find((call) => call[0] === 'uBase')!;
+    expect(base.slice(1)).toEqual([0.2, 0.2, 0.2]);
+    const canvas = hero.querySelector('canvas')!;
+    expect(canvas.width).toBe(Math.round(400 * skyScale));
+    expect(canvas.style.width).toBe('400px');
+    expect(openContext).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the flat ground of the top where the program of the ring does not build', () => {
+    fake.gl.getProgramParameter.mockReturnValueOnce(true).mockReturnValueOnce(false);
+    const hero = surface('cast-copy');
+    const code = surface('code');
+    start();
+    expect(hero.querySelector('canvas')).toBeNull();
+    expect(code.querySelector('canvas')).not.toBeNull();
+  });
+
+  it('leans no surface that has no box, which the observer may still report as seen', () => {
+    const hidden = surface('code');
+    hidden.getBoundingClientRect = () => new DOMRect(0, 0, 0, 0);
+    start();
+    FakeObserver.all[1]!.callback([{ target: hidden, isIntersecting: true }]);
+    paint.drawImage.mockClear();
+    window.dispatchEvent(new PointerEvent('pointermove', { clientX: 1, clientY: 1 }));
+    expect(paint.drawImage).not.toHaveBeenCalled();
+  });
+
+  it('draws nothing new while the context is lost', async () => {
+    let source!: HTMLCanvasElement;
+    vi.mocked(openContext).mockImplementation((canvas) => {
+      source = canvas;
+      return fake.gl as unknown as WebGLRenderingContext;
+    });
+    stops.push(startGrain());
+    source.dispatchEvent(new Event('webglcontextlost', { cancelable: true }));
+    surface('code');
+    await new Promise((done) => setTimeout(done));
+    expect(paint.drawImage).not.toHaveBeenCalled();
   });
 });
 
