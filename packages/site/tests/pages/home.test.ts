@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { mount } from 'ecmact';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { messages } from '@site/content/messages';
 import { entryName, source } from '@site/demos/estimate';
+import { fanWidgets } from '@site/ui/showcase';
 import { home } from '@site/pages/home';
-import { external } from '@site/ui/header';
+import { external } from '@site/lib/links';
 import { disposeRouters, makeRouter, resetLocale, useLocale } from '@tests/helpers';
 
 const execCommand = document.execCommand;
@@ -18,8 +19,6 @@ afterEach(() => {
   document.body.replaceChildren();
 });
 
-const fanTags = ['moon-dial', 'print-quote', 'feed-lamp', 'row-counter', 'clue-box'];
-
 describe('home', () => {
   const build = () => {
     const router = makeRouter('/');
@@ -28,22 +27,31 @@ describe('home', () => {
     return { page, router };
   };
 
-  it('has the four blocks of H07 in order and no other, with one h1 and its sections headed in order (H10)', () => {
+  it('has the four blocks of H07 in order and the card of the sections after them, with one h1 and its sections headed in order (H10)', () => {
     const { page } = build();
     expect([...page.children].map((block) => block.className)).toEqual([
       'cast',
       'reveal',
       'fan',
       'closing',
+      'toc home-contents',
+      '',
     ]);
     expect(
       [...page.querySelectorAll('h1, h2, h3, h4')].map((heading) => heading.localName),
     ).toEqual(['h1', 'h2', 'h2']);
     expect(page.querySelectorAll('h1')).toHaveLength(1);
-    expect(page.querySelector('.fan h2')?.textContent).toBe(
-      'Widgets that keep their look on any page',
-    );
+    expect(page.querySelector('.fan h2')?.textContent).toBe(messages.en.home.fanTitle);
     expect(page.querySelector('.closing h2')?.textContent).toBe('Start a project');
+  });
+
+  it('lists its three headings in a folded card that links to each, from the right from 1100 px', () => {
+    const { page } = build();
+    const toc = page.querySelector('.home-contents')!;
+    expect(toc.querySelector('.fold-head')?.getAttribute('aria-expanded')).toBe('false');
+    const hrefs = [...toc.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+    expect(hrefs).toEqual(['#home-top', '#home-widgets', '#home-start']);
+    hrefs.forEach((href) => expect(page.querySelector(href!)).not.toBeNull());
   });
 
   it('has the cast panel with the prototype copy, the main action and the install line (H01, H02)', () => {
@@ -70,8 +78,8 @@ describe('home', () => {
     const card = page.querySelector('.cast .float .code-card')!;
     expect(card.getAttribute('role')).toBe('group');
     expect(card.getAttribute('aria-label')).toBe('A runnable ECMact example');
-    expect(card.querySelector('.code-title')?.textContent).toBe(entryName);
-    expect(card.querySelector('.code-note')?.textContent).toBe('runs in the page');
+    expect(card.querySelector('.code-title, .code-note')).toBeNull();
+    expect(card.querySelector('.code-copy')?.getAttribute('aria-label')).toContain(entryName);
     expect(card.querySelector('pre')?.textContent).toBe(source);
     const run = card.querySelector('.run')!;
     expect(run.getAttribute('aria-label')).toBe('Result');
@@ -126,7 +134,7 @@ describe('home', () => {
     const { page } = build();
     const copy = page.querySelector<HTMLButtonElement>('.cast .install .code-copy')!;
     copy.click();
-    await vi.waitFor(() => expect(copy.textContent).toBe('Failed'));
+    await vi.waitFor(() => expect(copy.dataset.state).toBe('failed'));
     await vi.waitFor(() =>
       expect(document.querySelector('.sr-status')?.textContent).toBe('Failed'),
     );
@@ -149,27 +157,19 @@ describe('home', () => {
     expect(reveal.querySelector('[aria-hidden]')).toBeNull();
   });
 
-  it('opens the fan of five widget cards, each leading to its entry in the gallery (H05)', () => {
-    const { page, router } = build();
+  it('opens the fan of five widgets drawn for the visit, each the element itself (H05)', () => {
+    // the lowest number draws the first five of the list.
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    const { page } = build();
     const fan = page.querySelector('.fan')!;
-    expect(fan.querySelector('h2 + p')?.textContent).toBe(
-      'Each one is a custom element with its own Shadow DOM.',
-    );
-    const cards = [...fan.querySelectorAll<HTMLAnchorElement>('.cards > a.cd')];
-    expect(cards.map((card) => card.querySelector('code')?.textContent)).toEqual(
-      fanTags.map((tag) => `<${tag}>`),
-    );
-    expect(cards.map((card) => card.getAttribute('href'))).toEqual(
-      fanTags.map((tag) => `/widgets#${tag}`),
-    );
-    expect(fan.querySelector('.cards')?.getAttribute('role')).toBe('group');
-    expect(fan.querySelector('.cards')?.getAttribute('aria-label')).toBe(
-      'Widgets, each a link to its entry in the gallery',
+    expect(fan.querySelector('h2 + p')?.textContent).toBe(messages.en.home.fanLine);
+    const cards = [...fan.querySelectorAll<HTMLElement>('.cards > .cd')];
+    expect(cards.map((card) => [...card.children].map((child) => child.localName))).toEqual(
+      fanWidgets.slice(0, 5).map((row) => [row.tag]),
     );
     cards.forEach((card, index) => expect(card.style.getPropertyValue('--i')).toBe(`${index - 2}`));
-    cards[1]!.click();
-    expect(router.location.value.path).toBe('/widgets');
-    expect(router.location.value.hash).toBe('#print-quote');
+    expect(fan.querySelector('.cards')?.getAttribute('role')).toBe('group');
+    expect(fan.querySelector('.cards')?.getAttribute('aria-label')).toBe(messages.en.home.fanLabel);
   });
 
   it('has the closing call with the guide, the starter, the install line and the four badges (H07)', () => {
@@ -219,6 +219,12 @@ describe('home', () => {
       expect(image.getAttribute('width')).toMatch(/^\d+$/);
       expect(image.getAttribute('height')).toBe('20');
       expect(image.getAttribute('loading')).toBe('lazy');
+      const query = new URL(image.src).searchParams;
+      expect([query.get('style'), query.get('color'), query.get('labelColor')]).toEqual([
+        'flat',
+        '585858',
+        '2e2e2e',
+      ]);
     });
   });
 
@@ -242,22 +248,13 @@ describe('home', () => {
     expect(file).not.toMatch(/widget\/embed|bundle|<iframe|iframe\(/);
   });
 
-  it('hides the canvas of the shader and the CSS lights from assistive technology and holds no drawing that is read (A04)', () => {
+  it('draws no background of its own: no canvas, no drifting lights and no pause control (D274)', () => {
     const { page } = build();
-    const canvas = page.querySelector('.cast > .cast-back > canvas.cast-gl')!;
-    expect(canvas.getAttribute('aria-hidden')).toBe('true');
-    expect(canvas.textContent).toBe('');
-    expect(page.querySelectorAll('.cast canvas')).toHaveLength(1);
-    expect(page.querySelector('.cast > .cast-back > .melt')?.getAttribute('aria-hidden')).toBe(
-      'true',
+    expect(page.querySelectorAll('.cast canvas')).toHaveLength(0);
+    ['.cast-back', '.cast-gl', '.melt', 'button.pause'].forEach((selector) =>
+      expect(page.querySelector(selector), selector).toBeNull(),
     );
-    expect(page.querySelectorAll('.cast .melt > span')).toHaveLength(3);
-  });
-
-  it('keeps the CSS lights where the browser gives no WebGL: the canvas is not shown (M08, AC-07)', () => {
-    const { page } = build();
-    expect(page.querySelector('.cast')?.classList.contains('has-gl')).toBe(false);
-    expect(page.querySelectorAll('.cast .melt > span')).toHaveLength(3);
+    expect(page.querySelector('scroll-motion')?.textContent).toBe('');
   });
 
   it('leaves none of the blocks that left the page (H12)', () => {
@@ -279,67 +276,6 @@ describe('home motion (US3.2)', () => {
     mount(document.body, page);
     return page;
   };
-
-  it('draws each card of the fan as a drawing that holds no text and is hidden from assistive technology (H05, H06, A04)', () => {
-    const page = build();
-    const cards = [...page.querySelectorAll('.cards > a.cd')];
-    expect(cards.map((card) => card.querySelector('.art')?.className)).toEqual(
-      fanTags.map((tag) => `art ${tag}`),
-    );
-    cards.forEach((card) => {
-      const art = card.querySelector('.art')!;
-      expect(art.getAttribute('aria-hidden')).toBe('true');
-      expect(art.textContent).toBe('');
-      expect(card.textContent).toBe(`<${card.getAttribute('href')!.slice(9)}>`);
-    });
-  });
-
-  it('has a pause control in the cast panel: a button with its state in aria-pressed, named in the language (M09, AC-04)', () => {
-    const page = build();
-    const control = page.querySelector<HTMLButtonElement>('.cast button.pause')!;
-    expect(control.type).toBe('button');
-    expect(control.textContent).toBe('Pause motion');
-    expect(control.getAttribute('aria-pressed')).toBe('false');
-    expect(page.getAttribute('data-paused')).toBe('false');
-    expect(control.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
-  });
-
-  it('pauses on a press, keeps the choice under ecmact-site-motion and reads it after a reload (M09, AC-04)', () => {
-    const page = build();
-    const control = page.querySelector<HTMLButtonElement>('.cast button.pause')!;
-    control.click();
-    expect(control.getAttribute('aria-pressed')).toBe('true');
-    expect(page.getAttribute('data-paused')).toBe('true');
-    expect(localStorage.getItem('ecmact-site-motion')).toBe('paused');
-    document.body.replaceChildren();
-    const again = build();
-    expect(again.querySelector('.cast button.pause')?.getAttribute('aria-pressed')).toBe('true');
-    expect(again.getAttribute('data-paused')).toBe('true');
-    again.querySelector<HTMLButtonElement>('.cast button.pause')!.click();
-    expect(localStorage.getItem('ecmact-site-motion')).toBeNull();
-    expect(again.getAttribute('data-paused')).toBe('false');
-  });
-
-  it('works for the visit when the storage throws (M09, AC-06)', () => {
-    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
-      throw new Error('blocked');
-    });
-    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
-      throw new Error('blocked');
-    });
-    const page = build();
-    const control = page.querySelector<HTMLButtonElement>('.cast button.pause')!;
-    expect(() => control.click()).not.toThrow();
-    expect(control.getAttribute('aria-pressed')).toBe('true');
-    expect(page.getAttribute('data-paused')).toBe('true');
-  });
-
-  it('can be reached by keyboard: a button with no tabindex that takes focus (M09)', () => {
-    const control = build().querySelector<HTMLButtonElement>('.cast button.pause')!;
-    expect(control.hasAttribute('tabindex')).toBe(false);
-    control.focus();
-    expect(document.activeElement).toBe(control);
-  });
 
   it('starts the scroll motion when the page is in the document, and stops it when it leaves (M03)', () => {
     class Observer {
@@ -372,13 +308,6 @@ describe('home motion (US3.2)', () => {
     expect(page.querySelector('.cards')?.hasAttribute('data-stacked')).toBe(false);
     expect(page.querySelector('.closing')?.hasAttribute('data-rise')).toBe(false);
   });
-
-  it('names the pause control in Russian', async () => {
-    await useLocale('ru');
-    const page = build();
-    expect(page.querySelector('.cast button.pause')?.textContent).toBe('Остановить движение');
-    await resetLocale();
-  });
 });
 
 describe('home in Russian', () => {
@@ -389,7 +318,6 @@ describe('home in Russian', () => {
     expect(page.querySelector('h1')?.textContent).toBe('Реактивный UI прямо на DOM');
     expect(page.querySelector('.lead')?.textContent).toBe(messages.ru.home.lead);
     expect(page.querySelector('.acts a')?.textContent).toBe('Начать');
-    expect(page.querySelector('.code-note')?.textContent).toBe('работает на этой странице');
     expect(page.querySelector('.run')?.getAttribute('aria-label')).toBe('Результат');
     expect(page.querySelector('.try-sample')?.textContent).toBe(
       'Пример данных: условные $49 в час.',
@@ -399,9 +327,7 @@ describe('home in Russian', () => {
     expect(
       words.filter((word) => word.classList.contains('hot')).map((w) => w.textContent),
     ).toEqual(['только', 'читает.', 'ничего']);
-    expect(page.querySelector('.fan h2')?.textContent).toBe(
-      'Виджеты, которые сохраняют свой вид на любой странице',
-    );
+    expect(page.querySelector('.fan h2')?.textContent).toBe(messages.ru.home.fanTitle);
     expect(page.querySelector('.closing h2')?.textContent).toBe('Начать проект');
     const [guide, starter] = [...page.querySelectorAll('.closing .acts a')];
     expect([guide!.textContent, starter!.textContent]).toEqual([
@@ -412,124 +338,5 @@ describe('home in Russian', () => {
       'Копировать в буфер обмена: команда установки',
     );
     await resetLocale();
-  });
-});
-
-describe('home light (US3.3)', () => {
-  let frames: FrameRequestCallback[];
-  let seen: ((entries: Partial<IntersectionObserverEntry>[]) => void)[];
-  let draws: ReturnType<typeof vi.fn>;
-  let lose: ReturnType<typeof vi.fn>;
-  let sheet: HTMLStyleElement;
-
-  beforeEach(() => {
-    frames = [];
-    seen = [];
-    draws = vi.fn();
-    lose = vi.fn();
-    sheet = document.createElement('style');
-    sheet.textContent =
-      '.cast { --cast-deep: #6b2d12; --cast-mid: #b0651f; --cast-vein: #f2b66b; --cast-light: #c97a2c; --cast-ink: #0b0806; --page: #0b0806; }';
-    document.head.append(sheet);
-    const context = new Proxy(
-      { drawArrays: draws, getExtension: () => ({ loseContext: lose }) },
-      {
-        get: (target, name) =>
-          name in target
-            ? target[name as keyof typeof target]
-            : typeof name === 'string' && /^[A-Z_]+$/.test(name)
-              ? 1
-              : () => ({}),
-      },
-    );
-    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
-      context as unknown as RenderingContext,
-    );
-    vi.stubGlobal(
-      'IntersectionObserver',
-      class {
-        constructor(callback: (entries: Partial<IntersectionObserverEntry>[]) => void) {
-          seen.push(callback);
-        }
-        observe() {}
-        disconnect() {}
-      },
-    );
-    vi.stubGlobal(
-      'ResizeObserver',
-      class {
-        observe() {}
-        disconnect() {}
-      },
-    );
-    vi.stubGlobal('matchMedia', () => ({
-      matches: false,
-      addEventListener: () => undefined,
-      removeEventListener: () => undefined,
-    }));
-    vi.stubGlobal('requestAnimationFrame', (frame: FrameRequestCallback) => frames.push(frame));
-    vi.stubGlobal('cancelAnimationFrame', () => frames.splice(0));
-  });
-
-  afterEach(() => {
-    sheet.remove();
-    localStorage.clear();
-  });
-
-  it('shows the canvas only while the program works, takes no pointer event, and hides the CSS lights behind it (A01, M01, M08)', () => {
-    const css = readFileSync(resolve(import.meta.dirname, '../../src/styles/site.css')).toString();
-    const rule = (selector: string) =>
-      css.match(
-        new RegExp(`${selector.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&')} \\{([^}]*)\\}`),
-      )?.[1] ?? '';
-    expect(rule('.cast-gl')).toMatch(/pointer-events: none/);
-    expect(rule('.cast-gl')).toMatch(/display: none/);
-    expect(rule('.cast-gl')).toMatch(/z-index: -1/);
-    expect(rule('.cast.has-gl .cast-gl')).toMatch(/display: block/);
-    expect(rule('.cast.has-gl .melt')).toMatch(/display: none/);
-  });
-
-  const build = () => {
-    const page = home(makeRouter('/'));
-    mount(document.body, page);
-    return page;
-  };
-  const flush = () => frames.splice(0).forEach((frame) => frame(1000));
-
-  it('shows the canvas and draws while the panel is in the window, and puts the CSS lights back when the page leaves (M01, M08)', () => {
-    const page = build();
-    const panel = page.querySelector('.cast')!;
-    expect(panel.classList.contains('has-gl')).toBe(true);
-    seen.forEach((callback) => callback([{ isIntersecting: true }]));
-    flush();
-    expect(draws).toHaveBeenCalled();
-    document.body.replaceChildren();
-    expect(panel.classList.contains('has-gl')).toBe(false);
-    expect(lose).toHaveBeenCalledTimes(1);
-    expect(frames).toHaveLength(0);
-  });
-
-  it('draws one still frame at rest when the pause control is pressed, and goes on when it is released (M09, AC-03)', () => {
-    const page = build();
-    seen.forEach((callback) => callback([{ isIntersecting: true }]));
-    flush();
-    const control = page.querySelector<HTMLButtonElement>('.cast button.pause')!;
-    control.click();
-    draws.mockClear();
-    flush();
-    expect(draws).toHaveBeenCalledTimes(1);
-    expect(frames).toHaveLength(0);
-    control.click();
-    flush();
-    expect(frames).toHaveLength(1);
-  });
-
-  it('starts paused when the choice was kept: one still frame and no loop (M09)', () => {
-    localStorage.setItem('ecmact-site-motion', 'paused');
-    build();
-    seen.forEach((callback) => callback([{ isIntersecting: true }]));
-    flush();
-    expect(draws).toHaveBeenCalledTimes(1);
-    expect(frames).toHaveLength(0);
   });
 });

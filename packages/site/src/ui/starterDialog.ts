@@ -200,14 +200,16 @@ let current: Open | undefined;
 const shown = (element: HTMLElement) => element.isConnected && element.getClientRects().length > 0;
 
 /**
- * Gives the focus back after the dialog closed: to the control that opened it, or to the menu button of the header
- * when that control is not visible any more (the menu of a narrow screen closed behind it).
+ * Gives the focus back after the dialog closed: to the control that opened it, or to the Starter link of the dock
+ * when that control is not visible any more.
  *
  * @param opener - The control that opened the dialog.
  */
 const giveBack = (opener: HTMLElement | undefined) => {
   const target =
-    opener && shown(opener) ? opener : document.querySelector<HTMLElement>('.site-header .menu');
+    opener && shown(opener)
+      ? opener
+      : document.querySelector<HTMLElement>('.dock a[aria-haspopup="dialog"]');
   target?.focus();
 };
 
@@ -284,11 +286,11 @@ export const openStarter = (opener: HTMLElement) => {
  * itself the link only marks the page.
  *
  * @param router - The router.
- * @param label - The text.
+ * @param label - The text, or the element that draws it.
  * @param className - The class.
  * @returns The anchor.
  */
-export const StarterLink = (router: Router, label: string, className = '') =>
+export const StarterLink = (router: Router, label: string | Node, className = '') =>
   router.link(
     {
       to: starterRoute,

@@ -110,7 +110,6 @@ beforeEach(() => {
   vi.stubGlobal('innerHeight', 715);
   vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(1000);
   vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(700);
-  document.documentElement.style.setProperty('--header', '76px');
 });
 
 afterEach(async () => {
@@ -122,7 +121,6 @@ afterEach(async () => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
   document.body.replaceChildren();
-  document.documentElement.style.removeProperty('--header');
   localStorage.clear();
   await resetLocale();
   Reflect.deleteProperty(HTMLElement.prototype, 'showPopover');
@@ -512,7 +510,7 @@ describe('watchCodeTips', () => {
     rects.set(link, [{ left: 100, top: 400, width: 60, height: 20 }]);
     document.dispatchEvent(new Event('scroll'));
     expect(tip().style.top).toBe('310px');
-    rects.set(link, [{ left: 100, top: 20, width: 60, height: 20 }]);
+    rects.set(link, [{ left: 100, top: -40, width: 60, height: 20 }]);
     document.dispatchEvent(new Event('scroll'));
     expect(open.size).toBe(0);
     rects.set(link, [{ left: 100, top: 300, width: 60, height: 20 }]);
@@ -556,8 +554,8 @@ describe('watchCodeTips', () => {
     stop = watchCodeTips();
     link.dispatchEvent(new Event('focusin', { bubbles: true }));
     expect(tip().dataset.side).toBe('above');
-    expect(tip().style.maxHeight).toBe('286px');
-    expect(tip().style.top).toBe('84px');
+    expect(tip().style.maxHeight).toBe('362px');
+    expect(tip().style.top).toBe('8px');
     tall.mockImplementation(function (this: Element) {
       return (this.id === tipId ? rect(0, 0, 200, 80) : rect(470, 380, 60, 20)) as DOMRect;
     });
@@ -609,11 +607,11 @@ describe('watchCodeTips', () => {
     const link = links.get('signal')!;
     vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(150);
     stop = watchCodeTips();
-    rects.set(link, [{ left: 100, top: 141, width: 60, height: 20 }]);
+    rects.set(link, [{ left: 100, top: 65, width: 60, height: 20 }]);
     link.dispatchEvent(new Event('focusin', { bubbles: true }));
     expect(open.size).toBe(0);
     expect(link.hasAttribute('aria-describedby')).toBe(false);
-    rects.set(link, [{ left: 100, top: 142, width: 60, height: 20 }]);
+    rects.set(link, [{ left: 100, top: 66, width: 60, height: 20 }]);
     link.dispatchEvent(new Event('focusin', { bubbles: true }));
     expect(open.size).toBe(1);
     expect(tip().style.maxHeight).toBe('48px');
@@ -627,35 +625,24 @@ describe('watchCodeTips', () => {
     link.dispatchEvent(new Event('focusin', { bubbles: true }));
     expect(open.size).toBe(1);
     vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(150);
-    rects.set(link, [{ left: 100, top: 100, width: 60, height: 20 }]);
+    rects.set(link, [{ left: 100, top: 65, width: 60, height: 20 }]);
     document.dispatchEvent(new Event('scroll'));
     expect(open.size).toBe(0);
     expect(link.hasAttribute('aria-describedby')).toBe(false);
   });
 
-  it('places the tooltip below a name under the header', () => {
-    const links = page();
-    const link = links.get('signal')!;
-    rects.set(link, [{ left: 470, top: 100, width: 60, height: 20 }]);
-    stop = watchCodeTips();
-    point(link, 'pointerover');
-    vi.advanceTimersByTime(300);
-    expect(tip().dataset.side).toBe('below');
-    expect(tip().style.top).toBe('130px');
-  });
-
-  it('reads the height of the header from --header, with 76 px when it says nothing', () => {
+  it('places the tooltip above a name, and below it at the very top of the window', () => {
     const links = page();
     const link = links.get('signal')!;
     rects.set(link, [{ left: 470, top: 190, width: 60, height: 20 }]);
     stop = watchCodeTips();
-    document.documentElement.style.setProperty('--header', '120px');
-    link.dispatchEvent(new Event('focusin', { bubbles: true }));
-    expect(tip().dataset.side).toBe('below');
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
-    document.documentElement.style.removeProperty('--header');
     link.dispatchEvent(new Event('focusin', { bubbles: true }));
     expect(tip().dataset.side).toBe('above');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    rects.set(link, [{ left: 470, top: 20, width: 60, height: 20 }]);
+    link.dispatchEvent(new Event('focusin', { bubbles: true }));
+    expect(tip().dataset.side).toBe('below');
+    expect(tip().style.top).toBe('50px');
   });
 
   it('points at the line of a wrapped name that is under the pointer, and at the first for the keyboard', () => {
@@ -758,9 +745,9 @@ describe('the style of the tooltip', () => {
   });
 
   it('uses the tokens of the theme, and no colour of its own', () => {
-    const block = css.slice(css.indexOf('.tip {'));
-    expect(block).toMatch(/color: var\(--text\);/);
-    expect(block).toMatch(/background: var\(--panel\);/);
+    const block = css.slice(css.indexOf('.tip {\n  position'));
+    expect(block).toMatch(/color: var\(--ink\);/);
+    expect(block).toMatch(/background: var\(--text\);/);
     expect(block.slice(0, block.indexOf('@media'))).not.toMatch(/#[0-9a-f]{3,8}\b|rgb\(/i);
   });
 

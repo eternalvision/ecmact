@@ -44,7 +44,12 @@ npm run dev
       `
       Logo(),
       h1('Hello from my app.'),
-      p({ class: 'hint' }, 'Edit ', code('src/app.ts'), ' and save to see your changes.'),
+      p(
+        { class: 'hint' },
+        'Edit ',
+        code('src/app.ts'),
+        ' and save to see your changes.',
+      ),
 `,
       'src/app.ts, excerpt',
     ),
@@ -119,7 +124,10 @@ const count = signal(0);
 mount(
   '#app',
   h1('Hello, ECMact'),
-  button({ onclick: () => count.value++ }, () => \`Clicked \${count.value} times\`),
+  button(
+    { onclick: () => count.value++ },
+    () => \`Clicked \${count.value} times\`,
+  ),
 );
 `,
       'src/main.ts',
@@ -149,9 +157,7 @@ mount(
       ['Async data with loading and error states', '[Data fetching](/docs/data)'],
       ['Custom elements for embedding in other sites', '[Widgets](/docs/widgets)'],
     ),
-    p(
-      'Every example with a **Run** panel in these docs is live ECMact code. The [examples](/examples) page has them all.',
-    ),
+    p('The widgets of the [gallery](/widgets) are built with ECMact and run live.'),
     h2('Requirements'),
     ul(
       'The floor of 3.x is the set of Baseline widely available features at the release of 3.0.0, and the library itself calls nothing above it. Newer features, such as scoped custom element registries and Trusted Types, are used only where the browser has them, so the minimum browser does not rise within 3.x. No polyfills are included.',

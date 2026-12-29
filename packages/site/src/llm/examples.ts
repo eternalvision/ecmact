@@ -1,41 +1,24 @@
-import { linkAddress, siteUrl } from '@site/llm/links';
-import { fence, type ExampleName } from '@site/llm/page';
+import { referenceUrl, siteUrl } from '@site/llm/links';
 
-/** An example of the registry, as far as the reference shows it. */
-export interface Example extends ExampleName {
-  /** What it shows, in a sentence. */
-  description: string;
-  /** The slug of the guide to read. */
-  page: string;
-  /** The task it is listed under. */
-  group: string;
-  /** The files, the entry first. */
-  files: { name: string; source: string }[];
-}
+/** The other files of the reference that the note points to, with what each holds. */
+const others: [string, string][] = [
+  ['llms.txt', 'The index of the guides.'],
+  ['widgets.md', 'The guide to widgets.'],
+  ['components.md', 'The guide to components.'],
+  ['types.md', 'The public declarations with their documentation comments.'],
+  ['llms-full.txt', 'Every guide and the types in one.'],
+];
 
 /**
- * Writes the examples as Markdown, group by group: the title, one line with the description, the guide and the
- * address of the running example, then one block per file.
+ * Writes `examples.md`. The examples of the site are gone and the widgets took their place (D275), but the address
+ * of the file keeps answering, since tools read it.
  *
- * @param examples - The examples, in the order of the registry.
- * @param groups - The groups, in order.
- * @param base - What stands before the name of a guide file.
  * @returns The text of the file.
  */
-export const renderExamples = (
-  examples: Example[],
-  groups: readonly string[],
-  base = '',
-): string => {
-  const parts = groups.flatMap((group) => [
-    `## ${group}`,
-    ...examples
-      .filter((example) => example.group === group)
-      .flatMap((example) => [
-        `<a id="${example.id}"></a>\n### ${example.title}`,
-        `${example.description} Guide: [${example.page}](${linkAddress(`/docs/${example.page}`, base)}). Running: ${siteUrl}/examples#${example.id}`,
-        ...example.files.map((file) => fence('ts', file.source, file.name)),
-      ]),
-  ]);
-  return `${['# Examples', ...parts].join('\n\n')}\n`;
-};
+export const renderExamples = (): string =>
+  `${[
+    '# Examples',
+    `The examples are now the widgets. They run at [${siteUrl}/widgets](${siteUrl}/widgets), each with its reference.`,
+    'Other files of this reference:',
+    others.map(([name, holds]) => `- [${name}](${referenceUrl}${name}): ${holds}`).join('\n'),
+  ].join('\n\n')}\n`;

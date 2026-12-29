@@ -5,7 +5,7 @@ import { renderBlocks } from '@site/ui/blocks';
 import { resetLocale, useLocale } from '@tests/helpers';
 import { decode } from '@play/share';
 import { docsFor } from '@site/content/docs/index';
-import { codeLink, exampleLink, playLinks, playOrigin } from '@site/content/play';
+import { codeLink, playLinks, playOrigin } from '@site/content/play';
 import { code, p } from '@site/content/builders';
 import { messages } from '@site/content/messages';
 import type { DocPage } from '@site/content/types';
@@ -32,10 +32,6 @@ describe('the flag', () => {
 });
 
 describe('links', () => {
-  it('opens an example by id with the language of the page', () => {
-    expect(exampleLink('exposure', 'ru')).toBe(`${playOrigin}/?example=exposure&lang=ru`);
-  });
-
   it('opens code by a fragment that decodes to the code', async () => {
     const source = "import { signal } from 'ecmact';\nsignal(1);";
     const link = new URL((await codeLink(source, 'en'))!);

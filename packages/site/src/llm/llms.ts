@@ -10,7 +10,7 @@ export interface PackageFacts {
 }
 
 /**
- * Writes `llms.txt` in the format of llmstxt.org: the guides by group of the sidebar, then the types and examples.
+ * Writes `llms.txt` in the format of llmstxt.org: the guides by group of the sidebar, then the types.
  *
  * @param facts - The package.
  * @param pages - The guides, in reading order.
@@ -32,7 +32,7 @@ export const renderIndex = (facts: PackageFacts, pages: DocPage[], groups: DocGr
     `> ${facts.description}`,
     `This is the reference of ecmact ${facts.version}.`,
     ...sections,
-    `## Types and examples\n\n- [Types](${referenceUrl}types.md): The public declarations with their documentation comments.\n- [Examples](${referenceUrl}examples.md): The source of the live examples.`,
+    `## Types\n\n- [Types](${referenceUrl}types.md): The public declarations with their documentation comments.`,
   ].join('\n\n')}\n`;
 };
 

@@ -1,11 +1,11 @@
 import { tags } from 'ecmact';
 import { text } from '@site/content/messages';
 import type { Block, HeadingBlock, TableBlock } from '@site/content/types';
-import { findDemo } from '@site/demos/index';
 import { anchorIds, headingAliases } from '@site/lib/anchors';
 import { parseInline } from '@site/lib/inline';
 import { CodeBlock } from '@site/ui/codeBlock';
-import { DemoFrame } from '@site/ui/demoFrame';
+import { headingLink } from '@site/ui/headingLink';
+import { WidgetFrame } from '@site/ui/widgetFrame';
 
 const { aside, div, li, p, span, strong, table, tbody, td, th, thead, tr } = tags;
 
@@ -36,13 +36,16 @@ export interface Rendered {
  * @param labelledBy - The id of the heading above the table, if there is one.
  */
 const watchOverflow = (wrap: HTMLElement, labelledBy?: string) => {
+  const grid = wrap.firstElementChild as HTMLElement;
+
   /**
-   * Gives the wrapper or takes from it the focus and the region role. Stops watching a wrapper that left the page.
+   * Gives the wrapper or takes from it the focus and the region role. Stops watching a wrapper that left the page. The
+   * width that counts is the table's: the canvas of the gradient can be wider for a moment after the window narrows.
    */
   const update = () => {
     if (!wrap.isConnected) {
       observer?.disconnect();
-    } else if (wrap.scrollWidth > wrap.clientWidth) {
+    } else if (grid.offsetWidth > wrap.clientWidth) {
       wrap.setAttribute('tabindex', '0');
       wrap.setAttribute('role', 'region');
       if (labelledBy) wrap.setAttribute('aria-labelledby', labelledBy);
@@ -56,7 +59,7 @@ const watchOverflow = (wrap: HTMLElement, labelledBy?: string) => {
   const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(update) : undefined;
   if (observer) {
     observer.observe(wrap);
-    observer.observe(wrap.firstElementChild as Element);
+    observer.observe(grid);
   } else {
     // Without observers the table is judged once, when it is in place.
     requestAnimationFrame(update);
@@ -71,11 +74,34 @@ const watchOverflow = (wrap: HTMLElement, labelledBy?: string) => {
  * @returns A wrapper that scrolls sideways, with the table.
  */
 export const renderTable = (block: TableBlock, labelledBy?: string) => {
+  // a narrow screen lays the rows out as blocks, which takes the roles of the table from some browsers: they are named.
+  const names = block.head.map((cell) =>
+    parseInline(cell)
+      .map((part) => (typeof part === 'string' ? part : part.textContent))
+      .join(''),
+  );
   const wrap = div(
     { class: 'table-wrap' },
     table(
-      thead(tr(block.head.map((cell) => th(parseInline(cell))))),
-      tbody(block.rows.map((row) => tr(row.map((cell) => td(parseInline(cell)))))),
+      { role: 'table' },
+      thead(
+        { role: 'rowgroup' },
+        tr(
+          { role: 'row' },
+          block.head.map((cell) => th({ role: 'columnheader' }, parseInline(cell))),
+        ),
+      ),
+      tbody(
+        { role: 'rowgroup' },
+        block.rows.map((row) =>
+          tr(
+            { role: 'row' },
+            row.map((cell, at) =>
+              td({ role: 'cell', 'data-label': names[at] as string }, parseInline(cell)),
+            ),
+          ),
+        ),
+      ),
     ),
   );
   watchOverflow(wrap, labelledBy);
@@ -83,8 +109,9 @@ export const renderTable = (block: TableBlock, labelledBy?: string) => {
 };
 
 /**
- * Renders the blocks of a page into DOM nodes and collects the headings. A heading has the id of its text and an
- * empty `span` for each of its aliases, so that an old link still lands on it. Demos that do not exist are left out.
+ * Renders the blocks of a page into DOM nodes and collects the headings. A heading has the id of its text, a `#` that
+ * copies the link to it and an empty `span` for each of its aliases, so that an old link still lands on it. A widget that has no source to show is left
+ * out.
  *
  * @param blocks - The blocks.
  * @param here - The path of the guide that the blocks belong to, so that its code does not link to itself.
@@ -107,7 +134,7 @@ export const renderBlocks = (blocks: Block[], here?: string): Rendered => {
    * Renders one block.
    *
    * @param block - The block.
-   * @returns The node, or `undefined` for a demo that does not exist.
+   * @returns The node, or `undefined` for a widget that has no source to show.
    */
   const render = (block: Block): Node | undefined => {
     switch (block.type) {
@@ -121,12 +148,17 @@ export const renderBlocks = (blocks: Block[], here?: string): Rendered => {
           text: block.text.replace(/`/g, ''),
           level: block.type === 'h2' ? 2 : 3,
         });
+        const content = parseInline(block.text);
+        const title = content
+          .map((part) => (typeof part === 'string' ? part : part.textContent))
+          .join('');
         return tags[block.type](
-          { id, tabindex: -1 },
+          { id, tabindex: -1, 'aria-label': title },
+          headingLink(id, title),
           (aliases[at] as string[]).map((alias) =>
             span({ id: alias, class: 'anchor', tabindex: -1 }),
           ),
-          parseInline(block.text),
+          content,
         );
       }
       case 'p':
@@ -142,10 +174,8 @@ export const renderBlocks = (blocks: Block[], here?: string): Rendered => {
           here,
           play: block.play,
         });
-      case 'demo': {
-        const demo = findDemo(block.id);
-        return demo && DemoFrame(demo);
-      }
+      case 'widget':
+        return WidgetFrame(block.tag);
       case 'callout':
         return aside(
           { class: `callout callout-${block.tone}` },

@@ -1,15 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   createFeed,
-  httpsAddress,
   isListed,
   netWords,
   origins,
   policies,
-  requestBlob,
   requestHostJson,
-  setFrame,
-  setPicture,
   requestJson,
   requestLimitMs,
   type Feed,
@@ -93,75 +89,56 @@ afterEach(() => {
 });
 
 describe('the list of origins (N01)', () => {
-  it('names the four network widgets, the host of the pictures and the two services of the new set and the status page of the gallery: https origins, nothing else', () => {
+  it('names the two services of the set and the status page of the gallery: https origins, nothing else', () => {
     expect(origins).toEqual({
-      market: 'https://api.exchange.coinbase.com',
-      feed: 'https://public.api.bsky.app',
-      pictures: 'https://cdn.bsky.app',
-      player: 'https://spotify-widget.eternalvision.cc',
-      film: 'https://interactive-examples.mdn.mozilla.net',
       github: 'https://api.github.com',
       rates: 'https://api.frankfurter.dev',
       status: 'https://www.githubstatus.com',
     });
   });
 
-  it('says for each network widget the directives that a host policy must allow (N08)', () => {
+  it('says for each service widget the directives that a host policy must allow (N08)', () => {
     expect(policies).toEqual({
-      'market-chart': { 'connect-src': [origins.market] },
-      'sky-feed': { 'connect-src': [origins.feed], 'img-src': [origins.pictures] },
-      'now-playing': { 'frame-src': [origins.player] },
-      'film-strip': { 'connect-src': [origins.film], 'media-src': ['blob:'] },
       'repo-pulse': { 'connect-src': [origins.github] },
       'local-price': { 'connect-src': [origins.rates] },
       'uptime-bar': { 'connect-src': [origins.status] },
     });
-    Object.values(policies)
-      .flatMap((policy) => Object.values(policy).flat())
-      .filter((source) => source !== 'blob:')
-      .forEach((source) => expect(Object.values(origins)).toContain(source));
   });
 
   it('lists an address of a listed origin and nothing else', () => {
-    expect(isListed(`${origins.market}/products/BTC-USD/candles?granularity=900`)).toBe(true);
-    expect(isListed(`${origins.pictures}/img/avatar.jpg`)).toBe(true);
     expect(isListed(`${origins.github}/repos/eternalvision/ecmact`)).toBe(true);
     expect(isListed(`${origins.rates}/v1/latest?base=EUR&symbols=CZK`)).toBe(true);
+    expect(isListed(`${origins.status}/api/v2/incidents.json`)).toBe(true);
     expect(isListed('https://api.github.com.evil.example/repos/a/b')).toBe(false);
     expect(isListed('https://evil.example/x')).toBe(false);
-    expect(isListed('http://api.exchange.coinbase.com/x')).toBe(false);
-    expect(isListed('https://api.exchange.coinbase.com.evil.example/x')).toBe(false);
-    expect(isListed('https://user@api.exchange.coinbase.com/x')).toBe(false);
-    expect(isListed('https://:p@api.exchange.coinbase.com/x')).toBe(false);
-    expect(isListed('//api.exchange.coinbase.com/x')).toBe(false);
+    expect(isListed('http://api.frankfurter.dev/x')).toBe(false);
+    expect(isListed('https://user@api.frankfurter.dev/x')).toBe(false);
+    expect(isListed('https://:p@api.frankfurter.dev/x')).toBe(false);
+    expect(isListed('//api.frankfurter.dev/x')).toBe(false);
     expect(isListed('/relative')).toBe(false);
     expect(isListed('javascript:alert(1)')).toBe(false);
     expect(isListed('')).toBe(false);
   });
-
-  it('takes an address from an answer only when it is https (N05)', () => {
-    expect(httpsAddress('https://example.com/a')).toBe('https://example.com/a');
-    expect(httpsAddress(' \thttps://example.com/a\n')).toBe('https://example.com/a');
-    expect(httpsAddress('http://example.com/a')).toBeUndefined();
-    expect(httpsAddress('javascript:alert(1)')).toBeUndefined();
-    expect(httpsAddress('data:text/html,x')).toBeUndefined();
-    expect(httpsAddress('//example.com/a')).toBeUndefined();
-    expect(httpsAddress('not an address')).toBeUndefined();
-    expect(httpsAddress(42)).toBeUndefined();
-    expect(httpsAddress(undefined)).toBeUndefined();
-  });
 });
 
-describe('requestBlob', () => {
+describe('the rules of a request of a service (N04)', () => {
+  /**
+   * Asks for an address and takes any JSON.
+   *
+   * @param address - The address.
+   * @param signal - Cancels the request.
+   * @returns The JSON.
+   */
+  const ask = (address: string, signal?: AbortSignal) => requestJson(address, (raw) => raw, signal);
+
   it('goes out with no credentials, no referrer and no redirect, and returns the answer', async () => {
     const mock = vi.fn(async () => json({ ok: true }));
     vi.stubGlobal('fetch', mock);
     const signal = new AbortController().signal;
-    const answer = await requestBlob(`${origins.market}/x`, signal);
-    expect(JSON.parse(await answer.text())).toEqual({ ok: true });
+    expect(await ask(`${origins.rates}/x`, signal)).toEqual({ ok: true });
     expect(mock).toHaveBeenCalledTimes(1);
     const [address, init] = mock.mock.calls[0] as unknown as [string, RequestInit];
-    expect(address).toBe(`${origins.market}/x`);
+    expect(address).toBe(`${origins.rates}/x`);
     expect(init).toMatchObject({
       credentials: 'omit',
       referrerPolicy: 'no-referrer',
@@ -176,23 +153,23 @@ describe('requestBlob', () => {
   it('refuses an address of an origin that is not listed, without asking', async () => {
     const mock = vi.fn(async () => json({}));
     vi.stubGlobal('fetch', mock);
-    await expect(requestBlob('https://evil.example/x')).rejects.toThrow('unlisted');
-    await expect(requestBlob('/same-origin')).rejects.toThrow('unlisted');
+    await expect(ask('https://evil.example/x')).rejects.toThrow('unlisted');
+    await expect(ask('/same-origin')).rejects.toThrow('unlisted');
     expect(mock).not.toHaveBeenCalled();
   });
 
   it('rejects an answer with an error status, 429 included', async () => {
     vi.stubGlobal('fetch', async () => json({}, 429));
-    await expect(requestBlob(`${origins.market}/x`)).rejects.toThrow('status');
+    await expect(ask(`${origins.rates}/x`)).rejects.toThrow('status');
     vi.stubGlobal('fetch', async () => json({}, 500));
-    await expect(requestBlob(`${origins.market}/x`)).rejects.toThrow('status');
+    await expect(ask(`${origins.rates}/x`)).rejects.toThrow('status');
   });
 
   it('rejects when the request fails, as it does when the policy of the host forbids it', async () => {
     vi.stubGlobal('fetch', async () => {
       throw new TypeError('Failed to fetch');
     });
-    await expect(requestBlob(`${origins.market}/x`)).rejects.toThrow('offline');
+    await expect(ask(`${origins.rates}/x`)).rejects.toThrow('offline');
   });
 
   it('gives up after the time limit and aborts the request', async () => {
@@ -205,7 +182,7 @@ describe('requestBlob', () => {
           seen.addEventListener('abort', () => reject(seen!.reason));
         }),
     );
-    const pending = requestBlob(`${origins.market}/x`);
+    const pending = ask(`${origins.rates}/x`);
     const outcome = expect(pending).rejects.toThrow('timeout');
     await vi.advanceTimersByTimeAsync(requestLimitMs - 1);
     expect(seen!.aborted).toBe(false);
@@ -225,7 +202,7 @@ describe('requestBlob', () => {
         }),
     );
     const controller = new AbortController();
-    const pending = requestBlob(`${origins.market}/x`, controller.signal);
+    const pending = ask(`${origins.rates}/x`, controller.signal);
     const outcome = expect(pending).rejects.toThrow('aborted');
     controller.abort();
     await outcome;
@@ -238,7 +215,7 @@ describe('requestBlob', () => {
     vi.stubGlobal('fetch', mock);
     const controller = new AbortController();
     controller.abort();
-    await expect(requestBlob(`${origins.market}/x`, controller.signal)).rejects.toThrow('aborted');
+    await expect(ask(`${origins.rates}/x`, controller.signal)).rejects.toThrow('aborted');
     expect(mock).not.toHaveBeenCalled();
   });
 
@@ -254,7 +231,7 @@ describe('requestBlob', () => {
         { status: 200 },
       );
     });
-    const outcome = expect(requestBlob(`${origins.film}/f.mp4`)).rejects.toThrow('timeout');
+    const outcome = expect(ask(`${origins.rates}/x`)).rejects.toThrow('timeout');
     await vi.advanceTimersByTimeAsync(requestLimitMs);
     await outcome;
     expect(vi.getTimerCount()).toBe(0);
@@ -273,9 +250,7 @@ describe('requestBlob', () => {
       );
     });
     const caller = new AbortController();
-    const outcome = expect(requestBlob(`${origins.film}/f.mp4`, caller.signal)).rejects.toThrow(
-      'aborted',
-    );
+    const outcome = expect(ask(`${origins.rates}/x`, caller.signal)).rejects.toThrow('aborted');
     await vi.advanceTimersByTimeAsync(10);
     caller.abort();
     await outcome;
@@ -284,7 +259,7 @@ describe('requestBlob', () => {
 
   it('clears its timer when the answer comes', async () => {
     vi.stubGlobal('fetch', async () => json({}));
-    await requestBlob(`${origins.market}/x`);
+    await ask(`${origins.rates}/x`);
     expect(vi.getTimerCount()).toBe(0);
   });
 });
@@ -297,20 +272,20 @@ describe('requestJson', () => {
 
   it('returns what the parser makes of the answer', async () => {
     vi.stubGlobal('fetch', async () => json([1, 2, 3]));
-    expect(await requestJson(`${origins.market}/x`, parse)).toEqual([1, 2, 3]);
+    expect(await requestJson(`${origins.rates}/x`, parse)).toEqual([1, 2, 3]);
   });
 
   it('rejects an answer in another shape, and a body that is not JSON', async () => {
     vi.stubGlobal('fetch', async () => json({ rows: [] }));
-    await expect(requestJson(`${origins.market}/x`, parse)).rejects.toThrow('shape');
+    await expect(requestJson(`${origins.rates}/x`, parse)).rejects.toThrow('shape');
     vi.stubGlobal('fetch', async () => new Response('<html>', { status: 200 }));
-    await expect(requestJson(`${origins.market}/x`, parse)).rejects.toThrow('shape');
+    await expect(requestJson(`${origins.rates}/x`, parse)).rejects.toThrow('shape');
   });
 
   it('rejects a parser that throws, as a shape that does not fit', async () => {
     vi.stubGlobal('fetch', async () => json([1]));
     await expect(
-      requestJson(`${origins.market}/x`, () => {
+      requestJson(`${origins.rates}/x`, () => {
         throw new RangeError('x');
       }),
     ).rejects.toThrow('shape');
@@ -318,7 +293,7 @@ describe('requestJson', () => {
 
   it('passes the failures of the request on', async () => {
     vi.stubGlobal('fetch', async () => json([], 429));
-    await expect(requestJson(`${origins.market}/x`, parse)).rejects.toThrow('status');
+    await expect(requestJson(`${origins.rates}/x`, parse)).rejects.toThrow('status');
   });
 });
 
@@ -582,58 +557,6 @@ describe('createFeed', () => {
     await vi.advanceTimersByTimeAsync(0);
     expect(load).toHaveBeenCalledTimes(1);
     expect(feed.data.value).toBe(6);
-  });
-});
-
-describe('requestBlob on a body', () => {
-  it('returns the body as a blob, and fails like any other request', async () => {
-    vi.stubGlobal('fetch', async () => new Response('film', { status: 200 }));
-    const blob = await requestBlob(`${origins.film}/f.mp4`);
-    expect(await blob.text()).toBe('film');
-    vi.stubGlobal('fetch', async () => json({}, 404));
-    await expect(requestBlob(`${origins.film}/f.mp4`)).rejects.toThrow('status');
-  });
-});
-
-describe('setPicture (N04, N05)', () => {
-  it('sets a listed https address with no referrer, and CORS only when asked', () => {
-    const picture = document.createElement('img');
-    expect(setPicture(picture, `${origins.pictures}/a.jpg`)).toBe(true);
-    expect(picture.src).toBe(`${origins.pictures}/a.jpg`);
-    expect(picture.referrerPolicy).toBe('no-referrer');
-    expect(picture.crossOrigin).toBeNull();
-    const cors = document.createElement('img');
-    expect(setPicture(cors, `${origins.pictures}/b.jpg`, true)).toBe(true);
-    expect(cors.crossOrigin).toBe('anonymous');
-  });
-
-  it('sets nothing for an address that is not https, not listed, or not an address', () => {
-    const picture = document.createElement('img');
-    [
-      'http://cdn.bsky.app/a.jpg',
-      'https://evil.example/a.jpg',
-      'javascript:alert(1)',
-      5,
-      undefined,
-    ].forEach((bad) => expect(setPicture(picture, bad)).toBe(false));
-    expect(picture.getAttribute('src')).toBeNull();
-  });
-});
-
-describe('setFrame (N04, N07)', () => {
-  it('sets the sandbox and the policy before the address, for a listed address', () => {
-    const frame = document.createElement('iframe');
-    expect(setFrame(frame, `${origins.player}/embed`, 'allow-scripts')).toBe(true);
-    expect(frame.getAttribute('sandbox')).toBe('allow-scripts');
-    expect(frame.referrerPolicy).toBe('no-referrer');
-    expect(frame.src).toBe(`${origins.player}/embed`);
-  });
-
-  it('sets nothing for an address that is not listed', () => {
-    const frame = document.createElement('iframe');
-    expect(setFrame(frame, 'https://evil.example/embed', 'allow-scripts')).toBe(false);
-    expect(frame.getAttribute('src')).toBeNull();
-    expect(frame.getAttribute('sandbox')).toBeNull();
   });
 });
 

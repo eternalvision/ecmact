@@ -62,43 +62,32 @@ const mark = () => {
   return group;
 };
 
+/** The width of the mark alone on its grid: from its left edge to the right edge of its two filled nodes. */
+const markWidth = 44;
+
 /**
- * Draws the lockup: the mark in `--hot-text` (the class `logo-mark`) and the wordmark in `--wordmark` (the link color),
- * so that both follow the theme. The mark is shifted left so that its spine sits flush with the left edge.
+ * Draws the mark alone, without the wordmark, in `--hot-text` (the class `logo-mark`).
  *
  * @returns The svg element, hidden from assistive technology.
  */
-export const lockup = () => {
+export const markArt = () => {
   const root = svg('svg', {
     class: 'logo-art',
-    viewBox: `0 0 ${brand.lockupWidth} ${brand.height}`,
-    width: String(brand.lockupWidth),
+    viewBox: `${brand.markLeft} 0 ${markWidth} ${brand.height}`,
+    width: String(markWidth),
     height: String(brand.height),
-    fill: 'currentColor',
     'aria-hidden': 'true',
     focusable: 'false',
   });
-  const word = svg('g', { transform: `translate(${brand.wordOffset} 0)` });
-  word.append(
-    svg('path', { d: brand.wordFill }),
-    svg('path', {
-      d: brand.wordStroke,
-      fill: 'none',
-      stroke: 'currentColor',
-      'stroke-width': String(brand.strokeWidth),
-    }),
-  );
-  const shape = mark();
-  shape.setAttribute('transform', `translate(${-brand.markLeft} 0)`);
-  root.append(shape, word);
+  root.append(mark());
   return root;
 };
 
 /**
- * The logo as a link to the home page. The drawing is inline markup, not an image file, and the link is named by its label.
+ * The mark as a link to the home page. The drawing is inline markup, not an image file, and the link is named by its label.
  *
  * @param router - The router.
  * @returns The anchor.
  */
 export const Logo = (router: Router) =>
-  router.link({ to: '/', class: 'logo', 'aria-label': text().chrome.home }, lockup());
+  router.link({ to: '/', class: 'logo', 'aria-label': text().chrome.home }, markArt());

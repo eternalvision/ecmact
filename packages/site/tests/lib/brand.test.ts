@@ -131,15 +131,7 @@ describe('the colors of the README images (R03)', () => {
     expect(contrast(colors.tile, brand.tabs.light)).toBeGreaterThanOrEqual(3);
   });
 
-  it('takes the colors from the tokens of the site, in the order of the style sheet', () => {
-    const css = read('../../src/styles/site.css').toString();
-    const values = (token: string) =>
-      [...css.matchAll(new RegExp(`^\\s*--${token}:\\s*(#[0-9a-f]{6});`, 'gm'))].map((m) => m[1]);
-    expect(values('hot-text')).toEqual([colors.markDark, colors.markLight, colors.markLight]);
-    expect(values('wordmark')).toEqual([colors.wordDark, colors.wordLight, colors.wordLight]);
-  });
-
-  it('paints the mark of the header in the hot bronze and the wordmark in its own color', () => {
+  it('paints the mark of the header with the hot token and the wordmark with its own', () => {
     const css = read('../../src/styles/site.css').toString();
     expect(css).toMatch(/\.logo-mark\s*\{\s*fill:\s*var\(--hot-text\);\s*\}/);
     expect(css).toMatch(/\.logo\s*\{[^}]*color:\s*var\(--wordmark\);/);
@@ -153,6 +145,11 @@ describe('the colors of the README images (R03)', () => {
     const inside = new Set<string>();
     blocks.forEach(([, query, body]) => {
       if (!body?.includes('.logo-node')) return;
+      // forced colours recolour the nodes and animate nothing.
+      if (query?.startsWith('(forced-colors')) {
+        expect(body).not.toMatch(/animation/);
+        return;
+      }
       expect(query).toMatch(/^\(prefers-reduced-motion: no-preference\)( and \(hover: hover\))? $/);
       [...body.matchAll(/([^{}]+)\{([^{}]*)\}/g)].forEach(([, selector, rule]) => {
         const hover = (query ?? '').includes('hover: hover');
@@ -268,9 +265,17 @@ describe('the starter', () => {
   });
 
   it('defines its wordmark color in both schemes, like the site', () => {
-    const css = read(`${template}/src/styles.css`).toString();
-    const values = [...css.matchAll(/--wordmark:\s*(#[0-9a-f]{6});/g)].map((m) => m[1]);
-    expect(values).toEqual([brand.colors.wordDark, brand.colors.wordLight]);
+    /** The values of `--wordmark` in a stylesheet, the dark one first. */
+    const wordmarks = (path: string) =>
+      [
+        ...read(path)
+          .toString()
+          .matchAll(/--wordmark:\s*(#[0-9a-f]{6});/g),
+      ].map((m) => m[1]);
+    // the site is grey (D278) while the identity keeps its colours (D279): the starter follows the site.
+    expect([...new Set(wordmarks(`${template}/src/styles.css`))]).toEqual([
+      ...new Set(wordmarks('../../src/styles/site.css')),
+    ]);
   });
 
   it('ships the app icon as its favicon, rendered by npm run brand:images', () => {

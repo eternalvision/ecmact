@@ -51,7 +51,8 @@ const leaves = (value) =>
 const escaped = (text, quote) => text.replaceAll('\\', '\\\\').replaceAll(quote, `\\${quote}`);
 const share = {};
 for (const locale of ['en', 'ru']) {
-  const strings = leaves(messages[locale].widgets);
+  // the namespace `widgets` went with the old set (US6.2).
+  const strings = leaves(messages[locale].widgets ?? {});
   let blanked = script;
   let found = 0;
   for (const text of strings) {

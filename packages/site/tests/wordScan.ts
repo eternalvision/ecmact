@@ -1,5 +1,5 @@
 import ts from 'typescript';
-import type { WidgetSetRow } from '@site/content/widgetSet';
+import type { WidgetRow } from '@site/content/widgets';
 import { sourcePath, type Sources } from '@tests/widgetGuards';
 
 /**
@@ -199,7 +199,7 @@ export const readWords = (source: string) => {
  * @param files - The sources.
  * @returns One sentence for each problem.
  */
-export const wordProblems = (rows: WidgetSetRow[], files: Sources) =>
+export const wordProblems = (rows: WidgetRow[], files: Sources) =>
   rows.flatMap((row) => {
     const { record = {}, outside } = readWords(files[sourcePath(row.tag)] ?? '');
     const listed = Object.fromEntries(row.words.map((word) => [word.name, word.default]));

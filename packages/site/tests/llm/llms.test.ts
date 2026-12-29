@@ -24,7 +24,6 @@ describe('renderIndex', () => {
       '## Start\n\n- [ONE](https://ecmact.dev/llm/one.md): See [more](https://ecmact.dev/llm/more.md).\n\n## Core',
     );
     expect(text).toContain('(https://ecmact.dev/llm/types.md)');
-    expect(text).toContain('(https://ecmact.dev/llm/examples.md)');
   });
 });
 

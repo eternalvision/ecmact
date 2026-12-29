@@ -27,7 +27,10 @@ const { h1, nav, p } = tags;
 const router = createRouter({
   routes: [
     { path: '/', view: () => h1('Home') },
-    { path: '/users/:id', view: ({ params }) => h1(\`User \${params.id}\`) },
+    {
+      path: '/users/:id',
+      view: ({ params }) => h1(\`User \${params.id}\`),
+    },
     { path: '/files/*', view: ({ params }) => p(params['*']) },
   ],
   notFound: () => h1('Not found'),
@@ -35,7 +38,11 @@ const router = createRouter({
 
 mount(
   '#app',
-  nav(router.link({ to: '/' }, 'Home'), ' ', router.link({ to: '/users/1' }, 'User 1')),
+  nav(
+    router.link({ to: '/' }, 'Home'),
+    ' ',
+    router.link({ to: '/users/1' }, 'User 1'),
+  ),
   router.outlet(),
 );
 `,
@@ -70,7 +77,10 @@ const { h1 } = tags;
 const router = createRouter({
   routes: [
     { path: '/', view: () => h1('Home') },
-    { path: '/settings', view: async () => (await import('./settings')).settingsView() },
+    {
+      path: '/settings',
+      view: async () => (await import('./settings')).settingsView(),
+    },
   ],
 });
 `,
@@ -105,7 +115,10 @@ const { h1, p } = tags;
 const router = createRouter({
   routes: [
     { path: '/', view: () => h1('Home') },
-    { path: '/search', view: ({ query }) => h1(\`Results for \${query.get('q') ?? ''}\`) },
+    {
+      path: '/search',
+      view: ({ query }) => h1(\`Results for \${query.get('q') ?? ''}\`),
+    },
   ],
 });
 
@@ -169,10 +182,15 @@ const { h1 } = tags;
 const session = signal<{ admin: boolean } | null>(null);
 
 const router = createRouter({
-  beforeEach: (to) => (to.path.startsWith('/admin') && !session.value ? '/login' : true),
+  beforeEach: (to) =>
+    to.path.startsWith('/admin') && !session.value ? '/login' : true,
   routes: [
     { path: '/', view: () => h1('Home') },
-    { path: '/admin', view: () => h1('Admin'), beforeEnter: () => session.value?.admin || '/' },
+    {
+      path: '/admin',
+      view: () => h1('Admin'),
+      beforeEnter: () => session.value?.admin || '/',
+    },
     { path: '/login', view: () => h1('Sign in') },
   ],
 });
@@ -203,7 +221,13 @@ if (await router.navigate('/admin')) console.log('navigated');
     code(
       'ts',
       `
-import { createHttp, createRouter, createStore, mount, tags } from 'ecmact';
+import {
+  createHttp,
+  createRouter,
+  createStore,
+  mount,
+  tags,
+} from 'ecmact';
 
 const api = createHttp({ baseURL: '/api', retry: 2 });
 const cart = createStore({ count: 0 }, (set) => ({
@@ -217,7 +241,9 @@ const router = createRouter({
       path: '/products',
       view: () => {
         const products = api.resource('/products');
-        return tags.p(() => (products.loading ? 'Loading...' : 'Loaded'));
+        return tags.p(() =>
+          products.loading ? 'Loading...' : 'Loaded',
+        );
       },
     },
   ],
@@ -235,8 +261,6 @@ mount(
       'The button counts the clicks, `/` shows `Shop`, and `/products` shows `Loading...` and then `Loaded` when the request to `/api/products` ends. See [State](/docs/state) and [HTTP client](/docs/http).',
     ),
     h2('Next step'),
-    p(
-      'The [pocket atlas](/examples#atlas) is an island with a page per place, built with nested routes, a guard and a lazy view. [Components](/docs/components) covers the views that routes show.',
-    ),
+    p('[Components](/docs/components) covers the views that routes show.'),
   ],
 };

@@ -3,31 +3,46 @@
  * while the gallery is rewritten. The stories #54 to #58 reuse it.
  */
 export const inventory = {
-  /** The twelve ids of the old demos, which the guides and links use. */
-  demoIds: [
-    'counter',
-    'todo',
-    'styled',
-    'store',
-    'form',
-    'context',
-    'http',
-    'github',
-    'posts',
-    'weather',
-    'lifecycle',
-    'widget',
-  ],
-  /** The five tags of the first gallery, with the widget that replaced each; the reference keeps an anchor for the old tag. */
+  /** The twenty-seven tags of the widgets before the deck, with the widget that succeeded each, or none (7.1); the gallery keeps an anchor for each. */
   widgetTags: {
-    'price-calculator': 'print-quote',
-    'weather-now': 'moon-dial',
-    'repo-card': 'feed-lamp',
-    'poll-widget': 'row-counter',
-    'countdown-timer': 'proof-clock',
+    'feed-lamp': 'uptime-bar',
+    'moon-dial': 'team-clock',
+    'weather-now': 'team-clock',
+    'project-card': 'repo-pulse',
+    'repo-card': 'repo-pulse',
+    'rate-swap': 'local-price',
+    'print-quote': 'price-toggle',
+    'price-calculator': 'price-toggle',
+    'mail-slip': 'waitlist-card',
+    'pin-pad': 'otp-input',
+    'poll-widget': 'poll-card',
+    'row-counter': 'cart-chip',
+    'proof-clock': 'launch-countdown',
+    'countdown-timer': 'launch-countdown',
+    'now-playing': 'audio-clip',
+    'link-tree': 'qr-share',
+    'code-sheet': 'copy-command',
+    'news-wire': 'whats-new',
+    'blog-roll': 'whats-new',
+    'morse-key': '',
+    'fret-map': '',
+    'clue-box': '',
+    'name-badge': '',
+    'market-chart': '',
+    'sky-feed': '',
+    'weather-strip': '',
+    'film-strip': '',
   } as Record<string, string>,
-  /** The four host pages, under the base path, as files of `public`. */
-  hosts: ['/hosts/cafe.html', '/hosts/terminal.html', '/hosts/zine.html', '/hosts/kids.html'],
+  /** The seven host pages of the old gallery, under the base path, as files of `public`; each answers with the page of W09. */
+  hosts: [
+    '/hosts/cafe.html',
+    '/hosts/terminal.html',
+    '/hosts/zine.html',
+    '/hosts/kids.html',
+    '/hosts/newsroom.html',
+    '/hosts/portfolio.html',
+    '/hosts/travel.html',
+  ],
   /** The addresses of the starters, each with the Worker (`workers/<name>`) that serves it (D225). */
   deployed: {
     'https://starter.ecmact.dev/': 'starter',

@@ -12,8 +12,8 @@ const storageKey = 'ecmact-site-theme';
 const addMetas = () => {
   document.head.insertAdjacentHTML(
     'beforeend',
-    '<meta name="theme-color" content="#f3f1ee" media="(prefers-color-scheme: light)">' +
-      '<meta name="theme-color" content="#0d0b09" media="(prefers-color-scheme: dark)">',
+    '<meta name="theme-color" content="#b5b5b5" media="(prefers-color-scheme: light)">' +
+      '<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">',
   );
 };
 
@@ -238,7 +238,16 @@ describe('stylesheet themes', () => {
     ) as Record<string, string>;
   };
 
-  const darkSelector = ":root, .code, .cast, .site-header[data-home='true'], .stage";
+  /**
+   * Reads the body of the first rule with exactly this selector.
+   *
+   * @param selector - The selector, as written.
+   * @returns The body.
+   */
+  const body = (selector: string) =>
+    rules().find((rule) => rule.selector === selector.replace(/\s+/g, ' '))!.body;
+
+  const darkSelector = ':root, .code, .cast, .dock, .fold, .table-wrap, .stage, .tip';
   const lightSystemSelector = ":root:not([data-theme='dark'])";
   const lightSelector = ":root[data-theme='light']";
 
@@ -299,12 +308,8 @@ describe('stylesheet themes', () => {
     '--cast-deep',
     '--cast-mid',
     '--cast-vein',
-    '--cast-light',
     '--cast-glow',
     '--cast-ring',
-    '--docs-deep',
-    '--docs-mid',
-    '--docs-vein',
   ];
 
   it('paints the stage of an example from the dark set, the same in every theme (X03)', () => {
@@ -319,8 +324,8 @@ describe('stylesheet themes', () => {
     expect(stylesheet).toMatch(
       /@media \(prefers-color-scheme: light\) \{\s*:root:not\(\[data-theme='dark'\]\)/,
     );
-    expect(dark['--ink']).toBe('#0d0b09');
-    expect(light['--ink']).toBe('#f3f1ee');
+    expect(dark['--ink']).toBe('#0a0a0a');
+    expect(light['--ink']).toBe('#b5b5b5');
     expect(system).toEqual(light);
   });
 
@@ -351,7 +356,6 @@ describe('stylesheet themes', () => {
   });
 
   it('sets color-scheme with the theme', () => {
-    const body = (selector: string) => rules().find((rule) => rule.selector === selector)!.body;
     expect(body(darkSelector)).toContain('color-scheme: dark;');
     expect(body(lightSelector)).toContain('color-scheme: light;');
     expect(body(lightSystemSelector)).toContain('color-scheme: light;');
@@ -375,22 +379,29 @@ describe('stylesheet themes', () => {
 
   it('uses only declared tokens', () => {
     const used = new Set([...stylesheet.matchAll(/var\((--[\w-]+)/g)].map((match) => match[1]));
-    // `--i` is the place of a card in the fan, set by the page on the card itself; `--open` is the share of the fan that is open, set by the scroll script on the cards; `--step` and `--cw` are the step and the width of a card; `--tilt` is how far the code card lies back, set by the scroll script on the card; `--page` is the colour of the page for the scopes where `--ink` is the dark; `--fade` is the height of the strip where the back of the cast panel fades out; `--tip-arrow` is how far along the tooltip of a name in code its arrow sits, set by the script, and `--rise` is the way the tooltip rises when it opens.
+    // `--i` is the place of a card in the fan, set by the page on the card itself; `--open` is the share of the fan that is open, set by the scroll script on the cards; `--step` and `--cw` are the step and the width of a card; `--tilt` is how far the code card lies back, set by the scroll script on the card; `--page` is the colour of the page for the scopes where `--ink` is the dark; `--tip-arrow` is how far along the tooltip of a name in code its arrow sits, set by the script, `--rise` is the way the tooltip rises when it opens, and `--grain-text` is the dimmest text colour of a surface with the grain gradient.
     const others = new Set([
       '--font',
+      '--display',
       '--mono',
       '--radius',
-      '--header',
+      '--dock',
+      // `--grow` is the size of what an item of the dock shows, set by the dock while the pointer is on it.
+      '--grow',
+      // `--peak` is the most an item of the dock may grow, set by the dock when the focus arrives in it.
+      '--peak',
       '--i',
       '--open',
       '--unlit',
       '--step',
       '--cw',
-      '--fade',
       '--tilt',
       '--page',
       '--tip-arrow',
       '--rise',
+      '--grain-text',
+      // `--cd-shade` is the shade of a card of the fan, set on the card and used also where it arrives.
+      '--cd-shade',
     ]);
     used.forEach((name) => {
       expect(names.includes(name!) || others.has(name!), name).toBe(true);
@@ -408,21 +419,56 @@ describe('stylesheet themes', () => {
     );
   });
 
-  it('gives the code card, the cast panel, the bar over it and the stage the dark set under both themes (A07)', () => {
+  it('fills the search field of the topics card with the ink of the card, so the typed text reads in both themes', () => {
+    // the field stands in a card of the dark set: `--page` is the page of the theme, light under the light text of the card.
+    expect(body('.sidebar-search')).toContain('background: var(--ink);');
+  });
+
+  it.each(['.fold', '.table-wrap'])(
+    'gives %s its own ground and text of the dark set, so it reads without the gradient',
+    (selector) => {
+      // the dark set is scoped on it, and the inherited colour of the page is the dark text of the light theme.
+      const joined = rules()
+        .filter((candidate) => candidate.selector === selector)
+        .map((candidate) => candidate.body)
+        .join(';');
+      expect(joined).toContain('background: var(--panel-2);');
+      expect(joined).toMatch(/(^|;|\s)color: var\(--text\);/);
+    },
+  );
+
+  it('takes the ground of the editorial widgets away on their tiles of the stage, and nowhere else (D276)', () => {
+    const deck = readFileSync(resolve(siteDir, 'src/styles/deck.css')).toString();
+    expect(deck).toContain(
+      '.deck-tile > :is(scroll-badge, big-stat, photo-stack) {\n  --w-bg: transparent;\n}',
+    );
+    expect(deck.match(/--w-bg:\s*transparent/g)).toHaveLength(1);
+  });
+
+  it('gives the code card, the cast panel, the dock, the stage and the code tooltip the dark set under both themes (A07)', () => {
     const rule = rules().find((candidate) => candidate.selector === darkSelector)!;
     expect(rule.selector.split(', ')).toEqual([
       ':root',
       '.code',
       '.cast',
-      ".site-header[data-home='true']",
+      '.dock',
+      '.fold',
+      '.table-wrap',
       '.stage',
+      '.tip',
     ]);
     expect(rule.body).toContain('color-scheme: dark;');
     names.forEach((name) => expect(rule.body, name).toContain(`${name}:`));
     // No other rule declares a token, so nothing can reach the scopes from outside the three blocks.
     const blocks = [darkSelector, lightSystemSelector, lightSelector];
+    // the one exception: a surface with the grain gradient lifts its dim colours over it (D272).
+    const lifted = '.code.has-grain, .fold.has-grain, .table-wrap.has-grain';
+    // the cap of the gradient is set by `--cast-muted`, so the darker colours are lifted to it too.
+    expect(rules().find((candidate) => candidate.selector === lifted)!.body).toContain(
+      '--bronze: var(--grain-text)',
+    );
     rules()
-      .filter((candidate) => !blocks.includes(candidate.selector))
+      .filter((candidate) => ![...blocks, lifted].includes(candidate.selector))
       .forEach((candidate) => {
         names.forEach((name) => {
           expect(candidate.body, `${candidate.selector} declares ${name}`).not.toMatch(
@@ -440,7 +486,7 @@ describe('stylesheet themes', () => {
       const rule = rules().find((candidate) => candidate.selector === selector)!;
       const alpha = Number(/--unlit:\s*([\d.]+);/.exec(rule.body)![1]);
       const systemRule = rules().find((candidate) => candidate.selector === lightSystemSelector)!;
-      expect(/--unlit:\s*([\d.]+);/.exec(systemRule.body)![1]).toBe('0.47');
+      expect(/--unlit:\s*([\d.]+);/.exec(systemRule.body)![1]).toBe('0.5');
       const mix = (ink: string, page: string) =>
         '#' +
         [1, 3, 5]
@@ -453,9 +499,8 @@ describe('stylesheet themes', () => {
           })
           .join('');
       expect(contrast(mix(t['--text']!, t['--ink']!), t['--ink']!)).toBeGreaterThanOrEqual(3);
-      expect(alpha).toBe(name === 'dark' ? 0.38 : 0.47);
-      // A marked word in the hot colour would fall to 2:1, so it keeps the text colour until it is lit.
-      expect(contrast(mix(t['--hot-text']!, t['--ink']!), t['--ink']!)).toBeLessThan(3);
+      expect(alpha).toBe(name === 'dark' ? 0.4 : 0.5);
+      // A marked word keeps the text colour until it is lit.
       expect(
         rules().find(
           (candidate) => candidate.selector === ".home[data-motion='live'] .reveal .hot:not(.on)",
@@ -504,42 +549,42 @@ describe('stylesheet themes', () => {
     },
   );
 
-  it('keeps the code colours of the plan, the same in both themes (PL18)', () => {
+  it('keeps the code colours of D278, the same in both themes', () => {
     const { dark, light } = themes();
     const expected = {
-      '--tok-keyword': '#f2b66b',
-      '--tok-tag': '#f2b66b',
-      '--tok-string': '#9fc7bb',
-      '--tok-function': '#e9d3b4',
-      '--tok-type': '#e9d3b4',
-      '--tok-number': '#e8a76d',
-      '--tok-attribute': '#e8a76d',
-      '--tok-comment': '#8c8072',
-      '--tok-punctuation': '#8c8072',
-      '--code-text': '#e9e0d2',
+      '--tok-keyword': '#ffffff',
+      '--tok-tag': '#ffffff',
+      '--tok-string': '#b5b5b5',
+      '--tok-function': '#dedede',
+      '--tok-type': '#dedede',
+      '--tok-number': '#b5b5b5',
+      '--tok-attribute': '#b5b5b5',
+      '--tok-comment': '#868686',
+      '--tok-punctuation': '#868686',
+      '--code-text': '#dedede',
+      '--code': '#0a0a0a',
     };
     expect(dark).toMatchObject(expected);
     expect(light).toMatchObject(expected);
   });
 
-  it('holds the value of every token of section 7.1 in both themes', () => {
+  it('holds the value of every token of D278 in both themes', () => {
     const { dark, light } = themes();
     const table: Record<string, [string, string]> = {
-      '--ink': ['#0d0b09', '#f3f1ee'],
-      '--panel': ['#18140f', '#ffffff'],
-      '--panel-2': ['#211b15', '#ebe7e1'],
-      '--line': ['#2e261d', '#d9d2c7'],
-      '--text': ['#efe6d8', '#1c1712'],
-      '--muted': ['#a89c8c', '#62584c'],
-      '--bronze': ['#a98f6c', '#745f44'],
-      '--bronze-hot': ['#c6ad88', '#a98f6c'],
-      '--bronze-hover': ['#c6ad88', '#574833'],
-      '--hot-text': ['#c6ad88', '#745f44'],
-      '--wordmark': ['#c6ad88', '#3a2e1f'],
-      '--focus': ['#c6ad88', '#745f44'],
-      '--on-bronze': ['#1a120a', '#fff8ef'],
-      '--patina': ['#5f9c8f', '#326a60'],
-      '--code': ['#15110d', '#1a1510'],
+      '--ink': ['#0a0a0a', '#b5b5b5'],
+      '--panel': ['#111111', '#c4c4c4'],
+      '--panel-2': ['#181818', '#a8a8a8'],
+      '--line': ['#2e2e2e', '#868686'],
+      '--text': ['#dedede', '#0a0a0a'],
+      '--muted': ['#9a9a9a', '#2e2e2e'],
+      '--bronze': ['#b5b5b5', '#2e2e2e'],
+      '--bronze-hot': ['#dedede', '#585858'],
+      '--bronze-hover': ['#dedede', '#0a0a0a'],
+      '--hot-text': ['#dedede', '#0a0a0a'],
+      '--wordmark': ['#dedede', '#0a0a0a'],
+      '--focus': ['#dedede', '#0a0a0a'],
+      '--on-bronze': ['#0a0a0a', '#dedede'],
+      '--patina': ['#868686', '#2e2e2e'],
     };
     Object.entries(table).forEach(([name, [d, l]]) => {
       expect(dark[name], `${name} dark`).toBe(d);
@@ -547,21 +592,59 @@ describe('stylesheet themes', () => {
     });
   });
 
-  it('holds the cast tokens of section 7.1, the same in both themes', () => {
+  it('holds the cast tokens of D278, the same in both themes', () => {
     const { dark, light } = themes();
     const cast = {
-      '--cast-ink': '#0b0806',
-      '--cast-text': '#f4ebde',
-      '--cast-muted': '#d8c9b4',
-      '--cast-deep': '#6b2d12',
-      '--cast-mid': '#b0651f',
-      '--cast-vein': '#f2b66b',
-      '--cast-light': '#c97a2c',
-      '--cast-glow': '#ffcf8a',
-      '--cast-ring': '#fff6e6',
+      '--cast-ink': '#070707',
+      '--cast-text': '#dedede',
+      '--cast-muted': '#b5b5b5',
+      '--cast-deep': '#1c1c1c',
+      '--cast-mid': '#333333',
+      '--cast-vein': '#585858',
+      '--cast-glow': '#b5b5b5',
+      '--cast-ring': '#ffffff',
     };
     expect(dark).toMatchObject(cast);
     expect(light).toMatchObject(cast);
+  });
+
+  it('keeps every code colour that is not lifted over the gradient as light as the text the cap is set by', () => {
+    const { dark } = themes();
+    const lifted = ['--tok-comment', '--tok-punctuation'];
+    expect(body('.code,\n.fold,\n.table-wrap')).toContain('--grain-text: var(--cast-muted);');
+    Object.keys(dark)
+      .filter((token) => token.startsWith('--tok-') && !lifted.includes(token))
+      .forEach((token) => {
+        expect(contrast(dark[token]!, '#000000'), token).toBeGreaterThanOrEqual(
+          contrast(dark['--cast-muted']!, '#000000'),
+        );
+      });
+  });
+
+  it('keeps the tooltip of a name in code light on dark, with its text at 4.5:1 (D278)', () => {
+    const { dark } = themes();
+    expect(body('.tip')).toContain('background: var(--text);');
+    expect(body('.tip')).toContain('color: var(--ink);');
+    expect(body('.tip')).toContain('border-radius: 14px;');
+    expect(body('.tip-area')).toContain('color: var(--cast-vein);');
+    ['--ink', '--cast-vein'].forEach((ink) =>
+      expect(contrast(dark[ink]!, dark['--text']!), ink).toBeGreaterThanOrEqual(4.5),
+    );
+  });
+
+  it('draws no border line anywhere in the site, the ring of the spinner apart (D278)', () => {
+    const lines = ['site.css', 'deck.css', 'showcase.css'].flatMap(
+      (file) =>
+        readFileSync(resolve(siteDir, 'src/styles', file))
+          .toString()
+          .match(
+            /(?<![\w-])border(?:-(?:top|right|bottom|left))?(?:-(?:color|width|style))?:[^;]+;/g,
+          ) ?? [],
+    );
+    expect(lines.filter((line) => !/:\s*(0|none);/.test(line))).toEqual([
+      'border: 3px solid var(--line);',
+      'border-top-color: var(--bronze);',
+    ]);
   });
 
   it('keeps the text of the cast panel at 4.5:1 on its base, and the two tones of the ring at 3:1 (A01, A02)', () => {
@@ -594,7 +677,7 @@ describe('stylesheet themes', () => {
 
   describe('the tokens of the stage (G08)', () => {
     const stage = () => tokens(':root');
-    const names = ['--paper', '--paper-ink', '--paper-muted', '--paper-line', '--paper-focus'];
+    const names = ['--paper', '--paper-ink', '--paper-muted', '--paper-line'];
 
     it('declares the paper of the study and its inks once, in the rule that holds no theme', () => {
       expect(Object.keys(stage()).sort()).toEqual([...names].sort());
@@ -611,11 +694,10 @@ describe('stylesheet themes', () => {
       });
     });
 
-    it('keeps the inks readable on the paper, and the focus ring and the dashed box visible (A02)', () => {
+    it('keeps the inks readable on each other (A02)', () => {
       const { '--paper': paper, '--paper-ink': ink, '--paper-muted': muted } = stage();
       expect(contrast(ink!, paper!)).toBeGreaterThanOrEqual(7);
       expect(contrast(muted!, paper!)).toBeGreaterThanOrEqual(4.5);
-      expect(contrast(stage()['--paper-focus']!, paper!)).toBeGreaterThanOrEqual(3);
       expect(contrast(muted!, stage()['--paper-line']!)).toBeGreaterThanOrEqual(4.5);
     });
   });
@@ -659,6 +741,12 @@ const faces = () =>
     ),
   );
 
+/** The faces that every page of the site may ask for. */
+const served = () => faces().filter((rule) => rule['src']!.startsWith("url('/fonts/"));
+
+/** The faces of the deck pages, at the address of the embed Worker. */
+const deck = () => faces().filter((rule) => !rule['src']!.startsWith("url('/fonts/"));
+
 const latin =
   'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
 const cyrillic = 'U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116';
@@ -696,7 +784,7 @@ describe('foreignAddresses', () => {
   it('lets the own origin and a path of the site pass', () => {
     expect(foreignAddresses(`<link href="${own}/ecmact/">`)).toEqual([]);
     expect(foreignAddresses(`<link href="${own.toUpperCase()}/ecmact/">`)).toEqual([]);
-    expect(foreignAddresses("url('/fonts/geist-latin.woff2')")).toEqual([]);
+    expect(foreignAddresses("url('/fonts/inter-latin.woff2')")).toEqual([]);
   });
 });
 
@@ -705,43 +793,67 @@ describe('no other origin (F02)', () => {
     const withoutText = pageHtml.replace(/<noscript\s*>[\s\S]*?<\/noscript\s*>/, '');
     expect(withoutText).not.toBe(pageHtml);
     expect(foreignAddresses(withoutText)).toEqual([]);
-    expect(foreignAddresses(pageHtml)).toEqual(['https://github.com/eternalvision/ecmact.']);
+    expect(foreignAddresses(pageHtml)).toEqual([
+      'https://github.com/eternalvision/ecmact.',
+      'https://github.com/eternalvision/ecmact#readme',
+    ]);
   });
 
-  it('site.css names no address of another origin, in a comment or out of it', () => {
-    expect(foreignAddresses(cssText)).toEqual([]);
+  it('index.html says in its noscript text where the widgets can be read, and links the README (AC-13)', () => {
+    const [, line] = /<noscript\s*>([\s\S]*?)<\/noscript\s*>/.exec(pageHtml)!;
+    const noscript = new DOMParser().parseFromString(line!, 'text/html').body;
+    const text = noscript.textContent.replace(/\s+/g, ' ').trim();
+    expect(text).toBe(
+      'ECMact documentation needs JavaScript. The source is at https://github.com/eternalvision/ecmact. ' +
+        'The widgets and their source can be read in the README of the repository.',
+    );
+    expect(line).toMatch(
+      /<a href="https:\/\/github\.com\/eternalvision\/ecmact#readme">README of the repository<\/a\s*>/,
+    );
+  });
+
+  it('site.css names no other origin than the font folder of the embed Worker (D225)', () => {
+    const addresses = foreignAddresses(cssText);
+    expect(addresses.length).toBeGreaterThan(0);
+    for (const address of addresses)
+      expect(address).toMatch(/^https:\/\/embed\.ecmact\.dev\/fonts\//);
   });
 });
 
 describe('font faces (F01, F03)', () => {
-  it('declares Geist and Geist Mono, latin and cyrillic, swapped in, with their ranges', () => {
-    const rules = faces();
+  it('declares Inter, the display italic and Geist Mono, latin and cyrillic, swapped in, with their ranges', () => {
+    const rules = served();
     expect(rules.map((rule) => [rule['font-family'], rule['unicode-range']])).toEqual([
-      ["'Geist'", latin],
-      ["'Geist'", cyrillic],
+      ["'Inter'", latin],
+      ["'Inter'", cyrillic],
+      ["'Cormorant Garamond'", latin],
+      ["'Cormorant Garamond'", cyrillic],
       ["'Geist Mono'", latin],
       ["'Geist Mono'", cyrillic],
     ]);
-    expect(rules.map((rule) => rule['font-weight'])).toEqual([
-      '400 700',
-      '400 700',
-      '400 700',
-      '400 700',
+    expect(rules.map((rule) => [rule['font-weight'], rule['font-style']])).toEqual([
+      ['400 700', 'normal'],
+      ['400 700', 'normal'],
+      ['500 600', 'italic'],
+      ['500 600', 'italic'],
+      ['400 700', 'normal'],
+      ['400 700', 'normal'],
     ]);
-    for (const rule of rules) {
-      expect(rule['font-display']).toBe('swap');
-      expect(rule['font-style']).toBe('normal');
-    }
+    for (const rule of rules) expect(rule['font-display']).toBe('swap');
   });
 
   it('points each face at a woff2 file of the site that exists', () => {
-    const sources = faces().map((rule) => rule['src']);
-    expect(sources).toEqual([
-      "url('/fonts/geist-latin.woff2') format('woff2')",
-      "url('/fonts/geist-cyrillic.woff2') format('woff2')",
-      "url('/fonts/geist-mono-latin.woff2') format('woff2')",
-      "url('/fonts/geist-mono-cyrillic.woff2') format('woff2')",
-    ]);
+    const sources = served().map((rule) => rule['src']);
+    expect(sources).toEqual(
+      [
+        'inter-latin',
+        'inter-cyrillic',
+        'cormorant-garamond-latin-italic',
+        'cormorant-garamond-cyrillic-italic',
+        'geist-mono-latin',
+        'geist-mono-cyrillic',
+      ].map((name) => `url('/fonts/${name}.woff2') format('woff2')`),
+    );
     for (const source of sources) {
       const file = /url\('\/fonts\/([^']+)'\)/.exec(source!)![1]!;
       expect(statSync(resolve(fontsDir, file)).size).toBeGreaterThan(10000);
@@ -749,16 +861,59 @@ describe('font faces (F01, F03)', () => {
     }
   });
 
-  it('keeps the exact files that Google Fonts served (Geist 1.800, Geist Mono 1.701)', () => {
+  it('declares the two families of the deck pages at the files the widgets script serves (PL6, PL34)', () => {
+    const manifest = JSON.parse(
+      readFileSync(
+        resolve(siteDir, '../../docs/sessions/19122026-WidgetSet/measure/fonts.json'),
+      ).toString(),
+    ) as object;
+    const rules = deck();
+    expect([...new Set(rules.map((rule) => rule['font-family']))]).toEqual([
+      "'Inter Tight'",
+      "'JetBrains Mono'",
+    ]);
+    const files = rules.map(
+      (rule) =>
+        /^url\('https:\/\/embed\.ecmact\.dev\/fonts\/([\w-]+\.woff2)'\) format\('woff2'\)$/.exec(
+          rule['src']!,
+        )?.[1],
+    );
+    expect(files).toHaveLength(4);
+    const recorded = JSON.stringify(manifest);
+    for (const [index, file] of files.entries()) {
+      expect(recorded).toContain(file!);
+      expect(statSync(resolve(siteDir, 'widget-public/fonts', file!)).size).toBeGreaterThan(1000);
+      expect(rules[index]!['font-display']).toBe('swap');
+    }
+  });
+
+  it('keeps the exact files that Google Fonts served', () => {
     const hashes = Object.fromEntries(
-      ['geist-latin', 'geist-cyrillic', 'geist-mono-latin', 'geist-mono-cyrillic'].map((name) => {
+      [
+        'inter-latin',
+        'inter-cyrillic',
+        'cormorant-garamond-latin-italic',
+        'cormorant-garamond-cyrillic-italic',
+        'geist-latin',
+        'geist-mono-latin',
+        'geist-mono-cyrillic',
+      ].map((name) => {
         const bytes = readFileSync(resolve(fontsDir, `${name}.woff2`));
         return [name, [bytes.length, createHash('sha256').update(bytes).digest('hex')]];
       }),
     );
     expect(hashes).toEqual({
+      'inter-latin': [48260, 'b7d69bafd0704aab5f420a560e89d7d1d9794670d298c0f9c643313cc15fbe38'],
+      'inter-cyrillic': [18540, 'b79dfca183e19e3577c90b4add05baa6a75716d5e58bf61af6630a7412f57602'],
+      'cormorant-garamond-latin-italic': [
+        39304,
+        'e6d6d1d73858aa9b66f3a3539f9dec22faab2276e61ad1d813bc04dd59c9c122',
+      ],
+      'cormorant-garamond-cyrillic-italic': [
+        21264,
+        '3170a883f1968a2d1135259e40fd88508da70c20337e491f171f9405d0749053',
+      ],
       'geist-latin': [29288, '9b6f5ff45b278c744b5f379a2c4ecbaf858a842b8eaf82ac8d21b699ca16c608'],
-      'geist-cyrillic': [14900, '6129fc8571c3e0cb0a4c41f5160c974a843b055009dc4ad8858bd808e18a2d86'],
       'geist-mono-latin': [
         23108,
         '5f3d6ad60f29d6cb708414ec6887163d63bf197377ef5417d2483ff31ace6c3b',
@@ -770,18 +925,19 @@ describe('font faces (F01, F03)', () => {
     });
   });
 
-  it('sets the stacks in Geist and Geist Mono, with no IBM Plex Mono', () => {
-    expect(sheetText).toMatch(/--font:\s*Geist,/);
+  it('sets text in Inter, headings in the display italic and code in Geist Mono, with no IBM Plex Mono', () => {
+    expect(sheetText).toMatch(/--font:\s*Inter,/);
+    expect(sheetText).toMatch(/--display:\s*'Cormorant Garamond',/);
     expect(sheetText).toMatch(/--mono:\s*'Geist Mono',\s*ui-monospace/);
     expect(cssText).not.toContain('IBM Plex');
   });
 
-  it('preloads only the Latin file of Geist, so the English page asks for no Cyrillic', () => {
+  it('preloads only the Latin file of Inter, so the English page asks for no Cyrillic', () => {
     const links = (pageHtml.match(/<link\s[^>]*rel="preload"[^>]*>/g) ?? []).map((link) =>
       link.replace(/\s+/g, ' '),
     );
     expect(links).toEqual([
-      '<link rel="preload" as="font" type="font/woff2" crossorigin href="%BASE_URL%fonts/geist-latin.woff2" />',
+      '<link rel="preload" as="font" type="font/woff2" crossorigin href="%BASE_URL%fonts/inter-latin.woff2" />',
     ]);
   });
 });
@@ -790,6 +946,15 @@ describe('licence (F04)', () => {
   it('ships OFL.txt beside the font files, naming the Geist project', () => {
     const licence = readFileSync(resolve(fontsDir, 'OFL.txt')).toString();
     expect(licence).toContain('The Geist Project Authors');
+    expect(licence).toContain('SIL OPEN FONT LICENSE Version 1.1');
+  });
+
+  it.each([
+    ['OFL-inter.txt', 'The Inter Project Authors'],
+    ['OFL-cormorant-garamond.txt', 'The Cormorant Project Authors'],
+  ])('ships %s beside the font files, naming its authors', (file, authors) => {
+    const licence = readFileSync(resolve(fontsDir, file)).toString();
+    expect(licence).toContain(authors);
     expect(licence).toContain('SIL OPEN FONT LICENSE Version 1.1');
   });
 
@@ -814,32 +979,50 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     return new RegExp(`(?:^|\\})\\s*${escaped}\\s*\\{([^{}]*)\\}`).exec(sheetText)?.[1] ?? '';
   };
 
-  it('draws the bar as the rounded panel of W01 and W07', () => {
-    const bar = body('.bar');
-    expect(bar).toContain('border-radius: 18px');
-    expect(bar).toContain('background: var(--panel)');
-    expect(bar).toContain('border: 1px solid var(--line)');
+  it('draws the dock as one drop fixed at the bottom, above the page, with a back under its items', () => {
+    const dock = body('.dock');
+    expect(dock).toContain('position: fixed');
+    expect(dock).toContain('bottom: 12px');
+    expect(dock).toContain('border-radius: 32px');
+    expect(dock).toContain('var(--cast-ink)');
+    expect(body('canvas.grain')).toContain('z-index: -1');
+    expect(body('canvas.grain')).toContain('pointer-events: none');
   });
 
-  it('moves the links and both controls into the menu below 860 px (C02)', () => {
-    const block = /@media \(max-width: 860px\) \{([\s\S]*?)\n\}\n/.exec(sheetText)?.[1] ?? '';
-    expect(block).toMatch(/\.menu \{\s*display: inline-grid;/);
-    expect(block).toMatch(/\.nav \{[^}]*display: none;[^}]*position: absolute;/);
-    expect(block).toMatch(/\.nav\[data-open='true'\] \{\s*display: grid;/);
-    expect(body('.menu')).toContain('display: none');
+  it('gives every page room for the dock, at its end and for what takes the focus', () => {
+    expect(body(':root')).toContain('--dock: 96px');
+    expect(body('body')).toContain('padding-bottom: var(--dock)');
+    expect(body('html')).toContain('scroll-padding-bottom: var(--dock)');
   });
 
-  it('keeps every control at least 24 px by 24 px (A03)', () => {
-    const ib = body('.ib');
-    expect(Number(/min-width: (\d+)px/.exec(ib)?.[1])).toBeGreaterThanOrEqual(24);
-    expect(Number(/height: (\d+)px/.exec(ib)?.[1])).toBeGreaterThanOrEqual(24);
+  it('keeps every item of the dock at least 44 px by 44 px and changes only the size of what it shows (A03)', () => {
+    const item = body('.dock-nav > *');
+    expect(item).toContain('min-width: 44px');
+    expect(item).toContain('height: 44px');
+    expect(sheetText).toMatch(
+      /@media \(prefers-reduced-motion: no-preference\) \{\s*\.dock-nav > \* > \* \{\s*transform: scale\(var\(--grow, 1\)\);/,
+    );
+    expect(sheetText).toMatch(
+      /\.dock:not\(:hover\) \.dock-nav > :focus-visible > \* \{\s*transform: scale\(var\(--peak, 1\.35\)\);/,
+    );
+    expect(sheetText).toMatch(
+      /\.dock:not\(:hover\) \.dock-nav > :focus-visible \+ \* > \*,\s*\.dock:not\(:hover\) \.dock-nav > :has\(\+ :focus-visible\) > \* \{\s*transform: scale\(min\(1\.15, var\(--peak, 1\.35\)\)\);/,
+    );
+    expect(body('.dock')).not.toMatch(/border:|inset/);
+  });
+
+  it('tells the current item of the dock by its weight alone, with no bead (D278)', () => {
+    expect(sheetText).toMatch(
+      /\.dock-nav > a\[aria-current='page'\],\s*\.dock-nav > a\[data-current='true'\] \{\s*font-weight: 650;\s*\}/,
+    );
+    expect(sheetText).not.toMatch(/\.dock-nav > a[^{]*::after/);
   });
 
   it('has pills, solid and ghost, and no square button of the old look (C03)', () => {
     expect(body('.pill')).toContain('border-radius: 999px');
     expect(body('.pill.solid')).toContain('background: var(--bronze)');
     expect(body('.pill.solid:hover')).toContain('background: var(--bronze-hover)');
-    expect(body('.pill.ghost')).toContain('border-color: var(--line)');
+    expect(body('.pill.ghost')).toContain('background: var(--line)');
     expect(sheetText).not.toMatch(/\.button\b/);
   });
 
@@ -848,86 +1031,29 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     expect(sheetText).not.toMatch(/outline:\s*(none|0)/);
   });
 
-  it('draws the mark of the current section and the icon of the menu button', () => {
-    expect(body(".nav > a[data-current='true']")).toBeDefined();
-    expect(sheetText).toMatch(
-      /\.nav > a\[aria-current='page'\],\s*\.nav > a\[data-current='true'\] \{[^}]*inset 0 -2px 0 var\(--bronze\)/,
-    );
-    expect(sheetText).toMatch(
-      /\.menu\[aria-expanded='false'\] \.icon-menu,\s*\.menu\[aria-expanded='true'\] \.icon-close \{\s*display: block;/,
-    );
-    expect(body('.menu svg')).toContain('display: none');
-  });
-
-  it('keeps the bar in an opaque band, so the page does not show around it', () => {
-    expect(body('.site-header')).toContain('background: var(--ink)');
-  });
-
-  it('draws the footer as the panel with a line above (W08)', () => {
-    const footer = body('.site-footer');
-    expect(footer).toContain('background: var(--panel)');
-    expect(footer).toContain('border-top: 1px solid var(--line)');
-  });
-
-  it('lays the bar over the top of the cast panel on the home page, and keeps its place in the document (C01)', () => {
-    const header = body(".site-header[data-home='true']");
-    expect(header).toContain('position: absolute');
-    expect(header).toContain('background: transparent');
-    expect(body(".site-header[data-home='true'] .bar")).toContain('background: color-mix(');
-  });
-
-  it('keeps the lights of the cast panel under the text, hidden to the pointer, and fades them out above the code card (A01, M08)', () => {
-    const melt = body('.melt');
-    expect(melt).toContain('z-index: -1');
-    expect(melt).toContain('pointer-events: none');
-    expect(melt).toMatch(/mask-image: linear-gradient\(\s*to top,\s*var\(--cast-ink\) 0%,/);
-    expect(sheetText).toMatch(
-      /\.home:not\(\[data-paused='true'\]\) \.melt span:nth-child\(1\) \{[^}]*animation: drift 15s/,
-    );
-    expect(sheetText).toMatch(/span:nth-child\(2\) \{[^}]*animation: drift 19s/);
-    expect(sheetText).toMatch(/span:nth-child\(3\) \{[^}]*animation: drift 23s/);
-    expect(sheetText).not.toMatch(/\n\.melt[^{]*\{[^}]*animation/);
-    expect(sheetText).toMatch(
-      /@media \(prefers-reduced-motion: reduce\) \{\s*\.melt span \{\s*animation: none !important;/,
-    );
+  it('gives the cast panel the flat ink of the dark page, with no gradient and nothing that moves (D274)', () => {
     const cast = body('.cast');
-    expect(cast).toContain('border-radius: 28px 28px 0 0');
-    expect(cast).not.toContain('background');
+    // the ink of its own dark scope is the ink of the dark page, so the two are one ground there.
+    expect(cast).toContain('background: var(--ink)');
+    expect(cast).toContain('border-radius: 28px');
     expect(cast).toContain('isolation: isolate');
-  });
-
-  it('veils the last strip of the cast panel with a gradient to the colour of the page, so that the glow has no edge, and keeps the content above the strip (owner, D125)', () => {
-    const cast = body('.cast');
-    expect(cast).toContain('--fade: 160px');
-    expect(cast).toContain('padding-bottom: calc(var(--fade) + 40px)');
-    const back = body('.cast-back').replace(/\s+/g, ' ');
-    expect(back).toContain('background: var(--cast-ink)');
-    expect(back).toContain('z-index: -1');
-    expect(back).toContain('pointer-events: none');
-    expect(back).not.toContain('mask');
-    const veil = body('.cast::after').replace(/\s+/g, ' ');
-    expect(veil).toContain('position: absolute');
-    expect(veil).toContain('inset: auto 0 0');
-    expect(veil).toContain('height: var(--fade)');
-    expect(veil).toContain('z-index: -1');
-    expect(veil).toContain('pointer-events: none');
-    expect(veil).toMatch(/linear-gradient\( to bottom, transparent,/);
-    expect(veil).toMatch(/, var\(--page\) \)/);
-    expect(body('.cast.has-gl::after').replace(/\s+/g, ' ')).toContain('display: none');
-    expect(body('.pause')).toContain('bottom: calc(var(--fade) + 12px)');
+    expect(cast).not.toMatch(/gradient|animation|--fade/);
+    expect(sheetText).not.toMatch(
+      /\.melt|\.cast-gl|\.cast-back|\.cast::after|\.docs-back|\.docs-gl/,
+    );
     // `--ink` is the dark inside the scope of the panel, so the page colour is read at the root, where it is the theme's.
     expect(body(':root')).toContain('--page: var(--ink)');
-    expect(body(":root, .code, .cast, .site-header[data-home='true'], .stage")).not.toContain(
+    expect(body(':root, .code, .cast, .dock, .fold, .table-wrap, .stage, .tip')).not.toContain(
       '--page',
     );
     expect(body(":root[data-theme='light']")).not.toContain('--page');
   });
 
-  it('marks the focus on the cast panel and on the bar over it with the two tones of the ring (A02)', () => {
-    expect(sheetText).toContain('outline: 2px solid var(--cast-ring)');
+  it('marks the focus on the cast panel with the two tones of the ring, and in the dock with the ring (A02)', () => {
     expect(sheetText).toMatch(
-      /\.cast :focus-visible,\s*\.site-header\[data-home='true'\] :focus-visible \{[^}]*box-shadow: 0 0 0 5px var\(--cast-ink\)/,
+      /\.cast :focus-visible \{[^}]*box-shadow: 0 0 0 5px var\(--cast-ink\)/,
     );
+    expect(body('.dock :focus-visible')).toContain('outline: 2px solid var(--cast-ring)');
   });
 
   it('tilts the code card on a wide screen by the scroll (the tilt goes from 1 to 0, upright without it) and lays it flat below 860 px (H01, H09, D125)', () => {
@@ -938,19 +1064,64 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     expect(block).toMatch(/\.float \{[^}]*transform: none;/);
   });
 
-  it('opens the fan from the middle card on a wide screen and lays it as a snap row below 860 px (H05, H09)', () => {
+  it('opens the fan from the middle card on a wide screen and stacks it below 860 px, with no sideways scroll (H05, D279)', () => {
     expect(body('.cd').replace(/\s+/g, ' ')).toContain(
       'transform: rotate(calc(var(--i) * 7deg * var(--open, 1))) translateX(calc(var(--i) * var(--step) * var(--open, 1)))',
     );
-    expect(body('.cards')).toContain('--step: min(128px, 11vw)');
+    expect(body('.cards')).toContain('--step: min(200px, 15vw)');
     expect(sheetText).toMatch(
       /@media \(min-width: 861px\) \{\s*\.cards\[data-stacked\] \.cd:not\(:last-child\) \{\s*pointer-events: none;/,
     );
-    expect(body('.cd:focus')).toContain('z-index: 3');
+    expect(body('.cd:focus-within')).toContain('z-index: 3');
     expect(body('.fan')).toContain('overflow-x: clip');
     const block = /@media \(max-width: 860px\) \{([\s\S]*?)\n\}\n/.exec(sheetText)?.[1] ?? '';
-    expect(block).toMatch(/\.cards \{[^}]*overflow-x: auto;[^}]*scroll-snap-type: x mandatory;/);
+    expect(block).toMatch(/\.cards \{[^}]*flex-wrap: wrap;/);
+    expect(block).not.toContain('overflow-x');
     expect(block).toMatch(/\.cd \{[^}]*position: static;[^}]*transform: none;/);
+  });
+
+  it('animates only the card under the pointer or the focus, and not under reduced motion (D279)', () => {
+    const block =
+      /@media \(prefers-reduced-motion: no-preference\) \{\s*\.cd > \* \{([\s\S]*?)\n\}\n/.exec(
+        sheetText,
+      )?.[1] ?? '';
+    expect(block).toContain('animation: cd-arrive');
+    expect(block).not.toContain(':not(');
+    // the card that is the target keeps still, or its edge leaves the pointer and the animation starts over.
+    expect(sheetText).not.toMatch(
+      /\.cd:(?:hover|focus-within) \{[^}]*(?:scale|animation|transform)/,
+    );
+    expect(sheetText).toMatch(/@keyframes cd-arrive \{\s*from \{\s*opacity: 0\.35;/);
+    expect(body('.cd')).not.toContain('opacity');
+  });
+
+  it('styles every scrollbar, and leaves none to scroll code sideways (D279)', () => {
+    expect(body('::-webkit-scrollbar-thumb')).toContain('var(--muted)');
+    expect(sheetText).toContain('@supports not selector(::-webkit-scrollbar)');
+    expect(body('.code pre')).toContain('white-space: pre-wrap');
+  });
+
+  it('fits the headline of the home page at 320px', () => {
+    expect(body('.cast-copy h1')).toContain('font-size: clamp(min(58px, 14.5vw), 9vw, 118px)');
+  });
+
+  it('keeps the arrow of a topic group out of the name of its button', () => {
+    expect(body('.sidebar-title::after')).toContain("content: '\\203A' / ''");
+  });
+
+  it('draws outlines and no canvas under forced colours', () => {
+    const block = /@media \(forced-colors: active\) \{([\s\S]*?)\n\}\n/.exec(sheetText)?.[1] ?? '';
+    expect(block).toMatch(/canvas\.grain \{\s*display: none;/);
+    expect(block).toContain('ButtonText');
+    expect(block).toContain('Highlight');
+    expect(block).toContain("[aria-selected='true']");
+    expect(block).toContain("[aria-current='page']");
+    // the logo follows the link colour, and the search field, which has no border of its own, gets a line.
+    expect(block).toMatch(/\.logo-mark \{\s*fill: LinkText;/);
+    expect(block).toMatch(/data-pulse='0'\] \{\s*fill: none;\s*stroke: LinkText;/);
+    expect(block).toMatch(
+      /\.sidebar-search:not\(:focus-visible\) \{\s*outline: 1px solid ButtonText;/,
+    );
   });
 
   it('hides a part of the closing call only under data-rise and only where translate is supported (M10, AC-06)', () => {
@@ -981,38 +1152,5 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
         new RegExp(`${selector.replace('.', '\\.')}(?![\\w-])`),
       ),
     );
-  });
-});
-
-const grainStyles = resolve(import.meta.dirname, '../../src/styles');
-const grainText = readFileSync(resolve(grainStyles, 'grain.css')).toString();
-const grainSheet = grainText.replace(/\/\*[\s\S]*?\*\//g, '');
-
-describe('the grain of the docs back (D224), none in the code blocks (D228)', () => {
-  it('has one rule, the layer of the docs back, and none for a code block', () => {
-    expect(grainSheet.match(/[^{}]+\{/g)?.map((rule) => rule.trim())).toEqual([
-      '.docs-back::after {',
-    ]);
-    expect(grainSheet).not.toContain('.code');
-    expect(grainSheet).not.toContain('background-image');
-    expect(grainSheet).not.toContain('--tok-');
-    expect(grainSheet.replace(/url\("data:[^"]*"\)/g, '')).not.toContain('url(');
-  });
-
-  it('is a layer of the docs back at the resolution of the screen, not a grain of the shader (D224)', () => {
-    const layer = grainSheet.slice(grainSheet.indexOf('.docs-back::after {'));
-    expect(layer).toContain('background: var(--text);');
-    expect(layer).toMatch(/(^|\s)mask-image:\s*url\("data:image\/svg\+xml,/);
-    expect(layer).toMatch(/-webkit-mask-image:\s*url\("data:image\/svg\+xml,/);
-    expect(layer).toContain('feTurbulence');
-    expect(layer).toContain('mask-size: 160px 160px;');
-  });
-
-  it('is imported by the entry module after the stylesheet of the site, which it must not be part of', () => {
-    const main = readFileSync(resolve(import.meta.dirname, '../../src/main.ts')).toString();
-    expect(main.indexOf("'@site/styles/grain.css'")).toBeGreaterThan(
-      main.indexOf("'@site/styles/site.css'"),
-    );
-    expect(readFileSync(resolve(grainStyles, 'site.css')).toString()).not.toContain('feTurbulence');
   });
 });

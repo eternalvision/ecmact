@@ -300,7 +300,7 @@ export const builtSetTags = setTags.filter((tag) =>
 
 // a row of the registry whose tag is not in `setTags` would be dropped by every check without a word: fail instead.
 const rowTags = [
-  ...readFileSync(`${process.cwd()}/packages/site/src/content/widgetSet.ts`, 'utf8').matchAll(
+  ...readFileSync(`${process.cwd()}/packages/site/src/content/widgets.ts`, 'utf8').matchAll(
     /^ {4}tag: '([^']+)'/gm,
   ),
 ].map((m) => m[1]);

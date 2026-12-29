@@ -26,8 +26,16 @@ mount(
   input({ placeholder: 'Name', bind: name }),
   input({ type: 'number', bind: age }),
   label(input({ type: 'checkbox', bind: agree }), ' I agree'),
-  select({ bind: plan }, option({ value: 'free' }, 'Free'), option({ value: 'pro' }, 'Pro')),
-  p(() => `${name.value}, ${age.value}, ${plan.value}, ${agree.value ? 'agreed' : 'not agreed'}`),
+  select(
+    { bind: plan },
+    option({ value: 'free' }, 'Free'),
+    option({ value: 'pro' }, 'Pro'),
+  ),
+  p(
+    () =>
+      `${name.value}, ${age.value}, ${plan.value}, ` +
+      (agree.value ? 'agreed' : 'not agreed'),
+  ),
 );
 ```
 
@@ -61,7 +69,10 @@ mount(
   '#app',
   input({
     value: query,
-    oninput: (event) => (query.value = (event.target as HTMLInputElement).value.toUpperCase()),
+    oninput: (event) =>
+      (query.value = (
+        event.target as HTMLInputElement
+      ).value.toUpperCase()),
   }),
   button({ onclick: () => (query.value = '') }, 'Clear'),
 );
@@ -78,17 +89,6 @@ The field shows what is typed in capitals, and **Clear** empties it.
 
 A control inside a Shadow DOM does not take part in the submission or validation of the `<form>` around it. With `field: true`, a component becomes a form-associated custom element: the form sees its `name` and the value and validity of the first `input`, `select` or `textarea` inside it.
 
-The demo is a customs declaration. The passport number, the arrival date and the goods are fields, and the receipt lists what `FormData` holds.
-
-[Example: Customs declaration](examples.md#customs)
-
-1. Press **Submit** with the passport field empty. The field is reported as invalid, and the stamp reads `REFUSED`.
-2. Type `ab123456` and press **Submit**. The stamp reads `CLEARED`, and the receipt shows `passport=ab123456` and `arrival=2026-11-21`.
-3. Tick **Seeds** and press **Submit**. The receipt gains `goods=seeds`.
-4. Tick **Nothing to declare** and press **Submit**. The goods are disabled with their fieldset, and the receipt has no `goods` line.
-5. Tick **In transit: no arrival date** and press **Submit**. The disabled date is left out, and the receipt has no `arrival` line.
-6. Press **Reset**. The fields return to their defaults, every box is unticked, and the stamp and the receipt disappear.
-
 A sign-up form with an email field and a checkbox field, logging what the form holds:
 
 ```ts title="src/main.ts"
@@ -101,7 +101,10 @@ const email = em.EmailField(
   input({ type: 'email', required: true }),
 );
 
-const agree = em.AgreeField({ field: true, name: 'agree' }, input({ type: 'checkbox', value: 'yes' }));
+const agree = em.AgreeField(
+  { field: true, name: 'agree' },
+  input({ type: 'checkbox', value: 'yes' }),
+);
 
 mount(
   '#app',
@@ -109,7 +112,9 @@ mount(
     {
       onsubmit: (event) => {
         event.preventDefault();
-        const data = new FormData(event.currentTarget as HTMLFormElement);
+        const data = new FormData(
+          event.currentTarget as HTMLFormElement,
+        );
         console.log(Object.fromEntries(data));
       },
     },
@@ -141,4 +146,4 @@ mount(
 <a id="next-step"></a>
 ## Next step
 
-Open the [customs declaration](https://ecmact.dev/examples#customs) and leave a field wrong, or send the collected values with the [HTTP client](http.md).
+Send the collected values with the [HTTP client](http.md).

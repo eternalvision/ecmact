@@ -13,7 +13,8 @@ export const source = `import { mount, signal, tags } from 'ecmact';
 const hours = signal(1);
 const estimate = () => \`$\${hours.value * 49}\`;
 
-mount('#app',
+mount(
+  '#app',
   tags.button(
     { onclick: () => hours.value++ },
     'Add an hour',

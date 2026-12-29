@@ -2,8 +2,6 @@ import { describe, expect, it } from 'vitest';
 import type { DocPage } from '@site/content/types';
 import { fence, renderPage } from '@site/llm/page';
 
-const demos = [{ id: 'exposure', title: 'Exposure', answers: ['counter'] }];
-
 const page: DocPage = {
   slug: 'made',
   title: 'Made',
@@ -19,14 +17,13 @@ const page: DocPage = {
     { type: 'code', language: 'bash', code: 'npm i' },
     { type: 'callout', tone: 'warning', text: 'Careful.' },
     { type: 'table', head: ['Name', 'Type'], rows: [['`a`', '`string | number`']] },
-    { type: 'demo', id: 'counter' },
-    { type: 'demo', id: 'nothing' },
+    { type: 'widget', tag: 'slot-picker' },
   ],
 };
 
 describe('renderPage', () => {
   it('writes every block', () => {
-    expect(renderPage(page, demos)).toBe(`# Made
+    expect(renderPage(page)).toBe(`# Made
 
 > About [signals](signals.md).
 
@@ -58,16 +55,14 @@ npm i
 | --- | --- |
 | \`a\` | \`string \\| number\` |
 
-[Example: Exposure](examples.md#exposure)
-
-Example: \`nothing\`
+[Widget: \`<slot-picker>\`](https://ecmact.dev/widgets#slot-picker)
 `);
   });
 
   it('links with a base where one is given', () => {
-    const full = renderPage(page, demos, 'https://ecmact.dev/llm/');
+    const full = renderPage(page, 'https://ecmact.dev/llm/');
     expect(full).toContain('](https://ecmact.dev/llm/signals.md#write)');
-    expect(full).toContain('](https://ecmact.dev/llm/examples.md#exposure)');
+    expect(full).toContain('](https://ecmact.dev/widgets#slot-picker)');
   });
 });
 
@@ -77,7 +72,7 @@ describe('a table cell', () => {
       ...page,
       blocks: [{ type: 'table', head: ['Key'], rows: [['a \\ b | c `\\n`']] }],
     };
-    expect(renderPage(made, demos)).toContain('| a \\\\ b \\| c `\\n` |');
+    expect(renderPage(made)).toContain('| a \\\\ b \\| c `\\n` |');
   });
 });
 

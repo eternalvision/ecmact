@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { callout, code, demo, h2, h3, ol, p, table, ul } from '@site/content/builders';
+import { callout, code, h2, h3, ol, p, table, ul, widget } from '@site/content/builders';
 import type { Block } from '@site/content/types';
 import { renderBlocks } from '@site/ui/blocks';
 import { resetLocale, useLocale } from '@tests/helpers';
@@ -37,15 +37,18 @@ const stubResizeObserver = () => {
 };
 
 /**
- * Gives an element the sizes that layout would.
+ * Gives a table wrapper the sizes that layout would.
  *
- * @param element - The element.
+ * @param element - The wrapper.
  * @param client - Its visible width.
- * @param scroll - The width of its content.
+ * @param width - The width of its table.
  */
-const resize = (element: HTMLElement, client: number, scroll: number) => {
+const resize = (element: HTMLElement, client: number, width: number) => {
   Object.defineProperty(element, 'clientWidth', { configurable: true, value: client });
-  Object.defineProperty(element, 'scrollWidth', { configurable: true, value: scroll });
+  Object.defineProperty(element.querySelector('table')!, 'offsetWidth', {
+    configurable: true,
+    value: width,
+  });
 };
 
 const render = (...blocks: Block[]) => renderAt(undefined, ...blocks);
@@ -76,6 +79,51 @@ describe('renderBlocks', () => {
       { id: 'sub', text: 'Sub', level: 3 },
       { id: 'first-thing-2', text: 'First thing', level: 2 },
     ]);
+  });
+
+  it('gives each section heading a link that copies its address and says so', async () => {
+    vi.useFakeTimers();
+    const writeText = vi.fn(async () => {});
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    const { host } = render(h2('Read `it`'), h3('Sub'));
+    const heading = host.querySelector('h2')!;
+    const link = heading.querySelector<HTMLAnchorElement>('.heading-link')!;
+    expect(heading.getAttribute('aria-label')).toBe('Read it');
+    expect(heading.textContent).toBe('Read it');
+    expect(link.getAttribute('href')).toBe('#read-it');
+    expect(link.getAttribute('aria-label')).toBe('Copy a link to the section: Read it');
+    expect(host.querySelectorAll('h3 .heading-link')).toHaveLength(1);
+    expect(link.dataset.note).toBe('');
+    link.click();
+    await vi.advanceTimersByTimeAsync(20);
+    expect(writeText).toHaveBeenCalledWith(new URL('#read-it', window.location.href).href);
+    expect(link.dataset.note).toBe('Link copied');
+    expect(document.querySelector('.sr-status')?.textContent).toBe('Link copied');
+    await vi.advanceTimersByTimeAsync(1500);
+    expect(link.dataset.note).toBe('');
+    vi.useRealTimers();
+  });
+
+  it('says when the address could not be copied', async () => {
+    vi.stubGlobal('navigator', {});
+    const execCommand = document.execCommand;
+    document.execCommand = vi.fn(() => false);
+    const link = render(h2('A')).host.querySelector<HTMLAnchorElement>('.heading-link')!;
+    link.click();
+    await vi.waitFor(() => expect(link.dataset.note).toBe('Not copied'));
+    document.execCommand = execCommand;
+  });
+
+  it('names the column of every cell and the roles of a table', () => {
+    const { host } = render({
+      type: 'table',
+      head: ['Name', 'What `it` does'],
+      rows: [['a', 'b']],
+    });
+    const cells = [...host.querySelectorAll('td')];
+    expect(cells.map((cell) => cell.dataset.label)).toEqual(['Name', 'What it does']);
+    expect(host.querySelector('table')!.getAttribute('role')).toBe('table');
+    expect(cells[0]!.getAttribute('role')).toBe('cell');
   });
 
   it('gives a heading without letters a fallback id', () => {
@@ -119,14 +167,14 @@ describe('renderBlocks', () => {
     expect(host.querySelectorAll('ol li')).toHaveLength(2);
   });
 
-  it('renders code blocks and demos as components', () => {
-    const { host } = render(code('ts', 'const a = 1;', 'file.ts'), demo('counter'));
+  it('renders code blocks and widgets as components', () => {
+    const { host } = render(code('ts', 'const a = 1;', 'file.ts'), widget('slot-picker'));
     expect(host.querySelector('.code-title')?.textContent).toBe('file.ts');
     expect(host.querySelector('.demo')).not.toBeNull();
   });
 
-  it('skips a demo that does not exist', () => {
-    const { nodes } = render(demo('missing'));
+  it('skips a widget with no source to show', () => {
+    const { nodes } = render(widget('missing'));
     expect(nodes).toHaveLength(0);
   });
 
@@ -166,7 +214,19 @@ describe('renderBlocks', () => {
       expect(wrap.hasAttribute(name)).toBe(false),
     );
     expect(watch.observed).toContain(wrap);
-    expect(watch.observed).toContain(wrap.firstElementChild);
+    expect(watch.observed).toContain(wrap.querySelector('table'));
+  });
+
+  it('is no Tab stop for a canvas of the gradient that is still as wide as the wider window', () => {
+    const watch = stubResizeObserver();
+    const { host } = render(table(['A'], ['x']));
+    const wrap = host.querySelector<HTMLElement>('.table-wrap')!;
+    wrap.prepend(document.createElement('canvas'));
+    resize(wrap, 300, 300);
+    Object.defineProperty(wrap, 'scrollWidth', { configurable: true, value: 900 });
+    watch.fire();
+    expect(wrap.hasAttribute('tabindex')).toBe(false);
+    expect(watch.observed).toContain(wrap.querySelector('table'));
   });
 
   it('judges a table once, in place, where the page has no ResizeObserver', () => {

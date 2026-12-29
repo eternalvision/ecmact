@@ -8,7 +8,7 @@ import {
   regionOf,
   targetOf,
 } from '@site/widgets/localPrice';
-import { widgetSet } from '@site/content/widgetSet';
+import { widgets } from '@site/content/widgets';
 import { origins, requestLimitMs } from '@site/widgets/net';
 import { mountWidget } from '@tests/widgets/helpers';
 import { NearObserver, answerOnce, hang, settle, stubNear } from '@tests/widgets/network';
@@ -293,7 +293,7 @@ describe('two currencies with one sign', () => {
 
 describe('the registry row', () => {
   it('names the template price of the widget as the default of amount', () => {
-    const row = widgetSet.find((item) => item.tag === 'local-price');
+    const row = widgets.find((item) => item.tag === 'local-price');
     expect(row?.attributes.find((a) => a.name === 'amount')?.default).toBe('49');
   });
 });

@@ -8,8 +8,8 @@
       name="description"
       content="ECMact builds embeddable widgets and reactive interfaces in plain TypeScript: isolated styles, typed attributes and one script tag, with signals, a store, an HTTP client and a router built in. No dependencies, no compiler."
     />
-    <meta name="theme-color" content="#f3f1ee" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0d0b09" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#b5b5b5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
     <script>
       (function () {
         try {
@@ -17,7 +17,7 @@
           var mode = record && record.state && record.state.mode;
           if (mode === 'light' || mode === 'dark') {
             document.documentElement.dataset.theme = mode;
-            var color = mode === 'light' ? '#f3f1ee' : '#0d0b09';
+            var color = mode === 'light' ? '#b5b5b5' : '#0a0a0a';
             var metas = document.querySelectorAll('meta[name="theme-color"]');
             for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', color);
           }
@@ -29,7 +29,7 @@
       as="font"
       type="font/woff2"
       crossorigin
-      href="%BASE_URL%fonts/geist-latin.woff2"
+      href="%BASE_URL%fonts/inter-latin.woff2"
     />
     <link rel="icon" type="image/png" sizes="256x256" href="%BASE_URL%favicon.png" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
@@ -49,7 +49,9 @@
     <div id="app">
       <noscript
         >ECMact documentation needs JavaScript. The source is at
-        https://github.com/eternalvision/ecmact.</noscript
+        https://github.com/eternalvision/ecmact. The widgets and their source can be read in the
+        <a href="https://github.com/eternalvision/ecmact#readme">README of the repository</a
+        >.</noscript
       >
     </div>
     <script type="module" src="/src/main.ts"></script>

@@ -1,0 +1,77 @@
+{
+  "script": "public",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "b4824023",
+  "at": "2026-12-29T08:43:32.803Z",
+  "failures": 0,
+  "anchors": {
+    "chromium": {
+      "asked": 57,
+      "former": 19,
+      "retired": 8,
+      "missed": []
+    },
+    "firefox": {
+      "asked": 3,
+      "former": 19,
+      "retired": 8,
+      "missed": []
+    },
+    "webkit": {
+      "asked": 3,
+      "former": 19,
+      "retired": 8,
+      "missed": []
+    }
+  },
+  "services": {
+    "chromium": {
+      "stage": {
+        "atStart": [],
+        "later": ["api.frankfurter.dev"],
+        "errors": []
+      },
+      "column": {
+        "atStart": [],
+        "later": ["api.frankfurter.dev"],
+        "errors": []
+      },
+      "fetchFails": {
+        "drawn": 28,
+        "errors": []
+      }
+    },
+    "firefox": {
+      "stage": {
+        "atStart": [],
+        "later": ["api.frankfurter.dev"],
+        "errors": []
+      },
+      "column": {
+        "atStart": [],
+        "later": ["api.frankfurter.dev"],
+        "errors": []
+      },
+      "fetchFails": {
+        "drawn": 28,
+        "errors": []
+      }
+    },
+    "webkit": {
+      "stage": {
+        "atStart": [],
+        "later": ["api.frankfurter.dev"],
+        "errors": []
+      },
+      "column": {
+        "atStart": [],
+        "later": ["api.frankfurter.dev"],
+        "errors": []
+      },
+      "fetchFails": {
+        "drawn": 28,
+        "errors": []
+      }
+    }
+  }
+}

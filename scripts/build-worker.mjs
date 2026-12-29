@@ -87,7 +87,6 @@ const buildSite = () => {
   run('npm', ['run', 'build', '--workspace', 'packages/site'], root, {
     SITE_BASE: '/',
     VITE_STARTER_URL: `${ORIGINS.starter}/`,
-    VITE_HOSTS_URL: `${ORIGINS.hosts}/`,
     VITE_EMBED_URL: `${ORIGINS.embed}/`,
   });
 };
@@ -136,37 +135,15 @@ const buildStarter = (template, out) => {
 };
 
 /**
- * Tells a host page the height of its content, so that the gallery of the site, which shows the page in a frame of
- * another origin, can make the frame as tall as the page (`fitFrame` reads the page itself only for the same origin).
- */
-const heightReporter = `<script>
-      (function () {
-        var tell = function () {
-          parent.postMessage({ ecmactHostHeight: document.documentElement.offsetHeight }, '*');
-        };
-        if (window.parent !== window) {
-          new ResizeObserver(tell).observe(document.documentElement);
-          addEventListener('load', tell);
-        }
-      })();
-    </script>`;
-
-/**
- * Makes a host page ready for its own origin: the widgets script and the link back to the site get absolute
- * addresses, and the page reports its height to the frame that shows it.
+ * Makes the page at an old host address ready for its own origin: its link to the gallery gets the address of the site.
  *
  * @param {string} html The page as the repository holds it, for the development server of the site.
  * @returns {string} The page for `hosts.ecmact.dev`.
  */
 export const hostPage = (html) => {
-  if (!html.includes('src="../embed/ecmact-widgets.js"') || !html.includes('</body>'))
-    throw new Error('A host page has no script tag of the widgets bundle or no </body>');
-  const page = html
-    .replaceAll('src="../embed/ecmact-widgets.js"', `src="${ORIGINS.embed}/ecmact-widgets.js"`)
-    .replaceAll('"/widgets"', `"${ORIGINS.docs}/widgets"`)
-    .replace('</body>', `${heightReporter}\n  </body>`);
-  if (page.includes('../embed/')) throw new Error('A host page still names ../embed/');
-  return page;
+  if (!html.includes('href="/widgets"'))
+    throw new Error('A host page has no link to the gallery of widgets');
+  return html.replaceAll('"/widgets"', `"${ORIGINS.docs}/widgets"`);
 };
 
 /**
@@ -223,7 +200,7 @@ const buildEmbed = (out) => {
 };
 
 /**
- * Fills the output of the Worker `hosts`: the host pages, made ready for their own origin.
+ * Fills the output of the Worker `hosts`: the pages at the old host addresses, made ready for their own origin.
  *
  * @param {string} out The output folder.
  */

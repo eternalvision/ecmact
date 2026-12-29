@@ -36,7 +36,10 @@ const time = signal(new Date().toLocaleTimeString());
 const clock = em.Clock(
   {
     mounted: () => {
-      const timer = setInterval(() => (time.value = new Date().toLocaleTimeString()), 1000);
+      const timer = setInterval(
+        () => (time.value = new Date().toLocaleTimeString()),
+        1000,
+      );
       return () => clearInterval(timer);
     },
     unmounted: () => console.log('the clock left the page'),
@@ -118,13 +121,17 @@ import { configure, mount, tags } from 'ecmact';
 const { button, section } = tags;
 
 configure({
-  onError: (error, info) => console.error(info.phase, info.element.localName, error),
+  onError: (error, info) =>
+    console.error(info.phase, info.element.localName, error),
 });
 
 mount(
   '#app',
   section(
-    { error: (error, { phase, event }) => console.warn(\`\${phase} \${event ?? ''}\`, error) },
+    {
+      error: (error, { phase, event }) =>
+        console.warn(\`\${phase} \${event ?? ''}\`, error),
+    },
     button(
       {
         onclick: () => {
@@ -194,8 +201,6 @@ mount(
     ),
     p('`configure({ warnings: false })` turns the warnings off, for example in production builds.'),
     h2('Next step'),
-    p(
-      'Open the [darkroom trays](/examples#darkroom) example, where every hook leaves a line in a log.',
-    ),
+    p('Keep the state that outlives one element in a [store](/docs/state).'),
   ],
 };

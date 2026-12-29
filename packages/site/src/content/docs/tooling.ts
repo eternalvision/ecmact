@@ -125,7 +125,10 @@ const { button } = tags;
 
 export const Counter = () => {
   const count = signal(0);
-  return button({ onclick: () => count.value++ }, () => \`count is \${count.value}\`);
+  return button(
+    { onclick: () => count.value++ },
+    () => \`count is \${count.value}\`,
+  );
 };
 `,
       'src/counter.ts',
@@ -178,7 +181,7 @@ it('counts clicks', () => {
     ),
     h2('Documentation for agents'),
     p(
-      'A coding agent can read these guides as Markdown. [llms.txt](https://ecmact.dev/llms.txt) is the index, with one line and a link for each guide, and [llms-full.txt](https://ecmact.dev/llms-full.txt) holds the guides, the examples and the type declarations in one file.',
+      'A coding agent can read these guides as Markdown. [llms.txt](https://ecmact.dev/llms.txt) is the index, with one line and a link for each guide, and [llms-full.txt](https://ecmact.dev/llms-full.txt) holds the guides and the type declarations in one file.',
     ),
     h2('Next step'),
     p(

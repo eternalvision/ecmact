@@ -2,7 +2,7 @@
  * The emitted heading ids and demo ids of every documentation page, read from the site at baseline 8900e86, before
  * the redesign. Readers have bookmarked these addresses. Per locale and slug; headings in page order.
  */
-export const baseline: Record<'en' | 'ru', Record<string, { ids: string[]; demos: string[] }>> = {
+export const baseline: Record<'en' | 'ru', Record<string, { ids: string[]; widgets: string[] }>> = {
   en: {
     'getting-started': {
       ids: [
@@ -13,7 +13,7 @@ export const baseline: Record<'en' | 'ru', Record<string, { ids: string[]; demos
         'requirements',
         'stability',
       ],
-      demos: [],
+      widgets: [],
     },
     comparison: {
       ids: [
@@ -23,7 +23,7 @@ export const baseline: Record<'en' | 'ru', Record<string, { ids: string[]; demos
         'compared-with-solid',
         'when-to-pick-ecmact',
       ],
-      demos: [],
+      widgets: [],
     },
     components: {
       ids: [
@@ -38,11 +38,11 @@ export const baseline: Record<'en' | 'ru', Record<string, { ids: string[]; demos
         'lists',
         'mounting',
       ],
-      demos: ['todo'],
+      widgets: [],
     },
     signals: {
       ids: ['the-api', 'signals-in-markup', 'rules', 'equality-for-derived-values'],
-      demos: ['counter'],
+      widgets: ['slot-picker'],
     },
     styling: {
       ids: [
@@ -54,7 +54,7 @@ export const baseline: Record<'en' | 'ru', Record<string, { ids: string[]; demos
         'tailwind-css',
         'light-dom',
       ],
-      demos: [],
+      widgets: [],
     },
     styled: {
       ids: [
@@ -65,7 +65,7 @@ export const baseline: Record<'en' | 'ru', Record<string, { ids: string[]; demos
         'themes',
         'what-is-different-from-styled-components',
       ],
-      demos: ['styled'],
+      widgets: [],
     },
     lifecycle: {
       ids: [
@@ -74,47 +74,47 @@ export const baseline: Record<'en' | 'ru', Record<string, { ids: string[]; demos
         'handling-errors',
         'warnings',
       ],
-      demos: [],
+      widgets: [],
     },
     context: {
       ids: ['creating-and-providing', 'reading', 'reactive-values'],
-      demos: [],
+      widgets: [],
     },
     forms: {
       ids: ['two-way-binding', 'live-values', 'fields-inside-a-component'],
-      demos: ['form'],
+      widgets: [],
     },
     routing: {
       ids: ['routes', 'the-outlet-links-and-navigation', 'nested-routes', 'guards'],
-      demos: [],
+      widgets: [],
     },
     state: {
       ids: ['the-store', 'persistence-and-devtools'],
-      demos: ['store'],
+      widgets: [],
     },
     http: {
       ids: ['calls', 'config', 'errors', 'interceptors', 'cancelling-timeouts-and-retries'],
-      demos: ['http'],
+      widgets: [],
     },
     data: {
       ids: ['from-the-http-client', 'from-any-async-function', 'the-resource'],
-      demos: [],
+      widgets: [],
     },
     widgets: {
       ids: ['the-contract', 'attributes', 'how-a-widget-behaves', 'building-the-script'],
-      demos: [],
+      widgets: [],
     },
     tooling: {
       ids: ['create-ecmact', 'what-the-generated-project-has', 'testing', 'build'],
-      demos: [],
+      widgets: [],
     },
     typescript: {
       ids: ['what-is-typed', 'your-own-functions', 'inferred-types'],
-      demos: [],
+      widgets: [],
     },
     security: {
       ids: ['safe-by-default', 'yours-to-handle'],
-      demos: [],
+      widgets: [],
     },
     limitations: {
       ids: [
@@ -123,7 +123,7 @@ export const baseline: Record<'en' | 'ru', Record<string, { ids: string[]; demos
         'design-limits',
         'limits-described-on-other-pages',
       ],
-      demos: [],
+      widgets: [],
     },
     api: {
       ids: [
@@ -136,17 +136,17 @@ export const baseline: Record<'en' | 'ru', Record<string, { ids: string[]; demos
         'delivery',
         'exported-types',
       ],
-      demos: [],
+      widgets: [],
     },
   },
   ru: {
     'getting-started': {
       ids: ['section', 'section-2', 'section-3', 'section-4', 'section-5', 'section-6'],
-      demos: [],
+      widgets: [],
     },
     comparison: {
       ids: ['section', 'vanjs', 'lit', 'solid', 'ecmact'],
-      demos: [],
+      widgets: [],
     },
     components: {
       ids: [
@@ -161,67 +161,67 @@ export const baseline: Record<'en' | 'ru', Record<string, { ids: string[]; demos
         'section-8',
         'section-9',
       ],
-      demos: ['todo'],
+      widgets: [],
     },
     signals: {
       ids: ['api', 'section', 'section-2', 'section-3'],
-      demos: ['counter'],
+      widgets: ['slot-picker'],
     },
     styling: {
       ids: ['style', 'class', 'css', 'section', 'section-2', 'tailwind-css', 'light-dom'],
-      demos: [],
+      widgets: [],
     },
     styled: {
       ids: ['section', 'section-2', 'as', 'section-3', 'section-4', 'styled-components'],
-      demos: ['styled'],
+      widgets: [],
     },
     lifecycle: {
       ids: ['section', 'section-2', 'section-3', 'section-4'],
-      demos: [],
+      widgets: [],
     },
     context: {
       ids: ['section', 'section-2', 'section-3'],
-      demos: [],
+      widgets: [],
     },
     forms: {
       ids: ['section', 'section-2', 'section-3'],
-      demos: ['form'],
+      widgets: [],
     },
     routing: {
       ids: ['section', 'outlet', 'section-2', 'section-3'],
-      demos: [],
+      widgets: [],
     },
     state: {
       ids: ['section', 'devtools'],
-      demos: ['store'],
+      widgets: [],
     },
     http: {
       ids: ['section', 'section-2', 'section-3', 'section-4', 'section-5'],
-      demos: ['http'],
+      widgets: [],
     },
     data: {
       ids: ['http', 'section', 'section-2'],
-      demos: [],
+      widgets: [],
     },
     widgets: {
       ids: ['section', 'section-2', 'section-3', 'section-4'],
-      demos: [],
+      widgets: [],
     },
     tooling: {
       ids: ['create-ecmact', 'section', 'section-2', 'section-3'],
-      demos: [],
+      widgets: [],
     },
     typescript: {
       ids: ['section', 'section-2', 'section-3'],
-      demos: [],
+      widgets: [],
     },
     security: {
       ids: ['section', 'section-2'],
-      demos: [],
+      widgets: [],
     },
     limitations: {
       ids: ['section', 'section-2', 'section-3', 'section-4'],
-      demos: [],
+      widgets: [],
     },
     api: {
       ids: [
@@ -234,7 +234,7 @@ export const baseline: Record<'en' | 'ru', Record<string, { ids: string[]; demos
         'section-7',
         'section-8',
       ],
-      demos: [],
+      widgets: [],
     },
   },
 };

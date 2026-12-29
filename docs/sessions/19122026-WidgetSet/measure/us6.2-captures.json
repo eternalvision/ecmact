@@ -1,0 +1,12 @@
+{
+  "script": "public",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "833d7bd8",
+  "at": "2026-12-29T15:11:33.038Z",
+  "failed": 0,
+  "captures": {
+    "chromium": {},
+    "firefox": {},
+    "webkit": {}
+  }
+}

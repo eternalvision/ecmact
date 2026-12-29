@@ -57,7 +57,7 @@ describe('the reader', () => {
       ['red', '#fff'],
       ['#fff', ''],
     ] as const) {
-      expect(readPair(fg, bg)).toMatchObject({ fg: '#000000', bg: '#FFE500' });
+      expect(readPair(fg, bg)).toMatchObject({ fg: '#000000', bg: '#7CF29C' });
     }
   });
 
@@ -77,12 +77,12 @@ describe('<contrast-check>', () => {
     const { root, text } = await mountWidget('contrast-check');
     expect(text()).toContain('CONTRAST-CHECK');
     expect(read(root)).toEqual({
-      ratio: '16.5:1',
-      pair: '#000000 ON #FFE500',
+      ratio: '15:1',
+      pair: '#000000 ON #7CF29C',
       verdicts: ['AA ✓passes', 'AAA ✓passes'],
     });
     const card = root.querySelector<HTMLElement>('.card')!;
-    expect(card.style.background).toContain('rgb(255, 229, 0)');
+    expect(card.style.background).toContain('rgb(124, 242, 156)');
     expect(card.style.color).toBe('rgb(0, 0, 0)');
     expect(root.querySelector('.verdict [aria-hidden="true"]')?.textContent).toBe('✓');
     expect(root.querySelector('.verdict .c-vh')?.textContent).toBe('passes');
@@ -106,7 +106,7 @@ describe('<contrast-check>', () => {
     expect(read(root).verdicts).toEqual(['AA ✓passes', 'AAA ✗fails']);
     element.setAttribute('fg', '#666666 ');
     expect(seen).toEqual([
-      { ratio: 16.45, aa: true, aaa: true },
+      { ratio: 15.03, aa: true, aaa: true },
       // `fg` and `bg` change one after the other, so the pair between them is a result too.
       expect.objectContaining({ aa: false }),
       expect.objectContaining({ aa: false, aaa: false }),
@@ -125,7 +125,7 @@ describe('<contrast-check>', () => {
       'fail-name': 'нет',
     }).forEach(([name, value]) => element.setAttribute(name, value));
     expect(text()).toContain('<i>KONTRAST</i>');
-    expect(read(root).pair).toBe('#000000 на #FFE500');
+    expect(read(root).pair).toBe('#000000 на #7CF29C');
     expect(read(root).verdicts[0]).toBe('AA ✓да');
     element.setAttribute('fg', '#FFE500');
     expect(read(root).verdicts[0]).toBe('AA ✗нет');

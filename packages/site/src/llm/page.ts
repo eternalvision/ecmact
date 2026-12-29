@@ -1,6 +1,6 @@
 import type { Block, DocPage, HeadingBlock } from '@site/content/types';
 import { anchorIds } from '@site/lib/anchors';
-import { linkText } from '@site/llm/links';
+import { linkText, siteUrl } from '@site/llm/links';
 
 /**
  * Tells a heading from the other blocks.
@@ -10,16 +10,6 @@ import { linkText } from '@site/llm/links';
  */
 const isHeading = (block: Block): block is HeadingBlock =>
   block.type === 'h2' || block.type === 'h3';
-
-/** What a demo block needs to know about the example it names. */
-export interface ExampleName {
-  /** The id of the example. */
-  id: string;
-  /** The title. */
-  title: string;
-  /** The ids of earlier examples that this one answers for. */
-  answers: string[];
-}
 
 /**
  * Writes a fenced block of code, with a fence longer than any run of backticks inside.
@@ -70,15 +60,10 @@ const table = (rows: string[][], base: string): string => {
  * Writes one block that is not a heading.
  *
  * @param block - The block.
- * @param demos - The examples of the registry.
  * @param base - What stands before the name of a file of the reference.
  * @returns The Markdown of the block.
  */
-const render = (
-  block: Exclude<Block, HeadingBlock>,
-  demos: ExampleName[],
-  base: string,
-): string => {
+const render = (block: Exclude<Block, HeadingBlock>, base: string): string => {
   switch (block.type) {
     case 'p':
       return linkText(block.text, base);
@@ -94,12 +79,8 @@ const render = (
     }
     case 'table':
       return table([block.head, ...block.rows], base);
-    case 'demo': {
-      const demo = demos.find((item) => item.id === block.id || item.answers.includes(block.id));
-      return demo
-        ? `[Example: ${demo.title}](${base}examples.md#${demo.id})`
-        : `Example: \`${block.id}\``;
-    }
+    case 'widget':
+      return `[Widget: \`<${block.tag}>\`](${siteUrl}/widgets#${block.tag})`;
   }
 };
 
@@ -108,15 +89,14 @@ const render = (
  * the id that the site gives it on the line before.
  *
  * @param page - The guide.
- * @param demos - The examples of the registry.
  * @param base - What stands before the name of a file of the reference.
  * @returns The text of the file.
  */
-export const renderPage = (page: DocPage, demos: ExampleName[], base = ''): string => {
+export const renderPage = (page: DocPage, base = ''): string => {
   const ids = anchorIds(page.blocks.filter(isHeading).map((block) => block.text));
   let heading = 0;
   const parts = page.blocks.map((block) => {
-    if (!isHeading(block)) return render(block, demos, base);
+    if (!isHeading(block)) return render(block, base);
     const marks = block.type === 'h2' ? '##' : '###';
     return `<a id="${ids[heading++]}"></a>\n${marks} ${linkText(block.text, base)}`;
   });

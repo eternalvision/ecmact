@@ -4,7 +4,7 @@ import { anchorIds } from '@site/lib/anchors';
 /**
  * Lists the strings of a page that a translator has to write, in a fixed order: the title, the summary, then the
  * text of every block (a list contributes its items, a table its head and then its cells row by row). Code and
- * demos have no text to translate.
+ * widgets have no text to translate.
  *
  * @param page - The page.
  * @returns The strings, in order.
@@ -64,7 +64,7 @@ export const withAddressesOf = (page: DocPage, other: DocPage): DocPage => {
 
 /**
  * Makes a translated copy of a page. `translated` holds one string for each string that `texts` lists, in the same
- * order; an empty string keeps the original, for text that is the same in both languages. Code and demos are shared
+ * order; an empty string keeps the original, for text that is the same in both languages. Code and widgets are shared
  * with the original, so a translation can never drift from the code it explains.
  *
  * @param page - The page in the original language.

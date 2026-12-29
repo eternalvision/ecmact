@@ -71,7 +71,7 @@ describe('estimate example', () => {
 
   it('shows source that has the public import, the mount target and no prompts or line labels', () => {
     expect(source).toContain("from 'ecmact'");
-    expect(source).toContain("mount('#app',\n  tags.button(");
+    expect(source).toContain("mount(\n  '#app',\n  tags.button(");
     expect(source).not.toMatch(/^\s*(\$|\d+[.:|])\s/m);
   });
 });

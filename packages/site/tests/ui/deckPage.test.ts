@@ -1,14 +1,15 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { announce } from '@site/lib/announce';
 import { messages } from '@site/content/messages';
-import { retiredTags, widgetSet } from '@site/content/widgetSet';
+import { retiredTags, widgets } from '@site/content/widgets';
 import { longestAddress } from '@site/widgets/qrShare';
-import { anchorTarget, DeckPage } from '@site/ui/deckPage';
+import { anchorTarget, DeckPage, galleryElement } from '@site/ui/deckPage';
 
 vi.mock('@site/lib/announce', () => ({ announce: vi.fn() }));
 
 const now = Date.UTC(2026, 11, 28, 12, 0);
 const address = 'https://ecmact.example/widgets';
+const clip = '/audio/clip.mp3';
 
 /** Waits for the tasks that build the page, the wait for a script that does not come included. */
 const settle = () => vi.advanceTimersByTimeAsync(2000);
@@ -16,10 +17,10 @@ const settle = () => vi.advanceTimersByTimeAsync(2000);
 /** Builds the page in one language and puts it in the document, before its tasks ran. */
 const start = (locale: 'en' | 'ru' = 'en') => {
   const page = DeckPage({
-    rows: widgetSet,
+    rows: widgets,
     retired: retiredTags,
     copy: messages[locale].deck,
-    visit: { now, address },
+    visit: { now, address, clip },
     longestAddress,
   });
   document.body.append(page);
@@ -41,7 +42,22 @@ afterEach(() => {
   vi.useRealTimers();
   vi.restoreAllMocks();
   document.body.textContent = '';
+  window.history.replaceState(null, '', '/');
 });
+
+/** Presses the button of the list, or of the reference of one widget. */
+const show = (page: HTMLElement, tag?: string) => {
+  const selector =
+    tag === undefined ? '.deck-all' : `.deck-slot:has([data-tag="${tag}"]) .deck-info`;
+  page.querySelector<HTMLButtonElement>(selector)!.click();
+  return page.querySelector<HTMLElement>('.deck-under')!;
+};
+
+/** Opens the reference of every widget in turn and reads something of each. */
+const each = <Value>(page: HTMLElement, read: (entry: HTMLElement, index: number) => Value) =>
+  widgets.map((row, index) =>
+    read(show(page, row.tag).querySelector<HTMLElement>('.widget-reference')!, index),
+  );
 
 /** Every file of `src`, as the bundler reads it. */
 const everything = import.meta.glob<string>('/src/**/*.ts', {
@@ -52,26 +68,17 @@ const everything = import.meta.glob<string>('/src/**/*.ts', {
 
 /** Defines every widget of the set as an element that draws nothing, once, as the public script would. */
 const define = () => {
-  widgetSet.forEach((row) => {
+  widgets.forEach((row) => {
     if (!customElements.get(row.tag)) customElements.define(row.tag, class extends HTMLElement {});
   });
 };
 
 describe('DeckPage before the script of the widgets (G09, D260)', () => {
-  it('has a box with the name of its tag in every slot, and the rest of the page a task later', async () => {
+  it('has a box with the name of its tag in every slot, and builds no reference before it is asked', async () => {
     const page = start();
     expect(page.querySelectorAll('deck-box[data-tag]')).toHaveLength(28);
-    expect(page.querySelector('#list')).toBeNull();
     await settle();
     expect(page.querySelectorAll('deck-box')).toHaveLength(28);
-    expect(page.querySelector('#list')).not.toBeNull();
-    expect(page.querySelectorAll('.widget-reference')).toHaveLength(28);
-  });
-
-  it('builds nothing more for a page that was left', async () => {
-    const page = start();
-    page.remove();
-    await settle();
     expect(page.querySelector('#list')).toBeNull();
     expect(page.querySelectorAll('.widget-reference')).toHaveLength(0);
   });
@@ -95,7 +102,7 @@ describe('DeckPage before the script of the widgets (G09, D260)', () => {
     expect(page.querySelectorAll('deck-box')).toHaveLength(0);
     expect(
       [...page.querySelectorAll('.deck-slot [data-tag]')].map((item) => item.localName),
-    ).toEqual(widgetSet.map((row) => row.tag));
+    ).toEqual(widgets.map((row) => row.tag));
   });
 });
 
@@ -107,13 +114,13 @@ describe('DeckPage (AC-07)', () => {
     const slots = [...page.querySelectorAll('.deck-slot')];
     expect(slots).toHaveLength(28);
     expect(slots.map((slot) => slot.querySelector('[data-tag]')?.getAttribute('data-tag'))).toEqual(
-      widgetSet.map((row) => row.tag),
+      widgets.map((row) => row.tag),
     );
     slots.forEach((slot) => {
       expect(slot.querySelector('.deck-grip')).not.toBeNull();
-      expect(
-        slot.querySelector('.deck-rise')?.lastElementChild?.matches('.deck-card, .deck-tile'),
-      ).toBe(true);
+      expect(slot.querySelector('.deck-rise')?.children[1]?.matches('.deck-card, .deck-tile')).toBe(
+        true,
+      );
     });
     expect(page.querySelectorAll('.deck-card')).toHaveLength(22);
     expect(page.querySelectorAll('.deck-tile-liquid')).toHaveLength(3);
@@ -124,9 +131,25 @@ describe('DeckPage (AC-07)', () => {
 
   it('fills the attributes of the gallery from the visit', async () => {
     const page = await pageOf();
-    expect(page.querySelector('launch-countdown')?.getAttribute('to')).toBe('2027-01-11T12:00Z');
+    expect(page.querySelector('launch-countdown')?.getAttribute('to')).toBe('2027-05-29');
     expect(page.querySelector('qr-share')?.getAttribute('href')).toBe(address);
     expect(page.querySelector('uptime-bar')?.getAttribute('src')).toContain('githubstatus.com');
+    expect(page.querySelector('audio-clip')?.getAttribute('src')).toBe(clip);
+  });
+
+  it('counts to the birthday of the next year once 29 May is over', () => {
+    const row = widgets.find((widget) => widget.tag === 'launch-countdown')!;
+    const at = (when: Date) =>
+      galleryElement(row, { now: when.getTime(), address, clip }).getAttribute('to');
+    expect(at(new Date(2027, 4, 29, 23, 0))).toBe('2027-05-29');
+    expect(at(new Date(2027, 4, 30, 0, 0))).toBe('2028-05-29');
+  });
+
+  it('draws the glass of the board on the three liquid tiles (D252)', async () => {
+    const page = await pageOf();
+    expect(
+      [...page.querySelectorAll('.deck-tile-liquid [clear]')].map((node) => node.localName),
+    ).toEqual(['ask-dock', 'toast-stack', 'reader-controls']);
   });
 
   it('puts the sample article and the notice button on their tiles (E14)', async () => {
@@ -159,7 +182,7 @@ describe('DeckPage (AC-07)', () => {
     vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(824);
     const page = await pageOf();
     const grip = page.querySelector<HTMLElement>('.deck-grip')!;
-    const tag = widgetSet[0]!.tag;
+    const tag = widgets[0]!.tag;
     expect(grip.getAttribute('aria-label')).toBe(messages.en.deck.grip.replace('{tag}', tag));
     for (let step = 0; step < 200; step += 1) {
       grip.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
@@ -172,17 +195,17 @@ describe('DeckPage (AC-07)', () => {
   });
 
   it('writes a default that holds a quote between the other quotes', async () => {
-    const [first, ...others] = widgetSet;
+    const [first, ...others] = widgets;
     const items = { name: first!.attributes[0]!.name, default: '["a"]' };
     const page = DeckPage({
       rows: [{ ...first!, attributes: [items] }, ...others],
       retired: retiredTags,
       copy: messages.en.deck,
-      visit: { now, address },
+      visit: { now, address, clip },
       longestAddress,
     });
     document.body.append(page);
-    await settle();
+    show(page, first!.tag);
     expect(page.querySelector('.widget-reference pre')!.textContent).toContain(
       `${items.name}='["a"]'`,
     );
@@ -190,11 +213,11 @@ describe('DeckPage (AC-07)', () => {
 
   it('lists every widget under its section with a link to its entry', async () => {
     const page = await pageOf();
-    const list = page.querySelector('#list')!;
+    const list = show(page).querySelector('#list')!;
     expect(list.querySelectorAll('.deck-group')).toHaveLength(6);
     const links = [...list.querySelectorAll('li a')];
     expect(links.map((link) => link.getAttribute('href'))).toEqual(
-      widgetSet.map((row) => `#${row.tag}`),
+      widgets.map((row) => `#${row.tag}`),
     );
     links.forEach((link) => {
       const tag = link.getAttribute('href')!.slice(1);
@@ -206,6 +229,7 @@ describe('DeckPage (AC-07)', () => {
 
   it('says once which widgets contact a service, and shows the two lines of a host page', async () => {
     const page = await pageOf();
+    show(page);
     expect(page.querySelectorAll('.privacy')).toHaveLength(1);
     expect(
       [...page.querySelectorAll('.privacy li > code:first-child')].map((item) => item.textContent),
@@ -215,21 +239,19 @@ describe('DeckPage (AC-07)', () => {
     expect(code).toContain('<cart-chip qty="2"');
     const names = [...code.matchAll(/<(price-toggle|cart-chip)([^>]*)>/g)];
     names.forEach(([, tag, rest]) => {
-      const row = widgetSet.find((item) => item.tag === tag)!;
+      const row = widgets.find((item) => item.tag === tag)!;
       [...rest!.matchAll(/ ([a-z-]+)=/g)].forEach(([, name]) => {
         expect(row.attributes.map((item) => item.name)).toContain(name);
       });
     });
   });
 
-  it('gives every widget one entry with its anchor, sentence, tag and table, after the retired anchors', async () => {
+  it('gives every widget its own entry with its anchors, sentence, tag and table', async () => {
     const page = await pageOf();
-    const entries = [...page.querySelectorAll('.widget-reference')];
-    expect(entries.map((entry) => entry.querySelector('h3')?.id)).toEqual(
-      widgetSet.map((row) => row.tag),
-    );
-    entries.forEach((entry, index) => {
-      const row = widgetSet[index]!;
+    each(page, (entry, index) => {
+      const row = widgets[index]!;
+      expect(entry.querySelector('h3')?.id).toBe(row.tag);
+      expect(page.querySelectorAll('.widget-reference')).toHaveLength(1);
       expect(entry.querySelector('pre')?.textContent).toContain(`<${row.tag}`);
       expect(entry.querySelectorAll('tbody tr')).toHaveLength(
         row.attributes.length + row.words.length + row.events.length + row.properties.length,
@@ -237,9 +259,10 @@ describe('DeckPage (AC-07)', () => {
       expect(entry.querySelector('.policy') !== null).toBe(row.origins.length > 0);
       row.former.forEach((id) => expect(entry.querySelector(`#${id}`)).not.toBeNull());
     });
+    const sheet = show(page);
     retiredTags.forEach((id) => {
-      const anchor = page.querySelector(`#${id}`)!;
-      expect(anchor.compareDocumentPosition(page.querySelector('#reference')!)).toBe(
+      const anchor = sheet.querySelector(`#${id}`)!;
+      expect(anchor.compareDocumentPosition(sheet.querySelector('#reference')!)).toBe(
         Node.DOCUMENT_POSITION_FOLLOWING,
       );
     });
@@ -248,7 +271,7 @@ describe('DeckPage (AC-07)', () => {
   it('gives a word of one widget its own sentence in the table', async () => {
     const page = await pageOf();
     ['toast-stack', 'photo-stack', 'scroll-badge'].forEach((tag) => {
-      const row = [...page.querySelector(`#${tag}`)!.parentElement!.querySelectorAll('tbody tr')];
+      const row = [...show(page, tag).querySelectorAll('tbody tr')];
       const label = row.find((item) => item.textContent?.includes('label'));
       expect(label?.textContent, tag).toContain('only assistive technology');
     });
@@ -256,6 +279,7 @@ describe('DeckPage (AC-07)', () => {
 
   it('keeps every id once', async () => {
     const page = await pageOf();
+    show(page);
     const ids = [...page.querySelectorAll('[id]')].map((item) => item.id);
     expect(ids.filter((id, index) => ids.indexOf(id) !== index)).toEqual([]);
   });
@@ -264,13 +288,13 @@ describe('DeckPage (AC-07)', () => {
     'says the sample, the tone, the longest address, the storage and the basis in %s (AC-04, AC-05)',
     async (locale) => {
       const page = await pageOf(locale);
-      const entry = (tag: string) => page.querySelector(`#${tag}`)!.parentElement!.textContent!;
+      const entry = (tag: string) => show(page, tag).textContent!;
       const facts: Record<string, Record<'en' | 'ru', readonly string[]>> = {
         'repo-pulse': { en: ['SAMPLE'], ru: ['образец'] },
         'slot-picker': { en: ['are a sample'], ru: ['выдуманное'] },
         'poll-card': { en: ['are a sample'], ru: ['выдуманные'] },
         'whats-new': { en: ['are a sample'], ru: ['выдуманные'] },
-        'launch-countdown': { en: ['says "sample"'], ru: ['пишет "sample"'] },
+        'launch-countdown': { en: ['29 May'], ru: ['29 мая'] },
         'big-stat': { en: ['is a sample'], ru: ['выдуманное'] },
         'toast-stack': {
           en: ['are a sample', 'tone="light"'],
@@ -307,18 +331,118 @@ describe('DeckPage (AC-07)', () => {
 
   it('builds the page in Russian with the same parts', async () => {
     const page = await pageOf('ru');
-    expect(page.querySelectorAll('.widget-reference')).toHaveLength(28);
-    expect(page.querySelector('#list h2')?.textContent).toBe(messages.ru.deck.listTitle);
+    expect(show(page).querySelector('#list h2')?.textContent).toBe(messages.ru.deck.listTitle);
+    expect(show(page, 'uptime-bar').querySelectorAll('.widget-reference')).toHaveLength(1);
+  });
+});
+
+describe('the dialog of the reference (D269)', () => {
+  const dialogOf = (page: HTMLElement) => page.querySelector<HTMLDialogElement>('.deck-dialog')!;
+
+  it('opens at what the hash of the address names, once the page is in the document', async () => {
+    const page = DeckPage(
+      {
+        rows: widgets,
+        retired: retiredTags,
+        copy: messages.en.deck,
+        visit: { now, address, clip },
+        longestAddress,
+      },
+      '#now-playing',
+    );
+    document.body.append(page);
+    await settle();
+    expect(dialogOf(page).open).toBe(true);
+    expect(page.querySelector('.widget-reference h3')?.id).toBe('audio-clip');
+    expect(window.location.hash).toBe('#audio-clip');
+  });
+
+  it('stays closed for a page that was left before it opened', async () => {
+    const page = DeckPage(
+      {
+        rows: widgets,
+        retired: retiredTags,
+        copy: messages.en.deck,
+        visit: { now, address, clip },
+        longestAddress,
+      },
+      '#list',
+    );
+    await settle();
+    expect(dialogOf(page).open).toBe(false);
+  });
+
+  it('keeps the address at what it shows and takes it out when it closes', async () => {
+    const page = await pageOf();
+    show(page, 'uptime-bar');
+    expect(window.location.hash).toBe('#uptime-bar');
+    page.querySelector<HTMLButtonElement>('.deck-close')!.click();
+    await settle();
+    expect(dialogOf(page).open).toBe(false);
+    expect(window.location.hash).toBe('');
+  });
+
+  it('closes by a press on the backdrop and keeps open at a press inside', async () => {
+    const page = await pageOf();
+    const sheet = show(page);
+    sheet.click();
+    expect(dialogOf(page).open).toBe(true);
+    dialogOf(page).click();
+    expect(dialogOf(page).open).toBe(false);
+  });
+
+  it('goes from the list to the entry of a widget by its link', async () => {
+    const page = await pageOf();
+    const sheet = show(page);
+    sheet.querySelector<HTMLAnchorElement>('a[href="#cart-chip"]')!.click();
+    expect(sheet.querySelector('.widget-reference h3')?.id).toBe('cart-chip');
+    expect(sheet.querySelector('#list')).toBeNull();
+    expect(window.location.hash).toBe('#cart-chip');
+  });
+
+  it('opens at an anchor that the address gets while the page is open, and not after it was left', async () => {
+    const page = await pageOf();
+    /** Changes the address as typing into it does. */
+    const go = (hash: string) => {
+      window.history.replaceState(null, '', hash);
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    };
+    go('#nothing-of-this');
+    expect(dialogOf(page).open).toBe(false);
+    go('#now-playing');
+    expect(dialogOf(page).open).toBe(true);
+    expect(page.querySelector('.widget-reference h3')?.id).toBe('audio-clip');
+    expect(window.location.hash).toBe('#audio-clip');
+    go(window.location.pathname);
+    await settle();
+    expect(dialogOf(page).open).toBe(false);
+    page.remove();
+    go('#list');
+    expect(dialogOf(page).open).toBe(false);
+  });
+
+  it('opens and closes in a browser without modal dialogs', async () => {
+    const page = await pageOf();
+    const root = dialogOf(page);
+    Object.defineProperty(root, 'showModal', { value: undefined });
+    Object.defineProperty(root, 'close', { value: undefined });
+    show(page, 'uptime-bar');
+    expect(root.hasAttribute('open')).toBe(true);
+    page.querySelector<HTMLButtonElement>('.deck-close')!.click();
+    expect(root.hasAttribute('open')).toBe(false);
+    expect(window.location.hash).toBe('');
   });
 });
 
 describe('anchorTarget', () => {
-  const target = (hash: string) => anchorTarget(hash, widgetSet, retiredTags);
+  const target = (hash: string) => anchorTarget(hash, widgets, retiredTags);
 
   it('knows the list, the twenty-eight entries and the twenty-seven old anchors', () => {
     expect(target('#list')).toBe('list');
-    widgetSet.forEach((row) => expect(target(`#${row.tag}`)).toBe(row.tag));
-    const successors = widgetSet.flatMap((row) => row.former.map((id) => [id, row.tag]));
+    // the head of the reference stands under the list in the dialog, so its anchor opens the dialog too (D271).
+    expect(target('#reference')).toBe('reference');
+    widgets.forEach((row) => expect(target(`#${row.tag}`)).toBe(row.tag));
+    const successors = widgets.flatMap((row) => row.former.map((id) => [id, row.tag]));
     successors.forEach(([id, tag]) => expect(target(`#${id}`)).toBe(tag));
     retiredTags.forEach((id) => expect(target(id)).toBe('reference'));
     expect(successors.length + retiredTags.length).toBe(27);
@@ -326,14 +450,14 @@ describe('anchorTarget', () => {
   });
 });
 
-describe('the builder stays out of the site (AC-07, AC-10)', () => {
-  it('imports neither the registry nor a route, and nothing in `src` calls it', () => {
+describe('the builder reads nothing of its own (AC-07)', () => {
+  it('imports neither the registry nor a route, and only the route of the gallery calls it, and the fan of the home page borrows how it makes a widget', () => {
     const source = everything['/src/ui/deckPage.ts']!;
-    expect(source).not.toMatch(/import (?!type)[^;]*content\/widgetSet/);
+    expect(source).not.toMatch(/import (?!type)[^;]*content\/widgets/);
     expect(source).not.toMatch(/@site\/(pages|app|routes)/);
     const callers = Object.entries(everything).filter(
       ([path, code]) => path !== '/src/ui/deckPage.ts' && code.includes('ui/deckPage'),
     );
-    expect(callers).toEqual([]);
+    expect(callers.map(([path]) => path)).toEqual(['/src/pages/widgets.ts', '/src/ui/showcase.ts']);
   });
 });

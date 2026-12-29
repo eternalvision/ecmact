@@ -1,13 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { mount } from 'ecmact';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { disposeRouters, makeRouter, resetLocale, useLocale } from '@tests/helpers';
-import { atlasPage, examples } from '@site/pages/examples';
+import { WidgetFrame } from '@site/ui/widgetFrame';
 import { notFound } from '@site/pages/notFound';
 import { widgetsPage } from '@site/pages/widgets';
-import { Footer } from '@site/ui/footer';
-import { Header } from '@site/ui/header';
+import { Dock } from '@site/ui/dock';
 
 afterEach(() => {
   disposeRouters();
@@ -69,8 +68,7 @@ describe('the calm views (M06)', () => {
   const root = resolve(import.meta.dirname, '../..');
   const views = [
     'src/pages/notFound.ts',
-    'src/pages/examples.ts',
-    'src/ui/demoFrame.ts',
+    'src/ui/widgetFrame.ts',
     'src/pages/starterPreview.ts',
     'src/ui/starterDialog.ts',
   ];
@@ -92,10 +90,10 @@ describe('the calm views (M06)', () => {
     expect(source).not.toMatch(/['"]scroll['"]|onscroll|scrollend/i);
   });
 
-  it('has no animation, and no transition over 200 ms, in any rule of the page, the bar or the footer', () => {
+  it('has no animation, and no transition over 200 ms, in any rule of the page or the dock', () => {
     const router = makeRouter('/nope');
     const page = notFound(router);
-    document.body.append(Header(router), page, Footer(router));
+    document.body.append(page, Dock(router));
     const classes = new Set(
       [...document.body.querySelectorAll('[class]')].flatMap((element) => [...element.classList]),
     );
@@ -114,11 +112,9 @@ describe('the calm views (M06)', () => {
     });
   });
 
-  it('has no animation, and no transition over 200 ms, in any rule of the examples and their frame', () => {
-    const router = makeRouter('/examples');
-    const stage = document.createElement('p');
-    document.body.append(Header(router), examples(router), Footer(router));
-    document.body.append(atlasPage(router, stage));
+  it('has no animation, and no transition over 200 ms, in any rule of the widget frame of a guide', () => {
+    const router = makeRouter('/docs/signals');
+    document.body.append(WidgetFrame('slot-picker')!, Dock(router));
     const classes = new Set(
       [...document.body.querySelectorAll('[class]')].flatMap((element) => [...element.classList]),
     );
@@ -139,19 +135,41 @@ describe('the calm views (M06)', () => {
     });
   });
 
-  it('keeps the widget gallery page calm: no animation in its source, the one scroll listener is the hash holder of D71', () => {
+  it('keeps the source of the widget gallery page calm: no animation and no scroll listener', () => {
     const source = readFileSync(resolve(root, 'src/pages/widgets.ts'), 'utf8');
     expect(source).not.toMatch(/animation|keyframes|requestAnimationFrame|IntersectionObserver/i);
-    expect(source.match(/['"]scroll['"]/g)).toHaveLength(1);
-    expect(source).not.toMatch(/onscroll|scrollend/i);
+    expect(source).not.toMatch(/['"]scroll['"]|onscroll|scrollend/i);
   });
 
-  it('has no animation, and no transition over 200 ms, in any rule of the widget gallery page', () => {
-    const page = widgetsPage();
-    const classes = new Set(
-      [...page.querySelectorAll('[class]'), page].flatMap((element) => [...element.classList]),
+  it('lets the stage of the gallery run the closed list of animations and nothing else (deck M06)', () => {
+    const deck = readFileSync(resolve(root, 'src/styles/deck.css'), 'utf8');
+    const named = [...deck.matchAll(/animation(?:-name)?:\s*([\w-]+)/g)].map(([, name]) => name!);
+    expect(named.length).toBeGreaterThan(3);
+    named.forEach((name) =>
+      expect([
+        'deck-rise',
+        'deck-arrive',
+        'deck-glass',
+        'deck-bob',
+        'deck-floor',
+        'none',
+      ]).toContain(name),
     );
-    const rules = [...sheet.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((match) =>
+  });
+
+  it('has no animation, and no transition over 200 ms, in any rule of the part under the stage', async () => {
+    vi.useFakeTimers();
+    const page = widgetsPage();
+    document.body.append(page);
+    await vi.advanceTimersByTimeAsync(2000);
+    vi.useRealTimers();
+    page.querySelector<HTMLButtonElement>('.deck-all')!.click();
+    const under = page.querySelector('.deck-under')!;
+    const classes = new Set(
+      [...under.querySelectorAll('[class]'), under].flatMap((element) => [...element.classList]),
+    );
+    const all = `${sheet}${readFileSync(resolve(root, 'src/styles/deck.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')}`;
+    const rules = [...all.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((match) =>
       [...classes].some((name) => new RegExp(`\\.${name}(?![\\w-])`).test(match[1]!)),
     );
     expect(rules.length).toBeGreaterThan(15);

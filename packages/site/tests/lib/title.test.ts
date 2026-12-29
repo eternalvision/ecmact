@@ -11,20 +11,12 @@ describe('metaFor', () => {
     expect(metaFor('').description).toContain('signals');
   });
 
-  it('describes the atlas and every place in it, in both languages', () => {
-    expect(metaFor('/examples/atlas').title).toBe('Pocket atlas - ECMact');
-    expect(metaFor('/examples/atlas/saltmarsh').description).toContain('branch of the routes');
-    expect(metaFor('/examples/atlas/', 'ru').title).toBe('Карманный атлас - ECMact');
-    expect(metaFor('/examples/atlasx').title).toBe('Not found - ECMact');
-  });
-
-  it('describes the examples', () => {
-    expect(metaFor('/examples').title).toBe('Examples - ECMact');
+  it('has no page at the address of the old examples, which the router redirects', () => {
+    expect(metaFor('/examples').title).toBe('Not found - ECMact');
   });
 
   it('does not mind a trailing slash on any page', () => {
     expect(metaFor('/widgets/').title).toBe('Widgets - ECMact');
-    expect(metaFor('/examples/').title).toBe('Examples - ECMact');
     expect(metaFor('/docs/routing//').title).toBe('Routing - ECMact docs');
     expect(metaFor('//').title).toBe('ECMact - Widgets for any website, in plain TypeScript');
   });
@@ -38,7 +30,7 @@ describe('metaFor', () => {
 
   it('describes the widget gallery', () => {
     expect(metaFor('/widgets').title).toBe('Widgets - ECMact');
-    expect(metaFor('/widgets').description).toContain('hostile CSS');
+    expect(metaFor('/widgets').description).toContain('on one stage');
   });
 
   it('describes a documentation page by its own title and summary', () => {
@@ -76,7 +68,7 @@ describe('applyMeta', () => {
 describe('metaFor in Russian', () => {
   it('describes the pages in Russian', () => {
     expect(metaFor('/', 'ru').title).toBe('ECMact - Виджеты для любого сайта на чистом TypeScript');
-    expect(metaFor('/examples', 'ru').title).toBe('Примеры - ECMact');
+    expect(metaFor('/widgets', 'ru').title).toContain(' - ECMact');
     expect(metaFor('/docs/routing', 'ru').title).toBe('Роутинг - ECMact документация');
     expect(metaFor('/docs/routing', 'ru').description).toContain('History API');
     expect(metaFor('/nope', 'ru').title).toBe('Не найдено - ECMact');

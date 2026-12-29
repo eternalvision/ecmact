@@ -1,4 +1,4 @@
-import { code, demo, h2, ol, p, table, ul } from '@site/content/builders';
+import { code, h2, p, table, ul } from '@site/content/builders';
 import type { DocPage } from '@site/content/types';
 
 /** The store: createStore, fields and actions, selectors, persistence and DevTools. */
@@ -9,15 +9,6 @@ export const page: DocPage = {
     'Keep the state of an interface in one store whose fields and actions are plain properties, and make it survive a reload.',
   group: 'Application',
   blocks: [
-    p(
-      'The demo is a bird-watcher notebook. One `createStore` call holds the birds and their counts, and a `persist` option, version 2, converts a notebook saved by version 1. Its full source is in the [gallery](/examples#fieldbook).',
-    ),
-    demo('fieldbook'),
-    ol(
-      'Press `+` next to a bird, or type a name into the `another bird` field and press **write it down**. The tally marks grow, and the line at the bottom ends with `Written in pencil: reload the page and it stays.`',
-      'Reload the page. The counts are still there, and the line at the bottom still says `Written in pencil`.',
-      'Press **tear out the page**. The first page is back with Wren 7, Curlew 2 and Heron 1, the storage is cleared, and the line at the bottom reads `10 seen so far. Add a sighting, then reload the page.`',
-    ),
     p(
       '`createStore(initial, actions, options)` makes a store from its initial values and the actions that change them. Both become properties of the store: `counter.count` reads a value and `counter.inc()` calls an action. Types are inferred from the two arguments.',
     ),
@@ -39,7 +30,10 @@ const counter = createStore({ count: 0, step: 1 }, (set, get) => ({
 
 mount(
   '#app',
-  button({ onclick: () => counter.inc() }, () => \`count is \${counter.count}\`),
+  button(
+    { onclick: () => counter.inc() },
+    () => \`count is \${counter.count}\`,
+  ),
   button({ onclick: () => counter.reset() }, 'Reset'),
   button({ onclick: () => counter.double() }, 'Double'),
   p(() => (counter.count % 2 === 0 ? 'even' : 'odd')),
@@ -96,13 +90,21 @@ mount(
       `
 import { createStore, shallow } from 'ecmact';
 
-const cart = createStore({ items: [] as { title: string; price: number }[], coupon: '' }, (set) => ({
-  add: (title: string, price: number) =>
-    set((state) => ({ items: [...state.items, { title, price }] })),
-}));
+const cart = createStore(
+  { items: [] as { title: string; price: number }[], coupon: '' },
+  (set) => ({
+    add: (title: string, price: number) =>
+      set((state) => ({ items: [...state.items, { title, price }] })),
+  }),
+);
 
-const total = cart.select((state) => state.items.reduce((sum, item) => sum + item.price, 0));
-const titles = cart.select((state) => state.items.map((item) => item.title), shallow);
+const total = cart.select((state) =>
+  state.items.reduce((sum, item) => sum + item.price, 0),
+);
+const titles = cart.select(
+  (state) => state.items.map((item) => item.title),
+  shallow,
+);
 
 const stop = cart.watch(
   (state) => state.items.length,
@@ -136,7 +138,8 @@ import { createJSONStorage, createStore } from 'ecmact';
 export const cart = createStore(
   { items: [] as string[], open: false },
   (set) => ({
-    add: (item: string) => set((state) => ({ items: [...state.items, item] })),
+    add: (item: string) =>
+      set((state) => ({ items: [...state.items, item] })),
     toggle: () => set((state) => ({ open: !state.open })),
   }),
   {
@@ -148,7 +151,6 @@ export const cart = createStore(
     devtools: { name: 'cart' },
   },
 );
-
 `,
       'src/cart-persisted.ts',
     ),
@@ -183,7 +185,7 @@ export const cart = createStore(
     ul(
       'The initial state is not written: the key appears after the first change.',
       'With a synchronous storage the state is read while the store is created. With an asynchronous one it arrives later: wait for `store.persist.hasHydrated()` or `onFinishHydration`.',
-      'When `getStorage` throws, as it does where `localStorage` is blocked, `createJSONStorage` returns `undefined` and the store works without saving. The notebook demo wraps each storage call. A storage that throws on write does not break it, and the notebook says it will not be kept.',
+      'When `getStorage` throws, as it does where `localStorage` is blocked, `createJSONStorage` returns `undefined` and the store works without saving.',
     ),
     p(
       'A persisted store has a `persist` property with `rehydrate()`, `hasHydrated()`, `clearStorage()`, `onHydrate(listener)`, `onFinishHydration(listener)`, `getOptions()` and `setOptions(options)`.',

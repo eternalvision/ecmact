@@ -1,17 +1,20 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { motionKey } from '@site/lib/motion';
+import { motionKey, writePaused } from '@site/lib/motion';
 import { paperInks, slotBox } from '@site/lib/stageMath';
 import { Stage, type StageCopy, type StageSlot } from '@site/ui/stage';
+
+const opened = vi.fn<(id: string) => void>();
 
 const copy: StageCopy = {
   crumb: 'ecmact / widgets',
   headline: ['Twelve widgets.', 'Pick one up.'],
   lead: 'Drag the paper.',
   columnLead: 'Scroll through.',
-  chip: '↓ the same twelve as a list',
-  listHref: '#list',
+  all: 'All widgets',
+  about: (tag) => `About ${tag}`,
+  open: (id) => opened(id),
   listName: 'Twelve widgets',
   toolbar: 'Stage',
   hold: 'Hold still',
@@ -51,7 +54,6 @@ const stageOf = (
   stage.setPointerCapture = vi.fn();
   stage.releasePointerCapture = vi.fn();
   stage.hasPointerCapture = () => true;
-  stage.style.scrollMarginTop = '76px';
   document.body.append(host);
   const items = [...stage.querySelectorAll<HTMLElement>('.deck-slot')];
   /** Reads a custom property of an element. */
@@ -140,11 +142,10 @@ afterEach(() => {
 });
 
 describe('the outline (J07, J08, G02)', () => {
-  it('holds the hero, the chip, the toolbar, the list and the minimap, in this order', () => {
+  it('holds the hero, the toolbar, the list and the minimap, in this order', () => {
     const { stage } = stageOf();
     expect([...stage.children].map((part) => part.className)).toEqual([
       'deck-hero',
-      'deck-chip',
       'deck-tools',
       'deck-field',
       'deck-map',
@@ -153,8 +154,8 @@ describe('the outline (J07, J08, G02)', () => {
     expect(stage.querySelectorAll('h1')).toHaveLength(1);
     expect(stage.querySelector('.deck-field')!.getAttribute('aria-label')).toBe('Twelve widgets');
     expect(stage.querySelector('.deck-map')!.getAttribute('aria-hidden')).toBe('true');
-    expect(stage.querySelector('.deck-chip')!.getAttribute('href')).toBe('#list');
     expect([...stage.querySelector('.deck-tools')!.children].map((e) => e.textContent)).toEqual([
+      'All widgets',
       'Hold still',
       'Tidy up',
       'Replay',
@@ -178,7 +179,11 @@ describe('the outline (J07, J08, G02)', () => {
     const { items, grips } = stageOf();
     expect(grips).toHaveLength(12);
     const rise = items[0]!.querySelector('.deck-rise')!;
-    expect([...rise.children].map((e) => e.className)).toEqual(['deck-grip', 'deck-card']);
+    expect([...rise.children].map((e) => e.className)).toEqual([
+      'deck-grip',
+      'deck-card',
+      'deck-info',
+    ]);
     expect(grips[0]!.getAttribute('aria-label')).toBe('Move x-card-0 with the arrow keys');
     expect(rise.querySelector('.deck-card > x-card-0')!.getAttribute('data-tag')).toBe('x-card-0');
     expect(items[0]!.querySelector('a')).toBeNull();
@@ -241,6 +246,15 @@ describe('the start (J02, M04, M06)', () => {
     expect(stage.hasAttribute('data-still')).toBe(true);
     button('hold').click();
     expect(localStorage.getItem(motionKey)).toBeNull();
+    expect(stage.hasAttribute('data-still')).toBe(false);
+  });
+
+  it('follows a pause that another control of the page sets, such as the one of the dock (D188, D273)', () => {
+    const { stage, button } = stageOf();
+    writePaused(true);
+    expect(stage.hasAttribute('data-still')).toBe(true);
+    expect(button('hold').getAttribute('aria-pressed')).toBe('true');
+    writePaused(false);
     expect(stage.hasAttribute('data-still')).toBe(false);
   });
 });
@@ -406,7 +420,7 @@ describe('the field (J02, J03, J11)', () => {
 
   it('takes no press on a panel for a drag', () => {
     const view = stageOf();
-    for (const part of ['.deck-hero', '.deck-chip', '.deck-tools']) {
+    for (const part of ['.deck-hero', '.deck-tools']) {
       pointer(view.stage.querySelector(part)!, 'pointerdown');
       expect(view.stage.hasAttribute('data-panning')).toBe(false);
     }
@@ -442,7 +456,7 @@ describe('the field (J02, J03, J11)', () => {
     const view = stageOf({ height: 800 });
     const before = view.pan();
     expect(wheel(view.stage, { deltaY: 40, ctrlKey: true }).defaultPrevented).toBe(false);
-    view.stage.getBoundingClientRect = () => new DOMRect(0, 20, 1440, 800);
+    view.stage.getBoundingClientRect = () => new DOMRect(0, -20, 1440, 800);
     expect(wheel(view.stage, { deltaY: 40 }).defaultPrevented).toBe(false);
     view.stage.getBoundingClientRect = () => new DOMRect(0, 200, 1440, 800);
     expect(wheel(view.stage, { deltaY: 40 }).defaultPrevented).toBe(false);
@@ -568,21 +582,12 @@ describe('the keyboard (J05, J06)', () => {
     expect(view.pan()).not.toEqual(before);
   });
 
-  it('takes a header of no height where none is declared', () => {
-    const view = stageOf();
-    view.stage.style.scrollMarginTop = '';
-    view.stage.getBoundingClientRect = () => new DOMRect(0, 0, 1440, 824);
-    window.scrollTo = vi.fn() as typeof window.scrollTo;
-    view.grips[1]!.focus();
-    expect(window.scrollTo).toHaveBeenCalledWith({ left: 0, top: 0, behavior: 'instant' });
-  });
-
-  it('brings the top of a half shown stage to the header first', () => {
+  it('brings the top of a half shown stage to the top of the window first', () => {
     const view = stageOf();
     window.scrollTo = vi.fn() as typeof window.scrollTo;
     view.stage.getBoundingClientRect = () => new DOMRect(0, 500, 1440, 824);
     view.grips[1]!.focus();
-    expect(window.scrollTo).toHaveBeenCalledWith({ left: 0, top: 424, behavior: 'instant' });
+    expect(window.scrollTo).toHaveBeenCalledWith({ left: 0, top: 500, behavior: 'instant' });
   });
 
   it('pans when the focus moves between two elements of one shadow root', () => {
@@ -594,7 +599,7 @@ describe('the keyboard (J05, J06)', () => {
     /** Where a control stands on the screen: a field point, moved by the pan of the stage. */
     const at = (y: number) => () => new DOMRect(300, 76 + view.pan().y + y, 100, 44);
     // a panel over the whole upper part, so that the slot does not fit what is free.
-    view.stage.querySelector('.deck-hero')!.getBoundingClientRect = () =>
+    view.stage.querySelector('.deck-map')!.getBoundingClientRect = () =>
       new DOMRect(0, 76, 1440, 250);
     first!.getBoundingClientRect = at(150);
     second!.getBoundingClientRect = at(470);
@@ -614,6 +619,7 @@ describe('the keyboard (J05, J06)', () => {
 
   it('takes the part of the stage below the window as not free', () => {
     const view = stageOf({ height: 480 });
+    window.dispatchEvent(new Event('scroll'));
     const card = view.items[0]!.querySelector('x-card-0')!;
     card.setAttribute('tabindex', '0');
     card.getBoundingClientRect = () => new DOMRect(600, 76 + view.pan().y + 440, 100, 44);
@@ -651,34 +657,15 @@ describe('the keyboard (J05, J06)', () => {
     expect(view.items.every((_, index) => view.layer(index) === '0')).toBe(true);
   });
 
-  it('moves the focus to the list by the chip', () => {
-    const list = document.createElement('section');
-    list.id = 'list';
-    list.scrollIntoView = vi.fn();
-    document.body.append(list);
+  it('opens the list by its button and the reference of a card by its own', () => {
+    opened.mockClear();
     const view = stageOf();
-    const chip = view.stage.querySelector<HTMLAnchorElement>('.deck-chip')!;
-    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
-    chip.dispatchEvent(click);
-    expect(click.defaultPrevented).toBe(true);
-    expect(document.activeElement).toBe(list);
-    list.setAttribute('tabindex', '0');
-    chip.click();
-    expect(list.getAttribute('tabindex')).toBe('0');
-    list.remove();
-    const plain = new MouseEvent('click', { bubbles: true, cancelable: true });
-    chip.dispatchEvent(plain);
-    expect(plain.defaultPrevented).toBe(false);
-  });
-
-  it('stands the lower panels at the edge of the window and never over the hero', () => {
-    const view = stageOf({ height: 480 });
-    view.stage.getBoundingClientRect = () => new DOMRect(0, 476, 1440, 480);
-    window.dispatchEvent(new Event('scroll'));
-    expect(view.stage.style.getPropertyValue('--below')).toBe('56px');
-    view.stage.getBoundingClientRect = () => new DOMRect(0, 4000, 1440, 480);
-    window.dispatchEvent(new Event('scroll'));
-    expect(view.stage.style.getPropertyValue('--below')).toBe('320px');
+    view.button('all').click();
+    view.items[1]!.querySelector<HTMLButtonElement>('.deck-info')!.click();
+    expect(opened.mock.calls).toEqual([['list'], ['x-card-1']]);
+    expect(view.items[1]!.querySelector('.deck-info')!.getAttribute('aria-label')).toBe(
+      'About x-card-1',
+    );
   });
 });
 
@@ -795,7 +782,6 @@ describe('deck.css', () => {
     const tokens = new Set(plain.match(/var\(--paper[\w-]*/g));
     expect([...tokens].sort()).toEqual([
       'var(--paper',
-      'var(--paper-focus',
       'var(--paper-ink',
       'var(--paper-line',
       'var(--paper-muted',
@@ -819,6 +805,7 @@ describe('deck.css', () => {
     expect([...sheet.matchAll(/@keyframes ([\w-]+)/g)].map(([, name]) => name)).toEqual([
       'deck-rise',
       'deck-arrive',
+      'deck-glass',
       'deck-bob',
       'deck-floor',
     ]);
@@ -839,7 +826,7 @@ describe('deck.css', () => {
 
   it('draws the panels opaque outside @supports and where less transparency is asked (J09)', () => {
     expect(sheet).toContain('@supports (backdrop-filter: blur(1px))');
-    expect(inside('prefers-reduced-transparency: reduce')).toContain('background: var(--paper);');
+    expect(inside('prefers-reduced-transparency: reduce')).toContain('background: var(--panel-2);');
   });
 
   it('is no scroll container, and its field orbs and grain stand still (J06, E14)', () => {

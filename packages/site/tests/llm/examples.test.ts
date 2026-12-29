@@ -1,32 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { renderExamples } from '@site/llm/examples';
+import { builtFiles, textFiles } from '@site/llm/reference';
+import { referenceInput } from '@tests/llm/disk';
 
-const example = {
-  id: 'exposure',
-  title: 'Exposure',
-  answers: [],
-  description: 'Three signals.',
-  page: 'signals',
-  group: 'state',
-  files: [{ name: 'exposure.ts', source: 'const a = 1;' }],
-};
+describe('examples.md', () => {
+  it('is a file of the reference that sends the reader to the widgets', () => {
+    expect(textFiles(referenceInput()).get('examples.md')).toBe(renderExamples());
+    expect(renderExamples()).toContain('https://ecmact.dev/widgets');
+  });
 
-describe('renderExamples', () => {
-  it('writes each group with its examples', () => {
-    expect(renderExamples([example], ['state', 'requests'])).toBe(`# Examples
-
-## state
-
-<a id="exposure"></a>
-### Exposure
-
-Three signals. Guide: [signals](signals.md). Running: https://ecmact.dev/examples#exposure
-
-\`\`\`ts title="exposure.ts"
-const a = 1;
-\`\`\`
-
-## requests
-`);
+  it('links only files of the reference that the generator makes', () => {
+    const made = [...textFiles(referenceInput()).keys(), ...builtFiles];
+    const linked = [...renderExamples().matchAll(/\]\(https:\/\/ecmact\.dev\/llm\/([^)]+)\)/g)];
+    expect(linked.length).toBeGreaterThan(0);
+    expect(linked.map((link) => link[1]!).filter((name) => !made.includes(name))).toEqual([]);
   });
 });

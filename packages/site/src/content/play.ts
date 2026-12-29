@@ -11,20 +11,6 @@ export const playOrigin = 'https://play.ecmact.dev';
 export const playLinks = { enabled: true };
 
 /**
- * Makes the link that opens an example of the playground (L02).
- *
- * @param id - The id of the example, as in `?example=`.
- * @param locale - The language of the page that shows the link.
- * @returns The address.
- */
-export const exampleLink = (id: string, locale: Locale): string => {
-  const url = new URL(playOrigin);
-  url.searchParams.set('example', id);
-  url.searchParams.set('lang', locale);
-  return url.href;
-};
-
-/**
  * Makes the link that opens a piece of code in the playground (L01): the share link of format 1 with the language of
  * the page (PG16).
  *

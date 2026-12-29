@@ -1,4 +1,4 @@
-import { families, sections, type Family, type WidgetSetRow } from '@site/content/widgetSet';
+import { families, sections, type Family, type WidgetRow } from '@site/content/widgets';
 
 /** The sources of `src/widgets`, by their path from the package root. */
 export type Sources = Record<string, string>;
@@ -71,15 +71,6 @@ export const masksOutsideSupports = (source: string) =>
   );
 
 /**
- * Tells whether a source draws a mask outside `@supports`; the files of `legacyBackdrop` are held to this alone.
- *
- * @param source - The source of a file of `src/widgets`.
- * @returns True when it does.
- */
-export const onlyMasksOutsideSupports = (source: string) =>
-  /(?<![\w-])(?:-webkit-)?mask(?:-[a-z-]+)?\s*:/.test(without(source, '@supports ('));
-
-/**
  * Lists the files of `src/widgets` that a source imports; a type-only import brings no CSS and is not listed.
  *
  * @param source - The source.
@@ -134,7 +125,7 @@ export const propertyProblems = (tag: string, properties: string[], files: Sourc
  * @param files - The sources.
  * @returns One sentence for each problem.
  */
-export const rowProblems = (rows: WidgetSetRow[], files: Sources) =>
+export const rowProblems = (rows: WidgetRow[], files: Sources) =>
   rows.flatMap((row, index) => [
     ...(sections.includes(row.section) ? [] : [`${row.tag}: unknown section ${row.section}`]),
     ...(families.includes(row.family) ? [] : [`${row.tag}: unknown family ${row.family}`]),
@@ -162,7 +153,7 @@ export const rowProblems = (rows: WidgetSetRow[], files: Sources) =>
  * @param files - The sources.
  * @returns One sentence for each problem.
  */
-export const familyProblems = (rows: WidgetSetRow[], files: Sources) =>
+export const familyProblems = (rows: WidgetRow[], files: Sources) =>
   rows.flatMap((row) => {
     const imports = importsOf(files[sourcePath(row.tag)] ?? '');
     const own = familyFiles[row.family];
@@ -191,7 +182,7 @@ export const familyProblems = (rows: WidgetSetRow[], files: Sources) =>
  * @returns One sentence for each value that has too many rows.
  */
 export const overCount = (
-  rows: WidgetSetRow[],
+  rows: WidgetRow[],
   key: 'family' | 'section',
   limits: Record<string, number>,
 ) =>
@@ -206,7 +197,7 @@ export const overCount = (
  * @param rows - The rows.
  * @returns One sentence for each pair.
  */
-export const ownAlike = (rows: WidgetSetRow[]) => {
+export const ownAlike = (rows: WidgetRow[]) => {
   const own = rows.filter((row) => row.family === 'own');
   return own.flatMap((a, index) =>
     own
@@ -221,41 +212,6 @@ export const ownAlike = (rows: WidgetSetRow[]) => {
       ]),
   );
 };
-
-/**
- * Tells whether a source imports the list of the new set, or re-exports it. A type-only import is allowed: it bundles nothing.
- *
- * @param source - The source of a file.
- * @returns True when it does.
- */
-export const importsWidgetSet = (source: string) =>
-  /(?:^|\n)(?:import|export)\s+(?!type\b)[^;]*?from '@site\/content\/widgetSet'|import\('@site\/content\/widgetSet'\)/.test(
-    source,
-  );
-
-/**
- * The four files of the first set that draw a `backdrop-filter` outside `@supports`. They leave with the old set in
- * the switch (US6.2); the guard of `@supports` holds for every other file of `src/widgets`, and a file that stops
- * drawing it must leave this list.
- */
-export const legacyBackdrop = [
-  '/src/widgets/marketChart.ts',
-  '/src/widgets/nowPlaying.ts',
-  '/src/widgets/proofClock.ts',
-  '/src/widgets/weatherStrip.ts',
-];
-
-/**
- * The four files of today that still draw a control the browser draws: `select` in `fretMap.ts` and `printQuote.ts`,
- * a checkbox in `nameBadge.ts`, range inputs in `proofClock.ts`. They leave with the flip of US6.2, and the list goes
- * with them; the scan of C01 holds for every other file, and a file that stops drawing one must leave this list.
- */
-export const legacyNativeControls = [
-  '/src/widgets/fretMap.ts',
-  '/src/widgets/nameBadge.ts',
-  '/src/widgets/printQuote.ts',
-  '/src/widgets/proofClock.ts',
-];
 
 /** The input types that the browser draws a control for (C01): a box, a track, a spinner, a picker or a file button. */
 const drawnInputTypes = [
@@ -354,9 +310,3 @@ export const storageCalls = (source: string) => [
     ].map((match) => (match[1] ?? match[2] ?? match[3])!),
   ),
 ];
-
-/**
- * The one file of the first set that keeps a value in a storage: the count of `rowCounter.ts`. It leaves with the old
- * set in the switch (US6.2), and the list goes with it.
- */
-export const legacyStorage = ['/src/widgets/rowCounter.ts'];

@@ -1,20 +1,20 @@
-/* The tokens of the ECMact site, under the same names: bronze on ink. Dark is the base; light follows the system. */
+/* The tokens of the ECMact site, under the same names: grey on a near black ink. Dark is the base; light follows the system. */
 :root {
   color-scheme: dark;
-  --ink: #0d0b09;
-  --panel: #18140f;
-  --panel-2: #211b15;
-  --line: #2e261d;
-  --text: #efe6d8;
-  --muted: #a89c8c;
-  --bronze: #a98f6c;
-  --bronze-hot: #c6ad88;
-  --bronze-hover: #c6ad88;
-  --hot-text: #c6ad88;
-  --wordmark: #c6ad88;
-  --focus: #c6ad88;
-  --on-bronze: #1a120a;
-  --patina: #5f9c8f;
+  --ink: #0a0a0a;
+  --panel: #111111;
+  --panel-2: #181818;
+  --line: #2e2e2e;
+  --text: #dedede;
+  --muted: #9a9a9a;
+  --bronze: #b5b5b5;
+  --bronze-hot: #dedede;
+  --bronze-hover: #dedede;
+  --hot-text: #dedede;
+  --wordmark: #dedede;
+  --focus: #dedede;
+  --on-bronze: #0a0a0a;
+  --patina: #868686;
   --font: Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 }
@@ -22,20 +22,20 @@
 @media (prefers-color-scheme: light) {
   :root {
     color-scheme: light;
-    --ink: #f3f1ee;
-    --panel: #ffffff;
-    --panel-2: #ebe7e1;
-    --line: #d9d2c7;
-    --text: #1c1712;
-    --muted: #62584c;
-    --bronze: #745f44;
-    --bronze-hot: #a98f6c;
-    --bronze-hover: #574833;
-    --hot-text: #745f44;
-    --wordmark: #3a2e1f;
-    --focus: #745f44;
-    --on-bronze: #fff8ef;
-    --patina: #326a60;
+    --ink: #b5b5b5;
+    --panel: #c4c4c4;
+    --panel-2: #a8a8a8;
+    --line: #868686;
+    --text: #0a0a0a;
+    --muted: #2e2e2e;
+    --bronze: #2e2e2e;
+    --bronze-hot: #585858;
+    --bronze-hover: #0a0a0a;
+    --hot-text: #0a0a0a;
+    --wordmark: #0a0a0a;
+    --focus: #0a0a0a;
+    --on-bronze: #dedede;
+    --patina: #2e2e2e;
   }
 }
 

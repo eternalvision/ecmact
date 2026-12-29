@@ -3,20 +3,13 @@ import { resolve } from 'node:path';
 import { mount } from 'ecmact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { docs, docsFor, findDoc } from '@site/content/docs/index';
-import { findDemo } from '@site/demos/index';
 import { docsPage } from '@site/pages/docs';
-import { startDocsCast } from '@site/lib/docsCast';
 import { disposeRouters, makeRouter, resetLocale, useLocale } from '@tests/helpers';
 import { baseline } from '@tests/pages/docAnchors';
 import { topicsWide } from '@site/ui/sidebar';
 import { sectionsWide } from '@site/ui/toc';
 
-vi.mock('@site/lib/docsCast', () => ({
-  startDocsCast: vi.fn(() => ({ refresh: () => {}, stop: () => {} })),
-}));
-
 afterEach(() => {
-  vi.mocked(startDocsCast).mockReset();
   vi.useRealTimers();
   disposeRouters();
   document.body.replaceChildren();
@@ -51,7 +44,7 @@ describe('docsPage', () => {
       page.querySelector(link.getAttribute('href') as string),
     );
     expect(article).toBe(page.querySelector('article h1'));
-    expect(sections).toBe(page.querySelector('.toc-title'));
+    expect(sections).toBe(page.querySelector('.toc'));
     expect(page.firstElementChild?.className).toBe('skip-links');
   });
 
@@ -140,7 +133,7 @@ describe('docsPage in Russian', () => {
       'Управление состоянием →',
     ]);
     expect(page.querySelector('.edit a')?.textContent).toBe('Править эту страницу на GitHub');
-    expect(page.querySelector('.toc .toc-title')?.textContent).toBe('На этой странице');
+    expect(page.querySelector('.toc .fold-title')?.textContent).toBe('На этой странице');
     expect([...page.querySelectorAll('.skip-link')].map((link) => link.textContent)).toEqual([
       'Перейти к статье',
       'Перейти к разделам страницы',
@@ -163,7 +156,7 @@ describe.each(locales)('the addresses of the pages in %s', (locale) => {
     expect(slugs).toHaveLength(19);
   });
 
-  it.each(slugs)('%s keeps its heading ids, its demos and its sidebar link', async (slug) => {
+  it.each(slugs)('%s keeps its heading ids, its widgets and its sidebar link', async (slug) => {
     await useLocale(locale);
     const router = makeRouter(`/docs/${slug}`);
     const page = docsPage(router, findDoc(slug, locale)!);
@@ -184,24 +177,20 @@ describe.each(locales)('the addresses of the pages in %s', (locale) => {
     ).toEqual(ids.length > 1 ? ids : []);
     ids.forEach((id) => expect(page.querySelector(`#${id}`)?.localName).toMatch(/^h[23]$/));
     expect(
-      [...page.querySelectorAll('article .demo .code-title')].map((title) =>
-        title.textContent?.replace(/\.ts$/, ''),
-      ),
-    ).toEqual(expected.demos.map((id) => findDemo(id)?.id));
+      [...page.querySelectorAll('article .demo h3')].map((title) => title.textContent),
+    ).toEqual(expected.widgets.map((tag) => `<${tag}>`));
     expect(page.querySelector('.sidebar a[aria-current="page"]')?.getAttribute('href')).toBe(
       `/docs/${slug}`,
     );
   });
 });
 
-describe('the guide http', () => {
-  it.each(['en', 'ru'] as const)('runs the telephone exchange in %s', async (locale) => {
+describe('the guide signals', () => {
+  it.each(['en', 'ru'] as const)('shows the slot picker in %s', async (locale) => {
     await useLocale(locale);
-    const { page } = open('http');
-    expect(page.querySelector('article .demo h3')?.textContent).toBe(
-      locale === 'en' ? 'Telephone exchange' : 'Телефонная станция',
-    );
-    expect(page.querySelector('article .demo em-switchboard')).not.toBeNull();
+    const { page } = open('signals');
+    expect(page.querySelector('article .demo h3')?.textContent).toBe('<slot-picker>');
+    expect(page.querySelector('article .demo slot-picker')).not.toBeNull();
     await resetLocale();
   });
 });
@@ -257,10 +246,11 @@ describe('the skip link to the sections', () => {
       removeEventListener: () => undefined,
     }));
     const { page } = open('routing');
-    const box = page.querySelector<HTMLDetailsElement>('.toc-box')!;
-    expect(box.open).toBe(false);
+    const head = page.querySelector('.toc .fold-head')!;
+    expect(head.getAttribute('aria-expanded')).toBe('false');
     page.querySelector<HTMLElement>('#docs-toc')!.focus();
-    expect(box.open).toBe(true);
+    expect(head.getAttribute('aria-expanded')).toBe('true');
+    sessionStorage.clear();
     vi.unstubAllGlobals();
   });
 });
@@ -288,18 +278,20 @@ describe('the layout of a guide (G01 to G05, G09)', () => {
     expect(docs).toContain('gap: 40px');
   });
 
-  it('marks the current topic with a tint and a 2px bar, and a section with a bronze line (G02, G03)', () => {
+  it('marks the current topic and the current section with a tint and a weight, with no bar (G02, G03, D278)', () => {
     const topic = rule(".sidebar a[aria-current='page']");
     expect(topic).toContain('color-mix(in srgb, var(--bronze) 16%, transparent)');
-    expect(topic).toContain('inset 2px 0 0 var(--bronze)');
-    expect(rule(".toc a[aria-current='location']")).toContain('border-left-color: var(--bronze)');
+    expect(topic).toContain('font-weight: 650');
+    const section = rule(".toc a[aria-current='location']");
+    expect(section).toContain('color-mix(in srgb, var(--bronze) 16%, transparent)');
+    expect(section).toContain('font-weight: 650');
   });
 
   it('sets the type of G04', () => {
-    expect(rule('.prose > h1')).toContain('font-size: 2.4rem');
+    expect(rule('.prose > h1')).toContain('font-size: 3.4rem');
     expect(rule('.prose .lead')).toContain('font-size: 1.15rem');
     expect(rule('.prose .lead')).toContain('color: var(--muted)');
-    expect(rule('.prose > h2')).toContain('font-size: 1.35rem');
+    expect(rule('.prose > h2')).toContain('font-size: 2.1rem');
     expect(rule('.prose')).toContain('font-size: 1rem');
     expect(rule('.prose')).toContain('line-height: 1.6');
     expect(rule('code')).toContain('background: var(--panel-2)');
@@ -338,12 +330,13 @@ describe('the layout of a guide (G01 to G05, G09)', () => {
   });
 
   it('is a calm view: only the table of contents watches the scroll, and no guide file animates (M06)', () => {
-    ['src/pages/docs.ts', 'src/ui/sidebar.ts', 'src/ui/toc.ts'].forEach((file) => {
-      const source = readFileSync(resolve(root, file), 'utf8');
-      expect(source).not.toMatch(
-        /animation|keyframes|requestAnimationFrame|addEventListener\('scroll'/,
-      );
-    });
+    ['src/pages/docs.ts', 'src/ui/sidebar.ts', 'src/ui/foldCard.ts', 'src/ui/toc.ts'].forEach(
+      (file) => {
+        const source = readFileSync(resolve(root, file), 'utf8');
+        expect(source).not.toMatch(/animation|keyframes|requestAnimationFrame/);
+        if (!file.endsWith('toc.ts')) expect(source).not.toMatch(/addEventListener\('scroll'/);
+      },
+    );
     ['src/pages/docs.ts', 'src/ui/sidebar.ts'].forEach((file) => {
       expect(readFileSync(resolve(root, file), 'utf8')).not.toContain('IntersectionObserver');
     });
@@ -352,71 +345,21 @@ describe('the layout of a guide (G01 to G05, G09)', () => {
   });
 });
 
-describe('the back of a docs page (AC-01, D221)', () => {
-  it('holds one hidden layer with one canvas, and takes no place in the grid of the page', () => {
-    const stop = vi.fn();
-    vi.mocked(startDocsCast).mockReturnValue({ refresh: vi.fn(), stop });
-    const page = docsPage(makeRouter('/docs/routing'), findDoc('routing')!);
-    mount(document.body, page);
-    expect(page.querySelectorAll('.docs-back')).toHaveLength(1);
-    expect(page.querySelectorAll('canvas')).toHaveLength(1);
-    const back = page.querySelector('.docs-back')!;
-    expect(back.getAttribute('aria-hidden')).toBe('true');
-    expect(back.querySelector('canvas.docs-gl')).not.toBeNull();
-    expect(back.parentElement).not.toBe(page);
-    expect(back.parentElement?.parentElement).toBe(page);
+describe('the back of a docs page (D274)', () => {
+  it('has no layer behind it: no canvas and no pause control of its own', () => {
+    const { page } = open('routing');
+    expect(page.querySelectorAll('canvas')).toHaveLength(0);
+    expect(page.querySelector('.docs-back')).toBeNull();
+    expect(page.querySelector('.docs-pause')).toBeNull();
+    expect(page.querySelector('.edit a')?.getAttribute('href')).toContain('/docs/routing.ts');
   });
 
-  it('starts the band on the page while it is in the document, and stops it when it leaves', () => {
-    const stop = vi.fn();
-    vi.mocked(startDocsCast).mockReturnValue({ refresh: vi.fn(), stop });
-    const page = docsPage(makeRouter('/docs/routing'), findDoc('routing')!);
-    mount(document.body, page);
-    expect(startDocsCast).toHaveBeenCalledTimes(1);
-    expect(startDocsCast).toHaveBeenCalledWith(page, expect.any(Function));
-    expect(stop).not.toHaveBeenCalled();
-    document.body.replaceChildren();
-    expect(stop).toHaveBeenCalledTimes(1);
-  });
-
-  it('has a pause control in the page that keeps the shared choice and refreshes the band (WCAG 2.2.2)', () => {
-    const refresh = vi.fn();
-    vi.mocked(startDocsCast).mockReturnValue({ refresh, stop: vi.fn() });
-    localStorage.clear();
-    const page = docsPage(makeRouter('/docs/routing'), findDoc('routing')!);
-    mount(document.body, page);
-    const control = page.querySelector<HTMLButtonElement>('button.docs-pause')!;
-    expect(control.textContent).toBe('Pause motion');
-    expect(control.getAttribute('aria-pressed')).toBe('false');
-    const isPaused = vi.mocked(startDocsCast).mock.calls[0]![1]!;
-    expect(isPaused()).toBe(false);
-    const calls = refresh.mock.calls.length;
-    control.click();
-    expect(control.getAttribute('aria-pressed')).toBe('true');
-    expect(localStorage.getItem('ecmact-site-motion')).toBe('paused');
-    expect(isPaused()).toBe(true);
-    expect(refresh.mock.calls.length).toBeGreaterThan(calls);
-    control.click();
-    expect(localStorage.getItem('ecmact-site-motion')).toBeNull();
-    localStorage.clear();
-  });
-
-  it('starts paused where the home page kept the choice', () => {
-    localStorage.setItem('ecmact-site-motion', 'paused');
-    const page = docsPage(makeRouter('/docs/routing'), findDoc('routing')!);
-    mount(document.body, page);
-    expect(page.querySelector('.docs-pause')?.getAttribute('aria-pressed')).toBe('true');
-    localStorage.clear();
-  });
-
-  it('paints the footer above the back, and the callouts on the page colour, and prints no back', () => {
+  it('paints the callouts on the page colour', () => {
     const sheetText = readFileSync(
       resolve(import.meta.dirname, '../../src/styles/site.css'),
       'utf8',
     );
-    expect(sheetText).toMatch(/\.site-footer \{\s*position: relative;/);
     expect(sheetText).toMatch(/\.callout \{[^}]*var\(--patina\) 10%, var\(--page\)/);
     expect(sheetText).toMatch(/\.callout-warning \{[^}]*var\(--bronze\) 12%, var\(--page\)/);
-    expect(sheetText).toMatch(/@media print \{\s*\.docs-back \{\s*display: none;/);
   });
 });

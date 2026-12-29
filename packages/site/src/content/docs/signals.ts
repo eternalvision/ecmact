@@ -1,4 +1,4 @@
-import { callout, code, demo, h2, ol, p, table, ul } from '@site/content/builders';
+import { callout, code, h2, ol, p, table, ul, widget } from '@site/content/builders';
 import type { DocPage } from '@site/content/types';
 
 /** Signals, computed values, effects and how the markup updates with them. */
@@ -10,14 +10,16 @@ export const page: DocPage = {
   group: 'Core',
   blocks: [
     p(
-      'The example is the top plate of a camera: aperture, shutter and ISO are three signals, and the exposure value (EV) is computed from them. The counter beside each readout shows how many times its text was made.',
+      'The example is `<slot-picker>`, a widget of the gallery. The chosen day and time are two signals. The free times and the line under them are `computed` from those signals and the list of days.',
     ),
-    demo('exposure'),
+    widget('slot-picker'),
     ol(
-      'Press `+` next to the aperture. The counters of the aperture and the EV go to `x2`; the shutter and the ISO stay at `x1`.',
-      'Switch **EV lock** on and press `+` again. The shutter moves the other way in the same `batch`, so the EV keeps its number and its counter goes up by one, not two.',
+      'Press **Wed 14**. The line under the times now names `Wed 14` and keeps the time `14:00`.',
+      'Press **09:30**. The line reads `30 min call · Wed 14, 09:30 CET`.',
     ),
-    p('An `effect` writes the line under the EV: it records each new value.'),
+    p(
+      'When the list of days changes, a `batch` sets the day and the time together. An `effect` reads both and sends the `pick` event after a press.',
+    ),
     h2('The API'),
     table(
       ['Function', 'What it does'],
@@ -82,7 +84,12 @@ const name = signal('world');
 mount(
   '#app',
   h1(
-    { style: { color: () => (name.value === 'world' ? 'gray' : 'teal') }, title: name },
+    {
+      style: {
+        color: () => (name.value === 'world' ? 'gray' : 'teal'),
+      },
+      title: name,
+    },
     () => \`Hello, \${name.value}\`,
   ),
   input({ bind: name }),
@@ -122,7 +129,10 @@ import { computed, effect, shallow, signal } from 'ecmact';
 
 const pointer = signal({ x: 0, y: 0, pressed: false });
 
-const position = computed(() => ({ x: pointer.value.x, y: pointer.value.y }), shallow);
+const position = computed(
+  () => ({ x: pointer.value.x, y: pointer.value.y }),
+  shallow,
+);
 
 effect(() => console.log('position', position.value));
 
@@ -136,7 +146,7 @@ pointer.value = { ...pointer.value, x: 5 };
     ),
     h2('Next step'),
     p(
-      'Lists and everything else that can be reactive are in [Elements and components](/docs/components). Shared state goes into a [store](/docs/state). The [setlist](/examples#setlist) uses signals in a larger example.',
+      'Lists and everything else that can be reactive are in [Elements and components](/docs/components). Shared state goes into a [store](/docs/state).',
     ),
   ],
 };

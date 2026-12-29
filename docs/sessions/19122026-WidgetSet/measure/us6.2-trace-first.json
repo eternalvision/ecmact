@@ -1,0 +1,90 @@
+{
+  "script": "public",
+  "system": "darwin arm64, node v22.21.1",
+  "commit": "fc3a040c",
+  "at": "2026-12-29T09:09:58.752Z",
+  "failures": 0,
+  "trace": [
+    {
+      "entrance": {
+        "over": [284, 101, 54, 129, 58, 110],
+        "longest": 284,
+        "all": ["90:284", "439:101", "542:54", "825:129", "982:58", "1055:110"]
+      },
+      "pan": {
+        "over": [],
+        "longest": 0,
+        "missed": 0.006
+      },
+      "zoom": {
+        "over": [],
+        "longest": 0,
+        "missed": 0.026
+      },
+      "drag": {
+        "over": [],
+        "longest": 0,
+        "missed": 0
+      },
+      "column": {
+        "over": [],
+        "longest": 0,
+        "missed": 0
+      }
+    },
+    {
+      "entrance": {
+        "over": [137, 68, 115, 128],
+        "longest": 137,
+        "all": ["36:137", "199:68", "500:115", "671:128"]
+      },
+      "pan": {
+        "over": [],
+        "longest": 0,
+        "missed": 0.006
+      },
+      "zoom": {
+        "over": [],
+        "longest": 0,
+        "missed": 0.031
+      },
+      "drag": {
+        "over": [],
+        "longest": 0,
+        "missed": 0
+      },
+      "column": {
+        "over": [],
+        "longest": 0,
+        "missed": 0
+      }
+    },
+    {
+      "entrance": {
+        "over": [148, 79, 123, 118],
+        "longest": 148,
+        "all": ["34:148", "211:79", "528:123", "709:118"]
+      },
+      "pan": {
+        "over": [],
+        "longest": 0,
+        "missed": 0.006
+      },
+      "zoom": {
+        "over": [],
+        "longest": 0,
+        "missed": 0.026
+      },
+      "drag": {
+        "over": [],
+        "longest": 0,
+        "missed": 0
+      },
+      "column": {
+        "over": [],
+        "longest": 0,
+        "missed": 0
+      }
+    }
+  ]
+}

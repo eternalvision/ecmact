@@ -19,9 +19,6 @@ const openDelay = 300;
 /** How long the tooltip stays after the pointer leaves, so that the pointer can cross the gap to it, in milliseconds. */
 const closeDelay = 120;
 
-/** The height of the sticky header, when the style sheet does not say. */
-const fallbackInset = 76;
-
 /** The area and the summary of each documented export, by name. */
 const entries = new Map(
   Object.entries(api).flatMap(([area, list]) =>
@@ -31,15 +28,6 @@ const entries = new Map(
 
 /** The tooltip that is running now, so that starting it twice does nothing more. */
 let running: (() => void) | undefined;
-
-/**
- * Reads the height of the sticky header from `--header`.
- *
- * @returns The height in pixels.
- */
-const headerInset = () =>
-  Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header')) ||
-  fallbackInset;
 
 /**
  * Picks the rectangle of a name that the tooltip points at. A name that wraps over two lines has two.
@@ -147,7 +135,7 @@ export const watchCodeTips = () => {
       anchor: anchorOf(current as Element, point),
       size: { width: rect.width, height: rect.height },
       viewport: { width: root.clientWidth, height: root.clientHeight },
-      inset: headerInset(),
+      inset: 0,
     });
     if (spot.maxHeight !== undefined && spot.maxHeight < minRoom) {
       hide();
@@ -304,7 +292,7 @@ export const watchCodeTips = () => {
       !box ||
       !current.isConnected ||
       opener === 'pointer' ||
-      box.bottom < headerInset() ||
+      box.bottom < 0 ||
       box.top > document.documentElement.clientHeight
     )
       hide();

@@ -141,7 +141,7 @@ export const deckPage = () => `<!doctype html>
 /**
  * Builds the script of the session page of the builder (US6.1, AC-09): `DeckPage` of `ui/deckPage.ts` with the rows,
  * the texts and the twenty-eight widgets of the new set, as the gallery will call it. `?lang=ru` gives the Russian
- * page. The gallery clip is given to `audio-clip` here, which the gallery gets in US6.2.
+ * page.
  *
  * @returns {Promise<{dir: string, file: string, css: string}>} The build.
  */
@@ -155,7 +155,7 @@ export const buildDeckPage = async () => {
 import '/src/styles/site.css';
 import '/src/styles/deck.css';
 import { messages } from '/src/content/messages.ts';
-import { retiredTags, widgetSet } from '/src/content/widgetSet.ts';
+import { retiredTags, widgets } from '/src/content/widgets.ts';
 import { galleryClip } from '/src/lib/paths.ts';
 import { DeckPage } from '/src/ui/deckPage.ts';
 import { longestAddress } from '/src/widgets/qrShare.ts';
@@ -165,13 +165,10 @@ ${setTags.map((tag) => `${names(tag).define}();`).join('\n')}
 const lang = new URLSearchParams(location.search).get('lang') === 'ru' ? 'ru' : 'en';
 document.documentElement.lang = lang;
 const page = DeckPage({
-  // the clip of the gallery instance is given to the row here.
-  rows: widgetSet.map((row) =>
-    row.tag === 'audio-clip' ? { ...row, gallery: { ...row.gallery, src: galleryClip() } } : row,
-  ),
+  rows: widgets,
   retired: retiredTags,
   copy: messages[lang].deck,
-  visit: { now: Date.now(), address: location.origin + location.pathname },
+  visit: { now: Date.now(), address: location.origin + location.pathname, clip: galleryClip() },
   longestAddress,
 });
 document.getElementById('mount').append(page);

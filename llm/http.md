@@ -2,15 +2,6 @@
 
 > Send requests with an axios-style client on fetch, and handle interceptors, cancellation, timeouts, retries and typed errors.
 
-The demo is a telephone exchange with four lines, and a call on each line ends in a different way. The client is `createHttp({ fetch, retry: { retries: 2, delay: 300 } })` with a made-up `fetch`, so the demo needs no network. A response interceptor writes the log under the lines. Its full source is in the [gallery](https://ecmact.dev/examples#switchboard).
-
-[Example: Telephone exchange](examples.md#switchboard)
-
-1. Press **Clear**. The line answers after a moment, and the log shows `GET /line/1 ... 200` with the time in milliseconds.
-2. Press **Slow**, then press it again. The line never answers, and the second press pulls the plug: the log shows `GET /line/2 ... ERR_CANCELED, nothing retried.`
-3. Press **Crackly**. Two attempts fail with noise, and the third is answered: `GET /line/3 ... failed, failed, 200 on attempt 3 of 3.`
-4. Press **Dead**. Every attempt gets `503`, and after two retries the call is refused: `GET /line/4 ... 503, 503, 503: refused with status 503 after 2 retries. HttpError.`
-
 `createHttp` makes a client used like axios: the same method shortcuts, config, interceptors and errors, on top of `fetch`. It has no dependencies and runs wherever `fetch` does: browsers, Node 18 and newer, workers.
 
 The complete files of this guide are not entry points. To run one, import it from `src/main.ts`, for example `import './users';`.
@@ -25,9 +16,14 @@ interface User {
   name: string;
 }
 
-const api = createHttp({ baseURL: 'https://api.example.com', timeout: 5000 });
+const api = createHttp({
+  baseURL: 'https://api.example.com',
+  timeout: 5000,
+});
 
-const response = await api.get<User[]>('/users', { params: { page: 1 } });
+const response = await api.get<User[]>('/users', {
+  params: { page: 1 },
+});
 console.log(response.status, response.data);
 
 const users = await api.get<User[]>('/users').data;
@@ -122,7 +118,8 @@ export const loadUser = async (id: number) => {
   } catch (error) {
     if (isCancel(error)) return undefined;
     if (isHttpError(error)) {
-      if (error.response) console.log(error.status, error.response.data);
+      if (error.response)
+        console.log(error.status, error.response.data);
       else console.log(error.code);
     }
     throw error;
@@ -158,13 +155,17 @@ const session = {
 
 api.interceptors.request.use((config) => ({
   ...config,
-  headers: { ...config.headers, Authorization: `Bearer ${session.token}` },
+  headers: {
+    ...config.headers,
+    Authorization: `Bearer ${session.token}`,
+  },
 }));
 
 const id = api.interceptors.response.use(
   (response) => response,
   async (error) => {
-    if (isHttpError(error) && error.status === 401) await session.refresh();
+    if (isHttpError(error) && error.status === 401)
+      await session.refresh();
     throw error;
   },
 );
@@ -190,9 +191,17 @@ controller.abort();
 await pending.catch((error: unknown) => console.log(isCancel(error)));
 
 await api.get('/flaky', { retry: 3 });
-await api.post('/orders', { product: 'book' }, {
-  retry: { retries: 2, delay: 500, retryOn: (error) => error.status === 503 },
-});
+await api.post(
+  '/orders',
+  { product: 'book' },
+  {
+    retry: {
+      retries: 2,
+      delay: 500,
+      retryOn: (error) => error.status === 503,
+    },
+  },
+);
 ```
 
 The first call is cancelled and logs `true`. The second is tried up to four times. The third is repeated twice, and only after a `503`.
@@ -213,4 +222,4 @@ Differences from axios:
 <a id="next-step"></a>
 ## Next step
 
-The [library card catalogue](https://ecmact.dev/examples#catalog) is a search that borrows books and meets a closing desk and a rate limit. It uses a request interceptor, a response interceptor and a signal that cancels the older search.
+Show the answer of a request in the markup with [Data fetching](data.md).

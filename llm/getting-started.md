@@ -32,7 +32,12 @@ Keep the dev server running, open `src/app.ts` and change the heading text:
 ```ts title="src/app.ts, excerpt"
       Logo(),
       h1('Hello from my app.'),
-      p({ class: 'hint' }, 'Edit ', code('src/app.ts'), ' and save to see your changes.'),
+      p(
+        { class: 'hint' },
+        'Edit ',
+        code('src/app.ts'),
+        ' and save to see your changes.',
+      ),
 ```
 
 Save the file, and the heading on the page reads **Hello from my app.** Next, open `src/components/counter.ts` and change the button label. The label is a function that reads a signal, so it changes with the count:
@@ -103,7 +108,10 @@ const count = signal(0);
 mount(
   '#app',
   h1('Hello, ECMact'),
-  button({ onclick: () => count.value++ }, () => `Clicked ${count.value} times`),
+  button(
+    { onclick: () => count.value++ },
+    () => `Clicked ${count.value} times`,
+  ),
 );
 ```
 
@@ -129,7 +137,7 @@ mount(
 | Async data with loading and error states | [Data fetching](data.md) |
 | Custom elements for embedding in other sites | [Widgets](widgets.md) |
 
-Every example with a **Run** panel in these docs is live ECMact code. The [examples](https://ecmact.dev/examples) page has them all.
+The widgets of the [gallery](https://ecmact.dev/widgets) are built with ECMact and run live.
 
 <a id="requirements"></a>
 ## Requirements

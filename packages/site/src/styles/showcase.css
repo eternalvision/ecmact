@@ -1,0 +1,13 @@
+/* The widgets of the fan on the home page stand as themselves, each at the size of its card. Until the script of the widgets has drawn into one, a box of that size holds its place. */
+
+.cd > * {
+  display: block;
+  width: 260px;
+  height: 360px;
+}
+
+.cd > :not(:defined) {
+  box-sizing: border-box;
+  border-radius: 20px;
+  background: var(--panel);
+}

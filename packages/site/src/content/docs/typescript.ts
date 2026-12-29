@@ -22,7 +22,10 @@ import { tags } from 'ecmact';
 const { a, div, input } = tags;
 
 const link = a({ href: '/docs', target: '_blank' }, 'Docs');
-const field = input({ type: 'email', oninput: (event) => console.log(event.target) });
+const field = input({
+  type: 'email',
+  oninput: (event) => console.log(event.target),
+});
 
 console.log(link.href, field.value);
 
@@ -85,18 +88,30 @@ const link = ExternalLink({ href: 'https://example.com' }, 'Example');
     code(
       'ts',
       `
-import { createContext, createStore, defineWidget, tags, type Signal, type Store } from 'ecmact';
+import {
+  createContext,
+  createStore,
+  defineWidget,
+  tags,
+  type Signal,
+  type Store,
+} from 'ecmact';
 
 const cart = createStore({ items: [] as string[] }, (set) => ({
-  add: (item: string) => set((state) => ({ items: [...state.items, item] })),
+  add: (item: string) =>
+    set((state) => ({ items: [...state.items, item] })),
 }));
 
-const sameCart: Store<{ items: string[] }, { add: (item: string) => void }> = cart;
+const sameCart: Store<
+  { items: string[] },
+  { add: (item: string) => void }
+> = cart;
 
 const Accent = createContext<Signal<string>>('accent');
 const Locale = createContext('locale', 'en');
 
-const readAccent = (node: Node): string | undefined => Accent.use(node)?.value;
+const readAccent = (node: Node): string | undefined =>
+  Accent.use(node)?.value;
 const readLocale = (node: Node): string => Locale.use(node);
 
 defineWidget(
@@ -154,9 +169,12 @@ import { tags } from 'ecmact';
 
 const { div } = tags;
 
-// DOMPurify returns a TrustedHTML here, so html takes it without a cast.
+// DOMPurify returns a TrustedHTML here,
+// so html takes it without a cast.
 export const Note = (markup: string) =>
-  div({ html: DOMPurify.sanitize(markup, { RETURN_TRUSTED_TYPE: true }) });
+  div({
+    html: DOMPurify.sanitize(markup, { RETURN_TRUSTED_TYPE: true }),
+  });
 `,
     ),
     p(

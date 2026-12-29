@@ -1,4 +1,23 @@
-import type { Router } from 'ecmact';
+import { tags, type Router } from 'ecmact';
+
+const { a } = tags;
+
+/** The links that leave the site. */
+export const external = {
+  github: 'https://github.com/eternalvision/ecmact',
+  npm: 'https://www.npmjs.com/package/ecmact',
+};
+
+/**
+ * Makes a link to another site.
+ *
+ * @param href - The address.
+ * @param label - The text.
+ * @param className - The class.
+ * @returns The anchor.
+ */
+export const outside = (href: string, label: string, className = '') =>
+  a({ class: className, href, target: '_blank', rel: 'noreferrer' }, label);
 
 /**
  * Scrolls to the element that the hash of an address names and moves the focus there, so the next Tab continues

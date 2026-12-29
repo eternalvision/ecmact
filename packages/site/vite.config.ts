@@ -8,14 +8,12 @@ const widgetsConfig = fileURLToPath(new URL('./vite.widgets.config.ts', import.m
 const widgetFonts = fileURLToPath(new URL('./widget-public/fonts/', import.meta.url));
 
 /**
- * Keeps the widgets bundle that the host pages in `public/hosts` load, `embed/ecmact-widgets.js`, in step with the
+ * Keeps the widgets bundle that the pages of the site load, `embed/ecmact-widgets.js`, in step with the
  * site: every production build also builds it, so a plain `vite build` cannot ship a site without it, and the dev
  * server answers that address with a script that loads the widgets from source, so the gallery works while developing.
- * The dev server also answers the font addresses `.../embed/fonts/<file>` from `widget-public/fonts/` (PL6): the
- * stylesheet of the site names a face with a url relative to the built stylesheet, `../embed/fonts/<file>`, which the
- * dev server resolves against the page, so it answers any path that ends in `embed/fonts/<file>`. A build leaves the
- * url as written, and the docs Worker has no `embed/fonts/` (D225): a face of a deployed page names the address of
- * the embed Worker.
+ * The dev server also answers the font addresses `.../embed/fonts/<file>` from `widget-public/fonts/` (PL6), for the
+ * faces that the widgets script declares beside itself. The faces of the deck pages in the stylesheet of the site name
+ * the address of the embed Worker in full (D225), since the docs Worker has no `embed/fonts/`.
  *
  * @returns The plugin.
  */

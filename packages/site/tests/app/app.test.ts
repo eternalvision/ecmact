@@ -44,34 +44,30 @@ describe('start', () => {
     Reflect.deleteProperty(HTMLElement.prototype, 'hidePopover');
   });
 
-  it('mounts the header, the page and the footer into the light DOM', () => {
+  it('mounts the page and the dock into the light DOM', () => {
     window.history.replaceState(null, '', '/ecmact/');
     const target = document.createElement('div');
     document.body.append(target);
     const { stop } = start(target);
-    expect(target.querySelector('header.site-header')).not.toBeNull();
+    expect(target.querySelector('header.dock')).not.toBeNull();
     expect(target.querySelector('router-outlet.outlet > main.home .cast')).not.toBeNull();
     expect([...target.children].map((child) => child.localName)).toEqual([
-      'header',
       'router-outlet',
-      'footer',
+      'header',
     ]);
-    expect(target.querySelector('footer.site-footer')).not.toBeNull();
+    expect(target.querySelector('footer')).toBeNull();
     expect(document.title).toContain('ECMact');
     stop();
   });
 
-  it('keeps the header first in the document on the home page, where it sits over the cast panel (C01)', async () => {
+  it('keeps the one dock while the page changes under it', async () => {
     window.history.replaceState(null, '', '/ecmact/');
     const target = document.createElement('div');
     document.body.append(target);
     const { router, stop } = start(target);
-    const header = target.querySelector('header.site-header')!;
-    expect(target.firstElementChild).toBe(header);
-    expect(header.getAttribute('data-home')).toBe('true');
-    expect(header.contains(target.querySelector('.cast'))).toBe(false);
+    const dock = target.querySelector('header.dock')!;
     await router.navigate('/docs/getting-started');
-    expect(header.getAttribute('data-home')).toBe('false');
+    expect(target.querySelector('header.dock')).toBe(dock);
     stop();
   });
 
@@ -104,7 +100,7 @@ describe('start', () => {
     document.body.append(target);
     const { router, stop } = start('#app');
     stop();
-    await router.navigate('/examples');
+    await router.navigate('/widgets');
     expect(document.title).toContain('ECMact');
   });
 });
@@ -136,14 +132,13 @@ describe('start and the language', () => {
 
   it('builds the interface again in the other language when it changes', () => {
     const { target, stop } = open();
-    expect(target.querySelector('.nav a')?.textContent).toBe('Docs');
+    expect(target.querySelector('.dock-nav a[href$="/docs"]')?.textContent).toBe('Docs');
     expect(document.documentElement.lang).toBe('en');
     localeStore.cycle();
-    expect(target.querySelector('.nav a')?.textContent).toBe('Документация');
+    expect(target.querySelector('.dock-nav a[href$="/docs"]')?.textContent).toBe('Документация');
     expect(document.documentElement.lang).toBe('ru');
     expect(document.title).toContain('Виджеты для любого сайта');
-    expect(target.querySelectorAll('header.site-header')).toHaveLength(1);
-    expect(target.querySelectorAll('footer.site-footer')).toHaveLength(1);
+    expect(target.querySelectorAll('header.dock')).toHaveLength(1);
     stop();
   });
 
@@ -159,7 +154,7 @@ describe('start and the language', () => {
     vi.stubGlobal('navigator', { language: 'ru-RU', languages: ['ru-RU'] });
     const { target, stop } = open();
     expect(document.documentElement.lang).toBe('en');
-    expect(target.querySelector('.nav a')?.textContent).toBe('Docs');
+    expect(target.querySelector('.dock-nav a[href$="/docs"]')?.textContent).toBe('Docs');
     stop();
   });
 
@@ -169,7 +164,7 @@ describe('start and the language', () => {
     first.stop();
     const { target, stop } = await reload('/ecmact/');
     expect(document.documentElement.lang).toBe('ru');
-    expect(target.querySelector('.nav a')?.textContent).toBe('Документация');
+    expect(target.querySelector('.dock-nav a[href$="/docs"]')?.textContent).toBe('Документация');
     stop();
   });
 
@@ -192,7 +187,7 @@ describe('start and the language', () => {
     document.body.append(target);
     const { stop } = start(target);
     expect(currentLocale()).toBe('en');
-    expect(target.querySelector('.nav a')?.textContent).toBe('Docs');
+    expect(target.querySelector('.dock-nav a[href$="/docs"]')?.textContent).toBe('Docs');
     expect(JSON.parse(localStorage.getItem('ecmact-site-locale')!).state).toEqual({ locale: 'ru' });
     stop();
   });
@@ -255,7 +250,7 @@ describe('start and the language', () => {
       .querySelector<HTMLButtonElement>('button.ib[aria-label^="Switch the language"]')!
       .click();
     expect(document.documentElement.lang).toBe('ru');
-    expect(target.querySelector('.nav a')?.textContent).toBe('Документация');
+    expect(target.querySelector('.dock-nav a[href$="/docs"]')?.textContent).toBe('Документация');
     stop();
   });
 
@@ -266,7 +261,7 @@ describe('start and the language', () => {
     );
     const { target, stop } = await reload('/ecmact/');
     expect(document.documentElement.lang).toBe('en');
-    expect(target.querySelector('.nav a')?.textContent).toBe('Docs');
+    expect(target.querySelector('.dock-nav a[href$="/docs"]')?.textContent).toBe('Docs');
     expect(target.querySelector('button.ib[aria-label^="Switch the language"]')).not.toBeNull();
     stop();
   });
@@ -277,7 +272,7 @@ describe('start and the language', () => {
     document.body.append(target);
     const { stop } = start(target);
     expect(currentLocale()).toBe('ru');
-    expect(target.querySelector('.nav a')?.textContent).toBe('Документация');
+    expect(target.querySelector('.dock-nav a[href$="/docs"]')?.textContent).toBe('Документация');
     stop();
   });
 
@@ -309,6 +304,6 @@ describe('start and the language', () => {
     const { target, stop } = open();
     stop();
     localeStore.cycle();
-    expect(target.querySelector('.nav a')?.textContent).toBe('Docs');
+    expect(target.querySelector('.dock-nav a[href$="/docs"]')?.textContent).toBe('Docs');
   });
 });

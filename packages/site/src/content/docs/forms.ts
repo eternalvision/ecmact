@@ -1,4 +1,4 @@
-import { callout, code, demo, h2, ol, p, table, ul } from '@site/content/builders';
+import { callout, code, h2, ol, p, table, ul } from '@site/content/builders';
 import type { DocPage } from '@site/content/types';
 
 /** Form controls: two-way binding, live values and form-associated fields. */
@@ -34,8 +34,16 @@ mount(
   input({ placeholder: 'Name', bind: name }),
   input({ type: 'number', bind: age }),
   label(input({ type: 'checkbox', bind: agree }), ' I agree'),
-  select({ bind: plan }, option({ value: 'free' }, 'Free'), option({ value: 'pro' }, 'Pro')),
-  p(() => \`\${name.value}, \${age.value}, \${plan.value}, \${agree.value ? 'agreed' : 'not agreed'}\`),
+  select(
+    { bind: plan },
+    option({ value: 'free' }, 'Free'),
+    option({ value: 'pro' }, 'Pro'),
+  ),
+  p(
+    () =>
+      \`\${name.value}, \${age.value}, \${plan.value}, \` +
+      (agree.value ? 'agreed' : 'not agreed'),
+  ),
 );
 `,
       'src/main.ts',
@@ -78,7 +86,10 @@ mount(
   '#app',
   input({
     value: query,
-    oninput: (event) => (query.value = (event.target as HTMLInputElement).value.toUpperCase()),
+    oninput: (event) =>
+      (query.value = (
+        event.target as HTMLInputElement
+      ).value.toUpperCase()),
   }),
   button({ onclick: () => (query.value = '') }, 'Clear'),
 );
@@ -95,18 +106,6 @@ mount(
     p(
       'A control inside a Shadow DOM does not take part in the submission or validation of the `<form>` around it. With `field: true`, a component becomes a form-associated custom element: the form sees its `name` and the value and validity of the first `input`, `select` or `textarea` inside it.',
     ),
-    p(
-      'The demo is a customs declaration. The passport number, the arrival date and the goods are fields, and the receipt lists what `FormData` holds.',
-    ),
-    demo('customs'),
-    ol(
-      'Press **Submit** with the passport field empty. The field is reported as invalid, and the stamp reads `REFUSED`.',
-      'Type `ab123456` and press **Submit**. The stamp reads `CLEARED`, and the receipt shows `passport=ab123456` and `arrival=2026-11-21`.',
-      'Tick **Seeds** and press **Submit**. The receipt gains `goods=seeds`.',
-      'Tick **Nothing to declare** and press **Submit**. The goods are disabled with their fieldset, and the receipt has no `goods` line.',
-      'Tick **In transit: no arrival date** and press **Submit**. The disabled date is left out, and the receipt has no `arrival` line.',
-      'Press **Reset**. The fields return to their defaults, every box is unticked, and the stamp and the receipt disappear.',
-    ),
     p('A sign-up form with an email field and a checkbox field, logging what the form holds:'),
     code(
       'ts',
@@ -120,7 +119,10 @@ const email = em.EmailField(
   input({ type: 'email', required: true }),
 );
 
-const agree = em.AgreeField({ field: true, name: 'agree' }, input({ type: 'checkbox', value: 'yes' }));
+const agree = em.AgreeField(
+  { field: true, name: 'agree' },
+  input({ type: 'checkbox', value: 'yes' }),
+);
 
 mount(
   '#app',
@@ -128,7 +130,9 @@ mount(
     {
       onsubmit: (event) => {
         event.preventDefault();
-        const data = new FormData(event.currentTarget as HTMLFormElement);
+        const data = new FormData(
+          event.currentTarget as HTMLFormElement,
+        );
         console.log(Object.fromEntries(data));
       },
     },
@@ -163,8 +167,6 @@ mount(
       '`field` needs `ElementInternals`. A `<label for>` cannot name the control inside a shadow root. Put the component inside the `<label>` instead, or give the component the `id` that `for` names: a click on the label is forwarded to the control. `aria-label` works too. A component with `shadow: false` and plain elements need none of this, because their controls are already in the form.',
     ),
     h2('Next step'),
-    p(
-      'Open the [customs declaration](/examples#customs) and leave a field wrong, or send the collected values with the [HTTP client](/docs/http).',
-    ),
+    p('Send the collected values with the [HTTP client](/docs/http).'),
   ],
 };

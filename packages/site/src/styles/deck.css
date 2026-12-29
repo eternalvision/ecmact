@@ -1,32 +1,43 @@
-/* The rules of the stage of a deck page (PL7): the field, the slots, the panels and the column. They use tokens only: the tokens of the paper are declared once in `site.css` and are the same in both themes (G08). A card is drawn by its widget, and the page places, tilts, bobs and lifts it (D135, D185). The script writes places, pan, zoom and states as custom properties and attributes (PL27). */
+/* The rules of the stage of a deck page (PL7): the field, the slots, the panels and the column. The ground, the panels and the minimap take the tokens of the theme of the site (D270); a tile and a grip keep the two inks of `site.css`, which are the same in both themes. A card is drawn by its widget, and the page places, tilts, bobs and lifts it (D135, D185). The script writes places, pan, zoom and states as custom properties and attributes (PL27). */
+
+/* The faces of the deck pages (F03, section 7.6): the display face of the site for a headline (D279), Inter Tight for
+   text and JetBrains Mono for labels. A widget brings its own faces in its shadow root. */
+.deck-page {
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: 'Inter Tight', var(--font);
+}
+
+.deck-hero h1,
+.deck-under h2 {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 600;
+}
 
 deck-stage {
   display: block;
 }
 
-/* The stage is as high as what the header leaves, never less than 480 pixels, and is a window onto a field larger than it. It is no scroll container: `clip` where the browser has it. */
+/* The stage is as high as what the dock leaves, never less than 480 pixels, and is a window onto a field larger than it. It is no scroll container: `clip` where the browser has it. */
 .deck-stage {
   --pan-x: 0px;
   --pan-y: 0px;
   --zoom: 1;
-  --below: 0px;
   container-type: inline-size;
   position: relative;
   box-sizing: border-box;
-  height: calc(100vh - var(--header));
+  height: calc(100vh - var(--dock));
   min-height: 480px;
   overflow: hidden;
   overflow: clip;
-  scroll-margin-top: var(--header);
-  background-color: var(--paper);
+  background-color: var(--ink);
   background-image: radial-gradient(
-    color-mix(in srgb, var(--paper-ink) 14%, transparent) 1.2px,
+    color-mix(in srgb, var(--text) 14%, transparent) 1.2px,
     transparent 1.7px
   );
   background-position: var(--pan-x) var(--pan-y);
   background-size: calc(28px * var(--zoom)) calc(28px * var(--zoom));
-  color: var(--paper-ink);
-  color-scheme: light;
+  color: var(--text);
   cursor: grab;
   touch-action: none;
   -webkit-user-select: none;
@@ -81,7 +92,7 @@ deck-stage {
   border-radius: 50%;
   background: radial-gradient(
     closest-side,
-    color-mix(in srgb, var(--paper-ink) 34%, transparent),
+    color-mix(in srgb, var(--paper-ink) 45%, transparent),
     transparent
   );
   opacity: 0.6;
@@ -103,7 +114,7 @@ deck-stage {
 }
 
 .deck-slot[data-held] .deck-rise {
-  filter: drop-shadow(0 34px 28px color-mix(in srgb, var(--paper-ink) 34%, transparent));
+  filter: drop-shadow(0 34px 28px color-mix(in srgb, var(--paper-ink) 45%, transparent));
   transform: rotate(0deg) scale(1.05);
 }
 
@@ -120,7 +131,6 @@ deck-stage {
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  border: 1px dashed var(--paper-muted);
   border-radius: 20px;
   background: var(--paper-line);
   color: var(--paper-muted);
@@ -166,6 +176,16 @@ deck-stage {
   width: 100%;
 }
 
+/* The dock, the notices and the reader bar stand 14 pixels in from the edges of their tiles (US4.2, US4.3). */
+.deck-tile > :is(ask-dock, toast-stack, reader-controls):not(.deck-tile-tag) {
+  width: auto;
+  margin: 0 14px;
+}
+
+.deck-tile > :is(ask-dock, reader-controls):not(.deck-tile-tag) {
+  margin-bottom: 14px;
+}
+
 .deck-tile-tag {
   display: flex;
   flex: none;
@@ -204,6 +224,11 @@ deck-stage {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   opacity: 0.12;
   pointer-events: none;
+}
+
+/* The editorial widgets draw a ground of their own, which shows as an inner box on the tile: the stage takes it away, so the tile is their ground (D276). */
+.deck-tile > :is(scroll-badge, big-stat, photo-stack) {
+  --w-bg: transparent;
 }
 
 .deck-switch {
@@ -275,24 +300,22 @@ deck-stage {
 
 /* The four panels: translucent paper where the browser can blur what is behind it, opaque paper elsewhere and where less transparency is asked for (J09). */
 .deck-hero,
-.deck-chip,
 .deck-tools,
 .deck-map {
   position: absolute;
   z-index: 2147483100;
   box-sizing: border-box;
-  border: 1px solid var(--paper-line);
-  background: var(--paper);
-  color: var(--paper-ink);
+  background: var(--panel-2);
+  box-shadow: 0 14px 40px -18px color-mix(in srgb, var(--paper-ink) 70%, transparent);
+  color: var(--text);
   cursor: auto;
 }
 
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   .deck-hero,
-  .deck-chip,
   .deck-tools,
   .deck-map {
-    background: color-mix(in srgb, var(--paper) 86%, transparent);
+    background: color-mix(in srgb, var(--panel-2) 86%, transparent);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
     backdrop-filter: blur(18px) saturate(140%);
   }
@@ -300,10 +323,9 @@ deck-stage {
 
 @media (prefers-reduced-transparency: reduce) {
   .deck-hero,
-  .deck-chip,
   .deck-tools,
   .deck-map {
-    background: var(--paper);
+    background: var(--panel-2);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -312,15 +334,22 @@ deck-stage {
 .deck-hero {
   top: 24px;
   left: 24px;
-  max-width: 420px;
-  padding: 22px 26px;
-  border-radius: 28px;
+}
+
+/* On the stage the headline is for assistive technology and for the outline of the page only (D273). */
+.deck-stage:not([data-column]) > .deck-hero {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .deck-hero h1 {
   margin: 0;
-  font-size: 40px;
-  line-height: 1;
+  font-size: 60px;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
 }
 
 .deck-hero p {
@@ -329,7 +358,7 @@ deck-stage {
 
 .deck-hero .deck-crumb {
   margin: 0 0 12px;
-  color: var(--paper-muted);
+  color: var(--muted);
   font: 12px/1 var(--mono);
 }
 
@@ -339,8 +368,8 @@ deck-stage {
 }
 
 .deck-tools {
-  bottom: calc(24px + var(--below));
-  left: 24px;
+  top: 24px;
+  right: 24px;
   display: flex;
   align-items: center;
   gap: 2px;
@@ -355,72 +384,44 @@ deck-stage {
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--paper-ink);
+  color: var(--text);
   font: inherit;
   font-size: 14px;
   cursor: pointer;
 }
 
 .deck-tool:hover {
-  background: var(--paper-line);
+  background: var(--line);
 }
 
 .deck-hold[aria-pressed='true'] {
-  background: var(--paper-ink);
-  color: var(--paper);
+  background: var(--text);
+  color: var(--ink);
 }
 
 .deck-tool[aria-disabled='true'] {
-  color: var(--paper-muted);
+  color: var(--muted);
   cursor: default;
   opacity: 0.6;
 }
 
 .deck-percent {
   min-width: 44px;
-  color: var(--paper-muted);
+  color: var(--muted);
   font: 12px/1 var(--mono);
   text-align: center;
 }
 
-.deck-chip {
-  bottom: calc(24px + var(--below));
-  left: 50%;
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 999px;
-  font: 13px/1.3 var(--mono);
-  text-decoration: none;
-  white-space: nowrap;
-  transform: translateX(-50%);
-}
-
 .deck-tool:focus-visible,
-.deck-chip:focus-visible {
-  outline: 2px solid var(--paper-focus);
+.deck-info:focus-visible,
+.deck-close:focus-visible {
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
-/* Where the middle is not clear of the toolbar, the chip stands between it and the minimap, and above the toolbar where the three do not fit one row (J15). */
-@container (max-width: 1199px) {
-  .deck-chip {
-    left: calc(50% + 100px);
-  }
-}
-
-@container (max-width: 1039px) {
-  .deck-chip {
-    bottom: calc(88px + var(--below));
-    left: 24px;
-    transform: none;
-  }
-}
-
 .deck-map {
-  right: 24px;
-  bottom: calc(24px + var(--below));
+  top: 24px;
+  left: 24px;
   overflow: hidden;
   border-radius: 16px;
   cursor: pointer;
@@ -434,15 +435,15 @@ deck-stage {
 }
 
 .deck-mark {
-  background: color-mix(in srgb, var(--paper-ink) 26%, transparent);
+  background: color-mix(in srgb, var(--text) 26%, transparent);
 }
 
 .deck-mark[data-held] {
-  background: var(--paper-muted);
+  background: var(--muted);
 }
 
 .deck-frame {
-  border: 1px solid var(--paper-muted);
+  background: color-mix(in srgb, var(--text) 14%, transparent);
 }
 
 /* Under reduced motion there is nothing to hold and nothing to replay (M03). */
@@ -455,6 +456,14 @@ deck-stage {
 
 /* The motion: the rise of a hover and of "Tidy up" by transitions, the entrance, the bob and the floor shadow by animations, all only where motion is allowed (M01, M03). */
 @media (prefers-reduced-motion: no-preference) {
+  .deck-info::before {
+    transition: rotate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .deck-info:is(:hover, :focus-visible)::before {
+    rotate: 360deg;
+  }
+
   .deck-rise {
     transition:
       transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -475,6 +484,16 @@ deck-stage {
 
   .deck-stage:not([data-column]):not([data-arrived]) .deck-rise {
     animation: deck-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay) backwards;
+  }
+
+  .deck-stage:not([data-column]):not([data-arrived]) .deck-rise::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: 20px;
+    pointer-events: none;
+    animation: deck-glass 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay) both;
   }
 
   .deck-stage:not([data-column]) .deck-bob {
@@ -502,23 +521,43 @@ deck-stage {
     opacity: 1;
     animation: deck-arrive 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
+
+  .deck-stage[data-column] .deck-slot[data-wait][data-seen] .deck-rise::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: 20px;
+    pointer-events: none;
+    animation: deck-glass 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
 }
 
 @keyframes deck-rise {
   from {
-    filter: blur(10px);
+    filter: blur(26px);
     opacity: 0;
-    scale: 0.88;
-    translate: 0 70px;
   }
 }
 
 @keyframes deck-arrive {
   from {
-    filter: blur(8px);
+    filter: blur(20px);
     opacity: 0;
-    scale: 0.92;
-    translate: 0 50px;
+  }
+}
+
+/* The glass over a card that appears: it blurs what stands behind the card and leaves with the blur of the card (D269). It is gone once the stage has arrived. */
+@keyframes deck-glass {
+  from {
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
+  }
+
+  to {
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
+    visibility: hidden;
   }
 }
 
@@ -557,9 +596,9 @@ deck-stage {
   max-width: none;
   width: 100%;
   padding: 8px 20px 20px;
-  border: 0;
   border-radius: 0;
   background: transparent;
+  box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
@@ -575,12 +614,6 @@ deck-stage {
 
 .deck-stage[data-column] .deck-lead-column {
   display: block;
-}
-
-.deck-stage[data-column] > .deck-chip {
-  position: static;
-  margin-bottom: 36px;
-  transform: none;
 }
 
 .deck-stage[data-column] > .deck-tools,
@@ -621,14 +654,91 @@ deck-stage {
   transform: none;
 }
 
-/* Under the stage, on the paper: the list, the note, the embed block and the reference (W25). The paper stays still (V04). */
-.deck-under {
-  padding-top: 56px;
-  padding-bottom: 56px;
+/* The button of a card that opens its reference: a disc over the bottom right corner, half outside the card, with a ring of the light tokens of the site that turns under the pointer (D269). */
+.deck-info {
+  position: absolute;
+  right: -16px;
+  bottom: -16px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper-ink);
+  color: var(--paper);
+  font: 600 12px/1 var(--mono);
+  cursor: pointer;
+  isolation: isolate;
 }
 
-.deck-list {
-  scroll-margin-top: var(--header);
+.deck-info::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--bronze-hot),
+    transparent 40%,
+    var(--bronze) 70%,
+    var(--bronze-hot)
+  );
+}
+
+.deck-info::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--paper-ink);
+}
+
+/* The dialog with the list and the reference: the stage stays behind it, blurred. */
+.deck-dialog {
+  box-sizing: border-box;
+  width: min(880px, calc(100vw - 24px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 24px;
+  background: var(--panel);
+  box-shadow: 0 40px 100px -30px color-mix(in srgb, var(--paper-ink) 80%, transparent);
+  color: var(--text);
+}
+
+.deck-dialog::backdrop {
+  background: color-mix(in srgb, var(--paper-ink) 45%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+body:has(.deck-dialog[open]) {
+  overflow: hidden;
+}
+
+.deck-close {
+  position: sticky;
+  top: 12px;
+  float: right;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  margin: 12px 12px 0 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--line);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.deck-under {
+  padding: 28px 28px 40px;
 }
 
 .deck-group ul {
@@ -652,12 +762,7 @@ deck-stage {
 }
 
 .deck-under h2 {
-  font-size: 1.5rem;
-  letter-spacing: -0.03em;
-}
-
-.deck-under .widget-reference h3 {
-  scroll-margin-top: var(--header);
+  font-size: 2.1rem;
 }
 
 /* The sample article behind the reader bar and the button that adds a sample notice are parts of the page on their tiles (E14). */
@@ -698,7 +803,7 @@ deck-stage {
   align-self: flex-end;
   margin: 0 16px 16px auto;
   padding: 0 18px;
-  border: 1px solid color-mix(in srgb, var(--paper) 30%, transparent);
+  border: 0;
   border-radius: 999px;
   background: color-mix(in srgb, var(--paper) 14%, transparent);
   color: var(--paper);
@@ -712,9 +817,25 @@ deck-stage {
   outline-offset: 3px;
 }
 
-/* A sentence of the reference keeps a readable width on a phone; the table scrolls sideways. */
+/* A sentence of the reference keeps a readable width on a phone; the table scrolls sideways. In the dialog the cells stand closer, so the sentence fits beside the other three. */
+.deck-under .widget-reference :is(th, td) {
+  padding-inline: 10px;
+}
+
 .deck-under .widget-reference td:last-child {
-  min-width: 16em;
+  min-width: 14em;
+}
+
+/* A default can be a long list written as JSON. */
+.deck-under .widget-reference td:nth-child(3) {
+  max-width: 14em;
+  overflow-wrap: anywhere;
+}
+
+.deck-under .widget-reference td:nth-child(3) code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-all;
 }
 
 .deck-tile > .deck-notify:disabled {

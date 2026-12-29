@@ -1,43 +1,41 @@
-import { effect, em, signal, tags, type Router, type Signal } from 'ecmact';
+import { em, tags, type Router } from 'ecmact';
 import { text } from '@site/content/messages';
 import { create, entryName, source } from '@site/demos/estimate';
-import { followInternalLinks } from '@site/lib/links';
-import { readPaused, startCast, startMotion, writePaused } from '@site/lib/motion';
+import { external, followInternalLinks } from '@site/lib/links';
+import { startMotion } from '@site/lib/motion';
 import { CodeBlock } from '@site/ui/codeBlock';
 import { copyButton } from '@site/ui/copyButton';
-import { external } from '@site/ui/header';
-import { svg } from '@site/ui/logo';
+import { draw, fanElement, fanSize, fanWidgets, loadWhenNear } from '@site/ui/showcase';
 import { StarterLink } from '@site/ui/starterDialog';
+import { Toc } from '@site/ui/toc';
 
-const { a, button, canvas, code, div, h1, h2, img, main, p, section, span } = tags;
+/** The ids of the headings of the home page, which its card of the sections links to. */
+const homeSections = { hero: 'home-top', fan: 'home-widgets', closing: 'home-start' };
+
+const { a, code, div, h1, h2, img, main, p, section, span } = tags;
 
 const install = 'npm create ecmact@latest';
 
-/** The widgets of the fan, in the order they are laid out from the left. */
-const fan = ['moon-dial', 'print-quote', 'feed-lamp', 'row-counter', 'clue-box'];
+/** The colours of the badges, those of the site (D279): the flat style, grey on both halves. */
+const flat = 'style=flat&color=585858&labelColor=2e2e2e&logoColor=dedede';
 
 /** The badges: the picture, its width (shields.io draws them 20 px high), the text, and where it leads. */
 const badges = [
   [
-    'https://img.shields.io/npm/v/ecmact?logo=npm&color=CB3837&label=npm',
+    `https://img.shields.io/npm/v/ecmact?${flat}&logo=npm&label=npm`,
     97,
     'npm version',
     external.npm,
   ],
+  [`https://img.shields.io/npm/dm/ecmact?${flat}&logo=npm`, 161, 'npm downloads', external.npm],
   [
-    'https://img.shields.io/npm/dm/ecmact?logo=npm&color=CB3837',
-    161,
-    'npm downloads',
-    external.npm,
-  ],
-  [
-    'https://img.shields.io/github/actions/workflow/status/eternalvision/ecmact/ci.yml?branch=main&logo=github&label=CI',
+    `https://img.shields.io/github/actions/workflow/status/eternalvision/ecmact/ci.yml?${flat}&branch=main&logo=github&label=CI`,
     91,
     'CI status',
     `${external.github}/actions`,
   ],
   [
-    'https://img.shields.io/npm/l/ecmact',
+    `https://img.shields.io/npm/l/ecmact?${flat}`,
     78,
     'MIT license',
     `${external.github}/blob/main/LICENSE`,
@@ -64,7 +62,8 @@ const installLine = () =>
   );
 
 /**
- * The code card: the source of the example as `main.ts`, and under it the example running, labeled as sample data.
+ * The code card: the source of the example, named `main.ts` on its copy button, and under it the example running,
+ * labeled as sample data.
  * The displayed source is checked against the running example by its test.
  *
  * @returns The element.
@@ -72,88 +71,24 @@ const installLine = () =>
 const codeCard = () =>
   div(
     { class: 'code-card', role: 'group', 'aria-label': m().exampleLabel },
-    CodeBlock({ code: source, language: 'ts', title: entryName, note: m().cardNote }),
+    CodeBlock({ code: source, language: 'ts', title: entryName, hideTitle: true }),
     div({ class: 'run', role: 'group', 'aria-label': m().exampleResult }, create()),
     p({ class: 'try-sample' }, m().exampleSample),
   );
 
 /**
- * Draws the icon of the pause control: two bars, hidden from assistive technology.
- *
- * @returns The svg element.
- */
-const pauseIcon = () => {
-  const root = svg('svg', { viewBox: '0 0 16 16', 'aria-hidden': 'true', focusable: 'false' });
-  root.append(
-    svg('rect', { x: '3.5', y: '3', width: '3', height: '10', rx: '1' }),
-    svg('rect', { x: '9.5', y: '3', width: '3', height: '10', rx: '1' }),
-  );
-  return root;
-};
-
-/**
- * The pause control of the cast panel: a button that stops what moves by itself, with its state in `aria-pressed`.
- * It sits in a component that runs the scroll motion and the light of the cast panel while the page is in the document
- * and stops them when the page leaves.
- *
- * @param paused - Whether the motion is paused.
- * @param run - Starts the motion and the light of the page and returns the function that stops them.
- * @returns The element.
- */
-const pauseControl = (paused: Signal<boolean>, run: () => () => void) =>
-  em.MotionControl(
-    {
-      shadow: false,
-      /**
-       * Runs the scroll motion and the light of the cast panel while the page is in the document.
-       *
-       * @returns The function that stops them.
-       */
-      mounted: run,
-    },
-    button(
-      {
-        type: 'button',
-        class: 'pause',
-        /**
-         * Tells assistive technology whether the motion is paused.
-         *
-         * @returns `true` or `false`.
-         */
-        'aria-pressed': () => String(paused.value),
-        /**
-         * Pauses what moves by itself, or lets it go on, and keeps the choice.
-         */
-        onclick: () => {
-          paused.value = !paused.value;
-          writePaused(paused.value);
-        },
-      },
-      pauseIcon(),
-      m().pause,
-    ),
-  );
-
-/**
- * The cast panel: the canvas of the shader, the CSS lights that show where the shader does not, the promise, the main
- * action, the install command, the code card and the pause control. The header bar sits over its top edge (C01).
+ * The dark panel at the top of the page: the promise, the main action, the install command and the code card. It has a
+ * flat ground of its own (D274).
  *
  * @param router - The router.
- * @param paused - Whether the motion is paused.
- * @param run - Starts the scroll motion and the light of the page and returns the function that stops them.
  * @returns The section.
  */
-const cast = (router: Router, paused: Signal<boolean>, run: () => () => void) =>
+const hero = (router: Router) =>
   section(
     { class: 'cast' },
     div(
-      { class: 'cast-back', 'aria-hidden': 'true' },
-      canvas({ class: 'cast-gl', 'aria-hidden': 'true' }),
-      div({ class: 'melt', 'aria-hidden': 'true' }, span(), span(), span()),
-    ),
-    div(
       { class: 'cast-copy' },
-      h1(m().heroTitle),
+      h1({ id: homeSections.hero, tabindex: -1 }, m().heroTitle),
       p({ class: 'lead' }, m().lead),
       div(
         { class: 'acts' },
@@ -162,7 +97,6 @@ const cast = (router: Router, paused: Signal<boolean>, run: () => () => void) =>
       ),
     ),
     div({ class: 'float' }, codeCard()),
-    pauseControl(paused, run),
   );
 
 /**
@@ -187,27 +121,25 @@ const reveal = () => {
 };
 
 /**
- * The fan of five widgets, laid open. Each card names its widget and leads to its entry in the gallery.
+ * The fan of five widgets, laid open: drawn at random for this visit, each the element itself, running.
  *
- * @param router - The router.
  * @returns The section.
  */
-const widgetFan = (router: Router) =>
-  section(
+const widgetFan = () => {
+  const fan = section(
     { class: 'fan' },
-    h2(m().fanTitle),
+    h2({ id: homeSections.fan, tabindex: -1 }, m().fanTitle),
     p(m().fanLine),
     div(
       { class: 'cards', role: 'group', 'aria-label': m().fanLabel },
-      fan.map((tag, index) =>
-        router.link(
-          { to: `/widgets#${tag}`, class: 'cd', style: { '--i': String(index - 2) } },
-          span({ class: `art ${tag}`, 'aria-hidden': 'true' }),
-          code(`<${tag}>`),
-        ),
+      draw(fanWidgets, fanSize).map((row, index) =>
+        div({ class: 'cd', style: { '--i': String(index - 2) } }, fanElement(row)),
       ),
     ),
   );
+  loadWhenNear(fan);
+  return fan;
+};
 
 /**
  * One badge: the picture over its own text, with a fixed size and lazy loading. When the service does not
@@ -248,7 +180,7 @@ const badgeRow = () =>
 const closing = (router: Router) =>
   section(
     { class: 'closing' },
-    h2(m().closingTitle),
+    h2({ id: homeSections.closing, tabindex: -1 }, m().closingTitle),
     installLine(),
     div(
       { class: 'acts' },
@@ -259,41 +191,56 @@ const closing = (router: Router) =>
   );
 
 /**
- * The home page of the site: the cast panel, the word reveal, the fan and the closing call. The words light and the
- * fan opens by the scroll position, and the closing call rises once; the pause control stops what moves by itself.
+ * The card of the sections of the home page, on the right from 1100 px and not shown below it, folded until the
+ * visitor unfolds it, so that it covers nothing of the page.
+ *
+ * @returns The navigation element.
+ */
+const homeContents = () =>
+  Toc(
+    [
+      { id: homeSections.hero, text: m().heroTitle, level: 2 },
+      { id: homeSections.fan, text: m().fanTitle, level: 2 },
+      { id: homeSections.closing, text: m().closingTitle, level: 2 },
+    ],
+    {
+      name: 'home',
+      openOn: 'not all',
+      className: 'home-contents',
+      /**
+       * Finds the last thing of the page.
+       *
+       * @returns The element.
+       */
+      endOf: () => document.querySelector('.closing')?.lastElementChild,
+    },
+  );
+
+/**
+ * The home page of the site: the dark panel, the word reveal, the fan and the closing call. The words light and the
+ * fan opens by the scroll position, and the closing call rises once. The scroll motion runs in a component of its own,
+ * while the page is in the document.
  *
  * @param router - The router.
  * @returns The page.
  */
 export const home = (router: Router) => {
-  const paused = signal(readPaused());
   const page: HTMLElement = main(
-    {
-      class: 'home',
-      /**
-       * Tells the stylesheet whether the lights may drift.
-       *
-       * @returns `true` or `false`.
-       */
-      'data-paused': () => String(paused.value),
-    },
-    cast(router, paused, () => {
-      const stopScroll = startMotion(page);
-      const light = startCast(page, () => paused.value);
-      const follow = effect(() => {
-        // The pause control changes what the band does: one still frame at rest, or the band moving again.
-        void paused.value;
-        light.refresh();
-      });
-      return () => {
-        follow();
-        light.stop();
-        stopScroll();
-      };
-    }),
+    { class: 'home' },
+    hero(router),
     reveal(),
-    widgetFan(router),
+    widgetFan(),
     closing(router),
+    homeContents(),
+    em.ScrollMotion({
+      shadow: false,
+      /**
+       * Runs the scroll motion while the page is in the document.
+       *
+       * @returns The function that stops it.
+       */
+      mounted: () => startMotion(page),
+    }),
   );
   followInternalLinks(page, router);
   return page;

@@ -1,12 +1,5 @@
 import { computed, defineWidget, effect, tags, untracked } from 'ecmact';
-import {
-  brutalCss,
-  brutalFace,
-  brutalInk,
-  brutalLoud,
-  brutalMono,
-  useBrutal,
-} from '@site/widgets/brutal';
+import { brutalCss, brutalFace, brutalInk, brutalMono, useBrutal } from '@site/widgets/brutal';
 import { card, cardCss } from '@site/widgets/card';
 import { fontFamily, plain, widgetCss } from '@site/widgets/kit';
 import { say, wordAttributes } from '@site/widgets/words';
@@ -22,7 +15,7 @@ const wordDefaults = {
 };
 
 /** The pair of the board card, which also stands for a colour that is not a colour. */
-const usual = { fg: '#000000', bg: '#FFE500' };
+const usual = { fg: '#000000', bg: '#7CF29C' };
 
 /** The least ratios of the two levels of WCAG 2 for normal text. AA and AAA are names of the standard. */
 const levels = [
@@ -133,7 +126,7 @@ export const writeRatio = (ratio: number) => {
 const markFace = `'${fontFamily('archivo-black')}', 'Lucida Grande', sans-serif`;
 
 const ink = `var(--w-fg, ${brutalInk})`;
-const loud = `var(--w-accent, ${brutalLoud})`;
+const loud = `var(--w-accent, ${usual.bg})`;
 
 const css = `
   .card { gap: 0; padding: 0; line-height: normal; }
@@ -155,7 +148,7 @@ const css = `
  * Registers `<contrast-check>`: a card of the brutal family with the contrast ratio of two colours, drawn in them, and
  * the verdicts of AA and AAA for normal text, as the board card draws it. The two verdicts have their own two colours,
  * so a pair that fails stays readable; each says passes or fails in words and with a mark.
- * Attributes: `fg` (default `#000000`) and `bg` (`#FFE500`) as hex colours of three to eight digits; when one is not a
+ * Attributes: `fg` (default `#000000`) and `bg` (`#7CF29C`) as hex colours of three to eight digits; when one is not a
  * colour, both are the default, and the words of the table of defaults (`top-label`, `on-text` with `{fg}` and `{bg}`,
  * `pass-name`, `fail-name`).
  * Events: `result`, with `{ ratio, aa, aaa }`, for the first pair and for every other one.

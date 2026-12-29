@@ -13,7 +13,7 @@ export const page: DocPage = {
       '`defineWidget` registers a custom element that renders ECMact elements. The page that embeds it needs no framework and no build step: a script tag and the element are enough.',
     ),
     p(
-      'The [widget demo](https://widget.ecmact.dev/) runs `<price-widget>`. A [page with its own fonts and colors](https://widget.ecmact.dev/embed.html) loads the built script with one tag and keeps them. In the [Seed packet](/examples#seedpacket) example, the controls beside one widget change its attributes, and the page listens to its event.',
+      'The [widget demo](https://widget.ecmact.dev/) runs `<price-widget>`. A [page with its own fonts and colors](https://widget.ecmact.dev/embed.html) loads the built script with one tag and keeps them.',
     ),
     p(
       'Put this complete file in `src/widget.ts`. It defines `<price-widget>` with three attributes, a stylesheet for its shadow root and an `add` event:',
@@ -33,7 +33,10 @@ defineWidget(
     return [
       input({ type: 'number', min: 1, bind: quantity }),
       button(
-        { disabled: () => props.soldOut, onclick: () => emit('add', { total: total() }) },
+        {
+          disabled: () => props.soldOut,
+          onclick: () => emit('add', { total: total() }),
+        },
         () => \`Add \${props.label} for \${total()}\`,
       ),
     ];
@@ -42,7 +45,11 @@ defineWidget(
     attributes: { price: 0, label: 'Product', soldOut: false },
     css: \`
       :host { display: inline-flex; gap: 8px; }
-      button { font: inherit; background: var(--widget-accent, #1665e0); color: white; }
+      button {
+        font: inherit;
+        background: var(--widget-accent, #1665e0);
+        color: white;
+      }
     \`,
   },
 );
@@ -59,7 +66,9 @@ defineWidget(
 <price-widget price="49" label="Pro plan"></price-widget>
 
 <script>
-  document.addEventListener('add', (event) => console.log(event.detail.total));
+  document.addEventListener('add', (event) =>
+    console.log(event.detail.total),
+  );
 </script>
 `,
       'the page that embeds it',
@@ -161,7 +170,7 @@ export default defineConfig({
     ),
     h2('Next step'),
     p(
-      '[Tooling and testing](/docs/tooling#create-ecmact) covers the widget template and the tests of a widget. [Security](/docs/security) explains what the embedding page has to trust. The [gallery](/widgets) embeds twenty-two widgets into seven unrelated sites with hostile stylesheets and lists their attributes, events and custom properties, for example [row-counter](/widgets#row-counter).',
+      '[Tooling and testing](/docs/tooling#create-ecmact) covers the widget template and the tests of a widget. [Security](/docs/security) explains what the embedding page has to trust. The [gallery](/widgets) shows twenty-eight live widgets on one stage and lists the attributes, events and custom properties of each, for example [cart-chip](/widgets#cart-chip).',
     ),
   ],
 };

@@ -1,4 +1,4 @@
-import { callout, code, demo, h2, h3, ol, p, table, ul } from '@site/content/builders';
+import { callout, code, h2, h3, p, table, ul } from '@site/content/builders';
 import type { DocPage } from '@site/content/types';
 
 /** Elements and components: the factories, props, children, events, lists and mounting. */
@@ -70,7 +70,9 @@ const details = p('Shown only while the panel is open.');
 mount(
   '#app',
   section(
-    button({ onclick: () => (open.value = !open.value) }, () => (open.value ? 'Hide' : 'Show')),
+    button({ onclick: () => (open.value = !open.value) }, () =>
+      open.value ? 'Hide' : 'Show',
+    ),
     () => (open.value ? details : null),
     p('Unread: ', unread),
   ),
@@ -194,7 +196,8 @@ import { mount, tags } from 'ecmact';
 const { div, input } = tags;
 
 const search = input({
-  oninput: (event) => console.log((event.target as HTMLInputElement).value),
+  oninput: (event) =>
+    console.log((event.target as HTMLInputElement).value),
   onkeydown: (event) => {
     if (event.key === 'Enter') console.log('submit');
   },
@@ -202,8 +205,14 @@ const search = input({
 
 const area = div(
   {
-    onwheel: { handler: (event) => console.log(event.deltaY), passive: true },
-    onclick: { handler: () => console.log('first click only'), once: true },
+    onwheel: {
+      handler: (event) => console.log(event.deltaY),
+      passive: true,
+    },
+    onclick: {
+      handler: () => console.log('first click only'),
+      once: true,
+    },
   },
   'Click or scroll here',
 );
@@ -232,7 +241,10 @@ mount(
   '#app',
   form(
     input({ ref: (element) => (field = element) }),
-    button({ type: 'button', onclick: () => field.focus() }, 'Focus the field'),
+    button(
+      { type: 'button', onclick: () => field.focus() },
+      'Focus the field',
+    ),
   ),
 );
 `,
@@ -269,7 +281,12 @@ const { h2, p } = tags;
 const card = em.UserCard(
   {
     css: \`
-      :host { display: block; padding: 16px; border: 1px solid #d0d7e2; border-radius: 12px; }
+      :host {
+        display: block;
+        padding: 16px;
+        border: 1px solid #d0d7e2;
+        border-radius: 12px;
+      }
       h2 { margin: 0; }
     \`,
   },
@@ -297,14 +314,6 @@ mount('#app', card);
     p(
       '`each(items, render, options)` renders one node per item and keeps the list in step with the data. Put it among the children of any element: the nodes are placed right there, with no wrapper.',
     ),
-    p(
-      "The demo is a band's running order: a keyed list in a store, with a bar that adds up the minutes against the curfew. The arrows move a song, **✓** marks it as played, **×** removes it, and the form adds a song.",
-    ),
-    demo('setlist'),
-    ol(
-      'Press **↓** on **Opening drone**. The song moves below **Harbour lights**.',
-      "Press `-5` four times. The bar reads `SET 26' · CURFEW 25' · OVER BY 1'`.",
-    ),
     p('A keyed list in its smallest form:'),
     code(
       'ts',
@@ -326,7 +335,10 @@ mount(
   button(
     {
       onclick: () => {
-        todos.value = [...todos.value, { id: todos.value.length + 1, title: 'Ship it' }];
+        todos.value = [
+          ...todos.value,
+          { id: todos.value.length + 1, title: 'Ship it' },
+        ];
       },
     },
     'Add',
@@ -400,7 +412,10 @@ const { button, dialog, h2, p } = tags;
 
 mount(
   '#app',
-  button({ command: 'show-modal', commandfor: 'settings' }, 'Open settings'),
+  button(
+    { command: 'show-modal', commandfor: 'settings' },
+    'Open settings',
+  ),
   dialog(
     { id: 'settings', closedby: 'closerequest' },
     h2('Settings'),
@@ -432,7 +447,8 @@ mount(
   button({ command: '--refresh', commandfor: 'panel' }, 'Refresh'),
   div({
     id: 'panel',
-    oncommand: (event) => console.log(event.command, event.source?.localName),
+    oncommand: (event) =>
+      console.log(event.command, event.source?.localName),
   }),
 );
 `,
@@ -452,7 +468,10 @@ import { mount, tags } from 'ecmact';
 const { button, dialog, form } = tags;
 
 const page = form(
-  button({ type: 'button', command: 'show-modal', commandfor: 'help' }, 'Help'),
+  button(
+    { type: 'button', command: 'show-modal', commandfor: 'help' },
+    'Help',
+  ),
   dialog({ id: 'help' }, 'Help text'),
 );
 
@@ -488,8 +507,6 @@ mount('#app', opener, settings);
       "For `closedby` the check is `'closedBy' in HTMLDialogElement.prototype`, and the fallback is a click handler on the dialog.",
     ),
     h2('Next step'),
-    p(
-      'Make the values change in [Signals](/docs/signals). The [setlist](/examples#setlist) shows a keyed list in a larger example.',
-    ),
+    p('Make the values change in [Signals](/docs/signals).'),
   ],
 };

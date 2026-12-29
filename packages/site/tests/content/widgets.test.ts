@@ -1,421 +1,335 @@
 import { describe, expect, it } from 'vitest';
 import { messages } from '@site/content/messages';
-import { hosts, widgets } from '@site/content/widgets';
-import { widgetSet, type WidgetSetRow } from '@site/content/widgetSet';
-import { demos, styleAxes, type DemoStyle } from '@site/demos/index';
-import { policies } from '@site/widgets/net';
-import { inventory } from '@tests/inventory';
-import { axes, monoLabels, overLimits, sheetRows, tooAlike } from '@tests/looks';
 import {
-  legacyBackdrop,
-  legacyNativeControls,
-  legacyStorage,
+  families,
+  familyLimits,
+  retiredTags,
+  sectionLimits,
+  sections,
+  widgets,
+  type WidgetRow,
+} from '@site/content/widgets';
+import { policies } from '@site/widgets/net';
+import {
+  cardSections,
+  familyProblems,
+  importsOf,
   masksOutsideSupports,
-  nativeControls,
-  onlyMasksOutsideSupports,
   movesOutsideMotionBlock,
+  nativeControls,
+  overCount,
+  ownAlike,
   propertyProblems,
-  sourcePath,
+  rowProblems,
   storageCalls,
   storageFiles,
+  stylesheetOf,
   without,
 } from '@tests/widgetGuards';
 import { wordProblems } from '@tests/wordScan';
 
-/**
- * The tags of the widgets, in the order of the gallery: the twenty-two of V01, closed by US4.8.
- */
-const tags = [
-  'print-quote',
-  'moon-dial',
-  'proof-clock',
-  'row-counter',
-  'feed-lamp',
-  'morse-key',
-  'fret-map',
-  'clue-box',
-  'blog-roll',
-  'news-wire',
-  'name-badge',
-  'link-tree',
-  'market-chart',
-  'sky-feed',
-  'rate-swap',
-  'project-card',
-  'pin-pad',
-  'weather-strip',
-  'code-sheet',
-  'mail-slip',
-  'now-playing',
-  'film-strip',
-];
-
 /** The namespace of SVG: a name, not an address that is asked for, so the scan for addresses lets it by. */
 const svgNamespace = /http:\/\/www\.w3\.org\/2000\/svg(?![\w./-])/g;
 
-/** The four widgets of today that contact another origin, and so the four whose texts name a service (N08). */
-const networkTags = ['market-chart', 'sky-feed', 'now-playing', 'film-strip'];
-
-/** The files of `src/widgets` that may import `net.ts` (N01). The stories of the new set add their files here. */
+/** The files of `src/widgets` that may import `net.ts` (N01). */
 const netImporters = [
-  '/src/widgets/marketChart.ts',
-  '/src/widgets/skyFeed.ts',
-  '/src/widgets/nowPlaying.ts',
-  '/src/widgets/filmStrip.ts',
   '/src/widgets/hostData.ts',
   '/src/widgets/repoPulse.ts',
   '/src/widgets/localPrice.ts',
 ];
 
-describe('widgets content', () => {
-  it('uses only known widgets in the hosts, and puts every widget in at least one host (V08)', () => {
-    const known = widgets.map((widget) => widget.tag);
-    hosts.forEach((host) => host.widgets.forEach((name) => expect(known).toContain(name)));
-    widgets.forEach((widget) =>
-      expect(
-        hosts.filter((host) => host.widgets.includes(widget.tag)).length,
-        widget.tag,
-      ).toBeGreaterThanOrEqual(1),
-    );
-  });
+/** Every file of `src` and every file of `public` that is text, as the bundler reads it. */
+const everything = import.meta.glob<string>(
+  ['/src/**/*.{ts,css}', '/public/**/*.{html,svg,txt,json}'],
+  { query: '?raw', import: 'default', eager: true },
+);
 
-  it('lists each widget once, with a kind of its own and the former tag of the first gallery', () => {
-    expect(widgets.map((widget) => widget.tag)).toEqual(tags);
-    expect(new Set(widgets.map((widget) => widget.tag)).size).toBe(tags.length);
-    expect(new Set(widgets.map((widget) => widget.kind)).size).toBe(tags.length);
-    expect(
-      Object.fromEntries(
-        widgets.flatMap((widget) => (widget.former ? [[widget.former, widget.tag]] : [])),
-      ),
-    ).toEqual(inventory.widgetTags);
-    expect(widgets.filter((widget) => !widget.former).map((widget) => widget.tag)).toEqual([
-      'morse-key',
-      'fret-map',
-      'clue-box',
-      'blog-roll',
-      'news-wire',
-      'name-badge',
-      'link-tree',
-      'market-chart',
-      'sky-feed',
-      'rate-swap',
-      'project-card',
-      'pin-pad',
-      'weather-strip',
-      'code-sheet',
-      'mail-slip',
-      'now-playing',
-      'film-strip',
-    ]);
-  });
-
-  it('has texts in both languages for every host, widget, attribute, event and custom property', () => {
-    (['en', 'ru'] as const).forEach((locale) => {
-      const texts = messages[locale].widgets;
-      hosts.forEach((host) => {
-        expect(texts.hosts[host.id]?.title).toBeTruthy();
-        expect(texts.hosts[host.id]?.text).toBeTruthy();
-      });
-      const keys = {
-        attributes: widgets.flatMap((widget) =>
-          widget.attributes.map((attribute) => `${widget.tag}.${attribute.name}`),
-        ),
-        events: widgets.flatMap((widget) => widget.events.map((name) => `${widget.tag}.${name}`)),
-        properties: widgets.flatMap((widget) =>
-          widget.properties.map((name) => `${widget.tag}.${name}`),
-        ),
-      };
-      widgets.forEach((widget) => expect(texts.descriptions[widget.tag], widget.tag).toBeTruthy());
-      (['attributes', 'events', 'properties'] as const).forEach((group) => {
-        expect(Object.keys(texts[group]).sort(), `${locale} ${group}`).toEqual(
-          [...keys[group]].sort(),
-        );
-        Object.values(texts[group]).forEach((value) => expect(value).toBeTruthy());
-      });
-      expect(texts.attributes['print-quote.base'], `${locale} says what base means now`).toContain(
-        'price-calculator',
-      );
-      expect(texts.attributes['print-quote.base']).toContain('100');
-      expect(texts.events['print-quote.quote']).toContain('perCopy');
-      expect(texts.events['print-quote.quote']).toContain('seats');
-      expect(texts.former).toContain('{tag}');
-      expect(
-        texts.themeLead,
-        `${locale} says that a colour that breaks 4.5:1 is the page's choice`,
-      ).toContain('4.5:1');
-    });
-  });
-
-  it('puts each widget in exactly the hosts of the host table of the plan', () => {
-    expect(Object.fromEntries(hosts.map((host) => [host.id, [...host.widgets].sort()]))).toEqual({
-      cafe: ['clue-box', 'moon-dial', 'proof-clock', 'row-counter'],
-      terminal: ['feed-lamp', 'fret-map', 'moon-dial', 'morse-key'],
-      zine: ['clue-box', 'morse-key', 'print-quote', 'proof-clock'],
-      kids: ['feed-lamp', 'fret-map', 'print-quote', 'row-counter'],
-      newsroom: ['blog-roll', 'mail-slip', 'market-chart', 'news-wire', 'sky-feed'],
-      portfolio: ['code-sheet', 'link-tree', 'name-badge', 'now-playing', 'project-card'],
-      travel: ['film-strip', 'pin-pad', 'rate-swap', 'weather-strip'],
-    });
-  });
-
-  it('has twenty-two widgets and seven host pages (V01, V08)', () => {
-    expect(tags).toHaveLength(22);
-    expect(widgets).toHaveLength(22);
-    expect(hosts).toHaveLength(7);
-    expect(new Set(hosts.flatMap((host) => host.widgets))).toEqual(new Set(tags));
-  });
-
-  it('says in both languages that there are twenty-two widgets on seven sites', () => {
-    expect(messages.en.widgets.lead).toMatch(/^Twenty-two widgets/);
-    expect(messages.en.widgets.lead).toContain('seven unrelated sites');
-    expect(messages.en.widgets.referenceTitle).toBe('The twenty-two widgets');
-    expect(messages.ru.widgets.lead).toMatch(/^Двадцать два виджета/);
-    expect(messages.ru.widgets.lead).toContain('семь несвязанных сайтов');
-    expect(messages.ru.widgets.referenceTitle).toBe('Двадцать два виджета');
-  });
-
-  it('gives the four network widgets, and only them, a policy of the host (N08)', () => {
-    expect(widgets.filter((widget) => widget.network).map((widget) => widget.tag)).toEqual(
-      tags.filter((tag) => networkTags.includes(tag)),
-    );
-    widgets.forEach((widget) => {
-      if (widget.network)
-        expect(widget.network).toEqual(policies[widget.tag as keyof typeof policies]);
-    });
-  });
-
-  it('says in both languages what each network widget contacts and what it shows without leave (N08)', () => {
-    (['en', 'ru'] as const).forEach((locale) => {
-      const texts = messages[locale].widgets;
-      expect(Object.keys(texts.services).sort(), locale).toEqual([...networkTags].sort());
-      expect(Object.keys(texts.unavailable).sort(), locale).toEqual([...networkTags].sort());
-      networkTags.forEach((tag) => {
-        expect(texts.services[tag], `${locale} ${tag}`).toBeTruthy();
-        expect(texts.unavailable[tag], `${locale} ${tag}`).toBeTruthy();
-      });
-      expect(texts.note.title).toBeTruthy();
-      expect(texts.policyLead).toBeTruthy();
-    });
-    expect(messages.en.meta.widgetsDescription).toContain('seven unrelated sites');
-    expect(messages.ru.meta.widgetsDescription).toContain('семь несвязанных сайтов');
-    // Only the four old network tags until US6.2 (PL18): the two services of the new set have no message of the
-    // namespace `widgets` yet, and US6.2 widens this loop again over the namespace `deck`.
-    (['en', 'ru'] as const).forEach((locale) =>
-      Object.entries(policies)
-        .filter(([tag]) => networkTags.includes(tag))
-        .forEach(([tag, policy]) =>
-          Object.values(policy)
-            .flat()
-            .filter((source) => source !== 'blob:')
-            .forEach((source) =>
-              expect(messages[locale].widgets.services[tag], `${locale} ${tag}`).toContain(
-                new URL(source).host,
-              ),
-            ),
-        ),
-    );
-    expect(messages.en.widgets.note.text).toContain('address');
-    expect(messages.ru.widgets.note.text).toContain('адрес');
-  });
-
-  it('holds the two services of the new set to their origins until US6.2 widens the loop (AC-10)', () => {
-    expect(Object.keys(policies)).toEqual([
-      ...networkTags,
-      'repo-pulse',
-      'local-price',
-      'uptime-bar',
-    ]);
-    expect(networkTags).toHaveLength(4);
-    expect(policies['repo-pulse']).toEqual({ 'connect-src': ['https://api.github.com'] });
-    expect(policies['local-price']).toEqual({ 'connect-src': ['https://api.frankfurter.dev'] });
-    expect(policies['uptime-bar']).toEqual({ 'connect-src': ['https://www.githubstatus.com'] });
-    (['en', 'ru'] as const).forEach((locale) =>
-      networkTags.forEach((tag) =>
-        expect(messages[locale].widgets.services[tag], `${locale} ${tag}`).toBeTruthy(),
-      ),
-    );
-  });
-
-  it('names every custom property with the --w- prefix', () => {
-    widgets.forEach((widget) =>
-      widget.properties.forEach((name) => expect(name.startsWith('--w-')).toBe(true)),
-    );
-  });
-});
-
-/** Every file of `src/widgets`, as the bundler reads it: the text that runs. */
+/** Every file of `src/widgets`, as the bundler reads it. */
 const raw = import.meta.glob<string>('/src/widgets/*.ts', {
   query: '?raw',
   import: 'default',
   eager: true,
 });
-const sources = Object.fromEntries(
-  widgets.map((widget) => [widget.tag, raw[sourcePath(widget.tag)]!]),
-);
 
-/** The look of every piece of the gallery, widgets and examples together. */
-const looks = {
-  ...Object.fromEntries(demos.map((demo) => [demo.id, demo.style])),
-  ...Object.fromEntries(widgets.map((widget) => [widget.tag, widget.style])),
+/**
+ * Makes a row for a test.
+ *
+ * @param tag - The tag.
+ * @param over - The fields that differ from the plain row.
+ * @returns The row.
+ */
+const row = (tag: string, over: Partial<WidgetRow> = {}): WidgetRow => ({
+  tag,
+  section: 'show',
+  family: 'own',
+  background: '#ffffff',
+  face: 'Inter Tight',
+  attributes: [],
+  words: [],
+  events: [],
+  properties: ['--w-bg'],
+  origins: [],
+  former: [],
+  gallery: {},
+  ...over,
+});
+
+/** A few files of `src/widgets` for the planted cases. */
+const planted = {
+  '/src/widgets/card.ts': 'const css = `.a { color: var(--w-card); }`;',
+  '/src/widgets/brutal.ts': 'const css = `.a { color: var(--w-edge); }`;',
+  '/src/widgets/hiTech.ts': '',
+  '/src/widgets/alpha.ts':
+    "import { card } from '@site/widgets/card';\nimport { brutal } from '@site/widgets/brutal';\nconst css = `.a { color: var(--w-bg, red); background: #FFFFFF; font-family: 'inter tight'; }`;",
+  '/src/widgets/beta.ts':
+    "import { hiTech } from '@site/widgets/hiTech';\nimport type { card } from '@site/widgets/card';\nconst css = `.b { background: #ffffff; font-family: Inter Tight; }`;",
 };
 
-/* Every registry row is the row of the sheet now (US4.2 retired the old rows of the eight), so none is swapped in. */
-const settled: Record<string, DemoStyle> = { ...looks };
-
-describe('the looks of the widgets', () => {
-  it('give every widget one value on each of the six axes, from the closed sets', () => {
-    widgets.forEach((widget) => {
-      expect(Object.keys(widget.style).sort(), widget.tag).toEqual([...axes].sort());
-      axes.forEach((axis) =>
-        expect(styleAxes[axis] as readonly string[], `${widget.tag}: ${axis}`).toContain(
-          widget.style[axis],
-        ),
-      );
-    });
+describe('the registry of the widgets (S01, S04)', () => {
+  it('names the six sections and the six families of section 7.1, in order', () => {
+    expect(sections).toEqual(['show', 'ask', 'sell', 'build', 'liquid', 'editorial']);
+    expect(families).toEqual(['brutal', 'hi-tech', 'organic', 'liquid', 'editorial', 'own']);
+    expect(Object.keys(familyLimits)).toEqual([...families]);
+    expect(Object.keys(sectionLimits)).toEqual([...sections]);
+    expect(Object.values(familyLimits)).toEqual([4, 3, 4, 3, 3, 11]);
+    expect(Object.values(sectionLimits)).toEqual([6, 5, 6, 5, 3, 3]);
+    expect(Object.values(familyLimits).reduce((a, b) => a + b)).toBe(28);
+    expect(Object.values(sectionLimits).reduce((a, b) => a + b)).toBe(28);
   });
 
-  it('are the rows of the style matrix', () => {
-    expect(Object.fromEntries(widgets.map((widget) => [widget.tag, widget.style.control]))).toEqual(
-      {
-        'print-quote': 'radio cards',
-        'moon-dial': 'dial',
-        'proof-clock': 'slider',
-        'row-counter': 'big round button',
-        'feed-lamp': 'underline tabs',
-        'morse-key': 'hold key',
-        'fret-map': 'tap grid',
-        'clue-box': 'letter cells',
-        'blog-roll': 'list rows',
-        'news-wire': 'timeline',
-        'name-badge': 'flip card',
-        'link-tree': 'icon row',
-        'market-chart': 'range tabs',
-        'sky-feed': 'carousel arrows',
-        'rate-swap': 'amount field',
-        'project-card': 'card link',
-        'pin-pad': 'pin pad',
-        'weather-strip': 'day strip',
-        'code-sheet': 'file tabs',
-        'mail-slip': 'inline form',
-        'now-playing': 'framed player',
-        'film-strip': 'scrubber',
-      },
+  it('has rows that name a known section and family, a tag once and a source file that exists', () => {
+    expect(rowProblems(widgets, raw)).toEqual([]);
+  });
+
+  it('holds every property of every row to the stylesheet of its widget (AC-02)', () => {
+    widgets.forEach((item) =>
+      expect(propertyProblems(item.tag, item.properties, raw), item.tag).toEqual([]),
     );
   });
 
-  it('share at most two values with any other widget or example: the pairwise check of AC-24', () => {
-    expect(Object.keys(looks)).toHaveLength(12 + tags.length);
-    expect(tooAlike(settled)).toEqual([]);
+  it('fails a row whose stylesheet draws neither its background nor its face, or whose background is no hex colour (L03)', () => {
+    expect(rowProblems([row('alpha'), row('beta')], planted)).toEqual([]);
+    expect(rowProblems([row('alpha', { background: '#fff', face: 'Syne' })], planted)).toEqual([
+      'alpha: background is not a #rrggbb colour',
+      'alpha: the stylesheet does not draw its background and its face',
+    ]);
   });
 
-  it('fail the rule when a widget is the same as an example', () => {
-    const twin = { ...looks.exposure!, palette: looks['print-quote']!.palette };
-    expect(tooAlike({ ...looks, twin })).toContain(
-      'exposure and twin share shape, type, surface, control, motion',
-    );
-  });
-
-  it('keep sharp corners, dark stages and monospace within the limits of the matrix', () => {
-    const dark = [
-      ...demos.flatMap((demo) =>
-        demo.files[0]!.source.includes('color-scheme: dark;') ? [demo.id] : [],
-      ),
-      ...widgets.flatMap((widget) => (widget.style.palette.includes('dark') ? [widget.tag] : [])),
+  it('fails on an unknown section, an unknown family, a tag twice and a missing source file', () => {
+    const rows = [
+      row('alpha'),
+      row('alpha'),
+      row('gamma', { section: 'nowhere' as never }),
+      row('beta', { family: 'plain' as never }),
     ];
-    expect(dark.sort()).toEqual([
-      'code-sheet',
-      'darkroom',
-      'feed-lamp',
-      'gels',
-      'market-chart',
-      'moon-dial',
-      'morse-key',
-      'now-playing',
+    expect(rowProblems(rows, planted)).toEqual([
+      'alpha: listed twice',
+      'gamma: unknown section nowhere',
+      'gamma: no source file',
+      'beta: unknown family plain',
     ]);
-    const labels = monoLabels(sources);
-    expect(overLimits(settled, dark, labels)).toEqual([]);
-    expect(labels).toEqual([]);
+  });
+
+  it('counts the rows by family and by section, and fails over the limits (AC-05)', () => {
+    expect(overCount(widgets, 'family', familyLimits)).toEqual([]);
+    expect(overCount(widgets, 'section', sectionLimits)).toEqual([]);
+    const five = Array.from({ length: 5 }, (_, index) =>
+      row(`x${index}`, { family: 'brutal', section: 'liquid' }),
+    );
+    expect(overCount(five, 'family', familyLimits)).toEqual(['family brutal: 5 rows, at most 4']);
+    expect(overCount(five, 'section', sectionLimits)).toEqual([
+      'section liquid: 5 rows, at most 3',
+    ]);
+  });
+
+  it('holds exactly the twenty-eight widgets in the order of section 7.1 (AC-06)', () => {
+    expect(widgets.map((item) => item.tag)).toEqual(
+      [
+        'uptime-bar team-clock repo-pulse read-meter local-price price-toggle',
+        'slot-picker waitlist-card otp-input poll-card consent-card',
+        'cart-chip launch-countdown before-after audio-clip testimonial-card qr-share',
+        'copy-command whats-new contrast-check pomodoro-timer recipe-scale',
+        'ask-dock toast-stack reader-controls',
+        'scroll-badge big-stat photo-stack',
+      ].flatMap((line) => line.split(' ')),
+    );
+    expect(families.map((name) => widgets.filter((item) => item.family === name).length)).toEqual([
+      4, 3, 4, 3, 3, 11,
+    ]);
+    expect(sections.map((name) => widgets.filter((item) => item.section === name).length)).toEqual([
+      6, 5, 6, 5, 3, 3,
+    ]);
+  });
+
+  it('gives no two `own` rows the same background or the same main face (L03)', () => {
+    expect(ownAlike(widgets)).toEqual([]);
+    expect(
+      ownAlike([
+        row('a'),
+        row('b', { face: 'Syne' }),
+        row('c', { background: '#FFFFFF', face: 'Syne' }),
+        row('d', { family: 'brutal' }),
+      ]),
+    ).toEqual([
+      'a and b share the background #ffffff',
+      'a and c share the background #ffffff',
+      'b and c share the background #ffffff',
+      'b and c share the face Syne',
+    ]);
+  });
+
+  it('reads the family from the source of every row (W-1)', () => {
+    expect(familyProblems(widgets, raw)).toEqual([]);
+    expect(cardSections).toEqual(['show', 'ask', 'sell', 'build']);
+  });
+
+  it('fails a row whose source misses the rule of its family, takes a rule of another, or misses the card', () => {
+    expect(familyProblems([row('alpha', { family: 'brutal' })], planted)).toEqual([]);
+    expect(familyProblems([row('alpha', { family: 'own' })], planted)).toEqual([
+      'alpha: imports brutal, the rule of another family',
+    ]);
+    expect(familyProblems([row('beta', { family: 'brutal' })], planted)).toEqual([
+      'beta: does not import brutal',
+      'beta: imports hiTech, the rule of another family',
+      'beta: does not import card',
+    ]);
+    expect(familyProblems([row('beta', { family: 'liquid', section: 'liquid' })], planted)).toEqual(
+      ['beta: does not import glass', 'beta: imports hiTech, the rule of another family'],
+    );
+    expect(familyProblems([row('missing')], planted)).toEqual(['missing: does not import card']);
   });
 });
 
-describe('the thirty-four looks of the sheet (PL23, V07)', () => {
-  const rows = { ...Object.fromEntries(demos.map((demo) => [demo.id, demo.style])), ...sheetRows };
-  const dark = [
-    ...demos.flatMap((demo) =>
-      demo.files[0]!.source.includes('color-scheme: dark;') ? [demo.id] : [],
-    ),
-    ...Object.entries(sheetRows).flatMap(([tag, style]) =>
-      style.palette.includes('dark') ? [tag] : [],
-    ),
-  ];
-
-  it('are twelve examples and the twenty-two rows of the sheet, with a value of the closed sets on each axis', () => {
-    expect(Object.keys(sheetRows)).toHaveLength(22);
-    expect(Object.keys(rows)).toHaveLength(34);
-    Object.entries(sheetRows).forEach(([tag, style]) =>
-      axes.forEach((axis) =>
-        expect(styleAxes[axis] as readonly string[], `${tag}: ${axis}`).toContain(style[axis]),
-      ),
+describe('the guards of the stylesheets (V03, L02, E01, E10, M02)', () => {
+  it('reads the stylesheet of a widget as its file and the files it imports, however deep', () => {
+    expect(importsOf(planted['/src/widgets/beta.ts'])).toEqual(['/src/widgets/hiTech.ts']);
+    expect(importsOf(planted['/src/widgets/alpha.ts'])).toEqual([
+      '/src/widgets/card.ts',
+      '/src/widgets/brutal.ts',
+    ]);
+    const css = stylesheetOf('/src/widgets/alpha.ts', planted);
+    expect(css).toContain('var(--w-bg');
+    expect(css).toContain('var(--w-card)');
+    expect(css).toContain('var(--w-edge)');
+    expect(stylesheetOf('/src/widgets/beta.ts', planted)).not.toContain('var(--w-card)');
+    const loop = {
+      '/src/widgets/a.ts': "import { b } from '@site/widgets/b';",
+      '/src/widgets/b.ts':
+        "import { a } from '@site/widgets/a';\nimport { x } from '@site/widgets/gone';",
+    };
+    expect(stylesheetOf('/src/widgets/a.ts', loop)).toBe(
+      `${loop['/src/widgets/a.ts']}\n${loop['/src/widgets/b.ts']}`,
     );
   });
 
-  it('are the rows of the registry for every widget that exists (AC-08)', () => {
-    widgets.forEach((widget) => {
-      expect(sheetRows[widget.tag], widget.tag).toBeDefined();
-      expect(widget.style, widget.tag).toEqual(sheetRows[widget.tag]);
+  it('counts a property that only a shared file reads for a widget that imports that file only', () => {
+    expect(propertyProblems('alpha', ['--w-bg', '--w-card', '--w-edge'], planted)).toEqual([]);
+    expect(propertyProblems('beta', ['--w-card'], planted)).toEqual([
+      'beta: --w-card is read by no stylesheet',
+    ]);
+  });
+
+  it('fails a property without the prefix and a property that no stylesheet reads (AC-08)', () => {
+    expect(propertyProblems('alpha', ['bg', '--w-none'], planted)).toEqual([
+      'alpha: bg has no --w- prefix',
+      'alpha: bg is read by no stylesheet',
+      'alpha: --w-none is read by no stylesheet',
+    ]);
+    expect(propertyProblems('alpha', ['--w-bg'], planted)).toEqual([]);
+  });
+
+  it('fails a transition outside the block of no-preference in a shared file, and a backdrop-filter outside @supports (AC-08)', () => {
+    const shared = 'const css = `.a { transition: x 1s; }`;';
+    expect(movesOutsideMotionBlock(shared)).toBe(true);
+    expect(
+      movesOutsideMotionBlock(
+        '@media (prefers-reduced-motion: no-preference) { .a { transition: x 1s; } }',
+      ),
+    ).toBe(false);
+    expect(movesOutsideMotionBlock('.a { transition-duration: 1s; }')).toBe(true);
+    expect(movesOutsideMotionBlock('.a { view-transition-name: x; }')).toBe(false);
+    expect(masksOutsideSupports('.a { mask-border-source: x; }')).toBe(true);
+    expect(masksOutsideSupports('.a { backdrop-filter: blur(8px); }')).toBe(true);
+    expect(
+      masksOutsideSupports(
+        '@supports (backdrop-filter: blur(1px)) { .a { backdrop-filter: blur(8px); } }',
+      ),
+    ).toBe(false);
+  });
+
+  it('checks every shared file as a file, whoever imports it', () => {
+    const shared = [
+      'card',
+      'brutal',
+      'hiTech',
+      'organic',
+      'glass',
+      'editorial',
+      'kit',
+      'net',
+      'fonts',
+    ];
+    const present = Object.keys(raw).filter((path) =>
+      shared.some((name) => path === `/src/widgets/${name}.ts`),
+    );
+    expect(present.length).toBeGreaterThanOrEqual(4);
+    present.forEach((path) => {
+      expect(movesOutsideMotionBlock(raw[path]!), path).toBe(false);
+      expect(masksOutsideSupports(raw[path]!), path).toBe(false);
     });
   });
+});
 
-  it('share at most two values between any two of them', () => {
-    expect(tooAlike(rows)).toEqual([]);
+describe('the services of the widgets (N01, N07, N08)', () => {
+  const tags = Object.keys(policies).sort();
+
+  it('lists an origin for exactly the widgets of a policy, the one of the policy', () => {
+    expect(
+      widgets
+        .filter((row) => row.origins.length > 0)
+        .map((row) => row.tag)
+        .sort(),
+    ).toEqual(tags);
+    Object.entries(policies).forEach(([tag, policy]) =>
+      expect(widgets.find((row) => row.tag === tag)!.origins, tag).toEqual(policy['connect-src']),
+    );
   });
 
-  it('reach the three caps that PL23 shows as reached, exactly', () => {
-    expect(
-      Object.keys(rows)
-        .filter((id) => rows[id]!.shape === 'sharp')
-        .sort(),
-    ).toEqual(['code-sheet', 'print-quote', 'typecase']);
-    expect(
-      Object.keys(rows)
-        .filter((id) => rows[id]!.type === 'mono')
-        .sort(),
-    ).toEqual(['code-sheet', 'morse-key', 'pin-pad']);
-    expect(dark.sort()).toEqual([
-      'code-sheet',
-      'darkroom',
-      'feed-lamp',
-      'gels',
-      'market-chart',
-      'moon-dial',
-      'morse-key',
-      'now-playing',
-    ]);
-    expect(overLimits(rows, dark)).toEqual([]);
-  });
-
-  it('fail when a piece goes over a cap that is reached: a fourth sharp corner, a ninth dark stage, a fourth monospace, a fourth set of labels', () => {
-    const extra = { ...rows['market-chart']! };
-    expect(overLimits({ ...rows, extra: { ...extra, shape: 'sharp' } }, dark)).toEqual([
-      'sharp corners',
-    ]);
-    expect(overLimits({ ...rows, extra: { ...extra, type: 'mono' } }, dark)).toEqual(['monospace']);
-    expect(overLimits(rows, [...dark, 'extra'])).toEqual(['dark stages']);
-    expect(overLimits(rows, dark, ['a', 'b', 'c', 'd'])).toEqual(['uppercase monospace labels']);
+  it('names in both languages the host that each contacts, and what it shows without leave', () => {
+    (['en', 'ru'] as const).forEach((locale) => {
+      const texts = messages[locale].deck;
+      Object.entries(policies).forEach(([tag, policy]) => {
+        Object.values(policy)
+          .flat()
+          .forEach((source) =>
+            expect(texts.services[tag], `${locale} ${tag}`).toContain(new URL(source).host),
+          );
+        expect(texts.unavailable[tag], `${locale} ${tag}`).toBeTruthy();
+      });
+      expect(texts.note.title).toBeTruthy();
+      expect(texts.policyLead).toBeTruthy();
+    });
   });
 });
 
-describe('the custom properties of the widgets (V03)', () => {
-  it('are all read by the stylesheet of the widget that documents them, so that no look drops one', () => {
-    widgets.forEach((widget) =>
-      expect(propertyProblems(widget.tag, widget.properties, raw), widget.tag).toEqual([]),
-    );
+describe('the old tags of the gallery (S05, T05)', () => {
+  const old = [...widgets.flatMap((row) => row.former), ...retiredTags];
+
+  it('are named in no file of `src` or `public` but the table of the registry', () => {
+    expect(old).toHaveLength(27);
+    expect(Object.keys(everything).length).toBeGreaterThan(60);
+    const found = Object.entries(everything)
+      .filter(([path]) => path !== '/src/content/widgets.ts')
+      .flatMap(([path, source]) =>
+        old
+          .filter((tag) => new RegExp(`(?<![\\w-])${tag}(?![\\w-])`).test(source))
+          .map((tag) => `${path}: ${tag}`),
+      );
+    expect(found).toEqual([]);
   });
 });
 
 describe('the sources of the widgets keep out the devices of the first build', () => {
-  const monospace = /monospace|Courier|Menlo|Consolas|Monaco|SF Mono|Liberation Mono/;
-
   /** Every file of `src/widgets` but the module that lists the origins, by its path. */
   const others = Object.entries(raw).filter(([path]) => path !== '/src/widgets/net.ts');
 
@@ -425,14 +339,6 @@ describe('the sources of the widgets keep out the devices of the first build', (
       .forEach(([path, source]) => {
         expect(source, path).not.toMatch(/@font-face|\burl\((?!#)|\bnew FontFace\(/);
       });
-  });
-
-  it('use a monospace stack only in the pieces whose row has a monospace main type', () => {
-    expect(
-      Object.entries(sources)
-        .filter(([, source]) => monospace.test(source))
-        .map(([tag]) => tag),
-    ).toEqual(widgets.filter((widget) => widget.style.type === 'mono').map((widget) => widget.tag));
   });
 
   it('name no address on another origin and ask for nothing outside the site in any file but `net.ts`', () => {
@@ -465,7 +371,6 @@ describe('the sources of the widgets keep out the devices of the first build', (
     Object.entries(raw).forEach(([path, source]) =>
       expect(movesOutsideMotionBlock(source), path).toBe(false),
     );
-    expect(sources['feed-lamp']).toContain('@media (prefers-reduced-motion: no-preference)');
     expect(movesOutsideMotionBlock('a { transition: x 1s; }')).toBe(true);
     expect(movesOutsideMotionBlock('b { animation-name: x; }')).toBe(true);
     expect(movesOutsideMotionBlock('@keyframes x { to { top: 0 } }')).toBe(true);
@@ -491,27 +396,16 @@ describe('the sources of the widgets keep out the devices of the first build', (
   });
 
   it('draw masks and a backdrop-filter only inside @supports in every file, so that a browser without them shows a plain surface', () => {
-    Object.entries(raw)
-      .filter(([path]) => !legacyBackdrop.includes(path))
-      .forEach(([path, source]) => expect(masksOutsideSupports(source), path).toBe(false));
-    legacyBackdrop.forEach((path) => {
-      expect(masksOutsideSupports(raw[path]!), path).toBe(true);
-      expect(onlyMasksOutsideSupports(raw[path]!), path).toBe(false);
-    });
-    expect(onlyMasksOutsideSupports('a { -webkit-mask-image: x }')).toBe(true);
-    const source = sources['moon-dial']!;
-    expect(source).toContain('@supports');
-    expect(source).toMatch(/\.ring \{ box-shadow: inset 0 0 0 1px/);
+    Object.entries(raw).forEach(([path, source]) =>
+      expect(masksOutsideSupports(source), path).toBe(false),
+    );
     expect(masksOutsideSupports('a { mask: x }')).toBe(true);
     expect(masksOutsideSupports('a { -webkit-backdrop-filter: blur(4px) }')).toBe(true);
     expect(masksOutsideSupports('@supports (mask: x) { a { mask: x } } b { top: 0 }')).toBe(false);
   });
   it('draw no control that the browser draws: no checkbox, radio, select, range track, spinner, picker, file button, progress or meter, no controls attribute (C01)', () => {
-    Object.entries(raw)
-      .filter(([path]) => !legacyNativeControls.includes(path))
-      .forEach(([path, source]) => expect(nativeControls(source, path), path).toEqual([]));
-    legacyNativeControls.forEach((path) =>
-      expect(nativeControls(raw[path]!, path), path).not.toEqual([]),
+    Object.entries(raw).forEach(([path, source]) =>
+      expect(nativeControls(source, path), path).toEqual([]),
     );
     expect(nativeControls("input({ type: 'checkbox' })")).toEqual(['input of type checkbox']);
     [
@@ -559,8 +453,8 @@ describe('the sources of the widgets keep out the devices of the first build', (
   });
 });
 
-/** A row and a source that agree: the fixture of the scan of words, while the set has no rows. */
-const fixtureRow: WidgetSetRow = {
+/** A row and a source that agree: the fixture of the scan of words. */
+const fixtureRow: WidgetRow = {
   tag: 'x-note',
   section: 'show',
   family: 'own',
@@ -596,7 +490,7 @@ describe('the words of the widgets of the set (S08)', () => {
   const check = (source: string, row = fixtureRow) => wordProblems([row], { [path]: source });
 
   it('are the defaults of the rows and nothing else, for every row', () => {
-    expect(wordProblems(widgetSet, raw)).toEqual([]);
+    expect(wordProblems(widgets, raw)).toEqual([]);
   });
 
   it('pass on a source and a row that agree', () => {
@@ -662,13 +556,12 @@ describe('the words of the widgets of the set (S08)', () => {
 });
 
 describe('the storage of the widgets (B06)', () => {
-  it('is touched by no file but those of the closed list and one of the first set', () => {
+  it('is touched by no file but those of the closed list', () => {
     expect(storageFiles).toEqual(['/src/widgets/whatsNew.ts', '/src/widgets/readerControls.ts']);
-    const allowed = [...storageFiles, ...legacyStorage];
     Object.entries(raw)
-      .filter(([path]) => !allowed.includes(path))
+      .filter(([path]) => !storageFiles.includes(path))
       .forEach(([path, source]) => expect(storageCalls(source), path).toEqual([]));
-    allowed.forEach((path) => expect(storageCalls(raw[path]!), path).not.toEqual([]));
+    storageFiles.forEach((path) => expect(storageCalls(raw[path]!), path).not.toEqual([]));
   });
 
   it.each([

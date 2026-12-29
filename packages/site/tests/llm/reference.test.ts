@@ -52,7 +52,7 @@ const sizes = (files: ReadonlyMap<string, string>) =>
   [...files].map(([path, text]) => ({ path, bytes: describeText(text).bytes }));
 
 describe('textFiles', () => {
-  it('has a file per guide, the examples and the index', () => {
+  it('has a file per guide and the index', () => {
     expect([...textFiles(input).keys()]).toEqual([
       ...input.pages.map((page) => `${page.slug}.md`),
       'examples.md',

@@ -85,7 +85,11 @@ const exportWith = async (page: Page, name: string): Promise<Request[]> => {
 
 describe('Open in StackBlitz and Copy code (X05, X06, AC-22, AC-29)', () => {
   it('opens a new page by a form, sends the four files, and leaves the playground as it was', async () => {
-    const { page, violations, errors } = await openShell(browser, '/?lang=en&example=gels', fresh);
+    const { page, violations, errors } = await openShell(
+      browser,
+      '/?lang=en&example=estimate',
+      fresh,
+    );
     await setCode(page, "console.log('exported');");
     const address = page.url();
 
@@ -100,7 +104,7 @@ describe('Open in StackBlitz and Copy code (X05, X06, AC-22, AC-29)', () => {
     expect(body).toContain('[template]=node');
     // the version of the build is the one of the root package.json (AC-27)
     expect(body).toContain(`"ecmact": "^${rootVersion}"`);
-    expect(body).toContain('[title]=Lighting plot');
+    expect(body).toContain('[title]=Estimate');
     // the playground kept its code and its address, and nothing broke the policy (D194)
     expect(page.url()).toBe(address);
     expect((await editorText(page)).trim()).toBe("console.log('exported');");

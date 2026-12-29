@@ -103,7 +103,10 @@ const { button } = tags;
 
 export const Counter = () => {
   const count = signal(0);
-  return button({ onclick: () => count.value++ }, () => `count is ${count.value}`);
+  return button(
+    { onclick: () => count.value++ },
+    () => `count is ${count.value}`,
+  );
 };
 ```
 
@@ -148,7 +151,7 @@ In a widget project, `npm run build` also writes the embeddable script to `dist/
 <a id="documentation-for-agents"></a>
 ## Documentation for agents
 
-A coding agent can read these guides as Markdown. [llms.txt](https://ecmact.dev/llms.txt) is the index, with one line and a link for each guide, and [llms-full.txt](https://ecmact.dev/llms-full.txt) holds the guides, the examples and the type declarations in one file.
+A coding agent can read these guides as Markdown. [llms.txt](https://ecmact.dev/llms.txt) is the index, with one line and a link for each guide, and [llms-full.txt](https://ecmact.dev/llms-full.txt) holds the guides and the type declarations in one file.
 
 <a id="next-step"></a>
 ## Next step

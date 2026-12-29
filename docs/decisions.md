@@ -1363,6 +1363,18 @@ The trace of AC-12 found one task of about 600 ms at the load of the stage with 
 - The `src` of `audio-clip` is set by the session page only (D236 leaves it to US6.2).
 - `pages/moved.html` links `/widgets`, not the relative link of PL11: the old host pages are served from `hosts.ecmact.dev` (D225, PL34), and `hostPage` of `build-worker.mjs` rewrites that literal. It still throws for a page without the script tag: US6.2 has to let it pass.
 
+## D265 (2026-12-28) The canvas of the deck becomes infinite, after the flip
+
+- The owner, testing the built branch of US6.2: "вообще я хотел чтобы это полотно было бесконечным". Asked what infinite means: the cards repeat in every direction (after the last comes the first again, no empty paper). Set aside: the same group of cards on paper without edges.
+- Asked when: after the switch of `/widgets`, as a story of its own. US6.2 publishes the bounded field of the specification 1.2 and the prototype.
+- To settle in its specification before any code: J02 and J16 (the wheel no longer reaches a limit, so the page under the stage is reached by the chip, the keyboard and the scroll bar), the minimap (J11), the Tab walk (J07), "Tidy up", and how one element per widget fills a window larger than the field at 40%.
+
+## D266 (2026-12-28) The fan of the home page shows live widgets and examples, drawn at random (#267)
+
+- The owner, on the five drawn cards of the fan: "мне не нравится абсолютно ... из всех наших новых примеров и виджетов рандомно именно их и пихай". Every visit draws five of all twenty-eight widgets and all examples that run on their own; each card runs, is inert, and leads to its entry.
+- Changes the specification: the home page now asks for the script of the widgets (when the fan comes near the window), and for the services of a widget such as `repo-pulse` when it is drawn. The drawings of H05 and H06 are gone.
+- New copy above the fan, in both languages, to be confirmed by the owner.
+
 ## D267 (2026-12-29) US2.4: the sheet and the look of the panel on a small screen (#373)
 
 - **The footer of the sheet is as `DevStates.dc.html` draws it**: the copy and "Playground ↗", without "Docs" (the owner). P05 names "Docs" in the footer of the panel; it stays on the desktop panel. B16 gains this line.
@@ -1371,3 +1383,112 @@ The trace of AC-12 found one task of about 600 ms at the load of the stage with 
 - **The button of the indicator is not drawn under the sheet** while it stands in a bottom corner: it would take focus unseen. In a top corner it stays.
 - **The palettes are data in `ui/theme.ts`**, and the stylesheet is made from them, so AC-61 computes what is drawn.
 - **Files beyond the list of the plan:** `plugin/plugin.ts` serves the two fonts, and `vite.config.ts` copies them and `OFL.txt` into `dist`.
+
+## D268 (2026-12-28) The old examples go entirely, and the chrome of the site is redesigned, in the branch of US6.2 (#267)
+
+- The owner: "widgets и examples объедени в одно ... содержимое страницы examples вообще затри и удали эти examples". Asked how far, he chose everything with the live demos: "все вместе полностью, виджеты в widgets становятся примерами в docs". The page `/examples`, the atlas, the demo files, the demos of the guides and the examples of the playground go; the guides show widgets of the gallery in their place; old addresses lead to `/widgets`. The estimate of the home page stays.
+- The menu at the bottom of the window instead of the header and the footer (one element at rest, a liquid shader, light noise, the colors of the brand) and a contents widget on every page: asked how, "Сразу в этой ветке". Set aside: a prototype first and a story of their own.
+- Takes back Q3 (the examples are not touched) and US7.1 (the stage of `/examples`) of the plan 1.2.
+
+## D269 (2026-12-28) Second round of feedback on the built branch of US6.2 (#267)
+
+The owner, on captures of the branch:
+
+1. A widget appears by a change of its opacity and blur, with a backdrop blur.
+2. The paper of the stage becomes black and white in place of the warm white.
+3. The list and the reference under the stage go: the stage always fills the page, and each widget has a button that opens its information in a dialog or on a route of its own.
+4. The left menu of the guides is a widget that unfolds like the one on the right, with a search of its own.
+5. The flags have round corners; the language of a first visit is always English.
+6. `launch-countdown` counts to 29 May, his birthday, of this year or the next.
+7. `contrast-check` leaves the yellow that another widget has.
+8. `audio-clip` plays a sound of NASA and says which sound it is.
+9. The notches of `testimonial-card` show their edges, at rest and picked up: they must be cut through.
+10. `copy-command` gets a look of its own: its card looks like those of `otp-input` and `whats-new`.
+
+Items 6 to 10 change widgets against the design board, by his word.
+
+## D270 (2026-12-28) The sound of `audio-clip` and the ground of the stage (#267)
+
+- The sound: "The Eagle has landed" of Apollo 11, from https://www.nasa.gov/historical-sounds/ (`569462main_eagle_has_landed.mp3`), chosen by the owner over the beep of Sputnik and "one small step", with his yes to the download.
+- The paper of the stage takes the colors of the site, in place of the warm white of D133: asked between black with white dots and a ground that follows the theme, "в цветовой гамме сайта".
+
+## D271 (2026-12-29) How D269 was built (#267)
+
+- The reference of a widget opens in a dialog, not on a route of its own: the hash of the address stays what it was, so every old anchor still answers. A retired anchor, `#list` and `#reference` open the list.
+- The button of the reference is a disc on the bottom right corner of each card. The toolbar has "All widgets".
+- `copy-command` leaves the `hi-tech` family for a look of its own, a label maker: the family limits are now 3 `hi-tech` and 11 `own`, in place of 4 and 10 of section 7.1.
+- The stage follows the theme. A tile and a grip keep their two inks.
+
+## D272 (2026-12-29) The grain gradient (#267)
+
+- Chosen by the owner: a grain gradient, after the effect of that name of shaders.paper.design, for the dock and for the code blocks. The GLSL is our own; no package and no code of that project is used.
+- The dock draws it live. Every code block shows one picture, rendered once by WebGL, which drifts only while the block is hovered or holds the focus: one context, and no motion under code that is being read.
+- The comment and punctuation colours of the code go from `#8c8072` to `#b3a695`, so that the picture can show and the code keeps 4.5:1 over it.
+
+## D273 (2026-12-29) One grain gradient for many surfaces, and the stage without its headline (#267)
+
+By the owner's word, after seeing D272:
+
+- The grain gradient is behind the dock, every code block, the two cards of the docs and every table, live and leaning towards the pointer, each with a light and a speed of its own, chosen by chance. It replaces the one still picture of the code blocks of D272. One WebGL context draws them all.
+- Those surfaces take the dark set in both themes, and their dim colours are lifted to `--bronze-hot`, so that the gradient can be bright enough to see and the text keeps 4.5:1.
+- The dock has a pause button (WCAG 2.2.2), and it shares its choice with the other pause controls.
+- On the stage the headline panel is not shown (it stays for assistive technology), the minimap stands at the top left and the toolbar at the top right.
+
+## D274 (2026-12-29) No shader behind a page (#267)
+
+- The owner, on `/docs` and `/` of the built branch: "убери с бекграундов страниц шейдер, оставь только у блоков кода и в меню и вдругих местах но у http://localhost:5310/docs и на http://localhost:5310/ убери".
+- The band behind the docs pages (D221) with its CSS lights and its grain (D224), and the shader and the drifting lights of the home panel (M01 to M09) go. The panel of the home page is flat, painted with the `--ink` of its dark scope: in the dark theme it cannot be told from the page (the owner saw the seam of `--cast-ink` against it and asked why the colour differs), in the light theme it is a dark panel with all four corners rounded. The veil into the page colour goes with the lights.
+- The grain gradient of D272 and D273 stays on the dock, the code blocks, the two cards of the docs and the tables. The scroll motion, the reveal and the fan of the home page stay.
+- The pause buttons of the home page and of the docs pages go, since they stopped only what is removed; the pause of the dock stays.
+
+## D275 (2026-12-29) `llm/examples.md` stays as a short note (#267)
+
+- The examples went with D268, and `llm/examples.md` went with them. The Claude Code plugin (PL21 of its plan, D207) reads `https://ecmact.dev/llm/examples.md`, so the address keeps answering.
+- The file is generated: it says that the examples are now the widgets, points to `/widgets` and to the other files of the reference. It lists no example, so `list_examples` of the plugin finds none until the plugin follows.
+
+## D276 (2026-12-29) Two more calls on the built branch of US6.2 (#267)
+
+- The owner: the tiles of `scroll-badge`, `big-stat` and `photo-stack` get `--w-bg: transparent` on the stage of the site, not in the widgets, so their own dark ground is no block on the tile. Captures before and after: `captures/us6.2/tile-*.png`.
+- The owner confirmed the new sentence of the pages without JavaScript.
+
+## D277 (2026-12-29) The dock is a fish eye; the grey palette is a later task (#267, #424)
+
+- The owner: the dock is a fish eye. What an item shows grows the nearer the pointer is, up to 1.35, and the item of the keyboard grows with its two neighbours; its box keeps its size. There is no border around the dock and no box around an item, under reduced motion nothing grows, and the current section keeps its bead. A lit box and then a glow of the words were tried first and turned down.
+- The owner: the site moves to a grey palette after US6.2, darker than the five greys tried first (`#dedede`, `#b5b5b5`, `#868686`, `#585858`, `#151515`). Task #424. Nothing of the colours is in this branch.
+
+## D278 (2026-12-29) The site is dark grey now, with no borders (#424, #267)
+
+- The owner, after trying the palette live: the grey palette moves into the branch of US6.2 now, which closes #424 and replaces the "later task" of D277. The values are in `packages/site/src/styles/site.css`. The widgets and their tiles keep the colours of the board.
+- No borders in the chrome of the site: a shade or a soft shadow tells surfaces apart, focus outlines stay. The bead under the current item of the dock goes, and its weight of 650 is the cue. The fish eye stays at 1.35, and a long word grows by 16px at most.
+- The tooltip of a name in code is light on dark, with no border and a radius of 14px.
+- Code colours, chosen in the implementation: the ground of code, cards and tables is `--panel-2`, the grain takes the cast tones one step up (`--cast-deep` to `--cast-glow`) so a surface has a shape on the page, and the text the cap is set by is `--cast-muted`. `--unlit` is 0.4 in the dark theme and 0.5 in the light one, to keep 3:1.
+- The identity of `lib/brand.ts` (favicon, README images, the starter) keeps its bronze: not decided.
+
+## D279 (2026-12-29) The owner's list on the grey site (#424, #267)
+
+The calls of the owner on the built branch, after D278:
+
+- The top of the home page gets a shader of its own, unlike the grain of the code blocks, after the looks of shaders.paper.design: a calm grey smoke ring behind the headline (`lib/skyShader.ts`, our own source). It is a second program of the one WebGL context of D272, drawn at 0.6 of its size, under the cap that keeps the lead 4.5:1; it obeys the pause and reduced motion, and without WebGL the ground is flat. This replaces the flat panel of D274 for that part of the page only.
+- A new surface in or near the window is drawn before it is painted, so the gradient does not blink when the page changes.
+- Every copy button shows an icon, not a word; the name for assistive technology and the announcement stay.
+- The code card of the home page loses the line "works on this page" and the title `main.ts`.
+- At rest every card of the fan is sharp and opaque. Only the card under the pointer or the focus animates: it comes above the others, from faint and blurred to sharp; the others are not touched. Nothing of it under reduced motion, and the widgets themselves do not change. The shadows the cards of the fan cast on each other are light (first built: the others faded and blurred; the owner turned that down).
+- As few scrolls as possible, and every one styled: scrollbars are thin and grey with no track and no arrows; code wraps; below 700px a table is a list of its rows; below 860px the fan stacks and does not swipe (this replaces the snap row of H09). What still scrolls: the page; the two cards of the docs and the dialogs of the widgets page when their content is taller than the window; the chips of `ask-dock`, which are inside the widget.
+- The badges at the foot of the home page are grey and flat, by the parameters of shields.io.
+- Code samples are broken one argument or prop to a line, at 72 columns or less. Short inline code never breaks (except in a table below 1200px); long inline code wraps as one box.
+- The two cards of the docs run down to the dock and scroll inside. The groups of the topics fold, the group of the current page is open, and a search shows its matches in folded groups too.
+- Each heading of a guide has a `#` at its left that copies the link to the section.
+- Fonts: Cormorant Garamond Italic for the headline and the headings, Inter for the text and the interface, Geist Mono for code, all served from the site with their OFL notices; the widgets keep their own. This replaces Geist sans; `geist-latin.woff2` stays for `scripts/brand-images.mjs`.
+- The starter of `create-ecmact` takes the grey tokens, as its test asks; its widget accent is `#666666`. The brand images, the favicons and `lib/brand.ts` keep their bronze (open).
+
+## D280 (2026-12-28) Owner feedback on the built branch of US6.2 (#267)
+
+- The fan of the home page holds the widgets themselves, with no card around them and no example: the twenty-two that are cards. Replaces the drawing of D266; the home page has its first headline and line above the fan again.
+- The header: the link to GitHub is its mark, the language control shows the flag of the other language, the theme control that follows the system shows a sun and a moon.
+- The band behind the docs pages climbs and leaves in 60 seconds instead of 190 (D221).
+- Numbered D267 in the branch; renumbered when `main` brought its own D267.
+
+## D281 (2026-12-29) Two calls before the pull request of US6.2 (#267)
+
+- The owner: `workers/embed/_headers` sends `Cache-Control: public, max-age=604800` for `/fonts/*`, so that a font is asked once (AC-08). A week, because the file names carry no hash.
+- The owner accepted that WebKit at 760px shows the column and not the stage, where the styled scrollbar takes 8px (AC-03).

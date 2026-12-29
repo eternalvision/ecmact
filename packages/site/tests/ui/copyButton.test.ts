@@ -20,14 +20,33 @@ describe('copyButton', () => {
     document.body.append(inner);
     expect(inner.localName).toBe('button');
     expect(inner.getAttribute('aria-label')).toBe('Copy to the clipboard');
-    expect(inner.textContent).toBe('Copy');
+    expect(inner.textContent).toBe('');
+    expect(inner.dataset.state).toBe('copy');
+    expect(inner.querySelector('svg.copy-icon')?.getAttribute('aria-hidden')).toBe('true');
+    const ready = inner.querySelector('path')!.getAttribute('d');
     expect(inner.className).toBe('code-copy');
     inner.click();
     await vi.advanceTimersByTimeAsync(0);
     expect(writeText).toHaveBeenCalledWith('npm i');
-    expect(inner.textContent).toBe('Copied');
+    expect(inner.dataset.state).toBe('copied');
+    expect(inner.querySelector('path')!.getAttribute('d')).not.toBe(ready);
     await vi.advanceTimersByTimeAsync(1500);
-    expect(inner.textContent).toBe('Copy');
+    expect(inner.dataset.state).toBe('copy');
+    expect(inner.querySelector('path')!.getAttribute('d')).toBe(ready);
+  });
+
+  it('keeps the check of a second press for its whole time', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('navigator', { clipboard: { writeText: async () => {} } });
+    const button = copyButton('x', 'c');
+    document.body.append(button);
+    button.click();
+    await vi.advanceTimersByTimeAsync(1000);
+    button.click();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(button.dataset.state).toBe('copied');
+    await vi.advanceTimersByTimeAsync(500);
+    expect(button.dataset.state).toBe('copy');
   });
 
   it('says so when copying fails', async () => {
@@ -38,7 +57,7 @@ describe('copyButton', () => {
     document.body.append(inner);
     inner.click();
     await vi.advanceTimersByTimeAsync(0);
-    expect(inner.textContent).toBe('Failed');
+    expect(inner.dataset.state).toBe('failed');
   });
 });
 
@@ -57,10 +76,10 @@ describe('copyButton, a refused clipboard (C03, AC-05)', () => {
     document.body.append(button);
     button.click();
     await vi.advanceTimersByTimeAsync(20);
-    expect(button.textContent).toBe('Failed');
+    expect(button.dataset.state).toBe('failed');
     expect(document.querySelector('.sr-status')?.textContent).toBe('Failed');
     await vi.advanceTimersByTimeAsync(1500);
-    expect(button.textContent).toBe('Copy');
+    expect(button.dataset.state).toBe('copy');
   });
 });
 
@@ -86,9 +105,9 @@ describe('copyButton accessibility', () => {
 });
 
 describe('copyButton in Russian', () => {
-  it('says so in Russian', async () => {
+  it('names itself in Russian', async () => {
     await useLocale('ru');
-    expect(copyButton('x', 'c').textContent).toBe('Копировать');
+    expect(copyButton('x', 'c').getAttribute('aria-label')).toBe('Копировать в буфер обмена');
     await resetLocale();
   });
 });
