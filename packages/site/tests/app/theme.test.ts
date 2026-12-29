@@ -801,10 +801,8 @@ describe('no other origin (F02)', () => {
 
   it('index.html says in its noscript text where the widgets can be read, and links the README (AC-13)', () => {
     const [, line] = /<noscript\s*>([\s\S]*?)<\/noscript\s*>/.exec(pageHtml)!;
-    const text = line!
-      .replace(/<[^>]+>/g, '')
-      .replace(/\s+/g, ' ')
-      .trim();
+    const noscript = new DOMParser().parseFromString(line!, 'text/html').body;
+    const text = noscript.textContent.replace(/\s+/g, ' ').trim();
     expect(text).toBe(
       'ECMact documentation needs JavaScript. The source is at https://github.com/eternalvision/ecmact. ' +
         'The widgets and their source can be read in the README of the repository.',
