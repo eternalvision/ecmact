@@ -1460,3 +1460,20 @@ By the owner's word, after seeing D272:
 - The tooltip of a name in code is light on dark, with no border and a radius of 14px.
 - Code colours, chosen in the implementation: the ground of code, cards and tables is `--panel-2`, the grain takes the cast tones one step up (`--cast-deep` to `--cast-glow`) so a surface has a shape on the page, and the text the cap is set by is `--cast-muted`. `--unlit` is 0.4 in the dark theme and 0.5 in the light one, to keep 3:1.
 - The identity of `lib/brand.ts` (favicon, README images, the starter) keeps its bronze: not decided.
+
+## D279 (2026-12-29) The owner's list on the grey site (#424, #267)
+
+The calls of the owner on the built branch, after D278:
+
+- The top of the home page gets a shader of its own, unlike the grain of the code blocks, after the looks of shaders.paper.design: a calm grey smoke ring behind the headline (`lib/skyShader.ts`, our own source). It is a second program of the one WebGL context of D272, drawn at 0.6 of its size, under the cap that keeps the lead 4.5:1; it obeys the pause and reduced motion, and without WebGL the ground is flat. This replaces the flat panel of D274 for that part of the page only.
+- A new surface in or near the window is drawn before it is painted, so the gradient does not blink when the page changes.
+- Every copy button shows an icon, not a word; the name for assistive technology and the announcement stay.
+- The code card of the home page loses the line "works on this page" and the title `main.ts`.
+- At rest every card of the fan is sharp and opaque. Only the card under the pointer or the focus animates: it comes above the others, from faint and blurred to sharp; the others are not touched. Nothing of it under reduced motion, and the widgets themselves do not change. The shadows the cards of the fan cast on each other are light (first built: the others faded and blurred; the owner turned that down).
+- As few scrolls as possible, and every one styled: scrollbars are thin and grey with no track and no arrows; code wraps; below 700px a table is a list of its rows; below 860px the fan stacks and does not swipe (this replaces the snap row of H09). What still scrolls: the page; the two cards of the docs and the dialogs of the widgets page when their content is taller than the window; the chips of `ask-dock`, which are inside the widget.
+- The badges at the foot of the home page are grey and flat, by the parameters of shields.io.
+- Code samples are broken one argument or prop to a line, at 72 columns or less. Short inline code never breaks (except in a table below 1200px); long inline code wraps as one box.
+- The two cards of the docs run down to the dock and scroll inside. The groups of the topics fold, the group of the current page is open, and a search shows its matches in folded groups too.
+- Each heading of a guide has a `#` at its left that copies the link to the section.
+- Fonts: Cormorant Garamond Italic for the headline and the headings, Inter for the text and the interface, Geist Mono for code, all served from the site with their OFL notices; the widgets keep their own. This replaces Geist sans; `geist-latin.woff2` stays for `scripts/brand-images.mjs`.
+- The starter of `create-ecmact` takes the grey tokens, as its test asks; its widget accent is `#666666`. The brand images, the favicons and `lib/brand.ts` keep their bronze (open).
