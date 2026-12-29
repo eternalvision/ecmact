@@ -1434,6 +1434,6 @@ By the owner's word, after seeing D272:
 ## D274 (2026-12-29) No shader behind a page (#267)
 
 - The owner, on `/docs` and `/` of the built branch: "убери с бекграундов страниц шейдер, оставь только у блоков кода и в меню и вдругих местах но у http://localhost:5310/docs и на http://localhost:5310/ убери".
-- The band behind the docs pages (D221) with its CSS lights and its grain (D224), and the shader and the drifting lights of the home panel (M01 to M09) go. The panel of the home page is a flat `--cast-ink` with rounded corners; the veil into the page colour goes with the lights.
+- The band behind the docs pages (D221) with its CSS lights and its grain (D224), and the shader and the drifting lights of the home panel (M01 to M09) go. The panel of the home page is flat, painted with the `--ink` of its dark scope: in the dark theme it cannot be told from the page (the owner saw the seam of `--cast-ink` against it and asked why the colour differs), in the light theme it is a dark panel with all four corners rounded. The veil into the page colour goes with the lights.
 - The grain gradient of D272 and D273 stays on the dock, the code blocks, the two cards of the docs and the tables. The scroll motion, the reveal and the fan of the home page stay.
 - The pause buttons of the home page and of the docs pages go, since they stopped only what is removed; the pause of the dock stays.

@@ -663,14 +663,14 @@ pre code {
 }
 
 /* The home page (H01 to H13): the cast panel the word reveal, the fan and the closing call. The markup is the final state: every word lit, the fan open, the closing call in place. The motion of US3.2 (the scroll script sets `data-motion` and its states) only takes words away and closes the fan, so a page without it is whole. */
-/* The panel has a flat ground of its own (D274). */
+/* The panel is flat (D274): the ink of its dark scope, which in the dark theme is the ink of the page, so no edge shows there. In the light theme it is a dark panel on a light page. */
 .cast {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   margin: 14px;
   border-radius: 28px;
-  background: var(--cast-ink);
+  background: var(--ink);
   color: var(--cast-text);
 }
 

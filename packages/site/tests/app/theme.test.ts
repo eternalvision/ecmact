@@ -917,9 +917,10 @@ describe('the chrome of the sheets (C01 to C05, A02, A03)', () => {
     expect(sheetText).not.toMatch(/outline:\s*(none|0)/);
   });
 
-  it('gives the cast panel a flat ground of its own tokens, with no gradient and nothing that moves (D274)', () => {
+  it('gives the cast panel the flat ink of the dark page, with no gradient and nothing that moves (D274)', () => {
     const cast = body('.cast');
-    expect(cast).toContain('background: var(--cast-ink)');
+    // the ink of its own dark scope is the ink of the dark page, so the two are one ground there.
+    expect(cast).toContain('background: var(--ink)');
     expect(cast).toContain('border-radius: 28px');
     expect(cast).toContain('isolation: isolate');
     expect(cast).not.toMatch(/gradient|animation|--fade/);
