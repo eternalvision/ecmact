@@ -102,8 +102,41 @@ const type = (search: HTMLInputElement, value: string) => {
  */
 const shown = (sidebar: Element) =>
   [
-    ...sidebar.querySelectorAll<HTMLElement>('.sidebar-group:not([hidden]) li:not([hidden]) > a'),
+    ...sidebar.querySelectorAll<HTMLElement>(
+      '.sidebar-group:not([hidden]) ul:not([hidden]) li:not([hidden]) > a',
+    ),
   ].map((a) => a.textContent);
+
+describe('the groups of the topics', () => {
+  const title = (sidebar: Element, group: string) =>
+    [...sidebar.querySelectorAll<HTMLButtonElement>('button.sidebar-title')].find(
+      (button) => button.textContent === group,
+    )!;
+
+  it('open the group of the current page only, and unfold and fold from their titles', () => {
+    const { sidebar } = show('/docs/routing');
+    const states = () =>
+      [...sidebar.querySelectorAll('.sidebar-title')].map((b) => b.getAttribute('aria-expanded'));
+    expect(states()).toEqual(groups.map((group) => String(group === 'Application')));
+    const start = title(sidebar, 'Start');
+    const list = document.getElementById(start.getAttribute('aria-controls')!)!;
+    expect(list.hidden).toBe(true);
+    start.click();
+    expect(start.getAttribute('aria-expanded')).toBe('true');
+    expect(list.hidden).toBe(false);
+    start.click();
+    expect(list.hidden).toBe(true);
+  });
+
+  it('show the matches of a search also in a folded group, and fold again after it', () => {
+    const { sidebar, search } = show('/docs/routing');
+    type(search, 'getting');
+    expect(shown(sidebar)).toContain('Getting started');
+    expect(title(sidebar, 'Start').getAttribute('aria-expanded')).toBe('true');
+    type(search, '');
+    expect(title(sidebar, 'Start').getAttribute('aria-expanded')).toBe('false');
+  });
+});
 
 describe('the card of the topics', () => {
   it('is folded below 861 px, names the current page on its button and hides its content', () => {
@@ -189,7 +222,9 @@ describe('the search of the topics', () => {
     expect(search.value).toBe('zzzz');
     search.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     expect(search.value).toBe('');
-    expect(shown(sidebar)).toHaveLength(docs.length);
+    expect(shown(sidebar)).toEqual(
+      docs.filter((page) => page.group === 'Application').map((page) => page.title),
+    );
     expect(none.textContent).toBe('');
   });
 

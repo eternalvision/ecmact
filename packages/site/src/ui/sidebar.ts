@@ -1,11 +1,11 @@
-import { effect, signal, tags, type Router } from 'ecmact';
+import { effect, signal, tags, type Router, type Signal } from 'ecmact';
 import { docsFor, groups } from '@site/content/docs/index';
 import { text } from '@site/content/messages';
-import type { DocPage } from '@site/content/types';
+import type { DocGroup, DocPage } from '@site/content/types';
 import { currentLocale } from '@site/lib/i18n';
 import { foldCard } from '@site/ui/foldCard';
 
-const { div, input, li, nav, p, strong, ul } = tags;
+const { button, div, input, li, nav, p, ul } = tags;
 
 /** The width from which the topics are open: the exact complement of the `max-width: 860px` rules of the stylesheet. */
 export const topicsWide = '(width > 860px)';
@@ -37,8 +37,9 @@ export const matchesTopic = (page: DocPage, query: string) =>
 
 /**
  * The navigation of the documentation: a card with a search field and every page, by group, under the title of the
- * group. The search keeps the pages whose title or whose headings hold the words, hides the groups left empty and says
- * when nothing is left; `Escape` clears it. The router marks the current page with `aria-current`. The card is open
+ * group, which unfolds and folds it; the group of the current page is open. The search keeps the pages whose title or
+ * whose headings hold the words, shows them also in a folded group, hides the groups left empty and says when nothing
+ * is left; `Escape` clears it. The router marks the current page with `aria-current`. The card is open
  * from 861 px and folded below it, so the article starts on the first screen; following a topic there folds it again.
  *
  * @param router - The router.
@@ -58,18 +59,60 @@ export const Sidebar = (router: Router) => {
    */
   const found = (page: DocPage) => matchesTopic(page, searchable(query.value));
 
+  const opened = new Map(groups.map((group) => [group, signal(group === current?.group)]));
+
+  /**
+   * Tells whether the pages of a group are shown: when it was unfolded, and always while searching, so that no match
+   * stays out of sight.
+   *
+   * @param group - The group.
+   * @returns `true` when they are.
+   */
+  const unfolded = (group: DocGroup) =>
+    searchable(query.value) !== '' || (opened.get(group) as Signal<boolean>).value;
+
   const items = pages.map((page) => ({
     page,
     item: li(router.link({ to: `/docs/${page.slug}` }, page.title)),
   }));
-  const sections = groups.map((group) => ({
-    group,
-    section: div(
-      { class: 'sidebar-group' },
-      strong({ class: 'sidebar-title' }, m.groups[group]),
-      ul(items.filter(({ page }) => page.group === group).map(({ item }) => item)),
-    ),
-  }));
+  const sections = groups.map((group) => {
+    const id = `topics-${group.toLowerCase()}`;
+    const list = ul(
+      { id },
+      items.filter(({ page }) => page.group === group).map(({ item }) => item),
+    );
+    effect(() => {
+      list.hidden = !unfolded(group);
+    });
+    return {
+      group,
+      section: div(
+        { class: 'sidebar-group' },
+        button(
+          {
+            type: 'button',
+            class: 'sidebar-title',
+            'aria-controls': id,
+            /**
+             * Tells assistive technology whether the group is unfolded.
+             *
+             * @returns `true` or `false`, as text.
+             */
+            'aria-expanded': () => String(unfolded(group)),
+            /**
+             * Unfolds or folds the group.
+             */
+            onclick: () => {
+              const open = opened.get(group) as Signal<boolean>;
+              open.value = !open.value;
+            },
+          },
+          m.groups[group],
+        ),
+        list,
+      ),
+    };
+  });
   const nothing = p({ class: 'sidebar-none', role: 'status' });
   effect(() => {
     items.forEach(({ page, item }) => {

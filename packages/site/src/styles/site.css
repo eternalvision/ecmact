@@ -1429,20 +1429,52 @@ canvas.grain {
 }
 
 .sidebar-group + .sidebar-group {
-  margin-top: 14px;
+  margin-top: 4px;
 }
 
 .sidebar-title {
-  display: block;
-  margin: 18px 0 6px;
-  padding-inline: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  margin: 18px 0 2px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
   color: var(--muted);
-  font-size: 0.8125rem;
-  font-weight: 600;
+  font: 600 0.8125rem/1.3 var(--font);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sidebar-title:hover {
+  color: var(--text);
+}
+
+.sidebar-title:focus-visible {
+  outline-offset: -2px;
+}
+
+.sidebar-title::after {
+  content: '\203A';
+  flex: none;
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.sidebar-title[aria-expanded='true']::after {
+  transform: rotate(90deg);
 }
 
 .sidebar-group:first-child .sidebar-title {
   margin-top: 0;
+}
+
+.sidebar-group .sidebar-title {
+  margin-top: 4px;
 }
 
 .toc {
