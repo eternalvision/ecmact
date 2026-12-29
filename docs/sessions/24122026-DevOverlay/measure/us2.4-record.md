@@ -45,6 +45,8 @@ Under load, before the fixes, a run of the gate failed on two cases of the indic
 
 `captures/us2.4/`: the boards as static markup with the fonts of the site beside the built panel, both palettes, the sheet at 360 px, and 700 and 500 by 400. Differences from the boards: three tabs (B22); no pick button (US2.8); "Playground ↗" (Q7); the tab list 6 px lower (D260); the links of the light palette take its accent, where the board keeps the bronze of the dark one at about 2.2:1 (N06); the grip bar is muted and the sheet has no "Docs" (D267); the sheet shows the empty state, its tree comes with US2.7.
 
+The owner accepted the look on these captures (29 December 2026).
+
 ## Not verified
 
 - Touch on a real device (the drag of the grip was driven by a mouse); a finger that scrolls the tabs.
