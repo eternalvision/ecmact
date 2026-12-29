@@ -2377,8 +2377,18 @@ body:has(.starter-dialog[open]) {
     display: none;
   }
 
+  .logo-mark {
+    fill: LinkText;
+  }
+
+  .logo-mark .logo-node[data-pulse='0'] {
+    fill: none;
+    stroke: LinkText;
+  }
+
   button:not(:focus-visible),
-  .pill:not(:focus-visible) {
+  .pill:not(:focus-visible),
+  .sidebar-search:not(:focus-visible) {
     outline: 1px solid ButtonText;
     outline-offset: -1px;
   }
